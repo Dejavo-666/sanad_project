@@ -45,6 +45,7 @@ import {
   logEvent as logProjectEvent,
 } from '@/modules/projects/service';
 import type { ProjectDetailView } from '@/modules/projects/types';
+import { normalizeSafetyText } from '@/modules/safety/rules';
 import { getRisk } from '@/modules/safety/service';
 import {
   aiStatus,
@@ -1143,20 +1144,40 @@ function deriveFallbackSentences(input: {
   return [first.slice(0, 500), second.slice(0, 500)];
 }
 
+// Arabic patterns are written in the form `normalizeSafetyText` produces:
+// harakat, tatweel and hidden marks removed, أ إ آ ٱ → ا, ى → ي, ة → ه.
+// A word ending in ة changes it to ت before an attached pronoun
+// (مساعدة → مساعدته، مساعدتك), so those forms are listed with every pronoun.
+const ARABIC_PRONOUN_SUFFIX = '(?:كما|كم|كن|ك|ها|هم|هن|ه|ي|نا)';
+const ARABIC_REFUSAL_OBJECT = [
+  '(?:ال)?مساعده',
+  `مساعدت${ARABIC_PRONOUN_SUFFIX}`,
+  '(?:ال)?اجابه',
+  `اجابت${ARABIC_PRONOUN_SUFFIX}`,
+  `(?:ال)?تقديم${ARABIC_PRONOUN_SUFFIX}?`,
+  `اساعد${ARABIC_PRONOUN_SUFFIX}?`,
+  'فعل (?:ذلك|هذا)',
+].join('|');
+
 const AI_REFUSAL_PATTERNS: readonly RegExp[] = [
   /\b(?:i(?:['\u2019]m| am)\s+)?sorry\b/i,
   /\bi(?:\s+am|['\u2019]m)?\s+(?:cannot|can['\u2019]t|can not|unable to|not able to)\b/i,
   /\bas an ai(?:\s+(?:language\s+)?model)?\b/i,
   /\bi(?:['\u2019]m| am)\s+(?:an?\s+)?(?:ai|assistant|language model)\b/i,
-  /(?<![\p{L}\p{M}])(?:ف|و)?(?:عذرًا|عذراً|عذرا|آسف|اسف|أعتذر|اعتذر)(?![\p{L}\p{M}])/u,
-  /لا\s*(?:أستطيع|استطيع|يمكنني)\s*(?:المساعدة|مساعدة|تقديم|الإجابة|الاجابة|فعل ذلك)(?:ه|ها|هم|هن|كما|كم|كن)?(?![\p{L}\p{M}])/u,
+  /(?<![\p{L}\p{M}])(?:ف|و)?(?:عذرا|اسف|اسفه|متاسف|متاسفه|اعتذر|نعتذر)(?![\p{L}\p{M}])/u,
+  new RegExp(
+    `(?<![\\p{L}\\p{M}])لا ?(?:استطيع|يمكنني|اقدر) ?(?:علي )?(?:ان )?(?:${ARABIC_REFUSAL_OBJECT})(?![\\p{L}\\p{M}])`,
+    'u',
+  ),
 ];
 
-function containsAiRefusal(text: string): boolean {
+/** Exported for tests only. */
+export function containsAiRefusal(text: string): boolean {
   if (!text) {
     return false;
   }
-  return AI_REFUSAL_PATTERNS.some((pattern) => pattern.test(text));
+  const normalized = normalizeSafetyText(text);
+  return AI_REFUSAL_PATTERNS.some((pattern) => pattern.test(normalized));
 }
 
 function matchesLocaleLanguage(text: string, locale: LocaleCode): boolean {
@@ -1482,7 +1503,6 @@ function buildSummaryFromContext(
       : existing && Array.isArray(existing.problems)
         ? existing.problems
         : uniqueStrings(eventData.problems);
-  const problemsFromInput = problems;
 
   const guideTools = guideContent?.tools ?? [];
   const guideMaterials = guideContent?.materials ?? [];
