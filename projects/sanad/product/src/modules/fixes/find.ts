@@ -1,0 +1,452 @@
+import 'server-only';
+import { and, desc, eq, isNull } from 'drizzle-orm';
+import type { Db } from '@/db/client';
+import { fixLibrary, identifications, projects } from '@/db/schema';
+import { normalizeSearch } from '@/db/text';
+import {
+  extractConcepts,
+  jaccardSimilarity,
+  tokenizeMeaningWords,
+} from '@/modules/records/similar';
+import { getConfirmedProduct } from '@/modules/identification/service';
+import type { GuideReuseContext, ReuseCandidate, ReuseProvider } from '@/modules/guides/reuse';
+import { riskLevelRank } from '@/modules/safety/types';
+import { logEvent } from '@/server/log';
+import {
+  FIX_LIBRARY_MAX_CANDIDATES,
+  FIX_SAME_MODEL_SIMILARITY,
+  FIX_SAME_TYPE_SIMILARITY,
+  FIX_SEARCH_PURPOSE,
+  normalizeFixManufacturer,
+  normalizeFixProductType,
+  normalizeModelKey,
+} from './types';
+
+const PRODUCT_CONCEPTS = new Set([
+  'washing_machine',
+  'dishwasher',
+  'tap',
+  'filter',
+  'pipe',
+  'toilet',
+  'sink',
+  'car',
+  'battery',
+  'air_conditioner',
+  'fridge',
+  'water_heater',
+  'door',
+  'seal',
+  'belt',
+  'tire',
+  'light',
+  'fan',
+  'plant',
+  'wood',
+  'irrigation',
+  'water',
+  'clean',
+  'replace',
+  'check',
+]);
+
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+export function hasUnresolvedGuideChecks(checks: unknown): boolean {
+  if (!isRecord(checks)) {
+    return false;
+  }
+  if (
+    checks.ok === false ||
+    checks.valid === false ||
+    checks.passed === false ||
+    typeof checks.failedStage === 'string' ||
+    typeof checks.errorCode === 'string'
+  ) {
+    return true;
+  }
+  const unresolved = checks.unresolvedReferenceErrors;
+  if (Array.isArray(unresolved) && unresolved.length > 0) {
+    return true;
+  }
+  const referenceErrors = checks.referenceErrors;
+  if (Array.isArray(referenceErrors) && referenceErrors.length > 0) {
+    if (checks.ok === undefined) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function asNumberArray(value: unknown): number[] | null {
+  if (Array.isArray(value)) {
+    if (value.every((item) => typeof item === 'number' && Number.isFinite(item))) {
+      return value as number[];
+    }
+    return null;
+  }
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (!trimmed.startsWith('[') || !trimmed.endsWith(']')) {
+      return null;
+    }
+    try {
+      const parsed: unknown = JSON.parse(trimmed);
+      return asNumberArray(parsed);
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+export function cosineSimilarity(
+  left: unknown,
+  right: unknown,
+): number {
+  const a = asNumberArray(left);
+  const b = asNumberArray(right);
+  if (!a || !b || a.length === 0 || a.length !== b.length) {
+    return 0;
+  }
+  let dot = 0;
+  let leftNorm = 0;
+  let rightNorm = 0;
+  for (let index = 0; index < a.length; index += 1) {
+    const x = a[index] ?? 0;
+    const y = b[index] ?? 0;
+    dot += x * y;
+    leftNorm += x * x;
+    rightNorm += y * y;
+  }
+  if (leftNorm === 0 || rightNorm === 0) {
+    return 0;
+  }
+  const score = dot / (Math.sqrt(leftNorm) * Math.sqrt(rightNorm));
+  if (!Number.isFinite(score)) {
+    return 0;
+  }
+  return Math.max(0, Math.min(1, score));
+}
+
+const EXTRA_CONCEPT_PATTERNS: ReadonlyArray<{
+  concept: string;
+  patterns: readonly RegExp[];
+}> = [
+  {
+    concept: 'tap',
+    patterns: [
+      /faucet/,
+      /mixer\s*tap/,
+      /spigot/,
+      /\btap\b/,
+      /حنف/,
+      /صنبور/,
+      /خلاط/,
+    ],
+  },
+  {
+    concept: 'leak',
+    patterns: [
+      /leak/,
+      /drip/,
+      /seep/,
+      /سرب|تسرب|تسريب/,
+      /نقط|تنقيط|تنقط|ينقط|تقطير/,
+      /قطر|يقطر|تقطر/,
+      /رشح|يرشح/,
+      /نضح|ينضح/,
+      /ماء\s*(?:تحت|من\s*تحت|خارج)/,
+    ],
+  },
+  {
+    concept: 'stiff',
+    patterns: [/stiff/, /hard\s*to\s*turn/, /جاف|قاس|صعب|ثقيل/],
+  },
+  {
+    concept: 'blocked',
+    patterns: [/block/, /clog/, /مسدود|انسداد|محشور/],
+  },
+  {
+    concept: 'drain',
+    patterns: [/drain/, /empty/, /تصريف|صرف|تفريغ/],
+  },
+];
+
+function extractFixConcepts(text: string): string[] {
+  const values = new Set<string>(extractConcepts(text));
+  const normalized = normalizeSearch(text.normalize('NFKC'));
+  for (const { concept, patterns } of EXTRA_CONCEPT_PATTERNS) {
+    if (patterns.some((pattern) => pattern.test(normalized))) {
+      values.add(concept);
+    }
+  }
+  return Array.from(values);
+}
+
+export function semanticFixSimilarity(leftText: string, rightText: string): number {
+  const leftConcepts = extractFixConcepts(leftText);
+  const rightConcepts = extractFixConcepts(rightText);
+  let conceptScore = 0;
+  if (leftConcepts.length > 0 && rightConcepts.length > 0) {
+    const rightSet = new Set(rightConcepts);
+    const shared = leftConcepts.filter((concept) => rightSet.has(concept));
+    const coverage = shared.length / leftConcepts.length;
+    const hasFaultMatch = shared.some(
+      (concept) => !PRODUCT_CONCEPTS.has(concept) && concept !== 'malfunction',
+    );
+    conceptScore = hasFaultMatch
+      ? Math.min(1, coverage + 0.35)
+      : coverage * 0.35;
+  }
+  const leftWords = tokenizeMeaningWords(leftText);
+  const rightWords = tokenizeMeaningWords(rightText);
+  const wordScore = jaccardSimilarity(leftWords, rightWords);
+  return Math.max(conceptScore, wordScore);
+}
+
+export function fixMeaningSimilarity(
+  queryText: string,
+  fixText: string,
+  queryEmbedding?: number[] | null,
+  fixEmbedding?: unknown,
+): number {
+  const semantic = semanticFixSimilarity(queryText, fixText);
+  const cosine = cosineSimilarity(queryEmbedding ?? null, fixEmbedding);
+  return Math.max(semantic, cosine);
+}
+
+function buildFixText(row: {
+  productType?: string | null;
+  manufacturer?: string | null;
+  faultKey?: string | null;
+  symptoms?: unknown;
+}): string {
+  const symptoms = Array.isArray(row.symptoms)
+    ? row.symptoms.filter((item): item is string => typeof item === 'string')
+    : [];
+  return [
+    row.productType ?? '',
+    row.manufacturer ?? '',
+    row.faultKey ?? '',
+    ...symptoms,
+  ]
+    .filter((part) => part.trim().length > 0)
+    .join('\n');
+}
+
+async function extractLatestIdentificationSymptoms(
+  db: Db,
+  projectId: string,
+): Promise<string[]> {
+  const [row] = await db
+    .select({ result: identifications.result })
+    .from(identifications)
+    .where(eq(identifications.projectId, projectId))
+    .orderBy(desc(identifications.version), desc(identifications.createdAt))
+    .limit(1);
+  if (!row || !isRecord(row.result)) {
+    return [];
+  }
+  const faults = Array.isArray(row.result.possibleFaults)
+    ? row.result.possibleFaults
+    : [];
+  const symptoms: string[] = [];
+  for (const fault of faults) {
+    if (!isRecord(fault)) continue;
+    if (typeof fault.fault === 'string' && fault.fault.trim()) {
+      symptoms.push(fault.fault.trim());
+    }
+    if (Array.isArray(fault.signs)) {
+      for (const sign of fault.signs) {
+        if (typeof sign === 'string' && sign.trim()) {
+          symptoms.push(sign.trim());
+        }
+      }
+    }
+  }
+  return symptoms;
+}
+
+function projectQueryText(input: {
+  description: string;
+  product: {
+    itemType?: string | null;
+    manufacturer?: string | null;
+    model?: string | null;
+    searchTerms?: readonly string[];
+  } | null;
+  symptoms: readonly string[];
+  categorySlug: string | null;
+}): string {
+  return [
+    input.description,
+    input.product?.itemType ?? '',
+    input.product?.manufacturer ?? '',
+    input.product?.model ?? '',
+    ...(input.product?.searchTerms ?? []),
+    ...input.symptoms,
+    input.categorySlug ?? '',
+  ]
+    .filter((part) => typeof part === 'string' && part.trim().length > 0)
+    .join('\n')
+    .slice(0, 6000);
+}
+
+export async function findReusableFix(
+  ctx: GuideReuseContext,
+  projectId: string,
+): Promise<ReuseCandidate | null> {
+  const db = ctx.db;
+  const pid = (projectId || ctx.projectId || '').trim();
+  if (!pid) {
+    return null;
+  }
+  let project = ctx.project;
+  if (!project) {
+    const [row] = await db
+      .select({
+        id: projects.id,
+        title: projects.title,
+        goal: projects.goal,
+        kind: projects.kind,
+        categorySlug: projects.categorySlug,
+      })
+      .from(projects)
+      .where(eq(projects.id, pid))
+      .limit(1);
+    if (!row) {
+      return null;
+    }
+    project = row as unknown as GuideReuseContext['project'];
+  }
+  const categorySlug = project.categorySlug ?? null;
+  const product =
+    ctx.product ??
+    (await getConfirmedProduct(ctx.userId, pid, { db }).catch(() => null));
+  const riskLevel = ctx.risk?.level ?? ctx.riskLevel ?? 'low';
+  const symptoms = await extractLatestIdentificationSymptoms(db, pid).catch(
+    () => [],
+  );
+  const queryText = projectQueryText({
+    description: [project.title ?? '', project.goal ?? ''].join('\n'),
+    product: product
+      ? {
+          itemType: product.itemType,
+          manufacturer: product.manufacturer,
+          model: product.model,
+          searchTerms: product.searchTerms,
+        }
+      : null,
+    symptoms,
+    categorySlug,
+  });
+  if (queryText.trim().length === 0) {
+    return null;
+  }
+
+  let queryEmbedding: number[] | null = null;
+  try {
+    const vectors = await ctx.ai.embed(
+      { userId: ctx.userId, purpose: FIX_SEARCH_PURPOSE, projectId: pid },
+      [queryText],
+      'query',
+    );
+    queryEmbedding = asNumberArray(vectors[0] ?? null);
+  } catch (error) {
+    logEvent('warn', 'fixes.find_embed_failed', {
+      projectId: pid,
+      reason: error instanceof Error ? error.name : 'unknown',
+    });
+  }
+
+  const categoryCondition =
+    categorySlug === null
+      ? isNull(fixLibrary.categorySlug)
+      : eq(fixLibrary.categorySlug, categorySlug);
+  const rows = await db
+    .select()
+    .from(fixLibrary)
+    .where(and(categoryCondition, eq(fixLibrary.status, 'active')))
+    .orderBy(desc(fixLibrary.updatedAt), desc(fixLibrary.id))
+    .limit(FIX_LIBRARY_MAX_CANDIDATES);
+
+  const projectRiskRank = riskLevelRank(riskLevel);
+  const projectModelKey = product
+    ? normalizeModelKey(product.manufacturer, product.model)
+    : null;
+  const projectType = normalizeFixProductType(product?.itemType);
+  const projectManufacturer = normalizeFixManufacturer(product?.manufacturer);
+  let best: ReuseCandidate | null = null;
+
+  for (const row of rows) {
+    if (riskLevelRank(row.riskLevel) < projectRiskRank) {
+      continue;
+    }
+    const fixText = buildFixText(row);
+    const meaning = fixMeaningSimilarity(
+      queryText,
+      fixText,
+      queryEmbedding,
+      row.embedding,
+    );
+    let label: 'same_model' | 'same_type' | null = null;
+    if (
+      projectModelKey !== null &&
+      row.modelKey !== null &&
+      row.modelKey === projectModelKey &&
+      meaning >= FIX_SAME_MODEL_SIMILARITY - 1e-9
+    ) {
+      label = 'same_model';
+    } else if (meaning >= FIX_SAME_TYPE_SIMILARITY - 1e-9) {
+      const fixType = normalizeFixProductType(row.productType);
+      const fixManufacturer = normalizeFixManufacturer(row.manufacturer);
+      const fixHasNoModel = row.modelKey === null;
+      const typeMatch = projectType.length > 0 && projectType === fixType;
+      const manufacturerMatch =
+        projectManufacturer.length > 0 &&
+        fixManufacturer.length > 0 &&
+        projectManufacturer === fixManufacturer;
+      if (
+        (product &&
+          typeMatch &&
+          (manufacturerMatch || fixHasNoModel)) ||
+        (!product && fixHasNoModel) ||
+        (product && typeMatch && fixHasNoModel)
+      ) {
+        label = 'same_type';
+      }
+    }
+    if (!label) {
+      continue;
+    }
+    const boost = (0.05 * Math.min(Math.max(row.solved, 0), 5)) / 5;
+    const penalty = row.notSolved > row.solved ? 0.1 : 0;
+    const score = meaning + boost - penalty;
+    if (
+      !best ||
+      score > best.score ||
+      (Math.abs(score - best.score) < 1e-12 && row.id < best.fixId)
+    ) {
+      best = {
+        fixId: row.id,
+        score,
+        label,
+      };
+    }
+  }
+  return best;
+}
+
+export const fixReuseProvider: ReuseProvider = {
+  key: 'fix_library',
+  async find(ctx, projectId) {
+    return findReusableFix(ctx, projectId);
+  },
+  async adapt(ctx, projectId, candidate) {
+    const { adaptFix } = await import('./adapt');
+    return adaptFix(ctx, projectId, candidate);
+  },
+};

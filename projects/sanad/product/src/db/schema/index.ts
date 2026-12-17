@@ -75,6 +75,12 @@ export {
   quizAttempts,
   suppliers,
 } from './learning';
+export {
+  fixLibrary,
+  fixLibraryUses,
+} from './fixes';
+export type { FixStatus, FixUseOutcome } from './fixes';
+
 export type {
   AchievementKind,
   LessonContentSource,
