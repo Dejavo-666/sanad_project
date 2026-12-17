@@ -91,6 +91,12 @@ export function normalizeModelKey(
   const combined = `${maker}${modelText}`
     .normalize('NFKC')
     .toLowerCase()
+    .replace(/[\u0660-\u0669]/g, (digit) =>
+      String(digit.charCodeAt(0) - 0x0660),
+    )
+    .replace(/[\u06f0-\u06f9]/g, (digit) =>
+      String(digit.charCodeAt(0) - 0x06f0),
+    )
     .replace(/[\s\u00a0\u200b-\u200f\u202a-\u202e\u2060\ufeff]+/g, '')
     .replace(/[\-–—_.]+/g, '');
   return combined.length > 0 ? combined : null;

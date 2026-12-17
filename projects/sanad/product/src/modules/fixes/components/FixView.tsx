@@ -57,8 +57,10 @@ export function FixView({
   const content = fix.content;
 
   const projectDescription = [
-    fix.faultKey,
-    ...(fix.symptoms ?? []).slice(0, 2),
+    displayFixText(fix.faultKey, needLabel),
+    ...(fix.symptoms ?? []).slice(0, 2).map((symptom) =>
+      displayFixText(symptom, needLabel),
+    ),
   ]
     .filter((part) => part.trim().length > 0)
     .join(' — ');
@@ -120,16 +122,19 @@ export function FixView({
       <Card padding="lg">
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="primary">{fix.productType}</Badge>
+            <Badge tone="primary">
+              {displayFixText(fix.productType, needLabel)}
+            </Badge>
             <RiskBadge level={fix.riskLevel} />
             <TrustBadge level={fix.trust} />
           </div>
           <div>
             <h2 className="text-lg font-semibold text-ink" dir="auto">
-              {fix.faultKey}
+              {displayFixText(fix.faultKey, needLabel)}
             </h2>
             <p className="mt-1 text-sm text-muted" dir="auto">
-              {t('productLabel')}: {fix.productType}
+              {t('productLabel')}:{' '}
+              {displayFixText(fix.productType, needLabel)}
               {fix.manufacturer ? (
                 <>
                   {' · '}
@@ -262,9 +267,14 @@ export function FixView({
                 key={tool.key || tool.name}
                 className="rounded-control border border-line bg-page p-3"
               >
-                <p className="font-medium text-ink" dir="auto">
-                  {displayFixText(tool.name, needLabel)}
-                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-medium text-ink" dir="auto">
+                    {displayFixText(tool.name, needLabel)}
+                  </p>
+                  <Badge tone="neutral">
+                    {t(`toolGroups.${tool.group}`)}
+                  </Badge>
+                </div>
                 {tool.purpose ? (
                   <p className="mt-1 text-sm text-ink" dir="auto">
                     {t('tools.purpose')}:{' '}
@@ -288,6 +298,12 @@ export function FixView({
                     {textList(tool.alternatives, needLabel).join(', ')}
                   </p>
                 ) : null}
+                {tool.buyingTips ? (
+                  <p className="mt-1 text-sm text-muted" dir="auto">
+                    {t('tools.buyingTips')}:{' '}
+                    {displayFixText(tool.buyingTips, needLabel)}
+                  </p>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -305,9 +321,14 @@ export function FixView({
                 key={material.key || material.name}
                 className="rounded-control border border-line bg-page p-3"
               >
-                <p className="font-medium text-ink" dir="auto">
-                  {displayFixText(material.name, needLabel)}
-                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-medium text-ink" dir="auto">
+                    {displayFixText(material.name, needLabel)}
+                  </p>
+                  <Badge tone="neutral">
+                    {t(`materialGroups.${material.group}`)}
+                  </Badge>
+                </div>
                 <p className="mt-1 text-sm text-muted">
                   {t('materials.quantity')}:{' '}
                   <Tech>
@@ -403,11 +424,53 @@ export function FixView({
                     )}
                   </ol>
                 ) : null}
+                {step.observe ? (
+                  <p className="mt-2 text-sm text-ink" dir="auto">
+                    {t('steps.observe')}:{' '}
+                    {displayFixText(step.observe, needLabel)}
+                  </p>
+                ) : null}
                 {step.doneWhen ? (
                   <p className="mt-2 text-sm text-ink" dir="auto">
                     {t('steps.doneWhen')}:{' '}
                     {displayFixText(step.doneWhen, needLabel)}
                   </p>
+                ) : null}
+                {step.mistakes.length > 0 ? (
+                  <div className="mt-2">
+                    <h4 className="text-sm font-semibold text-muted">
+                      {t('steps.mistakes')}
+                    </h4>
+                    <ul className="mt-1 flex list-disc flex-col gap-1 ps-5 text-sm text-ink">
+                      {textList(step.mistakes, needLabel).map(
+                        (mistake, mistakeIndex) => (
+                          <li key={`mistake-${mistakeIndex}`} dir="auto">
+                            {mistake}
+                          </li>
+                        ),
+                      )}
+                    </ul>
+                  </div>
+                ) : null}
+                {step.problems.length > 0 ? (
+                  <div className="mt-2">
+                    <h4 className="text-sm font-semibold text-muted">
+                      {t('steps.problems')}
+                    </h4>
+                    <ul className="mt-1 flex list-disc flex-col gap-1 ps-5 text-sm text-ink">
+                      {step.problems.map((problem, problemIndex) => (
+                        <li key={`problem-${problemIndex}`} dir="auto">
+                          {displayFixText(problem.sign, needLabel)}
+                          {problem.cause
+                            ? ` — ${t('troubleshooting.causes')}: ${displayFixText(problem.cause, needLabel)}`
+                            : ''}
+                          {problem.action
+                            ? ` — ${displayFixText(problem.action, needLabel)}`
+                            : ''}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ) : null}
                 {step.warnings.length > 0 ? (
                   <div className="mt-2">
@@ -424,6 +487,18 @@ export function FixView({
                       )}
                     </ul>
                   </div>
+                ) : null}
+                {step.photoCheck ? (
+                  <p className="mt-2 text-sm text-muted" dir="auto">
+                    {t('steps.photoCheck')}:{' '}
+                    {displayFixText(step.photoCheck, needLabel)}
+                  </p>
+                ) : null}
+                {step.visualHint ? (
+                  <p className="mt-1 text-sm text-muted" dir="auto">
+                    {t('steps.visualHint')}:{' '}
+                    {displayFixText(step.visualHint, needLabel)}
+                  </p>
                 ) : null}
               </li>
             ))}
@@ -451,6 +526,18 @@ export function FixView({
                     {displayFixText(item.signs, needLabel)}
                   </p>
                 ) : null}
+                {item.causes.length > 0 ? (
+                  <p className="mt-1 text-sm text-ink" dir="auto">
+                    {t('troubleshooting.causes')}:{' '}
+                    {textList(item.causes, needLabel).join(', ')}
+                  </p>
+                ) : null}
+                {item.diagnose.length > 0 ? (
+                  <p className="mt-1 text-sm text-ink" dir="auto">
+                    {t('troubleshooting.diagnose')}:{' '}
+                    {textList(item.diagnose, needLabel).join(', ')}
+                  </p>
+                ) : null}
                 {item.fix.length > 0 ? (
                   <ul className="mt-1 flex list-disc flex-col gap-1 ps-5 text-sm text-ink">
                     {textList(item.fix, needLabel).map(
@@ -461,6 +548,18 @@ export function FixView({
                       ),
                     )}
                   </ul>
+                ) : null}
+                {item.replaceWhen ? (
+                  <p className="mt-1 text-sm text-ink" dir="auto">
+                    {t('troubleshooting.replaceWhen')}:{' '}
+                    {displayFixText(item.replaceWhen, needLabel)}
+                  </p>
+                ) : null}
+                {item.professionalWhen ? (
+                  <p className="mt-1 text-sm text-warning" dir="auto">
+                    {t('troubleshooting.professionalWhen')}:{' '}
+                    {displayFixText(item.professionalWhen, needLabel)}
+                  </p>
                 ) : null}
               </div>
             ))}

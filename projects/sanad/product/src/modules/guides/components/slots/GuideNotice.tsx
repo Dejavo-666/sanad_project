@@ -89,7 +89,7 @@ export async function GuideNotice({
           notSolved={counts?.notSolved ?? 0}
         />
       ) : null}
-      {showFirst ? <ShareFixesFirstNotice /> : null}
+      {showFirst ? <ShareFixesFirstNotice projectId={project.id} /> : null}
     </div>
   );
 }

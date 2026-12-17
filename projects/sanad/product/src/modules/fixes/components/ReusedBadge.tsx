@@ -13,11 +13,15 @@ import type { LocaleCode } from '@/db/schema';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useJob } from '@/lib/use-job';
 
-export function ShareFixesFirstNotice() {
+export function ShareFixesFirstNotice({
+  projectId,
+}: {
+  projectId?: string;
+} = {}) {
   const t = useTranslations('fixes.reused');
   const [visible, setVisible] = useState(true);
   useEffect(() => {
-    const key = 'sanad.fixes.shareNoticeSeen.v1';
+    const key = `sanad.fixes.shareNoticeSeen.v1:${projectId ?? 'default'}`;
     let timer: number | null = null;
     try {
       if (window.localStorage.getItem(key) === '1') {
@@ -33,7 +37,7 @@ export function ShareFixesFirstNotice() {
         window.clearTimeout(timer);
       }
     };
-  }, []);
+  }, [projectId]);
   if (!visible) {
     return null;
   }
@@ -64,10 +68,14 @@ export type ReusedBadgeProps = {
   solved?: number;
   notSolved?: number;
   not_solved?: number;
+  worked?: number;
+  notHelped?: number;
   counts?: {
     solved?: number;
     notSolved?: number;
     not_solved?: number;
+    worked?: number;
+    notHelped?: number;
   };
   locale?: LocaleCode;
 };
@@ -79,6 +87,8 @@ export function ReusedBadge({
   solved,
   notSolved,
   not_solved,
+  worked: workedProp,
+  notHelped: notHelpedProp,
   counts,
 }: ReusedBadgeProps) {
   const t = useTranslations('fixes.reused');
@@ -93,19 +103,27 @@ export function ReusedBadge({
   const worked =
     typeof solved === 'number'
       ? solved
-      : typeof counts?.solved === 'number'
-        ? counts.solved
-        : 0;
+      : typeof workedProp === 'number'
+        ? workedProp
+        : typeof counts?.solved === 'number'
+          ? counts.solved
+          : typeof counts?.worked === 'number'
+            ? counts.worked
+            : 0;
   const notHelped =
     typeof notSolved === 'number'
       ? notSolved
       : typeof not_solved === 'number'
         ? not_solved
-        : typeof counts?.notSolved === 'number'
-          ? counts.notSolved
-          : typeof counts?.not_solved === 'number'
-            ? counts.not_solved
-            : 0;
+        : typeof notHelpedProp === 'number'
+          ? notHelpedProp
+          : typeof counts?.notSolved === 'number'
+            ? counts.notSolved
+            : typeof counts?.not_solved === 'number'
+              ? counts.not_solved
+              : typeof counts?.notHelped === 'number'
+                ? counts.notHelped
+                : 0;
 
   useEffect(() => {
     if (!jobId || (job.status !== 'done' && job.status !== 'failed')) {

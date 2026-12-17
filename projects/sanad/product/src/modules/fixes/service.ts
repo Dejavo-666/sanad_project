@@ -9,8 +9,15 @@ import {
   projects,
   reports,
   userProfiles,
+  type LocaleCode,
 } from '@/db/schema';
+import arFixes from '../../../messages/ar/fixes.json';
+import enFixes from '../../../messages/en/fixes.json';
 import { AppError } from '@/lib/errors';
+import {
+  collectGuideTextFields,
+  setGuideValueAtPath,
+} from '@/modules/guides/checks';
 import { parseStoredGuideContent } from '@/modules/guides/compose';
 import {
   aiStatus,
@@ -123,6 +130,37 @@ export function fixRowToView(row: typeof fixLibrary.$inferSelect): FixView {
     version: row.version,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
+  };
+}
+
+const FIX_NEED_TOKEN_RE =
+  /\{\{\s*(?:need\s*:\s*[^{}]+?|check)\s*\}\}/gi;
+
+export function localizeFixForView(
+  fix: FixView,
+  locale: LocaleCode,
+): FixView {
+  const label =
+    locale === 'ar'
+      ? String(arFixes.page.needValue)
+      : String(enFixes.page.needValue);
+  const displayText = (value: string): string =>
+    typeof value === 'string'
+      ? value.replace(FIX_NEED_TOKEN_RE, label)
+      : value ?? '';
+  const content = parseStoredGuideContent(fix.content);
+  for (const field of collectGuideTextFields(content)) {
+    const next = displayText(field.value);
+    if (next !== field.value) {
+      setGuideValueAtPath(content, field.path, next);
+    }
+  }
+  return {
+    ...fix,
+    productType: displayText(fix.productType),
+    faultKey: displayText(fix.faultKey),
+    symptoms: fix.symptoms.map((symptom) => displayText(symptom)),
+    content,
   };
 }
 

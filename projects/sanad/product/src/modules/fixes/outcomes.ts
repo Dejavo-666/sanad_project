@@ -6,6 +6,7 @@ import {
   fixLibrary,
   fixLibraryUses,
   guides,
+  projectEvents,
   type FixUseOutcome,
 } from '@/db/schema';
 import type { CompletionListener } from '@/modules/records/service';
@@ -71,6 +72,9 @@ async function recordReusedOutcome(
   const validOutcome = VALID_OUTCOMES.has(input.outcome)
     ? (input.outcome as FixUseOutcome)
     : null;
+  if (validOutcome === null) {
+    return;
+  }
   const [existingUse] = await db
     .select({ id: fixLibraryUses.id, outcome: fixLibraryUses.outcome })
     .from(fixLibraryUses)
@@ -105,6 +109,9 @@ async function recordReusedOutcome(
     return;
   }
   if (existingUse.outcome !== null) {
+    return;
+  }
+  if (validOutcome === null) {
     return;
   }
   const updated = await db
@@ -189,8 +196,23 @@ export const fixOutcomeListener: CompletionListener = async (
           .where(inArray(fixLibrary.sourceGuideId, ids));
       }
     }
-    for (const fix of sourceFixes) {
-      await applyFixCounter(db, fix.id, payload.outcome, now);
+    if (sourceFixes.length > 0) {
+      const completionEvents = await db
+        .select({ id: projectEvents.id })
+        .from(projectEvents)
+        .where(
+          and(
+            eq(projectEvents.projectId, projectId),
+            eq(projectEvents.type, 'records.completed'),
+          ),
+        );
+      // A project can be completed/edited more than once; count its outcome
+      // for the source fix once.
+      if (completionEvents.length <= 1) {
+        for (const fix of sourceFixes) {
+          await applyFixCounter(db, fix.id, payload.outcome, now);
+        }
+      }
     }
   } catch (error) {
     logEvent('warn', 'fixes.outcome_failed', {

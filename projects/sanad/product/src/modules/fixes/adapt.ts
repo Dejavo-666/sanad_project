@@ -82,7 +82,12 @@ export async function adaptFix(
   const [fixRow] = await db
     .select()
     .from(fixLibrary)
-    .where(and(eq(fixLibrary.id, candidate.fixId)))
+    .where(
+      and(
+        eq(fixLibrary.id, candidate.fixId),
+        eq(fixLibrary.status, 'active'),
+      ),
+    )
     .limit(1);
   if (!fixRow) {
     throw new Error('fix_not_found');
@@ -91,41 +96,40 @@ export async function adaptFix(
   const topics = fix.topics.filter(
     (topic): topic is string => typeof topic === 'string' && topic.trim().length > 0,
   );
+  const documents = ctx.documents ?? [];
 
-  if (topics.length > 0) {
-    try {
-      await extractFacts(
-        {
-          id: pid,
-          userId: ctx.userId,
-          title: ctx.project?.title ?? null,
-          goal: ctx.project?.goal ?? null,
-          categorySlug: ctx.project?.categorySlug ?? null,
-          product: ctx.product,
-        },
-        topics,
-        {
-          db,
-          ai: ctx.ai,
-          userId: ctx.userId,
-          product: ctx.product,
-          ...(ctx.documents.length > 0
-            ? { allowedDocumentIds: ctx.documents.map((doc) => doc.id) }
-            : {}),
-        },
-      );
-    } catch (error) {
-      logEvent('warn', 'fixes.adapt_facts_failed', {
-        projectId: pid,
-        fixId: candidate.fixId,
-        reason: error instanceof Error ? error.name : 'unknown',
-      });
-    }
+  try {
+    await extractFacts(
+      {
+        id: pid,
+        userId: ctx.userId,
+        title: ctx.project?.title ?? null,
+        goal: ctx.project?.goal ?? null,
+        categorySlug: ctx.project?.categorySlug ?? null,
+        product: ctx.product,
+      },
+      topics,
+      {
+        db,
+        ai: ctx.ai,
+        userId: ctx.userId,
+        product: ctx.product,
+        ...(documents.length > 0
+          ? { allowedDocumentIds: documents.map((doc) => doc.id) }
+          : {}),
+      },
+    );
+  } catch (error) {
+    logEvent('warn', 'fixes.adapt_facts_failed', {
+      projectId: pid,
+      fixId: candidate.fixId,
+      reason: error instanceof Error ? error.name : 'unknown',
+    });
   }
 
   const [verifiedFacts, measurements] = await Promise.all([
     listFacts(pid, { verified: true, db }).catch(() => []),
-    listMeasurements(pid, { db }).catch(() => [...ctx.measurements]),
+    listMeasurements(pid, { db }).catch(() => [...(ctx.measurements ?? [])]),
   ]);
 
   const raw = await ctx.ai.generate(
@@ -154,7 +158,7 @@ export async function adaptFix(
               categorySlug: ctx.project?.categorySlug ?? null,
             },
             measurements,
-            facts: verifiedFacts.length > 0 ? verifiedFacts : ctx.facts,
+            facts: verifiedFacts.length > 0 ? verifiedFacts : (ctx.facts ?? []),
             risk: ctx.risk,
             country: ctx.country,
             units: ctx.units,

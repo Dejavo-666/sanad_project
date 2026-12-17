@@ -62,6 +62,7 @@ export function hasUnresolvedGuideChecks(checks: unknown): boolean {
     checks.ok === false ||
     checks.valid === false ||
     checks.passed === false ||
+    checks.failed === true ||
     typeof checks.failedStage === 'string' ||
     typeof checks.errorCode === 'string'
   ) {
@@ -155,10 +156,12 @@ const EXTRA_CONCEPT_PATTERNS: ReadonlyArray<{
       /seep/,
       /سرب|تسرب|تسريب/,
       /نقط|تنقيط|تنقط|ينقط|تقطير/,
-      /قطر|يقطر|تقطر/,
-      /رشح|يرشح/,
+      /قطر|يقطر|تقطر|قطرات/,
+      /رشح|يرشح|ترشح|ترشيح/,
       /نضح|ينضح/,
+      /سيلان|يسيل|تسيل/,
       /ماء\s*(?:تحت|من\s*تحت|خارج)/,
+      /تندي|يندي|نده/,
     ],
   },
   {
@@ -218,6 +221,24 @@ export function fixMeaningSimilarity(
   return Math.max(semantic, cosine);
 }
 
+function canonicalModelKey(value: unknown): string | null {
+  if (typeof value !== 'string') {
+    return null;
+  }
+  const key = value
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u0660-\u0669]/g, (digit) =>
+      String(digit.charCodeAt(0) - 0x0660),
+    )
+    .replace(/[\u06f0-\u06f9]/g, (digit) =>
+      String(digit.charCodeAt(0) - 0x06f0),
+    )
+    .replace(/[\s\u00a0\u200b-\u200f\u202a-\u202e\u2060\ufeff]+/g, '')
+    .replace(/[\-–—_.]+/g, '');
+  return key.length > 0 ? key : null;
+}
+
 function buildFixText(row: {
   productType?: string | null;
   manufacturer?: string | null;
@@ -254,20 +275,29 @@ async function extractLatestIdentificationSymptoms(
     ? row.result.possibleFaults
     : [];
   const symptoms: string[] = [];
+  const push = (value: unknown): void => {
+    if (typeof value === 'string' && value.trim()) {
+      symptoms.push(value.trim());
+    }
+  };
   for (const fault of faults) {
     if (!isRecord(fault)) continue;
-    if (typeof fault.fault === 'string' && fault.fault.trim()) {
-      symptoms.push(fault.fault.trim());
-    }
+    push(fault.fault);
+    push(fault.description);
     if (Array.isArray(fault.signs)) {
       for (const sign of fault.signs) {
-        if (typeof sign === 'string' && sign.trim()) {
-          symptoms.push(sign.trim());
-        }
+        push(sign);
       }
     }
   }
-  return symptoms;
+  if (Array.isArray(row.result.symptoms)) {
+    for (const symptom of row.result.symptoms) {
+      push(symptom);
+    }
+  } else {
+    push(row.result.symptoms);
+  }
+  return Array.from(new Set(symptoms));
 }
 
 function projectQueryText(input: {
@@ -392,18 +422,19 @@ export async function findReusableFix(
       queryEmbedding,
       row.embedding,
     );
+    const rowModelKey = canonicalModelKey(row.modelKey);
     let label: 'same_model' | 'same_type' | null = null;
     if (
       projectModelKey !== null &&
-      row.modelKey !== null &&
-      row.modelKey === projectModelKey &&
+      rowModelKey !== null &&
+      rowModelKey === canonicalModelKey(projectModelKey) &&
       meaning >= FIX_SAME_MODEL_SIMILARITY - 1e-9
     ) {
       label = 'same_model';
     } else if (meaning >= FIX_SAME_TYPE_SIMILARITY - 1e-9) {
       const fixType = normalizeFixProductType(row.productType);
       const fixManufacturer = normalizeFixManufacturer(row.manufacturer);
-      const fixHasNoModel = row.modelKey === null;
+      const fixHasNoModel = rowModelKey === null;
       const typeMatch = projectType.length > 0 && projectType === fixType;
       const manufacturerMatch =
         projectManufacturer.length > 0 &&

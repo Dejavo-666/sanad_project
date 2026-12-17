@@ -4,6 +4,7 @@ import { and, eq, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { getDb, type Db } from '@/db/client';
 import {
+  documents,
   facts,
   fixLibrary,
   fixLibraryUses,
@@ -17,6 +18,7 @@ import {
   projectUploads,
   uploads,
   userProfiles,
+  visuals,
 } from '@/db/schema';
 import { toSearchVector } from '@/db/text';
 import {
@@ -233,6 +235,27 @@ function normalizeKeyOutput(raw: unknown): FixKeyResult {
 
 function collectSerialValues(results: readonly unknown[]): string[] {
   const serials = new Set<string>();
+  const addSerial = (raw: unknown): void => {
+    if (typeof raw !== 'string' && typeof raw !== 'number') {
+      return;
+    }
+    const serial = String(raw).trim();
+    if (serial.length < 2) {
+      return;
+    }
+    serials.add(serial);
+    const compact = serial.replace(/[\s\-_.]+/g, '');
+    if (compact.length >= 4 && compact !== serial) {
+      serials.add(compact);
+    }
+  };
+  const isSerialKey = (value: string): boolean =>
+    /^(?:serial|serialnumber|serial_number|serial_no|s\/n|sn|vin|chassis|chassis_number|chassisnumber)$/i.test(
+      value.trim(),
+    ) || /\b(?:serial|vin|chassis)\b/i.test(value);
+  const isSerialLabel = (value: string): boolean =>
+    /serial|chassis|\bvin\b|s\/n/i.test(value) ||
+    /تسلسل|سيريال|هيكل|شاسيه/.test(value);
   const visit = (value: unknown, depth = 0): void => {
     if (depth > 12 || value === null || value === undefined) {
       return;
@@ -246,22 +269,23 @@ function collectSerialValues(results: readonly unknown[]): string[] {
     if (!isRecord(value)) {
       return;
     }
-    const key = typeof value.key === 'string' ? value.key.toLowerCase() : '';
-    const label = typeof value.label === 'string' ? value.label.toLowerCase() : '';
+    const key = typeof value.key === 'string' ? value.key : '';
+    const label = typeof value.label === 'string' ? value.label : '';
     if (
-      (key === 'serial' ||
-        key === 'serial_number' ||
-        label.includes('serial') ||
-        label.includes('تسلسل') ||
-        label.includes('سيريال')) &&
-      typeof value.value === 'string'
+      (isSerialKey(key) ||
+        isSerialKey(label) ||
+        isSerialLabel(label)) &&
+      (typeof value.value === 'string' || typeof value.value === 'number')
     ) {
-      const serial = value.value.trim();
-      if (serial.length >= 2) {
-        serials.add(serial);
-      }
+      addSerial(value.value);
     }
-    for (const child of Object.values(value)) {
+    for (const [childKey, child] of Object.entries(value)) {
+      if (
+        isSerialKey(childKey) &&
+        (typeof child === 'string' || typeof child === 'number')
+      ) {
+        addSerial(child);
+      }
       visit(child, depth + 1);
     }
   };
@@ -285,7 +309,37 @@ function collectNoteStrings(value: unknown): string[] {
     'cause',
     'doneBy',
     'details',
+    'body',
+    'comment',
+    'description',
+    'message',
+    'title',
+    'goal',
+    'summary',
   ]);
+  const collectStrings = (item: unknown, depth: number): void => {
+    if (depth > 10 || item === null || item === undefined) {
+      return;
+    }
+    if (typeof item === 'string') {
+      const trimmed = item.trim();
+      if (trimmed.length >= 2) {
+        notes.add(trimmed);
+      }
+      return;
+    }
+    if (Array.isArray(item)) {
+      for (const entry of item) {
+        collectStrings(entry, depth + 1);
+      }
+      return;
+    }
+    if (isRecord(item)) {
+      for (const child of Object.values(item)) {
+        collectStrings(child, depth + 1);
+      }
+    }
+  };
   const visit = (item: unknown, depth = 0): void => {
     if (depth > 8 || item === null || item === undefined) {
       return;
@@ -300,10 +354,13 @@ function collectNoteStrings(value: unknown): string[] {
       return;
     }
     for (const [key, child] of Object.entries(item)) {
-      if (typeof child === 'string') {
-        if (noteKeys.has(key) && child.trim().length >= 2) {
-          notes.add(child.trim());
-        }
+      if (
+        noteKeys.has(key) ||
+        /note|comment|reason|description|message|details|body|problem|solution|cause|doneby/i.test(
+          key,
+        )
+      ) {
+        collectStrings(child, depth + 1);
       } else {
         visit(child, depth + 1);
       }
@@ -316,46 +373,79 @@ function collectNoteStrings(value: unknown): string[] {
 async function loadSensitiveData(
   db: Db,
   projectId: string,
+  userId: string,
 ): Promise<{
   serials: string[];
   notes: string[];
   uploadRefs: string[];
   documentIds: string[];
 }> {
-  const [identificationRows, projectRows, eventRows, recordRows, uploadRows, linkedDocs] =
-    await Promise.all([
-      db
-        .select({ result: identifications.result })
-        .from(identifications)
-        .where(eq(identifications.projectId, projectId)),
-      db
-        .select({ title: projects.title, goal: projects.goal, outcomeNotes: projects.outcomeNotes })
-        .from(projects)
-        .where(eq(projects.id, projectId))
-        .limit(1),
-      db
-        .select({ data: projectEvents.data })
-        .from(projectEvents)
-        .where(eq(projectEvents.projectId, projectId)),
-      db
-        .select({ summary: projectRecords.summary })
-        .from(projectRecords)
-        .where(eq(projectRecords.projectId, projectId)),
-      db
-        .select({
-          id: uploads.id,
-          storageKey: uploads.storageKey,
-          thumbKey: uploads.thumbKey,
-          originalName: uploads.originalName,
-        })
-        .from(projectUploads)
-        .innerJoin(uploads, eq(projectUploads.uploadId, uploads.id))
-        .where(eq(projectUploads.projectId, projectId)),
-      db
-        .select({ documentId: projectDocuments.documentId })
-        .from(projectDocuments)
-        .where(eq(projectDocuments.projectId, projectId)),
-    ]);
+  const [
+    identificationRows,
+    projectRows,
+    eventRows,
+    recordRows,
+    uploadRows,
+    userUploadRows,
+    linkedDocs,
+    ownerDocs,
+    visualRows,
+  ] = await Promise.all([
+    db
+      .select({ result: identifications.result })
+      .from(identifications)
+      .where(eq(identifications.projectId, projectId)),
+    db
+      .select({ title: projects.title, goal: projects.goal, outcomeNotes: projects.outcomeNotes })
+      .from(projects)
+      .where(eq(projects.id, projectId))
+      .limit(1),
+    db
+      .select({ data: projectEvents.data })
+      .from(projectEvents)
+      .where(eq(projectEvents.projectId, projectId)),
+    db
+      .select({ summary: projectRecords.summary })
+      .from(projectRecords)
+      .where(eq(projectRecords.projectId, projectId)),
+    db
+      .select({
+        id: uploads.id,
+        storageKey: uploads.storageKey,
+        thumbKey: uploads.thumbKey,
+        originalName: uploads.originalName,
+      })
+      .from(projectUploads)
+      .innerJoin(uploads, eq(projectUploads.uploadId, uploads.id))
+      .where(eq(projectUploads.projectId, projectId)),
+    db
+      .select({
+        id: uploads.id,
+        storageKey: uploads.storageKey,
+        thumbKey: uploads.thumbKey,
+        originalName: uploads.originalName,
+      })
+      .from(uploads)
+      .where(eq(uploads.userId, userId)),
+    db
+      .select({ documentId: projectDocuments.documentId })
+      .from(projectDocuments)
+      .where(eq(projectDocuments.projectId, projectId)),
+    db
+      .select({
+        id: documents.id,
+        title: documents.title,
+        sourceType: documents.sourceType,
+        storageKey: documents.storageKey,
+        uploadId: documents.uploadId,
+      })
+      .from(documents)
+      .where(eq(documents.ownerId, userId)),
+    db
+      .select({ uploadId: visuals.uploadId, label: visuals.label })
+      .from(visuals)
+      .where(eq(visuals.projectId, projectId)),
+  ]);
 
   const serials = collectSerialValues(identificationRows.map((row) => row.result));
   const notes = new Set<string>();
@@ -382,17 +472,42 @@ async function loadSensitiveData(
     }
   }
   const uploadRefs = new Set<string>();
-  for (const row of uploadRows) {
+  for (const row of [...uploadRows, ...userUploadRows]) {
     for (const value of [row.id, row.storageKey, row.thumbKey, row.originalName]) {
       if (typeof value === 'string' && value.trim().length >= 3) {
         uploadRefs.add(value.trim());
       }
     }
   }
+  for (const row of visualRows) {
+    if (typeof row.uploadId === 'string' && row.uploadId.trim().length >= 3) {
+      uploadRefs.add(row.uploadId.trim());
+    }
+    if (typeof row.label === 'string' && row.label.trim().length >= 4) {
+      notes.add(row.label.trim());
+    }
+  }
   const documentIds = new Set<string>();
   for (const row of linkedDocs) {
     if (row.documentId) {
       documentIds.add(row.documentId);
+    }
+  }
+  for (const row of ownerDocs) {
+    if (row.id) {
+      documentIds.add(row.id);
+    }
+    if (
+      (row.sourceType === 'user' || row.sourceType === 'professional') &&
+      typeof row.title === 'string' &&
+      row.title.trim().length >= 4
+    ) {
+      notes.add(row.title.trim());
+    }
+    for (const value of [row.storageKey, row.uploadId]) {
+      if (typeof value === 'string' && value.trim().length >= 3) {
+        uploadRefs.add(value.trim());
+      }
     }
   }
   return {
@@ -414,11 +529,13 @@ function stripUrls(text: string, allowedDomains: readonly string[]): string {
         lower === domain.replace(/^www\./, ''),
     );
   };
-  const urlRe = /\b(?:https?:\/\/|www\.)[^\s<>"')\]]+/gi;
-  return text.replace(urlRe, (raw) => {
+  const cleanUrl = (raw: string): string => {
     const trimmed = raw.replace(/[.,;:!?]+$/g, '');
-    const trailing = raw.slice(trimmed.length);
-    const candidate = trimmed.startsWith('www.') ? `https://${trimmed}` : trimmed;
+    const candidate = /^www\./i.test(trimmed)
+      ? `https://${trimmed}`
+      : trimmed.startsWith('//')
+        ? `https:${trimmed}`
+        : trimmed;
     try {
       const parsed = new URL(candidate);
       if (isAllowed(parsed.hostname)) {
@@ -427,19 +544,26 @@ function stripUrls(text: string, allowedDomains: readonly string[]): string {
     } catch {
       // Invalid links are not kept.
     }
-    void trailing;
     return '';
-  });
+  };
+  const urlRe = /\b(?:https?:\/\/|ftp:\/\/|www\.)[^\s<>"')\]]+/gi;
+  let result = text.replace(urlRe, cleanUrl);
+  const protocolRelativeRe =
+    /(?<!:)\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d+)?(?:\/[^\s<>"')\]]*)?/gi;
+  result = result.replace(protocolRelativeRe, cleanUrl);
+  return result;
 }
 
 function stripEmailsAndPhones(text: string): string {
-  let result = text.replace(
+  let result = text.replace(/mailto:[^\s<>"')\]]+/gi, '');
+  result = result.replace(
     /[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/gi,
     '',
   );
   const phonePatterns = [
     /(?:\+|00)[0-9\u0660-\u0669\u06F0-\u06F9][0-9\u0660-\u0669\u06F0-\u06F9\s().\-]{6,}[0-9\u0660-\u0669\u06F0-\u06F9]/g,
     /(?<![0-9\u0660-\u0669\u06F0-\u06F9])0[0-9\u0660-\u0669\u06F0-\u06F9][0-9\u0660-\u0669\u06F0-\u06F9\s().\-]{6,}[0-9\u0660-\u0669\u06F0-\u06F9](?![0-9\u0660-\u0669\u06F0-\u06F9])/g,
+    /(?<![\d\u0660-\u0669\u06F0-\u06F9])\(\s*[0-9\u0660-\u0669\u06F0-\u06F9]{2,5}\s*\)[\s.\-]*[0-9\u0660-\u0669\u06F0-\u06F9]{3,4}[\s.\-]*[0-9\u0660-\u0669\u06F0-\u06F9]{3,4}(?![\d\u0660-\u0669\u06F0-\u06F9])/g,
     /(?<![0-9\u0660-\u0669\u06F0-\u06F9])[0-9\u0660-\u0669\u06F0-\u06F9]{3}[-.\s][0-9\u0660-\u0669\u06F0-\u06F9]{3}[-.\s][0-9\u0660-\u0669\u06F0-\u06F9]{4}(?![0-9\u0660-\u0669\u06F0-\u06F9])/g,
     /(?<![0-9\u0660-\u0669\u06F0-\u06F9])[0-9\u0660-\u0669\u06F0-\u06F9]{2,4}(?:[-.\s][0-9\u0660-\u0669\u06F0-\u06F9]{3,4}){2}(?![0-9\u0660-\u0669\u06F0-\u06F9])/g,
   ];
@@ -526,21 +650,49 @@ function maskMeasurementText(
     }
     const valueText = String(numeric);
     const unitText = (measurement.unit ?? '').trim();
-    if (!unitText) {
-      continue;
-    }
     const unitPatterns = measurementUnitPatterns(unitText);
-    if (unitPatterns.length === 0) {
-      continue;
-    }
     const numberPattern = localizedNumberPattern(valueText);
-    const pattern = new RegExp(
-      `(?<![\\p{L}\\d])${numberPattern}(?:[.,\u066B\u060C]0+)?\\s*(?:${unitPatterns.join('|')})(?![\\p{L}])`,
+    if (unitPatterns.length > 0) {
+      const pattern = new RegExp(
+        `(?<![\\p{L}\\d])${numberPattern}(?:[.,\u066B\u060C]0+)?\\s*(?:${unitPatterns.join('|')})(?![\\p{L}])`,
+        'giu',
+      );
+      result = result.replace(pattern, '{{check}}');
+    }
+    const barePattern = new RegExp(
+      `(?<![\\p{L}\\p{N}.,\u066B\u060C])${numberPattern}(?:[.,\u066B\u060C]\\d+)?(?![\\p{L}\\p{N}]|[.,\u066B\u060C]\\d)`,
       'giu',
     );
-    result = result.replace(pattern, '{{check}}');
+    result = result.replace(barePattern, '{{check}}');
   }
   return result;
+}
+
+function removeLiteralCaseInsensitive(text: string, literal: string): string {
+  if (!literal) {
+    return text;
+  }
+  let result = text.split(literal).join('');
+  const collapsed = literal.replace(/\s+/g, ' ').trim();
+  const variants = new Set<string>([literal]);
+  if (collapsed.length >= 2 && collapsed !== literal) {
+    variants.add(collapsed);
+  }
+  for (const variant of variants) {
+    if (variant.trim().length === 0) continue;
+    result = result.replace(new RegExp(escapeRegExp(variant.trim()), 'gi'), '');
+  }
+  return result;
+}
+
+function maskOutsideTokens(
+  text: string,
+  mapper: (part: string) => string,
+): string {
+  return text
+    .split(/(\{\{[^{}]*\}\})/g)
+    .map((part, index) => (index % 2 === 1 ? part : mapper(part)))
+    .join('');
 }
 
 function cleanTextWithSensitive(
@@ -548,6 +700,8 @@ function cleanTextWithSensitive(
   sensitive: {
     serials: string[];
     notes: string[];
+    factQuotes?: string[];
+    factValues?: string[];
     uploadRefs: string[];
     documentIds: string[];
     measurements: readonly MeasurementView[];
@@ -557,28 +711,58 @@ function cleanTextWithSensitive(
   let result = text;
   for (const serial of sensitive.serials) {
     if (!serial) continue;
-    result = result.replace(new RegExp(escapeRegExp(serial), 'gi'), '');
+    result = maskOutsideTokens(result, (part) =>
+      part.replace(new RegExp(escapeRegExp(serial), 'gi'), ''),
+    );
   }
   for (const note of sensitive.notes) {
     if (!note) continue;
-    result = result.split(note).join('');
-    const collapsed = note.replace(/\s+/g, ' ').trim();
-    if (collapsed.length >= 4 && collapsed !== note) {
-      result = result.split(collapsed).join('');
-    }
+    result = maskOutsideTokens(result, (part) =>
+      removeLiteralCaseInsensitive(part, note),
+    );
+  }
+  for (const quote of sensitive.factQuotes ?? []) {
+    if (!quote) continue;
+    result = maskOutsideTokens(result, (part) =>
+      removeLiteralCaseInsensitive(part, quote),
+    );
+  }
+  for (const factValue of sensitive.factValues ?? []) {
+    const trimmed = factValue.trim();
+    if (trimmed.length < 2) continue;
+    const numericFact = /^-?\d+(?:\.\d+)?$/.test(trimmed);
+    const valueSource = numericFact
+      ? localizedNumberPattern(trimmed)
+      : escapeRegExp(trimmed);
+    const leftBoundary = numericFact ? '\\p{N}' : '\\p{L}\\p{N}';
+    const rightBoundary = numericFact ? '\\p{N}' : '\\p{L}\\p{N}';
+    const valuePattern = new RegExp(
+      `(?<![${leftBoundary}])${valueSource}(?![${rightBoundary}])`,
+      'giu',
+    );
+    result = maskOutsideTokens(result, (part) =>
+      part.replace(valuePattern, '{{check}}'),
+    );
   }
   for (const ref of sensitive.uploadRefs) {
     if (ref.length < 3) continue;
-    result = result.split(ref).join('');
+    result = maskOutsideTokens(result, (part) => part.split(ref).join(''));
   }
   for (const docId of sensitive.documentIds) {
     if (docId.length < 3) continue;
-    result = result.split(docId).join('');
+    result = maskOutsideTokens(result, (part) => part.split(docId).join(''));
   }
-  result = result.replace(/\/(?:api\/)?(?:uploads|documents)\/[^\s<>"')\]]+/gi, '');
-  result = stripEmailsAndPhones(result);
-  result = stripUrls(result, sensitive.allowedDomains);
-  result = maskMeasurementText(result, sensitive.measurements);
+  result = maskOutsideTokens(result, (part) => {
+    let next = part.replace(
+      /\/(?:api\/)?(?:uploads|documents)\/[^\s<>"')\]]+/gi,
+      '',
+    );
+    next = next.replace(/data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+/gi, '');
+    next = stripEmailsAndPhones(next);
+    next = stripUrls(next, sensitive.allowedDomains);
+    next = maskMeasurementText(next, sensitive.measurements);
+    return next;
+  });
   return result;
 }
 
@@ -586,11 +770,7 @@ function removeQuotesFromText(text: string, quotes: readonly string[]): string {
   let result = text;
   for (const quote of quotes) {
     if (!quote) continue;
-    result = result.split(quote).join('');
-    if (!quote.includes('\\')) {
-      const pattern = new RegExp(escapeRegExp(quote), 'gi');
-      result = result.replace(pattern, '');
-    }
+    result = removeLiteralCaseInsensitive(result, quote);
   }
   return result;
 }
@@ -799,7 +979,13 @@ export async function captureFixFromGuide(
 
   const [factRows, domainRows, measurements] = await Promise.all([
     db
-      .select({ id: facts.id, name: facts.name })
+      .select({
+        id: facts.id,
+        name: facts.name,
+        value: facts.value,
+        quote: facts.quote,
+        documentId: facts.documentId,
+      })
       .from(facts)
       .where(eq(facts.projectId, projectRow.id)),
     db.select({ domain: manufacturerDomains.domain }).from(manufacturerDomains),
@@ -807,7 +993,30 @@ export async function captureFixFromGuide(
   ]);
   const factNames = new Map(factRows.map((row) => [row.id, row.name]));
   const allowedDomains = domainRows.map((row) => row.domain);
-  const sensitiveBase = await loadSensitiveData(db, projectRow.id);
+  const sensitiveBase = await loadSensitiveData(
+    db,
+    projectRow.id,
+    projectRow.userId,
+  );
+  const sensitive = {
+    ...sensitiveBase,
+    documentIds: Array.from(
+      new Set([
+        ...sensitiveBase.documentIds,
+        ...factRows
+          .map((row) => row.documentId)
+          .filter((value): value is string => typeof value === 'string' && value.trim().length > 0),
+      ]),
+    ),
+    factQuotes: factRows
+      .map((row) => (typeof row.quote === 'string' ? row.quote.trim() : ''))
+      .filter((value) => value.length >= 4),
+    factValues: factRows
+      .map((row) => (typeof row.value === 'string' ? row.value.trim() : ''))
+      .filter((value) => value.length >= 2),
+    measurements,
+    allowedDomains,
+  };
 
   let content = parseStoredGuideContent(guideRow.content);
   const replaced = replaceFactTokens(content, factNames);
@@ -819,11 +1028,7 @@ export async function captureFixFromGuide(
     return hits.length > 0 ? maskClaims(value, hits) : value;
   });
   content = mapGuideText(content, (value) =>
-    cleanTextWithSensitive(value, {
-      ...sensitiveBase,
-      measurements,
-      allowedDomains,
-    }),
+    cleanTextWithSensitive(value, sensitive),
   );
 
   let privacyQuotes: string[] = [];
@@ -867,11 +1072,7 @@ export async function captureFixFromGuide(
     return hits.length > 0 ? maskClaims(value, hits) : value;
   });
   content = mapGuideText(content, (value) =>
-    cleanTextWithSensitive(value, {
-      ...sensitiveBase,
-      measurements,
-      allowedDomains,
-    }),
+    cleanTextWithSensitive(value, sensitive),
   );
 
   const keyRaw = await ai.generate(
@@ -891,11 +1092,7 @@ export async function captureFixFromGuide(
             categorySlug: projectRow.categorySlug,
             description: cleanTextWithSensitive(
               projectDescription(projectRow),
-              {
-                ...sensitiveBase,
-                measurements,
-                allowedDomains,
-              },
+              sensitive,
             ),
             content,
           }),
@@ -909,16 +1106,18 @@ export async function captureFixFromGuide(
     return null;
   }
   const key = normalizeKeyOutput(keyRaw);
-  const cleanKeyText = (value: string): string =>
-    cleanTextWithSensitive(removeQuotesFromText(value, privacyQuotes), {
-      ...sensitiveBase,
-      measurements: [],
-      allowedDomains,
-    }).trim();
+  const cleanKeyText = (value: string): string => {
+    const cleaned = cleanTextWithSensitive(
+      removeQuotesFromText(value, privacyQuotes),
+      sensitive,
+    ).trim();
+    const hits = scanClaims(cleaned, []);
+    return hits.length > 0 ? maskClaims(cleaned, hits).trim() : cleaned;
+  };
   const productTypeRaw =
     cleanKeyText(key.productType) ||
-    (product?.itemType ? product.itemType.trim() : '') ||
-    (projectRow.categorySlug ? projectRow.categorySlug.trim() : '') ||
+    cleanKeyText(product?.itemType ?? '') ||
+    cleanKeyText(projectRow.categorySlug ?? '') ||
     'product';
   const productType = productTypeRaw.slice(0, 250);
   const faultKey =

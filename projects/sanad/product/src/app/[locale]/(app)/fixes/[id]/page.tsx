@@ -27,13 +27,19 @@ export default async function FixPage({ params }: FixPageProps) {
   if (!fix) {
     notFound();
   }
+  const needLabel = t('needValue');
+  const displayText = (value: string): string =>
+    value.replace(
+      /\{\{\s*(?:need\s*:\s*[^{}]+?|check)\s*\}\}/gi,
+      needLabel,
+    );
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <PageHeader
         eyebrow={t('eyebrow')}
-        title={fix.faultKey}
-        description={fix.productType}
+        title={displayText(fix.faultKey)}
+        description={displayText(fix.productType)}
         backHref="/home"
         backLabel={t('back')}
       />
