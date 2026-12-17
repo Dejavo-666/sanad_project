@@ -967,6 +967,18 @@ run_checks() { # product folder, output folder, path to hide in the output
     fi
     say "Running: npm run $step"
     run_step "$step" npm run "$step" ${extra[@]+"${extra[@]}"}; code=$?
+    # Failed only in tests listed in the project's KNOWN-FAILURES.md (failures outside this task, the owner's decision):
+    # those do not count. Any other failure, or a failure that names no test, still counts.
+    if [ "$code" -ne 0 ] && [ "$step" = test ] && [ -n "$(known_failures "$dir")" ]; then
+      local names unknown
+      names="$(failing_tests < "$out/test.log")"
+      unknown="$(grep -vxF -f <(known_failures "$dir") <<< "$names" | grep -v '^$')"
+      if [ -n "$names" ] && [ -z "$unknown" ] && ! grep -qE 'Unhandled (Errors|Rejection)|Error: .*(Failed to load|Cannot find)' "$out/test.log"; then
+        { echo "- \`npm run $step\`: passed, except known failures that do not count (projects/<project>/KNOWN-FAILURES.md):"
+          sed 's/^/  - known: /' <<< "$names"; } >> "$out/PRECHECK.md"
+        continue
+      fi
+    fi
     if [ "$code" -eq 0 ]; then echo "- \`npm run $step\`: passed" >> "$out/PRECHECK.md"
     else
       failed=1
@@ -976,22 +988,35 @@ run_checks() { # product folder, output folder, path to hide in the output
       } >> "$out/PRECHECK.md"
     fi
   done
-  [ -z "$failed" ] || failure_list "$out" "$here" >> "$out/PRECHECK.md"
+  [ -z "$failed" ] || failure_list "$out" "$here" "$dir" >> "$out/PRECHECK.md"
   echo >> "$out/PRECHECK.md"; echo "RESULT: $([ -n "$failed" ] && echo FAILED || echo PASSED)" >> "$out/PRECHECK.md"
   [ -z "$failed" ]
+}
+
+# The test names in the project's KNOWN-FAILURES.md (next to the product folder): "- <test file> > ... > <name> | why".
+known_failures() { # product folder
+  local f="$1/../KNOWN-FAILURES.md"
+  [ -f "$f" ] && sed -n 's/^- \(.*\) | .*$/\1/p; t; s/^- \(.*\)$/\1/p' "$f" | sed 's/ *$//' | grep -v '^$'
+  return 0
+}
+# The names of the failing tests in a Vitest log (stdin), one per line: "<test file> > <describe> > <test>".
+failing_tests() {
+  sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' | sed -n 's/^ *FAIL  *//p' | sed 's/ *$//' | sort -u
 }
 
 # Every failure of a check run, one numbered line each (F1, F2, ...): where it is (file and line, or test file and
 # test name) and the exact error. The hand-off note of a fix attempt is built from it (the owner's rule, 17 December 2026).
 failure_list() { # output folder of run_checks, path to hide
   local out="$1" here="${2:-}" n=0 line
+  known_failures "${3:-/nonexistent}" > "$out/known.txt"
   clean() { sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' "$1" 2>/dev/null | tr '\\' '/' | { if [ -n "$here" ]; then sed "s|$here/||g"; else cat; fi; }; }
   local lines; lines="$({
     [ ! -f "$out/typecheck.log" ] || clean "$out/typecheck.log" | grep -E 'error TS[0-9]+' | head -n 40 | sed -E 's/^ +//; s/^/typecheck: /'
     [ ! -f "$out/lint.log" ] || clean "$out/lint.log" | awk '/^[^ ]/{f=$0} /^ +[0-9]+:[0-9]+ +error/{l=$1; sub(/^ +[0-9]+:[0-9]+ +error +/,""); print "lint: " f ":" l ": " $0}' | head -n 40
-    [ ! -f "$out/test.log" ] || clean "$out/test.log" | awk '
+    [ ! -f "$out/test.log" ] || clean "$out/test.log" | awk -v known="$out/known.txt" '
       function emit() { if (name != "" && !(name in seen)) { seen[name] = 1; printf "test: %s%s: %s\n", name, (loc != "" ? " (at " loc ")" : ""), substr(err, 1, 300) } name = "" }
-      /^ *FAIL +/ { emit(); name = $0; sub(/^ *FAIL +/, "", name); err = ""; loc = ""; next }
+      BEGIN { while ((getline k < known) > 0) skip[k] = 1 }
+      /^ *FAIL +/ { emit(); name = $0; sub(/^ *FAIL +/, "", name); sub(/ +$/, "", name); if (name in skip) { name = ""; next } err = ""; loc = ""; next }
       name != "" && err == "" && /[A-Za-z]*Error/ { err = $0; sub(/^ +/, "", err); next }
       name != "" && /❯ .*:[0-9]+/ { loc = $0; sub(/^.*❯ +/, "", loc); emit(); next }
       END { emit() }' | head -n 60

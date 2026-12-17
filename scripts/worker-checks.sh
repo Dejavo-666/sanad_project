@@ -88,6 +88,9 @@ run() {
     as_user rm -rf "$HOMEDIR/w" && as_user mkdir -p "$dest" "$RUNS/$r" || die "Could not prepare the copy."
     sudo -n tar -C "$SRC" --exclude=./node_modules --exclude=./.next -cf - . | as_user tar -C "$dest" -xf - ||
       die "Could not copy the product folder."
+    # The project's known failures (they do not count) sit next to the product folder.
+    ! sudo -n test -f "$(dirname "$SRC")/KNOWN-FAILURES.md" ||
+      sudo -n cat "$(dirname "$SRC")/KNOWN-FAILURES.md" | as_user tee "$(dirname "$dest")/KNOWN-FAILURES.md" >/dev/null
     [ -z "$skip" ] || as_user mv "$HOMEDIR/nm" "$dest/node_modules" || skip=""
     [ -n "$skip" ] || as_user rm -f "$HOMEDIR/lock.sha"
     date -u '+%Y-%m-%d %H:%M:%S' | as_user tee "$RUNS/$r/STARTED" >/dev/null
