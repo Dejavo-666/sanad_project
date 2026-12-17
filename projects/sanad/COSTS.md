@@ -25,7 +25,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 14-guide-engine | 14 | 0 | 0 | 0.00 | 0.00 | 244 | Claude (plan not recorded), OpenCode Go plan |
 | 15-workspace | 15 | 131,684,790 | 764,976 | 0.00 | 2.50 | 233 | Duet credit (owner's main chat; tokens not recorded), OpenCode Go plan |
 | 16-visuals | 6 | 95,990,306 | 573,140 | 0.81 | 1.62 | 119 | DeepSeek API |
-| 18-records-memory | 8 | 95,587,569 | 557,970 | 0.86 | 1.72 | 115 | DeepSeek API |
+| 18-records-memory | 9 | 96,007,569 | 571,970 | 0.86 | 1.72 | 140 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 59-lesson-kit | 8 | 0 | 0 | 0.00 | 0.00 | 41 | Claude (plan not recorded), OpenCode Go plan |
@@ -173,6 +173,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 16-visuals | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 15:00 UTC | 4 | 2567995 | 37496 | 0.0490 | DeepSeek API | 0.0979 | finished; checks FAILED |
 | 16-visuals | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-17 15:12 UTC | 21 | 11935499 | 66350 | 0.1032 | DeepSeek API | 0.2064 | finished; checks PASSED |
 | 16-visuals | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 15:33 UTC | 3 | 746120 | 13402 | 0.0189 | DeepSeek API | 0.0378 | finished; checks PASSED |
+| 18-records-memory | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~25 | ~420000 | ~14000 |  | Duet credit |  | CHANGES REQUIRED |
 | 18-records-memory | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 13:16 UTC | 63 | 74105570 | 305491 | 0.4668 | DeepSeek API | 0.9337 | finished; checks FAILED |
 | 18-records-memory | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 14:20 UTC | 33 | 15085863 | 127654 | 0.1623 | DeepSeek API | 0.3246 | finished; checks FAILED |
 | 18-records-memory | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 15:02 UTC | 6 | 2936282 | 37307 | 0.0526 | DeepSeek API | 0.1052 | finished; checks FAILED |
