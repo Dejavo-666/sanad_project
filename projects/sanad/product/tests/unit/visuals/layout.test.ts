@@ -316,4 +316,49 @@ describe('diagram layout', () => {
       });
     }
   });
+
+  it('points each dimension marker at the side it measures, by edge or by list order', () => {
+    function rectangle(heightEdge?: 'left'): DiagramSpec {
+      return {
+        type: 'dimension',
+        shape: 'rectangle',
+        sides: [
+          {
+            id: 'w',
+            label: 'Width',
+            value: 40,
+            unit: 'cm',
+            source: { kind: 'measurement', id: 'm1' },
+          },
+          {
+            id: 'h',
+            label: 'Height',
+            value: 25,
+            unit: 'cm',
+            source: { kind: 'measurement', id: 'm2' },
+            ...(heightEdge ? { edge: heightEdge } : {}),
+          },
+        ],
+      };
+    }
+
+    const byOrder = layoutDiagram(rectangle(), { locale: 'en' });
+    const shape = byOrder.shapes[0]!.rect;
+    const middleY = shape.y + shape.height / 2;
+    expect(byOrder.markers[0]).toMatchObject({ x: shape.x + shape.width / 2, y: shape.y + 6 });
+    expect(byOrder.markers[1]).toMatchObject({ x: shape.x + shape.width - 6, y: middleY });
+
+    const byEdge = layoutDiagram(rectangle('left'), { locale: 'en' });
+    const edgeShape = byEdge.shapes[0]!.rect;
+    expect(byEdge.markers[1]).toMatchObject({
+      x: edgeShape.x + 6,
+      y: edgeShape.y + edgeShape.height / 2,
+    });
+
+    for (const spec of [rectangle(), rectangle('left')]) {
+      expect(layoutDiagram(spec, { locale: 'ar' }).markers).toEqual(
+        layoutDiagram(spec, { locale: 'en' }).markers,
+      );
+    }
+  });
 });

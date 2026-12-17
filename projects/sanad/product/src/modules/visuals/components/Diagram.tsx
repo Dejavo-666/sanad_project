@@ -6,6 +6,7 @@ import { cn } from '@/lib/cn';
 import type { DiagramSpec } from '../types';
 import {
   layoutDiagram,
+  lShapeThickness,
   type DiagramLayout,
   type LayoutLabel,
   type LayoutShape,
@@ -49,6 +50,8 @@ const LAYER_FILLS = [
   'var(--color-page)',
 ];
 
+const EDGE_LABEL_BG_PAD = 3;
+
 function edgeColor(kind: string): string {
   return EDGE_COLORS[kind] ?? 'var(--color-ink)';
 }
@@ -72,6 +75,20 @@ function SvgLabel({
       data-label-role={label.role ?? ''}
       data-label-rect={`${label.x} ${label.y} ${label.width} ${label.height}`}
     >
+      {label.role === 'edge' ? (
+        // Edge labels sit in the gap where their arrow runs; a card-coloured
+        // background keeps the line from crossing out the text. Labels are
+        // drawn after every edge path, so this rect covers the line.
+        <rect
+          data-edge-label-bg=""
+          x={label.x - EDGE_LABEL_BG_PAD}
+          y={label.y - EDGE_LABEL_BG_PAD}
+          width={label.width + EDGE_LABEL_BG_PAD * 2}
+          height={label.height + EDGE_LABEL_BG_PAD * 2}
+          rx={3}
+          fill="var(--color-card)"
+        />
+      ) : null}
       <text
         x={anchorX}
         y={label.y + label.fontSize}
@@ -293,7 +310,7 @@ function DimensionForm({ shape }: { shape: LayoutShape }) {
       const y = rect.y;
       const w = rect.width;
       const h = rect.height;
-      const thick = Math.min(w, h) * 0.36;
+      const thick = lShapeThickness(rect);
       return (
         <polygon
           points={`${x},${y} ${x + thick},${y} ${x + thick},${y + h - thick} ${x + w},${y + h - thick} ${x + w},${y + h} ${x},${y + h}`}

@@ -309,4 +309,34 @@ describe('visual components', () => {
     expect(tool).toContain('AI illustration, not your exact model');
     expect(tool).toContain('/api/uploads/tool-upload');
   });
+
+  it('draws a card-coloured background behind every flow edge label, after all edge lines', () => {
+    for (const direction of ['horizontal', 'vertical'] as const) {
+      const spec: DiagramSpec = {
+        type: 'flow',
+        direction,
+        nodes: [
+          { id: 'a', label: 'Water valve', kind: 'source' },
+          { id: 'b', label: 'Mixer', kind: 'part' },
+          { id: 'c', label: 'Tap outlet', kind: 'outlet' },
+        ],
+        edges: [
+          { from: 'a', to: 'b', kind: 'water', label: 'Cold water' },
+          { from: 'b', to: 'c', kind: 'water', label: 'Warm water' },
+        ],
+      };
+      for (const locale of ['en', 'ar'] as const) {
+        const html = wrap(createElement(Diagram, { spec, locale }), locale);
+        const backgrounds = html.match(/data-edge-label-bg=""/g) ?? [];
+        expect(backgrounds).toHaveLength(2);
+        const firstBackground = html.indexOf('data-edge-label-bg');
+        const edgeLines = [...html.matchAll(/<(?:path|line)[^>]*data-edge-index=/g)];
+        expect(edgeLines).toHaveLength(2);
+        for (const line of edgeLines) {
+          expect(line.index!).toBeLessThan(firstBackground);
+        }
+        expect(html).toMatch(/<rect data-edge-label-bg=""[^>]*fill="var\(--color-card\)"/);
+      }
+    }
+  });
 });

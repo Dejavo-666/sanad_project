@@ -90,6 +90,9 @@ const dimensionSchema = z
               id: idSchema,
             })
             .strict(),
+          // Optional: which side of a rectangle or L shape this measures, so
+          // its marker points at the real side. Without it, list order is used.
+          edge: z.enum(['top', 'right', 'bottom', 'left']).optional(),
         })
         .strict(),
     ).min(1).max(6),

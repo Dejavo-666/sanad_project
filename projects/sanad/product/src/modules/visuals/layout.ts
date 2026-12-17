@@ -1172,6 +1172,54 @@ function layoutSection(
   };
 }
 
+type DimensionEdge = 'top' | 'right' | 'bottom' | 'left';
+
+const DIMENSION_MARKER_INSET = 6;
+const DIMENSION_DEFAULT_EDGES: DimensionEdge[] = ['top', 'right', 'bottom', 'left'];
+// First marker on an edge sits at its middle, a second at the quarter point,
+// a third at the three-quarter point.
+const DIMENSION_EDGE_FRACTIONS = [0.5, 0.25, 0.75];
+
+/** Thickness of the arms of an L shape drawn inside `rect` (shared with Diagram). */
+export function lShapeThickness(rect: LayoutRect): number {
+  return Math.min(rect.width, rect.height) * 0.36;
+}
+
+/**
+ * A point on the named outer edge of a rectangle or L shape, `fraction` of the
+ * way along it (left to right, top to bottom), moved inside by the marker inset.
+ * For an L shape the top edge is the top of the upright arm and the right edge
+ * is the end of the bottom arm, so the marker stays on the drawn shape.
+ */
+function dimensionEdgePoint(
+  rect: LayoutRect,
+  shape: string,
+  edge: DimensionEdge,
+  fraction: number,
+): LayoutPoint {
+  const inset = DIMENSION_MARKER_INSET;
+  const left = rect.x;
+  const top = rect.y;
+  const right = rect.x + rect.width;
+  const bottom = rect.y + rect.height;
+  const thick = shape === 'l_shape' ? lShapeThickness(rect) : 0;
+  switch (edge) {
+    case 'top': {
+      const end = shape === 'l_shape' ? left + thick : right;
+      return { x: left + (end - left) * fraction, y: top + inset };
+    }
+    case 'right': {
+      const start = shape === 'l_shape' ? bottom - thick : top;
+      return { x: right - inset, y: start + (bottom - start) * fraction };
+    }
+    case 'bottom':
+      return { x: left + (right - left) * fraction, y: bottom - inset };
+    case 'left':
+    default:
+      return { x: left + inset, y: top + (bottom - top) * fraction };
+  }
+}
+
 function layoutDimension(
   spec: Extract<DiagramSpec, { type: 'dimension' }>,
   locale: string | undefined,
@@ -1223,20 +1271,38 @@ function layoutDimension(
     },
   ];
   const markers: Array<{ index: number; x: number; y: number }> = [];
-  const count = spec.sides.length;
-  for (let index = 0; index < count; index += 1) {
-    const angle = (Math.PI * 2 * index) / Math.max(1, count) - Math.PI / 2;
-    markers.push({
-      index,
-      x:
-        shapeRect.x +
-        shapeRect.width / 2 +
-        Math.cos(angle) * (shapeRect.width / 2 - 6),
-      y:
-        shapeRect.y +
-        shapeRect.height / 2 +
-        Math.sin(angle) * (shapeRect.height / 2 - 6),
+  if (spec.shape === 'rectangle' || spec.shape === 'l_shape') {
+    // Each marker points at the side it measures: the side's own `edge`, or
+    // top, right, bottom, left by list order. Never mirrored in Arabic.
+    const usedPerEdge = new Map<DimensionEdge, number>();
+    spec.sides.forEach((side, index) => {
+      const edge = side.edge ?? DIMENSION_DEFAULT_EDGES[index % 4]!;
+      const occurrence = usedPerEdge.get(edge) ?? 0;
+      usedPerEdge.set(edge, occurrence + 1);
+      const point = dimensionEdgePoint(
+        shapeRect,
+        spec.shape,
+        edge,
+        DIMENSION_EDGE_FRACTIONS[occurrence] ?? (occurrence + 1) / (occurrence + 2),
+      );
+      markers.push({ index, ...point });
     });
+  } else {
+    const count = spec.sides.length;
+    for (let index = 0; index < count; index += 1) {
+      const angle = (Math.PI * 2 * index) / Math.max(1, count) - Math.PI / 2;
+      markers.push({
+        index,
+        x:
+          shapeRect.x +
+          shapeRect.width / 2 +
+          Math.cos(angle) * (shapeRect.width / 2 - DIMENSION_MARKER_INSET),
+        y:
+          shapeRect.y +
+          shapeRect.height / 2 +
+          Math.sin(angle) * (shapeRect.height / 2 - DIMENSION_MARKER_INSET),
+      });
+    }
   }
   return {
     type: 'dimension',
