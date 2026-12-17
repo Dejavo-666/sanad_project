@@ -1,6 +1,6 @@
 # sanad: status
 
-**23 of 65 tasks approved.** Updated 2026-12-17 17:25.
+**23 of 65 tasks approved.** Updated 2026-12-17 17:29.
 
 ## Now
 
@@ -81,4 +81,4 @@
 | [62-lesson-media](tasks/62-lesson-media/BRIEF.md) Lesson pictures and videos: format, checks and display | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/62-lesson-media/round-2/REPORT.md) | [round 2](tasks/62-lesson-media/round-2/REVIEW.md) | `34353cb` |
 | [63-lesson-editor](tasks/63-lesson-editor/BRIEF.md) Lesson editor for the administrator | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/63-lesson-editor/round-2/REPORT.md) | [round 2](tasks/63-lesson-editor/round-2/REVIEW.md) | `9eaf177` |
 | [64-lesson-pictures](tasks/64-lesson-pictures/BRIEF.md) AI pictures for lesson picture slots | Not started | - | 0 | - | - |  |
-| [65-lesson-picture-slots](tasks/65-lesson-picture-slots/BRIEF.md) Picture slots for the automotive and plumbing lessons of level 1 and 2 | Waiting for review | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/65-lesson-picture-slots/round-1/REPORT.md) | - | `06e844c` |
+| [65-lesson-picture-slots](tasks/65-lesson-picture-slots/BRIEF.md) Picture slots for the automotive and plumbing lessons of level 1 and 2 | Waiting for review | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/65-lesson-picture-slots/round-1/REPORT.md) | [round 1](tasks/65-lesson-picture-slots/round-1/REVIEW.md) | `06e844c` |
