@@ -152,7 +152,12 @@ now_section() {
 
 # Commits only this project's records. Call while holding the lock.
 # Rebuilds USAGE.md (time and Gemini allowance per round, the owner's request of 15 December 2026) and prints this round's line.
-usage_note() { local py; py="$(command -v python3 || command -v python)" && "$py" -I "$ROOT/scripts/usage.py" "$PDIR" "$T" "$ROUND" 2>/dev/null; return 0; }
+# Also rebuilds COSTS.csv and COSTS.md: model, tokens, cost, time and result of every run (the owner's request of 17 December 2026).
+usage_note() { local py; py="$(command -v python3 || command -v python)" && "$py" -I "$ROOT/scripts/usage.py" "$PDIR" "$T" "$ROUND" 2>/dev/null; cost_note; return 0; }
+cost_note() { # [--fetch]
+  local py; py="$(command -v python3 || command -v python)" || return 0
+  "$py" -I "$ROOT/scripts/costs.py" "$PDIR" ${GITHUB_ACTIONS:+--fetch} "$@" >/dev/null 2>&1 || true
+}
 
 commit_records() { # message
   write_status
@@ -859,7 +864,41 @@ cmd_gh-records() {
     # Each step is its own run of wf.sh, so one task's error does not stop the others.
     while [ "$n" -lt 4 ] && gh_step "$t"; do n=$((n + 1)); done
   done
-  set_paths "$P"; lock; push_main; unlock
+  set_paths "$P"; lock; cost_note --fetch; git add -- "$PDIR/COSTS.csv" "$PDIR/COSTS.md" 2>/dev/null
+  git diff --cached --quiet -- "$PDIR" || git commit -q -m "[$P] cost of every run rebuilt" -- "$PDIR"
+  push_main; unlock
+}
+
+# The cost log (COSTS.csv, COSTS.md). "add" records a Claude run (Opus reviewer or fixer, or anything else) in
+# CLAUDE-RUNS.csv, for runs that did not put a "Run usage:" line in REVIEW.md or their fix commit.
+cmd_cost() {
+  [ $# -ge 1 ] || die "Usage: cost <project> [--fetch] | cost <project> add <task> <round> <role> <model> <tokens_in> <tokens_out> <paid_by> <minutes> <result> [cost_usd]"
+  set_paths "$1"; shift
+  if [ "${1:-}" = add ]; then
+    shift; [ $# -ge 9 ] || die "cost add needs: <task> <round> <role> <model> <tokens_in> <tokens_out> <paid_by> <minutes> <result> [cost_usd]"
+    local py; py="$(command -v python3 || command -v python)" || die "Python is needed."
+    "$py" -I - "$PDIR/CLAUDE-RUNS.csv" "$@" <<'PY'
+import csv, sys
+from datetime import datetime, timezone
+f, a = sys.argv[1], sys.argv[2:] + [""]
+cols = ["task", "round", "attempt", "role", "model", "started", "minutes", "tokens_in", "tokens_out", "cache_read",
+        "cost_usd", "paid_by", "list_price_usd", "result", "source"]
+row = dict.fromkeys(cols, "")
+row.update(task=a[0], round=a[1], role=a[2], model=a[3], tokens_in=a[4], tokens_out=a[5], paid_by=a[6], minutes=a[7],
+           result=a[8], cost_usd=a[9], started=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC (logged)"),
+           source="CLAUDE-RUNS.csv")
+import os
+new = not os.path.exists(f)
+with open(f, "a", encoding="utf-8", newline="") as h:
+    w = csv.DictWriter(h, cols, lineterminator="\n")
+    if new:
+        w.writeheader()
+    w.writerow(row)
+PY
+  fi
+  local py; py="$(command -v python3 || command -v python)" || die "Python is needed."
+  "$py" -I "$ROOT/scripts/costs.py" "$PDIR" "$@"
+  say "Commit and push $PDIR/COSTS.csv, COSTS.md (and CLAUDE-RUNS.csv) with the next records, or now."
 }
 
 # A task that needs the owner or the supervisor: told once, then left alone until its state changes.
@@ -923,7 +962,7 @@ gh_step() { # task; returns 0 when it moved the task on
       if [ "$STATUS" = changes ]; then
         # shellcheck disable=SC2012
         if [ "$(fixes_used)" -lt "${MAX_FIXES:-3}" ]; then
-          stuck "Fix due (Opus 5.5, high effort, fix $(( $(fixes_used) + 1 )) of ${MAX_FIXES:-3}): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, the build and every browser test on phone, tablet and desktop; known failures in KNOWN-FAILURES.md do not count) and fix whatever else fails, and push one commit on the round's work to $b/fix."
+          stuck "Fix due (Opus 5.5, high effort, fix $(( $(fixes_used) + 1 )) of ${MAX_FIXES:-3}): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, the build and every browser test on phone, tablet and desktop; known failures in KNOWN-FAILURES.md do not count) and fix whatever else fails, and push one commit on the round's work to $b/fix. End its message with one line for the cost log: Run usage: model=<model id> tokens_in=<N> tokens_out=<N> paid_by=\"<Claude plan, Duet credit or API>\" minutes=<N> (~ before an estimate)."
         else stuck "OWNER DECIDES: the review still asks for changes after ${MAX_FIXES:-3} Opus fixes (MAX_FIXES). No more fixes run until the owner says how to go on."; fi
         return 1
       fi
@@ -1221,6 +1260,8 @@ reviewer_round() { # fix commit
     echo "The user allowed the reviewer to finish this task. What was changed and why is in its review below."; echo; cat "$old/REVIEW.md"; } > "$RDIR/REPORT.md"
   { echo "# Log book: round $ROUND (made by git)"; echo; git diff --no-renames --name-status "$before" "$1"; } > "$RDIR/LOGBOOK.md"
   echo "Work by the reviewer of round $((ROUND - 1)), commit $1. Recorded: $(now)" > "$RDIR/RUN.log"
+  # The fixer's own "Run usage:" line (model, tokens, plan, minutes), for the cost log.
+  git log -1 --format=%B "$1" | grep -m1 '^Run usage:' >> "$RDIR/RUN.log" || true
   unlock; finish_round; lock
   say "The reviewer's changes need a second review: bash scripts/cloud-review.sh send $P $T"
 }
@@ -1424,12 +1465,15 @@ bash scripts/wf.sh <command>
                                one Claude orchestrator session at a time (lock file on GitHub main): take refuses while
                                another session holds it, unless it is older than ORCHESTRATOR_STALE_HOURS or --force
                                (the owner's main chat taking over when the holder is out of Claude usage)
+  cost <project> [--fetch]     rebuild COSTS.csv and COSTS.md (model, tokens, cost, time, result of every run)
+  cost <project> add <task> <round> <role> <model> <tokens_in> <tokens_out> <paid_by> <minutes> <result> [cost_usd]
+                               log a Claude run (e.g. "Opus reviewer" ... "Duet credit") in CLAUDE-RUNS.csv
   save <project> "message"     commit plan, accounts, briefs or final review
 EOF
 }
 
 cmd="${1:-help}"; [ $# -gt 0 ] && shift
 case "$cmd" in
-  apply|check|quota|new|task|work|auto|precheck|collect|test-github|adopt-github|gh-records|ci-checks|guard|reviewer-fix|retry|verdict|status|orchestrator|save|help) "cmd_$cmd" "$@" ;;
+  apply|check|quota|new|task|work|auto|precheck|collect|test-github|adopt-github|gh-records|ci-checks|guard|reviewer-fix|retry|verdict|status|orchestrator|cost|save|help) "cmd_$cmd" "$@" ;;
   *) cmd_help; exit 1 ;;
 esac
