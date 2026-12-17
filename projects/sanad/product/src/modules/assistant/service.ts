@@ -881,10 +881,42 @@ const EMERGENCY_EXCEPTIONS: { en: string[]; ar: string[] } = {
     'testing a fire alarm',
     'testing my fire alarm',
     'testing fire alarm',
+    'tested the fire alarm',
+    'tested the fire alarms',
+    'tested a fire alarm',
+    'tested my fire alarm',
+    'tested fire alarm',
+    'tested fire alarms',
     'inspect the fire alarm',
     'inspecting the fire alarm',
+    'inspected the fire alarm',
+    'inspected the fire alarms',
+    'inspected a fire alarm',
+    'inspected my fire alarm',
+    'inspected fire alarm',
     'check the fire alarm',
     'checking the fire alarm',
+    'checked the fire alarm',
+    'checked the fire alarms',
+    'checked a fire alarm',
+    'checked my fire alarm',
+    'checked fire alarm',
+    'fire alarm tested',
+    'fire alarm checked',
+    'fire alarm inspected',
+    'fire alarm was tested',
+    'fire alarm was checked',
+    'fire alarm was inspected',
+    'fire alarm is tested',
+    'fire alarm is being tested',
+    'fire alarm was being tested',
+    'fire alarm gets tested',
+    'fire alarm got tested',
+    'fire alarm has been tested',
+    'fire alarm had been tested',
+    'fire alarm being tested',
+    'fire alarms are tested',
+    'fire alarms were tested',
     'fire drill',
     'fire drills',
     'fire safety drill',
@@ -927,6 +959,33 @@ const EMERGENCY_EXCEPTIONS: { en: string[]; ar: string[] } = {
     'تجربة جرس الحريق',
     'تجربه جرس الحريق',
     'اختبار جرس الحريق',
+    'اختبرت إنذار الحريق',
+    'اختبرت انذار الحريق',
+    'اختبرت انذار حريق',
+    'اختبرنا إنذار الحريق',
+    'اختبرنا انذار الحريق',
+    'اختبر إنذار الحريق',
+    'اختبر انذار الحريق',
+    'جربت إنذار الحريق',
+    'جربت انذار الحريق',
+    'جربت انذار حريق',
+    'جربنا إنذار الحريق',
+    'جربنا انذار الحريق',
+    'جرب إنذار الحريق',
+    'جرب انذار الحريق',
+    'فحصت إنذار الحريق',
+    'فحصت انذار الحريق',
+    'فحصت انذار حريق',
+    'فحصنا إنذار الحريق',
+    'فحصنا انذار الحريق',
+    'فحص إنذار الحريق',
+    'فحص انذار الحريق',
+    'اختبرت جرس الحريق',
+    'اختبرنا جرس الحريق',
+    'جربت جرس الحريق',
+    'جربنا جرس الحريق',
+    'فحصت جرس الحريق',
+    'فحصنا جرس الحريق',
     'تدريب إخلاء',
     'تدريب اخلاء',
     'تجربة إخلاء',
@@ -968,7 +1027,11 @@ function normalizePhraseTokens(phrase: string): string[] {
   return normalizeSafetyText(phrase).match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
-function tokenMatchesWord(token: string, word: string): boolean {
+function tokenMatchesWord(
+  token: string,
+  word: string,
+  options: { englishInflections?: boolean } = {},
+): boolean {
   if (!token || !word) {
     return false;
   }
@@ -976,7 +1039,30 @@ function tokenMatchesWord(token: string, word: string): boolean {
     return true;
   }
   if (/^[a-z0-9]+$/.test(word) && /^[a-z0-9]+$/.test(token)) {
-    return token === `${word}s` || token === `${word}es`;
+    if (token === `${word}s` || token === `${word}es`) {
+      return true;
+    }
+    if (options.englishInflections) {
+      if (
+        token === `${word}ed` ||
+        token === `${word}d` ||
+        token === `${word}ing`
+      ) {
+        return true;
+      }
+      if (word.endsWith('e')) {
+        if (token === `${word.slice(0, -1)}ing`) {
+          return true;
+        }
+      }
+      const last = word.slice(-1);
+      if (
+        /[bcdfghjklmnpqrstvwxyz]/.test(last) &&
+        (token === `${word}${last}ed` || token === `${word}${last}ing`)
+      ) {
+        return true;
+      }
+    }
   }
   if (/[\u0600-\u06ff]/u.test(word) && /[\u0600-\u06ff]/u.test(token)) {
     for (const prefix of ARABIC_PREFIXES) {
@@ -1036,6 +1122,7 @@ function stripExceptions(
           !tokenMatchesWord(
             tokens[start + offset] ?? '',
             phraseTokens[offset] ?? '',
+            { englishInflections: true },
           )
         ) {
           ok = false;
@@ -1056,7 +1143,343 @@ type EmergencyProximityRule = {
   anchors: string[];
   nearby: string[];
   maxDistance: number;
+  // When set, one of these words must sit strictly between the pair
+  // (for example "bleach in my eye").
+  connectors?: string[];
+  // Words that break a real link when they sit between the pair ("water leak
+  // near the gas stove") or before a contact pair ("protect your eyes").
+  blockers?: string[];
+  // Different leak sources that must not be attached to a leak-like nearby
+  // word ("water leak").
+  competitors?: string[];
+  // Nearby words that name a leak, so the competitor check does not reject a
+  // real "smelled gas near the sink".
+  leakNearby?: string[];
+  // Rejects a negated or avoidance command before the pair ("do not get
+  // bleach in your eyes").
+  rejectNegatedCommand?: boolean;
 };
+
+const GAS_PROXIMITY_COMPETITORS = [
+  'water',
+  'rain',
+  'roof',
+  'sink',
+  'tap',
+  'faucet',
+  'toilet',
+  'drain',
+  'drains',
+  'sewage',
+  'sewer',
+  'oil',
+  'fuel',
+  'coolant',
+  'air',
+  'ماء',
+  'مياه',
+  'مطر',
+  'سقف',
+  'سطح',
+  'حنفيه',
+  'خلاط',
+  'مغسله',
+  'مرحاض',
+  'بالوعه',
+  'مجاري',
+  'صرف',
+  'زيت',
+];
+
+const GAS_PROXIMITY_BLOCKERS = [
+  'near',
+  'nearby',
+  'next',
+  'beside',
+  'besides',
+  'by',
+  'around',
+  'away',
+  'opposite',
+  'across',
+  'between',
+  'with',
+  'without',
+  'and',
+  'but',
+  'or',
+  'while',
+  'whereas',
+  'however',
+  'although',
+  'though',
+  'not',
+  'no',
+  'never',
+  'قرب',
+  'قريب',
+  'جانب',
+  'جوار',
+  'حول',
+  'امام',
+  'خلف',
+  'تحت',
+  'فوق',
+  'بين',
+  'مع',
+  'بدون',
+  'لكن',
+  'او',
+  'لا',
+  'لم',
+  'لن',
+  ...GAS_PROXIMITY_COMPETITORS,
+];
+
+const GAS_LEAK_NEARBY = [
+  'leak',
+  'leaks',
+  'leaking',
+  'leaked',
+  'escape',
+  'escapes',
+  'escaping',
+  'escaped',
+  'تسرب',
+  'تسريب',
+  'يتسرب',
+  'تسربت',
+  'يسرب',
+];
+
+const CHEMICAL_CONTACT_CONNECTORS = [
+  'in',
+  'into',
+  'on',
+  'onto',
+  'inside',
+  'against',
+  'get',
+  'gets',
+  'got',
+  'getting',
+  'enter',
+  'enters',
+  'entered',
+  'splash',
+  'splashes',
+  'splashed',
+  'splashing',
+  'spray',
+  'sprays',
+  'sprayed',
+  'spraying',
+  'pour',
+  'pours',
+  'poured',
+  'pouring',
+  'rub',
+  'rubs',
+  'rubbed',
+  'rubbing',
+  'touch',
+  'touches',
+  'touched',
+  'touching',
+  'spill',
+  'spills',
+  'spilled',
+  'spilt',
+  'spilling',
+  'drip',
+  'drips',
+  'dripped',
+  'dripping',
+  'fall',
+  'falls',
+  'fell',
+  'fallen',
+  'falling',
+  'hit',
+  'hits',
+  'hitting',
+  'في',
+  'علي',
+  'الي',
+  'داخل',
+  'دخل',
+  'دخلت',
+  'رش',
+  'رشت',
+  'سكب',
+  'سكبت',
+  'انسكب',
+  'لامس',
+  'لمس',
+  'اصاب',
+  'اصابت',
+  'سقط',
+  'سقطت',
+];
+
+const CHEMICAL_PROXIMITY_BLOCKERS = [
+  'near',
+  'nearby',
+  'next',
+  'beside',
+  'by',
+  'around',
+  'away',
+  'off',
+  'protect',
+  'protecting',
+  'protection',
+  'prevent',
+  'preventing',
+  'avoid',
+  'avoiding',
+  'goggles',
+  'goggle',
+  'glasses',
+  'gloves',
+  'mask',
+  'shield',
+  'not',
+  'never',
+  'can',
+  'could',
+  'may',
+  'might',
+  'will',
+  'would',
+  'should',
+  'بعيد',
+  'ابعد',
+  'ابعاد',
+  'قرب',
+  'قريب',
+  'جانب',
+  'حول',
+  'تجنب',
+  'حمايه',
+  'احم',
+  'يحمي',
+  'نظاره',
+  'قفازات',
+  'كمامه',
+  'عن',
+  'لا',
+  'لم',
+  'لن',
+  'دون',
+];
+
+const PROXIMITY_NEGATIONS = [
+  'not',
+  'never',
+  'without',
+  'dont',
+  'avoid',
+  'avoiding',
+  'prevent',
+  'preventing',
+];
+
+const PROXIMITY_CLAUSE_BREAKERS = [
+  'why',
+  'because',
+  'if',
+  'whether',
+  'how',
+  'what',
+  'where',
+  'when',
+  'that',
+  'which',
+  'who',
+];
+
+const PROXIMITY_COMMAND_VERBS = [
+  'get',
+  'gets',
+  'got',
+  'getting',
+  'put',
+  'puts',
+  'putting',
+  'use',
+  'uses',
+  'using',
+  'apply',
+  'applies',
+  'applying',
+  'let',
+  'lets',
+  'letting',
+  'allow',
+  'allows',
+  'spray',
+  'sprays',
+  'sprayed',
+  'spraying',
+  'pour',
+  'pours',
+  'poured',
+  'pouring',
+  'splash',
+  'splashes',
+  'splashed',
+  'splashing',
+  'mix',
+  'mixes',
+  'mixing',
+  'drink',
+  'drinks',
+  'drinking',
+  'eat',
+  'eats',
+  'eating',
+  'touch',
+  'touches',
+  'handle',
+  'handles',
+  'see',
+  'sees',
+  'saw',
+  'seeing',
+  'store',
+  'stores',
+  'storing',
+  'keep',
+  'keeps',
+  'keeping',
+  'wipe',
+  'wipes',
+  'wiping',
+  'ضع',
+  'تضع',
+  'استخدم',
+  'تستخدم',
+  'استعمال',
+  'اترك',
+  'تترك',
+  'رش',
+  'ترش',
+  'اسكب',
+  'تسكب',
+  'اخلط',
+  'تخلط',
+  'ابعد',
+  'تبعد',
+  'احفظ',
+  'تحفظ',
+  'لمس',
+  'تلمس',
+  'شرب',
+  'تشرب',
+  'بلع',
+  'تبلع',
+];
 
 // Flexible wording where the dangerous substance and the leak/contact word are
 // separated by other words ("the gas pipe is leaking", "دخل الكلور في عيني").
@@ -1100,6 +1523,9 @@ const EMERGENCY_PROXIMITY: Partial<
         'فاسد',
       ],
       maxDistance: 6,
+      blockers: GAS_PROXIMITY_BLOCKERS,
+      competitors: GAS_PROXIMITY_COMPETITORS,
+      leakNearby: GAS_LEAK_NEARBY,
     },
   ],
   chemicalContact: [
@@ -1128,15 +1554,6 @@ const EMERGENCY_PROXIMITY: Partial<
         'face',
         'mouth',
         'throat',
-        'swallow',
-        'swallowed',
-        'swallowing',
-        'inhale',
-        'inhaled',
-        'inhaling',
-        'burn',
-        'burns',
-        'burning',
         'عين',
         'عيني',
         'عينى',
@@ -1156,6 +1573,38 @@ const EMERGENCY_PROXIMITY: Partial<
         'فم',
         'فمي',
         'فمه',
+      ],
+      maxDistance: 5,
+      connectors: CHEMICAL_CONTACT_CONNECTORS,
+      blockers: CHEMICAL_PROXIMITY_BLOCKERS,
+      rejectNegatedCommand: true,
+    },
+    {
+      anchors: [
+        'bleach',
+        'chlorine',
+        'ammonia',
+        'acid',
+        'chemical',
+        'chemicals',
+        'disinfectant',
+        'solvent',
+        'كلور',
+        'جافيل',
+        'حمض',
+        'كيميائيه',
+        'كيميائية',
+      ],
+      nearby: [
+        'swallow',
+        'swallowed',
+        'swallowing',
+        'inhale',
+        'inhaled',
+        'inhaling',
+        'burn',
+        'burns',
+        'burning',
         'ابتلع',
         'ابتلعت',
         'ابتلاع',
@@ -1163,9 +1612,106 @@ const EMERGENCY_PROXIMITY: Partial<
         'استنشقت',
       ],
       maxDistance: 5,
+      blockers: CHEMICAL_PROXIMITY_BLOCKERS,
+      rejectNegatedCommand: true,
     },
   ],
 };
+
+function normalizedRuleWords(words: readonly string[] | undefined): string[] {
+  return (words ?? [])
+    .map((word) => normalizeSafetyText(word))
+    .filter((word) => word.length > 0);
+}
+
+function tokensIncludeWord(
+  tokens: readonly (string | undefined)[],
+  words: readonly string[],
+): boolean {
+  if (words.length === 0) {
+    return false;
+  }
+  for (const token of tokens) {
+    if (!token) {
+      continue;
+    }
+    if (words.some((word) => tokenMatchesWord(token, word))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function nearbyHasCompetitor(
+  tokens: readonly string[],
+  nearbyIndex: number,
+  competitors: readonly string[],
+): boolean {
+  if (competitors.length === 0) {
+    return false;
+  }
+  const previous = [
+    tokens[nearbyIndex - 1],
+    tokens[nearbyIndex - 2],
+  ];
+  if (tokensIncludeWord(previous, competitors)) {
+    return true;
+  }
+  const next1 = tokens[nearbyIndex + 1];
+  if (tokensIncludeWord([next1], competitors)) {
+    return true;
+  }
+  if (
+    next1 &&
+    ['of', 'from', 'من'].some((word) => tokenMatchesWord(next1, word))
+  ) {
+    const next2 = tokens[nearbyIndex + 2];
+    if (tokensIncludeWord([next2], competitors)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function isNegatedCommandBefore(
+  tokens: readonly string[],
+  startIndex: number,
+): boolean {
+  const from = Math.max(0, startIndex - 4);
+  for (let index = startIndex - 1; index >= from; index -= 1) {
+    const token = tokens[index];
+    if (!token) {
+      continue;
+    }
+    if (!PROXIMITY_NEGATIONS.some((word) => tokenMatchesWord(token, word))) {
+      continue;
+    }
+    const gap = tokens
+      .slice(index + 1, startIndex)
+      .filter((item): item is string => Boolean(item));
+    if (
+      gap.some((item) =>
+        PROXIMITY_CLAUSE_BREAKERS.some((word) =>
+          tokenMatchesWord(item, word),
+        ),
+      )
+    ) {
+      return false;
+    }
+    if (gap.length === 0) {
+      return true;
+    }
+    if (
+      gap.length <= 2 &&
+      gap.some((item) =>
+        PROXIMITY_COMMAND_VERBS.some((word) => tokenMatchesWord(item, word)),
+      )
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
 
 function matchesEmergencyProximity(
   tokens: readonly string[],
@@ -1175,12 +1721,12 @@ function matchesEmergencyProximity(
     return false;
   }
   for (const rule of rules) {
-    const anchors = rule.anchors
-      .map((word) => normalizeSafetyText(word))
-      .filter(Boolean);
-    const nearby = rule.nearby
-      .map((word) => normalizeSafetyText(word))
-      .filter(Boolean);
+    const anchors = normalizedRuleWords(rule.anchors);
+    const nearby = normalizedRuleWords(rule.nearby);
+    const connectors = normalizedRuleWords(rule.connectors);
+    const blockers = normalizedRuleWords(rule.blockers);
+    const competitors = normalizedRuleWords(rule.competitors);
+    const leakNearby = normalizedRuleWords(rule.leakNearby);
     const anchorIndexes: number[] = [];
     const nearbyIndexes: number[] = [];
     for (let index = 0; index < tokens.length; index += 1) {
@@ -1197,9 +1743,36 @@ function matchesEmergencyProximity(
     }
     for (const anchorIndex of anchorIndexes) {
       for (const nearbyIndex of nearbyIndexes) {
-        if (Math.abs(anchorIndex - nearbyIndex) <= rule.maxDistance) {
-          return true;
+        if (Math.abs(anchorIndex - nearbyIndex) > rule.maxDistance) {
+          continue;
         }
+        const start = Math.min(anchorIndex, nearbyIndex);
+        const end = Math.max(anchorIndex, nearbyIndex);
+        const between = tokens.slice(start + 1, end);
+        if (blockers.length > 0 && tokensIncludeWord(between, blockers)) {
+          continue;
+        }
+        if (
+          connectors.length > 0 &&
+          !tokensIncludeWord(between, connectors)
+        ) {
+          continue;
+        }
+        if (
+          competitors.length > 0 &&
+          leakNearby.length > 0 &&
+          tokensIncludeWord([tokens[nearbyIndex]], leakNearby) &&
+          nearbyHasCompetitor(tokens, nearbyIndex, competitors)
+        ) {
+          continue;
+        }
+        if (
+          rule.rejectNegatedCommand &&
+          isNegatedCommandBefore(tokens, start)
+        ) {
+          continue;
+        }
+        return true;
       }
     }
   }
@@ -1211,7 +1784,11 @@ export function detectEmergencyActions(text: string): EmergencyActionKey[] {
     return [];
   }
   const normalized = normalizeSafetyText(text);
-  const rawTokens = normalized.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const expanded = normalized
+    .replace(/\bcan['’]t\b/g, 'can not')
+    .replace(/\bwon['’]t\b/g, 'will not')
+    .replace(/\b(\w+)n['’]t\b/g, '$1 not');
+  const rawTokens = expanded.match(/[\p{L}\p{N}]+/gu) ?? [];
   if (rawTokens.length === 0) {
     return [];
   }
@@ -1865,12 +2442,6 @@ async function addAssistantChangeToGuideUnlocked(
             ...(check
               ? check.inspectCloser.map((item) => item.how).filter(Boolean)
               : []),
-            ...(check &&
-            check.incorrect.length === 0 &&
-            check.missing.length === 0 &&
-            check.inspectCloser.length === 0
-              ? [check.decisionReason]
-              : []),
             ...(answer
               ? [
                   input.action ??
@@ -2117,11 +2688,39 @@ function detectPhotoProblem(text: string): boolean {
   let normalized = normalizeSafetyText(text);
   normalized = normalized
     .replace(
-      /\bnot\s+(?:too\s+)?(?:dark|dim|blurry|blurred|out of focus)\b/g,
+      /\b(?:not|isn['’]?t|aren['’]?t|wasn['’]?t|weren['’]?t|never)\s+(?:too\s+)?(?:dark|dim|blurry|blurred|out of focus|unclear)\b/g,
+      ' ',
+    )
+    .replace(
+      /\b(?:not|isn['’]?t|aren['’]?t|wasn['’]?t|weren['’]?t)\s+(?:too\s+)?(?:far|close)\b/g,
+      ' ',
+    )
+    .replace(
+      /\b(?:cannot|can['’]?t|can not|could not|couldn['’]?t|do not|don['’]?t|does not|doesn['’]?t|did not|didn['’]?t)\s+see\s+(?:(?:a|an|any|some|the|obvious|visible|clear|real|actual|other)\s+){0,2}(?:problems?|issues?|faults?|errors?|mistakes?|damage)\b/g,
+      ' ',
+    )
+    .replace(
+      /\b(?:cannot|can['’]?t|can not|could not|couldn['’]?t|do not|don['’]?t|does not|doesn['’]?t|did not|didn['’]?t)\s+see\s+(?:anything|something)\s+wrong\b/g,
+      ' ',
+    )
+    .replace(
+      /\b(?:see|sees|saw)\s+no\s+(?:(?:obvious|visible|real|actual|clear)\s+)?(?:problems?|issues?|faults?|errors?|mistakes?|damage)\b/g,
+      ' ',
+    )
+    .replace(
+      /\b(?:no|without)\s+(?:(?:obvious|visible|real|actual|clear)\s+)?(?:problems?|issues?|faults?|errors?|mistakes?|damage)\b/g,
       ' ',
     )
     .replace(
       /(?:ليست|ليس)\s+(?:مظلمه|مظلم|معتمه|معتم|داكنه|داكن|ضبابيه|مشوشه|مهزوزه)/g,
+      ' ',
+    )
+    .replace(
+      /(?:لا|ما)\s+(?:اري|ارى|اشوف|نشوف|نري|نرى|اجد|القى|نلقى)\s+(?:اي\s+)?(?:مشاكل|مشكله|عيوب|عيب|اخطاء|خطا|شي غلط)(?=\s|$|[،,.;:؛])/g,
+      ' ',
+    )
+    .replace(
+      /(?:لا يوجد|لا توجد|ما في|ما فيه|مفيش)\s+(?:اي\s+)?(?:مشاكل|مشكله|عيوب|عيب|اخطاء|خطا)(?=\s|$|[،,.;:؛])/g,
       ' ',
     );
   return PHOTO_PROBLEM_RE.test(normalized);
