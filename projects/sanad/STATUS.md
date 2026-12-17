@@ -1,14 +1,13 @@
 # sanad: status
 
-**22 of 65 tasks approved.** Updated 2026-12-17 16:57.
+**23 of 65 tasks approved.** Updated 2026-12-17 16:57.
 
 ## Now
 
 - **16-visuals**: waiting for review; round 1; Opus fixes used 0 of 3; last change 2026-12-17 16:53
-- **18-records-memory**: waiting for review; round 2; Opus fixes used 1 of 3; last change 2026-12-17 16:41
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
 - **65-lesson-picture-slots**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-17 15:11
-- **Can start on GitHub** (dependencies approved, not started): none
+- **Can start on GitHub** (dependencies approved, not started): 29-fix-library
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
 - **Orchestrator session:** Owner's main chat (until Sun 20 Dec 02:00 Amman) since 2026-12-17 15:28 UTC
 
@@ -35,7 +34,7 @@
 | [15-workspace](tasks/15-workspace/BRIEF.md) Project workspace: follow the guide step by step | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/15-workspace/round-3/REPORT.md) | [round 3](tasks/15-workspace/round-3/REVIEW.md) | `18126ff` |
 | [16-visuals](tasks/16-visuals/BRIEF.md) Pictures for every step | Waiting for review | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/16-visuals/round-1/REPORT.md) | - | `bc7f4cf` |
 | [17-live-assistant](tasks/17-live-assistant/BRIEF.md) Live help during a step | Not started | - | 0 | - | - |  |
-| [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | Waiting for review | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/18-records-memory/round-2/REPORT.md) | [round 2](tasks/18-records-memory/round-2/REVIEW.md) | `7e17f02` |
+| [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/18-records-memory/round-2/REPORT.md) | [round 2](tasks/18-records-memory/round-2/REVIEW.md) | `7e17f02` |
 | [19-irrigation](tasks/19-irrigation/BRIEF.md) Farm planner and irrigation design | Not started | - | 0 | - | - |  |
 | [20-five-industries](tasks/20-five-industries/BRIEF.md) Five industries, proven from start to finish | Not started | - | 0 | - | - |  |
 | [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | Not started | - | 0 | - | - |  |
