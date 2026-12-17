@@ -127,6 +127,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 15-workspace,2,,Opus reviewer,claude-opus-5-5,2026-12-17 15:09 UTC (logged),,,,,,Duet credit (owner's main chat; tokens not recorded),,CHANGES REQUIRED,REVIEW.md + CLAUDE-RUNS.csv
 15-workspace,3,,Opus fixer,claude-opus-5-5,2026-12-17 15:09 UTC (logged),,,,,,Duet credit (owner's main chat; tokens not recorded),,"fix of round 2, recorded as this round",RUN.log + CLAUDE-RUNS.csv
 15-workspace,3,,Opus reviewer,claude-opus-5-5,2026-12-17 15:09 UTC (logged),,,,,,Duet credit (owner's main chat; tokens not recorded),,APPROVED,REVIEW.md + CLAUDE-RUNS.csv
+16-visuals,1,,Opus reviewer,claude-opus-5-5,,~32,~3600000,~30000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md
 16-visuals,1,1,worker,deepseek/deepseek-flash,2026-12-17 13:15 UTC,44,53298955,275533,52903424,0.3834,DeepSeek API,0.7667,finished; checks FAILED,RUN.log
 16-visuals,1,1,tester,deepseek/deepseek-flash,2026-12-17 14:01 UTC,41,23007851,139761,22742912,0.1918,DeepSeek API,0.3837,finished; checks FAILED,RUN.log
 16-visuals,1,2,worker,deepseek/deepseek-flash,2026-12-17 14:53 UTC,6,4433886,40598,4253056,0.0642,DeepSeek API,0.1285,finished; checks FAILED,RUN.log

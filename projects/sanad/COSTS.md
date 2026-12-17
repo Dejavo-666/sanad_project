@@ -24,7 +24,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 13-safety-claims | 17 | 0 | 0 | 0.00 | 0.00 | 122 | Claude (plan not recorded), OpenCode Go plan |
 | 14-guide-engine | 14 | 0 | 0 | 0.00 | 0.00 | 244 | Claude (plan not recorded), OpenCode Go plan |
 | 15-workspace | 15 | 131,684,790 | 764,976 | 0.00 | 2.50 | 233 | Duet credit (owner's main chat; tokens not recorded), OpenCode Go plan |
-| 16-visuals | 9 | 125,937,211 | 773,175 | 1.10 | 2.19 | 167 | DeepSeek API |
+| 16-visuals | 10 | 129,537,211 | 803,175 | 1.10 | 2.19 | 199 | DeepSeek API, Duet credit |
 | 18-records-memory | 11 | 96,907,569 | 595,970 | 0.86 | 1.72 | 200 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -167,6 +167,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 15-workspace | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-17 15:09 UTC (logged) |  |  |  |  | Duet credit (owner's main chat; tokens not recorded) |  | CHANGES REQUIRED |
 | 15-workspace | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 15:09 UTC (logged) |  |  |  |  | Duet credit (owner's main chat; tokens not recorded) |  | fix of round 2, recorded as this round |
 | 15-workspace | 3 |  | Opus reviewer | claude-opus-5-5 | 2026-12-17 15:09 UTC (logged) |  |  |  |  | Duet credit (owner's main chat; tokens not recorded) |  | APPROVED |
+| 16-visuals | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~32 | ~3600000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
 | 16-visuals | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 13:15 UTC | 44 | 53298955 | 275533 | 0.3834 | DeepSeek API | 0.7667 | finished; checks FAILED |
 | 16-visuals | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 14:01 UTC | 41 | 23007851 | 139761 | 0.1918 | DeepSeek API | 0.3837 | finished; checks FAILED |
 | 16-visuals | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 14:53 UTC | 6 | 4433886 | 40598 | 0.0642 | DeepSeek API | 0.1285 | finished; checks FAILED |
