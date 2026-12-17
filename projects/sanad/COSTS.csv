@@ -129,8 +129,16 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 15-workspace,3,,Opus reviewer,claude-opus-5-5,2026-12-17 15:09 UTC (logged),,,,,,Duet credit (owner's main chat; tokens not recorded),,APPROVED,REVIEW.md + CLAUDE-RUNS.csv
 16-visuals,1,1,worker,deepseek/deepseek-flash,2026-12-17 13:15 UTC,44,53298955,275533,52903424,0.3834,DeepSeek API,0.7667,finished; checks FAILED,running on GitHub
 16-visuals,1,1,tester,deepseek/deepseek-flash,2026-12-17 14:01 UTC,41,23007851,139761,22742912,0.1918,DeepSeek API,0.3837,finished; checks FAILED,running on GitHub
+16-visuals,1,2,worker,deepseek/deepseek-flash,2026-12-17 14:53 UTC,6,4433886,40598,4253056,0.0642,DeepSeek API,0.1285,finished; checks FAILED,running on GitHub
+16-visuals,1,2,tester,deepseek/deepseek-flash,2026-12-17 15:00 UTC,4,2567995,37496,2440320,0.0490,DeepSeek API,0.0979,finished; checks FAILED,running on GitHub
+16-visuals,1,3,worker,deepseek/deepseek-flash,2026-12-17 15:12 UTC,21,11935499,66350,11747712,0.1032,DeepSeek API,0.2064,finished; checks PASSED,running on GitHub
+16-visuals,1,3,tester,deepseek/deepseek-flash,2026-12-17 15:33 UTC,3,746120,13402,687360,0.0189,DeepSeek API,0.0378,finished; checks PASSED,running on GitHub
 18-records-memory,1,1,worker,deepseek/deepseek-flash,2026-12-17 13:16 UTC,63,74105570,305491,73689088,0.4668,DeepSeek API,0.9337,finished; checks FAILED,running on GitHub
 18-records-memory,1,1,tester,deepseek/deepseek-flash,2026-12-17 14:20 UTC,33,15085863,127654,14810624,0.1623,DeepSeek API,0.3246,finished; checks FAILED,running on GitHub
+18-records-memory,1,2,worker,deepseek/deepseek-flash,2026-12-17 15:02 UTC,6,2936282,37307,2790656,0.0526,DeepSeek API,0.1052,finished; checks FAILED,running on GitHub
+18-records-memory,1,2,tester,deepseek/deepseek-flash,2026-12-17 15:09 UTC,2,979383,29007,872576,0.0360,DeepSeek API,0.0721,finished; checks FAILED,running on GitHub
+18-records-memory,1,3,worker,deepseek/deepseek-flash,2026-12-17 15:24 UTC,2,769977,10279,708992,0.0174,DeepSeek API,0.0349,finished; checks FAILED,running on GitHub
+18-records-memory,1,3,tester,deepseek/deepseek-flash,2026-12-17 15:27 UTC,2,532107,23285,455808,0.0268,DeepSeek API,0.0536,finished; checks FAILED,running on GitHub
 30-lessons-automotive-1-2,1,1,worker,agy gemini-4-neon-high,2026-12-15 08:49 PC time,36,,,,,Gemini plan,,finished,RUN.log
 30-lessons-automotive-1-2,2,1,worker,agy gemini-4-neon-high,2026-12-15 10:28 PC time,15,,,,,Gemini plan,,stopped (exit code 3),RUN.log
 30-lessons-automotive-1-2,3,,Opus reviewer,claude-opus-5-5,,,,,,,Claude (plan not recorded),,CHANGES REQUIRED,REVIEW.md
@@ -185,3 +193,5 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 63-lesson-editor,1,2,tester,opencode-go/deepseek-v4.1-flash,2026-12-16 04:58 UTC,25,,,,,OpenCode Go plan,,finished,RUN.log
 63-lesson-editor,2,,Opus reviewer,claude-opus-5-5,,,,,,,Claude (plan not recorded),,APPROVED,REVIEW.md
 63-lesson-editor,2,,Opus fixer,claude-opus-5-5,2026-12-16 06:02,,,,,,Claude (plan not recorded),,"fix of round 1, recorded as this round",RUN.log
+65-lesson-picture-slots,1,1,worker,deepseek/deepseek-flash,2026-12-17 15:12 UTC,16,10616448,79929,10283520,0.1287,DeepSeek API,0.2575,finished; checks FAILED,running on GitHub
+65-lesson-picture-slots,1,1,tester,deepseek/deepseek-flash,2026-12-17 15:29 UTC,14,12463103,109198,12126848,0.1523,DeepSeek API,0.3047,finished; checks FAILED,running on GitHub
