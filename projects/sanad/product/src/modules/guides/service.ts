@@ -6,7 +6,6 @@ import {
   documentPages,
   documents,
   guides,
-  projectDocuments,
   projects,
   userProfiles,
   type LocaleCode,
@@ -24,10 +23,8 @@ import {
 } from '@/modules/claims/facts';
 import type { FactRowView, FactView } from '@/modules/claims/types';
 import { normalizeUnit } from '@/modules/claims/units';
-import {
-  searchPassages,
-  toDocumentView,
-} from '@/modules/documents/service';
+import { searchPassages } from '@/modules/documents/service';
+import { getUsableDocuments } from '@/modules/manual-search/service';
 import type {
   DocumentView,
   Passage,
@@ -149,6 +146,24 @@ export {
   parseStoredGuideContent,
   resolveTokens,
 } from './compose';
+export {
+  getProgress,
+  setStepStatus,
+  getChecklist,
+  setChecklistItem,
+  getStepPhotos,
+  recordStopped,
+  GUIDE_STEP_STATUSES,
+  WORKSPACE_CHECKLIST_KINDS,
+  type GuideProgressView,
+  type StepProgressView,
+  type ChecklistItemView,
+  type SetStepStatusInput,
+  type SetStepStatusResult,
+  type SetChecklistItemInput,
+  type SetChecklistItemResult,
+  type ProgressServiceOptions,
+} from './progress';
 export {
   guideReadyListeners,
   guideReuseProviders,
@@ -308,12 +323,6 @@ function conflictMissing(code: string, extra: string): AppError {
   });
 }
 
-/**
- * Task 12 adds `getUsableDocuments` in `@/modules/manual-search/service`.
- * Until that file exists, use all linked, ready documents for the project.
- * Task 15 should switch this single function to getUsableDocuments when it
- * is available.
- */
 export async function documentsForGuide(
   projectId: string,
   optionsInput?: { db?: Db; userId?: string } | Db,
@@ -322,20 +331,24 @@ export async function documentsForGuide(
     ? { db: optionsInput }
     : (optionsInput ?? {});
   const db = options.db ?? (await getDb());
-  const conditions = [
-    eq(projectDocuments.projectId, projectId),
-    eq(documents.status, 'ready'),
-  ];
-  if (options.userId) {
-    conditions.push(eq(documents.ownerId, options.userId));
+  const usable = await getUsableDocuments(projectId, { db });
+  if (!options.userId) {
+    return usable;
   }
-  const rows = await db
-    .select({ document: documents })
-    .from(projectDocuments)
-    .innerJoin(documents, eq(projectDocuments.documentId, documents.id))
-    .where(and(...conditions))
-    .orderBy(asc(documents.title), asc(documents.id));
-  return rows.map((row) => toDocumentView(row.document));
+  // getUsableDocuments is project-scoped (used by manual search); a guide
+  // must only read documents owned by the signed-in user.
+  const ids = usable.map((doc) => doc.id);
+  if (ids.length === 0) {
+    return [];
+  }
+  const ownedRows = await db
+    .select({ id: documents.id })
+    .from(documents)
+    .where(
+      and(eq(documents.ownerId, options.userId), inArray(documents.id, ids)),
+    );
+  const ownedIds = new Set(ownedRows.map((row) => row.id));
+  return usable.filter((doc) => ownedIds.has(doc.id));
 }
 
 type ProfileContext = {
@@ -1938,7 +1951,7 @@ async function saveGuideVersionInternal(
   try {
     await logProjectEvent(
       projectId,
-      'guide_saved' as ProjectEventType,
+      'guide_created' as ProjectEventType,
       {
         guideId: id,
         version,

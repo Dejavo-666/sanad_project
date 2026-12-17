@@ -1,10 +1,11 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 export type RichTextProps = {
   text: string;
   renderToken?: (token: string) => ReactNode;
   className?: string;
+  style?: CSSProperties;
 };
 
 type RichBlock =
@@ -151,14 +152,22 @@ function parseInline(
   return nodes;
 }
 
-export function RichText({ text, renderToken, className }: RichTextProps) {
+export function RichText({
+  text,
+  renderToken,
+  className,
+  style,
+}: RichTextProps) {
   const blocks = parseBlocks(text);
   if (blocks.length === 0) {
     return null;
   }
 
   return (
-    <div className={cn('space-y-3 text-start text-base text-ink', className)}>
+    <div
+      className={cn('space-y-3 text-start text-base text-ink', className)}
+      style={style}
+    >
       {blocks.map((block, blockIndex) => {
         if (block.type === 'list') {
           return (

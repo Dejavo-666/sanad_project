@@ -88,6 +88,7 @@ export const projectUploads = pgTable(
       .notNull()
       .references(() => uploads.id, { onDelete: 'cascade' }),
     role: text('role'),
+    stepKey: text('step_key'),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -95,6 +96,10 @@ export const projectUploads = pgTable(
   (t) => [
     index('project_uploads_project_id_idx').on(t.projectId),
     index('project_uploads_upload_id_idx').on(t.uploadId),
+    index('project_uploads_project_id_step_key_idx').on(
+      t.projectId,
+      t.stepKey,
+    ),
     uniqueIndex('project_uploads_project_upload_uidx').on(
       t.projectId,
       t.uploadId,

@@ -88,6 +88,16 @@ export async function ProjectTimeline({ events, locale }: ProjectTimelineProps) 
               : t('timeline.identification_confirmed');
             break;
           }
+          case 'guide_created':
+          case 'guide_saved':
+            sentence = t('timeline.guide_created');
+            break;
+          case 'step_done':
+            sentence = t('timeline.step_done');
+            break;
+          case 'stopped':
+            sentence = t('timeline.stopped');
+            break;
           default:
             sentence = t('timeline.other');
             break;
