@@ -4,7 +4,7 @@
 
 ## Now
 
-- **16-visuals**: review asked for changes; round 1; Opus fixes used 0 of 3; last change 2026-12-17 17:25
+- **16-visuals**: review asked for changes; round 1; Opus fixes used 0 of 3; last change 2026-12-17 17:25. **Waiting:** Fix due (Opus 5.5, high effort, fix 1 of 3): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, th
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
 - **65-lesson-picture-slots**: waiting for review; round 1; Opus fixes used 0 of 3; last change 2026-12-17 17:08
 - **Can start on GitHub** (dependencies approved, not started): 29-fix-library
