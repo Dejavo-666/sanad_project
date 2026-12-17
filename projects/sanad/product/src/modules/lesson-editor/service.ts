@@ -942,7 +942,11 @@ function validateLessonEditorContent(
         });
       }
     };
-    const claimsSourceEntries = collectStrings(lessonContent);
+    const claimsSourceEntries = collectStrings(lessonContent).filter(
+      // Upload ids are opaque random identifiers, not lesson text. Scanning
+      // them can turn a UUID segment such as "123A" into a false claim.
+      (entry) => !/(?:^|\.)uploadId$/.test(entry.path),
+    );
     for (const entry of claimsSourceEntries) {
       addClaimErrors(`${locale}.${entry.path}`, entry.text);
     }

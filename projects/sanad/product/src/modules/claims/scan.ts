@@ -251,11 +251,6 @@ const CHEMICAL_PPM_CONTEXT_RE = new RegExp(
   'u',
 );
 
-const ELECTRICAL_CONTEXT_RE = new RegExp(
-  `(?:^|[^\\p{L}])(?:volts?|voltage|battery|batteries|power|supply|adapter|charger|motor|circuit|outlet|socket|mains|breaker|fuse|wire|cable|dc|ac|panel|inverter|solar|relay|switch|coil|heater|pump|lamp|led|terminal|multimeter|electrical|electric|${AR_PREFIX}(?:فولت|جهد|بطارية|بطاريات|كهرباء|كهربائي|كهربائية|طاقة|محول|شاحن|محرك|موتور|دائرة|مقبس|بريز|قاطع|فيوز|سلك|كابل|كيبل|لوحة|إنفرتر|شمسي|شمسية|مرحل|مفتاح|ملف|سخان|مضخة|مصباح|أفوميتر|ملتيميتر))(?:$|[^\\p{L}])`,
-  'u',
-);
-
 const TEMPERATURE_CONTEXT_RE = new RegExp(
   `(?:^|[^\\p{L}])(?:ovens?|bak(?:e|ed|ing)|preheat(?:ed|ing)?|cook(?:ed|ing)?|roast(?:ed|ing)?|simmer(?:ing)?|boil(?:ed|ing)?|fry(?:ing)?|grill(?:ed|ing)?|heat(?:ed|ing|er)?|temp(?:erature|s)?|thermostats?|thermal|soil|seedlings?|germinat(?:e|ion)|plants?|greenhouse|water|kettle|boiler|iron|solder(?:ing)?|kiln|furnace|fridge|freezer|refrigerator|chill(?:ed|ing)?|warm(?:ed|ing|th)?|food|meat|dough|bread|ferment(?:ation|ing)?|fri(?:ed|es)|deep[-\\s]?fry(?:ing)?|cool(?:s|ed|ing|er)?|coolant|radiator|oil|milk|chicken|poultry|eggs?|fish|incubat(?:e|ed|ion|or|ing)|compost|pasteuri[sz](?:e|ed|ation|ing)|sterili[sz](?:e|ed|ation|ing)|yog(?:h)?urt|syrup|candy|jam|canning|brew(?:ing)?|${AR_PREFIX}(?:فرن|أفران|افران|خبز|طهي|طبخ|شوي|شواء|حرارة|حراره|سخونة|تسخين|تدفئة|تبريد|تجميد|غليان|ترموستات|ثرموستات|تربة|تربه|شتلة|شتلات|نبات|نباتات|إنبات|انبات|ماء|مياه|مكواة|مكواه|كاوية|كاويه|لحام|سخان|غلاية|ثلاجة|فريزر|طعام|لحم|عجين|عجينة|قلي|زيت|حليب|لبن|زبادي|دجاج|بيض|سمك|حضانة|تفقيس|سماد|كمبوست|تعقيم|بسترة|مربى|قطر)|اخبز|أخبز|يخبز|تخبز|اطبخ|اطه|اشوي|سخن|اغلي|يغلي|تغلي|ساخن|دافئ|اقل|اقلي|يقلى|تقلى|مقلي|مقلية|يبرد|تبرد)(?:$|[^\\p{L}])`,
   'u',
@@ -529,7 +524,8 @@ function buildPatternRules(): PatternRule[] {
     },
   });
 
-  // Electrical: lowercase 'v' (e.g. "12v battery", "230v mains") when an electrical word is near
+  // Electrical: lowercase 'v' (e.g. "12v battery", "230v") is a voltage
+  // without needing an electrical word nearby.
   rules.push({
     kind: 'electrical',
     priority: 82,
@@ -538,10 +534,6 @@ function buildPatternRules(): PatternRule[] {
       const start = match.index;
       const end = start + match[0].length;
       if (!hasStartBoundary(norm, start) || !hasEndBoundary(norm, end)) {
-        return null;
-      }
-      const ctx = extractWindowContext(norm, start, end);
-      if (!ELECTRICAL_CONTEXT_RE.test(ctx)) {
         return null;
       }
       const parsed = makeRangeQuantities(match[1] ?? '', match[2], 'V');

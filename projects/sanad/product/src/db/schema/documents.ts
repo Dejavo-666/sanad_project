@@ -331,9 +331,9 @@ export const visuals = pgTable(
   'visuals',
   {
     id: text('id').primaryKey(),
-    projectId: text('project_id')
-      .notNull()
-      .references((): AnyPgColumn => projects.id, { onDelete: 'cascade' }),
+    projectId: text('project_id').references((): AnyPgColumn => projects.id, {
+      onDelete: 'cascade',
+    }),
     guideId: text('guide_id').references(() => guides.id, {
       onDelete: 'cascade',
     }),
@@ -344,6 +344,7 @@ export const visuals = pgTable(
     }),
     spec: jsonb('spec').$type<Record<string, unknown>>().notNull().default({}),
     label: text('label'),
+    nameKey: text('name_key'),
     status: text('status').$type<VisualStatus>().notNull().default('pending'),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
@@ -356,5 +357,7 @@ export const visuals = pgTable(
     index('visuals_project_id_idx').on(t.projectId),
     index('visuals_guide_id_idx').on(t.guideId),
     index('visuals_upload_id_idx').on(t.uploadId),
+    index('visuals_guide_step_key_idx').on(t.guideId, t.stepKey),
+    uniqueIndex('visuals_name_key_uidx').on(t.nameKey),
   ],
 );
