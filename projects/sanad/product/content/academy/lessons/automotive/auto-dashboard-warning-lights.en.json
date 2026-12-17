@@ -48,6 +48,10 @@
         "Switch off the engine promptly if the warning is for oil pressure, coolant temperature, or a flashing engine fault.",
         "Look up the exact symbol in the owner manual from inside the cabin, and wait for the engine to cool fully before any visual check.",
         "Arrange roadside recovery or a qualified mechanic rather than restarting and driving a car with a confirmed red safety or lubrication warning."
+      ],
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Eye-level view from the driver's seat of a belted driver in a parked car, dry hand on the indicator stalk, mirror showing an empty level shoulder ahead, calm posture.", "alt": "Belted driver signalling toward a safe shoulder from the driver's seat." } },
+        { "step": 2, "picture": { "brief": "Close view of a dry hand turning the ignition key off inside a safely parked car, red warning lamp glowing on the dashboard cluster, hazard lights on, seat belt fastened.", "alt": "Hand switching off the ignition while a red dashboard warning glows." } }
       ]
     },
     {

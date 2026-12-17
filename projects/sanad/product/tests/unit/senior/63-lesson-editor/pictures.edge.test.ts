@@ -94,6 +94,9 @@ describe('senior Pictures wanted listing', () => {
       db,
       locale: 'en',
       field: 'automotive',
+      // Task 65 adds at least two picture slots to every automotive lesson,
+      // so the filtered set is larger than the default page size of 50.
+      pageSize: 200,
     });
 
     expect(filtered.items.length).toBeGreaterThan(0);
