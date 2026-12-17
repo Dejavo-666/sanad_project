@@ -1,10 +1,10 @@
 # sanad: status
 
-**22 of 65 tasks approved.** Updated 2026-12-17 12:37.
+**22 of 65 tasks approved.** Updated 2026-12-17 12:40.
 
 ## Now
 
-- **16-visuals**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-17 12:35
+- **16-visuals**: worker run failed; round 1; Opus fixes used 0 of 3; last change 2026-12-17 12:40
 - **18-records-memory**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-17 12:36
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
 - **Can start on GitHub** (dependencies approved, not started): none
@@ -32,7 +32,7 @@
 | [13-safety-claims](tasks/13-safety-claims/BRIEF.md) Safety rules and verified facts | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 7 | [round 7](tasks/13-safety-claims/round-7/REPORT.md) | [round 7](tasks/13-safety-claims/round-7/REVIEW.md) | `e0da574` |
 | [14-guide-engine](tasks/14-guide-engine/BRIEF.md) Guide engine: complete project plans | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 4 | [round 4](tasks/14-guide-engine/round-4/REPORT.md) | [round 4](tasks/14-guide-engine/round-4/REVIEW.md) | `a3bbde7` |
 | [15-workspace](tasks/15-workspace/BRIEF.md) Project workspace: follow the guide step by step | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/15-workspace/round-3/REPORT.md) | [round 3](tasks/15-workspace/round-3/REVIEW.md) | `18126ff` |
-| [16-visuals](tasks/16-visuals/BRIEF.md) Pictures for every step | Worker busy on GitHub | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
+| [16-visuals](tasks/16-visuals/BRIEF.md) Pictures for every step | Worker run failed | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
 | [17-live-assistant](tasks/17-live-assistant/BRIEF.md) Live help during a step | Not started | - | 0 | - | - |  |
 | [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | Worker busy on GitHub | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
 | [19-irrigation](tasks/19-irrigation/BRIEF.md) Farm planner and irrigation design | Not started | - | 0 | - | - |  |
