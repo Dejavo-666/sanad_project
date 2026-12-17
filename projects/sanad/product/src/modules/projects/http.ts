@@ -1,5 +1,6 @@
 import 'server-only';
 import { NextResponse } from 'next/server';
+import { z } from 'zod';
 import type { Db } from '@/db/client';
 import { AppError } from '@/lib/errors';
 import { createAi } from '@/server/ai';
@@ -146,7 +147,7 @@ export function createProjectUploadsPostRoute(deps: ProjectsRouteDeps = {}) {
         user.id,
         requireId(params),
         body.uploadIds,
-        { db: deps.db },
+        { db: deps.db, stepKey: body.stepKey ?? null },
       );
     },
   );
@@ -161,6 +162,38 @@ export function createProjectEventsGetRoute(deps: ProjectsRouteDeps = {}) {
           db: deps.db,
         }),
       };
+    },
+  );
+}
+
+const projectEventPostSchema = z
+  .object({
+    type: z.literal('stopped'),
+    guideId: z.string().trim().min(1).max(200).nullable().optional(),
+    stepKey: z.string().trim().min(1).max(200).nullable().optional(),
+    reason: z.string().trim().max(500).nullable().optional(),
+  })
+  .strict();
+
+export function createProjectEventsPostRoute(deps: ProjectsRouteDeps = {}) {
+  return apiRoute(
+    {
+      auth: 'user',
+      body: projectEventPostSchema,
+      getSession: deps.getSession,
+    },
+    async ({ user, params, body }) => {
+      const { recordStopped } = await import('@/modules/guides/progress');
+      return recordStopped(
+        user.id,
+        requireId(params),
+        {
+          guideId: body.guideId ?? null,
+          stepKey: body.stepKey ?? null,
+          reason: body.reason ?? null,
+        },
+        { db: deps.db },
+      );
     },
   );
 }

@@ -490,11 +490,15 @@ export async function deleteProject(
   return { deleted: true, id: projectId };
 }
 
+export type AddProjectUploadsOptions = ProjectsServiceOptions & {
+  stepKey?: string | null;
+};
+
 export async function addProjectUploads(
   userId: string,
   projectId: string,
   uploadIds: readonly string[],
-  opts: ProjectsServiceOptions = {},
+  opts: AddProjectUploadsOptions = {},
 ): Promise<{ uploads: ProjectDetailView['uploads'] }> {
   const db = opts.db ?? (await getDb());
 
@@ -530,9 +534,13 @@ export async function addProjectUploads(
     );
   const existingIds = new Set(existingRows.map((row_) => row_.uploadId));
   const newIds = uniqueIds.filter((uploadId) => !existingIds.has(uploadId));
+  const stepKey =
+    typeof opts.stepKey === 'string' && opts.stepKey.trim().length > 0
+      ? opts.stepKey.trim().slice(0, 200)
+      : null;
+  const now = new Date();
 
   if (newIds.length > 0) {
-    const now = new Date();
     await db
       .insert(projectUploads)
       .values(
@@ -540,12 +548,25 @@ export async function addProjectUploads(
           id: crypto.randomUUID(),
           projectId,
           uploadId,
+          stepKey,
           createdAt: now,
         })),
       )
       .onConflictDoNothing();
 
     await insertEvent(db, projectId, 'photos_added', { count: newIds.length });
+  }
+
+  if (stepKey !== null && uniqueIds.length > 0) {
+    await db
+      .update(projectUploads)
+      .set({ stepKey })
+      .where(
+        and(
+          eq(projectUploads.projectId, projectId),
+          inArray(projectUploads.uploadId, uniqueIds),
+        ),
+      );
   }
 
   return { uploads: (await getProject(userId, projectId, opts)).uploads };

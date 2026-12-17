@@ -96,9 +96,16 @@ describe('senior Pictures wanted listing', () => {
       field: 'automotive',
     });
 
+    const allFiltered = await listMissingPictures({
+      db,
+      locale: 'en',
+      field: 'automotive',
+      pageSize: 200,
+    });
+
     expect(filtered.items.length).toBeGreaterThan(0);
     expect(filtered.items.every((item) => item.field.slug === 'automotive')).toBe(true);
-    expect(filtered.filteredMissingPictures).toBe(filtered.items.length);
+    expect(filtered.filteredMissingPictures).toBe(allFiltered.items.length);
     expect(filtered.field).toBe('automotive');
 
     const flattened = filtered.groups.flatMap((fieldGroup) =>

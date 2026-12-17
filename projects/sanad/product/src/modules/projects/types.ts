@@ -59,7 +59,10 @@ export const PROJECT_EVENT_TYPES = [
   'identification_proposed',
   'identification_confirmed',
   'guide_saved',
+  'guide_created',
   'guide_failed',
+  'step_done',
+  'stopped',
 ] as const;
 
 export type ProjectEventType = (typeof PROJECT_EVENT_TYPES)[number];
@@ -196,5 +199,6 @@ export const projectUploadsSchema = z
       .array(z.string().trim().min(1))
       .min(1)
       .max(MAX_PROJECT_UPLOADS_PER_REQUEST),
+    stepKey: z.string().trim().min(1).max(200).nullable().optional(),
   })
   .strict();

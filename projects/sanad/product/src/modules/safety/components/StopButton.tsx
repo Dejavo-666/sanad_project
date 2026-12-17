@@ -14,6 +14,9 @@ export type StopButtonProps = {
   className?: string;
   label?: string;
   size?: 'md' | 'lg';
+  projectId?: string;
+  guideId?: string;
+  stepKey?: string;
 };
 
 export function StopButton({
@@ -22,9 +25,23 @@ export function StopButton({
   className,
   label,
   size = 'md',
+  projectId,
+  guideId,
+  stepKey,
 }: StopButtonProps) {
   const t = useTranslations('safety');
   const [open, setOpen] = useState(false);
+
+  const handleOpen = () => {
+    setOpen(true);
+    if (projectId) {
+      void fetch(`/api/projects/${encodeURIComponent(projectId)}/events`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'stopped', guideId, stepKey }),
+      }).catch(() => undefined);
+    }
+  };
 
   return (
     <>
@@ -33,7 +50,7 @@ export function StopButton({
         variant="danger"
         size={size}
         className={cn(className)}
-        onClick={() => setOpen(true)}
+        onClick={handleOpen}
         data-testid="stop-button"
       >
         <OctagonAlert aria-hidden="true" className="h-4 w-4 shrink-0" />
