@@ -51,6 +51,25 @@ Keep each line short; add the task number in brackets.
 14. Weakening a check: `.skip`, `eslint-disable`, `@ts-ignore`, a lower limit. The guard flags these; give the reason
     or do not do it. [12, 15]
 
+## What testers missed
+Testers passed work that reviews then sent back. Test for these in every task they fit.
+15. **Testing the shape, not the meaning.** Tests checked that labels stay inside a picture and do not overlap each
+   other, but not that a label is clear of lines and arrows, or that a marker sits on the side it names. Test what a
+   picture or output means, and look at a rendered picture in English and Arabic. [16]
+16. **One example per rule.** Each fix attempt tested one more Arabic refusal form, so each fix covered only that form
+   and the loop ran out (ف/و in front, pronoun on تقديم, then ة to ت on مساعدة). When a word or phrase check misses one
+   form, test the whole set at once in one table test: prefixes, every pronoun, ة/ت, harakat, tatweel, hidden marks,
+   other common wordings, and look-alikes that must not match. [18]
+17. **New lint warnings counted as a pass.** An unused variable or constant left by the change passes lint with 0
+   errors (`problemsFromInput`, `ELECTRICAL_CONTEXT_RE`). Compare the warning count with main; remove new unused code.
+   [16, 18]
+18. **Numbers and units in Arabic text not checked as shown.** A Latin unit or list number in right-to-left text shows
+   as "cm 40" or "العرض .1". Test the Arabic string as shown: Arabic unit words, or bidi marks around the number. [16]
+19. **New screens tested in English on desktop only.** Run each new browser flow in Arabic and on phone and tablet
+   too. [16, 18]
+20. **A test that skips quietly** (for example when Python is missing) proves nothing in CI. Make the skip visible, or
+   fail when the tool is missing in CI. [18]
+
 ## Added by reviews
 - Arabic words ending in ة change it to ت before an attached pronoun (مساعدة, مساعدته, مساعدتك): matching the bare word plus a suffix misses them. Normalise with the shared `normalizeSafetyText` and list the ت-forms with every pronoun (ك ه ها هم هن كم كما كن ي نا), with tests for each. [18]
 - An Arabic phrase check that starts at a word (لا, لم) misses it when ف or و is attached in front (فلا، ولا): allow the attached conjunction before the first word, with a test. [18]
