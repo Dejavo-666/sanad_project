@@ -5,7 +5,7 @@
 ## Now
 
 - **16-visuals**: worker run failed; round 1; Opus fixes used 0 of 3; last change 2026-12-17 12:40. **Waiting:** the worker run failed on GitHub after its restarts. It needs the supervisor.
-- **18-records-memory**: worker run failed; round 1; Opus fixes used 0 of 3; last change 2026-12-17 12:42
+- **18-records-memory**: worker run failed; round 1; Opus fixes used 0 of 3; last change 2026-12-17 12:42. **Waiting:** the worker run failed on GitHub after its restarts. It needs the supervisor.
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2 65-lesson-picture-slots
