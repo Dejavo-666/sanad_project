@@ -25,7 +25,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 14-guide-engine | 14 | 0 | 0 | 0.00 | 0.00 | 244 | Claude (plan not recorded), OpenCode Go plan |
 | 15-workspace | 15 | 131,684,790 | 764,976 | 0.00 | 2.50 | 233 | Duet credit (owner's main chat; tokens not recorded), OpenCode Go plan |
 | 16-visuals | 14 | 133,187,211 | 857,175 | 1.10 | 2.19 | 294 | DeepSeek API, Duet credit |
-| 17-live-assistant | 4 | 95,274,789 | 527,368 | 0.77 | 1.53 | 115 | DeepSeek API |
+| 17-live-assistant | 6 | 107,125,364 | 660,897 | 0.92 | 1.84 | 149 | DeepSeek API |
 | 18-records-memory | 11 | 96,907,569 | 595,970 | 0.86 | 1.72 | 200 | DeepSeek API, Duet credit |
 | 19-irrigation | 4 | 81,563,688 | 609,169 | 0.74 | 1.49 | 150 | DeepSeek API |
 | 29-fix-library | 3 | 131,529,411 | 558,931 | 0.87 | 1.75 | 148 | DeepSeek API |
@@ -188,6 +188,8 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 17-live-assistant | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 20:40 UTC | 31 | 15933180 | 129676 | 0.1603 | DeepSeek API | 0.3206 | finished; checks FAILED |
 | 17-live-assistant | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 21:38 UTC | 28 | 18251728 | 81017 | 0.1461 | DeepSeek API | 0.2922 | finished; checks FAILED |
 | 17-live-assistant | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 22:07 UTC | 3 | 1570986 | 26778 | 0.0389 | DeepSeek API | 0.0778 | finished; checks FAILED |
+| 17-live-assistant | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-17 22:30 UTC | 30 | 9859541 | 89308 | 0.1065 | DeepSeek API | 0.2129 | finished; checks FAILED |
+| 17-live-assistant | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 23:02 UTC | 4 | 1991034 | 44221 | 0.0475 | DeepSeek API | 0.0951 | finished; checks FAILED |
 | 18-records-memory | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~25 | ~420000 | ~14000 |  | Duet credit |  | CHANGES REQUIRED |
 | 18-records-memory | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 13:16 UTC | 63 | 74105570 | 305491 | 0.4668 | DeepSeek API | 0.9337 | finished; checks FAILED |
 | 18-records-memory | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 14:20 UTC | 33 | 15085863 | 127654 | 0.1623 | DeepSeek API | 0.3246 | finished; checks FAILED |
