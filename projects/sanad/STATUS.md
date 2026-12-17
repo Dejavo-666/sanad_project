@@ -1,13 +1,13 @@
 # sanad: status
 
-**22 of 65 tasks approved.** Updated 2026-12-17 09:57.
+**22 of 65 tasks approved.** Updated 2026-12-17 12:32.
 
 ## Now
 
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
 - **Can start on GitHub** (dependencies approved, not started): 16-visuals 18-records-memory
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2 65-lesson-picture-slots
-- **Orchestrator session:** none
+- **Orchestrator session:** Build Sanad phase 3 tasks since 2026-12-17 12:32 UTC
 
 [Accounts](ACCOUNTS.md) | [Plan](PLAN.md) | [Finished product](product/) | [Handoff note](HANDOFF.md) | [Usage](USAGE.md)
 
