@@ -193,6 +193,7 @@ fix_note() { # project, task, round base, earlier work, artifacts folder, this a
   echo; echo "### How to work in this attempt"
   echo "1. Fix only the problems above. Do not rewrite, reorganise or re-check work that no problem names; it stays as it is."
   echo "2. Read only the files the problems point to, and what they call."
+  echo "   Every place of a problem counts, not only the one named (the owner's rule, 17 December 2026): before you fix a problem, use your search tool on the whole product folder for every place it appears (the same code, the same pattern, the same text), and list them all in REPORT.md. If several places share one helper or component, fix that shared place, not each spot. A problem is fixed only when a new search finds no place left; in REPORT.md, list each place with how it was fixed."
   if [ "$checks" = yes ]; then
     echo "3. Test only your fixes, with the quick check. First write the test files to run, one per line, relative to the product folder, in .handoff/QUICK-TESTS.txt: the test files named above and the tests of the code you changed (for example tests/unit/guides/progress.test.ts). Then type wf-check, exactly as before."
     echo "   With that file, wf-check runs the typecheck, the lint and only those tests, not the build or the other tests. Do not delete the file to get the full checks: GitHub runs every check once more at the end of this attempt."
