@@ -24,7 +24,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 13-safety-claims | 17 | 0 | 0 | 0.00 | 0.00 | 122 | Claude (plan not recorded), OpenCode Go plan |
 | 14-guide-engine | 14 | 0 | 0 | 0.00 | 0.00 | 244 | Claude (plan not recorded), OpenCode Go plan |
 | 15-workspace | 15 | 131,684,790 | 764,976 | 0.00 | 2.50 | 233 | Duet credit (owner's main chat; tokens not recorded), OpenCode Go plan |
-| 16-visuals | 12 | 132,337,211 | 841,175 | 1.10 | 2.19 | 259 | DeepSeek API, Duet credit |
+| 16-visuals | 13 | 133,037,211 | 851,175 | 1.10 | 2.19 | 279 | DeepSeek API, Duet credit |
 | 18-records-memory | 11 | 96,907,569 | 595,970 | 0.86 | 1.72 | 200 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -179,6 +179,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 16-visuals | 1 | 3 (fresh pass) | fresh tester | deepseek/deepseek-flash | 2026-12-17 16:41 UTC | 3 | 874648 | 19987 | 0.0294 | DeepSeek API | 0.0587 | finished |
 | 16-visuals | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~35 | ~1300000 | ~18000 |  | Duet credit |  | APPROVED |
 | 16-visuals | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 17:46 | ~25 | ~1500000 | ~20000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 16-visuals | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 18:30 | ~20 | ~700000 | ~10000 |  | Duet credit |  | fix of round 2, recorded as this round |
 | 18-records-memory | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~25 | ~420000 | ~14000 |  | Duet credit |  | CHANGES REQUIRED |
 | 18-records-memory | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 13:16 UTC | 63 | 74105570 | 305491 | 0.4668 | DeepSeek API | 0.9337 | finished; checks FAILED |
 | 18-records-memory | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 14:20 UTC | 33 | 15085863 | 127654 | 0.1623 | DeepSeek API | 0.3246 | finished; checks FAILED |
