@@ -105,11 +105,34 @@ export function normalizeModelKey(
 export const normalizeFixModelKey = normalizeModelKey;
 export const buildModelKey = normalizeModelKey;
 
+const FIX_ARABIC_DIACRITICS_RE =
+  /[\u0610-\u061A\u0640\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED]/g;
+const FIX_INVISIBLE_RE =
+  /[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
+const FIX_ARABIC_INDIC_DIGITS_RE = /[\u0660-\u0669]/g;
+const FIX_PERSIAN_DIGITS_RE = /[\u06F0-\u06F9]/g;
+
+function foldFixDigits(value: string): string {
+  return value
+    .replace(FIX_ARABIC_INDIC_DIGITS_RE, (digit) =>
+      String(digit.charCodeAt(0) - 0x0660),
+    )
+    .replace(FIX_PERSIAN_DIGITS_RE, (digit) =>
+      String(digit.charCodeAt(0) - 0x06F0),
+    );
+}
+
 export function normalizeFixProductType(value: string | null | undefined): string {
-  return (value ?? '')
-    .normalize('NFKC')
-    .toLowerCase()
-    .replace(/[\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g, '')
+  return foldFixDigits((value ?? '').normalize('NFKC').toLowerCase())
+    .replace(FIX_INVISIBLE_RE, '')
+    .replace(FIX_ARABIC_DIACRITICS_RE, '')
+    .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/\u0624/g, '\u0648')
+    .replace(/\u0626/g, '\u064A')
+    .replace(/\u06CC/g, '\u064A')
+    .replace(/\u06A9/g, '\u0643')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
     .replace(/\s+/g, ' ');

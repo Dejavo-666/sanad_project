@@ -535,7 +535,9 @@ function stripUrls(text: string, allowedDomains: readonly string[]): string {
       ? `https://${trimmed}`
       : trimmed.startsWith('//')
         ? `https:${trimmed}`
-        : trimmed;
+        : /^[a-z][a-z0-9+.-]*:/i.test(trimmed)
+          ? trimmed
+          : `https://${trimmed}`;
     try {
       const parsed = new URL(candidate);
       if (isAllowed(parsed.hostname)) {
@@ -551,6 +553,9 @@ function stripUrls(text: string, allowedDomains: readonly string[]): string {
   const protocolRelativeRe =
     /(?<!:)\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d+)?(?:\/[^\s<>"')\]]*)?/gi;
   result = result.replace(protocolRelativeRe, cleanUrl);
+  const bareDomainRe =
+    /(?<![\p{L}\p{N}@._\/-])(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?\.)+[\p{L}]{2,24}(?::\d{1,5})?(?:\/[^\s<>"')\]]*)?/giu;
+  result = result.replace(bareDomainRe, cleanUrl);
   return result;
 }
 
@@ -560,20 +565,52 @@ function stripEmailsAndPhones(text: string): string {
     /[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/gi,
     '',
   );
+  const digit = '[0-9\u0660-\u0669\u06F0-\u06F9]';
+  const zero = '[0\u0660\u06F0]';
+  const digitAndSeparators =
+    '[0-9\u0660-\u0669\u06F0-\u06F9\\s().\\-\\u060C\\u066B\\u066C\\u2010-\\u2015]';
+  const separators = '[\\s.\\-\\u2010-\\u2015]';
   const phonePatterns = [
-    /(?:\+|00)[0-9\u0660-\u0669\u06F0-\u06F9][0-9\u0660-\u0669\u06F0-\u06F9\s().\-]{6,}[0-9\u0660-\u0669\u06F0-\u06F9]/g,
-    /(?<![0-9\u0660-\u0669\u06F0-\u06F9])0[0-9\u0660-\u0669\u06F0-\u06F9][0-9\u0660-\u0669\u06F0-\u06F9\s().\-]{6,}[0-9\u0660-\u0669\u06F0-\u06F9](?![0-9\u0660-\u0669\u06F0-\u06F9])/g,
-    /(?<![\d\u0660-\u0669\u06F0-\u06F9])\(\s*[0-9\u0660-\u0669\u06F0-\u06F9]{2,5}\s*\)[\s.\-]*[0-9\u0660-\u0669\u06F0-\u06F9]{3,4}[\s.\-]*[0-9\u0660-\u0669\u06F0-\u06F9]{3,4}(?![\d\u0660-\u0669\u06F0-\u06F9])/g,
-    /(?<![0-9\u0660-\u0669\u06F0-\u06F9])[0-9\u0660-\u0669\u06F0-\u06F9]{3}[-.\s][0-9\u0660-\u0669\u06F0-\u06F9]{3}[-.\s][0-9\u0660-\u0669\u06F0-\u06F9]{4}(?![0-9\u0660-\u0669\u06F0-\u06F9])/g,
-    /(?<![0-9\u0660-\u0669\u06F0-\u06F9])[0-9\u0660-\u0669\u06F0-\u06F9]{2,4}(?:[-.\s][0-9\u0660-\u0669\u06F0-\u06F9]{3,4}){2}(?![0-9\u0660-\u0669\u06F0-\u06F9])/g,
+    new RegExp(
+      `(?<!${digit})(?:\\+|${zero}{2})${digit}${digitAndSeparators}{6,}${digit}(?!${digit})`,
+      'g',
+    ),
+    new RegExp(
+      `(?<!${digit})${zero}${digit}${digitAndSeparators}{6,}${digit}(?!${digit})`,
+      'g',
+    ),
+    new RegExp(
+      `(?<!${digit})\\(\\s*${digit}{2,5}\\s*\\)${separators}*${digit}{3,4}${separators}*${digit}{3,4}(?!${digit})`,
+      'g',
+    ),
+    new RegExp(
+      `(?<!${digit})${digit}{3}${separators}${digit}{3}${separators}${digit}{4}(?!${digit})`,
+      'g',
+    ),
+    new RegExp(
+      `(?<!${digit})${digit}{2,4}(?:${separators}${digit}{3,4}){2}(?!${digit})`,
+      'g',
+    ),
   ];
+  const digitRe = new RegExp(digit, 'g');
   for (const pattern of phonePatterns) {
     result = result.replace(pattern, (match) => {
-      const digits = match.match(/[0-9\u0660-\u0669\u06F0-\u06F9]/g)?.length ?? 0;
+      const digits = match.match(digitRe)?.length ?? 0;
       return digits >= 7 ? '' : match;
     });
   }
   return result;
+}
+
+function foldDigitsToAscii(value: string): string {
+  return value
+    .replace(/[\u0660-\u0669]/g, (digit) =>
+      String(digit.charCodeAt(0) - 0x0660),
+    )
+    .replace(/[\u06F0-\u06F9]/g, (digit) =>
+      String(digit.charCodeAt(0) - 0x06F0),
+    )
+    .replace(/[\u066B\u060C\u066C]/g, '.');
 }
 
 const DIGIT_CLASSES: Readonly<Record<string, string>> = {
@@ -654,13 +691,13 @@ function maskMeasurementText(
     const numberPattern = localizedNumberPattern(valueText);
     if (unitPatterns.length > 0) {
       const pattern = new RegExp(
-        `(?<![\\p{L}\\d])${numberPattern}(?:[.,\u066B\u060C]0+)?\\s*(?:${unitPatterns.join('|')})(?![\\p{L}])`,
+        `(?<![\\p{L}\\p{N}])${numberPattern}(?:[.,\u066B\u060C][0\u0660\u06F0]+)?\\s*(?:${unitPatterns.join('|')})(?![\\p{L}\\p{N}])`,
         'giu',
       );
       result = result.replace(pattern, '{{check}}');
     }
     const barePattern = new RegExp(
-      `(?<![\\p{L}\\p{N}.,\u066B\u060C])${numberPattern}(?:[.,\u066B\u060C]\\d+)?(?![\\p{L}\\p{N}]|[.,\u066B\u060C]\\d)`,
+      `(?<![\\p{L}\\p{N}.,\u066B\u060C])${numberPattern}(?:[.,\u066B\u060C][0-9\u0660-\u0669\u06F0-\u06F9]+)?(?![\\p{L}\\p{N}]|[.,\u066B\u060C][0-9\u0660-\u0669\u06F0-\u06F9])`,
       'giu',
     );
     result = result.replace(barePattern, '{{check}}');
@@ -729,11 +766,10 @@ function cleanTextWithSensitive(
   }
   for (const factValue of sensitive.factValues ?? []) {
     const trimmed = factValue.trim();
-    if (trimmed.length < 2) continue;
-    const numericFact = /^-?\d+(?:\.\d+)?$/.test(trimmed);
-    const valueSource = numericFact
-      ? localizedNumberPattern(trimmed)
-      : escapeRegExp(trimmed);
+    if (trimmed.length === 0) continue;
+    const folded = foldDigitsToAscii(trimmed);
+    const numericFact = /^-?\d+(?:\.\d+)?$/.test(folded);
+    const valueSource = localizedNumberPattern(folded);
     const leftBoundary = numericFact ? '\\p{N}' : '\\p{L}\\p{N}';
     const rightBoundary = numericFact ? '\\p{N}' : '\\p{L}\\p{N}';
     const valuePattern = new RegExp(
@@ -1013,7 +1049,7 @@ export async function captureFixFromGuide(
       .filter((value) => value.length >= 4),
     factValues: factRows
       .map((row) => (typeof row.value === 'string' ? row.value.trim() : ''))
-      .filter((value) => value.length >= 2),
+      .filter((value) => value.length >= 1),
     measurements,
     allowedDomains,
   };

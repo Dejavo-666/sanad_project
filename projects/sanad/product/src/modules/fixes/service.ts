@@ -1,6 +1,6 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { and, desc, eq, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import {
   fixLibrary,
@@ -467,13 +467,14 @@ export async function shouldShowFirstGuideShareNotice(
   if (!share) {
     return false;
   }
-  const rows = await db
+  const [earliest] = await db
     .select({ projectId: guides.projectId })
     .from(guides)
     .innerJoin(projects, eq(guides.projectId, projects.id))
-    .where(and(eq(projects.userId, userId), eq(guides.status, 'ready')));
-  const projectIds = new Set(rows.map((row) => row.projectId));
-  return projectIds.size <= 1 && projectIds.has(projectId);
+    .where(and(eq(projects.userId, userId), eq(guides.status, 'ready')))
+    .orderBy(asc(guides.createdAt), asc(guides.id))
+    .limit(1);
+  return earliest?.projectId === projectId;
 }
 
 export async function shouldShowFirstGuideShareNoticeForProject(

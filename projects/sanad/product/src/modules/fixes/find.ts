@@ -178,9 +178,17 @@ const EXTRA_CONCEPT_PATTERNS: ReadonlyArray<{
   },
 ];
 
+const INVISIBLE_FIX_MARKS_RE =
+  /[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
+
+function stripInvisibleFixMarks(text: string): string {
+  return text.normalize('NFKC').replace(INVISIBLE_FIX_MARKS_RE, '');
+}
+
 function extractFixConcepts(text: string): string[] {
-  const values = new Set<string>(extractConcepts(text));
-  const normalized = normalizeSearch(text.normalize('NFKC'));
+  const cleaned = stripInvisibleFixMarks(text);
+  const values = new Set<string>(extractConcepts(cleaned));
+  const normalized = normalizeSearch(cleaned);
   for (const { concept, patterns } of EXTRA_CONCEPT_PATTERNS) {
     if (patterns.some((pattern) => pattern.test(normalized))) {
       values.add(concept);
@@ -190,8 +198,10 @@ function extractFixConcepts(text: string): string[] {
 }
 
 export function semanticFixSimilarity(leftText: string, rightText: string): number {
-  const leftConcepts = extractFixConcepts(leftText);
-  const rightConcepts = extractFixConcepts(rightText);
+  const leftCleaned = stripInvisibleFixMarks(leftText);
+  const rightCleaned = stripInvisibleFixMarks(rightText);
+  const leftConcepts = extractFixConcepts(leftCleaned);
+  const rightConcepts = extractFixConcepts(rightCleaned);
   let conceptScore = 0;
   if (leftConcepts.length > 0 && rightConcepts.length > 0) {
     const rightSet = new Set(rightConcepts);
@@ -204,8 +214,8 @@ export function semanticFixSimilarity(leftText: string, rightText: string): numb
       ? Math.min(1, coverage + 0.35)
       : coverage * 0.35;
   }
-  const leftWords = tokenizeMeaningWords(leftText);
-  const rightWords = tokenizeMeaningWords(rightText);
+  const leftWords = tokenizeMeaningWords(leftCleaned);
+  const rightWords = tokenizeMeaningWords(rightCleaned);
   const wordScore = jaccardSimilarity(leftWords, rightWords);
   return Math.max(conceptScore, wordScore);
 }
@@ -311,18 +321,19 @@ function projectQueryText(input: {
   symptoms: readonly string[];
   categorySlug: string | null;
 }): string {
-  return [
-    input.description,
-    input.product?.itemType ?? '',
-    input.product?.manufacturer ?? '',
-    input.product?.model ?? '',
-    ...(input.product?.searchTerms ?? []),
-    ...input.symptoms,
-    input.categorySlug ?? '',
-  ]
-    .filter((part) => typeof part === 'string' && part.trim().length > 0)
-    .join('\n')
-    .slice(0, 6000);
+  return stripInvisibleFixMarks(
+    [
+      input.description,
+      input.product?.itemType ?? '',
+      input.product?.manufacturer ?? '',
+      input.product?.model ?? '',
+      ...(input.product?.searchTerms ?? []),
+      ...input.symptoms,
+      input.categorySlug ?? '',
+    ]
+      .filter((part) => typeof part === 'string' && part.trim().length > 0)
+      .join('\n'),
+  ).slice(0, 6000);
 }
 
 export async function findReusableFix(
