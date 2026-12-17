@@ -1,11 +1,12 @@
 # sanad: status
 
-**22 of 65 tasks approved.** Updated 2026-12-17 12:32.
+**22 of 65 tasks approved.** Updated 2026-12-17 12:35.
 
 ## Now
 
+- **16-visuals**: worker busy on the computer; round 1; Opus fixes used 0 of 3; last change 2026-12-17 12:35
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
-- **Can start on GitHub** (dependencies approved, not started): 16-visuals 18-records-memory
+- **Can start on GitHub** (dependencies approved, not started): 18-records-memory
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2 65-lesson-picture-slots
 - **Orchestrator session:** Build Sanad phase 3 tasks since 2026-12-17 12:32 UTC
 
@@ -30,7 +31,7 @@
 | [13-safety-claims](tasks/13-safety-claims/BRIEF.md) Safety rules and verified facts | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 7 | [round 7](tasks/13-safety-claims/round-7/REPORT.md) | [round 7](tasks/13-safety-claims/round-7/REVIEW.md) | `e0da574` |
 | [14-guide-engine](tasks/14-guide-engine/BRIEF.md) Guide engine: complete project plans | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 4 | [round 4](tasks/14-guide-engine/round-4/REPORT.md) | [round 4](tasks/14-guide-engine/round-4/REVIEW.md) | `a3bbde7` |
 | [15-workspace](tasks/15-workspace/BRIEF.md) Project workspace: follow the guide step by step | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/15-workspace/round-3/REPORT.md) | [round 3](tasks/15-workspace/round-3/REVIEW.md) | `18126ff` |
-| [16-visuals](tasks/16-visuals/BRIEF.md) Pictures for every step | Not started | - | 0 | - | - |  |
+| [16-visuals](tasks/16-visuals/BRIEF.md) Pictures for every step | Worker busy | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
 | [17-live-assistant](tasks/17-live-assistant/BRIEF.md) Live help during a step | Not started | - | 0 | - | - |  |
 | [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | Not started | - | 0 | - | - |  |
 | [19-irrigation](tasks/19-irrigation/BRIEF.md) Farm planner and irrigation design | Not started | - | 0 | - | - |  |
