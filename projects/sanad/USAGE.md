@@ -84,9 +84,9 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 15-workspace | 2 | cloud reviewer (Claude) | reviewer fix | 17 Dec 09:13 | 09:13 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 15-workspace | 3 | cloud reviewer (Claude) | reviewer fix | 17 Dec 09:43 | 09:43 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 18-records-memory | 1 | opencode deepseek/deepseek-v4-pro (GitHub) | worker | 17 Dec 15:42 | 15:50 | 8 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
-| 16-visuals | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 17 Dec 16:37 | 16:44 | 7 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
-| 18-records-memory | 2 | cloud reviewer (Claude) | reviewer fix | 17 Dec 16:41 | 16:41 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | 16 r1 | ok |
-| 65-lesson-picture-slots | 1 |  | worker |  |  |  | no Gemini | no Gemini | no Gemini | no Gemini | none | not finished |
+| 65-lesson-picture-slots | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 17 Dec 15:56 | 16:54 | 58 | no Gemini | no Gemini | no Gemini | no Gemini | 16 r1 | ok |
+| 16-visuals | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 17 Dec 16:37 | 16:44 | 7 | no Gemini | no Gemini | no Gemini | no Gemini | 65 r1 | ok |
+| 18-records-memory | 2 | cloud reviewer (Claude) | reviewer fix | 17 Dec 16:41 | 16:41 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | 65 r1, 16 r1 | ok |
 
 ## Totals per task
 
@@ -133,3 +133,4 @@ because use is counted against the plan's allowance instead.
 | 15-workspace | 10 | 132,449,766 | 4,058,214 | 0.0000 |
 | 16-visuals | 9 | 126,710,386 | 2,501,490 | 1.0958 |
 | 18-records-memory | 8 | 96,145,539 | 1,745,283 | 0.8589 |
+| 65-lesson-picture-slots | 5 | 37,055,029 | 1,428,277 | 0.4578 |

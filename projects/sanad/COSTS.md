@@ -33,7 +33,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 61-font-choice | 5 | 0 | 0 | 0.00 | 0.00 | 49 | Claude (plan not recorded), OpenCode Go plan |
 | 62-lesson-media | 9 | 0 | 0 | 0.00 | 0.00 | 196 | Claude (plan not recorded), OpenCode Go plan |
 | 63-lesson-editor | 12 | 0 | 0 | 0.00 | 0.00 | 302 | Claude (plan not recorded), OpenCode Go plan |
-| 65-lesson-picture-slots | 4 | 29,336,530 | 229,063 | 0.36 | 0.71 | 54 | DeepSeek API |
+| 65-lesson-picture-slots | 5 | 36,751,158 | 303,871 | 0.46 | 0.92 | 67 | DeepSeek API |
 
 ## Every run
 
@@ -245,3 +245,4 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 65-lesson-picture-slots | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 15:29 UTC | 14 | 12463103 | 109198 | 0.1523 | DeepSeek API | 0.3047 | finished; checks FAILED |
 | 65-lesson-picture-slots | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 15:56 UTC | 23 | 5562061 | 32008 | 0.0586 | DeepSeek API | 0.1172 | finished; checks PASSED |
 | 65-lesson-picture-slots | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 16:21 UTC | 1 | 694918 | 7928 | 0.0175 | DeepSeek API | 0.0351 | finished; checks PASSED |
+| 65-lesson-picture-slots | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 16:41 UTC | 13 | 7414628 | 74808 | 0.1007 | DeepSeek API | 0.2013 | finished |
