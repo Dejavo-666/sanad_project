@@ -211,6 +211,9 @@ function toProjectView(
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
     completedAt: row.completedAt ? row.completedAt.toISOString() : null,
+    outcome: row.outcome,
+    outcomeNotes: row.outcomeNotes,
+    rating: row.rating,
   };
 }
 

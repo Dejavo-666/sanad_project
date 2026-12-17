@@ -1,5 +1,6 @@
 // Shared by server runtime and CLI scripts under scripts/, so this file intentionally omits 'server-only'.
 import {
+  boolean,
   doublePrecision,
   index,
   integer,
@@ -241,6 +242,7 @@ export const projectRecords = pgTable(
       .notNull()
       .references(() => user.id, { onDelete: 'cascade' }),
     summary: jsonb('summary').$type<Record<string, unknown>>().notNull(),
+    hidden: boolean('hidden').notNull().default(false),
     embedding: vector('embedding', { dimensions: 768 }),
     search: tsvector('search'),
     createdAt: timestamp('created_at', { withTimezone: true })
@@ -252,10 +254,44 @@ export const projectRecords = pgTable(
   },
   (t) => [
     index('project_records_user_id_idx').on(t.userId),
+    index('project_records_user_id_hidden_idx').on(t.userId, t.hidden),
     index('project_records_search_gin_idx').using('gin', t.search),
     index('project_records_embedding_hnsw_idx').using(
       'hnsw',
       t.embedding.op('vector_cosine_ops'),
+    ),
+  ],
+);
+
+export const maintenanceReminders = pgTable(
+  'maintenance_reminders',
+  {
+    id: text('id').primaryKey(),
+    projectId: text('project_id')
+      .notNull()
+      .references(() => projects.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    itemKey: text('item_key').notNull(),
+    text: text('text').notNull(),
+    dueDate: text('due_date').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    index('maintenance_reminders_project_id_idx').on(t.projectId),
+    index('maintenance_reminders_user_id_due_date_idx').on(
+      t.userId,
+      t.dueDate,
+    ),
+    uniqueIndex('maintenance_reminders_project_item_uidx').on(
+      t.projectId,
+      t.itemKey,
     ),
   ],
 );
