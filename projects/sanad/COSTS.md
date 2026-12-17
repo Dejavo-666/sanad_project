@@ -33,7 +33,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 61-font-choice | 5 | 0 | 0 | 0.00 | 0.00 | 49 | Claude (plan not recorded), OpenCode Go plan |
 | 62-lesson-media | 9 | 0 | 0 | 0.00 | 0.00 | 196 | Claude (plan not recorded), OpenCode Go plan |
 | 63-lesson-editor | 12 | 0 | 0 | 0.00 | 0.00 | 302 | Claude (plan not recorded), OpenCode Go plan |
-| 65-lesson-picture-slots | 5 | 36,751,158 | 303,871 | 0.46 | 0.92 | 67 | DeepSeek API |
+| 65-lesson-picture-slots | 6 | 39,151,158 | 328,871 | 0.46 | 0.92 | 97 | DeepSeek API, Duet credit |
 
 ## Every run
 
@@ -242,6 +242,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 63-lesson-editor | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-16 04:58 UTC | 25 |  |  |  | OpenCode Go plan |  | finished |
 | 63-lesson-editor | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
 | 63-lesson-editor | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 06:02 |  |  |  |  | Claude (plan not recorded) |  | fix of round 1, recorded as this round |
+| 65-lesson-picture-slots | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~30 | ~2400000 | ~25000 |  | Duet credit |  | APPROVED |
 | 65-lesson-picture-slots | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 15:12 UTC | 16 | 10616448 | 79929 | 0.1287 | DeepSeek API | 0.2575 | finished; checks FAILED |
 | 65-lesson-picture-slots | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 15:29 UTC | 14 | 12463103 | 109198 | 0.1523 | DeepSeek API | 0.3047 | finished; checks FAILED |
 | 65-lesson-picture-slots | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 15:56 UTC | 23 | 5562061 | 32008 | 0.0586 | DeepSeek API | 0.1172 | finished; checks PASSED |

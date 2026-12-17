@@ -202,6 +202,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 63-lesson-editor,1,2,tester,opencode-go/deepseek-v4.1-flash,2026-12-16 04:58 UTC,25,,,,,OpenCode Go plan,,finished,RUN.log
 63-lesson-editor,2,,Opus reviewer,claude-opus-5-5,,,,,,,Claude (plan not recorded),,APPROVED,REVIEW.md
 63-lesson-editor,2,,Opus fixer,claude-opus-5-5,2026-12-16 06:02,,,,,,Claude (plan not recorded),,"fix of round 1, recorded as this round",RUN.log
+65-lesson-picture-slots,1,,Opus reviewer,claude-opus-5-5,,~30,~2400000,~25000,,,Duet credit,,APPROVED,REVIEW.md
 65-lesson-picture-slots,1,1,worker,deepseek/deepseek-flash,2026-12-17 15:12 UTC,16,10616448,79929,10283520,0.1287,DeepSeek API,0.2575,finished; checks FAILED,RUN.log
 65-lesson-picture-slots,1,1,tester,deepseek/deepseek-flash,2026-12-17 15:29 UTC,14,12463103,109198,12126848,0.1523,DeepSeek API,0.3047,finished; checks FAILED,RUN.log
 65-lesson-picture-slots,1,2,worker,deepseek/deepseek-flash,2026-12-17 15:56 UTC,23,5562061,32008,5407744,0.0586,DeepSeek API,0.1172,finished; checks PASSED,RUN.log
