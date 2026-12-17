@@ -84,7 +84,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 15-workspace | 2 | cloud reviewer (Claude) | reviewer fix | 17 Dec 09:13 | 09:13 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 15-workspace | 3 | cloud reviewer (Claude) | reviewer fix | 17 Dec 09:43 | 09:43 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 16-visuals | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 17 Dec 12:39 | 12:40 | 1 | no Gemini | no Gemini | no Gemini | no Gemini | none | failed: The worker stopped with exit code 1. |
-| 18-records-memory | 1 |  | worker |  |  |  | no Gemini | no Gemini | no Gemini | no Gemini | none | not finished |
+| 18-records-memory | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 17 Dec 12:41 | 12:41 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | failed: The worker stopped with exit code 1. |
 
 ## Totals per task
 
@@ -129,3 +129,4 @@ because use is counted against the plan's allowance instead.
 |---|---|---|---|---|
 | 15-workspace | 10 | 132,449,766 | 4,058,214 | 0.0000 |
 | 16-visuals | 4 | 0 | 0 | not reported |
+| 18-records-memory | 4 | 0 | 0 | not reported |

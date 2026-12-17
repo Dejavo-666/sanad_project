@@ -1,11 +1,11 @@
 # sanad: status
 
-**22 of 65 tasks approved.** Updated 2026-12-17 12:40.
+**22 of 65 tasks approved.** Updated 2026-12-17 12:42.
 
 ## Now
 
 - **16-visuals**: worker run failed; round 1; Opus fixes used 0 of 3; last change 2026-12-17 12:40. **Waiting:** the worker run failed on GitHub after its restarts. It needs the supervisor.
-- **18-records-memory**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-17 12:36
+- **18-records-memory**: worker run failed; round 1; Opus fixes used 0 of 3; last change 2026-12-17 12:42
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2 65-lesson-picture-slots
@@ -34,7 +34,7 @@
 | [15-workspace](tasks/15-workspace/BRIEF.md) Project workspace: follow the guide step by step | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/15-workspace/round-3/REPORT.md) | [round 3](tasks/15-workspace/round-3/REVIEW.md) | `18126ff` |
 | [16-visuals](tasks/16-visuals/BRIEF.md) Pictures for every step | Worker run failed | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
 | [17-live-assistant](tasks/17-live-assistant/BRIEF.md) Live help during a step | Not started | - | 0 | - | - |  |
-| [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | Worker busy on GitHub | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
+| [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | Worker run failed | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
 | [19-irrigation](tasks/19-irrigation/BRIEF.md) Farm planner and irrigation design | Not started | - | 0 | - | - |  |
 | [20-five-industries](tasks/20-five-industries/BRIEF.md) Five industries, proven from start to finish | Not started | - | 0 | - | - |  |
 | [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | Not started | - | 0 | - | - |  |
