@@ -81,6 +81,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 63-lesson-editor | 2 | cloud reviewer (Claude) | reviewer fix | 16 Dec 06:02 | 06:02 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 30-lessons-automotive-1-2 | 4 | cloud reviewer (Claude) | reviewer fix | 16 Dec 14:13 | 14:13 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 15-workspace | 1 | opencode opencode-go/grok-4.7 (GitHub) | worker | 17 Dec 08:18 | 08:18 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | failed: The worker stopped with exit code 1. |
+| 15-workspace | 2 | cloud reviewer (Claude) | reviewer fix | 17 Dec 09:13 | 09:13 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 
 ## Totals per task
 
@@ -103,7 +104,7 @@ so the column adds up to more than the real total.
 | 12-manual-search | 0 | 0 | 0% | 6 |
 | 13-safety-claims | 0 | 0 | 0% | 7 |
 | 14-guide-engine | 0 | 0 | 0% | 4 |
-| 15-workspace | 0 | 0 | 0% | 1 |
+| 15-workspace | 0 | 0 | 0% | 2 |
 | 30-lessons-automotive-1-2 | 3 | 72 | 31% | 1 |
 | 32-lessons-plumbing-1-2 | 4 | 79 | 30% | 1 |
 | 59-lesson-kit | 0 | 0 | 0% | 5 |
