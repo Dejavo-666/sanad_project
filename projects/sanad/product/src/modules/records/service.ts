@@ -1145,11 +1145,11 @@ function deriveFallbackSentences(input: {
 
 const AI_REFUSAL_PATTERNS: readonly RegExp[] = [
   /\b(?:i(?:'m| am)\s+)?sorry\b/i,
-  /\b(?:i(?:'m| am)?\s+)?(?:cannot|can't|can not|unable to|not able to)\s+(?:help|assist|comply|provide|complete|answer|write|summari[sz]e|do (?:that|this))\b/i,
+  /\bi(?:\s+am|'m)?\s+(?:cannot|can't|can not|unable to|not able to)\b/i,
   /\bas an ai(?:\s+(?:language\s+)?model)?\b/i,
   /\bi(?:'m| am)\s+(?:an?\s+)?(?:ai|assistant|language model)\b/i,
-  /(?:عذرًا|عذراً|عذرا|آسف|اسف|أعتذر|اعتذر)/u,
-  /لا\s*(?:أستطيع|استطيع|يمكنني)\s*(?:المساعدة|مساعدة|تقديم|الإجابة|الاجابة|فعل ذلك)/u,
+  /(?<![\p{L}\p{M}])(?:عذرًا|عذراً|عذرا|آسف|اسف|أعتذر|اعتذر)(?![\p{L}\p{M}])/u,
+  /لا\s*(?:أستطيع|استطيع|يمكنني)\s*(?:المساعدة|مساعدة|تقديم|الإجابة|الاجابة|فعل ذلك)(?![\p{L}\p{M}])/u,
 ];
 
 function containsAiRefusal(text: string): boolean {
