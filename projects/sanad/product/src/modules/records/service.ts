@@ -26,6 +26,11 @@ import { toSearchVector } from '@/db/text';
 import { AppError, isAppError } from '@/lib/errors';
 import type { FactView } from '@/modules/claims/types';
 import { listFacts } from '@/modules/claims/facts';
+import {
+  extractAllowedNumbers,
+  scanClaims,
+  type AllowedNumber,
+} from '@/modules/claims/scan';
 import { linkDocument, listProjectDocuments } from '@/modules/documents/service';
 import type { GuideContent, GuideFinalCheck, GuideView } from '@/modules/guides/types';
 import {
@@ -680,14 +685,14 @@ function normalizeFinalCheck(input: {
         const normalized = entry.status.trim().toLowerCase();
         if (['passed', 'pass', 'done', 'yes', 'ok', 'checked', 'true'].includes(normalized)) {
           checked = true;
-        } else if (['failed', 'fail', 'false', 'no', 'unchecked', 'not_done', 'todo'].includes(normalized)) {
+        } else {
           checked = false;
         }
       }
       if (checked === null && !key && !text) {
         return;
       }
-      const value = checked ?? true;
+      const value = checked ?? false;
       if (key) {
         suppliedChecklist.set(key, value);
       }
@@ -1138,11 +1143,47 @@ function deriveFallbackSentences(input: {
   return [first.slice(0, 500), second.slice(0, 500)];
 }
 
+const AI_REFUSAL_PATTERNS: readonly RegExp[] = [
+  /\b(?:i(?:'m| am)\s+)?sorry\b/i,
+  /\b(?:i(?:'m| am)?\s+)?(?:cannot|can't|can not|unable to|not able to)\s+(?:help|assist|comply|provide|complete|answer|write|summari[sz]e|do (?:that|this))\b/i,
+  /\bas an ai(?:\s+(?:language\s+)?model)?\b/i,
+  /\bi(?:'m| am)\s+(?:an?\s+)?(?:ai|assistant|language model)\b/i,
+  /(?:عذرًا|عذراً|عذرا|آسف|اسف|أعتذر|اعتذر)/u,
+  /لا\s*(?:أستطيع|استطيع|يمكنني)\s*(?:المساعدة|مساعدة|تقديم|الإجابة|الاجابة|فعل ذلك)/u,
+];
+
+function containsAiRefusal(text: string): boolean {
+  if (!text) {
+    return false;
+  }
+  return AI_REFUSAL_PATTERNS.some((pattern) => pattern.test(text));
+}
+
+function matchesLocaleLanguage(text: string, locale: LocaleCode): boolean {
+  const arabicCount = (text.match(/[\u0600-\u06FF]/g) ?? []).length;
+  const latinCount = (text.match(/[A-Za-z]/g) ?? []).length;
+  if (locale === 'ar') {
+    return arabicCount > 0 && arabicCount >= latinCount;
+  }
+  return latinCount > 0 && latinCount >= arabicCount;
+}
+
+function hasUnsupportedAiClaims(
+  text: string,
+  allowedNumbers: readonly AllowedNumber[],
+): boolean {
+  if (!text) {
+    return false;
+  }
+  return scanClaims(text, [...allowedNumbers]).length > 0;
+}
+
 function extractAiSentencesAndSymptoms(
   raw: unknown,
   locale: LocaleCode,
   fallbackSentences: string[],
   fallbackSymptoms: string[],
+  allowedNumbers: readonly AllowedNumber[] = [],
 ): { sentences: string[]; symptoms: string[] } {
   const parsed = recordSummaryAiSchema.safeParse(raw);
   if (!parsed.success) {
@@ -1173,31 +1214,52 @@ function extractAiSentencesAndSymptoms(
       sentenceCandidates.push(...pieces);
     }
   }
-  const sentences: string[] = [];
+  const normalizedCandidates: string[] = [];
   for (const sentence of sentenceCandidates) {
-    if (sentences.length >= 2) {
-      break;
-    }
     const normalized = sentence.replace(/\s+/g, ' ').trim();
     if (normalized) {
-      sentences.push(normalized.slice(0, 600));
+      normalizedCandidates.push(normalized.slice(0, 600));
     }
   }
-  while (sentences.length < 2) {
-    sentences.push(
-      fallbackSentences[sentences.length] ??
-        (locale === 'ar'
-          ? 'حُفظ هذا السجل من بيانات المشروع.'
-          : 'This record was kept from the stored project data.'),
-    );
-  }
-  const symptoms = Array.isArray(data.symptoms)
+  const candidateSymptoms = Array.isArray(data.symptoms)
     ? uniqueStrings(
         data.symptoms.map((symptom) => cleanString(symptom, 500)),
       ).slice(0, 20)
-    : fallbackSymptoms;
+    : [];
+  const combinedSentences = normalizedCandidates.join(' ');
+  const combinedSymptoms = candidateSymptoms.join(' ');
+  const invalidSentences =
+    normalizedCandidates.length > 0 &&
+    (containsAiRefusal(combinedSentences) ||
+      !normalizedCandidates.every((sentence) =>
+        matchesLocaleLanguage(sentence, locale),
+      ) ||
+      hasUnsupportedAiClaims(combinedSentences, allowedNumbers));
+  const invalidSymptoms =
+    candidateSymptoms.length > 0 &&
+    (containsAiRefusal(combinedSymptoms) ||
+      !candidateSymptoms.every((symptom) =>
+        matchesLocaleLanguage(symptom, locale),
+      ) ||
+      hasUnsupportedAiClaims(combinedSymptoms, allowedNumbers));
+  const sentences = invalidSentences
+    ? [...fallbackSentences]
+    : normalizedCandidates.slice(0, 2);
+  const fillLocaleFallback =
+    locale === 'ar'
+      ? 'حُفظ هذا السجل من بيانات المشروع.'
+      : 'This record was kept from the stored project data.';
+  while (sentences.length < 2) {
+    sentences.push(
+      fallbackSentences[sentences.length] ?? fillLocaleFallback,
+    );
+  }
+  const symptoms =
+    invalidSymptoms || candidateSymptoms.length === 0
+      ? fallbackSymptoms
+      : candidateSymptoms;
   return {
-    sentences,
+    sentences: sentences.slice(0, 2),
     symptoms: symptoms.length > 0 ? symptoms : fallbackSymptoms,
   };
 }
@@ -1998,6 +2060,34 @@ export async function completeProject(
     existing,
   });
 
+  const normalizedMaintenanceReminders: Array<{
+    itemKey: string;
+    text: string;
+    dueDate: string;
+  }> = [];
+  if (body.maintenanceReminders) {
+    for (const reminder of body.maintenanceReminders) {
+      const parsedReminder = parseWithBadRequest(
+        maintenanceReminderInputSchema,
+        reminder,
+      );
+      const itemKey = cleanString(
+        parsedReminder.itemKey ?? parsedReminder.key ?? '',
+        200,
+      );
+      const text = cleanString(parsedReminder.text, 500);
+      const dueDate = normalizeDueDate(
+        parsedReminder.dueDate ?? parsedReminder.date ?? '',
+      );
+      if (!itemKey || !text || !dueDate) {
+        throw new AppError('bad_request', 400, {
+          detail: 'invalid_maintenance_reminder',
+        });
+      }
+      normalizedMaintenanceReminders.push({ itemKey, text, dueDate });
+    }
+  }
+
   const nextStatus: ProjectStatus =
     body.abandoned === true ? 'abandoned' : 'completed';
   const nextNotes =
@@ -2029,25 +2119,14 @@ export async function completeProject(
     };
     await updateProjectPhotoRoles(db, userId, projectRow.id, roles);
   }
-  if (body.maintenanceReminders) {
-    for (const reminder of body.maintenanceReminders) {
-      const parsedReminder = parseWithBadRequest(
-        maintenanceReminderInputSchema,
-        reminder,
-      );
-      const dueDate = parsedReminder.dueDate ?? parsedReminder.date ?? '';
-      await upsertMaintenanceReminderInternal(
-        db,
-        userId,
-        projectRow.id,
-        {
-          itemKey: parsedReminder.itemKey ?? parsedReminder.key ?? '',
-          text: parsedReminder.text,
-          dueDate,
-        },
-        now,
-      );
-    }
+  for (const reminder of normalizedMaintenanceReminders) {
+    await upsertMaintenanceReminderInternal(
+      db,
+      userId,
+      projectRow.id,
+      reminder,
+      now,
+    );
   }
 
   const [refreshedProjectRow] = await db
@@ -2263,6 +2342,27 @@ export async function updateRecord(
   const existing = parseStoredSummary(row.summary);
   if (!existing) {
     throw new AppError('not_found', 404);
+  }
+  const failedFinalTests = Array.isArray(existing.finalCheck?.failedTests)
+    ? existing.finalCheck.failedTests
+    : [];
+  const hasFailedFinalTest =
+    failedFinalTests.length > 0 ||
+    (Array.isArray(existing.finalCheck?.tests) &&
+      existing.finalCheck.tests.some((test) => test.status === 'failed'));
+  if (body.outcome === 'solved' && hasFailedFinalTest) {
+    throw new AppError('conflict', 409, {
+      code: 'failed_final_test',
+      detail: 'failed_final_test',
+      section: 'problems',
+      href: `/projects/${projectRow.id}/guide#problems`,
+      failedTests:
+        failedFinalTests.length > 0
+          ? failedFinalTests
+          : (existing.finalCheck?.tests ?? [])
+              .filter((test) => test.status === 'failed')
+              .map((test) => test.test),
+    });
   }
   const editedFields = new Set(existing.editedFields ?? []);
   const next: RecordSummary = {
@@ -2621,6 +2721,19 @@ export async function setMaintenanceReminder(
           eq(maintenanceReminders.itemKey, body.itemKey),
         ),
       );
+    const clearedRecord = await getRecord(userId, projectRow.id, { db });
+    if (clearedRecord) {
+      const reminders = await listMaintenanceRemindersInternal(db, projectRow.id);
+      await saveRecordSummaryRow({
+        db,
+        userId,
+        projectId: projectRow.id,
+        summary: { ...clearedRecord.summary, maintenanceReminders: reminders },
+        hidden: clearedRecord.hidden,
+        preserveEmbedding: true,
+        now,
+      });
+    }
     return null;
   }
   const reminder = await upsertMaintenanceReminderInternal(
@@ -2874,11 +2987,24 @@ export async function runRecordSummaryJob(
     }
   }
 
+  const storedTextForClaims = [
+    summaryToSearchText(summary),
+    ...summary.finalCheck.checklist.map((item) => item.text),
+    ...summary.finalCheck.tests.map((test) =>
+      [test.test, test.expected ?? '', test.note ?? ''].join(' '),
+    ),
+    ...summary.finalCheck.wrongSigns,
+    ...summary.finalCheck.maintenance,
+    ...summary.maintenanceReminders.map((reminder) => reminder.text),
+    summary.professionalInspection.text ?? '',
+  ].join('\n');
+  const allowedNumbers = extractAllowedNumbers(storedTextForClaims, 'user');
   const extracted = extractAiSentencesAndSymptoms(
     aiResult,
     locale,
     fallbackSentences,
     summary.symptoms,
+    allowedNumbers,
   );
   const next: RecordSummary = {
     ...summary,

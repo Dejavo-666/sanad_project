@@ -527,7 +527,14 @@ export function jaccardSimilarity(
   return union > 0 ? intersection / union : 0;
 }
 
-function semanticTextScore(queryText: string, recordText: string): {
+const GENERIC_FAULT_CONCEPTS = new Set(['malfunction']);
+
+function semanticTextScore(
+  queryText: string,
+  recordText: string,
+  queryWordsText: string = queryText,
+  recordWordsText: string = recordText,
+): {
   meaning: number;
   words: number;
 } {
@@ -539,14 +546,16 @@ function semanticTextScore(queryText: string, recordText: string): {
     const shared = queryConcepts.filter((concept) => recordSet.has(concept));
     const coverage = shared.length / queryConcepts.length;
     const hasFaultMatch = shared.some(
-      (concept) => !PRODUCT_OBJECT_CONCEPTS.has(concept),
+      (concept) =>
+        !PRODUCT_OBJECT_CONCEPTS.has(concept) &&
+        !GENERIC_FAULT_CONCEPTS.has(concept),
     );
     conceptScore = hasFaultMatch
       ? Math.min(1, coverage + 0.35)
       : coverage * 0.35;
   }
-  const queryWords = tokenizeMeaningWords(queryText);
-  const recordWords = tokenizeMeaningWords(recordText);
+  const queryWords = tokenizeMeaningWords(queryWordsText);
+  const recordWords = tokenizeMeaningWords(recordWordsText);
   const wordScore = jaccardSimilarity(queryWords, recordWords);
   return {
     meaning: Math.max(conceptScore, wordScore),
@@ -563,6 +572,36 @@ function summaryToSearchText(summary: RecordSummary): string {
     summary.manufacturer ?? '',
     summary.model ?? '',
     summary.engineCode ?? '',
+    ...summary.components,
+    ...summary.symptoms,
+    ...summary.sentences,
+    summary.cause ?? '',
+    summary.solution ?? '',
+    ...summary.problems,
+    ...summary.parts.flatMap((part) => [
+      part.name,
+      part.spec ?? '',
+      part.compatibility ?? '',
+      part.note ?? '',
+    ]),
+    ...summary.tools.flatMap((tool) => [
+      tool.name,
+      tool.purpose ?? '',
+      tool.size ?? '',
+    ]),
+    ...summary.stepsDone.flatMap((step) => [
+      step.title,
+      step.note ?? '',
+    ]),
+    summary.notes ?? '',
+  ];
+  return parts.filter((part) => typeof part === 'string' && part.trim().length > 0).join('\n');
+}
+
+function summaryToFaultText(summary: RecordSummary): string {
+  const parts: string[] = [
+    summary.title,
+    summary.goal ?? '',
     ...summary.components,
     ...summary.symptoms,
     ...summary.sentences,
@@ -1213,7 +1252,12 @@ export async function findSimilar(
       continue;
     }
     const recordText = summaryToSearchText(summary);
-    const semantic = semanticTextScore(queryText, recordText);
+    const semantic = semanticTextScore(
+      queryText,
+      recordText,
+      text,
+      summaryToFaultText(summary),
+    );
     const embeddingScore = cosineScore(
       queryEmbedding,
       asNumberArray(record.embedding),
