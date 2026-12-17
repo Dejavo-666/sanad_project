@@ -162,9 +162,8 @@ export function VisualsPanel({
         visual.errorCode === 'ai_unavailable'),
   );
   const showAiNotice =
-    (!aiAvailable && visuals.length === 0) ||
-    (aiReason === 'budget_reached' &&
-      (visuals.length === 0 || hasIllustrationFailure));
+    !aiAvailable ||
+    (aiReason === 'budget_reached' && hasIllustrationFailure);
 
   return (
     <section

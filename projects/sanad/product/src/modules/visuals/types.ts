@@ -508,23 +508,53 @@ function allowedNumbersFromSources(
   return allowed;
 }
 
+function normalizeFallbackUnit(unit: string): string {
+  return unit
+    .normalize('NFKC')
+    .replace(/[µμ]/g, 'u')
+    .replace(/\s+/g, '')
+    .toLowerCase();
+}
+
 function sameNumberAndUnit(
   value: number,
   unit: string,
   source: DiagramNumberSource,
 ): boolean {
-  const normalizedUnit = normalizeUnit(unit) ?? unit.trim();
-  const sourceUnit = normalizeUnit(source.unit) ?? source.unit.trim();
-  if (!normalizedUnit || !sourceUnit) {
-    return false;
-  }
-  if (normalizedUnit === sourceUnit) {
+  const normalizedUnit = normalizeUnit(unit);
+  const sourceUnit = normalizeUnit(source.unit);
+  if (normalizedUnit && sourceUnit) {
     return sameValue(
       { value, unit: normalizedUnit },
       { value: source.value, unit: sourceUnit },
     );
   }
-  return false;
+  if (normalizedUnit || sourceUnit) {
+    return false;
+  }
+  const fallbackUnit = normalizeFallbackUnit(unit);
+  const fallbackSourceUnit = normalizeFallbackUnit(source.unit);
+  if (
+    !fallbackUnit ||
+    !fallbackSourceUnit ||
+    fallbackUnit !== fallbackSourceUnit
+  ) {
+    return false;
+  }
+  const diff = Math.abs(value - source.value);
+  if (diff <= 1e-9) {
+    return true;
+  }
+  const scale = Math.max(Math.abs(value), Math.abs(source.value));
+  return scale > 0 && diff / scale <= 0.01;
+}
+
+function scanDiagramClaimsText(
+  text: string,
+  allowed: readonly AllowedNumber[],
+) {
+  // Diagram labels are rendered literally, so braces cannot protect a number.
+  return scanClaims(text.replace(/[{}]/g, ' '), [...allowed]);
 }
 
 function collectDiagramTexts(
@@ -609,7 +639,7 @@ function validateSingleDiagram(
   }
 
   for (const field of collectDiagramTexts(spec, basePath)) {
-    const hits = scanClaims(field.text, [...allowed]);
+    const hits = scanDiagramClaimsText(field.text, allowed);
     for (const hit of hits) {
       issues.push({
         code: 'unsourced_number',
@@ -640,7 +670,7 @@ export function validateDiagramSpec(
   if (parsed.data.type === 'compare') {
     validateSingleDiagram(parsed.data.right, 'right.', sources, allowed, issues);
     validateSingleDiagram(parsed.data.wrong, 'wrong.', sources, allowed, issues);
-    const hits = scanClaims(parsed.data.reason, [...allowed]);
+    const hits = scanDiagramClaimsText(parsed.data.reason, allowed);
     for (const hit of hits) {
       issues.push({
         code: 'unsourced_number',
@@ -650,7 +680,7 @@ export function validateDiagramSpec(
       });
     }
     for (const [id, note] of Object.entries(parsed.data.notes ?? {})) {
-      const noteHits = scanClaims(note, [...allowed]);
+      const noteHits = scanDiagramClaimsText(note, allowed);
       for (const hit of noteHits) {
         issues.push({
           code: 'unsourced_number',
@@ -783,32 +813,76 @@ export function normalizeIllustrationCheck(
     const value = record[key];
     return typeof value === 'boolean' ? value : undefined;
   };
+  const readBooleanAliases = (
+    keys: readonly string[],
+  ): { present: boolean; value: boolean | undefined; invalid: boolean } => {
+    let present = false;
+    let value: boolean | undefined;
+    let invalid = false;
+    for (const key of keys) {
+      if (!(key in record) || record[key] === undefined) {
+        continue;
+      }
+      present = true;
+      const rawValue = record[key];
+      if (typeof rawValue !== 'boolean') {
+        invalid = true;
+        continue;
+      }
+      if (value === undefined) {
+        value = rawValue;
+      } else if (value !== rawValue) {
+        invalid = true;
+      }
+    }
+    return { present, value, invalid };
+  };
+
+  const matchesField = readBooleanAliases([
+    'matches',
+    'match',
+    'matchesBrief',
+    'matches_brief',
+  ]);
+  const safeField = readBooleanAliases(['safe', 'isSafe']);
+  const hasTextField = readBooleanAliases([
+    'hasText',
+    'containsText',
+    'has_text',
+    'contains_text',
+    'text',
+    'has_text_or_numbers',
+  ]);
+
   const ok = bool('ok');
   const good = bool('good');
   const pass = bool('pass');
   const passed = bool('passed');
   const accepted = bool('accepted');
   const valid = bool('valid');
-  const matches =
-    bool('matches') ??
-    bool('match') ??
-    bool('matchesBrief') ??
-    bool('matches_brief');
-  const safe =
-    bool('safe') ?? bool('isSafe') ?? (bool('unsafe') === true ? false : undefined);
-  const hasText =
-    bool('hasText') ??
-    bool('containsText') ??
-    bool('has_text') ??
-    bool('contains_text') ??
-    bool('text') ??
-    bool('has_text_or_numbers');
+  const unsafe = bool('unsafe');
+  const wrong = bool('wrong');
   const reason =
     typeof record.reason === 'string'
       ? record.reason.trim()
       : typeof record.message === 'string'
         ? record.message.trim()
         : '';
+
+  const matchesConfirmed =
+    matchesField.present &&
+    !matchesField.invalid &&
+    matchesField.value === true;
+  const safeConfirmed =
+    safeField.present &&
+    !safeField.invalid &&
+    safeField.value === true &&
+    unsafe !== true &&
+    wrong !== true;
+  const hasTextConfirmedFalse =
+    hasTextField.present &&
+    !hasTextField.invalid &&
+    hasTextField.value === false;
 
   const explicitFailure =
     ok === false ||
@@ -817,30 +891,27 @@ export function normalizeIllustrationCheck(
     passed === false ||
     accepted === false ||
     valid === false ||
-    matches === false ||
-    safe === false ||
-    bool('unsafe') === true ||
-    bool('wrong') === true ||
-    hasText === true ||
-    bool('unsafe') === true;
+    matchesField.value === false ||
+    safeField.value === false ||
+    hasTextField.value === true ||
+    matchesField.invalid ||
+    safeField.invalid ||
+    hasTextField.invalid ||
+    unsafe === true ||
+    wrong === true;
 
-  const explicitSuccess =
-    ok === true ||
-    good === true ||
-    pass === true ||
-    passed === true ||
-    accepted === true ||
-    valid === true ||
-    matches === true ||
-    safe === true;
-
-  const effectivePass = !explicitFailure && explicitSuccess;
+  const effectivePass =
+    !explicitFailure &&
+    matchesConfirmed &&
+    safeConfirmed &&
+    hasTextConfirmedFalse;
+  const hasText = hasTextField.invalid || hasTextField.value === true;
 
   return {
     ok: effectivePass,
-    matches: matches ?? effectivePass,
-    safe: safe ?? effectivePass,
-    hasText: hasText ?? false,
+    matches: matchesConfirmed,
+    safe: safeConfirmed,
+    hasText,
     reason:
       reason ||
       (effectivePass ? '' : 'Illustration did not pass the safety and match check.'),

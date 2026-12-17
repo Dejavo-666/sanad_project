@@ -7,6 +7,7 @@ import {
   eq,
   inArray,
   isNull,
+  sql,
 } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import {
@@ -513,18 +514,35 @@ export async function hidePhotoMark(
   if (markIndex >= marks.length) {
     throw new AppError('bad_request', 400, { detail: 'mark_not_found' });
   }
-  const hidden = new Set(parseHiddenMarks(rawSpec.hiddenMarks));
-  hidden.add(markIndex);
-  const hiddenMarks = Array.from(hidden).sort((a, b) => a - b);
-  const nextSpec: Record<string, unknown> = {
-    ...rawSpec,
-    marks,
-    hiddenMarks,
-  };
+  const mergedHiddenMarks = sql`(
+    SELECT COALESCE(
+      jsonb_agg(DISTINCT t.elem::integer ORDER BY t.elem::integer),
+      '[]'::jsonb
+    )
+    FROM jsonb_array_elements_text(
+      COALESCE(
+        CASE
+          WHEN jsonb_typeof(${visuals.spec}->'hiddenMarks') = 'array'
+            THEN ${visuals.spec}->'hiddenMarks'
+          ELSE '[]'::jsonb
+        END,
+        '[]'::jsonb
+      ) || jsonb_build_array(${markIndex}::integer)
+    ) AS t(elem)
+    WHERE t.elem ~ '^[0-9]+$' AND t.elem::integer <= 1000
+  )`;
   const now = new Date();
   const [updated] = await db
     .update(visuals)
-    .set({ spec: nextSpec, updatedAt: now })
+    .set({
+      spec: sql`jsonb_set(
+        COALESCE(${visuals.spec}, '{}'::jsonb),
+        '{hiddenMarks}'::text[],
+        ${mergedHiddenMarks},
+        true
+      )`,
+      updatedAt: now,
+    })
     .where(and(eq(visuals.id, visualId), eq(visuals.projectId, projectId)))
     .returning();
   if (!updated) {
@@ -727,7 +745,7 @@ function hasFigureMention(text: string): boolean {
   const normalized = text
     .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
     .replace(/\s+/g, ' ');
-  return /(?:\bfig(?:ure)?\b|الشكل|exploded|مفكك|تفكيك|رسم\s+شعبي)/i.test(
+  return /(?:\bfig(?:ure)?s?\b|الشكل|exploded|مفكك|تفكيك|رسم\s+شعبي)/i.test(
     normalized,
   );
 }
@@ -996,6 +1014,7 @@ export async function runVisualsPlanJob(
       options,
       db,
     );
+    const offeredPhotos = context.photos.slice(0, 4);
     const userPrompt = buildVisualsPlanUserPrompt({
       locale: guideLocale,
       riskLevel: guideRow.riskLevel,
@@ -1007,7 +1026,7 @@ export async function runVisualsPlanJob(
       },
       guide: { id: guideRow.id, version: guideRow.version },
       steps: stepsNeedingPlan,
-      photos: context.photos.map((photo) => ({
+      photos: offeredPhotos.map((photo) => ({
         uploadId: photo.uploadId,
         originalName: photo.originalName,
         stepKey: photo.stepKey,
@@ -1074,7 +1093,9 @@ export async function runVisualsPlanJob(
       context.facts,
       context.measurements,
     );
-    const photoById = new Map(context.photos.map((photo) => [photo.uploadId, photo]));
+    const photoById = new Map(
+      offeredPhotos.map((photo) => [photo.uploadId, photo]),
+    );
     const documentById = new Map(
       context.documents.map((document) => [document.id, document]),
     );
@@ -1767,6 +1788,49 @@ export type RequestIllustrationResult = {
   visual: VisualView;
 };
 
+const STEP_ILLUSTRATION_INFLIGHT_KEY =
+  '__sanadStepIllustrationInflight__' as const;
+
+type GlobalWithStepIllustrationInflight = typeof globalThis & {
+  [STEP_ILLUSTRATION_INFLIGHT_KEY]?: Map<
+    string,
+    Promise<RequestIllustrationResult>
+  >;
+};
+
+function getStepIllustrationInflightMap(): Map<
+  string,
+  Promise<RequestIllustrationResult>
+> {
+  const store = globalThis as GlobalWithStepIllustrationInflight;
+  if (!store[STEP_ILLUSTRATION_INFLIGHT_KEY]) {
+    store[STEP_ILLUSTRATION_INFLIGHT_KEY] = new Map();
+  }
+  return store[STEP_ILLUSTRATION_INFLIGHT_KEY];
+}
+
+async function findLatestStepIllustration(
+  db: Db,
+  projectId: string,
+  guideId: string,
+  stepKey: string,
+): Promise<typeof visuals.$inferSelect | null> {
+  const [existing] = await db
+    .select()
+    .from(visuals)
+    .where(
+      and(
+        eq(visuals.projectId, projectId),
+        eq(visuals.guideId, guideId),
+        eq(visuals.stepKey, stepKey),
+        eq(visuals.kind, 'illustration'),
+      ),
+    )
+    .orderBy(desc(visuals.createdAt))
+    .limit(1);
+  return existing ?? null;
+}
+
 async function ensureStepIllustration(
   db: Db,
   projectRow: typeof projects.$inferSelect,
@@ -1776,19 +1840,12 @@ async function ensureStepIllustration(
   input: { brief?: string; alt?: string },
   now: Date,
 ): Promise<typeof visuals.$inferSelect> {
-  const [existing] = await db
-    .select()
-    .from(visuals)
-    .where(
-      and(
-        eq(visuals.projectId, projectRow.id),
-        eq(visuals.guideId, guideRow.id),
-        eq(visuals.stepKey, step.key),
-        eq(visuals.kind, 'illustration'),
-      ),
-    )
-    .orderBy(desc(visuals.createdAt))
-    .limit(1);
+  const existing = await findLatestStepIllustration(
+    db,
+    projectRow.id,
+    guideRow.id,
+    step.key,
+  );
   const brief =
     input.brief?.trim() ||
     step.visualHint.trim() ||
@@ -2045,90 +2102,150 @@ export async function requestIllustration(
   }
   const locale = await loadLocale(db, ownerId, guideRow.locale);
   const now = options.now ?? new Date();
-  const row = await ensureStepIllustration(
-    db,
-    projectRow,
-    guideRow,
-    step,
-    locale,
-    {
-      brief: asString(input.brief) || undefined,
-      alt: asString(input.alt) || undefined,
-    },
-    now,
-  );
-  if (row.status === 'ready' && row.uploadId) {
+  const inflightKey = `${ownerId}:${projectRow.id}:${guideRow.id}:${step.key}`;
+  const inflight = getStepIllustrationInflightMap();
+  const existingPromise = inflight.get(inflightKey);
+  if (existingPromise) {
+    return existingPromise;
+  }
+  const promise = (async (): Promise<RequestIllustrationResult> => {
+    let aiUnavailableCode: 'budget_reached' | 'ai_unavailable' | null = null;
+    if (!options.ai) {
+      const status = options.aiStatusOverride ?? aiStatus();
+      if (!status.available) {
+        aiUnavailableCode =
+          status.reason === 'budget_reached'
+            ? 'budget_reached'
+            : 'ai_unavailable';
+      }
+    }
+    if (aiUnavailableCode) {
+      const existing = await findLatestStepIllustration(
+        db,
+        projectRow.id,
+        guideRow.id,
+        step.key,
+      );
+      if (existing && existing.status === 'ready' && existing.uploadId) {
+        return {
+          visualId: existing.id,
+          jobId: null,
+          status: 'ready',
+          visual: toVisualView(existing),
+        };
+      }
+      if (existing) {
+        await db
+          .update(visuals)
+          .set({
+            status: 'failed',
+            uploadId: null,
+            spec: {
+              ...specRecord(existing),
+              errorCode: aiUnavailableCode,
+            },
+            updatedAt: now,
+          })
+          .where(eq(visuals.id, existing.id));
+      }
+      if (aiUnavailableCode === 'budget_reached') {
+        throw new AppError('budget_reached', 429);
+      }
+      throw new AppError('ai_unavailable', 503);
+    }
+    const row = await ensureStepIllustration(
+      db,
+      projectRow,
+      guideRow,
+      step,
+      locale,
+      {
+        brief: asString(input.brief) || undefined,
+        alt: asString(input.alt) || undefined,
+      },
+      now,
+    );
+    if (row.status === 'ready' && row.uploadId) {
+      return {
+        visualId: row.id,
+        jobId: null,
+        status: 'ready',
+        visual: toVisualView(row),
+      };
+    }
+
+    assertAiAvailable(options);
+    if (options.ai) {
+      const view = await generateIllustrationForRow({
+        db,
+        ai: options.ai,
+        storage: options.storage,
+        userId: ownerId,
+        visualRow: row,
+        locale,
+        projectId: projectRow.id,
+        stepTitle: step.title,
+        usingInjectedAi: true,
+        aiStatusOverride: options.aiStatusOverride,
+        now: options.now,
+      });
+      let jobId: string | null = null;
+      try {
+        jobId = crypto.randomUUID();
+        await db.insert(jobs).values({
+          id: jobId,
+          type: VISUAL_ILLUSTRATE_JOB_TYPE,
+          userId: ownerId,
+          projectId: projectRow.id,
+          payload: {
+            projectId: projectRow.id,
+            guideId: guideRow.id,
+            stepKey: step.key,
+            visualId: view.id,
+          },
+          status: 'done',
+          progress: 100,
+          stageKey: null,
+          result: {
+            visualId: view.id,
+            status: view.status,
+            uploadId: view.uploadId,
+            visual: view,
+          },
+          errorCode: null,
+          dedupeKey: null,
+          attempts: 1,
+          lockedAt: null,
+          createdAt: now,
+          updatedAt: now,
+        });
+      } catch {
+        jobId = null;
+      }
+      return {
+        visualId: view.id,
+        jobId,
+        status: view.status,
+        visual: view,
+      };
+    }
+    mergeVisualsJobDeps(options);
+    const jobId = await enqueueIllustrationRow(db, ownerId, row);
     return {
       visualId: row.id,
-      jobId: null,
-      status: 'ready',
+      jobId,
+      status: row.status,
       visual: toVisualView(row),
     };
-  }
-
-  assertAiAvailable(options);
-  if (options.ai) {
-    const view = await generateIllustrationForRow({
-      db,
-      ai: options.ai,
-      storage: options.storage,
-      userId: ownerId,
-      visualRow: row,
-      locale,
-      projectId: projectRow.id,
-      stepTitle: step.title,
-      usingInjectedAi: true,
-      aiStatusOverride: options.aiStatusOverride,
-      now: options.now,
-    });
-    let jobId: string | null = null;
-    try {
-      jobId = crypto.randomUUID();
-      await db.insert(jobs).values({
-        id: jobId,
-        type: VISUAL_ILLUSTRATE_JOB_TYPE,
-        userId: ownerId,
-        projectId: projectRow.id,
-        payload: {
-          projectId: projectRow.id,
-          guideId: guideRow.id,
-          stepKey: step.key,
-          visualId: view.id,
-        },
-        status: 'done',
-        progress: 100,
-        stageKey: null,
-        result: {
-          visualId: view.id,
-          status: view.status,
-          uploadId: view.uploadId,
-          visual: view,
-        },
-        errorCode: null,
-        dedupeKey: null,
-        attempts: 1,
-        lockedAt: null,
-        createdAt: now,
-        updatedAt: now,
-      });
-    } catch {
-      jobId = null;
+  })();
+  inflight.set(inflightKey, promise);
+  try {
+    return await promise;
+  } finally {
+    if (inflight.get(inflightKey) === promise) {
+      inflight.delete(inflightKey);
     }
-    return {
-      visualId: view.id,
-      jobId,
-      status: view.status,
-      visual: view,
-    };
   }
-  mergeVisualsJobDeps(options);
-  const jobId = await enqueueIllustrationRow(db, ownerId, row);
-  return {
-    visualId: row.id,
-    jobId,
-    status: row.status,
-    visual: toVisualView(row),
-  };
 }
 
 export async function requestVisualsPlan(
