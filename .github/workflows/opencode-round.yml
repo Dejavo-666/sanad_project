@@ -59,6 +59,8 @@ jobs:
         id: round
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          # Models named deepseek/... run on DeepSeek's own API with the owner's key (the owner's choice, 17 December 2026).
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API || secrets.DEEPSEEK_API_KEY }}
         run: |
           tools="$RUNNER_TEMP/tools"
           echo "product=$(bash "$tools/scripts/github-round.sh" job wt PRODUCT || true)" >> "$GITHUB_OUTPUT"
@@ -112,6 +114,8 @@ jobs:
       - name: Run the senior tester
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          # Models named deepseek/... run on DeepSeek's own API with the owner's key (the owner's choice, 17 December 2026).
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API || secrets.DEEPSEEK_API_KEY }}
           # Optional: a web search key lets the lesson tester search, not only open pages (unset: it opens known pages only).
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
         run: |

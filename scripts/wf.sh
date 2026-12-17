@@ -583,7 +583,7 @@ start_on_github() { # optional: "done" when the worker already ran on this compu
   local b="cloud/$P/$T/r$ROUND" idx tree start f blob v files="PROMPT.md job.env" fromhere="${1:-}" oops=fail_round
   [ -z "$fromhere" ] || oops=die
   for v in "$OPENCODE_VARIANT" "$WORKER_TIMEOUT"; do [[ "$v" =~ ^[A-Za-z0-9._-]*$ ]] || "$oops" "Bad setting value: '$v'"; done
-  [[ "${OPENCODE_ESCALATE_MODEL:-}" =~ ^[A-Za-z0-9._/:-]*$ && "${OPENCODE_VARIANTS:-}" =~ ^[A-Za-z0-9._/:=\ -]*$ ]] || "$oops" "Bad OPENCODE_ESCALATE_MODEL or OPENCODE_VARIANTS."
+  [[ "${OPENCODE_ESCALATE_MODEL:-}${OPENCODE_ESCALATE_MODEL_DEEPSEEK:-}" =~ ^[A-Za-z0-9._/:-]*$ && "${OPENCODE_VARIANTS:-}" =~ ^[A-Za-z0-9._/:=\ -]*$ ]] || "$oops" "Bad OPENCODE_ESCALATE_MODEL or OPENCODE_VARIANTS."
   for v in "$(senior_tester)" "${TESTER_DIR:-}"; do [[ "$v" =~ ^[A-Za-z0-9._/:-]*$ && "$v" != *..* ]] || "$oops" "Bad tester setting: '$v'"; done
   [ -z "${conflicts:-}" ] || "$oops" "This round has merge conflicts to resolve. Run it on this computer (without --github)."
   git -C "$WT" cat-file -e "HEAD:.github/workflows/opencode-round.yml" 2>/dev/null || "$oops" "The worker's copy has no GitHub workflow file."
@@ -592,8 +592,11 @@ start_on_github() { # optional: "done" when the worker already ran on this compu
     echo "MODEL=${OPENCODE_MODEL:-opencode-go/glm-5.3}"; echo "VARIANT=$(variant_for "${OPENCODE_MODEL:-opencode-go/glm-5.3}")"; echo "TIMEOUT=${WORKER_TIMEOUT:-45m}"
     echo "TESTER=$(senior_tester)"; echo "TESTER_VARIANT=$(variant_for "$(senior_tester)")"; echo "TESTER_DIR=${TESTER_DIR:-tests/unit/senior}"
     # After 3 failed attempts in the loop, one attempt by a stronger model (the owner's rule, 16 December 2026).
-    if [ -z "$fromhere" ] && [ -n "${OPENCODE_ESCALATE_MODEL:-}" ]; then
-      echo "ESCALATE=$OPENCODE_ESCALATE_MODEL"; echo "ESCALATE_VARIANT=$(variant_for "$OPENCODE_ESCALATE_MODEL")"
+    # A worker on DeepSeek's own API escalates on that API too (OPENCODE_ESCALATE_MODEL_DEEPSEEK).
+    local esc="${OPENCODE_ESCALATE_MODEL:-}"
+    [[ "${OPENCODE_MODEL:-}" != deepseek/* ]] || esc="${OPENCODE_ESCALATE_MODEL_DEEPSEEK:-}"
+    if [ -z "$fromhere" ] && [ -n "$esc" ]; then
+      echo "ESCALATE=$esc"; echo "ESCALATE_VARIANT=$(variant_for "$esc")"
     fi
     echo "CHECKS=$(worker_runs_checks && echo yes || echo no)"
     echo "TESTER_CHECKS=$(tester_runs_checks && echo yes || echo no)"
@@ -937,7 +940,7 @@ run_checks() { # product folder, output folder, path to hide in the output
   local dir="$1" out="$2" here="${3:-}" step code failed="" extra
   run_step() { # name, command...
     local name="$1"; shift
-    ( cd "$dir" && env -u GEMINI_API_KEY -u GOOGLE_API_KEY -u OPENCODE_API_KEY CI=1 NO_COLOR=1 FORCE_COLOR=0 NEXT_TELEMETRY_DISABLED=1 timeout 1200 "$@" ) > "$out/$name.log" 2>&1 < /dev/null
+    ( cd "$dir" && env -u GEMINI_API_KEY -u GOOGLE_API_KEY -u OPENCODE_API_KEY -u DEEPSEEK_API_KEY CI=1 NO_COLOR=1 FORCE_COLOR=0 NEXT_TELEMETRY_DISABLED=1 timeout 1200 "$@" ) > "$out/$name.log" 2>&1 < /dev/null
   }
   # WF_SKIP_INSTALL=1 (wf-check, when the lock file is the same as at its last run): the libraries are already there.
   if [ "${WF_SKIP_INSTALL:-}" = 1 ] && [ -d "$dir/node_modules" ]; then say "Libraries already installed (same lock file)"
