@@ -28,7 +28,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 17-live-assistant | 6 | 107,125,364 | 660,897 | 0.92 | 1.84 | 149 | DeepSeek API |
 | 18-records-memory | 11 | 96,907,569 | 595,970 | 0.86 | 1.72 | 200 | DeepSeek API, Duet credit |
 | 19-irrigation | 4 | 81,563,688 | 609,169 | 0.74 | 1.49 | 150 | DeepSeek API |
-| 29-fix-library | 3 | 131,529,411 | 558,931 | 0.87 | 1.75 | 148 | DeepSeek API |
+| 29-fix-library | 5 | 135,944,547 | 628,549 | 0.96 | 1.91 | 172 | DeepSeek API |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 59-lesson-kit | 8 | 0 | 0 | 0.00 | 0.00 | 41 | Claude (plan not recorded), OpenCode Go plan |
@@ -208,6 +208,8 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 21:18 UTC | 30 | 24014851 | 130899 | 0.1852 | DeepSeek API | 0.3704 | finished; checks FAILED |
 | 29-fix-library | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 21:50 UTC | 28 | 20714662 | 163519 | 0.2018 | DeepSeek API | 0.4037 | finished; checks FAILED |
+| 29-fix-library | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 22:41 UTC | 20 | 3666717 | 37218 | 0.0488 | DeepSeek API | 0.0975 | finished; checks PASSED |
+| 29-fix-library | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 23:02 UTC | 4 | 748419 | 32400 | 0.0328 | DeepSeek API | 0.0656 | finished; checks PASSED |
 | 30-lessons-automotive-1-2 | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 08:49 PC time | 36 |  |  |  | Gemini plan |  | finished |
 | 30-lessons-automotive-1-2 | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 10:28 PC time | 15 |  |  |  | Gemini plan |  | stopped (exit code 3) |
 | 30-lessons-automotive-1-2 | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
