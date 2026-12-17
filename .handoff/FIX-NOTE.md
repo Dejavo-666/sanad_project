@@ -1,0 +1,101 @@
+Your earlier work, and the senior tester's tests, are already in the product folder. This is a fix attempt: do not start over and do not re-check the whole task.
+
+## Hand-off note for attempt 2
+
+### What the task is for
+A user describes a piece of land and gets a calculated irrigation design with assumptions shown, a drawing, a list of materials, and from there a normal project guide. The numbers come from tested formulas, not from the AI.
+Your brief and the project plan are further down in this prompt. Read them only where a problem below needs them.
+
+### What the earlier attempts changed (files)
+- projects/sanad/product/content/farm/crops.json
+- projects/sanad/product/content/farm/pipes.json
+- projects/sanad/product/content/farm/soils.json
+- projects/sanad/product/messages/ar/farm.json
+- projects/sanad/product/messages/en/farm.json
+- projects/sanad/product/src/app/[locale]/(app)/projects/[id]/farm/page.tsx
+- projects/sanad/product/src/app/[locale]/(app)/projects/[id]/page.tsx
+- projects/sanad/product/src/app/api/farm/calculate/route.ts
+- projects/sanad/product/src/app/api/projects/[id]/farm-design/route.ts
+- projects/sanad/product/src/app/api/projects/[id]/farm-plan/route.ts
+- projects/sanad/product/src/lib/hydraulics/crop-water.ts
+- projects/sanad/product/src/lib/hydraulics/emitters.ts
+- projects/sanad/product/src/lib/hydraulics/pipes.ts
+- projects/sanad/product/src/lib/hydraulics/pumps.ts
+- projects/sanad/product/src/lib/hydraulics/storage.ts
+- projects/sanad/product/src/lib/hydraulics/units.ts
+- projects/sanad/product/src/modules/expert/service.ts
+- projects/sanad/product/src/modules/farm/bom.ts
+- projects/sanad/product/src/modules/farm/components/FarmCostSheet.tsx
+- projects/sanad/product/src/modules/farm/components/FarmLayout.tsx
+- projects/sanad/product/src/modules/farm/components/FarmMaterials.tsx
+- projects/sanad/product/src/modules/farm/components/FarmPlanPanel.tsx
+- projects/sanad/product/src/modules/farm/components/FarmPlanner.tsx
+- projects/sanad/product/src/modules/farm/components/StartFarmGuideButton.tsx
+- projects/sanad/product/src/modules/farm/cost.ts
+- projects/sanad/product/src/modules/farm/design.ts
+- projects/sanad/product/src/modules/farm/jobs.ts
+- projects/sanad/product/src/modules/farm/layout.ts
+- projects/sanad/product/src/modules/farm/prompts.ts
+- projects/sanad/product/src/modules/farm/service.ts
+- projects/sanad/product/src/modules/farm/types.ts
+- projects/sanad/product/src/modules/farm/user-data.ts
+- projects/sanad/product/src/modules/guides/service.ts
+- projects/sanad/product/src/modules/projects/components/sections/FarmSection.tsx
+- projects/sanad/product/tests/e2e/farm.spec.ts
+- projects/sanad/product/tests/unit/farm/design.test.ts
+- projects/sanad/product/tests/unit/farm/service.test.ts
+- projects/sanad/product/tests/unit/hydraulics/hydraulics.test.ts
+- projects/sanad/product/tests/unit/senior/19-irrigation/design.edge.test.ts
+- projects/sanad/product/tests/unit/senior/19-irrigation/hydraulics.edge.test.ts
+
+### Problems to fix: where each one is, and its exact error
+From the automatic checks (F = failure):
+F1. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > draws L-shape zone polygons with the same total area as the land (at tests/unit/senior/19-irrigation/design.edge.test.ts:231:27): AssertionError: expected 1200 to be close to 1100, received difference is 100, but expected 5e-7
+F2. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > connects every submain to the main pipe in the drawing (at tests/unit/senior/19-irrigation/design.edge.test.ts:247:25): AssertionError: expected false to be true // Object.is equality
+F3. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > groups drawn laterals to at most 40 segments and matches the reported group count (at tests/unit/senior/19-irrigation/design.edge.test.ts:276:28): AssertionError: expected 50 to be less than or equal to 40
+F4. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > does not buy a whole coil for a pipe whose drawing length is zero (at tests/unit/senior/19-irrigation/design.edge.test.ts:288:53): AssertionError: expected 100 to be +0 // Object.is equality
+F5. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > preserves the entered area for an L-shape given length and area (at tests/unit/senior/19-irrigation/design.edge.test.ts:303:32): AssertionError: expected 750 to be close to 1000, received difference is 250, but expected 5e-7
+F6. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > rejects four side lengths that do not close into a rectangle (at tests/unit/senior/19-irrigation/design.edge.test.ts:315:23): AssertionError: expected true to be false // Object.is equality
+F7. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > rejects a negative width even when an area is also supplied (at tests/unit/senior/19-irrigation/design.edge.test.ts:326:23): AssertionError: expected true to be false // Object.is equality
+F8. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > treats the English method answer "I do not know" as using the recommendation (at tests/unit/senior/19-irrigation/design.edge.test.ts:336:23): AssertionError: expected false to be true // Object.is equality
+F9. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > recognizes a deep well written as "deep water well" (at tests/unit/senior/19-irrigation/design.edge.test.ts:347:39): AssertionError: expected 'well' to be 'deep_well' // Object.is equality
+F10. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > recognizes the Arabic deep well wording "بئر ماء عميق" (at tests/unit/senior/19-irrigation/design.edge.test.ts:357:39): AssertionError: expected 'well' to be 'deep_well' // Object.is equality
+F11. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > does not treat off-grid solar as a grid connection (at tests/unit/senior/19-irrigation/design.edge.test.ts:367:42): AssertionError: expected true to be false // Object.is equality
+F12. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > treats net metering as a grid connection (at tests/unit/senior/19-irrigation/design.edge.test.ts:377:42): AssertionError: expected false to be true // Object.is equality
+F13. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > rejects a design when the real hours across unequal zones exceed the available hours (at tests/unit/senior/19-irrigation/design.edge.test.ts:400:23): AssertionError: expected true to be false // Object.is equality
+F14. test: tests/unit/senior/19-irrigation/design.edge.test.ts > senior farm design edge cases > allows the measured mains pressure in guide and assistant claim checking (at tests/unit/senior/19-irrigation/design.edge.test.ts:413:21): AssertionError: expected [ …(37) ] to deep equally contain { value: 250, unit: 'kPa', …(1) }
+F15. test: tests/unit/senior/19-irrigation/hydraulics.edge.test.ts > senior hydraulics edge cases > does not treat inherited object keys as irrigation methods (at tests/unit/senior/19-irrigation/hydraulics.edge.test.ts:130:65): AssertionError: expected true to be false // Object.is equality
+F16. test: tests/unit/senior/19-irrigation/hydraulics.edge.test.ts > senior hydraulics edge cases > rejects a mixed fraction with a zero denominator (at tests/unit/senior/19-irrigation/hydraulics.edge.test.ts:229:41): AssertionError: expected { value: 1, unit: '1/0 m', …(1) } to be null
+F17. test: tests/unit/senior/19-irrigation/service.edge.test.ts > senior farm service edge cases > flags a grid connection chosen as the pump energy source even when the design fails (at tests/unit/senior/19-irrigation/service.edge.test.ts:122:34): AssertionError: expected [] to include 'grid_connection'
+F18. test: tests/unit/senior/19-irrigation/service.edge.test.ts > senior farm service edge cases > flags an Arabic deep well on a failed design save (at tests/unit/senior/19-irrigation/service.edge.test.ts:141:34): AssertionError: expected [] to include 'confined_spaces_wells_tanks'
+F19. test: tests/unit/senior/19-irrigation/service.edge.test.ts > senior farm service edge cases > ignores an empty cost row whose numeric fields contain only spaces (at tests/unit/senior/19-irrigation/service.edge.test.ts:267:23): AssertionError: expected false to be true // Object.is equality
+
+From the senior tester (T = tester finding; its tests are in its folder):
+T1. | high | Zone hours are calculated from the average flow (`totalFlow / zoneCount`), not from each zone's actual flow. With unequal emitter distribution the design is accepted even though the real sequential hours exceed the available hours. | `{"lengthM":4,"widthM":2,"waterSource":"well","availableFlowM3h":0.012,"cropId":"lettuce","soilTexture":"loam","method":"drip","hoursAvailablePerDay":3.4,"etoAssumption":"cool","spacingM":1,"rowSpacingM":1,"emittersPerPlant":1,"emitterFlowLph":4}` (actual zone flows 0.016, 0.008, 0.008 m³/h; equal-area zones need 3.70 h, not 3.33 h) | Brief approach 1/5: "hours of all zones must fit into the available hours"; the design must fail with `hours_exceeded` (or rebalance zones so real hours fit). | `tests/unit/senior/19-irrigation/design.edge.test.ts`: "rejects a design when the real hours across unequal zones exceed the available hours" |
+T2. | high | On a failed design save, `safetyTextForResult` only checks a few raw literal values. The wizard sends `energySource: "grid_connection"` (not `gridConnection`), and Arabic source strings or `"yes"`/`"نعم"` values are ignored, so `assessRisk` never sees the hazard and the fixed safety rule does not run. | (a) BASE_INPUT plus `energySource:"grid_connection", hoursAvailablePerDay:0.5`; (b) BASE_INPUT plus `waterSource:"بئر عميق", hoursAvailablePerDay:0.5` | Brief line 10 and fixed safety rules: grid connection must match `grid_connection` at `professional_only`; a deep well must match `confined_spaces_wells_tanks` at `professional_only`. | `tests/unit/senior/19-irrigation/service.edge.test.ts`: "flags a grid connection chosen as the pump energy source even when the design fails"; "flags an Arabic deep well on a failed design save" |
+T3. | high | Deep wells written with words between "deep" and "well" are classified as an ordinary well, produce no `deep_well` safety flag and no extra risk text, so the project does not get the confined-space rule. | `waterSource:"deep water well"`; `waterSource:"بئر ماء عميق"` | Brief line 10: deep wells follow the safety rules; both phrases are deep wells and must normalise to `deep_well` with the `deep_well` flag / `confined_spaces_wells_tanks` professional-only risk. | `tests/unit/senior/19-irrigation/design.edge.test.ts`: "recognizes a deep well written as \"deep water well\""; "recognizes the Arabic deep well wording \"بئر ماء عميق\"" |
+T4. | high | Grid connection detection is a bare regex matching `grid` or `شبكة`: "off-grid solar" is wrongly treated as a grid connection, while "net metering" (a trigger listed in `content/safety/rules.json`) is not treated as one. | `energySource:"off-grid solar"`; `energySource:"net metering"` | Brief line 10 and safety rule `grid_connection`: off-grid must not set `gridConnection`; net metering must set it and add the `grid_connection` safety flag. | `tests/unit/senior/19-irrigation/design.edge.test.ts`: "does not treat off-grid solar as a grid connection"; "treats net metering as a grid connection" |
+T5. | medium | For an L-shaped field, `computeFieldPlan` draws every zone as a full bounding rectangle and laterals across the cut-out area. The zone polygons cover 1200 m² for a 1100 m² L-shape. | `shape:"l_shape", sidesM:[40,20,10,10,30,30]` | Brief line 7: the drawing's zones must stay inside the boundary; the sum of zone polygon areas must equal the measured land area (1100 m²). | `tests/unit/senior/19-irrigation/design.edge.test.ts`: "draws L-shape zone polygons with the same total area as the land" |
+T6. | medium | Submains start at the field boundary while the main pipe is drawn 32 px below it, so the main and every submain are visually disconnected in the SVG. | Standard olive field (100 m x 50 m, well, 5 m³/h) | Brief line 7: a layout drawing of main and submains with the water network connected; every submain must touch the main pipe. | `tests/unit/senior/19-irrigation/design.edge.test.ts`: "connects every submain to the main pipe in the drawing" |
+T7. | medium | Lateral grouping is computed across the whole field, but `buildLayout` groups per zone. For 50 zones with 2 rows each, it draws 50 grouped lateral polylines (> 40) while `quantities.lateralGroups` says 34. | `{"lengthM":50,"widthM":2,"availableFlowM3h":2,"cropId":"lettuce","method":"drip","hoursAvailablePerDay":24,"etoAssumption":"cool","spacingM":1,"rowSpacingM":1,"emittersPerPlant":1,"emitterFlowLph":1000}` | Brief line 7 and the worker's own test intent: laterals are grouped to at most 40 drawn groups; `layout.pipes` grouped lateral segments must equal `layout.quantities.lateralGroups`. | `tests/unit/senior/19-irrigation/design.edge.test.ts`: "groups drawn laterals to at most 40 segments and matches the reported group count" |
+T8. | medium | A zero-length pipe (for example `mainLengthM: 0`) is still placed in the BOM with one full 100 m coil (`baseLengthM: 0`, `purchaseLengthM: 100`, `packages: 1`). | Standard olive field with `mainLengthM: 0` | Brief line 8: pipes are listed by size with 10% extra rounded up to whole coils/bars; a pipe with 0 m required must cost 0 (omitted or quantity 0), not a full coil. | `tests/unit/senior/19-irrigation/design.edge.test.ts`: "does not buy a whole coil for a pipe whose drawing length is zero" |
+T9. | medium | An L-shape given a measured length and area but no cut-out dimensions silently applies a half-by-half cut-out, shrinking the land area from 1000 m² to 750 m². | `shape:"l_shape", lengthM:40, widthM:undefined, areaM2:1000` | Brief line 4: the wizard accepts sides or area and rough shape; the measured area must be preserved (or the design must ask for cut-out dimensions with an explained error). | `tests/unit/senior/19-irrigation/design.edge.test.ts`: "preserves the entered area for an L-shape given length and area" |
+T10. | medium | Four side lengths that do not close are accepted as a rectangle using only the first two sides; the third and fourth sides are ignored. | `shape:"rectangle", sidesM:["100","50","60","40"]` | Brief line 4/5 and the product's own error text ("side lengths do not close into a rectangle"): return `invalid_land_sides` with an explanation. | `tests/unit/senior/19-irrigation/design.edge.test.ts`: "rejects four side lengths that do not close into a rectangle" |
+T11. | medium | A negative width is ignored and replaced by a positive width derived from the area, so impossible input succeeds. | `lengthM:100, widthM:-50, areaM2:5000` | Brief line 5/impossible inputs: negative dimensions are invalid and must return `invalid_area` with an explanation, not be silently replaced. | `tests/unit/senior/19-irrigation/design.edge.test.ts`: "rejects a negative width even when an area is also supplied" |
+T12. | medium | The English answer "I do not know" to the method step is rejected as `invalid_method`, although the Arabic form "لا أعرف" and the internal value `i_dont_know` are accepted and fall back to the recommendation. | `method:"I do not know"` | Brief line 4: each wizard step has "I do not know"; the method must use the recommended method (`drip` for olives) instead of failing. | `tests/unit/senior/19-irrigation/design.edge.test.ts`: "treats the English method answer \"I do not know\" as using the recommendation" |
+T13. | medium | `designAllowedNumbers` omits the measured `waterPressureKpa` input. A guide or assistant statement quoting the design's own mains pressure is then flagged as an outside number by `scanClaims`. | `waterSource:"mains", waterPressureKpa:250`; text `"The mains pressure is 250 kPa."` | Brief line 8 and the report claim that design values reach guide/assistant claim checking: 250 kPa from the saved design must be allowed (test expects `calculated`; see Questions) and `scanClaims` must return no hit. | `tests/unit/senior/19-irrigation/design.edge.test.ts`: "allows the measured mains pressure in guide and assistant claim checking" |
+T14. | low | `isIrrigationMethod` uses `value in METHOD_EFFICIENCY`, so inherited object keys are accepted as methods and `methodEfficiency` can return a function instead of a number/NaN. | `isIrrigationMethod("toString")`, `methodEfficiency("toString")` | Standard input validation: only `drip`, `sprinkler`, `surface` are methods; inherited keys must return `false` and `NaN`. | `tests/unit/senior/19-irrigation/hydraulics.edge.test.ts`: "does not treat inherited object keys as irrigation methods" |
+T15. | low | `parseMeasurement` with a mixed fraction whose denominator is zero falls through to the plain-number regex and returns `{value: 1, unit: "1/0 m"}` instead of rejecting the input. | `parseMeasurement("1 1/0 m")` | Zero denominators are invalid (as for `parseNumber("1/0")`); the result must be `null`. | `tests/unit/senior/19-irrigation/hydraulics.edge.test.ts`: "rejects a mixed fraction with a zero denominator" |
+T16. | low | In the cost sheet, an otherwise empty cost row whose numeric fields contain only spaces is treated as an invalid quantity and sets `ok: false`. | `items:[{name:"Feed",quantity:"100",unitCost:"2"},{name:"",quantity:"   ",unitCost:"   "}], yields:[]` | Edge list "empty strings, only spaces": a blank row with whitespace must be ignored like `""`; result `ok: true` with only the Feed line (200). | `tests/unit/senior/19-irrigation/service.edge.test.ts`: "ignores an empty cost row whose numeric fields contain only spaces" |
+
+Full output, only if a line above is not enough: .handoff/LAST-CHECKS.md and .handoff/LAST-FINDINGS.md.
+
+### How to work in this attempt
+1. Fix only the problems above. Do not rewrite, reorganise or re-check work that no problem names; it stays as it is.
+2. Read only the files the problems point to, and what they call.
+   Every place of a problem counts, not only the one named (the owner's rule, 17 December 2026): before you fix a problem, use your search tool on the whole product folder for every place it appears (the same code, the same pattern, the same text), and list them all in REPORT.md. If several places share one helper or component, fix that shared place, not each spot. A problem is fixed only when a new search finds no place left; in REPORT.md, list each place with how it was fixed.
+3. Test only your fixes, with the quick check. First write the test files to run, one per line, relative to the product folder, in .handoff/QUICK-TESTS.txt: the test files named above and the tests of the code you changed (for example tests/unit/guides/progress.test.ts). Then type wf-check, exactly as before.
+   With that file, wf-check runs the typecheck, the lint and only those tests, not the build or the other tests.
+   Before you hand back (the owner's rule, 17 December 2026): run the FULL checks once. Save .handoff/QUICK-TESTS.txt with nothing in it, then type wf-check: it runs the typecheck, the lint, every unit test, the build and every browser test on phone, tablet and desktop (about 25 minutes; type wf-check again while it says "Still running"). If anything fails that is not listed as a known failure, fix it too, and run the full checks again. Copy the last full run's result lines into REPORT.md.
+4. Make the failing tests pass, the tester's included. Change a tester test only if it plainly contradicts your brief or the plan: then correct that one test, and in REPORT.md quote the brief line and say what you changed.
+5. In REPORT.md, list every problem by its number (F1, T1, ...) and what you did about it. In LOGBOOK.md, list only the files you changed in this attempt.
