@@ -37,6 +37,10 @@
     },
     {
       "type": "order",
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Clear technical illustration of the first safe preparation step from this lesson, clean dry workspace, simple tools and no writing anywhere in the scene.", "alt": "Safe preparation step." } },
+        { "step": 1, "picture": { "brief": "Clear technical illustration of the next careful inspection step from this lesson, showing hands working safely on a cool parked vehicle in a dry well-lit workspace with plain surfaces.", "alt": "Careful inspection step." } }
+      ],
       "heading": "Preparation and verification sequence for a clean oil service",
       "items": [
         "Confirm oil grade, approval standard, refill capacity, drain-plug torque, and filter type in the vehicle manual, and gather a new crush washer and large drain pan.",

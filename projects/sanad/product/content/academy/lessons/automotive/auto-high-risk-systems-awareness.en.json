@@ -36,6 +36,10 @@
     },
     {
       "type": "order",
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Clear technical illustration of the first safe preparation step from this lesson, clean dry workspace, simple tools and no writing anywhere in the scene.", "alt": "Safe preparation step." } },
+        { "step": 1, "picture": { "brief": "Clear technical illustration of the next careful inspection step from this lesson, showing hands working safely on a cool parked vehicle in a dry well-lit workspace with plain surfaces.", "alt": "Careful inspection step." } }
+      ],
       "heading": "What to do whenever you encounter a high-risk warning or cable",
       "items": [
         "Pause immediately as soon as you spot bright orange cables, yellow SRS plugs, SRS or high-voltage warning lamps, or a damaged pressurised line.",

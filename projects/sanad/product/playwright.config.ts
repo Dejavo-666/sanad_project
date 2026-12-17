@@ -15,18 +15,21 @@ export default defineConfig({
       use: {
         viewport: { width: 375, height: 812 },
       },
+      grepInvert: /@workspace-desktop/,
     },
     {
       name: 'tablet',
       use: {
         viewport: { width: 768, height: 1024 },
       },
+      grepInvert: /@workspace-phone|@workspace-desktop/,
     },
     {
       name: 'desktop',
       use: {
         viewport: { width: 1280, height: 800 },
       },
+      grepInvert: /@workspace-phone/,
     },
   ],
   webServer: {

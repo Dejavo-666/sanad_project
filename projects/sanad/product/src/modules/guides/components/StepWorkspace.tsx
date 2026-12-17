@@ -1,8 +1,6 @@
 'use client';
 
-/* eslint-disable @next/next/no-img-element */
-// Step photos are served from the authenticated /api/uploads route.
-
+import Image from 'next/image';
 import {
   useCallback,
   useEffect,
@@ -49,6 +47,7 @@ import type {
   StepProgressView,
 } from '../progress';
 import type { GuideStep, GuideView } from '../types';
+import { resolveTokens } from '../tokens';
 import { GuideText } from './GuideText';
 import {
   subscribeQueueEvents,
@@ -207,11 +206,14 @@ function collectStepFactIds(step: GuideStep): Set<string> {
   const ids = new Set(step.factIds);
   const tokenPattern = /\{\{\s*fact\s*:\s*([^{}]+?)\s*\}\}/gi;
   const texts = [
+    step.title,
+    step.goal,
     ...step.instructions,
     ...step.warnings,
     ...step.mistakes,
     step.observe,
     step.doneWhen,
+    step.photoCheck,
     ...step.problems.map((problem) => problem.sign),
     ...step.problems.map((problem) => problem.cause),
     ...step.problems.map((problem) => problem.action),
@@ -293,6 +295,7 @@ export function StepWorkspace({
   assistantSlot,
 }: StepWorkspaceProps) {
   const t = useTranslations('workspace');
+  const tClaims = useTranslations('claims');
   const router = useRouter();
   const content = guide.content;
   const stepIndex = content.steps.findIndex((item) => item.key === stepKey);
@@ -837,7 +840,6 @@ export function StepWorkspace({
   );
   const showEssentialNotice =
     stepIndex === 0 &&
-    !highRisk &&
     missingEssential.length > 0 &&
     !acknowledgedEssential &&
     !readOnly;
@@ -851,6 +853,7 @@ export function StepWorkspace({
           content.steps[stepIndex - 1]!.key,
         )}${guideQuery}`
       : `/projects/${project.id}/guide${guideQuery}`;
+  const checkSpokenLabel = tClaims('checkManualSpoken');
   const speakText = [
     step.title,
     step.goal,
@@ -860,6 +863,17 @@ export function StepWorkspace({
     step.doneWhen,
   ]
     .filter((part) => typeof part === 'string' && part.trim().length > 0)
+    .map((part) =>
+      resolveTokens(part, facts)
+        .map((token) =>
+          token.type === 'fact'
+            ? token.text
+            : token.type === 'check'
+              ? checkSpokenLabel
+              : token.text,
+        )
+        .join(''),
+    )
     .join('. ');
   const canFinish =
     !readOnly &&
@@ -942,9 +956,15 @@ export function StepWorkspace({
         <h1 className="text-2xl font-semibold text-ink sm:text-3xl">
           {step.title}
         </h1>
-        <p className="max-w-[68ch] text-base text-muted">
-          {t('step.goal')}: {step.goal}
-        </p>
+        <div className="max-w-[68ch] text-base text-muted">
+          <span>{t('step.goal')}: </span>
+          <GuideText
+            text={step.goal}
+            facts={facts}
+            locale={locale}
+            className="inline"
+          />
+        </div>
         {readOnly ? (
           <Notice tone="info">{t('readOnlyStep')}</Notice>
         ) : null}
@@ -1369,9 +1389,12 @@ export function StepWorkspace({
                   key={photo.id}
                   className="overflow-hidden rounded-card border border-line bg-page"
                 >
-                  <img
+                  <Image
                     src={photo.thumbUrl ?? photo.url}
                     alt={photo.originalName}
+                    width={320}
+                    height={320}
+                    unoptimized
                     className="aspect-square w-full object-cover"
                     loading="lazy"
                   />

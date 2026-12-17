@@ -683,4 +683,65 @@ describe('senior workspace UI edge cases', () => {
     expect(await FinishPanel({ project, guide })).toBeNull();
     expect(await GuideNotice({ project, guide })).toBeNull();
   });
+
+  it('renders fact tokens in the step title as FactChip instead of raw markup', () => {
+    const content = fixtureContent();
+    content.steps[0]!.title = 'Tighten to {{fact:f1}} safely';
+    const html = renderStep(content, {
+      facts: [makeFact({ id: 'f1', value: '25', unit: 'Nm' })],
+    });
+    expect(html).not.toContain('{{fact:f1}}');
+    expect(html).toContain('data-testid="fact-chip"');
+    expect(html).toContain('25 Nm');
+  });
+
+  it('renders fact tokens in a problem sign as FactChip instead of raw markup', () => {
+    const content = fixtureContent();
+    content.steps[0]!.problems[0]!.sign = 'Leak at {{fact:f1}}';
+    const html = renderStep(content, {
+      facts: [makeFact({ id: 'f1', value: '25', unit: 'Nm' })],
+    });
+    expect(html).not.toContain('{{fact:f1}}');
+    expect(html).toContain('data-testid="fact-chip"');
+    expect(html).toContain('25 Nm');
+  });
+
+  it('switches off making a new version and explains why when AI is unavailable', () => {
+    const html = renderToStaticMarkup(
+      createElement(GuideSectionClient, {
+        projectId: 'project-1',
+        locale: 'en',
+        missing: [],
+        canCreate: true,
+        aiAvailable: false,
+        aiReason: 'budget_reached',
+        activeGuide: {
+          id: 'g2',
+          version: 2,
+          riskLevel: 'caution',
+          trust: 'general_ai',
+          goal: 'Fix the kitchen tap',
+          stepCount: 4,
+          started: true,
+          continueStepKey: 'fit_cartridge',
+          continueStepNumber: 3,
+        },
+        latestFailed: null,
+        guides: [
+          {
+            id: 'g2',
+            version: 2,
+            status: 'ready',
+            riskLevel: 'caution',
+            createdAt: '2026-12-16T00:02:00.000Z',
+            isActive: true,
+          },
+        ],
+      }),
+    );
+    expect(html).toContain('workspace.aiBudget');
+    expect(
+      hasDisabledAttribute(elementTag(html, 'guide-new-version-button')),
+    ).toBe(true);
+  });
 });

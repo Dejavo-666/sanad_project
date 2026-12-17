@@ -35,6 +35,10 @@
     },
     {
       "type": "order",
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Clear technical illustration of the first safe preparation step from this lesson, clean dry workspace, simple tools and no writing anywhere in the scene.", "alt": "Safe preparation step." } },
+        { "step": 1, "picture": { "brief": "Clear technical illustration of the next careful inspection step from this lesson, showing hands working safely on a cool parked vehicle in a dry well-lit workspace with plain surfaces.", "alt": "Careful inspection step." } }
+      ],
       "heading": "Trace one complete four-stroke cycle in order",
       "items": [
         "Intake valve opens while the piston travels down, pulling clean air (and fuel on port-injected engines) into the cylinder.",

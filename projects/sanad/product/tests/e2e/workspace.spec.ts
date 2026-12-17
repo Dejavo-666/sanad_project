@@ -156,13 +156,9 @@ async function completeStepAndAdvance(
   await waitForPendingToClear(page, projectId);
 }
 
-test('Arabic phone: complete a project from the first tool to the last step', async ({
+test('Arabic phone: complete a project from the first tool to the last step @workspace-phone', async ({
   page,
-}, testInfo) => {
-  test.skip(
-    testInfo.project.name !== 'phone',
-    'The Arabic phone flow runs at phone size only.',
-  );
+}) => {
   const ready = await createReadyGuide(page, AR_TEXTS);
   await expectAccessibleAndNoOverflow(page);
 
@@ -194,13 +190,9 @@ test('Arabic phone: complete a project from the first tool to the last step', as
   await expect(page.getByTestId('guide-page')).toBeVisible();
 });
 
-test('English desktop: complete a project from the first tool to the last step', async ({
+test('English desktop: complete a project from the first tool to the last step @workspace-desktop', async ({
   page,
-}, testInfo) => {
-  test.skip(
-    testInfo.project.name !== 'desktop',
-    'The English computer flow runs at desktop size only.',
-  );
+}) => {
   const ready = await createReadyGuide(page, EN_TEXTS);
   await expectAccessibleAndNoOverflow(page);
 
@@ -232,13 +224,9 @@ test('English desktop: complete a project from the first tool to the last step',
   await expect(page.getByTestId('guide-page')).toBeVisible();
 });
 
-test('English desktop: lose the connection during a step and recover', async ({
+test('English desktop: lose the connection during a step and recover @workspace-desktop', async ({
   page,
-}, testInfo) => {
-  test.skip(
-    testInfo.project.name !== 'desktop',
-    'The offline recovery flow runs at desktop size only.',
-  );
+}) => {
   const ready = await createReadyGuide(page, EN_TEXTS);
   const firstStep = ready.steps[0]!;
   await page.getByTestId(`step-link-${firstStep.key}`).click();
@@ -275,13 +263,9 @@ test('English desktop: lose the connection during a step and recover', async ({
   await waitForPendingToClear(page, ready.projectId);
 });
 
-test('English desktop: print view has every step, tools and sources', async ({
+test('English desktop: print view has every step, tools and sources @workspace-desktop', async ({
   page,
-}, testInfo) => {
-  test.skip(
-    testInfo.project.name !== 'desktop',
-    'The print view flow runs at desktop size only.',
-  );
+}) => {
   const ready = await createReadyGuide(page, EN_TEXTS);
   await page.getByTestId('guide-print-view-link').click();
   await expect(page).toHaveURL(
@@ -297,13 +281,9 @@ test('English desktop: print view has every step, tools and sources', async ({
   await expect(page.getByTestId('print-view')).toContainText('Tools');
 });
 
-test('English desktop: a step can be finished with the keyboard alone', async ({
+test('English desktop: a step can be finished with the keyboard alone @workspace-desktop', async ({
   page,
-}, testInfo) => {
-  test.skip(
-    testInfo.project.name !== 'desktop',
-    'The keyboard flow runs at desktop size only.',
-  );
+}) => {
   const ready = await createReadyGuide(page, EN_TEXTS);
   const firstStep = ready.steps[0]!;
   const secondStep = ready.steps[1]!;

@@ -762,4 +762,129 @@ describe('senior workspace progress service edge cases', () => {
       recordStopped(otherUserId, projectId, {}, { db }),
     ).rejects.toMatchObject({ code: 'not_found', status: 404 });
   });
+
+  it('records only one step_done event when the same done request arrives twice at once', async () => {
+    const content = fixtureContent();
+    const stepKey = content.steps[0]!.key;
+    const sameTime = new Date('2026-12-16T11:00:00.000Z');
+
+    const [first, second] = await Promise.all([
+      setStepStatus(
+        projectId,
+        { guideId, stepKey, status: 'done' },
+        { db, now: sameTime },
+      ),
+      setStepStatus(
+        projectId,
+        { guideId, stepKey, status: 'done' },
+        { db, now: sameTime },
+      ),
+    ]);
+    expect(first.step?.status).toBe('done');
+    expect(second.step?.status).toBe('done');
+
+    const events = await db
+      .select()
+      .from(schema.projectEvents)
+      .where(
+        and(
+          eq(schema.projectEvents.projectId, projectId),
+          eq(schema.projectEvents.type, 'step_done'),
+        ),
+      );
+    expect(events).toHaveLength(1);
+  });
+
+  it('logs one status_changed event when two steps start together on a ready project', async () => {
+    const content = fixtureContent();
+    await db
+      .update(schema.projects)
+      .set({ status: 'ready' })
+      .where(eq(schema.projects.id, projectId));
+
+    await Promise.all([
+      setStepStatus(
+        projectId,
+        {
+          guideId,
+          stepKey: content.steps[0]!.key,
+          status: 'doing',
+        },
+        { db },
+      ),
+      setStepStatus(
+        projectId,
+        {
+          guideId,
+          stepKey: content.steps[1]!.key,
+          status: 'doing',
+        },
+        { db },
+      ),
+    ]);
+
+    const [projectRow] = await db
+      .select({ status: schema.projects.status })
+      .from(schema.projects)
+      .where(eq(schema.projects.id, projectId));
+    expect(projectRow?.status).toBe('active');
+
+    const events = await db
+      .select()
+      .from(schema.projectEvents)
+      .where(
+        and(
+          eq(schema.projectEvents.projectId, projectId),
+          eq(schema.projectEvents.type, 'status_changed'),
+        ),
+      );
+    expect(events).toHaveLength(1);
+  });
+
+  it('accepts two simultaneous ticks on the same new item and keeps the newest one', async () => {
+    const content = fixtureContent();
+    const itemKey = content.tools[0]!.key;
+    const earlier = new Date('2026-12-16T11:00:00.000Z');
+    const later = new Date('2026-12-16T11:00:10.000Z');
+
+    const results = await Promise.all([
+      setChecklistItem(
+        projectId,
+        {
+          guideId,
+          kind: 'tool',
+          itemKey,
+          checked: true,
+          clientUpdatedAt: earlier.toISOString(),
+        },
+        { db },
+      ),
+      setChecklistItem(
+        projectId,
+        {
+          guideId,
+          kind: 'tool',
+          itemKey,
+          checked: false,
+          clientUpdatedAt: later.toISOString(),
+        },
+        { db },
+      ),
+    ]);
+    expect(results[0].ignored).toBe(false);
+    expect(results[1].ignored).toBe(false);
+
+    const rows = await db
+      .select()
+      .from(schema.checklistItems)
+      .where(
+        and(
+          eq(schema.checklistItems.projectId, projectId),
+          eq(schema.checklistItems.kind, 'tool'),
+          eq(schema.checklistItems.itemKey, itemKey),
+        ),
+      );
+    expect(rows).toHaveLength(1);
+    expect(rows[0]?.checked).toBe(false);
+  });
 });

@@ -104,7 +104,7 @@ export function resolveTokens(
     const end = start + match[0].length;
     pushText(text.slice(cursor, start));
     const token = (match[1] ?? '').trim();
-    if (token === 'check') {
+    if (/^check$/i.test(token)) {
       parts.push({
         type: 'check',
         kind: 'check',

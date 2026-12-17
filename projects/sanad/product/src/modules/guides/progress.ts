@@ -165,17 +165,25 @@ function normalizeOptions(value: unknown): ProgressServiceOptions {
   return {};
 }
 
+const MAX_TIMESTAMP_MS = 8_640_000_000_000_000;
+
+function validTimestampMs(value: number): number | null {
+  return Number.isFinite(value) && Math.abs(value) <= MAX_TIMESTAMP_MS
+    ? value
+    : null;
+}
+
 function parseTimestamp(value: unknown): number | null {
   if (value instanceof Date) {
-    const ms = value.getTime();
-    return Number.isFinite(ms) ? ms : null;
+    return validTimestampMs(value.getTime());
   }
   if (typeof value === 'number' && Number.isFinite(value)) {
-    return value < 1_000_000_000_000 ? Math.round(value * 1000) : Math.round(value);
+    const ms =
+      value < 1_000_000_000_000 ? Math.round(value * 1000) : Math.round(value);
+    return validTimestampMs(ms);
   }
   if (typeof value === 'string' && value.trim().length > 0) {
-    const ms = Date.parse(value);
-    return Number.isFinite(ms) ? ms : null;
+    return validTimestampMs(Date.parse(value));
   }
   return null;
 }
@@ -676,6 +684,13 @@ async function setStepStatusInternal(
     throw new AppError('bad_request', 400, { detail: 'invalid_status' });
   }
   const guideRow = await requireGuideRow(db, projectRow.id, guideId);
+  if (projectRow.activeGuideId !== guideRow.id) {
+    throw new AppError('conflict', 409, {
+      code: 'guide_not_active',
+      detail: 'guide_not_active',
+      guideId: guideRow.id,
+    });
+  }
   const content = parseStoredGuideContent(guideRow.content);
   const stepIndex = content.steps.findIndex((step) => step.key === stepKey);
   if (stepIndex < 0) {
@@ -766,6 +781,8 @@ async function setStepStatusInternal(
     }
   }
 
+  const effectiveUpdatedAt =
+    incomingTimestamp !== null ? new Date(incomingTimestamp) : now;
   const previousStatus = existing?.status ?? null;
   const normalizedNote =
     input.note === undefined
@@ -793,7 +810,7 @@ async function setStepStatusInternal(
       note: normalizedNote,
       completedAt,
       createdAt: existing?.createdAt ?? now,
-      updatedAt: now,
+      updatedAt: effectiveUpdatedAt,
     })
     .onConflictDoUpdate({
       target: [guideProgress.guideId, guideProgress.stepKey],
@@ -801,7 +818,7 @@ async function setStepStatusInternal(
         status: input.status,
         note: normalizedNote,
         completedAt,
-        updatedAt: now,
+        updatedAt: effectiveUpdatedAt,
       },
     });
 
@@ -1001,22 +1018,38 @@ export async function setChecklistItem(
   const itemKey = input.itemKey.trim().slice(0, 200);
 
   let guideId: string | null;
-  if (input.guideId === null) {
+  const requestedGuideId =
+    typeof input.guideId === 'string' && input.guideId.trim().length > 0
+      ? input.guideId.trim()
+      : null;
+  if (kind === 'safety') {
+    // Safety confirmations are project-level (migration 0013) and never belong
+    // to one guide version. Still refuse writes addressed to an old version.
+    if (requestedGuideId) {
+      const guideRow = await requireGuideRow(db, projectRow.id, requestedGuideId);
+      if (projectRow.activeGuideId !== guideRow.id) {
+        throw new AppError('conflict', 409, {
+          code: 'guide_not_active',
+          detail: 'guide_not_active',
+          guideId: guideRow.id,
+        });
+      }
+    }
     guideId = null;
-  } else if (typeof input.guideId === 'string' && input.guideId.trim().length > 0) {
-    const guideRow = await requireGuideRow(db, projectRow.id, input.guideId);
-    guideId = guideRow.id;
-  } else if (kind === 'safety') {
-    guideId = null;
-  } else if (projectRow.activeGuideId) {
-    const guideRow = await requireGuideRow(
-      db,
-      projectRow.id,
-      projectRow.activeGuideId,
-    );
-    guideId = guideRow.id;
   } else {
-    throw new AppError('bad_request', 400, { detail: 'guide_required' });
+    const targetGuideId = requestedGuideId ?? projectRow.activeGuideId;
+    if (!targetGuideId) {
+      throw new AppError('bad_request', 400, { detail: 'guide_required' });
+    }
+    const guideRow = await requireGuideRow(db, projectRow.id, targetGuideId);
+    if (projectRow.activeGuideId !== guideRow.id) {
+      throw new AppError('conflict', 409, {
+        code: 'guide_not_active',
+        detail: 'guide_not_active',
+        guideId: guideRow.id,
+      });
+    }
+    guideId = guideRow.id;
   }
 
   const guideCondition = guideId
@@ -1053,11 +1086,13 @@ export async function setChecklistItem(
     };
   }
 
+  const effectiveUpdatedAt =
+    incomingTimestamp !== null ? new Date(incomingTimestamp) : now;
   let saved: typeof checklistItems.$inferSelect;
   if (existing) {
     const [updated] = await db
       .update(checklistItems)
-      .set({ checked: input.checked, updatedAt: now })
+      .set({ checked: input.checked, updatedAt: effectiveUpdatedAt })
       .where(eq(checklistItems.id, existing.id))
       .returning();
     if (!updated) {
@@ -1075,7 +1110,7 @@ export async function setChecklistItem(
         itemKey,
         checked: input.checked,
         createdAt: now,
-        updatedAt: now,
+        updatedAt: effectiveUpdatedAt,
       })
       .returning();
     if (!inserted) {

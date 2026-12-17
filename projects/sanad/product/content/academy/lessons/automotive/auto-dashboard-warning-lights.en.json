@@ -41,6 +41,10 @@
     },
     {
       "type": "order",
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Clear technical illustration of the first safe preparation step from this lesson, clean dry workspace, simple tools and no writing anywhere in the scene.", "alt": "Safe preparation step." } },
+        { "step": 1, "picture": { "brief": "Clear technical illustration of the next careful inspection step from this lesson, showing hands working safely on a cool parked vehicle in a dry well-lit workspace with plain surfaces.", "alt": "Careful inspection step." } }
+      ],
       "heading": "Safe response sequence when a red warning lights up",
       "items": [
         "Stay calm, ease off the accelerator, check your mirrors, and signal towards the nearest safe, level place off the carriageway.",

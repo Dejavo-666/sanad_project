@@ -263,7 +263,7 @@ export default async function GuidePage({
       </div>
 
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-        <aside className="hidden lg:block lg:w-52 lg:shrink-0">
+        <aside className="hidden lg:block lg:w-52 lg:shrink-0 lg:self-stretch">
           <nav
             aria-label={t('sectionMenu')}
             className="sticky top-6 rounded-card border border-line bg-card p-3"
@@ -521,7 +521,13 @@ export default async function GuidePage({
                           </div>
                         </div>
                         {step.goal ? (
-                          <p className="text-sm text-muted">{step.goal}</p>
+                          <div className="text-sm text-muted">
+                            <GuideText
+                              text={step.goal}
+                              facts={facts}
+                              locale={pageLocale}
+                            />
+                          </div>
                         ) : null}
                       </Link>
                     </li>
