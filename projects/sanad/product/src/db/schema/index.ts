@@ -23,6 +23,7 @@ export {
   conversations,
   farmDesigns,
   identifications,
+  maintenanceReminders,
   measurements,
   messages,
   projectEvents,
