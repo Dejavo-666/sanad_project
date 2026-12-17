@@ -1043,9 +1043,13 @@ run_checks() { # product folder, output folder, path to hide in the output
 }
 
 # The test names in the project's KNOWN-FAILURES.md (next to the product folder): "- <test file> > ... > <name> | why".
+# A line "| until <task>" still counts as a failure when that task itself is checked (its work must make it pass).
 known_failures() { # product folder
-  local f="$1/../KNOWN-FAILURES.md"
-  [ -f "$f" ] && sed -n 's/^- \(.*\) | .*$/\1/p; t; s/^- \(.*\)$/\1/p' "$f" | sed 's/ *$//' | grep -v '^$'
+  local f="$1/../KNOWN-FAILURES.md" me="${WF_TASK:-}"
+  [ -n "$me" ] || { [[ "${GITHUB_REF_NAME:-}" == cloud/*/*/* ]] && me="$(cut -d/ -f3 <<< "$GITHUB_REF_NAME")"; }
+  [ -f "$f" ] || return 0
+  if [ -n "$me" ]; then grep -vF "| until $me" "$f"; else cat "$f"; fi |
+    sed -n 's/^- \(.*\) | .*$/\1/p; t; s/^- \(.*\)$/\1/p' | sed 's/ *$//' | grep -v '^$'
   return 0
 }
 # The browser tests (Playwright) with up to 2 retries, as the reviews run them, through a small config file next to the

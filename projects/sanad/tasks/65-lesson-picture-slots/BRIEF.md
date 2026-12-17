@@ -9,7 +9,7 @@ Lessons 30 (automotive) and 32 (plumbing), levels 1 and 2, were written and appr
 `content/academy/lessons/automotive/<slug>.en.json` and `.ar.json` and `content/academy/lessons/plumbing/<slug>.en.json` and `.ar.json`, for every lesson of level 1 and 2 in `content/academy/syllabus/automotive.json` and `content/academy/syllabus/plumbing.json`. Nothing else: no syllabus, no code, no other field or level.
 
 ## Approach
-1. For each lesson, add 2 to 6 picture slots in all, in the format of task 62 (`src/modules/academy/types.ts`): `image` blocks (heading, picture, caption) and `pictures` on `steps` and `order` blocks (`{ step, picture }`, step = 0-based item index, at most one per step). Each picture has a `brief` (20-300 characters) and `alt` (5-150 characters). Never write `uploadId` or `credit`.
+1. For each lesson, add 2 to 4 picture slots in all (task 62's test allows at most 4 per lesson file), in the format of task 62 (`src/modules/academy/types.ts`): `image` blocks (heading, picture, caption) and `pictures` on `steps` and `order` blocks (`{ step, picture }`, step = 0-based item index, at most one per step). Each picture has a `brief` (20-300 characters) and `alt` (5-150 characters). Never write `uploadId` or `credit`.
 2. Every `steps` or `order` block with 3 or more items gets at least one step picture.
 3. English and Arabic get pictures at exactly the same places (same block indexes, same step numbers). An added `image` block goes at the same index in both files.
 4. Change nothing else: no text, quiz, exercise, objective, recap or term changes. If you add an `image` block, update `objectiveBlocks` indexes that move, so they still point at the same blocks.
@@ -20,4 +20,9 @@ Lessons 30 (automotive) and 32 (plumbing), levels 1 and 2, were written and appr
 ## Out of scope
 Any other change to these lessons, other fields or levels, the pictures themselves, videos.
 
-You cannot run any command, not even `git status`, `npm` or a test. Trying one ends your run at once. The supervisor runs the checks.
+## Checks (runs on GitHub with the DeepSeek worker and tester, owner's decision of 17 December 2026)
+These two tests fail on main only because these lessons have no picture slots yet. This task must make both pass; for this task they are not known failures:
+- `tests/unit/academy/content.test.ts` > "checks every starter lesson and the starting outlines"
+- `tests/unit/senior/62-lesson-media/starter-lessons.test.ts` > "has 2 to 4 picture slots in every starter lesson file"
+
+Run the checks as your rules say. Fix every lesson file that has the same problem, not just the first one. Do not change any test, check or code file.
