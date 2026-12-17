@@ -4,7 +4,7 @@
 
 ## Now
 
-- **16-visuals**: worker run failed; round 1; Opus fixes used 0 of 3; last change 2026-12-17 12:40
+- **16-visuals**: worker run failed; round 1; Opus fixes used 0 of 3; last change 2026-12-17 12:40. **Waiting:** the worker run failed on GitHub after its restarts. It needs the supervisor.
 - **18-records-memory**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-17 12:36
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
 - **Can start on GitHub** (dependencies approved, not started): none
