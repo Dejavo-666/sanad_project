@@ -8,13 +8,12 @@ import { getGuideState } from '@/modules/guides/service';
 import { getProgress } from '@/modules/guides/progress';
 import { getConfirmedProduct } from '@/modules/identification/service';
 import { getUsableDocuments } from '@/modules/manual-search/service';
-import {
-  getRisk,
-  getSafetyChecklist,
-} from '@/modules/safety/service';
+import { getSafetyChecklist } from '@/modules/safety/service';
+import type { RiskAssessment } from '@/modules/safety/types';
 import { aiStatus } from '@/server/ai';
 import { getSessionUser } from '@/server/auth';
 import type { ProjectDetailView } from '../../types';
+import { ensureRiskAssessment } from './risk';
 import {
   GuideSectionClient,
   type GuideSectionMissingKey,
@@ -45,15 +44,21 @@ export async function GuideSection({ project }: GuideSectionProps) {
     : routing.defaultLocale;
   const t = await getTranslations('workspace');
 
-  const [product, docs, existingRisk, state, facts] = await Promise.all([
+  const [product, docs, state, facts] = await Promise.all([
     getConfirmedProduct(user.id, project.id),
     getUsableDocuments(project.id),
-    getRisk(project.id),
     getGuideState(user.id, project.id),
     listFacts(project.id),
   ]);
 
-  const risk = existingRisk;
+  // Shared with SafetySection: one assessment per request, never a second,
+  // concurrent risk assessment (that empties the safety checklist).
+  let risk: RiskAssessment | null = null;
+  try {
+    risk = await ensureRiskAssessment(project);
+  } catch {
+    risk = null;
+  }
   const safetyChecklist =
     risk?.level === 'high' ? await getSafetyChecklist(project.id) : [];
   const safetyConfirmed =

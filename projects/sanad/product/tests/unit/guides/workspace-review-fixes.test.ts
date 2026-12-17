@@ -16,6 +16,16 @@ const safety = vi.hoisted(() => ({
 
 vi.mock('@/modules/safety/service', () => safety);
 
+const sharedRisk = vi.hoisted(() => ({
+  ensureRiskAssessment: vi.fn(),
+}));
+
+vi.mock('@/modules/projects/components/sections/risk', () => sharedRisk);
+
+const pageData = vi.hoisted(() => ({
+  documents: [] as unknown[],
+}));
+
 vi.mock('next-intl', async () => ({
   ...(await import('../stubs/next-intl')),
   hasLocale: (locales: readonly string[], locale: string) =>
@@ -37,7 +47,7 @@ vi.mock('@/modules/identification/service', () => ({
 }));
 
 vi.mock('@/modules/manual-search/service', () => ({
-  getUsableDocuments: async () => [],
+  getUsableDocuments: async () => pageData.documents,
 }));
 
 vi.mock('@/modules/claims/facts', () => ({
@@ -85,33 +95,152 @@ function fixtureContent(name = 'plumbing.en.json'): GuideContent {
   return guideContentSchema.parse(JSON.parse(raw) as unknown);
 }
 
+type GuideSectionElement = ReactElement<{
+  children: ReactElement<{ missing: { key: string }[]; canCreate: boolean }>;
+}>;
+
 describe('GuideSection on the project page', () => {
   beforeEach(() => {
     safety.assessRisk.mockReset();
     safety.getRisk.mockReset();
     safety.getSafetyChecklist.mockReset();
+    sharedRisk.ensureRiskAssessment.mockReset();
+    pageData.documents = [];
   });
 
-  it('does not run assessRisk for a project with no risk yet (SafetySection does that)', async () => {
-    safety.getRisk.mockResolvedValue(null);
-    safety.assessRisk.mockResolvedValue({ level: 'high' });
+  it('gets the risk only through the shared ensureRiskAssessment helper, never assessRisk', async () => {
+    sharedRisk.ensureRiskAssessment.mockResolvedValue({ level: 'low' });
     safety.getSafetyChecklist.mockResolvedValue([]);
+    const { GuideSection } = await import(
+      '@/modules/projects/components/sections/GuideSection'
+    );
+    const project = makeProject();
+
+    const element = (await GuideSection({ project })) as GuideSectionElement;
+
+    expect(sharedRisk.ensureRiskAssessment).toHaveBeenCalledTimes(1);
+    expect(sharedRisk.ensureRiskAssessment).toHaveBeenCalledWith(project);
+    expect(safety.assessRisk).not.toHaveBeenCalled();
+    expect(safety.getRisk).not.toHaveBeenCalled();
+    expect(safety.getSafetyChecklist).not.toHaveBeenCalled();
+    const client = element.props.children;
+    expect(client.props.missing.map((item) => item.key)).not.toContain(
+      'safetyCheck',
+    );
+  });
+
+  it('lets a ready project create its guide on the first visit (risk made by the shared helper)', async () => {
+    sharedRisk.ensureRiskAssessment.mockResolvedValue({ level: 'medium' });
+    pageData.documents = [{ id: 'doc-1' }];
+    const { GuideSection } = await import(
+      '@/modules/projects/components/sections/GuideSection'
+    );
+    const project: ProjectDetailView = { ...makeProject(), kind: 'build' };
+
+    const element = (await GuideSection({ project })) as GuideSectionElement;
+
+    const client = element.props.children;
+    expect(client.props.missing).toEqual([]);
+    expect(client.props.canCreate).toBe(true);
+    expect(safety.assessRisk).not.toHaveBeenCalled();
+  });
+
+  it('still waits for the safety boxes when the shared helper finds a high risk', async () => {
+    sharedRisk.ensureRiskAssessment.mockResolvedValue({ level: 'high' });
+    safety.getSafetyChecklist.mockResolvedValue([
+      { key: 'gloves', checked: false },
+    ]);
+    pageData.documents = [{ id: 'doc-1' }];
+    const { GuideSection } = await import(
+      '@/modules/projects/components/sections/GuideSection'
+    );
+    const project: ProjectDetailView = { ...makeProject(), kind: 'build' };
+
+    const element = (await GuideSection({ project })) as GuideSectionElement;
+
+    const client = element.props.children;
+    expect(client.props.missing.map((item) => item.key)).toEqual([
+      'safetyConfirm',
+    ]);
+    expect(client.props.canCreate).toBe(false);
+    expect(safety.assessRisk).not.toHaveBeenCalled();
+  });
+
+  it('shows the safety check as missing when the shared helper fails', async () => {
+    sharedRisk.ensureRiskAssessment.mockRejectedValue(new Error('db down'));
     const { GuideSection } = await import(
       '@/modules/projects/components/sections/GuideSection'
     );
 
     const element = (await GuideSection({
       project: makeProject(),
-    })) as ReactElement<{ children: ReactElement<{ missing: { key: string }[]; canCreate: boolean }> }>;
+    })) as GuideSectionElement;
 
-    expect(safety.getRisk).toHaveBeenCalledWith('project-1');
-    expect(safety.assessRisk).not.toHaveBeenCalled();
-    expect(safety.getSafetyChecklist).not.toHaveBeenCalled();
     const client = element.props.children;
     expect(client.props.missing.map((item) => item.key)).toContain(
       'safetyCheck',
     );
     expect(client.props.canCreate).toBe(false);
+    expect(safety.assessRisk).not.toHaveBeenCalled();
+  });
+
+  it('never calls assessRisk directly in GuideSection.tsx', () => {
+    const source = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/modules/projects/components/sections/GuideSection.tsx',
+      ),
+      'utf8',
+    );
+    expect(source).not.toMatch(/assessRisk/);
+    expect(source).toMatch(/ensureRiskAssessment\(project\)/);
+  });
+});
+
+describe('ensureRiskAssessment (shared by SafetySection and GuideSection)', () => {
+  beforeEach(() => {
+    safety.assessRisk.mockReset();
+    safety.getRisk.mockReset();
+  });
+
+  it('returns the stored risk without assessing again', async () => {
+    const { ensureRiskAssessment } = await vi.importActual<
+      typeof import('@/modules/projects/components/sections/risk')
+    >('@/modules/projects/components/sections/risk');
+    safety.getRisk.mockResolvedValue({ level: 'low' });
+
+    await expect(ensureRiskAssessment(makeProject())).resolves.toEqual({
+      level: 'low',
+    });
+    expect(safety.getRisk).toHaveBeenCalledWith('project-1');
+    expect(safety.assessRisk).not.toHaveBeenCalled();
+  });
+
+  it('assesses once when no risk is stored yet', async () => {
+    const { ensureRiskAssessment } = await vi.importActual<
+      typeof import('@/modules/projects/components/sections/risk')
+    >('@/modules/projects/components/sections/risk');
+    safety.getRisk.mockResolvedValue(null);
+    safety.assessRisk.mockResolvedValue({ level: 'high' });
+    const project = makeProject();
+
+    await expect(ensureRiskAssessment(project)).resolves.toEqual({
+      level: 'high',
+    });
+    expect(safety.assessRisk).toHaveBeenCalledTimes(1);
+    expect(safety.assessRisk).toHaveBeenCalledWith(project, null, null);
+  });
+
+  it('is what SafetySection uses too', () => {
+    const source = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/modules/projects/components/sections/SafetySection.tsx',
+      ),
+      'utf8',
+    );
+    expect(source).not.toMatch(/assessRisk|getRisk/);
+    expect(source).toMatch(/ensureRiskAssessment\(project\)/);
   });
 });
 
