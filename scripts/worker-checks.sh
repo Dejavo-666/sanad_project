@@ -9,6 +9,8 @@
 #       after it or listed in .handoff/QUICK-TESTS.txt (a fix attempt, the owner's rule of 17 December 2026; the model
 #       may type only "wf-check", so it lists them in that file): typecheck, lint and only those tests, no build.
 #       The libraries are installed again only when package-lock.json changed since the last run.
+#       Set up with "e2e" (a fix attempt, the owner's rule of 17 December 2026 14:13 UTC), a full run also runs every
+#       browser test, as GitHub's final check does.
 #   worker-checks.sh finish
 #       after the worker's run: stops any check still running and prints how often the worker ran them.
 # The checks run the product's own code, so they never run as the worker's user: "wfcheck" gets a clean environment,
@@ -24,8 +26,8 @@ WAIT=100                       # seconds one call waits; OpenCode stops a comman
 
 as_user() { sudo -n -u "$U" -H "$@"; }
 
-setup() { # tools folder, worker copy, product path, round
-  local tools="$1" wt="$2" product="$3" round="$4" node
+setup() { # tools folder, worker copy, product path, round [, e2e]
+  local tools="$1" wt="$2" product="$3" round="$4" e2e="${5:-}" node
   [[ "$product" =~ ^projects/[a-z0-9][a-z0-9-]{0,40}/product$ && "$round" =~ ^[0-9]+$ ]] || die "Bad product or round."
   sudo -n true 2>/dev/null || die "No sudo on this machine."
   node="$(command -v node)" || die "Node.js is not installed."
@@ -35,7 +37,7 @@ setup() { # tools folder, worker copy, product path, round
   sudo -n rm -rf "$TOOLS" && sudo -n mkdir -p "$TOOLS" &&
     sudo -n cp -r "$tools/scripts" "$tools/templates" "$tools/workflow.conf" "$TOOLS/" &&
     sudo -n chmod -R a+rX,go-w "$TOOLS" || die "Could not copy the workflow's scripts."
-  printf 'SRC=%q\nPRODUCT=%q\nROUND=%q\nNODE_BIN=%q\nQUICK_LIST=%q\n' "$wt/$product" "$product" "$round" "$(dirname "$node")" "$wt/.handoff/QUICK-TESTS.txt" |
+  printf 'SRC=%q\nPRODUCT=%q\nROUND=%q\nNODE_BIN=%q\nQUICK_LIST=%q\nE2E=%q\n' "$wt/$product" "$product" "$round" "$(dirname "$node")" "$wt/.handoff/QUICK-TESTS.txt" "$([ "$e2e" = e2e ] && echo 1)" |
     sudo -n tee "$TOOLS/job" >/dev/null || die "Could not save the round's settings."
   printf '#!/usr/bin/env bash\nexec bash %s/scripts/worker-checks.sh run "$@"\n' "$TOOLS" |
     sudo -n tee /usr/local/bin/wf-check >/dev/null && sudo -n chmod 755 /usr/local/bin/wf-check || die "Could not install wf-check."
@@ -96,7 +98,7 @@ run() {
     date -u '+%Y-%m-%d %H:%M:%S' | as_user tee "$RUNS/$r/STARTED" >/dev/null
     # The output folder is two levels below the copy's root, so ci-checks hides "$HOMEDIR/w/" in its output.
     sudo -n -b -u "$U" -H /usr/bin/env -i PATH="$NODE_BIN:/usr/local/bin:/usr/bin:/bin" HOME="$HOMEDIR" LANG=C.UTF-8 \
-      WF_SKIP_INSTALL="$skip" WF_QUICK_TESTS="${quick[*]}" \
+      WF_SKIP_INSTALL="$skip" WF_QUICK_TESTS="${quick[*]}" WF_E2E="$([ ${#quick[@]} -eq 0 ] && [ "${E2E:-}" = 1 ] && echo 1)" \
       /usr/bin/setsid /bin/bash -c 'bash "$1/scripts/wf.sh" ci-checks "$2" "$3" "$4" > "$3/run.log" 2>&1; c=$?; echo $c > "$3/EXIT"; [ "$c" = 2 ] || [ -z "$5" ] || echo "$5" > "$HOME/lock.sha"' \
       _ "$TOOLS" "$dest" "$RUNS/$r" "$ROUND" "$lock" || die "Could not start the checks."
     if [ ${#quick[@]} -gt 0 ]; then echo "Started a quick check (run $r): typecheck, lint and ${#quick[@]} test file(s)."
@@ -120,7 +122,7 @@ finish() {
 }
 
 case "${1:-}" in
-  setup) shift; [ $# -eq 4 ] || die "Usage: setup <tools folder> <worker copy> <product path> <round>"; setup "$@" ;;
+  setup) shift; [ $# -eq 4 ] || [ $# -eq 5 ] || die "Usage: setup <tools folder> <worker copy> <product path> <round> [e2e]"; setup "$@" ;;
   run) shift; run "$@" ;;
   finish) finish ;;
   *) sed -n '2,12p' "$0"; exit 1 ;;

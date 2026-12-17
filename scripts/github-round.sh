@@ -196,9 +196,10 @@ fix_note() { # project, task, round base, earlier work, artifacts folder, this a
   echo "   Every place of a problem counts, not only the one named (the owner's rule, 17 December 2026): before you fix a problem, use your search tool on the whole product folder for every place it appears (the same code, the same pattern, the same text), and list them all in REPORT.md. If several places share one helper or component, fix that shared place, not each spot. A problem is fixed only when a new search finds no place left; in REPORT.md, list each place with how it was fixed."
   if [ "$checks" = yes ]; then
     echo "3. Test only your fixes, with the quick check. First write the test files to run, one per line, relative to the product folder, in .handoff/QUICK-TESTS.txt: the test files named above and the tests of the code you changed (for example tests/unit/guides/progress.test.ts). Then type wf-check, exactly as before."
-    echo "   With that file, wf-check runs the typecheck, the lint and only those tests, not the build or the other tests. Do not delete the file to get the full checks: GitHub runs every check once more at the end of this attempt."
+    echo "   With that file, wf-check runs the typecheck, the lint and only those tests, not the build or the other tests."
+    echo "   Before you hand back (the owner's rule, 17 December 2026): run the FULL checks once. Save .handoff/QUICK-TESTS.txt with nothing in it, then type wf-check: it runs the typecheck, the lint, every unit test, the build and every browser test on phone, tablet and desktop (about 25 minutes; type wf-check again while it says \"Still running\"). If anything fails that is not listed as a known failure, fix it too, and run the full checks again. Copy the last full run's result lines into REPORT.md."
   else
-    echo "3. You cannot run the checks in this run. Check each fix by reading the failing test and the code it calls. GitHub runs every check at the end of this attempt."
+    echo "3. You cannot run the checks in this run. Check each fix by reading the failing test and the code it calls, and the browser tests (tests/e2e) of every page you changed. GitHub runs every check at the end of this attempt."
   fi
   echo "4. Make the failing tests pass, the tester's included. Change a tester test only if it plainly contradicts your brief or the plan: then correct that one test, and in REPORT.md quote the brief line and say what you changed."
   echo "5. In REPORT.md, list every problem by its number (F1, T1, ...) and what you did about it. In LOGBOOK.md, list only the files you changed in this attempt."
@@ -377,7 +378,9 @@ echo "Worker: opencode  Model: $MODEL  Started on GitHub: $(date -u '+%Y-%m-%d %
 CHECKS="$(job_value "$wt" CHECKS)" || stop "The round's job.env is not valid."
 cfgname=opencode.json
 if [ "$CHECKS" = yes ]; then
-  if bash "$tools/scripts/worker-checks.sh" setup "$tools" "$wt" "$PRODUCT" "$ROUND" >> "$out/RUN.log" 2>&1; then cfgname=opencode-checks.json
+  # In a fix attempt, a full wf-check also runs the browser tests (the owner's rule, 17 December 2026).
+  att="$(job_value "$wt" ATTEMPT 2>/dev/null)"
+  if bash "$tools/scripts/worker-checks.sh" setup "$tools" "$wt" "$PRODUCT" "$ROUND" $([ "${att:-1}" -gt 1 ] && echo e2e) >> "$out/RUN.log" 2>&1; then cfgname=opencode-checks.json
   else
     echo "wf-check could not be set up, so the worker cannot run the checks this round." >> "$out/RUN.log"
     { echo; echo "---"; echo "# CHANGE: wf-check IS NOT AVAILABLE IN THIS RUN"

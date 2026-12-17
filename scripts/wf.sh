@@ -923,7 +923,7 @@ gh_step() { # task; returns 0 when it moved the task on
       if [ "$STATUS" = changes ]; then
         # shellcheck disable=SC2012
         if [ "$(fixes_used)" -lt "${MAX_FIXES:-3}" ]; then
-          stuck "Fix due (Opus 5.5, high effort, fix $(( $(fixes_used) + 1 )) of ${MAX_FIXES:-3}): fix only what REVIEW.md lists (it names where each problem is and its error), test only the fixes (typecheck, lint and the tests of the files changed; the fresh review runs everything), and push one commit on the round's work to $b/fix."
+          stuck "Fix due (Opus 5.5, high effort, fix $(( $(fixes_used) + 1 )) of ${MAX_FIXES:-3}): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, the build and every browser test on phone, tablet and desktop; known failures in KNOWN-FAILURES.md do not count) and fix whatever else fails, and push one commit on the round's work to $b/fix."
         else stuck "OWNER DECIDES: the review still asks for changes after ${MAX_FIXES:-3} Opus fixes (MAX_FIXES). No more fixes run until the owner says how to go on."; fi
         return 1
       fi

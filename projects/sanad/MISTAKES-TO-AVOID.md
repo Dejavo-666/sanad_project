@@ -24,25 +24,29 @@ Keep each line short; add the task number in brackets.
    it. Search the whole product for every place first, fix the shared helper or component, and search again before
    calling it done. [15]
 
+6. **Handing back a fix without the full checks.** A fix that ran only the tests of what it changed left "Create my
+   guide" disabled and broke all 6 workspace browser tests. Before handing back any fix, run every check, browser
+   tests on phone, tablet and desktop included, and fix what fails. [15]
+
 ## Arabic and unusual input
-6. Arabic matched as substrings or only in one form: check whole words, alef forms (أ إ آ ا), taa marbuta/haa,
+7. Arabic matched as substrings or only in one form: check whole words, alef forms (أ إ آ ا), taa marbuta/haa,
    yaa/alef maqsura, attached و/ب/ال and pronoun suffixes (ه، ها، هم), dual and plural forms. [10, 12, 13, 14, 59, 62]
-7. Invisible or look-alike characters defeat checks: run NFKC, strip zero-width and bidi marks, harakat and tatweel
+8. Invisible or look-alike characters defeat checks: run NFKC, strip zero-width and bidi marks, harakat and tatweel
    before testing text; fold Arabic-Indic and Persian digits. [10, 12, 14, 62]
-8. Numbers and units: `25` inside `25.4`, a range dash read as minus (`10–12`), unit words in other spellings
+9. Numbers and units: `25` inside `25.4`, a range dash read as minus (`10–12`), unit words in other spellings
    (`metres`, `N m`, `12v`, `كيلوفولت`). Match on token boundaries. [10, 13]
 
 ## Safety text
-9. Raw `{{fact:ID}}` and `{{check}}` codes left in shown or spoken text. Every field that can hold them (titles,
+10. Raw `{{fact:ID}}` and `{{check}}` codes left in shown or spoken text. Every field that can hold them (titles,
    goals, tools, materials, print view, read-aloud) goes through `resolveTokens`/`RichText`. [15]
-10. Safety word lists too broad or too narrow: an exception that hides a real danger, a safe make-safe step deleted, a
+11. Safety word lists too broad or too narrow: an exception that hides a real danger, a safe make-safe step deleted, a
    hands-on verb missed ("take ... off", "undo"). Test both directions in both languages. [13, 14]
 
 ## Scope and honesty
-11. Changing files outside the brief, or other tasks' tests or lessons, just to make checks pass (for example adding
+12. Changing files outside the brief, or other tasks' tests or lessons, just to make checks pass (for example adding
     pictures to lessons to pass a content test). Report the failure instead; known failures are listed in
     `KNOWN-FAILURES.md`. [15, 63]
-12. Claiming in REPORT.md that something is fixed everywhere when only some places were changed. List the exact
+13. Claiming in REPORT.md that something is fixed everywhere when only some places were changed. List the exact
     places. [15]
-13. Weakening a check: `.skip`, `eslint-disable`, `@ts-ignore`, a lower limit. The guard flags these; give the reason
+14. Weakening a check: `.skip`, `eslint-disable`, `@ts-ignore`, a lower limit. The guard flags these; give the reason
     or do not do it. [12, 15]
