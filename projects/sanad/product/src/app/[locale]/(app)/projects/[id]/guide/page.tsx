@@ -28,7 +28,7 @@ import {
   getProgress,
 } from '@/modules/guides/service';
 import { GuideMaterialsPanel } from '@/modules/guides/components/GuideMaterialsPanel';
-import { GuideText } from '@/modules/guides/components/GuideText';
+import { GuideField, GuideText } from '@/modules/guides/components/GuideText';
 import { GuideToolsPanel } from '@/modules/guides/components/GuideToolsPanel';
 import { FinishPanel } from '@/modules/guides/components/slots/FinishPanel';
 import { GuideNotice } from '@/modules/guides/components/slots/GuideNotice';
@@ -411,6 +411,8 @@ export default async function GuidePage({
               tools={content.tools}
               initialChecklist={checklist}
               readOnly={readOnly}
+              facts={facts}
+              locale={pageLocale}
             />
           </Section>
 
@@ -425,6 +427,8 @@ export default async function GuidePage({
               materials={content.materials}
               initialChecklist={checklist}
               readOnly={readOnly}
+              facts={facts}
+              locale={pageLocale}
             />
           </Section>
 
@@ -852,12 +856,23 @@ export default async function GuidePage({
                     key={`source-${source.documentId}-${index}`}
                     className="flex flex-wrap items-center gap-2 rounded-card border border-line bg-card p-4 text-sm"
                   >
-                    <span className="font-medium text-ink">
-                      {source.title}
-                    </span>
+                    <GuideField
+                      text={source.title}
+                      facts={facts}
+                      locale={pageLocale}
+                      as="span"
+                      className="font-medium text-ink"
+                    />
                     {source.pages ? (
                       <span className="text-muted">
-                        <Tech>{source.pages}</Tech>
+                        <Tech>
+                          <GuideField
+                            text={source.pages}
+                            facts={facts}
+                            locale={pageLocale}
+                            as="span"
+                          />
+                        </Tech>
                       </span>
                     ) : null}
                     <TrustBadge level={source.trust} />

@@ -7,7 +7,7 @@ import { RichText } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { FactChip } from '@/modules/claims/components/FactChip';
 import type { FactView } from '@/modules/claims/types';
-import { resolveTokens } from '../tokens';
+import { hasResolvableToken, resolveTokens } from '../tokens';
 
 export type GuideTextProps = {
   text: string;
@@ -104,5 +104,40 @@ export function GuideText({
         );
       })}
     </div>
+  );
+}
+
+/**
+ * Renders guide text. Fields without fact or check tokens stay as plain text
+ * so the usual layout is unchanged. Fields that contain those tokens go through
+ * GuideText, resolveTokens and RichText.
+ */
+export function GuideField({
+  text,
+  facts,
+  locale,
+  className,
+  style,
+  as = 'div',
+}: GuideTextProps & { as?: 'div' | 'span' | 'p' }) {
+  if (!text) {
+    return null;
+  }
+  if (hasResolvableToken(text)) {
+    return (
+      <GuideText
+        text={text}
+        facts={facts}
+        locale={locale}
+        className={className}
+        style={style}
+      />
+    );
+  }
+  const Tag = as;
+  return (
+    <Tag className={className} style={style}>
+      {text}
+    </Tag>
   );
 }

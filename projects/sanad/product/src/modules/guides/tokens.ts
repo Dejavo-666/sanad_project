@@ -147,3 +147,29 @@ export function resolveTokens(
   pushText(text.slice(cursor));
   return parts;
 }
+
+/** True when the text contains a fact or manual-check token that the screen must replace. */
+export function hasResolvableToken(text: string): boolean {
+  if (!text || !text.includes('{{')) {
+    return false;
+  }
+  return resolveTokens(text, []).some((part) => part.type !== 'text');
+}
+
+/**
+ * Plain-text form of resolved tokens. Used for clipboard text, spoken text and
+ * labels that cannot hold a FactChip. Fact tokens become "value unit"; check
+ * markers become checkLabel.
+ */
+export function flattenTokens(
+  text: string,
+  facts: GuideFactLookup,
+  checkLabel = '',
+): string {
+  if (!text) {
+    return '';
+  }
+  return resolveTokens(text, facts)
+    .map((part) => (part.type === 'check' ? checkLabel : part.text))
+    .join('');
+}

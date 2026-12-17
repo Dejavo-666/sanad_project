@@ -20,7 +20,7 @@ import {
   selectGuideFromState,
 } from '@/modules/guides/display';
 import { getGuideState } from '@/modules/guides/service';
-import { GuideText } from '@/modules/guides/components/GuideText';
+import { GuideField, GuideText } from '@/modules/guides/components/GuideText';
 import { PrintButton } from '@/modules/guides/components/PrintButton';
 import type { GuidePreparation } from '@/modules/guides/types';
 import { getProject } from '@/modules/projects/service';
@@ -226,25 +226,66 @@ export default async function GuidePrintPage({
                   className="border-b border-line pb-3 last:border-b-0 last:pb-0"
                 >
                   <p className="font-semibold">
-                    {tool.name}
+                    <GuideField
+                      text={tool.name}
+                      facts={facts}
+                      locale={pageLocale}
+                      as="span"
+                    />
                     {tool.size ? (
                       <>
                         {' '}
-                        <Tech>{tool.size}</Tech>
+                        <Tech>
+                          <GuideField
+                            text={tool.size}
+                            facts={facts}
+                            locale={pageLocale}
+                            as="span"
+                          />
+                        </Tech>
                       </>
                     ) : null}
                   </p>
-                  <p className="text-sm text-muted">{tool.purpose}</p>
+                  <GuideField
+                    text={tool.purpose}
+                    facts={facts}
+                    locale={pageLocale}
+                    as="p"
+                    className="text-sm text-muted"
+                  />
                   {tool.why ? (
-                    <p className="text-sm text-muted">{tool.why}</p>
+                    <GuideField
+                      text={tool.why}
+                      facts={facts}
+                      locale={pageLocale}
+                      as="p"
+                      className="text-sm text-muted"
+                    />
                   ) : null}
                   {tool.alternatives.length > 0 ? (
                     <p className="text-sm text-muted">
-                      {t('tools.alternatives')}: {tool.alternatives.join(', ')}
+                      {t('tools.alternatives')}:{' '}
+                      {tool.alternatives.map((alternative, index) => (
+                        <span key={`${tool.key}-alt-${index}`}>
+                          {index > 0 ? ', ' : null}
+                          <GuideField
+                            text={alternative}
+                            facts={facts}
+                            locale={pageLocale}
+                            as="span"
+                          />
+                        </span>
+                      ))}
                     </p>
                   ) : null}
                   {tool.buyingTips ? (
-                    <p className="text-sm text-muted">{tool.buyingTips}</p>
+                    <GuideField
+                      text={tool.buyingTips}
+                      facts={facts}
+                      locale={pageLocale}
+                      as="p"
+                      className="text-sm text-muted"
+                    />
                   ) : null}
                 </div>
               ))
@@ -266,21 +307,53 @@ export default async function GuidePrintPage({
                   className="border-b border-line pb-3 last:border-b-0 last:pb-0"
                 >
                   <p className="font-semibold">
-                    {material.name}{' '}
+                    <GuideField
+                      text={material.name}
+                      facts={facts}
+                      locale={pageLocale}
+                      as="span"
+                    />{' '}
                     <Tech>
-                      {String(material.quantity ?? '')} {material.unit}
+                      <GuideField
+                        text={String(material.quantity ?? '')}
+                        facts={facts}
+                        locale={pageLocale}
+                        as="span"
+                      />{' '}
+                      <GuideField
+                        text={material.unit}
+                        facts={facts}
+                        locale={pageLocale}
+                        as="span"
+                      />
                     </Tech>
                   </p>
                   {material.spec ? (
-                    <p className="text-sm text-muted">{material.spec}</p>
+                    <GuideField
+                      text={material.spec}
+                      facts={facts}
+                      locale={pageLocale}
+                      as="p"
+                      className="text-sm text-muted"
+                    />
                   ) : null}
                   {material.compatibility ? (
-                    <p className="text-sm text-muted">
-                      {material.compatibility}
-                    </p>
+                    <GuideField
+                      text={material.compatibility}
+                      facts={facts}
+                      locale={pageLocale}
+                      as="p"
+                      className="text-sm text-muted"
+                    />
                   ) : null}
                   {material.note ? (
-                    <p className="text-sm text-muted">{material.note}</p>
+                    <GuideField
+                      text={material.note}
+                      facts={facts}
+                      locale={pageLocale}
+                      as="p"
+                      className="text-sm text-muted"
+                    />
                   ) : null}
                 </div>
               ))
@@ -534,8 +607,23 @@ export default async function GuidePrintPage({
                   data-testid="print-source"
                   className="flex flex-wrap items-center gap-2"
                 >
-                  <span className="font-medium">{source.title}</span>
-                  {source.pages ? <Tech>{source.pages}</Tech> : null}
+                  <GuideField
+                    text={source.title}
+                    facts={facts}
+                    locale={pageLocale}
+                    as="span"
+                    className="font-medium"
+                  />
+                  {source.pages ? (
+                    <Tech>
+                      <GuideField
+                        text={source.pages}
+                        facts={facts}
+                        locale={pageLocale}
+                        as="span"
+                      />
+                    </Tech>
+                  ) : null}
                   <TrustBadge level={source.trust} />
                 </div>
               ))

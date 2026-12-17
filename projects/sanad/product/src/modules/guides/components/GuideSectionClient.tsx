@@ -17,6 +17,8 @@ import {
 import type { LocaleCode, RiskLevel, TrustLevel } from '@/db/schema';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useJob } from '@/lib/use-job';
+import type { FactView } from '@/modules/claims/types';
+import { GuideField } from './GuideText';
 
 export type GuideSectionMissingKey =
   | 'product'
@@ -55,6 +57,7 @@ export type GuideSectionClientProps = {
   activeGuide: GuideSectionActiveSummary | null;
   latestFailed: { version: number; stage: string | null } | null;
   guides: GuideSectionGuideItem[];
+  facts?: readonly FactView[];
 };
 
 const KNOWN_STAGES = new Set(['plan', 'facts', 'write', 'check', 'save']);
@@ -69,6 +72,7 @@ export function GuideSectionClient({
   activeGuide,
   latestFailed,
   guides,
+  facts = [],
 }: GuideSectionClientProps) {
   const t = useTranslations('workspace');
   const tGuides = useTranslations('guides');
@@ -243,9 +247,13 @@ export function GuideSectionClient({
                 <Badge tone="success">{t('steps.started')}</Badge>
               ) : null}
             </div>
-            <p className="max-w-[68ch] text-base text-ink">
-              {activeGuide.goal}
-            </p>
+            <GuideField
+              text={activeGuide.goal}
+              facts={facts}
+              locale={locale}
+              as="p"
+              className="max-w-[68ch] text-base text-ink"
+            />
             {!aiAvailable ? (
               <div data-testid="guide-ai-unavailable">
                 <Notice tone="warning">

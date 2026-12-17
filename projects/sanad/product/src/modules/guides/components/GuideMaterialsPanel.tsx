@@ -16,8 +16,12 @@ import {
   TableRow,
   Tech,
 } from '@/components/ui';
+import type { LocaleCode } from '@/db/schema';
+import type { FactView } from '@/modules/claims/types';
 import type { ChecklistItemView } from '../progress';
+import { flattenTokens } from '../tokens';
 import type { GuideMaterial } from '../types';
+import { GuideField } from './GuideText';
 import { subscribeQueueEvents, usePendingQueue } from './pending-queue';
 
 export type GuideMaterialsPanelProps = {
@@ -26,6 +30,8 @@ export type GuideMaterialsPanelProps = {
   materials: readonly GuideMaterial[];
   initialChecklist: readonly ChecklistItemView[];
   readOnly?: boolean;
+  facts?: readonly FactView[];
+  locale?: LocaleCode;
 };
 
 function fallbackCopy(text: string): boolean {
@@ -54,8 +60,11 @@ export function GuideMaterialsPanel({
   materials,
   initialChecklist,
   readOnly = false,
+  facts = [],
+  locale,
 }: GuideMaterialsPanelProps) {
   const t = useTranslations('workspace');
+  const tClaims = useTranslations('claims');
   const [checked, setChecked] = useState<Record<string, boolean>>(() => {
     const map: Record<string, boolean> = {};
     for (const item of initialChecklist) {
@@ -153,23 +162,27 @@ export function GuideMaterialsPanel({
     if (unticked.length === 0) {
       return t('materials.shoppingListEmpty');
     }
+    const checkLabel = tClaims('checkManual');
+    const plain = (value: string) => flattenTokens(value, facts, checkLabel);
     const lines = unticked.map((material) => {
-      const quantity = [material.quantity, material.unit]
-        .map((value) => String(value ?? '').trim())
+      const quantity = [String(material.quantity ?? ''), material.unit]
+        .map((value) => plain(value).trim())
         .filter((value) => value.length > 0)
         .join(' ');
-      const parts = [material.name];
+      const parts = [plain(material.name)];
       if (quantity) {
         parts.push(quantity);
       }
       if (material.spec) {
-        parts.push(`${t('materials.spec')}: ${material.spec}`);
+        parts.push(`${t('materials.spec')}: ${plain(material.spec)}`);
       }
       if (material.compatibility) {
-        parts.push(`${t('materials.compatibility')}: ${material.compatibility}`);
+        parts.push(
+          `${t('materials.compatibility')}: ${plain(material.compatibility)}`,
+        );
       }
       if (material.note) {
-        parts.push(`${t('materials.note')}: ${material.note}`);
+        parts.push(`${t('materials.note')}: ${plain(material.note)}`);
       }
       return `- ${parts.join(' | ')}`;
     });
@@ -281,12 +294,21 @@ export function GuideMaterialsPanel({
                   <TableCell>
                     <div className="flex min-w-[10rem] flex-col gap-1">
                       <span className="font-medium text-ink">
-                        {material.name}
+                        <GuideField
+                          text={material.name}
+                          facts={facts}
+                          locale={locale}
+                          as="span"
+                        />
                       </span>
                       {material.note ? (
-                        <span className="text-xs text-muted">
-                          {material.note}
-                        </span>
+                        <GuideField
+                          text={material.note}
+                          facts={facts}
+                          locale={locale}
+                          as="span"
+                          className="text-xs text-muted"
+                        />
                       ) : null}
                       {pendingItem ? (
                         <Badge tone="warning">
@@ -296,18 +318,58 @@ export function GuideMaterialsPanel({
                     </div>
                   </TableCell>
                   <TableCell>
-                    <Tech>{String(material.quantity ?? '')}</Tech>
+                    <Tech>
+                      <GuideField
+                        text={String(material.quantity ?? '')}
+                        facts={facts}
+                        locale={locale}
+                        as="span"
+                      />
+                    </Tech>
                   </TableCell>
                   <TableCell>
-                    <Tech>{material.unit || '—'}</Tech>
+                    <Tech>
+                      {material.unit ? (
+                        <GuideField
+                          text={material.unit}
+                          facts={facts}
+                          locale={locale}
+                          as="span"
+                        />
+                      ) : (
+                        '—'
+                      )}
+                    </Tech>
                   </TableCell>
-                  <TableCell>{material.spec || '—'}</TableCell>
-                  <TableCell>{material.compatibility || '—'}</TableCell>
+                  <TableCell>
+                    {material.spec ? (
+                      <GuideField
+                        text={material.spec}
+                        facts={facts}
+                        locale={locale}
+                        as="span"
+                      />
+                    ) : (
+                      '—'
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    {material.compatibility ? (
+                      <GuideField
+                        text={material.compatibility}
+                        facts={facts}
+                        locale={locale}
+                        as="span"
+                      />
+                    ) : (
+                      '—'
+                    )}
+                  </TableCell>
                   <TableCell>
                     <Checkbox
                       id={checkboxId}
                       data-testid={`material-check-${material.key}`}
-                      aria-label={`${material.name}: ${t('materials.haveIt')}`}
+                      aria-label={`${flattenTokens(material.name, facts, tClaims('checkManual'))}: ${t('materials.haveIt')}`}
                       label={t('materials.haveIt')}
                       checked={checkedValue}
                       disabled={readOnly}

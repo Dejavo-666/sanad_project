@@ -10,9 +10,13 @@ import {
   Notice,
   Tech,
 } from '@/components/ui';
+import type { LocaleCode } from '@/db/schema';
+import type { FactView } from '@/modules/claims/types';
 import type { ChecklistItemView } from '../progress';
+import { flattenTokens } from '../tokens';
 import type { GuideTool } from '../types';
 import { GUIDE_TOOL_GROUPS } from '../types';
+import { GuideField } from './GuideText';
 import {
   subscribeQueueEvents,
   usePendingQueue,
@@ -24,6 +28,8 @@ export type GuideToolsPanelProps = {
   tools: readonly GuideTool[];
   initialChecklist: readonly ChecklistItemView[];
   readOnly?: boolean;
+  facts?: readonly FactView[];
+  locale?: LocaleCode;
 };
 
 export function GuideToolsPanel({
@@ -32,8 +38,11 @@ export function GuideToolsPanel({
   tools,
   initialChecklist,
   readOnly = false,
+  facts = [],
+  locale,
 }: GuideToolsPanelProps) {
   const t = useTranslations('workspace');
+  const tClaims = useTranslations('claims');
   const [checked, setChecked] = useState<Record<string, boolean>>(() => {
     const map: Record<string, boolean> = {};
     for (const item of initialChecklist) {
@@ -190,12 +199,25 @@ export function GuideToolsPanel({
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <h4 className="text-base font-semibold text-ink">
-                          {tool.name}
+                          <GuideField
+                            text={tool.name}
+                            facts={facts}
+                            locale={locale}
+                            as="span"
+                          />
                         </h4>
                         {tool.size ? (
                           <Badge tone="neutral">
                             <span>
-                              {t('tools.size')}: <Tech>{tool.size}</Tech>
+                              {t('tools.size')}:{' '}
+                              <Tech>
+                                <GuideField
+                                  text={tool.size}
+                                  facts={facts}
+                                  locale={locale}
+                                  as="span"
+                                />
+                              </Tech>
                             </span>
                           </Badge>
                         ) : null}
@@ -205,12 +227,18 @@ export function GuideToolsPanel({
                           </Badge>
                         ) : null}
                       </div>
-                      <p className="mt-1 text-sm text-muted">{tool.purpose}</p>
+                      <GuideField
+                        text={tool.purpose}
+                        facts={facts}
+                        locale={locale}
+                        as="p"
+                        className="mt-1 text-sm text-muted"
+                      />
                     </div>
                     <Checkbox
                       id={checkboxId}
                       data-testid={`tool-check-${tool.key}`}
-                      aria-label={`${tool.name}: ${t('tools.haveIt')}`}
+                      aria-label={`${flattenTokens(tool.name, facts, tClaims('checkManual'))}: ${t('tools.haveIt')}`}
                       label={t('tools.haveIt')}
                       checked={checkedValue}
                       disabled={readOnly}
@@ -229,7 +257,13 @@ export function GuideToolsPanel({
                       {tool.why ? (
                         <div>
                           <p className="font-semibold">{t('tools.why')}</p>
-                          <p className="text-muted">{tool.why}</p>
+                          <GuideField
+                            text={tool.why}
+                            facts={facts}
+                            locale={locale}
+                            as="p"
+                            className="text-muted"
+                          />
                         </div>
                       ) : null}
                       {tool.alternatives.length > 0 ? (
@@ -240,7 +274,12 @@ export function GuideToolsPanel({
                           <ul className="list-disc space-y-1 ps-5 text-muted">
                             {tool.alternatives.map((alternative, index) => (
                               <li key={`${tool.key}-alt-${index}`}>
-                                {alternative}
+                                <GuideField
+                                  text={alternative}
+                                  facts={facts}
+                                  locale={locale}
+                                  as="span"
+                                />
                               </li>
                             ))}
                           </ul>
@@ -251,7 +290,13 @@ export function GuideToolsPanel({
                           <p className="font-semibold">
                             {t('tools.buyingTips')}
                           </p>
-                          <p className="text-muted">{tool.buyingTips}</p>
+                          <GuideField
+                            text={tool.buyingTips}
+                            facts={facts}
+                            locale={locale}
+                            as="p"
+                            className="text-muted"
+                          />
                         </div>
                       ) : null}
                     </div>

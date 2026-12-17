@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Section } from '@/components/ui';
 import type { LocaleCode, RiskLevel, TrustLevel } from '@/db/schema';
 import { routing } from '@/i18n/routing';
+import { listFacts } from '@/modules/claims/facts';
 import { getGuideState } from '@/modules/guides/service';
 import { getProgress } from '@/modules/guides/progress';
 import { getConfirmedProduct } from '@/modules/identification/service';
@@ -45,11 +46,12 @@ export async function GuideSection({ project }: GuideSectionProps) {
     : routing.defaultLocale;
   const t = await getTranslations('workspace');
 
-  const [product, docs, existingRisk, state] = await Promise.all([
+  const [product, docs, existingRisk, state, facts] = await Promise.all([
     getConfirmedProduct(user.id, project.id),
     getUsableDocuments(project.id),
     getRisk(project.id),
     getGuideState(user.id, project.id),
+    listFacts(project.id),
   ]);
 
   let risk = existingRisk;
@@ -171,6 +173,7 @@ export async function GuideSection({ project }: GuideSectionProps) {
               : null
         }
         activeGuide={activeSummary}
+        facts={facts}
         latestFailed={latestFailed}
         guides={state.guides.map((guide) => ({
           id: guide.id,

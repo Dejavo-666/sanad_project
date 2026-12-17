@@ -47,8 +47,8 @@ import type {
   StepProgressView,
 } from '../progress';
 import type { GuideStep, GuideView } from '../types';
-import { resolveTokens } from '../tokens';
-import { GuideText } from './GuideText';
+import { flattenTokens, hasResolvableToken, resolveTokens } from '../tokens';
+import { GuideField, GuideText } from './GuideText';
 import {
   subscribeQueueEvents,
   usePendingQueue,
@@ -202,7 +202,10 @@ function applyPendingProgressOverlay(
   };
 }
 
-function collectStepFactIds(step: GuideStep): Set<string> {
+function collectStepFactIds(
+  step: GuideStep,
+  extraTexts: readonly string[] = [],
+): Set<string> {
   const ids = new Set(step.factIds);
   const tokenPattern = /\{\{\s*fact\s*:\s*([^{}]+?)\s*\}\}/gi;
   const texts = [
@@ -214,9 +217,11 @@ function collectStepFactIds(step: GuideStep): Set<string> {
     step.observe,
     step.doneWhen,
     step.photoCheck,
+    step.visualHint,
     ...step.problems.map((problem) => problem.sign),
     ...step.problems.map((problem) => problem.cause),
     ...step.problems.map((problem) => problem.action),
+    ...extraTexts,
   ];
   for (const text of texts) {
     let match: RegExpExecArray | null = tokenPattern.exec(text);
@@ -244,8 +249,9 @@ function collectStepSources(
   facts: readonly FactView[],
   guide: GuideView,
   fallbackTitle: string,
+  extraTexts: readonly string[] = [],
 ): StepSource[] {
-  const ids = collectStepFactIds(step);
+  const ids = collectStepFactIds(step, extraTexts);
   if (ids.size === 0) {
     return [];
   }
@@ -816,7 +822,34 @@ export function StepWorkspace({
     .filter((material): material is NonNullable<typeof material> =>
       Boolean(material),
     );
-  const stepSources = collectStepSources(step, facts, guide, t('sources.title'));
+  const stepItemTexts = [
+    ...stepTools.flatMap((tool) => [
+      tool.name,
+      tool.originalName ?? '',
+      tool.purpose,
+      tool.why,
+      tool.size ?? '',
+      tool.buyingTips,
+      ...tool.alternatives,
+    ]),
+    ...stepMaterials.flatMap((material) => [
+      material.name,
+      material.spec ?? '',
+      material.compatibility ?? '',
+      material.note ?? '',
+      material.unit,
+      typeof material.quantity === 'string'
+        ? material.quantity
+        : String(material.quantity ?? ''),
+    ]),
+  ];
+  const stepSources = collectStepSources(
+    step,
+    facts,
+    guide,
+    t('sources.title'),
+    stepItemTexts,
+  );
   const highRisk = guide.riskLevel === 'high';
   const safetyToolItems = content.tools.filter(
     (tool) => tool.group === 'safety',
@@ -1015,14 +1048,18 @@ export function StepWorkspace({
             {safetyItems.length > 0 ? (
               <ul className="flex flex-col gap-1">
                 {safetyItems.map((item) => (
-                  <li key={item.itemKey}>
+                  <li key={item.itemKey} className="flex flex-col gap-1">
                     <Checkbox
                       id={`step-safety-${item.itemKey}`.replace(
                         /[^a-zA-Z0-9_-]/g,
                         '-',
                       )}
                       data-testid={`step-safety-check-${item.itemKey}`}
-                      label={item.label}
+                      label={flattenTokens(
+                        item.label,
+                        facts,
+                        tClaims('checkManual'),
+                      )}
                       checked={
                         effectiveCheckMap[
                           checklistKey('safety', item.itemKey, null)
@@ -1038,6 +1075,13 @@ export function StepWorkspace({
                         )
                       }
                     />
+                    {hasResolvableToken(item.label) ? (
+                      <GuideField
+                        text={item.label}
+                        facts={facts}
+                        locale={locale}
+                      />
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -1049,14 +1093,18 @@ export function StepWorkspace({
                 </p>
                 <ul className="flex flex-col gap-1">
                   {safetyToolItems.map((tool) => (
-                    <li key={tool.key}>
+                    <li key={tool.key} className="flex flex-col gap-1">
                       <Checkbox
                         id={`step-safety-tool-${tool.key}`.replace(
                           /[^a-zA-Z0-9_-]/g,
                           '-',
                         )}
                         data-testid={`step-safety-tool-check-${tool.key}`}
-                        label={tool.name}
+                        label={flattenTokens(
+                          tool.name,
+                          facts,
+                          tClaims('checkManual'),
+                        )}
                         checked={
                           effectiveCheckMap[
                             checklistKey('tool', tool.key, guide.id)
@@ -1072,6 +1120,13 @@ export function StepWorkspace({
                           )
                         }
                       />
+                      {hasResolvableToken(tool.name) ? (
+                        <GuideField
+                          text={tool.name}
+                          facts={facts}
+                          locale={locale}
+                        />
+                      ) : null}
                     </li>
                   ))}
                 </ul>
@@ -1103,7 +1158,14 @@ export function StepWorkspace({
           <p>{t('step.essentialMissingBody')}</p>
           <ul className="mt-2 flex list-disc flex-col gap-1 ps-5">
             {missingEssential.map((tool) => (
-              <li key={tool.key}>{tool.name}</li>
+              <li key={tool.key}>
+                <GuideField
+                  text={tool.name}
+                  facts={facts}
+                  locale={locale}
+                  as="span"
+                />
+              </li>
             ))}
           </ul>
         </Notice>
@@ -1119,14 +1181,34 @@ export function StepWorkspace({
               <ul className="mt-2 flex flex-col gap-2">
                 {stepTools.map((tool) => (
                   <li key={tool.key} className="text-sm text-ink">
-                    <span className="font-medium">{tool.name}</span>
+                    <span className="font-medium">
+                      <GuideField
+                        text={tool.name}
+                        facts={facts}
+                        locale={locale}
+                        as="span"
+                      />
+                    </span>
                     {tool.size ? (
                       <>
                         {' '}
-                        <Tech>{tool.size}</Tech>
+                        <Tech>
+                          <GuideField
+                            text={tool.size}
+                            facts={facts}
+                            locale={locale}
+                            as="span"
+                          />
+                        </Tech>
                       </>
                     ) : null}
-                    <span className="block text-muted">{tool.purpose}</span>
+                    <GuideField
+                      text={tool.purpose}
+                      facts={facts}
+                      locale={locale}
+                      as="span"
+                      className="block text-muted"
+                    />
                   </li>
                 ))}
               </ul>
@@ -1140,19 +1222,56 @@ export function StepWorkspace({
               <ul className="mt-2 flex flex-col gap-2">
                 {stepMaterials.map((material) => (
                   <li key={material.key} className="text-sm text-ink">
-                    <span className="font-medium">{material.name}</span>{' '}
+                    <span className="font-medium">
+                      <GuideField
+                        text={material.name}
+                        facts={facts}
+                        locale={locale}
+                        as="span"
+                      />
+                    </span>{' '}
                     <span className="text-muted">
                       <Tech>
-                        {String(material.quantity ?? '')} {material.unit}
+                        <GuideField
+                          text={String(material.quantity ?? '')}
+                          facts={facts}
+                          locale={locale}
+                          as="span"
+                        />{' '}
+                        <GuideField
+                          text={material.unit}
+                          facts={facts}
+                          locale={locale}
+                          as="span"
+                        />
                       </Tech>
                     </span>
                     {material.spec ? (
-                      <span className="block text-muted">{material.spec}</span>
+                      <GuideField
+                        text={material.spec}
+                        facts={facts}
+                        locale={locale}
+                        as="span"
+                        className="block text-muted"
+                      />
                     ) : null}
                     {material.compatibility ? (
-                      <span className="block text-muted">
-                        {material.compatibility}
-                      </span>
+                      <GuideField
+                        text={material.compatibility}
+                        facts={facts}
+                        locale={locale}
+                        as="span"
+                        className="block text-muted"
+                      />
+                    ) : null}
+                    {material.note ? (
+                      <GuideField
+                        text={material.note}
+                        facts={facts}
+                        locale={locale}
+                        as="span"
+                        className="block text-muted"
+                      />
                     ) : null}
                   </li>
                 ))}
@@ -1332,10 +1451,23 @@ export function StepWorkspace({
                 key={source.documentId}
                 className="flex flex-wrap items-center gap-2 rounded-control border border-line bg-card p-3 text-sm"
               >
-                <span className="font-medium text-ink">{source.title}</span>
+                <GuideField
+                  text={source.title}
+                  facts={facts}
+                  locale={locale}
+                  as="span"
+                  className="font-medium text-ink"
+                />
                 {source.pages ? (
                   <span className="text-muted">
-                    <Tech>{source.pages}</Tech>
+                    <Tech>
+                      <GuideField
+                        text={source.pages}
+                        facts={facts}
+                        locale={locale}
+                        as="span"
+                      />
+                    </Tech>
                   </span>
                 ) : null}
                 <TrustBadge level={source.trust} />
