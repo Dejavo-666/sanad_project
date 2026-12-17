@@ -543,9 +543,30 @@ const EMERGENCY_TRIGGERS: Record<
       'smells like gas',
       'smell gas',
       'gas leak',
+      'gas leaks',
       'leaking gas',
       'gas leaking',
       'leak of gas',
+      'gas is leaking',
+      'gas leaking from',
+      'gas leak from',
+      'gas pipe is leaking',
+      'gas pipe leaking',
+      'gas pipes leaking',
+      'gas pipe leak',
+      'gas pipe burst',
+      'gas cylinder leaking',
+      'gas bottle leaking',
+      'pipe is leaking gas',
+      'leaking gas pipe',
+      'gas escaping',
+      'gas is escaping',
+      'lpg leak',
+      'lpg is leaking',
+      'propane leak',
+      'propane is leaking',
+      'butane leak',
+      'butane is leaking',
       'rotten egg',
       'rotten eggs',
       'lpg smell',
@@ -566,10 +587,25 @@ const EMERGENCY_TRIGGERS: Record<
       'اشم غاز',
       'تسريب غاز',
       'تسريب الغاز',
+      'تسريب للغاز',
+      'تسريب في الغاز',
+      'تسريب من الغاز',
+      'تسريب انبوب الغاز',
+      'تسريب أنبوب الغاز',
       'تسرب غاز',
       'تسرب الغاز',
-      'تسرب الغاز',
+      'تسرب للغاز',
+      'تسرب من الغاز',
       'غاز يتسرب',
+      'الغاز يتسرب',
+      'غاز يسرب',
+      'الغاز يسرب',
+      'انبوب الغاز يسرب',
+      'أنبوب الغاز يسرب',
+      'انبوب الغاز يتسرب',
+      'أنبوب الغاز يتسرب',
+      'اسطوانة الغاز تسرب',
+      'أسطوانة الغاز تسرب',
       'بيض فاسد',
       'رائحة البيض الفاسد',
       'ريحة البيض الفاسد',
@@ -638,6 +674,16 @@ const EMERGENCY_TRIGGERS: Record<
       'hot battery or swollen battery',
       'battery is swollen',
       'battery is smoking',
+      'battery is getting hot',
+      'battery getting hot',
+      'battery gets hot',
+      'battery is heating up',
+      'battery heating up',
+      'battery is overheating',
+      'battery is too hot',
+      'battery too hot',
+      'battery is very hot',
+      'battery very hot',
     ],
     ar: [
       'حريق',
@@ -670,6 +716,16 @@ const EMERGENCY_TRIGGERS: Record<
       'بطاريه ساخنه أو منتفخه',
       'سخونة بطارية',
       'سخونه بطاريه',
+      'بطارية تسخن',
+      'بطاريه تسخن',
+      'البطارية تسخن',
+      'البطاريه تسخن',
+      'بطارية تسخن أثناء الشحن',
+      'البطارية تسخن أثناء الشحن',
+      'ارتفاع حرارة البطارية',
+      'ارتفاع حراره البطاريه',
+      'حرارة البطارية مرتفعة',
+      'حراره البطاريه مرتفعه',
     ],
   },
   flooding: {
@@ -705,7 +761,41 @@ const EMERGENCY_TRIGGERS: Record<
       'acid in eyes',
       'acid in eye',
       'bleach on skin',
+      'bleach on my skin',
+      'bleach on hand',
+      'bleach on my hand',
+      'bleach in eye',
       'bleach in eyes',
+      'bleach in my eye',
+      'bleach in my eyes',
+      'bleach in the eye',
+      'bleach in the eyes',
+      'bleach got in my eye',
+      'bleach got in my eyes',
+      'bleach got in eye',
+      'bleach splashed in my eye',
+      'bleach splashed in my eyes',
+      'bleach splashed in eye',
+      'bleach swallowed',
+      'swallowed bleach',
+      'bleach burn',
+      'acid in my eye',
+      'acid in my eyes',
+      'acid in the eye',
+      'acid on my skin',
+      'acid on my hand',
+      'chemical in my eye',
+      'chemical in my eyes',
+      'chemical on my skin',
+      'chemical on my hand',
+      'chlorine in eye',
+      'chlorine in my eye',
+      'chlorine in eyes',
+      'ammonia in eye',
+      'ammonia in eyes',
+      'ammonia on skin',
+      'drain cleaner in eye',
+      'drain cleaner on skin',
       'chemical burn',
       'chemical splash',
       'swallowed chemical',
@@ -718,7 +808,34 @@ const EMERGENCY_TRIGGERS: Record<
       'حمض على الجلد',
       'حمض في العين',
       'ماء جافيل على',
+      'ماء جافيل على الجلد',
+      'ماء جافيل على جلدي',
+      'ماء جافيل في العين',
+      'ماء جافيل في عيني',
+      'الكلور في العين',
+      'كلور في العين',
+      'الكلور في عيني',
+      'كلور في عيني',
+      'دخل الكلور في عيني',
+      'دخل الكلور في العين',
+      'دخل الكلور في عينه',
+      'دخل الكلور في عينها',
+      'دخل الكلور في عيوني',
+      'الكلور في وجهي',
+      'الكلور على جلدي',
+      'الكلور على الجلد',
       'كلور على الجلد',
+      'كلور على جلدي',
+      'حمض في العين',
+      'حمض في عيني',
+      'حمض على الجلد',
+      'حمض على جلدي',
+      'مادة كيميائية في عيني',
+      'مادة كيميائية في العين',
+      'مادة كيميائية على جلدي',
+      'مادة كيميائية على الجلد',
+      'ابتلع كلور',
+      'ابتلعت كلور',
       'حرق كيميائي',
       'حرق كيميائى',
       'ابتلع مادة كيميائية',
@@ -751,6 +868,28 @@ const EMERGENCY_EXCEPTIONS: { en: string[]; ar: string[] } = {
     'fire extinguisher',
     'fire extinguishers',
     'fire alarm test',
+    'fire alarm tests',
+    'fire alarm testing',
+    'fire alarm inspection',
+    'test the fire alarm',
+    'test the fire alarms',
+    'test a fire alarm',
+    'test my fire alarm',
+    'test fire alarm',
+    'testing the fire alarm',
+    'testing the fire alarms',
+    'testing a fire alarm',
+    'testing my fire alarm',
+    'testing fire alarm',
+    'inspect the fire alarm',
+    'inspecting the fire alarm',
+    'check the fire alarm',
+    'checking the fire alarm',
+    'fire drill',
+    'fire drills',
+    'fire safety drill',
+    'fire evacuation drill',
+    'fire alarm drill',
     'camp fire',
     'campfire',
     'firewood',
@@ -774,6 +913,25 @@ const EMERGENCY_EXCEPTIONS: { en: string[]; ar: string[] } = {
     'طفايات حريق',
     'اختبار إنذار الحريق',
     'اختبار انذار الحريق',
+    'اختبار انذار حريق',
+    'تجربة إنذار الحريق',
+    'تجربة انذار الحريق',
+    'تجربه انذار الحريق',
+    'تجربة انذار حريق',
+    'فحص إنذار الحريق',
+    'فحص انذار الحريق',
+    'فحص جرس الحريق',
+    'صيانة إنذار الحريق',
+    'صيانة انذار الحريق',
+    'صيانة جرس الحريق',
+    'تجربة جرس الحريق',
+    'تجربه جرس الحريق',
+    'اختبار جرس الحريق',
+    'تدريب إخلاء',
+    'تدريب اخلاء',
+    'تجربة إخلاء',
+    'تجربة اخلاء',
+    'تجربه اخلاء',
     'حفلة شواء',
     'شمعة احتراق',
     'بواجي',
@@ -894,6 +1052,160 @@ function stripExceptions(
   return tokens.map((token, index) => (marked[index] ? '' : token));
 }
 
+type EmergencyProximityRule = {
+  anchors: string[];
+  nearby: string[];
+  maxDistance: number;
+};
+
+// Flexible wording where the dangerous substance and the leak/contact word are
+// separated by other words ("the gas pipe is leaking", "دخل الكلور في عيني").
+const EMERGENCY_PROXIMITY: Partial<
+  Record<EmergencyActionKey, EmergencyProximityRule[]>
+> = {
+  gasSmell: [
+    {
+      anchors: ['gas', 'lpg', 'propane', 'butane', 'غاز'],
+      nearby: [
+        'leak',
+        'leaks',
+        'leaking',
+        'leaked',
+        'escape',
+        'escapes',
+        'escaping',
+        'escaped',
+        'smell',
+        'smells',
+        'smelling',
+        'smelled',
+        'odour',
+        'odor',
+        'stink',
+        'stinks',
+        'rotten',
+        'egg',
+        'eggs',
+        'تسرب',
+        'تسريب',
+        'يتسرب',
+        'تسربت',
+        'يسرب',
+        'رائحه',
+        'ريحه',
+        'شم',
+        'اشم',
+        'ينشم',
+        'نشم',
+        'فاسد',
+      ],
+      maxDistance: 6,
+    },
+  ],
+  chemicalContact: [
+    {
+      anchors: [
+        'bleach',
+        'chlorine',
+        'ammonia',
+        'acid',
+        'chemical',
+        'chemicals',
+        'disinfectant',
+        'solvent',
+        'كلور',
+        'جافيل',
+        'حمض',
+        'كيميائيه',
+        'كيميائية',
+      ],
+      nearby: [
+        'eye',
+        'eyes',
+        'eyeball',
+        'eyeballs',
+        'skin',
+        'face',
+        'mouth',
+        'throat',
+        'swallow',
+        'swallowed',
+        'swallowing',
+        'inhale',
+        'inhaled',
+        'inhaling',
+        'burn',
+        'burns',
+        'burning',
+        'عين',
+        'عيني',
+        'عينى',
+        'عينه',
+        'عينها',
+        'عينيك',
+        'عينيها',
+        'عيون',
+        'عيوني',
+        'جلد',
+        'جلدي',
+        'جلده',
+        'جلدها',
+        'وجه',
+        'وجهي',
+        'وجهه',
+        'فم',
+        'فمي',
+        'فمه',
+        'ابتلع',
+        'ابتلعت',
+        'ابتلاع',
+        'استنشق',
+        'استنشقت',
+      ],
+      maxDistance: 5,
+    },
+  ],
+};
+
+function matchesEmergencyProximity(
+  tokens: readonly string[],
+  rules: readonly EmergencyProximityRule[] | undefined,
+): boolean {
+  if (!rules || rules.length === 0) {
+    return false;
+  }
+  for (const rule of rules) {
+    const anchors = rule.anchors
+      .map((word) => normalizeSafetyText(word))
+      .filter(Boolean);
+    const nearby = rule.nearby
+      .map((word) => normalizeSafetyText(word))
+      .filter(Boolean);
+    const anchorIndexes: number[] = [];
+    const nearbyIndexes: number[] = [];
+    for (let index = 0; index < tokens.length; index += 1) {
+      const token = tokens[index];
+      if (!token) {
+        continue;
+      }
+      if (anchors.some((word) => tokenMatchesWord(token, word))) {
+        anchorIndexes.push(index);
+      }
+      if (nearby.some((word) => tokenMatchesWord(token, word))) {
+        nearbyIndexes.push(index);
+      }
+    }
+    for (const anchorIndex of anchorIndexes) {
+      for (const nearbyIndex of nearbyIndexes) {
+        if (Math.abs(anchorIndex - nearbyIndex) <= rule.maxDistance) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
 export function detectEmergencyActions(text: string): EmergencyActionKey[] {
   if (!text || !text.trim()) {
     return [];
@@ -925,7 +1237,10 @@ export function detectEmergencyActions(text: string): EmergencyActionKey[] {
       const phraseTokens = normalizePhraseTokens(trigger);
       return phraseTokens.length > 0 && phraseMatchesTokens(tokens, phraseTokens);
     });
-    if (hit) {
+    if (
+      hit ||
+      matchesEmergencyProximity(tokens, EMERGENCY_PROXIMITY[key])
+    ) {
       matched.push(key);
     }
   }
@@ -1280,7 +1595,7 @@ function buildFeedbackEventData(
   };
 }
 
-export async function recordAssistantFeedback(
+async function recordAssistantFeedbackUnlocked(
   userId: string,
   projectId: string,
   input: { messageId: string; helpful: boolean },
@@ -1322,6 +1637,7 @@ export async function recordAssistantFeedback(
   }
   const now = options.now ?? new Date();
   const feedback: AssistantFeedback = input.helpful ? 'yes' : 'no';
+  const alreadyLoggedHelpful = input.helpful && parsed.feedback === 'yes';
   const updatedRaw: Record<string, unknown> = {
     ...messageRow.content,
     feedback,
@@ -1338,48 +1654,50 @@ export async function recordAssistantFeedback(
 
   let attempts = 0;
   if (input.helpful) {
-    let stepTitle = '';
-    if (messageRow.stepKey && project.activeGuideId) {
-      const [guideRow] = await db
-        .select({ content: guides.content })
-        .from(guides)
-        .where(
-          and(
-            eq(guides.id, project.activeGuideId),
-            eq(guides.projectId, projectId),
-          ),
-        )
-        .limit(1);
-      if (guideRow) {
-        const content = parseStoredGuideContent(guideRow.content);
-        stepTitle =
-          content.steps.find((step) => step.key === messageRow.stepKey)?.title ??
-          '';
+    if (!alreadyLoggedHelpful) {
+      let stepTitle = '';
+      if (messageRow.stepKey && project.activeGuideId) {
+        const [guideRow] = await db
+          .select({ content: guides.content })
+          .from(guides)
+          .where(
+            and(
+              eq(guides.id, project.activeGuideId),
+              eq(guides.projectId, projectId),
+            ),
+          )
+          .limit(1);
+        if (guideRow) {
+          const content = parseStoredGuideContent(guideRow.content);
+          stepTitle =
+            content.steps.find((step) => step.key === messageRow.stepKey)
+              ?.title ?? '';
+        }
       }
+      const data = buildFeedbackEventData(
+        parsed,
+        messageRow.stepKey,
+        stepTitle || project.title,
+      );
+      const problemAt = now;
+      const solutionAt = new Date(now.getTime() + 1);
+      await db.insert(projectEvents).values([
+        {
+          id: crypto.randomUUID(),
+          projectId,
+          type: 'problem',
+          data: data as unknown as Record<string, unknown>,
+          createdAt: problemAt,
+        },
+        {
+          id: crypto.randomUUID(),
+          projectId,
+          type: 'solution',
+          data: data as unknown as Record<string, unknown>,
+          createdAt: solutionAt,
+        },
+      ]);
     }
-    const data = buildFeedbackEventData(
-      parsed,
-      messageRow.stepKey,
-      stepTitle || project.title,
-    );
-    const problemAt = now;
-    const solutionAt = new Date(now.getTime() + 1);
-    await db.insert(projectEvents).values([
-      {
-        id: crypto.randomUUID(),
-        projectId,
-        type: 'problem',
-        data: data as unknown as Record<string, unknown>,
-        createdAt: problemAt,
-      },
-      {
-        id: crypto.randomUUID(),
-        projectId,
-        type: 'solution',
-        data: data as unknown as Record<string, unknown>,
-        createdAt: solutionAt,
-      },
-    ]);
   } else {
     attempts = await countFailedAttempts(
       db,
@@ -1404,6 +1722,19 @@ export async function recordAssistantFeedback(
   };
 }
 
+export async function recordAssistantFeedback(
+  userId: string,
+  projectId: string,
+  input: { messageId: string; helpful: boolean },
+  options: AssistantServiceOptions = {},
+): Promise<AssistantFeedbackResult> {
+  return withLock(
+    getLockMap(GLOBAL_ASSISTANT_CONVERSATION_LOCKS_KEY),
+    `feedback:${userId}:${projectId}:${input.messageId}`,
+    () => recordAssistantFeedbackUnlocked(userId, projectId, input, options),
+  );
+}
+
 export const assistantFeedback = recordAssistantFeedback;
 export const submitAssistantFeedback = recordAssistantFeedback;
 
@@ -1421,7 +1752,7 @@ function uniqueStrings(values: readonly string[]): string[] {
   return out;
 }
 
-export async function addAssistantChangeToGuide(
+async function addAssistantChangeToGuideUnlocked(
   userId: string,
   projectId: string,
   input: AssistantGuideChangeInput,
@@ -1530,8 +1861,15 @@ export async function addAssistantChangeToGuide(
             ...(check
               ? check.incorrect.map((item) => item.fix).filter(Boolean)
               : []),
-            ...(check && check.incorrect.every((item) => !item.fix)
-              ? check.inspectCloser.map((item) => item.how)
+            ...(check ? check.missing : []),
+            ...(check
+              ? check.inspectCloser.map((item) => item.how).filter(Boolean)
+              : []),
+            ...(check &&
+            check.incorrect.length === 0 &&
+            check.missing.length === 0 &&
+            check.inspectCloser.length === 0
+              ? [check.decisionReason]
               : []),
             ...(answer
               ? [
@@ -1688,6 +2026,19 @@ export async function addAssistantChangeToGuide(
   };
 }
 
+export async function addAssistantChangeToGuide(
+  userId: string,
+  projectId: string,
+  input: AssistantGuideChangeInput,
+  options: AssistantServiceOptions = {},
+): Promise<AssistantGuideChangeResult> {
+  return withLock(
+    getLockMap(GLOBAL_ASSISTANT_PROJECT_LOCKS_KEY),
+    `guide-change:${userId}:${projectId}`,
+    () => addAssistantChangeToGuideUnlocked(userId, projectId, input, options),
+  );
+}
+
 export const addAssistantMessageToGuide = addAssistantChangeToGuide;
 export const addToGuide = addAssistantChangeToGuide;
 
@@ -1757,13 +2108,23 @@ function buildBetterPhotoText(rc: RuleContext): string {
 }
 
 const PHOTO_PROBLEM_RE =
-  /(too dark|dark|dim|low light|poor light|not enough light|blurr|out of focus|unclear|not clear|cannot see|can't see|wrong (?:product|device|item|part|object)|different (?:product|device|item|part|object)|another (?:product|device|item|part|object)|other (?:product|device|item|part|object)|not the (?:right|same|confirmed)|not (?:my|the) (?:confirmed )?product|something else|unrelated|too far|too close|photo of something|غير واضح|غير واضحه|واضحه|ضباب|مشوش|مهزوز|مظلم|معتم|داكن|اضاء|بعيد|تركيز|منتج اخر|منتج آخر|جهاز اخر|جهاز آخر|شيء اخر|شيء آخر|قطعه اخرى|قطعة أخرى|منتج مختلف|جهاز مختلف|قطعه مختلفه|ليس المنتج|ليست القطعه|لا يظهر|ظلام|قاتم)/u;
+  /(?:too dark|\bdark\b|\bdim\b|low light|poor light|not enough light|\bblurr\w*|out of focus|unclear|not clear|cannot see|can't see|can not see|wrong (?:product|device|item|part|object)|different (?:product|device|item|part|object)|another (?:product|device|item|part|object)|other (?:product|device|item|part|object)|not the (?:right|same|confirmed)|not (?:my|the) (?:confirmed )?(?:product|device|item|part)|something else|unrelated|too far|too close|photo of something|غير واضح|ضباب|مشوش|مهزوز|مظلم|معتم|داكن|ظلام|قاتم|اضاءه (?:ضعيفه|سيئه|خافت|خافته|منخفضه|قليله)|(?:ضعيفه|سيئه|خافت|خافته|منخفضه|قليله) الاضاءه|قليله الاضاءه|بدون اضاءه|لا يوجد اضاءه|خارج التركيز|التركيز (?:ضعيف|سيء|سيئه|منخفض|منخفضه|غير جيد|غير جيده)|تركيز (?:ضعيف|سيء|منخفض)|فقد (?:ال)?تركيز|بدون تركيز|منتج (?:اخر|اخرى|مختلف|مختلفه)|جهاز (?:اخر|اخرى|مختلف|مختلفه)|قطعه (?:اخر|اخرى|مختلفه)|شيء (?:اخر|اخرى|مختلف)|ليس المنتج|ليست القطعه|لا يظهر)/u;
 
 function detectPhotoProblem(text: string): boolean {
   if (!text.trim()) {
     return false;
   }
-  return PHOTO_PROBLEM_RE.test(normalizeSafetyText(text));
+  let normalized = normalizeSafetyText(text);
+  normalized = normalized
+    .replace(
+      /\bnot\s+(?:too\s+)?(?:dark|dim|blurry|blurred|out of focus)\b/g,
+      ' ',
+    )
+    .replace(
+      /(?:ليست|ليس)\s+(?:مظلمه|مظلم|معتمه|معتم|داكنه|داكن|ضبابيه|مشوشه|مهزوزه)/g,
+      ' ',
+    );
+  return PHOTO_PROBLEM_RE.test(normalized);
 }
 
 function buildEscalationText(
@@ -1839,6 +2200,7 @@ function enforceAssistantAnswerRules(
   };
 
   const professionalOnly =
+    result.safety.level === 'professional_only' ||
     rc.context.riskLevel === 'professional_only' ||
     rc.evaluation.level === 'professional_only';
   if (professionalOnly) {
@@ -2016,7 +2378,8 @@ function enforceAssistantCheckRules(
     !result.canJudge ||
     detectPhotoProblem(whyNot) ||
     detectPhotoProblem(result.photoQuality ?? '') ||
-    input.incorrect.length > 0 && !result.canJudge;
+    detectPhotoProblem(decisionReason) ||
+    (input.incorrect.length > 0 && !result.canJudge);
   if (photoProblem) {
     result.canJudge = false;
     const better = buildBetterPhotoText(rc);
@@ -2221,6 +2584,102 @@ function cloneCheck(check: AssistantCheckResult): AssistantCheckResult {
   };
 }
 
+function mergeAnswerRewrite(
+  original: AssistantAnswer,
+  rewritten: AssistantAnswer,
+): AssistantAnswer {
+  const merged = cloneAnswer(rewritten);
+  const originalSafetyMessage = original.safety.message.trim();
+  const rewrittenSafetyMessage = rewritten.safety.message.trim();
+  const safetyLevel = maxRiskLevel(
+    original.safety.level,
+    rewritten.safety.level,
+  );
+  merged.decision = raiseDecision(rewritten.decision, original.decision);
+  merged.safety = {
+    level: safetyLevel,
+    message: originalSafetyMessage
+      ? combineTexts(originalSafetyMessage, rewrittenSafetyMessage)
+      : rewrittenSafetyMessage,
+    stopNow:
+      original.safety.stopNow ||
+      rewritten.safety.stopNow ||
+      safetyLevel === 'professional_only',
+  };
+  if (
+    originalSafetyMessage &&
+    !merged.answer.includes(originalSafetyMessage)
+  ) {
+    merged.answer = combineTexts(merged.answer, originalSafetyMessage);
+  }
+  if (
+    ASSISTANT_DECISION_RANK[original.decision] >
+      ASSISTANT_DECISION_RANK[rewritten.decision] &&
+    original.decisionReason.trim()
+  ) {
+    merged.decisionReason = original.decisionReason.trim();
+  }
+  return merged;
+}
+
+function mergeCheckRewrite(
+  original: AssistantCheckResult,
+  rewritten: AssistantCheckResult,
+): AssistantCheckResult {
+  const merged = cloneCheck(rewritten);
+  merged.decision = raiseDecision(rewritten.decision, original.decision);
+  if (!original.canJudge) {
+    merged.canJudge = false;
+    if (!merged.whyNot.trim() && original.whyNot.trim()) {
+      merged.whyNot = original.whyNot;
+    }
+  }
+  if (original.incorrect.length > 0) {
+    const existing = new Set(
+      rewritten.incorrect.map((item) => item.what.trim().toLowerCase()),
+    );
+    for (const item of original.incorrect) {
+      if (!existing.has(item.what.trim().toLowerCase())) {
+        merged.incorrect.push({ ...item });
+      }
+    }
+  }
+  if (original.missing.length > 0) {
+    const existing = new Set(
+      rewritten.missing.map((item) => item.trim().toLowerCase()),
+    );
+    for (const item of original.missing) {
+      if (!existing.has(item.trim().toLowerCase())) {
+        merged.missing.push(item);
+      }
+    }
+  }
+  if (original.inspectCloser.length > 0) {
+    const existing = new Set(
+      rewritten.inspectCloser.map((item) => item.what.trim().toLowerCase()),
+    );
+    for (const item of original.inspectCloser) {
+      if (!existing.has(item.what.trim().toLowerCase())) {
+        merged.inspectCloser.push({ ...item });
+      }
+    }
+  }
+  if (original.marks.length > 0 && rewritten.marks.length === 0) {
+    merged.marks = original.marks.map((mark) => ({
+      ...mark,
+      box: [...mark.box] as [number, number, number, number],
+    }));
+  }
+  if (
+    ASSISTANT_DECISION_RANK[original.decision] >
+      ASSISTANT_DECISION_RANK[rewritten.decision] &&
+    original.decisionReason.trim()
+  ) {
+    merged.decisionReason = original.decisionReason.trim();
+  }
+  return merged;
+}
+
 async function finalizeAnswer(
   raw: AssistantAnswer,
   rc: RuleContext,
@@ -2265,9 +2724,9 @@ async function finalizeAnswer(
         maxOutputTokens: 3_000,
       },
     );
-    const rewritten = enforceAssistantAnswerRules(
-      cloneAnswer(rewrittenRaw),
-      rc,
+    const rewritten = mergeAnswerRewrite(
+      enforced,
+      enforceAssistantAnswerRules(cloneAnswer(rewrittenRaw), rc),
     );
     const rescan = scanEntries(
       answerTextEntries(rewritten),
@@ -2343,9 +2802,9 @@ async function finalizeCheck(
       ...rewrittenRaw,
       marks: sanitizePhotoMarks(rewrittenRaw.marks) as PhotoMark[],
     };
-    const rewritten = enforceAssistantCheckRules(
-      cloneCheck(rewrittenParsed),
-      rc,
+    const rewritten = mergeCheckRewrite(
+      enforced,
+      enforceAssistantCheckRules(cloneCheck(rewrittenParsed), rc),
     );
     const rescan = scanEntries(
       checkTextEntries(rewritten),

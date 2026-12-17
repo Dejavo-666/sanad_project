@@ -286,6 +286,10 @@ export function AssistantMessageCard({
   }
 
   const check = message.check;
+  const suggestsAnotherProduct =
+    /(?:\b(?:different|another|other|wrong)\s+(?:product|device|item|part|object)\b|not the (?:confirmed|same|right) (?:product|device|item|part)|ليس المنتج|ليست القطعة|منتج\s+(?:اخر|آخر|مختلف)|جهاز\s+(?:اخر|آخر|مختلف)|قطع[ةه]\s+(?:اخرى|أخرى|مختلف|مختلفة))/iu.test(
+      `${check.whyNot ?? ''} ${check.decisionReason ?? ''}`,
+    );
   const nextAction =
     check.incorrect[0]?.fix ||
     check.missing[0] ||
@@ -331,6 +335,16 @@ export function AssistantMessageCard({
             locale={locale}
           />
         </Notice>
+      ) : null}
+
+      {suggestsAnotherProduct ? (
+        <a
+          href={`/${locale}/projects/${projectId}#project-identification`}
+          className="inline-flex min-h-11 items-center gap-2 self-start rounded-control border border-line bg-card px-3 text-sm font-medium text-primary hover:bg-primary-soft"
+          data-testid="assistant-reidentify-link"
+        >
+          <span>{t('check.reidentify')}</span>
+        </a>
       ) : null}
 
       {nextAction ? (

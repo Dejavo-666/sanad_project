@@ -204,11 +204,12 @@ async function sendPhotoCheck(
 ) {
   const before = await panel.getByTestId('assistant-message-assistant').count();
   const sendButton = panel.getByTestId('expert-send-button');
-  await expect(sendButton).toBeEnabled({ timeout: 30_000 });
+  const quickButton = panel.getByTestId('assistant-quick-isThisRight');
+  await expect(quickButton).toBeEnabled({ timeout: 30_000 });
   await withFixture('assistant.check.json', fixture, async () => {
     const [chooser] = await Promise.all([
       page.waitForEvent('filechooser'),
-      panel.getByTestId('assistant-quick-isThisRight').click(),
+      quickButton.click(),
     ]);
     const photo = await createSmallJpeg(140, 105);
     await chooser.setFiles({
@@ -233,8 +234,7 @@ async function sendPhotoCheck(
     );
     await expect(band).toContainText(options.expectedLabel);
   });
-  const sendButtonAfter = panel.getByTestId('expert-send-button');
-  await expect(sendButtonAfter).toBeEnabled({ timeout: 30_000 });
+  await expect(quickButton).toBeEnabled({ timeout: 30_000 });
 }
 
 async function runAssistantFlow(page: Page, locale: 'en' | 'ar') {
@@ -269,7 +269,9 @@ async function runAssistantFlow(page: Page, locale: 'en' | 'ar') {
     });
     await expect(band).toContainText(locale === 'ar' ? 'تابع' : 'Go on');
   });
-  await expect(sendButton).toBeEnabled({ timeout: 30_000 });
+  await expect(
+    panel.getByTestId('assistant-quick-isThisRight'),
+  ).toBeEnabled({ timeout: 30_000 });
 
   await sendPhotoCheck(page, panel, checkFirstFixture(locale), {
     fileName: 'progress-1.jpg',

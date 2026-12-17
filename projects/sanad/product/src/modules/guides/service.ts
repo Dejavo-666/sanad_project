@@ -275,6 +275,40 @@ function readStringArray(value: unknown): string[] {
     .filter((item) => item.length > 0);
 }
 
+const GUIDE_VERSION_LOCKS_KEY = '__sanadGuideVersionLocks__' as const;
+
+type GlobalWithGuideVersionLocks = typeof globalThis & {
+  [GUIDE_VERSION_LOCKS_KEY]?: Map<string, Promise<void>>;
+};
+
+async function withGuideVersionLock<T>(
+  projectId: string,
+  fn: () => Promise<T>,
+): Promise<T> {
+  const store = globalThis as GlobalWithGuideVersionLocks;
+  let map = store[GUIDE_VERSION_LOCKS_KEY];
+  if (!map) {
+    map = new Map<string, Promise<void>>();
+    store[GUIDE_VERSION_LOCKS_KEY] = map;
+  }
+  const previous = map.get(projectId) ?? Promise.resolve();
+  let release: () => void = () => {};
+  const current = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const tail = previous.then(() => current);
+  map.set(projectId, tail);
+  await previous.catch(() => undefined);
+  try {
+    return await fn();
+  } finally {
+    release();
+    if (map.get(projectId) === tail) {
+      map.delete(projectId);
+    }
+  }
+}
+
 function resolveAiClient(opts: GuideServiceOptions, db: Db): Ai {
   if (opts.ai) {
     return opts.ai;
@@ -793,7 +827,7 @@ function parseResumeState(
   return row.checks.resume as GuideResumeState;
 }
 
-async function persistFailedGuide(input: {
+async function persistFailedGuideUnlocked(input: {
   db: Db;
   projectId: string;
   locale: LocaleCode;
@@ -852,6 +886,22 @@ async function persistFailedGuide(input: {
     updatedAt: now,
   });
   return id;
+}
+
+async function persistFailedGuide(input: {
+  db: Db;
+  projectId: string;
+  locale: LocaleCode;
+  riskLevel: RiskLevel;
+  resume: GuideResumeState;
+  failedStage: string;
+  failedPart: string;
+  errorCode: string;
+  existingRowId: string | null;
+}): Promise<string> {
+  return withGuideVersionLock(input.projectId, () =>
+    persistFailedGuideUnlocked(input),
+  );
 }
 
 type CheckStageInput = {
@@ -2075,7 +2125,7 @@ async function copyProgressForUnchangedGuideItems(
   void input.now;
 }
 
-async function saveGuideVersionInternal(
+async function saveGuideVersionInternalUnlocked(
   projectId: string,
   content: GuideContent,
   reason: string,
@@ -2217,6 +2267,23 @@ async function saveGuideVersionInternal(
   }
 
   return toGuideView(inserted);
+}
+
+async function saveGuideVersionInternal(
+  projectId: string,
+  content: GuideContent,
+  reason: string,
+  options: {
+    db?: Db;
+    locale?: LocaleCode;
+    riskLevel?: RiskLevel;
+    checks?: Record<string, unknown>;
+    keepProgress?: boolean;
+  } = {},
+): Promise<GuideView> {
+  return withGuideVersionLock(projectId, () =>
+    saveGuideVersionInternalUnlocked(projectId, content, reason, options),
+  );
 }
 
 export async function saveGuideVersion(
