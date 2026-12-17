@@ -1,0 +1,23 @@
+{
+  "canJudge": true,
+  "whyNot": "",
+  "correct": ["The new cartridge is in the tap body."],
+  "incorrect": [
+    {
+      "what": "The cartridge is turned the wrong way",
+      "why": "The small pins do not line up with the matching slots in the tap body.",
+      "fix": "Lift the cartridge out, turn it until both pins line up with the slots and seat it flat."
+    }
+  ],
+  "missing": [],
+  "inspectCloser": [],
+  "decision": "check_first",
+  "decisionReason": "The cartridge is not seated in the right orientation.",
+  "marks": [
+    {
+      "label": "Check where the cartridge pins sit",
+      "box": [250, 250, 650, 650],
+      "kind": "look_here"
+    }
+  ]
+}
