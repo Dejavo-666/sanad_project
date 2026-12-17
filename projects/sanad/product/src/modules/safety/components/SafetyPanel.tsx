@@ -131,7 +131,9 @@ export function SafetyPanel({
       id="project-safety"
       title={t('section.title')}
       description={t('section.description')}
-      action={<StopButton country={country} locale={locale} />}
+      action={
+        <StopButton country={country} locale={locale} projectId={projectId} />
+      }
     >
       <div className="flex flex-col gap-4" data-testid="safety-section">
         <Card padding="md" data-testid="safety-assessment">

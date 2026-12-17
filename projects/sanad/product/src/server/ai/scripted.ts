@@ -116,6 +116,54 @@ function readFixtureForPurpose(purpose: string): { found: boolean; value?: unkno
   return { found: true, value: JSON.parse(raw) as unknown };
 }
 
+function readGuideFixtureForInput(
+  input: ScriptInput,
+  purpose: string,
+): { found: boolean; value?: unknown } {
+  if (purpose !== 'guide.write' || input.kind !== 'generate' || !input.parts) {
+    return { found: false };
+  }
+  const text = input.parts
+    .filter((part) => part.kind === 'text')
+    .map((part) => (part.kind === 'text' ? part.text : ''))
+    .join('\n');
+  const localeMatch = /Locale:\s*(en|ar)\b/i.exec(text);
+  const categoryMatch = /"categorySlug"\s*:\s*"([a-zA-Z0-9_-]+)"/i.exec(text);
+  if (!localeMatch && !categoryMatch) {
+    return { found: false };
+  }
+  const locale = localeMatch?.[1]?.toLowerCase() ?? 'en';
+  const category = categoryMatch?.[1]?.toLowerCase() ?? null;
+  const guidesDir = path.resolve(getFixturesDir(), '..', 'guides');
+  const candidates: string[] = [];
+  if (category) {
+    candidates.push(`${category}.${locale}.json`);
+    candidates.push(`${category}.en.json`);
+  }
+  if (locale === 'ar') {
+    candidates.push('plumbing.ar.json');
+  }
+  if (locale === 'en') {
+    candidates.push('plumbing.en.json');
+  }
+  for (const candidate of candidates) {
+    const filePath = path.resolve(guidesDir, candidate);
+    if (!filePath.startsWith(`${guidesDir}${path.sep}`)) {
+      continue;
+    }
+    if (!fs.existsSync(filePath)) {
+      continue;
+    }
+    try {
+      const raw = fs.readFileSync(filePath, 'utf8');
+      return { found: true, value: JSON.parse(raw) as unknown };
+    } catch {
+      return { found: false };
+    }
+  }
+  return { found: false };
+}
+
 function statusForErrorCode(code: ErrorCode): number {
   switch (code) {
     case 'bad_request':
@@ -370,6 +418,10 @@ async function resolveScriptValue(
   const handler = getRegistry().handlers.get(purpose);
   if (handler) {
     return { found: true, value: await handler(input) };
+  }
+  const guideFixture = readGuideFixtureForInput(input, purpose);
+  if (guideFixture.found) {
+    return guideFixture;
   }
   return readFixtureForPurpose(purpose);
 }

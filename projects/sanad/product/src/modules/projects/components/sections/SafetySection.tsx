@@ -3,13 +3,10 @@ import { getLocale } from 'next-intl/server';
 import type { LocaleCode } from '@/db/schema';
 import { routing } from '@/i18n/routing';
 import { SafetyPanel } from '@/modules/safety/components/SafetyPanel';
-import {
-  assessRisk,
-  getRisk,
-  getSafetyChecklist,
-} from '@/modules/safety/service';
+import { getSafetyChecklist } from '@/modules/safety/service';
 import { getSessionUser } from '@/server/auth';
 import type { ProjectDetailView } from '../../types';
+import { ensureRiskAssessment } from './risk';
 
 export type SafetySectionProps = {
   project: ProjectDetailView;
@@ -26,10 +23,7 @@ export async function SafetySection({ project }: SafetySectionProps) {
     ? (rawLocale as LocaleCode)
     : routing.defaultLocale;
 
-  let assessment = await getRisk(project.id);
-  if (!assessment) {
-    assessment = await assessRisk(project, null, null);
-  }
+  const assessment = await ensureRiskAssessment(project);
   const checklist = await getSafetyChecklist(project.id);
 
   return (
