@@ -1,12 +1,11 @@
 # sanad: status
 
-**21 of 65 tasks approved.** Updated 2026-12-17 09:55.
+**22 of 65 tasks approved.** Updated 2026-12-17 09:55.
 
 ## Now
 
-- **15-workspace**: waiting for review; round 3; Opus fixes used 2 of 3; last change 2026-12-17 09:43
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
-- **Can start on GitHub** (dependencies approved, not started): none
+- **Can start on GitHub** (dependencies approved, not started): 16-visuals 18-records-memory
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2 65-lesson-picture-slots
 - **Orchestrator session:** Main chat: review and fix task 15 since 2026-12-17 08:35 UTC
 
@@ -30,7 +29,7 @@
 | [12-manual-search](tasks/12-manual-search/BRIEF.md) Finding official manuals online | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 6 | [round 6](tasks/12-manual-search/round-6/REPORT.md) | [round 6](tasks/12-manual-search/round-6/REVIEW.md) | `c889515` |
 | [13-safety-claims](tasks/13-safety-claims/BRIEF.md) Safety rules and verified facts | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 7 | [round 7](tasks/13-safety-claims/round-7/REPORT.md) | [round 7](tasks/13-safety-claims/round-7/REVIEW.md) | `e0da574` |
 | [14-guide-engine](tasks/14-guide-engine/BRIEF.md) Guide engine: complete project plans | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 4 | [round 4](tasks/14-guide-engine/round-4/REPORT.md) | [round 4](tasks/14-guide-engine/round-4/REVIEW.md) | `a3bbde7` |
-| [15-workspace](tasks/15-workspace/BRIEF.md) Project workspace: follow the guide step by step | Waiting for review | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/15-workspace/round-3/REPORT.md) | [round 3](tasks/15-workspace/round-3/REVIEW.md) | `18126ff` |
+| [15-workspace](tasks/15-workspace/BRIEF.md) Project workspace: follow the guide step by step | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/15-workspace/round-3/REPORT.md) | [round 3](tasks/15-workspace/round-3/REVIEW.md) | `18126ff` |
 | [16-visuals](tasks/16-visuals/BRIEF.md) Pictures for every step | Not started | - | 0 | - | - |  |
 | [17-live-assistant](tasks/17-live-assistant/BRIEF.md) Live help during a step | Not started | - | 0 | - | - |  |
 | [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | Not started | - | 0 | - | - |  |
