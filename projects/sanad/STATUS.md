@@ -7,7 +7,7 @@
 - **16-visuals**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-17 13:15
 - **18-records-memory**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-17 13:15
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
-- **65-lesson-picture-slots**: worker busy on the computer; round 1; Opus fixes used 0 of 3; last change 2026-12-17 15:11
+- **65-lesson-picture-slots**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-17 15:11
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
 - **Orchestrator session:** Build Sanad phase 3 tasks since 2026-12-17 12:32 UTC
@@ -82,4 +82,4 @@
 | [62-lesson-media](tasks/62-lesson-media/BRIEF.md) Lesson pictures and videos: format, checks and display | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/62-lesson-media/round-2/REPORT.md) | [round 2](tasks/62-lesson-media/round-2/REVIEW.md) | `34353cb` |
 | [63-lesson-editor](tasks/63-lesson-editor/BRIEF.md) Lesson editor for the administrator | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/63-lesson-editor/round-2/REPORT.md) | [round 2](tasks/63-lesson-editor/round-2/REVIEW.md) | `9eaf177` |
 | [64-lesson-pictures](tasks/64-lesson-pictures/BRIEF.md) AI pictures for lesson picture slots | Not started | - | 0 | - | - |  |
-| [65-lesson-picture-slots](tasks/65-lesson-picture-slots/BRIEF.md) Picture slots for the automotive and plumbing lessons of level 1 and 2 | Worker busy | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
+| [65-lesson-picture-slots](tasks/65-lesson-picture-slots/BRIEF.md) Picture slots for the automotive and plumbing lessons of level 1 and 2 | Worker busy on GitHub | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
