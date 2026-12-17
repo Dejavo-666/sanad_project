@@ -954,7 +954,12 @@ export function StepWorkspace({
           ) : null}
         </div>
         <h1 className="text-2xl font-semibold text-ink sm:text-3xl">
-          {step.title}
+          <GuideText
+            text={step.title}
+            facts={facts}
+            locale={locale}
+            className="text-2xl font-semibold text-ink sm:text-3xl"
+          />
         </h1>
         <div className="max-w-[68ch] text-base text-muted">
           <span>{t('step.goal')}: </span>
@@ -1268,7 +1273,12 @@ export function StepWorkspace({
                     aria-hidden="true"
                     className="h-4 w-4 shrink-0 text-warning"
                   />
-                  <span>{problem.sign}</span>
+                  <GuideText
+                    text={problem.sign}
+                    facts={facts}
+                    locale={locale}
+                    className="text-base font-semibold text-ink"
+                  />
                 </summary>
                 <div className="mt-3 flex flex-col gap-2 text-sm text-ink">
                   <div>

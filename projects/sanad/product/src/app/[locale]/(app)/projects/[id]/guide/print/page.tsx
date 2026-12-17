@@ -338,9 +338,21 @@ export default async function GuidePrintPage({
                         total: content.steps.length,
                       })}
                     </p>
-                    <h3 className="text-xl font-semibold">{step.title}</h3>
+                    <h3 className="text-xl font-semibold">
+                      <GuideText
+                        text={step.title}
+                        facts={facts}
+                        locale={pageLocale}
+                        className="text-xl font-semibold"
+                      />
+                    </h3>
                     {step.goal ? (
-                      <p className="text-sm text-muted">{step.goal}</p>
+                      <GuideText
+                        text={step.goal}
+                        facts={facts}
+                        locale={pageLocale}
+                        className="text-sm text-muted"
+                      />
                     ) : null}
                   </div>
                   {step.warnings.length > 0 ? (
@@ -415,8 +427,12 @@ export default async function GuidePrintPage({
                       <ul className="flex flex-col gap-2">
                         {step.problems.map((problem, problemIndex) => (
                           <li key={`print-problem-${problemIndex}`}>
-                            <span className="font-medium">{problem.sign}</span>
-                            {' — '}
+                            <GuideText
+                              text={problem.sign}
+                              facts={facts}
+                              locale={pageLocale}
+                              className="font-medium"
+                            />
                             <GuideText
                               text={`${problem.cause}: ${problem.action}`}
                               facts={facts}
@@ -442,7 +458,12 @@ export default async function GuidePrintPage({
             ) : (
               content.troubleshooting.map((problem, index) => (
                 <div key={`print-trouble-${index}`} className="flex flex-col gap-1">
-                  <p className="font-semibold">{problem.problem}</p>
+                  <GuideText
+                    text={problem.problem}
+                    facts={facts}
+                    locale={pageLocale}
+                    className="font-semibold"
+                  />
                   {problem.signs ? (
                     <GuideText
                       text={problem.signs}

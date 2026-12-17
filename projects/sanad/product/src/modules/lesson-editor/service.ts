@@ -2557,7 +2557,7 @@ export async function listMissingPictures(
     addedPictures,
     missingPictures: Math.max(0, totalPictures - addedPictures),
     filteredPictures: allItems.length,
-    filteredMissingPictures: pageItems.length,
+    filteredMissingPictures: totalFiltered,
     page: safePage,
     pageSize,
     totalPages,

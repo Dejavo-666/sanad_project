@@ -215,4 +215,27 @@ describe('senior workspace round 2 print page edge cases', () => {
     expect(html).toContain('data-testid="fact-chip"');
     expect(html).toContain('25 Nm');
   });
+
+  it('resolves fact tokens in a printed tool purpose instead of showing raw markup', async () => {
+    const content = fixtureContent();
+    content.tools[0]!.purpose = 'Tighten to {{fact:f1}} before use.';
+    state.guide = makeGuide(content);
+    state.facts = [makeFact({ id: 'f1', value: '25', unit: 'Nm' })];
+
+    const html = await renderPrintPage();
+    expect(html).not.toContain('{{fact:f1}}');
+    expect(html).toContain('data-testid="fact-chip"');
+    expect(html).toContain('25 Nm');
+  });
+
+  it('resolves check markers in a printed material specification instead of showing raw markup', async () => {
+    const content = fixtureContent();
+    content.materials[0]!.spec = 'Matches the old seat {{check}}.';
+    state.guide = makeGuide(content);
+    state.facts = [];
+
+    const html = await renderPrintPage();
+    expect(html).not.toContain('{{check}}');
+    expect(html).toContain('data-testid="check-marker"');
+  });
 });

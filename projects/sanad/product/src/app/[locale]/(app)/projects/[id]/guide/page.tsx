@@ -500,7 +500,12 @@ export default async function GuidePage({
                               })}
                             </p>
                             <h3 className="mt-0.5 text-lg font-semibold text-ink">
-                              {step.title}
+                              <GuideText
+                                text={step.title}
+                                facts={facts}
+                                locale={pageLocale}
+                                className="text-lg font-semibold text-ink"
+                              />
                             </h3>
                           </div>
                           <div className="flex flex-wrap items-center gap-1.5">
@@ -555,7 +560,12 @@ export default async function GuidePage({
                       className="rounded-card border border-line bg-card p-4"
                     >
                       <summary className="flex min-h-11 cursor-pointer flex-wrap items-center justify-between gap-2 text-base font-semibold text-ink">
-                        <span>{problem.problem}</span>
+                        <GuideText
+                          text={problem.problem}
+                          facts={facts}
+                          locale={pageLocale}
+                          className="text-base font-semibold text-ink"
+                        />
                         <Badge tone={problem.common ? 'warning' : 'neutral'}>
                           {problem.common
                             ? t('problems.common')

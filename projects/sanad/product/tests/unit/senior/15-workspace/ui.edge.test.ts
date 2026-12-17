@@ -744,4 +744,81 @@ describe('senior workspace UI edge cases', () => {
       hasDisabledAttribute(elementTag(html, 'guide-new-version-button')),
     ).toBe(true);
   });
+
+  it('renders check markers in a tool purpose instead of raw markup', () => {
+    const content = fixtureContent();
+    content.tools[0]!.purpose = 'Loosen the retaining nut {{check}}.';
+    const html = renderToStaticMarkup(
+      createElement(GuideToolsPanel, {
+        projectId: 'project-1',
+        guideId: 'guide-1',
+        tools: content.tools,
+        initialChecklist: [],
+      }),
+    );
+    expect(html).not.toContain('{{check}}');
+    expect(html).toContain('data-testid="check-marker"');
+  });
+
+  it('renders check markers in a material specification instead of raw markup', () => {
+    const content = fixtureContent();
+    content.materials[0]!.spec = 'Matches the old seat {{check}}.';
+    const html = renderToStaticMarkup(
+      createElement(GuideMaterialsPanel, {
+        projectId: 'project-1',
+        guideId: 'guide-1',
+        materials: content.materials,
+        initialChecklist: [],
+      }),
+    );
+    expect(html).not.toContain('{{check}}');
+    expect(html).toContain('data-testid="check-marker"');
+  });
+
+  it('renders fact tokens in a step tool purpose as FactChip instead of raw markup', () => {
+    const content = fixtureContent();
+    content.tools[0]!.purpose = 'Tighten to {{fact:f1}} before use.';
+    const html = renderStep(content, {
+      facts: [makeFact({ id: 'f1', value: '25', unit: 'Nm' })],
+    });
+    expect(html).not.toContain('{{fact:f1}}');
+    expect(html).toContain('data-testid="fact-chip"');
+    expect(html).toContain('25 Nm');
+  });
+
+  it('renders check markers in a step material specification instead of raw markup', () => {
+    const content = fixtureContent();
+    content.materials[1]!.spec = 'Clean cloth rated {{check}}.';
+    const html = renderStep(content);
+    expect(html).not.toContain('{{check}}');
+    expect(html).toContain('data-testid="check-marker"');
+  });
+
+  it('renders check markers in the active guide summary goal instead of raw markup', () => {
+    const html = renderToStaticMarkup(
+      createElement(GuideSectionClient, {
+        projectId: 'project-1',
+        locale: 'en',
+        missing: [],
+        canCreate: true,
+        aiAvailable: true,
+        aiReason: null,
+        activeGuide: {
+          id: 'g2',
+          version: 2,
+          riskLevel: 'caution',
+          trust: 'general_ai',
+          goal: 'Fix the kitchen tap {{check}}',
+          stepCount: 4,
+          started: true,
+          continueStepKey: 'fit_cartridge',
+          continueStepNumber: 3,
+        },
+        latestFailed: null,
+        guides: [],
+      }),
+    );
+    expect(html).not.toContain('{{check}}');
+    expect(html).toContain('data-testid="check-marker"');
+  });
 });

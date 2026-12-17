@@ -165,6 +165,34 @@ function normalizeOptions(value: unknown): ProgressServiceOptions {
   return {};
 }
 
+const progressMutationQueues = new WeakMap<object, Promise<void>>();
+
+// Serialize progress and checklist writes for one database connection. PGlite
+// serves one statement at a time, so two requests can otherwise both read the
+// pre-change state before either write lands (double timeline events, or a
+// unique-constraint error when both try the first insert of a checklist row).
+async function withProgressMutationLock<T>(
+  db: Db,
+  run: () => Promise<T>,
+): Promise<T> {
+  const previous = progressMutationQueues.get(db) ?? Promise.resolve();
+  let releaseCurrent!: () => void;
+  const current = new Promise<void>((resolve) => {
+    releaseCurrent = resolve;
+  });
+  const tail = previous.then(() => current);
+  progressMutationQueues.set(db, tail);
+  await previous.catch(() => undefined);
+  try {
+    return await run();
+  } finally {
+    releaseCurrent();
+    if (progressMutationQueues.get(db) === tail) {
+      progressMutationQueues.delete(db);
+    }
+  }
+}
+
 const MAX_TIMESTAMP_MS = 8_640_000_000_000_000;
 
 function validTimestampMs(value: number): number | null {
@@ -668,6 +696,13 @@ async function setStepStatusInternal(
 ): Promise<SetStepStatusResult> {
   const parsed = parseSetStepStatusArgs(args);
   const db = parsed.opts.db ?? (await getDb());
+  return withProgressMutationLock(db, () => setStepStatusLocked(db, parsed));
+}
+
+async function setStepStatusLocked(
+  db: Db,
+  parsed: ParsedSetStepArgs,
+): Promise<SetStepStatusResult> {
   const now = parsed.opts.now ?? new Date();
   const projectRow = await requireOwnedProjectRow(
     db,
@@ -999,6 +1034,13 @@ export async function setChecklistItem(
 ): Promise<SetChecklistItemResult> {
   const parsed = parseChecklistArgs(args);
   const db = parsed.opts.db ?? (await getDb());
+  return withProgressMutationLock(db, () => setChecklistItemLocked(db, parsed));
+}
+
+async function setChecklistItemLocked(
+  db: Db,
+  parsed: ParsedChecklistArgs,
+): Promise<SetChecklistItemResult> {
   const now = parsed.opts.now ?? new Date();
   const projectRow = await requireOwnedProjectRow(
     db,

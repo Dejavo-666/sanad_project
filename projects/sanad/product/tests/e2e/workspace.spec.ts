@@ -4,17 +4,38 @@ import { signUp } from './helpers';
 
 type WorkspaceTexts = {
   locale: 'en' | 'ar';
+  categorySlug: 'plumbing' | 'automotive' | 'appliances' | 'electrical' | 'agriculture';
   goal: string;
 };
 
-const EN_TEXTS: WorkspaceTexts = {
-  locale: 'en',
-  goal: 'Replace the leaking kitchen tap cartridge under the sink.',
+const AR_PLUMBING_TEXTS: WorkspaceTexts = {
+  locale: 'ar',
+  categorySlug: 'plumbing',
+  goal: 'استبدال خرطوشة حنفية المطبخ التي تسرّب الماء تحت الحوض.',
 };
 
-const AR_TEXTS: WorkspaceTexts = {
-  locale: 'ar',
-  goal: 'استبدال خرطوشة حنفية المطبخ التي تسرّب الماء تحت الحوض.',
+const EN_AUTOMOTIVE_TEXTS: WorkspaceTexts = {
+  locale: 'en',
+  categorySlug: 'automotive',
+  goal: 'Replace a worn windshield wiper blade so the windscreen clears properly in rain.',
+};
+
+const EN_APPLIANCES_TEXTS: WorkspaceTexts = {
+  locale: 'en',
+  categorySlug: 'appliances',
+  goal: 'Clean a blocked washing machine drain filter so the machine drains properly again.',
+};
+
+const EN_ELECTRICAL_TEXTS: WorkspaceTexts = {
+  locale: 'en',
+  categorySlug: 'electrical',
+  goal: 'Replace a damaged plug on a lamp cord with a new rewireable plug.',
+};
+
+const EN_AGRICULTURE_TEXTS: WorkspaceTexts = {
+  locale: 'en',
+  categorySlug: 'agriculture',
+  goal: 'Plant a tomato seedling in a raised garden bed so it establishes strong roots.',
 };
 
 type GuideStepInfo = { key: string; title: string };
@@ -68,7 +89,7 @@ async function createReadyGuide(
     data: {
       goal: texts.goal,
       kind: 'build',
-      categorySlug: 'plumbing',
+      categorySlug: texts.categorySlug,
     },
     headers: { origin },
   });
@@ -159,7 +180,7 @@ async function completeStepAndAdvance(
 test('Arabic phone: complete a project from the first tool to the last step @workspace-phone', async ({
   page,
 }) => {
-  const ready = await createReadyGuide(page, AR_TEXTS);
+  const ready = await createReadyGuide(page, AR_PLUMBING_TEXTS);
   await expectAccessibleAndNoOverflow(page);
 
   await tickAllCheckboxes(page, 'tool-check-');
@@ -169,7 +190,7 @@ test('Arabic phone: complete a project from the first tool to the last step @wor
   const firstStep = ready.steps[0]!;
   await page.getByTestId(`step-link-${firstStep.key}`).click();
   await expect(page).toHaveURL(
-    new RegExp(`/${AR_TEXTS.locale}/projects/${ready.projectId}/guide/step/`),
+    new RegExp(`/${AR_PLUMBING_TEXTS.locale}/projects/${ready.projectId}/guide/step/`),
   );
   await expectAccessibleAndNoOverflow(page);
 
@@ -183,17 +204,17 @@ test('Arabic phone: complete a project from the first tool to the last step @wor
       page,
       ready.projectId,
       index === ready.steps.length - 1,
-      AR_TEXTS.locale,
+      AR_PLUMBING_TEXTS.locale,
       ready.steps[index + 1]?.key ?? null,
     );
   }
   await expect(page.getByTestId('guide-page')).toBeVisible();
 });
 
-test('English desktop: complete a project from the first tool to the last step @workspace-desktop', async ({
+test('English desktop: complete an automotive guide from the first tool to the last step @workspace-desktop', async ({
   page,
 }) => {
-  const ready = await createReadyGuide(page, EN_TEXTS);
+  const ready = await createReadyGuide(page, EN_AUTOMOTIVE_TEXTS);
   await expectAccessibleAndNoOverflow(page);
 
   await tickAllCheckboxes(page, 'tool-check-');
@@ -203,7 +224,7 @@ test('English desktop: complete a project from the first tool to the last step @
   const firstStep = ready.steps[0]!;
   await page.getByTestId(`step-link-${firstStep.key}`).click();
   await expect(page).toHaveURL(
-    new RegExp(`/${EN_TEXTS.locale}/projects/${ready.projectId}/guide/step/`),
+    new RegExp(`/${EN_AUTOMOTIVE_TEXTS.locale}/projects/${ready.projectId}/guide/step/`),
   );
   await expectAccessibleAndNoOverflow(page);
 
@@ -217,21 +238,21 @@ test('English desktop: complete a project from the first tool to the last step @
       page,
       ready.projectId,
       index === ready.steps.length - 1,
-      EN_TEXTS.locale,
+      EN_AUTOMOTIVE_TEXTS.locale,
       ready.steps[index + 1]?.key ?? null,
     );
   }
   await expect(page.getByTestId('guide-page')).toBeVisible();
 });
 
-test('English desktop: lose the connection during a step and recover @workspace-desktop', async ({
+test('English desktop: lose the connection during an appliance step and recover @workspace-desktop', async ({
   page,
 }) => {
-  const ready = await createReadyGuide(page, EN_TEXTS);
+  const ready = await createReadyGuide(page, EN_APPLIANCES_TEXTS);
   const firstStep = ready.steps[0]!;
   await page.getByTestId(`step-link-${firstStep.key}`).click();
   await expect(page).toHaveURL(
-    new RegExp(`/${EN_TEXTS.locale}/projects/${ready.projectId}/guide/step/`),
+    new RegExp(`/${EN_APPLIANCES_TEXTS.locale}/projects/${ready.projectId}/guide/step/`),
   );
   await waitForPendingToClear(page, ready.projectId);
 
@@ -256,20 +277,20 @@ test('English desktop: lose the connection during a step and recover @workspace-
   const secondStep = ready.steps[1]!;
   await expect(page).toHaveURL(
     new RegExp(
-      `/${EN_TEXTS.locale}/projects/${ready.projectId}/guide/step/${encodeURIComponent(secondStep.key)}$`,
+      `/${EN_APPLIANCES_TEXTS.locale}/projects/${ready.projectId}/guide/step/${encodeURIComponent(secondStep.key)}$`,
     ),
     { timeout: 20_000 },
   );
   await waitForPendingToClear(page, ready.projectId);
 });
 
-test('English desktop: print view has every step, tools and sources @workspace-desktop', async ({
+test('English desktop: electrical print view has every step, tools and sources @workspace-desktop', async ({
   page,
 }) => {
-  const ready = await createReadyGuide(page, EN_TEXTS);
+  const ready = await createReadyGuide(page, EN_ELECTRICAL_TEXTS);
   await page.getByTestId('guide-print-view-link').click();
   await expect(page).toHaveURL(
-    new RegExp(`/${EN_TEXTS.locale}/projects/${ready.projectId}/guide/print$`),
+    new RegExp(`/${EN_ELECTRICAL_TEXTS.locale}/projects/${ready.projectId}/guide/print$`),
   );
   await expect(page.getByTestId('print-view')).toBeVisible();
   await expect(page.getByTestId('print-step')).toHaveCount(ready.steps.length);
@@ -281,14 +302,14 @@ test('English desktop: print view has every step, tools and sources @workspace-d
   await expect(page.getByTestId('print-view')).toContainText('Tools');
 });
 
-test('English desktop: a step can be finished with the keyboard alone @workspace-desktop', async ({
+test('English desktop: an agriculture step can be finished with the keyboard alone @workspace-desktop', async ({
   page,
 }) => {
-  const ready = await createReadyGuide(page, EN_TEXTS);
+  const ready = await createReadyGuide(page, EN_AGRICULTURE_TEXTS);
   const firstStep = ready.steps[0]!;
   const secondStep = ready.steps[1]!;
   await page.goto(
-    `/${EN_TEXTS.locale}/projects/${ready.projectId}/guide/step/${encodeURIComponent(firstStep.key)}`,
+    `/${EN_AGRICULTURE_TEXTS.locale}/projects/${ready.projectId}/guide/step/${encodeURIComponent(firstStep.key)}`,
   );
   await expect(page.getByTestId('step-page')).toBeVisible();
   await waitForPendingToClear(page, ready.projectId);
@@ -327,7 +348,7 @@ test('English desktop: a step can be finished with the keyboard alone @workspace
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(
     new RegExp(
-      `/${EN_TEXTS.locale}/projects/${ready.projectId}/guide/step/${encodeURIComponent(secondStep.key)}$`,
+      `/${EN_AGRICULTURE_TEXTS.locale}/projects/${ready.projectId}/guide/step/${encodeURIComponent(secondStep.key)}$`,
     ),
     { timeout: 15_000 },
   );

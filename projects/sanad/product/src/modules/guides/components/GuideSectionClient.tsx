@@ -246,6 +246,15 @@ export function GuideSectionClient({
             <p className="max-w-[68ch] text-base text-ink">
               {activeGuide.goal}
             </p>
+            {!aiAvailable ? (
+              <div data-testid="guide-ai-unavailable">
+                <Notice tone="warning">
+                  {aiReason === 'budget_reached'
+                    ? t('aiBudget')
+                    : t('aiUnavailable')}
+                </Notice>
+              </div>
+            ) : null}
             <div className="flex flex-wrap items-center gap-2">
               <LinkButton
                 href={
@@ -269,7 +278,7 @@ export function GuideSectionClient({
               <Button
                 variant="secondary"
                 onClick={() => setConfirmNewOpen(true)}
-                disabled={busy}
+                disabled={busy || !aiAvailable}
                 data-testid="guide-new-version-button"
               >
                 <Plus aria-hidden="true" className="h-4 w-4 shrink-0" />
