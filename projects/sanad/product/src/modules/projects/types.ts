@@ -84,6 +84,9 @@ export type ProjectView = {
   createdAt: string;
   updatedAt: string;
   completedAt: string | null;
+  outcome?: string | null;
+  outcomeNotes?: string | null;
+  rating?: number | null;
 };
 
 export type ProjectCategoryInfo = {

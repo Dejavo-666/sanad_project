@@ -37,6 +37,7 @@ import type {
   ConfirmedProduct,
   MeasurementView,
 } from '@/modules/identification/types';
+import { getUserHistoryPrompt } from '@/modules/records/similar';
 import {
   getProject,
   logEvent as logProjectEvent,
@@ -183,6 +184,9 @@ export type GuideServiceOptions = {
   ai?: Ai;
   aiStatusOverride?: AiStatus;
   now?: Date;
+  locale?: LocaleCode;
+  riskLevel?: RiskLevel;
+  checks?: Record<string, unknown>;
 };
 
 export type RequestGuideOptions = {
@@ -1218,6 +1222,41 @@ async function executeGuideGeneration(
   const existingFacts = await loadEffectiveFacts(db, projectId, docs, doubt);
   const existingMeasurements = await loadGuideMeasurements(db, projectId);
 
+  let userHistoryText = '';
+  try {
+    const queryText = [
+      projectRow.title,
+      projectRow.goal ?? '',
+      product?.itemType ?? '',
+      product?.manufacturer ?? '',
+      product?.model ?? '',
+      product?.searchTerms?.join(' ') ?? '',
+    ]
+      .filter((part) => part.trim().length > 0)
+      .join('\n')
+      .slice(0, 5000);
+    if (queryText.length > 0) {
+      userHistoryText = await getUserHistoryPrompt(
+        userId,
+        {
+          text: queryText,
+          product: product
+            ? {
+                itemType: product.itemType,
+                manufacturer: product.manufacturer,
+                model: product.model,
+                engineCode: product.engineCode,
+              }
+            : null,
+          categorySlug: projectRow.categorySlug,
+        },
+        { db, skipEmbedding: true, excludeProjectId: projectId },
+      );
+    }
+  } catch {
+    userHistoryText = '';
+  }
+
   const passageQuery = buildPassageQuery(projectRow, product);
   const passages: GuidePlanPassage[] =
     resume.planPassages && resume.planPassages.length > 0
@@ -1421,6 +1460,7 @@ async function executeGuideGeneration(
               text: buildGuidePlanUserPrompt({
                 locale,
                 experience: profile.experience,
+                userHistory: userHistoryText,
                 product,
                 project: {
                   title: projectRow.title,
@@ -1505,6 +1545,7 @@ async function executeGuideGeneration(
               text: buildGuideWriteUserPrompt({
                 locale,
                 experience: profile.experience,
+                userHistory: userHistoryText,
                 part: 'a',
                 product,
                 project: {
@@ -1556,6 +1597,7 @@ async function executeGuideGeneration(
               text: buildGuideWriteUserPrompt({
                 locale,
                 experience: profile.experience,
+                userHistory: userHistoryText,
                 part: 'b',
                 product,
                 project: {
@@ -1626,6 +1668,7 @@ async function executeGuideGeneration(
               text: buildGuideWriteUserPrompt({
                 locale,
                 experience: profile.experience,
+                userHistory: userHistoryText,
                 part: 'c',
                 product,
                 project: {
@@ -1698,6 +1741,7 @@ async function executeGuideGeneration(
               text: buildGuideWriteUserPrompt({
                 locale,
                 experience: profile.experience,
+                userHistory: userHistoryText,
                 part: 'd',
                 product,
                 project: {
@@ -1994,6 +2038,9 @@ export async function saveGuideVersion(
       : 'generated';
   return saveGuideVersionInternal(projectId, content, reasonText, {
     db: options.db,
+    locale: options.locale,
+    riskLevel: options.riskLevel,
+    checks: options.checks,
   });
 }
 
