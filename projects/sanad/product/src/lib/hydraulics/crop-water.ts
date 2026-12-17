@@ -10,7 +10,10 @@ export const METHOD_EFFICIENCY = {
 export type IrrigationMethod = keyof typeof METHOD_EFFICIENCY;
 
 export function isIrrigationMethod(value: unknown): value is IrrigationMethod {
-  return typeof value === 'string' && value in METHOD_EFFICIENCY;
+  return (
+    typeof value === 'string' &&
+    Object.prototype.hasOwnProperty.call(METHOD_EFFICIENCY, value)
+  );
 }
 
 export function methodEfficiency(method: string): number {

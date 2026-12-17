@@ -8,7 +8,11 @@ import type {
 } from './types';
 
 function readNumber(value: unknown, fallback = 0): number | null {
-  if (value === undefined || value === null || value === '') {
+  if (
+    value === undefined ||
+    value === null ||
+    (typeof value === 'string' && value.trim() === '')
+  ) {
     return fallback;
   }
   const parsed = parseNumber(value);

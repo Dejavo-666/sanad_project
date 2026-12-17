@@ -190,31 +190,76 @@ function normalizeWaterSource(value: string): FarmWaterSource {
   if (!raw) {
     return 'well';
   }
-  if (/(deep[_\s-]*well|deepwell|deep-well|بئر\s*عميق|بئرعميق)/iu.test(raw)) {
+  const text = raw
+    .replace(/[_-]+/g, ' ')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const notDeep = /\bshallow\b|غير\s*عميق|ليس\s*عميق|مش\s*عميق/.test(text);
+  const deepWell =
+    !notDeep &&
+    (/\bdeep\b[\s\S]{0,40}\b(?:well|borehole)\b/.test(text) ||
+      /\b(?:well|borehole)\b[\s\S]{0,40}\bdeep\b/.test(text) ||
+      /(?:بئر|بور|حفره)[\s\S]{0,25}عمي[ققةه]/.test(text) ||
+      /عمي[ققةه][\s\S]{0,25}(?:بئر|بور)/.test(text));
+  if (deepWell) {
     return 'deep_well';
   }
-  if (/(borehole|well|بئر|مضخة\s*البئر)/iu.test(raw)) {
+  if (/(borehole|well|بئر|مضخ[هة]\s*البئر)/.test(text)) {
     return 'well';
   }
-  if (/(mains|municipal|city\s*water|tap|grid\s*water|شبكة|بلدية|مياه\s*البلدية)/iu.test(raw)) {
+  if (/(mains|municipal|city\s*water|tap|grid\s*water|شبكه|بلدية|مياه\s*البلدية)/.test(text)) {
     return 'mains';
   }
-  if (/(pond|lake|بركة|بحيرة)/iu.test(raw)) {
+  if (/(pond|lake|بركه|بحيرة)/.test(text)) {
     return 'pond';
   }
-  if (/(canal|channel|stream|ترعة|قناة|قناه)/iu.test(raw)) {
+  if (/(canal|channel|stream|ترعة|قناة|قناه)/.test(text)) {
     return 'canal';
   }
-  if (/(tank|storage|cistern|خزان|خزانات)/iu.test(raw)) {
+  if (/(tank|storage|cistern|خزان|خزانات)/.test(text)) {
     return 'tank';
   }
-  if (/(rain|rainwater|مطر|أمطار|امطار)/iu.test(raw)) {
+  if (/(rain|rainwater|مطر|امطار)/.test(text)) {
     return 'rain';
   }
   if (FARM_WATER_SOURCES.includes(raw as FarmWaterSource)) {
     return raw as FarmWaterSource;
   }
   return 'other';
+}
+
+function detectGridConnection(value: unknown): boolean {
+  const raw = normalizeNumericText(readText(value)).toLowerCase();
+  if (!raw) {
+    return false;
+  }
+  const text = raw.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (
+    /\boff\s*grid\b|\boffgrid\b/.test(text) ||
+    /(?:خارج|بعيد\s*عن|منفصل\s*عن|غير\s*متصل\s*ب)\s*(?:ال)?شبك/.test(raw) ||
+    /بدون\s*(?:ال)?شبك/.test(raw) ||
+    /لا\s*يوجد\s*شبك/.test(raw)
+  ) {
+    return false;
+  }
+  if (
+    /\bnet\s*meter(?:ing|ed)?\b/.test(text) ||
+    /\bgrid\b/.test(text) ||
+    /\b(?:connect|tie)\s+to\s+(?:the\s+)?grid\b/.test(text) ||
+    /\bfeed\s*in\s*tariff\b/.test(text) ||
+    /\butility\s+connection\b/.test(text)
+  ) {
+    return true;
+  }
+  const arabic = raw
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[_-]+/g, ' ');
+  return /شبك/.test(arabic) || /نتو\s*ميترينج/.test(arabic);
 }
 
 function normalizeWaterQuality(value: string): FarmWaterQuality {
@@ -237,18 +282,54 @@ function normalizeWaterQuality(value: string): FarmWaterQuality {
   return 'other';
 }
 
+function isMethodNotKnown(value: string): boolean {
+  const raw = normalizeNumericText(value).toLowerCase();
+  if (!raw) {
+    return true;
+  }
+  const text = raw
+    .replace(/[’']/g, "'")
+    .replace(/[_-]+/g, ' ')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (
+    text === 'auto' ||
+    text === 'recommend' ||
+    text === 'unknown' ||
+    text === 'i dont know' ||
+    text === 'i do not know' ||
+    text === 'idontknow'
+  ) {
+    return true;
+  }
+  if (
+    /(?:^|\s)(?:i\s*(?:do\s*not|don'?t|dont)|we\s*(?:do\s*not|don'?t))\s*know(?:\s|$)/.test(text) ||
+    /(?:^|\s)(?:don'?t|dont|not\s+sure|no\s+idea|unknown)(?:\s|$)/.test(text)
+  ) {
+    return true;
+  }
+  return /(?:^|\s)(?:لا|ما)\s*(?:اعرف|اعلم|بعرف)|غير\s*معروف/.test(text);
+}
+
 function normalizeMethod(value: string): FarmMethod | null {
   const raw = normalizeNumericText(value).toLowerCase();
-  if (!raw || raw === 'auto' || raw === 'recommend' || raw === 'i_dont_know' || raw === 'unknown' || /لا\s*أعرف|لا\s*اعرف/.test(raw)) {
+  if (isMethodNotKnown(raw)) {
     return null;
   }
-  if (/(drip|تنقيط|قطر|بالتنقيط|ري\s*بالقطر)/iu.test(raw)) {
+  const text = raw
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي');
+  if (/(drip|تنقيط|قطر|بالتنقيط|ري\s*بالقطر)/iu.test(text)) {
     return 'drip';
   }
-  if (/(sprinkler|spray|رش|بالرش)/iu.test(raw)) {
+  if (/(sprinkler|spray|رش|بالرش)/iu.test(text)) {
     return 'sprinkler';
   }
-  if (/(surface|furrow|flood|gravity|غمر|سطح|أخاديد|اخاديد)/iu.test(raw)) {
+  if (/(surface|furrow|flood|gravity|غمر|سطح|اخاديد)/iu.test(text)) {
     return 'surface';
   }
   return null;
@@ -321,6 +402,14 @@ function parseNumberField(value: unknown): number | null {
   return parsed !== null && Number.isFinite(parsed) ? parsed : null;
 }
 
+function valueProvided(value: unknown): boolean {
+  return (
+    value !== undefined &&
+    value !== null &&
+    !(typeof value === 'string' && value.trim() === '')
+  );
+}
+
 function polygonArea(points: readonly DesignPoint[]): number {
   if (points.length < 3) {
     return 0;
@@ -387,8 +476,12 @@ function parseSides(raw: unknown): number[] | null {
 
 function sidesToPolygon(sides: number[]): DesignPoint[] | null {
   if (sides.length === 4) {
-    const [a, b] = sides;
-    if (!a || !b || a <= 0 || b <= 0) {
+    const [a, b, c, d] = sides;
+    if (!a || !b || !c || !d || a <= 0 || b <= 0 || c <= 0 || d <= 0) {
+      return null;
+    }
+    const tolerance = Math.max(0.01, Math.max(...sides) * 0.02);
+    if (Math.abs(a - c) > tolerance || Math.abs(b - d) > tolerance) {
       return null;
     }
     return rectangleBoundary(a, b);
@@ -532,10 +625,31 @@ function normalizeInput(rawInput: unknown): NormalizedResult {
   const widthUnit = readText(landRaw.widthUnit ?? raw.widthUnit) || undefined;
   const areaUnit = readText(landRaw.areaUnit ?? raw.landAreaUnit) || undefined;
 
-  let lengthM =
-    parseLengthField(landRaw.lengthM ?? raw.lengthM, lengthUnit) ?? Number.NaN;
-  let widthM =
-    parseLengthField(landRaw.widthM ?? raw.widthM, widthUnit) ?? Number.NaN;
+  const lengthInputRaw = landRaw.lengthM ?? raw.lengthM;
+  const widthInputRaw = landRaw.widthM ?? raw.widthM;
+  const parsedLength = parseLengthField(lengthInputRaw, lengthUnit);
+  const parsedWidth = parseLengthField(widthInputRaw, widthUnit);
+  const lengthProvided = valueProvided(lengthInputRaw);
+  const widthProvided = valueProvided(widthInputRaw);
+  let invalidDimensionInput = false;
+  if (
+    lengthProvided &&
+    (parsedLength === null ||
+      !Number.isFinite(parsedLength) ||
+      parsedLength <= 0)
+  ) {
+    invalidDimensionInput = true;
+  }
+  if (
+    widthProvided &&
+    (parsedWidth === null ||
+      !Number.isFinite(parsedWidth) ||
+      parsedWidth <= 0)
+  ) {
+    invalidDimensionInput = true;
+  }
+  let lengthM = parsedLength ?? Number.NaN;
+  let widthM = parsedWidth ?? Number.NaN;
   const areaInput =
     parseAreaField(landRaw.areaM2 ?? raw.areaM2, areaUnit) ??
     (parseNumberField(landRaw.areaDunum ?? raw.areaDunum) !== null
@@ -610,7 +724,13 @@ function normalizeInput(rawInput: unknown): NormalizedResult {
       lengthM = Math.max(...polygon.map((point) => point.x));
       widthM = Math.max(...polygon.map((point) => point.y));
       shape = sidesInput.length === 6 ? 'l_shape' : 'rectangle';
-    } else if (sidesInput.length >= 3 && sidesInput.length <= 8 && areaInput && areaInput > 0) {
+    } else if (
+      sidesInput.length >= 3 &&
+      sidesInput.length <= 8 &&
+      sidesInput.length !== 4 &&
+      areaInput &&
+      areaInput > 0
+    ) {
       const polygon2 = regularPolygon(sidesInput.length, areaInput);
       if (polygon2) {
         boundaryM = polygon2;
@@ -635,15 +755,73 @@ function normalizeInput(rawInput: unknown): NormalizedResult {
     if (Number.isFinite(lengthM) || Number.isFinite(widthM)) {
       const cutL = parseLengthField(landRaw.cutoutLengthM ?? raw.cutoutLengthM);
       const cutW = parseLengthField(landRaw.cutoutWidthM ?? raw.cutoutWidthM);
-      if (!Number.isFinite(lengthM) && Number.isFinite(widthM) && areaInput) {
-        lengthM = areaInput / widthM;
+      const cutLValid =
+        cutL !== null && Number.isFinite(cutL) && cutL > 0;
+      const cutWValid =
+        cutW !== null && Number.isFinite(cutW) && cutW > 0;
+      const areaProvided =
+        areaInput !== null && Number.isFinite(areaInput) && areaInput > 0;
+      if (
+        !Number.isFinite(lengthM) &&
+        Number.isFinite(widthM) &&
+        widthM > 0 &&
+        areaProvided
+      ) {
+        if (cutLValid && cutWValid) {
+          lengthM = (areaInput + cutL * cutW) / widthM;
+        } else if (cutLValid) {
+          const denominator = widthM - cutL / 2;
+          lengthM =
+            denominator > 0 ? areaInput / denominator : Number.NaN;
+        } else if (cutWValid) {
+          lengthM = areaInput / widthM + cutW / 2;
+        } else {
+          lengthM = areaInput / (0.75 * widthM);
+        }
       }
-      if (!Number.isFinite(widthM) && Number.isFinite(lengthM) && areaInput) {
-        widthM = areaInput / lengthM;
+      if (
+        !Number.isFinite(widthM) &&
+        Number.isFinite(lengthM) &&
+        lengthM > 0 &&
+        areaProvided
+      ) {
+        if (cutLValid && cutWValid) {
+          widthM = (areaInput + cutL * cutW) / lengthM;
+        } else if (cutLValid) {
+          const denominator = lengthM - cutL / 2;
+          widthM =
+            denominator > 0 ? areaInput / denominator : Number.NaN;
+        } else if (cutWValid) {
+          widthM = areaInput / lengthM + cutW / 2;
+        } else {
+          widthM = areaInput / (0.75 * lengthM);
+        }
       }
       if (Number.isFinite(lengthM) && Number.isFinite(widthM) && lengthM > 0 && widthM > 0) {
-        const cl = cutL !== null && cutL > 0 && cutL < lengthM ? cutL : lengthM / 2;
-        const cw = cutW !== null && cutW > 0 && cutW < widthM ? cutW : widthM / 2;
+        let cl =
+          cutLValid && cutL !== null && cutL < lengthM ? cutL : lengthM / 2;
+        let cw =
+          cutWValid && cutW !== null && cutW < widthM ? cutW : widthM / 2;
+        if (areaProvided && !cutLValid && !cutWValid) {
+          const outerArea = lengthM * widthM;
+          const cutArea = outerArea - areaInput;
+          if (cutArea >= 0 && cutArea < outerArea) {
+            const candidateCl = lengthM / 2;
+            const candidateCw =
+              candidateCl > 0 ? cutArea / candidateCl : Number.NaN;
+            if (
+              Number.isFinite(candidateCw) &&
+              candidateCw > 0 &&
+              candidateCw < widthM
+            ) {
+              cl = candidateCl;
+              cw = candidateCw;
+            } else if (cutArea === 0) {
+              cl = lengthM / 2;
+              cw = 0;
+            }
+          }
+        }
         boundaryM = [
           { x: 0, y: 0 },
           { x: lengthM, y: 0 },
@@ -679,6 +857,7 @@ function normalizeInput(rawInput: unknown): NormalizedResult {
   }
 
   if (
+    invalidDimensionInput ||
     !Number.isFinite(areaM2) ||
     areaM2 <= 0 ||
     !Number.isFinite(lengthM) ||
@@ -735,10 +914,6 @@ function normalizeInput(rawInput: unknown): NormalizedResult {
     sources[key] = result;
     return result;
   };
-  const lengthProvided =
-    parseLengthField(landRaw.lengthM ?? raw.lengthM, lengthUnit) !== null;
-  const widthProvided =
-    parseLengthField(landRaw.widthM ?? raw.widthM, widthUnit) !== null;
   sources['land.lengthM'] = sourceOr(
     raw,
     'land.lengthM',
@@ -919,10 +1094,11 @@ function normalizeInput(rawInput: unknown): NormalizedResult {
     readBool(raw.chemicals);
   const tankEntry = readBool(raw.tankEntry);
   const deepWell = waterSource === 'deep_well' || readBool(raw.deepWell);
-  const energySourceText = readText(raw.energySource).toLowerCase();
+  const energySourceRaw = readText(raw.energySource);
+  const energySourceText = energySourceRaw.toLowerCase();
   const gridConnection =
     readBool(raw.gridConnection) ||
-    /grid|شبكة|الشبكة/.test(energySourceText);
+    detectGridConnection(energySourceRaw);
   const energySource = energySourceText || 'unspecified';
 
   // --- Crop, spacing, method ------------------------------------------------
@@ -1115,8 +1291,9 @@ function normalizeInput(rawInput: unknown): NormalizedResult {
   });
   const methodText = readText(raw.method);
   const methodChoice = normalizeMethod(methodText);
+  const methodNotKnown = isMethodNotKnown(methodText);
   const method: FarmMethod = methodChoice ?? recommended.method;
-  if (methodText && methodText.toLowerCase() !== 'auto' && !methodChoice) {
+  if (methodText && !methodChoice && !methodNotKnown) {
     errors.push(
       makeProblem(
         'invalid_method',
@@ -1130,7 +1307,7 @@ function normalizeInput(rawInput: unknown): NormalizedResult {
   }
   source(
     'method',
-    methodChoice && methodText.toLowerCase() !== 'auto' ? 'measured' : 'typical',
+    methodChoice && !methodNotKnown ? 'measured' : 'typical',
   );
   const efficiencyInput = parseNumberField(raw.efficiency);
   let efficiency = efficiencyInput;
@@ -1762,14 +1939,19 @@ function makePipeSelection(params: {
   };
 }
 
-function buildSafetySummary(input: NormalizedFarmInput): FarmSafetySummary {
+function buildSafetySummary(
+  input: Pick<
+    NormalizedFarmInput,
+    'deepWell' | 'tankEntry' | 'waterSource' | 'gridConnection' | 'usesChemicals'
+  >,
+): FarmSafetySummary {
   const flags: string[] = [];
   const parts: string[] = [];
   if (input.deepWell) {
     flags.push('deep_well');
     parts.push('deep water well borehole');
   }
-  if (input.tankEntry || input.waterSource === 'tank' && input.tankEntry) {
+  if (input.tankEntry) {
     flags.push('tank_entry');
     parts.push('inside the tank water tank confined space');
   }
@@ -1786,6 +1968,30 @@ function buildSafetySummary(input: NormalizedFarmInput): FarmSafetySummary {
     extraRiskText: parts.join('. '),
     requiresProfessional: flags.length > 0,
   };
+}
+
+export function farmSafetySummaryFromRaw(rawInput: unknown): FarmSafetySummary {
+  const raw = isRecord(rawInput) ? rawInput : {};
+  const waterRaw = isRecord(raw.water) ? raw.water : {};
+  const waterSourceText = readText(
+    raw.waterSource ?? waterRaw.source ?? waterRaw.waterSource,
+  );
+  const waterSource = normalizeWaterSource(waterSourceText);
+  const deepWell = waterSource === 'deep_well' || readBool(raw.deepWell);
+  const tankEntry = readBool(raw.tankEntry);
+  const gridConnection =
+    readBool(raw.gridConnection) || detectGridConnection(raw.energySource);
+  const usesChemicals =
+    readBool(raw.usesChemicals) ||
+    readBool(raw.chemicalUse) ||
+    readBool(raw.chemicals);
+  return buildSafetySummary({
+    deepWell,
+    tankEntry,
+    waterSource,
+    gridConnection,
+    usesChemicals,
+  });
 }
 
 export function calculateDesign(inputs: FarmDesignInput | Record<string, unknown>): FarmDesignResult {
@@ -1952,6 +2158,7 @@ export function calculateDesign(inputs: FarmDesignInput | Record<string, unknown
     availableFlowM3h: input.availableFlowM3h,
     availableHoursPerDay: input.hoursAvailablePerDay,
     zoneCount,
+    zoneFlowsM3h: plan.zones.map((zone) => zone.flowM3h),
   });
   formulas.push({
     key: 'zones',
@@ -2770,6 +2977,7 @@ export function designAllowedNumbers(design: unknown): import('@/modules/claims/
 
   const inputs = isRecord(result.inputs) ? result.inputs : {};
   addMaybe(inputs.pressureNeededKpa, 'kPa');
+  addMaybe(inputs.waterPressureKpa, 'kPa');
   addMaybe(inputs.suctionLiftM, 'm');
   addMaybe(inputs.availableFlowM3h, 'm3/h');
   addMaybe(inputs.heightDifferenceM, 'm');

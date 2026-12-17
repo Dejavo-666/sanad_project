@@ -74,6 +74,7 @@ export function operatingHours(input: {
   availableFlowM3h: number;
   availableHoursPerDay: number;
   zoneCount?: number;
+  zoneFlowsM3h?: readonly number[];
 }): HoursResult {
   const {
     dailyVolumeM3,
@@ -104,6 +105,28 @@ export function operatingHours(input: {
       ? Math.max(1, Math.round(input.zoneCount))
       : zonesNeeded(totalEmitterFlowM3h, availableFlowM3h);
   const flowPerZoneM3h = totalEmitterFlowM3h / zoneCount;
+  const zoneFlows =
+    input.zoneFlowsM3h && input.zoneFlowsM3h.length === zoneCount
+      ? input.zoneFlowsM3h
+      : null;
+  if (zoneFlows) {
+    const zoneVolumeM3 = dailyVolumeM3 / zoneCount;
+    const zoneHours = zoneFlows.map((flow) =>
+      flow > 0 ? zoneVolumeM3 / flow : Number.POSITIVE_INFINITY,
+    );
+    const totalHoursAllZones = zoneHours.reduce((sum, hours) => sum + hours, 0);
+    const hoursPerZone =
+      zoneHours.length > 0 ? Math.max(...zoneHours) : Number.NaN;
+    return {
+      zoneCount,
+      flowPerZoneM3h,
+      hoursPerZone,
+      totalHoursAllZones,
+      fitsAvailableHours:
+        Number.isFinite(totalHoursAllZones) &&
+        totalHoursAllZones <= availableHoursPerDay + 1e-9,
+    };
+  }
   const hoursPerZone = dailyVolumeM3 / zoneCount / flowPerZoneM3h;
   const totalHoursAllZones = hoursPerZone * zoneCount;
   return {

@@ -164,17 +164,23 @@ export function parseMeasurement(input: unknown): ParsedMeasurement | null {
     const whole = Number(mixed[1]);
     const num = Number(mixed[2]);
     const den = Number(mixed[3]);
-    if (den !== 0) {
-      const value =
-        mixed[1]?.startsWith('-')
-          ? whole - num / den
-          : whole + num / den;
-      return {
-        value,
-        unit: (mixed[4] ?? '').trim(),
-        numberText: `${mixed[1]} ${mixed[2]}/${mixed[3]}`,
-      };
+    if (
+      !Number.isFinite(whole) ||
+      !Number.isFinite(num) ||
+      !Number.isFinite(den) ||
+      den === 0
+    ) {
+      return null;
     }
+    const value =
+      mixed[1]?.startsWith('-')
+        ? whole - num / den
+        : whole + num / den;
+    return {
+      value,
+      unit: (mixed[4] ?? '').trim(),
+      numberText: `${mixed[1]} ${mixed[2]}/${mixed[3]}`,
+    };
   }
   const match = /^([+-]?(?:\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?|[.,]\d+))\s*(.*)$/.exec(text);
   if (!match) {

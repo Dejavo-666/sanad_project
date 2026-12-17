@@ -41,7 +41,10 @@ export function buildBom(
     const baseLengthM = pipe.lengthM;
     const withExtraLengthM = baseLengthM * (1 + PIPE_EXTRA_PERCENT / 100);
     const packageLengthM = pipe.supplyLengthM > 0 ? pipe.supplyLengthM : 100;
-    const packages = Math.max(1, Math.ceil(withExtraLengthM / packageLengthM - 1e-9));
+    const packages =
+      baseLengthM > 0
+        ? Math.max(1, Math.ceil(withExtraLengthM / packageLengthM - 1e-9))
+        : 0;
     const purchaseLengthM = packages * packageLengthM;
     items.push({
       key: `pipe-${pipe.material}-${pipe.outsideDiameterMm}`,

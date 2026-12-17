@@ -71,6 +71,113 @@ function distribute(total: number, buckets: number, index: number): number {
   return base + (index < remainder ? 1 : 0);
 }
 
+function polygonArea(points: readonly DesignPoint[]): number {
+  if (points.length < 3) {
+    return 0;
+  }
+  let sum = 0;
+  for (let index = 0; index < points.length; index += 1) {
+    const a = points[index];
+    const b = points[(index + 1) % points.length];
+    if (!a || !b) {
+      continue;
+    }
+    sum += a.x * b.y - b.x * a.y;
+  }
+  return Math.abs(sum) / 2;
+}
+
+function clipPolygonToSlab(
+  source: readonly DesignPoint[],
+  minX: number,
+  maxX: number,
+): DesignPoint[] {
+  let points: DesignPoint[] = source.map((point) => ({
+    x: point.x,
+    y: point.y,
+  }));
+  if (points.length < 3) {
+    return points;
+  }
+  const epsilon = 1e-9;
+  const clipEdge = (
+    input: DesignPoint[],
+    inside: (point: DesignPoint) => boolean,
+    boundaryX: number,
+  ): DesignPoint[] => {
+    const result: DesignPoint[] = [];
+    if (input.length === 0) {
+      return result;
+    }
+    let previous = input[input.length - 1];
+    if (!previous) {
+      return result;
+    }
+    let previousInside = inside(previous);
+    for (const current of input) {
+      const currentInside = inside(current);
+      if (currentInside) {
+        if (!previousInside) {
+          const dx = current.x - previous.x;
+          const t = Math.abs(dx) < 1e-12 ? 0 : (boundaryX - previous.x) / dx;
+          result.push({
+            x: boundaryX,
+            y: previous.y + (current.y - previous.y) * t,
+          });
+        }
+        result.push(current);
+      } else if (previousInside) {
+        const dx = current.x - previous.x;
+        const t = Math.abs(dx) < 1e-12 ? 0 : (boundaryX - previous.x) / dx;
+        result.push({
+          x: boundaryX,
+          y: previous.y + (current.y - previous.y) * t,
+        });
+      }
+      previous = current;
+      previousInside = currentInside;
+    }
+    return result;
+  };
+  points = clipEdge(points, (point) => point.x >= minX - epsilon, minX);
+  points = clipEdge(points, (point) => point.x <= maxX + epsilon, maxX);
+  return points;
+}
+
+function horizontalIntervals(
+  points: readonly DesignPoint[],
+  y: number,
+): Array<[number, number]> {
+  if (points.length < 3) {
+    return [];
+  }
+  const xs: number[] = [];
+  for (let index = 0; index < points.length; index += 1) {
+    const a = points[index];
+    const b = points[(index + 1) % points.length];
+    if (!a || !b) {
+      continue;
+    }
+    if (Math.abs(a.y - b.y) < 1e-12) {
+      continue;
+    }
+    if ((a.y <= y && b.y > y) || (b.y <= y && a.y > y)) {
+      const t = (y - a.y) / (b.y - a.y);
+      xs.push(a.x + t * (b.x - a.x));
+    }
+  }
+  xs.sort((left, right) => left - right);
+  const intervals: Array<[number, number]> = [];
+  for (let index = 0; index + 1 < xs.length; index += 2) {
+    const start = xs[index];
+    const end = xs[index + 1];
+    if (start !== undefined && end !== undefined && end - start > 1e-9) {
+      intervals.push([start, end]);
+    }
+  }
+  return intervals;
+}
+
 export function computeFieldPlan(input: {
   land: NormalizedFarmLand;
   spacingM: number;
@@ -102,38 +209,107 @@ export function computeFieldPlan(input: {
     input.submainLengthM && input.submainLengthM > 0
       ? input.submainLengthM
       : land.widthM;
-  const lateralCount = rowCount * zoneCount;
-  const laterals: FieldLateral[] = [];
-  let lateralSerial = 0;
+  const boundary: DesignPoint[] =
+    land.boundaryM.length >= 3
+      ? land.boundaryM
+      : [
+          { x: 0, y: 0 },
+          { x: land.lengthM, y: 0 },
+          { x: land.lengthM, y: land.widthM },
+          { x: 0, y: land.widthM },
+        ];
+  type LateralGeometry = {
+    id: string;
+    zoneIndex: number;
+    lateralIndex: number;
+    rowIndex: number;
+    yM: number;
+    xStartM: number;
+    xEndM: number;
+    lengthM: number;
+  };
+  const geometries: LateralGeometry[] = [];
   for (let zone = 0; zone < zoneCount; zone += 1) {
+    const zoneStart = (land.lengthM * zone) / zoneCount;
+    const zoneEnd = (land.lengthM * (zone + 1)) / zoneCount;
     for (let row = 0; row < rowCount; row += 1) {
       const yM = rowSpacingM / 2 + row * rowSpacingM;
-      const plantCount = distribute(plants, lateralCount, lateralSerial);
-      const emitterCount = distribute(input.emitterCount, lateralCount, lateralSerial);
-      const xStart = (land.lengthM * zone) / zoneCount;
-      const xEnd = (land.lengthM * (zone + 1)) / zoneCount;
-      laterals.push({
-        id: `lateral-z${zone + 1}-r${row + 1}`,
-        zoneIndex: zone,
-        lateralIndex: row,
-        rowIndex: row,
-        yM,
-        xStartM: xStart,
-        xEndM: xEnd,
-        lengthM: lateralLengthM,
+      const intervals = horizontalIntervals(boundary, yM);
+      let segmentIndex = 0;
+      for (const [intervalStart, intervalEnd] of intervals) {
+        const xStartM = Math.max(intervalStart, zoneStart);
+        const xEndM = Math.min(intervalEnd, zoneEnd);
+        if (xEndM - xStartM <= 1e-9) {
+          continue;
+        }
+        const lengthM =
+          input.lateralLengthM && input.lateralLengthM > 0
+            ? input.lateralLengthM
+            : xEndM - xStartM;
+        const suffix = segmentIndex === 0 ? '' : `-s${segmentIndex + 1}`;
+        geometries.push({
+          id: `lateral-z${zone + 1}-r${row + 1}${suffix}`,
+          zoneIndex: zone,
+          lateralIndex: row,
+          rowIndex: row,
+          yM,
+          xStartM,
+          xEndM,
+          lengthM,
+        });
+        segmentIndex += 1;
+      }
+    }
+  }
+  const fallbackGeometries: LateralGeometry[] =
+    geometries.length > 0
+      ? geometries
+      : Array.from({ length: zoneCount }, (_, zone) => {
+          const zoneStart = (land.lengthM * zone) / zoneCount;
+          const zoneEnd = (land.lengthM * (zone + 1)) / zoneCount;
+          return {
+            id: `lateral-z${zone + 1}-r1`,
+            zoneIndex: zone,
+            lateralIndex: 0,
+            rowIndex: 0,
+            yM: land.widthM / 2,
+            xStartM: zoneStart,
+            xEndM: zoneEnd,
+            lengthM:
+              input.lateralLengthM && input.lateralLengthM > 0
+                ? input.lateralLengthM
+                : zoneEnd - zoneStart,
+          };
+        });
+  const lateralCount = Math.max(1, fallbackGeometries.length);
+  const laterals: FieldLateral[] = fallbackGeometries.map(
+    (geometry, serial) => {
+      const plantCount = distribute(plants, lateralCount, serial);
+      const emitterCount = distribute(input.emitterCount, lateralCount, serial);
+      return {
+        ...geometry,
         plantCount,
         emitterCount,
         flowM3h: (emitterCount * input.emitterFlowLph) / 1000,
-      });
-      lateralSerial += 1;
-    }
-  }
+      };
+    },
+  );
 
   const zones: FieldZone[] = [];
   for (let zone = 0; zone < zoneCount; zone += 1) {
     const zoneLaterals = laterals.filter((lateral) => lateral.zoneIndex === zone);
     const startX = (land.lengthM * zone) / zoneCount;
     const endX = (land.lengthM * (zone + 1)) / zoneCount;
+    const clipped = clipPolygonToSlab(boundary, startX, endX);
+    const polygonM =
+      clipped.length >= 3
+        ? clipped
+        : [
+            { x: startX, y: 0 },
+            { x: endX, y: 0 },
+            { x: endX, y: land.widthM },
+            { x: startX, y: land.widthM },
+          ];
     zones.push({
       index: zone,
       startXM: startX,
@@ -142,20 +318,7 @@ export function computeFieldPlan(input: {
       plantCount: zoneLaterals.reduce((sum, lateral) => sum + lateral.plantCount, 0),
       emitterCount: zoneLaterals.reduce((sum, lateral) => sum + lateral.emitterCount, 0),
       flowM3h: zoneLaterals.reduce((sum, lateral) => sum + lateral.flowM3h, 0),
-      polygonM:
-        land.shape === 'rectangle'
-          ? [
-              { x: startX, y: 0 },
-              { x: endX, y: 0 },
-              { x: endX, y: land.widthM },
-              { x: startX, y: land.widthM },
-            ]
-          : [
-              { x: startX, y: 0 },
-              { x: endX, y: 0 },
-              { x: endX, y: land.widthM },
-              { x: startX, y: land.widthM },
-            ],
+      polygonM,
     });
   }
 
@@ -339,10 +502,6 @@ export function buildLayout(input: LayoutBuildInput): FarmLayout {
     return worldPolygon.map(toSvg);
   });
 
-  const groupSize = plan.groupedLaterals
-    ? Math.ceil(plan.lateralCount / 40)
-    : 1;
-
   for (let zoneIndex = 0; zoneIndex < plan.zones.length; zoneIndex += 1) {
     const zone = plan.zones[zoneIndex];
     if (!zone) {
@@ -352,8 +511,8 @@ export function buildLayout(input: LayoutBuildInput): FarmLayout {
     const xEndSvg = originX + zone.endXM * pxPerM;
     const submainX = xStartSvg + Math.min(12, (xEndSvg - xStartSvg) / 3);
     const submainPoints: LayoutPoint[] = [
-      { x: submainX, y: bottomY },
       { x: submainX, y: originY },
+      { x: submainX, y: bottomY + 32 },
     ];
     pipes.push({
       id: `pipe-submain-${zoneIndex + 1}`,
@@ -373,79 +532,89 @@ export function buildLayout(input: LayoutBuildInput): FarmLayout {
       zoneIndex: zoneIndex + 1,
       labelKey: 'layout.symbols.zoneValve',
     });
+  }
 
-    const zoneLaterals = plan.laterals.filter(
-      (lateral) => lateral.zoneIndex === zoneIndex,
-    );
-    if (plan.groupedLaterals) {
-      for (let offset = 0; offset < zoneLaterals.length; offset += groupSize) {
-        const group = zoneLaterals.slice(offset, offset + groupSize);
-        const first = group[0];
-        const last = group[group.length - 1];
-        if (!first || !last) {
-          continue;
-        }
-        const ySvg =
-          originY + ((first.yM + last.yM) / 2) * pxPerM;
-        pipes.push({
-          id: `pipe-lateral-z${zoneIndex + 1}-g${Math.floor(offset / groupSize) + 1}`,
-          role: 'lateral',
-          material: input.pipes.lateral.material,
-          outsideDiameterMm: input.pipes.lateral.outsideDiameterMm,
-          insideDiameterMm: input.pipes.lateral.insideDiameterMm,
-          pressureClass: input.pipes.lateral.pressureClass,
-          points: [
-            { x: xStartSvg, y: ySvg },
-            { x: xEndSvg, y: ySvg },
-          ],
-          lengthM: input.lateralLengthM * group.length,
-          zoneIndex: zoneIndex + 1,
-          lateralIndex: Math.floor(offset / groupSize) + 1,
-          grouped: true,
-          groupedCount: group.length,
-        });
+  if (plan.groupedLaterals) {
+    const groupSize = Math.max(1, Math.ceil(plan.lateralCount / 40));
+    let groupNumber = 0;
+    for (let offset = 0; offset < plan.laterals.length; offset += groupSize) {
+      const group = plan.laterals.slice(offset, offset + groupSize);
+      const first = group[0];
+      if (!first) {
+        continue;
       }
-    } else {
-      for (const lateral of zoneLaterals) {
-        const ySvg = originY + lateral.yM * pxPerM;
-        pipes.push({
-          id: `pipe-${lateral.id}`,
-          role: 'lateral',
-          material: input.pipes.lateral.material,
-          outsideDiameterMm: input.pipes.lateral.outsideDiameterMm,
-          insideDiameterMm: input.pipes.lateral.insideDiameterMm,
-          pressureClass: input.pipes.lateral.pressureClass,
-          points: [
-            { x: xStartSvg, y: ySvg },
-            { x: xEndSvg, y: ySvg },
-          ],
-          lengthM: input.lateralLengthM,
-          zoneIndex: zoneIndex + 1,
-          lateralIndex: lateral.lateralIndex + 1,
-          grouped: false,
-          groupedCount: 1,
-        });
-      }
+      groupNumber += 1;
+      const minX = Math.min(...group.map((lateral) => lateral.xStartM));
+      const maxX = Math.max(...group.map((lateral) => lateral.xEndM));
+      const averageY =
+        group.reduce((sum, lateral) => sum + lateral.yM, 0) / group.length;
+      const totalLength = group.reduce(
+        (sum, lateral) => sum + lateral.lengthM,
+        0,
+      );
+      pipes.push({
+        id: `pipe-lateral-g${groupNumber}`,
+        role: 'lateral',
+        material: input.pipes.lateral.material,
+        outsideDiameterMm: input.pipes.lateral.outsideDiameterMm,
+        insideDiameterMm: input.pipes.lateral.insideDiameterMm,
+        pressureClass: input.pipes.lateral.pressureClass,
+        points: [
+          toSvg({ x: minX, y: averageY }),
+          toSvg({ x: maxX, y: averageY }),
+        ],
+        lengthM: totalLength,
+        zoneIndex: first.zoneIndex + 1,
+        lateralIndex: groupNumber,
+        grouped: true,
+        groupedCount: group.length,
+      });
+    }
+  } else {
+    for (const lateral of plan.laterals) {
+      pipes.push({
+        id: `pipe-${lateral.id}`,
+        role: 'lateral',
+        material: input.pipes.lateral.material,
+        outsideDiameterMm: input.pipes.lateral.outsideDiameterMm,
+        insideDiameterMm: input.pipes.lateral.insideDiameterMm,
+        pressureClass: input.pipes.lateral.pressureClass,
+        points: [
+          toSvg({ x: lateral.xStartM, y: lateral.yM }),
+          toSvg({ x: lateral.xEndM, y: lateral.yM }),
+        ],
+        lengthM: lateral.lengthM,
+        zoneIndex: lateral.zoneIndex + 1,
+        lateralIndex: lateral.lateralIndex + 1,
+        grouped: false,
+        groupedCount: 1,
+      });
     }
   }
 
   const totalFlowByZone = input.totalFlowM3h;
-  const zones: LayoutZone[] = plan.zones.map((zone, index) => ({
-    index: zone.index + 1,
-    polygon: zoneSvgPolygons[index] ?? [],
-    areaM2: land.areaM2 / plan.zones.length,
-    lateralCount: zone.lateralCount,
-    emitterCount: zone.emitterCount,
-    plantCount: zone.plantCount,
-    flowM3h:
-      zone.flowM3h > 0
-        ? zone.flowM3h
-        : plan.zones.length > 0
-          ? totalFlowByZone / plan.zones.length
-          : 0,
-    hoursPerDay: input.hoursPerZone,
-    colorIndex: index % 6,
-  }));
+  const zones: LayoutZone[] = plan.zones.map((zone, index) => {
+    const areaFromPolygon = polygonArea(zone.polygonM);
+    return {
+      index: zone.index + 1,
+      polygon: zoneSvgPolygons[index] ?? [],
+      areaM2:
+        areaFromPolygon > 0
+          ? areaFromPolygon
+          : land.areaM2 / Math.max(1, plan.zones.length),
+      lateralCount: zone.lateralCount,
+      emitterCount: zone.emitterCount,
+      plantCount: zone.plantCount,
+      flowM3h:
+        zone.flowM3h > 0
+          ? zone.flowM3h
+          : plan.zones.length > 0
+            ? totalFlowByZone / plan.zones.length
+            : 0,
+      hoursPerDay: input.hoursPerZone,
+      colorIndex: index % 6,
+    };
+  });
 
   const mainLengthM = input.mainLengthM;
   const submainTotalM = input.submainLengthM * plan.zones.length;

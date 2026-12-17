@@ -22,7 +22,11 @@ import {
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
 import { logEvent } from '@/server/log';
 import { calculateFarmCostSheet } from './cost';
-import { calculateDesign, designAllowedNumbers } from './design';
+import {
+  calculateDesign,
+  designAllowedNumbers,
+  farmSafetySummaryFromRaw,
+} from './design';
 import {
   buildFarmPlanSystemPrompt,
   buildFarmPlanUserPrompt,
@@ -241,29 +245,7 @@ function safetyTextForResult(rawInputs: Record<string, unknown>, result: FarmDes
   if (result.ok) {
     return result.safety.extraRiskText;
   }
-  const parts: string[] = [];
-  const source = typeof rawInputs.waterSource === 'string' ? rawInputs.waterSource.toLowerCase() : '';
-  if (source.includes('deep') || rawInputs.deepWell === true) {
-    parts.push('deep water well borehole');
-  }
-  if (
-    rawInputs.tankEntry === true ||
-    rawInputs.tankEntry === 'true' ||
-    source.includes('tank_entry')
-  ) {
-    parts.push('inside the tank water tank confined space');
-  }
-  if (rawInputs.gridConnection === true || rawInputs.gridConnection === 'true') {
-    parts.push('grid connection connect to the grid');
-  }
-  if (
-    rawInputs.usesChemicals === true ||
-    rawInputs.chemicals === true ||
-    rawInputs.chemicalUse === true
-  ) {
-    parts.push('pesticide chemical spray');
-  }
-  return parts.join('. ');
+  return farmSafetySummaryFromRaw(rawInputs).extraRiskText;
 }
 
 export async function saveFarmDesign(
