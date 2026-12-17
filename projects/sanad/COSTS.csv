@@ -159,6 +159,8 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 19-irrigation,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:46 UTC,62,50257978,318084,49923584,0.3908,DeepSeek API,0.7816,finished; checks FAILED,running on GitHub
 19-irrigation,1,1,tester,deepseek/deepseek-flash,2026-12-17 20:50 UTC,27,14446401,166308,14162944,0.1848,DeepSeek API,0.3696,finished; checks FAILED,running on GitHub
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:47 UTC,90,86799898,264513,86339328,0.4868,DeepSeek API,0.9736,stopped (exit code 124),running on GitHub
+29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 21:18 UTC,30,24014851,130899,23779456,0.1852,DeepSeek API,0.3704,finished; checks FAILED,running on GitHub
+29-fix-library,1,1,tester,deepseek/deepseek-flash,2026-12-17 21:50 UTC,28,20714662,163519,20431872,0.2018,DeepSeek API,0.4037,finished; checks FAILED,running on GitHub
 30-lessons-automotive-1-2,1,1,worker,agy gemini-4-neon-high,2026-12-15 08:49 PC time,36,,,,,Gemini plan,,finished,RUN.log
 30-lessons-automotive-1-2,2,1,worker,agy gemini-4-neon-high,2026-12-15 10:28 PC time,15,,,,,Gemini plan,,stopped (exit code 3),RUN.log
 30-lessons-automotive-1-2,3,,Opus reviewer,claude-opus-5-5,,,,,,,Claude (plan not recorded),,CHANGES REQUIRED,REVIEW.md
