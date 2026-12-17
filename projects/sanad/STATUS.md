@@ -1,11 +1,11 @@
 # sanad: status
 
-**22 of 65 tasks approved.** Updated 2026-12-17 16:16.
+**22 of 65 tasks approved.** Updated 2026-12-17 16:41.
 
 ## Now
 
 - **16-visuals**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-17 13:15
-- **18-records-memory**: review asked for changes; round 1; Opus fixes used 0 of 3; last change 2026-12-17 16:16. **Waiting:** Fix due (Opus 5.5, high effort, fix 1 of 3): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, th
+- **18-records-memory**: waiting for review; round 2; Opus fixes used 1 of 3; last change 2026-12-17 16:41
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
 - **65-lesson-picture-slots**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-17 15:11
 - **Can start on GitHub** (dependencies approved, not started): none
@@ -35,7 +35,7 @@
 | [15-workspace](tasks/15-workspace/BRIEF.md) Project workspace: follow the guide step by step | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/15-workspace/round-3/REPORT.md) | [round 3](tasks/15-workspace/round-3/REVIEW.md) | `18126ff` |
 | [16-visuals](tasks/16-visuals/BRIEF.md) Pictures for every step | Worker busy on GitHub | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
 | [17-live-assistant](tasks/17-live-assistant/BRIEF.md) Live help during a step | Not started | - | 0 | - | - |  |
-| [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | Sent back for edits | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/18-records-memory/round-1/REPORT.md) | [round 1](tasks/18-records-memory/round-1/REVIEW.md) | `b8f7833` |
+| [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | Waiting for review | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/18-records-memory/round-2/REPORT.md) | [round 1](tasks/18-records-memory/round-1/REVIEW.md) | `7e17f02` |
 | [19-irrigation](tasks/19-irrigation/BRIEF.md) Farm planner and irrigation design | Not started | - | 0 | - | - |  |
 | [20-five-industries](tasks/20-five-industries/BRIEF.md) Five industries, proven from start to finish | Not started | - | 0 | - | - |  |
 | [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | Not started | - | 0 | - | - |  |

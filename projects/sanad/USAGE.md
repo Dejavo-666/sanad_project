@@ -84,6 +84,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 15-workspace | 2 | cloud reviewer (Claude) | reviewer fix | 17 Dec 09:13 | 09:13 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 15-workspace | 3 | cloud reviewer (Claude) | reviewer fix | 17 Dec 09:43 | 09:43 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 18-records-memory | 1 | opencode deepseek/deepseek-v4-pro (GitHub) | worker | 17 Dec 15:42 | 15:50 | 8 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 18-records-memory | 2 | cloud reviewer (Claude) | reviewer fix | 17 Dec 16:41 | 16:41 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 16-visuals | 1 |  | worker |  |  |  | no Gemini | no Gemini | no Gemini | no Gemini | none | not finished |
 | 65-lesson-picture-slots | 1 |  | worker |  |  |  | no Gemini | no Gemini | no Gemini | no Gemini | none | not finished |
 
@@ -110,7 +111,7 @@ so the column adds up to more than the real total.
 | 14-guide-engine | 0 | 0 | 0% | 4 |
 | 15-workspace | 0 | 0 | 0% | 3 |
 | 16-visuals | 0 | 0 | 0% | 1 |
-| 18-records-memory | 0 | 0 | 0% | 1 |
+| 18-records-memory | 0 | 0 | 0% | 2 |
 | 30-lessons-automotive-1-2 | 3 | 72 | 31% | 1 |
 | 32-lessons-plumbing-1-2 | 4 | 79 | 30% | 1 |
 | 59-lesson-kit | 0 | 0 | 0% | 5 |
