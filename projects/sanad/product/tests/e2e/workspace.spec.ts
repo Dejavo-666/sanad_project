@@ -353,3 +353,41 @@ test('English desktop: an agriculture step can be finished with the keyboard alo
     { timeout: 15_000 },
   );
 });
+
+test('English desktop: finishing a step while the make-safe step is open shows the make-safe message @workspace-desktop', async ({
+  page,
+}) => {
+  const ready = await createReadyGuide(page, EN_APPLIANCES_TEXTS);
+  const makeSafeStep = ready.steps[0]!;
+  const secondStep = ready.steps[1]!;
+  await page.goto(
+    `/${EN_APPLIANCES_TEXTS.locale}/projects/${ready.projectId}/guide/step/${encodeURIComponent(secondStep.key)}`,
+  );
+  await expect(page.getByTestId('step-page')).toBeVisible();
+  await waitForPendingToClear(page, ready.projectId);
+
+  const doneCheckbox = page.getByTestId('done-when-checkbox');
+  await doneCheckbox.locator('xpath=..').click();
+  await expect.poll(async () => await doneCheckbox.isChecked()).toBe(true);
+  await waitForPendingToClear(page, ready.projectId);
+
+  await page.getByTestId('step-next-button').click();
+  await expect(page.getByTestId('step-error')).toContainText(
+    'A make-safe step cannot be skipped.',
+  );
+  // The "finish this step anyway?" dialog is rendered closed and must stay closed.
+  await expect(
+    page.getByText('Earlier steps are still open', { exact: true }),
+  ).toBeHidden();
+  await expect(page).toHaveURL(
+    new RegExp(`/guide/step/${encodeURIComponent(secondStep.key)}$`),
+  );
+
+  await page.getByTestId('make-safe-step-link').click();
+  await expect(page).toHaveURL(
+    new RegExp(
+      `/${EN_APPLIANCES_TEXTS.locale}/projects/${ready.projectId}/guide/step/${encodeURIComponent(makeSafeStep.key)}$`,
+    ),
+    { timeout: 15_000 },
+  );
+});

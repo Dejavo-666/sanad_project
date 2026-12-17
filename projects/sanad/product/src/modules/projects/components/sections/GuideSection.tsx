@@ -9,7 +9,6 @@ import { getProgress } from '@/modules/guides/progress';
 import { getConfirmedProduct } from '@/modules/identification/service';
 import { getUsableDocuments } from '@/modules/manual-search/service';
 import {
-  assessRisk,
   getRisk,
   getSafetyChecklist,
 } from '@/modules/safety/service';
@@ -54,14 +53,7 @@ export async function GuideSection({ project }: GuideSectionProps) {
     listFacts(project.id),
   ]);
 
-  let risk = existingRisk;
-  if (!risk) {
-    try {
-      risk = await assessRisk(project.id, null, null);
-    } catch {
-      risk = null;
-    }
-  }
+  const risk = existingRisk;
   const safetyChecklist =
     risk?.level === 'high' ? await getSafetyChecklist(project.id) : [];
   const safetyConfirmed =

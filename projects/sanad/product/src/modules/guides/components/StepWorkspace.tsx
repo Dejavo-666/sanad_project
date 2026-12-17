@@ -46,7 +46,11 @@ import type {
   GuideProgressView,
   StepProgressView,
 } from '../progress';
-import type { GuideStep, GuideView } from '../types';
+import {
+  normalizeGuideStepKind,
+  type GuideStep,
+  type GuideView,
+} from '../types';
 import { flattenTokens, hasResolvableToken, resolveTokens } from '../tokens';
 import { GuideField, GuideText } from './GuideText';
 import {
@@ -54,6 +58,66 @@ import {
   usePendingQueue,
   type PendingMutation,
 } from './pending-queue';
+
+function isMakeSafeStep(step: GuideStep): boolean {
+  return normalizeGuideStepKind(step.kind) === 'make_safe';
+}
+
+export type OpenEarlierStep = {
+  index: number;
+  step: GuideStep;
+  makeSafe: boolean;
+};
+
+/** Earlier steps (before `stepIndex`) that are neither done nor skipped. */
+export function findOpenEarlierSteps(
+  steps: readonly GuideStep[],
+  progressSteps: readonly { stepKey: string; status: string }[],
+  stepIndex: number,
+): OpenEarlierStep[] {
+  const open: OpenEarlierStep[] = [];
+  steps.slice(0, Math.max(stepIndex, 0)).forEach((step, index) => {
+    const status =
+      progressSteps.find((item) => item.stepKey === step.key)?.status ??
+      'todo';
+    if (status !== 'done' && status !== 'skipped') {
+      open.push({ index, step, makeSafe: isMakeSafeStep(step) });
+    }
+  });
+  return open;
+}
+
+/**
+ * What finishing the current step needs: refused because a make-safe step is
+ * still open, a confirmation because other earlier steps are open, or nothing.
+ */
+export function finishStepCheck(
+  steps: readonly GuideStep[],
+  progressSteps: readonly { stepKey: string; status: string }[],
+  stepIndex: number,
+): 'make_safe_open' | 'confirm_earlier_open' | 'ok' {
+  const open = findOpenEarlierSteps(steps, progressSteps, stepIndex);
+  if (open.some((item) => item.makeSafe)) {
+    return 'make_safe_open';
+  }
+  return open.length > 0 ? 'confirm_earlier_open' : 'ok';
+}
+
+/** The message key for a refused progress change, from the 409 details code. */
+export function progressConflictMessageKey(
+  payload: unknown,
+): 'errors.makeSafeSkip' | 'errors.earlierOpen' | null {
+  const code = (
+    payload as { error?: { details?: { code?: unknown } | null } } | null
+  )?.error?.details?.code;
+  if (code === 'make_safe_step_open') {
+    return 'errors.makeSafeSkip';
+  }
+  if (code === 'earlier_steps_open') {
+    return 'errors.earlierOpen';
+  }
+  return null;
+}
 
 export type StepWorkspaceProps = {
   project: ProjectDetailView;
@@ -473,6 +537,10 @@ export function StepWorkspace({
         if (!event.ok) {
           setStatusError(
             (() => {
+              const conflictKey = progressConflictMessageKey(event.payload);
+              if (conflictKey) {
+                return t(conflictKey);
+              }
               const payload = event.payload as
                 | { error?: { message?: string } }
                 | null;
@@ -697,6 +765,11 @@ export function StepWorkspace({
     });
   };
 
+  const openMakeSafeStep =
+    findOpenEarlierSteps(content.steps, effectiveProgress.steps, stepIndex).find(
+      (item) => item.makeSafe,
+    ) ?? null;
+
   const handleDone = () => {
     if (!step || readOnly) {
       return;
@@ -708,15 +781,17 @@ export function StepWorkspace({
     if (!doneWhenChecked) {
       return;
     }
-    const earlierOpen = content.steps
-      .slice(0, stepIndex)
-      .filter((earlier) => {
-        const status =
-          effectiveProgress.steps.find((item) => item.stepKey === earlier.key)
-            ?.status ?? 'todo';
-        return status !== 'done' && status !== 'skipped';
-      });
-    if (earlierOpen.length > 0) {
+    const check = finishStepCheck(
+      content.steps,
+      effectiveProgress.steps,
+      stepIndex,
+    );
+    if (check === 'make_safe_open') {
+      // The server refuses this (409 make_safe_step_open), so no dialog.
+      setStatusError(t('errors.makeSafeSkip'));
+      return;
+    }
+    if (check === 'confirm_earlier_open') {
       setConfirmOpen(true);
       return;
     }
@@ -1012,6 +1087,20 @@ export function StepWorkspace({
         <div data-testid="step-error">
           <Notice tone="danger" live>
             {statusError}
+            {statusError === t('errors.makeSafeSkip') && openMakeSafeStep ? (
+              <>
+                {' '}
+                <Link
+                  href={`/projects/${project.id}/guide/step/${encodeURIComponent(openMakeSafeStep.step.key)}`}
+                  className="font-semibold underline"
+                  data-testid="make-safe-step-link"
+                >
+                  {t('errors.makeSafeGoTo', {
+                    step: openMakeSafeStep.index + 1,
+                  })}
+                </Link>
+              </>
+            ) : null}
           </Notice>
         </div>
       ) : null}

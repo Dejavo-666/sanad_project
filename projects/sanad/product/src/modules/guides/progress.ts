@@ -503,42 +503,11 @@ export async function getProgress(
     opts = { ...normalizeOptions(third), db: first };
     userId = opts.userId;
   } else if (typeof second === 'string') {
-    const thirdOpts = normalizeOptions(third);
-    const db = thirdOpts.db ?? (await getDb());
-    const [ownedProject] = await db
-      .select({ id: projects.id })
-      .from(projects)
-      .where(
-        and(eq(projects.id, second), eq(projects.userId, first)),
-      )
-      .limit(1);
-    if (ownedProject) {
-      userId = first;
-      projectId = second;
-      opts = thirdOpts;
-    } else {
-      const [firstProject] = await db
-        .select({ id: projects.id })
-        .from(projects)
-        .where(eq(projects.id, first))
-        .limit(1);
-      const [secondGuide] = firstProject
-        ? await db
-            .select({ id: guides.id })
-            .from(guides)
-            .where(and(eq(guides.id, second), eq(guides.projectId, first)))
-            .limit(1)
-        : [];
-      if (firstProject && secondGuide) {
-        projectId = first;
-        userId = thirdOpts.userId;
-        opts = { ...thirdOpts, guideId: second };
-      } else {
-        userId = first;
-        projectId = second;
-        opts = thirdOpts;
-      }
-    }
+    // Always (userId, projectId, options): the owner check below answers 404
+    // when the user does not own the project. Never guess another order.
+    userId = first;
+    projectId = second;
+    opts = normalizeOptions(third);
   } else {
     projectId = first;
     opts = normalizeOptions(second);
