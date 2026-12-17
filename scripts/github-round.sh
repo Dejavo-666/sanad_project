@@ -55,6 +55,7 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
   # Whatever happens below, the checks still run on the worker's own commit.
   echo "$work" > "$out/WORK"; [ ! -f "$win/work.bundle" ] || cp "$win/work.bundle" "$out/work.bundle"
   note() { echo "$*" >> "$out/TESTER.log"; }
+  [ -z "${DEEPSEEK_API_KEY:-}" ] || export DEEPSEEK_API_KEY="$(printf '%s' "$DEEPSEEK_API_KEY" | tr -d '[:space:]"'"'"'')"
   local tkey="${OPENCODE_API_KEY:-}"; [[ "$TESTER" != deepseek/* ]] || tkey="${DEEPSEEK_API_KEY:-}"
   [ -n "$tkey" ] && command -v opencode >/dev/null || { note "The tester could not start (no key or no OpenCode)."; exit 0; }
   # A report-only tester (academy lessons) never runs the checks and keeps no files: it writes FINDINGS.md only.
@@ -357,6 +358,8 @@ if [ "$(job_value "$wt" WORKER)" = done ]; then
   if [ -s "$out/REPORT.md" ] && [ -s "$out/LOGBOOK.md" ]; then echo true; else echo false; fi > "$out/FINISHED"
   exit 0
 fi
+# A key pasted with spaces, a line break or quotes around it is refused by the API.
+[ -z "${DEEPSEEK_API_KEY:-}" ] || export DEEPSEEK_API_KEY="$(printf '%s' "$DEEPSEEK_API_KEY" | tr -d '[:space:]"'"'"'')"
 if [[ "$MODEL" == deepseek/* ]]; then
   [ -n "${DEEPSEEK_API_KEY:-}" ] || stop "The repository secret DEEPSEEK_API (DeepSeek's own API key) is missing. Add it under Settings > Secrets and variables > Actions."
 else [ -n "${OPENCODE_API_KEY:-}" ] || stop "The repository secret OPENCODE_API_KEY is missing. Add it under Settings > Secrets and variables > Actions."; fi
