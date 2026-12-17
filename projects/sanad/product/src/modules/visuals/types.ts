@@ -509,11 +509,12 @@ function allowedNumbersFromSources(
 }
 
 function normalizeFallbackUnit(unit: string): string {
+  // Keep letter case here: SI prefixes are case-sensitive (mF vs MF), and
+  // unknown units are compared by exact spelling after micro-sign folding.
   return unit
     .normalize('NFKC')
     .replace(/[µμ]/g, 'u')
-    .replace(/\s+/g, '')
-    .toLowerCase();
+    .replace(/\s+/g, '');
 }
 
 function sameNumberAndUnit(
