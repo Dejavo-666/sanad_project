@@ -12,6 +12,7 @@ import {
 } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import type { FactView } from '@/modules/claims/types';
+import { ToolPicture } from '@/modules/visuals/components/ToolPicture';
 import type { ChecklistItemView } from '../progress';
 import { flattenTokens } from '../tokens';
 import type { GuideTool } from '../types';
@@ -247,6 +248,16 @@ export function GuideToolsPanel({
                       }
                     />
                   </div>
+
+                  <ToolPicture
+                    projectId={projectId}
+                    guideId={guideId}
+                    toolKey={tool.key}
+                    toolName={tool.name}
+                    locale={locale}
+                    readOnly={readOnly}
+                    className="flex flex-col items-start gap-2"
+                  />
 
                   <details className="rounded-control border border-line bg-page p-3">
                     <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium text-primary">

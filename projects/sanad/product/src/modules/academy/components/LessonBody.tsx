@@ -354,6 +354,39 @@ export function LessonBody({
 
           case 'diagram': {
             const list = diagramList(block.spec);
+            const listView = (
+              <div className="flex flex-col gap-3">
+                {list.sections.map((section, sectionIndex) => (
+                  <div
+                    key={`${blockId}-list-${sectionIndex}`}
+                    data-diagram-side={section.side}
+                    className="flex flex-col gap-1.5"
+                  >
+                    {section.side ? (
+                      <p className="text-sm font-semibold text-ink">
+                        {t(section.side === 'right' ? 'diagramRight' : 'diagramWrong')}
+                      </p>
+                    ) : null}
+                    <ol aria-label={t('diagramItemsLabel')} className="list-decimal space-y-2 ps-6 text-sm text-ink">
+                      {section.items.map((item) => (
+                        <li key={item.id}>
+                          <span className="font-medium">{item.label}</span>
+                          {item.note ? (
+                            <span className="mt-0.5 block text-muted">{item.note}</span>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+                {list.reason ? (
+                  <p className="text-sm text-ink">
+                    <span className="font-semibold">{t('diagramReason')}</span>{' '}
+                    {list.reason}
+                  </p>
+                ) : null}
+              </div>
+            );
             return (
               <figure
                 key={blockId}
@@ -367,39 +400,14 @@ export function LessonBody({
                     {block.heading}
                   </figcaption>
                   {renderDiagram ? (
-                    renderDiagram(block.spec, block.heading)
+                    <>
+                      {renderDiagram(block.spec, block.heading)}
+                      <div className="sr-only" data-testid="lesson-diagram-text-fallback">
+                        {listView}
+                      </div>
+                    </>
                   ) : (
-                    <div className="flex flex-col gap-3">
-                      {list.sections.map((section, sectionIndex) => (
-                        <div
-                          key={`${blockId}-list-${sectionIndex}`}
-                          data-diagram-side={section.side}
-                          className="flex flex-col gap-1.5"
-                        >
-                          {section.side ? (
-                            <p className="text-sm font-semibold text-ink">
-                              {t(section.side === 'right' ? 'diagramRight' : 'diagramWrong')}
-                            </p>
-                          ) : null}
-                          <ol aria-label={t('diagramItemsLabel')} className="list-decimal space-y-2 ps-6 text-sm text-ink">
-                            {section.items.map((item) => (
-                              <li key={item.id}>
-                                <span className="font-medium">{item.label}</span>
-                                {item.note ? (
-                                  <span className="mt-0.5 block text-muted">{item.note}</span>
-                                ) : null}
-                              </li>
-                            ))}
-                          </ol>
-                        </div>
-                      ))}
-                      {list.reason ? (
-                        <p className="text-sm text-ink">
-                          <span className="font-semibold">{t('diagramReason')}</span>{' '}
-                          {list.reason}
-                        </p>
-                      ) : null}
-                    </div>
+                    listView
                   )}
                 </Card>
               </figure>
