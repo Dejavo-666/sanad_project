@@ -212,7 +212,7 @@ jobs:
           if [ -n "$base" ] && [ "$work" != "$base" ]; then
             work="$(git -c user.name="opencode worker" -c user.email="opencode@agent-workflow.local" commit-tree "$work^{tree}" -p "$base" -m "Work of ${GITHUB_REF_NAME%/start}, all attempts")"
           fi
-          result="$(printf '%s' "${GITHUB_REF_NAME%/start}" | sed -E 's#/(r[0-9]+)-a[0-9]+$#/\1#')/result"
+          result="$(printf '%s' "${GITHUB_REF_NAME%/start}" | sed -E 's#/(r[0-9]+)-a[0-9]+f?$#/\1#')/result"
           mkdir -p ../result
           git show "$start:.handoff/HISTORY.md" > ../result/RUN.log 2>/dev/null || : > ../result/RUN.log
           if [ -f ../in/worker/RUN.log ]; then cat ../in/worker/RUN.log >> ../result/RUN.log; cp ../in/worker/EXIT ../result/

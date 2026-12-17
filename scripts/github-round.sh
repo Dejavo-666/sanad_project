@@ -50,6 +50,8 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
   # and adds tests only for what the fix changed (the owner's rule, 17 December 2026).
   local FIXMODE="" ATT; ATT="$(job_value "$wt" ATTEMPT 2>/dev/null)"
   [ "$TMODE" = report ] || [ "${ATT:-1}" -le 1 ] || [ ! -s .handoff/FIX-NOTE.md ] || FIXMODE=1
+  # The fresh pass (PHASE=fresh): one broad look at the whole task, aimed at what no test covers yet.
+  local FRESH=""; [ "$TMODE" = report ] || [ "$(job_value "$wt" PHASE 2>/dev/null)" != fresh ] || { FRESH=1; FIXMODE=""; }
   # Whatever happens below, the checks still run on the worker's own commit.
   echo "$work" > "$out/WORK"; [ ! -f "$win/work.bundle" ] || cp "$win/work.bundle" "$out/work.bundle"
   note() { echo "$*" >> "$out/TESTER.log"; }
@@ -95,6 +97,12 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
       if [ -n "$FIXMODE" ]; then
         echo; echo "Your tests from the earlier attempt (reuse them):"
         git ls-files -- "$TDIR" | sed 's/^/- /'
+      fi
+      if [ -n "$FRESH" ]; then
+        echo; echo "# THIS IS THE FRESH PASS (the owner's rule, 17 December 2026)"
+        echo "The task's work now passes every check, after one or more fix attempts that tested only their fixes. Before the review, look at the whole task once more with fresh eyes. Aim at what no test covers yet: brief items, pages, screens and views (for example a print view), API routes, error and offline paths, the other language, permissions and other users' data. Read the brief's \"Done when\" and \"Approach\" items one by one and, for each, find the test that proves it; where there is none, write one."
+        echo "Your earlier tests are already in your folder (below). Keep them and do not duplicate them. Put the new tests in new files whose names start with fresh- (for example fresh-print.test.ts). Then follow \"Running the checks\" in your rules (the full wf-check). In FINDINGS.md, list under \"Tests written\" which brief items your new tests cover."
+        echo; echo "Your tests so far:"; git ls-files -- "$TDIR" | sed 's/^/- /'
       fi
     fi
     echo "Save your report at exactly: $wt/.handoff/FINDINGS.md"
@@ -193,10 +201,13 @@ fix_note() { # project, task, round base, earlier work, artifacts folder, this a
 # The automatic loop (the owner's rule, 15 December 2026): no Claude between attempts. Runs in the publish job, in a
 # checkout of this attempt's start commit, with the artifacts of the worker, tester and checks jobs in $2.
 run_next() { # worker copy, artifacts folder
-  local wt="$1" in="$2" auto att rs base round p t work parent mode="" why="" plan new tree idx blob f branch hist esc="" escv=""
+  local wt="$1" in="$2" auto att rs base round p t work parent mode="" why="" plan new tree idx blob f branch hist esc="" escv="" phase
   cd "$wt" || exit 1
   auto="$(job_value "$wt" AUTO 2>/dev/null)"; [ "$auto" = yes ] || { echo final; return; }
-  [ "$(job_value "$wt" WORKER 2>/dev/null)" != done ] || { echo final; return; }
+  # PHASE (the owner's rule, 17 December 2026): "fresh" = the senior tester's one fresh, broad pass over the whole task
+  # after a fix attempt passed (no worker run); "afterfresh" = the one quick fix attempt after a fresh pass found gaps.
+  phase="$(job_value "$wt" PHASE 2>/dev/null)"
+  [ "$(job_value "$wt" WORKER 2>/dev/null)" != done ] || [ "$phase" = fresh ] || { echo final; return; }
   p="$(job_value "$wt" P)" && t="$(job_value "$wt" T)" && round="$(job_value "$wt" ROUND)" || { echo final; return; }
   att="$(job_value "$wt" ATTEMPT)"; att="${att:-1}"; rs="$(job_value "$wt" RESTARTS)"; rs="${rs:-0}"
   base="$(job_value "$wt" BASE)"; [ -n "$base" ] || base="$(git rev-parse HEAD~1)"
@@ -206,7 +217,7 @@ run_next() { # worker copy, artifacts folder
     [ -s "$f/WORK" ] || continue
     work="$(cat "$f/WORK")"; [ ! -f "$f/work.bundle" ] || git fetch -q "$f/work.bundle" "$work" 2>/dev/null; break
   done
-  if [ "$(cat "$in/worker/FINISHED" 2>/dev/null)" != true ]; then
+  if [ "$phase" != fresh ] && [ "$(cat "$in/worker/FINISHED" 2>/dev/null)" != true ]; then
     [ "$rs" -lt 3 ] || { echo final; return; }
     mode=restart; rs=$((rs + 1)); why="The run stopped or did not report back"
     parent="${work:-$(git rev-parse HEAD~1)}"
@@ -215,7 +226,20 @@ run_next() { # worker copy, artifacts folder
     [ -f "$in/checks/PRECHECK.md" ] || failed=1
     grep -qs '^RESULT: FAILED' "$in/checks/PRECHECK.md" && failed=1
     grep -qs '^TESTER-VERDICT: *FAIL' "$in/tester/FINDINGS.md" && failed=1
-    [ -n "$failed" ] || { echo final; return; }
+    if [ -z "$failed" ]; then
+      # A fix attempt passed: before the review, the tester looks at the whole task once more, with new tests aimed at
+      # what no test covers yet (the fresh pass). Not after a first attempt that passed (its tester just did a full pass),
+      # not twice, and only for a task whose tester writes tests.
+      [ -z "$phase" ] && [ "$att" -ge 2 ] && [ -n "$(job_value "$wt" TESTER 2>/dev/null)" ] &&
+        [ "$(job_value "$wt" TESTER_MODE 2>/dev/null)" != report ] || { echo final; return; }
+      mode=fresh; parent="$work"; why="Attempt $att passed its checks"
+    elif [ "$phase" = afterfresh ]; then echo final; return
+    elif [ "$phase" = fresh ]; then
+      # The fresh pass found gaps: one more quick fix attempt by the worker, then the review whatever its result.
+      mode=attempt; att=$((att + 1)); parent="$work"; why="The fresh tester pass found gaps"
+    fi
+  fi
+  if [ -z "$mode" ]; then
     # After 3 failed attempts: one more attempt by a stronger model (ESCALATE, the owner's rule of 16 December 2026),
     # tested and checked again like the others. Then the result goes to the review.
     if [ "$att" -ge 3 ]; then
@@ -229,7 +253,7 @@ run_next() { # worker copy, artifacts folder
   local tmp; tmp="$(mktemp -d)"
   # History of the attempts, for the final RUN.log.
   { git show HEAD:.handoff/HISTORY.md 2>/dev/null
-    echo "## Round $round, attempt $([ "$mode" = attempt ] && echo $((att - 1)) || echo "$att") (restarts before it: $([ "$mode" = restart ] && echo $((rs - 1)) || echo "$rs")): $why. Next: $mode."
+    echo "## Round $round, attempt $([ "$mode" = attempt ] && echo $((att - 1)) || echo "$att")$([ "$phase" != fresh ] || echo ", fresh tester pass") (restarts before it: $([ "$mode" = restart ] && echo $((rs - 1)) || echo "$rs")): $why. Next: $mode."
     cat "$in/worker/RUN.log" 2>/dev/null; [ ! -f "$in/tester/TESTER.log" ] || { echo "--- senior tester ---"; cat "$in/tester/TESTER.log"; }
     grep -E '^RESULT|^- ' "$in/checks/PRECHECK.md" 2>/dev/null; echo; } > "$tmp/HISTORY.md"
   # The next prompt: the round's prompt with this loop's own section (between the markers) replaced, placed before the plan.
@@ -258,10 +282,21 @@ run_next() { # worker copy, artifacts folder
     { head -n $((plan - 2)) "$tmp/clean.md"; cat "$tmp/section.md"; tail -n +$((plan - 1)) "$tmp/clean.md"; } > "$tmp/PROMPT.md"
   else { cat "$tmp/clean.md"; cat "$tmp/section.md"; } > "$tmp/PROMPT.md"; fi
   if [ -n "$esc" ]; then
-    git show HEAD:.handoff/job.env | grep -vE '^(ATTEMPT|RESTARTS|BASE|MODEL|VARIANT|ESCALATE|ESCALATE_VARIANT)=' > "$tmp/job.env"
+    git show HEAD:.handoff/job.env | grep -vE '^(ATTEMPT|RESTARTS|BASE|MODEL|VARIANT|ESCALATE|ESCALATE_VARIANT|WORKER|PHASE)=' > "$tmp/job.env"
     { echo "MODEL=$esc"; echo "VARIANT=$escv"; echo "ESCALATED=yes"; } >> "$tmp/job.env"
-  else git show HEAD:.handoff/job.env | grep -vE '^(ATTEMPT|RESTARTS|BASE)=' > "$tmp/job.env"; fi
-  { echo "ATTEMPT=$att"; echo "RESTARTS=$rs"; echo "BASE=$base"; } >> "$tmp/job.env"
+  else git show HEAD:.handoff/job.env | grep -vE '^(ATTEMPT|RESTARTS|BASE|WORKER|PHASE)=' > "$tmp/job.env"; fi
+  { echo "ATTEMPT=$att"; echo "RESTARTS=$rs"; echo "BASE=$base"
+    case "$mode" in
+      fresh) echo "WORKER=done"; echo "PHASE=fresh" ;;
+      attempt) [ "$phase" != fresh ] || echo "PHASE=afterfresh" ;;
+      restart) [ -z "$phase" ] || echo "PHASE=$phase" ;;
+    esac; } >> "$tmp/job.env"
+  # The fresh pass: no worker runs, so the passing attempt's report and log book go with it, and the tester gets the
+  # list of every file the task changed (it reads the whole task again).
+  if [ "$mode" = fresh ]; then
+    for f in REPORT.md LOGBOOK.md; do cp "$in/worker/$f" "$tmp/$f" 2>/dev/null || git show "HEAD:.handoff/$f" > "$tmp/$f" 2>/dev/null || echo "(not kept)" > "$tmp/$f"; done
+    { echo "Changed by this task (all attempts; the fresh pass looks at all of it):"; git diff --name-only "$base" "$parent" -- "projects/$p/product"; } > "$tmp/CHANGED.txt"
+  fi
   idx="$tmp/index"
   GIT_INDEX_FILE="$idx" git read-tree "$parent" || { echo final; return; }
   # The workflow and its scripts come from this start commit, never from the worker's copy.
@@ -269,20 +304,21 @@ run_next() { # worker copy, artifacts folder
     GIT_INDEX_FILE="$idx" git rm -r -q --cached --ignore-unmatch -- "$f" && GIT_INDEX_FILE="$idx" git read-tree --prefix="$f/" "HEAD:$f"
   done
   # The hand-off note and the full output it was made from (a restart keeps the ones of its attempt).
-  if [ "$mode" = attempt ]; then
+  if [ "$mode" = fresh ]; then :
+  elif [ "$mode" = attempt ]; then
     cp "$in/checks/PRECHECK.md" "$tmp/LAST-CHECKS.md" 2>/dev/null || echo "(The checks did not finish.)" > "$tmp/LAST-CHECKS.md"
     [ ! -f "$in/tester/FINDINGS.md" ] || cp "$in/tester/FINDINGS.md" "$tmp/LAST-FINDINGS.md"
   else
     for f in FIX-NOTE.md LAST-CHECKS.md LAST-FINDINGS.md; do git show "HEAD:.handoff/$f" > "$tmp/$f" 2>/dev/null || rm -f "$tmp/$f"; done
   fi
-  for f in PROMPT.md job.env HISTORY.md FIX-NOTE.md LAST-CHECKS.md LAST-FINDINGS.md; do
+  for f in PROMPT.md job.env HISTORY.md FIX-NOTE.md LAST-CHECKS.md LAST-FINDINGS.md REPORT.md LOGBOOK.md CHANGED.txt; do
     [ -f "$tmp/$f" ] || continue
     blob="$(git hash-object -w "$tmp/$f")" && GIT_INDEX_FILE="$idx" git update-index --add --cacheinfo "100644,$blob,.handoff/$f"
   done
   tree="$(GIT_INDEX_FILE="$idx" git write-tree)" &&
     new="$(git -c user.name="Agent Workflow" -c user.email="agent-workflow@localhost" commit-tree "$tree" -p "$parent" -m "[$p/$t] round $round, attempt $att: start on GitHub ($mode)")" ||
     { echo final; return; }
-  branch="cloud/$p/$t/r$round-a$att/start"
+  branch="cloud/$p/$t/r$round-a$att$([ "$mode" != fresh ] || echo f)/start"   # the fresh pass: r1-a2f
   git push -q --force origin "$new:refs/heads/$branch" >&2 || { echo final; return; }
   gh workflow run opencode-round.yml --ref "$branch" >&2 || { echo final; return; }
   echo "Started $branch ($mode)." >&2
@@ -312,7 +348,9 @@ P="$(job_value "$wt" P)" && T="$(job_value "$wt" T)" && ROUND="$(job_value "$wt"
 # WORKER=done (wf.sh test-github): the worker already ran on the owner's computer and its work is this commit.
 # Nothing runs here; the tester and the checks jobs take it from here.
 if [ "$(job_value "$wt" WORKER)" = done ]; then
-  echo "Worker: ran on the computer. Sent to GitHub for the tester and the checks: $(date -u '+%Y-%m-%d %H:%M') UTC" > "$out/RUN.log"
+  if [ "$(job_value "$wt" PHASE 2>/dev/null)" = fresh ]; then
+    echo "Worker: none (fresh tester pass over the passing attempt's work): $(date -u '+%Y-%m-%d %H:%M') UTC" > "$out/RUN.log"
+  else echo "Worker: ran on the computer. Sent to GitHub for the tester and the checks: $(date -u '+%Y-%m-%d %H:%M') UTC" > "$out/RUN.log"; fi
   for f in REPORT.md LOGBOOK.md; do [ -s ".handoff/$f" ] && cp ".handoff/$f" "$out/$f"; done
   echo 0 > "$out/EXIT"; echo "$before" > "$out/WORK"
   if [ -s "$out/REPORT.md" ] && [ -s "$out/LOGBOOK.md" ]; then echo true; else echo false; fi > "$out/FINISHED"
