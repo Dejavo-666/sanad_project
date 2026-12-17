@@ -333,6 +333,10 @@ build_prompt() { # round, conflicted files
     echo; echo "# TESTS BY THE SENIOR TESTER"
     echo "After your round, a senior tester writes extra tests in $PRODUCT/${TESTER_DIR:-tests/unit/senior}/$T/. Do not change or delete them unless a review tells you to; make the product pass them. Build carefully for unusual input (units written in different ways, Arabic and Persian digits, decimal commas, empty or very long text, other users' data, AI answers that are wrong or missing)."
   fi
+  # Mistakes earlier tasks made (the owner's rule, 17 December 2026); not for lesson writing.
+  if ! tester_report_only && [ -s "$PDIR/MISTAKES-TO-AVOID.md" ]; then
+    echo; echo "---"; echo "# MISTAKES EARLIER TASKS MADE: AVOID THEM"; echo; sed '1,/^$/d' "$PDIR/MISTAKES-TO-AVOID.md"
+  fi
   echo; echo "---"; echo "# YOUR TASK"; echo; cat "$TDIR/BRIEF.md"
   # Reviews and errors come before the long plan: some workers read only the first part of a long file at once.
   local s
@@ -952,6 +956,8 @@ run_checks() { # product folder, output folder, path to hide in the output
   # WF_QUICK_TESTS (wf-check in a fix attempt, the owner's rule of 17 December 2026): typecheck, lint and only the
   # named test files; no build and no other tests. The full checks still run once at the end of every attempt.
   local steps="typecheck lint test build" quick=()
+  # WF_E2E=1 (GitHub's checks job, the owner's rule of 17 December 2026): the full browser test set as well.
+  [ "${WF_E2E:-}" != 1 ] || steps="$steps e2e"
   if [ -n "${WF_QUICK_TESTS:-}" ]; then steps="typecheck lint test"; read -r -a quick <<< "$WF_QUICK_TESTS"; fi
   {
     echo "# Automatic checks, round $ROUND"; echo
@@ -969,14 +975,15 @@ run_checks() { # product folder, output folder, path to hide in the output
       continue
     fi
     say "Running: npm run $step"
-    run_step "$step" npm run "$step" ${extra[@]+"${extra[@]}"}; code=$?
+    if [ "$step" = e2e ]; then run_e2e "$dir" "$out"; code=$?
+    else run_step "$step" npm run "$step" ${extra[@]+"${extra[@]}"}; code=$?; fi
     # Failed only in tests listed in the project's KNOWN-FAILURES.md (failures outside this task, the owner's decision):
     # those do not count. Any other failure, or a failure that names no test, still counts.
-    if [ "$code" -ne 0 ] && [ "$step" = test ] && [ -n "$(known_failures "$dir")" ]; then
+    if [ "$code" -ne 0 ] && { [ "$step" = test ] || [ "$step" = e2e ]; } && [ -n "$(known_failures "$dir")" ]; then
       local names unknown
-      names="$(failing_tests < "$out/test.log")"
+      if [ "$step" = e2e ]; then names="$(failing_e2e < "$out/e2e.log")"; else names="$(failing_tests < "$out/test.log")"; fi
       unknown="$(grep -vxF -f <(known_failures "$dir") <<< "$names" | grep -v '^$')"
-      if [ -n "$names" ] && [ -z "$unknown" ] && ! grep -qE 'Unhandled (Errors|Rejection)|Error: .*(Failed to load|Cannot find)' "$out/test.log"; then
+      if [ -n "$names" ] && [ -z "$unknown" ] && ! grep -qE 'Unhandled (Errors|Rejection)|Error: .*(Failed to load|Cannot find)' "$out/$step.log"; then
         { echo "- \`npm run $step\`: passed, except known failures that do not count (projects/<project>/KNOWN-FAILURES.md):"
           sed 's/^/  - known: /' <<< "$names"; } >> "$out/PRECHECK.md"
         continue
@@ -1002,6 +1009,32 @@ known_failures() { # product folder
   [ -f "$f" ] && sed -n 's/^- \(.*\) | .*$/\1/p; t; s/^- \(.*\)$/\1/p' "$f" | sed 's/ *$//' | grep -v '^$'
   return 0
 }
+# The browser tests (Playwright) with up to 2 retries, as the reviews run them, through a small config file next to the
+# product's own: it keeps everything but the browser when Microsoft Edge is not installed (Chrome, else Playwright's own).
+run_e2e() { # product folder, output folder
+  local dir="$1" out="$2" ch="" code
+  [ -f "$dir/playwright.config.ts" ] || { echo "No playwright.config.ts." > "$out/e2e.log"; return 1; }
+  if [ -x /opt/microsoft/msedge/msedge ] || command -v msedge >/dev/null || [ -d "/c/Program Files (x86)/Microsoft/Edge" ]; then ch=""
+  elif command -v google-chrome >/dev/null; then ch=chrome; else ch=bundled; fi
+  cat > "$dir/.wf-e2e.config.ts" <<'CFG'
+import base from './playwright.config';
+import { defineConfig } from '@playwright/test';
+const b: any = base;
+const ch = process.env.WF_E2E_CHANNEL;
+export default defineConfig({ ...b, retries: 2, reporter: [['list']],
+  use: { ...b.use, ...(ch === 'bundled' ? { channel: undefined } : ch ? { channel: ch } : {}) } });
+CFG
+  ( cd "$dir" && env -u GEMINI_API_KEY -u GOOGLE_API_KEY -u OPENCODE_API_KEY -u DEEPSEEK_API_KEY CI=1 NO_COLOR=1 FORCE_COLOR=0 NEXT_TELEMETRY_DISABLED=1 \
+      WF_E2E_CHANNEL="$ch" timeout 2400 npx playwright test -c .wf-e2e.config.ts ) > "$out/e2e.log" 2>&1 < /dev/null
+  code=$?; rm -f "$dir/.wf-e2e.config.ts"; return $code
+}
+# The browser tests that failed after their retries, from a Playwright list-reporter log (stdin), one per line as
+# "e2e: <spec file> > <title>" (without the device and line numbers).
+failing_e2e() {
+  sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' | grep -v '^\[WebServer\]' |
+    awk '/^ +[0-9]+ failed$/{t=1;next} t&&/^ +[0-9]+ (flaky|skipped|passed|did not run|interrupted)/{t=0} t&&/\] › /' |
+    sed -E 's/^ *\[[^]]*\] › //; s/:[0-9]+:[0-9]+ › / > /; s/ › / > /g; s/ *$//; s/^/e2e: /' | sort -u
+}
 # The names of the failing tests in a Vitest log (stdin), one per line: "<test file> > <describe> > <test>".
 failing_tests() {
   sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' | sed -n 's/^ *FAIL  *//p' | sed 's/ *$//' | sort -u
@@ -1023,6 +1056,8 @@ failure_list() { # output folder of run_checks, path to hide
       name != "" && err == "" && /[A-Za-z]*Error/ { err = $0; sub(/^ +/, "", err); next }
       name != "" && /❯ .*:[0-9]+/ { loc = $0; sub(/^.*❯ +/, "", loc); emit(); next }
       END { emit() }' | head -n 60
+    grep -qF '`npm run e2e`: FAILED' "$out/PRECHECK.md" && [ -f "$out/e2e.log" ] &&
+      failing_e2e < "$out/e2e.log" | grep -vxF -f "$out/known.txt" | head -n 30 | sed 's/^e2e: /browser test: /'
     grep -qF '`npm run build`: FAILED' "$out/PRECHECK.md" &&
       clean "$out/build.log" | grep -E 'Type error|Error:|error ' | head -n 5 | sed -E 's/^ +//; s/^/build: /'
   } | while IFS= read -r line; do n=$((n + 1)); echo "F$n. $line"; done)"
@@ -1232,12 +1267,29 @@ cmd_reviewer-fix() {
   lock; reviewer_round "$fix"; unlock
 }
 
+# A review may end with "## New mistakes to avoid" ("- " lines): verdict adds the ones not yet listed to the project's
+# MISTAKES-TO-AVOID.md, under "## Added by reviews", tagged with the task (the owner's rule, 17 December 2026).
+add_review_mistakes() { # review file
+  local list="$PDIR/MISTAKES-TO-AVOID.md" line key added=0
+  [ -f "$list" ] || return 0
+  while IFS= read -r line; do
+    line="$(printf '%s' "$line" | tr -d '\r' | sed 's/ *$//')"; [ ${#line} -gt 4 ] || continue
+    key="$(printf '%s' "${line#- }" | cut -c1-60)"
+    grep -qF -- "$key" "$list" && continue
+    grep -q '^## Added by reviews' "$list" || printf '\n## Added by reviews\n' >> "$list"
+    [[ "$line" == *"[${T%%-*}]"* ]] || line="$line [${T%%-*}]"
+    printf '%s\n' "$line" >> "$list"; added=$((added + 1))
+  done < <(awk '/^## New mistakes to avoid/{t=1;next} t&&/^## /{t=0} t&&/^- /' "$1" | head -n 10)
+  [ "$added" -eq 0 ] || say "Added $added new mistake(s) to $list."
+}
+
 cmd_verdict() {
   [ $# -eq 2 ] || die "Usage: verdict <project> <task>"
   set_paths "$1" "$2"; load_state "$TDIR"
   [ "$STATUS" = review ] || die "This task is not waiting for review (status: $STATUS)."
   local file="$TDIR/round-$ROUND/REVIEW.md" v
   [ -s "$file" ] || die "No review found at $file"
+  add_review_mistakes "$file"
   v="$(tr -d '\r*' < "$file" | sed -n 's/^VERDICT: *//p' | tail -n 1 | sed 's/ *$//')"
   lock
   case "$v" in

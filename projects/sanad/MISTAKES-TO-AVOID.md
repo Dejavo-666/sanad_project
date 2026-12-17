@@ -1,0 +1,43 @@
+# Mistakes to avoid (Sanad)
+
+Mistakes that earlier tasks made and reviews caught, grouped, most frequent first. Workers and testers read this
+before they start; reviews add each new mistake that could happen again (the owner's rule, 17 December 2026).
+Keep each line short; add the task number in brackets.
+
+## Repeated in several tasks
+1. **Browser tests that fail on their own wording, not on the app.** A locator that matches two elements (strict mode),
+   text that is not visible, a fixed short wait, or a step that races the page (reload during a wait). Use roles and
+   test ids, scope locators to their form or card, wait for the state you need, and run the browser tests before you
+   finish. [04, 05, 07, 08, 12]
+2. **Two writers of the same data at once.** Read-then-write without a guard lets two requests (or two parts of one
+   page) both pass a check: two answers started, two status changes, the newer save lost, a safety checklist emptied
+   because two sections each ran `assessRisk`. Guard the write (unique index, conditional UPDATE, advisory lock), and
+   compute shared data once per request (React `cache`). [03, 07, 08, 09, 12, 15]
+3. **Type errors that break `npm run check`**, often in tests (a variable assigned only in a callback, a missing
+   optional field, a narrowed union). Run the typecheck on test files too. [05, 06, 10]
+4. **Text only in English, or Arabic slips.** Visible text hard-coded in a component, English-only error messages from
+   a library, Arabic grammar slips, text without `dir="auto"` where the other language can appear. Every visible
+   string goes through the message files in both languages. [01, 03, 04, 08, 11, 13, 32]
+
+## Arabic and unusual input
+5. Arabic matched as substrings or only in one form: check whole words, alef forms (أ إ آ ا), taa marbuta/haa,
+   yaa/alef maqsura, attached و/ب/ال and pronoun suffixes (ه، ها، هم), dual and plural forms. [10, 12, 13, 14, 59, 62]
+6. Invisible or look-alike characters defeat checks: run NFKC, strip zero-width and bidi marks, harakat and tatweel
+   before testing text; fold Arabic-Indic and Persian digits. [10, 12, 14, 62]
+7. Numbers and units: `25` inside `25.4`, a range dash read as minus (`10–12`), unit words in other spellings
+   (`metres`, `N m`, `12v`, `كيلوفولت`). Match on token boundaries. [10, 13]
+
+## Safety text
+8. Raw `{{fact:ID}}` and `{{check}}` codes left in shown or spoken text. Every field that can hold them (titles,
+   goals, tools, materials, print view, read-aloud) goes through `resolveTokens`/`RichText`. [15]
+9. Safety word lists too broad or too narrow: an exception that hides a real danger, a safe make-safe step deleted, a
+   hands-on verb missed ("take ... off", "undo"). Test both directions in both languages. [13, 14]
+
+## Scope and honesty
+10. Changing files outside the brief, or other tasks' tests or lessons, just to make checks pass (for example adding
+    pictures to lessons to pass a content test). Report the failure instead; known failures are listed in
+    `KNOWN-FAILURES.md`. [15, 63]
+11. Claiming in REPORT.md that something is fixed everywhere when only some places were changed. List the exact
+    places. [15]
+12. Weakening a check: `.skip`, `eslint-disable`, `@ts-ignore`, a lower limit. The guard flags these; give the reason
+    or do not do it. [12, 15]

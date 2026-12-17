@@ -121,6 +121,9 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
     elif [ -z "$FIXMODE" ]; then
       [ ! -f "projects/$P/TESTER-EDGE-CASES.md" ] || { echo; echo "---"; cat "projects/$P/TESTER-EDGE-CASES.md"; }
     fi
+    if [ "$TMODE" != report ] && [ -s "projects/$P/MISTAKES-TO-AVOID.md" ] && ! grep -q '^# MISTAKES EARLIER TASKS MADE' .handoff/PROMPT.md; then
+      echo; echo "---"; echo "# MISTAKES EARLIER TASKS MADE (test for each one that fits this task)"; echo; sed '1,/^$/d' "projects/$P/MISTAKES-TO-AVOID.md"
+    fi
     echo; echo "---"; echo "# FILES THE WORKER CHANGED IN THIS $([ -n "$FIXMODE" ] && echo "FIX ATTEMPT (read only these)" || echo ROUND)"
     if [ -s .handoff/CHANGED.txt ]; then cat .handoff/CHANGED.txt; else git diff --name-only "$before" "$work" -- "$PRODUCT"; fi
     echo; echo "---"; echo "# THE WORKER'S REPORT"
