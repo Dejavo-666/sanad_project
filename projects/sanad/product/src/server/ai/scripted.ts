@@ -411,6 +411,167 @@ function zeroUsage(model = 'scripted') {
   };
 }
 
+function buildScriptedVisualPlan(input: ScriptInput): unknown {
+  const text = (input.parts ?? [])
+    .filter((part) => part.kind === 'text')
+    .map((part) => (part.kind === 'text' ? part.text : ''))
+    .join('\n');
+  const locale = /Locale:\s*(ar|en)\b/i.exec(text)?.[1]?.toLowerCase() ?? 'en';
+  const isArabic = locale === 'ar';
+  const keys: string[] = [];
+  const seen = new Set<string>();
+  const pattern = /STEP_KEY:\s*([^\s|]+)/g;
+  let match: RegExpExecArray | null = pattern.exec(text);
+  while (match !== null) {
+    const key = (match[1] ?? '').trim();
+    if (key && !seen.has(key)) {
+      seen.add(key);
+      keys.push(key);
+    }
+    match = pattern.exec(text);
+  }
+  const photoMatch = /- uploadId:\s*([^\s|]+)/.exec(text);
+  const photoUploadId = photoMatch?.[1]?.trim() ?? '';
+  const steps = keys.map((stepKey, index) => {
+    if (index === 1) {
+      return {
+        stepKey,
+        visuals: [
+          {
+            kind: 'illustration',
+            brief: isArabic
+              ? 'يدان تستخدمان أداة بسيطة بحرص مع تجهيزات الوقاية الصحيحة.'
+              : 'Hands carefully using a simple hand tool with the right protective equipment.',
+            alt: isArabic
+              ? 'يدان تستخدمان أداة بسيطة.'
+              : 'Hands carefully using a simple hand tool.',
+          },
+        ],
+      };
+    }
+    if (index === 2) {
+      return {
+        stepKey,
+        visuals: [
+          {
+            kind: 'diagram',
+            diagram: {
+              type: 'flow',
+              direction: 'horizontal',
+              nodes: [
+                {
+                  id: 'start',
+                  label: isArabic ? 'المصدر' : 'Start',
+                  kind: 'source',
+                },
+                {
+                  id: 'finish',
+                  label: isArabic ? 'المخرج' : 'Finish',
+                  kind: 'outlet',
+                },
+              ],
+              edges: [
+                {
+                  from: 'start',
+                  to: 'finish',
+                  kind: 'water',
+                  label: isArabic ? 'التدفق' : 'Flow',
+                },
+              ],
+            },
+          },
+        ],
+      };
+    }
+    if (index >= 3) {
+      return {
+        stepKey,
+        visuals: [
+          {
+            kind: 'diagram',
+            diagram: {
+              type: 'compare',
+              right: {
+                type: 'sequence',
+                boxes: [
+                  { id: 'r1', label: isArabic ? 'تحقق أولاً' : 'Check first' },
+                  { id: 'r2', label: isArabic ? 'ثم نفّذ' : 'Then do it' },
+                  { id: 'r3', label: isArabic ? 'افحص النتيجة' : 'Check result' },
+                ],
+              },
+              wrong: {
+                type: 'sequence',
+                boxes: [
+                  { id: 'w1', label: isArabic ? 'ابدأ فوراً' : 'Start at once' },
+                  { id: 'w2', label: isArabic ? 'تجاهل الفحص' : 'Skip checking' },
+                  { id: 'w3', label: isArabic ? 'لا تختبر' : 'Do not test' },
+                ],
+              },
+              reason: isArabic
+                ? 'الترتيب الخاطئ يخفي المشكلات.'
+                : 'Wrong order hides problems.',
+            },
+          },
+        ],
+      };
+    }
+    const visuals: Array<Record<string, unknown>> = [];
+    if (index === 0 && photoUploadId) {
+      visuals.push({
+        kind: 'annotated_photo',
+        uploadId: photoUploadId,
+        marks: [
+          {
+            label: isArabic ? 'الجزء المطلوب' : 'The part for this step',
+            box: [250, 250, 600, 600],
+            kind: 'part',
+          },
+          {
+            label: isArabic ? 'انظر هنا' : 'Look here',
+            box: [500, 500, 800, 800],
+            kind: 'look_here',
+          },
+        ],
+      });
+    }
+    visuals.push({
+      kind: 'diagram',
+      diagram: {
+        type: 'sequence',
+        boxes: [
+          { id: 's1', label: isArabic ? 'افحص المنطقة' : 'Check the area' },
+          { id: 's2', label: isArabic ? 'نفّذ الخطوة' : 'Do this step' },
+          { id: 's3', label: isArabic ? 'تحقق من النتيجة' : 'Check the result' },
+        ],
+      },
+    });
+    return { stepKey, visuals };
+  });
+  return { steps };
+}
+
+function scriptedVisualsFallback(
+  purpose: string,
+  input: ScriptInput,
+): { found: boolean; value?: unknown } {
+  if (purpose === 'visuals.check') {
+    return {
+      found: true,
+      value: {
+        ok: true,
+        matches: true,
+        safe: true,
+        hasText: false,
+        reason: 'Matches the brief, safe, and no text.',
+      },
+    };
+  }
+  if (purpose === 'visuals.plan' && input.kind === 'generate') {
+    return { found: true, value: buildScriptedVisualPlan(input) };
+  }
+  return { found: false };
+}
+
 async function resolveScriptValue(
   purpose: string,
   input: ScriptInput,
@@ -423,7 +584,11 @@ async function resolveScriptValue(
   if (guideFixture.found) {
     return guideFixture;
   }
-  return readFixtureForPurpose(purpose);
+  const fromFixture = readFixtureForPurpose(purpose);
+  if (fromFixture.found) {
+    return fromFixture;
+  }
+  return scriptedVisualsFallback(purpose, input);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

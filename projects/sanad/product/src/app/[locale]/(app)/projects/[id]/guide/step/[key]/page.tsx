@@ -124,7 +124,12 @@ export default async function GuideStepPage({
       safetyItems={safetyItems}
       readOnly={readOnly}
       visualsSlot={
-        <StepVisuals project={project} guide={guide} stepKey={step.key} />
+        <StepVisuals
+          project={project}
+          guide={guide}
+          stepKey={step.key}
+          readOnly={readOnly}
+        />
       }
       assistantSlot={
         <StepAssistant project={project} guide={guide} stepKey={step.key} />

@@ -529,7 +529,8 @@ function buildPatternRules(): PatternRule[] {
     },
   });
 
-  // Electrical: lowercase 'v' (e.g. "12v battery", "230v mains") when an electrical word is near
+  // Electrical: lowercase 'v' (e.g. "12v battery", "230v") is a voltage
+  // without needing an electrical word nearby.
   rules.push({
     kind: 'electrical',
     priority: 82,
@@ -538,10 +539,6 @@ function buildPatternRules(): PatternRule[] {
       const start = match.index;
       const end = start + match[0].length;
       if (!hasStartBoundary(norm, start) || !hasEndBoundary(norm, end)) {
-        return null;
-      }
-      const ctx = extractWindowContext(norm, start, end);
-      if (!ELECTRICAL_CONTEXT_RE.test(ctx)) {
         return null;
       }
       const parsed = makeRangeQuantities(match[1] ?? '', match[2], 'V');

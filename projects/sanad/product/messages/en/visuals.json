@@ -1,0 +1,68 @@
+{
+  "title": "Pictures for this step",
+  "makeAll": "Make pictures for all steps",
+  "makeAllFailed": "We could not start making pictures. Please try again.",
+  "empty": "No pictures have been made for this step yet.",
+  "pending": "This picture is being made. You can keep using the step.",
+  "failed": "This picture could not be made.",
+  "budgetExplanation": "Pictures that use AI are paused because today's AI spending limit has been reached. Diagrams and manual pages still work.",
+  "aiUnavailable": "AI pictures are unavailable because the AI service is not connected. Diagrams and manual pages still work.",
+  "kinds": {
+    "annotated_photo": "Your photo",
+    "manual_page": "From the document you added",
+    "diagram": "Diagram",
+    "illustration": "AI illustration"
+  },
+  "annotatedPhoto": {
+    "caption": "Your photo. Marks were placed by AI and can be slightly off.",
+    "alt": "Your photo with AI marks",
+    "markWrong": "Mark is wrong",
+    "hideFailed": "We could not hide that mark. Please try again."
+  },
+  "markKinds": {
+    "part": "Part",
+    "look_here": "Look here",
+    "danger": "Danger",
+    "direction": "Direction"
+  },
+  "illustration": {
+    "label": "AI illustration, not your exact model",
+    "altFallback": "AI illustration for this step",
+    "failed": "An illustration could not be made safely and correctly, so it is not shown."
+  },
+  "manualPage": {
+    "label": "From the document you added",
+    "page": "Page {page}",
+    "documentFallback": "Your document",
+    "format": "PDF",
+    "open": "Open the document"
+  },
+  "compare": {
+    "right": "Right",
+    "wrong": "Wrong",
+    "reason": "Reason",
+    "before": "Before",
+    "after": "After",
+    "expected": "Expected",
+    "own": "Your photo",
+    "sliderLabel": "Compare position"
+  },
+  "diagram": {
+    "types": {
+      "flow": "Flow diagram",
+      "assembly": "Exploded assembly diagram",
+      "section": "Section diagram",
+      "dimension": "Dimension drawing",
+      "sequence": "Sequence diagram",
+      "compare": "Right and wrong comparison"
+    },
+    "description": "{title}. {items}",
+    "noItems": "No labels."
+  },
+  "toolPicture": {
+    "failed": "We could not make a picture of this tool. Please try again.",
+    "loading": "Making the tool picture…",
+    "make": "Make a picture of this tool",
+    "retry": "Try the tool picture again"
+  }
+}

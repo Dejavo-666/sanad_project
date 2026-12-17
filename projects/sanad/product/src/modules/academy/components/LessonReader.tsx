@@ -1,6 +1,12 @@
 'use client';
 
-import { useCallback, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -20,7 +26,8 @@ import {
 } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { useRouter } from '@/i18n/navigation';
-import type { Block, LessonViewData } from '../types';
+import { Diagram } from '@/modules/visuals/components/Diagram';
+import type { Block, DiagramSpec, LessonViewData } from '../types';
 import { GoodToKnow } from './GoodToKnow';
 import { LessonBody } from './LessonBody';
 import { ProgressBar } from './ProgressBar';
@@ -30,6 +37,7 @@ export type LessonReaderProps = {
   lesson: LessonViewData;
   locale: LocaleCode;
   isAdmin?: boolean;
+  renderDiagram?: (spec: DiagramSpec, heading: string) => ReactNode;
 };
 
 function getBlockLabel(
@@ -59,6 +67,7 @@ export function LessonReader({
   lesson,
   locale,
   isAdmin = false,
+  renderDiagram,
 }: LessonReaderProps) {
   const t = useTranslations('academy.lesson');
   const router = useRouter();
@@ -259,6 +268,12 @@ export function LessonReader({
               void handleReachBlock(index);
             }}
             isAdmin={isAdmin}
+            renderDiagram={
+              renderDiagram ??
+              ((spec, heading) => (
+                <Diagram spec={spec} heading={heading} locale={locale} />
+              ))
+            }
           />
 
           {lesson.quizState.hasQuiz ? (

@@ -1,6 +1,6 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { and, asc, eq, inArray, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm';
 import sharp from 'sharp';
 import { getDocumentProxy } from 'unpdf';
 import arUploads from '../../../messages/ar/uploads.json';
@@ -66,9 +66,33 @@ export const lessonMediaUploadAccessRule: UploadAccessRule = async (user, upload
   }
 };
 
+// Shared tool illustrations have project_id = null and may be shown to any
+// signed-in user. Project pictures always keep project_id set and remain
+// private to their owner.
+export const sharedToolPictureUploadAccessRule: UploadAccessRule = async (
+  user,
+  upload,
+) => {
+  if (!user.id) {
+    return false;
+  }
+  try {
+    const db = await getDb();
+    const [row] = await db
+      .select({ id: visuals.id })
+      .from(visuals)
+      .where(and(eq(visuals.uploadId, upload.id), isNull(visuals.projectId)))
+      .limit(1);
+    return Boolean(row);
+  } catch {
+    return false;
+  }
+};
+
 export const uploadAccessRules: UploadAccessRule[] = [
   ownerUploadAccessRule,
   lessonMediaUploadAccessRule,
+  sharedToolPictureUploadAccessRule,
 ];
 
 export async function canReadUpload(

@@ -807,6 +807,9 @@ const UNIT_SPECS: readonly UnitSpec[] = [
 const ARABIC_DIACRITICS =
   /[\u0610-\u061A\u0640\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7-\u06E8\u06EA-\u06ED]/g;
 
+const INVISIBLE_UNIT_CHARS =
+  /[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF]/g;
+
 export function normalizeDigits(text: string): string {
   let out = '';
   for (let i = 0; i < text.length; i += 1) {
@@ -826,8 +829,9 @@ export function normalizeDigits(text: string): string {
 
 function cleanUnitKey(unit: string): string {
   return normalizeDigits(unit)
+    .normalize('NFKC')
+    .replace(INVISIBLE_UNIT_CHARS, '')
     .replace(ARABIC_DIACRITICS, '')
-    .replace(/\u200f|\u200e/g, '')
     .replace(/[−–—]/g, '-')
     .replace(/\s+/g, ' ')
     .trim()
@@ -848,7 +852,10 @@ for (const spec of UNIT_SPECS) {
 // Preserve case sensitivity for units where case distinguishes scale:
 // mW vs MW (milliwatt vs megawatt), MΩ vs mΩ, M (thread) vs m (metre).
 function lookupUnitSpec(rawUnit: string): UnitSpec | null {
-  const trimmed = rawUnit.trim();
+  const trimmed = rawUnit
+    .normalize('NFKC')
+    .replace(INVISIBLE_UNIT_CHARS, '')
+    .trim();
   if (trimmed.length === 0) {
     return null;
   }
@@ -895,7 +902,10 @@ function lookupUnitSpec(rawUnit: string): UnitSpec | null {
 }
 
 export function normalizeUnit(unit: string): string | null {
-  const trimmed = unit.trim();
+  const trimmed = unit
+    .normalize('NFKC')
+    .replace(INVISIBLE_UNIT_CHARS, '')
+    .trim();
   if (/^M:[0-9]+(?:\.[0-9]+)?$/.test(trimmed)) {
     return trimmed;
   }
