@@ -80,7 +80,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 14-guide-engine | 4 | cloud reviewer (Claude) | reviewer fix | 16 Dec 05:32 | 05:32 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 63-lesson-editor | 2 | cloud reviewer (Claude) | reviewer fix | 16 Dec 06:02 | 06:02 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 30-lessons-automotive-1-2 | 4 | cloud reviewer (Claude) | reviewer fix | 16 Dec 14:13 | 14:13 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
-| 15-workspace | 1 |  | worker |  |  |  | no Gemini | no Gemini | no Gemini | no Gemini | none | not finished |
+| 15-workspace | 1 | opencode opencode-go/grok-4.7 (GitHub) | worker | 17 Dec 08:18 | 08:18 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | failed: The worker stopped with exit code 1. |
 
 ## Totals per task
 
@@ -111,3 +111,14 @@ so the column adds up to more than the real total.
 | 61-font-choice | 0 | 0 | 0% | 3 |
 | 62-lesson-media | 0 | 0 | 0% | 2 |
 | 63-lesson-editor | 0 | 0 | 0% | 2 |
+
+## OpenCode tokens per task
+
+Added up from the "OpenCode usage:" line each OpenCode run (worker attempt or tester) writes, from 16 December 2026
+on; older rounds have none. "All tokens" includes the cached context the model re-reads at every step;
+"New tokens" is input + output + reasoning only. Cost is OpenCode's own figure; on the Go plan it may be 0,
+because use is counted against the plan's allowance instead.
+
+| Task | OpenCode runs | All tokens | New tokens | Cost reported (USD) |
+|---|---|---|---|---|
+| 15-workspace | 10 | 132,449,766 | 4,058,214 | 0.0000 |
