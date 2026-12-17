@@ -1,0 +1,54 @@
+# Deletes the temporary browser-test branches cloud/<project>/<task>/<round>/e2e (see "E2E (temporary)",
+# which lives only on those branches). Only names that match ^cloud/[^/]+/[^/]+/[^/]+/e2e$ are ever touched;
+# main, task, review, fix, start and result branches never match. A branch with a run still queued or running,
+# or pushed less than 2 hours ago with no finished run yet, is left for the next sweep.
+# Runs after each "E2E (temporary)" run, every night, and by hand (Actions > Clean up e2e branches > Run workflow).
+name: Clean up e2e branches
+on:
+  workflow_run:
+    workflows: ['E2E (temporary)']
+    types: [completed]
+  schedule:
+    - cron: '30 23 * * *'   # 02:30 Amman
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: cleanup-e2e-branches
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Delete finished e2e branches
+        run: |
+          set -euo pipefail
+          pattern='^cloud/[^/]+/[^/]+/[^/]+/e2e$'
+          now=$(date +%s)
+          deleted=0
+          gh api --paginate "repos/$REPO/branches?per_page=100" --jq '.[].name' > branches.txt
+          grep -E "$pattern" branches.txt > e2e.txt || true
+          echo "Matching e2e branches: $(wc -l < e2e.txt)"
+          while IFS= read -r b; do
+            [[ "$b" =~ $pattern ]] || continue
+            enc=$(jq -rn --arg b "$b" '$b|@uri')
+            busy=$(gh api "repos/$REPO/actions/runs?branch=$enc&per_page=20" \
+              --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            if [ "$busy" != 0 ]; then echo "Skip (run still going): $b"; continue; fi
+            done_runs=$(gh api "repos/$REPO/actions/runs?branch=$enc&per_page=1" --jq '.total_count')
+            if [ "$done_runs" = 0 ]; then
+              pushed=$(gh api "repos/$REPO/branches/$b" --jq '.commit.commit.committer.date')
+              if [ $(( now - $(date -d "$pushed" +%s) )) -lt 7200 ]; then echo "Skip (new, no run yet): $b"; continue; fi
+            fi
+            if gh api -X DELETE "repos/$REPO/git/refs/heads/$b" >/dev/null; then
+              echo "Deleted: $b"; deleted=$((deleted + 1))
+            else
+              echo "Could not delete: $b"
+            fi
+          done < e2e.txt
+          echo "Deleted $deleted branch(es)." | tee -a "$GITHUB_STEP_SUMMARY"
