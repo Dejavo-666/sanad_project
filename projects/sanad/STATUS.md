@@ -6,8 +6,9 @@
 
 - **17-live-assistant**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-17 19:46
 - **19-irrigation**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-17 19:46
+- **29-fix-library**: worker busy on the computer; round 1; Opus fixes used 0 of 3; last change 2026-12-17 19:46
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
-- **Can start on GitHub** (dependencies approved, not started): 29-fix-library
+- **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
 - **Orchestrator session:** Owner's main chat (until Sun 20 Dec 02:00 Amman) since 2026-12-17 15:28 UTC
 
@@ -45,7 +46,7 @@
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | Not started | - | 0 | - | - |  |
 | [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | Not started | - | 0 | - | - |  |
 | [28-hardening](tasks/28-hardening/BRIEF.md) Security, accessibility, backup and easy start | Not started | - | 0 | - | - |  |
-| [29-fix-library](tasks/29-fix-library/BRIEF.md) Shared fix library: save fixes, use them first next time | Not started | - | 0 | - | - |  |
+| [29-fix-library](tasks/29-fix-library/BRIEF.md) Shared fix library: save fixes, use them first next time | Worker busy | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
 | [30-lessons-automotive-1-2](tasks/30-lessons-automotive-1-2/BRIEF.md) Academy lessons: Automotive, level 1 and 2 | **Approved** | agy | 4 | [round 4](tasks/30-lessons-automotive-1-2/round-4/REPORT.md) | [round 4](tasks/30-lessons-automotive-1-2/round-4/REVIEW.md) | `5547b03` |
 | [31-lessons-automotive-3-4](tasks/31-lessons-automotive-3-4/BRIEF.md) Academy lessons: Automotive, level 3 and 4 | Not started | - | 0 | - | - |  |
 | [32-lessons-plumbing-1-2](tasks/32-lessons-plumbing-1-2/BRIEF.md) Academy lessons: Plumbing, level 1 and 2 | **Approved** | agy | 5 | [round 5](tasks/32-lessons-plumbing-1-2/round-5/REPORT.md) | [round 5](tasks/32-lessons-plumbing-1-2/round-5/REVIEW.md) | `0002d1d` |
