@@ -231,35 +231,221 @@ function normalizeWaterSource(value: string): FarmWaterSource {
   return 'other';
 }
 
+const ARABIC_PARTICIPLE_SUFFIX = '(?:ه|ان|تان|ون|ين|ات)?';
+const ARABIC_GRID_WORD = String.raw`(?<![\u0600-\u06FF])(?:[وف])?(?:(?:[بلك])?(?:ال)?|ل(?:ل|ال))شبك${ARABIC_PARTICIPLE_SUFFIX}(?![\u0600-\u06FF])`;
+const ARABIC_GRID_PATTERN = new RegExp(ARABIC_GRID_WORD, 'u');
+const ARABIC_OFF_GRID_PATTERNS: readonly RegExp[] = [
+  new RegExp(
+    String.raw`(?:غير|ليس(?:ت)?|مش)\s+(?:ال)?(?:متصل|موصول|مربوط|مرتبط|مفصول|منفصل)${ARABIC_PARTICIPLE_SUFFIX}\s+(?:(?:ب|مع|على|في|عن|من)\s+)?${ARABIC_GRID_WORD}`,
+    'u',
+  ),
+  new RegExp(
+    String.raw`(?:منفصل|مفصول|منقطع|بعيد|مستقل)${ARABIC_PARTICIPLE_SUFFIX}\s+(?:عن|من)\s+${ARABIC_GRID_WORD}`,
+    'u',
+  ),
+  new RegExp(
+    String.raw`${ARABIC_GRID_WORD}\s+(?:غير\s+(?:ال)?(?:متصل|موصول|مربوط|مرتبط)${ARABIC_PARTICIPLE_SUFFIX}|(?:منفصل|مفصول|منقطع|مستقل)${ARABIC_PARTICIPLE_SUFFIX})`,
+    'u',
+  ),
+  new RegExp(String.raw`بمعزل\s+عن\s+${ARABIC_GRID_WORD}`, 'u'),
+  new RegExp(
+    String.raw`خارج(?:ا)?\s+(?:عن\s+)?${ARABIC_GRID_WORD}`,
+    'u',
+  ),
+  new RegExp(
+    String.raw`(?:بدون|دون|بلا)\s+(?:(?:ربط|اتصال|توصيل|استخدام)\s+)?${ARABIC_GRID_WORD}`,
+    'u',
+  ),
+  new RegExp(
+    String.raw`لا\s+(?:يوجد|توجد)\s+(?:اي\s+)?(?:(?:اتصال|ربط|توصيل|وصول)\s+)?${ARABIC_GRID_WORD}`,
+    'u',
+  ),
+  new RegExp(
+    String.raw`لا\s+(?!(?:يوجد|توجد)\s)${ARABIC_GRID_WORD}`,
+    'u',
+  ),
+  new RegExp(
+    String.raw`(?:ما\s+(?:في|فيه|يوجد|توجد)|مفيش|ماكو|ليس\s+(?:هناك|في|فيها|يوجد|توجد))\s+(?:اي\s+)?(?:(?:اتصال|ربط|توصيل)\s+)?${ARABIC_GRID_WORD}`,
+    'u',
+  ),
+];
+
+const ENGLISH_NEGATIONS = new Set([
+  'not',
+  'no',
+  'never',
+  'without',
+  "isn't",
+  "aren't",
+  "wasn't",
+  "weren't",
+  "don't",
+  "doesn't",
+  "didn't",
+  'cannot',
+  "can't",
+  'non',
+]);
+const ENGLISH_LINKING_WORDS = new Set([
+  'is',
+  'are',
+  'was',
+  'were',
+  'a',
+  'an',
+  'the',
+  'any',
+  'connected',
+  'connect',
+  'connection',
+  'connections',
+  'tied',
+  'tie',
+  'linked',
+  'link',
+  'hooked',
+  'plugged',
+  'attached',
+  'joined',
+  'fed',
+  'feeding',
+  'on',
+  'to',
+  'into',
+  'in',
+  'with',
+  'from',
+]);
+const ENGLISH_AFTER_NEGATIONS = new Set([
+  'not',
+  'unavailable',
+  'absent',
+  'none',
+  'missing',
+  'disconnected',
+]);
+
+function englishTokens(value: string): string[] {
+  return value
+    .toLowerCase()
+    .replace(/[’]/g, "'")
+    .split(/[^a-z']+/)
+    .filter((token) => token.length > 0);
+}
+
+function isNegatedBeforeEnglish(text: string, index: number): boolean {
+  const tokens = englishTokens(text.slice(Math.max(0, index - 80), index));
+  for (let i = tokens.length - 1; i >= 0 && i >= tokens.length - 5; i -= 1) {
+    const token = tokens[i];
+    if (!token) {
+      continue;
+    }
+    if (ENGLISH_NEGATIONS.has(token)) {
+      return true;
+    }
+    if (!ENGLISH_LINKING_WORDS.has(token)) {
+      return false;
+    }
+  }
+  return false;
+}
+
+function isNegatedAfterEnglish(text: string, endIndex: number): boolean {
+  const tokens = englishTokens(text.slice(endIndex, endIndex + 60));
+  let cursor = 0;
+  if (tokens[cursor] === 'connection' || tokens[cursor] === 'access') {
+    cursor += 1;
+  }
+  if (
+    tokens[cursor] === 'is' ||
+    tokens[cursor] === 'are' ||
+    tokens[cursor] === 'was' ||
+    tokens[cursor] === 'were'
+  ) {
+    cursor += 1;
+  }
+  const next = tokens[cursor];
+  return next !== undefined && ENGLISH_AFTER_NEGATIONS.has(next);
+}
+
+function removeSpans(
+  text: string,
+  spans: readonly { start: number; end: number }[],
+): string {
+  if (spans.length === 0) {
+    return text;
+  }
+  const sorted = [...spans].sort((a, b) => a.start - b.start);
+  let result = '';
+  let cursor = 0;
+  for (const span of sorted) {
+    if (span.start < cursor) {
+      continue;
+    }
+    result += `${text.slice(cursor, span.start)} `;
+    cursor = span.end;
+  }
+  result += text.slice(cursor);
+  return result.replace(/\s+/g, ' ').trim();
+}
+
 function detectGridConnection(value: unknown): boolean {
   const raw = normalizeNumericText(readText(value)).toLowerCase();
   if (!raw) {
     return false;
   }
-  const text = raw.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
-  if (
-    /\boff\s*grid\b|\boffgrid\b/.test(text) ||
-    /(?:خارج|بعيد\s*عن|منفصل\s*عن|غير\s*متصل\s*ب)\s*(?:ال)?شبك/.test(raw) ||
-    /بدون\s*(?:ال)?شبك/.test(raw) ||
-    /لا\s*يوجد\s*شبك/.test(raw)
-  ) {
-    return false;
-  }
-  if (
-    /\bnet\s*meter(?:ing|ed)?\b/.test(text) ||
-    /\bgrid\b/.test(text) ||
-    /\b(?:connect|tie)\s+to\s+(?:the\s+)?grid\b/.test(text) ||
-    /\bfeed\s*in\s*tariff\b/.test(text) ||
-    /\butility\s+connection\b/.test(text)
-  ) {
-    return true;
-  }
   const arabic = raw
     .replace(/[أإآٱ]/g, 'ا')
     .replace(/ة/g, 'ه')
     .replace(/ى/g, 'ي')
-    .replace(/[_-]+/g, ' ');
-  return /شبك/.test(arabic) || /نتو\s*ميترينج/.test(arabic);
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (ARABIC_OFF_GRID_PATTERNS.some((pattern) => pattern.test(arabic))) {
+    return false;
+  }
+
+  const text = raw.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const offGridRegex =
+    /\boff\s*(?:the\s*)?grid\b|\boffgrid\b|\b(?:disconnected|separate[d]?|independent|standalone|stand\s*alone|islanded|isolated)\s+(?:from|of|off)\s+(?:the\s+)?grid\b/g;
+  const offGridMatches = [...text.matchAll(offGridRegex)];
+  const removals: Array<{ start: number; end: number }> = [];
+  let sawNegatedOffGrid = false;
+  for (const match of offGridMatches) {
+    const start = match.index ?? 0;
+    const end = start + match[0].length;
+    if (!isNegatedBeforeEnglish(text, start)) {
+      return false;
+    }
+    sawNegatedOffGrid = true;
+    const negatedPrefix =
+      /(?:^|[^a-z])(?:is\s+not|are\s+not|was\s+not|were\s+not|isn'?t|aren'?t|wasn'?t|weren'?t|not|no|never|without)(?:\s+(?:an?|the|any))?\s*$/i.exec(
+        text.slice(0, start),
+      );
+    removals.push({
+      start: negatedPrefix ? start - negatedPrefix[0].length : start,
+      end,
+    });
+  }
+  const textWithoutOffGrid = removeSpans(text, removals);
+
+  const positiveRegex =
+    /\bnet\s*meter(?:ing|ed)?\b|\bgrid\b|\bfeed\s*in\s*tariff\b|\butility\s+connection\b/g;
+  for (const match of textWithoutOffGrid.matchAll(positiveRegex)) {
+    const start = match.index ?? 0;
+    const end = start + match[0].length;
+    if (
+      !isNegatedBeforeEnglish(textWithoutOffGrid, start) &&
+      !isNegatedAfterEnglish(textWithoutOffGrid, end)
+    ) {
+      return true;
+    }
+  }
+  return (
+    sawNegatedOffGrid ||
+    ARABIC_GRID_PATTERN.test(arabic) ||
+    /نتو\s*ميترينج|صافي\s*القياس/.test(arabic)
+  );
 }
 
 function normalizeWaterQuality(value: string): FarmWaterQuality {
@@ -770,11 +956,11 @@ function normalizeInput(rawInput: unknown): NormalizedResult {
         if (cutLValid && cutWValid) {
           lengthM = (areaInput + cutL * cutW) / widthM;
         } else if (cutLValid) {
-          const denominator = widthM - cutL / 2;
+          lengthM = areaInput / widthM + cutL / 2;
+        } else if (cutWValid) {
+          const denominator = widthM - cutW / 2;
           lengthM =
             denominator > 0 ? areaInput / denominator : Number.NaN;
-        } else if (cutWValid) {
-          lengthM = areaInput / widthM + cutW / 2;
         } else {
           lengthM = areaInput / (0.75 * widthM);
         }
