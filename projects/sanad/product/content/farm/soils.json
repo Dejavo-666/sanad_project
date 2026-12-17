@@ -1,0 +1,69 @@
+{
+  "source": "Typical ranges from FAO Irrigation and Drainage Paper 56 and extension soil guides",
+  "note": "Ranges are typical. Check your own soil and local extension advice before choosing a design.",
+  "soils": [
+    {
+      "id": "sand",
+      "texture": { "en": "Sand", "ar": "رملية" },
+      "infiltrationRateMmH": { "min": 30, "max": 120, "typical": 50 },
+      "availableWaterMmPerM": { "min": 50, "max": 100, "typical": 70 },
+      "handTest": "It feels gritty, does not hold a ball, and water disappears quickly."
+    },
+    {
+      "id": "loamy_sand",
+      "texture": { "en": "Loamy sand", "ar": "رملية طميية خفيفة" },
+      "infiltrationRateMmH": { "min": 20, "max": 60, "typical": 30 },
+      "availableWaterMmPerM": { "min": 70, "max": 120, "typical": 90 },
+      "handTest": "Mostly gritty with a little dark crumb; a loose ball falls apart easily."
+    },
+    {
+      "id": "sandy_loam",
+      "texture": { "en": "Sandy loam", "ar": "طميية رملية" },
+      "infiltrationRateMmH": { "min": 12, "max": 35, "typical": 20 },
+      "availableWaterMmPerM": { "min": 100, "max": 150, "typical": 120 },
+      "handTest": "You feel sand but it holds a weak ball that crumbles when touched."
+    },
+    {
+      "id": "loam",
+      "texture": { "en": "Loam", "ar": "طميية متوازنة" },
+      "infiltrationRateMmH": { "min": 8, "max": 25, "typical": 15 },
+      "availableWaterMmPerM": { "min": 140, "max": 200, "typical": 170 },
+      "handTest": "It crumbles softly, holds a ball without sticking, and feels like good garden soil."
+    },
+    {
+      "id": "silt_loam",
+      "texture": { "en": "Silt loam", "ar": "طميية غرينية" },
+      "infiltrationRateMmH": { "min": 4, "max": 15, "typical": 8 },
+      "availableWaterMmPerM": { "min": 170, "max": 230, "typical": 200 },
+      "handTest": "Smooth and floury when dry, holds a ball with a slight crust on the surface."
+    },
+    {
+      "id": "clay_loam",
+      "texture": { "en": "Clay loam", "ar": "طميية طينية" },
+      "infiltrationRateMmH": { "min": 1.5, "max": 6, "typical": 3 },
+      "availableWaterMmPerM": { "min": 180, "max": 240, "typical": 210 },
+      "handTest": "Sticky when wet, holds a strong ball, and can be rolled into a short ribbon."
+    },
+    {
+      "id": "silty_clay",
+      "texture": { "en": "Silty clay", "ar": "طينية غرينية" },
+      "infiltrationRateMmH": { "min": 0.5, "max": 3, "typical": 1.5 },
+      "availableWaterMmPerM": { "min": 200, "max": 260, "typical": 230 },
+      "handTest": "Very smooth and sticky; water sits on the surface for a long time."
+    },
+    {
+      "id": "clay",
+      "texture": { "en": "Clay", "ar": "طينية" },
+      "infiltrationRateMmH": { "min": 0.2, "max": 1.5, "typical": 0.6 },
+      "availableWaterMmPerM": { "min": 180, "max": 250, "typical": 220 },
+      "handTest": "Sticky and mouldable, holds a strong ball, and dries into hard clods."
+    },
+    {
+      "id": "rocky",
+      "texture": { "en": "Rocky or shallow soil", "ar": "تربة صخرية أو ضحلة" },
+      "infiltrationRateMmH": { "min": 5, "max": 100, "typical": 30 },
+      "availableWaterMmPerM": { "min": 20, "max": 80, "typical": 45 },
+      "handTest": "Many stones or rock close to the surface; little fine soil between them."
+    }
+  ]
+}

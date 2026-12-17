@@ -1,0 +1,256 @@
+{
+  "source": "Typical irrigation pipe dimensions for planning",
+  "note": "Typical diameters and pressure classes — check the maker's table before buying. Inside diameters vary with wall thickness (SDR/PN).",
+  "pipes": [
+    {
+      "id": "pe_16",
+      "material": "PE",
+      "outsideDiameterMm": 16,
+      "insideDiameterMm": 13.6,
+      "pressureClass": "PN4",
+      "supplyLengthM": 100,
+      "supplyUnit": "coil",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pe_20",
+      "material": "PE",
+      "outsideDiameterMm": 20,
+      "insideDiameterMm": 17.6,
+      "pressureClass": "PN4",
+      "supplyLengthM": 100,
+      "supplyUnit": "coil",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pe_25",
+      "material": "PE",
+      "outsideDiameterMm": 25,
+      "insideDiameterMm": 21.2,
+      "pressureClass": "PN6",
+      "supplyLengthM": 100,
+      "supplyUnit": "coil",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pe_32",
+      "material": "PE",
+      "outsideDiameterMm": 32,
+      "insideDiameterMm": 27.2,
+      "pressureClass": "PN6",
+      "supplyLengthM": 100,
+      "supplyUnit": "coil",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pe_40",
+      "material": "PE",
+      "outsideDiameterMm": 40,
+      "insideDiameterMm": 34.0,
+      "pressureClass": "PN8",
+      "supplyLengthM": 100,
+      "supplyUnit": "coil",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pe_50",
+      "material": "PE",
+      "outsideDiameterMm": 50,
+      "insideDiameterMm": 44.0,
+      "pressureClass": "PN8",
+      "supplyLengthM": 100,
+      "supplyUnit": "coil",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pe_63",
+      "material": "PE",
+      "outsideDiameterMm": 63,
+      "insideDiameterMm": 57.0,
+      "pressureClass": "PN8",
+      "supplyLengthM": 100,
+      "supplyUnit": "coil",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pe_75",
+      "material": "PE",
+      "outsideDiameterMm": 75,
+      "insideDiameterMm": 67.8,
+      "pressureClass": "PN8",
+      "supplyLengthM": 50,
+      "supplyUnit": "coil",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pe_90",
+      "material": "PE",
+      "outsideDiameterMm": 90,
+      "insideDiameterMm": 81.4,
+      "pressureClass": "PN8",
+      "supplyLengthM": 50,
+      "supplyUnit": "coil",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pe_110",
+      "material": "PE",
+      "outsideDiameterMm": 110,
+      "insideDiameterMm": 99.0,
+      "pressureClass": "PN10",
+      "supplyLengthM": 50,
+      "supplyUnit": "coil",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pe_125",
+      "material": "PE",
+      "outsideDiameterMm": 125,
+      "insideDiameterMm": 113.0,
+      "pressureClass": "PN10",
+      "supplyLengthM": 50,
+      "supplyUnit": "coil",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pe_160",
+      "material": "PE",
+      "outsideDiameterMm": 160,
+      "insideDiameterMm": 144.6,
+      "pressureClass": "PN10",
+      "supplyLengthM": 50,
+      "supplyUnit": "coil",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pe_200",
+      "material": "PE",
+      "outsideDiameterMm": 200,
+      "insideDiameterMm": 180.8,
+      "pressureClass": "PN10",
+      "supplyLengthM": 50,
+      "supplyUnit": "coil",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pvc_20",
+      "material": "PVC",
+      "outsideDiameterMm": 20,
+      "insideDiameterMm": 16.6,
+      "pressureClass": "PN10",
+      "supplyLengthM": 6,
+      "supplyUnit": "bar",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pvc_25",
+      "material": "PVC",
+      "outsideDiameterMm": 25,
+      "insideDiameterMm": 21.0,
+      "pressureClass": "PN10",
+      "supplyLengthM": 6,
+      "supplyUnit": "bar",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pvc_32",
+      "material": "PVC",
+      "outsideDiameterMm": 32,
+      "insideDiameterMm": 27.4,
+      "pressureClass": "PN10",
+      "supplyLengthM": 6,
+      "supplyUnit": "bar",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pvc_40",
+      "material": "PVC",
+      "outsideDiameterMm": 40,
+      "insideDiameterMm": 34.8,
+      "pressureClass": "PN10",
+      "supplyLengthM": 6,
+      "supplyUnit": "bar",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pvc_50",
+      "material": "PVC",
+      "outsideDiameterMm": 50,
+      "insideDiameterMm": 44.0,
+      "pressureClass": "PN10",
+      "supplyLengthM": 6,
+      "supplyUnit": "bar",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pvc_63",
+      "material": "PVC",
+      "outsideDiameterMm": 63,
+      "insideDiameterMm": 57.0,
+      "pressureClass": "PN10",
+      "supplyLengthM": 6,
+      "supplyUnit": "bar",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pvc_75",
+      "material": "PVC",
+      "outsideDiameterMm": 75,
+      "insideDiameterMm": 67.8,
+      "pressureClass": "PN10",
+      "supplyLengthM": 6,
+      "supplyUnit": "bar",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pvc_90",
+      "material": "PVC",
+      "outsideDiameterMm": 90,
+      "insideDiameterMm": 81.4,
+      "pressureClass": "PN10",
+      "supplyLengthM": 6,
+      "supplyUnit": "bar",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pvc_110",
+      "material": "PVC",
+      "outsideDiameterMm": 110,
+      "insideDiameterMm": 99.0,
+      "pressureClass": "PN10",
+      "supplyLengthM": 6,
+      "supplyUnit": "bar",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pvc_140",
+      "material": "PVC",
+      "outsideDiameterMm": 140,
+      "insideDiameterMm": 130.0,
+      "pressureClass": "PN10",
+      "supplyLengthM": 6,
+      "supplyUnit": "bar",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pvc_160",
+      "material": "PVC",
+      "outsideDiameterMm": 160,
+      "insideDiameterMm": 148.8,
+      "pressureClass": "PN10",
+      "supplyLengthM": 6,
+      "supplyUnit": "bar",
+      "note": "Typical, check the maker's table."
+    },
+    {
+      "id": "pvc_200",
+      "material": "PVC",
+      "outsideDiameterMm": 200,
+      "insideDiameterMm": 187.0,
+      "pressureClass": "PN10",
+      "supplyLengthM": 6,
+      "supplyUnit": "bar",
+      "note": "Typical, check the maker's table."
+    }
+  ]
+}
