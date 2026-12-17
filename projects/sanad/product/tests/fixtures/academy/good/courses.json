@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "slug": "plumbing",
+      "levels": [
+        {
+          "level": 1,
+          "modules": [
+            {
+              "slug": "fixture-module",
+              "title": { "en": "Home water awareness", "ar": "فهم المياه في المنزل" },
+              "summary": { "en": "Observe household water systems carefully.", "ar": "ملاحظة أنظمة المياه المنزلية بعناية." },
+              "lessons": [
+                {
+                  "slug": "fixture-water-awareness",
+                  "title": { "en": "Mapping household water routes", "ar": "رسم مسارات المياه المنزلية" },
+                  "objectives": [
+                    { "en": "Trace visible supply routes", "ar": "تتبع مسارات التغذية الظاهرة" },
+                    { "en": "Identify local isolation points", "ar": "تحديد نقاط العزل الفرعية" },
+                    { "en": "Record useful observations", "ar": "تسجيل ملاحظات مفيدة" }
+                  ],
+                  "requires": [],
+                  "minutes": 15
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "minutes": 13,
+  "recap": "In the previous lesson you learned how roof storage tanks create gravity head while ground tanks rely on pumps to lift water upstairs. You also mapped the inlet, outlet, overflow, and washout ports on a domestic storage tank.",
+  "objectiveBlocks": [0, 1, 6],
+  "intro": "Many homes add two quiet workhorses to their supply network: a domestic booster pump to strengthen weak gravity or street flow, and water filters to trap grit, chlorine taste, or dissolved minerals. Knowing what each device does—and where its isolation valves and power disconnect sit—lets you monitor them safely and plan routine filter care with confidence.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why homes use domestic booster pumps",
+      "body": "When a bathroom sits just below a roof storage tank—or when a ground tank feeds an upper storey—gravity alone rarely delivers enough pressure for a brisk shower, an instantaneous heater flow switch, or a washing machine inlet valve. A domestic booster pump sits on the outlet pipe after the storage tank and spins an internal impeller to raise line pressure smoothly whenever a tap opens.\n\nMost modern household pumps pair the pump body with an automatic controller: either an electronic flow-and-pressure controller (which senses water movement and includes dry-run shut-off if the tank empties) or a traditional pressure switch paired with a small cylindrical pressure expansion vessel. That small vessel stores a cushion of pressurised water behind an internal rubber bladder so the pump does not slam on and off every time you rinse a single glass."
+    },
+    {
+      "type": "text",
+      "heading": "Whole-house pre-filters versus under-sink drinking-water filters",
+      "body": "Household water filters serve two distinct jobs depending on where they are mounted. A whole-house sediment pre-filter sits on the main supply line entering the home (or right after a storage tank) inside a heavy clear or opaque canister. Its coarse woven or pleated cartridge traps sand, rust flakes, and silt before they can scratch ceramic tap cartridges, clog showerheads, or jam toilet fill valves.\n\nA point-of-use drinking-water filter sits directly beneath the kitchen sink, feeding a dedicated slim drinking tap on the counter. Simple two- or three-stage units pair a fine spun polypropylene sediment cartridge with activated carbon blocks that reduce chlorine taste and odour. More complex reverse osmosis (RO) units add a fine semi-permeable membrane, a small pressurised storage tank, and a thin drain tube connected to the sink trap to flush away rejected minerals."
+    },
+    {
+      "type": "order",
+      "heading": "Mapping the valves and power disconnects around pumps and filters",
+      "items": [
+        "Follow the outlet pipe from your storage tank or main entry to locate any booster pump, whole-house filter canister, or under-sink drinking-water unit.",
+        "Identify the upstream and downstream isolation valves (and any bypass loop) installed around the pump or whole-house filter so water can be shut off cleanly for future maintenance.",
+        "Locate the dedicated electrical plug, fused spur switch, or labelled circuit breaker serving the booster pump—or any powered RO booster pump under the sink—and confirm it sits in a dry, splash-free spot.",
+        "Note whether a pressure gauge is fitted on the pump controller or manifold, and read its resting needle position while all taps are closed without turning any adjustment screw.",
+        "Photograph the rating plate on the pump and the cartridge size label on each filter housing so you have exact model details ready when ordering replacement seals or cartridges."
+      ],
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Medium view of a storage tank outlet pipe leading to a booster pump and a blue whole-house filter canister mounted on a dry wall, isolation valves visible both sides.", "alt": "Booster pump and filter canister beside storage tank pipe." } },
+        { "step": 2, "picture": { "brief": "Close view of a dry wall beside a booster pump showing a plugged cord, a fused switch, and a dry hand pointing at the switch without touching it.", "alt": "Dry hand pointing at a pump power switch." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Domestic booster pumps combine mains electricity with pressurised water. Never touch a wet pump casing, wet power cord, or electrical terminal box while power is connected, and never install a booster pump directly on a municipal street pipe where local water utility rules forbid suction from the public main."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Fit isolation valves and removable unions on both sides of a booster pump and a whole-house filter.",
+        "Keep a clear written date sticker on each filter canister showing when the cartridge was last changed.",
+        "Protect outdoor booster pumps from direct rain and harsh sun with a ventilated, splash-proof shelter."
+      ],
+      "bad": [
+        "Running a booster pump dry after the storage tank empties without dry-run protection, which burns out shaft seals.",
+        "Leaving drinking-water filter cartridges unchanged until flow nearly stops or foul tastes develop.",
+        "Allowing a dripping filter housing or pump union to drip onto an under-sink power socket or extension strip."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How a tank, pre-filter, booster pump, and kitchen filter connect",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "tank", "label": "Water storage tank", "kind": "source" },
+          { "id": "prefilter", "label": "Whole-house pre-filter", "kind": "part" },
+          { "id": "pump", "label": "Booster pump and control", "kind": "control" },
+          { "id": "home", "label": "Showers and taps", "kind": "outlet" },
+          { "id": "sinkfilter", "label": "Under-sink drinking unit", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "tank", "to": "prefilter", "kind": "water" },
+          { "from": "prefilter", "to": "pump", "kind": "water" },
+          { "from": "pump", "to": "home", "kind": "water" },
+          { "from": "pump", "to": "sinkfilter", "kind": "water" }
+        ],
+        "notes": {
+          "prefilter": "Traps grit before it reaches pump seals.",
+          "pump": "Raises pressure automatically on demand.",
+          "sinkfilter": "Polishes drinking water at the kitchen tap."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Knowing what is simple upkeep versus qualified technician work",
+      "body": "At beginner and intermediate level, your main job around pumps and filters is clean isolation, visual monitoring, and timely cartridge changes. Listening to how a healthy booster pump sounds—a steady hum when a tap runs and a clean stop shortly after the tap closes—makes it obvious if something later changes, such as rapid clicking every few seconds or a loud grinding noise from trapped air.\n\nChecking filter canisters is just as clear: transparent whole-house sediment bowls let you see when a white cartridge turns rust-brown with grit, while under-sink drinking cartridges follow the calendar interval in the manufacturer guide (never guessed by eye alone). Leave all fixed pump wiring, capacitor replacements, motor overhauls, and high-pressure controller adjustments to a qualified technician who checks the exact manual specifications."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Booster pump",
+          "original": "Domestic pressure booster pump",
+          "meaning": "An electric water pump installed after a storage tank to increase household tap and shower pressure automatically."
+        },
+        {
+          "term": "Sediment pre-filter",
+          "original": "Whole-house sediment filter",
+          "meaning": "A coarse canister filter on the main supply line that catches sand, grit, and rust before they reach home fixtures."
+        },
+        {
+          "term": "Activated carbon block",
+          "original": "Carbon filter cartridge",
+          "meaning": "A porous charcoal-based cartridge in drinking-water filters that absorbs chlorine taste, odours, and fine organics."
+        },
+        {
+          "term": "Dry-run protection",
+          "original": "Dry-run cut-off",
+          "meaning": "A safety feature in modern pump controllers that stops the motor automatically if the supply tank runs empty."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Booster pumps lift weak tank or gravity flow to steady household pressure and switch automatically via a flow controller or pressure switch.",
+    "Whole-house sediment pre-filters protect taps, appliances, and pump seals from grit; under-sink units polish drinking water at the kitchen tap.",
+    "Always map isolation valves, removable unions, and dry electrical disconnect points before any service.",
+    "Keep power sockets dry, respect local utility rules against pumping directly from street mains, and leave motor wiring to qualified technicians."
+  ],
+  "exercise": {
+    "title": "Document your home pump and water filter setup",
+    "steps": [
+      "Check whether your home has a booster pump (near the tank or utility area), a whole-house sediment canister, or an under-sink drinking-water filter.",
+      "Trace and write down the exact location of every isolation valve and every electrical plug or circuit breaker linked to those devices without opening any housing or electrical cover.",
+      "Look at any clear sediment bowl or date sticker to see whether cartridge status or last-change date is visible, and photograph the pump rating plate or filter model label.",
+      "Inspect surrounding cabinetry or outdoor shelters for damp spots, exposed cords near water drips, or sun exposure that needs a simple protective note."
+    ],
+    "doneWhen": "You have logged your household pump and filter types, recorded their water and electrical isolation points, and photographed any visible model labels.",
+    "safety": [
+      "Keep hands completely away from wet power cords, pump electrical boxes, and under-sink sockets.",
+      "Do not unscrew pressurised filter canisters or turn pressure-switch screws during this mapping exercise.",
+      "Never climb onto an unsafe roof edge to view a roof-mounted pump."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is a whole-house sediment pre-filter often installed on the main supply line before taps, toilets, and booster pumps?",
+      "options": [
+        "To trap sand, rust, and silt before they scratch cartridges or wear pump seals",
+        "To remove chlorine taste and hardness minerals across every bathroom tap",
+        "To smooth out sudden municipal pressure surges before water enters the storage tank",
+        "To trap air bubbles entering from the roof tank so booster pumps stay primed longer"
+      ],
+      "answer": 0,
+      "explanation": "Stopping grit at the entry protects delicate ceramic discs, solenoid valves, and mechanical pump shaft seals throughout the building."
+    },
+    {
+      "id": "q2",
+      "question": "What is the main purpose of dry-run protection on a modern domestic booster pump controller?",
+      "options": [
+        "To purge moist air from the expansion bladder when humidity rises",
+        "To keep the pump running briefly after a tap closes so pipes stay pressurised",
+        "To shut off the motor if the tank empties, protecting seals from dry heat",
+        "To disconnect power automatically whenever water splashes onto the pump casing"
+      ],
+      "answer": 2,
+      "explanation": "Water cools and lubricates the pump shaft seal; running dry quickly overheats and destroys the seal and impeller."
+    },
+    {
+      "id": "q3",
+      "question": "How does a point-of-use under-sink drinking-water filter differ from a whole-house sediment pre-filter?",
+      "options": [
+        "An under-sink unit runs without pressure; a whole-house canister needs a pump",
+        "An under-sink filter catches coarse rust only, while a whole-house unit removes chlorine",
+        "An under-sink filter connects on the hot water line, while a pre-filter serves cold taps",
+        "An under-sink unit treats one drinking tap finely; a pre-filter traps coarse grit"
+      ],
+      "answer": 3,
+      "explanation": "Whole-house pre-filters protect plumbing hardware from coarse particles, while point-of-use kitchen filters focus finer purification on drinking and cooking water."
+    },
+    {
+      "id": "q4",
+      "question": "Why do quality pump installations include a small pressure expansion vessel (bladder tank) alongside a pressure switch?",
+      "options": [
+        "To hold an emergency drinking-water reserve if the main roof storage tank runs dry",
+        "To cushion pressure so tiny draws do not make the pump switch on and off rapidly",
+        "To capture sand and rust particles that slip past the whole-house sediment canister",
+        "To cool hot return water coming back from a rooftop solar heater during midday sun"
+      ],
+      "answer": 1,
+      "explanation": "An expansion cushion smooths pressure and prevents rapid short-cycling that overheats pump motors and contacts."
+    },
+    {
+      "id": "q5",
+      "question": "What critical safety rule applies whenever you notice moisture dripping onto an under-sink filter power strip or a booster pump terminal box?",
+      "options": [
+        "Unplug the cord immediately with a dry towel while the circuit remains switched on",
+        "Place a plastic tray over the socket to deflect drips until a technician arrives",
+        "Close the cold isolation valve first and then wipe the live terminal box dry with cloth",
+        "Switch off power at the breaker first, then address the leak and socket safety"
+      ],
+      "answer": 3,
+      "explanation": "Water and mains electricity are a severe shock hazard—always isolate power at the breaker first and keep electrical outlets dry and elevated."
+    }
+  ]
+}

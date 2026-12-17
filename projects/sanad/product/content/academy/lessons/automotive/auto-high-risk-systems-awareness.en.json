@@ -1,0 +1,176 @@
+{
+  "minutes": 14,
+  "recap": "In the workshop safety and main car parts lessons, you learned how to secure a parked car, let hot systems cool down, and separate routine owner checkpoints from specialist assemblies. You also saw how the owner manual uses labels and diagrams to clarify what belongs to owner care. Now you will learn to recognise the highest-risk colour-coded and stored-energy systems fitted to modern vehicles so you always stay well on the safe side of your training.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Knowing what NOT to touch is just as important as knowing how to check your oil. Modern cars pack lethal high-voltage hybrid circuits, explosive pyrotechnic airbag inflators, compressed suspension springs, high-pressure refrigerant lines, and safety-critical hydraulic brake assemblies right next to ordinary maintenance items. Recognising their universal colour codes and warning labels immediately protects you from life-changing injury.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Recognising yellow SRS airbag, orange high-voltage, and pressurised warnings",
+      "body": "Manufacturers use bright standardised colours and warning symbols to mark assemblies restricted to certified specialists. First, bright orange conduit, connectors, and lightning labels identify hybrid and electric vehicle high-voltage circuits. They carry lethal direct current capable of fatal shock or arc-flash burns even when the car is silent and switched off—never pry, probe, cut, or spray water near orange cables, inverters, or traction batteries.\n\nSecond, bright yellow wire looms, plugs, and SRS or AIRBAG trim mark airbags and pyrotechnic seatbelt pretensioners. Fast-burning explosive charges deploy in milliseconds with bone-breaking force, and static or a wrong meter probe can trigger accidental firing.\n\nThird, watch for stored pressure and energy: pressurised air-conditioning pipes cause instant frostbite and harm the atmosphere if vented; compressed suspension coil springs store violent mechanical energy; and direct-injection fuel rails and hydraulic brake lines require strict factory procedures."
+    },
+    {
+      "type": "text",
+      "heading": "Why certified technicians and specialist isolation procedures are essential",
+      "body": "Ordinary owner tools cannot safely disarm high-risk vehicle systems. Servicing hybrid or electric high-voltage assemblies requires accredited training, tested insulated gloves and tools, documented service-plug isolation, and live-dead-live verification—even after shutdown, internal capacitors hold dangerous charge.\n\nLikewise, airbag diagnosis requires factory procedures and strict battery-isolation wait times so backup capacitors discharge. Air-conditioning work legally requires licensed refrigerant recovery machines so gas is never vented. Suspension struts require heavy workshop spring presses, and brake hydraulics demand verified professional bleeding.\n\nWhenever an SRS, hybrid high-voltage, or brake hydraulic warning lights up—or a fault lies near yellow or orange wiring—stop, leave the area untouched, log the exact warning, and hand the car to a qualified or licensed specialist."
+    },
+    {
+      "type": "diagram",
+      "heading": "High-risk vehicle colour codes and professional boundaries",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          { "id": "hv", "label": "Orange cables: hybrid high voltage", "shape": "pipe", "note": "Lethal shock hazard; certified EV tech only" },
+          { "id": "srs", "label": "Yellow looms: SRS airbag circuits", "shape": "box", "note": "Explosive inflator risk; trained tech only" },
+          { "id": "ac", "label": "Pressurised A/C refrigerant lines", "shape": "pipe", "note": "Frostbite and legal rules; licensed recovery" },
+          { "id": "springs", "label": "Coil springs and brake hydraulics", "shape": "cylinder", "note": "Stored energy and stopping safety; workshop" }
+        ],
+        "notes": {
+          "hv": "Deadly even when the vehicle is silent or off.",
+          "srs": "Never probe yellow plugs or lean over modules.",
+          "ac": "Never vent refrigerant gas into the atmosphere.",
+          "springs": "Never undo central strut nuts without a press."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "What to do whenever you encounter a high-risk warning or cable",
+      "items": [
+        "Pause immediately as soon as you spot bright orange cables, yellow SRS plugs, SRS or high-voltage warning lamps, or a damaged pressurised line.",
+        "Keep hands, metal tools, water hoses, and electrical test probes completely clear of the marked zone.",
+        "Switch the vehicle off safely if it is running and step away if you smell burning, hear hissing refrigerant, or see damaged orange insulation after a crash.",
+        "Read the owner manual's safety warning section to confirm the boundary and note the exact dashboard icon or label text.",
+        "Contact an accredited hybrid technician, licensed A/C workshop, or qualified automotive specialist rather than attempting a home fix."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Recognising orange conduit and yellow SRS connectors immediately as strict no-touch zones.",
+        "Referring airbag warning lights, hybrid high-voltage alerts, and A/C refrigerant faults to certified or licensed specialists.",
+        "Keeping pressure washers and spilled liquids completely away from hybrid under-bonnet electronics and orange seals.",
+        "Reading the owner manual's emergency and safety-boundary pages before inspecting a newly purchased car."
+      ],
+      "bad": [
+        "Probing a yellow under-seat airbag connector with a test light or multimeter to clear a dashboard warning.",
+        "Touching, cutting, or prying near orange hybrid cables because the car is switched off and quiet.",
+        "Releasing air-conditioning refrigerant into the open air to inspect a leaking pipe.",
+        "Loosening the centre top nut of a suspension strut without a proper workshop coil-spring compressor."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "If a hybrid or electric vehicle has been in a collision, flooded in deep water, or shows frayed or exposed orange wiring, keep everyone well back and call emergency or specialist recovery services immediately. High-voltage shock and thermal battery hazards cannot be seen or heard before they strike."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "High-voltage circuit",
+          "original": "Hybrid / EV high-voltage system",
+          "meaning": "The orange-marked propulsion electrical system in hybrid and electric vehicles that carries lethal voltage and requires accredited specialists."
+        },
+        {
+          "term": "SRS",
+          "original": "Supplemental Restraint System",
+          "meaning": "The yellow-wired network of crash sensors, control unit, airbags, and pyrotechnic seatbelt pretensioners."
+        },
+        {
+          "term": "Pyrotechnic inflator",
+          "original": "Pyrotechnic airbag inflator",
+          "meaning": "A small explosive gas generator inside an airbag or seatbelt pretensioner designed to inflate or tighten instantaneously in a crash."
+        },
+        {
+          "term": "Refrigerant recovery",
+          "original": "Licensed A/C refrigerant recovery",
+          "meaning": "The legally regulated process of capturing pressurised air-conditioning gas into a sealed machine rather than venting it to the air."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Bright orange cables mark lethal hybrid or EV high voltage, and bright yellow connectors mark explosive SRS airbag circuits.",
+    "Pressurised A/C refrigerant lines, compressed suspension coil springs, and hydraulic brake systems also carry severe hazards.",
+    "Never guess or improvise around these zones; accredited training, insulated gear, and licensed recovery machines are required.",
+    "If a high-risk warning light appears or damage is visible, record the clue calmly and hand the work to a qualified specialist."
+  ],
+  "exercise": {
+    "title": "Handbook safety-boundary and warning-label study",
+    "steps": [
+      "Sit at a desk with your vehicle's owner manual and locate the Safety, Airbags (SRS), Air Conditioning, and—if applicable—Hybrid or EV sections.",
+      "List every airbag and seatbelt pretensioner location shown in your car's cabin diagram so you know where SRS modules sit behind trim panels.",
+      "Read the handbook's warning statements about orange high-voltage assemblies, refrigerant handling, and brake hydraulic faults, noting which professional is required for each.",
+      "Explain aloud in your own words to a friend or into a voice note why a silent, switched-off hybrid car or a disconnected airbag module still carries stored danger."
+    ],
+    "doneWhen": "You have mapped every SRS airbag location in your handbook and can explain clearly why orange high-voltage, yellow SRS, A/C refrigerant, and coil-spring jobs require certified specialists.",
+    "safety": [
+      "Complete this entire exercise using the owner manual only, strictly by reading and explaining.",
+      "Keep all cabin trim panels, under-seat connectors, and under-bonnet covers completely undisturbed.",
+      "Remember that observing and knowing when to call a licensed professional is a core automotive skill."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must a beginner never disturb bright orange corrugated cables under a hybrid bonnet, even when the car is silent and switched off?",
+      "options": [
+        "They carry high-pressure hybrid coolant that stays hot long after shutdown",
+        "They mark lethal high-voltage circuits that can hold stored charge even when off",
+        "Moving the orange sleeves disrupts radio shielding and triggers immobilisers",
+        "Their outer insulation turns brittle quickly and must stay sealed from dust"
+      ],
+      "answer": 1,
+      "explanation": "Orange conduit universally marks high-voltage hybrid and EV wiring; lethal voltage and charged capacitors can still be present when the vehicle is silent or switched off."
+    },
+    {
+      "id": "q2",
+      "question": "While cleaning beneath a front seat, you notice a bright yellow electrical connector clipped to the seat frame. What is it and how should you treat it?",
+      "options": [
+        "A heated-seat power feed—unplug it only after turning the ignition key off",
+        "A power-seat position sensor—check its latch firmly if the seat moves slow",
+        "An SRS airbag or seatbelt pretensioner circuit—leave it completely untouched",
+        "An under-seat cabin speaker plug—wrap loose wire ends with insulating tape"
+      ],
+      "answer": 2,
+      "explanation": "Yellow looms and plugs identify SRS airbag and pretensioner circuits; disturbing or probing them risks accidental deployment or disabling crash protection."
+    },
+    {
+      "id": "q3",
+      "question": "Why must a leaking automotive air-conditioning circuit be handled only with licensed refrigerant recovery equipment?",
+      "options": [
+        "Pressurised gas causes instant frostbite and harms the atmosphere if vented",
+        "Open refrigerant vapour ignites readily whenever the radiator cooling fan runs",
+        "Venting gas draws engine oil out of the compressor and seizes the drive belt",
+        "Only licensed machines can pressurise the pipes high enough to locate leaks"
+      ],
+      "answer": 0,
+      "explanation": "A/C systems hold pressurised refrigerant that can freeze skin and eyes on release and harms the environment; licensed technicians recover it into sealed cylinders."
+    },
+    {
+      "id": "q4",
+      "question": "Why should a beginner never loosen the centre top nut of a coil-spring suspension strut with ordinary hand tools?",
+      "options": [
+        "The centre nut is factory-welded and snaps the piston shaft if turned cold",
+        "Loosening it releases pressurised hydraulic oil straight out of the damper",
+        "The strut top mount contains the steering angle sensor that loses alignment",
+        "The compressed coil spring stores violent energy that can launch parts"
+      ],
+      "answer": 3,
+      "explanation": "Compressed suspension springs hold enough stored energy to cause fatal impact injuries if the top retainer nut is loosened without a rated workshop compressor."
+    },
+    {
+      "id": "q5",
+      "question": "An SRS airbag warning light stays lit on the dashboard after starting the engine. What is the right action?",
+      "options": [
+        "Disconnect the auxiliary battery briefly to see whether the warning clears",
+        "Leave all SRS wiring untouched and have a trained technician inspect the fault",
+        "Check the yellow connectors under both front seats to ensure they clicked shut",
+        "Continue normal driving until the next oil service if the horn still works"
+      ],
+      "answer": 1,
+      "explanation": "An illuminated SRS lamp means crash-protection systems may not deploy properly in a collision and require safe diagnosis by a trained technician."
+    }
+  ]
+}

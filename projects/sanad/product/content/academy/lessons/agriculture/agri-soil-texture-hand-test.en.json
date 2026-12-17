@@ -1,0 +1,188 @@
+{
+  "minutes": 12,
+  "recap": "",
+  "objectiveBlocks": [1, 2, 6],
+  "intro": "Before planting a crop or planning how often to irrigate, you need to know what kind of soil sits under your boots. Soil texture—the natural mix of sand, silt, and clay particles—controls how quickly water soaks in, how long moisture stays near plant roots, and how easily air reaches those roots. Best of all, you can judge soil texture reliably in minutes using nothing more than clean water and your own hands.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What sand, silt, and clay feel like",
+      "body": "Every mineral soil is a blend of three particle sizes. Sand grains are the largest: they feel rough and gritty between your fingers, leave wide air spaces, and let water drain away rapidly. Silt particles are medium-sized and feel silky or floury when wet, holding moisture better than sand.\n\nClay particles are microscopic flat plates that feel sticky and smooth when moist and bake hard when dry. Clay holds plenty of water and nutrients, yet drains slowly and can suffocate roots if overwatered. Loam—a balanced mix of sand, silt, and clay—is prized by growers because it drains excess water while holding steady moisture and air."
+    },
+    {
+      "type": "order",
+      "heading": "How to run the hand feel and ribbon test",
+      "items": [
+        "Scrape away dry leaves or surface crust, then scoop a small handful of soil from the root zone below the surface and pick out stones and twigs.",
+        "Add drops of clean water gradually while kneading the soil in your palm until it feels like moist modelling clay—wet enough to shape, not dripping mud.",
+        "Squeeze the moist soil into a ball: if it crumbles immediately and feels sharply gritty, your soil is mostly sand.",
+        "If it holds a ball, gently push the soil upward between your thumb and forefinger to press out a thin flat ribbon. A short ribbon that breaks almost at once points to sandy loam; a medium ribbon that feels smooth or slightly gritty points to loam; a long, glossy, flexible ribbon that holds together strongly points to clay."
+      ],
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Close view of two clean hands lifting a small handful of dark soil from just below the surface in a garden bed, stones and dry leaves set aside on a cloth, thin gloves nearby.", "alt": "Hands lifting a small soil sample from a garden bed below the surface." } },
+        { "step": 1, "picture": { "brief": "Top-down view of two hands kneading moist brown soil in a palm while water drops fall from fingers of the other hand, soil forming a soft ball that does not drip.", "alt": "Hands kneading moist soil into a soft ball with water drops." } },
+        { "step": 3, "picture": { "brief": "Close view of a thumb and forefinger pressing a thin ribbon of moist soil outward above a palm, side light showing ribbon length and smooth surface, clean hands.", "alt": "Thumb and forefinger pressing a thin ribbon of moist soil above a palm." } }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "What your result means for watering and soil care",
+      "body": "Sandy soil drains fast, so plants need shorter, more frequent watering pulses and generous additions of mature compost to help the soil hold moisture and nutrients. Clay soil absorbs water slowly and stays damp longer; watering it too fast causes runoff and puddling, so slower, well-spaced irrigation works far better.\n\nWhatever your texture, you cannot realistically change sand into clay by dumping truckloads of another mineral soil—mixing pure sand into clay can actually set like weak concrete. Instead, steadily adding mature organic matter such as compost or well-rotted manure improves every texture by helping sandy soil hold water and helping clay soil form crumbly, airy clusters."
+    },
+    {
+      "type": "warning",
+      "body": "Avoid digging, ploughing, or walking heavily across wet clay soil. Working sticky clay while saturated crushes its tiny air pores into dense, brick-hard clods that take seasons to recover. Wait until a squeezed handful crumbles lightly when poked with a finger before cultivating."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Test soil from the actual root zone in more than one spot across your plot.",
+        "Improve both sandy and clay soils gradually with mature compost and protective surface mulch.",
+        "Match irrigation speed and frequency to how quickly your soil absorbs and holds water."
+      ],
+      "bad": [
+        "Judging the whole field from dry, wind-blown dust sitting on the very top surface.",
+        "Pouring builder's sand into heavy clay soil to loosen it, which often makes compaction worse.",
+        "Tilling or walking heavily on wet clay soil right after rain or heavy irrigation."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How soil observations connect",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "sample", "label": "Root-zone sample", "kind": "source" },
+          { "id": "feel", "label": "Moist feel", "kind": "sensor" },
+          { "id": "ribbon", "label": "Ribbon behaviour", "kind": "sensor" },
+          { "id": "care", "label": "Water and soil care", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "sample", "to": "feel", "kind": "signal" },
+          { "from": "feel", "to": "ribbon", "kind": "signal" },
+          { "from": "ribbon", "to": "care", "kind": "signal" }
+        ],
+        "notes": {
+          "sample": "Compare more than one representative place.",
+          "feel": "Notice gritty, silky, and sticky sensations.",
+          "ribbon": "Observe how well the moist soil holds together.",
+          "care": "Use the result to guide observation, not a guessed schedule."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Read texture in the root zone over time",
+      "body": "A hand-test result becomes more useful when it is tied to a place and repeated under similar conditions. Choose representative spots away from an unusual compost heap, a path, or a leaking fitting. Clear only the loose surface cover and take a small root-zone sample without damaging nearby plants. Record the location, recent rain or irrigation, and whether the sample began dry, moist, or sticky. Those conditions explain why the same soil can behave differently between visits.\n\nCompare the moist feel and ribbon behaviour with what happens to water afterward. Gritty soil that falls apart may accept water quickly yet leave the deeper root zone dry sooner. A smooth, cohesive sample may spread moisture more slowly and hold it longer, while a dense wet mass can leave too little air around roots. These are tendencies to investigate, not a schedule calculated from touch alone. Watch infiltration, runoff, and the persistence of puddles from a safe distance and add those observations to the texture note.\n\nLook for differences across the plot before choosing one care approach. A sandy strip beside a clay-rich patch can produce different plant signals on the same day. Keep samples and notes separate, and repeat the simple test in each marked place rather than averaging them into an imaginary soil. Photograph the surface condition and any surface cover so later comparisons include changes in shade, mulch, and compaction.\n\nChoose improvements that protect structure. Mature compost and suitable surface cover can gradually support aggregation and biological activity in contrasting textures, while working saturated clay can destroy the pores you are trying to preserve. Wait for a workable condition before cultivation and avoid adding a mineral material merely to force a quick texture change. Discuss persistent poor infiltration or root stress with an experienced local grower, bringing the location notes and water observations. The aim is an evidence-based care decision, not a label applied once and forgotten."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Soil texture",
+          "original": "Soil texture",
+          "meaning": "The natural proportion of sand, silt, and clay particles in a soil."
+        },
+        {
+          "term": "Loam",
+          "original": "Loam",
+          "meaning": "A balanced soil blend of sand, silt, and clay that drains well while holding moisture and air."
+        },
+        {
+          "term": "Ribbon test",
+          "original": "Soil ribbon test",
+          "meaning": "A simple hand test that estimates clay content by pressing moist soil between thumb and finger."
+        },
+        {
+          "term": "Organic matter",
+          "original": "Organic matter / Compost",
+          "meaning": "Decomposed plant and natural material that improves water retention, drainage, and soil life."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Soil texture is determined by the balance of gritty sand, silky silt, and sticky clay particles.",
+    "The moist ball and thumb-forefinger ribbon test quickly shows whether your soil leans sandy, loamy, or clayey.",
+    "Sandy soil needs shorter, more frequent watering; clay soil needs slower, spaced watering so water can soak in without puddling.",
+    "Adding mature compost improves every soil texture; never mix raw sand into clay or dig clay while wet."
+  ],
+  "exercise": {
+    "title": "Two-spot hand texture check",
+    "steps": [
+      "Pick two different spots in your garden, farm plot, or yard and brush away surface mulch or dry crust.",
+      "Take a small handful of soil from just beneath the surface at the first spot, remove pebbles, and moisten it drop by drop until pliable.",
+      "Try forming a ball and pressing a ribbon between your thumb and forefinger, noting whether the soil feels gritty, silky, or sticky and how easily the ribbon breaks.",
+      "Repeat at the second spot and record both results in a notebook so you know whether different parts of your land need different watering habits."
+    ],
+    "doneWhen": "You have tested two real soil samples by hand, classified each as sandy, loamy, or clay-rich, and noted how that affects watering.",
+    "safety": [
+      "Remove sharp gravel, glass shards, or thorns from soil samples carefully before kneading them in your bare hand, or wear thin snug gloves.",
+      "Wash hands thoroughly with soap and clean water after handling outdoor soil, especially if animals visit the area.",
+      "Do not sample soil right beside chemical storage areas or fuel drips."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "During the moist hand test, your soil feels gritty and immediately falls apart when you try to squeeze it into a ball. What texture is it mostly?",
+      "options": [
+        "Heavy clay",
+        "Sandy soil",
+        "Pure compost",
+        "Waterlogged silt"
+      ],
+      "answer": 1,
+      "explanation": "Coarse sand particles feel gritty and lack the cohesive stickiness needed to hold a firm ball or ribbon."
+    },
+    {
+      "id": "q2",
+      "question": "What does a long, smooth, glossy ribbon pressed out between your thumb and forefinger tell you about the soil?",
+      "options": [
+        "It contains a high proportion of clay",
+        "It is almost pure coarse sand",
+        "It contains no water at all",
+        "It will drain water faster than gravel"
+      ],
+      "answer": 0,
+      "explanation": "Fine clay particles bind tightly when moist, allowing the soil to stretch into a long, cohesive ribbon."
+    },
+    {
+      "id": "q3",
+      "question": "What is the safest, most effective way to improve both sandy soil and heavy clay soil over time?",
+      "options": [
+        "Pour raw builder's sand into clay and gravel into sand",
+        "Steadily add mature organic matter such as compost and keep soil covered with mulch",
+        "Plough the soil repeatedly while it is soaking wet",
+        "Flood the soil daily until a hard crust forms"
+      ],
+      "answer": 1,
+      "explanation": "Mature compost helps sandy soils retain moisture and helps clay soils form loose, airy crumbs without risking compaction."
+    },
+    {
+      "id": "q4",
+      "question": "Why should you avoid digging or walking heavily on wet clay soil?",
+      "options": [
+        "Wet clay turns instantly into sand",
+        "Working saturated clay crushes air spaces and forms dense, hard clods as it dries",
+        "Wet clay dissolves organic compost immediately",
+        "Plant roots prefer completely airless soil"
+      ],
+      "answer": 1,
+      "explanation": "Saturated clay smears easily, destroying soil structure and leaving rock-hard lumps that block roots and drainage."
+    },
+    {
+      "id": "q5",
+      "question": "How should watering habits generally differ between sandy soil and clay soil?",
+      "options": [
+        "Sandy soil needs shorter, more frequent watering; clay soil needs slower, well-spaced watering",
+        "Clay soil should be flooded rapidly every hour",
+        "Sandy soil never needs irrigation",
+        "Both soils always absorb water at the exact same speed"
+      ],
+      "answer": 0,
+      "explanation": "Water runs through sand quickly, whereas clay takes in water slowly and holds it much longer."
+    }
+  ]
+}

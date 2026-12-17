@@ -1,0 +1,1323 @@
+#!/usr/bin/env bash
+# Workflow engine. Run "bash scripts/wf.sh help" for the commands.
+# Needs only bash and git, so it runs in Git Bash on Windows and on Linux.
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT" || exit 1
+# shellcheck disable=SC1091
+source "$ROOT/workflow.conf"
+WT_ROOT="$ROOT/.wt"
+LOCK="$WT_ROOT/.lock"
+HAVE_LOCK=""
+
+die() { echo "ERROR: $*" >&2; exit 1; }
+say() { echo "[workflow] $*"; }
+now() { date '+%Y-%m-%d %H:%M'; }
+
+# Commits work even when the computer has no git name set up.
+if [ -z "$(git config user.email 2>/dev/null)" ]; then
+  export GIT_AUTHOR_NAME="Agent Workflow" GIT_AUTHOR_EMAIL="agent-workflow@localhost"
+  export GIT_COMMITTER_NAME="Agent Workflow" GIT_COMMITTER_EMAIL="agent-workflow@localhost"
+fi
+
+# ---------- lock: parallel workers take turns writing to the main folder ----------
+lock() {
+  local i=0
+  mkdir -p "$WT_ROOT"
+  until mkdir "$LOCK" 2>/dev/null; do
+    local owner; owner="$(cat "$LOCK/pid" 2>/dev/null || true)"
+    if [ -n "$owner" ] && ! kill -0 "$owner" 2>/dev/null; then rm -rf "$LOCK"; continue; fi
+    i=$((i + 1)); [ "$i" -gt 120 ] && die "Another step held the lock for 2 minutes ($LOCK)."
+    sleep 1
+  done
+  echo $$ > "$LOCK/pid"; HAVE_LOCK=1
+}
+unlock() { [ -n "$HAVE_LOCK" ] && rm -rf "$LOCK"; HAVE_LOCK=""; }
+trap unlock EXIT
+
+# ---------- helpers ----------
+valid_name() { [[ "$1" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || die "Use lowercase letters, numbers and dashes: '$1'"; }
+
+set_paths() { # project [task]
+  [ -n "${1:-}" ] || die "Which project?"
+  valid_name "$1"; P="$1"; PDIR="projects/$P"; PRODUCT="$PDIR/product"
+  [ -d "$PDIR" ] || die "No project '$P'. Create it: bash scripts/wf.sh new $P"
+  if [ $# -gt 1 ]; then
+    valid_name "$2"; T="$2"; TDIR="$PDIR/tasks/$T"; WT="$WT_ROOT/$P-$T"; BRANCH="task/$P/$T"
+    [ -d "$TDIR" ] || die "No task '$T' in project '$P'."
+  fi
+}
+
+load_state() { # task dir
+  STATUS="planned"; ROUND=0; FAILED_REVIEWS=0; TASK_WORKER=""; TASK_MODEL=""; COMMIT=""; PID=""; UPDATED=""
+  # shellcheck disable=SC1090,SC1091
+  [ -f "$1/state" ] && source "$1/state"
+  return 0
+}
+save_state() {
+  UPDATED="$(now)"
+  {
+    echo "STATUS=\"$STATUS\""; echo "ROUND=$ROUND"; echo "FAILED_REVIEWS=$FAILED_REVIEWS"
+    echo "TASK_WORKER=\"$TASK_WORKER\""; echo "TASK_MODEL=\"$TASK_MODEL\""; echo "COMMIT=\"$COMMIT\""; echo "PID=\"$PID\""
+    echo "UPDATED=\"$UPDATED\""
+  } > "$TDIR/state"
+}
+
+write_status() ( # writes the summary page for project $P; a subshell, so it cannot change the current task's state
+  local d t title total=0 ok=0 report review word s
+  for d in "$PDIR"/tasks/*/; do
+    [ -d "$d" ] || continue
+    total=$((total + 1)); load_state "${d%/}"; [ "$STATUS" = approved ] && ok=$((ok + 1))
+  done
+  {
+    echo "# $P: status"; echo
+    echo "**$ok of $total tasks approved.** Updated $(now)."; echo
+    now_section
+    echo "[Accounts](ACCOUNTS.md) | [Plan](PLAN.md) | [Finished product](product/) | [Handoff note](HANDOFF.md) | [Usage](USAGE.md)"; echo
+    echo "## All tasks"; echo
+    echo "| Task | Status | Worker | Rounds | Latest report | Latest review | Final commit |"
+    echo "|---|---|---|---|---|---|---|"
+    for d in "$PDIR"/tasks/*/; do
+      [ -d "$d" ] || continue
+      d="${d%/}"; t="$(basename "$d")"; load_state "$d"
+      title="$(sed -n 's/^# *//p;/^# /q' "$d/BRIEF.md" | head -n 1 | tr '|' '/')"
+      case "$STATUS" in
+        planned) word="Not started" ;;
+        running) word="Worker busy" ;;
+        github) word="Worker busy on GitHub" ;;
+        review) word="Waiting for review" ;;
+        changes) word="Sent back for edits" ;;
+        conflict) word="Overlaps another task; sent back" ;;
+        failed) word="Worker run failed" ;;
+        approved) word="**Approved**" ;;
+        *) word="$STATUS" ;;
+      esac
+      report="-"; review="-"
+      for s in $(seq 1 "$ROUND"); do
+        [ -f "$d/round-$s/REPORT.md" ] && report="[round $s](tasks/$t/round-$s/REPORT.md)"
+        [ -f "$d/round-$s/REVIEW.md" ] && review="[round $s](tasks/$t/round-$s/REVIEW.md)"
+      done
+      echo "| [$t](tasks/$t/BRIEF.md) $title | $word | ${TASK_WORKER:--}${TASK_MODEL:+ ($TASK_MODEL)} | $ROUND | $report | $review | ${COMMIT:+\`$COMMIT\`} |"
+    done
+  } > "$PDIR/STATUS.md"
+)
+
+# Opus fixer rounds of the current task so far (BY-REVIEWER rounds); capped by MAX_FIXES.
+fixes_used() { local n; n="$(ls -d "$TDIR"/round-*/BY-REVIEWER 2>/dev/null | wc -l)"; echo "${n// /}"; }
+
+# Dependencies of a task, from the "Depends on:" line of its brief.
+task_deps() { sed -n 's/^Depends on: *//p' "$1/BRIEF.md" | head -n 1 | tr ',' ' '; }
+
+# The short part at the top of STATUS.md (the owner's request, 16 December 2026): the one place to read what is
+# happening now. Rebuilt with STATUS.md after every step. Runs inside write_status's subshell.
+now_section() {
+  local d t n w lines="" ready="" ready_pc="" dep ok2 holder
+  for d in "$PDIR"/tasks/*/; do
+    d="${d%/}"; t="$(basename "$d")"; load_state "$d"
+    case "$STATUS" in
+      approved) continue ;;
+      planned)
+        ok2=1
+        for dep in $(task_deps "$d"); do
+          [ -f "$PDIR/tasks/$dep/state" ] && grep -q '^STATUS="approved"' "$PDIR/tasks/$dep/state" || { ok2=""; break; }
+        done
+        if [ -f "$d/WAITS-FOR-OWNER" ]; then lines="$lines- **$t**: not started; **waits for the owner:** $(head -n 1 "$d/WAITS-FOR-OWNER" | cut -c1-200)"$'\n'
+        elif [ -n "$ok2" ]; then
+          if [ "$(sed -n 2p "$d/SENIOR-TESTER" 2>/dev/null | tr -d ' \r')" = report-only ]; then ready_pc="$ready_pc $t"; else ready="$ready $t"; fi
+        fi; continue ;;
+      github) w="running on GitHub (automatic worker and tester loop)" ;;
+      running) w="worker busy on the computer" ;;
+      review) w="waiting for review" ;;
+      changes) w="review asked for changes" ;;
+      conflict) w="overlaps main; merge fix due" ;;
+      failed) w="worker run failed" ;;
+      *) w="$STATUS" ;;
+    esac
+    TDIR="$d"; n="$(fixes_used)"
+    w="$w; round $ROUND; Opus fixes used $n of ${MAX_FIXES:-3}; last change $UPDATED"
+    [ -f "$d/round-$ROUND/STUCK" ] && grep -q "^$STATUS $ROUND:" "$d/round-$ROUND/STUCK" &&
+      w="$w. **Waiting:** $(cut -d: -f2- "$d/round-$ROUND/STUCK" | head -n 1 | sed 's/^ *//' | cut -c1-200)"
+    lines="$lines- **$t**: $w"$'\n'
+  done
+  holder="none"
+  [ -f "$PDIR/ORCHESTRATOR.lock" ] && holder="$(sed -n 's/^NAME=//p' "$PDIR/ORCHESTRATOR.lock") since $(sed -n 's/^SINCE=//p' "$PDIR/ORCHESTRATOR.lock") UTC"
+  echo "## Now"; echo
+  if [ -n "$lines" ]; then printf '%s' "$lines"; else echo "- Nothing is running or waiting."; fi
+  echo "- **Can start on GitHub** (dependencies approved, not started):${ready:- none}"
+  echo "- **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on):${ready_pc:- none}"
+  echo "- **Orchestrator session:** $holder"
+  echo
+}
+
+# Commits only this project's records. Call while holding the lock.
+# Rebuilds USAGE.md (time and Gemini allowance per round, the owner's request of 15 December 2026) and prints this round's line.
+usage_note() { local py; py="$(command -v python3 || command -v python)" && "$py" -I "$ROOT/scripts/usage.py" "$PDIR" "$T" "$ROUND" 2>/dev/null; return 0; }
+
+commit_records() { # message
+  write_status
+  git add -- "$PDIR" || return 1
+  git diff --cached --quiet -- "$PDIR" || git commit -q -m "$1" -- "$PDIR"
+  push_main
+}
+
+# Effort level (OpenCode "variant") for a model: its entry in OPENCODE_VARIANTS ("model=variant ..."), else OPENCODE_VARIANT.
+variant_for() { # model
+  local e
+  for e in ${OPENCODE_VARIANTS:-}; do [ "${e%%=*}" = "$1" ] && { printf '%s' "${e#*=}"; return; }; done
+  printf '%s' "${OPENCODE_VARIANT:-}"
+}
+
+# ---------- records on GitHub (the owner's rule, 15 December 2026) ----------
+# The records live on GitHub's main, so the computer can be closed: GitHub (.github/workflows/records.yml, "gh-records")
+# collects finished rounds, sends them for review, acts on the review and starts the next round. Every commit of
+# records is pushed at once, after taking in what GitHub recorded meanwhile. WF_NO_PUSH=1 turns this off.
+on_runner() { [ "${GITHUB_ACTIONS:-}" = true ]; }
+has_origin() { [ -z "${WF_NO_PUSH:-}" ] && git remote get-url origin >/dev/null 2>&1; }
+records_on_github() { has_origin && [ -f "$ROOT/.github/workflows/records.yml" ]; }
+remote_has() { git ls-remote --exit-code -q origin "refs/heads/$1" >/dev/null 2>&1; }
+notes_file() { echo "$TDIR/github.env"; } # upload notes of the round running on GitHub; kept in git
+
+# Takes in main from GitHub. Call while holding the lock. On this computer it takes in records only: a change to the
+# scripts is never pulled in while a command runs (bash reads its script while running); pull it when nothing runs.
+sync_main() {
+  local c
+  if ! git fetch -q origin main 2>/dev/null; then remote_has main && return 1; return 0; fi # no main there yet: push it
+  git merge-base --is-ancestor FETCH_HEAD HEAD && return 0
+  if ! on_runner && ! git diff --quiet HEAD...FETCH_HEAD -- . ':(exclude)projects'; then
+    say "main on GitHub has new workflow files. Pull it when no command runs: git pull --no-edit origin main"; return 1
+  fi
+  if ! git merge -q --no-edit FETCH_HEAD >/dev/null 2>&1; then
+    c="$(git diff --name-only --diff-filter=U)"
+    if [ -n "$c" ] && ! grep -qvE '(^|/)(STATUS|USAGE)\.md$' <<< "$c"; then
+      # Only the summary pages differ: they are rebuilt below.
+      # shellcheck disable=SC2086
+      git checkout -q --theirs -- $c && git add -- $c && git commit -q --no-edit || { git merge --abort; return 1; }
+    else git merge --abort 2>/dev/null; say "main on GitHub and here changed the same records: $c"; return 1; fi
+  fi
+  if [ -n "${PDIR:-}" ]; then write_status; git add -- "$PDIR/STATUS.md"; git diff --cached --quiet || git commit -q -m "[$P] summary page rebuilt"; fi
+  return 0
+}
+
+push_main() {
+  has_origin || return 0
+  [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || return 0
+  local i
+  for i in 1 2 3 4 5; do
+    sync_main || return 0
+    git push -q origin HEAD:refs/heads/main 2>/dev/null && return 0
+    sleep $((i * 3))
+  done
+  say "Could not push main to GitHub. It goes with the next push."; return 0
+}
+
+# Keeps the task branch on GitHub, so that GitHub can carry on with it, and takes in a newer one from there.
+push_task() { has_origin && git show-ref -q --verify "refs/heads/$BRANCH" && git push -q --force origin "$BRANCH:refs/heads/$BRANCH" 2>/dev/null; return 0; }
+sync_task() {
+  has_origin || return 0
+  local r l
+  git fetch -q origin "refs/heads/$BRANCH" 2>/dev/null || return 0
+  r="$(git rev-parse FETCH_HEAD)"
+  if ! git show-ref -q --verify "refs/heads/$BRANCH"; then git branch -q "$BRANCH" "$r"; return 0; fi
+  l="$(git rev-parse "$BRANCH")"
+  [ "$l" != "$r" ] && git merge-base --is-ancestor "$l" "$r" || return 0
+  if [ -d "$WT" ]; then git -C "$WT" merge -q --ff-only "$r"; else git branch -q -f "$BRANCH" "$r"; fi
+}
+
+# Upload notes for a round started before they were kept in git (or on another machine): rebuilt from its start commit.
+notes_from_start() {
+  local ref="refs/github-starts/$P/$T" s before base start
+  git fetch -q origin "+refs/heads/cloud/$P/$T/r$ROUND/start:$ref" 2>/dev/null || return 1
+  s="$(git rev-parse "$ref")"; before="$(git rev-parse "$s^")"
+  if git rev-parse -q --verify "$before^2" >/dev/null; then base="$(git rev-parse "$before^2")"; start="$(git rev-parse "$before^1")"
+  else base="$(git merge-base "$before" HEAD 2>/dev/null || git rev-parse HEAD)"; start="$before"; fi
+  [ -n "$COMMIT" ] && git merge-base --is-ancestor "$COMMIT" "$before" 2>/dev/null && start="$(git rev-parse "$COMMIT")"
+  { echo "BASE=$base"; echo "BEFORE=$before"; echo "START=$start"; echo "SENT=\"$(git log -1 --format=%ci "$s")\""
+    echo "AUTO=$(git show "$s:.handoff/job.env" 2>/dev/null | tr -d '\r' | sed -n 's/^AUTO=//p')"; } > "$(notes_file)"
+}
+
+# The worker's copy, made from the task branch (from GitHub, or at the round's start commit) when it is missing.
+ensure_worktree() { # start commit
+  [ -d "$WT" ] && return 0
+  git worktree prune
+  git show-ref -q --verify "refs/heads/$BRANCH" || git fetch -q origin "+refs/heads/$BRANCH:refs/heads/$BRANCH" 2>/dev/null ||
+    git branch -q "$BRANCH" "$1" || return 1
+  git worktree add -q "$WT" "$BRANCH"
+}
+
+# Tells whoever follows the review queue (a pull request this project's Claude thread watches) that something is due.
+ring() { # message
+  local pr="${REVIEW_QUEUE_PR:-}"
+  [[ "$pr" =~ ^[0-9]+$ ]] && on_runner && command -v gh >/dev/null || { say "$1"; return 0; }
+  gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$pr/comments" -f body="$1" >/dev/null 2>&1 || say "Could not post to the review queue: $1"
+}
+
+# A report-only (lesson) round back from GitHub: failed checks or TESTER-VERDICT: FAIL send it back to the worker by
+# itself, up to 3 times since the last review. Returns 0 when it sent the round back, 1 when it is ready for review.
+# Call without the lock. Used by "auto" on the computer and by "gh-records" on GitHub.
+lesson_decide() {
+  local rd="$TDIR/round-$ROUND" k sent=0
+  LESSON_FAIL=""
+  grep -qs '^RESULT: FAILED' "$rd/PRECHECK.md" && LESSON_FAIL="the automatic checks failed"
+  grep -qs '^TESTER-VERDICT: FAIL' "$rd/FINDINGS.md" && LESSON_FAIL="${LESSON_FAIL:+$LESSON_FAIL, and }the tester found problems"
+  for ((k = 1; k < ROUND; k++)); do
+    [ -f "$TDIR/round-$k/REVIEW.md" ] && sent=0; [ -f "$TDIR/round-$k/TESTER-SENT-BACK" ] && sent=$((sent + 1))
+  done
+  if [ -n "$LESSON_FAIL" ] && [ "$sent" -lt 3 ]; then
+    say "Round $ROUND: $LESSON_FAIL. Back to the worker automatically (tester send-back $((sent + 1)) of 3)."
+    lock; echo "$LESSON_FAIL" > "$rd/TESTER-SENT-BACK"; STATUS="changes"; save_state
+    commit_records "[$P/$T] round $ROUND: sent back by the tester"; unlock
+    return 0
+  fi
+  return 1
+}
+
+# ---------- commands ----------
+cmd_apply() { # copies the supervisor model from workflow.conf to where Claude Code reads it (start.ps1 passes the orchestrator's)
+  local v
+  for v in "$ORCHESTRATOR_MODEL" "$ORCHESTRATOR_EFFORT" "$SUPERVISOR_MODEL" "$SUPERVISOR_EFFORT"; do
+    [[ "$v" =~ ^[A-Za-z0-9._-]+$ ]] || die "Bad model or effort value in workflow.conf: '$v'"
+  done
+  sed -i -E "s/^model: .*/model: $SUPERVISOR_MODEL/; s/^effort: .*/effort: $SUPERVISOR_EFFORT/" .claude/agents/supervisor.md
+  say "Orchestrator: $ORCHESTRATOR_MODEL ($ORCHESTRATOR_EFFORT). Supervisor: $SUPERVISOR_MODEL ($SUPERVISOR_EFFORT). Worker: $WORKER ${WORKER_MODEL:-(default model)}."
+}
+
+cmd_new() {
+  [ -n "${1:-}" ] || die "Usage: new <project>"
+  valid_name "$1"
+  [ -e "projects/$1" ] && die "projects/$1 already exists."
+  mkdir -p "projects/$1/tasks" "projects/$1/product"
+  cp templates/ACCOUNTS.md templates/PLAN.md "projects/$1/"
+  touch "projects/$1/product/.gitkeep" "projects/$1/tasks/.gitkeep"
+  set_paths "$1"; lock; commit_records "[$P] project created"; unlock
+  say "Created projects/$1"
+}
+
+cmd_task() {
+  [ $# -eq 2 ] || die "Usage: task <project> <NN-task-name>"
+  set_paths "$1"; valid_name "$2"
+  [ -e "$PDIR/tasks/$2" ] && die "Task '$2' already exists."
+  mkdir -p "$PDIR/tasks/$2"; cp templates/BRIEF.md "$PDIR/tasks/$2/BRIEF.md"
+  say "Fill in $PDIR/tasks/$2/BRIEF.md"
+}
+
+build_prompt() { # round, conflicted files
+  cat templates/WORKER-RULES.md
+  # Gemini in edits mode and OpenCode cannot run commands: any attempt ends the run (seen 15 December 2026).
+  # The one exception: on GitHub, a model named in GITHUB_WORKER_CHECKS may type wf-check (the owner's rule, 15 December 2026).
+  if worker_runs_checks; then
+    echo; echo "# IN THIS RUN YOU MAY RUN ONE COMMAND: wf-check"
+    echo "Type exactly \`wf-check\` and nothing else: no options, no \`cd\`, no \`2>&1\`, nothing before or after it. Any other command (git, npm, a test, a script) ends your run at once and your work is lost."
+    echo "wf-check copies the product folder as it is at that moment and runs the same checks the supervisor relies on: install, typecheck, lint, test (the senior tester's tests included) and build. They take a few minutes. If it prints \"Still running\", type \`wf-check\` again to wait for the result."
+    echo "This replaces rule 5 above. When your changes are written, run wf-check. Fix every failure your work causes and run it again, until it passes or what is left is not yours to fix. A failing test that a review below says is wrong: follow the review. Under \"Checks\" in REPORT.md, copy the result lines (the lines starting with - and RESULT) of your last wf-check run, and explain every failure that is left."
+  elif [ "$TASK_WORKER" = opencode ] || { [ "$TASK_WORKER" = agy ] && [[ " ${AGY_ARGS_GOOGLE:-} ${AGY_ARGS_APIKEY:-} " == *" accept-edits "* ]]; }; then
+    echo; echo "# IN THIS RUN YOU CANNOT RUN ANY COMMAND"
+    echo "Not git (not even \`git status\`), not npm, not a test, not a script. Trying one ends your run at once and your work is lost. This replaces rule 5 above: do not run the checks. Read and write files only, then write both hand-off files. Under \"Checks\" in REPORT.md, list the checks you could not run; the supervisor runs them and gives you the exact errors."
+  fi
+  local here="$WT"; command -v cygpath >/dev/null && here="$(cygpath -m "$WT")"
+  echo; echo "Product folder (the only place you may change): $PRODUCT"
+  echo "Its full path: $here/$PRODUCT"
+  echo; echo "Save the two hand-off files at exactly these full paths. Copy them as written; do not build them with \"..\":"
+  echo "- $here/.handoff/REPORT.md"
+  echo "- $here/.handoff/LOGBOOK.md"
+  echo "Only if a file must be deleted or renamed, also save its old path, one per line and starting with $PRODUCT/, in $here/.handoff/DELETE.txt"
+  if [ -n "$resume" ]; then
+    echo; echo "---"; echo "# CONTINUE UNFINISHED WORK"
+    echo "An earlier run of this task stopped before its report was saved. Its files are already in the product folder, untested. Do not start over: check every one against the brief, fix mistakes, add what is missing, then write both hand-off files. The log book must list all of these files as well as any you change now:"
+    echo; git -C "$WT" status --porcelain -uall -- "$PRODUCT"
+  fi
+  if tester_report_only; then
+    echo; echo "# A TESTER READS YOUR WORK"
+    echo "After your round, a second model reads what you wrote, answers the quizzes without the key, and reports wrong facts, unclear steps, unsafe advice and broken rules to the supervisor. It changes nothing. Write so that a careful reader finds nothing to report."
+  elif [ -n "$(senior_tester)" ]; then
+    echo; echo "# TESTS BY THE SENIOR TESTER"
+    echo "After your round, a senior tester writes extra tests in $PRODUCT/${TESTER_DIR:-tests/unit/senior}/$T/. Do not change or delete them unless a review tells you to; make the product pass them. Build carefully for unusual input (units written in different ways, Arabic and Persian digits, decimal commas, empty or very long text, other users' data, AI answers that are wrong or missing)."
+  fi
+  echo; echo "---"; echo "# YOUR TASK"; echo; cat "$TDIR/BRIEF.md"
+  # Reviews and errors come before the long plan: some workers read only the first part of a long file at once.
+  local s
+  # A lesson round the tester sent back (wf.sh auto): its findings and draft edits come first.
+  s=$(($1 - 1))
+  if [ "$s" -ge 1 ] && [ -f "$TDIR/round-$s/TESTER-SENT-BACK" ]; then
+    echo; echo "---"; echo "# THE TESTER SENT YOUR EARLIER WORK BACK (round $s)"
+    echo "Your earlier work is already in the product folder. A tester read it and found the problems below. Fix every high and medium problem. The draft edits in SUGGESTED-CHANGES.md show the tester's proposal: apply a draft when it is right, or fix the problem in a better way; ignore a draft only when it is wrong, and say why in REPORT.md. In REPORT.md, list every problem number (P1, P2, ...) and what you did about it."
+    grep -qs '^RESULT: FAILED' "$TDIR/round-$s/PRECHECK.md" || echo "The automatic checks passed on that round."
+    echo; cat "$TDIR/round-$s/FINDINGS.md" 2>/dev/null
+    [ ! -s "$TDIR/round-$s/SUGGESTED-CHANGES.md" ] || { echo; echo "## SUGGESTED-CHANGES.md"; echo; cat "$TDIR/round-$s/SUGGESTED-CHANGES.md"; }
+  fi
+  for s in $(seq $(($1 - 1)) -1 1); do
+    if grep -qs '^RESULT: FAILED' "$TDIR/round-$s/PRECHECK.md"; then
+      echo; echo "---"; echo "# AUTOMATIC CHECKS FAILED ON YOUR EARLIER WORK (round $s)"
+      echo "Your earlier work is already in the product folder. Fix the cause of every error below:"; echo
+      cat "$TDIR/round-$s/PRECHECK.md"
+      if tests_tester && [ -f "$TDIR/round-$s/FINDINGS.md" ] && [ ! -f "$TDIR/round-$s/REVIEW.md" ]; then
+        echo; echo "---"; echo "# THE SENIOR TESTER'S FINDINGS ON YOUR EARLIER WORK (round $s)"
+        echo "Fix every problem below that is real. Make every test in the tester's folder pass. Change a tester test only if it plainly contradicts your brief or the plan: then correct that one test, and in REPORT.md quote the brief line and say what you changed. In REPORT.md, list every finding by its number and say what you did about it."; echo
+        cat "$TDIR/round-$s/FINDINGS.md"
+      fi
+    fi
+    if [ -f "$TDIR/round-$s/REVIEW.md" ]; then
+      echo; echo "---"; echo "# REVIEW OF YOUR EARLIER WORK"
+      echo "Your earlier work is already in the product folder. Fix every required change below. In REPORT.md, list every one of them by its number and say what you did about it. The round is not finished while one is missing."; echo
+      cat "$TDIR/round-$s/REVIEW.md"; break
+    fi
+  done
+  if [ -n "$2" ]; then
+    echo; echo "---"; echo "# MERGE CONFLICTS TO RESOLVE"
+    echo "Another approved task changed the same files. Keep both tasks' behaviour and remove all conflict markers in:"; echo "$2"
+  fi
+  echo; echo "---"; echo "# PROJECT PLAN (for context only; do only your own task)"; echo; cat "$PDIR/PLAN.md"
+}
+
+# True when this round runs on GitHub and its OpenCode model is named in GITHUB_WORKER_CHECKS: the worker may then run
+# the product's checks with wf-check (scripts/worker-checks.sh). Uses the variables of cmd_work.
+worker_runs_checks() {
+  local w m
+  [ -n "${github:-}" ] && [ "$TASK_WORKER" = opencode ] || return 1
+  m="$(printf '%s' "${OPENCODE_MODEL:-}" | tr '[:upper:]' '[:lower:]')"
+  for w in ${GITHUB_WORKER_CHECKS-deepseek}; do
+    [ -n "$w" ] && [[ "$m" == *"$(printf '%s' "$w" | tr '[:upper:]' '[:lower:]')"* ]] && return 0
+  done
+  return 1
+}
+
+# True when this round runs on GitHub with a senior tester whose model is named in GITHUB_TESTER_CHECKS: the tester may
+# then run wf-check after writing its tests (the owner's rule, 15 December 2026). Uses the variables of cmd_work.
+tester_runs_checks() {
+  local w m
+  [ -n "${github:-}" ] || return 1
+  tester_report_only && return 1
+  m="$(senior_tester | tr '[:upper:]' '[:lower:]')"; [ -n "$m" ] || return 1
+  for w in ${GITHUB_TESTER_CHECKS-deepseek}; do
+    [ -n "$w" ] && [[ "$m" == *"$(printf '%s' "$w" | tr '[:upper:]' '[:lower:]')"* ]] && return 0
+  done
+  return 1
+}
+
+# Copies files the worker left unfinished to .wt/kept (not in git), before they are cleared. Leaves out ignored files such as .env.
+keep_unfinished() { # label
+  local f dest="$WT_ROOT/kept/$P-$T-$1-$(date '+%Y%m%d-%H%M%S')" kept=""
+  while IFS= read -r -d '' f; do
+    [ -f "$WT/$f" ] || continue
+    mkdir -p "$dest/$(dirname "$f")" && cp "$WT/$f" "$dest/$f" && kept=1
+  done < <(git -C "$WT" ls-files -z --modified --others --exclude-standard -- "$PRODUCT")
+  [ -z "$kept" ] || echo "Unfinished files kept in ${dest#"$ROOT"/}"
+}
+
+# Workers cannot delete files, so they list them in .handoff/DELETE.txt. Removes only files that git tracks
+# inside the product folder of the worker's own copy; the review sees every removal.
+remove_listed() {
+  local f
+  [ -f "$WT/.handoff/DELETE.txt" ] || return 0
+  while IFS= read -r f || [ -n "$f" ]; do
+    f="${f%$'\r'}"; [ -n "$f" ] || continue
+    if [[ "$f" == "$PRODUCT"/* && "$f" != *..* ]] && git -C "$WT" ls-files --error-unmatch -- ":(literal)$f" >/dev/null 2>&1 && [ -f "$WT/$f" ]; then
+      rm -f -- "$WT/$f" && echo "Removed at the worker's request: $f"
+    else echo "Not removed (not a tracked product file): $f"; fi
+  done < "$WT/.handoff/DELETE.txt"
+}
+
+# Puts the worktree back to the last recorded commit and marks the run failed.
+fail_round() { # reason
+  keep_unfinished "round-$ROUND" >> "$RDIR/RUN.log" 2>&1
+  git -C "$WT" merge --abort 2>/dev/null
+  git -C "$WT" reset -q --hard "$START" && git -C "$WT" clean -fdq
+  echo "FAILED: $1" >> "$RDIR/RUN.log"
+  usage_note >&2
+  lock; STATUS="failed"; PID=""; save_state
+  commit_records "[$P/$T] round $ROUND: worker run failed"; unlock
+  echo "--- last lines of $RDIR/RUN.log ---" >&2; tail -n 20 "$RDIR/RUN.log" >&2
+  die "$1"
+}
+
+cmd_work() {
+  [ $# -ge 2 ] || die "Usage: work <project> <task> [--worker NAME] [--model MODEL] [--extra] [--resume KEPT-FOLDER] [--github]"
+  set_paths "$1" "$2"; shift 2
+  local extra="" pick="" pickmodel="" resume="" github="" dep deps base before lines conflicts="" outside adapter code leftovers
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --worker) pick="${2:-}"; shift 2 || die "--worker needs a name" ;;
+      --model) pickmodel="${2:-}"; shift 2 || die "--model needs a name" ;;
+      --extra) extra=1; shift ;;
+      --github) github=1; shift ;;
+      --resume) resume="${2:-}"; shift 2 || die "--resume needs a folder"
+        [[ "$resume" == .wt/kept/"$P-$T"-* && "$resume" != *..* ]] && [ -d "$resume/$PRODUCT" ] || die "Not a kept folder of this task: $resume" ;;
+      *) die "Unknown option $1" ;;
+    esac
+  done
+
+  # Checks before any work starts
+  grep -q '^STATUS: READY' "$PDIR/ACCOUNTS.md" || die "Accounts are not confirmed yet. See $PDIR/ACCOUNTS.md"
+  grep -q 'FILL-IN' "$PDIR/PLAN.md" "$TDIR/BRIEF.md" && die "PLAN.md or BRIEF.md still has FILL-IN parts."
+  deps="$(sed -n 's/^Depends on: *//p' "$TDIR/BRIEF.md" | head -n 1 | tr ',' ' ' | tr -d '\r')"
+  for dep in $deps; do
+    [ "$dep" = none ] && continue
+    [ -d "$PDIR/tasks/$dep" ] || die "Depends on unknown task '$dep'."
+    load_state "$PDIR/tasks/$dep"; [ "$STATUS" = approved ] || die "Task '$dep' must be approved first."
+  done
+
+  lock
+  load_state "$TDIR"
+  case "$STATUS" in
+    approved) die "Task is already approved. Make a new task for further changes." ;;
+    review) die "Round $ROUND is waiting for review." ;;
+    running) [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null && die "A worker is already on this task." ;;
+    github) die "Round $ROUND is running on GitHub. Bring it back with: bash scripts/wf.sh collect $P $T --wait" ;;
+  esac
+  [ "$FAILED_REVIEWS" -ge "$MAX_REVIEWS" ] && [ -z "$extra" ] &&
+    die "Sent back $FAILED_REVIEWS times. Ask the user what to do; add --extra to allow one more round."
+  # A task keeps its worker and model for every round unless told otherwise.
+  [ -n "$pick" ] && [ "$pick" != "$TASK_WORKER" ] && TASK_MODEL=""
+  TASK_WORKER="${pick:-${TASK_WORKER:-$WORKER}}"; valid_name "$TASK_WORKER"
+  TASK_MODEL="${pickmodel:-$TASK_MODEL}"
+  [[ "$TASK_MODEL" =~ ^[A-Za-z0-9._/:-]*$ ]] || die "Not a model name: $TASK_MODEL"
+  if [ -n "$TASK_MODEL" ]; then
+    if [ "$TASK_WORKER" = opencode ]; then OPENCODE_MODEL="$TASK_MODEL"; else WORKER_MODEL="$TASK_MODEL"; fi
+  fi
+  adapter="$ROOT/scripts/workers/$TASK_WORKER.sh"
+  [ -f "$adapter" ] || die "No worker file scripts/workers/$TASK_WORKER.sh"
+  if [ -n "$github" ]; then
+    [ "$TASK_WORKER" = opencode ] || die "Only the opencode worker can run on GitHub."
+    [ -z "$resume" ] || die "--resume works only on this computer."
+    [ -f "$ROOT/.github/workflows/opencode-round.yml" ] || die "The GitHub workflow file is missing. Pull main first."
+  fi
+  ROUND=$((ROUND + 1)); STATUS="running"; PID=$$
+  RDIR="$TDIR/round-$ROUND"; mkdir -p "$RDIR"; save_state
+  commit_records "[$P/$T] round $ROUND: started ($TASK_WORKER)" || die "Could not commit records."
+  base="$(git rev-parse HEAD)"
+  sync_task # GitHub may have moved the task on (gh-records) since this computer last had it
+  if [ ! -d "$WT" ]; then
+    git worktree prune
+    if git show-ref -q --verify "refs/heads/$BRANCH"; then git worktree add -q "$WT" "$BRANCH"
+    else git worktree add -q -b "$BRANCH" "$WT" "$base"; fi || die "Could not create the worker's folder."
+  fi
+  unlock
+
+  # Start clean from the last recorded commit, with other approved tasks merged in
+  keep_unfinished "before-round-$ROUND"
+  git -C "$WT" merge --abort 2>/dev/null
+  git -C "$WT" reset -q --hard && git -C "$WT" clean -fdq
+  START="$(git -C "$WT" rev-parse HEAD)"
+  if ! git -C "$WT" merge -q --no-edit "$base" >/dev/null 2>&1; then
+    conflicts="$(git -C "$WT" diff --name-only --diff-filter=U)"
+    [ -n "$conflicts" ] || fail_round "Could not bring in the other approved tasks."
+  fi
+  # This round's changes are counted from here, so merged work of other tasks is not shown as this task's
+  before="$(git -C "$WT" rev-parse HEAD)"; [ -z "$conflicts" ] || before="$base"
+  if [ -n "$resume" ]; then cp -r "$resume/$PRODUCT/." "$WT/$PRODUCT/" || fail_round "Could not bring back the kept files."; fi
+  rm -rf "$WT/.handoff"; mkdir -p "$WT/.handoff"
+  build_prompt "$ROUND" "$conflicts" > "$WT/.handoff/PROMPT.md"
+  cp "$WT/.handoff/PROMPT.md" "$RDIR/PROMPT.md"
+  # OpenCode sends what it reads to outside models, so it never gets the keys.
+  if [ "$TASK_WORKER" = opencode ]; then rm -f "$WT/$PRODUCT/.env"
+  elif [ -f "$PRODUCT/.env" ]; then cp "$PRODUCT/.env" "$WT/$PRODUCT/.env"; fi
+  if [ -n "$github" ]; then start_on_github; return; fi
+
+  say "$P/$T round $ROUND: $TASK_WORKER is working. Live log: $RDIR/RUN.log"
+  local m="${WORKER_MODEL:-default}"; [ "$TASK_WORKER" = opencode ] && m="${OPENCODE_MODEL:-opencode-go/glm-5.3}"
+  echo "Worker: $TASK_WORKER  Model: $m  Started: $(now)" > "$RDIR/RUN.log"
+  ( cd "$WT" && export WORKER_MODEL WORKER_TIMEOUT GEMINI_AUTH AGY_ARGS_GOOGLE AGY_ARGS_APIKEY OPENCODE_MODEL OPENCODE_VARIANT &&
+    WF_ROOT="$ROOT" WF_RUN="$P-$T-round-$ROUND" bash "$adapter" ) >> "$ROOT/$RDIR/RUN.log" 2>&1 < /dev/null
+  code=$?
+  echo "Finished: $(now)  Exit code: $code" >> "$RDIR/RUN.log"
+
+  # Keep whatever the worker wrote, even if the run is rejected below
+  [ -s "$WT/.handoff/REPORT.md" ] && cp "$WT/.handoff/REPORT.md" "$RDIR/REPORT.md"
+  [ -s "$WT/.handoff/LOGBOOK.md" ] && cp "$WT/.handoff/LOGBOOK.md" "$RDIR/LOGBOOK.md"
+  [ "$code" -eq 0 ] || fail_round "The worker stopped with exit code $code."
+  [ -f "$RDIR/REPORT.md" ] || fail_round "The worker did not write its report."
+  [ -f "$RDIR/LOGBOOK.md" ] || fail_round "The worker did not write its log book."
+  if [ -n "$conflicts" ]; then
+    while IFS= read -r dep; do
+      [ -f "$WT/$dep" ] && grep -qE '^(<<<<<<<|>>>>>>>) ' "$WT/$dep" && fail_round "Conflict markers remain in $dep."
+    done <<< "$conflicts"
+  fi
+
+  remove_listed >> "$RDIR/RUN.log" 2>&1
+
+  # Only the product folder is accepted. Anything else is thrown away and noted.
+  git -C "$WT" add -A -- "$PRODUCT" || fail_round "Could not record the changes."
+  leftovers="$(git -C "$WT" status --porcelain | grep -vE '^[MADRCT]  ' || true)"
+  if ! git -C "$WT" diff --cached --quiet || git -C "$WT" rev-parse -q --verify MERGE_HEAD >/dev/null; then
+    git -C "$WT" commit -q --author="$TASK_WORKER worker <$TASK_WORKER@agent-workflow.local>" \
+      -m "[$P/$T] round $ROUND: work by $TASK_WORKER" || fail_round "Could not commit the changes."
+  fi
+  finish_round
+  # Lessons and other report-only tasks: the tester and the automatic checks run on GitHub, not here.
+  if tester_report_only; then cmd_test-github "$P" "$T"; fi
+}
+
+# Records a finished round for review. Uses the variables of cmd_work or cmd_collect.
+finish_round() {
+  outside="$(git -C "$WT" diff --name-only "$base...HEAD" -- . ":(exclude)$PRODUCT")"
+  [ -z "$outside" ] || fail_round "The worker changed files outside the product folder: $outside"
+  [ -z "$leftovers" ] || { echo "Discarded changes outside the product folder:"; echo "$leftovers"; } >> "$RDIR/RUN.log"
+  git -C "$WT" reset -q --hard && git -C "$WT" clean -fdq
+
+  COMMIT="$(git -C "$WT" rev-parse --short HEAD)"
+  {
+    echo "# What git recorded, round $ROUND"; echo
+    echo "Made by git, not by the worker, so it can be checked against LOGBOOK.md."; echo
+    echo "Commit: \`$COMMIT\`"; echo; echo '## Files changed by this task so far'; echo; echo '```'
+    git -C "$WT" diff --stat=120 "$base...HEAD"; echo '```'; echo
+    echo '## Exact changes in this round'; echo; echo '````diff'
+    git -C "$WT" diff "$before" HEAD -- "$PRODUCT" | head -n 3000; echo '````'
+    lines="$(git -C "$WT" diff "$before" HEAD -- "$PRODUCT" | wc -l)"
+    [ "$lines" -le 3000 ] || { echo; echo "Cut off after 3000 of $lines lines. See the rest with: git show $COMMIT"; }
+  } > "$RDIR/CHANGES.md"
+
+  usage_note
+  lock; STATUS="review"; PID=""; save_state
+  commit_records "[$P/$T] round $ROUND: report and log book"; unlock
+  say "$P/$T round $ROUND is ready for review."
+  echo "BRIEF:    $TDIR/BRIEF.md"
+  echo "ROUND:    $RDIR"
+  echo "WORKTREE: .wt/$P-$T/$PRODUCT"
+  echo "WRITE REVIEW TO: $RDIR/REVIEW.md"
+}
+
+# Sends the prepared round to GitHub, where .github/workflows/opencode-round.yml runs the worker and the checks.
+# Uses the variables of cmd_work. Bring the result back with "collect".
+start_on_github() { # optional: "done" when the worker already ran on this computer (test-github)
+  local b="cloud/$P/$T/r$ROUND" idx tree start f blob v files="PROMPT.md job.env" fromhere="${1:-}" oops=fail_round
+  [ -z "$fromhere" ] || oops=die
+  for v in "$OPENCODE_VARIANT" "$WORKER_TIMEOUT"; do [[ "$v" =~ ^[A-Za-z0-9._-]*$ ]] || "$oops" "Bad setting value: '$v'"; done
+  [[ "${OPENCODE_ESCALATE_MODEL:-}" =~ ^[A-Za-z0-9._/:-]*$ && "${OPENCODE_VARIANTS:-}" =~ ^[A-Za-z0-9._/:=\ -]*$ ]] || "$oops" "Bad OPENCODE_ESCALATE_MODEL or OPENCODE_VARIANTS."
+  for v in "$(senior_tester)" "${TESTER_DIR:-}"; do [[ "$v" =~ ^[A-Za-z0-9._/:-]*$ && "$v" != *..* ]] || "$oops" "Bad tester setting: '$v'"; done
+  [ -z "${conflicts:-}" ] || "$oops" "This round has merge conflicts to resolve. Run it on this computer (without --github)."
+  git -C "$WT" cat-file -e "HEAD:.github/workflows/opencode-round.yml" 2>/dev/null || "$oops" "The worker's copy has no GitHub workflow file."
+  {
+    echo "P=$P"; echo "T=$T"; echo "ROUND=$ROUND"; echo "PRODUCT=$PRODUCT"
+    echo "MODEL=${OPENCODE_MODEL:-opencode-go/glm-5.3}"; echo "VARIANT=$(variant_for "${OPENCODE_MODEL:-opencode-go/glm-5.3}")"; echo "TIMEOUT=${WORKER_TIMEOUT:-45m}"
+    echo "TESTER=$(senior_tester)"; echo "TESTER_VARIANT=$(variant_for "$(senior_tester)")"; echo "TESTER_DIR=${TESTER_DIR:-tests/unit/senior}"
+    # After 3 failed attempts in the loop, one attempt by a stronger model (the owner's rule, 16 December 2026).
+    if [ -z "$fromhere" ] && [ -n "${OPENCODE_ESCALATE_MODEL:-}" ]; then
+      echo "ESCALATE=$OPENCODE_ESCALATE_MODEL"; echo "ESCALATE_VARIANT=$(variant_for "$OPENCODE_ESCALATE_MODEL")"
+    fi
+    echo "CHECKS=$(worker_runs_checks && echo yes || echo no)"
+    echo "TESTER_CHECKS=$(tester_runs_checks && echo yes || echo no)"
+    echo "TESTER_MODE=$(tester_report_only && echo report || echo tests)"
+    echo "WORKER=$([ -n "$fromhere" ] && echo done || echo opencode)"
+    # The automatic loop on GitHub (the owner's rule, 15 December 2026): failed checks or tester tests go back to the
+    # worker there, up to 3 attempts, and a worker that stops is restarted up to 3 times, all without Claude.
+    echo "AUTO=$([ -n "$fromhere" ] && echo no || echo yes)"
+  } > "$WT/.handoff/job.env"
+  [ -z "$fromhere" ] || files="$files REPORT.md LOGBOOK.md CHANGED.txt"
+  # The start commit is the worker's copy plus its two hand-off files. The task branch itself does not move.
+  idx="$WT_ROOT/github-index-$$"; rm -f "$idx"
+  GIT_INDEX_FILE="$idx" git -C "$WT" read-tree HEAD || "$oops" "Could not prepare the upload."
+  # A round finished on this computer may come from a task branch that does not have the newest workflow yet. GitHub
+  # runs the workflow and its scripts from the uploaded commit, so they are taken from main here (the work is not changed).
+  if [ -n "$fromhere" ]; then
+    for f in .github scripts templates; do
+      GIT_INDEX_FILE="$idx" git -C "$WT" rm -r -q --cached --ignore-unmatch -- "$f" &&
+        GIT_INDEX_FILE="$idx" git -C "$WT" read-tree --prefix="$f/" "$(git rev-parse HEAD):$f" || "$oops" "Could not prepare the upload."
+    done
+    blob="$(git rev-parse HEAD:workflow.conf)" &&
+      GIT_INDEX_FILE="$idx" git -C "$WT" update-index --add --cacheinfo "100644,$blob,workflow.conf" || "$oops" "Could not prepare the upload."
+  fi
+  for f in $files; do
+    blob="$(git -C "$WT" hash-object -w ".handoff/$f")" &&
+      GIT_INDEX_FILE="$idx" git -C "$WT" update-index --add --cacheinfo "100644,$blob,.handoff/$f" || "$oops" "Could not prepare the upload."
+  done
+  tree="$(GIT_INDEX_FILE="$idx" git -C "$WT" write-tree)"; rm -f "$idx"
+  start="$(git -C "$WT" -c user.name="Agent Workflow" -c user.email="agent-workflow@localhost" commit-tree "$tree" -p HEAD -m "[$P/$T] round $ROUND: start on GitHub")" ||
+    "$oops" "Could not prepare the upload."
+  git -C "$WT" push -q origin ":refs/heads/$b/result" 2>/dev/null
+  git -C "$WT" push -q --force origin "$start:refs/heads/$b/start" || "$oops" "Upload to GitHub failed."
+  { echo "BASE=$base"; echo "BEFORE=$before"; echo "START=$START"; echo "SENT=\"$(now)\""; echo "AUTO=$([ -n "$fromhere" ] && echo no || echo yes)"; } > "$(notes_file)"
+  push_task
+  # Pushes made on GitHub with its own token start no workflow, so start this one by hand.
+  if on_runner; then gh workflow run opencode-round.yml --ref "$b/start" >/dev/null 2>&1 || ring "Could not start $P/$T round $ROUND on GitHub."; fi
+  echo "Sent to GitHub: $(now). Branch: $b/start" >> "$RDIR/RUN.log"
+  lock; STATUS="github"; PID=""; save_state
+  commit_records "[$P/$T] round $ROUND: sent to GitHub"; unlock
+  say "$P/$T round $ROUND is running on GitHub ($(git remote get-url origin | sed 's/\.git$//')/actions)."
+  say "Bring it back with: bash scripts/wf.sh collect $P $T --wait"
+}
+
+# Sends a round that the worker finished on this computer to GitHub, where a report-only tester (SENIOR-TESTER with
+# "report-only" on its second line) reads it and writes FINDINGS.md, and the automatic checks run. Nothing is checked
+# on this computer (the owner's rule for academy lessons, 15 December 2026). "work" runs it by itself after such a
+# round; run it by hand for a round that finished before. Bring the result back with "collect", then send it for review.
+cmd_test-github() {
+  [ $# -eq 2 ] || die "Usage: test-github <project> <task>"
+  set_paths "$1" "$2"; load_state "$TDIR"
+  local base before START conflicts="" f
+  [ "$STATUS" = review ] || die "There is no finished round waiting for its tester (status: $STATUS)."
+  tester_report_only || die "This task has no report-only tester (line 2 of $TDIR/SENIOR-TESTER must be: report-only)."
+  [ -f "$ROOT/.github/workflows/opencode-round.yml" ] || die "The GitHub workflow file is missing. Pull main first."
+  [ ! -f "$(notes_file)" ] || die "This task already has upload notes: $(notes_file)"
+  RDIR="$TDIR/round-$ROUND"
+  for f in PROMPT.md REPORT.md LOGBOOK.md; do [ -s "$RDIR/$f" ] || die "Round $ROUND has no $f."; done
+  [ -z "$(git -C "$WT" status --porcelain -- "$PRODUCT")" ] || die "The worker's copy has uncommitted changes."
+  base="$(git rev-parse HEAD)"
+  # The round's own changes start before its work commit (if the worker changed anything).
+  before="$(git -C "$WT" rev-parse HEAD)"
+  if git -C "$WT" log -1 --format=%s | grep -qF "[$P/$T] round $ROUND: work by"; then before="$(git -C "$WT" rev-parse HEAD^)"; fi
+  START="$before"
+  rm -rf "$WT/.handoff"; mkdir -p "$WT/.handoff"
+  for f in PROMPT.md REPORT.md LOGBOOK.md; do cp "$RDIR/$f" "$WT/.handoff/$f"; done
+  # The files this task changed so far; those of this round are marked, so the tester reads them first.
+  {
+    echo "Changed in this round:"; git -C "$WT" diff --name-only "$before" HEAD -- "$PRODUCT"
+    echo; echo "Changed by this task in earlier rounds:"
+    git -C "$WT" diff --name-only "$base...HEAD" -- "$PRODUCT" | grep -vxF -f <(git -C "$WT" diff --name-only "$before" HEAD -- "$PRODUCT"; echo /)
+  } > "$WT/.handoff/CHANGED.txt"
+  OPENCODE_MODEL="$(senior_tester)"
+  start_on_github done
+}
+
+# Runs a report-only task (academy lessons) from start to finish with no Claude use (the owner's rule, 15 December 2026):
+# Gemini works here, the tester and the checks run on GitHub (test-github), and the round is collected. A round with
+# failed checks or TESTER-VERDICT: FAIL goes straight back to Gemini with the findings and the tester's draft edits,
+# up to 3 times; a worker run that fails or stalls is restarted (with its unfinished files) up to 3 times. It stops
+# when a round passes, or after the third send-back, and says the task is ready for the cloud review.
+cmd_auto() {
+  [ $# -eq 2 ] || die "Usage: auto <project> <task>"
+  set_paths "$1" "$2"
+  tester_report_only || die "auto is for report-only tester tasks (line 2 of $TDIR/SENIOR-TESTER: report-only)."
+  local wf="$ROOT/scripts/wf.sh" restarts=0 rd kept wait="${WF_AUTO_COLLECT_WAIT:-180}"
+  while true; do
+    load_state "$TDIR"; rd="$TDIR/round-$ROUND"
+    case "$STATUS" in
+      approved) say "$P/$T is approved."; return 0 ;;
+      github)
+        if records_on_github; then
+          # GitHub collects the round and decides (gh-records); wait for its records on main, with plain sleeps.
+          local end=$((SECONDS + wait * 60)) s=github
+          while [ "$s" = github ]; do
+            [ "$SECONDS" -lt "$end" ] || die "GitHub did not finish round $ROUND within $wait minutes. Run auto again later, or report it."
+            sleep 60; git fetch -q origin main 2>/dev/null || continue
+            s="$(git show "FETCH_HEAD:$TDIR/state" 2>/dev/null | sed -n 's/^STATUS="\(.*\)"$/\1/p')"; s="${s:-github}"
+          done
+          lock; sync_main || { unlock; die "Could not take in GitHub's records. Pull main, then run auto again."; }; unlock
+          load_state "$TDIR"; [ "$STATUS" != github ] || die "Could not take in GitHub's records. Pull main, then run auto again."
+          if [ "$STATUS" = review ]; then say "Round $ROUND passed (or used its 3 send-backs) and was sent for the cloud review on GitHub."; return 0; fi
+          continue
+        fi
+        bash "$wf" collect "$P" "$T" --wait "$wait" || die "GitHub did not finish round $ROUND within $wait minutes. Run auto again later, or report it." ;;
+      review)
+        [ ! -f "$rd/REVIEW.md" ] || die "Round $ROUND already has a review. Run verdict."
+        [ ! -f "$rd/REVIEW-REQUEST.md" ] || { say "Round $ROUND is with the cloud review."; return 0; }
+        if [ ! -f "$rd/PRECHECK.md" ] && [ ! -f "$rd/FINDINGS.md" ]; then bash "$wf" test-github "$P" "$T" || die "Could not send round $ROUND to GitHub."; continue; fi
+        lesson_decide && continue
+        if [ -n "$LESSON_FAIL" ]; then say "Round $ROUND: $LESSON_FAIL, after 3 send-backs by the tester. Ready for the cloud review: bash scripts/cloud-review.sh send $P $T"
+        else say "Round $ROUND passed the tester and the checks. Ready for the cloud review: bash scripts/cloud-review.sh send $P $T"; fi
+        return 0 ;;
+      running)
+        { [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null; } && die "A worker is already on this task."
+        lock; STATUS="failed"; save_state; unlock ;;
+      failed)
+        restarts=$((restarts + 1))
+        [ "$restarts" -le 3 ] || die "The worker failed or stalled 3 times in a row. See $rd/RUN.log; report it to the supervisor."
+        # shellcheck disable=SC2012
+        kept="$(ls -dt "$WT_ROOT/kept/$P-$T-round-$ROUND-"* 2>/dev/null | head -n 1)"
+        say "The worker run of round $ROUND failed or stalled. Restart $restarts of 3${kept:+, with its unfinished files}."
+        if [ -n "$kept" ]; then bash "$wf" work "$P" "$T" --resume ".wt/kept/$(basename "$kept")"; else bash "$wf" work "$P" "$T"; fi ;;
+      *) bash "$wf" work "$P" "$T" || { load_state "$TDIR"; [ "$STATUS" = failed ] || die "The worker could not start (see above)."; } ;;
+    esac
+  done
+}
+
+# Records on this computer a round that was started on GitHub from a cloud session, while this computer was away
+# (the owner's request, 15 December 2026). Run it after "verdict" sent the task back. It does what "work --github"
+# would have recorded: the round's state, its PROMPT.md, the worker's copy at the uploaded commit and the upload notes,
+# so that "collect" then works as usual. It checks that the upload continues this task's own branch.
+cmd_adopt-github() {
+  [ $# -eq 2 ] || die "Usage: adopt-github <project> <task>"
+  set_paths "$1" "$2"; load_state "$TDIR"
+  [ "$STATUS" = changes ] || [ "$STATUS" = conflict ] || die "Run verdict first. This task is not waiting for its next round (status: $STATUS)."
+  local r=$((ROUND + 1)) b ref start before first base v
+  b="cloud/$P/$T/r$r"; ref="refs/github-starts/$P/$T"
+  [ ! -f "$(notes_file)" ] || die "This task already has upload notes: $(notes_file)"
+  git fetch -q origin "+refs/heads/$b/start:$ref" || die "There is no round $r of this task on GitHub ($b/start)."
+  start="$(git rev-parse "$ref")"; before="$(git rev-parse "$start^")"
+  for v in "P=$P" "T=$T" "ROUND=$r"; do
+    git show "$start:.handoff/job.env" | tr -d '\r' | grep -qx "$v" || die "The upload on GitHub is not round $r of $P/$T."
+  done
+  git show "$start:.handoff/PROMPT.md" > /dev/null 2>&1 || die "The upload on GitHub has no PROMPT.md."
+  first="$(git rev-parse "$before^1")"
+  [ "$first" = "$(git rev-parse "$BRANCH")" ] || die "The upload does not continue this task's branch ($BRANCH). Ask before going on."
+  base="$(git rev-parse -q --verify "$before^2" || echo "$before")"
+  git diff --quiet "$start^" "$start" -- . ':(exclude).handoff' || die "The upload changes more than its hand-off files."
+  lock
+  if [ ! -d "$WT" ]; then git worktree prune; git worktree add -q "$WT" "$BRANCH" || die "Could not create the worker's folder."; fi
+  keep_unfinished "before-round-$r"
+  git -C "$WT" merge --abort 2>/dev/null
+  git -C "$WT" reset -q --hard && git -C "$WT" clean -fdq
+  git -C "$WT" merge -q --ff-only "$before" || die "Could not move the worker's copy to the uploaded commit."
+  RDIR="$TDIR/round-$r"; mkdir -p "$RDIR"
+  git show "$start:.handoff/PROMPT.md" > "$RDIR/PROMPT.md"
+  {
+    echo "Worker: opencode  Model: $(git show "$start:.handoff/job.env" | sed -n 's/^MODEL=//p' | tr -d '\r')"
+    echo "Started on GitHub from a cloud session: $(git log -1 --format=%ci "$start"). Branch: $b/start"
+    echo "Recorded on this computer: $(now)"
+  } > "$RDIR/RUN.log"
+  { echo "BASE=$base"; echo "BEFORE=$before"; echo "START=$first"; echo "SENT=\"$(git log -1 --format=%ci "$start")\""; } > "$(notes_file)"
+  TASK_WORKER=opencode; TASK_MODEL="$(git show "$start:.handoff/job.env" | sed -n 's/^MODEL=//p' | tr -d '\r')"
+  ROUND=$r; STATUS="github"; PID=""; save_state
+  commit_records "[$P/$T] round $r: started on GitHub from a cloud session, recorded here"; unlock
+  say "$P/$T round $r is recorded as running on GitHub. Bring it back with: bash scripts/wf.sh collect $P $T --wait"
+}
+
+# Brings back a round that ran on GitHub and records it like a round run here.
+cmd_collect() {
+  [ $# -ge 2 ] || die "Usage: collect <project> <task> [--wait [MINUTES]]"
+  set_paths "$1" "$2"; shift 2
+  local wait=0 bad base before START outside leftovers lines code res work b f text BASE BEFORE SENT AUTO=""
+  if [ "${1:-}" = --wait ]; then wait="${2:-90}"; [[ "$wait" =~ ^[0-9]+$ ]] || die "--wait takes minutes."; fi
+  load_state "$TDIR"
+  [ "$STATUS" = github ] || die "This task has no round running on GitHub (status: $STATUS)."
+  # Notes of a round sent before they were kept in git are moved in, or rebuilt from the round's start commit.
+  [ -f "$(notes_file)" ] || [ ! -f "$WT_ROOT/github/$P-$T.env" ] || mv "$WT_ROOT/github/$P-$T.env" "$(notes_file)"
+  [ -f "$(notes_file)" ] || notes_from_start || die "The upload notes for this round are missing ($(notes_file))."
+  # shellcheck disable=SC1090
+  source "$(notes_file)"; base="$BASE"; before="$BEFORE"; START="${START:-$before}"
+  ensure_worktree "$START" || die "Could not make the worker's copy ($WT)."
+  mkdir -p "$WT_ROOT/github"
+  RDIR="$TDIR/round-$ROUND"; b="cloud/$P/$T/r$ROUND"
+  local end=$((SECONDS + wait * 60))
+  # Each task gets its own ref, so two rounds collected at once cannot mix up their results.
+  until git fetch -q origin "+refs/heads/$b/result:refs/github-results/$P/$T" 2>/dev/null; do
+    [ "$SECONDS" -lt "$end" ] || die "GitHub has not finished round $ROUND yet. See $(git remote get-url origin | sed 's/\.git$//')/actions"
+    sleep 60
+  done
+  res="$(git rev-parse "refs/github-results/$P/$T")"; work="$(git rev-parse "$res^")"
+  # A test-github round already has the worker's commit here; GitHub's tester commit then sits on top of it.
+  [ "$work" = "$before" ] || [ "$(git rev-parse "$work^")" = "$before" ] ||
+    { [ "$(git rev-parse "$work^")" = "$(git -C "$WT" rev-parse HEAD)" ] && [ "$(git rev-parse "$work^^")" = "$before" ]; } ||
+    die "The result on GitHub does not belong to this round."
+  rm -f "$(notes_file)" # the round is back: its notes go with the next commit of records
+  for f in RUN.log REPORT.md LOGBOOK.md PRECHECK.md FINDINGS.md SUGGESTED-CHANGES.md EXIT; do
+    git cat-file -e "$res:.github-round/$f" 2>/dev/null || continue
+    case "$f" in
+      RUN.log) { echo "--- run on GitHub ---"; git show "$res:.github-round/$f"; } >> "$RDIR/RUN.log" ;;
+      EXIT) code="$(git show "$res:.github-round/$f" | tr -dc '0-9')" ;;
+      *) git show "$res:.github-round/$f" > "$WT_ROOT/github/$P-$T.$f" ;;
+    esac
+  done
+  [[ "${code:-}" =~ ^[0-9]+$ ]] || code=1
+  echo "Collected: $(now)" >> "$RDIR/RUN.log"
+  for f in REPORT.md LOGBOOK.md FINDINGS.md SUGGESTED-CHANGES.md; do [ -s "$WT_ROOT/github/$P-$T.$f" ] && mv "$WT_ROOT/github/$P-$T.$f" "$RDIR/$f"; done
+  git -C "$WT" merge --abort 2>/dev/null
+  if [ "$code" -ne 0 ] || [ ! -f "$RDIR/REPORT.md" ] || [ ! -f "$RDIR/LOGBOOK.md" ]; then
+    # Leave the unfinished files as uncommitted changes, so fail_round keeps a copy for --resume.
+    git -C "$WT" reset -q --hard "$before" && git -C "$WT" clean -fdq
+    [ "$work" = "$before" ] || { git -C "$WT" checkout -q "$work" -- "$PRODUCT" && git -C "$WT" reset -q; }
+    [ "$code" -eq 0 ] || fail_round "The worker stopped with exit code $code."
+    [ -f "$RDIR/REPORT.md" ] || fail_round "The worker did not write its report."
+    fail_round "The worker did not write its log book."
+  fi
+  git -C "$WT" reset -q --hard "$work" && git -C "$WT" clean -fdq
+  leftovers=""
+  finish_round
+  if [ -f "$WT_ROOT/github/$P-$T.PRECHECK.md" ]; then
+    mv "$WT_ROOT/github/$P-$T.PRECHECK.md" "$RDIR/PRECHECK.md"
+    lock
+    bad=""; grep -q '^RESULT: FAILED' "$RDIR/PRECHECK.md" && bad=1
+    # With a senior tester, the supervisor reads the failures with the tester's findings and instructs the worker.
+    # A tester that writes tests (app tasks; the owner's rule of 15 December 2026, to save Claude usage): failed checks
+    # and the tester's findings go straight back to the worker in rounds 1 and 2; Claude reviews once, at the end.
+    # After the automatic loop (AUTO=yes) the worker has had its 3 attempts on GitHub, so a failure goes to the review.
+    if [ -n "$bad" ] && [ "$AUTO" != yes ] && [ -z "$(senior_tester)" ] && ! reviewer_finishes; then STATUS="changes"; FAILED_REVIEWS=$((FAILED_REVIEWS + 1)); save_state; fi
+    commit_records "[$P/$T] round $ROUND: automatic checks on GitHub $([ -n "$bad" ] && echo failed || echo passed)"; unlock
+    grep -E '^- |^RESULT' "$RDIR/PRECHECK.md"
+    if [ "$STATUS" = changes ]; then say "The automatic checks failed, so the round goes back to the worker: bash scripts/wf.sh work $P $T --github"
+    elif [ -n "$bad" ] && [ "$AUTO" = yes ]; then say "The automatic checks still failed after the automatic attempts on GitHub. Send it for review."
+    elif [ -n "$bad" ] && [ -n "$(senior_tester)" ]; then say "The automatic checks failed. Send it for review: the supervisor reads the failures and FINDINGS.md."
+    elif [ -n "$bad" ]; then say "The automatic checks failed. The reviewer finishes this task, so send it for review."
+    else say "The automatic checks passed on GitHub, so skip precheck. Send it for review."; fi
+  else say "The automatic checks did not run on GitHub. Run: bash scripts/wf.sh precheck $P $T"; fi
+  git update-ref -d "refs/github-results/$P/$T"; push_task
+}
+
+# Runs on GitHub (.github/workflows/records.yml), never needs this computer: does the next bookkeeping step of every task
+# of the project. A round back on GitHub is collected; a lesson round may go back to its worker (lesson_decide); a
+# round ready for review is sent (cloud-review.sh send, the instructions saved as REVIEW-REQUEST.md) and the review
+# queue is told; a review that came back is received and acted on (verdict); an OpenCode task sent back starts its next
+# round on GitHub. Tasks named after the project are started on GitHub first (with --model MODEL for all of them).
+cmd_gh-records() {
+  [ $# -ge 1 ] || die "Usage: gh-records <project> [--model MODEL] [task ...]"
+  set_paths "$1"; shift; mkdir -p "$WT_ROOT"
+  local t d n model="" wf="$ROOT/scripts/wf.sh"
+  if [ "${1:-}" = --model ]; then model="${2:-}"; shift 2 || die "--model needs a name"; fi
+  for t in "$@"; do
+    valid_name "$t"
+    if bash "$wf" work "$P" "$t" --worker opencode ${model:+--model "$model"} --github; then :; else ring "Could not start $P/$t on GitHub; see the Records run."; fi
+  done
+  for d in "$PDIR"/tasks/*/; do
+    t="$(basename "$d")"; n=0
+    # Each step is its own run of wf.sh, so one task's error does not stop the others.
+    while [ "$n" -lt 4 ] && gh_step "$t"; do n=$((n + 1)); done
+  done
+  set_paths "$P"; lock; push_main; unlock
+}
+
+# A task that needs the owner or the supervisor: told once, then left alone until its state changes.
+stuck() { # message
+  local rd="$TDIR/round-$ROUND"
+  echo "$STATUS $ROUND: $1" > "$rd/STUCK"
+  lock; commit_records "[$P/$T] round $ROUND: needs a decision"; unlock
+  ring "$P/$T round $ROUND: $1"
+}
+
+gh_step() { # task; returns 0 when it moved the task on
+  set_paths "$P" "$1"; load_state "$TDIR"
+  local b="cloud/$P/$T/r$ROUND" rd="$TDIR/round-$ROUND" wf="$ROOT/scripts/wf.sh" v
+  [ -f "$rd/STUCK" ] && [ "$(cut -d: -f1 "$rd/STUCK")" = "$STATUS $ROUND" ] && ! { { [ "$STATUS" = changes ] || [ "$STATUS" = conflict ]; } && remote_has "$b/fix"; } && return 1
+  # The task's work, from GitHub (each run starts from a fresh copy of main).
+  if [ "$STATUS" != github ] && [ "$STATUS" != approved ]; then
+    git show-ref -q --verify "refs/heads/$BRANCH" || git fetch -q origin "+refs/heads/$BRANCH:refs/heads/$BRANCH" 2>/dev/null ||
+      { [ -n "$COMMIT" ] && git fetch -q origin "+refs/heads/$b/work:refs/heads/$BRANCH" 2>/dev/null &&
+        { [ "$(git rev-parse --short "$BRANCH")" = "$COMMIT" ] || git branch -q -D "$BRANCH"; }; }
+    if git show-ref -q --verify "refs/heads/$BRANCH" && [ ! -d "$WT" ]; then git worktree prune; git worktree add -q "$WT" "$BRANCH"; fi
+  fi
+  case "$STATUS" in
+    github)
+      remote_has "$b/result" || return 1
+      bash "$wf" collect "$P" "$T" || { load_state "$TDIR"; stuck "the worker run failed on GitHub after its restarts. It needs the supervisor."; }
+      return 0 ;;
+    review)
+      if [ -f "$rd/REVIEW.md" ]; then
+        # A fix the review names was fetched by "receive", maybe in an earlier run: fetch it again.
+        ! remote_has "$b/fix" || git fetch -q origin "+refs/heads/$b/fix:refs/reviewer-fixes/$P/$T" 2>/dev/null
+        bash "$wf" verdict "$P" "$T" 2> "$WT_ROOT/verdict.err" || { stuck "verdict refused the review: $(tail -n 1 "$WT_ROOT/verdict.err")"; return 1; }
+        load_state "$TDIR"; push_task
+        case "$STATUS" in
+          approved) ring "$P/$T is APPROVED and merged." ;;
+          review) ring "$P/$T: the reviewer's fix is round $ROUND and needs a fresh review." ;;
+        esac
+        return 0
+      fi
+      # A round sent for review from the computer has no REVIEW-REQUEST.md, but its records are on GitHub.
+      if [ -f "$rd/REVIEW-REQUEST.md" ] || remote_has "$b/records"; then
+        remote_has "$b/review" || return 1
+        bash "$ROOT/scripts/cloud-review.sh" receive "$P" "$T" || return 1
+        v="$(tr -d '\r*' < "$rd/REVIEW.md" | sed -n 's/^VERDICT: *//p' | tail -n 1)"
+        lock; commit_records "[$P/$T] round $ROUND: review received ($v)"; unlock
+        [ "$v" != "NOT TESTED" ] || { stuck "the review says NOT TESTED; it needs a review that can run the checks."; return 1; }
+        return 0
+      fi
+      if tester_report_only && [ ! -f "$rd/TESTER-SENT-BACK" ] && lesson_decide; then
+        ring "$P/$T round $ROUND went back to Gemini ($LESSON_FAIL). Run on the computer: bash scripts/wf.sh auto $P $T"; return 0
+      fi
+      bash "$ROOT/scripts/cloud-review.sh" send "$P" "$T" > "$rd/REVIEW-REQUEST.md" || { rm -f "$rd/REVIEW-REQUEST.md"; return 1; }
+      lock; commit_records "[$P/$T] round $ROUND: sent for the cloud review"; unlock
+      ring "Review due: $P/$T round $ROUND. Instructions: $PDIR/tasks/$T/round-$ROUND/REVIEW-REQUEST.md"
+      return 0 ;;
+    changes|conflict)
+      # The fixer's commit is back: it becomes the next round, for a fresh review.
+      if [ "$STATUS" = changes ] && remote_has "$b/fix"; then
+        bash "$wf" reviewer-fix "$P" "$T" 2> "$WT_ROOT/fix.err" || { stuck "the fix could not be recorded: $(tail -n 1 "$WT_ROOT/fix.err")"; return 1; }
+        set_paths "$P" "$T"; push_task; return 0
+      fi
+      if [ "$STATUS" = changes ]; then
+        # shellcheck disable=SC2012
+        if [ "$(fixes_used)" -lt "${MAX_FIXES:-3}" ]; then
+          stuck "Fix due (Opus 5.5, high effort, fix $(( $(fixes_used) + 1 )) of ${MAX_FIXES:-3}): fix everything REVIEW.md lists, run the checks, and push one commit on the round's work to $b/fix."
+        else stuck "OWNER DECIDES: the review still asks for changes after ${MAX_FIXES:-3} Opus fixes (MAX_FIXES). No more fixes run until the owner says how to go on."; fi
+        return 1
+      fi
+      # Overlaps another approved task: the fixer merges main into the work (a merge round cannot run on GitHub).
+      if remote_has "$b/fix"; then
+        bash "$wf" reviewer-fix "$P" "$T" 2> "$WT_ROOT/fix.err" || { stuck "the merge could not be recorded: $(tail -n 1 "$WT_ROOT/fix.err")"; return 1; }
+        set_paths "$P" "$T"; push_task; return 0
+      fi
+      stuck "Fix due (Opus 5.5, high effort): the approved work overlaps main. Merge main into the task branch, resolve the conflicts, run the checks, and push the merge commit to $b/fix."
+      return 1 ;;
+  esac
+  return 1
+}
+
+# Runs the parts of "npm run check" one by one, so that one failure does not hide the next, and the build.
+# Writes $2/PRECHECK.md and the logs; returns 1 if a check failed. Used here and on GitHub.
+run_checks() { # product folder, output folder, path to hide in the output
+  local dir="$1" out="$2" here="${3:-}" step code failed="" extra
+  run_step() { # name, command...
+    local name="$1"; shift
+    ( cd "$dir" && env -u GEMINI_API_KEY -u GOOGLE_API_KEY -u OPENCODE_API_KEY CI=1 NO_COLOR=1 FORCE_COLOR=0 NEXT_TELEMETRY_DISABLED=1 timeout 1200 "$@" ) > "$out/$name.log" 2>&1 < /dev/null
+  }
+  say "Installing libraries"
+  run_step install npm ci --ignore-scripts --no-audit --no-fund ||
+    { tail -n 20 "$out/install.log" >&2; echo "The libraries could not be installed, so nothing was checked. The full output is in $out." >&2; return 2; }
+  {
+    echo "# Automatic checks, round $ROUND"; echo
+    echo "Run by the workflow before the review${ON_GITHUB:+, on a GitHub Linux machine}. Passing here is not an approval."; echo
+  } > "$out/PRECHECK.md"
+  # Vitest gets more time and fewer parallel files: slower computers miss its default limits.
+  for step in typecheck lint test build; do
+    extra=()
+    [ "$step" = test ] && grep -qE '"test": *"vitest' "$dir/package.json" && extra=(-- --testTimeout=60000 --hookTimeout=60000 --maxWorkers=4)
+    # A missing command counts as failed (the owner's rule, 15 December 2026): removing it must not make a check pass.
+    if ! (cd "$dir" && node -e "process.exit(((require('./package.json').scripts||{})[process.argv[1]])?0:1)" "$step") 2>/dev/null; then
+      failed=1; echo "- \`npm run $step\`: FAILED: package.json has no \"$step\" command, so this check could not run." >> "$out/PRECHECK.md"
+      continue
+    fi
+    say "Running: npm run $step"
+    run_step "$step" npm run "$step" ${extra[@]+"${extra[@]}"}; code=$?
+    if [ "$code" -eq 0 ]; then echo "- \`npm run $step\`: passed" >> "$out/PRECHECK.md"
+    else
+      failed=1
+      {
+        echo "- \`npm run $step\`: FAILED (exit code $code). End of its output:"; echo; echo '````'
+        sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' "$out/$step.log" | tr '\\' '/' | { if [ -n "$here" ]; then sed "s|$here/||g"; else cat; fi; } | tail -n 150 | cut -c1-600; echo '````'; echo
+      } >> "$out/PRECHECK.md"
+    fi
+  done
+  echo >> "$out/PRECHECK.md"; echo "RESULT: $([ -n "$failed" ] && echo FAILED || echo PASSED)" >> "$out/PRECHECK.md"
+  [ -z "$failed" ]
+}
+
+# The guard (the owner's rule, 15 December 2026): lists changes between two commits that can make the checks prove less.
+# They are flagged for the review, not refused: a task may have a good reason. Prints a "## Guard" section.
+CHECK_SETTINGS_RE='(^|/)(vitest|vite|jest|playwright|eslint)\.config\.[cm]?[jt]s$|(^|/)\.eslintrc[^/]*$|(^|/)\.eslintignore$|(^|/)tsconfig[^/]*\.json$'
+TEST_FILE_RE='(^|/)(tests?|__tests__)/|\.(test|spec)\.[cm]?[jt]sx?$'
+guard_flags() { # repo, base commit, new commit, product path (projects/<p>/product)
+  local repo="$1" base="$2" new="$3" pr="$4" a b f flags=() n
+  scripts_of() { git -C "$repo" show "$1:$pr/package.json" 2>/dev/null |
+    node -e 'let t="";process.stdin.on("data",d=>t+=d).on("end",()=>{let s={};try{s=JSON.parse(t).scripts||{}}catch(e){}
+      for(const k of ["typecheck","lint","test","build"])console.log(k+"\t"+(s[k]===undefined?"(none)":s[k]))})'; }
+  if git -C "$repo" cat-file -e "$base:$pr/package.json" 2>/dev/null; then
+    a="$(scripts_of "$base")"; b="$(scripts_of "$new")"
+    while IFS=$'\t' read -r k v; do
+      f="$(grep "^$k	" <<< "$a" | cut -f2-)"
+      [ "$f" = "$v" ] || flags+=("- Guard: the \`$k\` command in package.json changed from \`$f\` to \`$v\`.")
+    done <<< "$b"
+  fi
+  while IFS= read -r f; do
+    [ -n "$f" ] && flags+=("- Guard: a check settings file changed: $f")
+  done < <(git -C "$repo" -c core.quotePath=false diff --no-renames --name-only "$base" "$new" -- "$pr" | grep -E "$CHECK_SETTINGS_RE")
+  while IFS= read -r f; do
+    [ -n "$f" ] && flags+=("- Guard: a test file was deleted (or moved): $f")
+  done < <(git -C "$repo" -c core.quotePath=false diff --no-renames --diff-filter=D --name-only "$base" "$new" -- "$pr" | grep -E "$TEST_FILE_RE")
+  while IFS=$'\t' read -r n f; do
+    [ -n "$f" ] && flags+=("- Guard: $n new line(s) that skip a test or silence a check (.only, .skip, eslint-disable, @ts-ignore, @ts-nocheck, @ts-expect-error) in $f")
+  done < <(git -C "$repo" -c core.quotePath=false diff --no-renames -U0 "$base" "$new" -- "$pr" | awk '
+      /^\+\+\+ / { f = substr($0, 7); next }
+      /^\+/ && /(\.(only|skip)[ \t]*[(.]|eslint-disable|@ts-ignore|@ts-nocheck|@ts-expect-error)/ { c[f]++ }
+      END { for (k in c) print c[k] "\t" k }' | sort -k2)
+  echo "## Guard: changes that can make the checks prove less"; echo
+  if [ ${#flags[@]} -eq 0 ]; then echo "Nothing flagged."
+  else
+    echo "Flagged for the review, not errors by themselves. For each one, the review must say why it is right or require it undone:"; echo
+    printf '%s\n' "${flags[@]}"
+  fi
+}
+
+# Used by the GitHub workflow: adds the guard section to a PRECHECK.md.
+cmd_guard() { # repo, base commit, new commit, product path, PRECHECK.md
+  [ $# -eq 5 ] || die "Usage: guard <repo> <base commit> <new commit> <product path> <PRECHECK.md>"
+  [ -f "$5" ] || return 0
+  { echo; guard_flags "$1" "$2" "$3" "$4"; } >> "$5"
+}
+
+# Runs the product's own checks in the worker's copy before the review. It can send work back, never approve it.
+# True when the reviewer finishes this round itself, so failed checks and problems of any size go to the
+# reviewer and not to the worker: for a task with REVIEWER-MAY-FINISH, and (the user's rule, 15 December 2026)
+# for any task that a review already sent back once, so that no task goes back to its worker a second time.
+# A larger fix then becomes a new round, which a fresh review checks. That fresh review may make only small
+# fixes, so reviews cannot keep handing each other large fixes.
+# The owner's rule (15 December 2026, 22:16 UTC): once a task has been reviewed, it never goes back to a worker.
+# Whatever the review finds is fixed by Opus 5.5 at high effort (the fixer), whose fix becomes a new round with a
+# fresh review. This holds for app tasks and lessons. Before the review, the automatic loops still send work back.
+reviewer_finishes() { return 0; }
+senior_tester() { local m=""; [ -f "$TDIR/SENIOR-TESTER" ] && m="$(head -n 1 "$TDIR/SENIOR-TESTER" | tr -d ' \r')"; printf '%s' "$m"; }
+# True when the tester only reads and reports (line 2 of SENIOR-TESTER is "report-only"): it writes FINDINGS.md and
+# changes nothing. Used for academy lessons written on this computer (the owner's rule, 15 December 2026).
+tester_report_only() { [ -f "$TDIR/SENIOR-TESTER" ] && [ "$(sed -n 2p "$TDIR/SENIOR-TESTER" | tr -d ' \r')" = report-only ]; }
+# How many times a review may send this task back to its worker.
+# True when the task has a senior tester that writes tests (not report-only).
+tests_tester() { [ -n "$(senior_tester)" ] && ! tester_report_only; }
+# The owner's rule of 15 December 2026: a review instructs the worker once; the next review fixes everything itself.
+send_backs() { echo 0; }
+
+cmd_precheck() {
+  [ $# -eq 2 ] || die "Usage: precheck <project> <task>"
+  set_paths "$1" "$2"; load_state "$TDIR"
+  case "$STATUS" in review|changes) ;; *) die "There is no finished round to check (status: $STATUS)." ;; esac
+  local rdir="$TDIR/round-$ROUND" dir="$WT/$PRODUCT" out failed="" here code
+  if [ "$STATUS" = review ] && [ -f "$rdir/BY-REVIEWER" ]; then
+    say "Round $ROUND was written by a cloud reviewer, which ran every check in the cloud (the user's rule), so skip precheck. Send it for review."; return 0
+  fi
+  if [ "$STATUS" = review ] && [ -f "$rdir/PRECHECK.md" ]; then
+    say "The checks for round $ROUND already ran (on GitHub):"; grep -E '^- |^RESULT' "$rdir/PRECHECK.md"; return 0
+  fi
+  [ -d "$dir" ] || die "The worker's copy is missing: $dir"
+  [ -f "$dir/package.json" ] || { say "No package.json, so there is nothing to check."; return 0; }
+  [ -d "/c/Program Files/nodejs" ] && PATH="$PATH:/c/Program Files/nodejs"
+  command -v npm >/dev/null || die "Node.js (npm) was not found."
+  here="$WT"; command -v cygpath >/dev/null && here="$(cygpath -m "$WT")"
+  out="$WT_ROOT/precheck-$$"; mkdir -p "$out"
+  say "$P/$T round $ROUND: checking the worker's copy"
+  run_checks "$dir" "$out" "$here"; code=$?
+  [ "$code" -eq 2 ] && die "Nothing was checked."
+  [ "$code" -eq 0 ] || failed=1
+  { echo; guard_flags "$ROOT" "$(git merge-base main "$BRANCH")" "$BRANCH" "$PRODUCT"; } >> "$out/PRECHECK.md"
+  git -C "$WT" reset -q --hard && git -C "$WT" clean -fdq   # keeps ignored files such as node_modules
+  if [ "$STATUS" = review ]; then
+    cp "$out/PRECHECK.md" "$rdir/PRECHECK.md"; lock
+    if [ -n "$failed" ] && reviewer_finishes; then say "The checks failed. The reviewer finishes this task, so send it for review."
+    elif [ -n "$failed" ]; then STATUS="changes"; FAILED_REVIEWS=$((FAILED_REVIEWS + 1)); save_state; fi
+    commit_records "[$P/$T] round $ROUND: automatic checks $([ -n "$failed" ] && echo failed || echo passed)"; unlock
+    rm -rf "$out"; out="$rdir"
+  else echo "This round was already sent back, so this result is only for reading."; fi
+  grep -E '^- |^RESULT' "$out/PRECHECK.md"; echo "Details: ${out#"$ROOT"/}/PRECHECK.md"
+  [ -z "$failed" ]
+}
+
+# Used by the GitHub workflow only: checks a product folder and writes PRECHECK.md to the output folder.
+cmd_ci-checks() { # product folder, output folder, round
+  [ $# -eq 3 ] || die "Usage: ci-checks <product folder> <output folder> <round>"
+  ROUND="$3"; mkdir -p "$2"
+  [ -f "$1/package.json" ] || { say "No package.json, so there is nothing to check."; return 0; }
+  ON_GITHUB=1 run_checks "$1" "$2" "$(cd "$1/../../.." && pwd)"
+}
+
+# A reviewer may fix small problems itself (the user agreed on 14 December 2026). Its commit is used only
+# if it sits directly on the reviewed work and is small: changes to files this task already changed, nothing else.
+# With a file REVIEWER-MAY-FINISH in the task folder (only after the user agrees, for that task), the fix may be of
+# any size inside the product, but it is not merged: it becomes a new round that a fresh reviewer must approve.
+# Prints why a reviewer's fix is not small; prints nothing if it is small.
+small_fix_problem() { # fix commit
+  local f lines
+  [ -z "$(git diff --no-renames --diff-filter=M --name-only "$BRANCH" "$1" | head -n 1)" ] && { echo "The reviewer's fix changes no existing file."; return; }
+  [ -z "$(git diff --no-renames --diff-filter=m --name-only "$BRANCH" "$1")" ] || { echo "The reviewer's fix adds or removes files, so it is not a small fix."; return; }
+  while IFS= read -r f; do
+    [[ "$f" == "$PRODUCT"/* ]] || { echo "The reviewer's fix changes a file outside the product: $f"; return; }
+    git diff --quiet "main...$BRANCH" -- ":(literal)$f" && { echo "The reviewer's fix changes a file this task did not touch: $f"; return; }
+  done < <(git -c core.quotePath=false diff --no-renames --name-only "$BRANCH" "$1")
+  lines="$(git diff --no-renames --numstat "$BRANCH" "$1" | awk '$1=="-"{n+=9999} {n+=$1+$2} END{print n+0}')"
+  [ "$lines" -le 60 ] || echo "The reviewer's fix changes $lines lines; at most 60 count as small."
+}
+
+take_reviewer_fix() { # review file
+  local fix ref="refs/reviewer-fixes/$P/$T" why lines
+  fix="$(tr -d '\r`' < "$1" | sed -n 's/^Reviewer fix commit: *\([0-9a-f]\{40\}\) *$/\1/p' | tail -n 1)"
+  if [ -z "$fix" ]; then
+    grep -qi '^Reviewer fix commit: *`*[0-9a-f]' "$1" && die "The review names a fix commit, but not by its full id."
+    grep -qs '^RESULT: FAILED' "$TDIR/round-$ROUND/PRECHECK.md" && die "The automatic checks failed and the review brings no fix, so this round cannot be approved."
+    return 0
+  fi
+  [ "$(git rev-parse -q --verify "$BRANCH")" = "$fix" ] && return 0   # already taken in an earlier try
+  [ "$(git rev-parse -q --verify "$ref")" = "$fix" ] || die "The reviewer's fix $fix was not brought back. Run: bash scripts/cloud-review.sh receive $P $T"
+  [ "$(git rev-list --parents -n 1 "$fix")" = "$fix $(git rev-parse "$BRANCH")" ] || die "The reviewer's fix is not a single commit on the reviewed work."
+  why="$(small_fix_problem "$fix")"
+  if [ -n "$why" ] && reviewer_finishes; then
+    [ -z "$(git diff --no-renames --name-only "$BRANCH" "$fix" -- . ":(exclude)$PRODUCT")" ] || die "The reviewer's fix changes files outside the product."
+    reviewer_round "$fix"; unlock; exit 0
+  fi
+  [ -z "$why" ] || die "$why Send it back to the worker instead."
+  lines="$(git diff --no-renames --numstat "$BRANCH" "$fix" | awk '$1=="-"{n+=9999} {n+=$1+$2} END{print n+0}')"
+  git -C "$WT" merge -q --ff-only "$fix" || die "Could not add the reviewer's fix to the task's work."
+  COMMIT="$(git rev-parse --short "$fix")"; save_state
+  say "Added the reviewer's own fix $COMMIT ($lines changed lines)."
+}
+
+# Records a reviewer's larger fix as a new round, waiting for a second, fresh review.
+reviewer_round() { # fix commit
+  local old="$TDIR/round-$ROUND" base before leftovers="" outside lines
+  before="$(git rev-parse "$BRANCH")"
+  git -C "$WT" merge -q --ff-only "$1" || die "Could not add the reviewer's fix to the task's work."
+  base="$(git merge-base main "$BRANCH")" # after the fix, which may have merged main in
+  ROUND=$((ROUND + 1)); RDIR="$TDIR/round-$ROUND"; mkdir -p "$RDIR"
+  echo "The cloud reviewer of round $((ROUND - 1)) wrote this round's changes. A different, fresh review must approve them." > "$RDIR/BY-REVIEWER"
+  { echo "# Report: $T, round $ROUND (by the reviewer of round $((ROUND - 1)))"; echo
+    echo "The user allowed the reviewer to finish this task. What was changed and why is in its review below."; echo; cat "$old/REVIEW.md"; } > "$RDIR/REPORT.md"
+  { echo "# Log book: round $ROUND (made by git)"; echo; git diff --no-renames --name-status "$before" "$1"; } > "$RDIR/LOGBOOK.md"
+  echo "Work by the reviewer of round $((ROUND - 1)), commit $1. Recorded: $(now)" > "$RDIR/RUN.log"
+  unlock; finish_round; lock
+  say "The reviewer's changes need a second review: bash scripts/cloud-review.sh send $P $T"
+}
+
+# Records a fix that was made after the review had already sent the round back. Only with REVIEWER-MAY-FINISH.
+# Sends a round that failed its automatic checks back to the worker without a review (the owner's automatic flow,
+# 15 December 2026), for a round collected before the automatic loop existed. Its next round runs in the loop.
+cmd_retry() {
+  [ $# -eq 2 ] || die "Usage: retry <project> <task>"
+  set_paths "$1" "$2"; load_state "$TDIR"
+  [ "$STATUS" = review ] || die "Only a round waiting for review can go back (status: $STATUS)."
+  [ ! -f "$TDIR/round-$ROUND/REVIEW.md" ] || die "Round $ROUND already has a review; use verdict."
+  grep -qs '^RESULT: FAILED' "$TDIR/round-$ROUND/PRECHECK.md" || die "Round $ROUND did not fail its automatic checks."
+  lock; STATUS="changes"; save_state
+  commit_records "[$P/$T] round $ROUND: checks failed, back to the worker without a review"; unlock
+  say "Start the next round: bash scripts/wf.sh work $P $T --github"
+}
+
+cmd_reviewer-fix() {
+  [ $# -eq 2 ] || die "Usage: reviewer-fix <project> <task>"
+  set_paths "$1" "$2"; load_state "$TDIR"
+  [ "$STATUS" = changes ] || [ "$STATUS" = conflict ] || die "This task was not sent back (status: $STATUS)."
+  reviewer_finishes || die "The reviewer may not finish this task (no REVIEWER-MAY-FINISH, and no earlier review sent it back)."
+  [ -s "$TDIR/round-$ROUND/REVIEW.md" ] || die "Round $ROUND has no review, so there is nothing to fix from."
+  [ -d "$WT" ] || die "The task's copy is missing: $WT"
+  [ "$(git rev-parse --short "$BRANCH")" = "$COMMIT" ] || die "The work changed after it was handed in."
+  local fix ref="refs/reviewer-fixes/$P/$T" b="cloud/$P/$T/r$ROUND/fix"
+  git fetch -q origin "+refs/heads/$b:$ref" || die "There is no fix on GitHub yet ($b)."
+  fix="$(git rev-parse "$ref")"
+  local parents other
+  parents="$(git rev-list --parents -n 1 "$fix")"
+  if [ "$STATUS" = conflict ]; then
+    # The fixer merged main into the task's work and resolved the overlaps: one merge commit whose second parent is
+    # on main, and which changes nothing outside the product compared with that commit of main.
+    other="${parents##* }"
+    [ "$parents" = "$fix $(git rev-parse "$BRANCH") $other" ] && git merge-base --is-ancestor "$other" HEAD ||
+      die "The fix is not one merge of main into the reviewed work."
+    [ -z "$(git diff --no-renames --name-only "$other" "$fix" -- . ":(exclude)$PRODUCT")" ] || die "The fixer's merge changes files outside the product."
+  else
+    [ "$parents" = "$fix $(git rev-parse "$BRANCH")" ] || die "The fix is not a single commit on the reviewed work."
+    [ -z "$(git diff --no-renames --name-only "$BRANCH" "$fix" -- . ":(exclude)$PRODUCT")" ] || die "The reviewer's fix changes files outside the product."
+  fi
+  git show --stat --format='%h %s' "$fix"
+  lock; reviewer_round "$fix"; unlock
+}
+
+cmd_verdict() {
+  [ $# -eq 2 ] || die "Usage: verdict <project> <task>"
+  set_paths "$1" "$2"; load_state "$TDIR"
+  [ "$STATUS" = review ] || die "This task is not waiting for review (status: $STATUS)."
+  local file="$TDIR/round-$ROUND/REVIEW.md" v
+  [ -s "$file" ] || die "No review found at $file"
+  v="$(tr -d '\r*' < "$file" | sed -n 's/^VERDICT: *//p' | tail -n 1 | sed 's/ *$//')"
+  lock
+  case "$v" in
+    "CHANGES REQUIRED")
+      STATUS="changes"; FAILED_REVIEWS=$((FAILED_REVIEWS + 1)); save_state
+      commit_records "[$P/$T] round $ROUND: review asks for changes"
+      say "$P/$T goes back to the worker: bash scripts/wf.sh work $P $T" ;;
+    APPROVED)
+      [ "$(git rev-parse --short "$BRANCH")" = "$COMMIT" ] || die "The work changed after it was handed in. It must be redone and reviewed."
+      take_reviewer_fix "$file"
+      commit_records "[$P/$T] round $ROUND: review approved" || die "Could not save the review."
+      if git merge -q --no-ff -m "[$P/$T] approved work merged into the product" "$BRANCH" >/dev/null 2>&1; then
+        STATUS="approved"; save_state; commit_records "[$P/$T] done"
+        git worktree remove --force "$WT" 2>/dev/null || say "Could not delete .wt/$P-$T (a file is open). Safe to delete later."
+        git worktree prune; git branch -q -d "$BRANCH" 2>/dev/null
+        say "$P/$T is approved and merged."
+      elif git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+        git merge --abort; STATUS="conflict"; save_state
+        commit_records "[$P/$T] overlaps another task, sent back"
+        say "$P/$T overlaps another approved task. Run another round: bash scripts/wf.sh work $P $T"
+      else die "Git could not merge. Uncommitted edits in $PRODUCT may be in the way."; fi ;;
+    *) die "$file must end with 'VERDICT: APPROVED' or 'VERDICT: CHANGES REQUIRED'." ;;
+  esac
+  unlock
+}
+
+# One Claude orchestrator session per project at a time (the owner's request, 16 December 2026). The lock is
+# projects/<p>/ORCHESTRATOR.lock on GitHub main, so every session, the owner's main chat and GitHub see it. It is
+# pushed without merging: if GitHub's main moved meanwhile, we fetch and check again, so two sessions cannot both win.
+cmd_orchestrator() {
+  set_paths "${1:-}"; local action="${2:-show}" name="" force="" f i holder beat age stale
+  shift 2 2>/dev/null || shift $#
+  while [ $# -gt 0 ]; do
+    case "$1" in --name) name="${2:-}"; shift 2 ;; --force) force=1; shift ;; *) die "Unknown option $1" ;; esac
+  done
+  f="$PDIR/ORCHESTRATOR.lock"; stale="${ORCHESTRATOR_STALE_HOURS:-3}"; local pre
+  [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || die "Run this on the main branch of a clone of the workflow."
+  case "$action" in show|take|release|beat) ;; *) die "orchestrator: take, release, beat or show" ;; esac
+  [ "$action" = show ] || [ -n "$name" ] || die "Give the session's name: --name \"Build Sanad task 16\""
+  for i in 1 2 3 4 5; do
+    if has_origin; then
+      git fetch -q origin main || die "Cannot reach GitHub."
+      git merge -q --ff-only FETCH_HEAD 2>/dev/null || git merge -q --no-edit FETCH_HEAD || die "Cannot take in GitHub's main."
+    fi
+    holder=""; beat=""
+    [ -f "$f" ] && { holder="$(sed -n 's/^NAME=//p' "$f")"; beat="$(sed -n 's/^BEAT=//p' "$f")"; }
+    age=999999
+    [ -z "$beat" ] || age=$(( ( $(date -u +%s) - $(date -u -d "$beat" +%s 2>/dev/null || echo 0) ) / 60 ))
+    case "$action" in
+      show)
+        if [ -z "$holder" ]; then echo "No orchestrator session holds $P."; else echo "Held by: $holder (last sign of life $beat UTC, $age minutes ago)"; fi
+        return 0 ;;
+      take|beat)
+        if [ -n "$holder" ] && [ "$holder" != "$name" ] && [ -z "$force" ] && [ "$age" -lt $((stale * 60)) ]; then
+          die "Another orchestrator session holds $P: $holder (last sign of life $age minutes ago). Do not run a second one. Ask the owner, or take over with --force only when the owner says so or that session is out of Claude usage."
+        fi
+        [ "$action" = take ] || [ "$holder" = "$name" ] || die "This session does not hold $P; use take."
+        { echo "NAME=$name"; if [ "$holder" = "$name" ] && [ "$action" = beat ]; then sed -n 's/^SINCE=/SINCE=/p' "$f"; else echo "SINCE=$(date -u '+%Y-%m-%d %H:%M')"; fi
+          echo "BEAT=$(date -u '+%Y-%m-%d %H:%M')"; [ -z "$holder" ] || [ "$holder" = "$name" ] || echo "TOOK_OVER_FROM=$holder"; } > "$f.new"
+        mv "$f.new" "$f" ;;
+      release)
+        [ -n "$holder" ] || { echo "Nobody holds $P."; return 0; }
+        [ "$holder" = "$name" ] || [ -n "$force" ] || die "$P is held by $holder, not $name."
+        rm -f "$f" ;;
+    esac
+    pre="$(git rev-parse HEAD)"
+    write_status; git add -A -- "$f" "$PDIR/STATUS.md"
+    git diff --cached --quiet || git commit -q -m "[$P] orchestrator: $action by $name" -- "$f" "$PDIR/STATUS.md"
+    has_origin || { say "Done (no GitHub here)."; return 0; }
+    if git push -q origin HEAD:refs/heads/main 2>/dev/null; then say "$P orchestrator lock: $action by $name"; return 0; fi
+    git reset -q --keep "$pre"; sleep $((i * 2))
+  done
+  die "Could not update the lock on GitHub after 5 tries."
+}
+
+cmd_status() { set_paths "${1:-}"; lock; write_status; unlock; cat "$PDIR/STATUS.md"; }
+
+cmd_save() {
+  [ $# -eq 2 ] || die "Usage: save <project> \"message\""
+  set_paths "$1"; lock; commit_records "[$P] $2"; unlock; say "Saved."
+}
+
+cmd_check() { # is the worker installed, signed in, and able to do headless work?
+  local w="${1:-$WORKER}" dir code; valid_name "$w"
+  [ -f "scripts/workers/$w.sh" ] || die "No worker file scripts/workers/$w.sh"
+  dir="$WT_ROOT/check-$$"; mkdir -p "$dir/.handoff"
+  git init -q "$dir"
+  cat > "$dir/.handoff/PROMPT.md" <<'EOF'
+This is a connection test. In the current folder:
+1. Create hello.txt containing exactly: worker ok
+2. Run the shell command "git --version" and write its output to .handoff/REPORT.md
+Do nothing else.
+EOF
+  say "Testing worker '$w' with one tiny task..."
+  ( cd "$dir" && export WORKER_MODEL WORKER_TIMEOUT GEMINI_AUTH AGY_ARGS_GOOGLE AGY_ARGS_APIKEY OPENCODE_MODEL OPENCODE_VARIANT &&
+    WF_ROOT="$ROOT" bash "$ROOT/scripts/workers/$w.sh" ) > "$dir/run.log" 2>&1 < /dev/null
+  code=$?; tail -n 20 "$dir/run.log"
+  if [ "$code" -eq 0 ] && grep -q 'worker ok' "$dir/hello.txt" 2>/dev/null && grep -q 'git version' "$dir/.handoff/REPORT.md" 2>/dev/null; then
+    rm -rf "$dir"; say "PASS: '$w' works headless: it edits files and runs the commands it is allowed to."
+  else die "FAIL (exit code $code). Files kept in .wt/check-$$"; fi
+}
+
+cmd_quota() {
+  [ -n "${LOCALAPPDATA:-}" ] && command -v cygpath >/dev/null && PATH="$PATH:$(cygpath -u "$LOCALAPPDATA")/agy/bin"
+  PATH="$PATH:$HOME/.local/bin"
+  command -v agy >/dev/null || die "Antigravity CLI (agy) is not installed."
+  timeout 60 agy usage </dev/null | grep "^Gemini" || die "Gemini did not report its quota. Is it signed in?"
+}
+
+cmd_help() {
+  cat <<'EOF'
+bash scripts/wf.sh <command>
+  apply                        copy the supervisor model from workflow.conf to its agent file
+  check [worker]               test that a worker runs on its own
+  quota                        show how much Gemini quota is left
+  new <project>                create a project folder
+  task <project> <NN-name>     create a task folder with an empty brief
+  work <project> <task>        run one worker round (--worker NAME, --model MODEL, --extra, --resume .wt/kept/FOLDER,
+                               --github: run the opencode worker and the checks on GitHub instead of this computer)
+  precheck <project> <task>    run the product's own checks before the review
+  collect <project> <task>     bring back a round that ran on GitHub (work ... --github); --wait [MINUTES]
+  auto <project> <task>        lessons: work, tester and checks on GitHub, automatic send-backs (3), then ready for review
+  test-github <project> <task>   send a finished round to GitHub for its report-only tester and the checks
+                               (automatic after "work" when SENIOR-TESTER says report-only); then collect it
+  adopt-github <project> <task>  record a round that a cloud session started on GitHub, then collect it as usual
+  reviewer-fix <project> <task>  record a fix the cloud reviewer made after sending the round back
+  retry <project> <task>       send a round whose checks failed back to the worker without a review
+  gh-records <project> [--model M] [task ...]   on GitHub: start the named tasks, then the next step of every task
+  verdict <project> <task>     act on REVIEW.md: merge, or send back
+  status <project>             refresh and show the summary page
+  orchestrator <project> take|release|beat|show [--name NAME] [--force]
+                               one Claude orchestrator session at a time (lock file on GitHub main): take refuses while
+                               another session holds it, unless it is older than ORCHESTRATOR_STALE_HOURS or --force
+                               (the owner's main chat taking over when the holder is out of Claude usage)
+  save <project> "message"     commit plan, accounts, briefs or final review
+EOF
+}
+
+cmd="${1:-help}"; [ $# -gt 0 ] && shift
+case "$cmd" in
+  apply|check|quota|new|task|work|auto|precheck|collect|test-github|adopt-github|gh-records|ci-checks|guard|reviewer-fix|retry|verdict|status|orchestrator|save|help) "cmd_$cmd" "$@" ;;
+  *) cmd_help; exit 1 ;;
+esac

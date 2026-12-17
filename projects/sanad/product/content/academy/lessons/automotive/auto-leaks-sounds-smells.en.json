@@ -1,0 +1,181 @@
+{
+  "minutes": 14,
+  "recap": "You have already learned how to read dashboard warning lights and check engine oil, coolant, and washer levels on a cold vehicle. Those routine habits establish what normal looks like for your car. In this lesson, you build on that baseline by learning to recognise fluid puddles, unfamiliar noises, and unusual smells before a small fault becomes an expensive breakdown.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Cars rarely fail without giving early clues. Long before a warning lamp illuminates or a part seizes, a vehicle often leaves a few drops on the driveway, makes a new squeal or thump, or produces a sweet or burnt odour around the bonnet. Learning to observe those everyday clues calmly—and describe them clearly without guessing—turns you into a much safer driver and saves workshop diagnostic time.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Identifying common leaks by position, colour, and texture",
+      "body": "Not every puddle beneath a parked car means trouble. Clear, odourless water dripping beneath the passenger side after running the air conditioning in humid weather is normal evaporator condensation. Every other persistent spot deserves attention.\n\nSlide clean white cardboard under the car from the side on flat ground (never crawl underneath) and check it once cool while wearing gloves—never taste or sniff chemicals closely. Dark brown or black slippery oil near the front centre usually points to engine oil. Thin green, pink, orange, yellow, or blue faintly sweet liquid near the front indicates coolant. Reddish or dark brown oily fluid further back suggests automatic transmission or hydraulic power steering fluid. Clear-to-amber thin oily fluid near a wheel or master cylinder is an urgent brake leak, while fast-evaporating liquid with a sharp petrol or diesel odour is an immediate fire hazard."
+    },
+    {
+      "type": "text",
+      "heading": "Describing new noises and smells so a mechanic can trace them",
+      "body": "When a new noise or smell appears, record the exact trigger rather than guessing a part: note whether it happens on cold start, braking, sharp turns, bumps, or higher speed, and whether pitch rises with engine revs or road speed.\n\nCommon clues guide urgency. A high metallic squeal while braking often comes from a pad wear indicator warning that pads are thin, whereas harsh metal-on-metal grinding means stop driving immediately. A sharp chirp on start-up or wet mornings hints at a worn serpentine belt. A steady hum rising with speed points to tyres or wheel bearings, while a low clunk over bumps suggests worn suspension bushes or links.\n\nOdours warn just as clearly: raw fuel means stop and keep sparks away; a sweet syrupy smell signals coolant seepage; sharp acrid burning on hills suggests overheated brakes or a slipping clutch; burnt plastic indicates an urgent electrical overheating fault."
+    },
+    {
+      "type": "diagram",
+      "heading": "Clues from fluid spots, sounds, and smells",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "clue", "label": "Spot, noise, or smell", "kind": "sensor" },
+          { "id": "context", "label": "Record when and where", "kind": "part" },
+          { "id": "urgent", "label": "Fuel, brake, or burnt wire", "kind": "control" },
+          { "id": "schedule", "label": "Minor drip or early squeak", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "clue", "to": "context", "label": "Observe safely", "kind": "signal" },
+          { "from": "context", "to": "urgent", "label": "Stop and recover", "kind": "signal" },
+          { "from": "context", "to": "schedule", "label": "Book workshop", "kind": "signal" }
+        ],
+        "notes": {
+          "clue": "Check white cardboard under a cool parked car.",
+          "context": "Note speed, braking, steering, and cold or hot state.",
+          "urgent": "Fire, braking, or electrical risks need immediate stop.",
+          "schedule": "Share exact notes so the workshop avoids guesswork."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "How to check a driveway puddle and log a symptom",
+      "items": [
+        "Park on flat, dry ground away from ignition sources, switch off the engine, set the parking brake, and wait until the car cools.",
+        "Slide a clean piece of white cardboard beneath the suspected area from the side without climbing under the car, and leave it overnight or for a calm period.",
+        "Wearing gloves, pull the cardboard out, note the spot's colour, oiliness, and approximate position (front radiator, centre engine, transmission, or wheel).",
+        "Check the matching cold fluid reservoirs from above without unscrewing any hot caps or brake caps, and check whether any dashboard light is on.",
+        "Write a four-line symptom note—what you saw or heard, where, when it happens, and what changed recently—to hand to a technician."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using clean white cardboard beside a cool car to see true fluid colour and drip position clearly.",
+        "Distinguishing clear odourless air-conditioning water drips from coloured or oily vehicle fluids.",
+        "Stopping immediately if you smell raw fuel, burnt wiring, or suspect a brake fluid leak near a wheel.",
+        "Giving a mechanic exact triggers such as braking, turning left, or cold morning start-up."
+      ],
+      "bad": [
+        "Crawling underneath a hot or unsupported vehicle to trace where a drip is falling from.",
+        "Sniffing closely or touching unknown fluids with bare hands to identify them.",
+        "Continuing to drive with harsh metal-on-metal brake grinding or a strong fuel odour.",
+        "Telling a workshop only that the car makes a funny noise without noting when it occurs."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "If you smell raw petrol or diesel, see dripping fuel, smell burning plastic or electrical insulation, or spot fluid weeping around a brake caliper or wheel, do not drive the vehicle. Switch off the ignition, keep away from flames or sparks, and arrange professional inspection or recovery."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Condensation drain",
+          "original": "A/C evaporator drain",
+          "meaning": "A normal rubber tube under the cabin that drips plain water condensed from humid air when the air conditioner runs."
+        },
+        {
+          "term": "Brake wear indicator",
+          "original": "Acoustic brake pad wear tab",
+          "meaning": "A tiny metal spring tab attached to a brake pad that makes a high-pitched squeal against the disc when pad friction material gets thin."
+        },
+        {
+          "term": "Serpentine belt",
+          "original": "Serpentine / Accessory drive belt",
+          "meaning": "A single ribbed rubber belt driven by the engine that powers accessories such as the alternator and cooling pump."
+        },
+        {
+          "term": "Symptom log",
+          "original": "Fault symptom record",
+          "meaning": "A short factual summary of what happens, when it occurs, and what is visible, without guessing the repair."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Clear, odourless water under the passenger side after using air conditioning is normal condensation; coloured or oily puddles need attention.",
+    "White cardboard placed safely from the side reveals fluid colour, texture, and drip location without climbing under the car.",
+    "Fuel leaks, brake fluid leaks, grinding brakes, and burnt-electrical smells require stopping immediately and calling a professional.",
+    "Clear notes describing when a noise or smell occurs—braking, turning, cold start, or road speed—make diagnosis faster and cheaper."
+  ],
+  "exercise": {
+    "title": "Overnight cardboard drip check and listening log",
+    "steps": [
+      "Park a cool car on flat, dry ground and slide a clean piece of white cardboard under the front engine area from the side.",
+      "After the car has sat parked overnight, wear gloves to pull the cardboard out and examine it in good daylight.",
+      "Record whether the cardboard is completely dry, shows clear water only, or shows any coloured or oily marks and where they landed.",
+      "Write a practice symptom-log template in your notebook with four headings: What happened, Where on the car, When it occurs, and Recent changes."
+    ],
+    "doneWhen": "You have completed a clean cardboard drip inspection and prepared a four-part symptom log ready for future checks or workshop visits.",
+    "safety": [
+      "Never crawl underneath the vehicle to place or retrieve the cardboard; slide it in and out from the side.",
+      "Wear disposable gloves when handling soiled cardboard and never sniff closely or taste any fluid.",
+      "Keep all flames, cigarettes, and sparks away if you notice any fuel odour."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "After parking on a humid afternoon with the air conditioning running, you see clear, odourless water under the passenger side. What is the likeliest source?",
+      "options": [
+        "A cracked coolant expansion tank overflowing through its vent hose",
+        "Normal condensation draining from the air-conditioning evaporator",
+        "Clear brake fluid seeping from the front passenger wheel cylinder",
+        "Diluted windscreen washer fluid leaking from the bulkhead tubing"
+      ],
+      "answer": 1,
+      "explanation": "Air conditioners remove moisture from cabin air and drain clean, odourless water safely beneath the passenger side of the bulkhead."
+    },
+    {
+      "id": "q2",
+      "question": "Which driveway finding requires stopping immediately and arranging recovery rather than driving to a workshop?",
+      "options": [
+        "A few blue soapy drops beneath the windscreen washer bottle right after refilling",
+        "A single dry grease smudge on the lower control arm with no fresh fluid dripping",
+        "Thin clear-to-amber oily fluid near a wheel or a sharp raw petrol smell beneath",
+        "Clear odourless water dripping beneath the passenger floor after a humid drive"
+      ],
+      "answer": 2,
+      "explanation": "Brake fluid leaks near a wheel threaten stopping power, and raw fuel leaks present an immediate fire risk—neither should ever be driven."
+    },
+    {
+      "id": "q3",
+      "question": "A harsh metal-on-metal grinding sound happens whenever you press the brake pedal. What does this usually signal?",
+      "options": [
+        "Pad friction material may be gone, so the car should not be driven",
+        "The acoustic wear tab is giving its first early warning for next month",
+        "Light overnight surface rust is clearing off the discs on the first stop",
+        "The anti-lock braking pump is cycling normally on dry pavement stops"
+      ],
+      "answer": 0,
+      "explanation": "While a light high squeal often warns that pads are wearing thin, harsh metal-on-metal grinding indicates severe wear that damages discs and risks braking failure."
+    },
+    {
+      "id": "q4",
+      "question": "You notice a faint sweet, syrupy smell near the front grille and cabin vents after driving. Which system should you check once cold?",
+      "options": [
+        "The windscreen washer tank and its rubber feed lines near the cowl",
+        "The automatic transmission cooler lines running beside the sump",
+        "The air-conditioning evaporator drain hose beneath the dashboard",
+        "The engine cooling system, radiator hoses, and expansion tank"
+      ],
+      "answer": 3,
+      "explanation": "Engine coolant has a distinctive sweet odour when it seeps onto hot engine or radiator surfaces or leaks from the cabin heater core."
+    },
+    {
+      "id": "q5",
+      "question": "Which note gives a mechanic the best starting clue for diagnosing a new front-end noise?",
+      "options": [
+        "The front left wheel bearing is worn out and needs replacing at this service",
+        "A single sharp clunk from the front left over slow speed bumps since Tuesday",
+        "The front suspension feels noisy on rough roads compared with last year's tyres",
+        "A knocking noise appears randomly during city trips and probably needs new shocks"
+      ],
+      "answer": 1,
+      "explanation": "Stating the sound type, corner, speed, trigger (bumps), and when it began helps a technician reproduce and verify the actual fault accurately."
+    }
+  ]
+}

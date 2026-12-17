@@ -1,0 +1,183 @@
+{
+  "minutes": 16,
+  "recap": "In Level 1 you learned how to classify compression taps, quarter-turn taps, and single-lever ceramic mixers by handle motion and leak position. You also learned to protect chrome finishes with smooth-jaw tools and clear clogged aerators cleanly.",
+  "objectiveBlocks": [2, 1, 6],
+  "intro": "A persistently dripping tap wastes water day and night, leaves brown mineral streaks in porcelain basins, and rarely needs a whole new faucet. Replacing a worn rubber seat washer in a compression tap or swapping out a scored ceramic cartridge in a single-lever mixer restores smooth, watertight shut-off in under an hour when you isolate cleanly and match the replacement part accurately.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why isolation and pressure release come before touching the handle",
+      "body": "Inside a single-lever mixer, both the hot line and the cold line meet directly underneath the ceramic cartridge. Shutting off only the cold angle valve underneath the sink leaves full hot-water pressure waiting to erupt into the bathroom the instant you loosen the retaining nut. Always close both local angle valves—or the main building shut-off valve if local valves are missing or stiff—and lift the mixer lever halfway between hot and cold until water completely stops.\n\nClose the sink drain plug or drape a folded cloth over the drain mouth before prying off any decorative cap. Small hex grub screws, tiny plastic index buttons, and brass washer retaining screws bounce straight into the waste pipe if dropped. Have a clean towel laid beside the basin so every screw, dome collar, and nut stays in exact removal order."
+    },
+    {
+      "type": "text",
+      "heading": "Matching the old washer or ceramic cartridge at the supplier",
+      "body": "Even though ceramic cartridges look almost identical online, small differences in outer diameter (measured in millimetres), overall height, stem shape, bottom port spacing, and the position of the tiny plastic locating pins mean a near-miss will leak immediately. Likewise, compression tap seat washers vary in outside diameter, centre hole size, and flat versus domed profile.\n\nNever buy a cartridge from memory or from an exterior photo of the tap alone. Remove the worn cartridge or washer cleanly, dry it off, take a clear photo of the inside of the brass tap body, and bring the actual old part straight to a plumbing supplier. Lay the old and new parts side by side to confirm identical diameter, base rubber seal layout, locating-pin spacing, and stem shape—or verify the exact spare-part number listed in the manufacturer manual."
+    },
+    {
+      "type": "order",
+      "heading": "Replacing a single-lever ceramic mixer cartridge step by step",
+      "items": [
+        "Close both hot and cold valves under the sink, open the lever mid-way to bleed pressure, and plug the basin drain.",
+        "Pop off the red-and-blue index cap carefully, loosen the recessed hex grub screw with the matching Allen key, and lift the handle straight off.",
+        "Unscrew the chrome dome collar by hand, then loosen the brass retaining nut underneath with a smooth-jaw spanner while bracing the tap body.",
+        "Lift out the old cartridge and wipe grit and mineral film cleanly off the brass chamber floor inside the tap body.",
+        "Drop the matched replacement cartridge squarely onto its locating-pin holes, snug the retaining nut evenly without over-cranking, refit dome and handle, reopen valves slowly, and test both hot and cold flow."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close view of a dry hand turning a small Allen key in the recessed side screw of a single-lever mixer handle, red-and-blue cap set aside on a cloth.", "alt": "Allen key loosening a mixer handle screw." } },
+        { "step": 3, "picture": { "brief": "Close view looking into an open single-lever mixer body, a dry hand lifting out the old ceramic cartridge while clean brass chamber floor and locating pins are visible.", "alt": "Hand lifting a ceramic cartridge from a mixer body." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never force a stuck brass retaining nut without bracing the tap body firmly—twisting the whole mixer against the countertop can kink the copper tails or braided hoses underneath. If a corroded retaining nut or old compression headgear refuses to budge smoothly, stop and call a plumber before shearing the tap body."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Shut off both hot and cold valves and open the mixer mid-way to confirm zero flow before loosening anything.",
+        "Wipe grit and scale off the bottom brass seat inside the tap body before dropping in the new cartridge.",
+        "Check that the bottom locating pins click cleanly into their sockets so the cartridge cannot twist."
+      ],
+      "bad": [
+        "Overtightening the brass retaining nut until the plastic cartridge shell cracks or the lever feels stiff and sticky.",
+        "Guessing cartridge diameter without comparing the old part side by side at the counter.",
+        "Forgetting to restore the sink aerator or flush grit out of the supply lines before fitting a brand-new ceramic disc."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Seating a replacement ceramic cartridge squarely",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          { "id": "handle", "label": "Lever and grub screw", "shape": "box", "note": "Tighten snug after testing alignment" },
+          { "id": "nut", "label": "Brass retaining nut", "shape": "bolt", "note": "Snug evenly—do not crush shell" },
+          { "id": "cart", "label": "Matched ceramic cartridge", "shape": "cylinder", "note": "Identical diameter and stem shape" },
+          { "id": "pins", "label": "Locating pins and base seals", "shape": "seal", "note": "Drop cleanly into body holes" },
+          { "id": "seat", "label": "Clean brass body floor", "shape": "plate", "note": "Wipe free of grit and scale" }
+        ],
+        "notes": {
+          "nut": "Check manual if torque spec is given.",
+          "pins": "Misaligned pins cause instant weeping.",
+          "seat": "Clean flat brass ensures airtight sealing."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Servicing compression washers and checking final tightness",
+      "body": "For a traditional multi-turn compression tap, follow the same isolation and drain-plug preparation, remove the handle, and unscrew the brass headgear with a smooth spanner while bracing the spout. Replace the squashed rubber seat washer at the bottom of the jumper valve and feel the circular brass valve seat gently with a fingertip: if the seat feels pitted or notched, a new washer will wear quickly and the seat needs professional reseating or tap replacement.\n\nOn ceramic mixers, retain balanced nut tightness: too loose causes stem weeping, while heavy over-cranking makes the lever bind or cracks the cartridge shell. Snug evenly until firm, restore water slowly, and check smooth lever travel with zero weeping before refitting the trim dome and cap."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Retaining nut",
+          "original": "Cartridge lock nut",
+          "meaning": "The threaded brass ring that holds a ceramic mixer cartridge firmly down against the base seals inside the tap body."
+        },
+        {
+          "term": "Locating pins",
+          "original": "Alignment lugs / pins",
+          "meaning": "Small moulded pegs on the underside of a ceramic cartridge that lock into matching recesses in the tap body so ports line up accurately."
+        },
+        {
+          "term": "Seat washer",
+          "original": "Tap jumper washer",
+          "meaning": "The replaceable flat or domed rubber disc at the bottom of a compression tap spindle that presses onto the brass valve seat."
+        },
+        {
+          "term": "Valve seat",
+          "original": "Brass tap seat",
+          "meaning": "The circular machined brass rim inside a compression tap body against which the rubber washer seals."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always isolate both hot and cold supplies, bleed residual pressure at the tap, and plug the drain before dismantling any mixer.",
+    "Carry the removed washer or ceramic cartridge directly to the supplier to confirm exact diameter, seals, stem, and locating-pin spacing.",
+    "Clean scale and grit from the brass chamber floor and align locating pins squarely before fitting the retaining nut.",
+    "Tighten the retaining nut snugly without over-cranking, then reopen supply valves slowly and test both hot and cold flow."
+  ],
+  "exercise": {
+    "title": "Plan a cartridge or washer replacement checklist for one home tap",
+    "steps": [
+      "Pick one kitchen or bathroom tap in your home and verify that both of its local under-sink isolation valves turn smoothly and shut flow off completely when tested.",
+      "Identify the exact fastener access on the handle (index button plus Allen key size, or top screw cap) without dismantling a working, non-leaking tap unnecessarily.",
+      "If you actually have a dripping tap ready for repair, shut off both feeds, bleed pressure, close the drain plug, remove the cartridge or washer carefully, and photograph the part beside a metric ruler before sourcing an identical replacement.",
+      "Write a short four-step reassembly and leak-test checklist confirming chamber cleaning, pin alignment, gentle nut tightening, and slow pressure restoration."
+    ],
+    "doneWhen": "You have verified positive isolation on both feeds for a home tap, confirmed handle access tools, and either completed a leak-free part match/swap or documented a complete ready-to-use service plan.",
+    "safety": [
+      "Never loosen a retaining nut or compression headgear before confirming zero water flow at the open tap.",
+      "Always close the drain plug so small grub screws or washers cannot disappear down the trap.",
+      "If the valve body feels seized or the hot line stays pressurized because an angle valve leaks past, stop and isolate the main supply or call a plumber."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Before loosening the retaining nut on a single-lever bathroom mixer, you shut off the cold angle valve underneath the basin. Why is it still unsafe to open the mixer?",
+      "options": [
+        "Because shutting only one valve pulls dirty drain water back through the spout aerator",
+        "Because residual pressure in the cold braided hose expands when the handle is lifted",
+        "Because the open hot supply valve locks the brass retaining nut in place",
+        "Because the hot line still feeds the same cartridge under full supply pressure"
+      ],
+      "answer": 3,
+      "explanation": "Both hot and cold inlets enter beneath the single mixer cartridge, so both lines must be isolated and depressurised first."
+    },
+    {
+      "id": "q2",
+      "question": "After installing a new ceramic cartridge, you turn the water back on and water immediately weeps steadily from underneath the handle dome even though the nut is snug. Which installation mistake is most likely?",
+      "options": [
+        "The locating pins missed their body holes or grit stayed under the base seals",
+        "The red-and-blue index button was pressed back in before the lever was centred",
+        "The under-sink hot and cold valves were opened together instead of one at a time",
+        "The decorative chrome dome collar was tightened by hand instead of with a spanner"
+      ],
+      "answer": 0,
+      "explanation": "If the locating pins sit off-centre or grit lies on the brass floor, the bottom rubber seals cannot sit flat and water bypasses the cartridge immediately."
+    },
+    {
+      "id": "q3",
+      "question": "What happens if you crank the brass retaining nut on a plastic-shelled ceramic cartridge excessively tight with a long wrench?",
+      "options": [
+        "The rubber base seals pop out of their grooves and block the spout aerator screen",
+        "The spout swivel O-rings are squeezed flat and the spout begins to leak at its base",
+        "The lever binds stiffly and excess force can crack the plastic cartridge",
+        "The hex grub screw inside the handle strips and can no longer grip the stem"
+      ],
+      "answer": 2,
+      "explanation": "The retaining nut only needs firm, even seating; excessive force distorts or cracks the cartridge housing and makes lever movement bind."
+    },
+    {
+      "id": "q4",
+      "question": "You replace the rubber seat washer on an old multi-turn compression tap, yet it starts dripping again within two weeks. While inspecting the inside of the brass body, you feel rough pits and grooves on the circular metal seat. What is the real cause?",
+      "options": [
+        "The brass retaining screw on the jumper valve was left half a turn too loose",
+        "The pitted brass seat cuts the new washer until reseated or replaced",
+        "A rubber washer needs PTFE tape under it when fitted in an older tap",
+        "Hard-water scale inside the spout aerator is forcing water back through the seat"
+      ],
+      "answer": 1,
+      "explanation": "A notched or eroded brass seat cuts quickly into a soft rubber washer, causing recurring drips until the seat is restored or the tap replaced."
+    },
+    {
+      "id": "q5",
+      "question": "What is the most reliable way to make sure you buy the exact right replacement ceramic cartridge for a dripping single-lever mixer?",
+      "options": [
+        "Measure the width of the chrome dome collar outside and buy that millimetre size",
+        "Show the supplier a photo of the handle and match a universal spare",
+        "Buy the closest standard diameter and adjust the locating pins with a small file",
+        "Take the removed old cartridge to match diameter, seals, stem, and pins"
+      ],
+      "answer": 3,
+      "explanation": "Cartridges vary subtly in diameter, port shape, and pin layout; matching the physical sample or official manufacturer part code prevents leaks."
+    }
+  ]
+}

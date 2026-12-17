@@ -1,0 +1,36 @@
+# Log book: round 4 (made by git)
+
+M	projects/sanad/product/content/academy/lessons/automotive/auto-basic-hand-tools-fasteners.ar.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-basic-hand-tools-fasteners.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-battery-care.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-belts-hoses-visual-check.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-brake-wear-inspection.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-bulb-lens-replacement.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-chassis-ground-connections.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-cooling-system-health.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-fluid-level-checks.ar.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-fluid-level-checks.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-fuel-air-exhaust-path.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-high-risk-systems-awareness.ar.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-high-risk-systems-awareness.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-lights-and-wipers.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-main-car-parts.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-oil-service-principles.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-service-schedules-logs.ar.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-service-schedules-logs.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-steering-fluid-and-feel.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-suspension-visual-check.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-transmission-clutch-health.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-tyre-inspection.ar.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-tyre-inspection.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-tyre-rotation-spare-care.ar.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-tyre-rotation-spare-care.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-tyre-sidewall-and-pressure.ar.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-tyre-sidewall-and-pressure.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-wiper-washer-servicing.en.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-workshop-safety.ar.json
+M	projects/sanad/product/content/academy/lessons/automotive/auto-workshop-safety.en.json
+M	projects/sanad/product/content/academy/syllabus/automotive.json
+D	projects/sanad/product/tests/unit/senior/30-lessons-automotive-1-2/content.test.ts
+D	projects/sanad/product/tests/unit/senior/30-lessons-automotive-1-2/quiz-quality.test.ts
+D	projects/sanad/product/tests/unit/senior/30-lessons-automotive-1-2/safety.test.ts

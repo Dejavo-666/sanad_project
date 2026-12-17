@@ -1,0 +1,184 @@
+{
+  "minutes": 15,
+  "recap": "In the battery care and fuses lessons, you learned how low-voltage electrical power leaves the positive battery post, passes through protective fuses and relays, and feeds lamps, motors, and sensors around the car. Electricity only works when it can complete a closed loop back to the negative terminal. Now you will see how the car's metal body forms that return highway—and why poor earth connections cause some of the strangest faults in automotive repair.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Open the bonnet and trace the thick wires running to a headlight or horn and you might notice only a single coloured feed wire reaching some components—where is the return wire back to the battery? Almost every vehicle uses its own steel chassis and engine block as the shared negative return path, called chassis ground or earth. When an earth strap rusts or loosens, even a brand-new battery and fresh fuses cannot deliver steady power.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How the vehicle metal body acts as the return path to the battery",
+      "body": "For any lamp, starter motor, or sensor to work, current must flow from the battery's positive (+) terminal through a fuse and switch, pass through the component, and return uninterrupted to the battery's negative (-) terminal. Running two full-length copper wires to every accessory would add massive weight and cost.\n\nInstead, vehicles use chassis earth (chassis ground). A thick negative battery cable bolts directly to bare steel on the body shell, and a heavy braided copper earth strap links the body to the engine block (bridging across insulating rubber engine mounts). That turns the steel body and engine into one shared return highway, so a rear tail light only needs a positive supply wire and a short earth wire bolted to a clean body stud beside the cluster."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting corroded, loose, or painted earth points that cause strange faults",
+      "body": "Because earth studs bolt to body steel exposed to rain, road salt, vibration, and body-shop paint, a single rusty or loose bolt adds high resistance that chokes current like a kinked hose.\n\nPoor earth connections create classic baffling clues: 'disco' rear lighting where pressing the brakes makes neighbouring lamps dim or blink oddly as current sneaks backward through adjacent filaments; slow starter cranking despite a healthy battery (often a green, frayed engine earth strap); flickering headlights; or multiple accessories failing on one corner.\n\nOn a cold engine, visually inspect the negative battery clamp, main body earth bolt, and braided engine earth strap for green oxidation, fray, looseness, or thick paint sprayed over an eyelet—while leaving yellow SRS earthing studs and orange hybrid bonding straps completely untouched."
+    },
+    {
+      "type": "diagram",
+      "heading": "Complete automotive power feed and chassis earth loop",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "pos", "label": "Battery positive (+) post", "kind": "source" },
+          { "id": "fuse", "label": "Fuse, switch, and relay", "kind": "control" },
+          { "id": "load", "label": "Lamp, starter, or sensor", "kind": "part" },
+          { "id": "chassis", "label": "Clean body and engine earth", "kind": "part" },
+          { "id": "neg", "label": "Battery negative (-) post", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "pos", "to": "fuse", "label": "Feed wire", "kind": "power" },
+          { "from": "fuse", "to": "load", "label": "Switched feed", "kind": "power" },
+          { "from": "load", "to": "chassis", "label": "Earth stud", "kind": "power" },
+          { "from": "chassis", "to": "neg", "label": "Earth strap", "kind": "power" }
+        ],
+        "notes": {
+          "pos": "Start of the low-voltage circuit.",
+          "fuse": "Protects the positive wire from shorts.",
+          "load": "Needs both clean feed AND clean earth.",
+          "chassis": "Rust, loose bolts, or paint choke current.",
+          "neg": "Completes the closed electrical loop."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe visual inspection order for main battery and engine earth straps",
+      "items": [
+        "Park on flat ground, switch off the ignition, remove the key, and wait until the engine bay is completely cold.",
+        "Wear safety glasses, remove metal jewellery, and locate the battery's negative (-) terminal first.",
+        "Follow the thick negative cable from the battery post to its bolted attachment point on the inner wing or body frame, inspecting for rust, green crust, or looseness.",
+        "Locate the braided copper or heavy black earth strap linking the metal engine block to the car body, checking for frayed broken strands, oil soaking, or green corrosion.",
+        "Record any corroded or loose earth points (or weird shared-light symptoms) clearly; if cleaning a simple non-SRS body earth is outside your comfort or near complex harnesses, book an automotive electrician."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking main battery and engine earth straps whenever a car cranks slowly or lights behave strangely.",
+        "Ensuring any metal-to-metal earth lug makes clean bare-metal contact (protected lightly with dielectric or battery terminal grease AFTER tightening).",
+        "Disconnecting the negative battery cable FIRST—and reconnecting it LAST—if a workshop procedure calls for battery isolation (checking manual radio/memory notes first).",
+        "Recognising sympathetic blinking rear lights as a classic bad tail-cluster earth clue."
+      ],
+      "bad": [
+        "Replacing a starter motor, alternator, or battery without checking a heavily corroded engine earth strap.",
+        "Bolting an earth eyelet directly over thick fresh body paint, which insulates the metal contact.",
+        "Disturbing yellow SRS airbag ground bolts or orange hybrid high-voltage bonding straps.",
+        "Assuming electricity only needs a good positive fuse and ignoring the return path back to negative."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never disconnect battery cables casually on modern vehicles without reading the owner manual first—some cars require specific sleep-wait times or memory procedures, and hybrid vehicles have strict isolation rules. Stay strictly clear of bright orange high-voltage cables and yellow SRS wiring, and never let a spanner bridge the positive battery terminal to the metal chassis."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Chassis earth (ground)",
+          "original": "Chassis ground / Earth return",
+          "meaning": "Using the vehicle's steel body frame and engine block as the shared electrical return path back to the negative battery terminal."
+        },
+        {
+          "term": "Engine earth strap",
+          "original": "Engine-to-body braided ground strap",
+          "meaning": "A flexible woven copper or heavy cable bridging across rubber engine mounts so high starter and alternator currents reach the body smoothly."
+        },
+        {
+          "term": "Earth stud",
+          "original": "Body earthing / grounding point",
+          "meaning": "A threaded metal post welded to the body where multiple black or brown earth eyelets bolt tightly to bare steel."
+        },
+        {
+          "term": "Resistance",
+          "original": "Electrical resistance",
+          "meaning": "Opposition to current flow caused by rust, loose bolts, or frayed wire strands, dimming lights and robbing motors of power."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Every vehicle electrical circuit needs a complete loop: positive supply through fuse and switch to the component, and a clean earth return through the metal body back to battery negative.",
+    "Because rubber mounts isolate the engine, a dedicated braided earth strap connects the engine block to the body shell for starter and alternator currents.",
+    "Corroded, frayed, loose, or painted-over earth connections cause dim flickering lights, 'disco' rear lamps, slow cranking, and baffling multi-circuit faults.",
+    "Always inspect visible battery and engine earth straps on a cold car while staying clear of yellow SRS and orange hybrid wiring."
+  ],
+  "exercise": {
+    "title": "Trace your main battery negative and body earth points",
+    "steps": [
+      "Park a completely cold car on flat ground, remove the ignition key, remove metal jewellery, and open the bonnet securely.",
+      "Locate the negative (-) battery terminal (or under-bonnet jump earth stud if the battery sits in the boot) and follow its thick cable visually to where it bolts onto the painted metal body.",
+      "With a bright torch, scan the inner wings near the headlights and the engine mounting area to spot at least one body earth stud and the engine-to-body earth strap.",
+      "Record the condition of each visible earth point (clean and tight, dusty, or showing green/white corrosion) in your maintenance notebook without loosening any bolts."
+    ],
+    "doneWhen": "You have visually traced the negative return path from the battery to the chassis and engine block and recorded the visible condition of each earth point.",
+    "safety": [
+      "Keep all metal tools away from the battery and do not loosen any earth bolts or battery clamps during this visual inspection.",
+      "Confirm the engine is completely cold and switched off before shining a torch near engine mounts or belts.",
+      "Never touch yellow SRS connectors or orange high-voltage hybrid cables and bonding straps."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a car need a thick braided earth strap linking the metal engine block to the steel car body?",
+      "options": [
+        "To drain static electricity built up by the rubber serpentine drive belt",
+        "Rubber mounts insulate the engine, so heavy currents need a return bridge",
+        "To supply positive backup power to the starter whenever the main cable dips",
+        "To keep engine temperature sensors isolated from interference by the battery"
+      ],
+      "answer": 1,
+      "explanation": "Rubber mounts absorb vibration but do not conduct electricity; the engine earth strap completes the heavy-current return path for the starter motor and alternator."
+    },
+    {
+      "id": "q2",
+      "question": "When you brake and signal right, the right rear brake lamp dims while the reverse lamp blinks faintly in rhythm. What is the classic cause?",
+      "options": [
+        "A blown main lighting fuse inside the under-bonnet power distribution box",
+        "A sticking indicator flasher relay sending double voltage to the rear loom",
+        "A poor rear cluster earth forcing return current through nearby bulbs",
+        "An alternator belt slipping whenever two rear lighting circuits run at once"
+      ],
+      "answer": 2,
+      "explanation": "When a shared rear lamp cluster loses its clean earth return, electricity seeks an alternate ground path backward through adjacent bulbs, causing strange dim flickering."
+    },
+    {
+      "id": "q3",
+      "question": "Why can fresh thick body-shop paint sprayed over a chassis earth stud cause nearby accessories to stop working?",
+      "options": [
+        "Paint insulates the steel, blocking clean metal-to-metal return contact",
+        "Paint fumes seep into the rubber boot and soften fuse-box contacts",
+        "Thick paint shifts the polarity of the negative stud whenever rain collects",
+        "Painted steel bolts expand unevenly in heat and back out of their threads"
+      ],
+      "answer": 0,
+      "explanation": "Chassis earth studs rely on clean bare metal-to-metal contact under the eyelet; thick paint between the eyelet and body steel creates high resistance or an open circuit."
+    },
+    {
+      "id": "q4",
+      "question": "A car cranks very slowly even though a workshop confirmed the battery is new and fully charged. Which visual check makes strong sense before replacing the starter?",
+      "options": [
+        "Checking whether the cabin accessory-socket fuse shows any dark scorch mark",
+        "Inspecting the headlight rear dust boots for trapped overnight condensation",
+        "Verifying that the alternator warning lamp glows cleanly during bulb-check",
+        "Checking battery clamps and the engine earth strap for rust, fray, or play"
+      ],
+      "answer": 3,
+      "explanation": "The starter draws very heavy current; a corroded clamp or frayed engine earth strap chokes that flow and mimics a dead battery or failing starter."
+    },
+    {
+      "id": "q5",
+      "question": "Why does bridging a metal spanner between the battery positive (+) post and an unpainted wing bolt create a violent spark?",
+      "options": [
+        "The metal wing collects high-voltage charge from the ignition coil pack",
+        "The metal body is wired to battery negative, so it creates a dead short",
+        "Tool steel reacts chemically with the lead post coating when pressed tight",
+        "The radiator fan relay energises instantly through the painted wing panel"
+      ],
+      "answer": 1,
+      "explanation": "With chassis earth, every bare steel surface on the car IS battery negative—so bridging positive to nearby metal shorts the battery directly."
+    }
+  ]
+}

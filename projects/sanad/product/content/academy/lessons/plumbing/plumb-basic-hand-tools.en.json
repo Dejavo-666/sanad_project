@@ -1,0 +1,182 @@
+{
+  "minutes": 12,
+  "recap": "In the previous lesson you traced how pressurised clean water reaches fixtures and how unpressurised drainage leaves by gravity. You also learned how to locate and test local and main shut-off valves before starting any repair.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Most beginner plumbing damage happens not from faulty parts, but from using the wrong jaw on chrome plating or wrapping tape on a joint that relies on a rubber washer. A small, well-chosen kit of hand tools and seals handles almost every routine household repair cleanly. Learning which tool grips without scarring and which seal belongs on each joint protects both your fittings and your walls.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Choosing spanners and pliers that protect fittings",
+      "body": "Hexagonal brass and chrome nuts on taps, flexible hoses, and angle valves are softer than steel tool jaws. An adjustable spanner with smooth parallel jaws or a matching open-ended spanner spreads force evenly across the flat faces of the nut without chewing the corners. Always adjust the movable jaw snugly against the flats before pulling so it cannot slip and round off the hex.\n\nWater-pump pliers (often called tongue-and-groove pliers) have serrated teeth designed for gripping round pipes or stuck steel couplings—not decorative chrome. If you must use adjustable pliers on a visible chrome nut or shower collar, wrap the nut first with a clean rag or thick masking tape, or choose smooth-jaw pliers wrench tools. Keep a second spanner on hand to hold the mating valve or fitting body steady so twisting one nut never strains the pipe inside the wall."
+    },
+    {
+      "type": "text",
+      "heading": "Thread tape versus rubber washers and O-rings",
+      "body": "Beginners often assume every threaded plumbing joint needs white PTFE thread-seal tape. In reality, plumbing fittings seal in two distinct ways. Tapered metal-to-metal pipe threads (such as an angle valve screwing into a wall elbow) tighten by wedging the threads together; PTFE tape or plumbing hemp with paste fills the microscopic spiral gap between those tapered threads.\n\nBy contrast, swivel nuts on flexible braided hoses, shower hoses, tap aerators, and plastic sink traps use parallel threads solely to pull two flat faces together against a rubber washer, fibre gasket, or O-ring. The washer does all the sealing. Wrapping PTFE tape onto parallel washer-sealed threads adds bulk that can prevent the nut from seating fully against the rubber ring, causing the very drip you were trying to stop."
+    },
+    {
+      "type": "order",
+      "heading": "Applying PTFE thread tape cleanly to a tapered male thread",
+      "items": [
+        "Shut off the water supply, release pressure at the nearest tap, and wipe both male and female threads clean and completely dry with a cloth.",
+        "Check the thread faces for burrs, old dried tape, or cracked brass before wrapping anything new.",
+        "Hold the fitting facing you and lay the tape end slightly back from the very first tip thread so loose shreds cannot break off and clog a tap cartridge.",
+        "Wrap the tape tightly in the clockwise direction—the same direction the female fitting will turn onto it—so tightening pulls the tape smoother rather than bunching it up.",
+        "Press the tail smoothly into the thread grooves and tighten the fitting steadily with a spanner until snug, checking the manufacturer instructions rather than over-cranking."
+      ],
+      "pictures": [
+        { "step": 2, "picture": { "brief": "Close view of dry hands holding a brass male fitting upright, guiding a white thread tape end onto the thread just behind the tip, old cloth nearby.", "alt": "Hands starting thread tape on a brass fitting." } },
+        { "step": 4, "picture": { "brief": "Close view of a smooth-jaw spanner gently tightening a brass fitting on a copper pipe while a second hand steadies the pipe, dry workshop bench.", "alt": "Spanner tightening a brass fitting on a copper pipe." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never use long pipe wrenches or extension bars on household brass angle valves, plastic trap nuts, or under-sink compression joints. Excessive leverage cracks cast brass bodies and splits thin plastic collars, turning a small leak into a flooded cupboard."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Use two spanners together—one holding the valve body still while the other turns the hose nut.",
+        "Inspect and replace flattened, cracked, or hardened rubber washers whenever you open a hose or trap.",
+        "Wrap PTFE tape clockwise on clean tapered metal threads only, keeping the leading thread clear."
+      ],
+      "bad": [
+        "Biting directly into chrome tap nuts with serrated pipe pliers and leaving deep scratch marks.",
+        "Piling thick PTFE tape onto plastic P-trap threads or braided hose swivel nuts that rely on rubber washers.",
+        "Reusing a brittle, squashed washer and trying to stop the drip by cranking the nut harder."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How a washer-sealed swivel joint works",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          { "id": "valve", "label": "Threaded valve outlet", "shape": "pipe", "note": "Flat end face presses on washer" },
+          { "id": "washer", "label": "Flat rubber washer", "shape": "seal", "note": "Creates the watertight barrier" },
+          { "id": "hose_lip", "label": "Hose flange seat", "shape": "ring", "note": "Held squarely by the nut" },
+          { "id": "swivel_nut", "label": "Hex swivel nut", "shape": "bolt", "note": "Pulls faces together without tape" }
+        ],
+        "notes": {
+          "valve": "Check the rim for nicks before fitting.",
+          "washer": "Replace if flattened, split, or brittle.",
+          "swivel_nut": "Tighten gently with a smooth-jaw spanner."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Building a compact beginner plumbing kit",
+      "body": "You do not need a heavy contractor toolbox to handle everyday maintenance safely. Start with an adjustable spanner with smooth jaws, a pair of water-pump pliers, a basic screwdriver set (flat and cross-head), a small set of hex keys (Allen keys) for mixer handle grub screws, a roll of PTFE thread tape, a small assortment of flat rubber washers and O-rings, a clean bucket, old towels, and a bright torch.\n\nBefore loosening any nut, check how it feels by hand and check where the back-up spanner should sit. If a nut requires heavy force, pause and check whether you are turning it the right way—looking upside down inside a sink cabinet easily reverses clockwise and anticlockwise in your head. When in doubt about tightness, tighten gently, restore water slowly, dry the joint completely with tissue paper, and watch for weeping; a tiny extra nudge stops a weep without crushing the seal."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "PTFE thread tape",
+          "original": "PTFE / Teflon tape",
+          "meaning": "Thin polytetrafluoroethylene ribbon wrapped around tapered male pipe threads to seal microscopic gaps."
+        },
+        {
+          "term": "Flat rubber washer",
+          "original": "Flat gasket / washer",
+          "meaning": "A soft rubber or fibre ring compressed between two flat surfaces inside a swivel or union joint to prevent leaks."
+        },
+        {
+          "term": "Back-up spanner",
+          "original": "Counter-hold spanner",
+          "meaning": "A second spanner used to hold a valve or pipe fitting motionless while tightening or loosening a connected nut."
+        },
+        {
+          "term": "Adjustable spanner",
+          "original": "Adjustable wrench",
+          "meaning": "A smooth-jaw spanner whose opening slides to match hexagonal nuts of various metric or imperial sizes."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Match smooth-jaw spanners to hex nuts and protect chrome surfaces with cloth or tape when pliers are needed.",
+    "Always hold the stationary fitting with a second spanner so turning a nut never twists the supply pipe.",
+    "PTFE tape seals tapered metal threads; rubber washers and O-rings seal parallel swivel and trap joints.",
+    "Never overtighten to compensate for a worn washer—inspect and replace the seal instead."
+  ],
+  "exercise": {
+    "title": "Audit your household plumbing tools and visible seals",
+    "steps": [
+      "Gather the basic hand tools you already own (adjustable spanner, pliers, screwdrivers, hex keys, torch, bucket) and check whether your spanner jaws are smooth and snug.",
+      "Look underneath a kitchen or bathroom basin with a torch—without loosening anything—and identify one hexagonal swivel nut on a flexible hose and one large ribbed plastic nut on the P-trap.",
+      "Note down which of those visible joints relies on a rubber washer inside the nut versus any tapered threaded wall valve entering the wall.",
+      "Practice adjusting your spanner jaws snugly onto an unconnected nut or bolt on a table so you feel the difference between a tight fit and a sloppy fit that rounds corners."
+    ],
+    "doneWhen": "You have listed which essential tools you already have, which ones are missing, and correctly identified at least one washer-sealed joint and one tapered wall connection in your home.",
+    "safety": [
+      "Do not loosen any pressurised water joint during this observation exercise.",
+      "Keep fingers clear of the pivot pinch point when adjusting tongue-and-groove pliers.",
+      "Wipe any damp floor area dry immediately to prevent slipping."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you avoid wrapping PTFE thread tape onto the threads of a plastic under-sink P-trap or a braided hose swivel nut?",
+      "options": [
+        "Because heat expansion of plastic and brass threads loosens the tape after hot cycles",
+        "Because swivel nuts rely on metal-to-metal wedging that grips poorly once slippery tape coats the flanks",
+        "Because the rubber washer forms the seal, and tape on the threads can stop the nut seating flat",
+        "Because plastic trap threads are cut shallower than metal threads and split if wrapped tightly with tape"
+      ],
+      "answer": 2,
+      "explanation": "Parallel swivel and slip-joint threads exist only to compress a rubber seal; extra tape adds drag and can prevent proper compression."
+    },
+    {
+      "id": "q2",
+      "question": "Which direction should PTFE thread tape be wrapped onto a tapered male pipe thread when looking straight at the end of the fitting?",
+      "options": [
+        "Clockwise, so turning the female fitting on pulls the tape smoothly into the thread grooves",
+        "Anticlockwise, so the mating female thread grips the tape edge and wedges it deeper in the joint",
+        "Clockwise on the first half and anticlockwise on the second half so the layers lock together",
+        "Either direction works as long as the tape is stretched tight and overlaps the tip evenly"
+      ],
+      "answer": 0,
+      "explanation": "Wrapping clockwise matches the tightening rotation of a standard right-hand female fitting, preventing the tape from peeling back or bunching."
+    },
+    {
+      "id": "q3",
+      "question": "When tightening a braided supply hose onto a wall angle valve, why should you hold the valve body with a second spanner?",
+      "options": [
+        "To prevent the flat rubber washer from twisting inside the swivel nut and tearing on the brass rim",
+        "To keep the hose outlet facing straight up so the flexible braid does not kink under the sink",
+        "To hold the shut-off spindle closed so water cannot seep past the valve while you tighten",
+        "To keep turning force off the valve body so the hidden pipe inside the wall cannot twist"
+      ],
+      "answer": 3,
+      "explanation": "A counter-hold spanner isolates the turning force to the nut alone so the wall valve and hidden pipework do not rotate or break."
+    },
+    {
+      "id": "q4",
+      "question": "A flexible hose nut still drips slightly after being tightened snugly, and you discover the rubber washer inside is hard and cracked. What is the best fix?",
+      "options": [
+        "Wrap a fresh layer of PTFE tape over the male valve threads and retighten the nut smoothly",
+        "Shut off the valve, fit a matching new rubber washer, and retighten the nut gently",
+        "Apply a thin bead of bathroom silicone around the rim of the old washer before refitting",
+        "Hold the valve with a back-up spanner and turn the swivel nut a further quarter-turn"
+      ],
+      "answer": 1,
+      "explanation": "A hardened or split washer cannot seal reliably; replacing the inexpensive seal fixes the leak without risking cracked brass."
+    },
+    {
+      "id": "q5",
+      "question": "Why should PTFE tape start slightly back from the very first tip thread of a male fitting?",
+      "options": [
+        "So the first thread can engage smoothly with the rubber washer seated inside the socket",
+        "So the bare first thread bites into the fitting and stops it working loose later",
+        "So loose shreds cannot break off in the water flow and jam tap screens or cartridges",
+        "So excess water trapped in the pipe can drain out cleanly while you begin tightening"
+      ],
+      "answer": 2,
+      "explanation": "Loose shreds of tape overhanging the pipe opening can break away under water flow and lodge inside fine mixer screens or ceramic cartridges."
+    }
+  ]
+}

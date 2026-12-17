@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "reviewedAt": "2026-12-15",
+  "reviewNote": "Emergency numbers are listed only for countries confirmed by official sources. Elsewhere the app tells the user to call the local emergency number.",
+  "sources": [
+    {
+      "id": "jo-civil-defence",
+      "name": "Jordan Civil Defence and Public Security (911)",
+      "url": "https://www.cdd.gov.jo/",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "eu-112",
+      "name": "European Commission: 112, the single European emergency number",
+      "url": "https://commission.europa.eu/strategic-planning/112-emergency-number_en",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "uk-999-112",
+      "name": "GOV.UK: emergency numbers 999 and 112",
+      "url": "https://www.gov.uk/emergency-numbers",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "us-911",
+      "name": "FCC: 911 emergency calling",
+      "url": "https://www.fcc.gov/consumers/guides/911-guide",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "ca-911",
+      "name": "Government of Canada: 9-1-1 emergency",
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/services/emergency-9-1-1.html",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "default": {
+    "general": {
+      "en": "Call your local emergency number",
+      "ar": "اتصل برقم الطوارئ المحلي"
+    },
+    "source": "No confirmed emergency number is stored for this country. Use the local emergency service number shown by your phone or local authority."
+  },
+  "countries": {
+    "JO": {
+      "name": { "en": "Jordan", "ar": "الأردن" },
+      "emergency": "911",
+      "numbers": {
+        "police": "911",
+        "ambulance": "911",
+        "fire": "911",
+        "civilDefence": "911"
+      },
+      "sourceId": "jo-civil-defence",
+      "checkedAt": "2026-12-15"
+    },
+    "AT": {
+      "name": { "en": "Austria", "ar": "النمسا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "BE": {
+      "name": { "en": "Belgium", "ar": "بلجيكا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "BG": {
+      "name": { "en": "Bulgaria", "ar": "بلغاريا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "HR": {
+      "name": { "en": "Croatia", "ar": "كرواتيا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "CY": {
+      "name": { "en": "Cyprus", "ar": "قبرص" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "CZ": {
+      "name": { "en": "Czechia", "ar": "التشيك" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "DK": {
+      "name": { "en": "Denmark", "ar": "الدنمارك" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "EE": {
+      "name": { "en": "Estonia", "ar": "إستونيا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "FI": {
+      "name": { "en": "Finland", "ar": "فنلندا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "FR": {
+      "name": { "en": "France", "ar": "فرنسا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "DE": {
+      "name": { "en": "Germany", "ar": "ألمانيا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "GR": {
+      "name": { "en": "Greece", "ar": "اليونان" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "HU": {
+      "name": { "en": "Hungary", "ar": "المجر" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "IE": {
+      "name": { "en": "Ireland", "ar": "أيرلندا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "IT": {
+      "name": { "en": "Italy", "ar": "إيطاليا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "LV": {
+      "name": { "en": "Latvia", "ar": "لاتفيا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "LT": {
+      "name": { "en": "Lithuania", "ar": "ليتوانيا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "LU": {
+      "name": { "en": "Luxembourg", "ar": "لوكسمبورغ" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "MT": {
+      "name": { "en": "Malta", "ar": "مالطا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "NL": {
+      "name": { "en": "Netherlands", "ar": "هولندا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "PL": {
+      "name": { "en": "Poland", "ar": "بولندا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "PT": {
+      "name": { "en": "Portugal", "ar": "البرتغال" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "RO": {
+      "name": { "en": "Romania", "ar": "رومانيا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "SK": {
+      "name": { "en": "Slovakia", "ar": "سلوفاكيا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "SI": {
+      "name": { "en": "Slovenia", "ar": "سلوفينيا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "ES": {
+      "name": { "en": "Spain", "ar": "إسبانيا" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "SE": {
+      "name": { "en": "Sweden", "ar": "السويد" },
+      "emergency": "112",
+      "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
+      "sourceId": "eu-112",
+      "checkedAt": "2026-12-15"
+    },
+    "GB": {
+      "name": { "en": "United Kingdom", "ar": "المملكة المتحدة" },
+      "emergency": "999",
+      "alternative": "112",
+      "numbers": {
+        "police": "999",
+        "ambulance": "999",
+        "fire": "999",
+        "civilDefence": "999"
+      },
+      "sourceId": "uk-999-112",
+      "checkedAt": "2026-12-15"
+    },
+    "US": {
+      "name": { "en": "United States", "ar": "الولايات المتحدة" },
+      "emergency": "911",
+      "numbers": { "police": "911", "ambulance": "911", "fire": "911", "civilDefence": "911" },
+      "sourceId": "us-911",
+      "checkedAt": "2026-12-15"
+    },
+    "CA": {
+      "name": { "en": "Canada", "ar": "كندا" },
+      "emergency": "911",
+      "numbers": { "police": "911", "ambulance": "911", "fire": "911", "civilDefence": "911" },
+      "sourceId": "ca-911",
+      "checkedAt": "2026-12-15"
+    }
+  },
+  "firstActions": {
+    "gasSmell": {
+      "title": { "en": "Gas smell", "ar": "رائحة الغاز" },
+      "steps": {
+        "en": [
+          "Do not light matches, smoke or turn electrical switches on or off.",
+          "Open doors and windows and leave the building.",
+          "Turn off the gas cylinder or main valve only if you can reach it safely.",
+          "Call the gas emergency service or fire service from outside."
+        ],
+        "ar": [
+          "لا تشعل أعواد ثقاب ولا تدخّن ولا تشغّل مفاتيح الكهرباء أو تطفئها.",
+          "افتح الأبواب والنوافذ واخرج من المبنى.",
+          "أغلق أسطوانة الغاز أو الصمام الرئيسي فقط إذا استطعت الوصول إليه بأمان.",
+          "اتصل بطوارئ الغاز أو الدفاع المدني من خارج المبنى."
+        ]
+      }
+    },
+    "electricShock": {
+      "title": { "en": "Electric shock", "ar": "الصعقة الكهربائية" },
+      "steps": {
+        "en": [
+          "Do not touch the person while they are still in contact with electricity.",
+          "Switch off the main power or unplug the source using a dry non-conducting object if safe.",
+          "Call the emergency number and check breathing; start CPR if trained and breathing is absent.",
+          "Keep the person warm and still until help arrives."
+        ],
+        "ar": [
+          "لا تلمس الشخص ما دام على اتصال بالكهرباء.",
+          "أطفئ الكهرباء الرئيسية أو افصل المصدر باستخدام جسم جاف غير موصل إذا كان ذلك آمناً.",
+          "اتصل برقم الطوارئ وتأكد من التنفس؛ ابدأ الإنعاش القلبي الرئوي إذا كنت مدرّباً وتوقف التنفس.",
+          "أبقِ الشخص دافئاً وساكناً حتى وصول المساعدة."
+        ]
+      }
+    },
+    "fire": {
+      "title": { "en": "Fire", "ar": "الحريق" },
+      "steps": {
+        "en": [
+          "Raise the alarm, get everyone out and call the emergency number from a safe place.",
+          "Stay low under smoke, close doors behind you and never use a lift.",
+          "Use a suitable fire extinguisher only on a small fire with a clear escape route.",
+          "Never use water on electrical, gas or cooking-oil fires."
+        ],
+        "ar": [
+          "أطلق الإنذار وأخرج الجميع واتصل برقم الطوارئ من مكان آمن.",
+          "تحرك منخفضاً تحت الدخان وأغلق الأبواب خلفك ولا تستخدم المصعد.",
+          "استخدم طفاية مناسبة فقط على حريق صغير مع وجود طريق خروج واضح.",
+          "لا تستخدم الماء على حرائق الكهرباء أو الغاز أو زيت الطهي."
+        ]
+      }
+    },
+    "flooding": {
+      "title": { "en": "Flooding", "ar": "الفيضان" },
+      "steps": {
+        "en": [
+          "Keep away from flood water and never walk or drive through moving water.",
+          "Switch off electricity and gas only if you can reach the switches without touching water.",
+          "Move to higher ground, take essential medicines and call the emergency number if in danger.",
+          "Do not use wet electrical appliances until a qualified person checks them."
+        ],
+        "ar": [
+          "ابتعد عن مياه الفيضان ولا تمشِ أو تقُد عبر المياه الجارية.",
+          "أطفئ الكهرباء والغاز فقط إذا أمكن الوصول إلى المفاتيح دون لمس الماء.",
+          "انتقل إلى مكان أعلى وخذ الأدوية الضرورية واتصل برقم الطوارئ عند الخطر.",
+          "لا تستخدم الأجهزة الكهربائية المبللة حتى يفحصها شخص مؤهل."
+        ]
+      }
+    },
+    "chemicalContact": {
+      "title": { "en": "Chemical contact", "ar": "ملامسة المواد الكيميائية" },
+      "steps": {
+        "en": [
+          "Move away from the chemical and get fresh air.",
+          "Flush skin or eyes with plenty of clean water for at least 15 minutes.",
+          "Remove contaminated clothing and do not make the person vomit.",
+          "Call the emergency number or poison control and take the product label or container with you."
+        ],
+        "ar": [
+          "ابتعد عن المادة الكيميائية واذهب إلى هواء نقي.",
+          "اغسل الجلد أو العينين بماء نظيف كثير لمدة 15 دقيقة على الأقل.",
+          "أزل الملابس الملوثة ولا تجعل الشخص يتقيأ.",
+          "اتصل برقم الطوارئ أو مركز السموم وخذ ملصق المنتج أو العبوة معك."
+        ]
+      }
+    },
+    "carbonMonoxide": {
+      "title": { "en": "Carbon monoxide", "ar": "أول أكسيد الكربون" },
+      "steps": {
+        "en": [
+          "Move everyone to fresh air immediately and open doors and windows if safe.",
+          "Do not use flames or electrical switches inside the building.",
+          "Call the emergency number and say you suspect carbon monoxide poisoning.",
+          "Turn off fuel-burning appliances only if you can do it quickly on your way out; do not go back inside until the building has been checked."
+        ],
+        "ar": [
+          "انقل الجميع إلى هواء نقي فوراً وافتح الأبواب والنوافذ إذا كان ذلك آمناً.",
+          "لا تستخدم اللهب أو مفاتيح الكهرباء داخل المبنى.",
+          "اتصل برقم الطوارئ وقل إنك تشتبه بتسمم أول أكسيد الكربون.",
+          "أطفئ أجهزة احتراق الوقود فقط إذا أمكنك ذلك بسرعة وأنت في طريقك للخروج، ولا تعد إلى الداخل حتى يُفحص المبنى."
+        ]
+      }
+    }
+  }
+}

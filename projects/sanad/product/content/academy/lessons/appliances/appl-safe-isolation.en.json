@@ -1,0 +1,184 @@
+{
+  "minutes": 12,
+  "recap": "",
+  "objectiveBlocks": [1, 1, 2],
+  "intro": "Many everyday appliance problems—such as a clogged washer filter, a loose lint screen, or a dusty refrigerator vent—are straightforward to inspect once the machine is made completely safe. Yet household appliances combine mains electricity, moving motors, hot surfaces, sharp sheet metal, and sometimes water or gas. Learning a calm, repeatable shutdown routine protects you every single time.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Switching off is not the same as unplugging",
+      "body": "Pressing the power button on a washing machine, kettle base, or vacuum cleaner only puts the control board into standby; live mains power still reaches the internal wiring, power switch, and control electronics. Even turning off a wall socket switch can fail if the switch is faulty or wired poorly.\n\nTrue isolation for a plug-in appliance means physically pulling the plug completely out of the wall socket and placing it right where you can see it the entire time you work. If an appliance is hard-wired into a wall isolator switch rather than a plug, treat internal work as a job for a qualified technician."
+    },
+    {
+      "type": "order",
+      "heading": "Five checks before opening any service flap or panel",
+      "items": [
+        "Turn the appliance off at its control panel so motors stop smoothly, then unplug the power cord directly from the wall socket and keep the plug in view.",
+        "If the machine uses water—such as a washing machine or dishwasher—close its water supply valve and place a shallow tray and towel underneath before opening any filter or hose.",
+        "Wait for hot parts (oven elements, iron plates, kettle bases, pump motors) to cool fully and for spinning drums or fans to stop completely.",
+        "Confirm that mains power is disconnected by pressing the power button once while unplugged; no lights or beeps should respond.",
+        "Inspect the work area: keep your hands dry, wear snug gloves around sharp metal cabinet edges, and make sure nobody else can plug the cord back in while you step away."
+      ],
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Close view of a dry hand gripping the solid body of a plug and pulling it straight out of a wall socket, no fingers touching the pins, cord relaxed below.", "alt": "Dry hand gripping a plug body to pull it from a wall socket." } },
+        { "step": 1, "picture": { "brief": "Close view of a washing machine water valve turned closed by a dry hand, a shallow tray and folded towel placed directly under the filter door, hoses clear.", "alt": "Hand closing the water valve above a shallow tray under a washing machine." } },
+        { "step": 3, "picture": { "brief": "Eye-level view of a disconnected plug resting in plain sight beside a small appliance while a dry finger presses the power button, dark display and no moving parts.", "alt": "Disconnected plug beside an appliance while a finger presses the power button." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Some appliances must NEVER be opened by a beginner, even after unplugging. Microwave ovens contain high-voltage capacitors that can store a lethal electrical charge long after the plug is pulled. Gas ovens, gas cooktops, and gas water heaters carry explosion and carbon monoxide hazards. Sealed refrigeration loops hold pressurised refrigerant. Leave internal repairs on all of these to licensed technicians."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Pull the plug out of the wall and lay it in plain sight beside you before inspecting a filter or vent.",
+        "Wait for heating elements, boiling water, and spinning motors to cool and come to a full stop.",
+        "Stop and call a qualified technician for microwaves, gas appliances, or hard-wired ovens."
+      ],
+      "bad": [
+        "Reaching into a washing machine pump housing or blender jar while the appliance is merely switched off at the button.",
+        "Working on an appliance with wet hands or standing on a wet tiled floor.",
+        "Opening a microwave oven cabinet because it stopped heating."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "The safe-isolation sequence",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "control", "label": "Normal shutdown", "kind": "control" },
+          { "id": "unplug", "label": "Visible disconnected plug", "kind": "control" },
+          { "id": "settle", "label": "Heat and motion settle", "kind": "part" },
+          { "id": "boundary", "label": "Owner work boundary", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "control", "to": "unplug", "kind": "power" },
+          { "from": "unplug", "to": "settle", "kind": "signal" },
+          { "from": "settle", "to": "boundary", "kind": "signal" }
+        ],
+        "notes": {
+          "control": "Let moving parts stop through the normal control.",
+          "unplug": "Keep the disconnected plug where everyone can see it.",
+          "settle": "Wait for hot surfaces and residual movement to stop.",
+          "boundary": "Leave hazardous internal systems to qualified technicians."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Make isolation visible and verifiable",
+      "body": "A safe isolation routine should leave evidence that another person can understand at a glance. Start with the appliance's normal control so motion stops as intended, then disconnect the plug by its body and place it beside the machine. Keep the pins visible and the flexible lead arranged so nobody can mistake the appliance for being ready to use. If the appliance has no removable plug, stop at the external isolator and leave internal access to a qualified technician.\n\nDeal with every energy source named in the handbook, not just electricity. Close an owner-accessible water feed when the instructions require it, and prepare for water already inside a hose or sump. Gas equipment and sealed refrigeration circuits are boundaries rather than routine isolation tasks. Allow hot surfaces and moving parts to settle naturally; do not accelerate cooling with water or hold a fan still. Stored electrical energy can remain in some products even after disconnection, so the model documentation determines whether any cover is appropriate for an owner.\n\nControl the workspace as carefully as the appliance. Dry your hands and the floor, move cords away from water, protect against sharp edges, and tell other household members not to reconnect the machine. A disconnected plug hidden behind furniture is not a reliable warning. If you must leave the area, keep the appliance and plug together in sight or prevent access altogether.\n\nBefore restoring use, account for each owner-accessible item you moved and confirm that guards, covers, hoses, and the work area are back in their documented condition. Reconnect only after the machine is stable and dry, then observe ordinary operation without bypassing a control. Record anything unusual that remains. This visible routine makes isolation a checkable condition rather than a hopeful assumption based on a dark display or a silent motor."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Isolation",
+          "original": "Safe isolation",
+          "meaning": "Physically disconnecting an appliance from all energy sources—electricity, water, and gas—before inspection."
+        },
+        {
+          "term": "Standby power",
+          "original": "Standby power",
+          "meaning": "Live mains electricity remaining inside an appliance while its front power button is switched off."
+        },
+        {
+          "term": "Capacitor",
+          "original": "Capacitor",
+          "meaning": "An electrical component that can store dangerous energy even after the appliance is unplugged."
+        },
+        {
+          "term": "Hard-wired appliance",
+          "original": "Hard-wired appliance",
+          "meaning": "An appliance connected permanently into building wiring without a removable wall plug."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always physically unplug a plug-in appliance and keep the plug visible; never rely on the front power button alone.",
+    "Isolate water feeds and allow hot surfaces and moving parts to cool and stop before opening any access cover.",
+    "Work dry and protect your fingers from sharp sheet-metal edges inside appliance panels.",
+    "Never open microwave ovens, gas appliances, or sealed refrigeration circuits—always refer those to qualified specialists."
+  ],
+  "exercise": {
+    "title": "Safe isolation dry run on a small appliance",
+    "steps": [
+      "Choose a clean, dry small plug-in appliance at home such as a vacuum cleaner, fan, or unplugged electric kettle.",
+      "Switch it off normally, then grip the plug body (never pull by the cable) and pull it completely out of the wall socket.",
+      "Place the plug right beside the appliance where you can see both prongs at all times, and press the appliance power button once to confirm no response.",
+      "Check the entire length of the power cord and plug for cracks, exposed inner wires, scorch marks, or loose strain relief before plugging it back in."
+    ],
+    "doneWhen": "You have practiced the full unplug, keep-in-sight, dead-check, and cord-inspection routine smoothly and checked the cord for damage.",
+    "safety": [
+      "Do not open the outer casing of the appliance during this exercise.",
+      "Always pull by the solid plug body, never by yanking the flexible cord.",
+      "If you find a cracked plug, melted pins, or frayed cable insulation, stop using the appliance until it is repaired or replaced safely."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is pressing the front power button on a washing machine not enough before inspecting its lower filter?",
+      "options": [
+        "The button wears out quickly if pressed too often",
+        "Mains electricity still reaches internal wiring and control parts in standby mode",
+        "The water supply stays open unless you unplug it",
+        "The front door cannot open unless the plug is removed"
+      ],
+      "answer": 1,
+      "explanation": "Soft power buttons only put the control board into standby; physically pulling the wall plug removes mains power from the machine."
+    },
+    {
+      "id": "q2",
+      "question": "Why must a beginner never open the casing of a microwave oven, even after unplugging it?",
+      "options": [
+        "The casing screws are glued shut at the factory",
+        "High-voltage internal capacitors can retain a lethal electrical charge after unplugging",
+        "The glass turntable shatters automatically when opened",
+        "Microwaves are connected directly to household plumbing"
+      ],
+      "answer": 1,
+      "explanation": "Microwave high-voltage circuits can hold a deadly stored charge even with the plug out of the wall, so internal work belongs strictly to trained technicians."
+    },
+    {
+      "id": "q3",
+      "question": "Where should the unplugged power plug be placed while you clean a vacuum roller or appliance filter?",
+      "options": [
+        "Dangling right next to the wall socket",
+        "In plain sight beside you so you can be sure nobody plugs it back in",
+        "Resting inside a sink or damp tray",
+        "Tucked behind a heavy cupboard out of view"
+      ],
+      "answer": 1,
+      "explanation": "Keeping the plug directly in your sight guarantees the appliance cannot be re-energised by mistake while your hands are near moving or electrical parts."
+    },
+    {
+      "id": "q4",
+      "question": "Besides unplugging electricity, what additional step is needed before opening a washing machine drain filter?",
+      "options": [
+        "Close the water supply valve and place a shallow tray and towel underneath",
+        "Tilt the machine upside down",
+        "Pour hot water into the detergent drawer",
+        "Run the spin cycle one more time"
+      ],
+      "answer": 0,
+      "explanation": "Closing the water feed and catching residual water protects your floor and keeps water away from electrical outlets."
+    },
+    {
+      "id": "q5",
+      "question": "How should you disconnect an appliance plug from a wall socket?",
+      "options": [
+        "Pull sharply on the flexible cord from across the room",
+        "Grip the solid plug body firmly with dry hands and pull it straight out",
+        "Wiggle a metal screwdriver behind the plug",
+        "Leave it half pulled out of the socket"
+      ],
+      "answer": 1,
+      "explanation": "Pulling the solid plug body with dry hands avoids damaging the internal cord connections and keeps your fingers clear of the live pins."
+    }
+  ]
+}

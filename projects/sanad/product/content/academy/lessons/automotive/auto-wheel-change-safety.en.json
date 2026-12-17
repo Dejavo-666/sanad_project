@@ -1,0 +1,177 @@
+{
+  "minutes": 16,
+  "recap": "In the workshop safety and tyre inspection lessons, you learned why flat, solid ground, wheel chocks, and rigid axle stands are essential before anyone works near a raised vehicle. You also learned to spot tyre sidewall bulges, wear bars, and punctures early. Now you will study the strict isolation, support-point, and star-pattern tightening principles behind safe wheel removal and refitting.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Lifting a vehicle and removing a road wheel are among the highest-risk tasks an everyday driver or learner encounters—a car weighs well over a metric tonne, and a single slipped jack or loose wheel nut can cause fatal crushing or a detached wheel at speed. Safety and site assessment always come before touching any tool, and calling professional roadside recovery is always the right choice whenever conditions are sloped, soft, busy, or uncertain.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Site safety, approved jacking points, and proper vehicle support",
+      "body": "Assess site safety before touching any tool. Never attempt a wheel change on a narrow motorway shoulder beside fast traffic, on soft gravel or mud, or on a slope—move passengers behind a barrier and call professional roadside recovery. Raise a car only on flat, firm tarmac or concrete.\n\nImmobilise the vehicle completely: switch off the engine, select Park or first gear, set the parking brake firmly, and chock BOTH sides of the diagonally opposite grounded tyre. Locate the exact reinforced under-sill jacking points and axle-stand points in your owner manual. Never place a jack under thin floor metal, plastic sills, suspension arms, or a hybrid or EV underfloor battery pack.\n\nRemember: a jack only lifts, and a rated axle stand supports. Even during an emergency spare swap, NEVER place any arm, knee, or head underneath the sill or wheel arch—stop and call a professional if a hub is seized or a sill point looks rusted or bent."
+    },
+    {
+      "type": "text",
+      "heading": "Star-pattern tightening and verifying wheel torque from the manual",
+      "body": "Crack each wheel nut slightly loose with a well-fitted wheel brace while the tyre sits firmly on the ground—using the matching locking-nut key if fitted. Raise the corner just enough to clear the tyre, set a rated axle stand in workshop settings, remove the fasteners into a tray, and remove the wheel straight off.\n\nBrush loose rust flakes off the hub face—never grease wheel-nut threads unless the factory manual instructs it. Seat the replacement wheel squarely on the hub centre bore, thread EVERY nut straight by hand for several turns, and snug lightly in a criss-cross star pattern before lowering.\n\nOnce the tyre rests on the ground, tighten in a diagonal star pattern—never in a circle—using a calibrated torque wrench set to the owner manual value (in newton-metres, N·m, with foot-pounds, ft-lb, sometimes alongside). Check spare pressure and speed limits in the manual, and recheck wheel torque after a short drive."
+    },
+    {
+      "type": "diagram",
+      "heading": "Criss-cross star tightening order for a five-stud wheel",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "s1", "label": "1. Top stud (12 o'clock)" },
+          { "id": "s2", "label": "2. Bottom-right opposite stud" },
+          { "id": "s3", "label": "3. Upper-left opposite stud" },
+          { "id": "s4", "label": "4. Upper-right opposite stud" },
+          { "id": "s5", "label": "5. Bottom-left opposite stud" }
+        ],
+        "notes": {
+          "s1": "Start every nut by hand first.",
+          "s2": "Move diagonally across the hub centre.",
+          "s3": "Alternate across the centre to seat flat.",
+          "s4": "Avoid tightening neighbouring nuts in a circle.",
+          "s5": "Finish with a torque wrench to the manual value."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe conceptual sequence for wheel removal and refitting",
+      "items": [
+        "Confirm flat solid ground away from traffic, set the parking brake and Park or first gear, chock the diagonally opposite grounded tyre, and locate the exact handbook support points.",
+        "Crack wheel nuts slightly loose while the tyre still sits firmly on the ground, keeping the wheel brace seated squarely on each nut.",
+        "Raise the vehicle smoothly at the approved reinforced point only enough to clear the tyre, place a rated axle stand in workshop settings, and keep all body parts completely outside the wheel arch.",
+        "Remove the wheel straight off, verify clean dry hub contact faces, mount the replacement wheel squarely, thread every nut by hand, and snug lightly in a star pattern.",
+        "Lower the car onto its tyres, tighten in a star pattern with a calibrated torque wrench to the exact owner-manual specification, and recheck torque after a brief drive."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Calling roadside recovery whenever a puncture happens on a busy highway, soft verge, or steep hill.",
+        "Checking the owner manual diagram for reinforced sill support points—especially on hybrid and EV battery floors.",
+        "Threading every wheel nut by hand first and tightening diagonally in a star pattern with a calibrated torque wrench.",
+        "Rechecking wheel-nut tightness after a short initial drive as recommended by wheel and vehicle manuals."
+      ],
+      "bad": [
+        "Placing any part of your body under a vehicle supported only by a roadside emergency jack.",
+        "Positioning a jack under plastic trim, suspension arms, or an electric vehicle's underfloor battery pack.",
+        "Jumping on a wheel wrench with your foot or tightening neighbouring nuts in a circle without a torque check.",
+        "Ignoring a rusty, bent, or crumbling sill support point instead of stopping and calling a workshop."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Vehicle lifting carries severe crush hazards. Never get underneath a car held up by a jack alone, never work beside fast traffic, and never guess a support point on a hybrid or electric car where a traction battery sits beneath the floor. If a wheel is seized, a stud is damaged, or ground conditions are unsafe, stop immediately and call a qualified professional or roadside recovery."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Reinforced sill point",
+          "original": "Manufacturer jacking / pinch-weld point",
+          "meaning": "The strengthened steel flange beneath the door sill engineered to carry lifting loads safely without bending the body."
+        },
+        {
+          "term": "Star pattern",
+          "original": "Criss-cross / Star tightening pattern",
+          "meaning": "Tightening diagonally opposite wheel nuts in alternating order so the wheel pulls flat and square against the hub."
+        },
+        {
+          "term": "Hub centre bore",
+          "original": "Hub-centric locating ring",
+          "meaning": "The raised circular lip at the centre of the axle hub that centres the wheel accurately before the nuts are tightened."
+        },
+        {
+          "term": "Space-saver spare",
+          "original": "Temporary compact spare wheel",
+          "meaning": "A narrower emergency spare tyre with strict speed and distance restrictions printed on its sidewall and in the owner manual."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always evaluate ground flatness, solidity, and traffic first; call professional recovery if the roadside site is unsafe.",
+    "Chock the opposite grounded wheel, use only handbook-verified reinforced support points, and never place any body part underneath a raised vehicle.",
+    "Start all wheel fasteners by hand, tighten in a criss-cross star pattern, and verify final tightness with a calibrated torque wrench to the owner manual's value.",
+    "Never guess support points on hybrid or electric vehicles with underfloor batteries, and recheck wheel torque after a short drive."
+  ],
+  "exercise": {
+    "title": "Handbook support-point and star-pattern walkthrough",
+    "steps": [
+      "Open your vehicle's owner manual to the Emergency Wheel Change section and read the exact diagram showing the reinforced under-sill support points and wheel-nut tightening specification.",
+      "Inspect the roadside kit stowed in the boot of your parked car on flat ground—without raising the vehicle—to confirm the wheel brace, locking-nut key (if fitted), warning triangle, and wheel chocks are present and undamaged.",
+      "Count how many wheel nuts or bolts hold one of your road wheels (four, five, or six) and sketch the exact diagonal star tightening sequence on paper.",
+      "Explain aloud three roadside situations where you would stop immediately and call professional recovery instead of attempting a wheel change yourself."
+    ],
+    "doneWhen": "You have verified your car's handbook support points, confirmed your roadside kit contents, sketched the right star tightening order for your hubs, and named clear stop-and-call-recovery boundaries.",
+    "safety": [
+      "Keep all four tyres firmly on flat, solid ground throughout this observation and planning exercise.",
+      "Never place any hand, knee, or tool beneath the vehicle sill during this walkthrough.",
+      "Store all roadside tools securely back in their boot compartments so nothing can become a loose cabin projectile."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you crack the wheel nuts slightly loose BEFORE raising the tyre off the ground?",
+      "options": [
+        "Wheel-hub bearings tighten down on the studs as soon as suspension droops",
+        "Tyre grip on the ground stops wheel spin and avoids rocking a raised car",
+        "Breaking nut tightness first allows the suspension spring to settle evenly",
+        "Loosening nuts on the ground keeps the locking-nut key aligned with the hub"
+      ],
+      "answer": 1,
+      "explanation": "Breaking the heavy initial nut tension while all four tyres sit firmly on the ground prevents the wheel from spinning and avoids applying strong sideways force to a raised vehicle."
+    },
+    {
+      "id": "q2",
+      "question": "Why must wheel nuts be tightened in a diagonal star pattern rather than moving around the hub in a circle?",
+      "options": [
+        "Tightening neighbouring nuts in a circle twists the hub centre bore outward",
+        "A star sequence prevents the torque wrench from resetting between fasteners",
+        "Alternating diagonally seats the wheel flat and distributes clamping evenly",
+        "Moving around in a circle strips the fine threads on tapered alloy lug nuts"
+      ],
+      "answer": 2,
+      "explanation": "Tightening in a circle can cock the wheel slightly at an angle on the hub; a star sequence distributes clamping force evenly around the mounting face."
+    },
+    {
+      "id": "q3",
+      "question": "A rear tyre goes flat on a narrow, sloped motorway shoulder with heavy traffic passing right beside you. What is the safest decision?",
+      "options": [
+        "Move everyone behind the barrier and call professional roadside recovery",
+        "Chock the uphill front wheel tightly and swap the spare as fast as possible",
+        "Drive slowly along the hard shoulder on the flat tyre to the next town exit",
+        "Place flat wooden planks beneath the jack base to level the sloped shoulder"
+      ],
+      "answer": 0,
+      "explanation": "Slopes and fast adjacent traffic create lethal hazards for wheel changing; stepping clear behind a barrier and calling professional recovery is the safe rule."
+    },
+    {
+      "id": "q4",
+      "question": "Why is locating the exact factory sill support points in the owner manual especially critical on hybrid and electric cars?",
+      "options": [
+        "Hybrid suspension arms bend more easily because they carry lighter weight",
+        "Electric vehicles disable their parking brake automatically if lifted uneven",
+        "Incorrect lifting points trigger permanent wheel-speed alignment fault codes",
+        "Wrong underbody placement can crush or puncture an underfloor battery pack"
+      ],
+      "answer": 3,
+      "explanation": "Hybrid and electric cars house high-voltage battery packs along the underbody floor; only the exact factory-reinforced support points may carry weight."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you never jump on a wheel wrench to tighten wheel nuts as hard as possible?",
+      "options": [
+        "Sudden foot force bends the centre hub bore and unbalances the tyre tread",
+        "Overtightening can stretch studs, warp discs, and jam nuts—use torque spec",
+        "Standing on a wrench forces air out past the tubeless rim bead seal slowly",
+        "Excessive tightening compresses the wheel bearing housing and locks the axle"
+      ],
+      "answer": 1,
+      "explanation": "Wheel fasteners need the exact clamping tension engineered by the manufacturer—neither too loose nor over-stretched—verified with a torque wrench."
+    }
+  ]
+}

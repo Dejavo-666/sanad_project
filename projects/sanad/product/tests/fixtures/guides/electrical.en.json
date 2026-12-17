@@ -1,0 +1,149 @@
+{
+  "overview": {
+    "goal": "Replace a damaged plug on a lamp cord with a new rewireable plug.",
+    "finalResult": "The lamp has a secure plug with the cord grip clamping the outer sheath and the lamp switches on safely.",
+    "howItWorks": "The lamp is unplugged, the damaged plug is cut off, the cord is stripped and connected to the correct terminals, then the plug is closed and tested.",
+    "difficulty": 2,
+    "timeMinutes": [15, 25],
+    "experience": "A careful beginner; fixed wiring and wall sockets are not part of this guide.",
+    "limitations": ["This guide is only for a low-power lamp with a flexible cord, not for fixed wiring, heaters or high-power appliances."]
+  },
+  "tools": [
+    {
+      "key": "wire_strippers",
+      "name": "Wire strippers",
+      "group": "essential",
+      "purpose": "Removes the outer sheath and inner insulation without nicking the copper.",
+      "why": "Clean stripped ends make a safe connection and stop strands breaking.",
+      "alternatives": ["A sharp craft knife used carefully away from the body"],
+      "buyingTips": "Choose strippers with several labelled sizes and a rubber grip."
+    },
+    {
+      "key": "small_screwdriver",
+      "name": "Small screwdriver",
+      "group": "essential",
+      "purpose": "Tightens the terminal screws and cord grip.",
+      "why": "The correct tip seats in the screw head without slipping.",
+      "alternatives": ["A small electrician's screwdriver set"],
+      "buyingTips": "Choose an insulated screwdriver that fits the terminal screws closely."
+    }
+  ],
+  "materials": [
+    {
+      "key": "new_plug",
+      "name": "New rewireable plug",
+      "group": "replacement",
+      "quantity": "1",
+      "unit": "plug",
+      "compatibility": "Must match the lamp's voltage and the fuse rating on the old plug.",
+      "note": "One plug is needed because only the damaged plug is replaced."
+    },
+    {
+      "key": "cable_tie",
+      "name": "Small cable tie",
+      "group": "additional",
+      "quantity": "1",
+      "unit": "tie",
+      "note": "One tie keeps the cord tidy during the test."
+    }
+  ],
+  "preparation": {
+    "workspace": ["Work at a dry table with good light and keep drinks away from the work area."],
+    "inspect": ["Look along the cord for cuts, heat marks or exposed copper near the plug and lamp."],
+    "isolate": ["Switch off and unplug the lamp before touching the plug or cord, and prove the lamp is off."],
+    "precautions": ["Keep water away and use tools with insulated handles."],
+    "checkBefore": ["Read the fuse rating printed on the old plug and buy a new plug with the same rating."],
+    "unsuitableIf": ["Stop if the cord is damaged further along its length or the lamp has any burning smell and ask a licensed electrician."]
+  },
+  "steps": [
+    {
+      "key": "make_safe",
+      "title": "Unplug the lamp and inspect the cord",
+      "goal": "Remove power and check how much cord needs replacing.",
+      "kind": "make_safe",
+      "toolKeys": [],
+      "materialKeys": [],
+      "instructions": ["Switch off the wall switch, pull the plug from the socket and confirm the lamp is dark.", "Run your fingers along the cord from the plug to the lamp and mark any cut or exposed copper with tape."],
+      "observe": "Look for green discoloration or melted insulation along the cord.",
+      "doneWhen": "The lamp is unplugged and you know where the good cord starts.",
+      "mistakes": ["Cutting the cord before checking where the damage ends."],
+      "problems": [{"sign": "Cord is damaged near the lamp", "cause": "Heat or sharp furniture edge.", "action": "Stop and have the lamp cord replaced by a qualified electrician.", "stop": true}],
+      "warnings": ["Never work on a lamp that is still plugged in."],
+      "photoCheck": "Photograph the unplugged socket and the damaged plug.",
+      "visualHint": "The damaged plug and cut cord lie on the dry table in good light.",
+      "factIds": []
+    },
+    {
+      "key": "strip_cord",
+      "title": "Remove the old plug and strip the cord",
+      "goal": "Prepare clean wire ends of the right length for the new plug.",
+      "kind": "work",
+      "toolKeys": ["wire_strippers"],
+      "materialKeys": ["new_plug"],
+      "instructions": ["Cut the old plug off just behind its body, then use the wire strippers to remove the outer sheath so the three inner wires reach the plug terminals.", "Strip a short length of insulation from each inner wire without cutting any copper strands and twist each end gently."],
+      "observe": "Check that each wire end is clean copper with no nicks in the coloured insulation.",
+      "doneWhen": "The three wires are clean, equal in length and have no loose strands.",
+      "mistakes": ["Cutting through copper strands when stripping.", "Leaving inner wires too long so they cross inside the plug."],
+      "problems": [{"sign": "Copper strands are cut", "cause": "Stripper size is too small.", "action": "Cut the damaged end off and strip again with the next size.", "stop": false}],
+      "warnings": ["Stop if the cord is too short to reach the terminals; replace the whole cord."],
+      "photoCheck": "Photograph the stripped wire ends beside the new plug.",
+      "visualHint": "The outer sheath sits under the plug cord grip and the inner wires reach the terminals.",
+      "factIds": []
+    },
+    {
+      "key": "connect_wires",
+      "title": "Connect the wires in the new plug",
+      "goal": "Fit each coloured wire to the correct terminal and clamp the cord.",
+      "kind": "work",
+      "toolKeys": ["small_screwdriver"],
+      "materialKeys": ["new_plug"],
+      "instructions": ["Open the new plug and feed the cord through its cord grip, then connect each wire to the terminal marked for its colour: brown to live, blue to neutral and green-yellow to earth.", "Tighten each terminal screw with the small screwdriver and clamp the cord grip onto the outer sheath, not onto the inner wires."],
+      "observe": "Tug each wire gently to check it is held firmly and check that no bare copper shows outside a terminal.",
+      "doneWhen": "All three wires are secure in the correct terminals and the cord grip holds the outer sheath.",
+      "mistakes": ["Putting the earth wire in the wrong terminal.", "Clamping the grip on the inner wires."],
+      "problems": [{"sign": "Wire pulls out of terminal", "cause": "Screw is loose or wire not inserted fully.", "action": "Reopen, insert the wire fully and tighten the screw.", "stop": false}],
+      "warnings": ["Stop if a terminal screw will not tighten or the plug body is cracked."],
+      "photoCheck": "Photograph the open plug showing each wire at its marked terminal.",
+      "visualHint": "The terminals are marked L, N and E inside the plug body.",
+      "factIds": []
+    },
+    {
+      "key": "close_and_test",
+      "title": "Close the plug and test the lamp",
+      "goal": "Assemble the plug and check that the lamp works safely.",
+      "kind": "test",
+      "toolKeys": ["small_screwdriver"],
+      "materialKeys": ["new_plug", "cable_tie"],
+      "instructions": ["Fit the plug cover and tighten its screws evenly, then check that no wire is trapped at the edge.", "Plug into a dry socket away from water, switch on the lamp and watch and smell for anything unusual for a few seconds."],
+      "observe": "Check that the lamp lights normally and the plug stays cool.",
+      "doneWhen": "The lamp lights steadily and the plug and cord stay cool and undamaged.",
+      "mistakes": ["Leaving a plug cover screw loose."],
+      "problems": [{"sign": "Lamp does not light", "cause": "A wire is in the wrong terminal or a terminal is loose.", "action": "Unplug immediately, reopen the plug and check the connections.", "stop": true}],
+      "warnings": ["Unplug at once if the plug becomes warm, sparks or smells burning."],
+      "photoCheck": "Photograph the closed plug and the working lamp.",
+      "visualHint": "The plug cover sits flush with no coloured wire visible outside.",
+      "factIds": []
+    }
+  ],
+  "troubleshooting": [
+    {"problem": "Lamp does not work", "common": true, "signs": "No light when switched on.", "causes": ["Loose terminal.", "Wire in wrong terminal.", "Blown fuse."], "diagnose": ["Unplug and open the plug to check wires and fuse."], "fix": ["Refit wires correctly and replace the fuse with the same rating."]},
+    {"problem": "Plug becomes warm", "common": true, "signs": "The plug body feels hot after a short time.", "causes": ["Loose terminal screw.", "Cord grip clamping inner wires."], "diagnose": ["Unplug and check terminal tightness and grip position."], "fix": ["Retighten terminals and clamp the outer sheath only."]},
+    {"problem": "Cord slips out of plug", "common": true, "signs": "The cord moves when pulled gently.", "causes": ["Cord grip not tightened."], "diagnose": ["Look at the cord grip inside the plug."], "fix": ["Clamp the outer sheath securely."]},
+    {"problem": "Plug cover will not close", "common": true, "signs": "Wires are pinched under the cover.", "causes": ["Inner wires too long or not routed around the terminal posts."], "diagnose": ["Check wire lengths and routing."], "fix": ["Trim wires neatly and route them inside the plug channels."]},
+    {"problem": "Lamp flickers", "common": false, "signs": "Light flickers when the cord moves.", "causes": ["Broken copper strands at a terminal."], "diagnose": ["Unplug and inspect wire ends."], "fix": ["Cut back and reconnect clean wire ends; replace cord if damaged further up."]},
+    {"problem": "Burning smell from the plug", "common": false, "signs": "A sharp burning smell appears.", "causes": ["Short circuit or wrong wiring."], "diagnose": ["Do not use the lamp; leave it unplugged."], "fix": ["Have a licensed electrician inspect the lamp and plug."], "professionalWhen": "Any burning smell or sparking needs a licensed electrician."}
+  ],
+  "finalCheck": {
+    "checklist": [{"key": "secure", "text": "Each wire is secure in its correct terminal."}, {"key": "grip", "text": "The cord grip clamps the outer sheath."}, {"key": "cool", "text": "The plug stays cool and the lamp lights normally."}],
+    "tests": ["Switch on the lamp for a few seconds and check the plug and cord."],
+    "expected": ["The lamp lights steadily and nothing becomes warm or smells."],
+    "wrongSigns": ["Flickering, warmth, sparks or a burning smell."],
+    "maintenance": ["Check the plug and cord for damage every few months."],
+    "professionalInspection": "Call a licensed electrician for fixed wiring, wall sockets, damaged cords or any sparking."
+  },
+  "emergency": {
+    "stopSigns": ["Sparks, smoke or a burning smell from the lamp or plug."],
+    "actions": ["Switch off at the wall if safe, unplug without touching damaged parts and call a licensed electrician or emergency services if there is fire."]
+  },
+  "sources": []
+}

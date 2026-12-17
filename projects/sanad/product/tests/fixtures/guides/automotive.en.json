@@ -1,0 +1,149 @@
+{
+  "overview": {
+    "goal": "Replace a worn windshield wiper blade so the windscreen clears properly in rain.",
+    "finalResult": "A new wiper blade is fitted, rests flat on the glass and clears water without streaks or noise.",
+    "howItWorks": "The wiper arm is lifted from the glass, the old blade is released from its hook, the matching new blade is clipped on and tested.",
+    "difficulty": 1,
+    "timeMinutes": [5, 15],
+    "experience": "A first-time car owner can do this with no special tools.",
+    "limitations": ["Confirm the blade length and connector type from the old blade or the vehicle handbook before buying."]
+  },
+  "tools": [
+    {
+      "key": "clean_cloth",
+      "name": "Clean cloth",
+      "group": "essential",
+      "purpose": "Protects the glass and wipes the blade edge.",
+      "why": "A cloth prevents scratches and lets you check the rubber edge.",
+      "alternatives": ["A soft paper towel"],
+      "buyingTips": "Choose a lint-free cloth that will not leave fibres on the glass."
+    },
+    {
+      "key": "flat_screwdriver",
+      "name": "Flat screwdriver",
+      "group": "optional",
+      "purpose": "Presses the small release tab on stubborn connectors.",
+      "why": "It helps release a tight clip without bending it.",
+      "alternatives": ["A plastic trim tool"],
+      "buyingTips": "Pick a small smooth tip so it does not scratch the arm."
+    }
+  ],
+  "materials": [
+    {
+      "key": "new_wiper_blade",
+      "name": "New wiper blade",
+      "group": "replacement",
+      "quantity": "1",
+      "unit": "blade",
+      "compatibility": "Must match the blade length and hook or pin connector on the arm.",
+      "note": "One blade is needed because only the worn blade is replaced."
+    },
+    {
+      "key": "glass_cleaner",
+      "name": "Glass cleaner",
+      "group": "additional",
+      "quantity": "1",
+      "unit": "bottle",
+      "note": "A small bottle is enough to clean the glass before testing the blade."
+    }
+  ],
+  "preparation": {
+    "workspace": ["Park on level ground and switch off the engine so the wiper arm stays still."],
+    "inspect": ["Lift the wiper arm and look at the rubber edge for cracks and the connector for its type."],
+    "isolate": ["Switch off the ignition and keep hands clear of the wiper linkage before lifting the arm."],
+    "precautions": ["Lay a cloth under the arm so a released arm cannot crack the glass."],
+    "checkBefore": ["Place the new blade beside the old blade and check that the lengths match."],
+    "unsuitableIf": ["Stop if the arm spring is broken or the linkage is bent and visit a qualified mechanic."]
+  },
+  "steps": [
+    {
+      "key": "make_safe",
+      "title": "Park safely and lift the wiper arm",
+      "goal": "Stop the wipers and lift the arm without hitting the glass.",
+      "kind": "make_safe",
+      "toolKeys": ["clean_cloth"],
+      "materialKeys": ["glass_cleaner"],
+      "instructions": ["Switch off the ignition and wait until the wiper arm is completely still.", "Lift the arm away from the glass until it clicks upright and lay the cloth on the glass below it."],
+      "observe": "Check that the arm stays upright on its own before letting go.",
+      "doneWhen": "The arm is upright and the glass underneath is protected by the cloth.",
+      "mistakes": ["Letting the arm snap back onto bare glass."],
+      "problems": [{"sign": "Arm falls back down", "cause": "The hinge is worn.", "action": "Hold the arm with one hand while working and stop if it will not stay up.", "stop": true}],
+      "warnings": ["Never let the metal arm hit the windscreen."],
+      "photoCheck": "Photograph the arm position before removing the blade.",
+      "visualHint": "The arm pivots at its base and locks upright.",
+      "factIds": []
+    },
+    {
+      "key": "release_old_blade",
+      "title": "Release the old blade",
+      "goal": "Unclip the old blade from the wiper arm.",
+      "kind": "work",
+      "toolKeys": ["flat_screwdriver"],
+      "materialKeys": [],
+      "instructions": ["Find the small release tab where the blade joins the arm and press it gently with your thumb or the flat screwdriver.", "Slide the old blade down away from the arm until it comes free."],
+      "observe": "Watch the connector move as the tab is pressed.",
+      "doneWhen": "The old blade is off and the arm connector is undamaged.",
+      "mistakes": ["Prying the connector too hard and bending the tab."],
+      "problems": [{"sign": "Blade will not slide off", "cause": "The tab is not fully pressed.", "action": "Press the tab again and slide without twisting.", "stop": false}],
+      "warnings": ["Do not use a knife on the plastic connector."],
+      "photoCheck": "Photograph the connector on the arm.",
+      "visualHint": "The release tab sits on the underside of the connector.",
+      "factIds": []
+    },
+    {
+      "key": "fit_new_blade",
+      "title": "Fit the new blade",
+      "goal": "Clip the matching new blade firmly onto the arm.",
+      "kind": "work",
+      "toolKeys": ["clean_cloth"],
+      "materialKeys": ["new_wiper_blade"],
+      "instructions": ["Slide the new blade connector onto the arm hook until it clicks into place.", "Gently pull the blade away from the arm to check that the clip has locked."],
+      "observe": "Look along the blade to check that it sits parallel to the glass.",
+      "doneWhen": "The blade is locked on and cannot slide off by hand.",
+      "mistakes": ["Fitting the blade upside down."],
+      "problems": [{"sign": "Blade is loose", "cause": "The connector is the wrong type.", "action": "Remove it and fit the correct connector.", "stop": true}],
+      "warnings": ["Stop if the clip will not click; do not force it."],
+      "photoCheck": "Photograph the locked connector.",
+      "visualHint": "The small locking clip is flush with the connector body.",
+      "factIds": []
+    },
+    {
+      "key": "test_wiper",
+      "title": "Lower the arm and test the wiper",
+      "goal": "Check that the blade clears the glass smoothly.",
+      "kind": "test",
+      "toolKeys": ["clean_cloth"],
+      "materialKeys": ["glass_cleaner"],
+      "instructions": ["Lower the arm gently until the blade rests on the glass, remove the cloth and clean the windscreen with glass cleaner.", "Switch on the wipers for one full sweep and switch them off while watching the blade movement."],
+      "observe": "Look for streaks, chatter or a missed strip on the glass.",
+      "doneWhen": "The blade wipes smoothly and leaves no streaks.",
+      "mistakes": ["Testing on a dry dirty windscreen."],
+      "problems": [{"sign": "Blade chatters", "cause": "The glass is dirty or the blade is the wrong length.", "action": "Clean the glass and refit the correct blade.", "stop": false}],
+      "warnings": ["Keep hands clear while the wipers move."],
+      "photoCheck": "Photograph the cleared windscreen after one sweep.",
+      "visualHint": "The blade should sit flat along the width of the glass.",
+      "factIds": []
+    }
+  ],
+  "troubleshooting": [
+    {"problem": "Wiper leaves streaks", "common": true, "signs": "Water smears across the glass.", "causes": ["Dirty glass.", "Worn or wrong blade."], "diagnose": ["Clean the glass and test again."], "fix": ["Clean the glass or fit the correct new blade."]},
+    {"problem": "Blade will not clip on", "common": true, "signs": "The connector sits loose.", "causes": ["Wrong connector type."], "diagnose": ["Compare the old and new connectors."], "fix": ["Exchange the blade for the matching connector."]},
+    {"problem": "Arm hits the bonnet", "common": true, "signs": "The arm touches the bodywork when lowered.", "causes": ["Arm parked in the wrong position.", "Bent arm."], "diagnose": ["Park the wipers with the ignition off and inspect the arm."], "fix": ["Reposition the arm or have a mechanic check it."]},
+    {"problem": "Blade is noisy", "common": true, "signs": "A rubbing noise as the blade moves.", "causes": ["Dry glass.", "Twisted arm."], "diagnose": ["Wet the glass and test again."], "fix": ["Clean the glass or have the arm checked."]},
+    {"problem": "Blade misses a strip at the edge", "common": false, "signs": "A narrow band remains dirty.", "causes": ["Wrong blade length."], "diagnose": ["Measure the old blade and compare."], "fix": ["Fit the correct length blade."]},
+    {"problem": "Wiper motor runs but arm does not move", "common": false, "signs": "The motor sounds but the arm stays still.", "causes": ["Loose linkage nut under the cowl."], "diagnose": ["Watch the arm spindle while the wiper runs."], "fix": ["Stop using the wipers and visit a qualified mechanic."], "professionalWhen": "Call a qualified mechanic for any linkage or motor fault."}
+  ],
+  "finalCheck": {
+    "checklist": [{"key": "locked", "text": "The new blade is locked to the arm."}, {"key": "clean", "text": "One sweep clears the glass without streaks."}],
+    "tests": ["Run the wipers for one full sweep on a clean wet windscreen."],
+    "expected": ["The blade clears the glass quietly and evenly."],
+    "wrongSigns": ["Streaks, chatter or a loose blade."],
+    "maintenance": ["Wipe the blade edge clean every month and replace it when it streaks."],
+    "professionalInspection": "Visit a qualified mechanic if the arm or linkage is bent."
+  },
+  "emergency": {
+    "stopSigns": ["The wiper arm falls onto the glass or the linkage makes a loud crack."],
+    "actions": ["Stop the wipers, park safely and visit a qualified mechanic."]
+  },
+  "sources": []
+}

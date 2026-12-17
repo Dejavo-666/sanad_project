@@ -1,0 +1,61 @@
+# Keeps a project's records on GitHub, so the owner's computer can be closed (the owner's rule, 15 December 2026).
+# Runs "wf.sh gh-records": collects rounds that finished on GitHub, sends them for the cloud review, acts on reviews
+# that come back and starts the next round. It posts to the review queue (REVIEW_QUEUE_PR in workflow.conf) when a
+# review is due or something needs the owner, so no Claude session waits or polls.
+# Started by the OpenCode round workflow when a round ends, by a review pushed to cloud/<p>/<t>/rN/review, or by hand
+# (Actions > Records > Run workflow), which can also start tasks: "start" lists them, "model" picks their OpenCode model.
+name: Records
+run-name: Records ${{ github.event_name == 'push' && github.ref_name || inputs.start || 'sweep' }}
+
+on:
+  push:
+    branches: ['cloud/*/*/r*/review', 'cloud/*/*/r*/fix']
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project
+        default: sanad
+      start:
+        description: Tasks to start on GitHub (separated by spaces)
+        default: ''
+      model:
+        description: OpenCode model for those tasks
+        default: opencode-go/deepseek-v4.1-flash
+
+# One at a time, never cancelled midway: every run looks at every task, so a run that waits stands for all waiting ones.
+concurrency:
+  group: records
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  records:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write       # records on main, task branches, cloud/* review branches
+      actions: write        # start the next OpenCode round
+      pull-requests: write  # comment on the review queue
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Next step of every task
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref_name }}
+          IN_PROJECT: ${{ inputs.project }}
+          IN_START: ${{ inputs.start }}
+          IN_MODEL: ${{ inputs.model }}
+        run: |
+          git config user.name "Agent Workflow"; git config user.email "agent-workflow@localhost"
+          if [ "$EVENT" = push ]; then p="$(cut -d/ -f2 <<< "$REF")"; else p="${IN_PROJECT:-sanad}"; fi
+          [[ "$p" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || { echo "Bad project name"; exit 1; }
+          [[ "${IN_MODEL:-}" =~ ^[A-Za-z0-9._/:-]*$ ]] || { echo "Bad model name"; exit 1; }
+          read -r -a tasks <<< "${IN_START:-}"
+          for t in "${tasks[@]}"; do [[ "$t" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || { echo "Bad task name: $t"; exit 1; }; done
+          bash scripts/wf.sh gh-records "$p" ${IN_MODEL:+--model "$IN_MODEL"} "${tasks[@]}"

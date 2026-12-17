@@ -1,0 +1,183 @@
+{
+  "minutes": 14,
+  "recap": "In the first lesson you learned that household drains carry waste water out by gravity through wider, unpressurised pipes. You also saw how the curved water trap beneath every sink holds a small seal of water that keeps sewer odours out of your rooms.",
+  "objectiveBlocks": [2, 1],
+  "intro": "A kitchen or bathroom sink that drains slowly usually traps hair, soap residue, coffee grounds, or hardened cooking grease right inside the removable curved trap beneath the bowl. Opening and rinsing that trap by hand is clean, quick, and solves most single-sink slowdowns without pouring harsh chemicals down your pipes.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How a removable sink trap sits together",
+      "body": "Look inside the cupboard under your basin or kitchen sink. A short vertical tailpiece drops straight from the sink waste outlet into either a U-shaped P-trap or a cylindrical bottle trap, which then runs horizontally into the wall drain stub. Large ribbed plastic slip-joint nuts hold the sections together, each compressing a soft bevelled rubber or nylon washer against the smooth pipe wall.\n\nBecause drainage lines are not pressurised, those large plastic nuts are designed to be loosened and tightened by hand. Notice also that the bottom curve of the trap stays full of water at all times. That trapped water is why you must always set a bucket directly underneath before touching any nut—and why small rings or earrings dropped down a sink often sit waiting safely inside that very bend."
+    },
+    {
+      "type": "text",
+      "heading": "Why caustic chemical drain cleaners cause more trouble than they solve",
+      "body": "Bottled chemical drain openers promise an effortless fix, yet plumbers strongly discourage relying on them. Strong alkaline or acid drain liquids generate intense heat as they react inside standing water. In modern thin-walled PVC or polypropylene traps, that heat can soften plastic pipes, warp rubber slip-joint washers, and loosen joints so the cabinet begins dripping later.\n\nWorse still, if the blockage is a solid wad of hair or a dense grease plug, the caustic liquid often fails to clear it—leaving a sink full of burning chemical soup sitting right over the trap you now have to unscrew. Splashing caustic drain fluid onto skin or eyes causes severe chemical burns. Simple mechanical removal with a bucket, gloves, and warm soapy water is safer, cheaper, and far more thorough."
+    },
+    {
+      "type": "order",
+      "heading": "Removing, cleaning, and refitting a P-trap cleanly",
+      "items": [
+        "Clear the cabinet beneath the sink, put on household rubber gloves and eye protection, and place a sturdy bucket and old towel directly under the trap.",
+        "Confirm nobody has recently poured chemical drain cleaner into the sink; if chemicals were used, flush thoroughly or wait for professional help before opening the trap.",
+        "Unscrew the two large slip-joint nuts on the curved trap bend by hand (or gently with a cloth-wrapped wrench only if stiff), let the standing water empty into the bucket, and note the exact position and bevel direction of every washer.",
+        "Wash the trap, tailpiece interior, and washers in a separate bucket or utility tub with warm soapy water and a bottle brush, wiping hair and sludge from the wall stub gently with a disposable cloth.",
+        "Refit each washer with its tapered edge facing into the mating socket, align the trap squarely without stressing the pipe, tighten the plastic nuts firmly by hand, and run a full basin of water while checking every joint with dry tissue paper."
+      ],
+      "pictures": [
+        { "step": 2, "picture": { "brief": "Close view under a sink of gloved hands loosening a plastic slip-joint nut on a curved trap bend over a shallow bucket, towel spread beneath, safety glasses visible.", "alt": "Gloved hands loosening a sink trap nut over a bucket." } },
+        { "step": 4, "picture": { "brief": "Close view under a sink of a clean reassembled white P-trap with hands tightening the plastic nuts by hand, dry tissue pressed near a joint.", "alt": "Hand-tightening a clean sink trap joint." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never open a sink trap after someone has poured caustic chemical drain cleaner into a blocked basin without extreme caution—splashes can burn skin and eyes severely. Also stuff a clean rag lightly into the open wall drain stub if you leave the trap off for more than a few minutes so sewer gas stays out of the room, and remember to remove the rag before reassembly."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Set a bucket directly beneath the trap and wear rubber gloves before loosening the first nut.",
+        "Inspect bevelled slip-joint washers and keep their tapered nose facing the joint socket during reassembly.",
+        "Test the reassembled trap by filling the basin partially and releasing the plug so a full surge tests every seal."
+      ],
+      "bad": [
+        "Pouring caustic drain chemicals into a standing blockage and then opening the trap bare-handed.",
+        "Cranking plastic slip-joint nuts with heavy steel pliers until the threads crack or strip.",
+        "Dumping greasy trap sludge back into the same basin while the trap underneath is disconnected."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Removable P-trap and slip-joint assembly",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          { "id": "tailpiece", "label": "Sink waste tailpiece", "shape": "pipe", "note": "Vertical drop from sink strainer" },
+          { "id": "top_nut", "label": "Upper slip nut and washer", "shape": "seal", "note": "Bevel faces down into trap" },
+          { "id": "bend", "label": "Removable U-bend trap", "shape": "cylinder", "note": "Holds standing odour-seal water" },
+          { "id": "wall_nut", "label": "Outlet slip nut and washer", "shape": "seal", "note": "Seals onto horizontal wall arm" },
+          { "id": "wall_arm", "label": "Wall drain branch stub", "shape": "pipe", "note": "Slopes gently toward main stack" }
+        ],
+        "notes": {
+          "bend": "Empty directly into a bucket underneath.",
+          "top_nut": "Hand-tighten squarely without tape.",
+          "wall_arm": "Keep clear of rags before refitting."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Troubleshooting bottle traps and stubborn slowdowns",
+      "body": "Many modern bathroom basins use a sleek vertical bottle trap instead of a U-shaped P-trap. A bottle trap has a threaded cup at the very bottom that unscrews downward directly into your bucket, letting you rinse away hair and soap sludge without unbolting the side pipes. Inside the cup, check that the thin rubber O-ring sits cleanly in its groove before screwing the bottom cup back on—a pinched O-ring is the top cause of drips under a bottle trap.\n\nIf you clean the trap completely and water still backs up as soon as you release a basinful, the blockage sits further down the wall branch pipe rather than in the trap itself. At that point, do not poke stiff coat hangers or metal rods blindly into thin plastic wall elbows; move on to safe plunging methods or hand drain augers, or call a plumber if several fixtures in the home back up together."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "P-trap",
+          "original": "P-trap",
+          "meaning": "A U-shaped drain bend joined to a horizontal wall arm that holds a standing water seal to block sewer gas."
+        },
+        {
+          "term": "Bottle trap",
+          "original": "Bottle trap",
+          "meaning": "A compact cylindrical sink trap with a screw-off bottom cup for quick cleaning under exposed basins."
+        },
+        {
+          "term": "Slip-joint nut",
+          "original": "Slip-joint coupling nut",
+          "meaning": "A ribbed hand-tightened ring nut that compresses a bevelled washer around a smooth drain tube."
+        },
+        {
+          "term": "Tailpiece",
+          "original": "Sink tailpiece",
+          "meaning": "The short vertical drain tube connecting the sink strainer outlet down into the trap."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Most single-sink slow drains are caused by hair, soap, or grease inside the removable trap directly under the bowl.",
+    "Avoid caustic chemical drain cleaners, which can warp plastic pipes, ruin seals, and leave hazardous standing fluid.",
+    "Always place a bucket underneath, keep washers in exact orientation, and tighten plastic slip-joint nuts firmly by hand.",
+    "Verify the refitted trap with a full basin release and a dry tissue wipe around every joint."
+  ],
+  "exercise": {
+    "title": "Inspect your sink trap and practise a safe dry check",
+    "steps": [
+      "Open the cabinet under your kitchen or bathroom sink with a torch and identify whether it uses a U-shaped P-trap or a cylindrical bottle trap.",
+      "Locate the vertical tailpiece, the slip-joint nuts (or bottle-trap bottom cup), the horizontal wall drain arm, and any appliance hose spigot.",
+      "Place a bucket beneath the trap, run the tap for half a minute, then wipe dry tissue paper slowly around every joint to verify there are no slow hidden drips.",
+      "If your sink is currently draining slowly and no drain chemicals have been used, follow the ordered steps with gloves and a bucket to unscrew, rinse, refit, and leak-test the trap."
+    ],
+    "doneWhen": "You have identified your trap type and every slip-joint location, confirmed whether any joint weeps under flow, and (if needed) safely cleaned and leak-tested the trap.",
+    "safety": [
+      "Never open a trap if caustic drain cleaner was recently poured into the sink.",
+      "Wear household rubber gloves and eye protection when rinsing drain sludge.",
+      "Keep electrical plugs or under-sink power adapters well clear of your bucket and work area."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must you always place a bucket directly beneath a sink P-trap before loosening its nuts—even when the sink bowl above looks empty?",
+      "options": [
+        "Because residual waste water sits backed up inside the horizontal wall pipe behind the trap",
+        "Because loosening the nut breaks the siphon and pulls water back from the stack",
+        "Because the lower bend permanently holds standing water that seals out drain odours",
+        "Because condensed moisture collects inside the vertical tailpiece whenever hot water cools"
+      ],
+      "answer": 2,
+      "explanation": "A working trap always retains water inside its lower bend to block sewer gases, and that water empties immediately when the bend is loosened."
+    },
+    {
+      "id": "q2",
+      "question": "What is a major risk of pouring caustic chemical drain opener into a completely blocked plastic sink drain?",
+      "options": [
+        "Reaction heat can warp plastic traps and seals, leaving caustic liquid trapped over the clog",
+        "The chemical dissolves the silicone rim seal beneath the sink flange and loosens the basin",
+        "The thick gel settles inside the wall elbow and hardens into a solid plug if not flushed fast",
+        "Strong drain fluid strips the protective glaze from the porcelain bowl before reaching the trap"
+      ],
+      "answer": 0,
+      "explanation": "Caustic cleaners generate heat that damages plastic traps and seals, and if the blockage remains you are left with dangerous chemical liquid above the trap."
+    },
+    {
+      "id": "q3",
+      "question": "How tightly should plastic slip-joint nuts on a household P-trap normally be tightened?",
+      "options": [
+        "Snugged firmly with water-pump pliers after wrapping PTFE tape around the threads",
+        "Firmly by hand so the bevelled washer seals without cracking the plastic collar",
+        "Lightly finger-tight at first, then sealed along the outer rim with clear silicone",
+        "Tightened with an adjustable spanner until the bevelled rubber washer disappears"
+      ],
+      "answer": 1,
+      "explanation": "Plastic slip-joint nuts are designed to seal firmly by hand; heavy wrenches crack collars and strip plastic threads."
+    },
+    {
+      "id": "q4",
+      "question": "After cleaning and refitting a P-trap, what is the best way to test that every joint is truly watertight?",
+      "options": [
+        "Run a slow cold trickle for a minute and look underneath with a torch for falling drops",
+        "Leave the cabinet open overnight and check the floor underneath for damp puddles in the morning",
+        "Run hot water gently down the side of the bowl while pressing each plastic nut with your fingers",
+        "Fill the basin partway, release the plug for a full surge, and wipe each seam with dry tissue"
+      ],
+      "answer": 3,
+      "explanation": "A full basin surge fills the entire trap bore and immediately reveals any weep on dry tissue paper."
+    },
+    {
+      "id": "q5",
+      "question": "You unscrew and clean the entire sink trap, finding it almost clear, yet water still backs up quickly when you drain the basin. Where is the blockage most likely located?",
+      "options": [
+        "Inside the rubber gasket seated under the metal sink basket strainer",
+        "Inside the vertical tailpiece directly beneath the sink pop-up stopper",
+        "Further downstream inside the horizontal wall branch drain pipe",
+        "Inside the basin overflow channel running down the front of the bowl"
+      ],
+      "answer": 2,
+      "explanation": "When the trap itself is clear yet drainage still backs up, the obstruction sits downstream beyond the trap in the wall branch line."
+    }
+  ]
+}

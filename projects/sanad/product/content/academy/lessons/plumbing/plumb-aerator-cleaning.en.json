@@ -1,0 +1,183 @@
+{
+  "minutes": 10,
+  "recap": "In the previous lesson you learned how to grip chrome and brass fittings safely with smooth jaws or a protective cloth. You also saw why flat rubber washers rather than thread tape seal swivel fittings and spout tips.",
+  "objectiveBlocks": [2, 5],
+  "intro": "When a single kitchen or bathroom tap suddenly slows to a weak, sideways, or sputtering stream while every other tap in the house runs strongly, the problem is rarely the pipes inside the wall. Almost always, mineral scale, rust flakes, or grit from street works has collected behind the tiny aerator screwed into the tip of the spout. Cleaning an aerator takes only a few minutes and restores smooth, splash-free flow.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What an aerator does and why it clogs",
+      "body": "An aerator sits at the mouth of most modern kitchen and basin spouts. Inside its collar sit fine mesh screens, a perforated flow plate, and a thin rubber washer that mix tiny air bubbles into the water for a soft, splash-free jet.\n\nBecause those mesh openings are narrower than sand grains, hard-water limescale crusts over the outer holes while rust flakes, shredded thread tape, or street grit lodge on the top screen. If both hot and cold flow are equally weak and spraying sideways at one tap only, the shared aerator is almost certainly blocked."
+    },
+    {
+      "type": "text",
+      "heading": "Recognising threaded collars and hidden cache aerators",
+      "body": "Before gripping the spout tip, inspect how the aerator is mounted. Traditional aerators sit inside a visible chrome-plated brass collar with either knurled grip ridges or two narrow flat cutouts on opposite sides for a slim spanner. Some collars screw onto external spout threads (female aerator), while others screw inside the spout (male aerator).\n\nMany sleek modern mixers use a recessed or cache aerator tucked completely flush inside the spout mouth with no protruding metal rim. Looking up underneath the spout reveals notched plastic slots around the edge. Never jam steel pliers inside a recessed spout—use the inexpensive plastic aerator key matched to those notches, or a coin or rubber jar-grip pad if the housing turns lightly."
+    },
+    {
+      "type": "order",
+      "heading": "Removing, cleaning, and refitting a tap aerator safely",
+      "items": [
+        "Close the sink drain plug or drape a clean cloth across the basin so tiny screens and washers cannot bounce down the waste pipe.",
+        "Grip the aerator collar by hand first; remember that looking down from above reverses direction, so turn clockwise from above (anticlockwise from underneath).",
+        "If crust makes the collar stiff, wrap it with a rubber band or thick cloth before using smooth-jaw pliers or a slim spanner on the flats.",
+        "Lift out the rubber washer and inner screen stack in order on a towel, rinse grit under running water, and brush gently with an old toothbrush.",
+        "Soak chalky scale on the inner insert in plain white household vinegar until softened, rinse well, reassemble in exact order, and screw back hand-tight."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close view from below of a dry hand gripping a chrome tap aerator collar at the spout mouth, turning it gently with a cloth nearby.", "alt": "Hand turning a tap aerator collar by hand." } },
+        { "step": 3, "picture": { "brief": "Top-down close view of an aerator washer, mesh screen, and diffuser laid in order on a folded towel beside a sink, a toothbrush at the side.", "alt": "Aerator parts laid out on a towel beside a sink." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Do not soak plated brass collars in strong acidic descalers or harsh bleach, which strip chrome and pit the finish. Use plain diluted household vinegar only on the inner screen insert, keep acidic liquids away from marble or limestone countertops, and never poke needles through delicate plastic mesh."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Plug the basin drain before touching the aerator so small parts stay safe.",
+        "Lay each washer, screen, and diffuser disc in a straight line in the order removed.",
+        "Flush the open spout briefly into the sink before refitting the clean aerator to expel loose grit."
+      ],
+      "bad": [
+        "Gripping bare chrome directly with serrated pliers and gouging permanent tooth marks.",
+        "Dropping the flat rubber washer back in crooked or omitting it, causing water to spray sideways out of the joint.",
+        "Wrapping PTFE tape around aerator threads instead of seating the rubber washer squarely."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Layer order inside a standard tap aerator",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          { "id": "spout", "label": "Faucet spout mouth", "shape": "pipe", "note": "Flush briefly before reassembly" },
+          { "id": "washer", "label": "Flat rubber washer", "shape": "seal", "note": "Seals collar rim against spout" },
+          { "id": "screen", "label": "Top debris mesh screen", "shape": "ring", "note": "Catches grit and rust flakes" },
+          { "id": "diffuser", "label": "Perforated flow diffuser", "shape": "plate", "note": "Breaks stream and mixes air" },
+          { "id": "collar", "label": "Outer threaded collar", "shape": "cylinder", "note": "Hand-tighten cleanly onto spout" }
+        ],
+        "notes": {
+          "washer": "Must sit flat on top of the insert.",
+          "screen": "Rinse from the back to push grit out.",
+          "collar": "No thread tape is needed here."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Checking your work and knowing when to look deeper",
+      "body": "Before screwing the cleaned aerator back on, turn the tap on gently for a few seconds with the spout open. This brief flush washes out any loose particles resting just above the threads and immediately tells you whether the blockage was in the aerator. If strong, full water pours out of the bare spout, cleaning or replacing the aerator completely solves the problem.\n\nRefit the collar by hand until it feels snug against the rubber washer, then open the tap and check around the seam. If fine droplets mist out around the threads, the rubber washer is missing, pinched, or hardened—never try to stop that leak with a wrench. If flow remains weak even with the aerator removed, the restriction sits further upstream, such as a partly closed angle valve, a kinked flexible hose, or a clogged mixer cartridge inlet screen, which you will learn to service in later lessons."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Aerator",
+          "original": "Tap aerator",
+          "meaning": "A compact mesh-and-diffuser nozzle fitted to a spout tip that blends air into water for a smooth, splash-free stream."
+        },
+        {
+          "term": "Recessed aerator",
+          "original": "Cache aerator",
+          "meaning": "A flush-mounted aerator hidden inside the spout tip and removed with a notched plastic key."
+        },
+        {
+          "term": "Limescale",
+          "original": "Calcium mineral scale",
+          "meaning": "Hard white or chalky mineral deposits left behind by hard water on screens, nozzles, and heating surfaces."
+        },
+        {
+          "term": "Flow restrictor",
+          "original": "Flow limiter",
+          "meaning": "An internal rubber ring or shaped insert inside some aerators designed to keep tap flow steady and economical."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Weak, uneven, or sputtering flow at one tap only—on both hot and cold—almost always points to a clogged aerator.",
+    "Always close the sink plug first and protect chrome collars with a cloth or rubber grip before loosening.",
+    "Keep the rubber washer and screen stack in exact order and flush the bare spout briefly before refitting.",
+    "If flow is still poor with the aerator removed, check the under-sink angle valve, hose, or cartridge next."
+  ],
+  "exercise": {
+    "title": "Inspect and clean a household tap aerator",
+    "steps": [
+      "Choose a single basin or kitchen tap, run it briefly to observe the current stream pattern, and then close the sink drain plug.",
+      "Identify whether the aerator uses a visible threaded collar or a flush notched key style, and unscrew it gently by hand (or with a cloth-wrapped spanner if needed).",
+      "Lay the washer and insert on a clean towel, rinse trapped grit from the top mesh screen, and gently brush away light scale with an old toothbrush.",
+      "Flush the open spout for a moment, reassemble the washer and insert in exact order, hand-tighten the collar, and verify a smooth, leak-free stream."
+    ],
+    "doneWhen": "The aerator has been removed, cleaned, and refitted hand-tight with no sideways spraying or seepage around the spout threads.",
+    "safety": [
+      "Keep the drain plug closed throughout so small parts cannot fall into the trap.",
+      "Never force a heavily seized brass collar with bare metal pliers—stop if it refuses to budge so you do not twist the spout.",
+      "Avoid spilling vinegar onto natural stone vanity tops and wash hands after cleaning debris."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Both hot and cold water at your bathroom basin have slowed to a weak, sideways spray, while the shower and kitchen tap run normally. What should you check first?",
+      "options": [
+        "Shut off the angle valves and replace the mixer cartridge inside the tap",
+        "Check the main building stop valve in case it has slipped partly shut",
+        "Unscrew the plastic P-trap under the basin to clear trapped debris",
+        "Unscrew and clean the shared aerator fitted at the tip of the spout"
+      ],
+      "answer": 3,
+      "explanation": "A blockage affecting both hot and cold streams at only one tap almost always sits in the shared aerator at the spout tip."
+    },
+    {
+      "id": "q2",
+      "question": "You unscrew the aerator and run the bare tap, but water still barely trickles out. What does this tell you?",
+      "options": [
+        "The tap needs its aerator collar refitted to draw air and restore normal stream velocity",
+        "The blockage lies upstream in an angle valve, flexible hose, or mixer cartridge",
+        "Hard-water scale has coated the bare spout threads and is slowing the exiting stream",
+        "The basin trap underneath is partly clogged and creating back-pressure on the supply"
+      ],
+      "answer": 1,
+      "explanation": "Testing the open spout separates an aerator clog from upstream supply restrictions."
+    },
+    {
+      "id": "q3",
+      "question": "After reassembling a cleaned aerator, fine jets of water squirt sideways out of the threaded seam above the collar. What is the most likely cause?",
+      "options": [
+        "The collar was only hand-tightened instead of using a spanner",
+        "The PTFE thread tape on the spout threads tore while the collar was screwed on",
+        "The flat rubber sealing washer is missing, crooked, or worn out",
+        "The flow diffuser disc was soaked too long in vinegar and expanded in the rim"
+      ],
+      "answer": 2,
+      "explanation": "The flat rubber washer seals the rim between the spout and the aerator collar; if missing or crooked, water escapes through the threads."
+    },
+    {
+      "id": "q4",
+      "question": "Why should you always close the basin plug or cover the drain with a cloth before unscrewing an aerator?",
+      "options": [
+        "To catch small washers or mesh screens before they bounce down the open drain",
+        "To stop loose limescale flakes from blocking the P-trap directly beneath the sink",
+        "To prevent residual water in the spout from splashing up out of the waste pipe",
+        "To keep the drain water seal from evaporating while the tap is turned off"
+      ],
+      "answer": 0,
+      "explanation": "Aerator washers and inserts are tiny and easily slip out of wet fingers straight down an open drain."
+    },
+    {
+      "id": "q5",
+      "question": "How should you remove a flush-mounted recessed (cache) aerator that has no protruding metal collar?",
+      "options": [
+        "Grip the recessed rim carefully with needle-nose pliers wrapped in masking tape",
+        "Turn the entire spout body anticlockwise so the inner insert loosens from above",
+        "Press a flat-blade screwdriver gently into one plastic slot and lever it around",
+        "Fit the matching notched plastic aerator key into the recessed slots and turn"
+      ],
+      "answer": 3,
+      "explanation": "Recessed aerators use dedicated plastic notch keys so they unscrew cleanly without damaging the flush spout finish."
+    }
+  ]
+}

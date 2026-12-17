@@ -1,0 +1,174 @@
+{
+  "minutes": 14,
+  "recap": "In the main car parts lesson, you saw where the engine sits at the centre of the bonnet and how oil and coolant protect its moving metal parts. You also learned that the engine turns fuel and air into rotating motion for the transmission and wheels. Now we look inside the metal block to understand the four repeating strokes that make every petrol or diesel engine run.",
+  "objectiveBlocks": [0, 1],
+  "intro": "To a beginner, an engine can look like a sealed metal box that mysteriously hums when you turn the key. Yet almost every modern petrol and diesel passenger car relies on the same clean four-step rhythm happening inside each cylinder hundreds of times every minute. Once you understand those four strokes—intake, compression, power, and exhaust—later lessons on filters, spark plugs, misfires, and timing belts immediately make sense.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "The four strokes of intake, compression, power, and exhaust",
+      "body": "Inside the engine block sit smooth vertical tubes called cylinders, each containing a snug metal piston that moves straight up and down. One full trip of the piston from top to bottom or bottom to top is called a stroke, and it takes four strokes—requiring two full turns of the lower crankshaft—to complete one working cycle in a cylinder.\n\nFirst comes the intake stroke: the intake valve opens and the piston moves downward, creating suction that draws fresh filtered air (or an air-and-fuel mixture) into the cylinder. Second comes the compression stroke: both valves close tightly while the piston rises upward, squeezing that trapped charge into a tiny space at the top of the cylinder so it burns far more forcefully.\n\nThird is the power stroke, the only stroke that actually produces work: in a petrol engine, a spark plug ignites the compressed air-fuel mix; in a diesel engine, finely misted fuel is injected into intensely hot compressed air and ignites on its own. Expanding gases drive the piston forcefully downward. Fourth is the exhaust stroke: the exhaust valve opens and the rising piston pushes the spent combustion gases out toward the exhaust pipe, clearing the cylinder for the next intake stroke."
+    },
+    {
+      "type": "text",
+      "heading": "How pistons, valves, crankshaft, and camshaft stay synchronised",
+      "body": "For the four strokes to deliver smooth power instead of violent metal collisions, every moving part must stay strictly in step. Each piston connects via a steel connecting rod to the crankshaft at the bottom of the engine. Just like bicycle pedals turn up-and-down leg motion into round wheel motion, the crankshaft turns straight piston strokes into smooth rotation that drives the transmission.\n\nAt the top of the engine, inside the cylinder head, sit the intake and exhaust valves. They are pushed open at exact moments by lobes on a rotating shaft called the camshaft. Because each valve opens only once per four-stroke cycle while the crankshaft spins twice, the camshaft is driven at exactly half the speed of the crankshaft by a toothed rubber timing belt, a metal timing chain, or meshed gears.\n\nThis mechanical link—called engine timing—is crucial. In many modern engines, known as interference engines, open valves and rising pistons share the same space at different moments. If an old rubber timing belt snaps or slips, pistons can strike open valves and cause catastrophic internal damage. That is why checking your owner manual's scheduled timing-belt replacement interval—and leaving timing replacement to a qualified technician—matters so much."
+    },
+    {
+      "type": "diagram",
+      "heading": "The repeating four-stroke cycle inside one cylinder",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "intake", "label": "1. Intake: draw air in" },
+          { "id": "compression", "label": "2. Compression: squeeze charge" },
+          { "id": "power", "label": "3. Power: burn and push down" },
+          { "id": "exhaust", "label": "4. Exhaust: push gases out" }
+        ],
+        "notes": {
+          "intake": "Intake valve open; piston moves down.",
+          "compression": "Both valves closed; piston moves up.",
+          "power": "Both valves closed; spark or diesel heat ignites mix.",
+          "exhaust": "Exhaust valve open; piston rises to clear cylinder."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Trace one complete four-stroke cycle in order",
+      "items": [
+        "Intake valve opens while the piston travels down, pulling clean air (and fuel on port-injected engines) into the cylinder.",
+        "Both intake and exhaust valves shut tight while the rising piston compresses the air-fuel mixture at the top of the cylinder.",
+        "At the peak of compression, ignition burns the fuel rapidly and expanding gases force the piston downward to turn the crankshaft.",
+        "The exhaust valve opens and the piston climbs back upward, sweeping hot burnt gases into the exhaust manifold.",
+        "The exhaust valve closes, the intake valve opens again, and the cycle immediately repeats across all cylinders in staggered order."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Understanding that air, fuel, compression, and timed ignition must all arrive together for smooth power.",
+        "Checking your owner manual to know whether your engine uses a timing belt or a timing chain and its service interval.",
+        "Keeping engine oil clean and topped up because oil lubricates pistons, bearings, and timing chains.",
+        "Recognising that petrol engines use spark plugs while diesel engines rely on high-compression heat."
+      ],
+      "bad": [
+        "Assuming a rubber timing belt lasts the lifetime of the car without checking the factory schedule.",
+        "Confusing the external serpentine accessory belt with the enclosed internal timing belt.",
+        "Continuing to crank or drive an engine that suddenly loses timing or makes metallic knocking noises.",
+        "Neglecting oil changes on a timing-chain engine, where dirty oil wears chain tensioners prematurely."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Inspecting timing belts, opening cylinder heads, or resetting valve timing requires factory alignment tools and exact service procedures. Never remove timing covers or try to turn a crankshaft pulley blindly—misaligned timing can bend internal valves instantly."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Cylinder and piston",
+          "original": "Cylinder & Piston",
+          "meaning": "The metal chamber and tightly fitted sliding plunger that compress air and capture combustion force."
+        },
+        {
+          "term": "Crankshaft",
+          "original": "Crankshaft",
+          "meaning": "The main lower shaft that converts the pistons' up-and-down strokes into smooth rotational power."
+        },
+        {
+          "term": "Camshaft",
+          "original": "Camshaft",
+          "meaning": "The lobed shaft driven at half crankshaft speed that opens and closes intake and exhaust valves at exact moments."
+        },
+        {
+          "term": "Timing belt or chain",
+          "original": "Timing belt / Timing chain",
+          "meaning": "The toothed belt or metal chain hidden behind a protective cover that keeps the crankshaft and camshaft synchronised."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Every four-stroke cylinder repeats intake, compression, power, and exhaust across two full turns of the crankshaft.",
+    "Only the power stroke produces work; multiple cylinders fire in staggered order so the crankshaft spins smoothly.",
+    "The crankshaft converts vertical piston motion into rotation, while the camshaft opens valves in precise timing.",
+    "Look up your engine's timing-belt or timing-chain maintenance rules in the owner manual, and leave timing service to professionals."
+  ],
+  "exercise": {
+    "title": "Explain the four strokes and check your engine type",
+    "steps": [
+      "Without looking at the lesson diagram, sketch four simple vertical cylinders on paper showing piston direction and which valve is open for intake, compression, power, and exhaust.",
+      "Open your vehicle's owner manual to the Technical Specifications and Maintenance Schedule sections.",
+      "Identify whether your car uses a petrol, diesel, or hybrid powertrain, how many cylinders it has, and whether the schedule lists a timing-belt replacement interval.",
+      "Explain aloud in two minutes how the crankshaft and camshaft stay in step and why an overdue timing belt is a serious risk."
+    ],
+    "doneWhen": "You can draw and explain all four strokes accurately from memory and know your own engine's fuel type and timing-drive maintenance requirement.",
+    "safety": [
+      "Complete this exercise at a desk using the owner manual; do not remove engine covers or belt guards.",
+      "If looking under the bonnet to spot the visible accessory belt, confirm the engine is off and completely cool."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "During which stroke of a four-stroke cycle are both the intake valve and exhaust valve closed while the piston moves upward?",
+      "options": [
+        "The intake stroke",
+        "The compression stroke",
+        "The power expansion stroke",
+        "The exhaust clearing stroke"
+      ],
+      "answer": 1,
+      "explanation": "On the compression stroke, both valves seal tightly so the rising piston squeezes the trapped air or air-fuel charge before ignition."
+    },
+    {
+      "id": "q2",
+      "question": "How does ignition at the start of the power stroke differ between a four-stroke diesel engine and a petrol engine?",
+      "options": [
+        "A diesel engine fires two timed spark plugs together for cleaner burning",
+        "A diesel engine draws premixed fuel and air in before the intake valve shuts",
+        "A diesel engine injects fuel into hot compressed air with no spark plug",
+        "A diesel engine delays exhaust valve closing to recycle heat into the next stroke"
+      ],
+      "answer": 2,
+      "explanation": "Petrol engines rely on a spark plug to ignite a compressed air-fuel mixture, whereas diesel engines compress air until it is hot enough to ignite injected fuel directly."
+    },
+    {
+      "id": "q3",
+      "question": "What is the main mechanical job of the crankshaft at the bottom of the engine?",
+      "options": [
+        "Converting straight piston strokes into continuous rotational motion",
+        "Opening and closing the intake and exhaust valves in the cylinder head",
+        "Regulating how quickly fuel injectors open during heavy acceleration",
+        "Driving the oil filter bypass valve whenever engine speed rises rapidly"
+      ],
+      "answer": 0,
+      "explanation": "Connected to the pistons by connecting rods, the crankshaft transforms linear piston movement into continuous rotation for the transmission."
+    },
+    {
+      "id": "q4",
+      "question": "Why can a snapped internal timing belt cause far worse damage than a snapped external serpentine belt?",
+      "options": [
+        "A broken timing belt empties the sump oil out across the front pulley seals",
+        "A broken timing belt locks the gearbox output shaft while the wheels still roll",
+        "A broken timing belt cuts off power to the fuel injectors and floods the exhaust",
+        "Lost shaft synchronisation can allow rising pistons to hit open metal valves"
+      ],
+      "answer": 3,
+      "explanation": "In interference engines, pistons and open valves occupy the same cylinder space at different times; if timing is lost, they can smash together and cause severe engine damage."
+    },
+    {
+      "id": "q5",
+      "question": "Why is the camshaft geared to rotate at half the speed of the crankshaft?",
+      "options": [
+        "Turning slower reduces friction heat on the external serpentine tensioner",
+        "Each valve opens just once across the two crankshaft turns per cycle",
+        "Half speed keeps the intake valve open continuously through two strokes",
+        "Lower camshaft speed prevents pistons from reaching the top of each bore"
+      ],
+      "answer": 1,
+      "explanation": "One complete four-stroke cycle takes two full crankshaft revolutions, during which each intake and exhaust valve opens just once."
+    }
+  ]
+}

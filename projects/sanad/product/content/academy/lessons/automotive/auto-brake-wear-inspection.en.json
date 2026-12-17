@@ -1,0 +1,176 @@
+{
+  "minutes": 16,
+  "recap": "In the safe wheel removal lesson, you studied why flat solid ground, wheel chocks, approved support points, and proper wheel torque protect anyone working around a vehicle's wheels. You also saw why calling a professional is always right when safety conditions are uncertain. Now you will learn how to spot worn brake pads, damaged discs, cracked brake hoses, and stop-immediately hydraulic warning symptoms.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Brakes are the single most critical safety system on any vehicle—an engine failure simply stops the car, whereas a brake failure stops you from avoiding a collision. Fortunately, early brake wear gives clear visual and physical warnings long before stopping power vanishes. Learning what healthy pads, rotors, and hoses look like—and when to stop driving immediately and call a qualified mechanic—protects everyone on the road.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Spotting worn brake pads, scored discs, and cracked hoses visually",
+      "body": "Through open alloy wheel spokes on a cool parked car, shine a bright torch into the brake caliper window to inspect the outer pad and brake disc (rotor). Each pad bonds darker friction lining to a flat steel backing plate; when friction lining looks noticeably thinner than its steel plate, or nears the factory manual's minimum limit, book professional brake service promptly. Because hidden inner pads can wear faster if slide pins stick, workshops always inspect both inner and outer pads.\n\nCheck the circular metal disc face next. Light orange surface rust after rain wipes off cleanly on gentle stops, whereas deep circular grooves, blue heat spots, cracks, or a sharp outer lip require workshop thickness measurement.\n\nTurn the front steering wheel while parked to inspect the flexible rubber brake hoses behind the tyres: any cracking, bulging, chafing, or oily wetness around metal crimps requires immediate workshop replacement."
+    },
+    {
+      "type": "text",
+      "heading": "Recognising spongy pedal and leak symptoms that mean stop immediately",
+      "body": "Brakes rely on sealed hydraulic pressure pushing incompressible brake fluid to every caliper, so a healthy pedal feels firm well above the floor.\n\nFour red-flag symptoms mean STOP driving immediately and call professional recovery: first, a soft, spongy, or slowly sinking pedal warning of air, moisture-boiled fluid, a master-cylinder seal failure, or a leak; second, clear-to-amber oily brake fluid weeping near a wheel, bleed nipple, or master cylinder; third, harsh metal-on-metal grinding; and fourth, a red brake dashboard warning staying lit with the parking brake released, or sudden pulling under braking.\n\nBrake repairs involve safety-critical fasteners, dust hazards, and exact hydraulic bleeding verification—leave pad, disc, hose, and fluid servicing to a qualified technician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Main visible parts of a disc brake corner",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          { "id": "hose", "label": "Flexible rubber brake hose", "shape": "pipe", "note": "Check for cracks, bulges, or damp fittings" },
+          { "id": "caliper", "label": "Brake caliper housing", "shape": "box", "note": "Look through window at friction lining" },
+          { "id": "pad", "label": "Brake pad lining and plate", "shape": "plate", "note": "Compare friction lining to steel backing" },
+          { "id": "disc", "label": "Metal brake disc (rotor)", "shape": "ring", "note": "Check for deep grooves, heat spots, or cracks" }
+        ],
+        "notes": {
+          "hose": "Any damp fluid here means do not drive.",
+          "caliper": "Wait until fully cool before shining a torch close.",
+          "pad": "Inner pads must also be checked by a workshop.",
+          "disc": "Minimum disc thickness is verified in the manual."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe visual-only brake awareness check on a parked car",
+      "items": [
+        "Park on flat, solid ground away from traffic, switch off the engine, set the parking brake, and wait until the wheels and brake discs are completely cool.",
+        "Open the bonnet and inspect the translucent brake fluid reservoir from outside—never unscrewing the cap—to check whether the level sits between the minimum and maximum marks.",
+        "Shine a bright torch through the wheel spokes at each corner to observe the outer brake pad lining thickness and check the disc surface for deep grooves, cracks, or blue heat discolouration.",
+        "Turn the front steering wheel carefully while parked to look cleanly at the flexible rubber brake hoses behind the front tyres for cracks, bulges, or oily seepage.",
+        "Stop driving and arrange professional recovery immediately if you spot a hydraulic leak, a soft or sinking pedal, metal grinding, or a persistent red brake warning light."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Observing pad thickness, disc condition, and hose dryness through open wheel spokes on a cold parked car.",
+        "Booking a qualified workshop promptly when pad friction lining wears thin, an acoustic squealer sounds, or the brake fluid level drops noticeably.",
+        "Stopping safely and calling recovery immediately for a spongy pedal, visible brake fluid leak, or metal-on-metal grinding.",
+        "Having brake fluid renewed on the owner manual's time schedule so absorbed moisture cannot lower boiling point."
+      ],
+      "bad": [
+        "Topping up a dropping brake fluid reservoir repeatedly without finding whether pads are worn out or a hose is leaking.",
+        "Continuing to drive with a spongy pedal or persistent red brake dashboard light hoping to reach home.",
+        "Opening hydraulic brake lines or disassembling calipers without proper training, exact torque data, and hydraulic bleeding verification.",
+        "Blowing dry brake dust off wheels with compressed air instead of keeping dust out of your lungs."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Brakes are a safety-critical system. Never attempt to open hydraulic lines, disconnect brake hoses, or service brake calipers without proper training, factory procedures, and professional bleeding verification. Never breathe brake dust or touch recently driven brake rotors, which can cause severe instant burns—and never drive a vehicle showing a hydraulic leak or spongy pedal."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Brake caliper",
+          "original": "Hydraulic brake caliper",
+          "meaning": "The clamp-like metal housing straddling the brake disc that uses hydraulic pistons to squeeze the brake pads against the rotor."
+        },
+        {
+          "term": "Brake disc (rotor)",
+          "original": "Brake disc / Rotor",
+          "meaning": "The heavy circular metal disc spinning with the wheel hub that slows the car through friction with the brake pads."
+        },
+        {
+          "term": "Flexible brake hose",
+          "original": "Rubber braided brake hose",
+          "meaning": "The short flexible pressure hose allowing each front or rear wheel to turn and move over bumps while staying sealed to the rigid steel brake pipe."
+        },
+        {
+          "term": "Spongy pedal",
+          "original": "Soft / Spongy brake pedal",
+          "meaning": "A brake pedal that feels soft, springy, or sinks toward the floor because of air in the lines, moisture-degraded fluid, or a hydraulic leak."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Visual inspection through wheel spokes on a cool car lets you spot thin outer pads, deeply scored discs, and cracked or weeping flexible hoses early.",
+    "Always let a workshop inspect inner pads and measure disc thickness against the manufacturer's minimum specification.",
+    "A spongy or sinking pedal, visible brake fluid wetness, harsh metal grinding, or a persistent red brake warning light means stop driving immediately and arrange recovery.",
+    "Leave hydraulic brake repairs, pad and rotor replacement, and bleeding to qualified technicians."
+  ],
+  "exercise": {
+    "title": "Visual-only brake and fluid reservoir observation",
+    "steps": [
+      "Park a completely cold vehicle on flat, solid ground with the parking brake firmly set and all four tyres staying planted on the ground.",
+      "Open the bonnet and observe the translucent brake fluid reservoir from the outside without removing its cap, noting where the level sits between the minimum and maximum lines.",
+      "With a bright torch, peer through the wheel spokes at each visible brake disc and caliper window to note whether the disc surface looks smooth and whether the outer pad lining is easily visible.",
+      "Write a short observation note recording what you saw, plus list the four stop-immediately braking symptoms that would require calling a qualified professional or recovery service."
+    ],
+    "doneWhen": "You have visually observed the brake fluid reservoir and accessible outer disc surfaces without touching any brake parts, and listed the four stop-immediately brake fault signs.",
+    "safety": [
+      "Keep this exercise strictly visual and explanatory; leave all wheels bolted on and all brake caps, hoses, and calipers completely untouched.",
+      "Confirm the wheels and brake rotors are completely cold before shining a torch close to the wheel spokes.",
+      "Never attempt any hydraulic brake disassembly; refer any wear, leak, or pedal concern straight to a qualified technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Shining a torch through a cool car's wheel spokes, what visual clue on the outer brake pad means you should book a workshop inspection promptly?",
+      "options": [
+        "A thin film of light orange rust sitting across the exposed iron disc face",
+        "The friction lining looking thinner than its own flat metal backing plate",
+        "Fine dark brake dust dusting the inside of the alloy wheel spokes evenly",
+        "A shiny mirror-smooth wear band running cleanly across the rotor surface"
+      ],
+      "answer": 1,
+      "explanation": "Comparing the friction lining thickness to its metal backing plate gives a quick visual warning that pads are nearing the manufacturer's replacement limit."
+    },
+    {
+      "id": "q2",
+      "question": "While waiting at traffic lights with steady pressure on the pedal, you feel the brake pedal slowly sinking toward the floor. What must you do?",
+      "options": [
+        "Pump the brake pedal firmly three times and drive gently straight home",
+        "Top up the brake fluid tank at the next petrol station and retest the feel",
+        "Pull over safely now and call recovery for a possible hydraulic failure",
+        "Use engine braking in lower gears gently until your next workshop visit"
+      ],
+      "answer": 2,
+      "explanation": "A sinking pedal indicates hydraulic pressure loss inside the sealed braking system and is a serious stop-immediately emergency."
+    },
+    {
+      "id": "q3",
+      "question": "Why does checking the outer brake pad visually through wheel spokes not replace a full workshop brake inspection?",
+      "options": [
+        "Inner pads can wear faster if slide pins stick, and the discs need measuring",
+        "Front outer pads wear only during reversing, whereas inner pads do forward stops",
+        "Brake discs wear only on the outer rim lip where wheel spokes block the light",
+        "Hydraulic caliper pistons apply pressure solely to the rear drum brake shoes"
+      ],
+      "answer": 0,
+      "explanation": "Sticky slide pins or uneven pistons can wear the hidden inner pad down to metal while the visible outer pad still looks decent."
+    },
+    {
+      "id": "q4",
+      "question": "You spot damp, clear-to-amber oily fluid around the crimped metal end of a flexible front brake hose behind the tyre. What should you do?",
+      "options": [
+        "Wipe the fitting clean and monitor the reservoir level over the next week",
+        "Tighten the hose union nut slightly with a spanner to stop the slow seep",
+        "Drive slowly with extra following distance directly to a nearby tyre shop",
+        "Do not drive the car; arrange recovery for proper hose replacement"
+      ],
+      "answer": 3,
+      "explanation": "A weeping flexible brake hose can burst suddenly under hard emergency braking, causing immediate loss of stopping force."
+    },
+    {
+      "id": "q5",
+      "question": "After sitting overnight in heavy rain, a thin orange rust film coats the shiny faces of the brake discs. What does this usually indicate?",
+      "options": [
+        "Moisture has entered the brake fluid and seeps out across the rotors",
+        "Harmless flash rust on bare iron that clears after gentle initial stops",
+        "The brake pads have overheated and lost their anti-corrosion coating layer",
+        "The discs have worn past their minimum thickness and need urgent replacing"
+      ],
+      "answer": 1,
+      "explanation": "Unpainted cast-iron rotors develop harmless surface flash rust overnight in damp air, whereas deep scoring, cracks, or blue heat spots indicate real wear or overheating."
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "minutes": 14,
+  "recap": "In the last two lessons you located the gas and water isolation valves around a gas water heater and learned the emergency response to gas odours and carbon monoxide alarms. You also learned to inspect flue pipes and room ventilation grilles visually from safe ground.",
+  "objectiveBlocks": [0, 1, 6],
+  "intro": "Knowing how to fix a dripping tap or clean a sink trap builds welcome confidence, yet good tradespeople know just as clearly where DIY work ends and licensed work begins. Around a gas water heater, that boundary is strict and often backed by law. Understanding exactly what you may observe as an owner, how to prepare useful notes from the rating plate, and what to ask a licensed gas engineer keeps every inspection safe and thorough.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What stays safely with the owner versus strictly licensed gas work",
+      "body": "A homeowner plays an essential safety role around a gas water heater—strictly outside the casing. Safe owner duties include keeping the room clean and clear of flammable clutter, verifying visually that permanent air vents and exterior flue outlets stay unobstructed, checking for floor drips below cold or hot water unions, looking briefly through the sealed viewing window for a clean blue flame, maintaining certified carbon monoxide alarms, and reading any error code shown on an external digital display.\n\nEverything beyond that line requires a legally registered, licensed gas technician. Never open the appliance cover, touch internal gas valves or regulators, clean or replace burners or thermocouples, relight a repeatedly failing pilot without licensed diagnosis, loosen or seal any gas pipe union, modify a flue duct, or change gas pressure settings. Even if you own plumbing spanners and know how PTFE tape works on water pipes, fuel gas fittings use specialist sealants, calibrated pressure manometers, flue gas analysers, and legal tightness tests that cannot be improvised at home."
+    },
+    {
+      "type": "text",
+      "heading": "Reading the rating plate and manual before booking a specialist",
+      "body": "When a gas water heater displays a fault code, fails to deliver steady hot water, or comes due for its periodic safety check, good preparation turns a vague service visit into an accurate, first-time fix. Look at the manufacturer rating plate on the side or underside of the outer shell (without loosening any panel) and photograph it clearly.\n\nWrite down five key details from the plate and the official user manual: the exact brand and full model number, the serial number, the fuel category (natural gas versus bottled LPG), the exact symptom or digital error code shown on the display, and the date of the last licensed inspection. Do not guess pressure, temperature, or gas-rate numbers—leave every specification check to the manufacturer manual and the calibrated gauges carried by your licensed gas technician."
+    },
+    {
+      "type": "order",
+      "heading": "Preparing cleanly for a licensed gas water heater inspection",
+      "items": [
+        "Clear storage boxes, cleaning bottles, and laundry well away from the heater and the route to the main gas meter or LPG cylinders so the technician has safe working room.",
+        "Locate and photograph the external rating plate, any flashing error code on the front display, and the exterior flue termination from safe ground.",
+        "Gather the appliance user and installation manual plus any previous gas safety certificates or service stickers.",
+        "Confirm the technician holds the recognised gas-safety registration or licence required in your country or region before any gas work starts.",
+        "Review the completed inspection findings, ask which safety checks were performed, and file the dated service report alongside your household plumbing records."
+      ],
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Medium view of a laundry area with a gas water heater and boxes and bottles cleared away, clean dry floor path open to the heater and gas valve, daylight.", "alt": "Clear dry path to a gas water heater." } },
+        { "step": 1, "picture": { "brief": "Close view from safe ground outside of a gas water heater flue terminal on an exterior wall, a dry hand holding a plain phone to photograph the vent, clean brickwork, no ladder.", "alt": "Phone photographing an outdoor water heater flue terminal." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never accept uncertified cash-in-hand repairs on a gas water heater, gas supply line, or exhaust flue, and never disable a safety cut-out, flame-failure sensor, or flue overheat switch to keep hot water running. A bypassed safety device turns a minor fault into an explosion or carbon monoxide fatality."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Verify the gas engineer's official registration card and ask for a written dated safety and inspection record.",
+        "Keep the manufacturer manual and previous inspection certificates together in one household folder.",
+        "Report intermittent lockouts, soot, unusual smells, or slow hot-water drop-offs promptly with clear notes."
+      ],
+      "bad": [
+        "Removing the metal front cover of a gas heater yourself to dust cobwebs off the burner or adjust screws.",
+        "Hiring an unlicensed handyman who lacks a flue gas analyser or official gas certification to fit or service a gas heater.",
+        "Ignoring annual or manufacturer-scheduled gas safety inspections simply because hot water still comes out."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Owner visual role versus licensed gas engineer boundary",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "r_own", "label": "Owner visual checks", "kind": "sensor" },
+            { "id": "r_log", "label": "Rating plate and notes", "kind": "part" },
+            { "id": "r_eng", "label": "Licensed gas engineer", "kind": "control" }
+          ],
+          "edges": [
+            { "from": "r_own", "to": "r_log", "kind": "signal" },
+            { "from": "r_log", "to": "r_eng", "kind": "signal" }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "w_diy", "label": "Unlicensed DIY tools", "kind": "control" },
+            { "id": "w_gas", "label": "Opened gas casing", "kind": "part" },
+            { "id": "w_haz", "label": "Leak or CO hazard", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "w_diy", "to": "w_gas", "kind": "mechanical" },
+            { "from": "w_gas", "to": "w_haz", "kind": "fuel" }
+          ]
+        },
+        "reason": "Keeping owners to external checks and handing internal gas, burner, and flue work to licensed engineers protects lives.",
+        "notes": {
+          "r_eng": "Uses calibrated analysers and legal leak tests.",
+          "w_haz": "Improvised gas work risks fire and CO poisoning."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Smart questions and handover records to request after licensed work",
+      "body": "Being an informed homeowner does not mean doing dangerous work yourself—it means knowing how to verify that hired work meets proper standards. After a licensed gas technician finishes an annual check, repair, or new installation, ask four clear questions calmly before signing off: First, were gas tightness, operating burner combustion, and flue draw all verified with calibrated instruments? Second, are room ventilation, clearances, and the exterior flue terminal still compliant with the manufacturer manual?\n\nThird, did all safety devices—such as flame-failure shut-off and overheat cut-outs—pass their checks? Fourth, when is the next scheduled safety inspection due, and where is the written signed service record or safety certificate? Keeping dated inspection records protects your warranty, aids future diagnostics, and is often legally required for rental properties and home insurance."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Flame-failure device",
+          "original": "Thermocouple / flame supervision device",
+          "meaning": "An internal safety sensor that shuts off gas flow automatically if the burner flame goes out unexpectedly."
+        },
+        {
+          "term": "Flue gas analyser",
+          "original": "Combustion analyser",
+          "meaning": "A calibrated electronic instrument used by licensed gas engineers to measure combustion safety and carbon monoxide levels."
+        },
+        {
+          "term": "Gas tightness check",
+          "original": "Licensed gas soundness test",
+          "meaning": "A formal pressure-drop test performed by a licensed gas engineer to prove gas pipework and valves have zero leaks."
+        },
+        {
+          "term": "Safety certificate",
+          "original": "Gas safety inspection record",
+          "meaning": "The signed, dated handover document issued by a licensed gas engineer confirming safe appliance and flue operation."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Owner responsibilities around gas heaters are strictly external: clearance, visual checks, carbon monoxide alarms, and reading external displays or rating plates.",
+    "All internal casing access, burner or valve faults, gas pipe unions, and flue alterations legally and safely belong to licensed gas technicians.",
+    "Photograph the rating plate, error code, and manual details before booking a licensed inspection so the engineer arrives prepared.",
+    "Always verify the technician's official gas registration and keep signed, dated inspection certificates on file."
+  ],
+  "exercise": {
+    "title": "Build a licensed gas-engineer briefing and handover checklist",
+    "steps": [
+      "Without touching any panel, union, or control on a gas water heater (or using a sample rating-plate diagram if your home has an electric heater), list the five key external facts you would gather before phoning a licensed gas technician.",
+      "Draw a simple two-column comparison table on paper: in column one list five safe external owner checks; in column two list five tasks that stay strictly with a licensed gas engineer.",
+      "Write down the four handover questions you will ask a licensed gas engineer at the end of a routine inspection, including verifying registration credentials and requesting a dated written certificate.",
+      "Store your checklist alongside your appliance manual and emergency gas phone numbers inside a dry household maintenance folder."
+    ],
+    "doneWhen": "You have produced a clear owner-versus-licensed-engineer table, a five-item rating-plate briefing list, and a four-question handover checklist saved with your home records.",
+    "safety": [
+      "This exercise is strictly planning, reading, and writing; keep all gas heater covers, pipes, valves, and flues completely untouched.",
+      "Never rely on unlicensed helpers for gas appliance issues or bypass any safety switch.",
+      "If any warning sign such as gas odour, black soot, or a sounding carbon monoxide alarm is present, evacuate outdoors immediately and call emergency gas specialists."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which of the following tasks around a household gas water heater is safe for an ordinary homeowner to carry out?",
+      "options": [
+        "Lifting off the front casing to vacuum cobwebs and dust gently off the burner tray",
+        "Snugging up a slight gas-pipe union weep with a smooth spanner and fresh PTFE tape",
+        "Checking vents visually, photographing the rating plate, and checking the CO alarm",
+        "Resetting a locked-out flame-failure sensor repeatedly until the hot water stays on"
+      ],
+      "answer": 2,
+      "explanation": "Homeowners stay strictly outside the casing with visual checks, clearance upkeep, alarm care, and documentation; all internal or gas-carrying work requires a licence."
+    },
+    {
+      "id": "q2",
+      "question": "Why should you NOT use ordinary household water-plumbing habits (such as tightening a loose gas union yourself with PTFE tape) on a gas water heater feed line?",
+      "options": [
+        "Gas lines need gas-rated sealants, legal licensing, and calibrated tightness tests",
+        "Fuel gas lines always use left-handed threads that strip if turned like water nuts",
+        "Gas valves rely solely on flat rubber washers rather than threaded tapered fittings",
+        "Water spanners exert too little leverage to compress heavy brass gas pipe couplings"
+      ],
+      "answer": 0,
+      "explanation": "Fuel gas leaks can cause catastrophic explosions; gas joints are regulated work requiring specialist materials and calibrated soundness checks."
+    },
+    {
+      "id": "q3",
+      "question": "A gas water heater keeps shutting itself off after ten seconds of hot water because a safety sensor trips. What should you NEVER allow anyone to do?",
+      "options": [
+        "Write down the flashing fault code from the front panel for the gas engineer",
+        "Ask to see the technician's current gas-safety licence before they open the casing",
+        "Shut off the appliance and wait for a licensed combustion and flue-draw inspection",
+        "Bypass or disable the flame-failure or overheat switch just to keep hot water on"
+      ],
+      "answer": 3,
+      "explanation": "Safety cut-outs trip specifically to stop unburnt gas or carbon monoxide accumulation; bypassing them creates lethal danger."
+    },
+    {
+      "id": "q4",
+      "question": "Which written document should you request and keep after a licensed gas engineer completes a periodic inspection or repair on your gas water heater?",
+      "options": [
+        "A hand-written parts receipt showing only the total fee paid and the date of visit",
+        "A signed, dated gas safety inspection record listing checks and next service date",
+        "A copy of the manufacturer sales brochure showing the heater's rated hot-water flow",
+        "A signed note confirming the homeowner has been shown how to adjust the burner valve"
+      ],
+      "answer": 1,
+      "explanation": "A written signed record verifies compliance, documents safe combustion and tightness checks, and supports warranties and insurance."
+    },
+    {
+      "id": "q5",
+      "question": "Which set of external details helps a licensed gas technician prepare accurately BEFORE arriving at your home?",
+      "options": [
+        "A close-up photo taken inside the burner box after carefully removing the outer cover",
+        "Your estimate of the local gas line pressure and desired shower outlet temperature",
+        "Brand, model, serial number, fuel type from the plate, and exact fault symptoms",
+        "The length and pipe diameter of every hot-water branch feeding upstairs bathrooms"
+      ],
+      "answer": 2,
+      "explanation": "External rating-plate details and exact observed symptoms let the licensed engineer pull the official manual and bring correct approved parts without opening the casing prematurely."
+    }
+  ]
+}

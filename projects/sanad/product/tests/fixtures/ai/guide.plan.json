@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "title": "Isolate the water and prepare the sink",
+      "goal": "Stop the water supply and make the work area safe before touching the tap.",
+      "componentsTouched": ["Isolation valve", "Sink area"]
+    },
+    {
+      "title": "Remove the old tap cartridge",
+      "goal": "Open the tap body and take out the worn cartridge without damaging the seat.",
+      "componentsTouched": ["Tap handle", "Tap cartridge"]
+    },
+    {
+      "title": "Fit the new cartridge",
+      "goal": "Seat and secure the new cartridge in the correct orientation.",
+      "componentsTouched": ["New cartridge", "Tap body"]
+    },
+    {
+      "title": "Restore the water and check for leaks",
+      "goal": "Turn the water back on, test the tap and confirm there are no leaks.",
+      "componentsTouched": ["Isolation valve", "Tap spout"]
+    }
+  ],
+  "topics": ["tap cartridge size", "inlet thread size"],
+  "tools": [
+    {"name": "Adjustable spanner", "purpose": "Loosen and tighten the tap cartridge nut"},
+    {"name": "Flat screwdriver", "purpose": "Pry off the tap handle cap"}
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "minutes": 12,
+  "recap": "In the previous lesson, you learned to identify the major systems under a cold bonnet, including the engine, cooling system, brakes, and battery. You also saw how the owner manual maps each component and separates owner checks from specialist assemblies. Keeping those systems in mind helps you connect a dashboard symbol to the exact part of the car asking for attention.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Your car monitors its vital systems constantly through sensors and switches, and the dashboard is how it speaks to you while you drive. When a light appears, panic and guesswork are equally unhelpful. Understanding the universal colour language of warning lamps—and knowing which ones mean pull over immediately—protects both you and expensive mechanical parts from sudden damage.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading the colour language of the dashboard",
+      "body": "Dashboard symbols use a traffic-light logic that works across almost every make and model. Green and blue lights are informational: they simply confirm that a system you selected—such as dipped headlights, main beam, indicators, or cruise control—is currently switched on. They do not signal a fault.\n\nAmber or yellow lights warn that a system needs attention soon or that an automated feature has reduced its assistance. Common examples include the engine management light, tyre pressure warning, low washer fluid, or an anti-lock braking system alert. You can usually continue driving carefully to a safe place or book a timely workshop inspection, provided the car still steers, brakes, and sounds normal.\n\nRed lights mean immediate danger to safety or to major mechanical components. Classic red warnings include low engine oil pressure (an oil can with a drip), high coolant temperature (a thermometer in liquid), the braking system warning (an exclamation mark or circle with shoes), the charging system battery icon, and an unlatched door or airbag fault. A flashing amber light—especially a flashing engine management symbol—also signals an active severe misfire that can rapidly overheat the catalytic converter and should be treated as an urgent stop-and-check warning."
+    },
+    {
+      "type": "text",
+      "heading": "Deciding whether to pull over now or book an inspection",
+      "body": "Knowing a lamp's colour is only half the skill; pairing it with what you hear, feel, and smell tells you how urgently to act. If a red oil pressure or coolant temperature warning lights up while driving, do not try to nurse the car home. Signal calmly, steer onto a safe shoulder or parking bay, switch the engine off promptly, and let everything cool completely before even opening the bonnet. Continuing to drive without oil pressure or with an overheating engine can destroy internal metal parts within a very short distance.\n\nIf the red brake warning illuminates while the parking brake is fully released, test the brake pedal gently with extra following space and pull over at the first safe spot. Low brake fluid or a hydraulic circuit fault reduces stopping power dramatically, so the vehicle should be recovered rather than driven. By contrast, a steady amber engine light with smooth running, normal temperature, and normal braking lets you drive home gently, check simple items like a loose fuel filler cap once parked, and arrange a diagnostic scan soon.\n\nAlways consult the symbol chart inside your vehicle's owner manual because manufacturers add model-specific icons for hybrids, diesel particulate filters, and driver-assistance cameras. Never guess a symbol's meaning from memory alone."
+    },
+    {
+      "type": "diagram",
+      "heading": "How to respond by dashboard warning colour",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "light", "label": "Dashboard light appears", "kind": "sensor" },
+          { "id": "green", "label": "Green or blue: active", "kind": "outlet" },
+          { "id": "amber", "label": "Amber steady: check soon", "kind": "control" },
+          { "id": "red", "label": "Red or flashing: stop now", "kind": "control" }
+        ],
+        "edges": [
+          { "from": "light", "to": "green", "label": "Info only", "kind": "signal" },
+          { "from": "light", "to": "amber", "label": "Service alert", "kind": "signal" },
+          { "from": "light", "to": "red", "label": "Urgent hazard", "kind": "signal" }
+        ],
+        "notes": {
+          "light": "Notice whether the symbol is steady or flashing.",
+          "green": "Confirms a normal feature such as main beam.",
+          "amber": "Monitor behaviour and inspect or book service soon.",
+          "red": "Pull over safely and shut off the engine promptly."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe response sequence when a red warning lights up",
+      "items": [
+        "Stay calm, ease off the accelerator, check your mirrors, and signal towards the nearest safe, level place off the carriageway.",
+        "Bring the vehicle to a smooth stop, shift into Park or neutral, engage the parking brake, and switch on the hazard lights.",
+        "Switch off the engine promptly if the warning is for oil pressure, coolant temperature, or a flashing engine fault.",
+        "Look up the exact symbol in the owner manual from inside the cabin, and wait for the engine to cool fully before any visual check.",
+        "Arrange roadside recovery or a qualified mechanic rather than restarting and driving a car with a confirmed red safety or lubrication warning."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Watching all warning lamps illuminate briefly during the ignition bulb-check and then switch off once the engine starts.",
+        "Pulling over promptly and shutting down the engine when the red oil can or red temperature warning appears.",
+        "Checking the owner manual symbol table when an unfamiliar amber icon lights up.",
+        "Noting driving conditions—speed, slope, or recent refuelling—to share with the workshop."
+      ],
+      "bad": [
+        "Driving a few extra kilometres to get home while the red coolant temperature or oil pressure light stays on.",
+        "Ignoring a flashing amber engine light because the car still rolls forward.",
+        "Covering a persistent warning lamp with tape or clearing fault codes without finding the cause.",
+        "Opening the coolant cap immediately after pulling over for an overheating warning."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "If the red brake warning stays illuminated after the parking brake is fully released, or if the brake pedal feels soft or sinks towards the floor, do not keep driving. Pull over safely as soon as possible and arrange professional recovery—braking faults are safety-critical."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Bulb-check",
+          "original": "Ignition bulb-check",
+          "meaning": "The brief moment when you turn the ignition on and all warning lights illuminate together to prove none are burnt out."
+        },
+        {
+          "term": "Engine management light",
+          "original": "Check Engine Light / MIL",
+          "meaning": "An amber engine-shaped symbol indicating that an emissions or engine sensor has recorded a fault."
+        },
+        {
+          "term": "Oil pressure warning",
+          "original": "Low Oil Pressure Lamp",
+          "meaning": "A red oil-can icon warning that lubricating oil is not reaching engine bearings with enough pressure."
+        },
+        {
+          "term": "ABS warning",
+          "original": "Anti-lock Braking System Lamp",
+          "meaning": "An amber light showing that anti-lock wheel control is disabled, even if ordinary braking still functions."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Green and blue lamps show active features, steady amber alerts mean inspect soon, and red or flashing engine lamps mean stop safely now.",
+    "Always pair the symbol with physical clues such as steam, knocking noises, a soft brake pedal, or steering heaviness.",
+    "Verify every unfamiliar icon in the vehicle's owner manual because exact symbols vary across makes and hybrid models.",
+    "Watch the ignition bulb-check before starting so you know critical warning lamps actually work."
+  ],
+  "exercise": {
+    "title": "Dashboard bulb-check and handbook match",
+    "steps": [
+      "Sit in a parked car on level ground with the parking brake firmly set and the transmission in Park or neutral.",
+      "Turn the ignition to the ON position without starting the engine so the dashboard runs its brief bulb-check.",
+      "Note the position and colour of the oil pressure, coolant temperature, battery, brake, and engine management symbols.",
+      "Open the owner manual to the instrument cluster page and match three unfamiliar icons from your car to their exact written meanings."
+    ],
+    "doneWhen": "You can identify the red stop-now symbols on your own dashboard and explain in one sentence what you would do for each one.",
+    "safety": [
+      "Keep the engine switched off during this cabin-only familiarisation exercise.",
+      "Ensure the parking brake is firmly engaged before turning the ignition to ON.",
+      "Switch the ignition completely off afterward so the battery does not drain."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "While cruising on a highway, the red oil-can warning light illuminates steadily. What is the safest action?",
+      "options": [
+        "Reduce speed and drive gently to the nearest fuel station to top up the oil",
+        "Pull over to a safe spot promptly and switch the engine off straight away",
+        "Downshift briefly to raise engine speed and help oil pressure recover",
+        "Watch the temperature gauge first and stop only if the engine begins to warm"
+      ],
+      "answer": 1,
+      "explanation": "A red oil pressure lamp warns that engine lubrication has failed or dropped dangerously. Continuing to drive can destroy the engine quickly, so pulling over safely and shutting off immediately is essential."
+    },
+    {
+      "id": "q2",
+      "question": "How does a flashing amber engine light differ from a steady amber engine light?",
+      "options": [
+        "A flashing light means an upcoming routine service interval has just elapsed",
+        "A flashing light means the fuel cap was left slightly loose after refuelling",
+        "A flashing light warns of an active severe misfire needing an urgent stop",
+        "A flashing light shows the diagnostic computer is running a temporary self-test"
+      ],
+      "answer": 2,
+      "explanation": "A steady amber engine light usually allows cautious driving to arrange a scan, whereas a flashing engine light signals an active severe fault that requires stopping safely right away."
+    },
+    {
+      "id": "q3",
+      "question": "Why do all dashboard warning lamps light up briefly when you turn the ignition to ON before starting?",
+      "options": [
+        "To prove each warning lamp works and is not burnt out or covered",
+        "To show that every sensor has detected an active fault to clear",
+        "To allow the fuel pump and alternator to finish building pressure",
+        "To reset minor amber reminders automatically before the engine starts"
+      ],
+      "answer": 0,
+      "explanation": "Illuminating every warning lamp briefly proves that vital safety indicators—such as oil pressure, airbag, and brake lights—are functional."
+    },
+    {
+      "id": "q4",
+      "question": "A steady amber tyre pressure light comes on, yet the car steers straight and feels stable. What should you do?",
+      "options": [
+        "Continue driving until the next routine oil service if no tyre looks flat",
+        "Press the dashboard reset button first so the sensor recalibrates itself",
+        "Stop immediately in the nearest lane without moving the car any further",
+        "Pull into a safe spot soon to inspect all tyres and check cold pressures"
+      ],
+      "answer": 3,
+      "explanation": "A steady amber alert means the system needs timely attention. Checking all tyres safely soon prevents driving on an underinflated or punctured tyre."
+    },
+    {
+      "id": "q5",
+      "question": "After releasing the parking brake fully, the red brake warning lamp stays lit. Why should you stop driving?",
+      "options": [
+        "The parking brake cable is stuck and will wear down the rear tyres slightly",
+        "Low brake fluid or a hydraulic fault may seriously reduce stopping power",
+        "The anti-lock feature is disabled, though normal hydraulic braking is unaffected",
+        "The brake pads are approaching their wear limit and need booking next month"
+      ],
+      "answer": 1,
+      "explanation": "A red brake warning that remains lit with the parking brake released signals a critical hydraulic or fluid-level issue; the vehicle should be inspected or recovered before further driving."
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "minutes": 15,
+  "recap": "In the workshop safety and tyre inspection lessons, you learned to park safely on flat ground away from traffic and spot uneven tyre wear caused by chassis issues. You also saw why compressed coil springs store dangerous energy and why nobody should crawl beneath an unsupported car. Now you will learn how to inspect visible shock absorbers, rubber dust boots, and mounts safely from outside the wheel arch.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Suspension springs, shock absorbers, rubber bushes, and drive-axle CV boots quietly absorb thousands of road jolts every week while keeping your tyres firmly planted during braking and cornering. Most expensive suspension and axle failures begin as tiny, cheap rubber splits or subtle oil streaks you can spot right from outside the wheel arch with nothing more than a bright torch.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Inspecting shock bodies, rubber dust boots, and coil springs from outside",
+      "body": "You can catch many chassis faults early without lifting the car. Park cool on flat ground with the parking brake set, and turn the front wheels full lock left (then right) to open a clear view into each front arch.\n\nShine a bright torch at the telescopic shock absorber (damper). Dry road dust is normal, whereas shiny wet oil streaks collecting thick grit signal a blown internal seal—lengthening wet stopping distances and causing patchy tyre wear. Workshops replace worn shocks in matched axle pairs.\n\nCheck coil springs for broken tips, heavy rust, or a sagging corner on flat ground. Then inspect the ribbed black rubber CV axle boots, steering-rack bellows, and ball-joint dust covers: dark grease splattered across the inner wheel rim or suspension arm unmistakably signals a torn CV boot."
+    },
+    {
+      "type": "text",
+      "heading": "Why early repair of torn CV boots and leaking dampers prevents costly wear",
+      "body": "Catching a tiny CV boot split early is inexpensive, whereas ignoring it forces a full axle replacement. Once the boot tears, spinning motion flings grease out while sand and water flood in—grinding the hardened steel joint bearings rapidly until they click loudly on turns.\n\nLikewise, leaking shocks let tyres skip over rough tarmac during hard braking and pound suspension bushes, top strut mounts (visible under the bonnet on both suspension towers), and wheel bearings prematurely.\n\nRemember the strict safety boundary: coil springs stay heavily compressed even when parked, and ball joints carry full corner weight. Never loosen central strut nuts, spring perches, or ball-joint bolts without professional spring presses, workshop support, and post-repair alignment."
+    },
+    {
+      "type": "diagram",
+      "heading": "Wheel-arch suspension and boot inspection checkpoints",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          { "id": "mount", "label": "Top strut rubber mount", "shape": "ring", "note": "Check under bonnet for cracks or separation" },
+          { "id": "spring", "label": "Compressed coil spring", "shape": "cylinder", "note": "Look for snapped tips or corner sag; never touch" },
+          { "id": "damper", "label": "Shock absorber body", "shape": "cylinder", "note": "Wet oily streaks mean blown internal seal" },
+          { "id": "cv-boot", "label": "Ribbed rubber CV and rack boots", "shape": "seal", "note": "Flung dark grease signals a torn boot" }
+        ],
+        "notes": {
+          "mount": "Clunks over small bumps often start here.",
+          "spring": "High stored energy; workshop press required.",
+          "damper": "Replace worn dampers in matched axle pairs.",
+          "cv-boot": "Repair promptly before grit destroys the joint."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe outside-the-arch visual chassis inspection routine",
+      "items": [
+        "Park a cool car on flat, solid ground away from traffic, set the parking brake firmly, and step back to check whether all four corners sit at an even height.",
+        "Open the bonnet and visually inspect the left and right top strut mount towers for perished, cracked, or shifted rubber without loosening any centre nuts.",
+        "Turn the front wheels fully left, switch the engine off, and shine a bright torch into both front arches to check shock bodies for wet oil streaks and springs for broken ends.",
+        "Inspect the ribbed CV boots, steering-rack bellows, and visible ball-joint dust covers for tears or dark grease splattered onto the inner wheel rim, then repeat with wheels turned right.",
+        "Record which corner shows any wetness, torn rubber, or uneven stance clearly and book a qualified workshop before grit or bounce damages deeper mechanical parts."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Turning the parked front wheels full lock to inspect shock bodies, CV boots, and springs cleanly from outside the arch.",
+        "Catching a freshly torn CV boot early before road grit ruins the hardened steel CV joint inside.",
+        "Replacing leaking shock absorbers in matched axle pairs (both fronts or both rears) at a workshop.",
+        "Noting uneven ride height, excessive bounce after speed bumps, or new clunks in your service log."
+      ],
+      "bad": [
+        "Crawling underneath a vehicle raised on a jack to inspect suspension links or rear dampers.",
+        "Loosening the large centre nut on top of a suspension strut tower without a workshop coil-spring compressor.",
+        "Ignoring dark grease flung inside a front alloy wheel rim until the drive axle starts clicking on turns.",
+        "Replacing only one blown shock absorber on an axle, leaving uneven left-to-right braking and cornering grip."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Suspension coil springs hold enormous compressed mechanical energy capable of causing fatal injury—NEVER loosen a strut's central piston nut or attempt spring disassembly without specialist workshop presses. Always inspect from outside a vehicle sitting securely on all four tyres, and refer broken springs, leaking dampers, or torn boots to a qualified workshop."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Shock absorber (damper)",
+          "original": "Hydraulic shock absorber / Strut",
+          "meaning": "A sealed oil-and-gas cylinder that slows spring bounce so the tyre stays firmly planted on bumpy roads."
+        },
+        {
+          "term": "CV boot",
+          "original": "Constant-Velocity joint rubber boot",
+          "meaning": "The flexible accordion rubber cover holding clean grease inside a drive-axle joint while blocking water and road grit."
+        },
+        {
+          "term": "Top strut mount",
+          "original": "Upper suspension strut mount",
+          "meaning": "The rubber-and-metal bearing assembly bolting the top of a front strut to the car body inside the engine bay."
+        },
+        {
+          "term": "Suspension bush",
+          "original": "Rubber control-arm bushing",
+          "meaning": "A cylindrical rubber cushion inside suspension arm pivots that absorbs road harshness while keeping wheel alignment steady."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Turning the front wheels on a safely parked car lets you inspect shock bodies, springs, and rubber boots clearly from outside the wheel arch.",
+    "Shiny wet oil running down a shock body warns of a blown seal; worn shocks should be replaced in matched axle pairs.",
+    "Dark grease splattered inside a wheel rim signals a torn CV boot that needs prompt repair before road grit destroys the joint.",
+    "Never loosen strut top nuts or work on compressed coil springs without specialist workshop presses, and never crawl under an unsupported vehicle."
+  ],
+  "exercise": {
+    "title": "Wheel-arch torch check and four-corner stance audit",
+    "steps": [
+      "Park a cool car on flat, solid ground with the parking brake firmly set, then step back two metres to check visually whether the car sits level from left to right and front to rear.",
+      "Open the bonnet and observe the left and right upper strut mounts—without touching any nuts—noting whether the visible rubber looks intact and symmetrical.",
+      "Turn the front wheels fully to one side, switch the ignition off, and shine a bright torch into the wheel arch from outside to inspect the shock body for oily wetness and the ribbed rubber boots for tears or flung grease.",
+      "Repeat with the wheels turned the opposite way and write a four-corner summary in your service notebook noting any damp damper, cracked boot, or clean bill of health."
+    ],
+    "doneWhen": "You have inspected the car's stance, top strut mounts, visible damper bodies, and front rubber boots safely from outside and logged your findings clearly.",
+    "safety": [
+      "Keep all four tyres firmly on level ground; never climb underneath the vehicle during this visual check.",
+      "Never loosen the centre strut nut or touch coil springs or brake components while inspecting the wheel arch.",
+      "Confirm the engine, brakes, and exhaust are completely cool and park well clear of traffic."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Shining a torch inside a front wheel arch on a parked car, you spot thick dark grease splattered across the inner wheel rim and suspension arm. What is the likeliest cause?",
+      "options": [
+        "Excess hydraulic oil misting out of the flexible rubber brake caliper hose",
+        "A split ribbed CV boot flinging joint grease outward as the wheel hub spins",
+        "Factory underbody rust-proofing wax softening slightly in warm summer air",
+        "Dark brake pad dust mixing with rainwater along the inside of the alloy rim"
+      ],
+      "answer": 1,
+      "explanation": "A torn CV boot immediately throws dark axle grease across surrounding suspension parts and the inner wheel barrel; catching it early can save the CV joint."
+    },
+    {
+      "id": "q2",
+      "question": "Why do workshops normally replace a leaking front left shock absorber as a matched pair with the front right damper?",
+      "options": [
+        "Left and right front shock absorbers share one connected hydraulic oil pipe",
+        "Fitting a single new damper prevents the front wheel alignment from locking",
+        "Mixing one new damper with one worn, weak one creates uneven grip and braking",
+        "Replacement shock absorbers are bolted permanently into a single front beam"
+      ],
+      "answer": 2,
+      "explanation": "Matched damping across an axle keeps the car level and predictable during emergency braking and swerving."
+    },
+    {
+      "id": "q3",
+      "question": "Which visual sign on a telescopic shock absorber body shows that its internal hydraulic oil seal has failed?",
+      "options": [
+        "Shiny wet oil streaking down the tube, often coated in thick greasy grit",
+        "A dry dusty film covering the lower painted tube evenly across both sides",
+        "Faint surface scratches on the outer metal paint near the bottom mount bolt",
+        "A black rubber bump-stop sleeve visible cleanly around the upper chrome rod"
+      ],
+      "answer": 0,
+      "explanation": "Dry road dust is normal, whereas active wet oily streaks streaming down the damper body show hydraulic oil escaping past a worn seal."
+    },
+    {
+      "id": "q4",
+      "question": "Why must a beginner never loosen the large central nut at the top of a front coil-spring strut inside the engine bay?",
+      "options": [
+        "Loosening it releases pressurised power-steering fluid from the tower",
+        "The central piston rod connects directly to the anti-lock brake speed sensor",
+        "Turning the top nut without a scan tool erases the steering angle alignment",
+        "That nut retains a compressed coil spring that can launch parts violently"
+      ],
+      "answer": 3,
+      "explanation": "Compressed coil springs store huge mechanical force; strut disassembly belongs strictly in a workshop equipped with rated spring presses."
+    },
+    {
+      "id": "q5",
+      "question": "Why does fixing a freshly torn rubber CV boot quickly save far more money than waiting until the axle clicks on corners?",
+      "options": [
+        "A torn boot immediately drains lubricating gear oil out of the transmission",
+        "Once grease escapes and grit enters, sand ruins the joint and full axle",
+        "Driving with a torn boot bends the metal coil spring resting right above it",
+        "Exposed rubber edges rub through the inner tyre sidewall within a few turns"
+      ],
+      "answer": 1,
+      "explanation": "Catching a split boot early while the joint is still clean and quiet lets a workshop clean, regrease, and reboot it instead of replacing the entire drive shaft."
+    }
+  ]
+}

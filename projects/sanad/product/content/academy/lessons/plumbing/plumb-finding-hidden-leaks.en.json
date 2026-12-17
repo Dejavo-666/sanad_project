@@ -1,0 +1,182 @@
+{
+  "minutes": 12,
+  "recap": "In the first lesson you mapped how pressurised clean water travels from the street meter and tank to every tap and appliance. You also learned where your local fixture shut-off valves and main building isolation valve sit.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Not every leak announces itself with a puddle on the bathroom floor. A worn toilet flush seal, a weeping flexible hose tucked behind a kitchen cupboard, or an overflowing roof tank can waste huge amounts of water quietly for months while raising water bills and rotting cabinets. Learning how to read your water meter and run simple no-tool checks lets you catch hidden leaks early.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading the water meter leak indicator",
+      "body": "Most modern water meters display two useful things beneath their glass cover: the main rolling number register and a tiny low-flow leak indicator—often a small star, triangle, or spinning red wheel. That miniature wheel turns even when only a thin trickle passes through the meter, long before the main numbers visibly change.\n\nTo test your entire home in minutes, make sure every tap, shower, washing machine, dishwasher, garden hose, and water filter is completely turned off. Wait until any recently flushed toilet cistern or roof storage tank finishes refilling and falls silent, then watch the small leak wheel steadily for a couple of minutes. If the wheel creeps or spins while nothing in the home is using water, you have a real leak somewhere downstream of the meter."
+    },
+    {
+      "type": "text",
+      "heading": "Testing toilet cisterns, hoses, and damp zones",
+      "body": "The single most common source of silent indoor water waste is a leaking toilet flush valve. Clear water trickles silently down the back of the white porcelain bowl where it is almost invisible. Drop a few drops of ordinary household food colouring (or a small pinch of safe instant coffee dissolved in water) into the cistern tank—not the bowl—and wait without flushing. If tinted water appears inside the toilet bowl, the flush valve seal is letting water slip past.\n\nNext, sweep a dry paper towel along the braided body and brass swivel nuts of every flexible hose beneath basins, behind toilets, and behind laundry machines. Dry tissue immediately darkens at the slightest bead of moisture. Look inside sink cabinets for swollen chipboard, musty smells, green verdigris crust on brass valves, or faint water tide marks on plaster walls."
+    },
+    {
+      "type": "order",
+      "heading": "Narrowing down a hidden leak systematically",
+      "items": [
+        "Turn off all taps, irrigation timers, and water-using appliances across the home, and verify that roof or ground storage tanks are not actively refilling.",
+        "Open the water meter lid, wipe the glass clean, photograph the current reading, and watch the low-flow leak wheel closely for movement.",
+        "If the meter moves, close the main building shut-off valve inside the home (downstream of the meter) and check the wheel again to see whether the leak lies indoors or in the underground supply line between the meter and the house.",
+        "If closing the house valve stops the meter, reopen it and run the food-colouring test on every toilet cistern and the dry-tissue wipe on every flexible hose, angle valve, and water heater relief pipe.",
+        "If you isolate a specific fixture by shutting off its local angle valve and the meter immediately stops moving, you have pinpointed the leaking circuit cleanly."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close view of a dry hand lifting a metal water meter lid and pointing at the small leak-indicator wheel beside the meter face, clean glass, torch light.", "alt": "Hand pointing at the water meter leak wheel." } },
+        { "step": 3, "picture": { "brief": "Close view under a toilet cistern of a dry hand pressing dry white tissue paper along a braided flexible hose and angle valve, no stain on the paper.", "alt": "Dry tissue checking a flexible hose and angle valve." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never ignore warm damp patches on a floor, bubbling paint, or a meter that keeps spinning even when the main house shut-off valve is closed. Concealed pipe leaks inside slabs or walls can undermine foundations and reach electrical wiring; shut off the main supply if needed and call a licensed leak-detection specialist or plumber promptly."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Photograph the water meter reading before and after a quiet overnight period when no water is used.",
+        "Use a few drops of ordinary food colouring in the cistern tank to spot invisible toilet bowl seepage.",
+        "Wipe dry tissue paper along hoses and valves—dry paper reveals slow weeps that bare fingers miss."
+      ],
+      "bad": [
+        "Assuming a home has no leak simply because no puddles appear on open floors.",
+        "Pouring permanent dye or bleach tablets into a cistern, which can stain ceramic or degrade rubber seals.",
+        "Ignoring a constantly hissing toilet or a slowly dripping outdoor overflow pipe month after month."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Isolating where a silent leak sits",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "all_off", "label": "Turn off all taps" },
+          { "id": "meter_watch", "label": "Watch meter wheel" },
+          { "id": "main_close", "label": "Close house main valve" },
+          { "id": "local_check", "label": "Test cisterns and hoses" },
+          { "id": "pinpoint", "label": "Isolate leaking branch" }
+        ],
+        "notes": {
+          "meter_watch": "Movement proves water is escaping.",
+          "main_close": "Separates yard pipe from indoor pipes.",
+          "local_check": "Food dye and dry tissue catch slow drips."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Reading meter clues in homes with roof tanks",
+      "body": "In buildings fed through an elevated roof tank, the street water meter only turns while municipal supply is filling the tank. That means an indoor toilet leak might not move the street meter immediately if the street supply is between delivery cycles or if the roof tank is draining slowly while the street valve is off.\n\nIn a tank-fed home, run a second simple check: shut off the inlet valve feeding the roof tank briefly (or check on a day when municipal water is not running), mark the water surface inside the tank lightly with a removable pencil mark on a dip stick, and leave every tap closed for a couple of hours. If the tank level drops noticeably while no one uses water, an indoor toilet cistern, tap, or buried branch pipe is losing water from the tank."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Leak indicator wheel",
+          "original": "Low-flow leak indicator",
+          "meaning": "The tiny spinning star, triangle, or gear on a water meter dial that detects even a slow silent trickle."
+        },
+        {
+          "term": "Cistern dye test",
+          "original": "Toilet dye test",
+          "meaning": "Adding food colouring to a toilet tank to reveal clear water seeping silently past the flush valve seal into the bowl."
+        },
+        {
+          "term": "Verdigris",
+          "original": "Copper/brass oxidation crust",
+          "meaning": "Greenish-blue mineral buildup around metal valves and fittings that signals slow weeping moisture over time."
+        },
+        {
+          "term": "Weeping joint",
+          "original": "Weeping fitting",
+          "meaning": "A pipe connection losing water so slowly that it stays damp or forms tiny beads rather than spraying."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Watch the water meter low-flow indicator with every tap and appliance off to confirm whether water is escaping.",
+    "Closing the main indoor valve separates underground yard leaks from leaks inside the home.",
+    "A few drops of food colouring in the toilet cistern reveal silent flush-seal leaks quickly without tools.",
+    "Wiping hoses and valves with dry tissue paper exposes slow weeping joints before they burst."
+  ],
+  "exercise": {
+    "title": "Run a whole-home silent leak check",
+    "steps": [
+      "Turn off every tap and water-using appliance in your home, wait for tanks and cisterns to fall silent, and observe your water meter leak indicator for a couple of minutes (photographing the digits).",
+      "Lift one toilet cistern lid carefully and add a few drops of kitchen food colouring to the tank water; wait quietly without flushing and check whether colour appears in the bowl.",
+      "Use a torch and dry paper towels to wipe underneath the kitchen sink, bathroom basins, and behind toilets, checking braided hoses, angle valves, and cabinet floors for dampness or green crust.",
+      "Flush the tested toilet once after the dye test so colouring does not linger in the tank, and record any suspicious findings in your home plumbing log."
+    ],
+    "doneWhen": "You have completed a meter reading check, tested at least one toilet cistern with food colouring, and dry-wiped exposed hoses under your sinks.",
+    "safety": [
+      "Set ceramic cistern lids flat on a towel on the floor rather than balancing them on the tank edge where they can shatter.",
+      "Watch for slippery wet floors or insects when lifting an outdoor water meter box cover.",
+      "Never touch damp electrical outlets or power strips under a leaking kitchen cabinet—turn off the power circuit safely before investigating."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Every tap and appliance in the house is off and no tank is filling, yet the tiny star wheel on the street water meter keeps turning. You close the indoor main house shut-off valve and the meter STILL keeps turning. Where is the leak?",
+      "options": [
+        "Inside an upstairs toilet cistern that has not finished its refill cycle yet",
+        "In a hot-water branch fed after the water heater inlet valve",
+        "Inside a leaking braided kitchen hose connected downstream of the house valve",
+        "In the supply line between the street meter and the indoor main valve"
+      ],
+      "answer": 3,
+      "explanation": "If the meter keeps moving after the indoor main valve is shut, water is escaping upstream of that valve—usually in the buried line between meter and building."
+    },
+    {
+      "id": "q2",
+      "question": "Ten minutes after placing a few drops of food colouring into a toilet cistern tank without flushing, coloured streaks appear inside the toilet bowl. What does this prove?",
+      "options": [
+        "Water is leaking past the flush seal or overflow tube into the bowl",
+        "The cistern fill valve float is set too low to maintain the waterline",
+        "The toilet trap beneath the bowl is losing its standing odour-seal water",
+        "The cold supply hose behind the cistern is weeping at the swivel nut"
+      ],
+      "answer": 0,
+      "explanation": "Coloured tank water entering the bowl without flushing proves a silent leak through the flush valve seal or overflow."
+    },
+    {
+      "id": "q3",
+      "question": "Why is dry tissue paper better than bare fingers for checking a braided hose nut for a very slow leak?",
+      "options": [
+        "Dry tissue wipes away surface condensation so only pressurised drips remain on the brass",
+        "Dry tissue protects skin from sharp broken wire strands while absorbing mineral scale",
+        "Dry tissue darkens visibly at a tiny bead of water that cool brass hides from touch",
+        "Dry tissue clings to loose threads and shows whether the swivel nut has backed off"
+      ],
+      "answer": 2,
+      "explanation": "Cold brass often feels vaguely clammy to fingers, whereas dry tissue darkens instantly on contact with even a microscopic drop."
+    },
+    {
+      "id": "q4",
+      "question": "What visual clue on an exposed brass angle valve often warns of a long-term slow weep even when you do not see an active drop?",
+      "options": [
+        "Light dust gathering evenly across the chrome handle and wall escutcheon",
+        "Greenish-blue verdigris or chalky mineral scale around the spindle or threads",
+        "Slight scuff marks on the hexagonal flats left by an adjustable spanner during fitting",
+        "Faint dark water-line rings inside the braided sleeve near the middle of the hose"
+      ],
+      "answer": 1,
+      "explanation": "Evaporating moisture from a weeping brass joint leaves behind chalky mineral deposits and green verdigris corrosion."
+    },
+    {
+      "id": "q5",
+      "question": "Why might a silent toilet leak NOT immediately move the street water meter in a home supplied via a roof storage tank?",
+      "options": [
+        "The street meter turns only while municipal water refills the tank, not while the tank drains",
+        "Gravity pressure from a roof tank is too gentle to spin the low-flow wheel inside a street meter",
+        "The tank float valve blocks small indoor trickles until the cistern is flushed completely empty",
+        "Water meters measure only direct main-line branches and ignore circuits connected to roof tanks"
+      ],
+      "answer": 0,
+      "explanation": "In intermittent or tank-fed systems, checking whether the tank level drops with the inlet off catches indoor leaks that happen between tank refill cycles."
+    }
+  ]
+}

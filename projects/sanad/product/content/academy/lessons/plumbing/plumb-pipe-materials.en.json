@@ -1,0 +1,196 @@
+{
+  "minutes": 15,
+  "recap": "You should already be able to distinguish the clean supply network from the gravity drainage network. You should also know where local and main shut-off valves are and why a stiff old valve must never be forced.",
+  "objectiveBlocks": [6, 5, 2],
+  "intro": "Before you ever buy a spare fitting, replace a leaking hose, or describe a problem to a plumber, you need to know what material the pipe is made of. Homes built in different decades use very different pipe types, and fittings made for one material rarely seal properly on another. Learning to recognise the main materials by sight and feel saves wasted trips and prevents leaks.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Modern plastic supply pipes: PPR and PEX",
+      "body": "Two plastic materials dominate modern household hot and cold supply lines. PPR (polypropylene random copolymer) is a thick-walled, rigid plastic pipe—commonly green, white, or light grey—joined with a heat-fusion welder so pipe and fitting melt into a single continuous piece. You will see smooth welded collars at every elbow and tee.\n\nPEX (cross-linked polyethylene) is a flexible plastic tubing, often blue for cold, red for hot, or white, that curves gently around corners and connects using brass or polymer crimp, push-fit, or compression fittings. Both PPR and PEX resist rust and scale far better than older steel pipes."
+    },
+    {
+      "type": "text",
+      "heading": "Drainage plastics: PVC and polypropylene",
+      "body": "White, light grey, or orange-brown rigid plastic pipes carrying waste water away from sinks and toilets are usually uPVC (unplasticised polyvinyl chloride) or polypropylene (PP). Notice how much wider they are than supply lines. Some drain joints are permanently glued with solvent cement, while removable under-sink traps and modern push-fit drain pipes rely on rubber ring seals inside grooved sockets.\n\nStandard cold-water PVC must never be confused with hot-water pipes: ordinary PVC softens and distorts if used on hot supply lines."
+    },
+    {
+      "type": "text",
+      "heading": "Metal pipes: copper and galvanised steel",
+      "body": "Copper pipes are easily recognised by their warm reddish-brown colour (or dull brown and green patina when aged). They are slim, rigid, and joined with soldered sockets or brass compression nuts. Copper handles heat well and lasts for decades, though acidic water can eventually pit thin walls.\n\nGalvanised steel pipes are heavy, dull silver-grey metal pipes with threaded joints screwed into chunky elbows and couplings. Common in older buildings, galvanised steel slowly rusts from the inside out, narrowing the passage, reducing tap flow, and tinting water rusty brown after sitting overnight."
+    },
+    {
+      "type": "warning",
+      "body": "If you encounter very old, soft dull-grey metal pipe that scratches easily to a shiny silvery streak with a coin and has swollen wiped joints instead of threads, suspect lead pipework. Do not sand, cut, or disturb it; seek a licensed plumber to test and plan safe replacement."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Identify both the pipe material and whether it carries cold supply, hot supply, or drainage before buying fittings.",
+        "Use proper transition fittings designed to connect two different materials safely, such as brass threaded adaptors between PPR and metal.",
+        "Take a clear photo and a measurement of the outside diameter to the plumbing supplier when matching a part."
+      ],
+      "bad": [
+        "Using standard cold-water PVC pipe on a hot water heater outlet.",
+        "Connecting copper directly to galvanised steel without an insulating dielectric union, which accelerates corrosion.",
+        "Guessing pipe size by eye without measuring or checking markings printed along the pipe wall."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Clues for identifying a pipe",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "service", "label": "Supply or drainage", "kind": "source" },
+          { "id": "material", "label": "Material markings", "kind": "sensor" },
+          { "id": "joint", "label": "Joint style", "kind": "part" },
+          { "id": "fitting", "label": "Compatible fitting", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "service", "to": "material", "kind": "signal" },
+          { "from": "material", "to": "joint", "kind": "signal" },
+          { "from": "joint", "to": "fitting", "kind": "signal" }
+        ],
+        "notes": {
+          "service": "Establish what the pipe carries before comparing parts.",
+          "material": "Read printed codes rather than relying on colour alone.",
+          "joint": "Use the visible connection as another identifying clue.",
+          "fitting": "Confirm compatibility with the exact material and application."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Create a pipe identification record",
+      "body": "Identify a pipe from a group of clues rather than a single colour. Start with its job: follow the visible route toward a fixture, tank, heater, or drain and record whether it belongs to supply or drainage. Then photograph the full fitting and the printed lettering along the pipe. Copy every material code and revision mark exactly. A faded label can be noted as unreadable; never replace missing information with a likely-looking name.\n\nAdd the physical evidence to the same record. Describe whether the pipe is rigid or gently flexible, whether the surface is plastic or metal, and how the visible joint is formed. A fused collar, threaded coupling, compression nut, glued socket, and rubber-ring connection point toward different families, but modifications and repairs can mix them in one location. Photograph any transition between materials because that is often where a purpose-made adaptor matters.\n\nCondition is separate from identification. Record green or orange deposits, cracks, distortion, abrasion, dampness, and supports that appear loose without scraping or bending the pipe. On older metalwork, note whether corrosion seems to be at a joint or along a run and whether nearby surfaces show an old stain. Leave suspected lead and badly weakened pipe untouched and arrange qualified assessment. Hot outlets should be photographed from a safe position rather than handled.\n\nWhen a replacement or adaptor is needed, take the photographs, exact markings, location, and an approved measurement to the supplier. Ask for the material and intended service to be confirmed together; a fitting that physically slides on is not necessarily compatible. Keep the chosen product reference with the record and compare it with the appliance or system documentation. This method prevents a confident but wrong purchase and gives a plumber a clear account of both material and condition."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "PPR pipe",
+          "original": "PPR (Polypropylene Random Copolymer)",
+          "meaning": "Rigid plastic hot-and-cold water supply pipe joined permanently by heat fusion."
+        },
+        {
+          "term": "PEX tubing",
+          "original": "PEX (Cross-linked Polyethylene)",
+          "meaning": "Flexible plastic supply tubing joined with mechanical crimp, expansion, or push-fit fittings."
+        },
+        {
+          "term": "PVC drain pipe",
+          "original": "uPVC / PVC-U",
+          "meaning": "Rigid plastic pipe used mainly for unpressurised waste drainage and cold-water runs."
+        },
+        {
+          "term": "Galvanised steel",
+          "original": "Galvanised steel",
+          "meaning": "Zinc-coated threaded steel pipe found in older buildings that gradually corrodes internally."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "A heat-fused PPR joint",
+      "picture": {
+        "brief": "Close view of a green rigid plastic supply pipe with a smooth heat-fused collar at an elbow, held beside a copper pipe and a threaded steel coupling, plain background, even light.",
+        "alt": "Green plastic pipe with a smooth fused elbow beside copper and steel pipes."
+      },
+      "caption": "Compare the smooth fused collar with metal joints."
+    },
+    {
+      "type": "image",
+      "heading": "A flexible PEX supply line",
+      "picture": {
+        "brief": "Close view of a red flexible plastic supply tube curving gently between brass crimp fittings under a clean sink cabinet, a hand pointing to the smooth bend, camera slightly above.",
+        "alt": "Red flexible tube curving between brass fittings under a sink."
+      },
+      "caption": "Flexible tubing bends around corners without heat fusion."
+    }
+  ],
+  "keyPoints": [
+    "Supply pipes (PPR, PEX, copper, galvanised steel) are narrower and pressure-rated; drain pipes (PVC, PP) are wider and unpressurised.",
+    "Joint styles are strong clues: smooth fused collars point to PPR, threaded chunky fittings point to steel, and rubber-ring or glued sockets point to plastic drains.",
+    "Never use standard cold PVC on hot water lines, and use proper transition fittings when joining different materials.",
+    "Always read the markings printed along the side of modern plastic pipes—they tell you the material type and rating."
+  ],
+  "exercise": {
+    "title": "Spot the pipe materials in your home",
+    "steps": [
+      "Look under the kitchen sink, behind the washing machine, and near your water heater or outdoor tank (without loosening anything).",
+      "Identify at least one supply pipe material and one drainage pipe material using colour, flexibility, and joint type.",
+      "Read any printed lettering along an exposed plastic pipe with a torch and note whether it says PPR, PEX, PP, or PVC.",
+      "Check exposed metal pipes or braided hoses for any green crust, orange rust streaks, or damp spots worth monitoring."
+    ],
+    "doneWhen": "You have written down the supply and drainage pipe materials used in at least two rooms of your home and noted any visible printed markings.",
+    "safety": [
+      "Observe only; do not loosen fittings or bend rigid aged pipes during this inspection.",
+      "Hot water outlet pipes near a water heater may be very warm—check cautiously from a short distance first.",
+      "If you ever suspect old lead pipework, leave it undisturbed and consult a qualified plumber."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which pipe material is rigid plastic—often green or white—with smooth heat-fused collars at elbows and tees?",
+      "options": [
+        "Copper",
+        "PPR",
+        "Galvanised steel",
+        "Braided rubber"
+      ],
+      "answer": 1,
+      "explanation": "PPR pipes and fittings are melted together with a fusion tool, leaving characteristic smooth welded collars."
+    },
+    {
+      "id": "q2",
+      "question": "Why must standard cold-water PVC pipe never be used for a hot water supply line?",
+      "options": [
+        "It turns water bright blue",
+        "Ordinary PVC softens and deforms under hot water temperatures",
+        "It cannot be cut with a saw",
+        "It rusts from the inside out"
+      ],
+      "answer": 1,
+      "explanation": "Standard PVC is not rated for hot supply water; heat weakens the pipe wall and can cause joint failure."
+    },
+    {
+      "id": "q3",
+      "question": "What is a common long-term problem with ageing galvanised steel water pipes?",
+      "options": [
+        "They bend too easily around corners",
+        "Internal rust builds up over time, restricting water flow and discolouring water",
+        "They dissolve when exposed to cold water",
+        "They cannot hold threaded joints"
+      ],
+      "answer": 1,
+      "explanation": "As the zinc coating wears away inside old galvanised steel pipes, rust thickens the inner wall, lowering flow and tinting water brown."
+    },
+    {
+      "id": "q4",
+      "question": "How can you best confirm the material of an exposed modern plastic pipe?",
+      "options": [
+        "Tap it with a hammer",
+        "Guess solely from the wall colour",
+        "Read the material code and markings printed along the outside of the pipe",
+        "Heat the outside with a lighter"
+      ],
+      "answer": 2,
+      "explanation": "Modern plastic pipes have their material code (such as PPR, PEX, PP, or uPVC) and usage markings printed directly along the pipe wall."
+    },
+    {
+      "id": "q5",
+      "question": "What should you do when joining two different pipe materials, such as PPR and threaded metal?",
+      "options": [
+        "Force the pipes together using extra glue",
+        "Use a proper transition fitting designed to connect those exact materials",
+        "Wrap ordinary adhesive tape around the outside",
+        "Melt the plastic directly onto the metal threads"
+      ],
+      "answer": 1,
+      "explanation": "Purpose-made transition fittings (such as brass-insert PPR adaptors or dielectric unions) create a reliable, leak-free seal and prevent corrosion."
+    }
+  ]
+}

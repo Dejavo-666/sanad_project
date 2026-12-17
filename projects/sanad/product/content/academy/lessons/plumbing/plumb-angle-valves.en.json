@@ -1,0 +1,183 @@
+{
+  "minutes": 14,
+  "recap": "In Level 1 you located local fixture angle valves and the main building shut-off valve, and learned never to force a seized valve stem. You also learned to recognise PPR, PEX, copper, and galvanised steel supply pipes.",
+  "objectiveBlocks": [0, 2],
+  "intro": "Fixture shut-off valves—commonly called angle valves or stop valves—sit quietly behind every toilet and beneath every sink until the day a hose bursts or a mixer cartridge fails. Knowing the difference between modern quarter-turn ball valves and older multi-turn washer valves, and planning a clean replacement after isolating the main supply, saves hours of frustration during future repairs.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Quarter-turn ball valves versus multi-turn washer stop valves",
+      "body": "Two main families of shut-off valves appear on household wall outlets. Traditional multi-turn stop valves (compression stopcocks) use an oval wheel handle that turns several full revolutions to drive a small rubber seat washer down against a brass opening. Because they sit untouched for years, hard-water scale crusts onto their internal threaded brass stem and rubber washer; when you finally need to shut them off in an emergency, they either seize solid, drip around the stem packing nut, or fail to close completely.\n\nModern quarter-turn angle ball valves solve most of those headaches. Inside sits a smooth chrome-plated brass ball with a central bore seated inside low-friction PTFE rings. Rotating the compact lever or wing handle a single quarter-turn aligns the bore for full flow (parallel to the outlet) or swings the solid face across to stop flow instantly (perpendicular). Ball valves resist scale seizure far better, give instant visual open-or-closed confirmation, and last longer—making them the smart upgrade whenever an old multi-turn valve is replaced."
+    },
+    {
+      "type": "text",
+      "heading": "How angle valves connect to the wall pipe",
+      "body": "Before planning a valve swap, examine how the existing valve attaches to the pipe emerging from the wall. In PPR and threaded-metal systems, most angle valves have a tapered male thread screwed directly into a recessed female brass-insert elbow set inside the tiled wall, hidden behind a thin decorative chrome rosette (escutcheon). Other installations—common with copper or PEX stubs—use a brass compression nut and olive gripping a smooth pipe protruding from the wall, or a push-fit collar.\n\nNever assume you can unscrew a wall valve blindly without checking what supports the pipe behind the tile. On solid PPR brass-insert elbows or firm threaded fittings, careful unscrewing with the main supply off is straightforward. On old, deeply rusted galvanised steel nipples buried inside plaster, twisting a stubborn valve can snap the corroded pipe flush inside the wall—a warning sign to stop and bring in a plumber with internal extractor tools."
+    },
+    {
+      "type": "order",
+      "heading": "Planning and executing a clean threaded angle-valve replacement",
+      "items": [
+        "Shut off the main building valve (and tank outlet valve if fitted), open the fixture tap plus a lower tap to bleed pressure and drain water, and set a bucket beneath the wall stub.",
+        "Disconnect the flexible hose using a back-up spanner, slide the chrome rosette forward, and confirm whether the valve threads into a wall elbow or grips a smooth pipe.",
+        "Turn the old threaded valve anticlockwise steadily with a smooth spanner—stopping immediately if extreme stiffness threatens to snap corroded steel inside the wall.",
+        "Clean old tape and grit from the female wall elbow, slide a fresh rosette onto the new quarter-turn brass ball valve, and wrap PTFE tape clockwise onto the tapered male inlet thread (leaving the tip thread bare).",
+        "Start the new valve smoothly by hand, snug it forward to the needed angle without ever turning backwards, reconnect the hose, reopen the main valve slowly, and dry-wipe the wall joint."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close view under a sink of two smooth spanners holding the wall valve and loosening the braided hose nut, chrome rosette slid back, bucket below, dry hands.", "alt": "Two spanners loosening a hose nut under a sink." } },
+        { "step": 3, "picture": { "brief": "Close view of dry hands wrapping white thread tape clockwise around the brass inlet thread of a new quarter-turn angle valve beside a clean wall elbow.", "alt": "Wrapping sealing tape on a new angle valve." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never back a tapered PTFE-taped valve anticlockwise after tightening it just to make the outlet point upward—reversing direction breaks the thread seal and creates a slow leak inside the wall cavity. If you pass the ideal orientation slightly, unscrew it fully, clean off the old tape, re-wrap fresh tape, and tighten again."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Upgrade worn multi-turn washer valves to quality brass quarter-turn ball valves with matching thread sizes.",
+        "Exercise accessible modern shut-off valves gently twice a year (close and reopen once) so scale cannot lock them.",
+        "Confirm the main building valve stops water completely BEFORE touching a wall angle valve."
+      ],
+      "bad": [
+        "Trying to unscrew a wall angle valve without shutting off the main supply and draining the line first.",
+        "Forcing a heavily corroded valve out of an old galvanised wall elbow until the steel thread snaps off inside the plaster.",
+        "Wrapping PTFE tape on the hose outlet thread of the valve where a rubber washer seals the flexible connector."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Threaded quarter-turn angle valve wall connection",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          { "id": "wall_elbow", "label": "Recessed wall brass elbow", "shape": "pipe", "note": "Clean old tape from female thread" },
+          { "id": "rosette", "label": "Chrome wall rosette", "shape": "plate", "note": "Covers tile cutout neatly" },
+          { "id": "inlet", "label": "Tapered male inlet thread", "shape": "bolt", "note": "Seal with clockwise PTFE tape" },
+          { "id": "ball", "label": "Quarter-turn ball body", "shape": "cylinder", "note": "Lever shows open or closed clearly" },
+          { "id": "outlet", "label": "Parallel hose outlet", "shape": "seal", "note": "No tape—hose washer seals here" }
+        ],
+        "notes": {
+          "inlet": "Never turn backwards after snugging.",
+          "ball": "Resists mineral seizure far better.",
+          "outlet": "Hold body steady when fitting hose."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Checking weeping packing nuts and recognising professional limits",
+      "body": "Sometimes an older multi-turn stop valve still shuts water off fine, yet starts weeping tiny drops from around the turning shaft right behind the oval wheel handle after you operate it. Beneath that wheel sits a small hexagonal packing nut compressing a rubber ring or graphite gland around the shaft. Gently nudging that packing nut a tiny fraction of a turn clockwise with a smooth spanner often stops a shaft weep immediately without replacing the valve—just brace the valve body with a second spanner while doing so.\n\nIf a valve is fused onto copper by solder, buried in a cramped tiled recess, leaking behind the tile face, or screwed into crumbling galvanised iron pipework, do not gamble with a concealed flood inside the wall. Photograph the stub clearly, confirm your main shut-off works, and call a licensed plumber to fit a fresh isolation valve safely."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Quarter-turn ball valve",
+          "original": "Quarter-turn angle valve",
+          "meaning": "A shut-off valve using a drilled internal sphere that opens or closes cleanly in one quarter-turn with minimal scale seizure."
+        },
+        {
+          "term": "Multi-turn stop valve",
+          "original": "Compression angle stop",
+          "meaning": "An older wheel-handle shut-off valve that closes over several turns by pressing a rubber seat washer onto a brass orifice."
+        },
+        {
+          "term": "Packing nut",
+          "original": "Valve stem gland nut",
+          "meaning": "The small hex nut around the shaft of a multi-turn valve that compresses stem packing to prevent water weeping out behind the handle."
+        },
+        {
+          "term": "Wall rosette",
+          "original": "Escutcheon / cover flange",
+          "meaning": "The thin decorative chrome ring that covers the tiled gap around a pipe or angle valve emerging from the wall."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Quarter-turn ball valves resist limescale seizure better than multi-turn washer valves and show open or closed position at a glance.",
+    "Always isolate the main supply and drain a lower tap completely before replacing any wall angle valve.",
+    "Use clockwise PTFE tape on the tapered wall-side thread only—leave the parallel hose outlet bare for the hose rubber washer—and never back a tightened tapered valve backwards.",
+    "Stop and call a plumber if an old valve is corroded into ageing steel pipework or sits behind fragile concealed tiling."
+  ],
+  "exercise": {
+    "title": "Audit every fixture shut-off valve type and access space",
+    "steps": [
+      "Inspect every local shut-off valve under sinks, behind toilets, and beside laundry appliances with a bright torch.",
+      "Classify each valve as a modern quarter-turn ball valve or an older multi-turn compression valve, and note whether it attaches via a threaded wall elbow behind a rosette or a protruding smooth pipe.",
+      "Gently exercise one clean modern quarter-turn valve by closing it smoothly, confirming flow stops at the fixture, reopening it, and checking the stem with dry tissue paper.",
+      "Flag any stiff, heavily corroded, weeping, or missing fixture valves in your home plumbing plan so they can be upgraded cleanly to quarter-turn brass ball valves."
+    ],
+    "doneWhen": "You have logged the valve style, wall connection type, and condition of every fixture shut-off valve in your home and confirmed smooth operation on a clean valve.",
+    "safety": [
+      "Never force a stiff, rusted, or painted-over multi-turn valve handle—forcing can snap the stem and cause an uncontrolled leak.",
+      "Confirm you can reach and close your main building shut-off valve before touching any fixture valve.",
+      "Keep dry towels nearby and stay clear of any electrical sockets underneath kitchen cabinets."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why are quarter-turn brass ball valves generally preferred over older multi-turn washer stop valves when replacing an under-sink shut-off?",
+      "options": [
+        "They resist limescale seizure better, close in a quarter-turn, and show status clearly",
+        "They seal directly onto tapered wall elbows without needing PTFE tape or paste",
+        "They let you throttle low flow safely for years without wearing down their internal brass seat",
+        "They include a built-in check valve that stops hot water backing up into the cold main line"
+      ],
+      "answer": 0,
+      "explanation": "A smooth ball rotating inside PTFE seats avoids the scaled brass stem threads and decaying seat washers that plague old multi-turn stop valves."
+    },
+    {
+      "id": "q2",
+      "question": "While tightening a new PTFE-taped threaded angle valve into a wall elbow, you accidentally turn it slightly past upright so the outlet points awkwardly to the side. What is the right fix?",
+      "options": [
+        "Turn the valve gently backwards anticlockwise just until the outlet lines up upright again",
+        "Tighten the valve almost one more full rotation forward until the outlet faces upward again",
+        "Leave the outlet slightly sideways and compensate by fitting a longer braided hose",
+        "Unscrew the valve fully, strip the old tape, re-wrap fresh tape clockwise, and retighten"
+      ],
+      "answer": 3,
+      "explanation": "Backing off a tightened tapered thread breaks the PTFE seal and invites hidden leaks inside the wall cavity; always re-tape and retighten forward."
+    },
+    {
+      "id": "q3",
+      "question": "Before unscrewing a wall angle valve to replace it, why is closing the main building shut-off valve alone not quite enough?",
+      "options": [
+        "Because hot-water storage tanks keep pumping water backward until the power switch is off",
+        "Because municipal pressure stays active in the wall elbow until the street meter is closed",
+        "Because you must open the fixture tap and a lower tap to bleed trapped pressure and water",
+        "Because the local braided supply hose locks onto the valve until its swivel nut is loosened"
+      ],
+      "answer": 2,
+      "explanation": "Even with the main valve closed, pipes remain full of pressurised water (and upstairs gravity water) until bled through open taps."
+    },
+    {
+      "id": "q4",
+      "question": "An older multi-turn wheel valve under the basin shuts water off properly, but starts weeping tiny drops from around its turning shaft behind the handle after being closed and reopened. What simple adjustment often fixes this?",
+      "options": [
+        "Unscrew the centre handle screw, wrap PTFE tape around the turning shaft, and refit it",
+        "Brace the valve body and nudge the small hex packing nut behind the handle clockwise",
+        "Close the oval wheel half a turn tighter so the rubber seat washer presses harder inside",
+        "Loosen the decorative chrome wall rosette and pack sanitary silicone around the shaft"
+      ],
+      "answer": 1,
+      "explanation": "Slightly tightening the stem packing nut compresses the internal gland around the shaft and stops minor stem weeping."
+    },
+    {
+      "id": "q5",
+      "question": "On a threaded angle valve installed between a female wall elbow and a braided flexible hose, which thread receives PTFE tape?",
+      "options": [
+        "Only the tapered male wall inlet; the hose outlet seals via its flat rubber washer",
+        "Both the wall inlet and the hose outlet, so neither brass joint can weep under load",
+        "Only the parallel hose outlet thread, because wall elbows seal with a built-in ring",
+        "Neither thread if the valve is brass, because brass-to-brass joints seal metal to metal"
+      ],
+      "answer": 0,
+      "explanation": "Tapered metal wall threads seal with PTFE tape; parallel swivel hose outlets seal with their flat rubber washer."
+    }
+  ]
+}

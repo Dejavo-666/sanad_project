@@ -1,0 +1,22 @@
+# Checks the addresses in every lesson tester sources list when one changes (on any branch), so broken ones are found
+# before a tester relies on them. Read the result in the run's log.
+name: Tester sources check
+on:
+  push:
+    paths: ['projects/*/TESTER-SOURCES.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check every address
+        run: |
+          rc=0
+          for f in projects/*/TESTER-SOURCES.md; do echo "== $f"; bash scripts/check-sources.sh "$f" || rc=1; done
+          exit $rc

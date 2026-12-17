@@ -1,0 +1,181 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons, you learned to decode tyre sidewall markings, check cold tyre pressures against the door-pillar placard, and follow safe wheel-change support and torque principles. You also saw why front tyres and rear tyres wear at different rates depending on how a vehicle is driven. Now you will learn how to plan proper tyre rotation patterns and keep your spare wheel or mobility kit genuinely ready for an emergency.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Front tyres steer, carry engine weight, and perform most braking—so even with perfect wheel alignment and pressure, front and rear tyres rarely wear at the same pace. Rotating tyres periodically evens out wear across all four corners, extends tyre life, and keeps wet-weather grip balanced. Meanwhile, checking the spare wheel or puncture kit before you ever need it prevents discovering a flat spare on a dark roadside.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Matching rotation patterns to tyre type and drivetrain layout",
+      "body": "Always check BOTH your owner manual's rotation diagram AND your tyre sidewalls before rotating tyres. Directional tyres carry a V-shaped tread and a sidewall ROTATION arrow; they must stay on the same side moving straight front-to-back unless unmounted by a tyre shop.\n\nStaggered setups (different front and rear tyre widths or rim sizes) cannot rotate front to rear at all. For matching non-directional tyres, front-wheel-drive cars typically use a forward-cross pattern, while rear- and four-wheel-drive cars use a rearward-cross or X-pattern.\n\nNever include a narrow space-saver spare in everyday road rotation. Because full four-wheel rotation requires safe workshop hoisting, torque verification, and often TPMS wheel-position relearning, having a tyre shop perform scheduled rotations is usually safest."
+    },
+    {
+      "type": "text",
+      "heading": "Keeping your spare wheel, mobility kit, and roadside tools ready",
+      "body": "Inspect your roadside puncture equipment twice a year so you never discover a flat spare or missing locking key at night. Confirm whether your vehicle carries a full-size spare, compact space-saver spare, run-flat tyres, or an electric compressor with a liquid sealant mobility kit.\n\nFor a spare wheel, check rubber cracking, its four-digit DOT date code, and its cold pressure against the separate SPARE row on the vehicle placard—compact spares usually need a higher cold pressure and carry strict speed and distance limits printed on the wheel.\n\nFor a liquid mobility kit, check the sealant bottle's expiry date and compressor plug, remembering sealant cannot repair sidewall cuts or blowouts. Keep your locking wheel-nut key, wheel chocks, warning triangle, reflective vest, and torch neatly together."
+    },
+    {
+      "type": "diagram",
+      "heading": "Choosing the right tyre rotation rule",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "check", "label": "Check sidewall and manual", "kind": "sensor" },
+          { "id": "dir", "label": "Directional arrow tyres", "kind": "control" },
+          { "id": "stag", "label": "Different front/rear sizes", "kind": "control" },
+          { "id": "match", "label": "Matching non-directional", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "check", "to": "dir", "label": "Front to back same side", "kind": "mechanical" },
+          { "from": "check", "to": "stag", "label": "Do not swap front/rear", "kind": "mechanical" },
+          { "from": "check", "to": "match", "label": "Follow handbook cross chart", "kind": "mechanical" }
+        ],
+        "notes": {
+          "check": "Verify size, ROTATION arrow, and AWD rules first.",
+          "dir": "Keep arrow pointing forward on the same side.",
+          "stag": "Never fit wider rear wheels onto front hubs.",
+          "match": "Recheck cold pressures and TPMS after rotation."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Twice-yearly spare wheel and rotation readiness check",
+      "items": [
+        "Open your owner manual to verify the factory tyre rotation pattern, rotation interval, spare-wheel pressure target, and any TPMS relearn step.",
+        "Inspect all four road tyres for a ROTATION arrow or asymmetrical OUTSIDE marking and confirm whether front and rear tyre sizes match.",
+        "Open the boot compartment on a parked car to inspect the spare tyre's pressure, tread, sidewall condition, and DOT date code—or check the mobility kit sealant expiry date.",
+        "Verify that your locking wheel-nut adapter, wheel brace, warning triangle, high-visibility vest, and working torch are complete and easy to find.",
+        "Record the spare check date and next scheduled workshop tyre rotation in your maintenance log, and adjust front and rear pressures to placard values after any rotation."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking tyre sidewalls for directional ROTATION arrows before planning any rotation pattern.",
+        "Measuring spare-wheel pressure cold twice a year against the placard's dedicated spare row.",
+        "Checking the expiry date on a tyre-mobility sealant bottle and knowing where your locking wheel-nut key sits.",
+        "Resetting or relearning TPMS wheel positions per the owner manual after rotating tyres."
+      ],
+      "bad": [
+        "Crossing directional tyres from left to right so the V-shaped tread channels water inward instead of outward.",
+        "Assuming a narrow space-saver spare uses the same cold pressure and speed limits as regular tyres.",
+        "Forgetting to check whether the locking wheel-nut key is inside the car before a long trip.",
+        "Using a liquid sealant mobility kit on a torn sidewall or driving long distances on a space-saver spare."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Space-saver temporary spares have reduced grip and braking stability—strictly obey the speed and distance limits printed on the spare wheel and owner manual, and repair or replace the punctured road tyre as soon as possible. Never rotate wheels yourself unless the entire vehicle is properly supported on workshop equipment; a tyre shop can rotate, balance, and torque-verify all four wheels safely."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Directional tyre",
+          "original": "Directional tread tyre",
+          "meaning": "A tyre engineered to roll in one forward direction only, marked with a ROTATION arrow on its sidewall."
+        },
+        {
+          "term": "Staggered fitment",
+          "original": "Staggered wheel and tyre sizes",
+          "meaning": "A vehicle setup using different tyre widths or rim diameters on the front and rear axles, preventing front-to-rear rotation."
+        },
+        {
+          "term": "Mobility kit",
+          "original": "Tyre inflation and sealant kit",
+          "meaning": "A compact electric air pump and liquid rubber sealant bottle supplied instead of a spare wheel for small tread punctures."
+        },
+        {
+          "term": "Locking wheel-nut key",
+          "original": "Anti-theft lug key / adapter",
+          "meaning": "A unique keyed socket matching the security lug nut on each wheel—essential whenever a wheel must be removed."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always match tyre rotation patterns to the owner manual, drivetrain layout, and sidewall markings (directional, asymmetric, or staggered).",
+    "Never cross directional tyres left to right, and never include a narrow space-saver spare in normal road rotation.",
+    "Inspect your spare tyre pressure and age—or your mobility kit sealant expiry date—twice a year before an emergency happens.",
+    "After every tyre rotation, verify cold front and rear pressures against the placard and perform any manual TPMS reset."
+  ],
+  "exercise": {
+    "title": "Spare readiness and rotation diagram audit",
+    "steps": [
+      "Park on flat, solid ground with all four tyres resting firmly on the ground, then open the boot and move the boot floor cover aside to see what spare equipment your car carries.",
+      "Inspect either your spare wheel (checking sidewall condition, DOT date code, and pressure against the placard's spare row) or your mobility kit (checking the sealant expiry date and compressor plug).",
+      "Confirm that your locking wheel-nut key (if fitted), warning triangle, reflective vest, and wheel chocks are complete and stored cleanly.",
+      "Check your road tyres for any ROTATION arrow or size difference front to rear, then sketch your owner manual's exact rotation pattern into your service log."
+    ],
+    "doneWhen": "You have confirmed your spare wheel or mobility kit is ready for emergencies and sketched the exact rotation pattern approved for your vehicle.",
+    "safety": [
+      "Keep all four road tyres planted firmly on level ground throughout this boot inspection and handbook planning exercise.",
+      "Verify the spare tyre placard unit scale carefully before adjusting spare pressure with any air gauge.",
+      "Refit the spare hold-down fastener and boot floor panel securely so nothing shifts while driving."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Your road tyres have a V-shaped tread and a ROTATION arrow moulded on the sidewall. Which rotation move keeps them safe?",
+      "options": [
+        "Crossing front tyres diagonally to the opposite rear corners each service",
+        "Swapping tyres straight front-to-rear on the same side, arrow pointing forward",
+        "Swapping left and right tyres across the front axle to even shoulder wear",
+        "Rotating all four tyres in a clockwise circle around every corner of the car"
+      ],
+      "answer": 1,
+      "explanation": "Directional tyres must keep rolling in the arrow's direction so tread channels evacuate water outward; swapping sides reverses the tread unless unmounted from the rims."
+    },
+    {
+      "id": "q2",
+      "question": "Why must you read the separate SPARE row on the vehicle placard before inflating a compact space-saver spare?",
+      "options": [
+        "Compact spares run at much lower pressure so their narrow tread stays soft",
+        "Compact spares use nitrogen only and cannot be topped up with ordinary air",
+        "Compact spares usually need their own distinct and higher cold pressure target",
+        "Compact spares must be inflated warm after driving a short distance first"
+      ],
+      "answer": 2,
+      "explanation": "Compact spare tyres hold a much smaller volume of air and therefore specify a distinct target pressure on the placard along with strict speed and distance restrictions."
+    },
+    {
+      "id": "q3",
+      "question": "Your car is equipped with an electric compressor and liquid sealant mobility kit instead of a spare wheel. What regular check matters most?",
+      "options": [
+        "Checking the sealant expiry date and knowing it cannot seal sidewall cuts",
+        "Running the compressor for five minutes monthly to keep its seals lubricated",
+        "Topping up the sealant bottle with distilled water whenever it looks half full",
+        "Testing a small drop of sealant inside each tyre valve once every two years"
+      ],
+      "answer": 0,
+      "explanation": "Liquid tyre sealant degrades past its expiry date and is designed only for minor tread punctures—never sidewall damage."
+    },
+    {
+      "id": "q4",
+      "question": "After a tyre shop rotates all four wheels on a car with different front and rear placard pressures, what follow-up checks matter?",
+      "options": [
+        "Checking wheel alignment angles immediately and replacing all four valve cores",
+        "Keeping the previous pressures unchanged until the tyres wear evenly together",
+        "Driving at highway speed for a week so the TPMS sensors swap positions alone",
+        "Adjusting front and rear cold pressures to the placard and resetting the TPMS"
+      ],
+      "answer": 3,
+      "explanation": "When front and rear wheels trade places, their inflation targets and TPMS sensor positions may need updating so dashboard alerts stay accurate."
+    },
+    {
+      "id": "q5",
+      "question": "Why is verifying that your locking wheel-nut key is in the boot so important before a long trip?",
+      "options": [
+        "Without the key adapter, the tyre pressure monitoring system stops reading",
+        "Without the matching adapter, a punctured wheel cannot be removed",
+        "Without the key stowed properly, the spare wheel hold-down clamp stays locked",
+        "Without the key in the car, a tyre shop cannot balance or inflate the tyres"
+      ],
+      "answer": 1,
+      "explanation": "If a security wheel-nut adapter is left at home or lost after a workshop visit, removing the wheel during a puncture requires specialist extraction tools."
+    }
+  ]
+}

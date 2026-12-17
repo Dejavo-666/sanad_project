@@ -1,0 +1,148 @@
+{
+  "overview": {
+    "goal": "Clean a blocked washing machine drain filter so the machine drains properly again.",
+    "finalResult": "The filter is clean, the pump cover is sealed and a test cycle drains without standing water.",
+    "howItWorks": "The machine is unplugged and drained, the filter is opened and cleaned, then the cover is sealed and tested.",
+    "difficulty": 2,
+    "timeMinutes": [20, 30],
+    "experience": "A careful beginner can do this with a towel and a shallow tray.",
+    "limitations": ["If the machine still will not drain after cleaning, a service technician should check the pump."]
+  },
+  "tools": [
+    {
+      "key": "shallow_tray",
+      "name": "Shallow tray",
+      "group": "essential",
+      "purpose": "Catches water released from the filter housing.",
+      "why": "Water trapped in the pump can spill across the floor without a tray.",
+      "alternatives": ["A flat baking tray", "A large plastic lid"],
+      "buyingTips": "Choose a tray with low sides that fits under the filter door."
+    },
+    {
+      "key": "old_towel",
+      "name": "Old towel",
+      "group": "essential",
+      "purpose": "Absorbs splashes and dries the filter housing.",
+      "why": "A dry housing lets you check the seal properly.",
+      "alternatives": ["Paper towels"],
+      "buyingTips": "Use a towel you do not mind getting dirty."
+    }
+  ],
+  "materials": [
+    {
+      "key": "warm_soapy_water",
+      "name": "Warm soapy water",
+      "group": "material",
+      "quantity": "1",
+      "unit": "bowl",
+      "note": "One bowl is enough to rinse the filter and check the impeller."
+    },
+    {
+      "key": "soft_brush",
+      "name": "Soft brush",
+      "group": "additional",
+      "quantity": "1",
+      "unit": "brush",
+      "note": "A soft brush removes lint without scratching the filter mesh."
+    }
+  ],
+  "preparation": {
+    "workspace": ["Clear the floor in front of the machine so the filter door can open fully."],
+    "inspect": ["Look at the filter door and the rubber seal around it for cracks."],
+    "isolate": ["Unplug the appliance before cleaning, opening or moving it and let hot parts cool."],
+    "precautions": ["Keep water away from electrical parts and do not touch the plug with wet hands."],
+    "checkBefore": ["Place the tray and towel under the filter door before opening it."],
+    "unsuitableIf": ["Stop if the cord or plug is damaged, or if you see smoke or smell burning."]
+  },
+  "steps": [
+    {
+      "key": "isolate_machine",
+      "title": "Unplug the machine and drain the water",
+      "goal": "Make the machine safe and remove trapped water before opening the filter.",
+      "kind": "make_safe",
+      "toolKeys": ["shallow_tray", "old_towel"],
+      "materialKeys": [],
+      "instructions": ["Pull the plug from the wall socket and confirm the display goes dark.", "Open the small drain flap and pull the drain hose, then let water run into the shallow tray and empty it until the flow stops."],
+      "observe": "Watch the tray level so it does not overflow.",
+      "doneWhen": "The machine is unplugged and very little water remains in the drain hose.",
+      "mistakes": ["Opening the filter before draining and flooding the floor."],
+      "problems": [{"sign": "Water keeps flowing", "cause": "The drum is not fully drained.", "action": "Let the drain hose run into the tray until flow stops.", "stop": false}],
+      "warnings": ["Do not touch electrical parts with wet hands."],
+      "photoCheck": "Photograph the unplugged socket and the tray under the flap.",
+      "visualHint": "The small drain hose is clipped beside the round filter cap.",
+      "factIds": []
+    },
+    {
+      "key": "open_filter",
+      "title": "Open the filter housing",
+      "goal": "Remove the filter cap without spilling remaining water.",
+      "kind": "work",
+      "toolKeys": ["old_towel"],
+      "materialKeys": [],
+      "instructions": ["Turn the round filter cap anticlockwise by hand until it releases, keeping the towel under it as it comes out.", "Pull the filter out slowly and let any water drip into the tray."],
+      "observe": "Look at the filter mesh and the impeller behind it.",
+      "doneWhen": "The filter and cap are out and the housing is empty.",
+      "mistakes": ["Forcing a stuck cap with pliers."],
+      "problems": [{"sign": "Cap will not turn", "cause": "Soap residue has dried in the threads.", "action": "Press gently inward while turning anticlockwise; stop if it cracks.", "stop": true}],
+      "warnings": ["Stop if the cap or housing is cracked."],
+      "photoCheck": "Photograph the removed filter beside the housing.",
+      "visualHint": "The filter sits behind the round cap at the bottom front of the machine.",
+      "factIds": []
+    },
+    {
+      "key": "clean_filter",
+      "title": "Clean the filter and housing",
+      "goal": "Remove lint, hair and debris from the filter and pump opening.",
+      "kind": "work",
+      "toolKeys": ["old_towel"],
+      "materialKeys": ["warm_soapy_water", "soft_brush"],
+      "instructions": ["Rinse the filter in the bowl of warm soapy water and gently brush the mesh until every opening is clear.", "Wipe the housing and check that the small impeller turns freely by hand."],
+      "observe": "Check for coins, hairpins or lint caught around the impeller.",
+      "doneWhen": "The filter mesh is clear and the impeller turns by hand.",
+      "mistakes": ["Leaving a small object inside the pump opening."],
+      "problems": [{"sign": "Impeller will not turn", "cause": "A hard object is jammed in the pump.", "action": "Remove the visible object gently; call a technician if it will not move.", "stop": true}],
+      "warnings": ["Do not push tools into the pump opening."],
+      "photoCheck": "Photograph the clean filter and clear housing.",
+      "visualHint": "The impeller is the small plastic wheel behind the filter opening.",
+      "factIds": []
+    },
+    {
+      "key": "seal_and_test",
+      "title": "Refit the filter and run a test",
+      "goal": "Seal the filter housing and confirm the machine drains.",
+      "kind": "test",
+      "toolKeys": ["old_towel"],
+      "materialKeys": [],
+      "instructions": ["Push the filter fully in, turn the cap clockwise by hand until snug and close the drain flap.", "Plug the machine back in and run a short rinse cycle while watching the filter door for leaks."],
+      "observe": "Watch for water at the filter door during draining.",
+      "doneWhen": "The rinse cycle drains fully and the filter door stays dry.",
+      "mistakes": ["Leaving the cap loose and leaking during the cycle."],
+      "problems": [{"sign": "Water leaks from the filter door", "cause": "The cap is not seated squarely.", "action": "Unplug, drain and refit the cap straight.", "stop": true}],
+      "warnings": ["Unplug again if water reaches the electrical parts."],
+      "photoCheck": "Photograph the dry filter door after the rinse cycle.",
+      "visualHint": "The cap sits flush with the surrounding plastic panel.",
+      "factIds": []
+    }
+  ],
+  "troubleshooting": [
+    {"problem": "Machine still fills with water", "common": true, "signs": "Water remains in the drum after a cycle.", "causes": ["Filter still partly blocked.", "Drain hose kinked."], "diagnose": ["Check the filter and straighten the drain hose."], "fix": ["Clean the filter again and remove any kink in the hose."]},
+    {"problem": "Filter door leaks", "common": true, "signs": "Water appears under the machine.", "causes": ["Cap not fully turned.", "Seal not seated."], "diagnose": ["Dry the area and watch the cap during filling."], "fix": ["Unplug, drain and refit the cap and seal."]},
+    {"problem": "Bad smell from the drum", "common": true, "signs": "A stale smell comes from the machine.", "causes": ["Soap residue and lint in the filter.", "Old water in the drain hose."], "diagnose": ["Smell the filter after removing it."], "fix": ["Clean the filter, drain hose and seal with warm soapy water."]},
+    {"problem": "Filter cap is stiff", "common": true, "signs": "The cap is hard to turn by hand.", "causes": ["Dried detergent in the threads."], "diagnose": ["Look for residue around the cap threads."], "fix": ["Wipe the threads clean and refit the cap gently."]},
+    {"problem": "Pump makes a rattling noise", "common": false, "signs": "A small rattle during draining.", "causes": ["A small object is touching the impeller."], "diagnose": ["Unplug and look inside the filter housing."], "fix": ["Remove the object by hand or call a service technician."]},
+    {"problem": "Machine trips the socket", "common": false, "signs": "Power cuts out when the cycle starts.", "causes": ["Water has entered an electrical part.", "Pump fault."], "diagnose": ["Do not restart; leave the machine unplugged."], "fix": ["Call a qualified appliance technician."], "professionalWhen": "Any electrical trip or burning smell needs a qualified appliance technician."}
+  ],
+  "finalCheck": {
+    "checklist": [{"key": "sealed", "text": "The filter cap is snug and the drain flap is closed."}, {"key": "drained", "text": "A rinse cycle finishes with no water left in the drum."}],
+    "tests": ["Run a short rinse cycle and watch the filter door while the machine drains."],
+    "expected": ["The drum drains fully and the filter door stays dry."],
+    "wrongSigns": ["Standing water in the drum or a drip under the filter door."],
+    "maintenance": ["Clean the filter every two months and after washing hairy or sandy items."],
+    "professionalInspection": "Call a qualified appliance technician for pump noise, electrical faults or persistent blockages."
+  },
+  "emergency": {
+    "stopSigns": ["Smoke, burning smell or water reaching the plug."],
+    "actions": ["Switch off at the wall if safe, unplug with dry hands and call a qualified appliance technician."]
+  },
+  "sources": []
+}

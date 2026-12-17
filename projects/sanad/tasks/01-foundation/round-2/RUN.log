@@ -1,0 +1,17 @@
+Worker: agy  Model: gemini-4-neon-high  Started: 2026-12-14 16:02
+Edits mode: Gemini can change files but not run commands, except those in agy-google.json.
+Gemini quota before:
+Gemini Models	Weekly Limit Remaining	97%	2026-12-21T10:38:58Z
+Gemini Models	Five Hour Limit Remaining	91%	2026-12-14T15:38:58Z
+Completed all round 2 review fixes and planner adjustments, and wrote the handoff files:
+
+- **Line heights:** Added `--text-*--line-height` tokens (`1.6` body / `1.3` headings) in `@theme` and `[lang="ar"]` overrides (`1.8` body / `1.5` headings) in [globals.css](file:///C:/Users/user/agent-workflow/.wt/sanad-01-foundation/projects/sanad/product/src/app/globals.css), and added a Playwright assertion for `main p` line height on `/en` and `/ar` in [smoke.spec.ts](file:///C:/Users/user/agent-workflow/.wt/sanad-01-foundation/projects/sanad/product/tests/e2e/smoke.spec.ts).
+- **Bilingual global error page:** Replaced hardcoded strings in [global-error.tsx](file:///C:/Users/user/agent-workflow/.wt/sanad-01-foundation/projects/sanad/product/src/app/global-error.tsx) with direct imports of `messages/en/common.json` and `messages/ar/common.json`, rendering both LTR English and RTL Arabic blocks with retry buttons and no dependency on `src/i18n/request.ts`.
+- **ICU placeholder parsing:** Replaced the regex in [messages.test.ts](file:///C:/Users/user/agent-workflow/.wt/sanad-01-foundation/projects/sanad/product/tests/unit/messages.test.ts) with a brace-following parser for `plural`, `select`, `selectordinal`, nested placeholders, and ICU-quoted literals, plus unit tests covering all required cases.
+- **Playwright `.data-e2e` cleanup order:** Removed `globalSetup` from [playwright.config.ts](file:///C:/Users/user/agent-workflow/.wt/sanad-01-foundation/projects/sanad/product/playwright.config.ts), converted [global-setup.ts](file:///C:/Users/user/agent-workflow/.wt/sanad-01-foundation/projects/sanad/product/tests/e2e/global-setup.ts) into a plain script, and prefixed `webServer.command` with `node tests/e2e/global-setup.ts && `.
+- **Auth secret hint:** Shared the secret-generation hint between the Zod `.min(32)` rule and `getAuthSecret()` in [env.ts](file:///C:/Users/user/agent-workflow/.wt/sanad-01-foundation/projects/sanad/product/src/lib/env.ts) and updated [env.test.ts](file:///C:/Users/user/agent-workflow/.wt/sanad-01-foundation/projects/sanad/product/tests/unit/env.test.ts).
+- **Handoff files:** Created [REPORT.md](file:///C:/Users/user/agent-workflow/.wt/sanad-01-foundation/.handoff/REPORT.md) (including the checks not run under this run's command limits) and [LOGBOOK.md](file:///C:/Users/user/agent-workflow/.wt/sanad-01-foundation/.handoff/LOGBOOK.md).
+Gemini quota after:
+Gemini Models	Weekly Limit Remaining	97%	2026-12-21T10:38:58Z
+Gemini Models	Five Hour Limit Remaining	88%	2026-12-14T15:38:58Z
+Finished: 2026-12-14 16:06  Exit code: 0

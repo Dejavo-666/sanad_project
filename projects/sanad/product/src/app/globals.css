@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colours */
+  --color-ink: #14212b;
+  --color-muted: #52616b;
+  --color-page: #f4f7f8;
+  --color-card: #ffffff;
+  --color-line: #d5dee2;
+
+  --color-on-solid: #ffffff;
+  --color-scrim: rgb(20 33 43 / 0.45);
+  --color-skeleton: #dde5e9;
+
+  --color-primary: #0b5563;
+  --color-primary-hover: #08424d;
+  --color-primary-soft: #e1eff1;
+
+  --color-action: #c2410c;
+  --color-action-hover: #9a340a;
+  --color-action-soft: #fdebe1;
+
+  --color-success: #1b7a43;
+  --color-success-soft: #e3f3e9;
+
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fff3d6;
+
+  --color-danger: #b42318;
+  --color-danger-hover: #911c13;
+  --color-danger-soft: #fde8e6;
+
+  --color-info: #1d4e89;
+  --color-info-soft: #e4edf7;
+
+  /* Typography */
+  --font-sans: "IBM Plex Sans", var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.6;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.3;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 1.3;
+
+  /* Shape & layout */
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --shadow-float: 0 8px 24px -6px rgb(20 33 43 / 0.12), 0 2px 6px -2px rgb(20 33 43 / 0.06);
+  --container-content: 1120px;
+  --container-reading: 68ch;
+  --spacing-touch: 44px;
+  --spacing-touch-workspace: 52px;
+}
+
+:root {
+  --font-arabic: "Cairo";
+}
+
+html[data-ar-font="plex"] {
+  --font-arabic: "IBM Plex Sans Arabic";
+}
+
+html[data-ar-font="noto"] {
+  --font-arabic: "Noto Sans Arabic";
+}
+
+html[data-ar-font="tajawal"] {
+  --font-arabic: "Tajawal";
+}
+
+html[data-ar-font="almarai"] {
+  --font-arabic: "Almarai";
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-ink);
+    background-color: var(--color-page);
+  }
+
+  [lang="ar"] {
+    line-height: 1.8;
+    --text-xs--line-height: 1.8;
+    --text-sm--line-height: 1.8;
+    --text-base--line-height: 1.8;
+    --text-lg--line-height: 1.8;
+    --text-xl--line-height: 1.5;
+    --text-2xl--line-height: 1.5;
+    --text-3xl--line-height: 1.5;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background-color: var(--color-scrim);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

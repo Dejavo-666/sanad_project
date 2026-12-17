@@ -1,0 +1,21 @@
+Sent to GitHub: 2026-12-15 15:29. Branch: cloud/sanad/62-lesson-media/r1/start
+--- run on GitHub ---
+Worker: opencode  Model: opencode-go/deepseek-v4.1-flash  Started on GitHub: 2026-12-15 13:30 UTC
+wf-check is ready: the product's checks run as the user wfcheck (Node v24.22.3).
+Model: opencode-go/deepseek-v4.1-flash
+Detailed log: .wt/logs/sanad-62-lesson-media-round-1-20261215-133036.steps.jsonl
+Effort (variant): high
+Last step tokens: "tokens":{"input":4529,"output":131,"reasoning":15,"cache":{"read":309504,"write":0}
+Finished on GitHub: 2026-12-15 14:12 UTC  Exit code: 0
+The worker ran wf-check 3 time(s). Last run: RESULT: FAILED.
+--- senior tester ---
+wf-check is ready: the product's checks run as the user wfcheck (Node v24.22.3).
+Senior tester: opencode  Model: opencode-go/deepseek-v4.1-flash  Started on GitHub: 2026-12-15 14:13 UTC
+Model: opencode-go/deepseek-v4.1-flash
+Detailed log: .wt/logs/sanad-62-lesson-media-round-1-tester-20261215-141331.steps.jsonl
+Effort (variant): high
+Last step tokens: "tokens":{"input":8221,"output":258,"reasoning":160,"cache":{"read":234752,"write":0}
+Finished on GitHub: 2026-12-15 14:44 UTC  Exit code: 0
+The tester ran wf-check 1 time(s). Last run: RESULT: FAILED.
+Kept 4 test file(s) in projects/sanad/product/tests/unit/senior/62-lesson-media.
+Collected: 2026-12-15 16:53

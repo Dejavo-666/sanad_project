@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true,
+    "allow": [
+      "Bash(bash scripts/wf.sh *)",
+      "Bash(bash scripts/cloud-review.sh *)",
+      "Bash(git fetch *)",
+      "Bash(git pull --no-edit origin main)",
+      "Bash(git merge --no-edit FETCH_HEAD)",
+      "Bash(git push origin main)",
+      "Edit(/projects/*/PLAN.md)",
+      "Edit(/projects/*/FINAL-REVIEW.md)",
+      "Edit(/projects/*/tasks/**)"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gemini/**)",
+      "Read(~/Desktop/**)",
+      "Read(~/Documents/**)",
+      "Read(~/Downloads/**)",
+      "Read(~/OneDrive/**)",
+      "Edit(~/.ssh/**)",
+      "Edit(~/.aws/**)",
+      "Edit(~/.gemini/**)",
+      "Edit(~/Desktop/**)",
+      "Edit(~/Documents/**)",
+      "Edit(~/Downloads/**)",
+      "Edit(~/OneDrive/**)"
+    ]
+  }
+}

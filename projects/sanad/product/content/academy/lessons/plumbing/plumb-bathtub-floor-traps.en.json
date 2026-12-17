@@ -1,0 +1,183 @@
+{
+  "minutes": 14,
+  "recap": "In Level 1 you learned how sink P-traps maintain a standing water seal to block sewer gas and practised clearing drains cleanly with plungers and strainers. You also learned why harsh caustic drain chemicals damage seals and plastic traps.",
+  "objectiveBlocks": [0, 2, 6],
+  "intro": "Unlike kitchen sinks with wide cupboards underneath, shower trays, built-in bathtubs, and tiled bathroom floor drains hide their traps underneath the floor slab. Yet most slow showers and sudden bathroom drain smells come from accessible top-entry hair baskets, removable trap baffles, or dried-out floor gullies that you can inspect and restore cleanly from above.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Top-access shower traps, tub outlets, and bathroom floor gullies",
+      "body": "Modern low-profile shower trays and linear tiled floor channels are deliberately engineered so homeowners can clean them from above without breaking tiles. Lifting the chrome dome cap or perforated grate reveals a removable inner cup or cylindrical dip-tube baffle sitting inside a compact trap well. That removable cup is not just a hair basket—it forms the downward dip wall that dips into standing water to create the odour-blocking water seal.\n\nBathroom floor drains (floor gullies) work on a similar principle, often receiving waste water from a nearby basin or washing machine as well as floor mopping. Under the slotted stainless grille sits either a removable cup insert, a curved bell trap, or a spring-loaded dry-seal flap designed to open when water flows and snap shut to block smells. Bathtubs usually hide their P-trap beneath the tub floor, accessible only through a removable side bath panel or via a lift-out hair stopper at the waste flange."
+    },
+    {
+      "type": "text",
+      "heading": "Why missing baffles and dried-out floor traps cause foul odours",
+      "body": "Two very common mistakes turn a clean bathroom smelly overnight. First, after lifting out a hair-clogged shower dip cup to rinse it, someone forgets to put the cup back—or pushes it back crooked so its thin rubber rim O-ring does not seat squarely. Without that submerged baffle dividing the inlet side from the outlet pipe, sewer air flows straight out of the shower drain into the room.\n\nSecond, spare bathroom floor drains and guest showers rarely receive water. Over weeks—especially in warm, dry climates or rooms with underfloor heating—the small pocket of standing water inside the floor trap slowly evaporates. Once the water level drops below the bottom of the dip wall, sewer odour drifts freely into the hallway. Pouring a couple of jugs of clean water slowly down unused floor drains every few weeks restores the water seal immediately."
+    },
+    {
+      "type": "order",
+      "heading": "Cleaning a top-access shower trap or bathroom floor gully cleanly",
+      "items": [
+        "Put on household rubber gloves and lift the top grate or chrome mushroom cover straight off—prying gently with a plastic tool or hooked key if seated snugly, never forcing brittle chrome against tiles.",
+        "Look closely at how the inner dip cup, hair basket, or bell baffle sits before lifting it out, and take a quick phone photo so you can refit it in the exact same orientation.",
+        "Pull the removable insert straight upward, discard matted hair and soap scum directly into a lined bin (never rinse hair back into the open drain!), and scrub the cup and its rubber rim seal in warm soapy water with an old brush.",
+        "Check the open trap well beneath with a torch for loose hair strands or stray plastic caps resting near the outlet port, removing reachable debris carefully with gloved fingers or a small plastic hair-grabber strip.",
+        "Seat the cleaned dip baffle squarely back into its groove until its rubber O-ring sits flush, pour clean water gently to refill the trap seal, replace the grate evenly, and test full shower flow."
+      ],
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Close view inside a shower tray drain of a gloved hand lifting a round chrome grate straight off with a small plastic hook, bathroom tiles around.", "alt": "Gloved hand lifting a shower drain grate." } },
+        { "step": 3, "picture": { "brief": "Close view down into an open bathroom floor trap, gloved hand holding a torch beam on the inner cup while a plastic hair-grabber lifts stranded hair.", "alt": "Torch lighting an open floor trap during cleaning." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never force a screwdriver or metal hook into a concealed sub-floor shower trap or unscrew the chrome waste flange ring of a shower tray from above unless you can reach underneath the tray. Loosening a top waste flange when the trap body below is unsupported drops the concealed trap off the underside of the tray, causing hidden flooding into the ceiling below."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep the removable dip-tube cup seated squarely with its rubber seal intact every time you finish cleaning.",
+        "Pour clean water into guest-bathroom and utility floor drains periodically to keep their odour seal full.",
+        "Use simple flexible barbed plastic hair strips to lift hair clogs gently from bathtub pop-up stoppers."
+      ],
+      "bad": [
+        "Throwing away or leaving out the inner plastic cup of a shower trap to make the drain run faster—letting sewer gas pour in.",
+        "Unscrewing the bolted chrome waste ring of a tiled shower tray from above without bottom access to hold the trap body.",
+        "Pouring harsh caustic drain granules into a slow shower tray, which can melt thin concealed plastic fittings."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How a top-access shower dip-cup trap blocks odours",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "grate", "label": "Removable chrome cover grate", "thickness": "thin" },
+          { "id": "basket", "label": "Hair basket and rim O-ring", "thickness": "medium" },
+          { "id": "dip", "label": "Submerged baffle dip wall", "thickness": "medium" },
+          { "id": "seal_water", "label": "Standing odour-seal water", "thickness": "thick" },
+          { "id": "outlet", "label": "Sub-floor drain pipe", "thickness": "thin" }
+        ],
+        "notes": {
+          "basket": "Lift straight up to clean hair regularly.",
+          "dip": "Must stay seated to divide room air from sewer.",
+          "seal_water": "Refill with clean water if drain dries out."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Recognising concealed sub-floor trap leaks that need a plumber",
+      "body": "Top-access cleaning and gentle hair-strip clearing solve the vast majority of slow showers, tubs, and floor gullies. Bathtubs with a removable front access panel also allow a calm visual torch inspection underneath for dry dust versus active drips at the hidden P-trap or overflow joint—without unbolting anything unnecessarily.\n\nStop and call a licensed plumber promptly if you spot yellow water stains or bubbling paint on the ceiling directly underneath a shower or bathtub, loose hollow-sounding floor tiles weeping water around a gully edge, a foul smell that persists even with a freshly filled intact water seal, or water backing up out of a floor drain whenever a nearby sink or toilet empties. Concealed sub-floor trap splits and cracked floor-slab drain pipes require specialist access and proper waterproofing restoration."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Dip-tube baffle",
+          "original": "Top-access trap dip cup",
+          "meaning": "The removable inner cup inside a shower or floor trap that extends below the water surface to form an odour seal."
+        },
+        {
+          "term": "Floor gully",
+          "original": "Bathroom floor drain",
+          "meaning": "A tiled-floor drainage outlet fitted with a grating and shallow water trap or flap seal for wet-room drainage."
+        },
+        {
+          "term": "Dry-seal flap",
+          "original": "Anti-odour floor drain flap",
+          "meaning": "A counterweighted or silicone one-way valve insert inside a floor drain that closes automatically if water evaporates."
+        },
+        {
+          "term": "Hair-grabber strip",
+          "original": "Plastic barbed drain strip",
+          "meaning": "A soft, flexible notched plastic wand designed to pull trapped hair out of tub and shower stoppers safely without scratching pipes."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Most modern showers and floor drains clean directly from above via a lift-out hair basket and dip-cup baffle.",
+    "Never discard or misseat the inner dip cup—its submerged wall and O-ring form the barrier against sewer gas.",
+    "Refill rarely used guest-bathroom and utility floor drains periodically with clean water so evaporation does not break the seal.",
+    "Never unscrew a shower waste flange from above without bottom access, and call a plumber for ceiling stains or sub-floor leaks."
+  ],
+  "exercise": {
+    "title": "Inspect and clean a top-access shower or bathroom floor drain",
+    "steps": [
+      "Put on household rubber gloves and lift the decorative grate or cover off one shower drain or bathroom floor gully gently without unscrewing the fixed outer waste flange.",
+      "Photograph the internal layout first, then lift out the removable hair basket or dip cup and note how its rubber rim seal or baffle sits inside the well.",
+      "Empty hair and soap buildup into a rubbish bin, wash the removable insert in warm soapy water, and check the trap well visually with a torch.",
+      "Re-seat the dip cup squarely into its groove, refill the trap gently with clean water, refit the grate flush, and verify brisk, odour-free drainage."
+    ],
+    "doneWhen": "You have cleaned a top-access shower or floor drain insert cleanly, seated the odour-seal baffle squarely, refilled the water seal, and confirmed smooth drainage.",
+    "safety": [
+      "Wear rubber gloves and wash hands and tools thoroughly after handling bathroom drain traps.",
+      "Do not unscrew the bolted outer waste ring mounted through a shower tray unless you have clear access beneath the tray.",
+      "Never reach bare-handed into an unseen drain well where sharp razor debris or broken glass could sit; shine a torch first."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A homeowner cleans hair out of their modern shower drain and leaves the inner plastic cup out on the shelf because the water drains slightly faster without it. The next morning the bathroom smells strongly of sewer gas. Why?",
+      "options": [
+        "Without the hair basket, soap scum coated the open wall pipe and began fermenting",
+        "That inner dip cup forms the submerged baffle wall that creates the odour seal",
+        "Faster drainage siphons standing water out of the nearby basin and toilet traps",
+        "Leaving the cup out lets the shallow trap dry out completely within a single night"
+      ],
+      "answer": 1,
+      "explanation": "In a top-access shower trap, removing the dip-tube cup removes the water-seal barrier completely, opening a direct path to the drain pipe."
+    },
+    {
+      "id": "q2",
+      "question": "A guest bathroom that nobody has used for six weeks begins smelling strongly of drains even though no pipes are leaking and the floor drain insert is intact. What simple step should you try first?",
+      "options": [
+        "Lift the floor gully baffle out and scrub its rim O-ring with diluted white vinegar",
+        "Plunge the bathroom basin and floor gully firmly while sealing the overflow slot",
+        "Tape a temporary plastic sheet across the floor grille until the bathroom is needed",
+        "Pour clean water slowly into every unused drain to refill evaporated water seals"
+      ],
+      "answer": 3,
+      "explanation": "Standing trap water evaporates slowly in unused rooms; topping up every trap restores the odour barrier immediately."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you NEVER unscrew the fixed chrome waste flange screws of a built-in shower tray from above when you cannot reach underneath the tray?",
+      "options": [
+        "Because those screws hold the acrylic shower tray anchored flat to the floor slab",
+        "Because loosening them twists the flexible sub-floor waste pipe out of its wall elbow",
+        "Because the unsupported trap body underneath can drop loose and flood below",
+        "Because the chrome waste ring is solvent-glued and snaps if turned"
+      ],
+      "answer": 2,
+      "explanation": "Those flange screws clamp the hidden under-tray trap tight against the rubber gasket; loosening them without bottom access lets the trap fall away."
+    },
+    {
+      "id": "q4",
+      "question": "You spot a growing brownish damp ring on the ceiling of the downstairs hallway directly beneath the upstairs shower tray, even though the bathroom floor above looks completely dry. What is the right action?",
+      "options": [
+        "Stop using that shower and call a plumber to inspect the sub-floor trap and seals",
+        "Lift out the top-access shower dip cup and reseat its rubber O-ring with silicone",
+        "Run a fresh bead of sanitary silicone around the inside of the shower floor grille",
+        "Keep the bathroom exhaust fan running overnight to dry trapped ceiling condensation"
+      ],
+      "answer": 0,
+      "explanation": "A downstairs ceiling stain below a dry bathroom floor points to a concealed sub-floor trap, drain pipe, or grout/silicone leak needing proper access and repair."
+    },
+    {
+      "id": "q5",
+      "question": "When removing hair and soap sludge from a shower trap basket, what should you do with the collected debris?",
+      "options": [
+        "Rinse it gently straight down the open trap well using hot running shower water",
+        "Flush it down the nearby bathroom toilet along with plenty of clean cistern water",
+        "Dissolve it inside the open shower well with a small capful of liquid drain cleaner",
+        "Discard it directly into a lined bin and rinse the basket in a bucket or tub"
+      ],
+      "answer": 3,
+      "explanation": "Dropping removed hair back into the open drain well simply pushes the blockage deeper into the inaccessible sub-floor pipe."
+    }
+  ]
+}

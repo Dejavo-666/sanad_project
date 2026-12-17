@@ -1,0 +1,37 @@
+# Log book
+
+| # | File | Action | What changed | Why |
+|---|---|---|---|---|
+| 1 | `projects/sanad/product/src/lib/diagram-spec.ts` | Changed | Replaced the provisional schema with the final six-type `type`-discriminated contract, recursive validation, unique ids, and note/edge reference checks. | Provide the fixed diagram interface for lessons and task 16. |
+| 2 | `projects/sanad/product/src/modules/academy/loader.ts` | Changed | Allowed new syllabus fields listed in categories, kept unknown-field and starter-retention failures, and added fixture category discovery. | Support independent field syllabus tasks without weakening validation. |
+| 3 | `projects/sanad/product/src/modules/academy/content-checks.ts` | Changed | Added category-listed new fields, merged global slug checks, and recursive dimension detection in comparisons. | Make all-field and single-field checks match the loader and lesson rules. |
+| 4 | `projects/sanad/product/src/modules/academy/components/LessonBody.tsx` | Changed | Generalised plain diagram labels/notes rendering to all six diagram types and nested comparisons. | Display the final diagram data before task 16 draws it. |
+| 5 | `projects/sanad/product/content/academy/lessons/agriculture/agri-drip-irrigation-basics.en.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 6 | `projects/sanad/product/content/academy/lessons/agriculture/agri-drip-irrigation-basics.ar.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 7 | `projects/sanad/product/content/academy/lessons/agriculture/agri-soil-texture-hand-test.en.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 8 | `projects/sanad/product/content/academy/lessons/agriculture/agri-soil-texture-hand-test.ar.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 9 | `projects/sanad/product/content/academy/lessons/appliances/appl-rating-plate.en.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 10 | `projects/sanad/product/content/academy/lessons/appliances/appl-rating-plate.ar.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 11 | `projects/sanad/product/content/academy/lessons/appliances/appl-safe-isolation.en.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 12 | `projects/sanad/product/content/academy/lessons/appliances/appl-safe-isolation.ar.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 13 | `projects/sanad/product/content/academy/lessons/automotive/auto-main-car-parts.en.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 14 | `projects/sanad/product/content/academy/lessons/automotive/auto-main-car-parts.ar.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 15 | `projects/sanad/product/content/academy/lessons/automotive/auto-workshop-safety.en.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 16 | `projects/sanad/product/content/academy/lessons/automotive/auto-workshop-safety.ar.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 17 | `projects/sanad/product/content/academy/lessons/electrical/elec-breaker-panel-basics.en.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds; retained the corrected RCD wording. | Match the final lesson schema and preserve the reviewed safety correction. |
+| 18 | `projects/sanad/product/content/academy/lessons/electrical/elec-breaker-panel-basics.ar.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 19 | `projects/sanad/product/content/academy/lessons/electrical/elec-hazards-and-limits.en.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 20 | `projects/sanad/product/content/academy/lessons/electrical/elec-hazards-and-limits.ar.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 21 | `projects/sanad/product/content/academy/lessons/plumbing/plumb-home-water-flow.en.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 22 | `projects/sanad/product/content/academy/lessons/plumbing/plumb-home-water-flow.ar.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds; retained the corrected Arabic wording. | Match the final lesson schema and preserve the reviewed wording correction. |
+| 23 | `projects/sanad/product/content/academy/lessons/plumbing/plumb-pipe-materials.en.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 24 | `projects/sanad/product/content/academy/lessons/plumbing/plumb-pipe-materials.ar.json` | Changed | Migrated its flow diagram to `type`, direction, node kinds, and edge kinds. | Match the final lesson schema. |
+| 25 | `projects/sanad/product/tests/fixtures/academy/good/lessons/plumbing/fixture-water-awareness.en.json` | Changed | Updated the good fixture to the final flow diagram shape. | Keep the passing fixture representative of real lessons. |
+| 26 | `projects/sanad/product/tests/fixtures/academy/good/lessons/plumbing/fixture-water-awareness.ar.json` | Changed | Updated the good fixture to the final flow diagram shape. | Keep the passing fixture representative of real lessons. |
+| 27 | `projects/sanad/product/tests/unit/academy/content.test.ts` | Changed | Updated dimension fixtures and added nested-dimension and new/unknown syllabus field cases. | Prove the corrected content checks. |
+| 28 | `projects/sanad/product/tests/unit/academy/kit.test.ts` | Changed | Added all six final diagram examples, validation failures, and syllabus-only field loader coverage. | Prove the fixed diagram and loader contracts. |
+| 29 | `projects/sanad/product/tests/e2e/academy.spec.ts` | Changed | Updated the browser lesson fixture type from diagram `kind` to `type`. | Keep the bilingual recap/order/diagram-list browser assertions aligned with the schema. |
+| 30 | `projects/sanad/product/scripts/academy/update-starter.ts` | Deleted | Listed for workflow removal; it was already absent from this worktree. | Honour the brief's no-temporary-helper requirement. |
+| 31 | `.handoff/DELETE.txt` | Created | Added the obsolete update helper's product-relative path. | Request workflow deletion. |
+| 32 | `.handoff/REPORT.md` | Created | Documented implementation, static verification, and blocked shell checks. | Required hand-off. |
+| 33 | `.handoff/LOGBOOK.md` | Created | Recorded every file created, changed, or listed for deletion this round. | Required hand-off. |

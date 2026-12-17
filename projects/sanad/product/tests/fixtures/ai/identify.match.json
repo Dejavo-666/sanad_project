@@ -1,0 +1,78 @@
+{
+  "itemType": "Washing machine",
+  "attributes": [
+    {
+      "key": "category",
+      "label": "Category",
+      "value": "Home appliances",
+      "confidence": 80,
+      "basis": "seen_in_photo",
+      "evidence": "Box-shaped household appliance with a front control panel"
+    },
+    {
+      "key": "manufacturer",
+      "label": "Manufacturer",
+      "value": "Zenith",
+      "confidence": 99,
+      "basis": "read_from_label",
+      "evidence": "Printed at the top of the rating label"
+    },
+    {
+      "key": "model",
+      "label": "Model",
+      "value": "ZX-4410B",
+      "confidence": 99,
+      "basis": "read_from_label",
+      "evidence": "Printed model code on the rating label"
+    },
+    {
+      "key": "other",
+      "label": "Electrical rating",
+      "value": "220 V ~ 50 Hz",
+      "confidence": 99,
+      "basis": "read_from_label",
+      "evidence": "Printed on the rating label"
+    }
+  ],
+  "candidates": [
+    {
+      "name": "Washing machine ZX-4410B",
+      "confidence": 99,
+      "reasons": [
+        "Front-loading appliance shape and control panel",
+        "Manufacturer and model code match the rating label"
+      ],
+      "against": ["Manufacturer is not a well-known brand"]
+    },
+    {
+      "name": "Washer-dryer",
+      "confidence": 55,
+      "reasons": ["Similar front-loading shape"],
+      "against": ["No dryer controls are visible"]
+    }
+  ],
+  "possibleFaults": [
+    {
+      "fault": "Drain pump blockage",
+      "likelihood": "medium",
+      "signs": ["Water remains in the drum after a cycle"]
+    },
+    {
+      "fault": "Door lock fault",
+      "likelihood": "low",
+      "signs": ["Door does not lock before starting"]
+    }
+  ],
+  "needed": [
+    {
+      "what": "Rating plate photo",
+      "why": "Confirms the exact model before using any product-specific guide",
+      "how": "photo",
+      "example": "A sharp close-up of the full rating label",
+      "separates": ["Washing machine ZX-4410B", "Washer-dryer"]
+    }
+  ],
+  "enoughToProceed": true,
+  "reasonIfNot": "The model code is not legible enough to be certain.",
+  "safetyNow": "Unplug the appliance before opening any panel."
+}

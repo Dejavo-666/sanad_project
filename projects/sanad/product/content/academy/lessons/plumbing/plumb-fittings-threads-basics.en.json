@@ -1,0 +1,190 @@
+{
+  "minutes": 14,
+  "recap": "You have already learned to identify common supply and drainage pipe materials by colour, rigidity, and markings. You also know which hand tools protect fittings and when joints seal with thread tape versus rubber washers.",
+  "objectiveBlocks": [0, 1, 6],
+  "intro": "Walking into a plumbing shop without knowing the name or thread style of a connector often leads to buying a fitting that almost screws on—and then leaks as soon as water returns. Plumbing fittings follow a simple logic based on shape, thread gender, and thread profile. Once you recognise the core shapes and measure them cleanly, matching a replacement becomes straightforward.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Core fitting shapes and what each one does",
+      "body": "Every pipe run changes direction, branches off, or changes diameter using standard fitting shapes. An elbow turns a pipe around a corner—usually a right-angle turn or a gentler half-bend—while a tee splits one line into two branches. A straight coupling joins two pipes of the same size end to end, and a reducer connects a wider pipe to a narrower one smoothly.\n\nA union is one of the most helpful fittings in a home: it consists of two ends held together by a central collar nut so a pump, water heater, or valve can be disconnected later without cutting the pipe. Caps close off the end of a male pipe, while plugs screw inside a female opening to seal an unused port cleanly."
+    },
+    {
+      "type": "text",
+      "heading": "Male versus female and tapered versus parallel threads",
+      "body": "A male thread sits on the outside of a pipe or nipple, while a female thread sits inside a socket or nut. Knowing both ends of an adaptor—such as male-to-female or female-to-female—prevents mix-ups at the parts counter. Notice also whether the threaded walls slant gently inward toward the tip (tapered) or stay straight from start to finish (parallel).\n\nTapered pipe threads tighten as they screw deeper and seal along the thread flanks using PTFE tape or paste. Parallel threads stay the same diameter all the way down and rely on a flat rubber washer or O-ring seated against a smooth shoulder. Furthermore, different regions use different thread standards (commonly British parallel or tapered threads in metric-based markets, or American tapered threads elsewhere), which look similar by eye yet bind after a couple of turns if mismatched."
+    },
+    {
+      "type": "order",
+      "heading": "Preparing accurate details before buying a replacement fitting",
+      "items": [
+        "Photograph the installed fitting in place from two angles so the supplier can see the pipe material, space around it, and neighbouring valves.",
+        "Read and note any size stamps cast into the brass body or printed on the adjacent pipe wall, whether expressed in millimetres or nominal inch fractions.",
+        "If the water is safely shut off and the old fitting is already removed, wipe it dry and bring the physical part with you to test thread engagement by hand.",
+        "Check whether the joint seals on tapered threads, a flat rubber washer, or a brass compression olive so you bring home any matching seal rings.",
+        "Confirm with the supplier that the replacement material is rated for drinking water and for hot supply if it serves a heater or hot tap."
+      ],
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Close view behind a sink of dry hands holding a plain phone to photograph a brass compression fitting joining copper pipes beside a closed angle valve.", "alt": "Phone photographing a brass fitting behind a sink." } },
+        { "step": 3, "picture": { "brief": "Close view of an open brass compression nut on a copper pipe showing a brass olive ring beside a separate flat rubber washer on a dry cloth.", "alt": "Compression olive beside a flat rubber washer." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never force a metal fitting that binds tightly after one or two turns by hand. Forcing mismatched thread standards—or cross-threading a nut at a slight angle—strips soft brass permanently and creates leaks that thread tape cannot fix."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Start every threaded connection by hand for several smooth turns before touching a spanner.",
+        "Take clear photos, printed pipe codes, and the removed old fitting (when possible) to the supplier.",
+        "Use purpose-made unions next to pumps and heaters so future servicing needs no pipe cutting."
+      ],
+      "bad": [
+        "Guessing nominal pipe size from a rough glance at the outside diameter without checking standard charts.",
+        "Forcing a stubborn nut with a wrench when the thread pitch feels gritty or tight right away.",
+        "Mixing non-potable steel or mystery scrap fittings onto a household drinking-water line."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Common pipe fitting shapes along a branch",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "main", "label": "Main supply pipe", "kind": "source" },
+          { "id": "tee", "label": "Branch tee fitting", "kind": "part" },
+          { "id": "reducer", "label": "Size reducer", "kind": "part" },
+          { "id": "union", "label": "Removable union", "kind": "control" },
+          { "id": "elbow", "label": "Corner elbow", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "main", "to": "tee", "kind": "water" },
+          { "from": "tee", "to": "reducer", "kind": "water" },
+          { "from": "reducer", "to": "union", "kind": "water" },
+          { "from": "union", "to": "elbow", "kind": "water" }
+        ],
+        "notes": {
+          "tee": "Splits flow toward a secondary fixture.",
+          "reducer": "Steps smoothly down to a smaller bore.",
+          "union": "Allows disconnection without cutting pipe.",
+          "elbow": "Turns the run neatly around a corner."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Measuring and avoiding nominal-size confusion",
+      "body": "One surprise for newcomers is that nominal plumbing pipe sizes rarely match the exact outside width read on a ruler. Older imperial trade sizes originally referred roughly to the inside bore of thick steel pipe, so the outside of a threaded fitting measures noticeably larger than its nominal name. Metric plastic systems such as PPR and PVC, on the other hand, are usually named by their outside diameter in millimetres.\n\nInstead of guessing a trade size in your head, measure the outside diameter across the threads or smooth pipe wall with a ruler or vernier caliper in millimetres (and note inches if printed on the part), record whether the thread is male or female, and photograph the scale beside the fitting. Plumbing suppliers keep thread gauges on the counter and can match your measurement or sample part in seconds, ensuring you leave with a safe, compatible connector."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Union fitting",
+          "original": "Pipe union",
+          "meaning": "A three-piece connector with a central nut that allows pipes or equipment to be disconnected cleanly without cutting."
+        },
+        {
+          "term": "Male and female threads",
+          "original": "Male / Female thread",
+          "meaning": "External threads cut on the outside of a fitting (male) versus internal threads cut inside a socket or nut (female)."
+        },
+        {
+          "term": "Reducer",
+          "original": "Reducer / Bushing",
+          "meaning": "A fitting that transitions safely between a larger pipe diameter and a smaller one."
+        },
+        {
+          "term": "Nominal size",
+          "original": "Nominal pipe size",
+          "meaning": "The trade naming size of a pipe or thread, which may differ from the exact outside measurement on a ruler."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Elbows turn corners, tees split lines, couplings extend runs, reducers change diameter, and unions allow easy disassembly.",
+    "Distinguish male (external) from female (internal) threads and tapered thread-sealing joints from parallel washer-sealing joints.",
+    "Always start threads by hand; immediate resistance means cross-threading or a mismatched thread standard.",
+    "Measure in millimetres (noting any stamped inch codes) and bring photos or the old part to verify the exact match at the supplier."
+  ],
+  "exercise": {
+    "title": "Spot and catalogue five household plumbing fittings",
+    "steps": [
+      "Inspect visible exposed pipework under a sink, near a water heater, or beside a storage tank without loosening any connection.",
+      "Find and sketch or photograph at least three different fitting shapes (such as an elbow, a tee, a coupling, a reducer, or a union).",
+      "For one visible threaded connection, identify which side carries the male thread and which side carries the female thread.",
+      "Look for any cast size stamp or printed pipe marking nearby and write it down in a small plumbing reference note."
+    ],
+    "doneWhen": "You have recorded at least three distinct fitting shapes, identified male and female ends on a visible joint, and logged any readable markings.",
+    "safety": [
+      "Keep this exercise visual only; do not loosen pressurised fittings or force stiff unions.",
+      "Avoid touching hot water heater pipes before checking warmth carefully from a short distance.",
+      "Keep torches and phones dry and clear of standing water under sinks."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is a pipe union commonly installed next to a domestic water pump or water heater?",
+      "options": [
+        "It allows the unit to be disconnected via a central collar nut without cutting rigid pipes",
+        "It acts as a flexible vibration damper that absorbs pressure surges whenever the pump starts",
+        "It automatically isolates the supply line as soon as the central collar nut is loosened",
+        "It adapts metric plastic supply piping directly to smaller household drainage outlets"
+      ],
+      "answer": 0,
+      "explanation": "A union separates cleanly by loosening its central nut, making future removal or servicing straightforward without cutting rigid pipes."
+    },
+    {
+      "id": "q2",
+      "question": "A brass adaptor feels tight and gritty after only one turn by hand onto a threaded outlet. What should you do next?",
+      "options": [
+        "Apply two extra layers of PTFE tape to lubricate the flanks and turn it smoothly with a spanner",
+        "Hold the outlet steady with a back-up spanner and apply steady force until the threads seat",
+        "Loosen it half a turn, coat the threads with jointing paste, and tighten it slowly by wrench",
+        "Stop, unscrew it, and check for cross-threading or a mismatched thread standard first"
+      ],
+      "answer": 3,
+      "explanation": "Matching clean threads should start smoothly by hand; sudden binding warns of cross-threading or incompatible thread standards."
+    },
+    {
+      "id": "q3",
+      "question": "Which fitting splits a single cold supply line into two branches serving both a toilet cistern and a washbasin?",
+      "options": [
+        "A straight coupling fitted with an internal reducer",
+        "A tee fitting with three threaded or welded ports",
+        "A three-piece pipe union with a central collar nut",
+        "A sweeping corner elbow with a side inspection cap"
+      ],
+      "answer": 1,
+      "explanation": "A tee has three ports shaped like the letter T, allowing one supply line to feed two separate branches."
+    },
+    {
+      "id": "q4",
+      "question": "Why can measuring the outside of an old threaded metal pipe with a ruler mislead you if you assume it equals the nominal trade size?",
+      "options": [
+        "Because thread cutting removes wall thickness so the outer measurement reads smaller than the trade name",
+        "Because metal fittings are always sold by their wall thickness rather than by pipe width",
+        "Because older imperial trade names reflect rough inner bore rather than exact outside width",
+        "Because suppliers measure threaded joints across the hexagonal nut flats instead of the threads"
+      ],
+      "answer": 2,
+      "explanation": "Nominal imperial thread names differ from exact outer diameter measurements, so recording the exact millimetre measurement and checking with a gauge prevents wrong purchases."
+    },
+    {
+      "id": "q5",
+      "question": "How do you distinguish a male threaded fitting from a female threaded fitting when ordering parts?",
+      "options": [
+        "Male threads sit on the outside surface; female threads sit inside a socket or nut",
+        "Male threads are always tapered for PTFE tape, while female threads are always parallel for washers",
+        "Male threads face the incoming supply; female threads face the fixture outlet",
+        "Male threads appear on removable brass adaptors, while female threads are cast only into wall pipes"
+      ],
+      "answer": 0,
+      "explanation": "External threads are male and screw into internal female threads."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "minutes": 15,
+  "recap": "In the battery care lesson, you learned to work safely around the vehicle's low-voltage electrical system, wear eye protection, and keep stray metal away from live terminals. Every electrical accessory in the car—from headlights and wipers to the radio and cooling fans—draws power from that battery and alternator through protective devices. Now you will learn how fuses and relays protect those circuits and how to inspect a suspected blown fuse safely.",
+  "objectiveBlocks": [0, 1],
+  "intro": "When a single accessory suddenly stops working—such as the horn, cigarette-lighter socket, cabin blower, or windscreen wipers—many beginners fear an expensive wiring disaster. Quite often, a tiny inexpensive fuse has done its job and sacrificed itself cleanly. Understanding how to read the fuse map, spot a broken metal link, match the exact replacement rating, and recognise what relays do saves time and prevents electrical fires.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Locating a circuit fuse on the chart and inspecting its metal link",
+      "body": "Most cars have at least two fuse boxes: a weather-sealed box under the bonnet (protecting engine, fan, and headlight circuits) and an interior box behind the dashboard, steering column, or glovebox (protecting cabin accessories, wipers, and sockets); some cars add a third box in the boot. Check your owner manual for exact box locations and the numbered fuse diagram (often repeated inside the box lid).\n\nSwitch the ignition completely off and remove the key before removing any fuse. Use the small plastic fuse-puller clip stored inside the box to pull the suspect blade fuse straight out and hold it toward good light: a healthy fuse shows an unbroken curved metal link inside its translucent body, while a blown fuse shows a melted gap and often a dark smoky smudge."
+    },
+    {
+      "type": "text",
+      "heading": "Why exact fuse ratings matter and how relays switch heavy loads",
+      "body": "Every fuse is designed as the deliberate weak link in its circuit: if a wire shorts to the metal body or a jammed motor draws excess current, the fuse melts open BEFORE hidden wiring can overheat and ignite. Fuses are colour-coded and stamped with their current rating in amperes (amps). Always replace a blown fuse with the EXACT SAME physical size and exact rating listed on the fuse chart.\n\nNever fit a higher-rated fuse or bridge a slot with foil or wire—doing so turns the wiring harness into a fire hazard. If a fresh correctly rated fuse blows again immediately or soon after, STOP and arrange electrical diagnosis for the active fault.\n\nBeside the fuses sit square cubes called relays. A relay uses a tiny low-current trigger from a cabin switch or control module to close heavy internal contacts feeding high-current loads like headlights, starter motors, cooling fans, or fuel pumps."
+    },
+    {
+      "type": "diagram",
+      "heading": "How a relay and fuse protect a high-current car circuit",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "battery", "label": "Starter battery power", "kind": "source" },
+          { "id": "fuse", "label": "Rated protective fuse", "kind": "control" },
+          { "id": "relay", "label": "Relay heavy switch", "kind": "control" },
+          { "id": "load", "label": "Headlights or fan motor", "kind": "outlet" },
+          { "id": "switch", "label": "Small dashboard switch", "kind": "sensor" }
+        ],
+        "edges": [
+          { "from": "battery", "to": "fuse", "label": "Main feed", "kind": "power" },
+          { "from": "fuse", "to": "relay", "label": "Protected power", "kind": "power" },
+          { "from": "switch", "to": "relay", "label": "Tiny trigger", "kind": "signal" },
+          { "from": "relay", "to": "load", "label": "Heavy current", "kind": "power" }
+        ],
+        "notes": {
+          "battery": "Supplies low-voltage power to the fuse box.",
+          "fuse": "Melts open before wiring can overheat.",
+          "relay": "Lets a small cabin switch control heavy power.",
+          "load": "Draws heavy current safely over short thick wires.",
+          "switch": "Stays cool and compact inside the cabin."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe step-by-step fuse inspection and replacement sequence",
+      "items": [
+        "Park safely, switch off the ignition and all lights or accessories, and open your owner manual to locate the exact fuse box and slot number for the non-working item.",
+        "Open the fuse-box cover carefully, match the diagram orientation to the real slots, and locate the built-in plastic fuse puller.",
+        "Pull the suspect fuse straight out with the plastic puller (never metal pliers) and inspect the internal metal bridge against good light for a break or scorch mark.",
+        "If blown, insert a fresh fuse of the exact same physical blade style and exact amperage rating listed on the chart, then refit the weatherproof fuse-box lid snugly.",
+        "Test the accessory once; if the fresh fuse blows again, stop immediately and arrange a professional electrical check to locate the underlying fault."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Switching the ignition completely off and using a plastic fuse puller before removing any blade fuse.",
+        "Matching both the exact blade size (mini, micro, low-profile, or standard) and the exact rating listed on the fuse chart.",
+        "Treating a second blown fuse on the same circuit as proof of an active fault needing workshop diagnosis.",
+        "Snapping the under-bonnet fuse-box lid completely tight so water spray cannot corrode terminals."
+      ],
+      "bad": [
+        "Putting a higher-rated fuse into a slot because the right rating kept blowing.",
+        "Wrapping a blown fuse in aluminium foil or poking metal wire into fuse sockets.",
+        "Pulling random fuses out without reading the chart—especially airbag (SRS), engine control, or ABS fuses.",
+        "Using metal needle-nose pliers near live terminals or leaving the under-bonnet fuse lid crooked."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never disturb fuses labelled SRS, Airbag, or Hybrid/High-Voltage, and never install a higher-rated fuse or metal jumper—doing so creates a serious vehicle fire hazard. If a correctly rated replacement fuse blows again, stop and consult an automotive electrician."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Blade fuse",
+          "original": "Automotive blade fuse",
+          "meaning": "A colour-coded plastic plug-in fuse with two metal prongs and a visible thin internal link engineered to melt safely under overload."
+        },
+        {
+          "term": "Relay",
+          "original": "Electromagnetic automotive relay",
+          "meaning": "A compact cube-shaped switch that uses a small control current from a dashboard button or computer to turn a heavy-current circuit on and off."
+        },
+        {
+          "term": "Short circuit",
+          "original": "Electrical short to ground",
+          "meaning": "An unintended low-resistance path—such as a rubbed wire touching bare body metal—causing sudden excessive current that blows the fuse."
+        },
+        {
+          "term": "Fuse puller",
+          "original": "Plastic fuse-extraction clip",
+          "meaning": "A small non-conductive plastic tool clipped inside most fuse boxes to grip and remove blade fuses safely."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always switch the ignition off, read the owner manual fuse map, and use a plastic fuse puller rather than metal pliers.",
+    "A healthy blade fuse shows an unbroken metal bridge inside its translucent housing; a blown fuse shows a melted gap or dark smudge.",
+    "Always match the exact physical style and exact rating listed on the chart—never upsize a fuse or bypass it, and stop if a new fuse blows again.",
+    "Relays allow small cabin switches and control modules to switch heavy loads like fans and headlights safely."
+  ],
+  "exercise": {
+    "title": "Map your fuse boxes and identify spare fuses",
+    "steps": [
+      "Open your vehicle's owner manual to the Fuses section and locate the exact positions of the under-bonnet and interior fuse boxes.",
+      "With the ignition switched off and the engine cold, open the accessible interior or under-bonnet fuse-box lid cleanly without pulling any active fuses.",
+      "Compare the diagram on the lid or handbook against the real layout inside, spotting the plastic fuse puller, any labelled SPARE fuse slots, and the larger square relays.",
+      "Find and write down the exact slot numbers for three everyday owner circuits—windscreen wipers, horn, and cabin accessory socket—then close the lid until every latch clicks tightly."
+    ],
+    "doneWhen": "You have mapped both fuse-box locations on your vehicle, located the plastic fuse puller and spare slots, and recorded three key accessory fuse positions.",
+    "safety": [
+      "Keep the ignition completely off and do not pull any SRS airbag, ABS, engine computer, or hybrid fuses.",
+      "Keep all metal tools and loose jewellery well clear of the open fuse box.",
+      "Ensure the under-bonnet fuse lid snaps tightly onto its rubber weather seal so rain and washing water stay out."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is fitting a higher-rated fuse into a slot whose original fuse keeps blowing a serious hazard?",
+      "options": [
+        "A higher-rated fuse raises battery charging voltage across nearby accessories",
+        "The circuit wires can overheat and ignite before the oversized fuse melts",
+        "Oversized fuses have wider blades that bend the fuse-box terminals permanently",
+        "A bigger fuse triggers the dashboard immobiliser and locks out the starter"
+      ],
+      "answer": 1,
+      "explanation": "Each fuse is sized specifically for the wire thickness and load on that circuit. A bigger fuse allows dangerous heat buildup in hidden wires instead of opening safely."
+    },
+    {
+      "id": "q2",
+      "question": "You install a fresh fuse of the exact handbook rating in the accessory-socket slot, switch the ignition on, and it blows again right away. What next?",
+      "options": [
+        "Try one fuse size higher for a brief test to see whether the socket works",
+        "Swap an identical relay from a neighbouring slot into the accessory circuit",
+        "Stop replacing fuses, unplug any charger, and arrange an electrical check",
+        "Clean the fuse prongs with metal sandpaper and press the spare fuse firmer"
+      ],
+      "answer": 2,
+      "explanation": "An immediate repeat blow proves an ongoing fault (such as a shorted phone charger or pinched wire) that must be isolated rather than forced."
+    },
+    {
+      "id": "q3",
+      "question": "What is the main purpose of an automotive relay sitting inside the fuse box?",
+      "options": [
+        "To let a small low-current switch control a heavy-current device safely",
+        "To convert alternating alternator current into steady direct battery power",
+        "To store reserve charge briefly when several heavy loads switch on at once",
+        "To reset tripped blade fuses automatically once the wiring cools back down"
+      ],
+      "answer": 0,
+      "explanation": "Relays keep heavy current along short thick wires near the battery while delicate cabin switches carry only a tiny control current."
+    },
+    {
+      "id": "q4",
+      "question": "Which visual sign inside a translucent automotive blade fuse confirms that it has blown?",
+      "options": [
+        "A slight colour fade on the outer plastic housing near the stamped number",
+        "Tiny scratch marks along the two metal prongs from sliding into the socket",
+        "A faint metallic click when you tap the plastic body lightly on a bench",
+        "A broken or melted gap in the thin curved metal bridge inside the window"
+      ],
+      "answer": 3,
+      "explanation": "Holding a blade fuse toward good light reveals whether the thin central metal arch is intact or melted open."
+    },
+    {
+      "id": "q5",
+      "question": "Why must you snap the under-bonnet fuse-box lid cleanly back onto its weather seal after inspecting fuses?",
+      "options": [
+        "The underside of the lid presses down on relays so they stay seated tightly",
+        "To keep water spray and dust out of terminals, preventing corrosion faults",
+        "An open lid allows engine heat to trip thermal switches inside blade fuses",
+        "A loose lid lets cooling-fan airflow vibrate blade fuses out of their slots"
+      ],
+      "answer": 1,
+      "explanation": "Under-bonnet fuse boxes sit in an exposed engine bay; moisture entering an unlatched lid corrodes contacts and causes intermittent electrical failures."
+    }
+  ]
+}

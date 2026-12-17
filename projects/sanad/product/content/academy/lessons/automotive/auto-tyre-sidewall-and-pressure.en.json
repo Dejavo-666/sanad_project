@@ -1,0 +1,177 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons, you learned how to inspect tyre tread wear patterns and how to locate the official tyre pressure placard on your car's door pillar or fuel flap. You also saw why the maximum number moulded on a tyre's rubber wall is never your operating pressure target. Now you will decode the main markings stamped on a tyre sidewall and practise taking an accurate cold pressure reading.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Every tyre sidewall carries a compact passport moulded right into the rubber: its exact size, load capacity, speed capability, and the week and year it left the factory. Knowing how to read those codes prevents buying an undersized or expired tyre, while checking cold pressure accurately each month improves wet grip, braking distance, steering feel, and fuel economy.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Decoding size, load, speed, and age markings on the sidewall",
+      "body": "Look along the outer face of any passenger tyre for the size string separated by a slash and the letter R. The first three digits state section width in millimetres; the two digits after the slash give aspect ratio (sidewall height as a percentage of width); R confirms radial construction; and the next number gives rim diameter in inches.\n\nImmediately after sits the service description: a load index number and a speed-rating letter. Replacement tyres must meet or exceed the load index and speed rating printed on your vehicle's door-pillar placard or owner manual.\n\nNear the rim bead, find the four-digit DOT date code inside an oval (check both sides if needed). The first two digits state the manufacturing week and the last two state the year. Rubber hardens with age even with deep tread, so follow manufacturer age replacement guidance."
+    },
+    {
+      "type": "text",
+      "heading": "Checking cold tyre pressure accurately with a gauge",
+      "body": "Air slowly escapes through rubber over time, and cold weather lowers pressure noticeably—a tyre can be dangerously low long before looking flat. A pocket gauge is far more reliable than visual guesswork.\n\nAlways measure cold (after sitting parked for hours or driving only briefly at low speed). Driving heats trapped air and raises pressure; releasing air from a hot tyre to match the cold placard leaves it underinflated once cool.\n\nRead the front, rear, and spare targets on your vehicle placard and match your gauge scale—kilopascals (kPa), bar, or pounds per square inch (psi). Unscrew the dust cap, press the gauge squarely onto the valve stem until hissing stops, adjust in small bursts, recheck, refit the dust cap, and check the manual for any TPMS reset."
+    },
+    {
+      "type": "diagram",
+      "heading": "How the sidewall code sequence breaks down",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "width", "label": "Section width (mm)" },
+          { "id": "aspect", "label": "Sidewall aspect ratio (%)" },
+          { "id": "rim", "label": "Radial R + rim size (in)" },
+          { "id": "service", "label": "Load index + speed letter" },
+          { "id": "date", "label": "4-digit week/year date" }
+        ],
+        "notes": {
+          "width": "Nominal width across the tyre cross-section.",
+          "aspect": "Sidewall height as a percentage of width.",
+          "rim": "Must match the exact wheel rim fitted.",
+          "service": "Never fit lower than the vehicle placard rating.",
+          "date": "Oval code shows week and year manufactured."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Accurate cold tyre pressure check sequence",
+      "items": [
+        "Park on level ground when the tyres are cold, set the parking brake, and read the front, rear, and spare pressure targets from the vehicle placard.",
+        "Confirm your pressure gauge is set to the same unit scale (kPa, bar, or psi) that you read from the placard.",
+        "Unscrew one valve dust cap, press the gauge nozzle straight and firmly onto the valve stem until hissing stops, and read the value.",
+        "Add short bursts of air—or gently press the central valve pin with the gauge's bleed nib if overinflated—rechecking until the reading matches the placard.",
+        "Refit the valve dust cap tightly, repeat for all remaining road tyres and the spare wheel, and check your owner manual for any TPMS reset step."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Matching replacement tyres to the exact size, load index, and speed rating shown on the vehicle placard.",
+        "Checking all four road tyres plus the spare wheel with a reliable gauge while the tyres are cold.",
+        "Checking the oval four-digit DOT date code before buying new or used tyres so you do not fit aged rubber.",
+        "Replacing missing valve dust caps so grit and water cannot jam the spring-loaded valve core."
+      ],
+      "bad": [
+        "Judging tyre pressure visually because modern radial tyres can look normal even when dangerously low.",
+        "Letting air out of hot tyres immediately after a motorway drive to match the cold placard number.",
+        "Mixing up kPa, bar, and psi scales on an unfamiliar petrol-station air inflator.",
+        "Forgetting to check the spare wheel in the boot until the day you have a puncture."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Double-check the unit scale (kPa, bar, or psi) on any air compressor before inflating—confusing bar with psi or kPa can dangerously overinflate a tyre and risk a violent burst. Stand to the side of the tread rather than kneeling directly over a tyre while adding air, and never re-inflate a tyre that has been driven completely flat without professional internal inspection."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Aspect ratio",
+          "original": "Tyre aspect ratio / Profile",
+          "meaning": "The height of the tyre sidewall expressed as a percentage of the tyre's width."
+        },
+        {
+          "term": "Load index and speed rating",
+          "original": "Service description (Load & Speed)",
+          "meaning": "A number-and-letter pair on the sidewall defining the maximum safe weight and sustained speed a tyre is rated to carry."
+        },
+        {
+          "term": "DOT date code",
+          "original": "Four-digit manufacturing date code",
+          "meaning": "Four digits inside an oval near the rim showing the week and year the tyre was manufactured."
+        },
+        {
+          "term": "TPMS",
+          "original": "Tyre Pressure Monitoring System",
+          "meaning": "An electronic system that warns the driver via a dashboard icon when tyre pressure drops significantly."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Tyre sidewalls state exact width, aspect ratio, rim diameter, load index, speed rating, and manufacturing week and year.",
+    "Always match replacement tyre size, load index, and speed rating to the vehicle placard or owner manual.",
+    "Measure tyre pressure cold using a gauge matched to the exact unit scale (kPa, bar, or psi) on the placard, and never forget the spare.",
+    "Never let air out of hot tyres to match a cold target, and have any tyre driven flat inspected professionally before reinflating."
+  ],
+  "exercise": {
+    "title": "Decode your tyres and take a cold pressure reading",
+    "steps": [
+      "On a parked car with cold tyres, read the tyre placard on the door pillar or fuel flap and write down the recommended front and rear size, load/speed rating, and cold pressures.",
+      "Inspect one front tyre and one rear tyre sidewall to copy their full size string, service description, and oval four-digit DOT date code.",
+      "Compare the fitted tyre markings against the placard to confirm all four tyres match the vehicle specification and note their manufacturing year.",
+      "If you have a pocket tyre pressure gauge, check one cold tyre's pressure squarely on the valve stem, compare it to the matching unit scale on the placard, and refit the dust cap tightly."
+    ],
+    "doneWhen": "You have decoded your car's sidewall markings, checked the manufacturing date codes, and verified how your placard units match a pressure gauge.",
+    "safety": [
+      "Keep all four wheels on flat ground with the parking brake set and never inflate a tyre without verifying the gauge unit scale first.",
+      "Do not attempt to reinflate a tyre showing sidewall bulges, exposed cords, or signs of having been driven flat.",
+      "Wear closed shoes and park clear of road traffic during the check."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "On a tyre sidewall, what do the four digits stamped inside an oval next to the DOT marking show?",
+      "options": [
+        "The recommended cold inflation pressure in kilopascals",
+        "The week and the year in which the tyre was manufactured",
+        "The combined axle load rating and treadwear grade code",
+        "The factory rim width and bead seat profile dimensions"
+      ],
+      "answer": 1,
+      "explanation": "The first two digits identify the manufacturing week and the last two digits identify the year, helping you spot aged rubber."
+    },
+    {
+      "id": "q2",
+      "question": "Why should you avoid releasing air from tyres right after a highway trip even when the gauge reads slightly above the placard?",
+      "options": [
+        "Driving heat raises pressure temporarily, so bleeding leaves them low cold",
+        "Warm valve cores expand slightly and may not reseal cleanly after bleeding",
+        "Higher highway pressure must stay in place until the tyre treads cool overnight",
+        "Door-pillar placard pressures are meant only for winter cold-weather conditions"
+      ],
+      "answer": 0,
+      "explanation": "Placard pressures are specified for cold tyres. Heat from driving raises internal air pressure naturally, so adjustments should be made when tyres are cold."
+    },
+    {
+      "id": "q3",
+      "question": "A tyre shop offers a cheaper replacement in the right size, but with a lower load index and speed rating than your placard. What should you do?",
+      "options": [
+        "Accept it only for the rear axle where steering forces are much lighter",
+        "Fit the pair and add slightly extra air pressure to carry the extra load",
+        "Decline it and fit only a tyre meeting or exceeding the placard ratings",
+        "Use it safely as long as you keep highway cruising well below top speed"
+      ],
+      "answer": 2,
+      "explanation": "The placard's load index and speed rating are engineered for the vehicle's weight and braking demands; downgrading them risks overheating and failure."
+    },
+    {
+      "id": "q4",
+      "question": "Which error at an unfamiliar filling-station inflator can cause hazardous overinflation?",
+      "options": [
+        "Checking all four road tyres before letting the vehicle warm up first",
+        "Pressing the inflator nozzle squarely against the brass valve threads",
+        "Checking the compact spare tyre after finishing the four main wheels",
+        "Confusing kPa, bar, and psi unit scales when setting the target value"
+      ],
+      "answer": 3,
+      "explanation": "Bar, kPa, and psi use completely different numeric scales for the same pressure, so verifying the unit on both placard and gauge is vital."
+    },
+    {
+      "id": "q5",
+      "question": "Why is looking at a tyre from standing height an unreliable way to judge whether its pressure is safe?",
+      "options": [
+        "Because tread wear bars disguise low air pressure along the outer shoulder",
+        "Because radial tyres can lose substantial pressure before looking flat",
+        "Because wide alloy wheel rims hide sidewall flex until the bead separates",
+        "Because tyres only bulge visibly at the bottom when they are overinflated"
+      ],
+      "answer": 1,
+      "explanation": "Stiff radial sidewalls mask moderate-to-severe pressure loss visually, so using a pressure gauge regularly is the only reliable check."
+    }
+  ]
+}

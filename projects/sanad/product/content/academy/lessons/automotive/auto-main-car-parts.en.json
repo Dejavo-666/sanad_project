@@ -1,0 +1,186 @@
+{
+  "minutes": 15,
+  "recap": "You should already know how to prepare a level, ventilated area and keep a parked vehicle from moving. You should also remember to wait for heat and moving parts to stop before looking under the bonnet.",
+  "objectiveBlocks": [4, 1, 6],
+  "intro": "When you lift a car's bonnet for the first time, it can look like a maze of hoses, metal covers, and plastic caps. In reality, almost every passenger car is built from a small set of clear systems working side by side. Once you recognise what each main group does, you can check routine items confidently and explain any unusual noise or leak clearly to a mechanic.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "The engine and its supporting systems",
+      "body": "At the centre of the bay sits the engine, which turns fuel and air into rotating motion. Because internal metal parts slide against each other rapidly, the engine relies on lubricating oil to cut friction and wear. Look for the oil filler cap and the coloured handle of the oil dipstick.\n\nCombustion also produces tremendous heat, so a cooling system circulates liquid coolant through the engine and out to the radiator at the very front of the car where airflow cools it. Nearby sits the air filter box, which traps dust before air enters the engine."
+    },
+    {
+      "type": "text",
+      "heading": "Drivetrain, steering, suspension, and brakes",
+      "body": "Power from the engine flows through the transmission (gearbox) and drive shafts to turn the driven wheels. The transmission matches engine speed to road speed so the car can pull away smoothly and cruise efficiently.\n\nBeneath the body, the steering system connects your steering wheel to the front tyres, while the suspension uses springs and shock absorbers to keep the tyres planted over bumps. Inside each wheel sits a brake assembly—usually a metal disc squeezed by friction pads—controlled through sealed hydraulic lines whenever you press the brake pedal."
+    },
+    {
+      "type": "text",
+      "heading": "The electrical system",
+      "body": "A car needs electrical power to wake up and stay running. The battery provides the burst of energy that turns the starter motor when you start the car. Once the engine is running, a belt-driven alternator recharges the battery and powers the lights, sensors, wipers, and cabin fans.\n\nFuses inside a covered fuse box protect those circuits by breaking harmlessly if a wire shorts or a motor jams."
+    },
+    {
+      "type": "diagram",
+      "heading": "Overview of main under-bonnet and chassis systems",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "engine", "label": "Engine", "kind": "part" },
+          { "id": "radiator", "label": "Radiator and coolant reservoir", "kind": "part" },
+          { "id": "air-filter", "label": "Air filter box", "kind": "part" },
+          { "id": "battery", "label": "Battery and fuse box", "kind": "source" },
+          { "id": "brake-fluid", "label": "Brake fluid reservoir", "kind": "part" },
+          { "id": "washer-fluid", "label": "Washer fluid tank", "kind": "part" }
+        ],
+        "edges": [
+          { "from": "engine", "to": "radiator", "kind": "mechanical" },
+          { "from": "radiator", "to": "air-filter", "kind": "mechanical" },
+          { "from": "air-filter", "to": "battery", "kind": "mechanical" },
+          { "from": "battery", "to": "brake-fluid", "kind": "mechanical" },
+          { "from": "brake-fluid", "to": "washer-fluid", "kind": "mechanical" }
+        ],
+        "notes": {
+          "engine": "Identify the central assembly before tracing its connections.",
+          "radiator": "Observe only when the engine is completely cool.",
+          "air-filter": "Compare the housing shape with the handbook illustration.",
+          "battery": "Keep tools and loose metal away from the terminals.",
+          "brake-fluid": "Do not open a cap unless the handbook permits an owner check.",
+          "washer-fluid": "Confirm the symbol before adding any fluid."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "How to orient yourself under a cold bonnet",
+      "items": [
+        "Confirm the engine is off and completely cool, then release the interior bonnet latch and secure the prop rod if fitted.",
+        "Spot the largest central block—that is the engine—and trace the wide black duct leading to the rectangular air filter housing.",
+        "Find the battery (usually a dark rectangular box with two heavy cables and a red protective cover on the positive post) and the nearby fuse box.",
+        "Locate the translucent plastic reservoirs marked with icons: coolant, windscreen washer fluid, and brake fluid near the driver side of the bulkhead."
+      ],
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Medium view from inside a car of a dry hand releasing the interior bonnet latch, engine off and cool, safety glasses resting nearby, nothing hanging near pedals.", "alt": "Dry hand releasing the interior bonnet latch of a parked car." } },
+        { "step": 1, "picture": { "brief": "High-angle view under a cold open bonnet of a car, a person wearing wrap-around safety glasses pointing to the central engine and the wide black air duct leading to a rectangular air filter box.", "alt": "Open cold engine bay showing the central engine and rectangular air filter box." } },
+        { "step": 2, "picture": { "brief": "Close view of a car battery with a red protective cover on one post and two heavy cables, a fuse box beside it, a hand in snug gloves pointing from a safe distance, no metal tools on top.", "alt": "Car battery with a red post cover, heavy cables and a nearby fuse box." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "If you are looking at a hybrid or electric vehicle, stay completely away from bright orange cables and components marked with high-voltage warning symbols. Those parts are strictly for specially trained technicians."
+    },
+    {
+      "type": "text",
+      "heading": "Separate owner checkpoints from specialist assemblies",
+      "body": "Use the owner handbook to draw a boundary around routine access. Start with its under-bonnet illustration and mark only the reservoirs, caps, displays, and housings that it explicitly invites the owner to inspect. Compare each symbol with the vehicle while the engine is cold. Translucent tanks and clearly marked caps are useful landmarks, but their appearance alone does not establish what fluid they contain or whether they may be opened.\n\nNext, connect the landmarks to the larger systems. The air duct leads toward the engine intake, coolant parts belong to temperature control, the battery and fuse box support electrical circuits, and the brake reservoir belongs to a sealed hydraulic system. This systems view prevents unrelated parts from being treated as interchangeable. It also helps you describe a symptom by location and function without deciding which assembly has failed.\n\nList the items that remain outside owner access. Orange high-voltage equipment, airbag components, refrigerant parts, structural supports, and work beneath a raised vehicle require specialist procedures. A cap or connector being easy to reach does not make it an owner checkpoint. If the handbook is missing or its drawing does not match the vehicle, leave the item unidentified and obtain the correct document rather than relying on a generic engine-bay photograph.\n\nFinish with a component record that another person can verify. Write the handbook name, the visible icon, the location relative to a fixed landmark, and whether owner inspection is documented. Add clear photographs that show both the wider bay and the label, without moving wiring or covers. Note recent heat, warnings, or fluid traces separately from your identification. When the bonnet is closed, check that every owner-accessible item is back in its documented position and that the latch is secure. The record should support the next safe check, not invite experimentation."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Radiator",
+          "original": "Radiator",
+          "meaning": "The finned heat exchanger at the front of the car that releases engine heat into passing air."
+        },
+        {
+          "term": "Alternator",
+          "original": "Alternator",
+          "meaning": "A belt-driven generator that keeps the battery charged and runs electrical equipment while the engine is on."
+        },
+        {
+          "term": "Transmission",
+          "original": "Transmission / Gearbox",
+          "meaning": "The geared unit that transfers power from the engine to the wheels at suitable speed ratios."
+        },
+        {
+          "term": "Dipstick",
+          "original": "Dipstick",
+          "meaning": "A removable metal rod used to check the level and condition of engine oil."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A car combines distinct systems: engine, cooling, drivetrain, steering, suspension, brakes, and electrical.",
+    "The battery starts the car, and the alternator supplies electrical power and recharges the battery while the engine runs.",
+    "Routine owner check points usually have bright icons or translucent tanks; refer to the owner manual to confirm each cap before opening anything.",
+    "Never touch bright orange high-voltage components on hybrid or electric vehicles."
+  ],
+  "exercise": {
+    "title": "Cold engine-bay component map",
+    "steps": [
+      "Prepare the car safely on level ground with the engine completely cool, as practiced in the workshop safety lesson.",
+      "Open the bonnet and prop it securely, keeping the owner manual's under-bonnet diagram beside you.",
+      "Without unscrewing any caps, point out and name five items: the engine oil filler cap, coolant reservoir, windscreen washer cap, battery, and air filter housing.",
+      "Close the bonnet firmly and confirm the latch is fully engaged before walking away."
+    ],
+    "doneWhen": "You can point directly to the five main under-bonnet landmarks on a real vehicle and match each one to its icon in the owner manual.",
+    "safety": [
+      "Do not open the coolant cap or touch exhaust components if the vehicle has been driven recently.",
+      "Keep metal tools away from battery terminals so you cannot cause an accidental short circuit.",
+      "If the vehicle is a hybrid or EV, observe only from a safe distance and never touch orange cables."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Once the engine is running, which component powers electrical accessories and recharges the battery?",
+      "options": [
+        "The starter motor attached to the lower engine housing",
+        "The main engine fuse box mounted near the battery tray",
+        "The alternator, which is belt-driven and mounted on the engine",
+        "The battery regulator mounted inside the cabin bulkhead"
+      ],
+      "answer": 2,
+      "explanation": "The starter motor only cranks the engine to start it. Once running, the belt-driven alternator powers the electrical system and recharges the battery."
+    },
+    {
+      "id": "q2",
+      "question": "What is the main role of the finned radiator mounted behind the front grille?",
+      "options": [
+        "It cools the incoming engine air before the air filter housing",
+        "It transfers heat from engine coolant into the passing airflow",
+        "It filters particles from circulating oil before returning it",
+        "It regulates hydraulic fluid temperature for the brake circuit"
+      ],
+      "answer": 1,
+      "explanation": "Hot liquid coolant flows from the engine through the radiator fins so airflow carries excess heat away."
+    },
+    {
+      "id": "q3",
+      "question": "What is the primary job of suspension springs and shock absorbers beneath the car?",
+      "options": [
+        "They cushion bumps and keep the tyres planted on the road surface",
+        "They transfer rotating engine torque from the gearbox to each wheel",
+        "They hold the brake pads close to the metal discs during cornering",
+        "They link the steering column directly to the front wheel knuckles"
+      ],
+      "answer": 0,
+      "explanation": "Suspension cushions bumps and controls body movement so the tyres stay planted for safe steering and braking."
+    },
+    {
+      "id": "q4",
+      "question": "What should you do when you notice bright orange cables under the bonnet of a hybrid car?",
+      "options": [
+        "Check their outer insulation gently for cracks while the key is switched off",
+        "Disconnect the standard auxiliary battery first before wiping dust off them",
+        "Use insulated rubber work gloves if you need to move them aside for access",
+        "Leave them completely untouched because they belong to high-voltage circuits"
+      ],
+      "answer": 3,
+      "explanation": "Bright orange cables mark high-voltage hybrid or electric vehicle circuits that require certified specialist training and equipment."
+    },
+    {
+      "id": "q5",
+      "question": "Why are electrical circuits routed through a covered fuse box?",
+      "options": [
+        "To boost battery voltage when several exterior lights run at once",
+        "To break the circuit safely if a fault ever draws excessive current",
+        "To store backup power when the alternator belt begins to slip",
+        "To keep engine sensors isolated from moisture inside the engine bay"
+      ],
+      "answer": 1,
+      "explanation": "Fuses act as intentional weak links that open a circuit before an electrical fault can overheat wiring."
+    }
+  ]
+}

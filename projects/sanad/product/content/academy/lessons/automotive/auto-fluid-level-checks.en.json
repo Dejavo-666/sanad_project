@@ -1,0 +1,176 @@
+{
+  "minutes": 14,
+  "recap": "In the main car parts lesson, you learned to locate the oil dipstick, coolant reservoir, brake fluid tank, and washer filler cap under a cold bonnet. You also saw why the owner manual distinguishes owner check points from sealed specialist systems. Now you can inspect the three everyday owner fluids accurately and avoid costly mistakes when topping up.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Engine oil, coolant, and windscreen washer fluid are the three fluids almost every car owner is expected to check regularly. Running low on oil or coolant can cause severe engine damage long before a red dashboard light turns on, while an empty washer tank can leave you nearly blind in road spray. Checking levels takes only a few minutes on flat ground and costs nothing.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading the oil dipstick and translucent reservoirs accurately",
+      "body": "Park on flat, level ground because even a mild slope tilts fluid inside the sump and tanks and skews readings. Check your owner manual for whether engine oil should be measured stone cold or briefly after shutting off a warm engine.\n\nPull the oil dipstick completely out, wipe the blade clean with a lint-free cloth, push it fully back down, and withdraw it tip downward. Healthy oil sits cleanly between the minimum and maximum marks and feels smooth between gloved fingers; milky foam or strong raw fuel odour signals a workshop fault.\n\nRead coolant from outside the translucent expansion tank while the engine is cold—confirming the surface sits between the cold minimum and maximum lines without opening the cap. Check washer fluid visually under its icon-marked cap."
+    },
+    {
+      "type": "text",
+      "heading": "Matching replacement fluids to the exact owner manual specification",
+      "body": "Topping up with the wrong fluid can be worse than waiting until you buy the right bottle. Engine oils vary in viscosity grade and additive approvals; pouring an unsuitable grade into a modern turbocharged or diesel-particulate-filter engine can clog passages or accelerate wear. Always match both the viscosity code and the manufacturer approval standard printed in your owner manual—often the viscosity code is also printed right on the oil filler cap.\n\nCoolant is just as specific. Modern engines use different corrosion-inhibitor chemistries—such as organic acid, silicate-enhanced, or phosphate formulas—and dye colour alone does not guarantee compatibility. Mixing incompatible coolants can form sludge that blocks narrow radiator tubes and heater cores. Check your handbook for the exact coolant specification and whether to use ready-mixed fluid or a diluted concentrate mixed with distilled or deionised water rather than mineral-rich tap water.\n\nEven windscreen washer fluid matters: use proper automotive screenwash suited to your climate rather than dish soap, which foams excessively and degrades rubber wiper blades and painted trim. Never top up brake fluid blindly without knowing why it dropped—falling brake fluid usually indicates worn pads or a leak that must be inspected professionally."
+    },
+    {
+      "type": "diagram",
+      "heading": "Cold under-bonnet fluid check zones",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          { "id": "dipstick", "label": "Engine oil dipstick", "shape": "pipe", "note": "Wipe, reinsert fully, then read marks" },
+          { "id": "coolant", "label": "Coolant expansion tank", "shape": "box", "note": "Read through translucent side cold" },
+          { "id": "washer", "label": "Washer fluid tank", "shape": "cylinder", "note": "Icon shows windscreen spray" },
+          { "id": "brake", "label": "Brake fluid reservoir", "shape": "box", "note": "Visual check only; seek workshop if low" }
+        ],
+        "notes": {
+          "dipstick": "Keep level between min and max; never overfill.",
+          "coolant": "Never open while warm or under pressure.",
+          "washer": "Use automotive screenwash, not household soap.",
+          "brake": "Low level points to pad wear or hydraulic leak."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Clean step-by-step routine for checking oil and coolant",
+      "items": [
+        "Park on flat, solid ground, switch off the engine, engage the parking brake, and wait until the engine bay is completely cold.",
+        "Open and secure the bonnet, confirm each reservoir icon against your owner manual, and put on safety glasses and chemical-resistant gloves.",
+        "Pull the oil dipstick, wipe it clean, seat it all the way back down, pull it out again, and note whether the oil sits cleanly between the minimum and maximum marks.",
+        "Inspect the coolant level from outside the translucent tank against the cold marks, and check the washer reservoir level.",
+        "If topping up oil or washer fluid, use a clean funnel, add small amounts slowly, recheck after waiting a moment, and confirm every cap and the dipstick are seated tightly."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking fluid levels on flat ground and comparing every bottle against the owner manual specification.",
+        "Wiping the dipstick clean before taking a reading so splashed oil does not disguise a low level.",
+        "Using a clean funnel and adding small increments of engine oil to avoid overfilling.",
+        "Treating steady coolant loss or falling brake fluid as a leak or wear symptom to investigate promptly."
+      ],
+      "bad": [
+        "Judging coolant compatibility by liquid colour alone instead of the manufacturer standard.",
+        "Opening a hot radiator or expansion cap to peek inside when the level is visible through the tank wall.",
+        "Overfilling engine oil well above the maximum mark, which can cause foaming and seal leaks.",
+        "Pouring tap water and dish detergent into the washer tank or mixing unknown fluids into the wrong filler."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never unscrew a radiator cap or coolant expansion cap while the engine is hot or even warm—pressurised coolant can boil instantly and cause severe scalds. Also never open the brake fluid reservoir casually; brake fluid absorbs moisture from the air and strips vehicle paint on contact."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Oil sump",
+          "original": "Oil pan / Sump",
+          "meaning": "The metal reservoir at the bottom of the engine where lubricating oil collects when the engine stops."
+        },
+        {
+          "term": "Expansion tank",
+          "original": "Coolant expansion reservoir",
+          "meaning": "The translucent plastic tank with cold minimum and maximum lines that holds extra coolant as it heats and cools."
+        },
+        {
+          "term": "Viscosity grade",
+          "original": "Oil viscosity grade",
+          "meaning": "A coded rating showing how thick or thin an engine oil flows when cold and at normal operating heat."
+        },
+        {
+          "term": "Distilled water",
+          "original": "Distilled / Deionised water",
+          "meaning": "Purified water free of minerals that would otherwise leave scale deposits inside cooling passages."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always check fluids on flat ground with the engine cool so readings are accurate and safe.",
+    "Wipe and re-seat the oil dipstick before reading, and avoid overfilling above the maximum mark.",
+    "Match oil, coolant, and washer replacements to the exact standard in your owner manual rather than guessing by colour.",
+    "Repeatedly needing to add coolant or oil—or seeing low brake fluid—means there is a fault that needs diagnosis."
+  ],
+  "exercise": {
+    "title": "Cold-engine three-fluid inspection",
+    "steps": [
+      "Park a cool car on flat ground, set the parking brake, open the bonnet, and keep a clean lint-free cloth and your owner manual ready.",
+      "Perform a wipe-and-reinsert dipstick check of the engine oil, noting both the level relative to the marks and the colour on the cloth.",
+      "Read the cold coolant level from outside the translucent expansion tank without opening its cap, and check the washer reservoir.",
+      "Look up the exact recommended oil specification and coolant standard in the owner manual and record them alongside today's date."
+    ],
+    "doneWhen": "You have verified all three fluid levels accurately on a cold engine and recorded the handbook specifications for future top-ups.",
+    "safety": [
+      "Confirm the engine and radiator hoses are completely cold before touching anything under the bonnet.",
+      "Do not unscrew the coolant cap during a routine level check when the tank has external markings.",
+      "Wear protective gloves and wipe up any accidental drips immediately, keeping all fluids away from children and pets."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must you wipe the engine oil dipstick clean and reinsert it fully before reading the level?",
+      "options": [
+        "Wiping clears oxidized residue that sticks permanently near the lower notch",
+        "Oil splashed up the tube while driving can make a low level appear full",
+        "The first withdrawal pulls oil downward until the sump level finishes settling",
+        "Reinserting the blade cools the metal tip so the oil mark clings more evenly"
+      ],
+      "answer": 1,
+      "explanation": "Driving splashes oil up the dipstick tube. Wiping the rod dry and reinserting it gives a true measurement of the resting oil level in the sump."
+    },
+    {
+      "id": "q2",
+      "question": "A friend offers leftover green coolant because the liquid in your tank looks green too. What should you check first?",
+      "options": [
+        "Confirm whether the leftover bottle is mixed with tap water or concentrated",
+        "Check that both liquids feel equally slippery between two gloved fingertips",
+        "Check that the radiator cap is warm enough for the two fluids to blend evenly",
+        "Verify that it meets the exact coolant chemistry standard in your owner manual"
+      ],
+      "answer": 3,
+      "explanation": "Manufacturers use dyes differently across brands; mixing incompatible coolant chemistries can create sludge and damage cooling components."
+    },
+    {
+      "id": "q3",
+      "question": "You check engine oil while parked on a noticeable driveway slope and see a low mark. What does that reading tell you?",
+      "options": [
+        "The reading is unreliable until you recheck it on flat, level ground",
+        "The engine is low on oil and needs a top-up before starting the car",
+        "The oil filter is retaining extra oil on the downhill side of the block",
+        "You should read only the higher side of the dipstick blade to compensate"
+      ],
+      "answer": 0,
+      "explanation": "A slope tilts the oil inside the sump away from or towards the dipstick tip, so accurate checks always require level ground."
+    },
+    {
+      "id": "q4",
+      "question": "Why should you not simply top up a low brake fluid reservoir and continue driving?",
+      "options": [
+        "Fresh brake fluid requires workshop bleeding before it can mix with older fluid",
+        "Brake fluid evaporates normally each season and needs a full flush rather than topping up",
+        "A falling level usually signals worn brake pads or a hydraulic leak needing inspection",
+        "Overfilling slightly causes the brake warning switch to lock the parking brake shut"
+      ],
+      "answer": 2,
+      "explanation": "The brake circuit is sealed. Fluid level falls as pads wear down or if a line or caliper leaks, so low fluid requires a proper brake inspection."
+    },
+    {
+      "id": "q5",
+      "question": "What is the main risk of overfilling engine oil well past the maximum mark on the dipstick?",
+      "options": [
+        "Thick oil slows the cooling fan and raises radiator pressure at idle",
+        "Moving parts can whip the oil into foam, harming lubrication and seals",
+        "Excess oil floods the air filter housing as soon as you start the engine",
+        "Higher oil volume prevents the dipstick seal from closing tightly again"
+      ],
+      "answer": 1,
+      "explanation": "Overfilled oil can be aerated by moving engine parts into foam that lubricates poorly and can force oil past seals or into the intake."
+    }
+  ]
+}

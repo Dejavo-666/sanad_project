@@ -1,0 +1,248 @@
+# Runs one OpenCode worker round and the automatic checks on GitHub's machines.
+# Started by "bash scripts/wf.sh work <project> <task> --github", which pushes cloud/<project>/<task>/rN/start.
+# The result goes to cloud/<project>/<task>/rN/result; "wf.sh collect" brings it back.
+# Separate jobs, so the OpenCode key, the product's own code and the right to push never meet. When the worker may run
+# the checks itself (wf-check, scripts/worker-checks.sh), they run in the worker job as another user, without the key.
+name: OpenCode round
+run-name: OpenCode round ${{ github.ref_name }}
+
+on:
+  push:
+    branches: ['cloud/*/*/r*/start']
+  # The automatic loop starts the next attempt itself (pushes made with the workflow's own token start nothing).
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+env:
+  # The same package and version as on the owner's computer: scripts/workers/opencode.sh uses its options.
+  OPENCODE_VERSION: "2.5.1"
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110  # longer than WORKER_TIMEOUT (90m), so a slow round still sends its result back
+    permissions:
+      contents: read
+    outputs:
+      finished: ${{ steps.round.outputs.finished }}
+      product: ${{ steps.round.outputs.product }}
+      round: ${{ steps.round.outputs.round }}
+      tester: ${{ steps.round.outputs.tester }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: wt
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Keep the workflow's own scripts apart from the worker's copy
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools"
+          cp -r wt/scripts wt/templates wt/workflow.conf "$RUNNER_TEMP/tools/"
+      # A worker that may run the checks itself (wf-check) needs the product's own Node version, as in the checks job.
+      - name: Pick the Node version
+        run: |
+          p="$(bash "$RUNNER_TEMP/tools/scripts/github-round.sh" job wt PRODUCT || true)"
+          v=""; [ -z "$p" ] || [ ! -f "wt/$p/package.json" ] || v="$(node -p "(require('./wt/$p/package.json').engines||{}).node||''" 2>/dev/null | grep -oE '[0-9]+' | head -n 1)"
+          echo "NODE_MAJOR=${v:-22}" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_MAJOR }}
+      - name: Install OpenCode
+        continue-on-error: true
+        run: npm install -g --no-audit --no-fund "@opencode/cli@$OPENCODE_VERSION" && opencode --version
+      - name: Run the worker
+        id: round
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+        run: |
+          tools="$RUNNER_TEMP/tools"
+          echo "product=$(bash "$tools/scripts/github-round.sh" job wt PRODUCT || true)" >> "$GITHUB_OUTPUT"
+          echo "round=$(bash "$tools/scripts/github-round.sh" job wt ROUND || true)" >> "$GITHUB_OUTPUT"
+          echo "tester=$(bash "$tools/scripts/github-round.sh" job wt TESTER || true)" >> "$GITHUB_OUTPUT"
+          bash "$tools/scripts/github-round.sh" worker "$tools" "$GITHUB_WORKSPACE/wt" "$GITHUB_WORKSPACE/out"
+          echo "finished=$(cat out/FINISHED)" >> "$GITHUB_OUTPUT"
+          cat out/RUN.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: worker
+          path: out/
+          retention-days: 3
+
+  # The senior tester (a second model) reads the finished work and adds tests that try to break it, plus FINDINGS.md.
+  # Only when the round asks for one (TESTER in job.env). Its tests run in the checks job below. With TESTER_CHECKS=yes
+  # it may also run them itself first (wf-check), to fix its own broken tests; the checks job's result still decides.
+  tester:
+    needs: worker
+    if: needs.worker.outputs.finished == 'true' && needs.worker.outputs.tester != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: wt
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Keep the workflow's own scripts apart from the worker's copy
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools"
+          cp -r wt/scripts wt/templates wt/workflow.conf "$RUNNER_TEMP/tools/"
+      - uses: actions/download-artifact@v4
+        with:
+          name: worker
+          path: win
+      # A tester that may run the checks itself (wf-check) needs the product's own Node version, as in the checks job.
+      - name: Pick the Node version
+        run: |
+          p="$(bash "$RUNNER_TEMP/tools/scripts/github-round.sh" job wt PRODUCT || true)"
+          v=""; [ -z "$p" ] || [ ! -f "wt/$p/package.json" ] || v="$(node -p "(require('./wt/$p/package.json').engines||{}).node||''" 2>/dev/null | grep -oE '[0-9]+' | head -n 1)"
+          echo "NODE_MAJOR=${v:-22}" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_MAJOR }}
+      - name: Install OpenCode
+        continue-on-error: true
+        run: npm install -g --no-audit --no-fund "@opencode/cli@$OPENCODE_VERSION" && opencode --version
+      - name: Run the senior tester
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          # Optional: a web search key lets the lesson tester search, not only open pages (unset: it opens known pages only).
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: |
+          bash "$RUNNER_TEMP/tools/scripts/github-round.sh" tester "$RUNNER_TEMP/tools" "$GITHUB_WORKSPACE/wt" "$GITHUB_WORKSPACE/win" "$GITHUB_WORKSPACE/tout"
+          cat tout/TESTER.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tester
+          path: tout/
+          retention-days: 3
+
+  checks:
+    needs: [worker, tester]
+    if: always() && needs.worker.outputs.finished == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: wt
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Keep the workflow's own scripts apart from the worker's copy
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools"
+          cp -r wt/scripts wt/templates wt/workflow.conf "$RUNNER_TEMP/tools/"
+      - uses: actions/download-artifact@v4
+        with:
+          name: worker
+          path: out
+      - name: Use the tester's commit (work plus its tests) when there is one
+        if: needs.tester.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: tester
+          path: out
+      - name: Put the worker's changes in place
+        run: |
+          work="$(cat out/WORK)"
+          [ ! -f out/work.bundle ] || git -C wt fetch -q "$GITHUB_WORKSPACE/out/work.bundle" "$work"
+          git -C wt checkout -q --detach "$work"
+          v="$(node -p "(require('./wt/${{ needs.worker.outputs.product }}/package.json').engines||{}).node||''" 2>/dev/null | grep -oE '[0-9]+' | head -n 1)"
+          echo "NODE_MAJOR=${v:-22}" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_MAJOR }}
+      - name: Run the product's checks
+        run: |
+          bash "$RUNNER_TEMP/tools/scripts/wf.sh" ci-checks "$GITHUB_WORKSPACE/wt/${{ needs.worker.outputs.product }}" "$GITHUB_WORKSPACE/checks" "${{ needs.worker.outputs.round }}" || true
+          # The guard: flags changes in this round that can make the checks prove less (wf.sh guard_flags), for the review.
+          bash "$RUNNER_TEMP/tools/scripts/wf.sh" guard "$GITHUB_WORKSPACE/wt" "$(git -C wt rev-parse "$GITHUB_SHA^")" "$(cat out/WORK)" "${{ needs.worker.outputs.product }}" "$GITHUB_WORKSPACE/checks/PRECHECK.md" || true
+          if [ -f checks/PRECHECK.md ]; then cat checks/PRECHECK.md; else echo "No package.json, so there was nothing to check."; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checks
+          path: checks/PRECHECK.md
+          if-no-files-found: ignore
+          retention-days: 3
+
+  publish:
+    needs: [worker, tester, checks]
+    if: always() && needs.worker.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: wt
+          fetch-depth: 8
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: in
+      # The automatic loop (AUTO=yes in job.env): another attempt, or a restart of a worker that stopped, without Claude.
+      - name: Start another attempt, or go on to publish
+        id: next
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d="$(bash wt/scripts/github-round.sh next "$GITHUB_WORKSPACE/wt" "$GITHUB_WORKSPACE/in" || echo final)"
+          echo "decision=$d" >> "$GITHUB_OUTPUT"; echo "Decision: $d"
+      - name: Push the result for the computer to collect
+        if: steps.next.outputs.decision != 'continued'
+        run: |
+          cd wt
+          start="$GITHUB_SHA"
+          src=../in/worker; [ ! -s ../in/tester/WORK ] || src=../in/tester
+          if [ -s "$src/WORK" ]; then work="$(cat "$src/WORK")"; else work="$(git rev-parse "$start~1")"; fi
+          [ ! -f "$src/work.bundle" ] || git fetch -q "$src/work.bundle" "$work"
+          # Attempts stack up; the computer expects one commit on the round's base, so squash them onto it.
+          base="$(git show "$start:.handoff/job.env" | sed -n 's/^BASE=//p' | tr -d '\r')"
+          if [ -n "$base" ] && [ "$work" != "$base" ]; then
+            work="$(git -c user.name="opencode worker" -c user.email="opencode@agent-workflow.local" commit-tree "$work^{tree}" -p "$base" -m "Work of ${GITHUB_REF_NAME%/start}, all attempts")"
+          fi
+          result="$(printf '%s' "${GITHUB_REF_NAME%/start}" | sed -E 's#/(r[0-9]+)-a[0-9]+$#/\1#')/result"
+          mkdir -p ../result
+          git show "$start:.handoff/HISTORY.md" > ../result/RUN.log 2>/dev/null || : > ../result/RUN.log
+          if [ -f ../in/worker/RUN.log ]; then cat ../in/worker/RUN.log >> ../result/RUN.log; cp ../in/worker/EXIT ../result/
+          else echo "The worker job ended without a result (job result: ${{ needs.worker.result }})." >> ../result/RUN.log; echo 1 > ../result/EXIT; fi
+          [ ! -f ../in/tester/TESTER.log ] || { echo "--- senior tester ---"; cat ../in/tester/TESTER.log; } >> ../result/RUN.log
+          [ ! -f ../in/tester/FINDINGS.md ] || cp ../in/tester/FINDINGS.md ../result/
+          [ ! -f ../in/tester/SUGGESTED-CHANGES.md ] || cp ../in/tester/SUGGESTED-CHANGES.md ../result/
+          if [ -n "${{ needs.worker.outputs.tester }}" ] && [ "${{ needs.tester.result }}" != success ]; then
+            echo "The senior tester did not finish on GitHub (job result: ${{ needs.tester.result }})." >> ../result/RUN.log
+          fi
+          for f in REPORT.md LOGBOOK.md; do [ ! -f "../in/worker/$f" ] || cp "../in/worker/$f" ../result/; done
+          [ ! -f ../in/checks/PRECHECK.md ] || cp ../in/checks/PRECHECK.md ../result/
+          if [ "${{ needs.worker.outputs.finished }}" = true ] && [ "${{ needs.checks.result }}" != success ]; then
+            echo "The automatic checks did not finish on GitHub (job result: ${{ needs.checks.result }})." >> ../result/RUN.log
+          fi
+          export GIT_INDEX_FILE="$RUNNER_TEMP/result-index"
+          git read-tree "$work"
+          for f in ../result/*; do
+            git update-index --add --cacheinfo "100644,$(git hash-object -w "$f"),.github-round/$(basename "$f")"
+          done
+          res="$(git -c user.name="Agent Workflow" -c user.email="agent-workflow@localhost" commit-tree "$(git write-tree)" -p "$work" -m "Result of $GITHUB_REF_NAME")"
+          git push -q --force origin "$res:refs/heads/$result"
+          echo "Pushed $result"
+      # The records workflow on main collects the round, so the owner's computer is not needed (pushes made with
+      # this workflow's own token start no workflow, so it is started here).
+      - name: Tell the records workflow
+        if: steps.next.outputs.decision != 'continued'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          p="$(cut -d/ -f2 <<< "$GITHUB_REF_NAME")"
+          gh workflow run records.yml --repo "$GITHUB_REPOSITORY" --ref main -f project="$p" -f start= || echo "No records workflow on main yet."

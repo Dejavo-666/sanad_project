@@ -1,0 +1,47 @@
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests/e2e',
+  fullyParallel: false,
+  workers: 1,
+  use: {
+    baseURL: 'http://localhost:3100',
+    channel: 'msedge',
+    locale: 'en-US',
+  },
+  projects: [
+    {
+      name: 'phone',
+      use: {
+        viewport: { width: 375, height: 812 },
+      },
+    },
+    {
+      name: 'tablet',
+      use: {
+        viewport: { width: 768, height: 1024 },
+      },
+    },
+    {
+      name: 'desktop',
+      use: {
+        viewport: { width: 1280, height: 800 },
+      },
+    },
+  ],
+  webServer: {
+    command:
+      'node tests/e2e/global-setup.ts && npm run build && npx next start -p 3100',
+    url: 'http://localhost:3100/api/health',
+    timeout: 240_000,
+    reuseExistingServer: false,
+    env: {
+      AI_PROVIDER: 'scripted',
+      ALLOW_TEST_AI: '1',
+      RELAX_AUTH_LIMITS: '1',
+      DATA_DIR: '.data-e2e',
+      APP_URL: 'http://localhost:3100',
+      BETTER_AUTH_SECRET: 'sanad-e2e-test-only-placeholder-00000000',
+    },
+  },
+});

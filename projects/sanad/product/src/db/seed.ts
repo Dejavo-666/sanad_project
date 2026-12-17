@@ -1,0 +1,183 @@
+// Shared by server runtime and CLI scripts under scripts/, so this file intentionally omits 'server-only'.
+import fs from 'node:fs';
+import { sql } from 'drizzle-orm';
+import { z } from 'zod';
+import type { Db } from './client';
+import { loadAcademyContent } from '../modules/academy/loader';
+import { resolveProductPath } from './migrate';
+import {
+  categories,
+  manufacturerDomains,
+  plans,
+  type LocalizedText,
+} from './schema';
+
+const localizedTextSchema = z.object({
+  en: z.string().min(1),
+  ar: z.string().min(1),
+});
+
+const categorySeedSchema = z.array(
+  z.object({
+    slug: z.string().min(1),
+    parentSlug: z.string().min(1).nullable(),
+    icon: z.string().min(1),
+    name: localizedTextSchema,
+    description: localizedTextSchema,
+    sort: z.number().int(),
+  }),
+);
+
+const manufacturerDomainSeedSchema = z.array(
+  z.object({
+    domain: z.string().min(1),
+    manufacturer: z.string().min(1),
+  }),
+);
+
+const DEFAULT_PLANS: readonly {
+  id: string;
+  name: LocalizedText;
+  limits: Record<string, unknown>;
+  sort: number;
+}[] = [
+  {
+    id: 'free',
+    name: { en: 'Free', ar: 'مجاني' },
+    limits: {},
+    sort: 1,
+  },
+  {
+    id: 'premium',
+    name: { en: 'Premium', ar: 'مميز' },
+    limits: {},
+    sort: 2,
+  },
+  {
+    id: 'business',
+    name: { en: 'Business', ar: 'أعمال' },
+    limits: {},
+    sort: 3,
+  },
+];
+
+function readJsonFile(filePath: string): unknown {
+  const raw = fs.readFileSync(filePath, 'utf8');
+  return JSON.parse(raw) as unknown;
+}
+
+export async function seedDatabase(db: Db): Promise<void> {
+  const categoriesPath = resolveProductPath('content', 'categories.json');
+  const domainsPath = resolveProductPath(
+    'content',
+    'manufacturer-domains.json',
+  );
+
+  const parsedCategories = categorySeedSchema.parse(
+    readJsonFile(categoriesPath),
+  );
+  const parsedDomains = manufacturerDomainSeedSchema.parse(
+    readJsonFile(domainsPath),
+  );
+
+  const topCategories = parsedCategories.filter((c) => c.parentSlug === null);
+  const childCategories = parsedCategories.filter((c) => c.parentSlug !== null);
+  const now = new Date();
+
+  await db.transaction(async (tx) => {
+    await tx
+      .insert(plans)
+      .values(
+        DEFAULT_PLANS.map((plan) => ({
+          id: plan.id,
+          name: plan.name,
+          limits: plan.limits,
+          sort: plan.sort,
+          updatedAt: now,
+        })),
+      )
+      .onConflictDoUpdate({
+        target: plans.id,
+        set: {
+          name: sql`excluded.name`,
+          sort: sql`excluded.sort`,
+          updatedAt: now,
+        },
+      });
+
+    if (topCategories.length > 0) {
+      await tx
+        .insert(categories)
+        .values(
+          topCategories.map((c) => ({
+            slug: c.slug,
+            parentSlug: null,
+            icon: c.icon,
+            name: c.name,
+            description: c.description,
+            sort: c.sort,
+            active: true,
+            updatedAt: now,
+          })),
+        )
+        .onConflictDoUpdate({
+          target: categories.slug,
+          set: {
+            parentSlug: sql`excluded.parent_slug`,
+            icon: sql`excluded.icon`,
+            name: sql`excluded.name`,
+            description: sql`excluded.description`,
+            sort: sql`excluded.sort`,
+            updatedAt: now,
+          },
+        });
+    }
+
+    if (childCategories.length > 0) {
+      await tx
+        .insert(categories)
+        .values(
+          childCategories.map((c) => ({
+            slug: c.slug,
+            parentSlug: c.parentSlug,
+            icon: c.icon,
+            name: c.name,
+            description: c.description,
+            sort: c.sort,
+            active: true,
+            updatedAt: now,
+          })),
+        )
+        .onConflictDoUpdate({
+          target: categories.slug,
+          set: {
+            parentSlug: sql`excluded.parent_slug`,
+            icon: sql`excluded.icon`,
+            name: sql`excluded.name`,
+            description: sql`excluded.description`,
+            sort: sql`excluded.sort`,
+            updatedAt: now,
+          },
+        });
+    }
+
+    if (parsedDomains.length > 0) {
+      await tx
+        .insert(manufacturerDomains)
+        .values(
+          parsedDomains.map((entry) => ({
+            domain: entry.domain.trim().toLowerCase(),
+            manufacturer: entry.manufacturer.trim(),
+          })),
+        )
+        .onConflictDoUpdate({
+          target: manufacturerDomains.domain,
+          set: {
+            manufacturer: sql`excluded.manufacturer`,
+          },
+        });
+    }
+  });
+
+  await loadAcademyContent(db);
+}

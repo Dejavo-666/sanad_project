@@ -1,0 +1,45 @@
+{
+  "stopButton": "Stop, something is wrong",
+  "emergencyTitle": "Emergency help",
+  "emergencyDescription": "Call the emergency number first if anyone is in danger. Then follow the first actions below.",
+  "defaultRequirement": "I have read and will follow the safety instructions before starting.",
+  "aiLevelReason": "The AI safety check set the level to {level}.",
+  "fallbackCautionReason": "The AI safety check is unavailable, so the minimum level is caution.",
+  "section": {
+    "title": "Safety check",
+    "description": "Fixed safety rules check this project. The AI cannot lower the level."
+  },
+  "professionalOnly": {
+    "short": "Do not do this yourself",
+    "title": "This work needs a professional",
+    "body": "The fixed safety rules classify this work as professional only. Do not start it yourself.",
+    "onlyExplain": "You can read what is happening, how to make the area safe, and what to ask the professional."
+  },
+  "professionalLabel": "Professional to call:",
+  "reasonsTitle": "Why this level",
+  "hazardsTitle": "Hazards and what to do",
+  "missingTitle": "Information still missing",
+  "professionalRequirementsTitle": "Make it safe and ask the professional",
+  "checklistTitle": "Confirm every safety item before starting",
+  "checklistDescription": "Each item must be true and checked before you start work.",
+  "saveError": "Could not save that check. Please check your connection and try again.",
+  "confirmedTitle": "Safety check complete",
+  "confirmedBody": "Every safety item is confirmed. You can continue when you are ready.",
+  "notConfirmedTitle": "Not confirmed yet",
+  "notConfirmedBody": "{done} of {total} safety items are checked. Confirm every item before you start.",
+  "requirementsTitle": "Safety requirements",
+  "emergencyBoxTitle": "Emergency information",
+  "emergencyBoxDescription": "Use this if something goes wrong or someone is hurt.",
+  "emergency": {
+    "heading": "Emergency numbers and first actions",
+    "callNumber": "Call",
+    "or": "or",
+    "countryNumbers": "Emergency numbers for {country}",
+    "source": "Source: {source} (checked {date})",
+    "firstActions": "General first actions",
+    "police": "Police",
+    "ambulance": "Ambulance",
+    "fire": "Fire service",
+    "civilDefence": "Civil defence"
+  }
+}

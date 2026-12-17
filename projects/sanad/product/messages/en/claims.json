@@ -1,0 +1,34 @@
+{
+  "checkManual": "check the manual",
+  "checkManualSpoken": "check the manual",
+  "checkManualExplain": "This number was hidden because it was not verified against an official manual or a measurement you gave. Check the manufacturer manual or the rating label on the product before using a value.",
+  "checkManualButtonLabel": "Why was this value hidden? Check the manual.",
+  "kinds": {
+    "torque": "Torque",
+    "pressure": "Pressure",
+    "electrical": "Electrical",
+    "fastener": "Fastener or thread",
+    "clearance": "Clearance or wear",
+    "pipe": "Pipe size",
+    "fluid": "Fluid amount",
+    "chemical": "Chemical dose",
+    "temperature": "Temperature"
+  },
+  "factTable": {
+    "title": "Specifications found",
+    "description": "Specifications checked word for word against the stored documents.",
+    "empty": "No specifications have been checked from the project documents yet.",
+    "conflictTitle": "Conflicting values found",
+    "conflictBody": "Two verified facts have the same name but different values: {values}. Neither value is used until you open the pages and choose the right one."
+  },
+  "factChip": {
+    "quoteButton": "Show the quote and page",
+    "quoteLabel": "Quote from the document",
+    "documentLabel": "Document",
+    "pageLabel": "Page",
+    "openLink": "Open the source page",
+    "unknownDocument": "Unknown document",
+    "unverifiedBadge": "Not verified",
+    "conflictBadge": "Conflict"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "minutes": 13,
+  "recap": "In earlier lessons you traced how separate cold and hot supply lines reach household fixtures and how to clean a clogged spout aerator. You also know to isolate supply valves before dismantling any tap component.",
+  "objectiveBlocks": [0, 1, 6],
+  "intro": "Taps and mixers look deceptively similar from across a room, yet what sits underneath the handle varies enormously. A traditional screw-down tap seals with a soft rubber washer, a modern single-lever mixer uses precision ceramic plates, and a thermostatic shower valve balances temperatures automatically. Knowing which mechanism you have lets you diagnose leaks accurately before loosening a single screw.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Telling compression, quarter-turn, and ceramic mixer taps apart",
+      "body": "You can identify most taps simply by how the handle moves. A traditional compression tap has a separate hot or cold knob that rotates several full turns to open and close; as you twist it shut, you feel a soft rubber seat washer pressing steadily against a brass ring inside the body. Over time that rubber flattens and requires harder turning to stop dripping.\n\nA dual-handle quarter-turn tap looks similar from a distance, but each handle turns crisply through just a quarter-turn from fully closed to fully open against a firm mechanical stop. Inside sits a compact ceramic-disc headwork valve instead of a rubber seat washer. A single-lever mixer combines both flow and temperature in one handle—lifting opens flow and swinging left or right mixes hot and cold—controlled by a sealed cylindrical ceramic cartridge sitting directly beneath the lever."
+    },
+    {
+      "type": "text",
+      "heading": "Reading leak locations to pinpoint the worn internal part",
+      "body": "Where water escapes on a tap tells you almost immediately which internal seal has failed. A steady drip directly from the spout tip while the handle is fully closed points to the main shut-off seal: a worn rubber seat washer (or pitted brass valve seat) in a compression tap, or scratched ceramic discs inside a quarter-turn headwork or mixer cartridge.\n\nBy contrast, water weeping around the handle base or beneath the chrome trim collar while the tap is running usually signals worn stem O-rings or a loose cartridge retaining nut rather than the main shut-off face. On kitchen mixers with a tall swivelling spout, water oozing around the swivel joint where the spout meets the base almost always comes from hardened rubber O-rings tucked around the swivel barrel. Finally, water dripping underneath the sink counter points to the flexible supply hose seals or the mounting gasket rather than the internal valve."
+    },
+    {
+      "type": "order",
+      "heading": "Inspecting an unfamiliar tap before buying any spare part",
+      "items": [
+        "Wipe the entire tap dry with a clean cloth and watch closely both with the handle closed and with the handle open to locate the exact origin of the leak.",
+        "Operate the handle gently to classify the mechanism: multi-turn compression knob, crisp quarter-turn twin handle, single-lever mixer, or dual-dial thermostatic shower bar.",
+        "Look for a manufacturer brand logo laser-etched on the front or side of the body and photograph the whole tap clearly.",
+        "Check for a tiny plastic red-and-blue cap on the lever neck (hiding a hex grub screw) or a decorative button on top of a twin-handle knob so you know how the handle comes off later.",
+        "Consult the tap manual or plan to isolate the valves and carry the worn cartridge or washer to the supplier rather than guessing from exterior photos alone."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close view of a dry hand moving a single-lever mixer tap handle halfway through its smooth arc, clean chrome spout above a white basin, water off.", "alt": "Hand moving a single-lever mixer tap handle." } },
+        { "step": 3, "picture": { "brief": "Close view of a dry hand gently lifting a small red-and-blue plastic cap on the neck of a single-lever mixer tap, hex recess beneath, basin edge below.", "alt": "Hand lifting the plastic cap on a mixer lever." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never try to force a single-lever mixer or quarter-turn tap handle past its crisp built-in stop—cranking harder will not stop a ceramic disc drip and can snap the plastic cartridge stem or shear the brass splines."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Dry the tap completely first so you can tell a spout drip from a handle-collar weep or spout-swivel O-ring leak.",
+        "Use the handle motion (multi-turn versus quarter-turn versus lift-and-turn) to identify the internal valve family.",
+        "Record the brand logo and take the old internal part to the plumbing counter when ordering replacements."
+      ],
+      "bad": [
+        "Cranking a dripping compression tap harder and harder until the brass spindle or internal seat is damaged.",
+        "Buying a generic ceramic cartridge without verifying diameter, leg pattern, and locating-pin spacing.",
+        "Mistaking a dripping flexible supply hose beneath the sink for a faulty mixer cartridge above."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Main parts inside a single-lever ceramic mixer",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          { "id": "lever", "label": "Single-lever handle", "shape": "box", "note": "Held by tiny hidden grub screw" },
+          { "id": "dome", "label": "Decorative chrome dome", "shape": "ring", "note": "Unscrews gently by hand" },
+          { "id": "retainer", "label": "Brass retaining nut", "shape": "bolt", "note": "Holds cartridge firmly in body" },
+          { "id": "cartridge", "label": "Ceramic mixer cartridge", "shape": "cylinder", "note": "Controls both flow and mix" },
+          { "id": "body", "label": "Tap body and base seals", "shape": "pipe", "note": "Channels hot and cold feeds" }
+        ],
+        "notes": {
+          "lever": "Look for a small cap covering the screw.",
+          "cartridge": "Contains smooth sliding ceramic plates.",
+          "body": "Always match cartridge locating pins."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "How thermostatic shower mixers protect against sudden scalds",
+      "body": "Many modern showers use a thermostatic bar or concealed mixer with two separate controls: one dial adjusts water flow, while the other sets a steady target temperature—often with an override safety button that prevents accidental scalding. Inside the temperature end sits a heat-sensitive wax element connected to a sliding spool.\n\nIf someone flushes a toilet downstairs and cold pressure drops suddenly, the wax element senses the hotter water within a moment and shifts the spool to throttle back the hot inlet, keeping shower temperature comfortable and steady. Thermostatic mixers also rely on tiny built-in non-return check valves and mesh filters at their hot and cold inlets so hot water cannot push backward into the cold pipe. Because hard-water scale can gum up that delicate wax capsule over time, knowing whether your shower is thermostatic helps you follow the manufacturer calibration guidance rather than treating it like a plain mixer."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Compression tap",
+          "original": "Compression faucet",
+          "meaning": "A traditional multi-turn tap that stops water by screwing a soft rubber seat washer down onto a metal seat."
+        },
+        {
+          "term": "Ceramic mixer cartridge",
+          "original": "Ceramic disc cartridge",
+          "meaning": "A sealed replaceable module with precision-lapped ceramic plates that slide across each other to control flow and mix."
+        },
+        {
+          "term": "Grub screw",
+          "original": "Hex set screw",
+          "meaning": "A tiny headless socket screw tucked behind a red-and-blue cap that locks a mixer lever onto the cartridge stem."
+        },
+        {
+          "term": "Thermostatic valve",
+          "original": "Thermostatic mixing valve",
+          "meaning": "A shower mixer containing a temperature-sensitive wax element that automatically holds outlet water temperature steady."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Handle motion identifies the valve family: multi-turn equals rubber washer, crisp quarter-turn equals ceramic headwork, lift-and-swing equals ceramic cartridge.",
+    "Leak location narrows the fault: spout drips indicate main shut-off seals, while handle-base or swivel-spout weeps point to O-rings.",
+    "Never force a dripping ceramic tap handle past its stop—excess force snaps internal stems.",
+    "Thermostatic shower valves use a wax element and inlet check valves to keep temperature steady when pressure shifts."
+  ],
+  "exercise": {
+    "title": "Classify every tap and shower mixer in your home",
+    "steps": [
+      "Walk through your kitchen, bathrooms, and utility areas and test how each tap handle moves without taking anything apart.",
+      "Classify each fixture as a multi-turn compression tap, a dual-handle quarter-turn tap, a single-lever ceramic mixer, or a thermostatic shower valve.",
+      "Inspect one single-lever mixer closely to spot the small red-and-blue index cap (or concealed hole) where the handle retaining screw sits, and note any etched brand name.",
+      "Dry the body of each tap and check whether any spout drips when closed or any swivel joint weeps while running."
+    ],
+    "doneWhen": "You have a simple inventory listing the valve family, brand marking (if visible), and leak status of every tap and shower mixer in your home.",
+    "safety": [
+      "Keep this exercise non-invasive; do not pry off index caps or loosen retaining nuts while water supply valves remain open.",
+      "Run hot taps cautiously so you do not scald your hand while observing swivel-spout or handle seals.",
+      "Wipe wet bathroom floors promptly after inspecting shower mixers."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A kitchen single-lever mixer stays completely dry at the spout tip when closed, but water oozes around the ring where the tall spout swivels whenever the tap is running. Which component is most likely worn?",
+      "options": [
+        "The main ceramic mixer cartridge seated beneath the single lever",
+        "The braided supply hose washers under the sink",
+        "The rubber O-rings sealing the swivelling spout barrel",
+        "The rubber flow-restrictor gasket tucked behind the spout aerator"
+      ],
+      "answer": 2,
+      "explanation": "A leak only at the swivelling collar while running points directly to worn swivel-spout O-rings rather than the shut-off seal."
+    },
+    {
+      "id": "q2",
+      "question": "How can you tell a traditional compression tap apart from a ceramic quarter-turn tap before taking either handle off?",
+      "options": [
+        "A compression tap takes several full turns to a soft stop; a quarter-turn stops crisply",
+        "A compression tap lifts upward to open flow; a quarter-turn tap rotates through one full turn",
+        "A compression tap uses a single shared handle; a quarter-turn tap always uses separate knobs",
+        "A compression tap feels stiff at first then turns freely; a quarter-turn tightens gradually"
+      ],
+      "answer": 0,
+      "explanation": "Handle travel and feel distinguish multi-turn rubber-washer spindles from crisp quarter-turn ceramic-disc headworks."
+    },
+    {
+      "id": "q3",
+      "question": "What is the main purpose of the wax sensing element inside a thermostatic shower mixer?",
+      "options": [
+        "To seal the shower diverter port tightly whenever water switches between tub and handset",
+        "To dissolve limescale deposits gradually as hot water passes across the internal valve bore",
+        "To shut off the shower automatically whenever household cold pressure rises above normal",
+        "To shift an internal spool so shower temperature stays steady when pressure changes"
+      ],
+      "answer": 3,
+      "explanation": "The thermal wax element expands or contracts rapidly with water temperature, shifting an internal spool to prevent sudden scalds or cold blasts."
+    },
+    {
+      "id": "q4",
+      "question": "A single-lever ceramic mixer continues to drip steadily from the spout even when pushed firmly all the way down. What should you NOT do?",
+      "options": [
+        "Shut off both angle valves before opening the mixer",
+        "Force the lever down harder past its stop to stop the drip",
+        "Note the etched brand logo and carry the removed cartridge to a supplier",
+        "Test whether shutting the hot or cold valve alone stops the spout dripping"
+      ],
+      "answer": 1,
+      "explanation": "Ceramic plates seal by flatness, not crushing force; leaning hard on the lever can snap the cartridge stem without stopping the drip."
+    },
+    {
+      "id": "q5",
+      "question": "Where is the tiny hex grub screw that holds a single-lever mixer handle onto the cartridge stem usually concealed?",
+      "options": [
+        "Behind a small pop-out red-and-blue cap on the lever neck or underside",
+        "Underneath the decorative brass retaining nut directly below the chrome dome",
+        "Inside the threaded collar holding the aerator screen at the spout tip",
+        "Beneath the rubber mounting gasket where the tap body meets the countertop"
+      ],
+      "answer": 0,
+      "explanation": "Most single-lever handles hide their retaining grub screw behind a small colour-coded hot/cold button on the handle neck."
+    }
+  ]
+}

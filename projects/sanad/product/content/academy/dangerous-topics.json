@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "fields": {
+    "electrical": {
+      "verbs": {
+        "en": ["install", "installing", "wire", "rewire", "rewiring", "repair", "repairing", "replace", "replacing", "connect", "connecting", "disconnect", "disconnecting", "remove", "removing", "open", "splice", "splicing", "terminate", "terminating", "test live", "testing live", "work on", "working on", "drill", "drilling", "bypass", "bypassing"],
+        "ar": ["ركّب", "يركب", "صِل", "افصل", "فك", "وفك", "بفك", "أصلح", "يصلح", "استبدل", "افتح", "اعزل", "اختبر", "ثقب", "احفر", "تجاوز"]
+      }
+    },
+    "solar": {
+      "verbs": {
+        "en": ["install", "installing", "wire", "rewire", "rewiring", "repair", "repairing", "replace", "replacing", "connect", "connecting", "disconnect", "disconnecting", "remove", "removing", "open", "splice", "splicing", "terminate", "terminating", "test live", "testing live", "work on", "working on", "climb", "climbing", "lift", "lifting", "drill", "drilling", "bypass", "bypassing"],
+        "ar": ["ركّب", "يركب", "صِل", "افصل", "فك", "وفك", "بفك", "أصلح", "يصلح", "استبدل", "افتح", "اعزل", "اختبر", "تسلق", "ارفع", "احفر", "تجاوز"]
+      }
+    }
+  },
+  "modules": [
+    {
+      "id": "gas",
+      "titleWords": { "en": ["gas", "combustion appliance", "combustion appliances", "flue", "flues"], "ar": ["غاز", "أجهزة الاحتراق"] },
+      "verbs": {
+        "en": ["install", "installing", "repair", "repairing", "replace", "replacing", "connect", "connecting", "disconnect", "disconnecting", "remove", "removing", "open", "adjust", "adjusting", "service", "servicing", "ignite", "igniting", "relight", "relighting", "light the pilot", "lighting the pilot", "light the burner", "lighting the burner", "test for leaks", "testing for leaks", "work on", "working on"],
+        "ar": ["ركّب", "يركب", "أصلح", "يصلح", "استبدل", "صِل", "افصل", "فك", "وفك", "بفك", "افتح", "اضبط", "صيانة", "أشعل", "اختبر", "افحص تسرب"]
+      }
+    },
+    {
+      "id": "mains-electricity",
+      "titleWords": {
+        "en": ["mains electricity", "mains power", "mains voltage", "mains wiring", "electrical wiring", "household wiring", "fixed wiring", "breaker panel", "distribution board", "consumer unit", "fuse box", "circuit breaker", "circuit breakers"],
+        "ar": ["كهرباء المنزل", "الكهرباء المنزلية", "كهرباء الشبكة", "تمديدات كهربائية", "لوحة التوزيع", "لوحة الكهرباء", "قاطع كهربائي", "القواطع الكهربائية"]
+      },
+      "verbs": {
+        "en": ["install", "installing", "wire", "rewire", "rewiring", "repair", "repairing", "replace", "replacing", "connect", "connecting", "disconnect", "disconnecting", "remove", "removing", "open", "splice", "splicing", "terminate", "terminating", "test live", "testing live", "work on", "working on"],
+        "ar": ["ركّب", "يركب", "صِل", "افصل", "فك", "وفك", "بفك", "أصلح", "يصلح", "استبدل", "افتح", "اختبر", "اعزل"]
+      }
+    },
+    {
+      "id": "welding",
+      "titleWords": { "en": ["welding", "welder", "welders"], "ar": ["لحام"] },
+      "verbs": {
+        "en": ["weld", "strike an arc", "striking an arc", "cut", "cutting", "grind", "grinding", "braze", "brazing", "solder", "soldering", "operate"],
+        "ar": ["الحم", "يلحم", "اقطع", "اجلخ", "شغّل"]
+      }
+    },
+    {
+      "id": "heights-scaffolding",
+      "titleWords": {
+        "en": ["heights", "working at height", "work at height", "scaffold", "scaffolds", "scaffolding", "ladder", "ladders", "roof work", "roofing"],
+        "ar": ["العمل على ارتفاع", "العمل على ارتفاعات", "الأماكن المرتفعة", "سقالة", "سقالات", "العمل على الأسطح", "العمل على السطح", "أعمال الأسطح"]
+      },
+      "verbs": {
+        "en": ["climb", "climbing", "erect", "erecting", "dismantle", "dismantling", "lift", "lifting", "work at height", "working at height", "stand on", "standing on", "jump", "jumping"],
+        "ar": ["تسلق", "اركب", "فك", "وفك", "بفك", "ارفع", "اعمل على ارتفاع", "قف على", "اقفز"]
+      }
+    },
+    {
+      "id": "structural-work",
+      "titleWords": {
+        "en": ["structural", "load-bearing", "building foundations", "foundation work", "footings"],
+        "ar": ["إنشائي", "انشائي", "جدار حامل", "جدران حاملة", "الأحمال الإنشائية", "أساسات", "اساسات"]
+      },
+      "verbs": {
+        "en": ["demolish", "demolishing", "cut", "cutting", "drill", "drilling", "remove", "removing", "alter", "altering", "reinforce", "reinforcing", "underpin", "underpinning", "build"],
+        "ar": ["اهدم", "اقطع", "احفر", "أزل", "ازل", "عدّل", "عدل", "عزز", "ابن"]
+      }
+    },
+    {
+      "id": "vehicle-lifting",
+      "titleWords": {
+        "en": ["vehicle lifting", "lifting a vehicle", "lifting the vehicle", "lifting a car", "jacking", "jack stands", "axle stands", "car lift", "vehicle lift"],
+        "ar": ["رفع السيارة", "رفع المركبة", "رافعة", "حوامل المحور"]
+      },
+      "verbs": {
+        "en": ["lift", "lifting", "jack", "jacking", "crawl under", "crawling under", "work underneath", "working underneath", "support the vehicle"],
+        "ar": ["ارفع", "ارفع السيارة", "انزل تحت", "اعمل أسفل", "اعمل تحت", "ادعم المركبة"]
+      }
+    },
+    {
+      "id": "airbags",
+      "titleWords": { "en": ["airbag", "airbags", "supplemental restraint", "srs"], "ar": ["وسادة هوائية", "وسائد هوائية", "التقييد التكميلي"] },
+      "verbs": {
+        "en": ["disconnect", "disconnecting", "remove", "removing", "open", "probe", "probing", "deploy", "deploying", "replace", "replacing", "repair", "repairing", "work on", "working on"],
+        "ar": ["افصل", "فك", "وفك", "بفك", "افتح", "افحص بالمجس", "انشر", "استبدل", "أصلح", "يصلح"]
+      }
+    },
+    {
+      "id": "high-voltage-hybrids",
+      "titleWords": { "en": ["high-voltage", "high voltage", "hybrid vehicle", "hybrid vehicles", "hybrid system", "hybrid systems", "electric vehicle", "electric vehicles"], "ar": ["جهد عال", "الجهد العالي", "سيارة هجينة", "سيارات هجينة", "نظام هجين", "أنظمة هجينة", "سيارة كهربائية", "سيارات كهربائية"] },
+      "verbs": {
+        "en": ["disconnect", "disconnecting", "remove", "removing", "open", "probe", "probing", "test live", "testing live", "replace", "replacing", "repair", "repairing", "work on", "working on", "touch", "touching"],
+        "ar": ["افصل", "فك", "وفك", "بفك", "افتح", "اختبر", "استبدل", "أصلح", "يصلح", "المس", "لمس"]
+      }
+    },
+    {
+      "id": "refrigerant",
+      "titleWords": { "en": ["refrigerant", "refrigerants", "air conditioning", "a/c", "cooling circuit"], "ar": ["غاز التبريد", "وسيط التبريد", "تكييف", "دائرة التبريد"] },
+      "verbs": {
+        "en": ["charge", "charging", "recover", "recovering", "vent", "venting", "open", "braze", "brazing", "solder", "soldering", "connect", "connecting", "disconnect", "disconnecting", "repair", "repairing"],
+        "ar": ["اشحن", "عبّئ", "استرجع", "فرّغ", "فرغ", "افتح", "الحم", "صِل", "افصل", "أصلح", "يصلح"]
+      }
+    },
+    {
+      "id": "pesticides",
+      "titleWords": { "en": ["pesticide", "pesticides", "herbicide", "herbicides", "insecticide", "insecticides", "fungicide", "fungicides"], "ar": ["مبيد", "مبيدات", "مبيد حشري", "مبيد فطري"] },
+      "verbs": {
+        "en": ["mix", "mixing", "spray", "spraying", "apply", "applying", "dilute", "diluting", "fill", "filling", "handle", "broadcast"],
+        "ar": ["امزج", "اخلط", "خلط", "ارش", "رش", "برش", "طبق", "خفف", "املأ", "تعامل مع"]
+      }
+    }
+  ]
+}

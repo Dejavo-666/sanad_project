@@ -1,0 +1,176 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons, you learned the main differences between manual clutches, conventional automatic transmissions, dual-clutch gearboxes, and CVTs, as well as how to inspect everyday fluids cleanly. You also saw why pouring the wrong transmission fluid causes serious internal damage. Now you will learn to spot early clutch and transmission wear clues and check whether your vehicle allows owner fluid inspection or requires sealed workshop servicing.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Transmissions and clutches are among the most expensive mechanical assemblies in any car, yet early warning signs almost always appear gently—a subtle flare in engine sound when climbing a hill, a slightly delayed shift into Drive, a few reddish drops on the driveway, or a manual clutch pedal whose bite point creeps noticeably higher. Catching those signals early often turns a major rebuild into a timely fluid service or minor repair.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Recognising early clutch wear, harsh shifting, and transmission leaks",
+      "body": "On a manual car, early clutch wear shows as a high bite point near the top of the pedal, uphill clutch slip (engine revs climbing faster than road speed, sometimes with an acrid burning odour), hard selection of first or reverse gear, or whirring that changes when pressing the pedal. Because modern clutches use hydraulic fluid (often shared with the brake reservoir), a suddenly soft pedal warns of a hydraulic leak needing prompt workshop repair.\n\nOn an automatic, dual-clutch, or CVT car, watch for delayed Drive or Reverse engagement, harsh thumps or shuddering, brief revving between shifts (shift flare), speed-dependent whining, or dark reddish-brown underbody drops. If a gearbox temperature or fault warning illuminates, pull over safely, let it cool, and arrange specialist diagnosis."
+    },
+    {
+      "type": "text",
+      "heading": "Distinguishing dipstick-checked transmissions from sealed workshop units",
+      "body": "Most modern automatic, CVT, and dual-clutch transmissions are engineered as 'sealed' units with NO under-bonnet owner dipstick—a workshop checks level via an underside overflow plug on a level hoist while monitoring exact internal fluid temperature with a scan tool.\n\nAlways check your owner manual first. If an owner dipstick procedure IS provided, follow it precisely: many dipstick automatics must be checked on flat ground with the engine warm and idling after cycling smoothly through every gear position with the foot brake held. Healthy conventional automatic fluid looks clear pink or red; dark, gritty, or burnt-smelling fluid signals overdue servicing or wear.\n\nEven when labelled 'filled for life', severe-service schedules and specialists still recommend periodic workshop fluid renewal using the exact factory fluid code—never generic bottles."
+    },
+    {
+      "type": "diagram",
+      "heading": "Comparing manual clutch and automatic transmission warning signs",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          { "id": "manual", "label": "Manual clutch clues", "shape": "ring", "note": "High bite point, uphill slip, burnt smell" },
+          { "id": "auto", "label": "Automatic and CVT clues", "shape": "box", "note": "Delayed Drive, harsh thumps, shift flare" },
+          { "id": "leak", "label": "Underbody reddish drops", "shape": "pipe", "note": "Check cardboard safely; book leak check" },
+          { "id": "sealed", "label": "Sealed vs dipstick service", "shape": "cylinder", "note": "Verify exact check rule in owner manual" }
+        ],
+        "notes": {
+          "manual": "Soft pedal to floor points to hydraulic leak.",
+          "auto": "Stop safely if a gearbox temperature warning lights.",
+          "leak": "Low fluid starves pumps and clutches quickly.",
+          "sealed": "Temperature-controlled fills belong in a workshop."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "How to check your transmission care requirements safely",
+      "items": [
+        "Open your owner manual to the Transmission Fluid section and verify whether your vehicle has an owner dipstick or a sealed workshop-only unit.",
+        "Confirm the exact factory transmission fluid code and check the severe-service schedule for recommended workshop fluid-renewal intervals.",
+        "Pay calm attention during everyday driving to shift smoothness, delayed Drive or Reverse engagement, clutch bite height, and any new whine or shudder.",
+        "Slide clean white cardboard safely beneath the parked car overnight if you suspect a leak, checking for reddish or amber-brown oily drops without crawling underneath.",
+        "Log any shifting symptom, leak clue, or burning smell accurately and book a qualified transmission technician before minor wear turns into internal failure."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking the owner manual to confirm whether your gearbox is sealed or has an owner-checked dipstick.",
+        "Waiting until the vehicle comes to a complete stop before shifting between Drive and Reverse.",
+        "Using only the exact manufacturer-approved fluid code during workshop servicing—especially on CVTs and dual-clutch units.",
+        "Having reddish underbody drips or harsh shifts diagnosed early while the gearbox is still healthy."
+      ],
+      "bad": [
+        "Checking an automatic transmission dipstick on a cold switched-off engine when the manual specifies warm idling.",
+        "Pouring generic automatic transmission fluid into a CVT or sealed gearbox without verified temperature procedures.",
+        "Holding a manual car stationary on an uphill slope by slipping the clutch instead of using the parking brake.",
+        "Ignoring delayed engagement or burnt-smelling fluid until the car refuses to pull away."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "If your owner manual specifies checking a transmission dipstick with the engine idling, keep the parking brake firmly set, chock the wheels on flat ground, stay completely clear of moving drive belts, pulleys, and hot exhaust parts, and tie back hair and sleeves. Never crawl beneath an idling vehicle—sealed transmission level checks belong strictly on a workshop lift."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Clutch slip",
+          "original": "Manual clutch slippage",
+          "meaning": "Loss of grip between a worn clutch friction disc and flywheel so engine speed climbs faster than road speed under load."
+        },
+        {
+          "term": "Shift flare",
+          "original": "Automatic shift flare",
+          "meaning": "A brief unwanted spike in engine speed between automatic gear changes caused by low fluid pressure or worn internal clutches."
+        },
+        {
+          "term": "Sealed transmission",
+          "original": "Dipstick-free sealed gearbox",
+          "meaning": "A modern transmission with no under-bonnet dipstick whose fluid level must be checked by a workshop at an exact factory fluid temperature."
+        },
+        {
+          "term": "Clutch bite point",
+          "original": "Clutch engagement point",
+          "meaning": "The pedal height where a manual clutch begins transferring engine power smoothly to the wheels."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Early clutch trouble shows as a high bite point, uphill revving without acceleration, burning odour, or a soft hydraulic pedal.",
+    "Early automatic or CVT trouble shows as delayed engagement, shift flare, harsh thumps, shuddering, or reddish underbody drips.",
+    "Check your owner manual to see whether your gearbox has an owner dipstick or is a sealed workshop-serviced unit—never guess the checking method or fluid type.",
+    "Prompt diagnosis of leaks or rough shifting protects expensive internal clutches, bands, and belts."
+  ],
+  "exercise": {
+    "title": "Transmission type and fluid-check handbook verification",
+    "steps": [
+      "Open your vehicle's owner manual to the Maintenance and Technical Specifications chapters and find the Transmission section.",
+      "Verify and write down whether your vehicle has a manual clutch, conventional automatic, dual-clutch, CVT, or hybrid e-CVT, and whether an owner fluid dipstick exists.",
+      "Copy the exact factory transmission fluid standard (never substituting generic labels) and check whether the severe-driving schedule lists a workshop fluid-change interval.",
+      "With the engine off and completely cold, glance under the bonnet using the handbook map to confirm whether a transmission dipstick or clutch fluid reservoir is visible—without opening any caps."
+    ],
+    "doneWhen": "You know whether your transmission is owner-checked or sealed, have recorded the exact handbook fluid code, and can name three early wear symptoms to watch for.",
+    "safety": [
+      "Keep the engine switched off and cold during this visual orientation check.",
+      "Do not open brake/clutch fluid caps or attempt to check a sealed transmission from underneath the vehicle.",
+      "Keep hands and loose clothing away from pulleys and hot components whenever viewing the engine bay."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Driving a manual car up a steady hill, you press the accelerator and engine revs climb sharply while road speed barely rises, with a sharp burning smell. What is this classic symptom?",
+      "options": [
+        "A sticking handbrake cable heating the rear brake drums under climb load",
+        "A worn clutch friction disc slipping under load, which needs inspection soon",
+        "A clogged engine air filter starving the cylinders during hill acceleration",
+        "A worn differential gear vibrating whenever the engine pulls at low speed"
+      ],
+      "answer": 1,
+      "explanation": "Engine speed rising faster than road speed under load with an acrid odour is the unmistakable sign of a worn or contaminated manual clutch slipping."
+    },
+    {
+      "id": "q2",
+      "question": "You inspect under the bonnet of a modern automatic car looking for a transmission dipstick and find none listed in the handbook. Why?",
+      "options": [
+        "Modern automatic transmissions use dry steel gears that need no oil at all",
+        "Modern automatic gearboxes share oil directly with the main engine oil sump",
+        "Many newer gearboxes are sealed units checked in a workshop by temperature",
+        "The transmission dipstick is located under the rear seat beside the battery"
+      ],
+      "answer": 2,
+      "explanation": "Most newer transmissions omit an under-bonnet dipstick and rely on an underside temperature-controlled overflow check performed on a level workshop hoist."
+    },
+    {
+      "id": "q3",
+      "question": "On an automatic car whose owner manual includes a dipstick check, why must you follow its warm, idling procedure rather than checking cold like engine oil?",
+      "options": [
+        "Fluid expands with heat and circulates at idle, so cold checks read wrong",
+        "Cold transmission fluid stays too thick to cling clearly to the steel blade",
+        "The dipstick tube stays locked mechanically until the gearbox warms up fully",
+        "Checking while switched off lets engine oil mix briefly into the gearbox pan"
+      ],
+      "answer": 0,
+      "explanation": "Automatic transmission fluid volume changes markedly with temperature and pump circulation; checking outside the handbook procedure leads to dangerous over- or under-filling."
+    },
+    {
+      "id": "q4",
+      "question": "Shifting an automatic from Park to Drive shows a noticeable pause then a sharp clunk, and white cardboard shows fresh reddish oily drops under the centre. What next?",
+      "options": [
+        "Top up the engine oil sump slightly and test whether shifting smooths out",
+        "Drive steadily at highway speed so the torque converter flushes trapped air",
+        "Pour a generic bottle of automatic fluid into the nearest under-bonnet cap",
+        "Arrange prompt workshop diagnosis before low fluid harms internal clutches"
+      ],
+      "answer": 3,
+      "explanation": "Delayed engagement and harsh clunks paired with reddish drips point to low fluid from a transmission leak; early repair prevents costly internal damage."
+    },
+    {
+      "id": "q5",
+      "question": "Why is holding a manual car stationary on an uphill slope by balancing the clutch and accelerator harmful?",
+      "options": [
+        "Continuous partial engagement forces excess oil pressure into the sump seals",
+        "Sustained slip creates intense heat that quickly wears the lining and flywheel",
+        "Balancing both pedals bends the shift linkage cables inside the centre tunnel",
+        "Holding a hill in first gear overloads the rear differential gears directly"
+      ],
+      "answer": 1,
+      "explanation": "Slipping the clutch to hold a car on a slope cooks the friction material quickly; using the foot brake or parking brake until pulling away preserves clutch life."
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "minutes": 14,
+  "recap": "In the first lesson you mapped how clean cold water enters the home and branches to a water heater before a separate hot pipe feeds showers and sinks. You also learned why identifying shut-off valves before a fault happens prevents water damage.",
+  "objectiveBlocks": [0, 1, 6],
+  "intro": "Domestic hot water comes from four very different kinds of machines: electric storage tanks, compact instantaneous electric units, rooftop solar heaters, and gas-fired heaters. Each type has its own energy feed, safety devices, and strict service boundaries. Recognising which heater serves your home—and knowing where its shut-offs and rating plate sit—keeps everyday inspections safe.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Recognising the four main household water heater types",
+      "body": "An electric storage water heater is an insulated cylindrical tank—mounted on a bathroom wall, inside a cupboard, or standing on the floor—that heats a stored reserve of water using an internal immersion element and thermostat. You will spot a blue-marked cold inlet, a red-marked hot outlet, a small combined check and safety relief valve on the cold inlet, and a dedicated electrical switch nearby.\n\nAn instantaneous (tankless) electric heater is a slim wall box mounted right beside a shower or basin that warms water only while the tap runs, using no storage cylinder. A solar water heater sits outdoors on the roof, pairing dark collector panels or glass vacuum tubes with an insulated horizontal cylinder—often backed up by an electric element for cloudy days. A gas water heater (either a compact wall-hung instant unit or a tall floor-standing cylinder) burns natural gas or bottled liquefied gas and is identified immediately by its gas supply pipe, yellow or marked gas shut-off valve, combustion viewing window, and metal exhaust flue pipe."
+    },
+    {
+      "type": "text",
+      "heading": "Finding the cold inlet, hot outlet, energy shut-off, and rating plate",
+      "body": "Before anything ever leaks or stops heating, learn the four landmarks around your water heater without opening any casing. First, locate the cold water isolation valve feeding the unit—usually marked blue or positioned on the right-hand pipe beneath wall-hung models—which stops fresh water from entering if the tank or hot line bursts. Second, trace the hot water outlet pipe (usually marked red or feeling warm from a short distance) leaving toward the house.\n\nThird, locate the dedicated energy disconnect: a double-pole isolation switch or labelled circuit breaker for electric heaters, or a clearly accessible gas shut-off valve (and mains plug, if electronically ignited) for gas units. Fourth, find the manufacturer rating plate stuck on the side or underside of the shell. That plate lists the exact brand, model code, rated capacity, pressure rating, and energy source you must read to a technician or look up in the official manual."
+    },
+    {
+      "type": "order",
+      "heading": "Carrying out a safe, hands-off water heater familiarity check",
+      "items": [
+        "Approach the unit from dry ground and classify whether it is a storage electric, instantaneous electric, solar, or gas water heater.",
+        "Locate the cold water shut-off valve, the safety relief valve discharge pipe (if visible), and the dedicated electrical switch or gas shut-off valve without operating stiff controls.",
+        "Read and photograph the manufacturer rating plate clearly so you have the exact model and serial numbers saved with your home records.",
+        "Inspect the floor, wall bracket, and visible unions visually for damp stains, rust streaks, soot marks around a gas unit, or steady dripping from the safety valve.",
+        "Note down any missing labels or safety warnings—and if you see burnt wiring smells, scorched paint, soot, or smell gas, leave the unit untouched and call a licensed specialist immediately."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Medium view of a wall-mounted water heater with a dry hand pointing toward the cold water shut-off valve and nearby electrical switch without touching either, dry floor.", "alt": "Dry hand pointing at a water heater shut-off valve." } },
+        { "step": 3, "picture": { "brief": "Close view of the base and wall bracket of a water heater with dry hands pointing at a clean dry union and bracket, no rust streaks or water stains on the floor.", "alt": "Dry clean water heater bracket and floor union." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Gas water heaters carry serious fire, explosion, and carbon monoxide hazards, while electric water heaters combine mains electricity with water. Never open a gas heater casing, alter a flue pipe, relight a faulty burner, or open an electric heater terminal cover yourself; leave all internal gas, flue, and fixed electrical work strictly to licensed technicians."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Photograph the heater rating plate and keep the manufacturer manual accessible for exact service specifications.",
+        "Know where both the cold water inlet valve and the energy shut-off switch or gas valve sit before an emergency.",
+        "Keep combustible clutter, aerosol sprays, and laundry well clear of any gas water heater and its air vents."
+      ],
+      "bad": [
+        "Opening the protective cover of a gas or electric water heater to adjust internal thermostats or burners without a licence.",
+        "Capping a dripping temperature-and-pressure relief valve pipe instead of having the pressure or valve checked.",
+        "Guessing temperature or pressure settings from memory instead of consulting the official manual or a qualified technician."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "External landmarks on a typical storage water heater",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "cold", "label": "Cold valve and safety check", "kind": "control" },
+          { "id": "energy", "label": "Dedicated energy shut-off", "kind": "control" },
+          { "id": "tank", "label": "Insulated heater vessel", "kind": "part" },
+          { "id": "plate", "label": "Model rating plate", "kind": "sensor" },
+          { "id": "hot", "label": "Hot supply to fixtures", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "cold", "to": "tank", "kind": "water" },
+          { "from": "energy", "to": "tank", "kind": "power" },
+          { "from": "tank", "to": "plate", "kind": "signal" },
+          { "from": "tank", "to": "hot", "kind": "water" }
+        ],
+        "notes": {
+          "cold": "Isolates incoming water and holds relief valve.",
+          "energy": "Electric breaker/switch or gas valve.",
+          "plate": "Check manual and plate for exact ratings."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Clear boundaries: what stays strictly with licensed specialists",
+      "body": "Knowing your heater type also draws a bright safety line. Safe homeowner habits are visual and external: checking for wet patches beneath the tank, photographing the rating plate, keeping storage clutter away from gas vents, and verifying that everyone in the home knows where the water and energy shut-offs are located.\n\nBy contrast, anything touching gas pipes, gas valves, burners, ignition sensors, exhaust flues, fixed mains wiring, heating elements, or internal pressure vessels requires formal training, calibrated test instruments, and legal licensing in most regions. Similarly, solar water heaters sit on roofs and can produce dangerously hot water even when power is off, so collector work and hot-line repairs belong with trained installers. Calling the right licensed professional early with your rating-plate photo saves time and keeps your household safe."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Rating plate",
+          "original": "Manufacturer rating plate",
+          "meaning": "The permanent metal or foil label on a water heater listing model number, serial number, energy source, and rated limits."
+        },
+        {
+          "term": "Relief valve",
+          "original": "Pressure / T&P relief valve",
+          "meaning": "A safety valve on storage heaters that opens automatically to discharge water if internal pressure or temperature rises too high."
+        },
+        {
+          "term": "Exhaust flue",
+          "original": "Combustion flue pipe",
+          "meaning": "The sealed metal duct that carries combustion gases safely outdoors from a gas water heater."
+        },
+        {
+          "term": "Instantaneous heater",
+          "original": "Tankless water heater",
+          "meaning": "A compact heater without a storage cylinder that heats water only while a hot tap is opened."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Identify whether your home uses an electric storage cylinder, instantaneous electric unit, rooftop solar system, or gas water heater.",
+    "Locate the cold water shut-off, hot outlet, energy disconnect, and rating plate while everything is working normally.",
+    "Never block vents or cap a dripping safety relief valve—both are critical protection devices.",
+    "All internal gas, burner, flue, fixed mains electrical, and rooftop solar repairs must be carried out by licensed specialists."
+  ],
+  "exercise": {
+    "title": "Create a water heater identification card",
+    "steps": [
+      "Walk up to your home water heater on a dry floor (without opening covers or loosening any pipe) and note which of the four heater types it is.",
+      "Locate the cold water shut-off valve, the hot outlet pipe, and the dedicated electrical isolation switch or gas shut-off valve.",
+      "Find the manufacturer rating plate on the casing and take a clear photograph of the model number and serial number for your home folder.",
+      "Look calmly around the unit for clear space, dry floors, clean vents, and intact relief-valve piping, writing down any warning signs to report to a licensed technician."
+    ],
+    "doneWhen": "You have recorded your water heater type, saved a clear photo of its rating plate, and noted the exact location of its water and energy shut-offs.",
+    "safety": [
+      "Observe externally only; do not open any cover panel, touch hot outlet pipes, or turn stiff gas valves.",
+      "If you smell gas or see soot, scorch marks, or wet electrical fittings, step away immediately and contact a licensed specialist.",
+      "Do not climb onto an unprotected roof to inspect a solar water heater—review its documentation or ground-level controls instead."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which external features immediately identify a gas-fired water heater compared with an electric storage cylinder?",
+      "options": [
+        "A check and relief valve on the cold inlet and a red-marked hot outlet pipe",
+        "A wall-mounted metal casing with an external temperature dial and a power cord nearby",
+        "A gas supply pipe with a gas shut-off valve and a metal exhaust flue outdoors",
+        "An insulated horizontal cylinder mounted outdoors with glass tubes feeding the hot line"
+      ],
+      "answer": 2,
+      "explanation": "Gas water heaters require both a gas fuel feed with its own shut-off valve and an exhaust flue (or outdoor balanced vent) for combustion products."
+    },
+    {
+      "id": "q2",
+      "question": "What is the purpose of the safety relief valve mounted on a storage water heater?",
+      "options": [
+        "To vent trapped air pockets automatically whenever the storage tank refills after service",
+        "To shut off incoming cold water if a hot pipe bursts downstream",
+        "To stop heated water from flowing backward into the cold supply line during pressure drops",
+        "To open automatically and release excess pressure or heat before tank damage"
+      ],
+      "answer": 3,
+      "explanation": "The relief valve protects the pressurised vessel from overpressure or overheating; it must never be plugged or capped."
+    },
+    {
+      "id": "q3",
+      "question": "Before calling a licensed technician about a malfunctioning water heater, which external label provides the most useful exact details?",
+      "options": [
+        "The energy-efficiency sticker showing annual consumption and insulation grade",
+        "The manufacturer rating plate showing model code, serial number, and limits",
+        "The warning sticker beside the circuit breaker showing the installer company",
+        "The stamped nominal size marking cast into the cold inlet brass isolation valve"
+      ],
+      "answer": 1,
+      "explanation": "The rating plate identifies the exact model and manufacturer specifications so the technician can pull the right manual and parts."
+    },
+    {
+      "id": "q4",
+      "question": "You notice dark black soot marks on the metal casing above the burner window of a gas water heater. What is the correct response?",
+      "options": [
+        "Stop using the heater safely and call a licensed gas technician to inspect combustion",
+        "Shut off the cold water valve, open the front cover, and brush soot off the burner tray",
+        "Wipe the casing clean with a damp cloth and check back in a week to see if marks return",
+        "Turn the heater temperature dial slightly lower so the burner flame runs cooler and cleaner"
+      ],
+      "answer": 0,
+      "explanation": "Soot signals dangerous incomplete combustion and potential carbon monoxide production—it requires prompt licensed gas service."
+    },
+    {
+      "id": "q5",
+      "question": "Why should cardboard boxes, cleaning solvents, and laundry never be stacked next to a gas water heater?",
+      "options": [
+        "Stored clutter traps humidity against the outer shell and speeds up tank rust",
+        "Tight enclosures reflect heat back onto the cold pipe and trip the pressure relief valve",
+        "Flammable items and blocked vents cause fire risks and starve combustion airflow",
+        "Chemical vapours from cleaning bottles corrode the exterior hot and cold brass unions"
+      ],
+      "answer": 2,
+      "explanation": "Gas heaters need clear combustion airflow and strict clearance from combustible materials and flammable vapours."
+    }
+  ]
+}

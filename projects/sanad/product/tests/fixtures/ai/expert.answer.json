@@ -1,0 +1,37 @@
+{
+  "answer": "From your photo, this looks like a **kitchen sink P-trap** with a loose slip-joint nut underneath the basin.\n\n- Place a shallow bucket and dry towel beneath the trap before loosening anything.\n- Wipe the joint dry and run cold water briefly to pinpoint whether the drip comes from the slip nut or the rubber washer.\n- Check the stamped size on the old washer or measure the outside pipe diameter before buying a replacement.",
+  "nextStep": "Place a bucket under the sink, dry the pipe completely, and run cold water briefly to spot the exact drip point.",
+  "identified": [
+    {
+      "name": "Kitchen sink P-trap assembly",
+      "confidence": 82,
+      "basis": "Visible curved drain pipe and threaded compression collar beneath the basin."
+    }
+  ],
+  "askFor": [
+    {
+      "what": "Close-up photo of the leaking nut and gasket",
+      "why": "Shows whether the seal is cracked or misaligned before you buy parts.",
+      "how": "photo"
+    },
+    {
+      "what": "Outside diameter of the drain pipe",
+      "why": "Confirms the exact replacement seal size without guessing.",
+      "how": "measurement"
+    }
+  ],
+  "safety": {
+    "level": "low",
+    "message": "Keep electrical cords and power strips away from standing water under the sink.",
+    "stopNow": false
+  },
+  "suggestProject": {
+    "title": "Fix kitchen sink P-trap leak",
+    "kind": "repair",
+    "categorySlug": "plumbing"
+  },
+  "followUps": [
+    "How do I tighten the slip nut without cracking it?",
+    "What kind of washer should I look for at the hardware store?"
+  ]
+}

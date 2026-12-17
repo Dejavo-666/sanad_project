@@ -1,0 +1,60 @@
+{
+  "button": {
+    "chooseFiles": "Add files",
+    "chooseFile": "Add file",
+    "takePhoto": "Take photo",
+    "dropHint": "Drop files here, paste from clipboard, or choose from your device.",
+    "dropActive": "Release to upload files",
+    "preparing": "Preparing file...",
+    "queued": "Waiting to upload...",
+    "uploading": "Uploading {name}",
+    "retry": "Retry",
+    "remove": "Remove {name}",
+    "cancel": "Cancel upload of {name}",
+    "limitsHint": "Photos are cleaned of location data before saving."
+  },
+  "grid": {
+    "listLabel": "Uploaded files",
+    "openPhoto": "View photo {name}",
+    "openDocument": "Open PDF {name}",
+    "openVideo": "Open video {name}",
+    "removeItem": "Remove {name}",
+    "removing": "Removing...",
+    "pdfBadge": "PDF",
+    "audioBadge": "Audio",
+    "videoBadge": "Video",
+    "pages": "{count, plural, =1 {1 page} other {# pages}}",
+    "empty": "No files added yet."
+  },
+  "viewer": {
+    "dialogTitle": "Photo viewer",
+    "counter": "{current} of {total}",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetZoom": "Reset zoom",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "close": "Close viewer",
+    "zoomPercent": "{percent}%"
+  },
+  "errors": {
+    "heic": "HEIC photos are not supported yet. Please save as JPEG or choose \"Most Compatible\" in iPhone Camera settings.",
+    "pdfPasswordProtected": "This PDF is password-protected. Please remove the password and upload an unlocked copy.",
+    "pdfCorrupt": "This PDF could not be opened. The file appears damaged or incomplete.",
+    "imageDimensionsTooLarge": "This image has dimensions that are too large to process safely. Please resize it and try again.",
+    "imageCorrupt": "This image could not be read. Please try exporting or taking it again.",
+    "fileTooLarge": "This file is too large. Maximum allowed size for this file type is {maxMb} MB.",
+    "posterInvalid": "The video preview frame could not be processed. Try uploading the video again.",
+    "uploadInUse": "This file is still used by a project, message, guide, or document and cannot be deleted.",
+    "missingFile": "Please choose a file to upload.",
+    "multipleFilesNotAllowed": "Please send one file per upload request.",
+    "uploadFailed": "Could not upload this file. Please try again.",
+    "networkError": "Connection interrupted while uploading. Please check your connection and try again."
+  },
+  "showcase": {
+    "eyebrow": "Uploads workspace",
+    "title": "Photos, documents, audio and video",
+    "description": "Add photos, PDFs, audio clips, or videos. Photos are resized and stripped of location metadata automatically.",
+    "removeFailed": "Could not remove this file right now. Please try again."
+  }
+}

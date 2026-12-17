@@ -1,0 +1,11 @@
+Sent to GitHub: 2026-12-15 14:27. Branch: cloud/sanad/61-font-choice/r1/start
+--- run on GitHub ---
+Worker: opencode  Model: opencode-go/deepseek-v4.1-flash  Started on GitHub: 2026-12-15 12:28 UTC
+wf-check is ready: the product's checks run as the user wfcheck (Node v24.22.3).
+Model: opencode-go/deepseek-v4.1-flash
+Detailed log: .wt/logs/sanad-61-font-choice-round-1-20261215-122849.steps.jsonl
+Effort (variant): high
+Last step tokens: "tokens":{"input":3324,"output":192,"reasoning":62,"cache":{"read":125184,"write":0}
+Finished on GitHub: 2026-12-15 13:04 UTC  Exit code: 0
+The worker ran wf-check 5 time(s). Last run: RESULT: FAILED.
+Collected: 2026-12-15 15:09

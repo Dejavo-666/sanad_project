@@ -1,0 +1,189 @@
+{
+  "minutes": 16,
+  "recap": "In Level 1 you learned why homes with storage tanks use domestic booster pumps and mapped the isolation valves and dry power disconnects around them. You also learned how elevated and ground tanks feed the suction side of a pump.",
+  "objectiveBlocks": [0, 1, 6],
+  "intro": "A well-maintained domestic booster pump runs quietly in the background for years, yet tiny clues—a chattering relay, a twitching pressure needle, a gritty suction strainer, or a red dry-run failure light—announce small problems long before the motor burns out. Learning how to perform calm, external routine checks without opening live electrical enclosures helps you protect your pump and call the right technician when needed.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading healthy pump behaviour, sounds, and pressure gauges",
+      "body": "Your ears and eyes are your best diagnostic tools around a domestic booster pump. When a tap opens, a healthy pump should start promptly with a smooth, steady electric hum and hold the pressure gauge needle rock-steady while water flows. When every tap closes, the needle should climb smoothly to the shut-off level set in the manufacturer manual, and the pump should stop cleanly and stay silent until someone opens another tap.\n\nNotice three abnormal behaviours that merit attention immediately. Rapid on-off clicking (short-cycling) while a tap runs slowly—or clicking on briefly every few minutes when every tap is closed—usually points to a silent toilet leak, a weeping check valve, or a waterlogged pressure vessel. A loud, raspy rattling or surging hum suggests air has entered the suction pipe or the storage tank is running empty. Finally, a humming motor that gets hot without moving any water signals a seized impeller or capacitor fault—switch power off at the breaker immediately."
+    },
+    {
+      "type": "text",
+      "heading": "Checking suction unions, inline strainers, and dry-run indicators safely",
+      "body": "Every booster pump depends on a clean, airtight suction line from the water storage tank. Even a tiny weep at the suction union or a partly blocked Y-strainer screen starves the impeller and draws air bubbles into the volute. With the pump switched off and dry, inspect the suction-side union, check valve arrow direction, and transparent pre-filter or brass Y-strainer for accumulated sand or rust flakes.\n\nOn pumps fitted with an electronic automatic press-control unit, inspect the small indicator LEDs on the front face (typically labelled Power, Pump On, and Failure or Dry-Run). If the Failure light glows after a municipal outage emptied the storage tank, confirm first that the tank has actually refilled and that the tank outlet valve is fully open before pressing the external manual Reset button—following the exact sequence in the controller manual. Never repeatedly hold down a reset button while the pump runs dry."
+    },
+    {
+      "type": "order",
+      "heading": "Performing a monthly external routine check on a domestic booster pump",
+      "items": [
+        "Walk around the pump shelter on dry ground and check the casing, unions, and floor for drips, rust trails, or damp cords—never touching wet energised parts.",
+        "Confirm the storage tank holds water and both suction and discharge isolation valves are wide open.",
+        "Watch the gauge needle and LEDs with all household taps closed; the needle must stay steady and the motor silent.",
+        "Have a helper open and close one indoor tap while you listen from dry ground for smooth starting, even humming, and a clean stop.",
+        "Before rinsing a clogged suction screen, switch off electrical power at the breaker, close the tank valve, bleed tap pressure, rinse cleanly, reseat the O-ring, reopen slowly, verify zero drips, and restore power."
+      ],
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Eye-level view of a domestic booster pump on a dry concrete floor, dry hand pointing at the casing and unions without touching, clean drip-free pipes around it.", "alt": "Dry hand pointing at a booster pump casing." } },
+        { "step": 4, "picture": { "brief": "Close view of a clean mesh suction strainer being rinsed under running water in a bucket, pump power plug lying unplugged on a dry shelf behind.", "alt": "Rinsing a booster pump suction strainer." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never open a booster pump electrical terminal box, adjust internal pressure-switch spring nuts while live, or touch a wet pump casing or cord with mains power connected. Electrical motor repairs, capacitor swaps, and pressure-switch wiring require a qualified electrician or pump technician."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep a clean suction strainer or pre-filter ahead of the pump so sand does not wear out the mechanical shaft seal.",
+        "Verify the storage tank has actually refilled before pressing an electronic dry-run reset button.",
+        "Record your normal gauge resting and running needle positions in your log so future drift stands out at once."
+      ],
+      "bad": [
+        "Holding down the dry-run reset button repeatedly while the storage tank is empty, destroying the shaft seal.",
+        "Adjusting pressure-switch nuts blindly to chase higher shower flow without checking pipe limits and the pump manual.",
+        "Ignoring water weeping from the underside shaft seal between the wet pump head and electric motor."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Safe external inspection zones on a booster pump setup",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "tank_val", "label": "Tank outlet valve", "kind": "control" },
+          { "id": "strainer", "label": "Suction strainer and union", "kind": "part" },
+          { "id": "pump_head", "label": "Pump head and gauge", "kind": "sensor" },
+          { "id": "ctrl", "label": "Dry-run control lights", "kind": "control" },
+          { "id": "house", "label": "Discharge valve to home", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "tank_val", "to": "strainer", "kind": "water" },
+          { "from": "strainer", "to": "pump_head", "kind": "water" },
+          { "from": "pump_head", "to": "ctrl", "kind": "water" },
+          { "from": "ctrl", "to": "house", "kind": "water" }
+        ],
+        "notes": {
+          "strainer": "Isolate power and water before rinsing screen.",
+          "pump_head": "Check shaft underside for weeping drips.",
+          "ctrl": "Observe LEDs without opening live cover."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Separating simple water-side causes from electrical or mechanical faults",
+      "body": "When a booster pump misbehaves, calm elimination prevents unnecessary repair bills. If the pump trips into Dry-Run Failure, check the storage tank level, tank outlet valve, and suction strainer first—often a closed valve or empty tank is the entire cause. If the pump clicks on briefly every several minutes while nobody uses water, close the downstream discharge isolation valve leading into the house: if clicking stops immediately, the pump is fine and an indoor toilet cistern or weeping tap is causing the pressure drop!\n\nOn the other hand, call a qualified pump technician promptly if the circuit breaker or residual-current device trips when the pump tries to start, if the motor hums loudly without spinning or feels unusually hot, if water drips out of the small weep gap between the wet impeller housing and the electric motor body (indicating a failed mechanical shaft seal), or if the pressure switch or expansion vessel needs calibration against the manufacturer manual."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Short-cycling",
+          "original": "Rapid pump cycling",
+          "meaning": "Frequent rapid on-off switching of a booster pump caused by a silent leak, weeping check valve, or waterlogged pressure vessel."
+        },
+        {
+          "term": "Mechanical shaft seal",
+          "original": "Pump shaft seal",
+          "meaning": "The precision internal seal separating pressurised water in the pump head from the spinning electric motor shaft."
+        },
+        {
+          "term": "Y-strainer",
+          "original": "Inline Y-strainer",
+          "meaning": "An angled brass or polymer mesh screen fitted on the pump suction pipe to catch grit before it reaches the impeller."
+        },
+        {
+          "term": "Electronic press-control",
+          "original": "Automatic flow-pressure controller",
+          "meaning": "A top-mounted electronic pump switch that detects flow, holds steady pressure, and shuts off on dry-run faults."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Learn the normal sound, indicator lights, and steady pressure-gauge reading of your booster pump while everything works well.",
+    "Check tank water level, open valves, suction unions, and indoor silent leaks before blaming the pump motor.",
+    "Always isolate electrical power AND close water valves before cleaning an inline suction strainer.",
+    "Shut off power at the breaker and call a qualified technician for tripped breakers, humming hot motors, shaft-seal leaks, or live electrical controls."
+  ],
+  "exercise": {
+    "title": "Conduct an external baseline check of a domestic booster pump",
+    "steps": [
+      "If your home has a safely accessible booster pump, verify dry ground around it and locate its electrical disconnect switch/breaker plus its upstream and downstream water valves.",
+      "With all indoor taps closed, observe and record the pressure-gauge needle position, controller indicator lights, and whether the pump stays completely quiet for two minutes.",
+      "Have a helper open one cold tap smoothly and then close it; listen from a dry standing spot to confirm smooth start-up, steady hum, and a clean stop with zero rapid cycling.",
+      "Inspect the floor beneath the pump shaft, the suction union, and any clear pre-filter bowl visually for drips or heavy silt, recording your baseline notes and rating-plate photo."
+    ],
+    "doneWhen": "You have logged your pump's normal gauge position, sound, dry-run LED state, valve locations, and external dry-check status without opening any electrical cover.",
+    "safety": [
+      "Never touch a wet pump casing, wet plug, or electrical junction box while mains power is connected.",
+      "Do not open the controller cover or adjust pressure-switch spring screws.",
+      "If the motor feels hot, smells burnt, or trips a circuit breaker, switch off the supply breaker safely and contact a qualified technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Your domestic booster pump clicks on for two seconds every five minutes even though every tap in the house is closed. You shut the discharge isolation valve between the pump and the house, and the clicking stops completely. What does this prove?",
+      "options": [
+        "The pump holds pressure fine, and a silent indoor leak is dropping line pressure",
+        "The check valve inside the pump controller is weeping back into the tank",
+        "The suction Y-strainer ahead of the pump is partly clogged with sand and rust flakes",
+        "The expansion vessel bladder has lost its air cushion and needs recharging by a tech"
+      ],
+      "answer": 0,
+      "explanation": "Closing the house-side discharge valve isolates the pump from indoor pipes; if the pump stops cycling, the water loss is inside the home."
+    },
+    {
+      "id": "q2",
+      "question": "The red Dry-Run Failure light glows on your booster pump controller after a neighbourhood water outage. What should you verify BEFORE pressing the external Reset button?",
+      "options": [
+        "That every indoor tap is shut tight so the pump builds shut-off pressure immediately",
+        "That the pressure-switch cover screws are loosened to vent trapped air out",
+        "That the downstream house isolation valve is closed until the motor reaches full speed",
+        "That water has returned to the storage tank and the tank outlet valve is wide open"
+      ],
+      "answer": 3,
+      "explanation": "Resetting a dry-run lockout while the tank is still empty forces the pump to spin dry and damages the shaft seal."
+    },
+    {
+      "id": "q3",
+      "question": "You spot water dripping steadily from the small underside gap right between the metal pump head and the electric motor casing while the unions on both pipes are bone dry. What has likely failed?",
+      "options": [
+        "The rubber O-ring sealing the top electronic flow controller onto the pump outlet",
+        "The brass pressure-gauge thread weeping silently down the side of the metal housing",
+        "The internal mechanical shaft seal—isolate power and call a qualified technician",
+        "Condensation forming inside the motor cooling fan shroud during humid morning runs"
+      ],
+      "answer": 2,
+      "explanation": "Drips emerging between the wet impeller housing and motor body signal a worn mechanical shaft seal that can allow water into the motor bearings and windings."
+    },
+    {
+      "id": "q4",
+      "question": "Before opening a brass Y-strainer or clear pre-filter bowl on the suction side of a booster pump to rinse out sand, what is the correct safety sequence?",
+      "options": [
+        "Close the house discharge valve, unplug the motor cord with wet hands, and loosen fast",
+        "Switch off power at the breaker, close the tank valve, and bleed pressure at a tap",
+        "Press the controller Reset button, close the tank inlet valve, and unscrew the strainer",
+        "Close the suction valve while the pump runs so grit stays out of the impeller"
+      ],
+      "answer": 1,
+      "explanation": "Isolating both electricity and water plus bleeding pressure prevents both electrical shock and spraying water."
+    },
+    {
+      "id": "q5",
+      "question": "When a tap opens, your booster pump motor makes a loud low humming noise, fails to pump any water, and begins feeling noticeably warm. What should you do immediately?",
+      "options": [
+        "Hold down the external controller Reset button firmly until the impeller breaks loose",
+        "Open two more cold taps indoors to relieve discharge pressure against the stalled pump",
+        "Close the suction valve briefly and listen to see whether trapped air clears the line",
+        "Switch off power at the dedicated breaker and call a qualified technician to inspect"
+      ],
+      "answer": 3,
+      "explanation": "A stalled humming motor overheats rapidly and risks fire or winding burnout; isolating power immediately protects both equipment and safety."
+    }
+  ]
+}

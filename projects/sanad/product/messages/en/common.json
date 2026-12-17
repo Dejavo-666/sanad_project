@@ -1,0 +1,22 @@
+{
+  "app": {
+    "title": "{brand}",
+    "description": "Practical step-by-step guidance for repairs, builds, and learning, backed by real documentation and clear safety rules."
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "العربية"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "description": "The page you asked for does not exist or may have moved.",
+    "backHome": "Back to home"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "We could not load this page properly. You can try again or return to the home page.",
+    "retry": "Try again",
+    "backHome": "Back to home"
+  }
+}

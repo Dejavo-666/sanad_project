@@ -1,0 +1,183 @@
+{
+  "minutes": 15,
+  "recap": "In Level 1 you traced the inlet, float valve, overflow, raised outlet, and washout drain on a domestic storage tank. You also learned to locate tank shut-off valves and verify safe, level access before approaching any tank.",
+  "objectiveBlocks": [0, 2],
+  "intro": "A leaking or stuck float valve inside a roof water tank can send clean drinking water cascading off the building for hours while driving up water bills and staining exterior walls. Inspecting the lid, overflow screen, and mechanical float arm—and shutting off the inlet before adjusting or swapping a worn float valve—keeps roof storage clean, reliable, and drip-free.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How a tank float valve works and why it fails",
+      "body": "Inside the top wall of a roof storage tank sits a brass or sturdy polymer float valve (ballcock) connected to the incoming supply pipe. A hollow plastic or copper float ball rides at the end of a horizontal lever arm. As incoming water fills the tank, the buoyant ball rises, pushing a small piston with a rubber washer tightly against an internal brass orifice until inflow stops completely.\n\nFloat valves usually fail in one of three easy-to-spot ways. First, a tiny pinhole crack lets water seep inside the hollow float ball so it becomes heavy and half-submerged, unable to lift strongly enough to close the valve. Second, grit or scale from street pipes lodges against the internal rubber washer or splits it, so water keeps hissing past even when you lift the arm firmly upward. Third, a loose pivot pin, sagging brass arm, or warped tank wall lets the shut-off level creep above the overflow port."
+    },
+    {
+      "type": "text",
+      "heading": "Safety first when accessing and inspecting a roof tank",
+      "body": "No float valve is worth a fall. Before touching any roof tank, verify that you have permanent safe stairs, solid guardrails or parapet walls, dry non-slip footing, and calm daylight weather. Never climb rickety ladders, step on fragile corrugated roof sheets, stand on top of plastic tank shells, or lean over an unguarded edge to reach a high valve.\n\nIf the tank sits on a tall stand with no safe platform, or sits near an unguarded roof drop, stop and hire a plumber equipped with proper access equipment. Even on a safely fenced flat roof, check the area for overhead electrical cables, loose solar heater piping (which can carry scalding water), and hot metal tank hatches during midday sun before lifting the lid."
+    },
+    {
+      "type": "order",
+      "heading": "Inspecting, adjusting, or replacing a roof tank float valve safely",
+      "items": [
+        "Confirm safe, dry roof access, inspect the lid latch and overflow insect mesh, and lift the tank lid smoothly onto a clean surface where wind cannot blow it off the roof.",
+        "Watch the resting waterline relative to the overflow port; if water is trickling while full, lift the float arm gently upward by hand to distinguish a low float setting (flow stops) from a worn valve washer or grit (flow continues).",
+        "Before removing a float ball, opening the valve body, or replacing the entire float valve, close the tank inlet isolation valve firmly and lift the float briefly to confirm inflow has completely stopped.",
+        "Shake the float ball lightly to check for trapped sloshing water inside; if waterlogged, unscrew the ball cleanly from its threaded arm rod and replace it with an identical buoyant float.",
+        "Swap the worn internal rubber washer (or install a matched new float valve using clean PTFE tape on tapered wall threads and a counter-hold spanner on the bulkhead fitting), adjust the arm so shut-off sits comfortably below the overflow lip, reopen the inlet slowly, verify silent shut-off, and latch the lid tightly."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close view into an open roof water tank from above, a dry hand gently lifting the float arm to watch the inlet flow stop, waterline below the overflow lip.", "alt": "Hand lifting a tank float arm inside a roof tank." } },
+        { "step": 4, "picture": { "brief": "Close view of a clean new white float valve and float ball fitted to the tank inlet wall, dry hand adjusting the arm slightly below the overflow lip, lid latched nearby.", "alt": "New float valve fitted inside a roof tank." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never work on an elevated tank on an unguarded, wet, or windy roof, and never bend a rigid plastic float arm sharply—plastic snaps cleanly, leaving full street flow roaring into the tank. Always close the inlet isolation valve before loosening any float valve union or cap."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Set the float shut-off level clearly below the overflow pipe opening so ripples never spill wastefully.",
+        "Hold the tank bulkhead connector steady with a back-up spanner while loosening or tightening the float valve.",
+        "Keep a fine stainless insect screen clipped cleanly over the outer end of the overflow pipe."
+      ],
+      "bad": [
+        "Capping a dripping overflow pipe instead of fixing the float valve—forcing water out of the lid or splitting the tank.",
+        "Unscrewing a float valve body while the street inlet valve is still open and pressurised.",
+        "Forgetting to re-latch the tank lid securely, letting wind blow the lid away or dust and birds enter."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Float valve shut-off position below the tank overflow",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "lid", "label": "Latched opaque tank lid", "thickness": "thin" },
+          { "id": "inlet_zone", "label": "Inlet valve and float arm", "thickness": "medium" },
+          { "id": "overflow_gap", "label": "Overflow lip above waterline", "thickness": "thin" },
+          { "id": "water", "label": "Stored clean water reserve", "thickness": "thick" },
+          { "id": "sediment", "label": "Bottom grit below outlet", "thickness": "thin" }
+        ],
+        "notes": {
+          "inlet_zone": "Close inlet valve before servicing float.",
+          "overflow_gap": "Clear margin prevents steady drip.",
+          "sediment": "Drain via washout port during cleaning."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Checking overflow alignment, debris, and modern compact floats",
+      "body": "Traditional long-arm brass ballcocks are rugged and repairable, though their brass arms can corrode or need gentle adjustment via a built-in thumbscrew rather than rough bending. Modern compact equilibrium or diaphragm tank float valves take far less room inside smaller tanks, close quietly without water-hammer thumps, and resist slamming when street supply surges back on.\n\nWhile the lid is open, shine a torch across the clean water surface without dropping anything inside. Check for floating insects, sand blankets on the floor, or slimy green film along the walls—clear signs the lid gasket or overflow screen needs tightening and a scheduled tank cleaning is due. Also check that the incoming supply pipe and outlet unions outside the tank are well clipped so wind and pump vibration never crack the plastic tank wall around the bulkhead."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Ballcock",
+          "original": "Mechanical float valve",
+          "meaning": "A tank inlet valve operated by a buoyant hollow sphere at the end of a lever arm that closes when water reaches full level."
+        },
+        {
+          "term": "Waterlogged float",
+          "original": "Sinking float ball",
+          "meaning": "A cracked hollow float ball that has partly filled with water, losing buoyancy so the tank overfills continuously."
+        },
+        {
+          "term": "Equilibrium float valve",
+          "original": "Compact diaphragm float valve",
+          "meaning": "A modern space-saving tank inlet valve that shuts off smoothly and quietly even under fluctuating incoming pressure."
+        },
+        {
+          "term": "Inlet isolation valve",
+          "original": "Tank feed shut-off valve",
+          "meaning": "The shut-off valve mounted on the supply pipe just before a storage tank so the float valve can be serviced dry."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Only inspect roof tanks where safe stairs, guardrails, and dry footing exist; hire a professional for awkward or unprotected heights.",
+    "Lifting the float arm gently separates a low adjustment or waterlogged ball from grit or a worn internal valve washer.",
+    "Always close the tank inlet isolation valve and brace the bulkhead with a counter-hold spanner before servicing a float valve.",
+    "Set shut-off well below the overflow pipe, keep the overflow screened (never capped), and latch the opaque lid tightly afterwards."
+  ],
+  "exercise": {
+    "title": "Run a safe tank-top lid, overflow, and float inspection",
+    "steps": [
+      "Only if your storage tank sits in a safely accessible location (ground level or a flat roof with permanent stairs and solid parapet walls), check your footing and locate the tank inlet isolation valve first.",
+      "Inspect the outside overflow pipe for an intact insect screen and confirm whether any water is dripping from it while the tank is full.",
+      "Open the inspection lid calmly, set it flat out of the wind, and look inside without forcing the float arm—checking waterline distance below the overflow lip, float buoyancy, and water clarity.",
+      "Close and latch the inspection lid securely afterwards and record any weeping float, damaged lid seal, or missing inlet valve in your plumbing maintenance list."
+    ],
+    "doneWhen": "You have verified safe access, confirmed overflow screen and lid security, checked float shut-off clearance below the overflow, and logged any needed valve upkeep.",
+    "safety": [
+      "Skip physical roof access entirely if there are no permanent stairs, solid parapet walls, or dry non-slip footing; consult building management or a plumber instead.",
+      "Never lean over a roof edge, stand on a plastic tank shell, or touch nearby hot solar-heater pipes.",
+      "Close the tank inlet valve completely before loosening any nut or cap on a float valve."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Water is trickling steadily out of your roof tank overflow pipe. You lift the lid safely and gently raise the float arm slightly upward—and the incoming water immediately stops. What is the most likely issue?",
+      "options": [
+        "The internal rubber shut-off washer inside the float valve body has split apart",
+        "Street grit is wedged in the valve orifice and blocking full closure",
+        "The float sits too high, the arm sags, or the hollow ball is waterlogged",
+        "The external tank inlet isolation valve is leaking past its internal ball seat"
+      ],
+      "answer": 2,
+      "explanation": "Because lifting the arm stops the flow completely, the valve seal itself works—the float is simply failing to reach shut-off height before water hits the overflow."
+    },
+    {
+      "id": "q2",
+      "question": "What must you ALWAYS do before unscrewing a roof-tank float ball or opening the float valve body?",
+      "options": [
+        "Drain the entire storage tank through the bottom washout valve until the floor is dry",
+        "Close the tank inlet isolation valve firmly and verify incoming flow has stopped",
+        "Cap the tank overflow pipe so no splashing water runs down the roof wall",
+        "Switch off the indoor water heater and open every downstairs hot tap to drop pressure"
+      ],
+      "answer": 1,
+      "explanation": "Closing the inlet valve first prevents full street inflow from spraying out or overflowing when you remove the float ball or open the valve."
+    },
+    {
+      "id": "q3",
+      "question": "When replacing a float valve mounted through the wall of a polyethylene roof tank, why should you brace the bulkhead fitting with a back-up spanner?",
+      "options": [
+        "So the float arm stays pointing straight across the centre of the tank during tightening",
+        "So PTFE tape wrapped on the tapered inlet thread cannot shred into the drinking water",
+        "So the external inlet isolation valve does not vibrate open while you turn the collar",
+        "So turning force does not spin the bulkhead, twist its gasket, or crack the tank wall"
+      ],
+      "answer": 3,
+      "explanation": "Unbraced twisting breaks the bulkhead wall seal and stresses sun-exposed plastic tank walls."
+    },
+    {
+      "id": "q4",
+      "question": "A homeowner notices their roof tank sits on a high open steel stand near an unguarded roof edge during windy, damp weather. What is the right decision?",
+      "options": [
+        "Wait for safe conditions and hire a qualified plumber equipped for height work",
+        "Have a helper steady a household step ladder beside the stand while you reach up",
+        "Shut off the street valve downstairs and climb onto the tank frame while it dries",
+        "Tie a safety line to the roof-tank overflow pipe before leaning across the stand"
+      ],
+      "answer": 0,
+      "explanation": "Personal safety always comes first; elevated or unguarded roof locations require proper access equipment and trained professionals."
+    },
+    {
+      "id": "q5",
+      "question": "When you shake a hollow plastic tank float ball gently, you hear water sloshing inside it. What does this mean?",
+      "options": [
+        "Condensation has formed normally inside the warm tank and can be ignored safely",
+        "The ball is weighted with ballast fluid at the factory to steady ripples on fill",
+        "A pinhole leak has waterlogged the ball, so it needs replacing for buoyancy",
+        "The float arm needs bending slightly downward to push the ball deeper under water"
+      ],
+      "answer": 2,
+      "explanation": "Float balls must stay hollow and air-filled for buoyancy; trapped water weighs the ball down so the valve stays partly open."
+    }
+  ]
+}

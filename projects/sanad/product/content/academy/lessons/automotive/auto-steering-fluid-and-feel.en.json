@@ -1,0 +1,190 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons, you learned how the steering system links your hands to the front tyres and how uneven tyre edge wear can hint at alignment or steering trouble. You also practised identifying fluid reservoirs under a cold bonnet using the owner manual. Now you will learn how hydraulic and electric power steering systems differ and how to recognise early steering warning signs before control is compromised.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Power steering makes parking effortless while keeping highway control calm and precise. Modern cars use either a traditional belt-driven hydraulic system with a fluid reservoir, an electro-hydraulic pump, or—on most newer vehicles—fully electric power steering (EPS) with no fluid at all. Knowing which system your car has stops you hunting for a non-existent cap and helps you spot early faults promptly.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Telling hydraulic power steering apart from electric power steering",
+      "body": "Check your owner manual's under-bonnet map first to see whether your car fits Hydraulic Power Steering (HPS) or Electric Power Steering (EPS). On HPS, a belt-driven pump pushes fluid through hoses to a steering rack, and you will see a small translucent reservoir bearing a steering-wheel cap icon.\n\nBy contrast, Electric Power Steering (EPS)—now fitted to most newer cars and hybrids—eliminates belts, hydraulic pumps, hoses, and fluid completely. An electric motor on the column or rack provides smooth torque-sensed assistance, and faults trigger an amber or red steering-wheel dashboard icon.\n\nIf you DO have a hydraulic reservoir, read its cold level from outside on flat ground and NEVER pour generic fluid in—always match the exact manufacturer hydraulic or approved ATF code so rubber rack seals do not swell and leak."
+    },
+    {
+      "type": "text",
+      "heading": "Identifying steering heaviness, whining noises, and excess play early",
+      "body": "Healthy steering turns smoothly with even weight, centres naturally after turns, and tracks straight on flat roads. Noticeable changes warrant prompt inspection.\n\nOn hydraulic steering, loud groaning or whining on turns—especially near full lock—signals low fluid, air drawn through a leaking suction hose, or a slipping belt. Foamy reservoir fluid confirms air ingress, while oily steering-rack boots signal leaking internal seals.\n\nOn electric steering, sudden heavy steering with a red or amber steering warning light signals lost electrical assist from a battery, charging, sensor, or motor fault. In both systems, watch for excessive free play, knocking when rocking the wheel, an off-centre wheel, or strong pulling. Check even front tyre pressures first, and stop safely for workshop recovery if steering ever binds or loses precision."
+    },
+    {
+      "type": "diagram",
+      "heading": "Hydraulic versus electric power steering components",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "eps-wheel", "label": "Steering wheel + sensor", "kind": "sensor" },
+            { "id": "eps-motor", "label": "Electric assist motor", "kind": "control" },
+            { "id": "eps-rack", "label": "Steering rack to tyres", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "eps-wheel", "to": "eps-motor", "label": "Torque signal", "kind": "signal" },
+            { "from": "eps-motor", "to": "eps-rack", "label": "Direct assist", "kind": "mechanical" }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "hps-pump", "label": "Belt pump + fluid tank", "kind": "source" },
+            { "id": "hps-hose", "label": "High-pressure rubber hoses", "kind": "part" },
+            { "id": "hps-rack", "label": "Hydraulic steering rack", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "hps-pump", "to": "hps-hose", "label": "Fluid flow", "kind": "water" },
+            { "from": "hps-hose", "to": "hps-rack", "label": "Hydraulic assist", "kind": "mechanical" }
+          ]
+        },
+        "reason": "Electric power steering uses a torque sensor and electric motor with no fluid reservoir, whereas hydraulic steering uses a belt-driven pump, fluid tank, and pressure hoses."
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe owner check sequence for steering health",
+      "items": [
+        "Open your owner manual to confirm whether your vehicle uses Electric Power Steering (EPS, no fluid) or Hydraulic Power Steering (HPS, with a reservoir and exact fluid code).",
+        "Check that both front tyres are cold-inflated evenly to the vehicle placard before blaming the steering system for pulling or heaviness.",
+        "On a cold parked hydraulic car, inspect the steering fluid reservoir markings from outside and look along accessible hoses for oily wetness or weeping clamps.",
+        "On an electric steering car, watch the steering-wheel warning icon during the ignition bulb-check and confirm it switches off cleanly after starting.",
+        "Book a qualified workshop inspection promptly if you experience sudden steering heaviness, whining on turns, excess steering play, knocking, or an illuminated steering warning lamp."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Verifying in the owner manual whether your car has EPS (fluid-free) or HPS (specific fluid) before looking under the bonnet.",
+        "Avoiding holding the steering wheel forced hard against full left or right lock for long seconds, which stresses hydraulic pumps and hoses.",
+        "Checking front tyre pressures and tread wear first whenever steering starts pulling to one side.",
+        "Having loose steering feel, knocking tie-rod ends, or red steering warnings inspected promptly by a workshop."
+      ],
+      "bad": [
+        "Pouring random power steering fluid or brake fluid into a hydraulic steering reservoir without checking the exact manual code.",
+        "Mistaking the brake fluid reservoir for a steering fluid tank on an electric-steering car that has no steering reservoir.",
+        "Driving normally when power steering assistance cuts out unexpectedly or the steering binds in turns.",
+        "Ignoring oily leaking rack boots or whining noises until the steering pump runs dry and seizes."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Steering is a primary vehicle-control system. Never drive a car whose steering feels bound, catches mid-turn, displays a red steering warning light, or has sudden severe free play—pull over safely and arrange professional recovery. Never confuse the brake fluid reservoir with a power steering tank."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Electric Power Steering (EPS)",
+          "original": "Electric Power Steering",
+          "meaning": "A fluid-free steering assist system using an electric motor and torque sensor mounted on the steering column or rack."
+        },
+        {
+          "term": "Steering rack",
+          "original": "Rack-and-pinion steering gear",
+          "meaning": "The geared mechanical bar linking the steering column to the front wheel hubs through inner and outer tie rods."
+        },
+        {
+          "term": "Rack bellows (boot)",
+          "original": "Steering rack rubber dust boot",
+          "meaning": "The accordion-shaped rubber sleeve sealing each end of the steering rack to keep grit out and grease or fluid inside."
+        },
+        {
+          "term": "Steering free play",
+          "original": "Excessive steering wheel play",
+          "meaning": "Unwanted slack where the steering wheel turns slightly left or right before the front road wheels begin to move."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Check your owner manual first to know whether your vehicle uses fluid-free Electric Power Steering (EPS) or Hydraulic Power Steering (HPS).",
+    "Hydraulic systems rely on exact factory-specified fluid and dry hoses; whining or foamy fluid points to low fluid or air leaks.",
+    "Electric systems rely on a healthy battery and charging system and display a steering-wheel warning icon when faults occur.",
+    "Check even front tyre pressures first for mild pulling, and book immediate workshop inspection for binding, excess play, leaks, or red steering warnings."
+  ],
+  "exercise": {
+    "title": "Identify your steering system and check baseline feel",
+    "steps": [
+      "Open your vehicle's owner manual to the Specifications and Under-Bonnet chapters and confirm whether your car uses Electric Power Steering (EPS) or Hydraulic Power Steering (HPS).",
+      "With the engine switched off and cold, inspect under the bonnet: if HPS, locate the steering-wheel-icon reservoir and read its external cold mark; if EPS, confirm there is no steering fluid reservoir so you never mistake the brake reservoir.",
+      "Turn the ignition to ON (without starting) to locate the dashboard steering-wheel warning symbol during the bulb-check.",
+      "Record your steering type, exact hydraulic fluid specification (if applicable), and any front tyre or steering-feel observations in your maintenance notebook."
+    ],
+    "doneWhen": "You have confirmed whether your car uses EPS or HPS, verified the under-bonnet layout without opening any caps, and noted the dashboard steering warning symbol.",
+    "safety": [
+      "Keep the engine off and cold when opening the bonnet to locate reservoirs.",
+      "Do not unscrew the brake fluid cap or mix up fluid reservoirs during this identification check.",
+      "Park safely on level ground with the parking brake firmly engaged throughout."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Looking under the bonnet of a newer hatchback, you find no power steering fluid reservoir and confirm none appears in the owner manual. Why?",
+      "options": [
+        "The steering fluid reservoir sits hidden beneath the front bumper wheel liner",
+        "The car uses fluid-free Electric Power Steering driven by an electric assist motor",
+        "The hydraulic steering rack shares its fluid directly from the brake reservoir",
+        "Compact front-wheel-drive cars rely strictly on manual steering without assist"
+      ],
+      "answer": 1,
+      "explanation": "Most modern cars fit Electric Power Steering (EPS), eliminating hydraulic pumps, hoses, and steering fluid reservoirs entirely."
+    },
+    {
+      "id": "q2",
+      "question": "On a car with Hydraulic Power Steering, a loud whining groan rises during parking turns and the reservoir fluid looks low and frothy. What does this indicate?",
+      "options": [
+        "The steering rack has been freshly flushed and is venting normal air pockets",
+        "The belt tensioner is too tight and whipping normal fluid into light bubbles",
+        "Low fluid and air being drawn in through a leak, needing a prompt workshop check",
+        "An electric assist motor drawing excessive current during tight parking turns"
+      ],
+      "answer": 2,
+      "explanation": "Air entering a low hydraulic circuit creates foam and causes the steering pump to whine loudly; running the pump dry damages it quickly."
+    },
+    {
+      "id": "q3",
+      "question": "Before assuming a mild steady pull to the left means a broken steering rack, what quick owner check comes first?",
+      "options": [
+        "Check cold pressures and wear on both front tyres for uneven inflation",
+        "Turn the steering wheel repeatedly lock-to-lock to bleed the steering rack",
+        "Swap the left and right shock absorber top mounts inside the engine bay",
+        "Check whether the electric power steering fuse is rated for heavy loads"
+      ],
+      "answer": 0,
+      "explanation": "One underinflated front tyre creates extra rolling drag and immediately pulls the steering toward that side."
+    },
+    {
+      "id": "q4",
+      "question": "Why should you avoid holding a hydraulic power steering wheel forced tightly against full left or right lock for long seconds?",
+      "options": [
+        "Full-lock stops switch off the alternator briefly to protect the drive belt",
+        "Holding full lock bends the outer rubber rack bellows and pops their clamps",
+        "End stops force steering fluid backward through the radiator cooling tubes",
+        "Peak relief pressure creates heavy heat and strain on the pump and hoses"
+      ],
+      "answer": 3,
+      "explanation": "Backing the wheel off a tiny fraction from hard full lock relieves peak hydraulic pressure and extends pump and hose life."
+    },
+    {
+      "id": "q5",
+      "question": "While driving an Electric Power Steering car, the red steering-wheel warning lights up and the wheel suddenly becomes very heavy. What should you do?",
+      "options": [
+        "Switch the ignition off while rolling so the electric motor resets cleanly",
+        "Hold the wheel firmly, slow smoothly, pull over safely, and call for help",
+        "Top up the small hydraulic reservoir near the bulkhead at the next stop",
+        "Keep driving at motorway speed because EPS assist is needed only to park"
+      ],
+      "answer": 1,
+      "explanation": "Manual mechanical steering remains connected if EPS fails, but steering effort rises dramatically; pulling over safely without switching off the key while moving (which could lock the steering column) is essential."
+    }
+  ]
+}

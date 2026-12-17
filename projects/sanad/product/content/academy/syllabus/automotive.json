@@ -1,0 +1,1348 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "slug": "automotive",
+      "levels": [
+        {
+          "level": 1,
+          "modules": [
+            {
+              "slug": "auto-l1-basics",
+              "title": {
+                "en": "Safety and How a Car Works",
+                "ar": "السلامة وكيف تعمل السيارة"
+              },
+              "summary": {
+                "en": "Work safely around a parked car, recognise its main assemblies, read dashboard warnings, and locate vehicle documentation.",
+                "ar": "العمل بأمان حول السيارة المتوقفة، والتعرف على أجزائها الرئيسية، وفهم إشارات التحذير في لوحة العدادات، وإيجاد وثائق المركبة."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-workshop-safety",
+                  "title": {
+                    "en": "Workshop Safety Around Vehicles",
+                    "ar": "سلامة العمل حول السيارات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Prepare a level, well-ventilated work area before touching a vehicle",
+                      "ar": "تجهيز مكان عمل مستوٍ وجيد التهوية قبل البدء بأي فحص للسيارة"
+                    },
+                    {
+                      "en": "Explain why wheel chocks and axle stands are essential whenever lifting a car",
+                      "ar": "توضيح أهمية مصدات العجلات وحوامل المحور عند رفع السيارة"
+                    },
+                    {
+                      "en": "Recognise hot surfaces, moving belts, and chemical hazards under the bonnet",
+                      "ar": "تمييز الأسطح الساخنة والسيور المتحركة ومخاطر السوائل أسفل غطاء المحرك"
+                    }
+                  ],
+                  "requires": [],
+                  "minutes": 12
+                },
+                {
+                  "slug": "auto-main-car-parts",
+                  "title": {
+                    "en": "The Main Parts of a Car and What They Do",
+                    "ar": "الأجزاء الرئيسية في السيارة ووظيفة كل منها"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Locate the main under-bonnet components safely on a cold engine",
+                      "ar": "تحديد مواقع المكونات الرئيسية أسفل غطاء المحرك بأمان عندما يكون المحرك باردًا"
+                    },
+                    {
+                      "en": "Describe how the engine, drivetrain, brakes, steering, and electrical system work together",
+                      "ar": "وصف كيفية تكامل عمل المحرك ونظام نقل الحركة والمكابح والتوجيه والنظام الكهربائي"
+                    },
+                    {
+                      "en": "Distinguish routine check points from assemblies that require specialist equipment",
+                      "ar": "التمييز بين نقاط الفحص الدورية والأنظمة التي تتطلب معدات متخصصة"
+                    }
+                  ],
+                  "requires": ["auto-workshop-safety"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "auto-dashboard-warning-lights",
+                  "title": {
+                    "en": "Reading Dashboard Warning Lights",
+                    "ar": "فهم إشارات التحذير في لوحة العدادات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell the difference between red stop-now warnings and amber service alerts",
+                      "ar": "التمييز بين التحذيرات الحمراء التي تستوجب التوقف الفوري والتنبيهات الصفراء للصيانة"
+                    },
+                    {
+                      "en": "Decide when to pull over safely versus when to schedule an inspection",
+                      "ar": "تحديد متى يجب التوقف الآمن فورًا ومتى يكفي حجز موعد للفحص"
+                    }
+                  ],
+                  "requires": ["auto-main-car-parts"],
+                  "minutes": 12
+                },
+                {
+                  "slug": "auto-vehicle-id-and-manuals",
+                  "title": {
+                    "en": "Finding Your VIN, Labels, and Owner Manual",
+                    "ar": "إيجاد رقم الهيكل والملصقات وكتيّب المالك"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Locate the vehicle identification number, build plate, and under-bonnet specification stickers",
+                      "ar": "تحديد موقع رقم الهيكل ولوحة البيانات وملصقات المواصفات أسفل غطاء المحرك"
+                    },
+                    {
+                      "en": "Use the owner manual index to verify exact fluid types, capacities, and fuse layouts",
+                      "ar": "استخدام فهرس كتيّب المالك للتحقق من أنواع السوائل وسعاتها ومخططات الفيوزات"
+                    }
+                  ],
+                  "requires": ["auto-main-car-parts"],
+                  "minutes": 12
+                }
+              ]
+            },
+            {
+              "slug": "auto-l1-routine-checks",
+              "title": {
+                "en": "Everyday Owner Checks",
+                "ar": "الفحوصات اليومية لمالك السيارة"
+              },
+              "summary": {
+                "en": "Inspect fluids, tyres, wipers, exterior lights, and early warning signs using the vehicle handbook.",
+                "ar": "فحص السوائل والإطارات والمساحات والأنوار الخارجية وعلامات التحذير المبكرة بالاعتماد على كتيّب السيارة."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-fluid-level-checks",
+                  "title": {
+                    "en": "Checking Oil, Coolant, and Washer Fluid",
+                    "ar": "فحص مستوى الزيت وسائل التبريد وماء المساحات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Read dipsticks and translucent reservoirs accurately on level ground",
+                      "ar": "قراءة مقياس الزيت والخزانات الشفافة بدقة على أرض مستوية"
+                    },
+                    {
+                      "en": "Match replacement fluids to the exact specification in the owner manual",
+                      "ar": "مطابقة السوائل البديلة مع المواصفة المذكورة في كتيّب المالك"
+                    }
+                  ],
+                  "requires": ["auto-main-car-parts"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "auto-tyre-inspection",
+                  "title": {
+                    "en": "Reading Tyre Condition and Wear Patterns",
+                    "ar": "فحص حالة الإطارات وأنماط التآكل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Spot uneven tread wear, sidewall cracks, and embedded objects early",
+                      "ar": "اكتشاف التآكل غير المتساوي وتشققات الجدار الجانبي والأجسام العالقة مبكرًا"
+                    },
+                    {
+                      "en": "Find the recommended pressure placard on the vehicle door pillar or fuel flap",
+                      "ar": "إيجاد ملصق ضغط الإطارات الموصى به على قائم الباب أو غطاء الوقود"
+                    }
+                  ],
+                  "requires": ["auto-workshop-safety"],
+                  "minutes": 12
+                },
+                {
+                  "slug": "auto-lights-and-wipers",
+                  "title": {
+                    "en": "Checking Exterior Lights and Wiper Blades",
+                    "ar": "فحص الأنوار الخارجية وشفرات المساحات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Perform a complete walk-around check of headlights, indicators, and brake lights",
+                      "ar": "تنفيذ فحص شامل للمصابيح الأمامية والإشارات وأضواء المكابح"
+                    },
+                    {
+                      "en": "Identify streaking wiper blades and safe replacement clip styles",
+                      "ar": "تمييز شفرات المساحات التالفة وأنواع مشابك التثبيت الآمنة"
+                    }
+                  ],
+                  "requires": ["auto-main-car-parts"],
+                  "minutes": 10
+                },
+                {
+                  "slug": "auto-leaks-sounds-smells",
+                  "title": {
+                    "en": "Spotting Leaks, Unusual Noises, and Smells Early",
+                    "ar": "رصد التسربات والأصوات والروائح غير المعتادة مبكرًا"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify common vehicle leaks by colour, texture, and position under the car",
+                      "ar": "تمييز التسربات الشائعة في السيارة من خلال اللون والملمس والموقع أسفل المركبة"
+                    },
+                    {
+                      "en": "Describe new noises and odours clearly so a mechanic can reproduce the symptom",
+                      "ar": "وصف الأصوات والروائح الجديدة بوضوح لتمكين الفني من تتبع العطل"
+                    }
+                  ],
+                  "requires": ["auto-fluid-level-checks", "auto-dashboard-warning-lights"],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "auto-l1-powertrain-foundations",
+              "title": {
+                "en": "Engine and Transmission Fundamentals",
+                "ar": "أساسيات المحرك وناقل الحركة"
+              },
+              "summary": {
+                "en": "Understand how an engine creates power, how air and fuel flow through it, and how transmissions deliver motion to the wheels.",
+                "ar": "فهم كيفية توليد المحرك للقدرة، وتدفق الهواء والوقود بداخله، وكيف ينقل ناقل الحركة القوة إلى العجلات."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-four-stroke-engine-basics",
+                  "title": {
+                    "en": "How a Four-Stroke Engine Makes Power",
+                    "ar": "كيف يولّد المحرك رباعي الأشواط القدرة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain the four strokes of intake, compression, power, and exhaust in order",
+                      "ar": "شرح الأشواط الأربعة بالترتيب: السحب والانضغاط والقدرة والعادم"
+                    },
+                    {
+                      "en": "Describe the roles of pistons, valves, crankshaft, and camshaft in keeping timing synchronised",
+                      "ar": "وصف دور المكابس والصمامات وعمود المرفق وعمود الكامات في الحفاظ على التوقيت المتزامن"
+                    }
+                  ],
+                  "requires": ["auto-main-car-parts"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "auto-fuel-air-exhaust-path",
+                  "title": {
+                    "en": "How Air, Fuel, and Exhaust Move Through a Car",
+                    "ar": "مسار الهواء والوقود والعادم داخل السيارة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Trace incoming air from the intake grille through the filter and throttle to the cylinders",
+                      "ar": "تتبع مسار الهواء من فتحة السحب عبر الفلتر والخانق إلى الأسطوانات"
+                    },
+                    {
+                      "en": "Explain how fuel delivery and exhaust after-treatment keep the engine clean and efficient",
+                      "ar": "توضيح كيف يحافظ إمداد الوقود ومعالجة العادم على نظافة المحرك وكفاءته"
+                    }
+                  ],
+                  "requires": ["auto-four-stroke-engine-basics"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "auto-transmission-drivetrain-basics",
+                  "title": {
+                    "en": "Manual, Automatic, and Drivetrain Layouts Explained",
+                    "ar": "شرح ناقل الحركة اليدوي والأوتوماتيكي وتوزيع الدفع"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare how manual clutches, conventional automatics, and continuously variable transmissions transfer torque",
+                      "ar": "المقارنة بين كيفية نقل العزم في القابض اليدوي وناقل الحركة الأوتوماتيكي التقليدي وناقل الحركة المتغير باستمرار"
+                    },
+                    {
+                      "en": "Distinguish front-wheel, rear-wheel, and all-wheel drive layouts and their maintenance differences",
+                      "ar": "التمييز بين الدفع الأمامي والخلفي والرباعي والفروق الأساسية في صيانتها"
+                    }
+                  ],
+                  "requires": ["auto-four-stroke-engine-basics"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "auto-belts-hoses-visual-check",
+                  "title": {
+                    "en": "Inspecting Drive Belts and Engine Hoses Visually",
+                    "ar": "الفحص البصري لسيور المحرك والخراطيم"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise glazing, fraying, and cracking on serpentine drive belts on a stationary cold engine",
+                      "ar": "تمييز التلميع والتنسيل والتشقق في سيور المحرك عندما يكون المحرك باردًا ومتوقفًا"
+                    },
+                    {
+                      "en": "Spot soft, swollen, brittle, or weeping hoses before they split on the road",
+                      "ar": "اكتشاف الخراطيم اللينة أو المنتفخة أو المتصلبة أو المتسربة قبل انفجارها على الطريق"
+                    }
+                  ],
+                  "requires": ["auto-workshop-safety", "auto-main-car-parts"],
+                  "minutes": 12
+                }
+              ]
+            },
+            {
+              "slug": "auto-l1-chassis-electrical-basics",
+              "title": {
+                "en": "Tyres, Tools, Airbags, and High-Voltage Boundaries",
+                "ar": "الإطارات والأدوات وحدود الوسائد الهوائية والجهد العالي"
+              },
+              "summary": {
+                "en": "Read tyre sidewall codes, choose basic automotive hand tools safely, and recognise no-touch high-risk systems.",
+                "ar": "قراءة رموز جدار الإطار، واختيار الأدوات اليدوية الأساسية بأمان، وتمييز الأنظمة عالية الخطورة التي يمنع العبث بها."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-tyre-sidewall-and-pressure",
+                  "title": {
+                    "en": "Reading Tyre Markings and Checking Cold Pressure",
+                    "ar": "قراءة رموز الإطارات وفحص الضغط البارد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Decode tyre size, load index, speed rating, and manufacturing date code on the sidewall",
+                      "ar": "فهم رموز مقاس الإطار ومؤشر الحمل ورمز السرعة وتاريخ الصنع على الجدار الجانبي"
+                    },
+                    {
+                      "en": "Check cold tyre pressure accurately using a gauge and the vehicle placard",
+                      "ar": "فحص ضغط الإطارات وهي باردة بدقة باستخدام مقياس الضغط وملصق السيارة"
+                    }
+                  ],
+                  "requires": ["auto-tyre-inspection", "auto-vehicle-id-and-manuals"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "auto-basic-hand-tools-fasteners",
+                  "title": {
+                    "en": "Essential Automotive Hand Tools and Fasteners",
+                    "ar": "الأدوات اليدوية الأساسية والمثبتات في صيانة السيارات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Select the correct socket, spanner, or screwdriver profile to avoid rounding bolts and clips",
+                      "ar": "اختيار الحبة أو المفتاح أو المفك المناسب لتجنب إتلاف رؤوس البراغي والمشابك"
+                    },
+                    {
+                      "en": "Recognise common automotive fasteners including hex bolts, Torx screws, and plastic trim clips",
+                      "ar": "تمييز المثبتات الشائعة في السيارات مثل البراغي السداسية ومسامير توركس ومشابك الديكور البلاستيكية"
+                    }
+                  ],
+                  "requires": ["auto-workshop-safety"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "auto-high-risk-systems-awareness",
+                  "title": {
+                    "en": "Airbags, Hybrid High Voltage, and Other No-Touch Zones",
+                    "ar": "الوسائد الهوائية والجهد العالي الهجين ومناطق منع العبث"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify visual warnings for yellow SRS airbag wiring, orange high-voltage cables, and pressurised circuits",
+                      "ar": "تمييز العلامات البصرية لأسلاك الوسائد الهوائية الصفراء وكابلات الجهد العالي البرتقالية والدوائر المضغوطة"
+                    },
+                    {
+                      "en": "Explain why these systems require certified technicians and specialist isolation procedures",
+                      "ar": "توضيح سبب تطلب هذه الأنظمة فنيين معتمدين وإجراءات عزل متخصصة"
+                    }
+                  ],
+                  "requires": ["auto-workshop-safety", "auto-main-car-parts"],
+                  "minutes": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "modules": [
+            {
+              "slug": "auto-l2-basic-servicing",
+              "title": {
+                "en": "Scheduled Maintenance Basics",
+                "ar": "أساسيات الصيانة الدورية"
+              },
+              "summary": {
+                "en": "Replace air and cabin filters, plan an oil service cleanly, care for the battery, and follow service schedules.",
+                "ar": "تبديل فلاتر الهواء والمقصورة، والتخطيط لتغيير الزيت بنظافة، والعناية بالبطارية، واتباع جداول الصيانة."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-air-cabin-filters",
+                  "title": {
+                    "en": "Replacing Engine Air and Cabin Filters",
+                    "ar": "تبديل فلتر هواء المحرك وفلتر المقصورة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how clogged filters affect airflow, comfort, and fuel economy",
+                      "ar": "توضيح أثر انسداد الفلاتر على تدفق الهواء والراحة واستهلاك الوقود"
+                    },
+                    {
+                      "en": "Fit a replacement filter in the correct airflow direction and reseal the housing",
+                      "ar": "تركيب الفلتر الجديد باتجاه التدفق الصحيح وإحكام إغلاق غطائه"
+                    }
+                  ],
+                  "requires": ["auto-fluid-level-checks"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "auto-oil-service-principles",
+                  "title": {
+                    "en": "Oil and Filter Service Principles",
+                    "ar": "مبادئ تغيير زيت المحرك والفلتر"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Prepare drain pans, new crush washers, and manual specifications before draining oil",
+                      "ar": "تجهيز حوض التصريف والحشية الجديدة ومواصفات الكتيّب قبل تفريغ الزيت"
+                    },
+                    {
+                      "en": "Store and dispose of used oil and filters responsibly",
+                      "ar": "تخزين الزيت المستعمل والفلتر القديم والتخلص منهما بطريقة مسؤولة"
+                    }
+                  ],
+                  "requires": ["auto-workshop-safety", "auto-fluid-level-checks"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "auto-battery-care",
+                  "title": {
+                    "en": "Battery Inspection and Safe Jump-Starting",
+                    "ar": "فحص البطارية والتشغيل الآمن بكابلات الاشتراك"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Inspect battery terminals, hold-down clamps, and case condition safely",
+                      "ar": "فحص أقطاب البطارية ومثبتها وحالة جسمها بأمان"
+                    },
+                    {
+                      "en": "Follow the correct connection and disconnection sequence for jump leads",
+                      "ar": "اتباع التسلسل الصحيح لتوصيل وفصل كابلات الاشتراك"
+                    }
+                  ],
+                  "requires": ["auto-workshop-safety", "auto-main-car-parts"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "auto-service-schedules-logs",
+                  "title": {
+                    "en": "Following Maintenance Schedules and Fluid Specs",
+                    "ar": "اتباع جداول الصيانة الدورية ومواصفات السوائل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare normal and severe driving schedules in the owner manual to plan timely maintenance",
+                      "ar": "المقارنة بين جداول القيادة العادية والشاقة في كتيّب المالك لتخطيط الصيانة في وقتها"
+                    },
+                    {
+                      "en": "Record dates, odometer readings, and part specifications in a clean vehicle service log",
+                      "ar": "تدوين التواريخ وقراءات العداد ومواصفات القطع في سجل صيانة منظم للسيارة"
+                    }
+                  ],
+                  "requires": ["auto-vehicle-id-and-manuals", "auto-fluid-level-checks"],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "auto-l2-brakes-cooling",
+              "title": {
+                "en": "Brakes, Vehicle Lifting, and Cooling Essentials",
+                "ar": "أساسيات المكابح ورفع السيارة ونظام التبريد"
+              },
+              "summary": {
+                "en": "Understand safe vehicle lifting and wheel changing, brake wear inspection, tyre rotation planning, and cooling system health.",
+                "ar": "فهم رفع السيارة وتبديل العجلات بأمان، وفحص تآكل المكابح، وتخطيط تدوير الإطارات، وسلامة نظام التبريد."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-wheel-change-safety",
+                  "title": {
+                    "en": "Safe Wheel Removal and Refitting",
+                    "ar": "فك وتركيب العجلة بأمان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Locate manufacturer-approved jacking points and support the car properly",
+                      "ar": "تحديد نقاط الرفع المعتمدة من الشركة المصنّعة وتدعيم السيارة بشكل سليم"
+                    },
+                    {
+                      "en": "Tighten wheel fasteners in a star pattern and verify using a torque wrench and manual spec",
+                      "ar": "شدّ براغي العجلة بنمط نجمي والتحقق منها بمفتاح العزم وفق مواصفة الكتيّب"
+                    }
+                  ],
+                  "requires": ["auto-workshop-safety", "auto-tyre-inspection"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "auto-brake-wear-inspection",
+                  "title": {
+                    "en": "Inspecting Brake Pads, Discs, and Hoses",
+                    "ar": "فحص تيل المكابح والأقراص والخراطيم"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify worn pads, scored discs, and cracked flexible brake hoses visually",
+                      "ar": "تمييز تآكل التيل وتخدد الأقراص وتشقق خراطيم المكابح المرنة بالفحص البصري"
+                    },
+                    {
+                      "en": "Recognise spongy pedal or fluid leak symptoms that require stopping immediately",
+                      "ar": "التعرف على أعراض الدواسة الإسفنجية أو تسرب السائل التي تستوجب التوقف فورًا"
+                    }
+                  ],
+                  "requires": ["auto-wheel-change-safety"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "auto-cooling-system-health",
+                  "title": {
+                    "en": "How the Cooling System Prevents Overheating",
+                    "ar": "كيف يمنع نظام التبريد ارتفاع حرارة المحرك"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Trace coolant circulation through the radiator, thermostat, pump, and heater core",
+                      "ar": "تتبع دورة سائل التبريد عبر المبرد والثرموستات والمضخة ومبادل التدفئة"
+                    },
+                    {
+                      "en": "Spot swollen hoses, crusty seepage marks, and thermostat failure symptoms",
+                      "ar": "رصد انتفاخ الخراطيم وآثار التهريب وأعراض عطل الثرموستات"
+                    }
+                  ],
+                  "requires": ["auto-fluid-level-checks"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "auto-tyre-rotation-spare-care",
+                  "title": {
+                    "en": "Tyre Rotation Patterns and Spare Wheel Readiness",
+                    "ar": "أنماط تدوير الإطارات وجاهزية الإطار الاحتياطي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Match tyre rotation patterns to directional tyres, non-directional tyres, and drivetrain layout",
+                      "ar": "مطابقة أنماط تدوير الإطارات مع الإطارات الموجهة وغير الموجهة ونظام الدفع"
+                    },
+                    {
+                      "en": "Inspect a spare tyre, repair kit, and roadside tools so they are ready before a puncture happens",
+                      "ar": "فحص الإطار الاحتياطي وعدة الإصلاح وأدوات الطريق لضمان جاهزيتها قبل حدوث بنشر"
+                    }
+                  ],
+                  "requires": ["auto-tyre-sidewall-and-pressure", "auto-wheel-change-safety"],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "auto-l2-electrical-lighting",
+              "title": {
+                "en": "Vehicle Electrical Circuits, Fuses, and Lighting",
+                "ar": "الدوائر الكهربائية والفيوزات والإنارة في السيارة"
+              },
+              "summary": {
+                "en": "Understand fuses, relays, earth returns, exterior bulb replacement, and wiper-washer maintenance safely.",
+                "ar": "فهم الفيوزات والمرحلات وخطوط التأريض وتبديل المصابيح الخارجية وصيانة المساحات والغاسلات بأمان."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-fuses-relays-basics",
+                  "title": {
+                    "en": "Understanding Vehicle Fuses and Relays",
+                    "ar": "فهم الفيوزات والمرحلات في السيارة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Use the fuse chart to locate a circuit fuse and spot a blown metal link safely",
+                      "ar": "استخدام مخطط الفيوزات لتحديد فيوز الدائرة وتمييز السلك المنصهر بأمان"
+                    },
+                    {
+                      "en": "Explain why a replacement fuse must match the exact rating and why relays switch heavy loads",
+                      "ar": "توضيح سبب وجوب مطابقة الفيوز البديل لنفس التصنيف ودور المرحلات في تشغيل الأحمال العالية"
+                    }
+                  ],
+                  "requires": ["auto-battery-care"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "auto-bulb-lens-replacement",
+                  "title": {
+                    "en": "Replacing Exterior Bulbs and Caring for Headlight Lenses",
+                    "ar": "تبديل المصابيح الخارجية والعناية بعدسات الأنوار الأمامية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Replace accessible exterior bulbs safely without touching halogen glass with bare fingers",
+                      "ar": "تبديل المصابيح الخارجية المتاحة بأمان دون لمس زجاج مصابيح الهالوجين بالأصابع العارية"
+                    },
+                    {
+                      "en": "Distinguish owner-serviceable bulbs from sealed LED or high-voltage discharge headlight units",
+                      "ar": "التمييز بين المصابيح القابلة للتبديل بواسطة المالك ووحدات الليد المغلقة أو مصابيح التفريغ عالية الجهد"
+                    }
+                  ],
+                  "requires": ["auto-lights-and-wipers", "auto-fuses-relays-basics"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "auto-chassis-ground-connections",
+                  "title": {
+                    "en": "How Vehicle Power Feeds and Earth Returns Work",
+                    "ar": "كيف تعمل خطوط التغذية والتأريض في هيكل السيارة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how the vehicle metal body acts as the return path back to the negative battery terminal",
+                      "ar": "توضيح كيف يعمل الهيكل المعدني للسيارة كمسار عودة للتيار نحو القطب السالب للبطارية"
+                    },
+                    {
+                      "en": "Spot corroded, loose, or painted-over earth straps that cause dim lights or strange electrical faults",
+                      "ar": "اكتشاف وصلات التأريض المتآكلة أو المرتخية التي تسبب ضعف الإنارة أو أعطالًا كهربائية غريبة"
+                    }
+                  ],
+                  "requires": ["auto-battery-care", "auto-fuses-relays-basics"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "auto-wiper-washer-servicing",
+                  "title": {
+                    "en": "Replacing Wiper Blades and Clearing Washer Nozzles",
+                    "ar": "تبديل شفرات المساحات وتنظيف فوهات الغسيل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Protect the windscreen glass and swap wiper blades cleanly using the correct connector style",
+                      "ar": "حماية زجاج السيارة الأمامي وتبديل شفرات المساحات بنظافة وفق نوع المشبك المناسب"
+                    },
+                    {
+                      "en": "Clear blocked washer jets and check washer lines for splits or loose joints",
+                      "ar": "تسليك فوهات الغسيل المسدودة وفحص خراطيم الغسيل لاكتشاف التشققات أو الوصلات المفكوكة"
+                    }
+                  ],
+                  "requires": ["auto-lights-and-wipers"],
+                  "minutes": 12
+                }
+              ]
+            },
+            {
+              "slug": "auto-l2-drivetrain-suspension-care",
+              "title": {
+                "en": "Transmission, Steering, and Suspension Care",
+                "ar": "العناية بناقل الحركة والتوجيه ونظام التعليق"
+              },
+              "summary": {
+                "en": "Recognise early clutch, transmission, steering, and suspension wear so minor faults are addressed before they become unsafe.",
+                "ar": "التعرف المبكر على علامات تآكل القابض وناقل الحركة والتوجيه والتعليق لمعالجة الأعطال البسيطة قبل أن تصبح خطرة."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-transmission-clutch-health",
+                  "title": {
+                    "en": "Caring for Manual Clutches and Automatic Transmissions",
+                    "ar": "العناية بالقابض اليدوي وناقل الحركة الأوتوماتيكي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise early signs of clutch wear, harsh shifting, or transmission fluid leaks",
+                      "ar": "تمييز العلامات المبكرة لتآكل القابض أو خشونة التبديل أو تسرب زيت ناقل الحركة"
+                    },
+                    {
+                      "en": "Check whether a transmission has an owner dipstick or requires sealed-unit workshop servicing",
+                      "ar": "التحقق مما إذا كان ناقل الحركة يحتوي على مقياس زيت للمالك أم يتطلب صيانة مغلقة في الورشة"
+                    }
+                  ],
+                  "requires": ["auto-transmission-drivetrain-basics", "auto-fluid-level-checks"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "auto-steering-fluid-and-feel",
+                  "title": {
+                    "en": "Understanding Power Steering Systems and Early Warning Signs",
+                    "ar": "فهم أنظمة التوجيه المعزز وعلامات التحذير المبكرة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell the difference between hydraulic power steering and electric power steering under the bonnet",
+                      "ar": "التمييز بين نظام التوجيه الهيدروليكي ونظام التوجيه الكهربائي أسفل غطاء المحرك"
+                    },
+                    {
+                      "en": "Identify steering heaviness, whining noises, or excess play that warrant prompt workshop inspection",
+                      "ar": "تمييز ثقل المقود أو أصوات الأنين أو الفضاوة الزائدة التي تستدعي فحصًا سريعًا في الورشة"
+                    }
+                  ],
+                  "requires": ["auto-main-car-parts", "auto-tyre-inspection"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "auto-suspension-visual-check",
+                  "title": {
+                    "en": "Spotting Shock Absorber Leaks, Torn Boots, and Worn Mounts",
+                    "ar": "رصد تسرب ممتصات الصدمات وتمزق الأغطية المطاطية وتآكل القواعد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Inspect visible shock bodies, rubber dust boots, and coil springs safely from outside the wheel arch",
+                      "ar": "فحص أجسام ممتصات الصدمات والأغطية المطاطية والنوابض المرئية بأمان من خارج قوس العجلة"
+                    },
+                    {
+                      "en": "Explain why torn CV boots and leaking dampers should be repaired before deeper component wear occurs",
+                      "ar": "توضيح سبب ضرورة إصلاح تمزق أغطية العكوس وتسرب ممتصات الصدمات قبل تفاقم تلف المكونات"
+                    }
+                  ],
+                  "requires": ["auto-workshop-safety", "auto-tyre-inspection"],
+                  "minutes": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "modules": [
+            {
+              "slug": "auto-l3-fault-diagnosis",
+              "title": {
+                "en": "Structured Automotive Fault Diagnosis",
+                "ar": "التشخيص المنهجي لأعطال السيارات"
+              },
+              "summary": {
+                "en": "Read OBD trouble codes in context, separate fuel and ignition issues, diagnose charging faults, and apply multimeter checks.",
+                "ar": "قراءة رموز الأعطال في سياقها، والتمييز بين أعطال الوقود والإشعال، وتشخيص أعطال الشحن، واستخدام جهاز القياس المتعدد."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-obd-codes-context",
+                  "title": {
+                    "en": "Using Trouble Codes Without Guessing Parts",
+                    "ar": "استخدام رموز الأعطال دون تبديل عشوائي للقطع"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why a fault code points to a circuit or symptom rather than a guaranteed bad part",
+                      "ar": "توضيح سبب دلالة رمز العطل على دائرة أو عرض وليس بالضرورة قطعة تالفة"
+                    },
+                    {
+                      "en": "Combine live data, visual checks, and service procedures before ordering components",
+                      "ar": "الجمع بين البيانات الحية والفحص البصري وإجراءات الصيانة قبل طلب القطع"
+                    }
+                  ],
+                  "requires": ["auto-dashboard-warning-lights", "auto-battery-care"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "auto-starting-charging-faults",
+                  "title": {
+                    "en": "Diagnosing No-Crank and Charging Problems",
+                    "ar": "تشخيص أعطال عدم الدوران ونظام الشحن"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate weak battery, poor earth strap, starter, and alternator symptoms logically",
+                      "ar": "الفصل المنطقي بين أعراض ضعف البطارية وسوء التأريض وبادئ التشغيل والمولد"
+                    },
+                    {
+                      "en": "Check belt tension, cable corrosion, and fuse integrity before replacing assemblies",
+                      "ar": "فحص شد السير وتآكل الكابلات وسلامة الفيوزات قبل استبدال الوحدات"
+                    }
+                  ],
+                  "requires": ["auto-battery-care", "auto-chassis-ground-connections"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "auto-misfire-intake-leaks",
+                  "title": {
+                    "en": "Understanding Engine Misfires and Air Leaks",
+                    "ar": "فهم تقطيع المحرك وتسربات الهواء"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Describe how air, fuel, compression, and spark interact in each cylinder",
+                      "ar": "وصف تفاعل الهواء والوقود والانضغاط والشرارة داخل كل أسطوانة"
+                    },
+                    {
+                      "en": "Spot split intake boots, loose vacuum hoses, and fouled ignition components",
+                      "ar": "اكتشاف تشقق خراطيم السحب وانفلات أنابيب التخلخل وتلف مكونات الإشعال"
+                    }
+                  ],
+                  "requires": ["auto-air-cabin-filters", "auto-obd-codes-context"],
+                  "minutes": 20
+                },
+                {
+                  "slug": "auto-multimeter-voltage-drop",
+                  "title": {
+                    "en": "Using a Multimeter for Continuity and Voltage Drop Checks",
+                    "ar": "استخدام جهاز القياس المتعدد لفحص الاستمرارية وهبوط الجهد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Choose safe meter settings for low-voltage automotive circuits and protect delicate control units",
+                      "ar": "اختيار إعدادات جهاز القياس الآمنة لدوائر السيارة منخفضة الجهد وحماية وحدات التحكم الحساسة"
+                    },
+                    {
+                      "en": "Explain why voltage drop testing under load finds corroded connections that resistance checks miss",
+                      "ar": "توضيح سبب كشف اختبار هبوط الجهد تحت الحمل للوصلات المتآكلة التي قد لا يظهرها فحص المقاومة"
+                    }
+                  ],
+                  "requires": ["auto-chassis-ground-connections", "auto-starting-charging-faults"],
+                  "minutes": 20
+                }
+              ]
+            },
+            {
+              "slug": "auto-l3-chassis-drivetrain",
+              "title": {
+                "en": "Suspension, Steering, and Braking Systems",
+                "ar": "أنظمة التعليق والتوجيه والمكابح"
+              },
+              "summary": {
+                "en": "Diagnose suspension noises, wheel bearings, and CV joints, understand steering geometry, and recognise hydraulic brake service boundaries.",
+                "ar": "تشخيص أصوات نظام التعليق ورولمانات العجلات والعكوس، وفهم هندسة التوجيه، ومعرفة حدود صيانة المكابح الهيدروليكية."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-suspension-wear-signs",
+                  "title": {
+                    "en": "Diagnosing Clunks, Bounces, and Worn Bushings",
+                    "ar": "تشخيص أصوات الطقطقة والاهتزاز وتآكل الجلب"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Match common road noises to shock absorbers, drop links, bushings, and ball joints",
+                      "ar": "ربط أصوات الطريق الشائعة بممتصات الصدمات وأعمدة التوازن والجلب والمفاصل الكروية"
+                    },
+                    {
+                      "en": "Explain why compressed coil springs pose a severe injury hazard without specialist presses",
+                      "ar": "توضيح خطورة نوابض التعليق المضغوطة دون مكابس متخصصة"
+                    }
+                  ],
+                  "requires": ["auto-wheel-change-safety", "auto-suspension-visual-check"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "auto-steering-alignment-basics",
+                  "title": {
+                    "en": "Steering Feel and Wheel Alignment",
+                    "ar": "إحساس التوجيه وميزان العجلات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Connect pulling, off-centre steering, and edge tyre wear to alignment angles",
+                      "ar": "ربط انحراف السيارة وميلان المقود وتآكل حواف الإطارات بزوايا الميزان"
+                    },
+                    {
+                      "en": "Know which worn parts must be replaced before a workshop alignment can hold",
+                      "ar": "معرفة القطع المتآكلة التي يجب تبديلها قبل إجراء ميزان العجلات في الورشة"
+                    }
+                  ],
+                  "requires": ["auto-tyre-inspection", "auto-suspension-wear-signs"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "auto-brake-hydraulics-overview",
+                  "title": {
+                    "en": "Brake Hydraulics, ABS, and Fluid Service",
+                    "ar": "النظام الهيدروليكي للمكابح ومانع الانغلاق وسائل المكابح"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why brake fluid absorbs moisture over time and needs periodic renewal",
+                      "ar": "توضيح سبب امتصاص سائل المكابح للرطوبة مع الوقت وحاجته للتبديل الدوري"
+                    },
+                    {
+                      "en": "Understand how ABS wheel speed sensors work and when specialist bleeding tools are needed",
+                      "ar": "فهم عمل حساسات سرعة العجلات في مانع الانغلاق ومتى يلزم استخدام أدوات تنفيس متخصصة"
+                    }
+                  ],
+                  "requires": ["auto-brake-wear-inspection"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "auto-wheel-bearings-cv-joints",
+                  "title": {
+                    "en": "Diagnosing Wheel Bearing Hum and CV Joint Clicks",
+                    "ar": "تشخيص طنين رولمانات العجلات وطقطقة العكوس"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish speed-dependent wheel bearing hum from tyre tread roar and turning CV joint clicks",
+                      "ar": "التمييز بين طنين رولمان العجلة المرتبط بالسرعة وضجيج الإطارات وطقطقة العكوس عند الالتفاف"
+                    },
+                    {
+                      "en": "Explain why hub bearings and drive axle nuts require factory procedures and torque verification",
+                      "ar": "توضيح سبب تطلب رولمانات المحور وصواميل الأعمدة لإجراءات مصنعية والتحقق من العزم"
+                    }
+                  ],
+                  "requires": ["auto-suspension-wear-signs", "auto-transmission-drivetrain-basics"],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "auto-l3-cooling-engine-diagnostics",
+              "title": {
+                "en": "Overheating, Fuel Delivery, and Emission Faults",
+                "ar": "تشخيص ارتفاع الحرارة ونظام الوقود والانبعاثات"
+              },
+              "summary": {
+                "en": "Trace overheating causes systematically, understand fuel injection and spark systems, and interpret emission fault behaviour.",
+                "ar": "تتبع أسباب ارتفاع حرارة المحرك بمنهجية، وفهم أنظمة حقن الوقود والإشعال، وتفسير سلوك أعطال الانبعاثات."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-overheating-diagnosis",
+                  "title": {
+                    "en": "Diagnosing Engine Overheating and Coolant Loss",
+                    "ar": "تشخيص ارتفاع حرارة المحرك وفقدان سائل التبريد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate airflow, fan, thermostat, circulation, and external leak causes of overheating",
+                      "ar": "الفصل بين أسباب ارتفاع الحرارة المرتبطة بتدفق الهواء والمروحة والثرموستات والدوران والتسرب الخارجي"
+                    },
+                    {
+                      "en": "Recognise warning signs of internal head-gasket coolant loss that need immediate workshop testing",
+                      "ar": "التعرف على علامات فقدان سائل التبريد الداخلي عبر وجه الرأس التي تستدعي فحصًا فوريًا في الورشة"
+                    }
+                  ],
+                  "requires": ["auto-cooling-system-health", "auto-belts-hoses-visual-check"],
+                  "minutes": 20
+                },
+                {
+                  "slug": "auto-fuel-ignition-diagnostics",
+                  "title": {
+                    "en": "Tracing Fuel Supply and Spark Ignition Problems",
+                    "ar": "تتبع مشاكل إمداد الوقود وشرارة الإشعال"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare no-start and rough-running clues caused by weak spark versus starved fuel delivery",
+                      "ar": "المقارنة بين مؤشرات عدم التشغيل والاهتزاز الناتجة عن ضعف الشرارة مقابل ضعف إمداد الوقود"
+                    },
+                    {
+                      "en": "Follow fire-safety and fuel-pressure precautions before working near fuel lines or ignition coils",
+                      "ar": "اتباع احتياطات السلامة من الحريق وضغط الوقود قبل الاقتراب من خطوط الوقود أو ملفات الإشعال"
+                    }
+                  ],
+                  "requires": ["auto-fuel-air-exhaust-path", "auto-misfire-intake-leaks"],
+                  "minutes": 20
+                },
+                {
+                  "slug": "auto-sensors-emissions-overview",
+                  "title": {
+                    "en": "Oxygen Sensors, Catalytic Converters, and Emissions Checks",
+                    "ar": "حساسات الأكسجين ودبة التلوث وفحوصات الانبعاثات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how upstream and downstream oxygen sensors monitor fuel mixture and converter efficiency",
+                      "ar": "توضيح كيف تراقب حساسات الأكسجين الأمامية والخلفية خليط الوقود وكفاءة المحول الحفاز"
+                    },
+                    {
+                      "en": "Identify root engine faults such as misfires or oil burning that damage catalytic converters",
+                      "ar": "تحديد الأعطال الجذرية في المحرك مثل التقطيع أو حرق الزيت التي تتلف المحول الحفاز"
+                    }
+                  ],
+                  "requires": ["auto-obd-codes-context", "auto-fuel-air-exhaust-path"],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "auto-l3-transmission-driveline",
+              "title": {
+                "en": "Transmission and Driveline Fault Analysis",
+                "ar": "تحليل أعطال ناقل الحركة ومنظومة الدفع"
+              },
+              "summary": {
+                "en": "Distinguish clutch, automatic gearbox, and driveline symptoms and plan accurate mechanical diagnosis.",
+                "ar": "التمييز بين أعراض القابض وناقل الحركة الأوتوماتيكي ومنظومة الدفع والتخطيط لتشخيص ميكانيكي دقيق."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-manual-clutch-diagnosis",
+                  "title": {
+                    "en": "Diagnosing Clutch Slip, Drag, and Hydraulic Release Faults",
+                    "ar": "تشخيص انزلاق القابض وثقل التعشيق وأعطال التحرير الهيدروليكي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate worn friction-disc slip from hydraulic cylinder air or leak problems by pedal feel",
+                      "ar": "الفصل بين انزلاق قرص الاحتكاك المتآكل ومشاكل الهواء أو التسرب في الأسطوانات الهيدروليكية من إحساس الدواسة"
+                    },
+                    {
+                      "en": "Recognise release bearing and dual-mass flywheel noises that require gearbox removal",
+                      "ar": "تمييز أصوات رولمان التحرير والحدافة المزدوجة التي تتطلب فك صندوق التروس في الورشة"
+                    }
+                  ],
+                  "requires": ["auto-transmission-clutch-health"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "auto-automatic-shift-symptoms",
+                  "title": {
+                    "en": "Interpreting Automatic Transmission Shift Delays and Fluid Health",
+                    "ar": "تفسير تأخر تبديل السرعات وحالة زيت ناقل الحركة الأوتوماتيكي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Connect delayed engagement, flare between gears, and shudder to fluid, sensor, or internal wear causes",
+                      "ar": "ربط تأخر التعشيق وارتفاع الدوران بين التبديلات والاهتزاز بحالة الزيت أو الحساسات أو التآكل الداخلي"
+                    },
+                    {
+                      "en": "Explain why matching exact manufacturer transmission fluid and temperature procedures is critical",
+                      "ar": "توضيح أهمية مطابقة مواصفة زيت ناقل الحركة المصنعية وإجراءات الفحص بدرجة الحرارة المحددة"
+                    }
+                  ],
+                  "requires": ["auto-transmission-clutch-health", "auto-obd-codes-context"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "auto-driveline-vibrations-differentials",
+                  "title": {
+                    "en": "Separating Tyre Imbalance from Driveshaft and Differential Noise",
+                    "ar": "التمييز بين عدم ترصيص الإطارات وأصوات أعمدة الدوران والدفرنس"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare vibration patterns by road speed, acceleration, and coasting to narrow the source",
+                      "ar": "مقارنة أنماط الاهتزاز حسب سرعة الطريق والتسارع والانسياب لتضييق مصدر العطل"
+                    },
+                    {
+                      "en": "Spot differential seal leaks and universal-joint play during structured underbody inspections",
+                      "ar": "رصد تسرب صوف الدفرنس والفضاوة في الصليبات أثناء الفحوصات المنهجية أسفل المركبة"
+                    }
+                  ],
+                  "requires": ["auto-tyre-rotation-spare-care", "auto-wheel-bearings-cv-joints"],
+                  "minutes": 16
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "modules": [
+            {
+              "slug": "auto-l4-service-documentation",
+              "title": {
+                "en": "Workshop Standards and Service Documentation",
+                "ar": "معايير الورش وتوثيق الصيانة"
+              },
+              "summary": {
+                "en": "Work strictly from factory service manuals, wiring diagrams, fastener standards, and verifiable inspection records.",
+                "ar": "العمل بدقة وفق كتيّبات الصيانة المصنعية ومخططات التوصيل ومعايير المثبتات وسجلات الفحص الموثّقة."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-reading-factory-manuals",
+                  "title": {
+                    "en": "Navigating Factory Service Procedures and Specs",
+                    "ar": "قراءة إجراءات ومواصفات كتيّبات الصيانة المصنعية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Verify vehicle identification codes, engine variants, and build dates before selecting a procedure",
+                      "ar": "التحقق من رقم الهيكل وطراز المحرك وتاريخ الصنع قبل اختيار إجراء الصيانة"
+                    },
+                    {
+                      "en": "Follow tightening sequences, one-time-use fastener notices, and clearance tables accurately",
+                      "ar": "اتباع تسلسل الشد وتنبيهات البراغي أحادية الاستخدام وجداول الخلوص بدقة"
+                    }
+                  ],
+                  "requires": ["auto-obd-codes-context"],
+                  "minutes": 20
+                },
+                {
+                  "slug": "auto-wiring-diagram-reading",
+                  "title": {
+                    "en": "Reading Automotive Wiring Diagrams",
+                    "ar": "قراءة المخططات الكهربائية للسيارات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Trace power feeds, relays, connectors, and earth points across schematic pages",
+                      "ar": "تتبع خطوط التغذية والمرحلات والفيش ونقاط التأريض عبر صفحات المخطط"
+                    },
+                    {
+                      "en": "Plan non-destructive connector checks without damaging terminal pins",
+                      "ar": "التخطيط لفحص الوصلات دون إتلاف دبابيس المقابس"
+                    }
+                  ],
+                  "requires": ["auto-starting-charging-faults", "auto-multimeter-voltage-drop"],
+                  "minutes": 22
+                },
+                {
+                  "slug": "auto-inspection-records",
+                  "title": {
+                    "en": "Building Reliable Maintenance and Fault Histories",
+                    "ar": "بناء سجلات صيانة وأعطال موثوقة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Record parts, measurements, and test results so recurring issues are solved faster",
+                      "ar": "تدوين القطع والقياسات ونتائج الفحوصات لتسريع حل الأعطال المتكررة"
+                    },
+                    {
+                      "en": "Prepare clear hand-off notes when referring complex faults to a specialist workshop",
+                      "ar": "إعداد ملاحظات تسليم واضحة عند إحالة الأعطال المعقدة إلى ورشة متخصصة"
+                    }
+                  ],
+                  "requires": ["auto-reading-factory-manuals"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "auto-fastener-torque-thread-standards",
+                  "title": {
+                    "en": "Fastener Grades, Torque-to-Yield Bolts, and Thread Care",
+                    "ar": "درجات البراغي ومسامير الشد الزاوي والعناية بالأسنان اللولبية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Interpret metric and imperial bolt strength markings and recognise single-use torque-to-yield fasteners",
+                      "ar": "قراءة علامات متانة البراغي المترية والإمبراطورية وتمييز مسامير الشد الزاوي أحادية الاستخدام"
+                    },
+                    {
+                      "en": "Explain how thread cleanliness, lubricants, and calibrated torque wrenches affect clamping force",
+                      "ar": "توضيح أثر نظافة الأسنان اللولبية والمزلقات ومعايرة مفتاح العزم على قوة التثبيت"
+                    }
+                  ],
+                  "requires": ["auto-basic-hand-tools-fasteners", "auto-reading-factory-manuals"],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "auto-l4-modern-safety-limits",
+              "title": {
+                "en": "High-Voltage Hybrids, Airbags, and Refrigerant Safety",
+                "ar": "سلامة السيارات الهجينة عالية الجهد والوسائد الهوائية وغاز التبريد"
+              },
+              "summary": {
+                "en": "Recognise specialist training boundaries for hybrid high-voltage, airbags, refrigerant circuits, and driver-assistance sensors.",
+                "ar": "معرفة حدود التدريب المختص لأنظمة السيارات الهجينة عالية الجهد والوسائد الهوائية وغاز التكييف وحساسات مساعدة السائق."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-hybrid-ev-boundaries",
+                  "title": {
+                    "en": "Hybrid and Electric Vehicle High-Voltage Boundaries",
+                    "ar": "حدود السلامة في السيارات الهجينة والكهربائية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify high-voltage orange cabling and components that must never be opened without certification",
+                      "ar": "تمييز الكابلات البرتقالية عالية الجهد والمكونات التي يمنع فتحها دون تأهيل معتمد"
+                    },
+                    {
+                      "en": "Understand safe owner-level checks versus accredited high-voltage technician work",
+                      "ar": "التفريق بين الفحوصات الآمنة للمالك والأعمال المقتصرة على فني الجهد العالي المعتمد"
+                    }
+                  ],
+                  "requires": ["auto-workshop-safety", "auto-wiring-diagram-reading"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "auto-srs-airbag-caution",
+                  "title": {
+                    "en": "Supplemental Restraint and Airbag Safety",
+                    "ar": "السلامة مع أنظمة الوسائد الهوائية وأحزمة الشد المسبق"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise yellow SRS wiring and pyrotechnic inflator hazards during interior work",
+                      "ar": "تمييز أسلاك الوسائد الهوائية الصفراء ومخاطر وحدات النفخ أثناء الأعمال الداخلية"
+                    },
+                    {
+                      "en": "Explain why SRS faults require manufacturer procedures and trained technicians",
+                      "ar": "توضيح سبب تطلب أعطال الوسائد الهوائية إجراءات الشركة المصنّعة وفنيين مدرّبين"
+                    }
+                  ],
+                  "requires": ["auto-reading-factory-manuals"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "auto-ac-refrigerant-rules",
+                  "title": {
+                    "en": "Vehicle Air Conditioning and Refrigerant Rules",
+                    "ar": "تكييف السيارة وقواعد التعامل مع غاز التبريد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand why pressurised refrigerant circuits must never be vented to the air",
+                      "ar": "فهم سبب منع تفريغ دوائر غاز التبريد المضغوطة في الهواء"
+                    },
+                    {
+                      "en": "Separate safe cabin-filter and airflow checks from licensed A/C recovery service",
+                      "ar": "الفصل بين فحص فلتر المقصورة وتدفق الهواء وبين خدمة سحب وتعبئة الغاز المرخّصة"
+                    }
+                  ],
+                  "requires": ["auto-air-cabin-filters"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "auto-adas-calibration-awareness",
+                  "title": {
+                    "en": "Driver-Assistance Sensors and Post-Repair Calibration Limits",
+                    "ar": "حساسات أنظمة مساعدة السائق وحدود المعايرة بعد الإصلاح"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Locate windscreen cameras, grille radars, and bumper ultrasonic sensors that affect steering and braking aids",
+                      "ar": "تحديد مواقع كاميرات الزجاج الأمامي ورادارات الشبكة وحساسات الصدامات المؤثرة في أنظمة التوجيه والكبح المساعدة"
+                    },
+                    {
+                      "en": "Explain which glass, suspension, or body repairs require specialist calibration before returning a car to service",
+                      "ar": "توضيح الإصلاحات في الزجاج أو التعليق أو الهيكل التي تتطلب معايرة مختصة قبل إعادة السيارة إلى الطريق"
+                    }
+                  ],
+                  "requires": ["auto-steering-alignment-basics", "auto-reading-factory-manuals"],
+                  "minutes": 16
+                }
+              ]
+            },
+            {
+              "slug": "auto-l4-advanced-diagnostics",
+              "title": {
+                "en": "Advanced Electrical and Network Diagnostics",
+                "ar": "تشخيص الأنظمة الكهربائية وشبكات الاتصال المتقدمة"
+              },
+              "summary": {
+                "en": "Plan parasitic battery draw tests, understand vehicle CAN networks, and isolate intermittent faults systematically.",
+                "ar": "التخطيط لفحوصات تهريب شحن البطارية، وفهم شبكات الاتصال داخل السيارة، وعزل الأعطال المتقطعة بمنهجية."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-parasitic-draw-testing",
+                  "title": {
+                    "en": "Tracing Parasitic Battery Drain Without Guessing",
+                    "ar": "تتبع تهريب شحن البطارية دون تخمين"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain module sleep cycles and why waking a car during testing distorts draw measurements",
+                      "ar": "توضيح دورات خمول وحدات التحكم وسبب تشويه القياس عند إيقاظ السيارة أثناء الفحص"
+                    },
+                    {
+                      "en": "Use non-intrusive fuse voltage-drop checks and wiring diagrams to isolate a wakeful circuit",
+                      "ar": "استخدام فحص هبوط الجهد على الفيوزات والمخططات الكهربائية لعزل الدائرة المستهلكة للشحن"
+                    }
+                  ],
+                  "requires": ["auto-multimeter-voltage-drop", "auto-wiring-diagram-reading"],
+                  "minutes": 20
+                },
+                {
+                  "slug": "auto-can-bus-network-basics",
+                  "title": {
+                    "en": "How Vehicle Control Modules Communicate Over CAN Networks",
+                    "ar": "كيف تتواصل وحدات التحكم في السيارة عبر شبكة CAN"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Describe how twisted-pair network lines let engine, brake, and body modules share sensor data",
+                      "ar": "وصف كيف تتيح أسلاك الشبكة المجدولة لوحدات المحرك والمكابح والهيكل تبادل بيانات الحساسات"
+                    },
+                    {
+                      "en": "Interpret widespread lost-communication trouble codes by checking power, grounds, and shared connectors first",
+                      "ar": "تفسير رموز فقدان الاتصال المتعددة عبر فحص التغذية والتأريض والوصلات المشتركة أولًا"
+                    }
+                  ],
+                  "requires": ["auto-obd-codes-context", "auto-wiring-diagram-reading"],
+                  "minutes": 20
+                },
+                {
+                  "slug": "auto-intermittent-fault-strategy",
+                  "title": {
+                    "en": "Isolating Intermittent Electrical and Drivability Faults",
+                    "ar": "عزل الأعطال الكهربائية وأعطال القيادة المتقطعة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Log temperature, moisture, load, and vibration patterns to reproduce intermittent faults reliably",
+                      "ar": "توثيق ظروف الحرارة والرطوبة والحمل والاهتزاز لإعادة إظهار الأعطال المتقطعة بموثوقية"
+                    },
+                    {
+                      "en": "Use freeze-frame data and safe harness inspection to narrow intermittent failures without replacing good parts",
+                      "ar": "استخدام بيانات اللقطة المجمدة وفحص الضفائر بأمان لتضييق الأعطال المتقطعة دون تبديل قطع سليمة"
+                    }
+                  ],
+                  "requires": ["auto-misfire-intake-leaks", "auto-wiring-diagram-reading"],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "auto-l4-vehicle-assessment",
+              "title": {
+                "en": "Comprehensive Vehicle Inspection and Repair Planning",
+                "ar": "الفحص الشامل للمركبة وتخطيط الإصلاح"
+              },
+              "summary": {
+                "en": "Conduct structured pre-purchase and safety inspections, assess major engine health clues, and verify finished repairs.",
+                "ar": "إجراء الفحوصات المنهجية للسلامة وما قبل الشراء، وتقييم مؤشرات صحة المحرك الكبرى، والتحقق من جودة الإصلاحات المنجزة."
+              },
+              "lessons": [
+                {
+                  "slug": "auto-pre-purchase-safety-inspection",
+                  "title": {
+                    "en": "Performing a Structured Pre-Purchase and Safety Inspection",
+                    "ar": "إجراء فحص منهجي للسلامة وما قبل الشراء"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Follow a repeatable cold-start, under-bonnet, body, and road-behaviour checklist",
+                      "ar": "اتباع قائمة فحص متكررة للتشغيل البارد وحجرة المحرك والهيكل وسلوك السيارة على الطريق"
+                    },
+                    {
+                      "en": "Separate cosmetic wear from structural corrosion, brake defects, and deferred major maintenance",
+                      "ar": "الفصل بين التآكل الشكلي والصدأ الإنشائي وعيوب المكابح والصيانات الكبرى المؤجلة"
+                    }
+                  ],
+                  "requires": ["auto-inspection-records", "auto-suspension-wear-signs", "auto-brake-wear-inspection"],
+                  "minutes": 20
+                },
+                {
+                  "slug": "auto-engine-mechanical-health",
+                  "title": {
+                    "en": "Assessing Engine Mechanical Health and Major Leak Risks",
+                    "ar": "تقييم الحالة الميكانيكية للمحرك ومخاطر التسربات الكبرى"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Interpret exhaust smoke colours, oil emulsion clues, and uneven cranking cadence safely",
+                      "ar": "تفسير ألوان دخان العادم ومؤشرات اختلاط الزيت بالسوائل وعدم انتظام صوت التدوير بأمان"
+                    },
+                    {
+                      "en": "Explain when workshop compression, leak-down, or cooling pressure tests are needed before spending on repairs",
+                      "ar": "توضيح متى تلزم فحوصات الضغط أو التسرب في الورشة قبل الإنفاق على الإصلاحات"
+                    }
+                  ],
+                  "requires": ["auto-overheating-diagnosis", "auto-oil-service-principles"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "auto-post-repair-verification",
+                  "title": {
+                    "en": "Post-Repair Quality Verification and Specialist Referral",
+                    "ar": "التحقق من جودة الإصلاح والإحالة إلى الورش المتخصصة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Verify fluid levels, fastener security, warning clears, and leak-free warm-up after routine service",
+                      "ar": "التحقق من مستويات السوائل وإحكام المثبتات وزوال التحذيرات وعدم وجود تسرب بعد الصيانة الدورية"
+                    },
+                    {
+                      "en": "Define clear stop criteria and hand-off documentation when work crosses into specialist territory",
+                      "ar": "وضع معايير توقف واضحة ووثائق تسليم دقيقة عندما تتجاوز المهمة نطاق العمل المنزلي إلى المختصين"
+                    }
+                  ],
+                  "requires": ["auto-inspection-records", "auto-reading-factory-manuals"],
+                  "minutes": 16
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

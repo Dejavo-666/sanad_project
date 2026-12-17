@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+# Tests the workflow engine with a scripted stand-in worker. Uses no AI and no quota.
+# Runs in a throwaway copy under .wt/, so real projects are not touched.
+set -uo pipefail
+SRC="$(cd "$(dirname "$0")/.." && pwd)"
+T="$SRC/.wt/selftest-$$"; mkdir -p "$T"; trap 'cd "$SRC"; rm -rf "$T"' EXIT
+cp -r "$SRC/scripts" "$SRC/templates" "$SRC/workflow.conf" "$SRC/.gitignore" "$SRC/.gitattributes" "$SRC/.github" "$T/"
+mkdir -p "$T/.claude/agents"; cp "$SRC/.claude/agents/supervisor.md" "$T/.claude/agents/"
+cd "$T" || exit 1
+export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=t@localhost GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=t@localhost
+git init -q -b main . && git add -A && git commit -qm start
+cat > scripts/workers/mock.sh <<'M'
+D="projects/demo/product"; P=.handoff/PROMPT.md
+grep -q MODE-CRASH $P && { echo "quota exceeded"; exit 7; }
+grep -q MODE-NOREPORT $P && exit 0
+[ -f "$WF_ROOT/slow" ] && sleep 3
+if grep -q 'MERGE CONFLICTS' $P; then printf 'both\n' > $D/shared.txt
+else grep -q MODE-SHARED-A $P && echo A > $D/shared.txt; grep -q MODE-SHARED-B $P && echo B > $D/shared.txt; fi
+grep -q MODE-OUTSIDE $P && echo bad >> workflow.conf && echo x > evil.txt
+grep -q MODE-SNEAKY $P && echo bad >> workflow.conf && git add -A && git -c user.name=x -c user.email=x@x commit -qm sneaky
+log="$D/log $(basename "$PWD").txt"; grep -q MODE-PLAIN $P && log="$D/log with space.txt"; echo round >> "$log"
+grep -q 'REVIEW OF YOUR EARLIER WORK' $P && echo fixed > $D/fixed.txt
+echo "did it" > .handoff/REPORT.md; echo "| 1 | x |" > .handoff/LOGBOOK.md
+M
+sed -i 's/^WORKER=.*/WORKER="mock"/; s/^MAX_REVIEWS=.*/MAX_REVIEWS="2"/' workflow.conf
+git add -A; git commit -qm cfg
+W="bash scripts/wf.sh"; pass=0; fail=0
+ok()  { if eval "$2" >/dev/null 2>"$T/err"; then pass=$((pass+1)); echo "ok    $1"; else fail=$((fail+1)); echo "FAIL  $1"; cat "$T/err"; fi; }
+no()  { ok "$1" "! { $2; }"; }
+task() { $W task demo "$1" >/dev/null; printf '# Title %s\n\nDepends on: %s\n\n%s\n' "$1" "${3:-none}" "$2" > "projects/demo/tasks/$1/BRIEF.md"; }
+review() { printf 'text\n\nVERDICT: %s\n' "$2" > "projects/demo/tasks/$1/round-$3/REVIEW.md"; }
+
+ok "apply sets supervisor model" 'sed -i "s/^SUPERVISOR_MODEL=.*/SUPERVISOR_MODEL=\"claude-fable-5-2\"/" workflow.conf; $W apply; grep -qx "model: claude-fable-5-2" .claude/agents/supervisor.md'
+git add -A; git commit -qm model
+ok "new project" '$W new demo'
+no "bad names refused" '$W new "../x"'
+task 01-a MODE-PLAIN
+no "blocked until accounts ready" '$W work demo 01-a'
+sed -i 's/^STATUS: .*/STATUS: READY/' projects/demo/ACCOUNTS.md
+no "blocked while plan has FILL-IN" '$W work demo 01-a'
+echo "# Plan" > projects/demo/PLAN.md
+task 02-b MODE-PLAIN 01-a
+no "dependency enforced" '$W work demo 02-b'
+ok "work round 1" '$W work demo 01-a'
+no "cannot work while awaiting review" '$W work demo 01-a'
+no "no verdict without a review" '$W verdict demo 01-a'
+no "product untouched before approval" 'test -f "projects/demo/product/log with space.txt"'
+review 01-a "maybe" 1; no "unclear verdict refused" '$W verdict demo 01-a'
+review 01-a "CHANGES REQUIRED" 1; ok "sent back" '$W verdict demo 01-a'
+ok "round 2 receives the review" '$W work demo 01-a && test -f .wt/demo-01-a/projects/demo/product/fixed.txt'
+review 01-a APPROVED 2; ok "approved and merged" '$W verdict demo 01-a && test -f projects/demo/product/fixed.txt && test ! -d .wt/demo-01-a'
+no "approved task is closed" '$W work demo 01-a'
+ok "dependent task now runs" '$W work demo 02-b'
+task 03-c MODE-CRASH; no "worker crash reported" '$W work demo 03-c'
+ok "crash recorded as failed" 'grep -q failed projects/demo/tasks/03-c/state'
+task 04-d MODE-NOREPORT; no "missing report rejected" '$W work demo 04-d'
+task 05-e MODE-OUTSIDE; ok "outside edits discarded" '$W work demo 05-e && test ! -e .wt/demo-05-e/evil.txt && ! grep -q bad .wt/demo-05-e/workflow.conf && grep -q Discarded projects/demo/tasks/05-e/round-1/RUN.log'
+task 06-f MODE-SNEAKY; no "outside commit rejected" '$W work demo 06-f'
+ok "outside commit removed" '! grep -q bad .wt/demo-06-f/workflow.conf'
+task 07-g MODE-SHARED-A; task 08-h MODE-SHARED-B; touch slow
+ok "two workers in parallel" '$W work demo 07-g & a=$!; $W work demo 08-h & b=$!; wait $a && wait $b'
+rm slow
+review 07-g APPROVED 1; ok "first overlapping task merges" '$W verdict demo 07-g'
+review 08-h APPROVED 1; ok "overlap detected" '$W verdict demo 08-h; grep -q conflict projects/demo/tasks/08-h/state'
+ok "overlap resolved in new round" '$W work demo 08-h'
+review 08-h APPROVED 2; ok "resolved task merges" '$W verdict demo 08-h && grep -q both projects/demo/product/shared.txt'
+for r in 1 2; do [ $r = 2 ] && $W work demo 05-e >/dev/null 2>&1; review 05-e "CHANGES REQUIRED" $r; $W verdict demo 05-e >/dev/null 2>&1; done
+ok "stops after MAX_REVIEWS" 'out="$($W work demo 05-e 2>&1)"; grep -q "Sent back 2 times" <<< "$out"'
+ok "--extra allows another round" '$W work demo 05-e --extra'
+ok "status page" '$W status demo | grep -q "3 of 8 tasks approved"'
+ok "everything committed" 'test -z "$(git status --porcelain -- projects scripts workflow.conf)"'
+# GitHub rounds (this copy has no GitHub to push to, so the upload fails after the prompt and job.env are written).
+task 09-i MODE-PLAIN; task 10-j MODE-PLAIN
+echo opencode-go/deepseek-v4.1-flash > projects/demo/tasks/09-i/SENIOR-TESTER; echo opencode-go/glm-5.3 > projects/demo/tasks/10-j/SENIOR-TESTER
+$W work demo 09-i --worker opencode --model opencode-go/deepseek-v4.1-flash --github >/dev/null 2>&1
+$W work demo 10-j --worker opencode --model opencode-go/glm-5.3 --github >/dev/null 2>&1
+ok "DeepSeek on GitHub may run wf-check" 'grep -q "MAY RUN ONE COMMAND: wf-check" projects/demo/tasks/09-i/round-1/PROMPT.md && grep -qx CHECKS=yes .wt/demo-09-i/.handoff/job.env'
+ok "other GitHub models run no command" 'grep -q "CANNOT RUN ANY COMMAND" projects/demo/tasks/10-j/round-1/PROMPT.md && ! grep -q wf-check projects/demo/tasks/10-j/round-1/PROMPT.md && grep -qx CHECKS=no .wt/demo-10-j/.handoff/job.env'
+ok "wf-check settings differ only by wf-check" '[ "$(diff scripts/workers/opencode.json scripts/workers/opencode-checks.json | grep "^[<>]" | grep -cv -e "git --version" -e "wf-check")" = 0 ]'
+ok "wf-check is allowed only in its own settings" 'grep -q "\"wf-check\": \"allow\"" scripts/workers/opencode-checks.json && ! grep -q wf-check scripts/workers/opencode.json'
+ok "DeepSeek tester on GitHub may run wf-check" 'grep -qx TESTER_CHECKS=yes .wt/demo-09-i/.handoff/job.env && grep -qx TESTER_CHECKS=no .wt/demo-10-j/.handoff/job.env'
+ok "tester rules cover both cases" 'grep -q "^## Running the checks" templates/TESTER-RULES.md && grep -q "^## When you cannot run the checks" templates/TESTER-RULES.md'
+# Report-only tester (academy lessons): the worker runs here, the tester and the checks on GitHub (a local bare repo here).
+git init -q --bare "$T/.wt/remote.git" && git remote add origin "$T/.wt/remote.git"
+task 11-k MODE-PLAIN; printf 'opencode-go/deepseek-v4.1-flash\nreport-only\n' > projects/demo/tasks/11-k/SENIOR-TESTER
+$W work demo 11-k >/dev/null 2>&1
+ok "report-only: worker is told a tester reads its work" 'grep -q "A TESTER READS YOUR WORK" projects/demo/tasks/11-k/round-1/PROMPT.md && ! grep -q "TESTS BY THE SENIOR TESTER" projects/demo/tasks/11-k/round-1/PROMPT.md'
+ok "report-only: round goes to GitHub by itself" 'grep -q "STATUS=\"github\"" projects/demo/tasks/11-k/state && git --git-dir="$T/.wt/remote.git" show cloud/demo/11-k/r1/start:.handoff/REPORT.md'
+ok "report-only: job.env asks for no worker and a report" 'j="$(git --git-dir="$T/.wt/remote.git" show cloud/demo/11-k/r1/start:.handoff/job.env)"; grep -qx WORKER=done <<< "$j" && grep -qx TESTER_MODE=report <<< "$j" && grep -qx TESTER_CHECKS=no <<< "$j"'
+gh="$T/.wt/gh"; git clone -q --branch cloud/demo/11-k/r1/start "$T/.wt/remote.git" "$gh/wt" 2>/dev/null
+bash scripts/github-round.sh worker "$T" "$gh/wt" "$gh/out" >/dev/null 2>&1
+ok "report-only: GitHub worker job runs nothing and passes the work on" 'grep -qx true "$gh/out/FINISHED" && [ "$(cat "$gh/out/WORK")" = "$(git --git-dir="$T/.wt/remote.git" rev-parse cloud/demo/11-k/r1/start^)" ] && [ -s "$gh/out/REPORT.md" ]'
+( cd "$gh/wt" && mkdir -p ../res && cp ../out/RUN.log ../out/EXIT ../out/REPORT.md ../out/LOGBOOK.md ../res/ && echo "# findings" > ../res/FINDINGS.md && printf -- "- \`npm run test\`: passed\nRESULT: PASSED\n" > ../res/PRECHECK.md &&
+  export GIT_INDEX_FILE="$gh/idx" && w="$(cat ../out/WORK)" && git read-tree "$w" &&
+  for f in ../res/*; do git update-index --add --cacheinfo "100644,$(git hash-object -w "$f"),.github-round/$(basename "$f")"; done &&
+  git push -q origin "$(git commit-tree "$(git write-tree)" -p "$w" -m result):refs/heads/cloud/demo/11-k/r1/result" ) >/dev/null 2>&1
+ok "report-only: collect brings back findings, ready for review" '$W collect demo 11-k && grep -q "STATUS=\"review\"" projects/demo/tasks/11-k/state && [ -s projects/demo/tasks/11-k/round-1/FINDINGS.md ] && grep -q "^RESULT: PASSED" projects/demo/tasks/11-k/round-1/PRECHECK.md'
+echo '{}' > .claude/settings.json; git add .claude/settings.json; git commit -qm settings
+ok "report-only: the cloud reviewer gets the lesson tester's findings" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "LESSON TESTER" <<< "$out" && ! grep -q "SENIOR TESTER" <<< "$out"'
+# Records on GitHub: a fresh copy of main (as on GitHub's machine) receives the review and approves, with no computer.
+rv="$T/.wt/rv"; git clone -q --branch cloud/demo/11-k/r1/records "$T/.wt/remote.git" "$rv" 2>/dev/null
+( cd "$rv" && printf 'ok\n\nVERDICT: APPROVED\n' > projects/demo/tasks/11-k/round-1/REVIEW.md && git add -A && git commit -qm review && git push -q origin HEAD:refs/heads/cloud/demo/11-k/r1/review ) >/dev/null 2>&1
+run="$T/.wt/run"; git clone -q --branch main "$T/.wt/remote.git" "$run" 2>/dev/null
+( cd "$run" && GITHUB_ACTIONS=true bash scripts/wf.sh gh-records demo ) > "$T/ghr.log" 2>&1
+ok "records on GitHub: the review is received and approved there, and main is pushed" 'git --git-dir="$T/.wt/remote.git" show main:projects/demo/tasks/11-k/state | grep -q "STATUS=\"approved\"" && git --git-dir="$T/.wt/remote.git" show main:projects/demo/tasks/11-k/round-1/REVIEW.md | grep -q APPROVED' 
+ok "records on GitHub: upload notes are kept in git, and gone once collected" '! git --git-dir="$T/.wt/remote.git" show main:projects/demo/tasks/11-k/github.env && [ -n "$(git --git-dir="$T/.wt/remote.git" log --format=%H main -- projects/demo/tasks/11-k/github.env)" ]'
+ok "lesson tester rules exist" 'grep -q "You change nothing" templates/LESSON-TESTER-RULES.md'
+ok "only the lesson tester may use the web" 'grep -q "\"webfetch\": \"deny\"" scripts/workers/opencode.json && grep -q "\"webfetch\": \"deny\"" scripts/workers/opencode-checks.json && grep -q "\"webfetch\": \"allow\"" scripts/workers/opencode-research.json && grep -q "\"bash\": {" scripts/workers/opencode-research.json && [ "$(diff scripts/workers/opencode.json scripts/workers/opencode-research.json | grep "^[<>]" | grep -cv -e webfetch -e websearch)" = 0 ]'
+# auto: a round the tester failed goes back to the worker with the findings and drafts, with no review.
+printf '# f\n\nTESTER-VERDICT: FAIL\n' > projects/demo/tasks/11-k/round-1/FINDINGS.md
+printf '### S1: x\nOld text: "a"\nNew text: "b"\n' > projects/demo/tasks/11-k/round-1/SUGGESTED-CHANGES.md
+git add -A projects; git commit -qm findings
+git remote remove origin
+$W auto demo 11-k >/dev/null 2>&1
+ok "auto: tester FAIL sends the round back by itself" '[ -f projects/demo/tasks/11-k/round-1/TESTER-SENT-BACK ] && [ -f projects/demo/tasks/11-k/round-2/PROMPT.md ] && [ ! -f projects/demo/tasks/11-k/round-1/REVIEW.md ]'
+ok "auto: next prompt has the findings and the draft edits" 'grep -q "THE TESTER SENT YOUR EARLIER WORK BACK" projects/demo/tasks/11-k/round-2/PROMPT.md && grep -q "New text: \"b\"" projects/demo/tasks/11-k/round-2/PROMPT.md'
+ok "lesson tester ends with a verdict and writes drafts" 'grep -q "TESTER-VERDICT: FAIL" templates/LESSON-TESTER-RULES.md && grep -q "SUGGESTED-CHANGES.md" templates/LESSON-TESTER-RULES.md && grep -q SUGGESTED-CHANGES.md .github/workflows/opencode-round.yml'
+# The guard flags changes that can make the checks prove less.
+g="$T/guard"; mkdir -p "$g/projects/x/product/tests" && (
+  cd "$g" && git init -q && pp=projects/x/product
+  echo '{"scripts":{"typecheck":"tsc","lint":"eslint .","test":"vitest run","build":"next build"}}' > $pp/package.json
+  echo 'export default {}' > $pp/vitest.config.ts; echo 'it("a",()=>{})' > $pp/tests/a.test.ts; echo 'it("b",()=>{})' > $pp/tests/b.test.ts
+  git add -A && git commit -qm base && git tag base
+  echo 'x' > $pp/other.ts; git add -A && git commit -qm clean && git tag clean
+  echo '{"scripts":{"typecheck":"tsc","lint":"eslint .","test":"echo ok","build":"next build"}}' > $pp/package.json
+  echo 'export default {test:{exclude:["**"]}}' > $pp/vitest.config.ts; git rm -q $pp/tests/b.test.ts
+  printf 'it.skip("a",()=>{})\n// eslint-disable-next-line\n' > $pp/tests/a.test.ts; git add -A && git commit -qm bad && git tag bad ) >/dev/null 2>&1
+ok "guard flags nothing on a clean change" 'echo "# c" > "$T/pc.md" && $W guard "$g" base clean projects/x/product "$T/pc.md" && grep -q "Nothing flagged" "$T/pc.md"'
+ok "guard flags weakened checks" 'echo "# c" > "$T/pb.md" && $W guard "$g" base bad projects/x/product "$T/pb.md" && grep -q "the \`test\` command" "$T/pb.md" && grep -q "settings file changed: projects/x/product/vitest.config.ts" "$T/pb.md" && grep -q "deleted (or moved): projects/x/product/tests/b.test.ts" "$T/pb.md" && grep -q "2 new line" "$T/pb.md" && [ "$(grep -c "^- Guard:" "$T/pb.md")" = 4 ]'
+
+echo; echo "$pass passed, $fail failed"; [ "$fail" -gt 0 ] && { cat projects/demo/STATUS.md; git log --oneline | head -40; git status --short; }
+[ "$fail" -eq 0 ]

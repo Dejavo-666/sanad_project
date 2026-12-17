@@ -1,0 +1,182 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you learned how to recognise gas water heaters by their fuel pipe, gas shut-off valve, viewing window, and metal flue. You also learned how quarter-turn shut-off valves show open and closed positions clearly.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Gas water heaters deliver fast, economical hot water, yet they combine flammable fuel gas, open or enclosed combustion, and exhaust fumes inside a home. Unlike a dripping tap or slow sink trap, gas heater faults are never trial-and-error DIY tasks. Knowing where your gas and water isolation valves sit, recognising danger signs immediately, and following the right emergency response protect everyone in the building.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Locating gas isolation, water shut-off, and evacuation paths",
+      "body": "Every properly fitted gas water heater has three clear external control points you should know before any fault happens. First is the appliance gas isolation valve—commonly marked with a yellow lever or clearly mounted directly on the fuel supply pipe feeding the heater (or on the outdoor bottled-gas cylinder regulator if your home runs on LPG cylinders). Just like a water ball valve, a quarter-turn gas lever pointing parallel to the pipe means gas is flowing, while pointing perpendicular across the pipe means gas is shut off.\n\nSecond is the main gas shut-off valve for the entire building, usually located right beside the outdoor gas meter or cylinder manifold. Third is the cold-water isolation valve below the heater, which stops incoming water if the heat exchanger leaks. Equally important is your evacuation path: make sure everyone in the household knows the quickest route outdoors into fresh air and keeps the gas emergency phone number written where it can be read outside the building."
+    },
+    {
+      "type": "text",
+      "heading": "Recognising immediate stop signs around a gas water heater",
+      "body": "Fuel gas supplied to homes has a strong rotten-egg or sulphur odourant added deliberately so even a small leak smells unmistakably sharp. Smelling gas anywhere near a water heater, utility room, or cylinder bay is an immediate stop sign—never try to hunt for a gas leak with matches, lighters, or improvised tools.\n\nOther critical danger signs are purely visual and audible. Look calmly through the viewing window while the unit runs normally (never opening the casing): a healthy gas burner burns with a crisp, steady blue flame. Lazy yellow or orange flickering flames, flames lifting away from the burner ports, dark black soot streaking above the window or flue hood, scorched brown paint on the front cover, a sudden loud bang (delayed ignition) when hot water starts, or unusually heavy condensation and stale fumes inside the room all warn of dangerous incomplete combustion or flue blockage. Any of these signs means stop using the heater and call a licensed gas technician promptly."
+    },
+    {
+      "type": "order",
+      "heading": "Exact emergency sequence if you smell gas near a water heater",
+      "items": [
+        "Stop immediately—do not strike matches, light cigarettes, use naked flames, or touch any electrical wall switch, plug, extractor fan, doorbell, or mobile phone near the smell, because even a tiny switch spark can ignite accumulated gas.",
+        "If it is safe and immediate to do so on your way out, extinguish open cooking flames nearby and turn off the main gas isolation valve at the meter or LPG cylinder—never linger indoors searching for the leak.",
+        "Open exterior doors and windows calmly as you exit only if safe without delaying evacuation, letting fresh air cross-ventilate the space.",
+        "Leave the building promptly with everyone inside and move well away into open outdoor air.",
+        "From outdoors at a safe distance, call your local gas emergency service or licensed gas utility immediately, and do not re-enter or restore gas until a qualified specialist declares the building safe."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close view of a dry hand turning the main gas isolation valve lever on an outdoor meter or cylinder regulator to the closed position, well-ventilated utility area, no electrical switches nearby.", "alt": "Hand closing the main gas isolation valve." } },
+        { "step": 4, "picture": { "brief": "Medium view of a person standing outdoors at a safe distance from a house, phone to ear, calm, fresh air, open windows visible.", "alt": "Person calling the gas emergency line from outdoors." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Gas pipework, burner assemblies, pilot lights, ignition controls, and gas valves are strictly licensed work. Never open a gas water heater cover, loosen a gas union, attempt to adjust a flame, or repeatedly try to restart a unit that keeps locking out or booming on ignition."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Teach every adult in the household where the main gas shut-off valve and local appliance gas valve sit.",
+        "Keep a clear, dry path to both the gas valve and the cold-water shut-off valve with zero stored clutter.",
+        "Treat yellow flames, black soot, scorched paint, or gas smells as immediate stop signs requiring a licensed gas technician."
+      ],
+      "bad": [
+        "Flipping a bathroom light switch or exhaust fan on or off when you smell gas in the room.",
+        "Ignoring black soot streaks around a gas heater casing because the shower water still feels hot.",
+        "Trying to clean burner jets or tighten gas fittings yourself with household spanners."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Emergency gas-odour decision and isolation flow",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "smell", "label": "Smell gas or see soot" },
+          { "id": "nospark", "label": "Avoid switches and sparks" },
+          { "id": "shutoff", "label": "Shut outdoor gas if safe" },
+          { "id": "exit", "label": "Evacuate to outdoor air" },
+          { "id": "call", "label": "Call gas emergency line" }
+        ],
+        "notes": {
+          "nospark": "Even a light switch can create a spark.",
+          "exit": "Never stay indoors hunting for a leak.",
+          "call": "Wait outdoors until cleared by a specialist."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Knowing the difference between natural gas and bottled LPG hazards",
+      "body": "Both piped natural gas (methane) and bottled liquefied petroleum gas (propane or butane cylinders) burn safely inside an approved, professionally maintained appliance—yet they behave differently if a leak occurs. Natural gas is lighter than air and tends to rise toward ceilings and upper cupboards, while bottled LPG is heavier than air and sinks silently to pool along floors, basements, and floor drains where it lingers even after a window opens.\n\nNever assume a heater built for natural gas can run safely on bottled LPG, or vice versa—the burner jets and gas pressure regulators are completely different, and checking the exact fuel type printed on the rating plate is strictly for verification and reporting to a licensed gas installer. Keep LPG cylinders upright outdoors in shaded, ventilated spaces away from basement windows and drain gullies, and always rely on licensed professionals for every connection or leak check."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Gas isolation valve",
+          "original": "Emergency control valve / Gas cock",
+          "meaning": "The dedicated quarter-turn shut-off valve on a gas meter, cylinder, or appliance feed pipe used to stop fuel flow."
+        },
+        {
+          "term": "Incomplete combustion",
+          "original": "Incomplete combustion",
+          "meaning": "Faulty gas burning caused by poor airflow or dirty burners, signalled by yellow flames, soot, and toxic carbon monoxide."
+        },
+        {
+          "term": "Odourant",
+          "original": "Mercaptan gas odourant",
+          "meaning": "The harmless sharp sulphur-like scent deliberately added to colourless fuel gas so leaks are detected immediately by smell."
+        },
+        {
+          "term": "Delayed ignition",
+          "original": "Hard / delayed lighting",
+          "meaning": "A dangerous fault where gas accumulates briefly before igniting with a loud thump or bang, requiring immediate licensed attention."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Locate the appliance gas isolation valve, the main outdoor gas shut-off valve, and the cold-water valve before any emergency arises.",
+    "A healthy gas flame is crisp and blue; gas smells, yellow flickering flames, soot, scorched paint, or booming start-ups are immediate stop signs.",
+    "If you smell gas, avoid all electrical switches and sparks, shut off the main gas valve only if safe on your way out, evacuate outdoors, and call emergency gas specialists.",
+    "All gas pipework, burner faults, and appliance fuel conversions belong strictly to licensed gas technicians."
+  ],
+  "exercise": {
+    "title": "Gas water heater safety landmarks and emergency plan",
+    "steps": [
+      "Without touching any casing, union, or control knob, observe from a safe standing position where the gas water heater, its fuel shut-off valve, its cold-water valve, and the main outdoor gas meter or cylinder shut-off sit.",
+      "Inspect the exterior visually for clear surrounding space, absence of stored flammable bottles or laundry, and zero black soot or scorched paint marks.",
+      "Write a short one-page household emergency card listing the exact location of the main gas shut-off valve, the safest exit route outdoors, and your local gas emergency phone number.",
+      "Explain aloud to another household member (or write out clearly in your notes) the four danger signs that demand stopping immediately and calling a licensed gas specialist."
+    ],
+    "doneWhen": "You have written a clear household gas-isolation and evacuation card and listed the visual and odour warning signs that require a licensed gas specialist.",
+    "safety": [
+      "This activity is strictly visual observation and written planning only; keep all heater covers, valves, and fuel lines completely untouched.",
+      "If you smell gas, notice black soot, or spot yellow flames during observation, leave the area immediately and contact your local gas emergency line or a licensed gas specialist from outdoors.",
+      "Keep combustible items, aerosol cans, and cleaning solvents well away from the appliance space."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You walk into the utility room where a gas water heater sits and immediately smell a sharp rotten-egg gas odour. What is your FIRST priority?",
+      "options": [
+        "Switch on the room light and exhaust fan immediately so you can see and clear the air",
+        "Close the cold-water inlet valve so the burner cannot ignite again",
+        "Stay beside the heater and listen closely for a hissing union so you can tell the tech",
+        "Avoid sparks and switches, shut outdoor gas if safe, evacuate, and call outside"
+      ],
+      "answer": 3,
+      "explanation": "Light switches and exhaust fans produce internal sparks that can ignite leaking gas; immediate ignition avoidance, evacuation to fresh air, and calling emergency specialists from outside come first."
+    },
+    {
+      "id": "q2",
+      "question": "Looking briefly through the closed viewing window of a running gas water heater, which flame appearance warns of dangerous incomplete combustion?",
+      "options": [
+        "A crisp, steady blue flame sitting low and neatly along every burner port",
+        "A lazy yellow or orange flickering flame with dark black soot streaks",
+        "No visible flame inside the window while every hot water tap is closed",
+        "A steady blue flame that drops off promptly the moment the hot tap closes"
+      ],
+      "answer": 1,
+      "explanation": "Healthy gas combustion burns clean blue; yellow flickering flames and soot warn of incomplete combustion and carbon monoxide risk."
+    },
+    {
+      "id": "q3",
+      "question": "Why does bottled LPG (propane or butane) create a special pooling hazard compared with piped natural gas if a leak occurs indoors?",
+      "options": [
+        "Because bottled LPG carries no sulphur odourant and can only be spotted by a detector",
+        "Because bottled LPG rises rapidly toward high ceilings where wall vents cannot reach",
+        "Because LPG is heavier than air and sinks to pool in floors, basements, and drains",
+        "Because bottled LPG turns back into a liquid indoors and soaks into rugs and carpets"
+      ],
+      "answer": 2,
+      "explanation": "Because LPG vapour is denser than air, cylinders belong outdoors in ventilated locations away from basement openings and floor drains."
+    },
+    {
+      "id": "q4",
+      "question": "Whenever someone turns on a hot tap, a gas water heater makes a sudden loud booming thump before the hot water warms up. What does this symptom mean?",
+      "options": [
+        "Possible delayed ignition—stop using the heater and call a licensed gas technician",
+        "Normal thermal expansion inside the metal heat exchanger when cold water rushes in",
+        "Air trapped in the hot supply pipe that will clear once you run every upstairs tap",
+        "The appliance gas isolation valve is open slightly too wide and needs turning partway"
+      ],
+      "answer": 0,
+      "explanation": "Delayed ignition allows unburnt gas to build up briefly before lighting suddenly and is a serious fault requiring licensed gas attention."
+    },
+    {
+      "id": "q5",
+      "question": "On a standard quarter-turn gas isolation valve lever, how do you recognise the CLOSED position visually?",
+      "options": [
+        "The yellow lever points straight along the gas pipe in line with fuel flow",
+        "The lever sits crosswise at a right angle across the gas pipe",
+        "The lever rests halfway between parallel and perpendicular to throttle flow",
+        "The lever turns three full rotations until it hits a stop"
+      ],
+      "answer": 1,
+      "explanation": "As with water ball valves, parallel means open and perpendicular (across the pipe) means closed."
+    }
+  ]
+}

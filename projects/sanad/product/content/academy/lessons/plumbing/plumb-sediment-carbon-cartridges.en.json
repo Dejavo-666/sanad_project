@@ -1,0 +1,187 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you mapped whole-house and under-sink water filters alongside their isolation valves and electrical disconnects. You also learned how quarter-turn shut-off valves isolate branch fixtures cleanly before opening any housing.",
+  "objectiveBlocks": [0, 2, 6],
+  "intro": "Under-sink sediment and activated-carbon filters keep drinking water crisp and free of grit and chlorine odour, yet only when their cartridges are changed cleanly on schedule. Relieving housing pressure properly, keeping hands and bowls spotless, seating rubber O-rings carefully, and flushing fresh carbon dust before drinking prevent both leaks and cloudy water.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why pressure relief and clean isolation come before unscrewing a bowl",
+      "body": "Even a compact under-sink filter sits under full cold-supply pressure whenever its feed valve is open. Trying to twist open a pressurised filter canister forces the plastic threads hard against each other, making the bowl feel welded shut—and when it finally breaks free, cold water sprays across the cabinet and any nearby electrical plugs.\n\nBefore touching the filter wrench, locate the small dedicated quarter-turn feed valve teeing off the cold supply line under the sink and turn it cleanly closed (perpendicular to the tube). If your unit includes an under-sink pressurised RO storage tank, close the small tank valve on top of the tank as well, and unplug any powered booster pump safely. Then open the dedicated drinking-water faucet above the sink (or press the red pressure-relief button on top of the filter head if fitted) until flow stops completely; the bowls will now unscrew easily with minimal spillage."
+    },
+    {
+      "type": "text",
+      "heading": "Matching stages, checking O-rings, and preventing carbon-dust surprises",
+      "body": "Standard multi-stage canister filters place the spun polypropylene sediment cartridge first (closest to the cold water inlet) so it traps sand and rust before water reaches the finer activated-carbon block or granular carbon cartridge in stage two or three. Putting a carbon block in stage one clogs its fine pores prematurely. Always verify the flow arrows moulded into the filter head and remove every layer of clear plastic shrink-wrap from brand-new cartridges before inserting them—a surprisingly common beginner oversight that blocks water completely.\n\nInspect the black rubber O-ring seated in the top rim groove of every unscrewed filter bowl. If it looks flattened, stretched, nicked, or cracked, replace it with an identical food-grade O-ring rather than cranking the canister tighter. Wipe the groove clean and smear a whisper-thin film of food-grade silicone grease (never petroleum jelly, which swells rubber!) onto the O-ring so it slides smoothly without pinching as you tighten the bowl."
+    },
+    {
+      "type": "order",
+      "heading": "Replacing under-sink sediment and carbon cartridges hygienically",
+      "items": [
+        "Wash hands thoroughly, clear the cabinet, place a bucket and towel beneath the filter rack, and unplug any powered filter pump.",
+        "Close the cold feed valve (and any RO tank valve), then open the drinking tap above until flow stops to bleed pressure.",
+        "Slip the plastic ring wrench around the sump, loosen cleanly into the bucket, discard the spent cartridge, and wash and rinse the empty bowl with mild soap.",
+        "Strip all shrink-wrap from fresh cartridges, seat them squarely over the standpipes, lubricate clean O-rings thinly with food-grade silicone grease, and tighten bowls hand-snug.",
+        "Reopen the feed valve slowly, flush the drinking tap until trapped air and grey carbon dust run crystal clear, check seams with dry tissue, and date the sticker."
+      ],
+      "pictures": [
+        { "step": 2, "picture": { "brief": "Close view under a sink of a dry hand turning the plastic ring wrench around a clear filter sump housing above a bucket, old white cartridge visible inside, towel beneath.", "alt": "Ring wrench loosening a filter sump housing." } },
+        { "step": 3, "picture": { "brief": "Close view of a dry hand seating a fresh white filter cartridge squarely over the standpipe inside an open blue filter bowl, clean O-ring and food-grade grease nearby.", "alt": "Hand seating a new filter cartridge in its bowl." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never use petroleum jelly, cooking oil, or general automotive grease on drinking-water filter O-rings—petroleum products degrade rubber seals and taint drinking water. Use strictly NSF-rated or food-grade silicone grease, and never tighten plastic filter sumps with heavy metal pipe wrenches that crack the housing."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Relieve pressure at the drinking tap after closing the feed valve so canisters unscrew smoothly.",
+        "Strip every piece of protective plastic shrink-wrap off new cartridges before seating them in the bowls.",
+        "Flush fresh activated-carbon cartridges into the sink until dark grey fines run completely crystal clear."
+      ],
+      "bad": [
+        "Wrenching a pressurised canister housing with full force while the cold supply valve is still open.",
+        "Skipping O-ring cleaning and pinching a grit-coated rubber ring under the rim, causing slow cabinet leaks.",
+        "Ignoring manufacturer replacement schedules until foul odours or bacterial slime build up inside old carbon."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Stage order and sealing inside a two-stage under-sink filter",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "valve", "label": "Cold feed shut-off valve", "kind": "control" },
+          { "id": "sed", "label": "Stage 1 sediment bowl", "kind": "part" },
+          { "id": "carb", "label": "Stage 2 carbon block", "kind": "part" },
+          { "id": "tap", "label": "Drinking tap and flush", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "valve", "to": "sed", "kind": "water" },
+          { "from": "sed", "to": "carb", "kind": "water" },
+          { "from": "carb", "to": "tap", "kind": "water" }
+        ],
+        "notes": {
+          "valve": "Close and open tap to bleed pressure first.",
+          "sed": "Traps sand and grit ahead of carbon.",
+          "carb": "Flush dark carbon dust clear before drinking."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Following manufacturer intervals and hygiene best practices",
+      "body": "Sediment and carbon cartridges do not last indefinitely, even if tap flow still looks brisk. Over time, activated carbon pores fill up with absorbed chlorine and organics; once exhausted, an overdue carbon block stops removing taste and can even harbour harmless but unpleasant biofilm inside the warm cupboard. Check the manufacturer manual for the exact cartridge life—typically stated as a calendar interval or total water volume—and replace sooner if your local supply carries heavy silt or flow noticeably drops.\n\nKeep a clean change log stuck inside the kitchen cabinet door showing cartridge codes, O-ring size, and replacement dates. If a quick-twist proprietary cartridge leaks at its bayonet head or if a cracked clear plastic canister shows hairline crazing from age, replace the entire housing rather than relying on extra wrench force—plastic filter sumps operate under continuous supply pressure and should never be kept in service once cracked."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Filter housing wrench",
+          "original": "Spanner ring wrench",
+          "meaning": "A lightweight plastic ring spanner shaped to grip the vertical ribs of a filter sump without cracking the plastic."
+        },
+        {
+          "term": "Carbon fines",
+          "original": "Loose carbon dust",
+          "meaning": "Harmless dark grey charcoal dust rinsed out of a brand-new carbon cartridge during initial flushing before drinking."
+        },
+        {
+          "term": "Food-grade silicone grease",
+          "original": "Potable silicone lubricant",
+          "meaning": "An odourless, non-toxic lubricant safe for drinking-water O-rings that prevents pinching without swelling rubber."
+        },
+        {
+          "term": "Filter sump",
+          "original": "Filter canister bowl",
+          "meaning": "The removable lower threaded cylinder of a water filter housing that holds the replaceable cartridge and rim O-ring."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always close the filter feed valve (and any storage tank valve) and open the drinking tap to bleed pressure before loosening a sump.",
+    "Match stage order accurately—sediment first, carbon second—and remove all protective shrink-wrap from fresh cartridges.",
+    "Clean and inspect every rim O-ring, apply only a thin film of food-grade silicone grease, and tighten sumps hand-snug.",
+    "Flush new carbon cartridges thoroughly until air and grey carbon dust clear completely, and log the change date."
+  ],
+  "exercise": {
+    "title": "Plan and verify your under-sink filter maintenance setup",
+    "steps": [
+      "Open the cabinet beneath your kitchen sink (or inspect a household canister filter if fitted) and trace the cold feed tee, the dedicated filter shut-off valve, the inlet-to-outlet flow direction arrows, and the drinking tap tube.",
+      "Confirm you have the matching plastic ring filter wrench stored cleanly nearby and photograph the cartridge model codes printed on the housings or manual.",
+      "Check the last replacement date sticker (or create a neat date label taped inside the cabinet door) alongside the manufacturer's recommended replacement interval.",
+      "Wipe dry tissue around each canister seam and push-fit tube collar to verify zero weeping, and if cartridges are due for replacement, carry out the ordered steps cleanly including full carbon flushing."
+    ],
+    "doneWhen": "You have traced the filter feed valve and stage sequence, verified wrench and cartridge part references, checked every housing seam dry, and logged or completed the scheduled change.",
+    "safety": [
+      "Never try to unscrew a filter canister while the cold feed valve is still open and pressurised.",
+      "Unplug any electric under-sink RO pump or UV unit before placing a bucket under the housings.",
+      "Wash hands thoroughly before handling drinking-water cartridges and use strictly food-grade lubricant on O-rings."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You shut off the under-sink filter feed valve, yet the plastic filter bowl still feels completely locked solid when you try to turn it. What important step did you likely skip?",
+      "options": [
+        "Lubricating the outside rim threads with food-grade silicone grease before loosening",
+        "Unplugging the dedicated RO booster pump so its outlet check valve releases suction",
+        "Opening the drinking tap above (or pressing the relief button) to bleed pressure",
+        "Turning the filter ring wrench clockwise when looking down from above the housing"
+      ],
+      "answer": 2,
+      "explanation": "Closing the feed valve traps full line pressure inside the canister; opening the drinking tap drops internal pressure to zero so the threads turn easily."
+    },
+    {
+      "id": "q2",
+      "question": "Right after you finish installing brand-new sediment and carbon cartridges and turn the water back on, dark grey water spurts from the drinking tap. What is happening and what should you do?",
+      "options": [
+        "Harmless carbon fines are rinsing out—flush the tap into the sink until clear",
+        "The carbon block went in upside down—reopen the bowl and invert it",
+        "The sediment stage failed to seal—tighten the stage-one sump harder with the wrench",
+        "Excess silicone grease washed off the O-ring—disconnect the filter and wash the bowl"
+      ],
+      "answer": 0,
+      "explanation": "New carbon cartridges always release fine grey charcoal dust during initial flow; flushing until completely clear is a normal essential step."
+    },
+    {
+      "id": "q3",
+      "question": "In a standard two-stage under-sink drinking filter, why must the sediment cartridge go in stage one ahead of the activated-carbon cartridge?",
+      "options": [
+        "Because spun sediment cartridges require full inlet pressure to expand against the bowl",
+        "Because carbon blocks release fine dust that the sediment cartridge would otherwise trap",
+        "Because sediment stages remove chlorine gas first so the carbon block lasts longer",
+        "So coarse sand and rust are caught first instead of clogging fine carbon pores"
+      ],
+      "answer": 3,
+      "explanation": "Coarse-to-fine staging protects the finer carbon media and gives both cartridges their full service life."
+    },
+    {
+      "id": "q4",
+      "question": "Which lubricant is safe to wipe thinly onto a drinking-water filter housing O-ring before screwing the bowl back up?",
+      "options": [
+        "A light coat of clean household petroleum jelly applied evenly around the groove",
+        "A thin film of food-grade (potable-water-rated) silicone grease only",
+        "A few drops of cooking oil wiped sparingly across the rubber ring",
+        "A thin layer of mild dishwashing liquid left wet on the rim during tightening"
+      ],
+      "answer": 1,
+      "explanation": "Petroleum lubricants swell and degrade rubber O-rings and contaminate drinking water; only potable-rated food-grade silicone grease is safe."
+    },
+    {
+      "id": "q5",
+      "question": "After changing cartridges in a two-stage under-sink filter, you open the feed valve and drinking tap—yet not a single drop of water comes out even though the feed valve is wide open. What common beginner mistake should you check immediately?",
+      "options": [
+        "Whether the housing bowls were tightened only hand-snug instead of with a metal wrench",
+        "Whether the two cartridges were swapped so the carbon block sits ahead of sediment",
+        "Whether clear plastic shrink-wrap was left around one of the new cartridges",
+        "Whether trapped air in the sumps means loosening the bowls under pressure"
+      ],
+      "answer": 2,
+      "explanation": "New cartridges arrive tightly sealed in clear shrink-wrap for hygiene; leaving the wrapper on blocks flow completely."
+    }
+  ]
+}

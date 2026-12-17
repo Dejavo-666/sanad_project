@@ -1,0 +1,176 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons, you learned how to perform a complete walk-around check of exterior lights and how to verify a lighting fuse before assuming a bulb or circuit has failed. You also saw how to look up exact specifications in the owner manual rather than guessing. Now you will learn how to replace accessible exterior bulbs cleanly, protect delicate halogen glass, and recognise modern high-voltage or sealed headlight assemblies that belong in a workshop.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A burnt-out headlight or brake lamp reduces night visibility immediately and attracts roadside penalties. On many cars, swapping an ordinary halogen headlight bulb or rear tail bulb is a straightforward ten-minute job—provided you follow a few clean rules so the new bulb does not fail early and the headlight housing stays watertight. At the same time, modern vehicles increasingly fit sealed LED units or high-voltage discharge lamps that require specialist service.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Replacing accessible exterior bulbs cleanly without damaging halogen glass",
+      "body": "Before opening a lamp housing, verify the lighting fuse is intact and look up the exact bulb code in your owner manual—never fit an unapproved higher-power bulb that melts reflectors or plugs. Switch the ignition and lights off and wait until hot bulbs cool.\n\nFollow the manual to remove the rear rubber dust boot behind a headlight or open the interior boot flap behind a tail cluster. Press the connector latch gently to unplug, release the retaining clip or twist socket, and withdraw the old bulb straight out.\n\nHold a new halogen bulb ONLY by its base—NEVER touch the quartz glass with bare fingers, because skin oils create hot spots that cause premature failure (wipe accidental smudges with isopropyl alcohol and let dry). Align the locating notch squarely so beam aim stays safe, refit the rubber weather boot tightly against moisture, and test the lights."
+    },
+    {
+      "type": "text",
+      "heading": "Distinguishing owner-serviceable bulbs from sealed LED and HID units",
+      "body": "Not every modern headlight has user-replaceable bulbs. Standard halogen bulbs and glass rear filament bulbs are owner-serviceable (replacing aged headlights in pairs keeps brightness even).\n\nBy contrast, High-Intensity Discharge (HID or Xenon) headlights use a high-voltage igniter and ballast capable of lethal electric shock even briefly after switching off—marked by yellow lightning warnings on the housing. Owner manuals explicitly restrict HID/Xenon replacement to trained technicians. Similarly, sealed factory LED headlight assemblies integrate non-serviceable electronics requiring workshop diagnosis and approved module replacement.\n\nCloudy, yellowed plastic lenses also cut night light output sharply. Wash lenses gently with car soap and microfibre cloths, and have heavily oxidised lenses restored professionally with UV protection so beams shine cleanly without dazzling oncoming traffic."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three headlight technologies and owner service boundaries",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          { "id": "halogen", "label": "Standard halogen bulb", "shape": "cylinder", "note": "Owner serviceable; never touch quartz glass" },
+          { "id": "filament", "label": "Rear/indicator glass bulb", "shape": "cylinder", "note": "Match exact handbook code and base pins" },
+          { "id": "hid", "label": "HID / Xenon discharge lamp", "shape": "box", "note": "High-voltage warning label; workshop only" },
+          { "id": "led", "label": "Sealed factory LED unit", "shape": "plate", "note": "Integrated electronics; specialist diagnosis" }
+        ],
+        "notes": {
+          "halogen": "Refit rear rubber dust seal squarely.",
+          "filament": "Check connector pins for moisture or rust.",
+          "hid": "Severe shock hazard from igniter ballast.",
+          "led": "Check fuse first; do not pry sealed housing."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Clean steps to replace an owner-serviceable exterior bulb",
+      "items": [
+        "Switch off the ignition and lights, wait until the lamp cools completely, and confirm the bulb type and access instructions in the owner manual (verifying it is not HID or sealed LED).",
+        "Remove the rear rubber weather boot or interior boot trim flap cleanly, keeping track of any plastic clips.",
+        "Press the connector latch to unplug the wiring harness gently, release the bulb clip or twist socket, and inspect the old bulb and socket for melted plastic or corrosion.",
+        "Hold the exact handbook-matched replacement bulb by its base only (wearing clean nitrile gloves), seat its alignment notch squarely, lock the clip, and reconnect the plug firmly.",
+        "Press the weatherproof rubber dust cover tightly back into place so moisture cannot enter, switch the lights on to confirm correct beam alignment and brightness, and verify the dashboard warning clears."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking the owner manual first to confirm whether your headlights are halogen, HID/Xenon, or sealed LED.",
+        "Wearing clean nitrile gloves and holding a halogen bulb strictly by its base so skin oils never touch the glass.",
+        "Matching the exact handbook bulb code and refitting the rear rubber dust boot cleanly to stop condensation.",
+        "Checking that a headlight beam shines evenly on a flat wall afterward so a crooked bulb does not dazzle oncoming drivers."
+      ],
+      "bad": [
+        "Opening a headlight housing marked with a yellow high-voltage HID/Xenon shock symbol.",
+        "Handling a new halogen bulb by the glass with bare oily fingers.",
+        "Installing an unapproved higher-power bulb that melts wiring connectors and blinds other road users.",
+        "Leaving the rear rubber dust cap off after changing a bulb, letting rainwater fog the inside of the lens."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never open or service HID/Xenon discharge headlights—their igniters generate dangerous high voltage capable of causing lethal electric shock, even briefly after switching off. Always switch lights off and let hot halogen bulbs cool before touching them, and never fit illegal unapproved bulbs into halogen housings where beam glare endangers oncoming drivers."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Halogen bulb",
+          "original": "Quartz halogen headlight bulb",
+          "meaning": "A replaceable incandescent headlight bulb with a small quartz glass envelope that runs very hot and must stay completely free of skin oils."
+        },
+        {
+          "term": "HID / Xenon lamp",
+          "original": "High-Intensity Discharge headlight",
+          "meaning": "A gas-discharge headlight powered by a high-voltage ballast carrying a shock warning; strictly for trained workshop service."
+        },
+        {
+          "term": "Dust boot",
+          "original": "Headlight rubber weather cover",
+          "meaning": "The circular rubber or plastic cap sealing the rear of a headlight assembly to keep moisture and dust out of the reflector."
+        },
+        {
+          "term": "Beam alignment",
+          "original": "Headlight aim / cut-off line",
+          "meaning": "The angled light projection designed to illuminate the road ahead without shining upward into oncoming drivers' eyes."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always consult the owner manual first to identify your exact bulb codes and confirm whether your headlights are halogen, HID/Xenon, or sealed LED.",
+    "Never touch a halogen bulb's quartz glass with bare fingers; skin oils cause hot spots and early failure.",
+    "Seat every bulb's locating notch squarely and reseal the rear dust cover tightly to prevent condensation and misaligned glare.",
+    "Leave high-voltage HID/Xenon assemblies and sealed LED modules strictly to qualified technicians."
+  ],
+  "exercise": {
+    "title": "Verify your vehicle's lighting technology and bulb chart",
+    "steps": [
+      "Open your vehicle's owner manual to the Exterior Bulbs section and identify whether your headlights are halogen, HID/Xenon, or sealed LED.",
+      "Copy the exact factory bulb codes for your dipped beam, front indicator, rear tail/brake lamp, and registration-plate lamp into your vehicle reference card.",
+      "With the ignition off and engine cold, visually inspect the rear of one accessible headlight housing under the bonnet and the inner boot flap behind one rear tail cluster—without unplugging anything.",
+      "Check the outside plastic headlight lenses in daylight for hazing, yellowing, cracks, or trapped water droplets, and note whether any bulb or lens care is needed."
+    ],
+    "doneWhen": "You know your car's exact headlight technology, have recorded every owner-serviceable bulb code from the handbook, and inspected your lenses for cloudiness or moisture.",
+    "safety": [
+      "Keep lights and ignition switched off and confirm the engine bay is cool before looking behind headlight housings.",
+      "If you see a yellow high-voltage lightning symbol on the headlight housing, observe only and never open its rear cover.",
+      "Do not force brittle plastic trim clips inside the boot during this visual orientation check."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you never touch the clear quartz glass of a new halogen headlight bulb with bare fingers?",
+      "options": [
+        "Static electricity from dry skin can snap the delicate tungsten filament",
+        "Skin oils left on the glass create hot spots, causing early bulb failure",
+        "Natural fingerprints cloud the glass and scatter light toward oncoming cars",
+        "Moisture on fingertips reacts with quartz and melts the rear rubber dust boot"
+      ],
+      "answer": 1,
+      "explanation": "Halogen bulbs operate at extremely high glass temperatures; oil from fingerprints cooks onto the quartz surface, creating uneven heating that weakens the glass and shortens bulb life."
+    },
+    {
+      "id": "q2",
+      "question": "Looking behind your headlight under the bonnet, you see a yellow lightning-bolt label marking an HID/Xenon lamp. What should you do?",
+      "options": [
+        "Disconnect the negative battery post first, wait a minute, and open the cover",
+        "Unplug the rear harness gently with dry rubber gloves to check the connector",
+        "Leave the unit sealed for a trained technician because of its high-voltage risk",
+        "Swap the lamp only when the engine is stone cold and the light switch is off"
+      ],
+      "answer": 2,
+      "explanation": "HID/Xenon ballasts generate lethal starting voltages and must be serviced only by trained technicians following manufacturer isolation rules."
+    },
+    {
+      "id": "q3",
+      "question": "After fitting an accessible halogen headlight bulb, night beams look crooked and oncoming drivers flash you. What common mistake should you check first?",
+      "options": [
+        "The bulb's locating tab sits crooked rather than seated flat inside its notch",
+        "The rear rubber dust boot was pressed on too tightly and tilted the reflector",
+        "The replacement bulb is slightly newer and brighter than the opposite lamp",
+        "The lighting fuse needs resetting so the automatic headlamp leveller calibrates"
+      ],
+      "answer": 0,
+      "explanation": "A bulb seated even slightly off its alignment notch shifts the filament out of the reflector's focal point, scattering glare upward into oncoming traffic."
+    },
+    {
+      "id": "q4",
+      "question": "What problem commonly appears if the rear rubber dust boot is left loose or missing after changing a headlight bulb?",
+      "options": [
+        "Excess airflow enters the housing and cools the halogen filament too rapidly",
+        "The bulb retaining spring loosens over bumps without the boot holding it in",
+        "Engine bay heat softens the outer polycarbonate lens from behind immediately",
+        "Moisture and dust enter, causing lens condensation and terminal corrosion"
+      ],
+      "answer": 3,
+      "explanation": "The rear rubber boot keeps road spray and damp air out of the lamp body; leaving it loose quickly leads to fogged lenses and electrical corrosion."
+    },
+    {
+      "id": "q5",
+      "question": "Why must a replacement exterior bulb match the exact owner-manual code rather than an unapproved higher-power bulb?",
+      "options": [
+        "Higher-power bulbs run cooler and take longer to reach full brightness cold",
+        "Their excess heat and current can melt reflectors and plugs and cause unsafe glare",
+        "Unapproved higher-power bulbs draw power directly from the brake-light fuse",
+        "Handbook codes ensure both left and right headlights share the same fuse box"
+      ],
+      "answer": 1,
+      "explanation": "Headlight housings, wiring harnesses, and fuses are engineered specifically for the approved bulb rating in the owner manual."
+    }
+  ]
+}

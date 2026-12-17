@@ -1,0 +1,180 @@
+{
+  "minutes": 12,
+  "recap": "You should already know how to unplug a small appliance and keep its plug in sight before inspecting it. You should also remember that heat, water, sharp edges, and stored energy set clear limits on safe inspection.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Two washing machines or refrigerators that look identical from the outside can use completely different pumps, seals, heaters, and control boards inside. The key to finding the right manual and ordering the exact replacement part is a small silver or white sticker mounted on the appliance: the rating plate. Learning to find and read it saves costly wrong-part orders and guesswork.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Where to find the rating plate",
+      "body": "Manufacturers place the rating plate where heat, water, and cleaning cloths will not wipe it away, yet where an owner or technician can still inspect it. On front-loading washing machines and dryers, open the door and check the inner frame or the back of the door itself. On dishwashers, look along the upper or side edge of the open door.\n\nOn refrigerators and freezers, look on an inner side wall after sliding out the lower crisper drawer. On ovens, check the metal frame hidden behind the closed oven door. Small appliances such as blenders, kettles, and vacuums almost always carry their label underneath the base or behind the dust container."
+    },
+    {
+      "type": "text",
+      "heading": "The key codes every repair needs",
+      "body": "A rating plate packs several distinct numbers into a small space. The brand name and model number identify the overall product family, while many makers also print a product number, commercial code, or revision slash code—such as an E-Nr, PNC, or Type code—that pins down the exact factory revision. Always copy that revision code as well as the model name.\n\nYou will also see a serial number, which uniquely identifies your individual unit and often encodes the manufacturing date. Manuals and exploded parts lists rely primarily on the model and revision code; warranty and recall checks rely on the serial number."
+    },
+    {
+      "type": "text",
+      "heading": "Electrical ratings and safety symbols",
+      "body": "Alongside the model codes, the plate lists the electrical supply the machine expects: its operating voltage range, frequency, current or power rating, and sometimes water-protection rating. Never guess these figures—always read them straight from the plate and compare them with your local supply or service manual.\n\nSmall icons tell you important safety facts too. A square inside a square marks double insulation (no earth wire required), while a crossed-out wheeled bin reminds you the appliance belongs at an electronics recycling point rather than household rubbish. A small flame or refrigerant code on a fridge indicates flammable refrigerant and confirms that sealed-circuit work is strictly for certified technicians."
+    },
+    {
+      "type": "order",
+      "heading": "Capturing a clean reference record of a rating plate",
+      "items": [
+        "Isolate the appliance safely if you need to tip a small unit or move a machine slightly to inspect the rear.",
+        "Wipe away dust or grease gently with a dry cloth so shiny silver labels stay legible.",
+        "Take a sharp, well-lit photo straight-on without flash glare, and zoom in to verify every letter and digit (watch out for zero versus the letter O, and one versus I).",
+        "Save the photo in your project record or write the model, revision code, and serial number neatly before searching for manuals or spare parts."
+      ],
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Medium view of a front-loading washing machine door open with a dry hand resting on the door frame, the appliance switched off and its plug visible on the dry floor nearby.", "alt": "Open washing machine door with a dry hand and unplugged cord on the floor." } },
+        { "step": 1, "picture": { "brief": "Close view inside a washing machine door frame, a dry cloth gently wiping dust from a small silver plate, camera straight on, soft even light without glare.", "alt": "Dry cloth wiping dust from the small silver plate inside a door frame." } },
+        { "step": 2, "picture": { "brief": "Close view of two hands holding a phone straight in front of the inner door frame of an appliance, keeping the silver plate centered in the frame, flash off, dry hands.", "alt": "Hands photographing an appliance plate straight on with a phone." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never pull a heavy refrigerator or washing machine far from the wall alone without checking water hoses, drain hoses, and power cords first—straining a braided hose or pinching a cable can cause leaks or electrical damage. Most modern appliances place a duplicate rating plate inside the door frame so you do not have to move the machine at all."
+    },
+    {
+      "type": "diagram",
+      "heading": "From rating plate to the right document",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "locate", "label": "Locate the plate", "kind": "source" },
+          { "id": "model", "label": "Model and revision", "kind": "part" },
+          { "id": "serial", "label": "Individual serial", "kind": "part" },
+          { "id": "reference", "label": "Matching reference", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "locate", "to": "model", "kind": "signal" },
+          { "from": "model", "to": "serial", "kind": "signal" },
+          { "from": "serial", "to": "reference", "kind": "signal" }
+        ],
+        "notes": {
+          "locate": "Check accessible door frames and inner walls first.",
+          "model": "Copy every revision character exactly as printed.",
+          "serial": "Use this identifier for the individual appliance.",
+          "reference": "Confirm that manuals and parts match the full record."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Turn a rating plate into a reliable parts reference",
+      "body": "A useful rating-plate record preserves the manufacturer's distinctions instead of reducing the appliance to a brand and a familiar model name. Photograph the entire plate first so the position of every code remains visible. Then transcribe the model, product or revision code, and serial on separate lines. Include punctuation, suffixes, and leading characters exactly. Check difficult characters against the photograph rather than guessing from the shape of another code.\n\nKeep the purposes of those identifiers clear. The model and revision normally lead to the correct handbook, wiring information, and exploded parts view. The serial identifies the individual machine for service history, warranty, and recall checks. Two appliances can share a shop-facing name while using different internal assemblies, so a missing revision code is a reason to pause an order, not a detail to ignore.\n\nRecord safety symbols beside the identifiers with a short explanation from the manufacturer's documentation. Double insulation, waste-electronics marking, and a flammable-refrigerant warning answer different questions; do not turn them into a generic compliance note. If the plate lists electrical supply information, leave the characters exactly as printed and compare the whole entry with the appropriate local or service document. Never copy a value from another appliance because its cabinet looks similar.\n\nBefore searching or ordering, compare the transcription with the photograph a second time and ask someone else to read the most important code aloud. Save both the wide image and a readable close-up with the appliance's location and the date of the record. When a manual arrives, confirm that its identifier coverage includes the exact model and revision. If it does not, continue searching or ask the manufacturer or supplier to resolve the mismatch. This careful chain from plate to document prevents wrong parts and keeps later safety advice attached to the right machine."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Rating plate",
+          "original": "Rating plate / Data plate",
+          "meaning": "The permanent factory sticker or metal tag listing an appliance's exact model, revision, serial, and electrical ratings."
+        },
+        {
+          "term": "Revision code",
+          "original": "Product number / E-Nr / PNC",
+          "meaning": "A factory sub-code that distinguishes internal part variations within the same model line."
+        },
+        {
+          "term": "Double insulation",
+          "original": "Class II / Double insulated",
+          "meaning": "A safety design shown by two nested squares indicating two independent layers of electrical insulation."
+        },
+        {
+          "term": "Serial number",
+          "original": "Serial number (S/N)",
+          "meaning": "The unique identifier assigned to one individual machine for warranty, service history, and safety recalls."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always confirm the exact rating plate before looking up a manual or ordering spare parts.",
+    "Record both the model number and any factory revision code (such as E-Nr, PNC, or Type) because internal parts can change between revisions.",
+    "Check safety symbols such as double insulation or flammable refrigerant marks directly on the label.",
+    "Look inside door frames and behind vegetable drawers first—most rating plates can be read without moving heavy machines."
+  ],
+  "exercise": {
+    "title": "Read and record two rating plates at home",
+    "steps": [
+      "Choose one large appliance (such as a washing machine or refrigerator) and one unplugged small kitchen appliance (such as a kettle or blender).",
+      "Locate each rating plate without forcing or dragging heavy equipment.",
+      "Take a clear photo of each plate and transcribe the brand, model number, any revision or type code, and the serial number.",
+      "Spot at least two symbols on the labels (such as double insulation, compliance marks, or the recycling bin icon) and note what they mean."
+    ],
+    "doneWhen": "You have clear photos and accurate written notes of the model, revision code, and serial number for two real household appliances.",
+    "safety": [
+      "Unplug small appliances and make sure they are completely cool and dry before turning them over to inspect the base.",
+      "Do not drag heavy washers or fridges away from the wall on your own; look inside door frames or drawers instead.",
+      "Keep fingers away from sharp metal edges and hot oven surfaces."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is the factory revision code (such as an E-Nr or PNC) so important alongside the model name?",
+      "options": [
+        "It tells you which cleaning detergent smells best",
+        "Different production batches of the same model can use different internal pumps, seals, or boards",
+        "It is only needed when painting the outside cabinet",
+        "It replaces the need to unplug the appliance"
+      ],
+      "answer": 1,
+      "explanation": "Manufacturers frequently update internal parts during a model's production run, so the revision code ensures you match the exact manual and spare parts."
+    },
+    {
+      "id": "q2",
+      "question": "Where is the rating plate most commonly found on a household refrigerator?",
+      "options": [
+        "Stuck onto the front handle",
+        "On an inner side wall behind or near the lower vegetable drawer",
+        "Inside the ice cube tray",
+        "Printed on the wall socket"
+      ],
+      "answer": 1,
+      "explanation": "Refrigerator makers commonly place the rating plate on the inner side wall near the bottom crisper drawer so you can read it without moving the unit."
+    },
+    {
+      "id": "q3",
+      "question": "What does a symbol showing one square neatly inside another square on a rating plate mean?",
+      "options": [
+        "The appliance is waterproof and can be submerged",
+        "The appliance uses double insulation for electrical protection",
+        "The appliance requires two power cords",
+        "The appliance runs on gas"
+      ],
+      "answer": 1,
+      "explanation": "Two nested squares is the international symbol for Class II double insulation."
+    },
+    {
+      "id": "q4",
+      "question": "What is the main use of an appliance's serial number?",
+      "options": [
+        "Checking warranty status, manufacture date, and safety recalls for that specific unit",
+        "Measuring how fast the drum spins",
+        "Calculating the room temperature",
+        "Replacing the model number on every repair"
+      ],
+      "answer": 0,
+      "explanation": "The serial number uniquely identifies your specific machine, which manufacturers use for warranty records and safety recall notices."
+    },
+    {
+      "id": "q5",
+      "question": "Before moving a heavy washing machine to look for a rear label, what should you check first?",
+      "options": [
+        "Whether a duplicate rating plate is already visible inside the door frame",
+        "Whether you can tilt the machine onto its glass door",
+        "Whether the water hoses stretch far enough while still pressurised",
+        "Whether the rinse cycle is still running"
+      ],
+      "answer": 0,
+      "explanation": "Most washers place the rating plate inside the door opening so you can read it safely without straining hoses or risking injury by moving the machine."
+    }
+  ]
+}

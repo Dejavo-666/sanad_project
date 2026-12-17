@@ -1,0 +1,154 @@
+{
+  "section": {
+    "title": "Product identification",
+    "description": "Tell the app what you have from photos, labels and measurements. Nothing counts as confirmed until you say so."
+  },
+  "empty": {
+    "title": "Identify what you have",
+    "text": "Start identification from your photos and description. The app will read labels, show how sure it is, and tell you what would settle any doubt.",
+    "start": "Identify this item",
+    "starting": "Starting..."
+  },
+  "waiting": {
+    "queued": "Starting identification...",
+    "readingLabel": "Reading labels and markings...",
+    "matchingItem": "Matching the item and checking confidence...",
+    "checkingResult": "Checking the evidence and confidence...",
+    "savingResult": "Saving the result...",
+    "done": "Identification ready.",
+    "detail": "You can leave this page; identification continues in the background."
+  },
+  "failed": {
+    "title": "Could not identify this item",
+    "fallback": "Something went wrong while identifying the item. Your photos and details are saved. Please try again.",
+    "retry": "Try again"
+  },
+  "aiUnavailable": {
+    "title": "AI identification is unavailable right now",
+    "noKey": "Product identification is not configured yet. Add a Gemini API key in the environment settings to enable it.",
+    "budgetReached": "Today's AI spending limit has been reached. Identification will resume when the daily limit resets."
+  },
+  "confidenceLabel": "Confidence",
+  "bestHeading": "Most likely",
+  "reasonsHeading": "Why",
+  "againstHeading": "Points against",
+  "alternativesHeading": "Other possibilities",
+  "attributesHeading": "Attributes",
+  "attributeTableLabel": "Identified attributes and evidence",
+  "attributeColumn": "Attribute",
+  "valueColumn": "Value",
+  "confidenceColumn": "Confidence",
+  "basisColumn": "Basis",
+  "basis": {
+    "readFromLabel": "Read from the label",
+    "readFromLabelPhoto": "Read from the label in photo {number}",
+    "seenInPhoto": "Seen in a photo",
+    "seenInPhotoEstimate": "Estimate from a photo",
+    "userSaid": "You said",
+    "measured": "Measured by you",
+    "inferred": "Inferred",
+    "estimate": "Estimate"
+  },
+  "safetyLabel": "Safety now",
+  "doubtReasonLabel": "Why more evidence is needed",
+  "needed": {
+    "heading": "To be sure, send...",
+    "example": "Example: {example}",
+    "separates": "Separates: {items}",
+    "how": {
+      "photo": "Photo",
+      "measurement": "Measurement",
+      "text": "Text"
+    },
+    "takePhoto": "Take or upload photo",
+    "uploading": "Uploading photo..."
+  },
+  "actions": {
+    "yes": "Yes, this is it",
+    "others": "It is one of the others",
+    "correct": "Let me correct it",
+    "tryAgain": "Try again with new photos",
+    "confirming": "Confirming...",
+    "confirmedTitle": "Confirmed",
+    "confirmedText": "This product is confirmed. You can now look for its manual and prepare a guide.",
+    "confirmedWithDoubtText": "Confirmed despite uncertainty. Guides for this item will stay at general level until the model is certain."
+  },
+  "doubtDialog": {
+    "title": "Confirm despite uncertainty?",
+    "description": "Some details are still uncertain. If you confirm now, product-specific guides will stay at general level. You can also go back and send another photo or measurement first.",
+    "cancel": "Go back",
+    "confirm": "Confirm despite uncertainty"
+  },
+  "othersDialog": {
+    "title": "Which one is it?",
+    "description": "Choose the closest match. Your choice is saved with this identification version.",
+    "confirm": "Confirm this choice",
+    "cancel": "Cancel"
+  },
+  "correctionDialog": {
+    "title": "Correct the attributes",
+    "description": "Change any value that is wrong. Corrected values are marked as what you said.",
+    "label": "Attribute",
+    "value": "Value",
+    "save": "Save and confirm",
+    "cancel": "Cancel",
+    "add": "Add attribute",
+    "newLabel": "New attribute label"
+  },
+  "versions": {
+    "heading": "Earlier versions",
+    "version": "Version {version}",
+    "confirmed": "Confirmed",
+    "proposed": "Proposed",
+    "rejected": "Replaced",
+    "confirmedDoubt": "Confirmed with doubt",
+    "best": "Best: {name} ({confidence}%)",
+    "empty": "No earlier versions."
+  },
+  "photos": {
+    "heading": "Photos and labels",
+    "markLabel": "Label read from this photo",
+    "open": "Open photo {number}",
+    "alt": "Project photo {number}",
+    "noPhotos": "No photos attached yet."
+  },
+  "measurements": {
+    "heading": "Measurements",
+    "description": "Add a measurement so the app uses your real number instead of estimating.",
+    "nameLabel": "What did you measure?",
+    "namePlaceholder": "e.g. Outside diameter",
+    "valueLabel": "Value",
+    "valuePlaceholder": "e.g. 32 or 12,5",
+    "unitLabel": "Unit",
+    "unitPlaceholder": "e.g. mm",
+    "add": "Add measurement",
+    "adding": "Saving...",
+    "remove": "Remove measurement {name}",
+    "howTo": "How to measure",
+    "empty": "No measurements yet.",
+    "errorName": "Enter what you measured.",
+    "errorValue": "Enter a valid number.",
+    "errorUnit": "Enter a unit.",
+    "added": "Measurement saved.",
+    "addFailed": "Could not save the measurement. Please try again.",
+    "removeFailed": "Could not remove the measurement. Please try again.",
+    "source": {
+      "user": "Measured by you",
+      "photo": "Estimated from a photo"
+    }
+  },
+  "faults": {
+    "heading": "Possible faults",
+    "likelihood": {
+      "high": "Likely",
+      "medium": "Possible",
+      "low": "Less likely"
+    },
+    "signs": "Signs"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "uploadFailed": "Could not add the photo. Please try again.",
+    "loadFailed": "Could not load the identification result."
+  }
+}

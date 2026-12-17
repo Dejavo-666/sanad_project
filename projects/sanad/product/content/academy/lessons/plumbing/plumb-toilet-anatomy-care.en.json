@@ -1,0 +1,189 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you traced clean supply and gravity drainage and learned where the local shut-off valve behind each toilet sits. You also practised using the cistern dye test to detect silent toilet leaks.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A toilet cistern looks mysterious only until you lift the lid and watch one complete flush cycle. Inside sits clean, cold tap water—never waste water—and just two simple mechanical assemblies: one valve that lets clean water in and stops it at the right height, and a second valve that dumps water into the bowl when you press the button or lever.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Meet the three key assemblies inside every cistern",
+      "body": "Remove the ceramic lid carefully and you will see two main plastic or brass mechanisms standing inside the tank. On one side sits the fill valve (inlet valve), connected through the tank floor or side wall to the cold supply angle valve. Attached to the fill valve is a buoyant float—either a hollow plastic ball on an arm or a compact sliding cup riding straight up and down the valve shaft.\n\nIn the middle of the tank sits the flush valve (discharge valve), sealed at the bottom by a soft rubber flapper or circular silicone ring resting over a wide opening into the toilet bowl. Rising beside or right through the centre of the flush valve is a hollow vertical standpipe called the internal overflow tube. Its open top edge always sits slightly below the tank rim and handle hole so that if the fill valve ever fails to close, excess water drains safely into the bowl instead of flooding the bathroom floor."
+    },
+    {
+      "type": "text",
+      "heading": "How one clean flush cycle unfolds from start to finish",
+      "body": "When you press a dual-flush push button or push down a side lever, mechanical rods, a cable, or a lift chain pull the flush valve open. Stored water rushes rapidly from the cistern through the wide bottom port into the toilet bowl, creating the siphon surge that clears the pan. As the tank empties, the flush seal drops firmly back onto its smooth seat to close the bottom opening.\n\nAt the same time, the falling water level lets the float drop, opening the fill valve diaphragm so fresh cold water refills the tank—and on many models a thin refill tube also sends a small trickle down the overflow pipe to top up the bowl water trap. As water rises back up to the moulded waterline mark inside the tank wall, the buoyant float lifts and presses the fill valve shut cleanly until the tank falls completely silent."
+    },
+    {
+      "type": "order",
+      "heading": "Lifting a cistern lid and observing a flush cycle safely",
+      "items": [
+        "Confirm the location of the cold angle valve behind or beside the toilet before opening anything, in case you need to stop water quickly.",
+        "Check whether the lid lifts straight off or is held by a threaded push-button collar; for button-locked lids, unscrew the outer chrome ring gently by hand or lift the button tabs as shown in the cistern guide.",
+        "Set the heavy ceramic lid flat on a folded bath towel on the floor—never balance it on the slippery tank edge or lean it upright against a tiled wall.",
+        "Look at the resting water height against the moulded waterline mark and the top of the overflow tube before touching anything, noting whether water is creeping over the top rim.",
+        "Press the flush mechanism carefully by hand (or refit the button briefly) and watch the flush seal drop, the float descend and rise smoothly without rubbing the tank wall, and the fill valve shut off cleanly with zero dripping."
+      ],
+      "pictures": [
+        { "step": 2, "picture": { "brief": "Medium view of a bathroom floor beside a toilet with a heavy ceramic cistern lid placed flat on a folded towel, dry hands withdrawing, no leaning.", "alt": "Toilet cistern lid resting flat on a floor towel." } },
+        { "step": 4, "picture": { "brief": "Close view looking into an open white toilet cistern, dry hand pressing the flush button rod gently, flush seal lifting and float descending smoothly, no dripping.", "alt": "Hand pressing a toilet flush inside an open cistern." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Ceramic cistern lids are heavy, slippery, and expensive to replace if shattered—always place them flat on a soft towel on the floor. Never yank upward on a lid that feels tethered by a flush button stem or cable, and never bend brittle old plastic float arms roughly."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Set the ceramic lid flat on a towel on the floor away from feet before inspecting inside.",
+        "Watch where the resting water sits relative to the moulded waterline mark and the top of the overflow tube.",
+        "Keep the cistern tank free of drop-in chemical bleach blocks that swell and rot rubber flush seals."
+      ],
+      "bad": [
+        "Yanking a push-button cistern lid off without unscrewing the retaining collar or unhooking the flush cable.",
+        "Putting bricks or plastic bottles inside a tank where they jam the moving float arm against the wall.",
+        "Ignoring a constant faint hiss after flushing, which wastes steady streams of clean water every day."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Clean water cycle inside a toilet cistern",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "inlet", "label": "Cold angle valve", "kind": "source" },
+          { "id": "fill", "label": "Fill valve and float", "kind": "control" },
+          { "id": "tank", "label": "Cistern water store", "kind": "part" },
+          { "id": "flush", "label": "Flush valve and seal", "kind": "control" },
+          { "id": "bowl", "label": "Toilet bowl and trap", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "inlet", "to": "fill", "kind": "water" },
+          { "from": "fill", "to": "tank", "kind": "water" },
+          { "from": "tank", "to": "flush", "kind": "water" },
+          { "from": "flush", "to": "bowl", "kind": "water" }
+        ],
+        "notes": {
+          "fill": "Closes cleanly when float reaches waterline.",
+          "tank": "Internal overflow tube guards against floods.",
+          "flush": "Opens on demand, then reseals tightly."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Reading cistern symptoms before you touch any part",
+      "body": "Simply watching the open tank for one minute tells you almost everything about a toilet fault. If water rises all the way over the top lip of the hollow overflow tube while the fill valve keeps hissing, the fill valve is failing to shut off—either the float is set too high, stuck against the tank wall, waterlogged, or the inlet valve diaphragm is worn.\n\nIf the water stays well below the top of the overflow tube yet the fill valve clicks on briefly every several minutes by itself (phantom refilling), water is escaping out of the bottom past a blistered, slimy, or misaligned flush seal. Recognizing that difference without touching a single tool prepares you for clean, targeted cistern repairs in Level 2."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Fill valve",
+          "original": "Inlet / float valve",
+          "meaning": "The supply valve inside a cistern that admits clean cold water after flushing and shuts off once the float rises."
+        },
+        {
+          "term": "Flush valve",
+          "original": "Discharge / flush valve",
+          "meaning": "The central outlet assembly that opens when triggered to release stored cistern water rapidly into the toilet bowl."
+        },
+        {
+          "term": "Internal overflow tube",
+          "original": "Overflow standpipe",
+          "meaning": "The open vertical safety tube inside a cistern that routes excess water harmlessly into the bowl if the fill valve fails."
+        },
+        {
+          "term": "Dual-flush button",
+          "original": "Dual-flush actuator",
+          "meaning": "A split push button offering a reduced partial flush for liquids and a full flush for solids to conserve water."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A toilet cistern holds clean cold water and relies on just three core parts: fill valve with float, flush valve with seal, and overflow tube.",
+    "Always unscrew button collars or check lid retainers gently and lay ceramic lids flat on a floor towel.",
+    "Water spilling over the overflow tube points to a fill-valve or float issue; phantom refilling below the overflow points to a leaking flush seal.",
+    "Avoid harsh chemical cistern blocks, which swell and ruin rubber flush and inlet seals."
+  ],
+  "exercise": {
+    "title": "Observe a complete toilet cistern flush cycle",
+    "steps": [
+      "Locate the cold shut-off angle valve behind or beside your toilet and lay a folded towel flat on the bathroom floor beside the tank.",
+      "Check how the ceramic lid is secured (lift-off or push-button collar), remove it carefully, and rest it flat on the towel.",
+      "Identify the fill valve, float mechanism, flush valve, overflow tube, and moulded waterline mark inside the tank without forcing any plastic arms.",
+      "Trigger one clean flush and watch the full cycle—emptying, resealing, refilling, and stopping quietly—then refit the lid squarely."
+    ],
+    "doneWhen": "You have identified every internal cistern component, confirmed where the water stops relative to the overflow rim, and replaced the ceramic lid safely.",
+    "safety": [
+      "Carry heavy porcelain cistern lids with two dry hands and set them flat on a towel so they cannot slip or crack.",
+      "Do not yank lids connected by flush cables or threaded button stems.",
+      "Wash your hands afterwards even though cistern water comes from the cold supply."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What is the main safety job of the open vertical overflow tube standing inside a toilet cistern?",
+      "options": [
+        "To draw room air into the cistern so water drops into the bowl smoothly on each flush",
+        "To relieve high supply pressure before it reaches the fill valve diaphragm",
+        "To carry extra cistern water directly out to the bathroom floor drain during a blockage",
+        "To route excess water safely into the bowl if the fill valve fails to shut off"
+      ],
+      "answer": 3,
+      "explanation": "Because the overflow tube rim sits lower than the tank edge, a stuck fill valve drains harmlessly into the bowl instead of spilling onto the floor."
+    },
+    {
+      "id": "q2",
+      "question": "You lift the cistern lid and notice the water level sits well below the top of the overflow tube, yet the fill valve turns on briefly by itself every fifteen minutes. What does this indicate?",
+      "options": [
+        "The fill valve float is set too high and keeps bumping the underside of the lid",
+        "Clean water is seeping out of the tank past a worn or misaligned flush seal",
+        "The cold angle valve behind the toilet is partly closed and refilling slowly",
+        "Air trapped inside the fill valve diaphragm is releasing pressure in bursts"
+      ],
+      "answer": 1,
+      "explanation": "Periodic self-refilling when water is below the overflow tube is the classic sign of a leaking bottom flush seal letting the water level slowly fall."
+    },
+    {
+      "id": "q3",
+      "question": "You open the cistern and see clean water continuously pouring over the top lip of the vertical overflow tube while the fill valve hisses nonstop. Where is the fault?",
+      "options": [
+        "The flush valve seal has blistered and cannot hold water in the tank",
+        "The internal overflow standpipe has been trimmed too tall for the ceramic lid",
+        "The fill valve or float is failing to shut off at the marked waterline",
+        "The dual-flush button rod is too short to lift the discharge canister fully"
+      ],
+      "answer": 2,
+      "explanation": "Water rising past the waterline and spilling into the overflow tube means the fill valve is not closing properly."
+    },
+    {
+      "id": "q4",
+      "question": "Why do plumbers advise against dropping harsh chemical bleach or blue dye tablets directly into a toilet cistern?",
+      "options": [
+        "Concentrated chemicals swell and degrade rubber flush seals and diaphragms",
+        "Undissolved tablet chunks frequently clog the fine filter inside the angle valve",
+        "Strong bleach etches the glazed ceramic interior of the tank until it weeps",
+        "Dissolving tablets foam up in the bowl and weaken the siphon that clears the waste"
+      ],
+      "answer": 0,
+      "explanation": "Strong oxidising chemicals left sitting in cistern water cause rubber seals to blister, swell, and start leaking."
+    },
+    {
+      "id": "q5",
+      "question": "What is the safest habit when removing a ceramic cistern lid that has a central push-button?",
+      "options": [
+        "Lift the lid straight upward briskly so the button stem snaps cleanly out of its clip",
+        "Rest the removed lid upright against the tiled wall behind the cistern while working",
+        "Check for a button collar or cable first, lift gently, and lay it on a towel",
+        "Shut off the toilet angle valve and flush the cistern dry before touching the lid"
+      ],
+      "answer": 2,
+      "explanation": "Checking the collar or cable prevents snapping plastic flush linkages, and resting the lid flat on a towel prevents shattering."
+    }
+  ]
+}

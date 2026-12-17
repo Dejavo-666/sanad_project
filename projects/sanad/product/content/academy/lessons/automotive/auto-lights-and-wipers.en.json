@@ -1,0 +1,176 @@
+{
+  "minutes": 10,
+  "recap": "In the main car parts lesson, you learned how the battery, alternator, and fuse box supply power to everyday accessories around the car. You also saw why owner checks start on a safely parked vehicle using the handbook as a guide. Checking your exterior lights and wiper blades applies those habits directly to road visibility and communication with other drivers.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Seeing clearly and being seen by other road users are two of the simplest ways to avoid collisions, yet burnt-out brake lamps and torn wiper rubbers often go unnoticed from the driver's seat. Because you sit inside the cabin, a dead tail light or weak reverse lamp can remain hidden for months. A quick routine check takes only a few minutes and requires no special tools.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Performing a complete walk-around exterior light check",
+      "body": "Check both the front and rear of the car, ideally with a helper or parked facing a plain wall at dusk so reflections show clearly. Turn the ignition on without starting the engine. At the front, verify sidelights, daytime running lights, dipped headlights, main beam, front fog lamps if fitted, and both front and side indicators.\n\nNext, walk to the rear with dipped beams on. Confirm both tail lamps glow evenly, both registration-plate lights work, and the rear fog lamp illuminates if fitted. Switch on the hazard flashers to verify all four corners blink steadily; a noticeably faster flash on one side usually signals a blown indicator bulb on that side.\n\nFinally, test the brake lights (including the high-mounted centre brake light) and reverse lamp using a helper—with the parking brake firmly set—or by watching red and white reflections against a wall behind the parked car. Scan lenses for trapped moisture, cracks, or yellowing haze."
+    },
+    {
+      "type": "text",
+      "heading": "Inspecting wiper blades and identifying clip styles",
+      "body": "Wiper blades harden in sunlight and tear on grit or frost. Replacement is due when blades leave streaks, miss patches in the sweep, chatter loudly across wet glass, or show splits along the rubber lip. Always spray washer fluid before testing so dry grit does not scratch the windscreen.\n\nBefore raising a wiper arm on a parked car, check your owner manual for a wiper service position—recessed arms can hit the bonnet edge if pulled straight up. Lay a thick folded towel on the windscreen beneath the arm so the strong spring cannot snap bare metal down and crack the glass.\n\nInspect the connector clip before shopping: common styles include J-hook, pinch-tab, push-button, side-pin, and bayonet, while rear wipers often use a shorter dedicated blade. Verify front and rear lengths in the owner manual or measure the rubber strip in millimetres (with inches noted on many packs)."
+    },
+    {
+      "type": "diagram",
+      "heading": "Exterior lighting zones around the vehicle",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          { "id": "front", "label": "Headlights and indicators", "shape": "box", "note": "Dipped, main beam, sidelights, fog" },
+          { "id": "sides", "label": "Side repeaters and mirrors", "shape": "plate", "note": "Verify flashing rhythm matches corners" },
+          { "id": "rear-run", "label": "Tail and plate lamps", "shape": "box", "note": "Check even brightness and clear lenses" },
+          { "id": "rear-act", "label": "Brake and reverse lamps", "shape": "box", "note": "Test with helper or wall reflection" }
+        ],
+        "notes": {
+          "front": "Check lens clarity for haze or moisture.",
+          "sides": "Fast clicking often warns of a blown bulb.",
+          "rear-run": "Registration plate bulbs are easy to overlook.",
+          "rear-act": "Include the high-mounted centre brake light."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Fast walk-around check for lights and wipers",
+      "items": [
+        "Park on flat, open ground facing or backing toward a plain wall, apply the parking brake firmly, and switch the ignition on.",
+        "Switch on sidelights, dipped beam, main beam, and hazard lights in turn, walking completely around the car to inspect every front, side, and rear lamp.",
+        "Have a helper press the brake pedal and briefly select reverse—or watch the reflection behind the car—to verify all brake lights and reverse lights.",
+        "Spray windscreen washer fluid and run the front and rear wipers briefly to check for streaks, missed arcs, chattering, or weak washer spray.",
+        "With the ignition off, place a folded towel on the glass, check the rubber blade edge for splits or hardening, and note the exact clip style and length."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Laying a thick folded towel on the windscreen whenever raising a wiper arm away from the glass.",
+        "Checking the owner manual for wiper service-mode instructions on vehicles with concealed arms.",
+        "Testing brake lights and reverse lights regularly with a helper or wall reflection.",
+        "Cleaning road film off the glass and gently wiping the rubber edge with a damp cloth during routine washes."
+      ],
+      "bad": [
+        "Leaving a bare metal wiper arm propped upright over unprotected glass where a gust or bump can snap it down.",
+        "Running wiper blades across dry dust or frost, which tears the rubber lip and scratches the windscreen.",
+        "Assuming all brake lights work just because the headlights turn on normally.",
+        "Forcing a bonnet-tucked wiper arm upward without putting the car into its handbook wiper service position."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "When testing reverse lights with a helper, keep the parking brake firmly applied, stay completely out of the path behind the vehicle, and only select reverse with the engine off and ignition on if the manual allows it. Never stand directly behind a car with its engine running in gear."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Dipped beam",
+          "original": "Low beam / Dipped headlight",
+          "meaning": "The everyday forward headlight setting angled slightly downward to illuminate the road without dazzling oncoming drivers."
+        },
+        {
+          "term": "High-mounted brake light",
+          "original": "Centre high-mount stop lamp (CHMSL)",
+          "meaning": "The third brake light positioned high at the top or bottom of the rear window so following drivers notice braking earlier."
+        },
+        {
+          "term": "Wiper service position",
+          "original": "Wiper maintenance / service mode",
+          "meaning": "A parked setting described in the owner manual that moves hidden wiper arms partway up the glass so they can be lifted without hitting the bonnet."
+        },
+        {
+          "term": "J-hook arm",
+          "original": "J-hook wiper connector",
+          "meaning": "A common wiper arm tip shaped like a curved hook that locks into a slotted adapter on the wiper blade."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Check every exterior light regularly—including brake lights, reverse lamps, side repeaters, and registration-plate bulbs.",
+    "An unusually rapid indicator flash on one side usually points to a blown indicator bulb on that circuit.",
+    "Always test wipers with washer fluid on the glass and place a folded towel under any raised wiper arm to prevent glass cracks.",
+    "Check your owner manual for wiper service mode and exact blade lengths and clip styles before purchasing replacements."
+  ],
+  "exercise": {
+    "title": "Complete lighting and wiper condition audit",
+    "steps": [
+      "Park on flat ground in a quiet area near a wall or with a helper, set the parking brake, and switch the ignition on.",
+      "Inspect front lights, indicators, tail lamps, plate lamps, brake lamps, and reverse lamps, noting any dim, flickering, or unlit bulb.",
+      "Run the washer spray and wipers briefly to observe whether the glass clears cleanly without streaks, missed zones, or chattering.",
+      "With the ignition off and a folded towel on the windscreen, inspect the rubber edge of each wiper blade and identify its connector clip style."
+    ],
+    "doneWhen": "You have verified every exterior lamp and written down the condition, connector type, and handbook size of all wiper blades on the vehicle.",
+    "safety": [
+      "Never stand behind the vehicle while someone tests reverse gear; observe from the side or use a wall reflection.",
+      "Place a folded towel on the glass before raising a wiper arm so an accidental snap cannot crack the windscreen.",
+      "Do not force concealed wiper arms against the bonnet edge—follow the handbook service-position procedure."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "When signalling left, the green dashboard arrow flashes twice as fast as normal, while signalling right flashes steadily. What is the likeliest cause?",
+      "options": [
+        "The steering-column indicator stalk switch is sticking halfway engaged",
+        "A left-side exterior indicator bulb has blown or lost electrical contact",
+        "The main battery voltage has dropped slightly and sped up the flasher relay",
+        "The hazard warning circuit is partially active on the driver's side only"
+      ],
+      "answer": 1,
+      "explanation": "Indicator flasher circuits speed up noticeably when a bulb on that side fails, alerting the driver to inspect the front, side, and rear lamps on that side."
+    },
+    {
+      "id": "q2",
+      "question": "Why should you lay a thick folded towel across the windscreen before lifting a wiper arm to check the blade?",
+      "options": [
+        "To prevent rubber residue from staining the lower edge of the windscreen glass",
+        "To absorb stray washer fluid that drips down while the blade is tilted upward",
+        "To cushion the glass if the spring-loaded metal arm accidentally snaps back",
+        "To hold the wiper linkage steady so the electric motor cannot park mid-check"
+      ],
+      "answer": 2,
+      "explanation": "Wiper arms are held against the glass by strong springs; without the rubber blade or if bumped accidentally, the bare metal tip can shatter a windscreen."
+    },
+    {
+      "id": "q3",
+      "question": "How can a single person check all rear brake lights safely without a helper?",
+      "options": [
+        "Park facing away from a plain wall, set the parking brake, and watch reflections",
+        "Check the dashboard cluster because every blown brake bulb lights a red warning",
+        "Confirm the rear tail lights glow with dipped beam on, since they share one bulb",
+        "Leave the transmission in Drive against a wheel chock and walk quickly behind"
+      ],
+      "answer": 0,
+      "explanation": "Watching the reflected glow against a wall or window lets one person check all three brake lights safely without leaving the driver's seat."
+    },
+    {
+      "id": "q4",
+      "question": "On many modern cars, why does a front wiper arm hit the bonnet edge if you pull it straight up?",
+      "options": [
+        "The windscreen hinge stops are set tightly until you unlock the bonnet latch first",
+        "The previous owner installed blades one size longer than the factory specification",
+        "The arms lock against the cowl automatically whenever the parking brake is released",
+        "The arms rest in a recessed parking position and must be set to service mode first"
+      ],
+      "answer": 3,
+      "explanation": "Many vehicles tuck wiper arms below the bonnet edge for airflow and noise reduction; the owner manual explains the switch sequence to raise them into service mode."
+    },
+    {
+      "id": "q5",
+      "question": "Which routine action wears out rubber wiper edges and risks scratching the windscreen fastest?",
+      "options": [
+        "Cleaning the rubber lip gently with a damp cloth during regular car washes",
+        "Sweeping the blades across dry dust, grit, or frost without using washer fluid",
+        "Using automotive screenwash formulated for low temperatures during mild seasons",
+        "Replacing only the front pair of blades while keeping an intact rear blade"
+      ],
+      "answer": 1,
+      "explanation": "Dry grit acts like sandpaper under the rubber edge, tearing the wiping lip and leaving permanent arc scratches across the windscreen."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "minutes": 14,
+  "recap": "In the four-stroke engine lesson, you learned how intake, compression, power, and exhaust repeat inside each cylinder while the crankshaft and camshaft stay synchronised. Every power stroke depends on clean air arriving in the right amount and burnt gases leaving freely. Now we trace the complete breathing path of air, fuel, and exhaust from the front grille all the way to the tailpipe.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Think of a car engine as a powerful air pump that mixes carefully measured fuel with huge volumes of outside air and then cleans the resulting exhaust before releasing it. If air is choked by a dirty filter, fuel delivery falters, or the exhaust clogs, the engine loses power, wastes fuel, and triggers dashboard warnings. Tracing this route under a cold bonnet makes everyday maintenance and later diagnostics far clearer.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Tracing incoming air from the grille to the cylinders",
+      "body": "Fresh outside air enters near the front grille or wing through a cold-air duct positioned away from radiator heat and road splash. That duct leads straight into the black plastic air filter housing, where a pleated paper or synthetic filter element traps dust, sand, insects, and pollen so abrasive grit never reaches the precision metal cylinder walls.\n\nDownstream of the air filter box sits a flexible corrugated intake hose. Along this path on most modern vehicles you will see an airflow sensor plugged into the duct; it tells the engine control unit exactly how much air is entering so the computer can match fuel accurately. Next, the air passes through the throttle body—a pivoting metal flap linked to your accelerator pedal (mechanically or electronically) that regulates how much air the engine inhales. On turbocharged engines, an exhaust-driven compressor first pushes air through a front-mounted intercooler to make it denser before it enters the intake manifold, which splits airflow evenly into each cylinder's intake port."
+    },
+    {
+      "type": "text",
+      "heading": "How fuel delivery and exhaust after-treatment keep the engine clean",
+      "body": "While air travels from the front of the car, fuel travels forward from a sealed tank beneath the rear seats or boot. An electric fuel pump inside the tank pushes fuel through a fine fuel filter along protected underbody lines to a fuel rail beside the engine. Electronically controlled fuel injectors open for tiny fractions of a second to spray a fine mist of fuel either just outside each intake valve (port injection) or straight into the cylinder (direct injection), keeping the air-fuel ratio balanced across cold starts, idling, and hill climbs.\n\nOnce combustion finishes and exhaust valves open, hot gases rush out of the cylinder head into the exhaust manifold and down through the catalytic converter. Inside that honeycombed ceramic core, precious-metal coatings trigger chemical reactions that convert harmful carbon monoxide, unburnt hydrocarbons, and nitrogen oxides into far cleaner gases—monitored by oxygen sensors before and after the converter. Diesel vehicles also use particulate filters and exhaust treatments to trap soot. Finally, gases flow through resonators and the rear silencer (muffler) to reduce noise before exiting the tailpipe."
+    },
+    {
+      "type": "diagram",
+      "heading": "Air, fuel, and exhaust flow through the engine",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "air", "label": "Air filter and throttle", "kind": "source" },
+          { "id": "fuel", "label": "Tank, pump, and injectors", "kind": "source" },
+          { "id": "cylinder", "label": "Engine cylinders", "kind": "part" },
+          { "id": "catalyst", "label": "Catalytic converter", "kind": "control" },
+          { "id": "silencer", "label": "Silencer and tailpipe", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "air", "to": "cylinder", "label": "Clean air", "kind": "air" },
+          { "from": "fuel", "to": "cylinder", "label": "Fine spray", "kind": "fuel" },
+          { "from": "cylinder", "to": "catalyst", "label": "Hot exhaust", "kind": "air" },
+          { "from": "catalyst", "to": "silencer", "label": "Cleaned gas", "kind": "air" }
+        ],
+        "notes": {
+          "air": "Any split after the sensor lets unmeasured air leak in.",
+          "fuel": "High-pressure lines require specialist depressurisation.",
+          "cylinder": "Air and fuel burn to create rotational power.",
+          "catalyst": "Runs extremely hot; keep dry grass and hands away.",
+          "silencer": "Rust holes here cause booming noise and fumes."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Follow the engine breathing path visually on a cold car",
+      "items": [
+        "Confirm the engine and exhaust are completely cold, open the bonnet securely, and locate the wide air intake duct near the front grille.",
+        "Follow the duct to the rectangular air filter box and continue along the ribbed intake hose toward the throttle body and intake manifold.",
+        "Check visually for loose hose clamps, perished rubber cracks, or unplugged airflow sensor wiring without pulling on connectors.",
+        "Locate the opposite side of the cylinder head where the metal exhaust manifold—often covered by a silver heat shield—leads downward toward the underside.",
+        "Step to the rear of the car and confirm the exhaust tailpipe sits firmly on its rubber hangers without dragging or heavy rust holes."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using the exact fuel type (petrol octane or diesel grade) listed inside the fuel filler flap and owner manual.",
+        "Securing the fuel filler cap firmly until it clicks so fuel vapours stay sealed and warning lights stay off.",
+        "Keeping the air filter box tightly latched so unfiltered dusty air cannot bypass the filter element.",
+        "Having exhaust leaks or loud booming noises inspected promptly to keep fumes out of the cabin."
+      ],
+      "bad": [
+        "Opening pressurised fuel lines or injectors at home without proper depressurisation and fire precautions.",
+        "Parking a hot car over tall dry grass where the glowing-hot catalytic converter can spark a fire.",
+        "Driving with a cracked intake hose between the airflow sensor and throttle, which upsets the fuel mixture.",
+        "Ignoring a rotten-egg or raw-exhaust smell inside the passenger cabin."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Fuel lines stay under high pressure even after the engine is turned off, and fuel vapour ignites from the smallest static spark. Never loosen fuel pipes, test fuel spray openly, or touch the catalytic converter and exhaust shields until the vehicle has cooled completely. Misfuelling (putting petrol into a diesel car or vice versa) means do NOT turn the ignition on—call a specialist recovery service."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Throttle body",
+          "original": "Throttle body",
+          "meaning": "The housing containing a pivoting butterfly valve that controls how much air enters the engine when you press the accelerator."
+        },
+        {
+          "term": "Fuel injector",
+          "original": "Electronic fuel injector",
+          "meaning": "A fast-acting electromagnetic nozzle that sprays a precisely timed mist of fuel into the intake port or cylinder."
+        },
+        {
+          "term": "Catalytic converter",
+          "original": "Catalytic converter",
+          "meaning": "A hot metal canister in the exhaust line with a coated ceramic honeycomb that converts toxic exhaust gases into cleaner emissions."
+        },
+        {
+          "term": "Intake manifold",
+          "original": "Intake manifold",
+          "meaning": "The branched pipe assembly that distributes incoming air evenly from the throttle body into each cylinder."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Clean air flows from the front duct through the air filter, airflow sensor, throttle body, and intake manifold into each cylinder.",
+    "Fuel is pumped under pressure from the rear tank to electronically timed injectors that match fuel precisely to incoming air.",
+    "Exhaust gases pass through oxygen sensors, the catalytic converter, and the silencer to cut pollution and noise.",
+    "Always match the fuel grade printed inside the filler flap, never open pressurised fuel lines casually, and treat cabin exhaust odours as urgent."
+  ],
+  "exercise": {
+    "title": "Cold intake and fuel-label walk-around",
+    "steps": [
+      "Park a completely cold car on flat ground, set the parking brake, and open the fuel filler flap to read the manufacturer's required fuel type label.",
+      "Open the bonnet securely and trace with your eyes—without unclipping anything—the intake path from the front air scoop to the air filter box and throttle body.",
+      "Look for the electrical plug on the intake duct (the airflow sensor) and notice where the silver exhaust heat shield sits on the engine.",
+      "Inspect the rear tailpipe from behind the parked car for firm mounting, then record the exact fuel requirement from the flap and handbook in your notes."
+    ],
+    "doneWhen": "You can trace the air intake path visually under your bonnet, identify the exhaust heat shield, and state your car's exact factory fuel requirement.",
+    "safety": [
+      "Never disconnect fuel pipes, electrical sensors, or exhaust shields during this visual orientation exercise.",
+      "Confirm the engine and exhaust manifold have cooled completely before opening the bonnet.",
+      "Keep all flames and sparks well away whenever opening the fuel filler flap."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a cracked rubber intake hose located AFTER the airflow sensor cause rough running or warning lights?",
+      "options": [
+        "It vents exhaust pressure back toward the front air filter element",
+        "It admits unmeasured, unfiltered air, which upsets the air-fuel mix",
+        "It lowers electric fuel pump pressure along the underbody supply line",
+        "It prevents the throttle butterfly flap from opening past idle speed"
+      ],
+      "answer": 1,
+      "explanation": "The engine computer calculates fuel from the airflow sensor reading. Air sneaking in downstream of that sensor is unmeasured and unfiltered, creating a lean mixture and letting dust enter."
+    },
+    {
+      "id": "q2",
+      "question": "What is the primary role of the catalytic converter inside the exhaust system?",
+      "options": [
+        "To muffle loud engine exhaust pulses before gas reaches the tailpipe",
+        "To cool exhaust gases down so they can return safely to the intake",
+        "To convert harmful exhaust gases into cleaner emissions chemically",
+        "To separate unburnt liquid fuel and pump it back to the rear tank"
+      ],
+      "answer": 2,
+      "explanation": "The catalytic converter's coated ceramic honeycomb transforms toxic exhaust compounds like carbon monoxide and unburnt hydrocarbons into far less harmful gases."
+    },
+    {
+      "id": "q3",
+      "question": "You accidentally fill a diesel car with petrol at the station and notice before starting. What should you do?",
+      "options": [
+        "Leave the ignition completely off and call a fuel-drain specialist",
+        "Switch the ignition on briefly to check whether a fuel warning appears",
+        "Top the remaining tank space with diesel so the mixture dilutes safely",
+        "Drive gently at low speed to a nearby workshop to have the tank flushed"
+      ],
+      "answer": 0,
+      "explanation": "Even turning the ignition on can prime the electric fuel pump and send the wrong fuel through delicate high-pressure pumps and injectors, causing major damage."
+    },
+    {
+      "id": "q4",
+      "question": "How does the throttle body respond when you press down on the accelerator pedal?",
+      "options": [
+        "It raises fuel rail pressure directly inside the rear fuel tank pump",
+        "It opens an extra bypass port inside the exhaust manifold heat shield",
+        "It adjusts the intake camshaft lobe angle to lift the valves higher",
+        "It pivots a flap open to admit more air so the ECU matches more fuel"
+      ],
+      "answer": 3,
+      "explanation": "Pressing the accelerator opens the throttle flap to admit more air, and the engine control unit injects matching fuel to raise power output."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you avoid parking a recently driven vehicle directly over tall dry grass?",
+      "options": [
+        "Dry blades can wedge into the rear wheel sensors and trigger fault codes",
+        "The very hot catalytic converter and exhaust beneath can ignite dry grass",
+        "Tall grass blocks fresh air from reaching the front radiator grille duct",
+        "Stalks can press up against the rear silencer rubber hangers and pull them"
+      ],
+      "answer": 1,
+      "explanation": "Catalytic converters operate at very high temperatures and remain hot after shutdown, making contact with dry grass or brush a real fire hazard."
+    }
+  ]
+}

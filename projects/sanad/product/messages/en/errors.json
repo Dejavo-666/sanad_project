@@ -1,0 +1,16 @@
+{
+  "bad_request": "Some of the details you entered are not valid. Please check them and try again.",
+  "unauthorized": "Please sign in to continue.",
+  "forbidden": "You do not have permission to perform this action.",
+  "not_found": "We could not find what you were looking for.",
+  "conflict": "This change conflicts with existing data. Refresh the page and try again.",
+  "too_large": "The file or request is too large. Please try a smaller file.",
+  "unsupported_type": "This file format is not supported. Please choose a supported file type.",
+  "rate_limited": "You have made too many requests in a short time. Please wait a moment and try again.",
+  "budget_reached": "Today's AI spending limit has been reached. Live AI features will resume when the limit resets.",
+  "limit_reached": "You have reached the usage limit for your current plan.",
+  "ai_unavailable": "The AI assistant is not configured yet. Add a Gemini API key in the environment settings to enable it.",
+  "ai_failed": "The AI service could not complete your request right now. Please try again shortly.",
+  "blocked_for_safety": "This work involves serious safety risks and cannot be guided step by step here. Please consult a qualified professional.",
+  "internal": "Something went wrong on our side. Please try again in a moment."
+}

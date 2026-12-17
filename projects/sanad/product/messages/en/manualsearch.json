@@ -1,0 +1,79 @@
+{
+  "section": {
+    "title": "Find official manuals online",
+    "description": "Search the web for the official manual for your confirmed product. The search starts only when you press the button and uses one paid web search."
+  },
+  "product": {
+    "label": "Confirmed product",
+    "model": "Model: {model}",
+    "manufacturer": "Manufacturer: {manufacturer}",
+    "noProduct": "Confirm the product on this page before searching for manuals."
+  },
+  "ownDocuments": {
+    "title": "Your documents for this product",
+    "description": "These documents in your library match the product by model or manufacturer.",
+    "empty": "None of your saved manuals match this product yet.",
+    "saved": "Saved"
+  },
+  "start": {
+    "button": "Search the web for official manuals",
+    "searching": "Searching the web for official manuals…",
+    "costNote": "Searching costs money and sends only the manufacturer, model and kind of manual. Serial numbers, names, addresses and your own text are never sent.",
+    "cachedNote": "Showing a result saved in this project within the last 7 days."
+  },
+  "stages": {
+    "searching": "Searching the web for official manuals…",
+    "saving": "Saving the result…",
+    "done": "Search finished",
+    "failed": "The search could not be completed."
+  },
+  "result": {
+    "title": "Web search result",
+    "answerLabel": "Search answer",
+    "linksTitle": "Links found",
+    "ourNote": "Our note",
+    "openLink": "Open link",
+    "pdfNote": "PDF file",
+    "official_site": "Official site",
+    "not_confirmed_official": "Not confirmed as official",
+    "source_known_after_opening": "source known after opening",
+    "expiresNote": "Kept only for your account in this project until {date}."
+  },
+  "add": {
+    "button": "I opened it and it is the right one. Add it",
+    "confirmForModel": "It is for my model",
+    "confirmMayUse": "I may use it",
+    "submit": "Add it",
+    "adding": "Adding the manual…",
+    "done": "Manual added and linked to this project.",
+    "duplicate": "This manual was already in your library and is now linked to this project.",
+    "fitExact": "The manual matches this model exactly.",
+    "fitSameFamily": "The manual covers the same model family.",
+    "fitDifferentWarning": "Warning: this manual looks like it is for a different model. It is marked as not fitting, so guides will not use it for facts.",
+    "refusedTitle": "This site did not allow automatic reading",
+    "refusedText": "Download the manual from the site yourself, then upload the PDF here.",
+    "uploadInstead": "Upload the manual instead",
+    "errorGeneric": "Could not add this manual right now. Please try again.",
+    "errorRateLimited": "You have used all 5 manual searches for today. Try again tomorrow."
+  },
+  "suggestions": {
+    "title": "Search suggestions from Google"
+  },
+  "nothingFound": {
+    "title": "No official manual was found",
+    "text": "We did not find an official manufacturer manual for this product.",
+    "uploadHint": "Upload a manual you already have, or search again later.",
+    "generalGuidance": "Without a manufacturer manual, the guide will contain general guidance without manufacturer values.",
+    "upload": "Upload a manual"
+  },
+  "errors": {
+    "no_confirmed_product": "Confirm the product before searching for manuals.",
+    "no_product_details": "There is not enough product information to search. Add the manufacturer and model first.",
+    "rate_limited": "You have used all 5 manual searches for today. Try again tomorrow.",
+    "ai_unavailable": "Web search is not available right now.",
+    "budget_reached": "The daily AI budget has been reached. Try again tomorrow.",
+    "ai_failed": "The web search failed. Please try again.",
+    "not_found": "Project not found.",
+    "generic": "Could not search for manuals right now. Please try again."
+  }
+}

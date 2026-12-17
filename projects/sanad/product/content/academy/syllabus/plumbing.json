@@ -1,0 +1,1502 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "slug": "plumbing",
+      "levels": [
+        {
+          "level": 1,
+          "modules": [
+            {
+              "slug": "plumb-l1-home-water",
+              "title": {
+                "en": "Home Water Supply, Drainage, and Pipes",
+                "ar": "شبكة المياه والصرف والأنابيب المنزلية"
+              },
+              "summary": {
+                "en": "Trace how clean water enters and waste water leaves a home, shut off valves confidently, and identify common pipe materials and fittings.",
+                "ar": "تتبع مسار دخول المياه النظيفة وخروج مياه الصرف في المنزل، وإغلاق المحابس بثقة، وتمييز مواد الأنابيب والوصلات الشائعة."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-home-water-flow",
+                  "title": {
+                    "en": "How Water Reaches and Leaves a Home, and Where to Shut It Off",
+                    "ar": "كيف تصل المياه إلى المنزل وتغادره، وأين تغلق المحابس"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Trace the path from the main supply and roof tank to taps, and from drains out to the sewer",
+                      "ar": "تتبع مسار المياه من الخط الرئيسي والخزان إلى الصنابير، ومن المصارف إلى شبكة الصرف"
+                    },
+                    {
+                      "en": "Locate and test fixture shut-off valves and the main isolation valve before an emergency",
+                      "ar": "تحديد مواقع محابس الإغلاق الفرعية والمحبس الرئيسي والتحقق من عملها قبل الطوارئ"
+                    },
+                    {
+                      "en": "Explain the role of water traps in blocking drain odours",
+                      "ar": "توضيح دور السيفونات في منع ارتداد روائح الصرف الصحي"
+                    }
+                  ],
+                  "requires": [],
+                  "minutes": 12
+                },
+                {
+                  "slug": "plumb-pipe-materials",
+                  "title": {
+                    "en": "Recognising Common Pipe Materials",
+                    "ar": "تمييز مواد الأنابيب الشائعة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish PPR, PEX, PVC, copper, and galvanised steel pipes by look and use",
+                      "ar": "التمييز بين أنابيب البولي بروبلين الحراري وPEX وPVC والنحاس والحديد المجلفن حسب الشكل والاستخدام"
+                    },
+                    {
+                      "en": "Match supply pipes versus drainage pipes to their typical joining methods",
+                      "ar": "ربط أنابيب التغذية وأنابيب الصرف بطرق الوصل المناسبة لكل نوع"
+                    },
+                    {
+                      "en": "Recognise ageing or corroded pipes that need careful handling or replacement",
+                      "ar": "التعرف على الأنابيب القديمة أو المتآكلة التي تتطلب تعاملاً حذرًا أو استبدالاً"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-home-water-flow"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "plumb-basic-hand-tools",
+                  "title": {
+                    "en": "Essential Plumbing Hand Tools and Seals",
+                    "ar": "الأدوات اليدوية الأساسية ومواد العزل في السباكة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Choose the right spanner or adjustable pliers without crushing chrome or brass fittings",
+                      "ar": "اختيار المفتاح أو الكماشة المناسبة دون إتلاف الوصلات النحاسية أو المطلية بالكروم"
+                    },
+                    {
+                      "en": "Explain when thread tape is used versus when rubber washers create the seal",
+                      "ar": "توضيح متى يُستخدم شريط التفلون ومتى تعتمد الوصلة على الحشية المطاطية للإحكام"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-home-water-flow"
+                  ],
+                  "minutes": 12
+                },
+                {
+                  "slug": "plumb-fittings-threads-basics",
+                  "title": {
+                    "en": "Identifying Pipe Fittings, Threads, and Connectors",
+                    "ar": "تمييز وصلات الأنابيب والمسننات والروابط"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise elbows, tees, couplings, reducers, and unions by shape and function",
+                      "ar": "تمييز الأكواع والتفرعات والجلَب والمنقّصات والشدّات الوصلية حسب الشكل والوظيفة"
+                    },
+                    {
+                      "en": "Tell male and female threads apart and distinguish tapered pipe threads from parallel gasket threads",
+                      "ar": "التفريق بين السن الذكري والأنثوي والتمييز بين المسننات المخروطية والمسننات المتوازية ذات الحشية"
+                    },
+                    {
+                      "en": "Measure and record a fitting accurately before visiting a plumbing supplier",
+                      "ar": "قياس الوصلة وتوثيق بياناتها بدقة قبل التوجه إلى متجر السباكة"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-pipe-materials",
+                    "plumb-basic-hand-tools"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "plumb-l1-everyday-care",
+              "title": {
+                "en": "Simple Fixture Care and Leak Checks",
+                "ar": "العناية البسيطة بالخلاطات وفحص التسربات"
+              },
+              "summary": {
+                "en": "Clean aerators, clear sink traps and drains safely, and spot hidden leaks around fixtures.",
+                "ar": "تنظيف مصفيات الصنابير، وتسليك سيفونات الأحواض والمصارف بأمان، واكتشاف التسربات الخفية حول التركيبات."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-aerator-cleaning",
+                  "title": {
+                    "en": "Restoring Low Tap Flow by Cleaning Aerators",
+                    "ar": "استعادة تدفق الصنبور الضعيف بتنظيف المصفاة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Unscrew a tap aerator without scratching the spout finish",
+                      "ar": "فك مصفاة الصنبور دون خدش الطلاء الخارجي"
+                    },
+                    {
+                      "en": "Reassemble the screen and sealing washer in the right order",
+                      "ar": "إعادة تركيب الشبكة والحشية المطاطية بالترتيب الصحيح"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-basic-hand-tools"
+                  ],
+                  "minutes": 10
+                },
+                {
+                  "slug": "plumb-clearing-sink-trap",
+                  "title": {
+                    "en": "Clearing a Slow Sink Trap Safely",
+                    "ar": "تنظيف سيفون الحوض البطيء بأمان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Remove, rinse, and refit a P-trap cleanly using a bucket and hand-tight nuts",
+                      "ar": "فك السيفون وشطفه وإعادة تركيبه بنظافة باستخدام دلو وشد الصواميل يدويًا"
+                    },
+                    {
+                      "en": "Explain why caustic drain chemicals can harm pipes, seals, and skin",
+                      "ar": "توضيح أضرار المواد الكيميائية الكاوية لتسليك المجاري على الأنابيب والحشيات والجلد"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-home-water-flow"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "plumb-finding-hidden-leaks",
+                  "title": {
+                    "en": "Checking for Silent Leaks with the Water Meter",
+                    "ar": "كشف التسربات الصامتة باستخدام عداد المياه"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Use the water meter leak indicator when every tap is closed",
+                      "ar": "استخدام مؤشر التسرب في عداد المياه عند إغلاق جميع الصنابير"
+                    },
+                    {
+                      "en": "Test toilet cisterns and flexible hoses for slow unseen drips",
+                      "ar": "فحص صناديق طرد المراحيض وخراطيم التغذية المرنة لاكتشاف التسرب البطيء"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-home-water-flow"
+                  ],
+                  "minutes": 12
+                },
+                {
+                  "slug": "plumb-plunger-drain-clearing",
+                  "title": {
+                    "en": "Unblocking Sinks and Floor Drains with Plungers and Strainers",
+                    "ar": "تسليك الأحواض والمصارف الأرضية بالشفاطة والمصافي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Choose between a flat cup plunger and a flanged plunger for the right fixture",
+                      "ar": "الاختيار الصحيح بين الشفاطة المسطحة وشفاطة المرحاض ذات الحافة لكل تركيبة"
+                    },
+                    {
+                      "en": "Seal overflow openings and use steady water-column strokes instead of air bursts",
+                      "ar": "إغلاق فتحة الفائض واستخدام ضغط عمود الماء بثبات بدل دفع الهواء"
+                    },
+                    {
+                      "en": "Prevent future clogs using mesh strainers and safe kitchen grease habits",
+                      "ar": "منع الانسدادات المستقبلية باستخدام المصافي الشبكية والتخلص السليم من دهون المطبخ"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-clearing-sink-trap"
+                  ],
+                  "minutes": 12
+                }
+              ]
+            },
+            {
+              "slug": "plumb-l1-toilets-taps-basics",
+              "title": {
+                "en": "How Faucets, Showers, and Toilets Work",
+                "ar": "كيف تعمل الخلاطات والدش والمراحيض"
+              },
+              "summary": {
+                "en": "Learn what sits inside taps, shower assemblies, and toilet cisterns so faults are easy to recognise before opening anything.",
+                "ar": "تعرّف إلى المكونات الداخلية للصنابير ومجموعات الدش وصناديق الطرد ليسهل تشخيص الأعطال قبل فك أي جزء."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-faucet-types-anatomy",
+                  "title": {
+                    "en": "Compression, Cartridge, and Thermostatic Tap Anatomy",
+                    "ar": "تركيب الصنابير العادية والخلاطات السيراميكية والترموستاتية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell compression taps, single-lever ceramic mixers, and dual-handle quarter-turn taps apart from the outside",
+                      "ar": "التمييز من الخارج بين صنابير الجلدة التقليدية وخلاطات القلب السيراميكي وصنابير ربع الدورة"
+                    },
+                    {
+                      "en": "Trace where water leaks appear when a seat washer, O-ring, or ceramic cartridge wears out",
+                      "ar": "ربط موضع التسرب الخارجي بتآكل الجلدة أو الحلقة المطاطية أو القلب السيراميكي"
+                    },
+                    {
+                      "en": "Explain how a thermostatic shower valve balances hot and cold feeds",
+                      "ar": "توضيح كيفية موازنة الخلاط الترموستاتي بين خطي الماء الساخن والبارد"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-home-water-flow",
+                    "plumb-aerator-cleaning"
+                  ],
+                  "minutes": 13
+                },
+                {
+                  "slug": "plumb-showerhead-hose-care",
+                  "title": {
+                    "en": "Descaling Showerheads and Replacing Shower Hoses",
+                    "ar": "إزالة التكلس عن رأس الدش وتبديل خرطومه"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Dissolve mineral scale from showerhead nozzles using mild household vinegar safely",
+                      "ar": "إذابة التكلسات المعدنية من ثقوب رأس الدش باستخدام الخل المنزلي المخفف بأمان"
+                    },
+                    {
+                      "en": "Identify the conical end, hex nut end, and flat rubber washers on a flexible shower hose",
+                      "ar": "تمييز الطرف المخروطي وطرف الصامولة السداسية والحشيات المطاطية في خرطوم الدش المرن"
+                    },
+                    {
+                      "en": "Refit a shower hose hand-tight without twisting the inner tube or scratching chrome",
+                      "ar": "إعادة تركيب خرطوم الدش بالشد اليدوي دون ليّ الأنبوب الداخلي أو خدش الكروم"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-basic-hand-tools",
+                    "plumb-aerator-cleaning"
+                  ],
+                  "minutes": 12
+                },
+                {
+                  "slug": "plumb-toilet-anatomy-care",
+                  "title": {
+                    "en": "Inside a Toilet Cistern: Fill, Flush, and Overflow Parts",
+                    "ar": "داخل صندوق الطرد: أجزاء التعبئة والطرد والفائض"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify the fill valve, float, flush valve, seal, and internal overflow tube inside a cistern",
+                      "ar": "تحديد صمام التعبئة والعوامة وصمام الطرد والجلدة وأنبوب الفائض الداخلي داخل الصندوق"
+                    },
+                    {
+                      "en": "Explain how the flush cycle opens, empties, reseals, and stops refilling at the waterline mark",
+                      "ar": "شرح دورة الطرد من فتح الصمام وإفراغ الماء حتى إعادة الإغلاق والتوقف عند علامة المنسوب"
+                    },
+                    {
+                      "en": "Observe cistern behaviour safely without forcing brittle plastic linkages or ceramic lids",
+                      "ar": "فحص عمل صندوق الطرد بأمان دون الضغط على الوصلات البلاستيكية الهشة أو الغطاء الخزفي"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-home-water-flow",
+                    "plumb-finding-hidden-leaks"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "plumb-l1-water-systems-intro",
+              "title": {
+                "en": "Water Heaters, Storage Tanks, and Filters Overview",
+                "ar": "نظرة عامة على السخانات وخزانات المياه والفلاتر"
+              },
+              "summary": {
+                "en": "Understand how domestic water tanks, heaters, booster pumps, and drinking-water filters fit into the home plumbing network.",
+                "ar": "فهم دور خزانات المياه والسخانات ومضخات التقوية وفلاتر الشرب وموقع كل منها في شبكة السباكة المنزلية."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-storage-tanks-basics",
+                  "title": {
+                    "en": "How Roof and Ground Water Storage Tanks Work",
+                    "ar": "كيف تعمل خزانات المياه العلوية والأرضية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Trace the inlet, float valve, outlet, drain port, vent, and overflow pipe on a domestic tank",
+                      "ar": "تتبع خط الدخول وصمام العوامة والمخرج وفتحة التفريغ والتهوية والفائض في الخزان المنزلي"
+                    },
+                    {
+                      "en": "Explain why elevated tanks create gravity flow while ground tanks require a transfer pump",
+                      "ar": "توضيح سبب اعتماد الخزان العلوي على الجاذبية وحاجة الخزان الأرضي إلى مضخة رفع"
+                    },
+                    {
+                      "en": "Recognise signs of lid damage, algae growth, or poor tank support during visual inspection",
+                      "ar": "تمييز علامات تلف الغطاء أو نمو الطحالب أو ضعف قاعدة الخزان أثناء الفحص البصري"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-home-water-flow"
+                  ],
+                  "minutes": 13
+                },
+                {
+                  "slug": "plumb-water-heater-types",
+                  "title": {
+                    "en": "Electric, Solar, and Gas Water Heaters: Recognising Each Type",
+                    "ar": "سخانات المياه الكهربائية والشمسية والغازية: تمييز كل نوع"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell storage electric heaters, instantaneous electric heaters, solar heaters, and gas heaters apart",
+                      "ar": "التمييز بين السخان الكهربائي الخزاني والسخان الفوري والسخان الشمسي وسخان الغاز"
+                    },
+                    {
+                      "en": "Locate the cold inlet valve, hot outlet pipe, energy shut-off, and rating plate on a unit",
+                      "ar": "تحديد محبس دخول البارد ومخرج الساخن ومفتاح فصل الطاقة ولوحة البيانات على الجهاز"
+                    },
+                    {
+                      "en": "State why gas burners, flues, and fixed mains heater wiring require licensed specialists",
+                      "ar": "توضيح سبب اقتصار أعمال مواقد الغاز والمداخن والتمديدات الكهربائية الثابتة على المختصين المرخّصين"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-home-water-flow"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "plumb-filter-pump-overview",
+                  "title": {
+                    "en": "What Household Booster Pumps and Water Filters Do",
+                    "ar": "وظيفة مضخات التقوية وفلاتر المياه المنزلية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why homes with gravity tanks or low street pressure use domestic booster pumps",
+                      "ar": "توضيح سبب استخدام مضخات التقوية المنزلية مع خزانات الجاذبية أو ضعف ضغط الشبكة"
+                    },
+                    {
+                      "en": "Compare whole-house sediment pre-filters with point-of-use under-sink drinking filters",
+                      "ar": "المقارنة بين فلتر الرواسب المركزي للمنزل وفلتر مياه الشرب المثبت أسفل المجلى"
+                    },
+                    {
+                      "en": "Locate isolation valves and electrical disconnect points around pumps and filter housings",
+                      "ar": "تحديد مواقع محابس العزل ونقاط فصل الكهرباء حول المضخات وأوعية الفلاتر"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-storage-tanks-basics"
+                  ],
+                  "minutes": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "modules": [
+            {
+              "slug": "plumb-l2-faucets-toilets",
+              "title": {
+                "en": "Servicing Mixers, Hoses, and Cisterns",
+                "ar": "صيانة الخلاطات والخراطيم وصناديق الطرد"
+              },
+              "summary": {
+                "en": "Repair dripping taps, swap worn flexible hoses, service toilet fill and flush valves, and secure loose toilet seats.",
+                "ar": "إصلاح الصنابير المقطّرة، وتبديل الخراطيم المرنة التالفة، وصيانة صمامات التعبئة والطرد في المرحاض، وتثبيت المقاعد المرتخية."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-mixer-cartridges",
+                  "title": {
+                    "en": "Replacing Washers and Ceramic Mixer Cartridges",
+                    "ar": "تبديل الجوانات وقلوب الخلاطات السيراميكية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Isolate both hot and cold feeds and release residual pressure before opening a mixer",
+                      "ar": "إغلاق خطي البارد والساخن وتفريغ الضغط المتبقي قبل فك الخلاط"
+                    },
+                    {
+                      "en": "Match an old cartridge or washer accurately by taking it to the supplier",
+                      "ar": "مطابقة القلب أو الحشية القديمة بدقة بأخذها كنموذج عند الشراء"
+                    },
+                    {
+                      "en": "Seat alignment pins and retaining nuts squarely without damaging brass threads",
+                      "ar": "تثبيت دبابيس المحاذاة وصامولة التثبيت باستقامة دون إتلاف المسننات النحاسية"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-basic-hand-tools",
+                    "plumb-aerator-cleaning",
+                    "plumb-faucet-types-anatomy"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "plumb-flexible-hoses",
+                  "title": {
+                    "en": "Inspecting and Replacing Braided Supply Hoses",
+                    "ar": "فحص واستبدال خراطيم التغذية المجدولة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Spot frayed braiding, rust spots, and kinked hoses before they burst",
+                      "ar": "اكتشاف تآكل الجديلة المعدنية والصدأ والتواء الخرطوم قبل انفجاره"
+                    },
+                    {
+                      "en": "Tighten compression and swivel fittings without twisting the hose body",
+                      "ar": "شدّ الوصلات دون ليّ جسم الخرطوم أو الضغط المفرط على الحشية"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-pipe-materials",
+                    "plumb-basic-hand-tools"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "plumb-toilet-cistern-repair",
+                  "title": {
+                    "en": "Fixing a Running Toilet Cistern",
+                    "ar": "إصلاح تسرب صندوق طرد المرحاض"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish an overflowing fill valve from a leaking flush seal",
+                      "ar": "التمييز بين عطل صمام التعبئة الذي يفيض وبين تلف جلدة صمام الطرد"
+                    },
+                    {
+                      "en": "Adjust float height and test shut-off cleanly after refitting",
+                      "ar": "ضبط ارتفاع العوامة واختبار الإغلاق السليم بعد إعادة التركيب"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-finding-hidden-leaks",
+                    "plumb-toilet-anatomy-care"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "plumb-toilet-seat-seal-care",
+                  "title": {
+                    "en": "Securing Loose Toilet Seats and Checking Base Seals",
+                    "ar": "تثبيت مقاعد المراحيض المرتخية وفحص عزل القاعدة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tighten or replace top-fix and bottom-fix toilet seat hinge bolts without cracking porcelain",
+                      "ar": "شد أو استبدال مسامير مفصلات مقعد المرحاض العلوية والسفلية دون شق الخزف"
+                    },
+                    {
+                      "en": "Distinguish condensation drips from a leaking pan-to-floor or outlet connector seal",
+                      "ar": "التمييز بين قطرات التكثف وتسرب وصلة تصريف المرحاض أو عزل القاعدة"
+                    },
+                    {
+                      "en": "Know when a rocking toilet pan or broken waste seal needs full resetting or a plumber",
+                      "ar": "معرفة متى يتطلب اهتزاز قاعدة المرحاض أو تلف الجلدة الخلفية إعادة تثبيت كاملة أو سباكًا مختصًا"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-basic-hand-tools",
+                    "plumb-toilet-anatomy-care"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "plumb-l2-valves-tanks",
+              "title": {
+                "en": "Shut-Off Valves, Roof Tanks, and Traps",
+                "ar": "المحابس وخزانات السطح والسيفونات"
+              },
+              "summary": {
+                "en": "Maintain angle valves, roof tank float valves, kitchen drain seals, and shower or floor drain traps.",
+                "ar": "صيانة محابس الزاوية وعوامات خزانات السطح وحشيات تصريف المطبخ ومصارف الدش والأرضيات."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-angle-valves",
+                  "title": {
+                    "en": "Understanding Quarter-Turn and Multi-Turn Valves",
+                    "ar": "فهم المحابس ربع الدورة والمحابس متعددة الدورات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare reliability and maintenance of ball valves versus washer-style stop valves",
+                      "ar": "المقارنة بين اعتمادية المحابس الكروية ومحابس الجلدة التقليدية"
+                    },
+                    {
+                      "en": "Plan a clean valve replacement after shutting off the main supply",
+                      "ar": "التخطيط لاستبدال المحبس بأمان بعد إغلاق المحبس الرئيسي"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-home-water-flow",
+                    "plumb-pipe-materials"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "plumb-roof-tank-float",
+                  "title": {
+                    "en": "Inspecting Roof Water Tanks and Float Valves",
+                    "ar": "فحص خزانات المياه العلوية وصمامات العوامة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Check tank lids, overflow pipes, and mechanical float arms for leaks or debris",
+                      "ar": "فحص أغطية الخزان وأنبوب الفائض وذراع العوامة للتأكد من خلوها من التسرب والأوساخ"
+                    },
+                    {
+                      "en": "Keep roof access safe and shut off the inlet before adjusting or replacing a float valve",
+                      "ar": "الالتزام بالوصول الآمن إلى السطح وإغلاق خط التغذية قبل ضبط أو تبديل العوامة"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-home-water-flow",
+                    "plumb-storage-tanks-basics"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "plumb-kitchen-drain-seals",
+                  "title": {
+                    "en": "Aligning Sink Strainers and Appliance Drain Spigots",
+                    "ar": "ضبط مصافي المجلى ووصلات تصريف الغسالات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Fit slip-joint washers with the bevel facing the correct side",
+                      "ar": "تركيب الحشيات المخروطية بالاتجاه الصحيح لمنع التنقيط"
+                    },
+                    {
+                      "en": "Route dishwasher or washer drain hoses with a high loop to prevent backflow",
+                      "ar": "توجيه خرطوم تصريف الغسالة بارتفاع مناسب لمنع ارتداد مياه المجلى"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-clearing-sink-trap"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "plumb-bathtub-floor-traps",
+                  "title": {
+                    "en": "Maintaining Shower, Bathtub, and Floor Drain Traps",
+                    "ar": "صيانة مصارف الدش وحوض الاستحمام والمصارف الأرضية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify removable top-access shower baskets, bottle traps, and floor gullies",
+                      "ar": "تمييز مصافي الدش القابلة للفك من الأعلى والسيفونات الكأسية والمصارف الأرضية"
+                    },
+                    {
+                      "en": "Clean hair and soap buildup cleanly while keeping the water-seal baffle seated",
+                      "ar": "تنظيف تراكم الشعر والصابون بنظافة مع إبقاء حاجز السيفون المائي في مكانه"
+                    },
+                    {
+                      "en": "Restore dried-out floor traps and recognise sub-floor leaks that require a plumber",
+                      "ar": "إعادة ملء المصارف الأرضية الجافة وتمييز تسربات ما تحت البلاط التي تتطلب سباكًا"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-clearing-sink-trap",
+                    "plumb-plunger-drain-clearing"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "plumb-l2-pumps-filters-care",
+              "title": {
+                "en": "Household Booster Pumps and Drinking-Water Filters",
+                "ar": "مضخات التقوية المنزلية وفلاتر مياه الشرب"
+              },
+              "summary": {
+                "en": "Replace under-sink filter cartridges hygienically, carry out safe checks on booster pumps, and protect exposed pipework and wet joints.",
+                "ar": "تبديل شمعات الفلاتر أسفل المجلى بنظافة، وإجراء الفحوصات الآمنة لمضخات التقوية، وحماية الأنابيب المكشوفة والفواصل الرطبة."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-sediment-carbon-cartridges",
+                  "title": {
+                    "en": "Replacing Under-Sink Sediment and Carbon Filter Cartridges",
+                    "ar": "تبديل شمعات الفلتر القطني والكربوني أسفل المجلى"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Isolate the feed valve and relieve housing pressure before unscrewing a filter bowl",
+                      "ar": "إغلاق محبس التغذية وتفريغ الضغط قبل فك وعاء الفلتر"
+                    },
+                    {
+                      "en": "Inspect O-rings, seat cartridges squarely, and flush carbon fines before drinking",
+                      "ar": "فحص الحلقات المطاطية وتثبيت الشمعات باستقامة وشطف بقايا الكربون قبل الشرب"
+                    },
+                    {
+                      "en": "Follow manufacturer filter change intervals and food-grade hygiene practices",
+                      "ar": "الالتزام بفترات التبديل الموصى بها من المصنّع وبقواعد النظافة الغذائية"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-angle-valves",
+                    "plumb-filter-pump-overview"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "plumb-booster-pump-checks",
+                  "title": {
+                    "en": "Routine Checks for Domestic Booster Pumps and Pressure Gauges",
+                    "ar": "الفحوصات الدورية لمضخات التقوية المنزلية ومقاييس الضغط"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Observe pump starting, stopping, sound, and pressure gauge movement without opening electrical covers",
+                      "ar": "مراقبة بدء تشغيل المضخة وتوقفها وصوتها وحركة مقياس الضغط دون فتح الأغطية الكهربائية"
+                    },
+                    {
+                      "en": "Check suction unions, strainer screens, and dry-run protection indicators safely",
+                      "ar": "فحص وصلات السحب والمصفاة الأولية ومؤشرات الحماية من التشغيل الجاف بأمان"
+                    },
+                    {
+                      "en": "Separate simple inlet or air issues from electrical motor faults requiring a qualified technician",
+                      "ar": "التفريق بين مشكلات خط السحب أو الهواء وبين الأعطال الكهربائية للمحرك التي تتطلب فنيًا مختصًا"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-filter-pump-overview",
+                    "plumb-storage-tanks-basics"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "plumb-pipe-insulation-sealing",
+                  "title": {
+                    "en": "Protecting Exposed Pipes, Silicone Wet Joints, and Minor Sweating",
+                    "ar": "حماية الأنابيب المكشوفة وعزل السيليكون ومعالجة التكثف"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish pipe condensation sweating from an active joint leak",
+                      "ar": "التمييز بين تكثف الرطوبة على الأنابيب وبين التسرب الفعلي من الوصلات"
+                    },
+                    {
+                      "en": "Fit closed-cell foam pipe insulation sleeves cleanly to protect against heat loss and frost",
+                      "ar": "تركيب أغلفة العزل الإسفنجية للأنابيب بإحكام للحد من فقدان الحرارة وتأثير الصقيع"
+                    },
+                    {
+                      "en": "Remove mouldy sanitary silicone around basins and apply a neat waterproof bead",
+                      "ar": "إزالة السيليكون المتعفن حول الأحواض وتطبيق خط عزل صحي مرتب ومقاوم للماء"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-pipe-materials",
+                    "plumb-finding-hidden-leaks"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "plumb-l2-gas-water-heaters",
+              "title": {
+                "en": "Gas Water Heaters: Isolation, Flues, and Safety Limits",
+                "ar": "سخانات المياه بالغاز: العزل والمداخن وحدود السلامة"
+              },
+              "summary": {
+                "en": "Recognise gas water heater isolation points, flue and ventilation requirements, danger signs, and strict licensed-technician boundaries.",
+                "ar": "التعرف إلى نقاط عزل سخان الماء بالغاز ومتطلبات المدخنة والتهوية وعلامات الخطر والحدود الصارمة لأعمال الفني المرخّص."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-gas-heater-isolation",
+                  "title": {
+                    "en": "Isolating a Gas Water Heater and Recognising Warning Signs",
+                    "ar": "عزل سخان الماء بالغاز والتعرف على علامات الخطر"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Locate the gas isolation valve, cold water shut-off, and emergency evacuation route around a gas heater",
+                      "ar": "تحديد محبس عزل الغاز ومحبس الماء البارد ومسار الإخلاء الآمن حول سخان الغاز"
+                    },
+                    {
+                      "en": "Recognise gas odour, soot marks, scorched casing, and yellow lifting flames as immediate stop signs",
+                      "ar": "تمييز رائحة الغاز وآثار السخام واحتراق الغلاف واللهب الأصفر المرتفع كإشارات توقف فوري"
+                    },
+                    {
+                      "en": "Explain the exact sequence of actions when a gas smell or suspect heater fault occurs",
+                      "ar": "شرح التسلسل الصحيح للتصرف عند شم رائحة غاز أو ملاحظة خلل خطر في السخان"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-water-heater-types",
+                    "plumb-angle-valves"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "plumb-gas-flue-ventilation",
+                  "title": {
+                    "en": "Flue Routing, Room Ventilation, and Carbon Monoxide Awareness",
+                    "ar": "مسار المدخنة وتهوية الغرفة والوعي بأول أكسيد الكربون"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why room-sealed and open-flue gas heaters depend on unobstructed combustion air and exhaust paths",
+                      "ar": "توضيح اعتماد سخانات الغاز المفتوحة والمغلقة على هواء الاحتراق الكافي ومسار العادم غير المسدود"
+                    },
+                    {
+                      "en": "Spot loose flue collars, missing weather caps, blocked air grilles, and condensation stains visually",
+                      "ar": "رصد ارتخاء وصلات المدخنة وغياب غطاء المطر وانسداد فتحات التهوية وبقع التكثف بالمعاينة البصرية"
+                    },
+                    {
+                      "en": "Describe why carbon monoxide alarms are essential and what to do if an alarm sounds",
+                      "ar": "بيان أهمية كواشف أول أكسيد الكربون والتصرف الواجب فور انطلاق الإنذار"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-gas-heater-isolation"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "plumb-gas-vs-electric-care",
+                  "title": {
+                    "en": "Owner Checks Versus Licensed Gas Technician Boundaries",
+                    "ar": "حدود فحص المالك مقارنة بأعمال فني الغاز المرخّص"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate safe visual owner checks from gas-carrying, burner, and flue work that legally requires a licence",
+                      "ar": "الفصل بين المعاينة البصرية الآمنة للمالك وبين أعمال خطوط الغاز والموقد والمدخنة المقصورة قانونيًا على المرخّصين"
+                    },
+                    {
+                      "en": "Read the rating plate and manufacturer manual to prepare accurate information before booking service",
+                      "ar": "قراءة لوحة البيانات وكتيّب المصنّع لتجهيز معلومات دقيقة قبل حجز موعد الصيانة المختصة"
+                    },
+                    {
+                      "en": "List the inspection questions and handover records to request from a licensed gas engineer",
+                      "ar": "تحديد أسئلة الفحص وسجلات التسليم التي ينبغي طلبها من فني الغاز المرخّص"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-gas-heater-isolation",
+                    "plumb-gas-flue-ventilation"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "modules": [
+            {
+              "slug": "plumb-l3-pipe-joining",
+              "title": {
+                "en": "Pipe Joining and Pressure Balancing",
+                "ar": "توصيل الأنابيب وموازنة الضغط"
+              },
+              "summary": {
+                "en": "Understand PPR fusion, PVC solvent joints, PEX and copper transitions, booster pumps, and diagnosing pressure problems.",
+                "ar": "فهم لحام الأنابيب الحرارية، ووصلات الغراء، والانتقال بين PEX والنحاس، ومضخات الضغط، وتشخيص مشاكل ضغط المياه."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-ppr-and-pvc-joints",
+                  "title": {
+                    "en": "Principles of PPR Heat Fusion and PVC Solvent Welding",
+                    "ar": "مبادئ اللحام الحراري للأنابيب والوصل بالغراء"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why square cuts, clean surfaces, and alignment matter before joining",
+                      "ar": "توضيح أهمية القص العمودي ونظافة الأسطح والاستقامة قبل الوصل"
+                    },
+                    {
+                      "en": "Recognise poor joints that narrow the bore or weep under line pressure",
+                      "ar": "تمييز الوصلات الرديئة التي تضيق المجرى الداخلي أو ترشح تحت الضغط"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-pipe-materials"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "plumb-pressure-and-pumps",
+                  "title": {
+                    "en": "Diagnosing Weak Pressure and Domestic Booster Pumps",
+                    "ar": "تشخيص ضعف الضغط ومضخات التقوية المنزلية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell whether low flow is local to one tap or across the whole home",
+                      "ar": "تحديد ما إذا كان ضعف التدفق محصورًا في صنبور واحد أم شاملاً للمنزل"
+                    },
+                    {
+                      "en": "Understand what a check valve, pressure switch, and expansion vessel do",
+                      "ar": "فهم وظيفة صمام عدم الرجوع ومفتاح الضغط وخزان التمدد"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-aerator-cleaning",
+                    "plumb-roof-tank-float"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "plumb-drain-slope-venting",
+                  "title": {
+                    "en": "Drain Slopes, Venting, and Preventing Gurgling",
+                    "ar": "ميول الصرف والتهوية ومنع أصوات القرقرة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why drain pipes need gentle steady fall rather than flat or overly steep runs",
+                      "ar": "توضيح سبب حاجة أنابيب الصرف لميل منتظم ومعتدل بدلاً من الاستواء أو الانحدار الشديد"
+                    },
+                    {
+                      "en": "Understand how vent stacks protect water traps from being siphoned dry",
+                      "ar": "فهم كيفية حماية أنابيب التهوية للسيفونات من تفريغ مائها"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-home-water-flow",
+                    "plumb-clearing-sink-trap"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "plumb-pex-copper-transitions",
+                  "title": {
+                    "en": "PEX Crimping, Compression Joints, and Metal Transitions",
+                    "ar": "كبس أنابيب PEX ووصلات الضغط والانتقال بين المعادن"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare PEX crimp, clamp, and push-fit connections with brass compression olives on copper",
+                      "ar": "المقارنة بين وصلات كبس وضغط PEX وبين وصلات الزيتونة النحاسية على أنابيب النحاس"
+                    },
+                    {
+                      "en": "Explain why galvanic corrosion occurs between dissimilar metals and how dielectric unions prevent it",
+                      "ar": "توضيح سبب التآكل الجلفاني بين المعادن المختلفة وكيف تمنعه الوصلات العازلة"
+                    },
+                    {
+                      "en": "Verify pipe insertion depth, deburring, and support clips before pressurising a new joint",
+                      "ar": "التحقق من عمق إدخال الأنبوب وتنظيف الحواف وتثبيت المرابط قبل تعريض الوصلة للضغط"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-pipe-materials",
+                    "plumb-fittings-threads-basics",
+                    "plumb-ppr-and-pvc-joints"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "plumb-l3-hot-water-filters",
+              "title": {
+                "en": "Water Heaters and Filtration Basics",
+                "ar": "سخانات المياه وفلاتر التنقية"
+              },
+              "summary": {
+                "en": "Understand electric and solar water heater safety devices, scale control, and multi-stage household drinking-water filters.",
+                "ar": "فهم أجهزة الأمان في السخانات الكهربائية والشمسية ومقاومة التكلس وفلاتر مياه الشرب المنزلية متعددة المراحل."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-water-heater-safety",
+                  "title": {
+                    "en": "Water Heater Safety Valves and Isolation Rules",
+                    "ar": "صمامات الأمان وقواعد العزل في سخانات المياه"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain the purpose of the temperature and pressure relief valve and check valve",
+                      "ar": "توضيح وظيفة صمام تصريف الضغط والحرارة وصمام عدم الرجوع"
+                    },
+                    {
+                      "en": "State the boundaries where gas water heaters or electrical elements require licensed specialists",
+                      "ar": "تحديد الحالات التي تتطلب فنيًا مرخّصًا في سخانات الغاز أو العناصر الكهربائية"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-angle-valves",
+                    "plumb-water-heater-types"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "plumb-anode-sediment-care",
+                  "title": {
+                    "en": "How Scale and Corrosion Affect Storage Water Heaters",
+                    "ar": "تأثير التكلس والتآكل على سخانات المياه الخزانية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Describe how hard water deposits build up and how sacrificial anode rods protect the tank",
+                      "ar": "وصف تراكم التكلسات في المياه العسرة ودور قضيب المغنيسيوم في حماية الخزان"
+                    },
+                    {
+                      "en": "Recognise rumbling noises, rust-tinted hot water, and weeping tank seams",
+                      "ar": "تمييز أصوات الغليان وتغير لون الماء الساخن ورشح جسم الخزان"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-water-heater-safety"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "plumb-drinking-filters",
+                  "title": {
+                    "en": "Maintaining Multi-Stage Household Water Filters",
+                    "ar": "صيانة فلاتر مياه الشرب المنزلية متعددة المراحل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify sediment, carbon, and membrane stages and their replacement signs",
+                      "ar": "تمييز مراحل الفلتر القطني والكربوني والغشاء وعلامات حاجتها للتبديل"
+                    },
+                    {
+                      "en": "Sanitise filter housings, lubricate O-rings with food-grade grease, and flush new cartridges",
+                      "ar": "تنظيف أوعية الفلاتر وتشحيم الحلقات بمادة آمنة للغذاء وشطف الشمعات الجديدة"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-angle-valves",
+                    "plumb-sediment-carbon-cartridges"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "plumb-solar-water-heaters",
+                  "title": {
+                    "en": "Understanding Domestic Solar Water Heating Circuits",
+                    "ar": "فهم دوائر سخانات المياه الشمسية المنزلية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare open-loop thermosyphon collectors with closed-loop heat-exchanger solar heaters",
+                      "ar": "المقارنة بين السخانات الشمسية ذات الدائرة المفتوحة وتلك المزودة بمبادل حراري مغلق"
+                    },
+                    {
+                      "en": "Explain the role of mixing valves, air vents, and freeze or overheat protection devices",
+                      "ar": "توضيح وظيفة صمامات الخلط وهوايات الهواء ووسائل الحماية من الصقيع وفرط السخونة"
+                    },
+                    {
+                      "en": "Recognise scald risks and roof-work hazards that require trained installers",
+                      "ar": "تمييز مخاطر الحرق بالماء شديد السخونة ومخاطر العمل على الأسطح التي تتطلب فنيين مدربين"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-water-heater-safety",
+                    "plumb-roof-tank-float"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "plumb-l3-fixtures-drains-diag",
+              "title": {
+                "en": "Diagnosing Fixture, Concealed Cistern, and Drain Faults",
+                "ar": "تشخيص أعطال الخلاطات وصناديق الطرد المخفية والمصارف"
+              },
+              "summary": {
+                "en": "Access concealed toilet cisterns through flush plates, troubleshoot thermostatic shower mixers, and clear deeper branch drain clogs.",
+                "ar": "الوصول إلى صناديق الطرد المخفية عبر لوحة الضغط، وتشخيص أعطال الخلاطات الترموستاتية، وتسليك انسدادات الفروع الأعمق."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-concealed-cisterns",
+                  "title": {
+                    "en": "Servicing Wall-Hung and Concealed Toilet Cisterns",
+                    "ar": "صيانة صناديق الطرد المخفية والمراحيض المعلقة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Remove a flush actuator plate cleanly to reach the internal isolation valve, fill valve, and flush basket",
+                      "ar": "فك لوحة أزرار الطرد بنظافة للوصول إلى محبس العزل الداخلي وصمامي التعبئة والطرد"
+                    },
+                    {
+                      "en": "Identify manufacturer-specific cartridge codes before ordering concealed cistern seals",
+                      "ar": "تحديد رموز القطع الخاصة بكل شركة مصنّعة قبل طلب حشيات صناديق الطرد المخفية"
+                    },
+                    {
+                      "en": "Distinguish accessible valve leaks from concealed frame leaks behind tiled walls",
+                      "ar": "التمييز بين تسرب الصمامات القابلة للوصول وبين التسرب المخفي خلف الجدار المبلّط"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-toilet-cistern-repair",
+                    "plumb-toilet-seat-seal-care"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "plumb-thermostatic-mixers",
+                  "title": {
+                    "en": "Diagnosing Thermostatic Shower Mixers and Non-Return Valves",
+                    "ar": "تشخيص خلاطات الدش الترموستاتية وصمامات عدم الرجوع"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Diagnose lukewarm showers, temperature swings, and cross-flow between hot and cold lines",
+                      "ar": "تشخيص فتور ماء الدش وتقلب الحرارة والاختلاط العكسي بين خطي البارد والساخن"
+                    },
+                    {
+                      "en": "Locate inlet mesh filters, non-return check cartridges, and thermostatic wax elements",
+                      "ar": "تحديد مواقع مصافي المداخل وصمامات عدم الرجوع والقلب الحراري داخل الخلاط"
+                    },
+                    {
+                      "en": "Follow manufacturer calibration instructions after cleaning or swapping a thermostatic cartridge",
+                      "ar": "اتباع تعليمات المعايرة من المصنّع بعد تنظيف أو تبديل القلب الترموستاتي"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-mixer-cartridges",
+                    "plumb-faucet-types-anatomy"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "plumb-drain-augers-blockages",
+                  "title": {
+                    "en": "Clearing Stubborn Branch Blockages with Hand Augers",
+                    "ar": "تسليك انسدادات الخطوط الفرعية الصعبة بالسلك الحلزوني اليدوي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Decide when a clog lies beyond the P-trap inside the wall branch line",
+                      "ar": "تحديد متى يقع الانسداد بعد السيفون داخل خط الصرف الفرعي الجداري"
+                    },
+                    {
+                      "en": "Feed, lock, and rotate a hand drum auger gently without cracking thin plastic bends",
+                      "ar": "إدخال السلك الحلزوني اليدوي وتدويره برفق دون كسر الأكواع البلاستيكية الرقيقة"
+                    },
+                    {
+                      "en": "Recognise resistance that points to a rigid fitting, root intrusion, or main-line fault",
+                      "ar": "تمييز المقاومة التي تشير إلى كوع صلب أو جذور أو عطل في الخط الرئيسي"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-clearing-sink-trap",
+                    "plumb-drain-slope-venting"
+                  ],
+                  "minutes": 16
+                }
+              ]
+            },
+            {
+              "slug": "plumb-l3-pumps-pressure-diag",
+              "title": {
+                "en": "Booster Pump Troubleshooting and Tank Hygiene",
+                "ar": "تشخيص أعطال مضخات التقوية ونظافة الخزانات"
+              },
+              "summary": {
+                "en": "Diagnose pump short-cycling and airlocks, understand pressure-reducing valves and water hammer arrestors, and plan safe tank hygiene.",
+                "ar": "تشخيص التشغيل المتقطع للمضخات وانحباس الهواء، وفهم مخفضات الضغط وممتصات الطرق المائي، والتخطيط لنظافة الخزانات بأمان."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-pump-cycling-priming",
+                  "title": {
+                    "en": "Diagnosing Rapid Pump Cycling, Airlocks, and Loss of Prime",
+                    "ar": "تشخيص التشغيل المتقطع للمضخة وانحباس الهواء وفقدان التحضير"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Trace rapid pump on-off cycling to a waterlogged pressure vessel, weeping check valve, or silent fixture leak",
+                      "ar": "تتبع أسباب التشغيل المتقطع السريع بين تلف بالون خزان التمدد أو تسرب صمام عدم الرجوع أو تسرب خفي"
+                    },
+                    {
+                      "en": "Explain why suction-side air leaks prevent priming and damage mechanical shaft seals",
+                      "ar": "توضيح كيف يمنع تسرب الهواء في خط السحب تحضير المضخة ويتلف الحشية الميكانيكية"
+                    },
+                    {
+                      "en": "Know when to consult the pump manual or a qualified technician for pressure vessel or electrical checks",
+                      "ar": "معرفة متى يلزم الرجوع إلى كتيّب المضخة أو الاستعانة بفني مختص لفحص الخزان أو الكهرباء"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-pressure-and-pumps",
+                    "plumb-booster-pump-checks"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "plumb-pressure-reducing-valves",
+                  "title": {
+                    "en": "Understanding Pressure-Reducing Valves and Water Hammer Arrestors",
+                    "ar": "فهم مخفضات الضغط وممتصات الطرق المائي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how excessive street pressure stresses flexible hoses, fill valves, and appliance solenoids",
+                      "ar": "توضيح أثر ارتفاع ضغط الشبكة على الخراطيم المرنة وصمامات التعبئة وصمامات الغسالات"
+                    },
+                    {
+                      "en": "Describe how a pressure-reducing valve stabilises downstream pressure and how a faulty one creeps upward",
+                      "ar": "وصف آلية عمل مخفض الضغط في تثبيت الضغط وعلامات تسربه الداخلي"
+                    },
+                    {
+                      "en": "Connect banging pipes on fast-closing taps to water hammer, loose clips, and arrestor placement",
+                      "ar": "ربط صوت الطرق عند إغلاق الصنابير السريع بظاهرة الطرق المائي وارتخاء المرابط وموقع ممتص الصدمات"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-pressure-and-pumps",
+                    "plumb-angle-valves"
+                  ],
+                  "minutes": 17
+                },
+                {
+                  "slug": "plumb-tank-cleaning-hygiene",
+                  "title": {
+                    "en": "Planning Safe Storage Tank Draining and Cleaning",
+                    "ar": "التخطيط لتفريغ وتنظيف خزانات المياه بأمان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Sequence inlet isolation, water drawdown, sediment removal, and rinsing without flooding ceilings",
+                      "ar": "ترتيب خطوات عزل التغذية وتصريف المياه وإزالة الرواسب والشطف دون إغراق السطح"
+                    },
+                    {
+                      "en": "Explain why household bleach must never be guessed by eye and why local water-hygiene guidelines apply",
+                      "ar": "توضيح سبب منع تقدير جرعات التعقيم عشوائيًا وضرورة اتباع إرشادات الصحة والسلامة المعتمدة"
+                    },
+                    {
+                      "en": "Inspect screens, lids, and tank shading to slow future sediment and biofilm buildup",
+                      "ar": "فحص الشبكات والأغطية وتظليل الخزان لإبطاء تراكم الرواسب والطحالب مستقبلاً"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-roof-tank-float",
+                    "plumb-storage-tanks-basics"
+                  ],
+                  "minutes": 16
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "modules": [
+            {
+              "slug": "plumb-l4-layout-testing",
+              "title": {
+                "en": "System Planning and Pressure Testing",
+                "ar": "تخطيط الشبكات واختبار الضغط"
+              },
+              "summary": {
+                "en": "Plan wet-room pipe routes and distribution manifolds cleanly, prevent backflow, and verify new lines before closing walls.",
+                "ar": "تخطيط مسارات الأنابيب وأنظمة المشعبات في الغرف الرطبة، ومنع الارتداد العكسي، واختبار الخطوط قبل إغلاق الجدران."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-wet-room-planning",
+                  "title": {
+                    "en": "Planning Accessible Pipe Runs and Isolation Zones",
+                    "ar": "تخطيط مسارات الأنابيب ومناطق العزل القابلة للصيانة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Group isolation valves and manifolds so future repairs disrupt only one area",
+                      "ar": "تجميع محابس العزل والمشعبات بحيث يقتصر الإغلاق مستقبلاً على منطقة واحدة"
+                    },
+                    {
+                      "en": "Document buried pipe routes with photos and measurements before tiling",
+                      "ar": "توثيق مسارات الأنابيب المخفية بالصور والقياسات قبل أعمال البلاط"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-ppr-and-pvc-joints",
+                    "plumb-drain-slope-venting"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "plumb-backflow-hygiene",
+                  "title": {
+                    "en": "Preventing Cross-Connections and Backflow",
+                    "ar": "منع التوصيل العكسي وتلوث مياه الشرب"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how siphonage can pull dirty water back into clean supply lines",
+                      "ar": "توضيح كيف يمكن للسحب العكسي إدخال مياه ملوثة إلى خطوط مياه الشرب"
+                    },
+                    {
+                      "en": "Recognise air gaps and non-return valves that protect potable water",
+                      "ar": "تمييز الفجوات الهوائية وصمامات عدم الرجوع التي تحمي مياه الشرب"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-pressure-and-pumps"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "plumb-commissioning-checks",
+                  "title": {
+                    "en": "Pre-Handover Inspection and Leak Testing",
+                    "ar": "الفحص النهائي واختبار التسرب قبل التسليم"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Follow a structured check of pressure stability, hot-cold orientation, and drain flow",
+                      "ar": "اتباع فحص منظم لثبات الضغط واتجاه الساخن والبارد وانسيابية الصرف"
+                    },
+                    {
+                      "en": "Record valve maps and fixture part numbers for the property owner",
+                      "ar": "إعداد خريطة للمحابس وأرقام قطع التركيبات لمالك المنزل"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-wet-room-planning"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "plumb-manifold-sizing-concepts",
+                  "title": {
+                    "en": "Comparing Trunk-and-Branch Versus Manifold Distribution",
+                    "ar": "المقارنة بين التوزيع التفرعي ونظام المشعبات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare pressure balance, hot-water wait time, and hidden joint count between trunk-and-branch and manifold layouts",
+                      "ar": "المقارنة بين التوزيع التفرعي ونظام المشعبات من حيث توازن الضغط وزمن وصول الماء الساخن وعدد الوصلات المخفية"
+                    },
+                    {
+                      "en": "Explain how pipe diameter, bends, and simultaneous fixture demand affect flow at upper floors",
+                      "ar": "توضيح أثر قطر الأنبوب والأكواع وتشغيل عدة تركيبات معًا على التدفق في الطوابق العليا"
+                    },
+                    {
+                      "en": "Identify when engineering design tables or a licensed plumber are needed for multi-storey sizing",
+                      "ar": "تحديد متى تلزم جداول التصميم الهندسية أو السباك المختص لتحديد أقطار المباني متعددة الطوابق"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-wet-room-planning",
+                    "plumb-pressure-and-pumps"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "plumb-l4-gas-heating-boundaries",
+              "title": {
+                "en": "Gas, Heating, and Regulatory Boundaries",
+                "ar": "حدود أعمال الغاز والتدفئة والأنظمة المرخّصة"
+              },
+              "summary": {
+                "en": "Know legal and safety boundaries around gas piping, gas water heater sites, boilers, and main sewer connections.",
+                "ar": "معرفة الحدود القانونية وحدود السلامة لتمديدات الغاز ومواقع سخانات الغاز والغلايات ووصلات الصرف الرئيسية."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-gas-safety-boundaries",
+                  "title": {
+                    "en": "Gas Lines and Appliances: Recognition and Emergency Action",
+                    "ar": "خطوط وأجهزة الغاز: التعرف عليها والتصرف الطارئ"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify gas isolation valves and explain why gas pipework is strictly licensed work",
+                      "ar": "تمييز محابس الغاز وتوضيح سبب قصر أعمال تمديدات الغاز على الفنيين المرخّصين"
+                    },
+                    {
+                      "en": "Follow immediate ventilation, ignition-avoidance, and evacuation steps if gas is smelled",
+                      "ar": "اتباع خطوات التهوية الفورية وتجنب الشرر والإخلاء عند شم رائحة الغاز"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-water-heater-safety",
+                    "plumb-gas-heater-isolation"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "plumb-central-heating-overview",
+                  "title": {
+                    "en": "How Hydronic Central Heating Loops Work",
+                    "ar": "كيف تعمل دوائر التدفئة المركزية المائية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand the roles of the boiler, circulator pump, expansion tank, and radiator valves",
+                      "ar": "فهم دور الغلاية ومضخة التدوير وخزان التمدد ومحابس المشعات"
+                    },
+                    {
+                      "en": "Separate safe radiator observation and documentation from sealed boiler servicing",
+                      "ar": "الفصل بين المعاينة الآمنة للمشعات وتوثيق أعراضها وبين صيانة الغلاية المغلقة المختصة"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-water-heater-safety",
+                    "plumb-pressure-and-pumps"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "plumb-main-drain-specialist",
+                  "title": {
+                    "en": "When Drain Blockages Need Specialist Equipment",
+                    "ar": "متى تتطلب انسدادات الصرف معدات متخصصة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise main-line blockage signs affecting multiple fixtures at once",
+                      "ar": "التعرف على علامات انسداد الخط الرئيسي التي تؤثر في عدة مصارف معًا"
+                    },
+                    {
+                      "en": "Know when camera inspection or mechanical clearing by a professional is the right call",
+                      "ar": "معرفة متى يكون الفحص بالكاميرا أو التسليك الميكانيكي المختص هو الخيار الصحيح"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-drain-slope-venting"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "plumb-gas-heater-commissioning-limits",
+                  "title": {
+                    "en": "Evaluating Gas Water Heater Sites and Handover Documentation",
+                    "ar": "تقييم مواقع سخانات الغاز ووثائق التسليم المعتمدة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Review clearance, ventilation, and flue-termination criteria listed in the appliance installation manual",
+                      "ar": "مراجعة متطلبات الخلوص والتهوية ومخرج المدخنة الواردة في كتيّب تركيب الجهاز"
+                    },
+                    {
+                      "en": "Verify that a licensed gas installer provides commissioning records, safety certificates, and user instructions",
+                      "ar": "التحقق من تقديم فني الغاز المرخّص لسجلات التشغيل وشهادات السلامة وإرشادات الاستخدام"
+                    },
+                    {
+                      "en": "Recognise non-compliant legacy installations that require prompt licensed inspection",
+                      "ar": "تمييز التركيبات القديمة غير المطابقة التي تستوجب فحصًا عاجلاً من مختص مرخّص"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-gas-safety-boundaries",
+                    "plumb-gas-flue-ventilation"
+                  ],
+                  "minutes": 17
+                }
+              ]
+            },
+            {
+              "slug": "plumb-l4-water-quality-records",
+              "title": {
+                "en": "Water Quality, Filtration Design, and Service Records",
+                "ar": "جودة المياه وتخطيط التنقية وسجلات الصيانة"
+              },
+              "summary": {
+                "en": "Understand reverse osmosis architecture, whole-home hard-water scale management, and structured plumbing handover records.",
+                "ar": "فهم بنية أنظمة التناضح العكسي، وإدارة تكلس المياه العسرة في المنزل، وإعداد سجلات صيانة وتسليم منظمة."
+              },
+              "lessons": [
+                {
+                  "slug": "plumb-ro-system-architecture",
+                  "title": {
+                    "en": "Reverse Osmosis Systems: Membranes, Tanks, and Reject Lines",
+                    "ar": "أنظمة التناضح العكسي: الأغشية والخزانات وخطوط التصريف"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Trace water flow through pre-filters, automatic shut-off valve, RO membrane, storage tank, and drain saddle",
+                      "ar": "تتبع مسار المياه عبر الفلاتر الأولية وصمام الإغلاق التلقائي والغشاء والخزان ووصلة الصرف"
+                    },
+                    {
+                      "en": "Explain why an air gap on the drain connection protects the purified water side from sink backflow",
+                      "ar": "توضيح دور الفجوة الهوائية في وصلة الصرف في حماية المياه النقية من ارتداد مياه المجلى"
+                    },
+                    {
+                      "en": "Diagnose slow tank refill, continuous reject flow, and taste changes logically",
+                      "ar": "تشخيص بطء امتلاء الخزان واستمرار تدفق خط الصرف وتغير الطعم بصورة منهجية"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-drinking-filters",
+                    "plumb-backflow-hygiene"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "plumb-hard-water-scale-control",
+                  "title": {
+                    "en": "Managing Hard Water Scale Across Whole-Home Plumbing",
+                    "ar": "إدارة تكلس المياه العسرة عبر شبكة السباكة المنزلية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise how dissolved calcium and magnesium affect heaters, cartridges, aerators, and showerheads",
+                      "ar": "فهم تأثير أملاح الكالسيوم والمغنيسيوم على السخانات وقلوب الخلاطات والمصفيات ورؤوس الدش"
+                    },
+                    {
+                      "en": "Compare point-of-use descaling routines with whole-house softening or conditioning options",
+                      "ar": "المقارنة بين إزالة التكلس الموضعية عند التركيبات وبين خيارات تنعيم أو معالجة المياه المركزية"
+                    },
+                    {
+                      "en": "Check water quality reports and equipment manuals before selecting any treatment hardware",
+                      "ar": "مراجعة تقارير جودة المياه وكتيّبات الأجهزة قبل اختيار أي معدات معالجة"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-anode-sediment-care",
+                    "plumb-drinking-filters"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "plumb-diagnostic-handover-records",
+                  "title": {
+                    "en": "Documenting Plumbing Systems, Fault Histories, and Handover Notes",
+                    "ar": "توثيق شبكات السباكة وسجل الأعطال وملاحظات التسليم"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compile an organised property plumbing log covering valve locations, pipe materials, and spare part references",
+                      "ar": "إعداد سجل منظم لسباكة المنزل يشمل مواقع المحابس ومواد الأنابيب ومراجع قطع الغيار"
+                    },
+                    {
+                      "en": "Record symptom timelines, isolation steps taken, and clear photos when briefing a licensed plumber",
+                      "ar": "تدوين تسلسل الأعراض وخطوات العزل المتخذة والصور الواضحة عند استدعاء سباك مختص"
+                    },
+                    {
+                      "en": "Review warranty conditions and maintenance schedules for heaters, pumps, and filtration units",
+                      "ar": "مراجعة شروط الضمان وجداول الصيانة الدورية للسخانات والمضخات ووحدات التنقية"
+                    }
+                  ],
+                  "requires": [
+                    "plumb-commissioning-checks",
+                    "plumb-wet-room-planning"
+                  ],
+                  "minutes": 16
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

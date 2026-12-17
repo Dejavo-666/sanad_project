@@ -1,0 +1,300 @@
+#!/usr/bin/env bash
+# Runs on a GitHub machine, from .github/workflows/opencode-round.yml. Never run it on your own computer.
+#   github-round.sh worker <tools folder> <worker copy> <output folder>
+#       runs one OpenCode round in the worker copy, as "wf.sh work" does on the computer,
+#       commits only the product folder, and leaves the hand-off files and a git bundle in the output folder.
+#   github-round.sh tester <tools folder> <worker copy> <worker output folder> <output folder>
+#       runs the senior tester on the worker's finished round: it may only add tests in its own folder and write
+#       FINDINGS.md. Leaves one commit (work plus tests) on top of the round's start, like the worker's, in the output folder.
+#       With TESTER_CHECKS=yes it may also type wf-check to run the checks on the work plus its tests (scripts/worker-checks.sh).
+#   github-round.sh next <worker copy> <artifacts folder>
+#       after a round with AUTO=yes: decides whether GitHub starts another attempt by itself (failed checks or tester
+#       tests: up to 3 attempts; a worker that stopped or never reported: restarted up to 3 times). Prints "continued"
+#       after pushing and dispatching the next start, or "final" when the result should be published.
+#   github-round.sh job <worker copy> <name>
+#       prints one value from the round's job.env (P, T, ROUND, PRODUCT, MODEL, VARIANT, TIMEOUT, TESTER, TESTER_DIR, CHECKS, TESTER_CHECKS).
+set -uo pipefail
+die() { echo "ERROR: $*" >&2; exit 1; }
+
+job_value() { # worker copy, name
+  local v; v="$(sed -n "s/^$2=//p" "$1/.handoff/job.env" | head -n 1 | tr -d '\r')"
+  case "$2" in
+    P|T) [[ "$v" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] ;;
+    ROUND) [[ "$v" =~ ^[0-9]+$ ]] ;;
+    PRODUCT) [[ "$v" =~ ^projects/[a-z0-9][a-z0-9-]{0,40}/product$ ]] ;;
+    TESTER_DIR) [[ "$v" =~ ^[A-Za-z0-9._/-]*$ && "$v" != *..* && "$v" != /* ]] ;;
+    ATTEMPT|RESTARTS) [[ "$v" =~ ^[0-9]*$ ]] ;;
+    BASE) [[ "$v" =~ ^[0-9a-f]*$ ]] ;;
+    *) [[ "$v" =~ ^[A-Za-z0-9._/:-]*$ ]] ;;
+  esac || die "Bad $2 in job.env: '$v'"
+  printf '%s\n' "$v"
+}
+
+# The senior tester reads the finished work and writes tests that try to break it. It runs no command, except wf-check
+# when TESTER_CHECKS=yes (the owner's rule, 15 December 2026): the checks then run as the user "wfcheck", without its key.
+# Either way the checks job runs its tests again at the end, and the review goes by that result.
+run_tester() { # tools folder, worker copy, worker output folder, output folder
+  local tools="$1" wt="$2" win="$3" out="$4" before work code P T ROUND PRODUCT MODEL VARIANT TVARIANT TIMEOUT TESTER TDIR TCHECKS TMODE f new tree idx kept=0 cfgname=opencode.json
+  mkdir -p "$out"; cd "$wt" || exit 1
+  git reset -q --soft HEAD~1 && git rm -r -q --cached .handoff || die "Unexpected start commit."
+  before="$(git rev-parse HEAD)"; work="$(cat "$win/WORK")"
+  [ ! -f "$win/work.bundle" ] || git fetch -q "$win/work.bundle" "$work"
+  git checkout -q --detach "$work" || die "Cannot find the worker's commit."
+  P="$(job_value "$wt" P)" && T="$(job_value "$wt" T)" && ROUND="$(job_value "$wt" ROUND)" &&
+    PRODUCT="$(job_value "$wt" PRODUCT)" && VARIANT="$(job_value "$wt" VARIANT)" && TIMEOUT="$(job_value "$wt" TIMEOUT)" &&
+    TESTER="$(job_value "$wt" TESTER)" && TDIR="$(job_value "$wt" TESTER_DIR)" && TCHECKS="$(job_value "$wt" TESTER_CHECKS)" &&
+    TMODE="$(job_value "$wt" TESTER_MODE)" && TVARIANT="$(job_value "$wt" TESTER_VARIANT)" ||
+    die "The round's job.env is not valid."
+  TDIR="$PRODUCT/${TDIR:-tests/unit/senior}/$T"
+  # Whatever happens below, the checks still run on the worker's own commit.
+  echo "$work" > "$out/WORK"; [ ! -f "$win/work.bundle" ] || cp "$win/work.bundle" "$out/work.bundle"
+  note() { echo "$*" >> "$out/TESTER.log"; }
+  [ -n "${OPENCODE_API_KEY:-}" ] && command -v opencode >/dev/null || { note "The tester could not start (no key or no OpenCode)."; exit 0; }
+  # A report-only tester (academy lessons) never runs the checks and keeps no files: it writes FINDINGS.md only.
+  # It may read web pages to check facts (the owner's rule, 15 December 2026); it still runs no command and keeps no files.
+  [ "$TMODE" != report ] || { TCHECKS=no; cfgname=opencode-research.json; }
+  if [ "$TCHECKS" = yes ]; then
+    if bash "$tools/scripts/worker-checks.sh" setup "$tools" "$wt" "$PRODUCT" "$ROUND" >> "$out/TESTER.log" 2>&1; then cfgname=opencode-checks.json
+    else note "wf-check could not be set up, so the tester cannot run the checks this round."; fi
+  fi
+  {
+    if [ "$TMODE" = report ]; then cat "$tools/templates/LESSON-TESTER-RULES.md"; else cat "$tools/templates/TESTER-RULES.md"; fi
+    if [ "$TMODE" = report ]; then
+      echo; echo "# IN THIS RUN YOU CANNOT RUN ANY COMMAND"
+      echo "Not git, not npm, not a test. Trying one ends your run and your work is lost. Read files and write FINDINGS.md only."
+      echo "You may read web pages to check facts, as \"Checking facts online\" in your rules above says."
+    elif [ "$cfgname" = opencode-checks.json ]; then
+      echo; echo "# IN THIS RUN YOU MAY RUN ONE COMMAND: wf-check"
+      echo "Type exactly: wf-check"
+      echo "It copies the product folder as it is now (the worker's work plus your tests) and runs the same checks as GitHub's final check: install, typecheck, lint, test (your tests included) and build. Nothing else: not git, not npm, not a test on its own. Trying another command ends your run and your work is lost."
+      echo "If it says \"Still running\", type wf-check again to wait for the result."
+      echo "Follow \"Running the checks\" in your rules above: fix your own broken tests, keep the tests that show real problems, and put the real results in FINDINGS.md."
+    else
+      echo; echo "# IN THIS RUN YOU CANNOT RUN ANY COMMAND"
+      echo "Not git, not npm, not a test. Trying one ends your run and your work is lost. Read and write files only."
+      echo "Follow \"When you cannot run the checks\" in your rules above."
+    fi
+    if [ "$TMODE" != report ]; then
+      echo; echo "Your tester folder (the only place for your tests): $TDIR"
+      echo "Its full path: $wt/$TDIR"
+    fi
+    echo "Save your report at exactly: $wt/.handoff/FINDINGS.md"
+    [ "$TMODE" != report ] || echo "Save your draft edits at exactly: $wt/.handoff/SUGGESTED-CHANGES.md"
+    echo "Task: $P/$T, round $ROUND."
+    echo "Any later line that asks for REPORT.md or LOGBOOK.md is not for you: write FINDINGS.md instead."
+    if [ "$TMODE" = report ]; then
+      if [ -f "projects/$P/TESTER-SOURCES.md" ]; then
+        echo; echo "---"; cat "projects/$P/TESTER-SOURCES.md"
+        echo; echo "## Which of these addresses answered just now (checked on this machine)"
+        bash "$tools/scripts/check-sources.sh" "projects/$P/TESTER-SOURCES.md" 2>/dev/null
+        echo "Use the ones marked OK. If one is marked NOT REACHABLE, try the site's main page, or another source, and say so."
+      fi
+    else
+      [ ! -f "projects/$P/TESTER-EDGE-CASES.md" ] || { echo; echo "---"; cat "projects/$P/TESTER-EDGE-CASES.md"; }
+    fi
+    echo; echo "---"; echo "# FILES THE WORKER CHANGED IN THIS ROUND"
+    if [ -s .handoff/CHANGED.txt ]; then cat .handoff/CHANGED.txt; else git diff --name-only "$before" "$work" -- "$PRODUCT"; fi
+    echo; echo "---"; echo "# THE WORKER'S REPORT"
+    cat "$win/REPORT.md" 2>/dev/null
+    echo; echo "---"; echo "# WHAT THE WORKER WAS ASKED TO DO (its brief, earlier reviews and the plan)"
+    echo "These are the worker's instructions, for your understanding only. Your own rules are the ones above."
+    cat .handoff/PROMPT.md
+  } > "$out/TESTER-PROMPT.md"
+  rm -rf .handoff; mkdir -p .handoff; cp "$out/TESTER-PROMPT.md" .handoff/PROMPT.md
+  export GIT_AUTHOR_NAME="Agent Workflow" GIT_AUTHOR_EMAIL="agent-workflow@localhost"
+  export GIT_COMMITTER_NAME="Agent Workflow" GIT_COMMITTER_EMAIL="agent-workflow@localhost"
+  note "Senior tester: opencode  Model: $TESTER  Started on GitHub: $(date -u '+%Y-%m-%d %H:%M') UTC"
+  # The tester's own effort level (TESTER_VARIANT, e.g. max for DeepSeek); older uploads have none: the worker's.
+  ( export OPENCODE_MODEL="$TESTER" OPENCODE_VARIANT="${TVARIANT:-$VARIANT}" WORKER_TIMEOUT="$TIMEOUT" WF_OPENCODE_CONFIG="$cfgname" &&
+    WF_ROOT="$tools" WF_RUN="$P-$T-round-$ROUND-tester" bash "$tools/scripts/workers/opencode.sh" ) >> "$out/TESTER.log" 2>&1 < /dev/null
+  code=$?
+  note "Finished on GitHub: $(date -u '+%Y-%m-%d %H:%M') UTC  Exit code: $code"
+  [ "$cfgname" != opencode-checks.json ] || bash "$tools/scripts/worker-checks.sh" finish 2>&1 | sed 's/The worker ran/The tester ran/;s/The worker did not/The tester did not/' >> "$out/TESTER.log"
+  [ -s .handoff/FINDINGS.md ] && cp .handoff/FINDINGS.md "$out/FINDINGS.md"
+  [ -s .handoff/SUGGESTED-CHANGES.md ] && cp .handoff/SUGGESTED-CHANGES.md "$out/SUGGESTED-CHANGES.md"
+  # Only test files in the tester's own folder are kept; any other change is thrown away (all of them in report mode).
+  while IFS= read -r f; do
+    if [ "$TMODE" != report ] && [[ "$f" == "$TDIR"/* && "$f" != *..* ]]; then kept=$((kept + 1)); else note "Thrown away (outside the tester folder): $f"; fi
+  done < <(git -c core.quotePath=false status --porcelain -uall | cut -c4-)
+  if [ "$kept" -gt 0 ]; then
+    idx="$RUNNER_TEMP/tester-index"; rm -f "$idx"
+    GIT_INDEX_FILE="$idx" git read-tree "$work" && GIT_INDEX_FILE="$idx" git add -A -- "$TDIR" &&
+      tree="$(GIT_INDEX_FILE="$idx" git write-tree)" &&
+      new="$(GIT_AUTHOR_NAME="opencode worker" GIT_AUTHOR_EMAIL="opencode@agent-workflow.local" git commit-tree "$tree" -p "$before" -m "[$P/$T] round $ROUND: work by opencode, tests by the senior tester")" &&
+      git branch -f tester-result "$new" && git bundle create -q "$out/work.bundle" "$before..tester-result" &&
+      echo "$new" > "$out/WORK" && note "Kept $kept test file(s) in $TDIR." || note "Could not record the tester's files."
+  elif [ "$TMODE" = report ]; then note "Report-only tester: no files kept, FINDINGS.md only."
+  else note "The tester wrote no test files."; fi
+  exit 0
+}
+
+# The automatic loop (the owner's rule, 15 December 2026): no Claude between attempts. Runs in the publish job, in a
+# checkout of this attempt's start commit, with the artifacts of the worker, tester and checks jobs in $2.
+run_next() { # worker copy, artifacts folder
+  local wt="$1" in="$2" auto att rs base round p t work parent mode="" why="" plan new tree idx blob f branch hist esc="" escv=""
+  cd "$wt" || exit 1
+  auto="$(job_value "$wt" AUTO 2>/dev/null)"; [ "$auto" = yes ] || { echo final; return; }
+  [ "$(job_value "$wt" WORKER 2>/dev/null)" != done ] || { echo final; return; }
+  p="$(job_value "$wt" P)" && t="$(job_value "$wt" T)" && round="$(job_value "$wt" ROUND)" || { echo final; return; }
+  att="$(job_value "$wt" ATTEMPT)"; att="${att:-1}"; rs="$(job_value "$wt" RESTARTS)"; rs="${rs:-0}"
+  base="$(job_value "$wt" BASE)"; [ -n "$base" ] || base="$(git rev-parse HEAD~1)"
+  # Which commit holds this attempt's work: the tester's (work plus its tests), else the worker's, else none.
+  work=""
+  for f in "$in/tester" "$in/worker"; do
+    [ -s "$f/WORK" ] || continue
+    work="$(cat "$f/WORK")"; [ ! -f "$f/work.bundle" ] || git fetch -q "$f/work.bundle" "$work" 2>/dev/null; break
+  done
+  if [ "$(cat "$in/worker/FINISHED" 2>/dev/null)" != true ]; then
+    [ "$rs" -lt 3 ] || { echo final; return; }
+    mode=restart; rs=$((rs + 1)); why="The run stopped or did not report back"
+    parent="${work:-$(git rev-parse HEAD~1)}"
+  else
+    local failed=""
+    [ -f "$in/checks/PRECHECK.md" ] || failed=1
+    grep -qs '^RESULT: FAILED' "$in/checks/PRECHECK.md" && failed=1
+    grep -qs '^TESTER-VERDICT: *FAIL' "$in/tester/FINDINGS.md" && failed=1
+    [ -n "$failed" ] || { echo final; return; }
+    # After 3 failed attempts: one more attempt by a stronger model (ESCALATE, the owner's rule of 16 December 2026),
+    # tested and checked again like the others. Then the result goes to the review.
+    if [ "$att" -ge 3 ]; then
+      esc="$(job_value "$wt" ESCALATE 2>/dev/null)"
+      [ "$att" -eq 3 ] && [ -n "$esc" ] || { echo final; return; }
+      escv="$(job_value "$wt" ESCALATE_VARIANT 2>/dev/null)"
+    fi
+    mode=attempt; att=$((att + 1)); parent="$work"; why="The automatic checks or the tester's tests failed"
+  fi
+  git cat-file -e "$parent^{commit}" 2>/dev/null || { echo final; return; }
+  local tmp; tmp="$(mktemp -d)"
+  # History of the attempts, for the final RUN.log.
+  { git show HEAD:.handoff/HISTORY.md 2>/dev/null
+    echo "## Round $round, attempt $([ "$mode" = attempt ] && echo $((att - 1)) || echo "$att") (restarts before it: $([ "$mode" = restart ] && echo $((rs - 1)) || echo "$rs")): $why. Next: $mode."
+    cat "$in/worker/RUN.log" 2>/dev/null; [ ! -f "$in/tester/TESTER.log" ] || { echo "--- senior tester ---"; cat "$in/tester/TESTER.log"; }
+    grep -E '^RESULT|^- ' "$in/checks/PRECHECK.md" 2>/dev/null; echo; } > "$tmp/HISTORY.md"
+  # The next prompt: the round's prompt with this loop's own section (between the markers) replaced, placed before the plan.
+  git show HEAD:.handoff/PROMPT.md > "$tmp/old.md"
+  awk '/^<!-- auto:begin -->$/{skip=1} !skip{print} /^<!-- auto:end -->$/{skip=0}' "$tmp/old.md" > "$tmp/clean.md"
+  {
+    echo "<!-- auto:begin -->"; echo "---"
+    if [ "$mode" = restart ]; then
+      echo "# AN EARLIER RUN OF THIS ROUND STOPPED BEFORE IT FINISHED"
+      echo "Its files are already in the product folder. Do not start over: check them against the brief, finish what is missing, then write both hand-off files."
+    fi
+    if [ "$mode" = attempt ] || grep -q '^# YOUR EARLIER ATTEMPT FAILED' "$tmp/old.md"; then
+      local src="$in"; [ "$mode" = attempt ] || src=""
+      if [ -n "$src" ]; then
+        echo "# YOUR EARLIER ATTEMPT FAILED THE AUTOMATIC CHECKS (attempt $((att - 1)))"
+        [ -z "$esc" ] || echo "Three attempts by another model failed. You are a stronger model and get one attempt: read the failures carefully and fix their causes."
+        echo "Your earlier work, and the senior tester's tests, are already in the product folder. Fix the cause of every error below. Make every test pass, the tester's included. Change a tester test only if it plainly contradicts your brief or the plan: then correct that one test, and in REPORT.md quote the brief line and say what you changed. In REPORT.md, list every problem below by its number and say what you did about it."
+        echo; cat "$in/checks/PRECHECK.md" 2>/dev/null || echo "(The checks did not finish.)"
+        if [ -f "$in/tester/FINDINGS.md" ]; then echo; echo "## The senior tester's findings"; echo; cat "$in/tester/FINDINGS.md"; fi
+      else
+        sed -n '/^<!-- auto:begin -->$/,/^<!-- auto:end -->$/p' "$tmp/old.md" | sed '1,2d;$d' | sed '/^# AN EARLIER RUN OF THIS ROUND STOPPED/,+1d'
+      fi
+    fi
+    echo "<!-- auto:end -->"
+  } > "$tmp/section.md"
+  plan="$(grep -n '^# PROJECT PLAN' "$tmp/clean.md" | head -n 1 | cut -d: -f1)"
+  if [ -n "$plan" ] && [ "$plan" -gt 2 ]; then
+    { head -n $((plan - 2)) "$tmp/clean.md"; cat "$tmp/section.md"; tail -n +$((plan - 1)) "$tmp/clean.md"; } > "$tmp/PROMPT.md"
+  else { cat "$tmp/clean.md"; cat "$tmp/section.md"; } > "$tmp/PROMPT.md"; fi
+  if [ -n "$esc" ]; then
+    git show HEAD:.handoff/job.env | grep -vE '^(ATTEMPT|RESTARTS|BASE|MODEL|VARIANT|ESCALATE|ESCALATE_VARIANT)=' > "$tmp/job.env"
+    { echo "MODEL=$esc"; echo "VARIANT=$escv"; echo "ESCALATED=yes"; } >> "$tmp/job.env"
+  else git show HEAD:.handoff/job.env | grep -vE '^(ATTEMPT|RESTARTS|BASE)=' > "$tmp/job.env"; fi
+  { echo "ATTEMPT=$att"; echo "RESTARTS=$rs"; echo "BASE=$base"; } >> "$tmp/job.env"
+  idx="$tmp/index"
+  GIT_INDEX_FILE="$idx" git read-tree "$parent" || { echo final; return; }
+  # The workflow and its scripts come from this start commit, never from the worker's copy.
+  for f in .github scripts templates; do
+    GIT_INDEX_FILE="$idx" git rm -r -q --cached --ignore-unmatch -- "$f" && GIT_INDEX_FILE="$idx" git read-tree --prefix="$f/" "HEAD:$f"
+  done
+  for f in PROMPT.md job.env HISTORY.md; do
+    blob="$(git hash-object -w "$tmp/$f")" && GIT_INDEX_FILE="$idx" git update-index --add --cacheinfo "100644,$blob,.handoff/$f"
+  done
+  tree="$(GIT_INDEX_FILE="$idx" git write-tree)" &&
+    new="$(git -c user.name="Agent Workflow" -c user.email="agent-workflow@localhost" commit-tree "$tree" -p "$parent" -m "[$p/$t] round $round, attempt $att: start on GitHub ($mode)")" ||
+    { echo final; return; }
+  branch="cloud/$p/$t/r$round-a$att/start"
+  git push -q --force origin "$new:refs/heads/$branch" >&2 || { echo final; return; }
+  gh workflow run opencode-round.yml --ref "$branch" >&2 || { echo final; return; }
+  echo "Started $branch ($mode)." >&2
+  echo continued
+}
+
+case "${1:-}" in
+  job) job_value "$2" "$3"; exit ;;
+  worker) ;;
+  tester) run_tester "${@:2}"; exit ;;
+  next) run_next "${@:2}"; exit ;;
+  *) sed -n '2,11p' "$0"; exit 1 ;;
+esac
+
+tools="$2"; wt="$3"; out="$4"
+mkdir -p "$out"
+cd "$wt" || exit 1
+# The start commit is the worker's copy plus its hand-off files. Step back to the copy itself;
+# the hand-off files stay on disk, untracked and ignored, as they are on the computer.
+git reset -q --soft HEAD~1 && git rm -r -q --cached .handoff || die "Unexpected start commit."
+before="$(git rev-parse HEAD)"
+# A round that cannot start still sends a result back, so the computer is not left waiting.
+stop() { echo "FAILED ON GITHUB: $*" | tee -a "$out/RUN.log" >&2; echo 1 > "$out/EXIT"; echo false > "$out/FINISHED"; echo "$before" > "$out/WORK"; exit 0; }
+P="$(job_value "$wt" P)" && T="$(job_value "$wt" T)" && ROUND="$(job_value "$wt" ROUND)" &&
+  PRODUCT="$(job_value "$wt" PRODUCT)" && MODEL="$(job_value "$wt" MODEL)" &&
+  VARIANT="$(job_value "$wt" VARIANT)" && TIMEOUT="$(job_value "$wt" TIMEOUT)" || stop "The round's job.env is not valid."
+# WORKER=done (wf.sh test-github): the worker already ran on the owner's computer and its work is this commit.
+# Nothing runs here; the tester and the checks jobs take it from here.
+if [ "$(job_value "$wt" WORKER)" = done ]; then
+  echo "Worker: ran on the computer. Sent to GitHub for the tester and the checks: $(date -u '+%Y-%m-%d %H:%M') UTC" > "$out/RUN.log"
+  for f in REPORT.md LOGBOOK.md; do [ -s ".handoff/$f" ] && cp ".handoff/$f" "$out/$f"; done
+  echo 0 > "$out/EXIT"; echo "$before" > "$out/WORK"
+  if [ -s "$out/REPORT.md" ] && [ -s "$out/LOGBOOK.md" ]; then echo true; else echo false; fi > "$out/FINISHED"
+  exit 0
+fi
+[ -n "${OPENCODE_API_KEY:-}" ] || stop "The repository secret OPENCODE_API_KEY is missing. Add it under Settings > Secrets and variables > Actions."
+command -v opencode >/dev/null || stop "OpenCode could not be installed on the GitHub machine."
+export GIT_AUTHOR_NAME="Agent Workflow" GIT_AUTHOR_EMAIL="agent-workflow@localhost"
+export GIT_COMMITTER_NAME="Agent Workflow" GIT_COMMITTER_EMAIL="agent-workflow@localhost"
+
+echo "Worker: opencode  Model: $MODEL  Started on GitHub: $(date -u '+%Y-%m-%d %H:%M') UTC" > "$out/RUN.log"
+# CHECKS=yes (set by the computer for models in GITHUB_WORKER_CHECKS): the worker may type wf-check to run the
+# product's checks while it works. They run as another user, without the OpenCode key (scripts/worker-checks.sh).
+CHECKS="$(job_value "$wt" CHECKS)" || stop "The round's job.env is not valid."
+cfgname=opencode.json
+if [ "$CHECKS" = yes ]; then
+  if bash "$tools/scripts/worker-checks.sh" setup "$tools" "$wt" "$PRODUCT" "$ROUND" >> "$out/RUN.log" 2>&1; then cfgname=opencode-checks.json
+  else
+    echo "wf-check could not be set up, so the worker cannot run the checks this round." >> "$out/RUN.log"
+    { echo; echo "---"; echo "# CHANGE: wf-check IS NOT AVAILABLE IN THIS RUN"
+      echo "It could not be set up. Do not run it or any other command. List the checks under 'Checks not run' in REPORT.md."; } >> .handoff/PROMPT.md
+  fi
+fi
+( export OPENCODE_MODEL="$MODEL" OPENCODE_VARIANT="$VARIANT" WORKER_TIMEOUT="$TIMEOUT" WF_OPENCODE_CONFIG="$cfgname" &&
+  WF_ROOT="$tools" WF_RUN="$P-$T-round-$ROUND" bash "$tools/scripts/workers/opencode.sh" ) >> "$out/RUN.log" 2>&1 < /dev/null
+code=$?
+echo "Finished on GitHub: $(date -u '+%Y-%m-%d %H:%M') UTC  Exit code: $code" >> "$out/RUN.log"
+[ "$cfgname" = opencode.json ] || bash "$tools/scripts/worker-checks.sh" finish >> "$out/RUN.log" 2>&1
+echo "$code" > "$out/EXIT"
+for f in REPORT.md LOGBOOK.md; do [ -s ".handoff/$f" ] && cp ".handoff/$f" "$out/$f"; done
+for f in "$tools"/.wt/logs/*.steps.jsonl; do [ -f "$f" ] && gzip -c "$f" > "$out/steps.jsonl.gz"; done
+
+# Workers cannot delete files, so they list them in .handoff/DELETE.txt (same rule as wf.sh).
+if [ -f .handoff/DELETE.txt ]; then
+  while IFS= read -r f || [ -n "$f" ]; do
+    f="${f%$'\r'}"; [ -n "$f" ] || continue
+    if [[ "$f" == "$PRODUCT"/* && "$f" != *..* ]] && git ls-files --error-unmatch -- ":(literal)$f" >/dev/null 2>&1 && [ -f "$f" ]; then
+      rm -f -- "$f" && echo "Removed at the worker's request: $f"
+    else echo "Not removed (not a tracked product file): $f"; fi
+  done < .handoff/DELETE.txt >> "$out/RUN.log" 2>&1
+fi
+
+# Only the product folder is kept, even after a failed run, so the computer can keep unfinished files.
+git add -A -- "$PRODUCT" || stop "Could not record the changes."
+leftovers="$(git status --porcelain | grep -vE '^[MADRCT]  ' || true)"
+[ -z "$leftovers" ] || { echo "Discarded changes outside the product folder:"; echo "$leftovers"; } >> "$out/RUN.log"
+git diff --cached --quiet || git commit -q --author="opencode worker <opencode@agent-workflow.local>" \
+  -m "[$P/$T] round $ROUND: work by opencode" || stop "Could not commit the changes."
+[ "$(git rev-parse HEAD)" = "$before" ] || git bundle create -q "$out/work.bundle" "$before..HEAD" || { git reset -q --soft "$before"; stop "Could not pack the work."; }
+git rev-parse HEAD > "$out/WORK"
+# The checks run only on a finished round.
+if [ "$code" -eq 0 ] && [ -s "$out/REPORT.md" ] && [ -s "$out/LOGBOOK.md" ]; then echo true; else echo false; fi > "$out/FINISHED"
+exit 0

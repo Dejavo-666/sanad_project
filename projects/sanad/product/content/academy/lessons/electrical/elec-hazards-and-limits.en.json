@@ -1,0 +1,193 @@
+{
+  "minutes": 12,
+  "recap": "",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Electricity is silent, invisible, and moves faster than human reaction time. You cannot tell by looking at a wire, socket, or damaged cord whether it is live or harmless. Before you ever try to understand household circuits, the very first skill is knowing how electricity harms the human body, what makes a situation far more dangerous, and the exact stop signs that mean you must call a licensed electrician.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How electricity injures the body",
+      "body": "Electric current always looks for a complete path to flow through, including through your body toward the ground or another conductor. Even a brief contact with ordinary household mains power can force muscles to lock tightly so you cannot let go of a wire, disrupt the natural rhythm of your heart, stop breathing, or cause severe internal and external burns.\n\nElectricity does not only injure by direct shock. A loose wire connection or overloaded extension lead builds up intense local heat that can ignite dust, plastic housings, or wooden framing inside a wall long before smoke becomes visible."
+    },
+    {
+      "type": "text",
+      "heading": "Why moisture and hidden faults multiply the danger",
+      "body": "Dry skin offers a small amount of natural resistance, whereas wet skin, sweat, damp tiled floors, metal sinks, and outdoor soil allow far more current to pass through the body. That is why bathrooms, kitchens, laundry corners, and outdoor gardens demand strict caution.\n\nCables buried inside plaster walls or tucked under carpets are another hidden hazard: a single drill bit or picture nail can pierce live insulation instantly. Damaged power cords with exposed copper strands or cracked plugs can energise metal parts you touch every day."
+    },
+    {
+      "type": "warning",
+      "body": "Stop immediately and call a licensed electrician if you ever notice a warm or discoloured wall outlet, a fishy or burning plastic smell, crackling or buzzing behind a switch, tingling when you touch a metal appliance, repeated breaker trips, or any exposed live wiring. Do not open sockets, switches, or distribution boards to investigate."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep hands, floors, and cords completely dry around every socket and appliance.",
+        "Stop using any cord, plug, or extension lead that looks frayed, cracked, or unusually warm.",
+        "Switch off the main isolator from the outside if an emergency occurs and call a licensed electrician for any wiring fault.",
+        "Keep a clear boundary: beginners learn to understand, unplug, and isolate safely—never work on fixed building wiring."
+      ],
+      "bad": [
+        "Assuming a wire is safe just because a wall light switch is flipped off.",
+        "Touching an electrical appliance or plug with damp hands or bare wet feet.",
+        "Taping over a scorched socket or damaged power cord and continuing to use it.",
+        "Poking screwdrivers, knives, or improvised testers into a wall outlet."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "From warning sign to safe response",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "observe", "label": "Visible warning sign", "kind": "sensor" },
+          { "id": "distance", "label": "Keep a safe distance", "kind": "control" },
+          { "id": "record", "label": "Record the circumstances", "kind": "part" },
+          { "id": "professional", "label": "Licensed professional", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "observe", "to": "distance", "kind": "signal" },
+          { "from": "distance", "to": "record", "kind": "signal" },
+          { "from": "record", "to": "professional", "kind": "signal" }
+        ],
+        "notes": {
+          "observe": "Heat marks, damage, moisture, and odours all matter.",
+          "distance": "Do not approach damage to obtain more detail.",
+          "record": "Note place, time, and connected equipment.",
+          "professional": "Fixed electrical faults require licensed investigation."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Turn warning signs into a safe response",
+      "body": "Practise linking each visible electrical warning to a response that creates distance rather than more evidence. A cracked cord, discoloured outlet, persistent buzzing, burning odour, or tingling appliance casing is already enough reason to stop ordinary use. Do not touch the item again to judge its heat, wiggle a plug to see whether the sound changes, or remove a cover to locate the fault. The warning is useful because it ends the activity, not because it invites a closer experiment.\n\nConsider the surroundings when deciding how to keep people away. Moisture, a metal sink, bare feet, or a crowded hallway can make the same damaged item more dangerous. Move others back without crossing the hazardous area yourself. If the main external isolator can be reached along a dry, unobstructed route without approaching the damage, use the household emergency plan. Smoke, fire, sparking, or a person possibly connected to a source requires emergency services and the instructions of the local responder, not a household diagnosis.\n\nOnce the area is controlled, make a factual hand-over note from a safe position. Identify the room and visible appliance or outlet, when the warning was noticed, what was operating, and whether anyone felt a tingle or smelled burning. State exactly what you observed and avoid naming an internal cause. A photograph is optional and only appropriate if it requires no closer approach, movement, or opening.\n\nTell everyone which item and surrounding area must remain unused until a licensed electrician assesses it. Do not restore power merely because the smell fades or the sound stops. If immediate danger is not present, arrange professional help and preserve the timeline for that visit. A calm response protects people first, preserves useful evidence second, and leaves every concealed electrical question with someone qualified to investigate it."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Live conductor",
+          "original": "Live / Line wire",
+          "meaning": "The wire carrying mains electrical voltage from the supply toward an outlet or light."
+        },
+        {
+          "term": "Insulation",
+          "original": "Electrical insulation",
+          "meaning": "The protective plastic or rubber coating that keeps electricity safely inside wires and out of reach."
+        },
+        {
+          "term": "Electric shock",
+          "original": "Electric shock",
+          "meaning": "Injury caused when electrical current passes through the human body."
+        },
+        {
+          "term": "Licensed electrician",
+          "original": "Licensed electrician",
+          "meaning": "A formally trained and authorised tradesperson qualified to test, install, and repair fixed electrical systems safely."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Warning signs on a wall outlet",
+      "picture": {
+        "brief": "Close view of a wall socket with a brown scorch mark and a fine crack in its plastic cover, camera straight on from a safe distance, no hand or tool near the outlet, dry wall around.",
+        "alt": "Wall socket with a brown scorch mark and a crack in its plastic cover."
+      },
+      "caption": "Heat marks, cracks and buzzing are stop signs."
+    },
+    {
+      "type": "image",
+      "heading": "Keep water away from sockets",
+      "picture": {
+        "brief": "Medium view of a bathroom wall socket beside a metal sink, water droplets on the tiled floor below, a dry hand resting on a towel rack far from the socket, no cord in the wet area.",
+        "alt": "Wall socket beside a metal sink with water droplets on the floor."
+      },
+      "caption": "Wet floors and metal sinks make shock far more dangerous."
+    }
+  ],
+  "keyPoints": [
+    "Household mains electricity is invisible and can cause fatal shock, muscle lock-on, burns, or hidden fires.",
+    "Water, sweat, wet floors, and metal pipes dramatically increase the severity of an electric shock.",
+    "Warm outlets, burning smells, buzzing switches, tingling metal casings, and repeated trips are immediate stop signs.",
+    "Understanding electrical hazards and isolating plug-in loads safely is your goal here; all fixed wiring repairs belong to a licensed electrician."
+  ],
+  "exercise": {
+    "title": "Home visual electrical safety walk",
+    "steps": [
+      "Walk through living areas and observe visible sockets, switches, and appliance cords without touching wiring.",
+      "Record cracks, discolouration, moisture, blocked access, pinched cords, and unusual smells or sounds.",
+      "Photograph only what can be seen safely without approaching damage or moving equipment.",
+      "Prepare a clear note for a licensed electrician and tell household members which areas to avoid."
+    ],
+    "doneWhen": "You have a written observation record and can explain the professional boundary without touching electrical equipment.",
+    "safety": [
+      "Observe by sight only and do not unscrew covers, probe outlets, or touch exposed or damaged conductors.",
+      "Keep people away from apparent damage and follow emergency guidance when there is heat, smoke, sparking, or tingling.",
+      "Call emergency services when someone may still be in contact with an electrical source."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is working around electricity in a bathroom or on a damp floor much more dangerous than in a dry room?",
+      "options": [
+        "Water makes wall switches harder to see",
+        "Moisture lowers skin resistance and lets far more electric current pass through the body",
+        "Electricity moves slower in damp rooms",
+        "Damp air stops fuses from working"
+      ],
+      "answer": 1,
+      "explanation": "Dry skin provides some resistance, whereas water and damp floors create an easy path for dangerous current through the body."
+    },
+    {
+      "id": "q2",
+      "question": "You feel a slight tingle whenever you touch the metal body of a kitchen appliance. What should you do?",
+      "options": [
+        "Wear rubber-soled slippers and keep using it",
+        "Tape over the metal corner where you felt the tingle",
+        "Stop using the appliance immediately, disconnect it safely, and have a qualified technician or licensed electrician check it",
+        "Ignore it unless a fuse blows"
+      ],
+      "answer": 2,
+      "explanation": "A tingle on a metal casing is a serious warning of electrical leakage or a failed earth connection and can quickly become lethal."
+    },
+    {
+      "id": "q3",
+      "question": "Which of these is an immediate stop sign that requires a licensed electrician?",
+      "options": [
+        "A dusty lampshade on a bedside table",
+        "A wall socket that feels warm, smells of burnt plastic, or buzzes quietly",
+        "A neatly coiled extension lead stored in a dry cupboard",
+        "A light bulb that stopped glowing after years of normal use"
+      ],
+      "answer": 1,
+      "explanation": "Heat, buzzing, and burnt plastic odours indicate loose connections or arcing inside the outlet that can start a fire."
+    },
+    {
+      "id": "q4",
+      "question": "Can you tell whether a bare household wire is safe to touch by looking at it?",
+      "options": [
+        "Yes, live wires glow slightly in dim light",
+        "Yes, if the nearby wall switch is flipped down",
+        "No—electricity is invisible and even a switched-off circuit can still have live wires present",
+        "Yes, if the copper looks clean and bright"
+      ],
+      "answer": 2,
+      "explanation": "Live wires look identical to dead wires, and wall switches do not guarantee complete isolation inside an enclosure."
+    },
+    {
+      "id": "q5",
+      "question": "What should you do if a flexible power cord on a lamp or kettle has cracked insulation showing inner wires?",
+      "options": [
+        "Wrap ordinary adhesive tape around it and keep using it carefully",
+        "Unplug it safely and stop using the item until properly repaired or replaced",
+        "Hide the damaged spot underneath a rug",
+        "Pull the cord tight so the crack closes"
+      ],
+      "answer": 1,
+      "explanation": "Ordinary tape does not restore safe electrical insulation or mechanical protection; damaged cords must be taken out of service immediately."
+    }
+  ]
+}

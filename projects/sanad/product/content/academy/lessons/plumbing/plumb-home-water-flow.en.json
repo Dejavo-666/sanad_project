@@ -1,0 +1,188 @@
+{
+  "minutes": 12,
+  "recap": "",
+  "objectiveBlocks": [0, 2, 1],
+  "intro": "Every home relies on two completely separate pipe networks: one brings clean, pressurised drinking water in, and the other carries used waste water out by gravity. Knowing how those two halves work—and knowing exactly where to shut the water off before a pipe bursts or a hose splits—is the most valuable plumbing skill any homeowner can learn.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How clean water reaches your taps",
+      "body": "Clean water enters the property from the street supply through a water meter and a main shut-off valve. In many regions, that main supply fills a roof or ground storage tank controlled by a float valve, and gravity or a small booster pump then feeds the home.\n\nInside the home, the cold line branches to toilets, cold taps, washing machines, and the water heater. A separate hot line leaves the water heater and runs beside the cold line to showers, kitchen sinks, and basins. Because supply lines stay under steady pressure, any loose joint or split hose will keep spraying until you close the valve upstream."
+    },
+    {
+      "type": "text",
+      "heading": "How waste water leaves safely",
+      "body": "Drainage pipes are wider than supply pipes and are not pressurised. Instead, they rely on a gentle downward slope so water and solids flow smoothly toward the main building stack and out to the public sewer or septic tank.\n\nDirectly beneath every sink, basin, shower, and toilet sits a curved water trap—often shaped like the letter P or U. A small pocket of clean water remains inside that bend at all times to block sewer gases and insects from entering your rooms. Vertical vent pipes extending above the roof let air move behind flowing water so traps are not sucked empty."
+    },
+    {
+      "type": "order",
+      "heading": "Finding and using your shut-off valves",
+      "items": [
+        "Find the fixture angle valves under sinks, behind toilets, and beside washing machines; these stop water to a single appliance without turning off the whole home.",
+        "Locate the main shut-off valve near the water meter, property entrance, or storage tank outlet; this stops water to the entire house in an emergency.",
+        "Check the handle style: a lever handle on a quarter-turn ball valve is open when parallel to the pipe and closed when turned across the pipe. A round wheel handle closes clockwise.",
+        "After closing a valve, open the nearest tap briefly to release leftover pressure and confirm the flow stops completely."
+      ],
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Close view under a bathroom sink showing a hand turning a small chrome angle valve beside the wall, bucket placed below, dry hands.", "alt": "Hand closing the angle valve under a bathroom sink above a bucket." } },
+        { "step": 2, "picture": { "brief": "Close view of a brass quarter-turn ball valve on a copper pipe, hand holding the lever crosswise to the pipe to show the closed position, dry hands.", "alt": "Hand turning a lever valve crosswise on a copper pipe." } },
+        { "step": 3, "picture": { "brief": "Eye-level view of an open kitchen tap with no water flowing, a hand waiting beside it, old towel and shallow bucket under the sink trap.", "alt": "Open tap with no water flowing after the shut-off valve is closed." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never force a stiff, corroded old shut-off valve with pliers or a heavy wrench. Snapping an old valve stem can turn a minor drip into an uncontrolled flood. If a main valve will not budge smoothly by hand, stop and arrange for a plumber to replace it while the street supply can be isolated safely."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Label the main shut-off valve and tank outlet valve clearly before any leak happens.",
+        "Shut off the nearest isolation valve and open the tap to confirm zero flow before loosening a fitting.",
+        "Keep a bucket and old towels underneath a fixture whenever you open a hose or trap."
+      ],
+      "bad": [
+        "Waiting until a flexible hose bursts to search for the main shut-off valve.",
+        "Forcing a seized valve handle with long pliers until the brass shaft shears off.",
+        "Leaving a disconnected drain trap open overnight, allowing sewer smells into the home."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Clean supply and drainage routes",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "entry", "label": "Clean water entry", "kind": "source" },
+          { "id": "valves", "label": "Local shut-off valves", "kind": "control" },
+          { "id": "fixtures", "label": "Fixtures and traps", "kind": "part" },
+          { "id": "drainage", "label": "Drainage outlet", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "entry", "to": "valves", "kind": "water" },
+          { "from": "valves", "to": "fixtures", "kind": "water" },
+          { "from": "fixtures", "to": "drainage", "kind": "water" }
+        ],
+        "notes": {
+          "entry": "Know the main isolation point before an emergency.",
+          "valves": "Local isolation can limit work to one fixture.",
+          "fixtures": "Traps retain water that blocks drain odours.",
+          "drainage": "Used water leaves through a separate gravity network."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Build a household isolation map",
+      "body": "Turn the supply and drainage routes into a map that another person can use under pressure. Begin at the water entry and mark the meter, the main isolation point, any storage tank, and the direction of each visible branch. Use a separate line for hot supply so it cannot be confused with the cold feed. Where the route disappears into construction, stop the line and write unknown rather than imagining its path.\n\nAdd kitchens, bathrooms, laundry connections, and outdoor taps. Beside each fixture, record the local valve you can actually see and the room or appliance it appears to serve. Confirm that relationship only through a permitted check in the household guidance; a nearby valve is not proof by itself. Draw traps beneath fixtures and show the drainage route separately from clean supply. Note accessible vents, cleanouts, and places where two fixtures appear to share a drain, without opening them.\n\nMake the map practical in an emergency. Give the main valve a clear name, show its handle orientation, and describe the safest dry route to reach it. Record stiff, corroded, hidden, or unidentified controls as limitations instead of testing them. Keep the map away from moisture and store a photograph of it with other household documents. Explain the symbols to everyone responsible for the home and agree who should be called when isolation does not stop the flow.\n\nReview the map after plumbing work, a new appliance, or a change in room use. Compare the old drawing with what is visible and mark the date of each confirmed update. Preserve earlier notes when a valve is replaced so the history remains clear. A cautious map does not claim to reveal concealed pipework; it connects reliable landmarks, shows uncertainty, and helps a plumber begin with useful evidence."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Main shut-off valve",
+          "original": "Main shut-off valve",
+          "meaning": "The primary isolation valve that stops incoming water to the whole building."
+        },
+        {
+          "term": "Angle valve",
+          "original": "Angle stop valve",
+          "meaning": "A small local shut-off valve mounted on the wall underneath a sink or behind a toilet."
+        },
+        {
+          "term": "Water trap",
+          "original": "P-trap / Siphon",
+          "meaning": "A curved section of drain pipe that holds a water seal to keep sewer gases out."
+        },
+        {
+          "term": "Vent pipe",
+          "original": "Vent stack",
+          "meaning": "An upright pipe open to outdoor air that balances pressure in the drainage system."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Supply pipes carry pressurised clean water in; wider sloped drain pipes carry waste water out by gravity.",
+    "Every drain fixture uses a water-filled trap to keep sewer odours out of living spaces.",
+    "Know both your local fixture valves and your main building shut-off valve before an emergency.",
+    "Always verify that water has stopped by opening a tap after closing a valve, and never force a stuck valve."
+  ],
+  "exercise": {
+    "title": "Home shut-off valve map",
+    "steps": [
+      "Walk through your home and locate the water meter, the main building shut-off valve, and any roof or ground tank outlet valve.",
+      "Check under the kitchen sink, bathroom basins, and behind each toilet to find the local angle valves.",
+      "Note the handle type on each valve (lever or round wheel) and attach a neat waterproof tag to the main shut-off valve.",
+      "Gently test one clean modern kitchen angle valve by turning it closed, opening the corresponding cold tap to confirm flow stops, and opening the valve back up smoothly."
+    ],
+    "doneWhen": "You have a written list of every shut-off valve in your home and everyone in the household knows where the main shut-off valve is located.",
+    "safety": [
+      "Do not force any stiff, rusted, or painted-over valve handle.",
+      "Confirm the valve does not weep around its packing nut after turning it back on.",
+      "Keep electrical sockets and cords away from any damp cupboard beneath a sink."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "How is a household drainage system different from the clean water supply system?",
+      "options": [
+        "Drainage pipes are much narrower and kept under high pressure",
+        "Drainage pipes are wider, unpressurised, and rely on downward slope and gravity",
+        "Drainage pipes connect directly to the hot water heater",
+        "Drainage pipes do not need seals or traps"
+      ],
+      "answer": 1,
+      "explanation": "Waste water flows out through wider, sloped pipes by gravity rather than being pushed under supply pressure."
+    },
+    {
+      "id": "q2",
+      "question": "What is the main purpose of the curved P-trap underneath a sink?",
+      "options": [
+        "To heat cold tap water slightly",
+        "To hold a small seal of water that blocks sewer gases from entering the room",
+        "To boost water pressure to the faucet",
+        "To connect the hot and cold supply lines"
+      ],
+      "answer": 1,
+      "explanation": "The standing water held in the curve of the trap acts as a barrier against drain odours and pests."
+    },
+    {
+      "id": "q3",
+      "question": "On a quarter-turn ball valve, how can you tell at a glance that the valve is CLOSED?",
+      "options": [
+        "The lever points parallel to the pipe",
+        "The lever sits crosswise, perpendicular to the pipe",
+        "The lever spins freely in full circles",
+        "The pipe vibrates gently"
+      ],
+      "answer": 1,
+      "explanation": "A quarter-turn lever aligned with the pipe means open; turned across the pipe means shut off."
+    },
+    {
+      "id": "q4",
+      "question": "After turning off an isolation valve under a sink, what should you do next before loosening any hose?",
+      "options": [
+        "Strike the pipe lightly to check if it is empty",
+        "Open the tap controlled by that valve to release remaining pressure and confirm the flow stops",
+        "Close every window in the room",
+        "Wrap tape around the outside of the valve"
+      ],
+      "answer": 1,
+      "explanation": "Opening the tap bleeds leftover line pressure and proves the valve actually shut off the right line."
+    },
+    {
+      "id": "q5",
+      "question": "What should you do if an old main shut-off valve feels completely stuck and will not turn by hand?",
+      "options": [
+        "Clamp large pliers onto the handle and pull as hard as possible",
+        "Heat the valve with a flame until it loosens",
+        "Stop without forcing it and arrange for a plumber to replace it safely",
+        "Tap the valve stem with a hammer"
+      ],
+      "answer": 2,
+      "explanation": "Forcing a corroded valve can snap the stem and cause an immediate flood. Have a plumber replace it while supply can be isolated upstream."
+    }
+  ]
+}

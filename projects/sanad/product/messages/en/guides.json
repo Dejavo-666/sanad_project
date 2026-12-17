@@ -1,0 +1,79 @@
+{
+  "title": "Guide",
+  "previewTitle": "Guide preview",
+  "previewEmpty": "No guide has been generated for this project yet.",
+  "previewReadOnly": "This is a plain test-mode preview. The full step-by-step workspace comes later.",
+  "stages": {
+    "plan": "Planning the guide…",
+    "facts": "Checking facts in your manuals…",
+    "write": "Writing the guide…",
+    "check": "Checking references and safety…",
+    "save": "Saving the guide…"
+  },
+  "status": {
+    "draft": "Draft",
+    "ready": "Ready",
+    "failed": "Failed"
+  },
+  "sections": {
+    "overview": "Overview",
+    "tools": "Tools",
+    "materials": "Materials",
+    "preparation": "Preparation",
+    "steps": "Steps",
+    "troubleshooting": "Problems and troubleshooting",
+    "finalCheck": "Final check",
+    "emergency": "Emergency",
+    "sources": "Sources"
+  },
+  "checks": {
+    "title": "Checks",
+    "passed": "Checks passed",
+    "failed": "Some checks need attention",
+    "maskedFields": "Masked fields: {count}",
+    "missingValues": "Values still to look up: {count}",
+    "documentsUsed": "Documents used: {count}",
+    "reused": "Adapted from a saved fix",
+    "failedStage": "Failed at stage: {stage}"
+  },
+  "safety": {
+    "insertedTitle": "Make the area safe before you start",
+    "insertedTitleAr": "اجعل المنطقة آمنة قبل البدء",
+    "insertedGoal": "Isolate energy and water before any hands-on work.",
+    "insertedGoalAr": "اعزل الطاقة والماء قبل أي عمل يدوي.",
+    "insertedObserve": "Check that the supply is off and the area around you is safe.",
+    "insertedObserveAr": "تأكد من إيقاف التغذية وأن المنطقة من حولك آمنة.",
+    "insertedDoneWhen": "The energy or water supply is isolated and cannot restart while you work.",
+    "insertedDoneWhenAr": "مصدر الطاقة أو الماء معزول ولا يمكن أن يعود أثناء عملك."
+  },
+  "professionalFallback": "a qualified professional",
+  "professionalSteps": {
+    "understandTitle": "Understand what is happening",
+    "understandTitleAr": "افهم ما يحدث",
+    "understandGoal": "Read why this work is for a professional before doing anything else.",
+    "understandGoalAr": "اقرأ سبب وجوب أن يقوم بهذا العمل مختص قبل فعل أي شيء آخر.",
+    "makeSafeTitle": "Make the area safe",
+    "makeSafeTitleAr": "اجعل المنطقة آمنة",
+    "makeSafeGoal": "Keep people away and make the area safe.",
+    "makeSafeGoalAr": "أبعد الناس واجعل المنطقة آمنة.",
+    "prepareTitle": "Prepare the information",
+    "prepareTitleAr": "جهّز المعلومات",
+    "prepareGoal": "Collect the label, model, photos and measurements the professional will need.",
+    "prepareGoalAr": "اجمع الملصق والطراز والصور والقياسات التي سيحتاجها المختص.",
+    "prepareInstruction": "Take clear photos of the product label and the work area, and write down what you see, hear or smell.",
+    "askTitle": "Ask the professional",
+    "askTitleAr": "اسأل المختص",
+    "askGoal": "Contact the right professional and ask clear questions.",
+    "askGoalAr": "تواصل مع المختص المناسب واطرح أسئلة واضحة.",
+    "askInstruction": "Contact {professional}. Ask what must be done, what it will cost, and what you should do while waiting.",
+    "askInstructionAr": "تواصل مع {professional}. اسأل عما يجب فعله وكم ستكون التكلفة وما عليك فعله أثناء الانتظار."
+  },
+  "errors": {
+    "identificationRequired": "Confirm the product identification or describe the work in enough detail before making a guide.",
+    "descriptionRequired": "Describe the work in more detail before making a guide.",
+    "riskAssessmentRequired": "Run the safety check before making a guide.",
+    "safetyConfirmationRequired": "Confirm every safety item before making a guide.",
+    "generationFailed": "The guide could not be finished at the {stage} stage. You can start it again and it will continue from the finished stages.",
+    "notAvailable": "The AI assistant is not available right now, so a guide cannot be generated."
+  }
+}

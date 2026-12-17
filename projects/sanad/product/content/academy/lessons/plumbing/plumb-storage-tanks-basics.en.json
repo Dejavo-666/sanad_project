@@ -1,0 +1,190 @@
+{
+  "minutes": 13,
+  "recap": "In the first lesson you traced how incoming street water feeds either taps directly or a household water storage tank. You also learned why locating main and tank shut-off valves ahead of time prevents water emergencies.",
+  "objectiveBlocks": [0, 1, 6],
+  "intro": "Across much of the world, homes rely on roof-mounted or ground-level water storage tanks to bridge intermittent municipal supply and keep taps running steadily. Understanding every pipe port on a domestic storage tank—and knowing how gravity supply differs from pumped supply—helps you spot simple lid, float, or overflow faults before water is wasted or contaminated.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Every connection on a domestic water storage tank",
+      "body": "Whether made of food-grade UV-stabilised polyethylene, fibreglass, or stainless steel, a properly installed household tank has six distinct features you can recognise from the outside. Near the top rim sits the inlet pipe feeding a mechanical float valve (ballcock) that closes automatically once the tank fills. Slightly above the shut-off waterline—yet below the inlet level—sits the overflow pipe, screened with fine mesh to discharge excess water visibly if the float valve ever sticks open.\n\nNear the bottom side wall sits the main outlet pipe (with its own isolation valve) supplying the building; it is positioned slightly above the tank floor so settled grit stays at the bottom instead of entering household pipes. Right at the very lowest point sits a separate drain or washout valve for emptying sediment during tank cleaning. Finally, a tight-fitting inspection lid seals out dust and insects, while a screened breather vent lets air move freely as the water level rises and falls."
+    },
+    {
+      "type": "text",
+      "heading": "Gravity-fed roof tanks versus ground storage tanks",
+      "body": "Where a tank sits determines how water reaches your taps. An elevated roof tank uses pure gravity: the vertical height between the tank and your bathroom creates natural water pressure—noticeably stronger on the ground floor and gentler on the top floor directly beneath the roof. Gravity systems keep supplying basic flow even during a power cut, though top-floor showers often feel weak unless paired with a small booster pump.\n\nA ground-level or basement storage tank sits too low to push water upstairs on its own. Instead, municipal water fills the ground tank through a float valve, and an electric transfer pump (often controlled by a float switch or pressure controller) lifts water either directly into the house piping or up to a smaller roof header tank. Ground tanks are easy to reach and inspect safely, and put zero structural load on the building roof."
+    },
+    {
+      "type": "order",
+      "heading": "Carrying out a safe visual walk-around of a storage tank",
+      "items": [
+        "Confirm safe, dry footing and stable guardrails before approaching any elevated roof tank; never lean over an unguarded roof parapet or climb makeshift ladders.",
+        "Check that the tank rests squarely on a flat, rigid, level base supporting the entire bottom footprint—never perched unevenly on narrow bricks or sagging timber.",
+        "Verify the inspection lid closes tightly and latches cleanly so sunlight, dust, birds, and insects cannot enter the stored drinking water.",
+        "Trace the inlet isolation valve, outlet isolation valve, overflow pipe, and washout valve, noting any dripping joints, corroded unions, or wet stains on the roof slab.",
+        "Look at the overflow discharge point: a dry overflow when the tank is full means the float valve is shutting off properly, whereas a continuous trickle signals a leaking or misadjusted float valve."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close view of the base of a cylindrical roof water tank sitting squarely on a flat solid concrete slab, dry feet in sturdy shoes standing safely on the roof, guardrail at the side.", "alt": "Water tank resting flat on a solid roof slab." } },
+        { "step": 4, "picture": { "brief": "Close view of the open overflow pipe outlet on an exterior wall below a roof tank with dry masonry beneath, no trickle of water, clear sky.", "alt": "Dry overflow pipe outlet below a roof tank." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "A full household water tank is extremely heavy. Never place or shift a water tank onto an unverified roof slab or uneven wooden beams without structural guidance, and never climb onto a tank top or lean over an unprotected roof edge to inspect a float valve."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep tank lids tightly closed and opaque so sunlight cannot trigger green algae growth inside.",
+        "Fit fine insect mesh over both the breather vent and the overflow pipe outlet.",
+        "Mount an accessible shut-off valve on both the tank inlet line and the main outlet line."
+      ],
+      "bad": [
+        "Leaving a broken or sun-warped tank lid ajar where birds, dust, and insects can contaminate drinking water.",
+        "Setting a plastic tank directly on narrow concrete blocks with unsupported gaps beneath its bottom floor.",
+        "Plugging a dripping overflow pipe with a rag or cap instead of fixing the faulty float valve inside."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Ports and water flow on a domestic storage tank",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "inlet", "label": "Street inlet and float", "kind": "source" },
+          { "id": "overflow", "label": "Screened overflow port", "kind": "sensor" },
+          { "id": "store", "label": "Opaque covered tank", "kind": "part" },
+          { "id": "outlet", "label": "Raised house outlet", "kind": "outlet" },
+          { "id": "washout", "label": "Bottom washout drain", "kind": "control" }
+        ],
+        "edges": [
+          { "from": "inlet", "to": "store", "kind": "water" },
+          { "from": "store", "to": "overflow", "kind": "water" },
+          { "from": "store", "to": "outlet", "kind": "water" },
+          { "from": "store", "to": "washout", "kind": "water" }
+        ],
+        "notes": {
+          "inlet": "Closes automatically at full waterline.",
+          "overflow": "Visible drip warns of a stuck float.",
+          "outlet": "Sits slightly above floor to leave grit behind.",
+          "washout": "Used only to drain sediment during cleaning."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Spotting early hygiene and structural warning signs",
+      "body": "Routine visual checks prevent expensive surprises. Translucent or sun-bleached single-layer plastic tanks allow daylight to penetrate the wall, encouraging slimy green algae to coat the interior; modern multi-layer opaque food-grade tanks block light and stay noticeably cooler in hot climates. If you notice green film inside a tank, musty smells at cold taps, or grit collecting rapidly in tap aerators, the tank lid, shading, or cleaning schedule needs attention.\n\nAlso watch the base and pipe connections carefully. Any bulging bottom wall, hair-line crack around a bulkhead fitting, damp ring soaking the concrete pad, or rusted union on a steel outlet should be photographed and addressed promptly before a sudden split dumps the entire stored supply. Never cap an overflowing pipe—an active overflow is your safety alarm warning that the float valve needs adjustment or replacement."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Float valve",
+          "original": "Tank float valve / ballcock",
+          "meaning": "A mechanical inlet valve with a buoyant float ball that stops incoming water automatically when the tank reaches its target level."
+        },
+        {
+          "term": "Bulkhead fitting",
+          "original": "Tank connector / bulkhead",
+          "meaning": "A flanged threaded fitting with wide rubber gaskets that creates a watertight pipe port through the wall of a storage tank."
+        },
+        {
+          "term": "Washout drain",
+          "original": "Scour / drain valve",
+          "meaning": "The lowest-point outlet port on a storage tank used to empty residual water and settled sediment during cleaning."
+        },
+        {
+          "term": "Gravity head",
+          "original": "Static gravity head",
+          "meaning": "Natural water pressure produced purely by the vertical elevation difference between an elevated storage tank and a lower tap."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Every domestic tank needs an inlet with float valve, screened overflow, raised house outlet, bottom washout drain, breather vent, and tight opaque lid.",
+    "Elevated roof tanks feed the home by gravity (stronger on lower floors); ground tanks rely on a transfer or booster pump.",
+    "Support tanks fully on flat, level bases and never cap a dripping overflow—fix the float valve instead.",
+    "Opaque lids, insect screens, and periodic visual inspections keep stored water clean and catch bulkhead leaks early."
+  ],
+  "exercise": {
+    "title": "Map your home water storage tank ports safely",
+    "steps": [
+      "If your home has a safely accessible ground or roof storage tank (with proper stairs and parapet walls), walk around it calmly without climbing onto the tank or loosening any valve.",
+      "Identify the inlet pipe, outlet isolation valve, overflow pipe, washout port (if fitted), and inspection lid, sketching a quick labelled diagram.",
+      "Check from a safe standing position whether the lid closes snugly, whether insect mesh covers the overflow outlet, and whether the tank base is flat, dry, and fully supported.",
+      "Confirm whether the overflow pipe is dry when the tank is full, and note any sun cracks, rust, or weeping bulkhead seals in your household plumbing log."
+    ],
+    "doneWhen": "You have sketched the visible ports and valves of your storage tank and verified lid condition, base support, and overflow status safely.",
+    "safety": [
+      "Never access an unguarded roof, wet slippery tiles, or makeshift ladders; if the tank is in an unsafe high location, skip physical access and review photos or building records instead.",
+      "Do not stand on plastic tank lids or lean weight against brittle sun-aged pipework.",
+      "Keep children away from open tank hatches and always latch inspection lids securely."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is the main house supply outlet pipe normally mounted slightly above the bottom floor of a water storage tank rather than flush with the very bottom?",
+      "options": [
+        "To leave room underneath the pipe wall for fitting a wide exterior bulkhead nut and gasket",
+        "So heavy sand and settled grit stay on the tank floor below the household supply stream",
+        "To prevent incoming cold water from swirling directly across the bottom washout valve seal",
+        "So an air cushion stays trapped along the tank floor to stabilise downstream gravity pressure"
+      ],
+      "answer": 1,
+      "explanation": "Raising the service outlet slightly creates a quiet settling zone at the bottom floor, while a separate lowest-point washout port removes that grit during cleaning."
+    },
+    {
+      "id": "q2",
+      "question": "You notice clean water trickling continuously out of the roof tank overflow pipe every time municipal supply runs. What should you do?",
+      "options": [
+        "Inspect or service the tank float valve, because the overflow warns of overfilling",
+        "Close the house outlet valve partway so water stops surging up the tank wall",
+        "Fit a mesh-lined cap onto the overflow spout so only excess air can vent during filling",
+        "Open the bottom washout drain slightly during supply hours to balance the incoming flow"
+      ],
+      "answer": 0,
+      "explanation": "An overflow pipe is an essential safety discharge; plugging it can pressurise or flood the tank lid instead of fixing the stuck float valve."
+    },
+    {
+      "id": "q3",
+      "question": "In a two-storey home fed solely by gravity from a roof tank with no booster pump, why is tap flow noticeably stronger on the ground floor than in the upstairs bathroom?",
+      "options": [
+        "Ground-floor supply lines run straight from the street meter before joining the roof tank",
+        "Upstairs bathroom mixers contain finer inlet screens that slow gravity flow noticeably",
+        "Greater vertical drop below the roof tank produces stronger gravity head downstairs",
+        "Water exiting the roof tank gains speed as it moves horizontally through narrower branches"
+      ],
+      "answer": 2,
+      "explanation": "Gravity water pressure increases directly with vertical drop below the water surface in the elevated tank."
+    },
+    {
+      "id": "q4",
+      "question": "Why should a domestic plastic storage tank be dark-layered or well shaded with a tightly closed lid?",
+      "options": [
+        "Dark multi-layer shells retain heat overnight so cold pipes are less likely to sweat indoors",
+        "Opaque walls keep water cooler so dissolved minerals cannot settle onto the bottom washout",
+        "A closed, shaded lid stops the float valve overfilling the tank on hot afternoons",
+        "Blocking sunlight prevents algae growth inside and slows UV ageing of the plastic"
+      ],
+      "answer": 3,
+      "explanation": "Sunlight passing through thin translucent tank walls fuels algae growth and makes exposed plastic brittle over time."
+    },
+    {
+      "id": "q5",
+      "question": "How must the base underneath a household water storage tank be constructed?",
+      "options": [
+        "A flat, level, rigid platform supporting the entire bottom footprint evenly",
+        "Parallel concrete strips spaced slightly apart so spilled moisture dries underneath",
+        "A sloped concrete pad tilted toward the washout valve for easier drainage",
+        "Sturdy timber bearers placed under the outer rim where the tank walls are thickest"
+      ],
+      "answer": 0,
+      "explanation": "Water is extremely heavy; uneven support concentrates stress and cracks plastic tank floors or stresses bulkhead joints."
+    }
+  ]
+}

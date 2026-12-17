@@ -1,0 +1,175 @@
+{
+  "minutes": 15,
+  "recap": "You should already know that electricity is invisible and that moisture, damaged insulation, heat, and unusual smells are serious warning signs. You should also remember that fixed wiring and the inside of electrical enclosures belong to licensed electricians.",
+  "objectiveBlocks": [1, 5, 2],
+  "intro": "Somewhere near your front entrance, hallway, or utility area sits a wall-mounted cabinet full of neatly lined switches: the breaker panel, also called a distribution board or consumer unit. This lesson explains what each switch on the outside does, why breakers trip, and how to use the panel safely from the outside—while keeping a strict rule never to open the inner cover.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What the breaker panel does for your home",
+      "body": "Electricity arrives at your home from the street supply through the utility meter and enters the breaker panel. Inside that cabinet, the single incoming feed is divided into separate household circuits—typically separating ceiling lights, wall sockets, kitchen appliances, air conditioning, and the water heater.\n\nSplitting power into dedicated circuits serves two purposes. First, it lets you switch off one area cleanly without putting the whole home in darkness. Second, each circuit has its own protective switch sized by an electrician to protect the exact wires hidden inside those walls."
+    },
+    {
+      "type": "text",
+      "heading": "The three devices you see through the front window",
+      "body": "Looking at the closed front face of a modern panel, you usually see three kinds of switches. First is the main isolator switch, often larger or coloured differently, which disconnects power to the entire board in one motion.\n\nSecond are the miniature circuit breakers (MCBs), one per circuit. An MCB trips to the off position if too many appliances draw power on the same circuit (an overload) or if a live wire touches another conductor directly (a short circuit), stopping the hidden wires from overheating.\n\nThird is the residual current device (RCD or earth-leakage breaker), easily recognised by a small button labelled Test or T. While an MCB mainly protects wires from fire, an RCD watches for tiny amounts of electricity leaking toward earth—such as through a faulty appliance or a person—and cuts power in a fraction of a second to protect human life."
+    },
+    {
+      "type": "warning",
+      "body": "Never remove the screwed front cover of a breaker panel. Behind that plastic or metal cover sit exposed live busbars and incoming supply cables that remain deadly even when the main switch is turned off. All work behind the cover is strictly for licensed electricians. Likewise, never tape a tripping breaker up or keep flipping it back on repeatedly—a tripping breaker is doing its job to stop a fire or shock."
+    },
+    {
+      "type": "order",
+      "heading": "Safe outside steps when a breaker trips",
+      "items": [
+        "Pause and check for any smell of burning, smoke, hiss, or water near the panel or outlets; if you detect any of these, leave the breaker off and call a licensed electrician immediately.",
+        "Unplug or switch off recently started or heavy appliances on the affected circuit (such as a kettle, portable heater, iron, or faulty extension lead).",
+        "Stand on a dry floor with dry hands, open only the outer hinged door (never unscrew any cover), and note which switch moved to the off or middle tripped position.",
+        "Reset the tripped switch firmly once—if a handle sits in a middle position, push it fully off before switching it back on. If it trips again straight away or soon after, leave it off and call a licensed electrician."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close view of a dry hand switching off a wall socket beside a kettle and pulling a bulky extension lead away, cord held by the plug body, no tools near the socket.", "alt": "Dry hand unplugging an extension lead near a kettle in a wall socket." } },
+        { "step": 2, "picture": { "brief": "Eye-level view of a closed breaker panel on a dry wall, a dry hand opening only the outer hinged door, clear dry floor below, no tools or cover removal.", "alt": "Dry hand opening the outer hinged door of a breaker panel." } },
+        { "step": 3, "picture": { "brief": "Close view of a dry finger pushing one breaker handle firmly to the off position inside the outer panel door, other switches untouched, no inner cover opened, dry floor.", "alt": "Dry finger moving one breaker handle to the off position from outside." } }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "The panel's protective roles",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "supply", "label": "Supply and meter", "kind": "source" },
+          { "id": "isolation", "label": "Main isolation", "kind": "control" },
+          { "id": "protection", "label": "Protective devices", "kind": "control" },
+          { "id": "circuits", "label": "Branch circuits", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "supply", "to": "isolation", "kind": "power" },
+          { "from": "isolation", "to": "protection", "kind": "power" },
+          { "from": "protection", "to": "circuits", "kind": "power" }
+        ],
+        "notes": {
+          "supply": "Incoming parts can remain dangerous with the main switch off.",
+          "isolation": "Know the external control used in an emergency.",
+          "protection": "Different devices respond to different fault conditions.",
+          "circuits": "Labels help identify rooms and connected equipment."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Create a clear circuit-label record",
+      "body": "Good panel records begin with the closed exterior and the labels already provided. Read the main switch, branch devices, and any residual-current device by sight, then copy the existing circuit names without rewriting them to match your assumptions. Note faded, duplicated, blank, or ambiguous labels as questions for a licensed electrician. A room name beside a handle does not prove every outlet in that room belongs to the same circuit.\n\nBuild a separate reference for household equipment. List essential appliances, medical or communications equipment, refrigeration, and other loads that need consideration before an intentional interruption. When the manufacturer's instructions describe an external RCD test, warn the household and follow those instructions exactly rather than treating the button as a casual demonstration. Keep the panel approach dry and unobstructed, and never remove a screwed cover to improve the record.\n\nAdd a trip history whenever a protective device operates. Record which external switch moved, what had recently started, any unplugged loads, weather or moisture that might matter, and whether the device stayed on after one permitted reset. Repeated tripping, heat, odour, sound, or visible damage ends further attempts and requires professional assessment. Do not use the history to justify holding a device on or assigning a fault to an appliance without evidence.\n\nReview the label record with the people who may need the main switch in an emergency. Show them the difference between the external isolator and branch devices, explain which circuits remain unidentified, and agree how essential equipment will be handled during an outage. Ask an electrician to correct uncertain legends when work is next performed, then date the updated record. This makes the panel easier to understand from the outside while keeping its protective devices and concealed conductors firmly within the professional boundary."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Breaker panel",
+          "original": "Distribution board / Consumer unit",
+          "meaning": "The central cabinet that splits incoming household electricity into protected branch circuits."
+        },
+        {
+          "term": "Circuit breaker",
+          "original": "MCB (Miniature Circuit Breaker)",
+          "meaning": "A resettable protective switch that trips automatically during an overload or short circuit to protect wiring."
+        },
+        {
+          "term": "Earth-leakage breaker",
+          "original": "RCD / ELCB / GFCI",
+          "meaning": "A life-saving safety switch with a Test button that trips rapidly when electrical leakage to earth is detected."
+        },
+        {
+          "term": "Main isolator",
+          "original": "Main switch",
+          "meaning": "The master switch on the panel that disconnects all circuits inside the board at once."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "The breaker panel divides incoming power into protected circuits for lighting, sockets, and major appliances.",
+    "Circuit breakers (MCBs) protect wiring against overloads and short circuits; residual current devices (RCDs) protect people against earth-leakage shocks.",
+    "Never remove the panel's inner screwed cover—incoming supply terminals behind it stay live and lethal even with the main switch off.",
+    "If a breaker trips more than once after unplugging obvious loads, stop resetting it and call a licensed electrician."
+  ],
+  "exercise": {
+    "title": "Read your panel labels from a safe position",
+    "steps": [
+      "Stand in a dry, unobstructed area and read the labels visible on the outside of the panel.",
+      "Identify the main switch, branch switches, and any device with a test button by sight alone.",
+      "Write down unclear labels and visible warning signs for a licensed electrician.",
+      "Explain to another household member which observations require keeping away and seeking professional help."
+    ],
+    "doneWhen": "You have a written list of the panel labels, with the unclear ones marked, and can explain which signs mean calling a licensed electrician.",
+    "safety": [
+      "Observe by sight only and do not unscrew covers, probe outlets, or touch exposed or damaged conductors.",
+      "Keep people away from apparent damage and follow emergency guidance when there is heat, smoke, sparking, or tingling.",
+      "Warn others in the household and make sure no important equipment is running before pressing the RCD test button."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must a homeowner NEVER remove the screwed inner cover of a breaker panel?",
+      "options": [
+        "The cover is difficult to re-align",
+        "Live incoming cables and busbars behind the cover remain deadly even when the main switch is turned off",
+        "Opening the cover erases the utility meter reading",
+        "The breakers fall out when the cover is lifted"
+      ],
+      "answer": 1,
+      "explanation": "The incoming supply side of the main switch stays energised inside the panel even when the main switch is off, making internal access strictly licensed-electrician work."
+    },
+    {
+      "id": "q2",
+      "question": "What is the special life-saving role of a Residual Current Device (RCD) compared to an ordinary circuit breaker?",
+      "options": [
+        "It reduces monthly electricity bills",
+        "It detects small amounts of current leaking to earth and disconnects power rapidly to help prevent fatal shock",
+        "It acts as a backup battery during blackouts",
+        "It dims ceiling lights automatically"
+      ],
+      "answer": 1,
+      "explanation": "MCBs protect cables from overload and short circuits, while RCDs sense earth leakage and trip quickly to protect people from electrocution."
+    },
+    {
+      "id": "q3",
+      "question": "A breaker trips twice in a row even after you unplugged the kettle on that circuit. What is the right action?",
+      "options": [
+        "Hold the breaker switch upward with tape so it cannot trip again",
+        "Keep flipping it back on until it stays up",
+        "Leave the breaker off and call a licensed electrician to find the fault",
+        "Unscrew the panel cover to inspect the wires behind it"
+      ],
+      "answer": 2,
+      "explanation": "Repeated tripping warns of a real fault in the circuit or wiring. Leave the breaker off and have a licensed electrician diagnose it safely."
+    },
+    {
+      "id": "q4",
+      "question": "How can you usually recognise an RCD (earth-leakage switch) on the outside of a modern breaker panel?",
+      "options": [
+        "It has a small button labelled Test or T on the front",
+        "It is always mounted upside down",
+        "It has no handle to switch it off",
+        "It glows bright red during normal operation"
+      ],
+      "answer": 0,
+      "explanation": "RCDs carry a dedicated Test (T) button on the front face so their tripping mechanism can be checked periodically from the outside."
+    },
+    {
+      "id": "q5",
+      "question": "Why should the wall space directly in front of the breaker panel always be kept clear?",
+      "options": [
+        "So the switches get enough sunlight",
+        "So anyone in the home can reach and shut off the main switch immediately in an emergency",
+        "Because breakers require heavy airflow from open windows",
+        "To keep the paint on the cabinet door clean"
+      ],
+      "answer": 1,
+      "explanation": "In a fire, flood, or shock emergency, unobstructed access to the main switch saves critical seconds."
+    }
+  ]
+}

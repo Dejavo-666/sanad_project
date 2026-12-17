@@ -1,0 +1,190 @@
+{
+  "minutes": 15,
+  "recap": "In the fluid level checks lesson, you practised working cleanly under a cold bonnet, verifying components against the owner manual, and keeping caps and housings tightly sealed. You also saw how the air filter box protects the engine from abrasive road dust. Now you will step into Level 2 maintenance by learning how engine air filters and cabin pollen filters affect performance, comfort, and airflow—and how to replace them cleanly.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Replacing the engine air filter and cabin air filter is one of the cleanest, most rewarding maintenance jobs you can do yourself with almost no tools. Both filters quietly guard critical airflow paths—one protects your engine's internal cylinders and fuel economy, while the other protects your lungs and keeps cabin heating and demisting strong. Fitting a fresh filter properly takes just a few careful steps.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How clogged engine and cabin filters affect airflow, comfort, and economy",
+      "body": "Your car has two separate air filters. The engine air filter sits inside a sealed plastic airbox under the bonnet, trapping sand, dust, and leaves before air enters the cylinders. While modern fuel-injected engines adjust fuel automatically, a heavily choked filter restricts peak power, dulls throttle response, and reduces fuel economy under load—especially in dusty climates.\n\nThe cabin air filter (pollen filter) cleans outside air entering the heating and A/C blower, usually behind the glovebox, under the passenger footwell, or beneath the windscreen scuttle—check your owner manual for the exact door. When clogged, vent airflow drops even on high speed, windscreens demist slowly, stale odours linger, and the blower motor works harder and runs hotter."
+    },
+    {
+      "type": "text",
+      "heading": "Fitting replacement filters in the right direction and resealing housings",
+      "body": "Match replacement part numbers using your VIN and compare the new filter side by side with the old one. On a cool engine airbox, release the metal clips or screws gently without tugging nearby airflow sensor wires, and wipe loose sand and leaves from the bottom tray without pushing grit into the clean intake pipe. Seat the new rubber rim flat all around and lock every tab and clip tightly—any gap lets dusty air bypass directly into the engine.\n\nFor the cabin filter, read the printed side arrow carefully: AIR FLOW must match the blower's airflow direction (often downward behind the glovebox), whereas UP points upward. Slide the filter straight in without crushing pleats, latch the cover cleanly so air cannot whistle out, and verify strong airflow on every fan speed."
+    },
+    {
+      "type": "diagram",
+      "heading": "Correct versus incorrect filter seating and airflow direction",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "r-in", "label": "Dusty outside air", "kind": "source" },
+            { "id": "r-filt", "label": "Sealed filter arrow aligned", "kind": "control" },
+            { "id": "r-out", "label": "Clean engine or cabin air", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "r-in", "to": "r-filt", "kind": "air" },
+            { "from": "r-filt", "to": "r-out", "kind": "air" }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "w-in", "label": "Dusty air + loose lid", "kind": "source" },
+            { "id": "w-filt", "label": "Reversed or pinched filter", "kind": "part" },
+            { "id": "w-out", "label": "Grit bypasses pleats", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "w-in", "to": "w-filt", "kind": "air" },
+            { "from": "w-filt", "to": "w-out", "kind": "air" }
+          ]
+        },
+        "reason": "An unsealed housing lid or reversed airflow arrow lets dust bypass the pleats or forces debris against the wrong side of the filter."
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Clean replacement order for an engine or cabin air filter",
+      "items": [
+        "Park a cool car on level ground, switch off the ignition, and verify the exact filter locations and replacement part numbers in the owner manual.",
+        "Open the airbox clips or cabin filter access door gently without straining nearby electrical sensor wires or plastic glovebox dampers.",
+        "Note the orientation and printed airflow arrow on the old filter as you slide it out, and compare its dimensions and gasket shape with the new filter.",
+        "Wipe loose leaves and dust out of the dirty side of the housing without pushing grit into the clean downstream intake or blower fan.",
+        "Seat the new filter with its airflow arrow aligned properly and rubber seal flat, refit the lid squarely, lock every clip, and verify clean operation."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Comparing the old filter and new filter side by side for exact length, width, and rubber seal shape before installation.",
+        "Wiping loose sand and dry leaves out of the lower airbox tray before fitting the new engine filter.",
+        "Checking whether the printed arrow on a cabin filter says AIR FLOW (match fan direction) or UP (point arrow upward).",
+        "Confirming all rear tabs and front latches of the engine airbox lid sit flat and tight with zero gap."
+      ],
+      "bad": [
+        "Blowing high-pressure compressed air through a paper filter to reuse it, which punches microscopic holes in the fibres.",
+        "Forcing the airbox lid down over a pinched corner of the filter gasket, leaving an unfiltered air gap.",
+        "Tugging on the airflow sensor cable attached to the airbox lid instead of supporting the lid gently.",
+        "Cramming a cabin filter sideways or upside down so the pleats crush and let dust bypass."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never run the engine with the air filter removed or the airbox unlatched, and never blast compressed air into an open intake pipe. When working behind the glovebox for a cabin filter, watch for yellow SRS passenger-airbag wiring nearby and leave any yellow connectors completely untouched."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Airbox",
+          "original": "Engine air filter housing",
+          "meaning": "The sealed plastic box under the bonnet that holds the engine air filter and connects to the intake duct."
+        },
+        {
+          "term": "Cabin filter",
+          "original": "Cabin / Pollen air filter",
+          "meaning": "The pleated filter that cleans air entering the passenger cabin heating and air-conditioning vents."
+        },
+        {
+          "term": "Airflow arrow",
+          "original": "AIR FLOW direction arrow",
+          "meaning": "A marking printed on the side of a filter frame showing which way air must pass through the filter layers."
+        },
+        {
+          "term": "Activated carbon filter",
+          "original": "Activated charcoal cabin filter",
+          "meaning": "An upgraded cabin filter coated with fine carbon granules to trap exhaust odours as well as dust and pollen."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Engine air filters protect cylinders from abrasive grit, while cabin filters keep cabin air fresh and windscreen demisting strong.",
+    "Always clean loose debris out of the housing tray before fitting the new filter, keeping grit out of the clean side.",
+    "Check printed arrows carefully—distinguishing AIR FLOW direction from UP markings—and seat rubber gaskets completely flat.",
+    "Ensure every airbox tab and clip locks cleanly with no gap, and stay clear of nearby sensor wires and yellow SRS wiring."
+  ],
+  "exercise": {
+    "title": "Inspect your engine airbox and locate your cabin filter access",
+    "steps": [
+      "Park a completely cool car on level ground, switch off the ignition, and look up both the engine air filter and cabin filter sections in your owner manual.",
+      "Open the bonnet, locate the engine airbox, and note how the lid fastens (metal spring clips or screws) and whether an airflow sensor wire sits nearby.",
+      "If your manual shows tool-free clips, carefully inspect the air filter condition in bright light without pulling any wires, then seat the filter flat and latch every clip cleanly.",
+      "Inside the cabin, read the manual's glovebox or footwell access instructions to locate the cabin filter cover, check whether any yellow SRS harness runs nearby, and note the replacement interval for your driving climate."
+    ],
+    "doneWhen": "You have verified how both filters are accessed on your vehicle, checked the engine filter condition cleanly, and recorded your exact replacement schedule.",
+    "safety": [
+      "Confirm the engine is off and completely cold before opening the bonnet or engine airbox.",
+      "Never disconnect or pull on yellow SRS airbag wiring or engine sensor looms behind the glovebox or airbox.",
+      "Double-check that every airbox clip and tab is fully locked before closing the bonnet."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must every rear tab and front latch of the engine airbox lid sit flat after fitting a new air filter?",
+      "options": [
+        "An uneven lid traps hot radiator air inside the tray and warps the housing",
+        "Any unsealed gap lets unfiltered dusty air bypass directly into the engine",
+        "Loose clips allow pressurised fuel vapour to escape out of the intake duct",
+        "A tilted cover blocks the throttle butterfly from closing fully during idle"
+      ],
+      "answer": 1,
+      "explanation": "Engine vacuum pulls air through the easiest path. Even a small gap in a misaligned airbox lid admits abrasive grit and disturbs airflow readings."
+    },
+    {
+      "id": "q2",
+      "question": "Which set of cabin symptoms most commonly improves right after replacing a heavily clogged cabin filter?",
+      "options": [
+        "Rough engine idling on cold mornings and slow acceleration on hills",
+        "High-pitched squealing from the serpentine belt when the A/C runs",
+        "Weak vent airflow, slow windscreen demisting, and musty odours",
+        "Engine coolant warming up slowly when cabin heating is turned high"
+      ],
+      "answer": 2,
+      "explanation": "A clogged cabin filter chokes the heating and A/C blower fan, reducing vent airflow, slowing demisting, and trapping damp dust and leaves."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you not clean and reuse an old pleated paper engine air filter with high-pressure compressed air?",
+      "options": [
+        "High-pressure blasts can tear tiny holes in the paper media fibres",
+        "Compressed air strips off the oil coating required on dry paper pleats",
+        "Air pressure shrinks the rubber perimeter gasket so it no longer seals",
+        "Blowing air across the paper reverses static charge and attracts leaves"
+      ],
+      "answer": 0,
+      "explanation": "Paper filter fibres are delicate; high-pressure air blasts open tiny invisible gaps that destroy filtration efficiency."
+    },
+    {
+      "id": "q4",
+      "question": "A replacement cabin filter has an arrow printed along its side. How do you verify the right orientation?",
+      "options": [
+        "Point every printed arrow upward toward the dashboard vents automatically",
+        "Point the arrow toward the front bumper so incoming road air enters first",
+        "Face the darker pleated side upward regardless of which way the arrow runs",
+        "Check whether it reads AIR FLOW or UP, matching blower flow and the manual"
+      ],
+      "answer": 3,
+      "explanation": "Some manufacturers print an AIR FLOW arrow (which often points downward into the blower motor), while others print UP; reading the wording prevents reversed installation."
+    },
+    {
+      "id": "q5",
+      "question": "While removing the glovebox panel to access the cabin filter, you spot a bright yellow electrical connector nearby. What should you do?",
+      "options": [
+        "Unplug it gently after switching the ignition off to gain extra room",
+        "Leave it untouched because yellow looms belong to the SRS airbag system",
+        "Unclip its retaining bracket carefully and snap it back once the job ends",
+        "Tuck the yellow plug behind the blower housing while sliding the cover out"
+      ],
+      "answer": 1,
+      "explanation": "Yellow looms identify SRS airbag circuits behind the glovebox and must never be unplugged or strained during routine filter replacement."
+    }
+  ]
+}

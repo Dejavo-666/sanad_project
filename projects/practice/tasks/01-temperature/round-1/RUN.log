@@ -1,0 +1,8 @@
+Worker: agy  Model: default  Started: 2026-12-14 12:54
+Edits mode: Gemini can change files but not run commands, except those in agy-google.json.
+Completed the task specified in [PROMPT.md](file:///C:/Users/user/agent-workflow/.wt/practice-01-temperature/.handoff/PROMPT.md):
+
+- Created [convert.ps1](file:///C:/Users/user/agent-workflow/.wt/practice-01-temperature/projects/practice/product/convert.ps1): ASCII-only PowerShell 5.1 script taking mandatory `[double]$Value` and `[ValidateSet('C', 'F')][string]$To`, rejecting values below absolute zero (`-273.15 C` / `-459.67 F`) via `Write-Error` with exit code `1`, allowing exact absolute zero, rounding to 2 decimals, and outputting only the number.
+- Created [test.ps1](file:///C:/Users/user/agent-workflow/.wt/practice-01-temperature/projects/practice/product/test.ps1): ASCII-only PowerShell 5.1 test script using `$PSScriptRoot` (quoted for spaces in the path) that runs `convert.ps1` in a separate `powershell.exe` process for all 11 required cases, prints one `PASS:` or `FAIL:` line per case, and exits `0` when all pass or `1` if any fail.
+- Wrote [REPORT.md](file:///C:/Users/user/agent-workflow/.wt/practice-01-temperature/.handoff/REPORT.md) (listing the PowerShell check under **Checks not run**, per the run's shell command limit) and [LOGBOOK.md](file:///C:/Users/user/agent-workflow/.wt/practice-01-temperature/.handoff/LOGBOOK.md).
+Finished: 2026-12-14 13:01  Exit code: 0

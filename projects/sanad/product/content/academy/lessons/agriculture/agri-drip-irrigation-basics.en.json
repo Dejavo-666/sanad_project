@@ -1,0 +1,197 @@
+{
+  "minutes": 15,
+  "recap": "You should already know how sandy, silty, and clay-rich soils feel and how differently they hold water. You should also remember that observations from the root zone guide better watering decisions than assumptions from the dry surface.",
+  "objectiveBlocks": [2, 0, 6],
+  "intro": "Drip irrigation delivers slow, steady drops of water directly to the soil around plant roots instead of spraying the leaves and dry paths in between. That simple idea cuts evaporation, reduces weeds, and helps crops thrive even where water is scarce. Whether you are watering a backyard vegetable bed or a full orchard, every drip system is built from the same logical sequence of parts.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "The headworks: where clean, controlled water starts",
+      "body": "Follow the water from its source—such as a farm tank, tap, or pump—into the headworks assembly. First comes an isolation valve so you can turn the zone on and off cleanly, together with a backflow preventer whenever the line connects to a household drinking supply.\n\nRight after the valve sits the heart of drip reliability: the filter (commonly a fine mesh screen filter or stacked-disc filter). Because drip emitter openings are tiny, even specks of sand, rust, or algae will plug them quickly if filtration is skipped. Next comes a pressure regulator when supply pressure is too high for delicate drip fittings, keeping flow even and preventing thin tubing from popping off connectors."
+    },
+    {
+      "type": "text",
+      "heading": "Distribution lines: mainline, manifold, laterals, and emitters",
+      "body": "Clean, regulated water leaves the headworks through a sturdy mainline—usually rigid PVC or thick black polyethylene pipe—which carries water out to the growing area. At the edge of a planting block, the mainline feeds a manifold (sub-main) that distributes water across individual rows.\n\nBranching off the manifold through small grommets or take-off valves are the flexible black drip laterals running right beside each crop row. Along each lateral sit the emitters (drippers)—either moulded inside the tube at regular intervals or punched into solid tubing beside each tree—releasing water slowly onto the root zone. At the far end of every lateral sits a simple figure-eight fold clamp or removable end cap that keeps water in during irrigation and opens easily when you flush out fine silt."
+    },
+    {
+      "type": "diagram",
+      "heading": "Sequence of components in a drip irrigation network",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "source", "label": "Water source and shut-off valve", "kind": "source" },
+          { "id": "backflow", "label": "Backflow preventer", "kind": "control" },
+          { "id": "filter", "label": "Screen or disc filter", "kind": "part" },
+          { "id": "regulator", "label": "Pressure regulator", "kind": "control" },
+          { "id": "mainline", "label": "Mainline and manifold", "kind": "part" },
+          { "id": "laterals", "label": "Drip laterals and emitters", "kind": "outlet" },
+          { "id": "ends", "label": "Flushable end plugs", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "source", "to": "backflow", "kind": "water" },
+          { "from": "backflow", "to": "filter", "kind": "water" },
+          { "from": "filter", "to": "regulator", "kind": "water" },
+          { "from": "regulator", "to": "mainline", "kind": "water" },
+          { "from": "mainline", "to": "laterals", "kind": "water" },
+          { "from": "laterals", "to": "ends", "kind": "water" }
+        ],
+        "notes": {
+          "source": "Start where the supply can be isolated.",
+          "backflow": "Protect clean water from irrigation contamination.",
+          "filter": "Keep grit away from every downstream passage.",
+          "regulator": "Use the device specified for the system design.",
+          "mainline": "Carry water toward the growing rows.",
+          "laterals": "Deliver water beside the root zones.",
+          "ends": "Leave a way to clear settled fine material."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Putting the parts in the right order",
+      "items": [
+        "Start at the water source with a reliable shut-off valve and, on potable supplies, a backflow preventer.",
+        "Install the screen or disc filter next so every downstream regulator, valve, and emitter stays protected from grit.",
+        "Fit the pressure regulator downstream of the filter whenever your water source runs at household tap or pump pressure.",
+        "Connect the mainline to the manifold, attach the drip laterals for each row, and seal each lateral end with a removable flush cap."
+      ],
+      "pictures": [
+        { "step": 0, "picture": { "brief": "Close view of a hand turning a quarter-turn shut-off valve on a garden water tap beside a backflow preventer, dry ground around the headworks, bucket nearby.", "alt": "Hand turning the shut-off valve on a garden drip headworks." } },
+        { "step": 1, "picture": { "brief": "Close view of a cylindrical mesh screen filter installed upright on a drip irrigation line, a hand pointing to the clean filter housing, fittings dry and free of leaks.", "alt": "Mesh screen filter installed on a drip irrigation headworks line." } },
+        { "step": 3, "picture": { "brief": "Medium view along a garden row of black drip laterals connected to a manifold, small emitters beside plants, a removable end cap closed at the far end, dry soil between rows.", "alt": "Black drip laterals with emitters along a garden row ending in a flush cap." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never connect a farm drip network—especially one that may ever carry liquid fertiliser—to a home drinking-water tap without an approved backflow preventer. Without it, a drop in street pressure can siphon dirty soil water or fertiliser backward into drinking pipes."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Always install a cleanable screen or disc filter before any drip lateral or emitter.",
+        "Match drip timing and emitter layout to your soil texture: sandy soil wets in narrow deep columns, while clay spreads wider.",
+        "Leave removable end folds or caps at the end of every lateral so silt can be flushed out periodically."
+      ],
+      "bad": [
+        "Connecting bare drip tubing straight to a sandy well or tank without a filter.",
+        "Mixing thirstier vegetable beds and deep-rooted trees on the same single control valve.",
+        "Permanently gluing or melting lateral ends shut so sediment has nowhere to escape during flushing."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Inspect a drip line from source to emitter",
+      "body": "Inspect the network in the same direction as the water so a missing or misplaced part is easier to notice. Begin with the source, isolation valve, and backflow protection, then find the filter and any pressure regulator. Record their order on a sketch before following the mainline and manifold. Look for kinks, unsupported spans, abrasion, displaced fittings, and wet soil that does not match the intended root-zone pattern. Keep the filter housing and other closed parts undisturbed unless the owner's procedure explicitly permits attention after isolation.\n\nWalk each lateral from its take-off toward the flushable end. Check that the tube follows the intended row and that emitters sit beside the plants they are meant to serve. Compare the first and later emitters while the system runs under its normal documented conditions. A dry outlet, a spray from a fitting, a detached tube, or a patch of unusually vigorous weeds can each indicate a different question; record the observation without deciding the cause immediately.\n\nUse the soil as a second source of evidence. After conditions settle, compare moisture around several root zones without trampling plants or working saturated soil. A dry strip beside persistently wet ground may reflect a blocked emitter, a disconnected branch, slope, texture, or another layout issue. Mark the affected positions on the sketch rather than relying on memory. Keep electrical pumps, timers, and connections dry and avoid crossing hoses where they create a trip hazard.\n\nBefore any owner-permitted cleaning or refitting, close the supply and follow the product instructions for releasing residual water and handling the filter or end cap. Do not probe an emitter with an improvised object or add a chemical dose as a guess. Restore only the parts covered by the instructions, then observe the same marked outlets again. Compare the new notes with the original record and seek experienced help when leakage, uneven flow, or the cause remains unresolved."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Headworks",
+          "original": "Irrigation headworks",
+          "meaning": "The control group near the water source holding the shut-off valve, backflow preventer, filter, and pressure regulator."
+        },
+        {
+          "term": "Mainline",
+          "original": "Mainline",
+          "meaning": "The primary supply pipe carrying water from the headworks out to the field blocks."
+        },
+        {
+          "term": "Lateral line",
+          "original": "Drip lateral",
+          "meaning": "The flexible smaller tube running along a single crop row to feed the emitters."
+        },
+        {
+          "term": "Emitter",
+          "original": "Drip emitter / Dripper",
+          "meaning": "The small outlet device that slows water down into steady drops directly over the root zone."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Every drip network follows the same order: source and shut-off valve, backflow protection, filter, pressure regulator, mainline, manifold, laterals, emitters, and flushable ends.",
+    "Filtration is non-negotiable because tiny emitter passages clog easily with sand, silt, or algae.",
+    "Soil texture determines how water spreads beneath each dripper, guiding how you lay out and schedule zones.",
+    "Removable end caps let you flush sediment out of laterals easily and extend the life of the whole system."
+  ],
+  "exercise": {
+    "title": "Sketch and trace a drip irrigation layout",
+    "steps": [
+      "Pick a real garden bed, balcony planter row, or small farm plot you would like to irrigate—or inspect an existing drip line if one is already installed.",
+      "On a sheet of paper, draw the water source and then trace the exact order of components: shut-off valve, backflow preventer, filter, pressure regulator, mainline, manifold, laterals, emitters, and flush ends.",
+      "Note your soil texture from the hand test lesson beside the sketch and mark whether rows hold shallow vegetables or deeper trees (so you know if two separate valves are needed).",
+      "If you are inspecting an existing line, turn the water on briefly and walk each row to spot any weeping fitting, disconnected tube, or dry emitter."
+    ],
+    "doneWhen": "You have a complete labelled diagram of a drip layout with all headworks and distribution parts in the right order, matched to your plot's crops and soil.",
+    "safety": [
+      "Close the shut-off valve and let line pressure drop before opening any filter housing or refitting a popped connector.",
+      "Keep irrigation fittings and wet hoses clear of outdoor electrical pumps, timers, or sockets.",
+      "Protect bare black polyethylene pipes laid across footpaths so nobody trips over them."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is a screen or disc filter essential near the start of every drip irrigation system?",
+      "options": [
+        "It heats cold water before reaching the plants",
+        "It traps sand, silt, and debris before they can clog the tiny passages inside drip emitters",
+        "It doubles the water pressure along the row",
+        "It replaces the need for a shut-off valve"
+      ],
+      "answer": 1,
+      "explanation": "Drip emitters use very narrow water pathways; without a filter upstream, fine grit or algae blocks them quickly."
+    },
+    {
+      "id": "q2",
+      "question": "Which sequence places the main drip irrigation parts in the right order from the water source outward?",
+      "options": [
+        "Emitters -> filter -> shut-off valve -> mainline",
+        "Shut-off valve -> backflow preventer -> filter -> pressure regulator -> mainline and manifold -> laterals and emitters",
+        "Mainline -> laterals -> shut-off valve -> filter",
+        "Pressure regulator -> emitters -> backflow preventer -> filter"
+      ],
+      "answer": 1,
+      "explanation": "Water passes through the valve, backflow preventer, filter, and pressure regulator at the headworks before entering the mainline, manifold, laterals, and emitters."
+    },
+    {
+      "id": "q3",
+      "question": "Why should the far end of every drip lateral have a removable cap or fold clamp instead of being sealed permanently?",
+      "options": [
+        "So you can open the ends periodically to flush out settled silt before it blocks emitters",
+        "So rain can enter the pipe from the ground",
+        "So the pipe stretches longer in summer",
+        "Because permanent caps cannot hold water"
+      ],
+      "answer": 0,
+      "explanation": "Opening the lateral ends briefly flushes out fine sediment that accumulates at the tail of each row."
+    },
+    {
+      "id": "q4",
+      "question": "What does a backflow preventer protect when a drip system connects to a household water tap?",
+      "options": [
+        "It stops soil water or fertiliser from being siphoned backward into clean drinking pipes",
+        "It prevents weeds from growing beside the tap",
+        "It stops leaves from falling onto the emitters",
+        "It turns the tap off automatically when it rains"
+      ],
+      "answer": 0,
+      "explanation": "A backflow preventer keeps irrigation water and any dissolved nutrients from ever contaminating the potable supply."
+    },
+    {
+      "id": "q5",
+      "question": "Why is it best to put shallow vegetable beds and mature fruit trees on separate control valves?",
+      "options": [
+        "Trees cannot use black polyethylene tubing",
+        "Vegetables and mature trees need different watering schedules and durations",
+        "Emitters only work for vegetables",
+        "Filters do not work on orchard lines"
+      ],
+      "answer": 1,
+      "explanation": "Shallow-rooted vegetables need shorter, more frequent watering than deep-rooted trees, so separate valves prevent over- or under-watering."
+    }
+  ]
+}

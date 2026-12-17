@@ -1,0 +1,185 @@
+{
+  "minutes": 15,
+  "recap": "In the fluid level checks lesson, you learned to check coolant through the translucent expansion tank on a completely cold engine and match the exact factory coolant formula. You also learned why opening a hot coolant cap risks severe scalds. Now you will trace how the entire cooling system circulates liquid to hold steady engine temperature and spot early hose, seepage, and thermostat clues.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Internal combustion produces tremendous heat inside every cylinder—enough to warp an aluminium cylinder head or destroy a head gasket in minutes if heat is not carried away steadily. The cooling system keeps the engine neither too hot nor too cold, warming it briskly for clean efficiency and then holding a stable temperature in heavy summer traffic. Tracing its loop makes overheating clues far easier to understand.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Tracing coolant circulation through the radiator, pump, thermostat, and heater core",
+      "body": "A belt-driven or electric water pump pushes liquid coolant continuously through passages around the hot cylinders and cylinder head. On a cold start, a heat-sensitive valve called the thermostat stays closed so coolant circulates in a short engine bypass and through the cabin heater core, letting the engine warm up briskly.\n\nOnce warm, the thermostat opens and sends hot coolant through the upper hose to the front radiator. Inside narrow finned tubes, airflow from driving—or from the electric radiator cooling fan in traffic—carries heat away before cooled liquid returns through the lower hose to the water pump.\n\nA sealed pressure cap holds the hot circuit under pressure, raising the boiling point like a kitchen pressure cooker while the translucent expansion tank absorbs normal liquid expansion."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting swollen hoses, seepage marks, and thermostat failure symptoms",
+      "body": "Most cooling troubles show early clues on a cold engine or the dashboard gauge. Shine a torch over radiator end tanks, hose clamps, the water-pump area, and expansion tank seams looking for swollen or mushy hoses, hairline cracks, puddles, or crusty white, pink, green, or orange mineral seepage trails. Also check the front grille for leaves or mud blocking airflow.\n\nThermostat faults show clearly on the gauge. Stuck OPEN, the engine warms painfully slowly, cools down on hills or highways, and blows lukewarm cabin heat. Stuck CLOSED, hot coolant stays trapped in the engine, pushing the temperature gauge rapidly toward red while the cooling fan roars.\n\nIf temperature climbs above normal or a red coolant lamp lights, turn off the A/C, pull over safely, shut off the engine, and wait until stone cold—or call recovery to protect the cylinder head."
+    },
+    {
+      "type": "diagram",
+      "heading": "Closed-loop engine coolant circulation path",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "pump", "label": "Water pump", "kind": "source" },
+          { "id": "engine", "label": "Engine block and head", "kind": "part" },
+          { "id": "thermostat", "label": "Thermostat valve", "kind": "control" },
+          { "id": "radiator", "label": "Front radiator and fan", "kind": "outlet" },
+          { "id": "heater", "label": "Cabin heater core", "kind": "part" }
+        ],
+        "edges": [
+          { "from": "pump", "to": "engine", "label": "Coolant in", "kind": "water" },
+          { "from": "engine", "to": "thermostat", "label": "Hot liquid", "kind": "water" },
+          { "from": "thermostat", "to": "radiator", "label": "Opens warm", "kind": "water" },
+          { "from": "engine", "to": "heater", "label": "Cabin warmth", "kind": "water" },
+          { "from": "radiator", "to": "pump", "label": "Cooled return", "kind": "water" }
+        ],
+        "notes": {
+          "pump": "Circulates coolant continuously when running.",
+          "engine": "Absorbs heat from cylinders and valves.",
+          "thermostat": "Stays shut cold; opens to regulate operating heat.",
+          "radiator": "Releases heat to airflow through thin fins.",
+          "heater": "Uses hot coolant to warm cabin air."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe cold-engine cooling system inspection order",
+      "items": [
+        "Park on flat, solid ground, switch off the engine, remove the ignition key, and wait until the engine, radiator, and hoses are completely cold.",
+        "Check the translucent expansion tank level from outside against the cold minimum and maximum markings without removing the pressure cap.",
+        "Trace the upper and lower radiator hoses, heater hoses, and plastic junctions with a torch looking for bulges, cracks, or crusty coloured seepage trails.",
+        "Inspect the front grille and visible radiator face from outside to make sure airflow is not blocked by leaves, debris, or bent fins.",
+        "Review your owner manual's exact coolant specification and change interval, and book a workshop pressure test if the level keeps dropping or temperature fluctuates abnormally."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking the coolant level through the translucent tank wall only when the engine is stone cold.",
+        "Matching exact factory coolant chemistry and using distilled water if mixing concentrate per the manual.",
+        "Pulling over promptly and shutting off the engine if the temperature gauge climbs above normal or the red warning lights up.",
+        "Having a workshop pressure-test the cooling system whenever coolant disappears without an obvious puddle."
+      ],
+      "bad": [
+        "Twisting open a hot radiator or expansion cap with a rag, risking explosive steam and severe scalds.",
+        "Running plain tap water long-term instead of proper antifreeze-coolant, causing internal rust, scale, and winter freeze cracks.",
+        "Pouring cold water into a boiling-hot engine, which can crack a hot aluminium cylinder head from thermal shock.",
+        "Ignoring a sluggish warm-up or weak winter cabin heater caused by a thermostat stuck open."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never open a radiator cap or coolant expansion cap while the engine is hot or warm—stored pressure keeps coolant above boiling and opening it can spray scalding steam and liquid across your face and hands. Keep coolant strictly away from children and pets because traditional ethylene glycol coolant tastes sweet and is highly poisonous."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Thermostat",
+          "original": "Engine coolant thermostat",
+          "meaning": "A temperature-controlled valve that stays shut for fast cold warm-up and opens to route hot coolant through the radiator."
+        },
+        {
+          "term": "Heater core",
+          "original": "Cabin heater matrix / core",
+          "meaning": "A miniature radiator tucked behind the dashboard that uses hot engine coolant to warm cabin air and demist the windscreen."
+        },
+        {
+          "term": "Pressure cap",
+          "original": "Radiator / Expansion tank pressure cap",
+          "meaning": "A spring-valved sealing cap that keeps the cooling circuit pressurised to raise the boiling point and prevent boil-over."
+        },
+        {
+          "term": "Cooling fan",
+          "original": "Electric radiator cooling fan",
+          "meaning": "A temperature-controlled fan mounted behind the radiator that pulls cooling air through the fins when the car moves slowly or idles."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "The water pump circulates coolant through the engine, heater core, thermostat, and front radiator in a closed pressurised loop.",
+    "A stuck-open thermostat causes slow warm-up and weak heating; a stuck-closed thermostat causes rapid overheating.",
+    "Inspect hoses, plastic tanks, clamps, and the front grille only when the engine is completely cold, looking for bulges or crusty seepage trails.",
+    "Never open a hot coolant cap, never mix incompatible coolant types, and stop promptly if the temperature climbs above normal."
+  ],
+  "exercise": {
+    "title": "Cold-engine cooling loop trace and grille check",
+    "steps": [
+      "Park a completely cold car on flat, solid ground with all four tyres on the ground, remove the ignition key, and open the bonnet securely.",
+      "Locate the radiator behind the front grille, the translucent coolant expansion tank, the thick upper radiator hose, and the two smaller heater hoses entering the cabin bulkhead.",
+      "Shine a torch around every visible hose clamp and plastic junction to check for dry crusty seepage marks, hose bulges, or debris blocking the front radiator grille.",
+      "Record your cold coolant level relative to the tank markings and copy the exact factory coolant specification from your owner manual into your service log."
+    ],
+    "doneWhen": "You can trace the radiator, expansion tank, main hoses, and heater hoses visually on your own cold car and have recorded the exact manual coolant standard.",
+    "safety": [
+      "Confirm the engine and radiator hoses are completely cold to the touch before opening the bonnet.",
+      "Leave the radiator and expansion tank pressure caps completely closed during this visual check.",
+      "Keep hands, loose clothing, and tools well clear of electric cooling fans even when the engine is off."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does an engine cooling loop use a thermostat instead of routing coolant through the front radiator immediately on a cold start?",
+      "options": [
+        "So the engine warms up briskly before the radiator regulates steady heat",
+        "So the water pump stays disengaged until the coolant reaches boiling point",
+        "So radiator hoses can build pressure before hot liquid reaches the front",
+        "So the electric cooling fan can reverse direction and pre-heat the engine"
+      ],
+      "answer": 0,
+      "explanation": "A closed thermostat warms the engine quickly for clean combustion and lower wear, then opens to maintain steady operating temperature."
+    },
+    {
+      "id": "q2",
+      "question": "On cool mornings, the engine warms very slowly, the gauge drops on long downhills, and the cabin heater blows barely lukewarm. What is a classic cause?",
+      "options": [
+        "A thermostat stuck closed, trapping coolant inside the radiator core",
+        "A thermostat stuck open, sending coolant through the radiator nonstop",
+        "A radiator pressure cap holding excess pressure inside the expansion tank",
+        "An air-conditioning evaporator clogged with leaves behind the dashboard"
+      ],
+      "answer": 1,
+      "explanation": "A stuck-open thermostat over-cools the engine continuously, preventing normal warm-up and starving the cabin heater of hot coolant."
+    },
+    {
+      "id": "q3",
+      "question": "How does a sealed radiator or expansion-tank pressure cap help prevent coolant from boiling over?",
+      "options": [
+        "It pumps air continuously into the tank to cool the hot upper hose quickly",
+        "It isolates the heater core whenever the cooling fan switches to high speed",
+        "Controlled pressure inside the sealed loop raises the coolant's boiling point",
+        "It filters dissolved minerals out of the coolant before they enter the block"
+      ],
+      "answer": 2,
+      "explanation": "Pressurising liquid coolant raises its boiling temperature; a weak or cracked pressure cap lets coolant boil and escape early."
+    },
+    {
+      "id": "q4",
+      "question": "In slow summer traffic, the temperature needle climbs rapidly toward the red zone. What is the safest immediate action?",
+      "options": [
+        "Accelerate into an open lane quickly so faster wind cools the front grille",
+        "Pull over and crack the expansion cap slowly with a thick rag to vent steam",
+        "Keep the engine idling with the bonnet raised and pour cool water over hoses",
+        "Turn off the A/C, pull over safely, shut off the engine, and let it cool"
+      ],
+      "answer": 3,
+      "explanation": "Stopping safely and shutting off promptly prevents warping the cylinder head, and waiting until completely cold avoids explosive steam scalds."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you avoid running plain mineral-rich tap water long-term instead of factory-specified coolant?",
+      "options": [
+        "Plain water flows too thick through narrow radiator tubes on cold starts",
+        "Tap water causes rust and mineral scale, boils sooner, and can freeze in winter",
+        "Tap water expands far less than antifreeze and triggers low-level warnings",
+        "Plain water dissolves silicone rubber seals inside the water pump pulley"
+      ],
+      "answer": 1,
+      "explanation": "Proper manufacturer-specified coolant prevents internal rust, stops mineral scale, raises boiling resistance, and protects against freezing."
+    }
+  ]
+}

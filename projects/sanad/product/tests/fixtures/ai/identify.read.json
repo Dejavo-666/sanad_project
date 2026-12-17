@@ -1,0 +1,31 @@
+{
+  "labels": [
+    {
+      "uploadIndex": 0,
+      "lines": ["Front panel", "?odel covered by shadow"],
+      "codes": []
+    },
+    {
+      "uploadIndex": 1,
+      "lines": ["Zenith", "ZX-4410B", "220 V ~ 50 Hz"],
+      "codes": [
+        { "text": "Zenith", "kind": "unknown", "legible": "clear" },
+        { "text": "ZX-4410B", "kind": "model", "legible": "clear" },
+        { "text": "220 V ~ 50 Hz", "kind": "rating", "legible": "clear" }
+      ]
+    }
+  ],
+  "visible": [
+    {
+      "uploadIndex": 0,
+      "observations": [
+        "White box-shaped household appliance",
+        "Front panel with a dark control display"
+      ]
+    },
+    {
+      "uploadIndex": 1,
+      "observations": ["Close-up of a printed rating label"]
+    }
+  ]
+}

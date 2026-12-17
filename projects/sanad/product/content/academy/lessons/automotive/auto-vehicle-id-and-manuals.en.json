@@ -1,0 +1,176 @@
+{
+  "minutes": 12,
+  "recap": "You have already seen how a car's main systems fit together under a cold bonnet and why the owner handbook marks safe checkpoints. Every car model uses slightly different fluid specifications, tyre pressures, and layouts even within the same model year. Learning where the car itself displays its exact identity ensures you always look up the right specification before buying parts or fluids.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Two cars that look identical in a car park can have different engines, transmissions, brake sizes, and coolant formulas. Guessing a part or copying a friend's fluid bottle leads to leaks, warning lights, and wasted money. Before you buy a filter, top up a fluid, or search for a manual, learn how to read the built-in identity plates and stickers placed on your vehicle by the manufacturer.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Where to find your VIN and built-in vehicle labels",
+      "body": "Every modern passenger vehicle carries a unique seventeen-character Vehicle Identification Number, known as the VIN. It is a mix of letters and digits that identifies the manufacturer, model family, body style, engine option, production year, and factory serial number. You can usually read the VIN from outside the car through the lower corner of the windscreen on the driver's side, and again on the certification label stuck to the driver's door pillar.\n\nAround the same door pillar or inside the fuel filler flap sits the tyre and loading placard. That sticker tells you the exact factory tyre size and the recommended cold inflation pressures for both normal and loaded driving. Under the bonnet, look along the underside of the lid, the front slam panel, or the strut towers for additional labels. Depending on the model, you may find the paint code, an emissions and engine-code sticker, a belt-routing diagram, and an air-conditioning refrigerant warning label. Keep these labels clean and legible—never scrape them off or paint over them."
+    },
+    {
+      "type": "text",
+      "heading": "Using the owner manual index to verify exact specifications",
+      "body": "The owner manual—kept in the glovebox or downloaded in digital form from the manufacturer's official website using your VIN—is your primary reference for routine care. Rather than flipping through hundreds of pages randomly, start at the alphabetical index at the back or the table of contents under Maintenance, Specifications, or Emergencies.\n\nLook up the dedicated Technical Data or Capacities and Specifications section whenever you need an oil viscosity grade, coolant chemistry, brake fluid classification, wiper blade length, bulb type, or wheel-nut tightening torque. Pay attention to footnotes: manuals often list two or three engine options in the same table, so matching the exact engine code from your build plate or registration paper prevents choosing the wrong line.\n\nIf you bought a used car and the printed handbook is missing, record the VIN carefully and look up the official digital manual from the manufacturer before carrying out any servicing. Never rely on a generic forum post or another driver's car when the manufacturer's own table is available."
+    },
+    {
+      "type": "diagram",
+      "heading": "Where key identification labels live on a car",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          { "id": "windscreen", "label": "Windscreen corner VIN", "shape": "plate", "note": "Readable from outside without opening doors" },
+          { "id": "pillar", "label": "Door pillar build plate", "shape": "box", "note": "VIN, weights, and tyre pressure placard" },
+          { "id": "bonnet", "label": "Under-bonnet labels", "shape": "plate", "note": "Engine code, belt routing, A/C warning" },
+          { "id": "glovebox", "label": "Glovebox owner manual", "shape": "box", "note": "Fluid specs, fuse charts, and schedules" }
+        ],
+        "notes": {
+          "windscreen": "Match this code when ordering parts or manuals.",
+          "pillar": "Check cold tyre pressure values here.",
+          "bonnet": "Inspect only when the engine is off and cold.",
+          "glovebox": "Verify exact engine variant before reading tables."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "How to verify a part or fluid specification accurately",
+      "items": [
+        "Copy the seventeen-character VIN from the windscreen corner or door pillar and note the exact model year and engine type.",
+        "Open the owner manual index and turn to the Maintenance or Technical Specifications table for your specific engine variant.",
+        "Record the exact fluid standard, viscosity, bulb code, or fuse rating written in the table without rounding or substituting.",
+        "Double-check any under-bonnet cap markings or door-pillar placards against the handbook entry to confirm there is no mismatch.",
+        "Keep a clear photo of the VIN label and specification page in your maintenance notes for future parts orders."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking the VIN and engine code before ordering filters, belts, or spark plugs.",
+        "Reading the door-pillar placard for cold tyre pressures instead of using the maximum number moulded on the tyre sidewall.",
+        "Using the official manufacturer manual downloaded for the exact model year and market.",
+        "Keeping under-bonnet warning and specification stickers intact and readable."
+      ],
+      "bad": [
+        "Assuming two cars of the same model name take the exact same oil grade and coolant type.",
+        "Buying parts by model year alone when the manufacturer offered multiple engine sizes.",
+        "Trusting a quick internet guess instead of checking the specifications table in the handbook.",
+        "Throwing away an old manual or failing to note which engine variant the vehicle has."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "When photographing labels under the bonnet, wait until the engine is switched off and completely cool. Never lean over hot exhaust covers, moving pulleys, or orange high-voltage components just to read a small sticker."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "VIN",
+          "original": "Vehicle Identification Number",
+          "meaning": "A unique seventeen-character code that identifies a specific vehicle's maker, variant, year, and serial number."
+        },
+        {
+          "term": "Build plate",
+          "original": "Certification / Build plate",
+          "meaning": "A manufacturer plate or sticker listing the VIN, build date, weight limits, and sometimes paint or axle codes."
+        },
+        {
+          "term": "Tyre placard",
+          "original": "Tyre and loading information placard",
+          "meaning": "The official sticker on the door pillar or fuel flap showing recommended tyre sizes and cold inflation pressures."
+        },
+        {
+          "term": "Engine code",
+          "original": "Engine variant code",
+          "meaning": "A short code identifying the exact engine family fitted to the car so parts and fluid tables match correctly."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "The seventeen-character VIN uniquely identifies your vehicle for ordering parts and finding the official manual.",
+    "Door-pillar placards and under-bonnet labels provide official tyre, engine, and warning data right on the vehicle.",
+    "Always match your exact engine variant in the owner manual's specifications table before buying fluids or bulbs.",
+    "Keep photos of your VIN and build plate saved in your service notes, while protecting personal privacy before sharing online."
+  ],
+  "exercise": {
+    "title": "Build your vehicle identification reference card",
+    "steps": [
+      "Park a cool car on level ground and locate the VIN on the lower windscreen corner and on the driver's door pillar.",
+      "Find the tyre pressure placard on the door pillar or inside the fuel flap and note which pressure units it displays.",
+      "Open the glovebox owner manual, use the index to find the Specifications section, and locate the exact table for engine oil and coolant.",
+      "Write a neat reference card noting your model year, engine variant, and page numbers for fluids, tyres, jacking points, and fuses."
+    ],
+    "doneWhen": "You have a verified one-page reference card listing where each key label sits on the car and which handbook pages hold your exact specifications.",
+    "safety": [
+      "Only open the bonnet to check under-bonnet labels when the engine is off and completely cool.",
+      "Avoid posting full VIN or registration plate photos publicly online to protect vehicle privacy.",
+      "Park well clear of traffic when inspecting the driver-side door pillar."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is the Vehicle Identification Number (VIN) more reliable than the model name and year when ordering parts?",
+      "options": [
+        "Because parts catalogues group vehicles by factory colour code inside the VIN",
+        "Because one model year can include different engines, brakes, or updates",
+        "Because every vehicle built in the same plant shares the same reference code",
+        "Because the VIN automatically updates whenever a workshop installs new parts"
+      ],
+      "answer": 1,
+      "explanation": "Manufacturers often change parts mid-year or fit multiple engines to the same model. The unique VIN pins down the exact factory build."
+    },
+    {
+      "id": "q2",
+      "question": "Where should you look first for the manufacturer's recommended cold tyre pressure?",
+      "options": [
+        "In the raised pressure rating moulded into the rubber tyre sidewall",
+        "On the emissions specification label attached underneath the bonnet",
+        "On the placard mounted on the driver's door pillar or fuel flap",
+        "On the stamped metal build plate mounted near the radiator frame"
+      ],
+      "answer": 2,
+      "explanation": "The sidewall only shows the tyre's maximum structural limit, whereas the door-pillar or fuel-flap placard gives the vehicle manufacturer's recommended cold pressures."
+    },
+    {
+      "id": "q3",
+      "question": "A fluid table in the owner manual lists three different engine oil rows. How should you select the right row?",
+      "options": [
+        "Match your exact engine variant and footnotes from the build plate",
+        "Select the top row because manuals list the standard engine first",
+        "Choose the thickest grade listed if the car is driven in warm weather",
+        "Use the grade printed on a similar model year from the same maker"
+      ],
+      "answer": 0,
+      "explanation": "Owner manuals cover several engine options in one book; matching your exact engine variant and footnotes ensures you buy the right specification."
+    },
+    {
+      "id": "q4",
+      "question": "What is the best step if a used car you purchased is missing its printed owner manual?",
+      "options": [
+        "Borrow a handbook from another trim level of the same model name",
+        "Match replacement fluids by comparing the colour of existing fluids",
+        "Use a generic maintenance chart from a local parts shop counter",
+        "Note the VIN and download the official digital manual for that build"
+      ],
+      "answer": 3,
+      "explanation": "Manufacturers publish official digital handbooks matched to the exact model, year, and VIN so you never have to guess fluid grades or safety limits."
+    },
+    {
+      "id": "q5",
+      "question": "What should you verify before leaning under the bonnet to photograph an engine-code sticker?",
+      "options": [
+        "That the bonnet prop is removed so daylight reaches the label clearly",
+        "That the engine is off and cold, staying clear of hot or orange parts",
+        "That the battery terminal is disconnected before using a phone camera",
+        "That the sticker edges are lifted slightly so the backing code is visible"
+      ],
+      "answer": 1,
+      "explanation": "Waiting for a cool, stationary engine avoids burns and moving-part hazards, and stickers should remain cleanly attached where the manufacturer placed them."
+    }
+  ]
+}

@@ -1,0 +1,1194 @@
+[
+  {
+    "slug": "automotive",
+    "parentSlug": null,
+    "icon": "car",
+    "name": { "en": "Automotive", "ar": "السيارات" },
+    "description": {
+      "en": "Diagnose, service, and repair passenger vehicles and light trucks safely.",
+      "ar": "تشخيص وصيانة وإصلاح السيارات والمركبات الخفيفة بأمان."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "automotive-engine",
+    "parentSlug": "automotive",
+    "icon": "cog",
+    "name": { "en": "Engine", "ar": "المحرك" },
+    "description": {
+      "en": "Inspect and service ignition, fuel, intake, belts, and engine seals.",
+      "ar": "فحص وصيانة الإشعال والوقود والسحب والسيور وحشيات المحرك."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "automotive-transmission",
+    "parentSlug": "automotive",
+    "icon": "settings",
+    "name": { "en": "Transmission", "ar": "ناقل الحركة" },
+    "description": {
+      "en": "Maintain clutches, gearboxes, fluids, and drivetrain linkages.",
+      "ar": "صيانة القابض وصندوق التروس والزيوت ووصلات نقل الحركة."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "automotive-brakes",
+    "parentSlug": "automotive",
+    "icon": "disc",
+    "name": { "en": "Brakes", "ar": "المكابح" },
+    "description": {
+      "en": "Replace brake pads, rotors, and fluid while checking hydraulic lines.",
+      "ar": "تبديل تيل وأقراص المكابح والزيت مع فحص الأنابيب الهيدروليكية."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "automotive-electrical",
+    "parentSlug": "automotive",
+    "icon": "battery",
+    "name": { "en": "Vehicle Electrical", "ar": "كهرباء السيارة" },
+    "description": {
+      "en": "Test batteries, alternators, starters, fuses, sensors, and lighting.",
+      "ar": "فحص البطاريات والمولد وبادئ التشغيل والفيوزات والحساسات والإنارة."
+    },
+    "sort": 4
+  },
+  {
+    "slug": "automotive-cooling",
+    "parentSlug": "automotive",
+    "icon": "thermometer",
+    "name": { "en": "Cooling System", "ar": "نظام التبريد" },
+    "description": {
+      "en": "Service radiators, thermostats, hoses, coolant, and cooling fans.",
+      "ar": "صيانة المبرد والثرموستات والخراطيم وسائل التبريد ومراوح التبريد."
+    },
+    "sort": 5
+  },
+  {
+    "slug": "automotive-suspension",
+    "parentSlug": "automotive",
+    "icon": "wrench",
+    "name": { "en": "Suspension & Steering", "ar": "التعليق والتوجيه" },
+    "description": {
+      "en": "Inspect shock absorbers, bushings, ball joints, and steering components.",
+      "ar": "فحص ممتصات الصدمات والجلب والمفاصل الكروية ومكونات التوجيه."
+    },
+    "sort": 6
+  },
+  {
+    "slug": "automotive-tyres",
+    "parentSlug": "automotive",
+    "icon": "circle-dot",
+    "name": { "en": "Tyres & Wheels", "ar": "الإطارات والعجلات" },
+    "description": {
+      "en": "Check tyre wear, pressure, rotation, spare changes, and lug torque.",
+      "ar": "فحص تآكل الإطارات وضغطها وتبديلها وتغيير الإطار الاحتياطي وعزم البراغي."
+    },
+    "sort": 7
+  },
+  {
+    "slug": "automotive-maintenance",
+    "parentSlug": "automotive",
+    "icon": "clipboard-check",
+    "name": { "en": "Routine Maintenance", "ar": "الصيانة الدورية" },
+    "description": {
+      "en": "Carry out oil changes, filter swaps, wiper replacements, and scheduled checks.",
+      "ar": "تنفيذ تغيير الزيت والفلاتر ومساحات الزجاج والفحوصات الدورية."
+    },
+    "sort": 8
+  },
+
+  {
+    "slug": "appliances",
+    "parentSlug": null,
+    "icon": "washing-machine",
+    "name": { "en": "Home Appliances", "ar": "الأجهزة المنزلية" },
+    "description": {
+      "en": "Troubleshoot, clean, and repair major and small household appliances.",
+      "ar": "تشخيص وتنظيف وإصلاح الأجهزة المنزلية الكبيرة والصغيرة."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "appliances-laundry",
+    "parentSlug": "appliances",
+    "icon": "washing-machine",
+    "name": { "en": "Washers & Dryers", "ar": "الغسالات والنشافات" },
+    "description": {
+      "en": "Fix drain pumps, door seals, inlet valves, belts, and spin issues.",
+      "ar": "إصلاح مضخات التصريف وجلد الأبواب وصمامات المياه والسيور ومشاكل العصر."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "appliances-refrigeration",
+    "parentSlug": "appliances",
+    "icon": "refrigerator",
+    "name": { "en": "Refrigerators & Freezers", "ar": "الثلاجات والمجمدات" },
+    "description": {
+      "en": "Maintain door gaskets, condenser coils, defrost drains, and thermostats.",
+      "ar": "صيانة جلد الأبواب وملفات المكثف ومصارف إذابة الثلج والثرموستات."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "appliances-kitchen-major",
+    "parentSlug": "appliances",
+    "icon": "flame",
+    "name": { "en": "Ovens, Stoves & Dishwashers", "ar": "الأفران والمواقد وغسالات الصحون" },
+    "description": {
+      "en": "Maintain heating elements, spray arms, filters, and safe appliance controls.",
+      "ar": "صيانة عناصر التسخين وأذرع الرش والفلاتر وعناصر التحكم الآمنة."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "appliances-small",
+    "parentSlug": "appliances",
+    "icon": "coffee",
+    "name": { "en": "Small Kitchen Appliances", "ar": "أجهزة المطبخ الصغيرة" },
+    "description": {
+      "en": "Descale, clean, and repair kettles, blenders, mixers, and coffee makers.",
+      "ar": "إزالة الترسبات وتنظيف وإصلاح الغلايات والخلاطات والعجانات وصانعات القهوة."
+    },
+    "sort": 4
+  },
+  {
+    "slug": "appliances-hvac",
+    "parentSlug": "appliances",
+    "icon": "snowflake",
+    "name": { "en": "Air Conditioners & Heaters", "ar": "المكيفات والمدافئ" },
+    "description": {
+      "en": "Clean filters, clear condensate drains, and check airflow and controls.",
+      "ar": "تنظيف الفلاتر وتسليك مصارف التكثيف وفحص تدفق الهواء وأدوات التحكم."
+    },
+    "sort": 5
+  },
+  {
+    "slug": "appliances-vacuum",
+    "parentSlug": "appliances",
+    "icon": "wind",
+    "name": { "en": "Vacuums & Air Purifiers", "ar": "المكانس ومنقيات الهواء" },
+    "description": {
+      "en": "Clear blockages, replace belts and brushes, and service filters.",
+      "ar": "إزالة الانسدادات وتبديل السيور والفرش وصيانة الفلاتر."
+    },
+    "sort": 6
+  },
+
+  {
+    "slug": "plumbing",
+    "parentSlug": null,
+    "icon": "droplets",
+    "name": { "en": "Plumbing", "ar": "السباكة" },
+    "description": {
+      "en": "Install and repair domestic water supply, fixtures, drains, and water heaters.",
+      "ar": "تركيب وإصلاح شبكات المياه المنزلية والخلاطات والمصارف وسخانات المياه."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "plumbing-faucets",
+    "parentSlug": "plumbing",
+    "icon": "droplet",
+    "name": { "en": "Faucets & Mixers", "ar": "الحنفيات والخلاطات" },
+    "description": {
+      "en": "Replace cartridges, washers, aerators, and leaking supply hoses.",
+      "ar": "تبديل القلوب والجوانات والمصفيات وخراطيم التغذية المتسربة."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "plumbing-toilets",
+    "parentSlug": "plumbing",
+    "icon": "wrench",
+    "name": { "en": "Toilets & Cisterns", "ar": "المراحيض وصناديق الطرد" },
+    "description": {
+      "en": "Fix running cisterns, fill valves, flush seals, and loose seats.",
+      "ar": "إصلاح تسرب صناديق الطرد وصمامات التعبئة وجوانات الطرد وتثبيت المقاعد."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "plumbing-drains",
+    "parentSlug": "plumbing",
+    "icon": "waves",
+    "name": { "en": "Drains & Traps", "ar": "المصارف والسيفونات" },
+    "description": {
+      "en": "Unclog sinks and floor drains and replace P-traps and seals.",
+      "ar": "تسليك الأحواض والمصارف الأرضية وتبديل السيفونات والحشيات."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "plumbing-pipes",
+    "parentSlug": "plumbing",
+    "icon": "settings",
+    "name": { "en": "Pipes & Valves", "ar": "الأنابيب والمحابس" },
+    "description": {
+      "en": "Join PPR, PEX, PVC, or threaded pipes and service shut-off valves.",
+      "ar": "توصيل أنابيب البلاستيك والحراري والمعدني وصيانة محابس الإغلاق."
+    },
+    "sort": 4
+  },
+  {
+    "slug": "plumbing-water-heaters",
+    "parentSlug": "plumbing",
+    "icon": "thermometer",
+    "name": { "en": "Water Heaters & Tanks", "ar": "سخانات المياه والخزانات" },
+    "description": {
+      "en": "Flush tanks, inspect anode rods, float valves, and pressure relief valves.",
+      "ar": "تنظيف الخزانات وفحص قضبان المغنيسيوم والعوامات وصمامات الأمان."
+    },
+    "sort": 5
+  },
+  {
+    "slug": "plumbing-pumps",
+    "parentSlug": "plumbing",
+    "icon": "gauge",
+    "name": { "en": "Booster Pumps & Filters", "ar": "مضخات الضغط والفلاتر" },
+    "description": {
+      "en": "Set up household pressure pumps, expansion tanks, and drinking-water filters.",
+      "ar": "تركيب وضبط مضخات الضغط المنزلية وخزانات التمدد وفلاتر مياه الشرب."
+    },
+    "sort": 6
+  },
+
+  {
+    "slug": "electrical",
+    "parentSlug": null,
+    "icon": "zap",
+    "name": { "en": "Electrical", "ar": "الكهرباء المنزلية" },
+    "description": {
+      "en": "Handle safe domestic lighting, outlets, switches, and electrical fault checks.",
+      "ar": "تنفيذ أعمال الإنارة والمقابس والمفاتيح وفحص الأعطال الكهربائية بأمان."
+    },
+    "sort": 4
+  },
+  {
+    "slug": "electrical-lighting",
+    "parentSlug": "electrical",
+    "icon": "lightbulb",
+    "name": { "en": "Lighting & Fixtures", "ar": "الإنارة والمصابيح" },
+    "description": {
+      "en": "Mount ceiling lights, LED strips, outdoor fixtures, and motion sensors.",
+      "ar": "تركيب مصابيح السقف وشرائط الليد والإنارة الخارجية وحساسات الحركة."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "electrical-switches-outlets",
+    "parentSlug": "electrical",
+    "icon": "plug",
+    "name": { "en": "Switches & Outlets", "ar": "المفاتيح والمقابس" },
+    "description": {
+      "en": "Replace damaged wall switches, dimmers, and grounded sockets safely.",
+      "ar": "تبديل مفاتيح الحائط ومخفتات الإضاءة والمقابس المؤرضة بأمان."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "electrical-testing",
+    "parentSlug": "electrical",
+    "icon": "gauge",
+    "name": { "en": "Testing & Safety", "ar": "القياس والسلامة الكهربائية" },
+    "description": {
+      "en": "Use multimeters, voltage testers, and RCD checks to confirm safe isolation.",
+      "ar": "استخدام جهاز القياس وفاحص الجهد واختبار قاطع التسريب لضمان العزل الآمن."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "electrical-fans-ventilation",
+    "parentSlug": "electrical",
+    "icon": "fan",
+    "name": { "en": "Fans & Exhaust", "ar": "المراوح والشفاطات" },
+    "description": {
+      "en": "Install and service ceiling fans, bathroom exhausts, and speed regulators.",
+      "ar": "تركيب وصيانة مراوح السقف وشفاطات الحمام والمطبخ ومنظمات السرعة."
+    },
+    "sort": 4
+  },
+  {
+    "slug": "electrical-low-voltage",
+    "parentSlug": "electrical",
+    "icon": "cable",
+    "name": { "en": "Doorbells, Intercoms & Cabling", "ar": "الأجراس والإنتركوم والكابلات" },
+    "description": {
+      "en": "Wire low-voltage doorbells, intercoms, thermostats, and network cables.",
+      "ar": "تمديد أجراس الأبواب والإنتركوم والمنظمات وكابلات الشبكة منخفضة الجهد."
+    },
+    "sort": 5
+  },
+
+  {
+    "slug": "carpentry",
+    "parentSlug": null,
+    "icon": "hammer",
+    "name": { "en": "Carpentry & Woodworking", "ar": "النجارة والأخشاب" },
+    "description": {
+      "en": "Measure, cut, join, build, and restore wooden furniture and fixtures.",
+      "ar": "القياس والقص والتجميع وبناء وإصلاح الأثاث والتجهيزات الخشبية."
+    },
+    "sort": 5
+  },
+  {
+    "slug": "carpentry-furniture",
+    "parentSlug": "carpentry",
+    "icon": "layers",
+    "name": { "en": "Furniture Building & Repair", "ar": "بناء وإصلاح الأثاث" },
+    "description": {
+      "en": "Build tables, benches, and frames and strengthen loose wooden joints.",
+      "ar": "تصنيع الطاولات والمقاعد والإطارات وتقوية الوصلات الخشبية المفكوكة."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "carpentry-cabinets-shelving",
+    "parentSlug": "carpentry",
+    "icon": "package",
+    "name": { "en": "Cabinets & Shelving", "ar": "الخزائن والأرفف" },
+    "description": {
+      "en": "Mount wall shelves, align cabinet hinges, and repair drawer slides.",
+      "ar": "تركيب الأرفف الجدارية وضبط مفصلات الخزائن وإصلاح مجاري الأدراج."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "carpentry-doors-trim",
+    "parentSlug": "carpentry",
+    "icon": "ruler",
+    "name": { "en": "Doors, Frames & Trim", "ar": "الأبواب والحلوق والبراويز" },
+    "description": {
+      "en": "Plane sticking doors, fit hinges and locks, and install skirting boards.",
+      "ar": "تعديل الأبواب العالقة وتركيب المفصلات والأقفال والنعلة الخشبية."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "carpentry-finishing",
+    "parentSlug": "carpentry",
+    "icon": "paint-roller",
+    "name": { "en": "Sanding & Wood Finishing", "ar": "الصنفرة وتشطيب الخشب" },
+    "description": {
+      "en": "Prepare wood surfaces and apply stains, oils, varnishes, and paints.",
+      "ar": "تحضير الأسطح الخشبية وتطبيق الصبغات والزيوت والورنيش والدهانات."
+    },
+    "sort": 4
+  },
+  {
+    "slug": "carpentry-outdoor-wood",
+    "parentSlug": "carpentry",
+    "icon": "trees",
+    "name": { "en": "Pergolas, Decks & Planters", "ar": "البرجولات والأسطح والأحواض الخشبية" },
+    "description": {
+      "en": "Construct weather-resistant garden structures, trellises, and raised boxes.",
+      "ar": "بناء الهياكل الخشبية المقاومة للطقس والتكعيبات وأحواض الزراعة."
+    },
+    "sort": 5
+  },
+
+  {
+    "slug": "metalwork",
+    "parentSlug": null,
+    "icon": "wrench",
+    "name": { "en": "Metalwork & Welding", "ar": "الحدادة واللحام" },
+    "description": {
+      "en": "Cut, drill, fasten, weld, and protect steel and aluminium fabrications.",
+      "ar": "قص وثقب وتثبيت ولحام وحماية المشغولات الحديدية والألمنيوم."
+    },
+    "sort": 6
+  },
+  {
+    "slug": "metalwork-cutting-grinding",
+    "parentSlug": "metalwork",
+    "icon": "disc",
+    "name": { "en": "Cutting, Drilling & Grinding", "ar": "القص والثقب والجلخ" },
+    "description": {
+      "en": "Mark, cut, drill, tap, and deburr metal profiles accurately and safely.",
+      "ar": "تخطيط وقص وثقب وتسنين وتنظيف القطاعات المعدنية بدقة وأمان."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "metalwork-welding",
+    "parentSlug": "metalwork",
+    "icon": "flame",
+    "name": { "en": "Arc & MIG Welding", "ar": "اللحام الكهربائي ولحام الغاز" },
+    "description": {
+      "en": "Set up welding equipment, prepare joints, and run clean structural beads.",
+      "ar": "تجهيز معدات اللحام وتحضير الوصلات وتنفيذ خطوط لحام متينة ونظيفة."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "metalwork-gates-frames",
+    "parentSlug": "metalwork",
+    "icon": "shield",
+    "name": { "en": "Gates, Railings & Frames", "ar": "البوابات والدرابزين والهياكل" },
+    "description": {
+      "en": "Fabricate and repair steel gates, brackets, shelving racks, and handrails.",
+      "ar": "تصنيع وإصلاح البوابات الحديدية والحوامل والأرفف المعدنية والدرابزين."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "metalwork-rust-protection",
+    "parentSlug": "metalwork",
+    "icon": "paint-roller",
+    "name": { "en": "Rust Removal & Coating", "ar": "إزالة الصدأ والطلاء" },
+    "description": {
+      "en": "Clean corrosion, prime bare metal, and apply durable protective paints.",
+      "ar": "تنظيف التآكل وتأسيس المعدن وتطبيق دهانات الحماية المتينة."
+    },
+    "sort": 4
+  },
+
+  {
+    "slug": "construction",
+    "parentSlug": null,
+    "icon": "hard-hat",
+    "name": { "en": "Construction & Masonry", "ar": "البناء والعمارة" },
+    "description": {
+      "en": "Carry out masonry, plastering, tiling, waterproofing, and concrete tasks.",
+      "ar": "تنفيذ أعمال البناء والقصارة والبلاط والعزل والخرسانة."
+    },
+    "sort": 7
+  },
+  {
+    "slug": "construction-concrete",
+    "parentSlug": "construction",
+    "icon": "brick-wall",
+    "name": { "en": "Concrete & Foundations", "ar": "الخرسانة والأساسات" },
+    "description": {
+      "en": "Mix, pour, level, and cure concrete pads, steps, and small footings.",
+      "ar": "خلط وصب وتسوية ومعالجة البلاطات والدرجات والقواعد الخرسانية الصغيرة."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "construction-masonry",
+    "parentSlug": "construction",
+    "icon": "brick-wall",
+    "name": { "en": "Blockwork & Brickwork", "ar": "البناء بالطوب والحجر" },
+    "description": {
+      "en": "Lay blocks and bricks straight and plumb with proper mortar joints.",
+      "ar": "بناء الطوب والبلوك باستقامة وميزان مع فواصل مونة سليمة."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "construction-plastering",
+    "parentSlug": "construction",
+    "icon": "layers",
+    "name": { "en": "Plastering & Drywall", "ar": "القصارة والجبس بورد" },
+    "description": {
+      "en": "Patch walls, apply cement or gypsum plaster, and finish drywall joints.",
+      "ar": "ترميم الجدران وتنفيذ القصارة الإسمنتية والجبسية وإنهاء فواصل الجبس بورد."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "construction-tiling",
+    "parentSlug": "construction",
+    "icon": "grid-2x2",
+    "name": { "en": "Tiling & Grouting", "ar": "البلاط والروبة" },
+    "description": {
+      "en": "Plan layouts, cut ceramic or porcelain tiles, set adhesive, and grout.",
+      "ar": "تخطيط التوزيع وقص السيراميك والبورسلان وتركيب اللاصق والروبة."
+    },
+    "sort": 4
+  },
+  {
+    "slug": "construction-waterproofing",
+    "parentSlug": "construction",
+    "icon": "shield",
+    "name": { "en": "Waterproofing & Insulation", "ar": "العزل المائي والحراري" },
+    "description": {
+      "en": "Seal roofs, wet rooms, and wall joints against leaks and heat loss.",
+      "ar": "عزل الأسطح والحمامات وفواصل الجدران لمنع التسرب وفقدان الحرارة."
+    },
+    "sort": 5
+  },
+
+  {
+    "slug": "agriculture",
+    "parentSlug": null,
+    "icon": "tractor",
+    "name": { "en": "Agriculture & Farming", "ar": "الزراعة وإدارة المزارع" },
+    "description": {
+      "en": "Plan, build, irrigate, maintain, and operate productive farms and livestock.",
+      "ar": "تخطيط وبناء وري وصيانة وتشغيل المزارع الإنتاجية والثروة الحيوانية."
+    },
+    "sort": 8
+  },
+  {
+    "slug": "agriculture-crops",
+    "parentSlug": "agriculture",
+    "icon": "wheat",
+    "name": { "en": "Field & Vegetable Crops", "ar": "المحاصيل الحقلية والخضار" },
+    "description": {
+      "en": "Select varieties, plant, schedule crop care, and harvest field and vegetable crops.",
+      "ar": "اختيار الأصناف والزراعة وجدولة خدمة المحاصيل الحقلية والخضار وحصادها."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "agriculture-soil",
+    "parentSlug": "agriculture",
+    "icon": "layers",
+    "name": { "en": "Soil & Fertility", "ar": "التربة والخصوبة" },
+    "description": {
+      "en": "Test soil texture, salinity, and pH, and build organic matter and nutrition.",
+      "ar": "فحص قوام التربة وملوحتها وحموضتها وتحسين المادة العضوية والتسميد."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "agriculture-irrigation",
+    "parentSlug": "agriculture",
+    "icon": "droplets",
+    "name": { "en": "Irrigation Systems", "ar": "أنظمة الري" },
+    "description": {
+      "en": "Design, install, and schedule drip, sprinkler, and micro-irrigation networks.",
+      "ar": "تصميم وتركيب وجدولة شبكات الري بالتنقيط والرش والري الموضعي."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "agriculture-water-infrastructure",
+    "parentSlug": "agriculture",
+    "icon": "waves",
+    "name": { "en": "Water Infrastructure", "ar": "البنية التحتية للمياه" },
+    "description": {
+      "en": "Build mainlines, manifolds, valves, air vents, and conveyance channels.",
+      "ar": "إنشاء الخطوط الرئيسية والمشعبات والمحابس وهوايات الهواء وقنوات النقل."
+    },
+    "sort": 4
+  },
+  {
+    "slug": "agriculture-greenhouses",
+    "parentSlug": "agriculture",
+    "icon": "warehouse",
+    "name": { "en": "Greenhouses & Tunnels", "ar": "البيوت البلاستيكية والمحمية" },
+    "description": {
+      "en": "Erect frames, install cladding and shade nets, and manage greenhouse climate.",
+      "ar": "تشييد الهياكل وتركيب الأغطية وشباك التظليل وإدارة مناخ البيوت المحمية."
+    },
+    "sort": 5
+  },
+  {
+    "slug": "agriculture-machinery",
+    "parentSlug": "agriculture",
+    "icon": "tractor",
+    "name": { "en": "Farm Machinery", "ar": "الآلات والمعدات الزراعية" },
+    "description": {
+      "en": "Operate, calibrate, and service tractors, tillers, sprayers, and mowers.",
+      "ar": "تشغيل ومعايرة وصيانة الجرارات والعزاقات والرشاشات وجزازات الأعشاب."
+    },
+    "sort": 6
+  },
+  {
+    "slug": "agriculture-pumps",
+    "parentSlug": "agriculture",
+    "icon": "gauge",
+    "name": { "en": "Agricultural Pumps", "ar": "المضخات الزراعية" },
+    "description": {
+      "en": "Size, install, prime, and troubleshoot centrifugal, submersible, and solar pumps.",
+      "ar": "اختيار وتركيب وتحضير وإصلاح المضخات الطاردة والغاطسة ومضخات الطاقة الشمسية."
+    },
+    "sort": 7
+  },
+  {
+    "slug": "agriculture-water-storage",
+    "parentSlug": "agriculture",
+    "icon": "droplet",
+    "name": { "en": "Water Storage & Harvesting", "ar": "تخزين وحصاد المياه" },
+    "description": {
+      "en": "Plan and maintain farm ponds, geomembrane liners, cisterns, and rainwater tanks.",
+      "ar": "تخطيط وصيانة البرك الزراعية والعوازل البلاستيكية والآبار وخزانات مياه الأمطار."
+    },
+    "sort": 8
+  },
+  {
+    "slug": "agriculture-filtration",
+    "parentSlug": "agriculture",
+    "icon": "funnel",
+    "name": { "en": "Water Filtration", "ar": "فلاتر وتنقية مياه الري" },
+    "description": {
+      "en": "Select, install, and backwash sand, disc, screen, and hydrocyclone filters.",
+      "ar": "اختيار وتركيب وغسل الفلاتر الرملية والقرصية والشبكية وفواصل الرمل."
+    },
+    "sort": 9
+  },
+  {
+    "slug": "agriculture-fertigation",
+    "parentSlug": "agriculture",
+    "icon": "flask-conical",
+    "name": { "en": "Fertigation", "ar": "التسميد عبر الري" },
+    "description": {
+      "en": "Install Venturi or dosing injectors and mix balanced soluble nutrient tanks.",
+      "ar": "تركيب حاقنات الفنتوري والمضخات وتحضير محاليل الأسمدة الذائبة المتوازنة."
+    },
+    "sort": 10
+  },
+  {
+    "slug": "agriculture-drainage",
+    "parentSlug": "agriculture",
+    "icon": "cloud-rain",
+    "name": { "en": "Farm Drainage", "ar": "الصرف الزراعي" },
+    "description": {
+      "en": "Prevent waterlogging and salt buildup with surface channels and subsurface drains.",
+      "ar": "منع تغدق التربة وتراكم الأملاح عبر قنوات الصرف السطحي وتحت السطحي."
+    },
+    "sort": 11
+  },
+  {
+    "slug": "agriculture-livestock",
+    "parentSlug": "agriculture",
+    "icon": "shield",
+    "name": { "en": "Livestock Care", "ar": "تربية المواشي" },
+    "description": {
+      "en": "Manage housing, fencing, feeding, watering, and hygiene for sheep, goats, and cattle.",
+      "ar": "إدارة الحظائر والسياج والتغذية والسقاية والنظافة للأغنام والماعز والأبقار."
+    },
+    "sort": 12
+  },
+  {
+    "slug": "agriculture-poultry",
+    "parentSlug": "agriculture",
+    "icon": "bird",
+    "name": { "en": "Poultry Farming", "ar": "تربية الدواجن" },
+    "description": {
+      "en": "Build coops and manage brooding, ventilation, feeders, drinkers, and biosecurity.",
+      "ar": "تجهيز الحظائر وإدارة التدفئة والتهوية والمعالف والمشارب والأمن الحيوي."
+    },
+    "sort": 13
+  },
+  {
+    "slug": "agriculture-orchards",
+    "parentSlug": "agriculture",
+    "icon": "apple",
+    "name": { "en": "Orchards & Fruit Trees", "ar": "البساتين والأشجار المثمرة" },
+    "description": {
+      "en": "Plant, prune, graft, irrigate, and care for olive, citrus, stone, and fruit trees.",
+      "ar": "غرس وتقليم وتطعيم وري ورعاية أشجار الزيتون والحمضيات والأشجار المثمرة."
+    },
+    "sort": 14
+  },
+  {
+    "slug": "agriculture-greenhouse-automation",
+    "parentSlug": "agriculture",
+    "icon": "sliders-horizontal",
+    "name": { "en": "Greenhouse Automation", "ar": "أتمتة البيوت المحمية" },
+    "description": {
+      "en": "Wire irrigation timers, solenoid valves, climate sensors, and automated vents.",
+      "ar": "توصيل مؤقتات الري والصمامات الكهربائية وحساسات المناخ والتهوية الآلية."
+    },
+    "sort": 15
+  },
+  {
+    "slug": "agriculture-hydroponics",
+    "parentSlug": "agriculture",
+    "icon": "pipette",
+    "name": { "en": "Hydroponics & Soilless", "ar": "الزراعة المائية" },
+    "description": {
+      "en": "Build NFT, Dutch bucket, or media beds and monitor EC and pH levels.",
+      "ar": "إنشاء أنظمة الزراعة المائية والأنابيب ومراقبة الملوحة الكهربائية والحموضة."
+    },
+    "sort": 16
+  },
+  {
+    "slug": "agriculture-pests-diseases",
+    "parentSlug": "agriculture",
+    "icon": "bug",
+    "name": { "en": "Pests & Plant Diseases", "ar": "الآفات وأمراض النبات" },
+    "description": {
+      "en": "Identify plant symptoms and apply integrated pest management safely.",
+      "ar": "تحديد أعراض الإصابات النباتية وتطبيق المكافحة المتكاملة للآفات بأمان."
+    },
+    "sort": 17
+  },
+  {
+    "slug": "agriculture-farm-planning",
+    "parentSlug": "agriculture",
+    "icon": "map",
+    "name": { "en": "Farm Planning & Layout", "ar": "تخطيط وتصميم المزرعة" },
+    "description": {
+      "en": "Map plots, water sources, access paths, windbreaks, and seasonal rotations.",
+      "ar": "رسم مخططات القطع ومصادر المياه والطرق ومصدات الرياح والدورات الزراعية."
+    },
+    "sort": 18
+  },
+  {
+    "slug": "agriculture-farm-economics",
+    "parentSlug": "agriculture",
+    "icon": "trending-up",
+    "name": { "en": "Farm Economics & Records", "ar": "اقتصاديات المزرعة والسجلات" },
+    "description": {
+      "en": "Estimate input costs, water budgets, yields, storage losses, and margins.",
+      "ar": "تقدير تكاليف المدخلات وميزانيات المياه والإنتاجية والفاقد وهوامش الربح."
+    },
+    "sort": 19
+  },
+
+  {
+    "slug": "gardening",
+    "parentSlug": null,
+    "icon": "sprout",
+    "name": { "en": "Home Gardening", "ar": "الحدائق المنزلية" },
+    "description": {
+      "en": "Grow vegetables, herbs, container plants, and compost at home.",
+      "ar": "زراعة الخضار والأعشاب ونباتات الأصص وإنتاج السماد العضوي في المنزل."
+    },
+    "sort": 9
+  },
+  {
+    "slug": "gardening-vegetables-herbs",
+    "parentSlug": "gardening",
+    "icon": "leaf",
+    "name": { "en": "Kitchen Gardens & Herbs", "ar": "خضار وأعشاب المطبخ" },
+    "description": {
+      "en": "Grow seasonal greens, tomatoes, and culinary herbs in beds or pots.",
+      "ar": "زراعة الورقيات والطماطم والأعشاب العطرية في الأحواض أو الأصص."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "gardening-containers",
+    "parentSlug": "gardening",
+    "icon": "flower-2",
+    "name": { "en": "Balcony & Container Plants", "ar": "نباتات الشرفات والأصص" },
+    "description": {
+      "en": "Choose potting mixes, drainage, containers, and watering routines for small spaces.",
+      "ar": "اختيار خلطات التربة والتصريف والأصص وجداول الري للمساحات الصغيرة."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "gardening-composting",
+    "parentSlug": "gardening",
+    "icon": "sprout",
+    "name": { "en": "Composting & Soil Mixes", "ar": "الكمبوست وخلطات التربة" },
+    "description": {
+      "en": "Turn kitchen and garden scraps into rich compost and balanced potting soil.",
+      "ar": "تحويل مخلفات المطبخ والحديقة إلى كمبوست غني وتربة زراعة متوازنة."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "gardening-propagation",
+    "parentSlug": "gardening",
+    "icon": "leaf",
+    "name": { "en": "Seeds, Cuttings & Pruning", "ar": "البذور والعقل والتقليم" },
+    "description": {
+      "en": "Start seedlings, root cuttings, and prune garden shrubs for healthy growth.",
+      "ar": "إنبات البذور وتجذير العقل وتقليم الشجيرات المنزلية لنمو صحي."
+    },
+    "sort": 4
+  },
+
+  {
+    "slug": "solar",
+    "parentSlug": null,
+    "icon": "sun",
+    "name": { "en": "Solar & Off-Grid Energy", "ar": "الطاقة الشمسية" },
+    "description": {
+      "en": "Size, inspect, and maintain solar panels, batteries, inverters, and solar water heating.",
+      "ar": "حساب وفحص وصيانة الألواح الشمسية والبطاريات والإنفرتر والسخانات الشمسية."
+    },
+    "sort": 10
+  },
+  {
+    "slug": "solar-panels-mounting",
+    "parentSlug": "solar",
+    "icon": "sun",
+    "name": { "en": "Panels & Mounting", "ar": "الألواح والهياكل" },
+    "description": {
+      "en": "Calculate tilt and shading, clean panels safely, and check mounting hardware.",
+      "ar": "حساب زاوية الميل والظل وتنظيف الألواح بأمان وفحص قواعد التثبيت."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "solar-batteries-inverters",
+    "parentSlug": "solar",
+    "icon": "battery",
+    "name": { "en": "Batteries, Controllers & Inverters", "ar": "البطاريات ومنظمات الشحن والإنفرتر" },
+    "description": {
+      "en": "Size energy storage, configure charge settings, and monitor inverter alarms.",
+      "ar": "تحديد سعة البطاريات وضبط إعدادات الشحن ومتابعة تنبيهات الإنفرتر."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "solar-water-heating",
+    "parentSlug": "solar",
+    "icon": "thermometer",
+    "name": { "en": "Solar Water Heaters", "ar": "السخانات الشمسية" },
+    "description": {
+      "en": "Maintain vacuum tubes, flat collectors, insulated tanks, and circulation pipes.",
+      "ar": "صيانة الأنابيب المفرغة والمجمعات المسطحة والخزانات المعزولة وأنابيب التدوير."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "solar-pumping",
+    "parentSlug": "solar",
+    "icon": "droplets",
+    "name": { "en": "Solar Water Pumping", "ar": "مضخات المياه الشمسية" },
+    "description": {
+      "en": "Match PV arrays, pump controllers, and float switches for reliable water delivery.",
+      "ar": "مواءمة الألواح الشمسية ومتحكمات المضخة والعوامات لضخ المياه بكفاءة."
+    },
+    "sort": 4
+  },
+
+  {
+    "slug": "electronics",
+    "parentSlug": null,
+    "icon": "cpu",
+    "name": { "en": "Electronics & Devices", "ar": "الإلكترونيات والأجهزة" },
+    "description": {
+      "en": "Repair everyday electronics, networking gear, cables, and microcontroller projects.",
+      "ar": "إصلاح الإلكترونيات اليومية ومعدات الشبكات والكابلات ومشاريع المتحكمات."
+    },
+    "sort": 11
+  },
+  {
+    "slug": "electronics-computers-phones",
+    "parentSlug": "electronics",
+    "icon": "smartphone",
+    "name": { "en": "Computers & Mobile Devices", "ar": "الحواسيب والهواتف" },
+    "description": {
+      "en": "Clean cooling fans, upgrade drives and memory, and replace worn device batteries.",
+      "ar": "تنظيف مراوح التبريد وترقية الأقراص والذاكرة وتبديل البطاريات المستهلكة."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "electronics-networking",
+    "parentSlug": "electronics",
+    "icon": "wifi",
+    "name": { "en": "Wi-Fi & Home Networks", "ar": "الشبكات والواي فاي" },
+    "description": {
+      "en": "Crimp Ethernet cables, position routers, and diagnose home connectivity issues.",
+      "ar": "كبس كابلات الشبكة وتوزيع أجهزة التوجيه وتشخيص مشاكل الاتصال المنزلي."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "electronics-soldering",
+    "parentSlug": "electronics",
+    "icon": "cpu",
+    "name": { "en": "Soldering & Board Basics", "ar": "اللحام الإلكتروني واللوحات" },
+    "description": {
+      "en": "Solder connectors, test continuity, and replace blown fuses or bulging capacitors.",
+      "ar": "لحام الموصلات وفحص التوصيلية وتبديل الفيوزات والمكثفات التالفة."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "electronics-audio-display",
+    "parentSlug": "electronics",
+    "icon": "speaker",
+    "name": { "en": "Audio, TVs & Peripherals", "ar": "الصوتيات والشاشات والملحقات" },
+    "description": {
+      "en": "Mount displays, trace signal cables, and maintain speakers and printers.",
+      "ar": "تثبيت الشاشات وتتبع كابلات الإشارة وصيانة السماعات والطابعات."
+    },
+    "sort": 4
+  },
+  {
+    "slug": "electronics-sensors-diy",
+    "parentSlug": "electronics",
+    "icon": "sliders-horizontal",
+    "name": { "en": "Sensors & Smart Controls", "ar": "الحساسات والتحكم الذكي" },
+    "description": {
+      "en": "Connect smart plugs, relays, temperature loggers, and beginner microcontroller kits.",
+      "ar": "توصيل المقابس الذكية والمرحلات ومسجلات الحرارة ومشاريع المتحكمات للمبتدئين."
+    },
+    "sort": 5
+  },
+
+  {
+    "slug": "workshop-business",
+    "parentSlug": null,
+    "icon": "briefcase",
+    "name": { "en": "Workshop & Trade Business", "ar": "إدارة الورشة والعمل الحر" },
+    "description": {
+      "en": "Organise a workshop, estimate jobs fairly, manage tools, and run a small trade.",
+      "ar": "تنظيم الورشة وتسعير الأعمال بدقة وإدارة العدد وتشغيل عمل مهني صغير."
+    },
+    "sort": 12
+  },
+  {
+    "slug": "workshop-business-setup",
+    "parentSlug": "workshop-business",
+    "icon": "wrench",
+    "name": { "en": "Workshop Layout & Tool Care", "ar": "تجهيز الورشة والعناية بالعدد" },
+    "description": {
+      "en": "Plan workbenches, lighting, dust control, storage, and power tool upkeep.",
+      "ar": "تخطيط طاولات العمل والإنارة وسحب الغبار والتخزين وصيانة العدد الكهربائية."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "workshop-business-estimating",
+    "parentSlug": "workshop-business",
+    "icon": "calculator",
+    "name": { "en": "Estimating & Pricing", "ar": "التسعير وتقدير التكاليف" },
+    "description": {
+      "en": "Calculate materials, labour hours, overhead, and clear written quotes.",
+      "ar": "حساب المواد وساعات العمل والمصاريف وإعداد عروض أسعار واضحة ومكتوبة."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "workshop-business-safety",
+    "parentSlug": "workshop-business",
+    "icon": "shield",
+    "name": { "en": "Workshop Safety & PPE", "ar": "سلامة الورشة ومعدات الوقاية" },
+    "description": {
+      "en": "Set up eye, hearing, respiratory, fire, and first-aid readiness for practical work.",
+      "ar": "تجهيز حماية العين والسمع والتنفس والإطفاء والإسعافات الأولية للعمل المهني."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "workshop-business-clients",
+    "parentSlug": "workshop-business",
+    "icon": "file-text",
+    "name": { "en": "Job Records & Client Handover", "ar": "سجلات العمل وتسليم العملاء" },
+    "description": {
+      "en": "Document inspections, warranties, invoices, and maintenance advice for clients.",
+      "ar": "توثيق الفحوصات والكفالات والفواتير وإرشادات الصيانة للعملاء."
+    },
+    "sort": 4
+  },
+
+  {
+    "slug": "sewing",
+    "parentSlug": null,
+    "icon": "scissors",
+    "name": { "en": "Sewing & Textiles", "ar": "الخياطة والمنسوجات" },
+    "description": {
+      "en": "Mend garments, alter fits, sew home textiles, and maintain sewing machines.",
+      "ar": "إصلاح الملابس وتعديل المقاسات وخياطة مفروشات المنزل وصيانة ماكينات الخياطة."
+    },
+    "sort": 13
+  },
+  {
+    "slug": "sewing-mending",
+    "parentSlug": "sewing",
+    "icon": "scissors",
+    "name": { "en": "Mending & Alterations", "ar": "الترقيع وتعديل الملابس" },
+    "description": {
+      "en": "Replace zippers, hem trousers, patch tears, and sew secure buttons.",
+      "ar": "تبديل السحابات وتقصير البناطيل وإصلاح التمزقات وتثبيت الأزرار بإحكام."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "sewing-garments",
+    "parentSlug": "sewing",
+    "icon": "shirt",
+    "name": { "en": "Garment Making", "ar": "تفصيل وخياطة الملابس" },
+    "description": {
+      "en": "Take measurements, cut patterns, finish seams, and construct simple garments.",
+      "ar": "أخذ المقاسات وقص الباترون وتشطيب الدرزات وخياطة قطع ملابس متقنة."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "sewing-home-textiles",
+    "parentSlug": "sewing",
+    "icon": "layers",
+    "name": { "en": "Curtains, Cushions & Upholstery", "ar": "الستائر والوسائد والتنجيد" },
+    "description": {
+      "en": "Sew lined curtains, cushion covers, and re-cover simple dining chair seats.",
+      "ar": "خياطة الستائر المبطنة وأغطية الوسائد وتجديد تنجيد مقاعد الكراسي."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "sewing-machines",
+    "parentSlug": "sewing",
+    "icon": "cog",
+    "name": { "en": "Sewing Machine Care", "ar": "صيانة ماكينات الخياطة" },
+    "description": {
+      "en": "Thread, set tension, clean lint, oil moving parts, and choose the right needles.",
+      "ar": "لضم الخيوط وضبط الشد وتنظيف الوبر وتزييت الأجزاء واختيار الإبر المناسبة."
+    },
+    "sort": 4
+  },
+
+  {
+    "slug": "food",
+    "parentSlug": null,
+    "icon": "utensils",
+    "name": { "en": "Food Preservation & Craft", "ar": "حفظ الأغذية والتصنيع الغذائي" },
+    "description": {
+      "en": "Preserve harvests, ferment, bake, and process household foods hygienically.",
+      "ar": "حفظ المحاصيل والتخمير والخبز وتصنيع الأغذية المنزلية بمعايير صحية."
+    },
+    "sort": 14
+  },
+  {
+    "slug": "food-preserving",
+    "parentSlug": "food",
+    "icon": "cooking-pot",
+    "name": { "en": "Pickling, Jams & Bottling", "ar": "التخليل والمربيات والتعليب" },
+    "description": {
+      "en": "Sterilise jars and prepare pickles, jams, tomato paste, and preserved olives safely.",
+      "ar": "تعقيم المرطبانات وتحضير المخللات والمربيات وصلصة البندورة والزيتون بأمان."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "food-drying",
+    "parentSlug": "food",
+    "icon": "sun",
+    "name": { "en": "Drying & Dehydration", "ar": "التجفيف وحفظ الأعشاب" },
+    "description": {
+      "en": "Dry herbs, figs, tomatoes, and spices cleanly for long-term storage.",
+      "ar": "تجفيف الأعشاب والتين والبندورة والبهارات بنظافة للتخزين طويل الأمد."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "food-dairy-fermentation",
+    "parentSlug": "food",
+    "icon": "flask-conical",
+    "name": { "en": "Dairy & Fermentation", "ar": "الألبان والتخمير" },
+    "description": {
+      "en": "Make yoghurt, labneh, white cheese, and fermented foods with clean temperature control.",
+      "ar": "صناعة اللبن واللبنة والجبن الأبيض والأغذية المخمرة بضبط دقيق للحرارة والنظافة."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "food-baking",
+    "parentSlug": "food",
+    "icon": "utensils",
+    "name": { "en": "Bread & Baking", "ar": "الخبز والمعجنات" },
+    "description": {
+      "en": "Measure hydration, knead, ferment dough, and bake consistent flatbreads and loaves.",
+      "ar": "ضبط نسب الماء والعجن والتخمير وخبز الأرغفة والمعجنات بنتائج ثابتة."
+    },
+    "sort": 4
+  },
+
+  {
+    "slug": "landscaping",
+    "parentSlug": null,
+    "icon": "trees",
+    "name": { "en": "Landscaping & Outdoors", "ar": "تنسيق الحدائق والمساحات الخارجية" },
+    "description": {
+      "en": "Design and build paths, borders, shade, lawns, and outdoor water features.",
+      "ar": "تصميم وبناء الممرات والأحواض والتظليل والمسطحات الخضراء الخارجية."
+    },
+    "sort": 15
+  },
+  {
+    "slug": "landscaping-hardscape",
+    "parentSlug": "landscaping",
+    "icon": "brick-wall",
+    "name": { "en": "Pathways, Paving & Edging", "ar": "الممرات والرصف والحواف" },
+    "description": {
+      "en": "Compact bases and lay pavers, gravel paths, and stone garden borders.",
+      "ar": "دك القواعد وتركيب البلاط الخارجي وممرات الحصى وحواف الحجارة."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "landscaping-lawns-planting",
+    "parentSlug": "landscaping",
+    "icon": "trees",
+    "name": { "en": "Lawns, Trees & Hedges", "ar": "العشب والأشجار والأسوار النباتية" },
+    "description": {
+      "en": "Establish drought-tolerant groundcovers, ornamental trees, and tidy hedges.",
+      "ar": "زراعة الغطاء النباتي المقاوم للجفاف وأشجار الزينة والأسوار النباتية."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "landscaping-fencing-shade",
+    "parentSlug": "landscaping",
+    "icon": "shield",
+    "name": { "en": "Fences, Walls & Shade", "ar": "الأسوار والجدران والتظليل" },
+    "description": {
+      "en": "Set fence posts, build low retaining edges, and anchor shade sails securely.",
+      "ar": "تثبيت أعمدة السياج وبناء الحواف الاستنادية وشد أشرعة التظليل بأمان."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "landscaping-outdoor-drainage",
+    "parentSlug": "landscaping",
+    "icon": "cloud-rain",
+    "name": { "en": "Yard Drainage & Lighting", "ar": "تصريف الساحات والإنارة الخارجية" },
+    "description": {
+      "en": "Grade runoff away from walls and install low-voltage garden pathway lights.",
+      "ar": "توجيه مياه الأمطار بعيداً عن الجدران وتركيب إنارة الممرات منخفضة الجهد."
+    },
+    "sort": 4
+  },
+
+  {
+    "slug": "home-maintenance",
+    "parentSlug": null,
+    "icon": "house",
+    "name": { "en": "Home Maintenance", "ar": "الصيانة المنزلية العامة" },
+    "description": {
+      "en": "Handle everyday painting, wall mounting, sealing, locks, and window repairs.",
+      "ar": "تنفيذ أعمال الدهان والتعليق على الجدران والعزل والأقفال وإصلاح النوافذ."
+    },
+    "sort": 16
+  },
+  {
+    "slug": "home-maintenance-painting",
+    "parentSlug": "home-maintenance",
+    "icon": "paint-roller",
+    "name": { "en": "Interior & Exterior Painting", "ar": "الدهان الداخلي والخارجي" },
+    "description": {
+      "en": "Fill cracks, prime surfaces, cut clean edges, and roll even paint coats.",
+      "ar": "معالجة التشققات وتأسيس الجدران وتحديد الحواف وطلاء طبقات متجانسة."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "home-maintenance-mounting",
+    "parentSlug": "home-maintenance",
+    "icon": "hammer",
+    "name": { "en": "Wall Mounting & Anchors", "ar": "التعليق والتثبيت على الجدران" },
+    "description": {
+      "en": "Choose the right plugs and anchors for masonry, plaster, or hollow walls.",
+      "ar": "اختيار المسامير والخوابير المناسبة للجدران الخرسانية والجبسية والمفرغة."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "home-maintenance-sealing",
+    "parentSlug": "home-maintenance",
+    "icon": "droplet",
+    "name": { "en": "Caulking, Sealing & Drafts", "ar": "السيليكون والعزل وسد الفراغات" },
+    "description": {
+      "en": "Replace bathroom silicone, fit weatherstripping, and seal window frames.",
+      "ar": "تبديل سيليكون الحمامات وتركيب عوازل الهواء وسد فراغات النوافذ والأبواب."
+    },
+    "sort": 3
+  },
+  {
+    "slug": "home-maintenance-locks-hardware",
+    "parentSlug": "home-maintenance",
+    "icon": "lock",
+    "name": { "en": "Locks, Handles & Windows", "ar": "الأقفال والمقابض والنوافذ" },
+    "description": {
+      "en": "Replace door cylinders, tighten handles, and service sliding window rollers.",
+      "ar": "تبديل أسطوانات الأقفال وتثبيت المقابض وصيانة عجلات النوافذ المنزلقة."
+    },
+    "sort": 4
+  }
+]

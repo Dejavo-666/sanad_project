@@ -1,0 +1,16 @@
+| # | File | Action | What changed | Why |
+|---|---|---|---|---|
+| 1 | `projects/sanad/product/package.json` | changed | Added the four fontsource font packages at 5.3.1 in alphabetical dependency order. | Bundle the five Arabic fonts as required. |
+| 2 | `projects/sanad/product/package-lock.json` | changed | Added the four fontsource dependency entries and matching `node_modules/@fontsource/*` lock entries with version, resolved URL, integrity, OFL-1.1 license, and funding. | Keep the lockfile consistent for `npm ci`. |
+| 3 | `projects/sanad/product/src/modules/preferences/fonts.ts` | created | Added the five-font table, font id type, default, cookie name, and strict `parseArabicFont` parser. | Single shared source of truth for Arabic font ids and CSS families. |
+| 4 | `projects/sanad/product/src/modules/preferences/components/ArabicFontPicker.tsx` | created | Added the Arabic font radio picker with per-font labels, default badge, live Arabic preview, error handling, API call, and `router.refresh()`. | Let users pick an Arabic font on the profile page with live preview. |
+| 5 | `projects/sanad/product/src/app/api/preferences/arabic-font/route.ts` | created | Added authenticated POST route validating the five font ids and setting the one-year `sanad_ar_font` cookie. | Persist the chosen font per device. |
+| 6 | `projects/sanad/product/src/app/[locale]/layout.tsx` | changed | Imported the required font weight CSS for all five fonts, read the font cookie, and set `data-ar-font` on `<html>`. | Apply the saved font on every page and load only used font files. |
+| 7 | `projects/sanad/product/src/app/globals.css` | changed | Added `--font-arabic`, updated `--font-sans` to use it after IBM Plex Sans, and added per-font `html[data-ar-font]` overrides. | Switch Arabic typography while keeping Latin text in IBM Plex Sans. |
+| 8 | `projects/sanad/product/src/modules/accounts/components/ProfileView.tsx` | changed | Imported the picker and translations and added a dedicated Arabic font section. | Show the picker on the profile page in both locales. |
+| 9 | `projects/sanad/product/messages/en/preferences.json` | created | Added English title, help line, default mark, error line, and preview sentence. | Provide the English UI text for the preference. |
+| 10 | `projects/sanad/product/messages/ar/preferences.json` | created | Added Arabic title, help line, default mark, error line, and preview sentence. | Provide the Arabic UI text for the preference. |
+| 11 | `projects/sanad/product/tests/unit/preferences/fonts.test.ts` | created | Added unit tests for the five accepted ids, fallback cases, metadata, default, and cookie name. | Cover `parseArabicFont` behavior required by the task. |
+| 12 | `projects/sanad/product/tests/e2e/font-choice.spec.ts` | created | Added Playwright test for default Cairo, selecting Tajawal, persisted choice after reload, and fallback without the cookie. | Verify the browser flow and computed font family. |
+| 13 | `.handoff/REPORT.md` | created | Wrote the hand-off report with summary, steps, check results, and limitations. | Required hand-off document. |
+| 14 | `.handoff/LOGBOOK.md` | created | Wrote this file. | Required hand-off logbook. |

@@ -1,0 +1,148 @@
+{
+  "overview": {
+    "goal": "Plant a tomato seedling in a raised garden bed so it establishes strong roots.",
+    "finalResult": "The seedling sits upright in a prepared hole, watered in and supported, with a clear ring of space around the stem.",
+    "howItWorks": "The bed is checked and watered, a hole is dug, the seedling is set at the right depth, backfilled and watered again.",
+    "difficulty": 1,
+    "timeMinutes": [20, 30],
+    "experience": "A first-time gardener can do this with a hand trowel.",
+    "limitations": ["Check your local planting season and any frost warnings before planting outside."]
+  },
+  "tools": [
+    {
+      "key": "hand_trowel",
+      "name": "Hand trowel",
+      "group": "essential",
+      "purpose": "Digs the planting hole and moves soil around the roots.",
+      "why": "A trowel makes a hole the right size without cutting roots.",
+      "alternatives": ["A small garden spade"],
+      "buyingTips": "Choose one with a sturdy handle and a scoop that feels comfortable in your hand."
+    },
+    {
+      "key": "watering_can",
+      "name": "Watering can",
+      "group": "essential",
+      "purpose": "Waters the seedling gently without washing the soil away.",
+      "why": "A gentle rose spreads water evenly around the roots.",
+      "alternatives": ["A clean bottle with a few small holes in the cap"],
+      "buyingTips": "Pick a can with a fine rose so water does not dig a hole in the soil."
+    }
+  ],
+  "materials": [
+    {
+      "key": "tomato_seedling",
+      "name": "Tomato seedling",
+      "group": "material",
+      "quantity": "1",
+      "unit": "seedling",
+      "note": "One seedling is planted in this hole; spacing depends on the variety label."
+    },
+    {
+      "key": "compost",
+      "name": "Compost",
+      "group": "additional",
+      "quantity": "1",
+      "unit": "handful",
+      "note": "One handful mixed into the soil around the roots gives a gentle start."
+    }
+  ],
+  "preparation": {
+    "workspace": ["Choose a sunny spot in the raised bed with space for the plant to grow."],
+    "inspect": ["Check the bed soil is moist and free of large stones and rubbish."],
+    "isolate": ["Turn off any drip irrigation line before digging so you do not damage the tube or waste water."],
+    "precautions": ["Wear gloves and wash your hands after handling soil."],
+    "checkBefore": ["Read the seedling label for the expected spacing and planting depth."],
+    "unsuitableIf": ["Stop if the soil is waterlogged or frozen, or if frost is forecast."]
+  },
+  "steps": [
+    {
+      "key": "prepare_bed",
+      "title": "Prepare the bed and water the soil",
+      "goal": "Make the planting spot ready and check the irrigation line is off.",
+      "kind": "prepare",
+      "toolKeys": ["watering_can"],
+      "materialKeys": [],
+      "instructions": ["Turn off the irrigation tap and check that no water is running from the drippers in the bed.", "Loosen the top soil gently with your hand or trowel and water the spot lightly so it is moist but not muddy."],
+      "observe": "Check that the soil crumbles easily in your hand.",
+      "doneWhen": "The irrigation is off and the planting spot is evenly moist.",
+      "mistakes": ["Digging in dry dusty soil so it collapses back into the hole."],
+      "problems": [{"sign": "Water keeps running", "cause": "The irrigation tap is not closed.", "action": "Close the correct tap and check again.", "stop": false}],
+      "warnings": ["Do not dig near buried irrigation tubes."],
+      "photoCheck": "Photograph the moist prepared spot before digging.",
+      "visualHint": "The prepared spot sits in full sun with the drip line beside it.",
+      "factIds": []
+    },
+    {
+      "key": "dig_hole",
+      "title": "Dig the planting hole",
+      "goal": "Make a hole deep enough for the root ball.",
+      "kind": "work",
+      "toolKeys": ["hand_trowel"],
+      "materialKeys": ["compost"],
+      "instructions": ["Dig a hole in the centre of the spot using the trowel, making it a little wider than the seedling pot and as deep as the pot.", "Put a handful of compost in the bottom and mix it lightly with the loose soil."],
+      "observe": "Check the hole depth by setting the pot beside it.",
+      "doneWhen": "The hole is deep enough that the pot top will sit level with the bed surface.",
+      "mistakes": ["Making the hole too shallow so roots are exposed."],
+      "problems": [{"sign": "Hole fills with water", "cause": "Soil is waterlogged.", "action": "Stop and choose a drier spot or wait for the soil to drain.", "stop": true}],
+      "warnings": ["Keep the trowel away from your feet and face."],
+      "photoCheck": "Photograph the empty hole with the seedling pot beside it.",
+      "visualHint": "The hole is about as wide as the pot and reaches its full depth.",
+      "factIds": []
+    },
+    {
+      "key": "plant_seedling",
+      "title": "Plant the seedling",
+      "goal": "Set the seedling upright and firm the soil around its roots.",
+      "kind": "work",
+      "toolKeys": ["hand_trowel"],
+      "materialKeys": ["tomato_seedling", "compost"],
+      "instructions": ["Water the seedling pot before removing it, then ease the plant out while supporting the root ball with your fingers.", "Set the root ball in the hole so the stem is upright and the soil level matches the pot level, then fill around it with soil and press gently."],
+      "observe": "Check that the stem is straight and no roots are left exposed.",
+      "doneWhen": "The seedling stands upright and the soil is firm but not packed hard.",
+      "mistakes": ["Burying the stem too deep or leaving the root ball sticking out."],
+      "problems": [{"sign": "Root ball breaks apart", "cause": "Pot was dry or removed roughly.", "action": "Gather the roots together, replant immediately and water well.", "stop": false}],
+      "warnings": ["Handle the stem by the root ball, not by the top leaves."],
+      "photoCheck": "Photograph the planted seedling from the side.",
+      "visualHint": "The top of the root ball is level with the surrounding soil.",
+      "factIds": []
+    },
+    {
+      "key": "water_and_check",
+      "title": "Water in and check the plant",
+      "goal": "Settle the soil around the roots and check the plant is stable.",
+      "kind": "test",
+      "toolKeys": ["watering_can"],
+      "materialKeys": [],
+      "instructions": ["Water slowly around the base of the seedling with the watering can until the soil settles, then refill any low spots with a little soil.", "Check that the plant stands upright and place a small cane beside it if it leans, tying loosely with soft string."],
+      "observe": "Look for the plant leaning or roots showing after watering.",
+      "doneWhen": "The soil is settled, no roots are exposed and the plant stays upright.",
+      "mistakes": ["Pouring water hard onto the leaves and knocking the plant over."],
+      "problems": [{"sign": "Plant leans after watering", "cause": "Soil is loose around the root ball.", "action": "Firm the soil gently and add a cane support.", "stop": false}],
+      "warnings": ["Do not tie string tightly around the stem."],
+      "photoCheck": "Photograph the watered seedling standing upright.",
+      "visualHint": "The stem is upright with a small ring of watered soil around it.",
+      "factIds": []
+    }
+  ],
+  "troubleshooting": [
+    {"problem": "Seedling wilts after planting", "common": true, "signs": "Leaves droop in the afternoon.", "causes": ["Roots are dry.", "Too much sun right after planting."], "diagnose": ["Check the soil just below the surface with your finger."], "fix": ["Water gently at the base and shade the plant for a day if the sun is strong."]},
+    {"problem": "Plant leans over", "common": true, "signs": "The stem is at an angle.", "causes": ["Loose soil around roots."], "diagnose": ["Check whether the root ball moves when touched."], "fix": ["Firm the soil gently and add a small cane support."]},
+    {"problem": "Leaves turn yellow", "common": true, "signs": "Lower leaves look pale.", "causes": ["Too much water.", "Too little food."], "diagnose": ["Check soil moisture and read the feeding guidance on the plant label."], "fix": ["Let the surface dry slightly and follow the label for feeding."]},
+    {"problem": "Snails or slugs eat leaves", "common": true, "signs": "Holes and shiny trails on leaves.", "causes": ["Pests coming out at night."], "diagnose": ["Look near the bed at dusk."], "fix": ["Remove pests by hand, use a barrier around the bed and keep the area tidy."]},
+    {"problem": "White powdery spots on leaves", "common": false, "signs": "A white dust appears on upper leaves.", "causes": ["Damp air and poor airflow."], "diagnose": ["Check spacing and how crowded the bed is."], "fix": ["Improve airflow, avoid wetting leaves and remove badly affected leaves."]},
+    {"problem": "Cracked fruit before picking", "common": false, "signs": "Tomatoes split on the plant.", "causes": ["Soil drying out and then being flooded."], "diagnose": ["Check whether watering is uneven."], "fix": ["Water steadily and evenly; handle surrounding plants carefully."], "professionalWhen": "Ask your local agricultural extension office if a disease spreads quickly across the bed."}
+  ],
+  "finalCheck": {
+    "checklist": [{"key": "upright", "text": "The seedling stands upright with no exposed roots."}, {"key": "watered", "text": "The soil around the roots is moist and settled."}, {"key": "irrigation", "text": "The irrigation line is turned back on only after planting is complete."}],
+    "tests": ["Check the soil at the base with your finger and confirm the plant is stable."],
+    "expected": ["Soil is moist a finger deep and the plant stays upright."],
+    "wrongSigns": ["Very dry soil, exposed roots or a leaning stem."],
+    "maintenance": ["Water regularly at the base, keep the area weed-free and check the support as the plant grows."],
+    "professionalInspection": "Ask a local extension service if pests or disease spread quickly."
+  },
+  "emergency": {
+    "stopSigns": ["Water floods the bed from a broken irrigation fitting."],
+    "actions": ["Turn off the irrigation tap, move people away from the water and repair or call an irrigation technician."]
+  },
+  "sources": []
+}

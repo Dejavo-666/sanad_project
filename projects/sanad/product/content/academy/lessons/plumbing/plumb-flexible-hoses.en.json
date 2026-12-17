@@ -1,0 +1,201 @@
+{
+  "minutes": 14,
+  "recap": "In Level 1 you learned to recognise supply pipe materials and choose smooth-jaw spanners with a counter-hold wrench. You also learned that swivel nuts on braided hoses seal via internal rubber washers rather than PTFE thread tape.",
+  "objectiveBlocks": [0, 2],
+  "intro": "Flexible braided supply hoses connect wall angle valves to basin mixers, kitchen taps, toilet cisterns, and washing machines. Because they remain under continuous supply pressure behind closed cupboards, a bursting braided hose is one of the fastest causes of severe household flooding. Spotting ageing hoses early and replacing them cleanly without twisting the body prevents costly water damage.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How a braided hose is built and signs it is nearing failure",
+      "body": "Just like a shower hose, a braided supply connector consists of a flexible inner rubber or cross-linked polymer tube wrapped in a protective stainless-steel wire braid and crimped onto brass end fittings. The steel braid protects the rubber core from swelling under pressure and rubbing against cupboard edges—it is not watertight by itself.\n\nInspect every visible flexible hose under sinks and behind toilets at least twice a year with a bright torch. Replace a hose promptly if you notice orange rust speckles or brown discolouration on the steel braid (often caused by dampness or bleach fumes stored inside sink cabinets), frayed wire strands sticking out, bulges or sharp kinks where the hose was bent too tightly, greenish verdigris crust around the crimped metal ferrule, or dampness staining a dry tissue wipe. Even if a hose looks tidy on the outside, many manufacturers advise preventive replacement after years of service—check the product tag or manufacturer guidance."
+    },
+    {
+      "type": "text",
+      "heading": "Matching hose length, end fittings, and seal types before removal",
+      "body": "Flexible connectors come in several distinct end configurations. Under a bathroom basin or kitchen mixer, one end typically has a female hex swivel nut (sealing via a flat rubber washer onto the wall angle valve), while the upper end screwing into the mixer body is often a slender male threaded tail sealed with one or two small rubber O-rings. Toilet cistern connectors commonly use female swivel nuts at both ends, sometimes with an elbow bend on one end for tight spaces.\n\nChoosing the right length is just as important as matching thread size. A hose that is too short pulls taut against its crimps and stresses the seals; a hose far too long coils sharply and kinks inside a crowded cupboard. Measure the smooth curved route from valve to fixture in centimetres, pick a replacement that forms a gentle, relaxed curve without sharp bends, and always verify drinking-water certification markings on the label."
+    },
+    {
+      "type": "order",
+      "heading": "Replacing a braided supply hose safely without twisting",
+      "items": [
+        "Clear cleaning bottles from the cabinet, place a shallow bucket and old towel beneath the valve, close the local angle valve firmly, and open the tap above to release line pressure completely.",
+        "Hold the wall angle valve steady with a back-up spanner while loosening the lower swivel nut with a smooth-jaw adjustable spanner; let residual water drain neatly into the bucket.",
+        "Unscrew the upper end carefully (hand-tightening mixer tails into the tap base only, never wrenching thin O-ring tails hard) and take the removed hose to the supplier to confirm exact length and thread match.",
+        "Inspect the new hose ends to verify clean flat rubber washers or intact O-rings are seated squarely—apply no PTFE thread tape onto parallel washer-sealed threads.",
+        "Start both ends smoothly by hand so the hose lies in a natural curve with zero twist, hold the valve body with a counter-hold spanner while snugging the swivel nut firmly (without crushing the washer), then reopen the angle valve slowly and wipe every joint with dry tissue paper."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close view under a sink of two smooth-jaw spanners, one steadying the wall angle valve while the other loosens the braided hose swivel nut, bucket below, dry hands.", "alt": "Two spanners loosening a braided hose nut." } },
+        { "step": 4, "picture": { "brief": "Close view under a sink of a new braided hose hanging in a gentle untwisted curve between the angle valve and tap tail, dry hand snugging the swivel nut.", "alt": "New braided hose in a smooth curve under a sink." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never store open bleach bottles, pool chlorine, or strong acid cleaners directly underneath stainless-steel braided supply hoses. Corrosive chemical fumes pit stainless wire braiding rapidly, causing hoses to burst suddenly with no prior dripping."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Hold the angle valve motionless with a second spanner while tightening the braided hose swivel nut.",
+        "Keep the hose body straight and untwisted as you turn only the free-spinning swivel nut.",
+        "Route the hose in a gentle natural arc with ample clearance from sharp shelf edges and cabinet hinges."
+      ],
+      "bad": [
+        "Letting the entire hose twist like a wrung-out towel while tightening the nut, which weakens the crimped collars.",
+        "Reusing an old rusted or kinked braided hose when installing a brand-new tap or toilet fill valve.",
+        "Cranking a thin male mixer tail into the tap body with pliers until the brass snaps off inside."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Correct relaxed curve versus kinked or twisted hose",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            { "id": "r_tap", "label": "Fixture inlet tail", "kind": "outlet" },
+            { "id": "r_arc", "label": "Gentle untwisted curve", "kind": "part" },
+            { "id": "r_val", "label": "Valve held by spanner", "kind": "control" }
+          ],
+          "edges": [
+            { "from": "r_val", "to": "r_arc", "kind": "water" },
+            { "from": "r_arc", "to": "r_tap", "kind": "water" }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            { "id": "w_tap", "label": "Stressed fixture thread", "kind": "outlet" },
+            { "id": "w_kink", "label": "Sharp kink or twist", "kind": "part" },
+            { "id": "w_val", "label": "Rotated wall valve", "kind": "control" }
+          ],
+          "edges": [
+            { "from": "w_val", "to": "w_kink", "kind": "water" },
+            { "from": "w_kink", "to": "w_tap", "kind": "water" }
+          ]
+        },
+        "reason": "A relaxed curve with zero twist protects the inner tube and crimped ends from premature bursting.",
+        "notes": {
+          "r_arc": "Choose length so the hose bows gently.",
+          "w_kink": "Sharp folds restrict flow and split rubber."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Checking washer compression and hot-line durability after fitting",
+      "body": "After reopening the angle valve slowly, check both ends twice: first immediately under static pressure with the tap closed, and a second time after running hot water through the hot hose for a few minutes. Warmth slightly softens rubber seals and reveals any nut that needs a tiny additional nudge. Always brace the valve body again with your counter-hold spanner before giving any extra turn.\n\nIf you find a hose connected directly to an old rusted steel valve that cannot be held safely without moving the pipe inside the wall, or if a washing-machine inlet hose connects to a stripped plastic appliance thread, pause and have the valve or mating fitting replaced cleanly rather than forcing a new hose onto damaged threads."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Braided supply hose",
+          "original": "Flexible braided connector",
+          "meaning": "A pressure-rated flexible water connector with an inner rubber or polymer core reinforced by an outer braided steel jacket."
+        },
+        {
+          "term": "Crimped ferrule",
+          "original": "Hose crimp sleeve",
+          "meaning": "The compressed metal collar that permanently clamps the braided hose core onto its brass end fitting."
+        },
+        {
+          "term": "Mixer tail",
+          "original": "Monobloc flexi tail",
+          "meaning": "The narrow male-threaded, O-ring-sealed end of a basin or kitchen mixer hose that screws hand-tight up into the tap body."
+        },
+        {
+          "term": "Swivel nut",
+          "original": "Captive swivel nut",
+          "meaning": "A free-turning female hex nut captured behind a flange on the hose end so it tightens without twisting the hose body."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Inspect under-sink and toilet braided hoses regularly for rust speckles, frayed braiding, kinks, green crust, or dampness.",
+    "Never store open bleach or harsh acid cleaners directly beneath stainless-steel braided hoses.",
+    "Hold the angle valve with a back-up spanner, keep the hose untwisted in a gentle curve, and seal via flat rubber washers—no PTFE tape.",
+    "Check every new hose twice with dry tissue: once cold under static pressure and again after running warm water."
+  ],
+  "exercise": {
+    "title": "Inspect every braided supply hose in your home",
+    "steps": [
+      "Take a bright torch and dry paper towels and inspect every flexible supply hose under the kitchen sink, bathroom basins, behind toilets, and behind your washing machine.",
+      "Look closely for rust spots, frayed wire strands, kinks, twisted braids, dampness, or chemical cleaning bottles stored directly beneath the hoses.",
+      "Move any bleach or corrosive chemical cleaners to a ventilated shelf well away from metal braided supply lines.",
+      "Record the condition and approximate route of every hose in your household plumbing log, flagging any ageing, rusted, or kinked hose for prompt replacement."
+    ],
+    "doneWhen": "You have inspected every accessible braided supply hose in your home, relocated corrosive cleaners away from hoses, and logged any worn connectors needing replacement.",
+    "safety": [
+      "Do not loosen any hose nut unless you have first shut off and verified isolation at the angle valve.",
+      "Watch for sharp broken steel braid wires—wear light work gloves if handling a frayed old hose.",
+      "Keep electrical cords and under-sink sockets completely clear of damp hoses or buckets."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "While inspecting under the kitchen sink with a torch, you see scattered orange rust dots and a couple of frayed wire strands on the braided cold-water hose, though it is not dripping yet. What should you do?",
+      "options": [
+        "Isolate and replace the hose promptly before the weakened braid lets the core burst",
+        "Wrap self-amalgamating tape tightly over the frayed patch to reinforce the jacket",
+        "Wipe the rust off with a lightly oiled cloth and recheck the hose during next year's audit",
+        "Close the angle valve halfway so lower operating pressure extends the hose's remaining life"
+      ],
+      "answer": 0,
+      "explanation": "Rust speckles and frayed braiding indicate corroded reinforcement; the pressurised rubber core can burst suddenly without warning."
+    },
+    {
+      "id": "q2",
+      "question": "Why can storing open bottles of bleach or acid toilet cleaners directly beneath under-sink braided hoses cause sudden plumbing floods?",
+      "options": [
+        "Chemical spills dissolve the PTFE tape wrapped around the wall angle valve",
+        "Vapours dry out the flat rubber washer inside the swivel nut until it shrinks away",
+        "Fumes react with brass nuts and loosen the swivel threads gradually from vibration",
+        "Corrosive fumes pit stainless wire braiding until the hose fails under pressure"
+      ],
+      "answer": 3,
+      "explanation": "Chlorine and acid fumes attack stainless steel braiding through stress corrosion, leading to unexpected hose bursts."
+    },
+    {
+      "id": "q3",
+      "question": "What is the proper way to tighten the slender male O-ring tail of a monobloc flexible hose up into the base of a mixer tap?",
+      "options": [
+        "Grip the crimped steel ferrule with adjustable pliers and turn half a turn past snug",
+        "Screw it smoothly hand-tight so the O-rings seal without snapping the thin stem",
+        "Wrap two turns of PTFE tape across the O-ring grooves and tighten with a spanner",
+        "Hold the braided sleeve with cloth-wrapped pliers and tighten until it binds firm"
+      ],
+      "answer": 1,
+      "explanation": "Monobloc mixer tails seal with small O-rings and are designed to be screwed in hand-tight only; wrenching risks snapping the slender stem."
+    },
+    {
+      "id": "q4",
+      "question": "When choosing the length of a replacement braided supply hose, why is a slightly relaxed curve better than either a tight stretch or a sharp coiled loop?",
+      "options": [
+        "A relaxed curve collects grit at its low point before it reaches the tap",
+        "A straight taut hose transmits water-hammer banging directly into the ceramic basin",
+        "A tight stretch strains the crimps, while a sharp coil kinks the inner tube",
+        "Long coiled loops drop water temperature noticeably before hot water reaches the spout"
+      ],
+      "answer": 2,
+      "explanation": "Matching the smooth curve distance avoids both tensile pull on the crimps and sharp kinks that cause premature splits."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you inspect a newly fitted hot-water braided hose a second time after running hot water through the tap for a few minutes?",
+      "options": [
+        "Warmth softens the rubber washer and can reveal a faint weep missed while cold",
+        "Running hot water flushes trapped air bubbles that temporarily block small leaks",
+        "Hot supply lines carry significantly higher pressure than cold supply lines indoors",
+        "Heat shrinks the braided steel jacket slightly and pulls the swivel nut backward"
+      ],
+      "answer": 0,
+      "explanation": "Checking both cold static pressure and warm running flow confirms the washer stays completely dry across operating temperatures."
+    }
+  ]
+}

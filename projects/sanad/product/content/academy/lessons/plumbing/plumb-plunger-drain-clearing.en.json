@@ -1,0 +1,201 @@
+{
+  "minutes": 12,
+  "recap": "In the previous lesson you learned how to remove, rinse, and refit a sink P-trap safely while avoiding harsh caustic drain chemicals. You also saw that when a trap is clean yet water still backs up, the blockage lies further down the branch line.",
+  "objectiveBlocks": [0, 2, 6],
+  "intro": "A simple rubber plunger is one of the fastest, cleanest ways to dislodge soft clogs in sinks, showers, toilets, and floor drains—yet many people use the wrong shape of plunger or pump air instead of water. Matching the right cup to the fixture and sealing off side openings turns gentle hydraulic pushes into a reliable first-line unblocking method.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Choosing a flat cup plunger versus a flanged toilet plunger",
+      "body": "Not all plungers are built for the same opening. A standard cup plunger has a flat rubber rim shaped like half a hollow ball; it seals best on flat surfaces around kitchen sinks, bathroom basins, bathtub outlets, and flat floor-drain grilles. Trying to seal a flat cup inside the curved bottom chute of a toilet bowl usually fails and splashes water everywhere.\n\nA toilet plunger (flange plunger) adds a soft fold-out rubber funnel beneath the main bell. That extended sleeve tucks snugly into the curved outlet throat of a toilet pan to build real pressure against a paper clog. You can also fold the flange inward to use it on a flat basin in a pinch—though keeping one dedicated plunger for toilets and a separate clean cup plunger for sinks is far more hygienic."
+    },
+    {
+      "type": "text",
+      "heading": "Why water—not air—and sealed overflows do the real work",
+      "body": "Plungers clear blockages by pushing and pulling a solid column of water back and forth against the plug until it breaks apart. Air compresses like a spring and absorbs your effort, whereas water transfers force directly to the obstruction. That is why a plunger needs enough standing water in the basin or bowl to submerge the rubber cup completely.\n\nJust as important, any second opening connected to the same drain—such as the small overflow slot near the top rim of a bathroom basin, the second bowl of a double kitchen sink, or a bathtub overflow plate—gives pressure an easy escape route. Unless you block that overflow tightly with a wet folded cloth or have a helper hold a drain plug down in the twin sink, pumping simply pushes air and water harmlessly out of the side hole instead of budging the clog."
+    },
+    {
+      "type": "order",
+      "heading": "Plunging a blocked sink, shower, or toilet effectively",
+      "items": [
+        "Confirm no caustic chemical drain opener is sitting in the water, wear rubber gloves, and remove any loose hair strainer or lift-out stopper from the drain mouth.",
+        "Seal nearby connected openings tightly: press a wet folded rag firmly against a basin overflow slot, or hold the plug shut in the second bowl of a double kitchen sink.",
+        "Make sure there is enough water in the fixture to cover the rubber cup fully, then angle the plunger sideways as you lower it so air bubbles escape and the bell fills with water.",
+        "Seat the rim squarely over the drain opening and pump briskly up and down with steady, controlled strokes—keeping the rim sealed—then pull the plunger sharply upward on the last stroke to tug the loosened plug free.",
+        "Watch whether the water swirls away cleanly; repeat two or three gentle cycles if needed, and once clear, flush the line with plenty of hot tap water (not boiling) from the faucet."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close view of a gloved hand pressing a folded wet cloth firmly over the overflow slot of a white basin beside a small red plunger resting on the rim.", "alt": "Gloved hand sealing a basin overflow with a wet cloth." } },
+        { "step": 3, "picture": { "brief": "Close view of gloved hands holding a red rubber plunger seated squarely over a sink drain with the cup filled with water, steady downward stroke.", "alt": "Gloved hands plunging a sink drain." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never plunge a sink or toilet that contains caustic chemical drain cleaner—vigorous plunging can splash burning liquid straight into your face and eyes. Also avoid violent slamming on thin under-sink plastic slip-joint traps, which can pop a loose pipe joint open inside the cupboard; keep a bucket beneath the trap whenever plunging a sink."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Submerge the plunger bell in water and tilt it first to purge trapped air before pumping.",
+        "Block basin overflow holes and twin kitchen sink drains tightly while plunging.",
+        "Fit fine stainless-steel mesh hair and food strainers in every sink and shower drain."
+      ],
+      "bad": [
+        "Using a flat sink cup plunger inside a curved toilet bowl where it cannot form a seal.",
+        "Pouring cooled cooking oil, meat fat, or coffee grounds down the kitchen sink with running water.",
+        "Using the same plunger for toilets and kitchen sinks without strict separation."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Why sealing the overflow focuses plunging force",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            { "id": "r_cup", "label": "Water-filled plunger cup", "kind": "source" },
+            { "id": "r_over", "label": "Overflow sealed by wet rag", "kind": "control" },
+            { "id": "r_clog", "label": "Force hits drain blockage", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "r_cup", "to": "r_over", "kind": "water" },
+            { "from": "r_over", "to": "r_clog", "kind": "water" }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            { "id": "w_cup", "label": "Plunger pushes water down", "kind": "source" },
+            { "id": "w_over", "label": "Open overflow leaks force", "kind": "control" },
+            { "id": "w_clog", "label": "Blockage stays untouched", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "w_cup", "to": "w_over", "kind": "air" },
+            { "from": "w_over", "to": "w_clog", "kind": "water" }
+          ]
+        },
+        "reason": "Blocking the overflow stops pressure from escaping sideways so each stroke moves the clog.",
+        "notes": {
+          "r_over": "A damp rag seals the slot snugly.",
+          "w_over": "Pressure escapes through the open hole."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Preventing clogs with strainers and smart daily habits",
+      "body": "Clearing a blockage is far less pleasant than keeping debris out of the pipe in the first place. Drop an inexpensive removable mesh strainer into every kitchen sink, bathroom basin, and shower floor drain, and empty trapped scraps or hair straight into the bin rather than rinsing them down the rim.\n\nIn the kitchen, wipe oily frying pans with paper towel before washing and pour cooled cooking fats into a sealed jar for household waste—warm grease looks liquid at the sink but solidifies into soap-like fat deposits inside cooler wall pipes. In the bathroom, flush only human waste and ordinary toilet paper; wet wipes, cotton buds, floss, and sanitary products never break down in household pipes and rapidly cause stubborn blockages that a plunger cannot shift. If plunging and cleaning the trap do not restore flow—or if water rises in a nearby shower when you flush a toilet—stop and arrange a hand auger or professional main-line inspection."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Cup plunger",
+          "original": "Flat cup plunger",
+          "meaning": "A flat-rimmed rubber plunger designed to seal over flat sink, basin, bathtub, and floor drain openings."
+        },
+        {
+          "term": "Flange plunger",
+          "original": "Toilet flange plunger",
+          "meaning": "A plunger with an extended rubber funnel sleeve beneath the bell that seals snugly inside curved toilet outlets."
+        },
+        {
+          "term": "Overflow opening",
+          "original": "Basin overflow slot",
+          "meaning": "The upper hole near a sink or bathtub rim connected to the drain that prevents flooding if a tap is left running."
+        },
+        {
+          "term": "Mesh drain strainer",
+          "original": "Basket / mesh strainer",
+          "meaning": "A removable fine metal or silicone screen seated in a drain mouth to catch hair and food scraps before they enter the trap."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Use a flat cup plunger for sinks, basins, tubs, and floor drains, and a separate flanged plunger for toilets.",
+    "Always submerge the cup in water, tilt out trapped air, and seal overflow holes or twin sink drains before pumping.",
+    "Never plunge water containing caustic drain chemicals, and place a bucket under sink slip-joint traps first.",
+    "Fine drain strainers, wiping cooking grease into the bin, and keeping wipes out of toilets prevent most household clogs."
+  ],
+  "exercise": {
+    "title": "Audit household drain strainers and check plunger readiness",
+    "steps": [
+      "Check every kitchen sink, bathroom basin, shower, and floor drain in your home to see which ones have removable mesh strainers and which have overflow slots.",
+      "Inspect any plunger you own and identify whether it is a flat cup type or a flanged toilet type, ensuring toilet and kitchen tools are stored separately.",
+      "Practise positioning a wet folded cloth over a bathroom basin overflow slot and checking how a cup plunger seals flatly around the drain opening with clean water.",
+      "Clear any collected hair or food debris from your existing drain strainers into the rubbish bin and check that the drain swirls freely."
+    ],
+    "doneWhen": "You have inspected all household drains for strainers and overflows, confirmed your plunger type, and verified clean free-flowing drainage.",
+    "safety": [
+      "Wash hands thoroughly and sanitise tools after handling drain strainers or bathroom plungers.",
+      "Never mix plunging with chemical drain cleaners already sitting in a drain.",
+      "Store toilet plungers in a dedicated ventilated holder away from kitchen supplies."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You try plunging a slow bathroom basin, but every push just makes air and water puff loudly out of the small hole near the top rim of the sink. What did you forget to do?",
+      "options": [
+        "Remove the curved P-trap underneath so air can escape from the lower bend",
+        "Seal the basin overflow slot tightly with a wet rag while plunging",
+        "Fill the sink to the rim so the overflow stays submerged",
+        "Hold the cold tap slightly open so fresh water keeps pushing down the drain"
+      ],
+      "answer": 1,
+      "explanation": "An open overflow vents plunging pressure straight back into the room instead of pushing water against the clog."
+    },
+    {
+      "id": "q2",
+      "question": "Why does a flanged plunger work much better inside a toilet bowl than a flat-rimmed cup plunger?",
+      "options": [
+        "Its thicker rubber bell resists folding backward under the extra depth of bowl water",
+        "Its narrow lower cone reaches deep enough to hook paper clogs physically from the trap",
+        "Its double-wall rim vents trapped air out the side without breaking suction",
+        "Its extended rubber funnel sleeve seals snugly inside the curved toilet outlet"
+      ],
+      "answer": 3,
+      "explanation": "A flat rim cannot seal against a curved toilet chute, whereas a fold-out flange fits snugly into the outlet opening."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you submerge a plunger cup in water and tilt it slightly to let trapped air escape before starting to pump?",
+      "options": [
+        "So the rubber rim softens in water and grips glazed porcelain without scratching the bowl",
+        "So sewer gases trapped in the drain cannot bubble back up through the bell during strokes",
+        "Because water does not compress like air and drives your force straight to the clog",
+        "Because a pocket of air inside the cup breaks the seal whenever you pull upward firmly"
+      ],
+      "answer": 2,
+      "explanation": "Trapped air acts like a soft cushion that absorbs strokes, while an incompressible column of water drives the clog loose."
+    },
+    {
+      "id": "q4",
+      "question": "When you flush a downstairs toilet, dirty water gurgles up inside the nearby shower floor drain. What does this symptom tell you?",
+      "options": [
+        "A blockage sits in a shared downstream branch or main drain rather than one trap",
+        "The shower floor trap water seal has evaporated and needs fresh water poured inside",
+        "The toilet cistern flush valve is releasing too much water at once for the bathroom",
+        "Hair inside the removable shower basket is trapping air behind the downstairs toilet"
+      ],
+      "answer": 0,
+      "explanation": "When using one fixture pushes water up another nearby drain, the obstruction lies further down their shared pipe and often requires specialist clearing."
+    },
+    {
+      "id": "q5",
+      "question": "Why does pouring hot liquid cooking oil down the kitchen sink with running tap water still lead to stubborn pipe clogs?",
+      "options": [
+        "Hot grease softens plastic slip-joint washers so the P-trap sags and collects food scraps",
+        "Oil floats on the trap water seal and blocks air from venting the sink drain",
+        "Warm cooking oil reacts with dishwashing soap to etch rough grooves inside smooth PVC pipe",
+        "The oil cools in the wall pipe, hardens into sticky deposits, and narrows the bore"
+      ],
+      "answer": 3,
+      "explanation": "Warm grease travels past the warm sink bowl only to cool and solidify inside the wall pipes, creating dense grease blockages."
+    }
+  ]
+}

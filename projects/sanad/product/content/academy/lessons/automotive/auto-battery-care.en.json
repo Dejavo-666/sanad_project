@@ -1,0 +1,175 @@
+{
+  "minutes": 15,
+  "recap": "In the workshop safety and main car parts lessons, you learned to keep metal tools and jewellery away from battery terminals and saw how the starter battery works alongside the alternator. You also know why bright orange hybrid cables are strict no-touch zones. Now you will learn how to inspect a vehicle's low-voltage starter battery safely and follow the exact jump-lead connection sequence.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A weak or flat starter battery is the single most common reason a healthy car fails to start on a cold morning or after interior lights are left on. Yet car batteries contain corrosive sulphuric acid, produce flammable hydrogen gas while charging, and can deliver huge short-circuit currents that melt metal spanners instantly. Calm inspection and the right jump-starting sequence keep both you and modern onboard computers safe.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Inspecting battery terminals, hold-down clamps, and case condition safely",
+      "body": "Locate the low-voltage starter battery in your owner manual—usually under the bonnet, or in the boot or under a rear seat with remote under-bonnet jump posts. Switch the ignition off, remove rings, watches, and metal jewellery, and wear safety glasses and chemical-resistant gloves.\n\nInspect four items visually first. Check the plastic casing for cracks, acid leaks, or bulging sides—NEVER charge or jump-start a cracked, swollen, or frozen battery. Check the hold-down bracket: a loose battery vibrates over bumps, shattering internal plates and risking a bonnet short circuit.\n\nInspect the red-covered positive (+) post and body-connected negative (-) post. Powdery white, green, or bluish crust is acid corrosion that causes slow cranking. Confirm clamps sit snug, and read any charge-eye window using the top label."
+    },
+    {
+      "type": "text",
+      "heading": "Following the exact jump-lead connection and disconnection sequence",
+      "body": "Read the jump-starting section of BOTH owner manuals first. Many hybrids, EVs, and start-stop cars specify remote jump posts and forbid jump-starting another vehicle; never jump a cracked or frozen battery, and keep sparks and flames far away.\n\nPark the booster car close without bodies touching, set both parking brakes, and switch both ignitions and lights off. Connect POSITIVE first, and make the FINAL negative connection onto a clean unpainted metal engine bracket or earth stud on the dead car—well away from the battery so any final spark cannot ignite invisible hydrogen gas.\n\nRun the booster car gently for a few minutes, then start the flat car. Once running, disconnect in EXACT REVERSE order—revived car earth first, booster negative, booster positive, then revived positive—never letting red and black clamps touch."
+    },
+    {
+      "type": "diagram",
+      "heading": "Safe four-step jump-lead connection order",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "c1", "label": "1. Red to dead positive (+)" },
+          { "id": "c2", "label": "2. Red to booster positive (+)" },
+          { "id": "c3", "label": "3. Black to booster negative (-)" },
+          { "id": "c4", "label": "4. Black to dead metal earth" }
+        ],
+        "notes": {
+          "c1": "Verify plus symbol and red cover first.",
+          "c2": "Keep black clamps clear of metal while clipping.",
+          "c3": "Attach firmly to booster negative post.",
+          "c4": "Use unpainted engine bracket or jump earth stud."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Exact jump-starting connection and removal sequence",
+      "items": [
+        "Check both owner manuals for jump-start approval and remote jump posts, inspect the flat battery for cracks or freezing, switch off both ignitions, and wear safety glasses and gloves.",
+        "Clip the RED clamp onto the positive (+) post or jump terminal of the flat car, then clip the other RED clamp onto the positive (+) post of the booster car.",
+        "Clip the BLACK clamp onto the negative (-) post of the booster car, then clip the final BLACK clamp onto a solid unpainted metal earth stud or engine bracket on the flat car away from the battery.",
+        "Start the booster vehicle and let it run gently for a few minutes before cranking the flat vehicle; stop if the engine does not start after brief tries and seek workshop help.",
+        "With both engines running, disconnect in exact reverse order: black off revived earth point, black off booster negative, red off booster positive, then red off revived positive."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking the owner manual first for dedicated jump terminals, especially on hybrids and cars with boot-mounted batteries.",
+        "Making the fourth and final connection onto a clean unpainted metal earth point away from the dead battery top.",
+        "Keeping red and black clamps separated at all times and disconnecting in exact reverse order.",
+        "Having a battery and charging-system test performed soon after a flat battery to find out why it went flat."
+      ],
+      "bad": [
+        "Clipping the final negative jump lead directly onto the dead battery's negative post where hydrogen gas may collect.",
+        "Connecting red to negative and black to positive, which can instantly blow main fuses and damage expensive control modules.",
+        "Attempting to jump-start a battery that is cracked, leaking acid, or frozen solid in winter.",
+        "Using thin cheap leads that overheat rapidly or letting loose metal jewellery hang over the battery."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Batteries contain corrosive sulphuric acid and can vent explosive hydrogen gas—always wear safety glasses and keep sparks and flames far away. Never touch orange high-voltage hybrid cables when searching for a starter battery, and never jump-start a vehicle if your owner manual prohibits it."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Battery terminal corrosion",
+          "original": "Terminal sulphation / corrosion",
+          "meaning": "Powdery white, green, or bluish crust forming on battery clamps from acid vapour, blocking smooth current flow."
+        },
+        {
+          "term": "Hold-down clamp",
+          "original": "Battery hold-down bracket",
+          "meaning": "The metal bar or foot clamp bolting the battery firmly to its tray so vibration cannot damage internal plates."
+        },
+        {
+          "term": "Remote jump post",
+          "original": "Under-bonnet jump-start terminal",
+          "meaning": "A marked positive terminal and metal earth stud under the bonnet provided when the main battery sits in the boot or under a seat."
+        },
+        {
+          "term": "Reverse polarity",
+          "original": "Reverse-polarity connection",
+          "meaning": "Accidentally connecting positive to negative, which causes severe sparks and can destroy fuses, alternators, and control computers."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always wear safety glasses, remove metal jewellery, and inspect the battery case, hold-down clamp, and terminals before doing anything.",
+    "Never charge or jump-start a cracked, bulging, leaking, or frozen battery, and always check the owner manual for hybrid or remote-post rules.",
+    "Connect jump leads in strict order: dead positive, booster positive, booster negative, then dead car unpainted metal earth away from the battery.",
+    "Remove jump leads in exact reverse order so clamps never touch each other or create sparks near battery vents."
+  ],
+  "exercise": {
+    "title": "Battery location, condition, and jump-point audit",
+    "steps": [
+      "Open your vehicle's owner manual to the Battery and Emergency Jump-Starting pages and confirm where your starter battery or remote jump posts sit.",
+      "With the engine switched off and cold, wear safety glasses and gloves and visually inspect the battery tray, hold-down clamp, case walls, and both terminal covers.",
+      "Identify the positive (+) red-covered post and the factory-specified metal earth point shown in the manual—without clipping any leads or loosening clamps.",
+      "Write down the exact four-step connection sequence and four-step reverse removal sequence on a small card to keep inside your owner manual wallet."
+    ],
+    "doneWhen": "You have visually inspected your battery's physical security and condition and stored a clear, handbook-verified jump-start sequence card in your glovebox.",
+    "safety": [
+      "Remove all rings, watches, and hanging jewellery before leaning over the engine bay.",
+      "Do not disconnect battery cables or clip jump leads during this visual inspection exercise.",
+      "If your car is a hybrid or EV, stay completely away from bright orange cabling and follow only the handbook's low-voltage jump-post diagram."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should the fourth jump-lead clamp attach to an unpainted metal earth point away from the flat battery rather than directly to its negative post?",
+      "options": [
+        "The engine bracket conducts far higher starter current than a lead battery post",
+        "Any final spark stays well clear of the hydrogen gas venting near the battery top",
+        "Clipping directly to the negative post can confuse the alternator voltage gauge",
+        "Connecting to the negative post reverses polarity when the booster engine runs"
+      ],
+      "answer": 1,
+      "explanation": "Lead-acid batteries can vent invisible flammable hydrogen gas; placing the final spark-producing connection on a distant solid earth stud keeps sparks away from the vents."
+    },
+    {
+      "id": "q2",
+      "question": "Before jump-starting a flat car in winter, you see the battery's plastic sides bulging outward and looking frozen. What must you do?",
+      "options": [
+        "Connect jump leads briefly at low idle so gentle charging thaws the electrolyte",
+        "Pour warm water slowly across the top casing before attaching the booster leads",
+        "Do not charge or jump-start it; arrange a professional battery replacement instead",
+        "Remove the battery caps first to relieve pressure before attempting a jump-start"
+      ],
+      "answer": 2,
+      "explanation": "A frozen, swollen, or cracked battery carries a severe risk of violent rupture and acid spray if high current is pushed into it."
+    },
+    {
+      "id": "q3",
+      "question": "In what order should jump leads be disconnected once the flat car is running steadily?",
+      "options": [
+        "Reverse order: revived earth, booster negative, booster positive, revived positive",
+        "Positive leads first: revived positive, booster positive, then both black earth clamps",
+        "Booster car first: remove both clamps on the running donor car before touching the other",
+        "Revived car first: remove both clamps on the revived car together while the donor idles"
+      ],
+      "answer": 0,
+      "explanation": "Removing the revived car's distant earth clamp first immediately breaks the circuit safely away from battery vents and prevents short-circuiting a live positive clamp to metal."
+    },
+    {
+      "id": "q4",
+      "question": "Why is a missing or loose battery hold-down bracket a serious hazard rather than just a rattle?",
+      "options": [
+        "Loose battery cables stop the starter motor solenoid from disengaging at idle",
+        "A tilted battery tray prevents the cooling fan shroud from sealing tightly",
+        "Battery movement triggers false low-charge warnings on the dashboard cluster",
+        "Vibration can break internal plates and let the positive post short to metal"
+      ],
+      "answer": 3,
+      "explanation": "A heavy unsecured battery bounces on bumps, destroying its internal structure and risking a dangerous electrical short against nearby metal."
+    },
+    {
+      "id": "q5",
+      "question": "Why must you consult the owner manual before jump-starting a hybrid car or using one to boost another vehicle?",
+      "options": [
+        "Hybrid starter batteries use reversed red and black cable markings under the hood",
+        "Hybrids often use remote low-voltage jump posts and restrict boosting other cars",
+        "Jump-starting a hybrid requires temporarily isolating the orange traction cables",
+        "Boosting any hybrid automatically resets the regenerative braking hydraulic valves"
+      ],
+      "answer": 1,
+      "explanation": "Hybrid auxiliary batteries are compact and protect sensitive power electronics; following the exact handbook jump-post instructions avoids costly electrical damage and high-voltage hazards."
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "minutes": 15,
+  "recap": "In the four-stroke engine lesson, you learned how combustion drives pistons down and spins the crankshaft smoothly. An engine only produces useful pulling force within a narrow speed band, so it cannot turn the wheels directly from standstill to highway speed. That is why every car relies on a transmission and drivetrain to match engine rotation to the road.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Whether you drive a manual hatchback, a conventional automatic saloon, or an all-wheel-drive utility vehicle, the drivetrain is the mechanical bridge between the spinning engine and the tyres. Knowing what kind of gearbox and wheel-drive layout sits under your car explains why different cars require completely different fluids, tyre-matching rules, and towing precautions.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How manual, conventional automatic, and CVT transmissions transfer torque",
+      "body": "A gearbox adjusts the ratio between engine turns and wheel turns—like bicycle gears that make hill starts easy and flat cruising relaxed. In a manual gearbox, pressing the clutch pedal briefly separates a friction disc from the flywheel so you can select gears by hand smoothly.\n\nA conventional automatic replaces the clutch pedal with a fluid-filled torque converter and planetary gear sets controlled by hydraulic pressure and solenoids. Many modern cars also fit dual-clutch transmissions (automating two internal clutches) or continuously variable transmissions (CVTs), where a metal belt or chain runs across adjustable pulleys with seamless ratios.\n\nBecause internal materials and friction needs differ sharply, never pour standard automatic fluid into a CVT or manual gearbox. Always match the exact transmission type and fluid specification in your owner manual."
+    },
+    {
+      "type": "text",
+      "heading": "Front-wheel, rear-wheel, and all-wheel drive layouts",
+      "body": "Power leaves the gearbox through a differential, which lets the outside wheel spin faster than the inside wheel around corners so tyres do not scrub.\n\nIn front-wheel-drive (FWD) cars, the engine, gearbox, and differential sit compactly in front, driving the front hubs through short axles with rubber-booted CV joints. Because front tyres steer, drive, and do most braking, they wear faster unless rotated.\n\nRear-wheel-drive (RWD) vehicles send power along a central driveshaft to a rear differential. All-wheel-drive (AWD) and four-wheel-drive (4WD) systems add a transfer case or centre coupling driving both axles. AWD vehicles are sensitive to mismatched tyre wear—mixing one new tyre with three worn ones, or towing with two wheels rolling on the road, can damage centre couplings. Always read your manual's towing section before calling recovery."
+    },
+    {
+      "type": "diagram",
+      "heading": "Power flow from engine to driven wheels",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "engine", "label": "Engine crankshaft", "kind": "source" },
+          { "id": "coupling", "label": "Clutch or torque converter", "kind": "control" },
+          { "id": "gearbox", "label": "Transmission gear ratios", "kind": "part" },
+          { "id": "diff", "label": "Differential and drive axles", "kind": "part" },
+          { "id": "wheels", "label": "Driven tyres on road", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "engine", "to": "coupling", "kind": "mechanical" },
+          { "from": "coupling", "to": "gearbox", "kind": "mechanical" },
+          { "from": "gearbox", "to": "diff", "kind": "mechanical" },
+          { "from": "diff", "to": "wheels", "kind": "mechanical" }
+        ],
+        "notes": {
+          "engine": "Supplies steady rotational power.",
+          "coupling": "Connects and disconnects engine smoothly.",
+          "gearbox": "Selects high torque low gears or highway cruise.",
+          "diff": "Allows outer wheel to turn faster in corners.",
+          "wheels": "Matched tyre size protects AWD drivetrains."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "How to identify your vehicle's transmission and towing rules",
+      "items": [
+        "Open your owner manual to the Technical Specifications section and confirm whether the vehicle is manual, conventional automatic, dual-clutch, CVT, or hybrid e-CVT.",
+        "Confirm in the same section whether your vehicle is front-wheel drive, rear-wheel drive, all-wheel drive, or selectable four-wheel drive.",
+        "Turn to the Maintenance Schedule and note whether the transmission, differential, or transfer case lists periodic fluid checks or workshop fluid changes.",
+        "Read the Emergency Towing pages and note whether your vehicle requires a flatbed truck rather than a two-wheel lift.",
+        "Record your transmission type, exact factory fluid code, and towing requirement on your vehicle reference card."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Coming to a complete stop before shifting between Drive and Reverse on an automatic or CVT vehicle.",
+        "Checking the owner manual's towing diagram before calling a roadside recovery truck, especially on AWD or automatic cars.",
+        "Keeping all four tyres matched in size and wear depth on all-wheel-drive vehicles.",
+        "Engaging the parking brake firmly before releasing the foot brake on hills so the car's weight does not rest on the transmission parking pawl."
+      ],
+      "bad": [
+        "Pouring generic automatic transmission fluid into a CVT or manual gearbox without checking the factory specification.",
+        "Resting your foot continuously on a manual clutch pedal while driving, which wears the release bearing and friction disc.",
+        "Allowing a tow truck to drag an all-wheel-drive vehicle with one axle rolling on the tarmac.",
+        "Shifting into Park while the vehicle is still creeping forward or backward."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never rely on the Park position alone to hold an automatic vehicle on a slope—the internal parking pawl is a small metal locking pin that can jam or snap if stressed. Always set the parking brake firmly while holding the foot brake before shifting into Park, and follow the handbook's flatbed towing rules to avoid destroying the gearbox."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Torque converter",
+          "original": "Torque converter",
+          "meaning": "A fluid coupling between the engine and a conventional automatic gearbox that transfers motion smoothly and lets the car idle in gear."
+        },
+        {
+          "term": "CVT",
+          "original": "Continuously Variable Transmission",
+          "meaning": "An automatic gearbox using a metal belt or chain and adjustable pulleys to change gear ratios smoothly without fixed gear steps."
+        },
+        {
+          "term": "Differential",
+          "original": "Differential",
+          "meaning": "A gear unit that splits drive power between left and right wheels while letting them rotate at different speeds around corners."
+        },
+        {
+          "term": "CV joint",
+          "original": "Constant-Velocity joint",
+          "meaning": "A flexible articulated joint on a drive axle, sealed by a rubber boot, that delivers smooth power even while front wheels steer and bounce."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Transmissions match engine speed to road speed using manual clutches, fluid torque converters, dual clutches, or CVT pulleys.",
+    "Never mix transmission fluids across different gearbox types; always match the exact factory specification in the owner manual.",
+    "FWD, RWD, and AWD layouts differ in tyre wear, underbody components, and safe towing methods.",
+    "Always stop completely before shifting between Drive and Reverse, and apply the parking brake before resting weight on Park."
+  ],
+  "exercise": {
+    "title": "Drivetrain and towing specification audit",
+    "steps": [
+      "Open your vehicle's owner manual to the Specifications, Maintenance, and Emergency Towing sections.",
+      "Write down your vehicle's exact transmission type (manual, automatic, dual-clutch, CVT, or hybrid) and drive layout (FWD, RWD, AWD, or 4WD).",
+      "Locate the approved towing diagram in the manual and note whether a flatbed recovery truck is required.",
+      "Explain in three sentences why mismatched tyre wear matters on an AWD car and why setting the parking brake before Park protects an automatic transmission."
+    ],
+    "doneWhen": "You have verified and recorded your vehicle's transmission type, drive layout, fluid maintenance note, and safe towing rule directly from the owner manual.",
+    "safety": [
+      "Complete this desk and handbook check without moving or raising the vehicle.",
+      "Never crawl underneath a vehicle to look for differentials or driveshafts."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a vehicle need a differential between the left and right driven wheels?",
+      "options": [
+        "To match engine crankshaft speed to low and high gear ratios on hills",
+        "To let the outside wheel turn faster than the inside wheel in corners",
+        "To lock both driven wheels mechanically whenever you select Park mode",
+        "To cushion sudden road bumps between the driveshaft and suspension arms"
+      ],
+      "answer": 1,
+      "explanation": "In a turn, the outside wheel travels a longer arc than the inside wheel. The differential delivers drive power to both while allowing different speeds."
+    },
+    {
+      "id": "q2",
+      "question": "Why can pouring standard automatic transmission fluid into a CVT damage the gearbox?",
+      "options": [
+        "CVT units operate as sealed dry gearboxes that require no internal oil",
+        "Standard automatic fluid is too thin to circulate through a CVT cooler",
+        "CVT pulleys and belts need specific friction chemistry to avoid slip",
+        "Standard automatic fluid foams instantly whenever a belt runs in reverse"
+      ],
+      "answer": 2,
+      "explanation": "CVT fluids are engineered specifically for metal-on-metal pulley traction; standard automatic fluids have different friction properties and can ruin a CVT."
+    },
+    {
+      "id": "q3",
+      "question": "Why do handbooks warn against towing an all-wheel-drive (AWD) vehicle with two wheels rolling on the road?",
+      "options": [
+        "Turning one axle alone can overheat and damage the centre coupling",
+        "Rolling two tyres backward causes the steering column lock to snap",
+        "Spinning only one axle drains hydraulic fluid from the brake calipers",
+        "Dragging the front or rear tyres wears out the suspension coil springs"
+      ],
+      "answer": 0,
+      "explanation": "Because front and rear axles are mechanically or hydraulically linked in AWD systems, rotating one axle alone forces the centre differential or coupling to slip under heavy stress."
+    },
+    {
+      "id": "q4",
+      "question": "When parking an automatic car on a steep slope, which sequence best protects the transmission?",
+      "options": [
+        "Shift straight into Park while holding the foot brake, then release the pedal",
+        "Select Neutral first, switch off the engine, then move the lever into Park",
+        "Shift into Park as the car rolls to a halt, then pull the parking brake up",
+        "Stop with the foot brake, set the parking brake firmly, then select Park"
+      ],
+      "answer": 3,
+      "explanation": "Setting the parking brake first makes the brakes—not the small metal parking pawl inside the transmission—carry the vehicle's weight on the slope."
+    },
+    {
+      "id": "q5",
+      "question": "Which driving habit wears out a manual gearbox's clutch assembly prematurely?",
+      "options": [
+        "Selecting neutral and releasing the clutch pedal while waiting at red lights",
+        "Resting your foot lightly on the clutch pedal while cruising along the road",
+        "Using the parking brake to hold the vehicle steady before a steep hill start",
+        "Allowing engine speed to match the next gear cleanly during smooth upshifts"
+      ],
+      "answer": 1,
+      "explanation": "Riding the clutch pedal keeps slight pressure on the release bearing and allows subtle friction-disc slip, causing overheating and rapid wear."
+    }
+  ]
+}

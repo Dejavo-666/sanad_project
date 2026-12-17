@@ -1,0 +1,176 @@
+{
+  "minutes": 18,
+  "recap": "In the workshop safety and fluid level lessons, you learned to secure a car on flat ground, verify axle stands before getting underneath, and read an oil dipstick cleanly. You also saw why engine oil must match the exact viscosity grade and approval standard listed in your owner manual. Now you will learn the full planning, cleanliness, and safe disposal principles behind an oil and filter service.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Fresh oil and a clean oil filter are the single biggest reason an engine reaches high mileage smoothly. Yet most DIY oil-change disasters—stripped sump threads, double-gasketed oil leaks, wrong drain plugs loosened, or messy driveway spills—happen before the first bolt is turned because of rushed preparation. Good preparation and clean waste handling matter more than speed.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Preparing specifications, parts, tools, and safe vehicle access first",
+      "body": "Never loosen a plug until every specification, part, and container is ready. Verify four facts in the vehicle manual: exact oil viscosity and approval standard, refill capacity with filter, filter style (spin-on canister or paper cartridge), and drain-plug torque. Always buy a new single-use crush washer or O-ring—reusing flattened washers causes slow drips.\n\nWork on flat concrete with the parking brake set, grounded wheels chocked, and rated axle stands or wheel ramps in place—never crawl beneath a car on a jack alone. Positively confirm you are loosening the engine sump plug rather than a nearby transmission plug. Place a clean drain pan larger than the engine's listed oil capacity underneath, and let hot oil cool to mildly warm or cool first.\n\nWhen removing a spin-on filter, verify its old rubber ring came off with the canister and did not stick to the block—a double gasket blows oil out rapidly. Oil the new rubber ring lightly, torque the drain plug to manual spec without stripping soft aluminium threads, refill slowly, verify zero drips on a brief start, switch off, and recheck the dipstick on flat ground."
+    },
+    {
+      "type": "text",
+      "heading": "Storing and disposing of used engine oil and filters responsibly",
+      "body": "Used motor oil contains metal wear particles, soot, and combustion acids; pouring it into drains, soil, or household bins contaminates groundwater and breaks environmental law.\n\nOnce cool, funnel drained oil into clean, leak-proof plastic jugs (such as the empty fresh-oil jugs), seal caps tightly, and label them USED ENGINE OIL. Drain the old filter inverted into the pan, then bag the filter and oily rags in sealed leak-proof bags.\n\nDeliver sealed jugs and filters to a municipal recycling centre, authorised workshop, or parts shop that accepts waste oil for re-refining. Never mix oil with coolant, brake fluid, petrol, or solvents."
+    },
+    {
+      "type": "diagram",
+      "heading": "The planned oil and filter service workflow",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "spec", "label": "1. Verify manual specs and parts" },
+          { "id": "access", "label": "2. Secure car and drain pan" },
+          { "id": "drain", "label": "3. Confirm sump plug and drain" },
+          { "id": "seal", "label": "4. Check old ring, fit new parts" },
+          { "id": "check", "label": "5. Refill, leak-check, recycle" }
+        ],
+        "notes": {
+          "spec": "Oil grade, capacity, filter, new crush washer, torque.",
+          "access": "Flat concrete, chocks, rated stands or ramps.",
+          "drain": "Distinguish engine sump from gearbox plug.",
+          "seal": "Ensure old filter gasket did not stay stuck on block.",
+          "check": "Recheck dipstick level and recycle waste oil properly."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Preparation and verification sequence for a clean oil service",
+      "items": [
+        "Confirm oil grade, approval standard, refill capacity, drain-plug torque, and filter type in the vehicle manual, and gather a new crush washer and large drain pan.",
+        "Park on level concrete with the engine cooled from scalding heat, chock grounded wheels, and use rated axle stands or ramps if working underneath (or book a workshop if you lack safe support).",
+        "Identify the engine oil sump plug positively—never guessing against a nearby gearbox plug—and drain cleanly into the pan before removing the old filter.",
+        "Verify the old rubber filter ring came off cleanly, fit the new lubricated gasket and new crush washer, tighten to factory specification, and refill slowly through a clean funnel.",
+        "Confirm the oil pressure light switches off promptly on start-up, inspect for zero leaks, recheck the dipstick on flat ground, and seal used oil and filters for recycling."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Fitting a brand-new crush washer or O-ring on the sump plug and verifying tightening torque from the manual.",
+        "Checking visually and by gloved touch that the old oil filter rubber ring is not stuck to the engine block.",
+        "Pouring used oil into sealed, clearly labelled jugs without mixing in coolant or solvents and delivering them to a recycling point.",
+        "Checking the oil dipstick before and after a short leak-check run on level ground."
+      ],
+      "bad": [
+        "Draining the transmission sump by mistake because you loosened the first underside plug you saw.",
+        "Crawling underneath a car raised only on a jack to reach the sump plug.",
+        "Pouring old engine oil down a storm drain, onto bare earth, or into household rubbish bins.",
+        "Reusing a flattened old crush washer or guessing drain-plug tightness with a long breaker bar."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never crawl beneath a vehicle supported only by a jack, and never drain scalding-hot engine oil right after highway driving. If your car has complex underbody shields, no safe axle-stand support, or an inaccessible filter, have a workshop perform the oil service safely."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Crush washer",
+          "original": "Single-use drain plug crush washer",
+          "meaning": "A soft metal ring fitted under the oil drain plug that compresses slightly when tightened to create a leak-free seal."
+        },
+        {
+          "term": "Double gasket",
+          "original": "Double-gasketed oil filter",
+          "meaning": "A dangerous error where an old filter's rubber seal stays stuck to the engine and the new filter is tightened on top of it, causing rapid oil loss."
+        },
+        {
+          "term": "Cartridge filter",
+          "original": "Cartridge-style oil filter",
+          "meaning": "A pleated paper filter element fitted inside a reusable plastic or metal housing with replaceable rubber O-rings."
+        },
+        {
+          "term": "Re-refining",
+          "original": "Waste oil recycling / Re-refining",
+          "meaning": "The industrial process of cleaning collected used motor oil at approved facilities so it can be reused safely instead of polluting soil or water."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Gather the exact oil specification, filter type, new crush washer, torque value, and a large drain pan before starting any oil service.",
+    "Always support a raised vehicle on rated axle stands or ramps and confirm you have located the engine oil plug rather than the transmission plug.",
+    "Verify that the old filter's rubber sealing ring came off cleanly to prevent a catastrophic double-gasket oil leak.",
+    "Store used oil separately from other fluids in sealed, labelled jugs and deliver both oil and used filters to an authorised recycling point."
+  ],
+  "exercise": {
+    "title": "Plan a complete oil-service checklist and recycling route",
+    "steps": [
+      "Open your vehicle's owner manual and record your exact oil viscosity grade, manufacturer approval standard, oil capacity with filter, and oil service interval.",
+      "Look up the exact oil filter style (spin-on canister or paper cartridge) and crush-washer requirement for your engine variant.",
+      "Identify your nearest authorised used-oil recycling drop-off point (municipal depot, recycling centre, or participating workshop) and write its name in your maintenance log.",
+      "Prepare a written pre-service checklist listing every tool, safety support item, container, and post-fill verification step you would confirm before ever loosening a plug."
+    ],
+    "doneWhen": "You have a complete, manual-verified oil-service preparation sheet and a confirmed local recycling destination for used oil and filters.",
+    "safety": [
+      "Keep this planning exercise entirely at the desk and handbook level; do not crawl underneath the vehicle or loosen any drain plug.",
+      "Never plan to work beneath a car unless rated axle stands or wheel ramps are available on flat concrete."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must you inspect both the old spin-on oil filter and the engine mounting face before screwing on the new filter?",
+      "options": [
+        "To check whether fine metal shavings have collected along the outer paint rim",
+        "To confirm that the old rubber ring did not stay stuck and create a double gasket",
+        "To verify the bypass valve spring inside the block has returned fully outward",
+        "To wipe away all traces of fresh oil so the new rubber gasket grips dry metal"
+      ],
+      "answer": 1,
+      "explanation": "If the old rubber ring remains stuck on the engine face and a new filter is screwed over it, the double gasket cannot seal under oil pressure and can dump oil rapidly."
+    },
+    {
+      "id": "q2",
+      "question": "Why is fitting a brand-new drain-plug crush washer recommended during every oil service?",
+      "options": [
+        "Fresh metal washers lock the plug magnetically so vibration cannot turn it",
+        "An old washer slowly dissolves into engine oil and alters its viscosity grade",
+        "A new washer compresses evenly to seal at spec torque without overtightening",
+        "New washers match the thermal expansion of steel drain plugs in winter cold"
+      ],
+      "answer": 2,
+      "explanation": "Crush washers compress once to seal; reusing a flattened washer often weeps oil and tempts beginners to overtighten and strip soft sump threads."
+    },
+    {
+      "id": "q3",
+      "question": "What is the responsible way to handle drained engine oil and a used oil filter?",
+      "options": [
+        "Seal unmixed oil in labelled jugs, bag the drained filter, and recycle",
+        "Combine drained oil and old coolant in one sealed container for drop-off",
+        "Let the drained oil evaporate outdoors in a wide tray before binning residue",
+        "Rinse the filter thoroughly with dish soap and place it in household waste"
+      ],
+      "answer": 0,
+      "explanation": "Used oil is a hazardous pollutant that can be safely re-refined when kept uncontaminated and delivered to approved recycling facilities."
+    },
+    {
+      "id": "q4",
+      "question": "Before loosening a drain plug beneath a safely supported vehicle, which check prevents a costly blunder?",
+      "options": [
+        "Confirming the engine oil filler cap on top is tightly sealed to slow flow",
+        "Checking that the radiator drain tap sits higher than the front oil sump",
+        "Verifying the oil is still scalding hot from highway driving before draining",
+        "Confirming the plug is the engine oil sump plug, not one on a nearby gearbox"
+      ],
+      "answer": 3,
+      "explanation": "On many vehicles the gearbox drain plug sits close to the engine sump plug; draining the wrong one and then double-filling engine oil can damage both units."
+    },
+    {
+      "id": "q5",
+      "question": "After pouring in fresh oil and running the engine briefly to check for leaks, how should you confirm the final level?",
+      "options": [
+        "Read the dipstick straight away while the engine is still idling smoothly",
+        "Shut off on flat ground, wait for oil to settle, and recheck the dipstick",
+        "Drive for several days first so the new oil filter reaches full saturation",
+        "Top up slightly past the maximum line to allow for oil trapped in the head"
+      ],
+      "answer": 1,
+      "explanation": "A fresh empty oil filter absorbs oil on the first start-up, slightly lowering the sump level; rechecking after a brief settle confirms the true operating level."
+    }
+  ]
+}

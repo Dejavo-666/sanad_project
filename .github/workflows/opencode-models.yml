@@ -1,0 +1,40 @@
+# Lists the models the OpenCode Go plan offers, so a model name can be checked before a round uses it.
+# Start it by hand: Actions > OpenCode models > Run workflow. Uses no model quota.
+name: OpenCode models
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install OpenCode
+        run: npm install -g --no-audit --no-fund "@opencode/cli@2.5.1" && opencode --version
+      - name: List the OpenCode Go models
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+        run: |
+          set -o pipefail
+          # OpenCode 2.x lists every provider's models; keep the Go plan's.
+          opencode models --standalone > all.txt
+          grep '^opencode-go/' all.txt | tee models.txt
+          echo "### OpenCode Go models" >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/- /' models.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Which effort levels the DeepSeek models accept (one tiny request each)
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+        run: |
+          opencode models --help 2>&1 | sed -n '/FLAGS/,$p' | grep -v '^ *--\(help\|version\|wizard\|completions\|log-level\)' | head -30
+          set +e; mkdir -p t && cd t
+          for m in deepseek-v4-pro; do
+            for v in max; do
+              out="$(timeout 120 opencode run --standalone --model "opencode-go/$m#$v" --format json "Reply with the single word ok." 2>&1)"; code=$?
+              printf '%s\n' "$out" | grep -iv '^\s*$' | tail -c 1500; echo
+              echo "== $m #$v exit=$code: $(printf '%s' "$out" | grep -oiE 'variant[^"]{0,120}|"text":"[^"]{0,40}|error[^"]{0,160}|reasoning[^,]{0,80}' | head -4 | tr '\n' ' ')"
+            done
+          done

@@ -1,0 +1,184 @@
+{
+  "minutes": 12,
+  "recap": "In the exterior lights and wipers lesson, you learned to spot streaking, missed patches, and chattering rubber wiper blades and protect the windscreen with a folded towel. You also learned to identify common wiper clip styles and check whether your vehicle has a recessed wiper service position. Now you will put that knowledge into practice by replacing worn wiper blades cleanly and clearing weak or blocked windscreen washer jets.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Driving into sudden rain or highway spray with worn wipers or blocked washer jets turns an ordinary commute into a stressful hazard. Swapping front and rear wiper blades and clearing a clogged washer nozzle are quick, low-cost owner tasks that immediately restore crisp visibility. Doing them patiently prevents a cracked windscreen or broken plastic nozzle.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Protecting the windscreen and swapping wiper blades cleanly",
+      "body": "Check your owner manual first for exact driver-side, passenger-side, and rear blade lengths (front blades often differ in length!) and any wiper service-position rule for recessed arms. Switch automatic rain-sensing wipers and the ignition completely off afterward.\n\nAlways lay a thick folded towel on the windscreen beneath the blade before raising the arm—a bare metal spring-loaded arm can crack glass instantly if knocked. Rotate the old blade, release its J-hook, pinch-tab, push-button, or side-pin clip, and slide it off.\n\nCompare length and adapter side by side, peel off any coloured protective rubber sleeve, click the new blade home with a gentle tug check, lower softly onto clean glass, and remove the towel."
+    },
+    {
+      "type": "text",
+      "heading": "Clearing blocked washer jets and checking washer lines for leaks",
+      "body": "When washer jets spray weakly despite a full reservoir, listen as you pull the stalk. If the electric washer pump hums briskly, power is reaching it—the issue is usually mineral scale, car wax, or debris in the nozzle, or a kinked or popped-off hose under the bonnet.\n\nOn a cold engine, trace the thin black rubber washer hose from the tank past the bonnet hinge to the jets, checking for pinches, cracks, or a disconnected plastic T-connector weeping soapy fluid.\n\nIf hoses are intact, gently clear exterior jet openings with a thin pin—taking special care not to chip delicate slotted fan-spray mist nozzles—and nudge adjustable eyeball jets toward mid-sweep. If the pump is completely silent, check the washer-pump fuse on your fuse chart first."
+    },
+    {
+      "type": "diagram",
+      "heading": "Windscreen wiper and washer fluid delivery path",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "tank", "label": "Washer fluid reservoir", "kind": "source" },
+          { "id": "pump", "label": "Fused electric pump", "kind": "control" },
+          { "id": "hose", "label": "Under-bonnet rubber hose", "kind": "part" },
+          { "id": "jet", "label": "Bonnet or scuttle nozzle", "kind": "outlet" },
+          { "id": "blade", "label": "Matched wiper blade", "kind": "part" }
+        ],
+        "edges": [
+          { "from": "tank", "to": "pump", "label": "Screenwash", "kind": "water" },
+          { "from": "pump", "to": "hose", "label": "Pressurised", "kind": "water" },
+          { "from": "hose", "to": "jet", "label": "Check tees", "kind": "water" },
+          { "from": "jet", "to": "blade", "label": "Clean spray", "kind": "water" }
+        ],
+        "notes": {
+          "tank": "Use proper screenwash, not hard tap water.",
+          "pump": "Listen for humming; check fuse if silent.",
+          "hose": "Inspect near bonnet hinge for kinks or splits.",
+          "jet": "Clear wax or scale gently without chipping.",
+          "blade": "Confirm positive click and remove rubber sleeve."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Clean wiper replacement and washer check sequence",
+      "items": [
+        "Verify exact left, right, and rear blade lengths and any wiper service-position procedure in the owner manual, then switch the ignition completely off.",
+        "Place a thick folded towel on the glass beneath the first wiper arm, raise the arm gently, release the clip, and slide the old blade off.",
+        "Confirm the new blade length matches the old one, remove any protective rubber edge cover, click it firmly onto the arm with a gentle tug check, and lower the arm smoothly.",
+        "Open the cold bonnet to trace the thin rubber washer hose and plastic T-joints for kinks, cracks, or disconnected ends.",
+        "Top up with automotive screenwash, test the washer spray and wipers across the clean glass, and gently clear or adjust any weak nozzle if needed."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Laying a thick folded towel across the windscreen every time a wiper arm is lifted.",
+        "Checking both driver-side and passenger-side blade lengths separately because they often differ.",
+        "Using automotive screenwash rather than plain mineral-rich tap water so lime scale does not clog tiny jets.",
+        "Inspecting the rubber washer hose near the bonnet hinge whenever spray suddenly weakens."
+      ],
+      "bad": [
+        "Standing a bare wiper arm straight up over unprotected glass while unwrapping a new blade.",
+        "Forgetting to remove the bright plastic edge guard slipped over a brand-new wiper rubber.",
+        "Forcing a thick metal needle roughly inside a plastic fan-mist washer nozzle, chipping its spray slot.",
+        "Assuming the electric washer pump is dead before checking the washer fuse and listening for its hum."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Always turn off automatic rain-sensing wipers and switch the ignition completely off before raising wiper arms—sudden wiper movement can trap fingers painfully or bend the arms against the bonnet. Keep a thick towel on the windscreen whenever an arm is raised."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Scuttle panel",
+          "original": "Windscreen cowl / scuttle panel",
+          "meaning": "The vented plastic trim strip along the base of the windscreen where wiper arms pivot and washer jets often sit."
+        },
+        {
+          "term": "Fan-spray nozzle",
+          "original": "Mist / Fan-spray washer jet",
+          "meaning": "A modern washer nozzle with a wide slotted diffuser that sprays a broad even mist rather than narrow pinpoint streams."
+        },
+        {
+          "term": "Rain-sensing wipers",
+          "original": "Automatic rain sensor wipers",
+          "meaning": "An optical sensor behind the rear-view mirror that triggers wipers automatically when wet and must be switched off before servicing."
+        },
+        {
+          "term": "T-connector",
+          "original": "Washer hose tee junction",
+          "meaning": "A small plastic Y- or T-shaped splitter beneath the bonnet that divides washer fluid flow between left and right jets."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always switch off rain-sensing wipers and ignition, use the manual's service position if fitted, and place a folded towel on the glass before lifting any wiper arm.",
+    "Match driver, passenger, and rear blade lengths and clip adapters separately, peel off any protective edge sleeve, and verify a positive click.",
+    "When washer spray weakens, listen for pump hum, inspect under-bonnet hoses and T-connectors, and clear nozzles gently.",
+    "Using proper automotive screenwash prevents lime-scale blockages and keeps rubber blades supple."
+  ],
+  "exercise": {
+    "title": "Wiper clip check and washer-hose trace",
+    "steps": [
+      "Switch off the ignition and automatic wipers, place a thick folded towel on your car's windscreen, and measure the driver-side, passenger-side, and rear wiper blades in millimetres (noting inches if helpful).",
+      "Inspect each blade's connector clip closely without forcing it, and verify your manual's service-position steps if the arms sit recessed.",
+      "With the engine off and cold, open the bonnet and trace the thin rubber washer hose from the reservoir toward the bonnet hinge and plastic T-connector, looking for kinks or dampness.",
+      "Close the bonnet, remove the towel, spray washer fluid briefly, and note whether every jet hits the middle of the wiper sweep cleanly."
+    ],
+    "doneWhen": "You have measured all blade lengths, verified connector styles, traced your under-bonnet washer hoses, and checked washer jet spray coverage.",
+    "safety": [
+      "Keep the ignition and automatic rain-sensing wipers switched off before placing hands near wiper arms.",
+      "Always keep a thick folded towel beneath any raised wiper arm so bare metal cannot snap onto the glass.",
+      "Only open the bonnet to trace washer hoses once the engine is off and completely cool."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You pull the washer stalk, hear the pump humming steadily, and know the tank is full, yet little water reaches the glass and soapy liquid drips near the bonnet hinge. What is the likeliest fault?",
+      "options": [
+        "The dedicated washer-pump blade fuse has blown inside the cabin fuse box",
+        "A washer hose has split or popped off a plastic tee connector near the hinge",
+        "Both exterior mist nozzles are plugged completely solid with dry car wax",
+        "The electric washer pump impeller is spinning backward due to low battery"
+      ],
+      "answer": 1,
+      "explanation": "A humming pump with soapy drips near the hinge points directly to a disconnected tee or cracked washer hose leaking pressure before the jets."
+    },
+    {
+      "id": "q2",
+      "question": "Before raising wiper arms on a car with automatic rain-sensing wipers, which safety step is essential?",
+      "options": [
+        "Switch the wiper stalk into the intermittent rain-sensing position first",
+        "Leave the ignition ON so the wiper motor stays locked in its parked stop",
+        "Switch off automatic wipers and the ignition so the arms cannot start moving",
+        "Clean the optical sensor behind the mirror with glass spray before lifting"
+      ],
+      "answer": 2,
+      "explanation": "Hands or cleaning cloths passing across the optical rain sensor can trigger automatic wipers suddenly if the ignition is left on."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you check driver-side and passenger-side wiper blade lengths separately before buying new blades?",
+      "options": [
+        "Many cars use two different front blade lengths for asymmetrical sweeps",
+        "Driver-side blades always use a different metal clip style than passenger",
+        "Passenger-side blades wear twice as fast and require a thicker rubber lip",
+        "Buying matched pairs automatically includes a rear window blade by default"
+      ],
+      "answer": 0,
+      "explanation": "Many windscreens use asymmetrical wiper sweeps where the driver blade is noticeably longer than the passenger blade; swapping them causes collisions or missed glass."
+    },
+    {
+      "id": "q4",
+      "question": "When you pull the windscreen washer stalk, the system stays completely silent—no spray and no pump hum at all. What simple check comes first?",
+      "options": [
+        "Clearing both exterior bonnet mist nozzles carefully with a fine metal pin",
+        "Inspecting the rubber hose tee behind the bonnet hinge for loose clamps",
+        "Topping up the reservoir with warm automotive screenwash to thin fluid",
+        "Checking the dedicated washer-pump fuse on the owner-manual fuse chart"
+      ],
+      "answer": 3,
+      "explanation": "A silent pump often points to a blown fuse (commonly caused by trying to spray frozen washer fluid) rather than clogged nozzles."
+    },
+    {
+      "id": "q5",
+      "question": "Why is plain mineral-rich tap water a poor long-term choice for the washer tank compared with automotive screenwash?",
+      "options": [
+        "Tap water leaves an oily residue that makes new rubber wiper blades slip",
+        "Minerals build scale that clogs fine nozzles, and plain water also freezes",
+        "Plain tap water corrodes the plastic washer reservoir seams within weeks",
+        "Tap water flows too slowly through the electric pump and overheats the fuse"
+      ],
+      "answer": 1,
+      "explanation": "Automotive screenwash removes road film cleanly, resists freezing according to climate mix, and avoids chalky mineral clogs inside modern mist nozzles."
+    }
+  ]
+}

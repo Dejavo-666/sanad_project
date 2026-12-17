@@ -1,0 +1,187 @@
+{
+  "minutes": 15,
+  "recap": "In the previous lesson you located the gas and water isolation valves around a gas water heater and learned the exact emergency steps if you smell gas. You also learned to recognise yellow flames, black soot, and delayed ignition as immediate stop signs.",
+  "objectiveBlocks": [0, 1, 6],
+  "intro": "A gas water heater does not only burn fuel—it draws in large volumes of fresh air to support clean combustion and expels hot exhaust gases safely outside the building. When combustion air is starved or an exhaust flue leaks or blocks, invisible, odourless carbon monoxide can build up indoors with lethal speed. Learning how flues, air grilles, and carbon monoxide alarms protect your home is vital safety knowledge.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Room-sealed versus open-flue gas water heaters",
+      "body": "Gas water heaters fall into two main airflow designs you can recognise from outside the casing. An open-flue (atmospheric) heater draws its combustion air straight from the room around it through louvres underneath or beside the shell, and pushes hot exhaust up a single vertical metal flue duct leading through an outside wall or roof. Because it breathes room air, an open-flue heater depends strictly on permanent, unobstructed room ventilation grilles and must never sit in a sealed bedroom or tiny unvented bathroom.\n\nA room-sealed (balanced-flue or fan-assisted) heater is far safer indoors because its combustion chamber is completely sealed off from the living space. A double-walled concentric duct (one pipe inside another) passes straight through an exterior wall or roof: outdoor fresh air enters through the outer ring and combustion exhaust exits through the inner pipe—driven by natural balance on classic balanced-flue units, or by an electric fan on fan-assisted models. Even on room-sealed units, both the exterior terminal outside and the airtight flue collars inside must stay completely intact and unobstructed."
+    },
+    {
+      "type": "text",
+      "heading": "Visual clues of flue faults and blocked ventilation",
+      "body": "Never climb onto a roof or dismantle a metal flue yourself—you can catch most serious flue and ventilation hazards simply by looking carefully from dry ground indoors and outdoors. Indoors, inspect the metal flue pipe visually from the top of the heater to the wall or ceiling penetration: look for disconnected or slipping collar joints, missing retaining screws, rusty pinhole corrosion, white crusty condensation streaks running down the pipe, tape or makeshift foil patched over seams, or flattened crushed flexible ducting.\n\nCheck room ventilation just as closely. Look for permanent air vents or grilles taped shut against winter drafts, blocked by stacked boxes or curtains, or clogged with thick lint and dust. Outdoors, stand safely on the ground and check the external flue terminal: bird nests, wasp nests, creeping vines, laundry hung directly over the outlet, a missing rain weather cap, or a newly enclosed balcony trapping exhaust gases right outside a window are urgent hazards that require a licensed gas engineer immediately."
+    },
+    {
+      "type": "order",
+      "heading": "Responding immediately if a carbon monoxide alarm sounds",
+      "items": [
+        "Treat every carbon monoxide alarm sounding as a real life-threatening emergency—never silence the unit and assume it is a false alarm.",
+        "If anyone inside complains of sudden unexplained headache, dizziness, nausea, breathlessness, drowsiness, or confusion—especially when symptoms ease outdoors—move everyone outside into fresh air immediately.",
+        "Switch off the gas water heater and any other combustion appliance only if it lies directly on your safe path out without delaying evacuation.",
+        "Leave doors and windows open as you exit if safe to do so, and stay outdoors in clean air.",
+        "Call emergency medical services immediately if anyone feels unwell, and contact your gas emergency line or a licensed gas engineer to inspect every combustion appliance and flue before anyone re-enters or uses the heater again."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Eye-level view of a family walking calmly through an open front door into fresh outdoor air, a carbon monoxide alarm glowing on the hallway wall behind them.", "alt": "People leaving a home into fresh air after an alarm." } },
+        { "step": 4, "picture": { "brief": "Medium view of a person standing well away from a house on a pavement, holding a phone to their ear, doors and windows open in the background, clear sky.", "alt": "Person calling for help outdoors away from the house." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Carbon monoxide has zero smell, zero colour, and zero taste—you cannot detect it with your senses. Never run a flueless or unvented gas water heater inside a closed bathroom, never block permanent air grilles to stop winter drafts, and never patch a rusty or loose flue joint with foil tape or sealant."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep permanent room air vents and outdoor flue terminals completely clear of furniture, tape, lint, and bird nests.",
+        "Mount certified audible carbon monoxide alarms following the alarm manufacturer instructions on wall height and room placement.",
+        "Verify with a licensed gas engineer whenever renovating a kitchen, enclosing a balcony, or fitting a powerful extractor fan near an open-flue heater."
+      ],
+      "bad": [
+        "Taping cardboard or plastic over permanent utility-room air vents during cold weather.",
+        "Enclosing an open balcony with glass windows around an outdoor gas water heater flue without licensed redesign.",
+        "Using a faulty or disconnected metal flue duct simply because the room window can be cracked open."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Air supply and exhaust paths on a room-sealed gas heater",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "outdoor_in", "label": "Outdoor fresh air intake", "kind": "source" },
+          { "id": "chamber", "label": "Sealed combustion box", "kind": "part" },
+          { "id": "flue_pipe", "label": "Intact sealed flue duct", "kind": "control" },
+          { "id": "terminal", "label": "Clear outdoor terminal", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "outdoor_in", "to": "chamber", "kind": "air" },
+          { "from": "chamber", "to": "flue_pipe", "kind": "air" },
+          { "from": "flue_pipe", "to": "terminal", "kind": "air" }
+        ],
+        "notes": {
+          "chamber": "Sealed away from indoor room air.",
+          "flue_pipe": "Watch visually for rust, gaps, or stains.",
+          "terminal": "Keep clear of nests, glass walls, and laundry."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Carbon monoxide alarms and hidden ventilation interactions",
+      "body": "Every home with a gas water heater, gas boiler, or indoor combustion appliance should have certified carbon monoxide (CO) alarms placed according to the alarm manufacturer's instructions and local safety codes—typically near the appliance space and outside sleeping areas, never hidden behind curtains or directly over a steamy shower head. Check the test button and expiry date printed on the alarm label regularly, because CO sensors lose sensitivity after several years and the whole alarm unit needs replacement when its date passes.\n\nWatch out as well for an easy-to-miss building change: adding a strong kitchen cooker hood, tumble dryer vent, or bathroom extractor fan in the same room as an open-flue gas water heater can create slight negative room pressure that pulls exhaust fumes backward down the flue into the room (spillage). Any time you alter windows, glaze in a balcony, or add mechanical ventilation near a gas heater, have a licensed gas engineer verify safe airflow and flue draw."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Carbon monoxide (CO)",
+          "original": "Carbon monoxide",
+          "meaning": "An invisible, odourless, deadly toxic gas produced when fuel gas burns without enough oxygen or when exhaust fumes spill indoors."
+        },
+        {
+          "term": "Room-sealed heater",
+          "original": "Balanced-flue / room-sealed appliance",
+          "meaning": "A gas heater whose combustion chamber draws air from outdoors and vents exhaust outdoors through a sealed concentric duct."
+        },
+        {
+          "term": "Open-flue heater",
+          "original": "Atmospheric open-flue appliance",
+          "meaning": "A gas heater that draws combustion air from the surrounding room and vents exhaust through a single flue pipe."
+        },
+        {
+          "term": "Flue spillage",
+          "original": "Combustion product spillage",
+          "meaning": "Dangerous backflow of hot combustion exhaust gases out of a flue hood into an indoor room."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Gas heaters require clean combustion air and completely intact, unobstructed exhaust flues terminating in open outdoor air.",
+    "Visually inspect indoor flue seams, room air grilles, and outdoor terminals from safe ground for gaps, rust, condensation streaks, tape patches, or nests.",
+    "Never block permanent ventilation vents or glaze in a balcony around a gas heater flue without a licensed gas engineer's assessment.",
+    "Fit certified carbon monoxide alarms per manufacturer guidance and evacuate immediately into fresh air if an alarm ever sounds."
+  ],
+  "exercise": {
+    "title": "Visual flue, ventilation, and carbon monoxide safety review",
+    "steps": [
+      "Standing safely on dry ground indoors, observe the gas water heater flue path visually from the top collar to the wall or ceiling exit—checking for tight metal collars, zero rust trails, zero foil tape patches, and clear clearance from stored items.",
+      "Locate every permanent room air vent or grille in the heater space and verify visually that nothing blocks airflow (no tape, boxes, curtains, or heavy dust).",
+      "Walk outdoors to dry ground and look upward at the exterior flue terminal to check for bird nests, foliage, laundry lines, missing weather caps, or balcony glass trapping exhaust fumes.",
+      "Locate your household carbon monoxide alarm (or note its absence as an urgent action item), read its expiry date label, and write a brief summary explaining the emergency steps if the alarm ever sounds."
+    ],
+    "doneWhen": "You have completed a visual checklist of the flue path, room air grilles, outdoor terminal, and carbon monoxide alarm status, and recorded any concern for a licensed gas engineer.",
+    "safety": [
+      "Keep this review strictly visual and descriptive; keep every flue joint, casing screw, and appliance panel completely untouched.",
+      "Observe exterior flue terminals strictly from safe ground level—never climb onto ladders or roof ledges.",
+      "If you spot a separated flue pipe, heavy rust holes, soot stains, or an enclosed balcony trapping exhaust, leave the appliance off and contact a licensed gas specialist promptly."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is carbon monoxide from a faulty gas water heater flue especially dangerous compared with an unburnt fuel gas leak?",
+      "options": [
+        "It is invisible, colourless, and odourless, so only a certified CO alarm detects it",
+        "It ignites far more easily than natural gas whenever an indoor wall switch is clicked",
+        "It sinks and pools along the floor, so small children and pets breathe it in first",
+        "It corrodes metal flue collars silently from the outside within a few winter mornings"
+      ],
+      "answer": 0,
+      "explanation": "Fuel gas contains a sharp sulphur odourant, whereas carbon monoxide produced by incomplete combustion has no odour at all."
+    },
+    {
+      "id": "q2",
+      "question": "A family glazes in their open utility balcony with sliding glass windows to keep out winter dust, leaving an outdoor gas water heater and its exhaust flue inside the newly enclosed balcony. Why is this a severe hazard?",
+      "options": [
+        "Sun behind glass overheats the inlet pipe and trips the relief valve",
+        "Reduced winter breeze makes condensation drip steadily onto the exterior metal shell",
+        "Sliding glass frames vibrate during burner ignition and loosen nearby water unions",
+        "It traps toxic exhaust fumes and starves the burner of fresh outdoor air"
+      ],
+      "answer": 3,
+      "explanation": "Turning an open outdoor balcony into an enclosed room traps deadly combustion fumes right next to the home."
+    },
+    {
+      "id": "q3",
+      "question": "How does a room-sealed (balanced-flue or fan-assisted) gas water heater differ from an older open-flue heater?",
+      "options": [
+        "A room-sealed unit draws air from the room and relies on an open flue up through the roof",
+        "A room-sealed unit takes air and vents exhaust outdoors via a sealed concentric duct",
+        "A room-sealed unit burns gas so cleanly that it requires no exterior flue terminal at all",
+        "An open-flue unit uses a fan to push outdoor air through a double-walled pipe"
+      ],
+      "answer": 1,
+      "explanation": "Sealing the combustion circuit away from room air prevents room ventilation changes or extractor fans from pulling fumes indoors."
+    },
+    {
+      "id": "q4",
+      "question": "Your carbon monoxide alarm begins sounding loudly in the hallway outside the utility room, and one household member suddenly feels dizzy and nauseous. What should you do?",
+      "options": [
+        "Press the alarm test button to silence it, open one window, and watch for twenty minutes",
+        "Check the alarm expiry date first to confirm whether an ageing sensor caused a false trip",
+        "Evacuate everyone to fresh air, seek medical help, and call a licensed gas specialist",
+        "Turn on the kitchen cooker hood and bathroom fan to pull stale fumes quickly out of doors"
+      ],
+      "answer": 2,
+      "explanation": "Dizziness and nausea with an active CO alarm indicate potential poisoning; immediate evacuation to fresh air and professional emergency response are critical."
+    },
+    {
+      "id": "q5",
+      "question": "Why should permanent air ventilation grilles in a room with an open-flue gas water heater NEVER be taped shut during cold winter nights?",
+      "options": [
+        "Blocking combustion air starves the burner, causing soot and deadly carbon monoxide",
+        "Closed vents make the heater burn far more gas, so fuel bills rise sharply all winter",
+        "Sealing wall vents traps shower humidity that rapidly rusts the cold-water ball valve",
+        "Trapped room heat overheats the casing, so the thermostat keeps cutting the hot water"
+      ],
+      "answer": 0,
+      "explanation": "Open-flue heaters draw all combustion oxygen from the room; sealing air grilles creates rapid carbon monoxide danger."
+    }
+  ]
+}

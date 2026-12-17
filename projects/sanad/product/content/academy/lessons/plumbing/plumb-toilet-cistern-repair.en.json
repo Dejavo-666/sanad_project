@@ -1,0 +1,201 @@
+{
+  "minutes": 16,
+  "recap": "In Level 1 you used the food-colouring test to spot silent toilet leaks and mapped the fill valve, float, flush valve, and internal overflow tube inside the cistern. You also practised removing ceramic lids safely onto a floor towel.",
+  "objectiveBlocks": [0, 2],
+  "intro": "A constantly running or trickling toilet cistern is the biggest single source of wasted water in most homes, yet it is also one of the easiest plumbing repairs to tackle yourself. Once you lift the lid and see whether water is spilling over the overflow tube or slipping past the bottom flush seal, the repair takes only basic hand tools and inexpensive replacement seals.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Diagnosing an overflowing fill valve versus a leaking flush seal",
+      "body": "Start every cistern repair with thirty seconds of quiet observation before shutting off the valve. Lift the ceramic lid onto a floor towel and look straight at the top rim of the hollow overflow standpipe. If water is brimming right up to that rim and spilling over the edge into the tube while the fill valve hisses nonstop, the fault is on the fill-valve side.\n\nGently lift the float arm or sliding float cup upward with your fingertips. If the hissing stops immediately when you lift slightly, the float is simply set too high, rubbing against the tank wall, or partly filled with water. If water keeps hissing even while you hold the float firmly up, grit is trapped inside the inlet diaphragm or the rubber diaphragm washer is torn. Conversely, if the water rests well below the overflow rim yet trickles into the bowl (confirmed by a dye test or periodic phantom refilling), the fault lies at the bottom flush valve seal or a snagging lift chain."
+    },
+    {
+      "type": "text",
+      "heading": "Servicing the fill valve, float height, and flush seal",
+      "body": "Modern plastic column fill valves adjust their shut-off height via a plastic screw rod or sliding clip so the valve closes cleanly at the waterline mark below the overflow rim. Many modern fill valves also twist open at the top cap (after closing the local angle valve) so you can rinse sand or swap the tiny rubber diaphragm disc without removing the supply hose.\n\nTo service a leaking flush valve, close the angle valve and flush empty. On flapper cisterns, unclip the worn flapper, wipe slime off the seat rim, and fit an exact match with slight slack in the lift chain. On modern dual-flush drop valves, twist the central column a quarter-turn anticlockwise out of its bayonet cradle and snap a matching new silicone seal ring into the bottom groove."
+    },
+    {
+      "type": "order",
+      "heading": "Adjusting a fill valve and testing clean shut-off",
+      "items": [
+        "Set the ceramic lid flat on a towel, locate the waterline mark, and confirm whether water is overfilling at the overflow or weeping past the flush seal.",
+        "Close the cold angle valve behind the toilet and flush once before opening a fill-valve diaphragm cap or lifting out a twist-lock flush column.",
+        "Rinse grit away or fit the matched replacement diaphragm or silicone flush seal, taking the old part to the supplier to confirm exact size.",
+        "Reopen the cold valve slowly, check that the float moves freely without rubbing the wall, and adjust the float rod so shut-off stops at the waterline mark.",
+        "Flush two cycles, confirm the lid button rods do not hold the valve slightly ajar, and verify total silence plus zero drips underneath."
+      ],
+      "pictures": [
+        { "step": 2, "picture": { "brief": "Close view of a dry hand fitting a new round silicone diaphragm inside a white toilet fill valve beside the old part on a cloth, cistern empty.", "alt": "Hand fitting a new diaphragm in a toilet fill valve." } },
+        { "step": 3, "picture": { "brief": "Close view inside an open toilet cistern, dry hand gently bending the float rod while the float rises with water and the inlet closes silently, no overflow.", "alt": "Hand adjusting a toilet cistern float rod." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never bend a brittle plastic float arm by force or overtighten a plastic fill-valve locknut against porcelain with a heavy wrench—cracking a ceramic cistern tank ruins the entire toilet. Also ensure any small refill hose clips neatly above the top of the overflow rim rather than pushed deep down inside the tube, where it can silently siphon tank water continuously."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Set the resting waterline squarely at the tank mark—well below the open rim of the overflow standpipe.",
+        "Wipe mineral slime off the flush valve seat rim with a damp cloth before seating a new silicone seal or flapper.",
+        "Check that push-button actuator rods have a tiny touch of free play so the lid never presses the flush valve partly open."
+      ],
+      "bad": [
+        "Jamming the refill tube deep inside the overflow standpipe below the tank waterline, causing continuous siphoning.",
+        "Leaving a flush lift chain pulled tight like a guitar string so the flapper hovers open slightly.",
+        "Replacing the entire toilet cistern when a simple diaphragm washer or silicone flush seal was the only worn part."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Troubleshooting the two main running-cistern faults",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            { "id": "r_float", "label": "Float stops at waterline", "kind": "control" },
+            { "id": "r_gap", "label": "Safe gap below overflow", "kind": "sensor" },
+            { "id": "r_seal", "label": "Flat flush seal stays dry", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "r_float", "to": "r_gap", "kind": "water" },
+            { "from": "r_gap", "to": "r_seal", "kind": "water" }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            { "id": "w_high", "label": "High float or bad diaphragm", "kind": "control" },
+            { "id": "w_spill", "label": "Water spills into overflow", "kind": "sensor" },
+            { "id": "w_waste", "label": "Constant trickle into bowl", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "w_high", "to": "w_spill", "kind": "water" },
+            { "from": "w_spill", "to": "w_waste", "kind": "water" }
+          ]
+        },
+        "reason": "Keeping the shut-off level below the overflow rim separates fill-valve faults from flush-seal leaks.",
+        "notes": {
+          "r_gap": "Water rests quietly at the moulded line.",
+          "w_spill": "Overfilling wastes water continuously."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "When full valve replacement is smarter than patching seals",
+      "body": "If a fill valve is ancient, badly scaled, or made by an obsolete brand with no spare diaphragm available, replacing the entire bottom-entry or side-entry fill valve assembly is quick and inexpensive. After shutting off the angle valve, flush and sponge out the last centimetre of water in the tank, disconnect the braided supply hose, unscrew the plastic retaining locknut outside the porcelain bottom, and fit a new universal quiet-fill valve with its conical rubber gasket sitting cleanly inside the tank hole.\n\nTighten the bottom plastic nut snugly by hand plus a gentle partial turn so the gasket seals evenly against the porcelain without over-stressing it. Finally, reconnect the supply hose cleanly (never cross-threading brass onto plastic fill-valve shanks!), reopen the valve slowly, and dry-wipe underneath the tank nut before walking away."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Diaphragm washer",
+          "original": "Fill-valve diaphragm",
+          "meaning": "The small flexible rubber disc inside a modern toilet fill valve that seals incoming water when lifted by the float."
+        },
+        {
+          "term": "Drop-valve seal",
+          "original": "Silicone flush ring",
+          "meaning": "The circular rubber or silicone washer at the base of a twist-out dual-flush column that seals the cistern outlet."
+        },
+        {
+          "term": "Flapper",
+          "original": "Toilet flapper valve",
+          "meaning": "A hinged rubber dome lifted by a chain in traditional cisterns to empty tank water into the bowl."
+        },
+        {
+          "term": "Bayonet cradle",
+          "original": "Twist-lock flush base",
+          "meaning": "The fixed plastic socket at the bottom of a cistern that lets a modern flush column twist out cleanly without unbolting the tank."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Look at the overflow rim first: spilling over the top means a fill-valve or float fault; trickling below the rim means a flush seal or snagging linkage.",
+    "Lifting the float gently separates a float-height adjustment from grit or a torn inlet diaphragm.",
+    "Clean mineral film off the flush seat before installing a matched silicone ring or flapper, and verify button rods do not hold the valve open.",
+    "Clip refill tubes above the overflow top rim and never overtighten nuts against fragile porcelain."
+  ],
+  "exercise": {
+    "title": "Diagnose and check shut-off calibration on a toilet cistern",
+    "steps": [
+      "Lay a towel on the bathroom floor, lift the toilet cistern lid safely, and inspect where the resting water surface sits relative to the moulded waterline mark and overflow rim.",
+      "Flush once and watch closely as the tank refills: verify that the float rises smoothly without rubbing the tank wall, the fill valve stops cleanly below the overflow rim, and no hiss continues.",
+      "Inspect the push-button rods or flapper chain to confirm there is slight free play when the lid is resting in place so the flush seal seats tightly.",
+      "If the water sits too close to the overflow rim, adjust the float height gently downward using its built-in adjustment screw or clip, then flush again to confirm clean shut-off."
+    ],
+    "doneWhen": "You have confirmed clear separation between resting waterline and overflow rim, checked float and flush linkages for smooth motion, and verified silent leak-free shut-off.",
+    "safety": [
+      "Always set the ceramic cistern lid flat on a towel away from feet so it cannot drop or crack.",
+      "Close the local angle valve before unscrewing any fill-valve cap or disconnecting a braided hose.",
+      "Never force plastic locknuts against porcelain with heavy metal wrenches."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A toilet cistern is overflowing continuously into the vertical overflow tube. You gently lift the float upward by hand, and the hissing water still does not stop at all. What is the most likely fault?",
+      "options": [
+        "The float rod is wound too high and needs turning downward",
+        "The bottom silicone flush seal has blistered and lost its seat contact",
+        "Grit is trapped in the fill valve or its rubber diaphragm is torn",
+        "The dual-flush button rods inside the lid are pressing the valve open"
+      ],
+      "answer": 2,
+      "explanation": "If lifting the float fully does not stop the flow, the inlet valve itself cannot seal—typically due to grit or a split diaphragm."
+    },
+    {
+      "id": "q2",
+      "question": "After replacing a dual-flush cistern valve, the toilet stops leaking while the lid is off, yet begins trickling into the bowl as soon as you set the push-button lid back on. What should you check?",
+      "options": [
+        "The button actuator rods under the lid—they may be pressing the flush valve ajar",
+        "The resting waterline height—the lid weight may be pushing the cistern walls inward",
+        "The refill hose clip—the ceramic lid may be pinching the tube and stopping the float",
+        "The cold angle valve behind the pan—closing the lid may be vibrating the supply hose"
+      ],
+      "answer": 0,
+      "explanation": "If dual-flush rods sit even slightly too long against the flush triggers, putting the lid back depresses the seal slightly and creates a continuous trickle."
+    },
+    {
+      "id": "q3",
+      "question": "Why must the thin flexible refill tube from a fill valve clip onto the top rim of the overflow standpipe rather than being pushed deep inside below the tank waterline?",
+      "options": [
+        "Because submerging the tube blocks air needed for the bowl to siphon cleanly on flush",
+        "Because dipping the end below water forces raw bowl water backward into the clean tank",
+        "Because pushing the tube deep inside kinks the hose and starves the bowl trap of water",
+        "Because pushing the tube below waterline can siphon tank water continuously down it"
+      ],
+      "answer": 3,
+      "explanation": "An air gap at the top clip prevents siphonage from pulling tank water through the fill valve or down the refill tube."
+    },
+    {
+      "id": "q4",
+      "question": "What advantage does a modern twist-lock bayonet flush column offer when the bottom silicone flush seal wears out?",
+      "options": [
+        "It automatically lowers the cistern waterline whenever the rubber seal begins weeping",
+        "The flush unit twists out by hand to swap the seal without unbolting the tank",
+        "Its threaded brass base nut seals tighter each time the toilet is flushed",
+        "It allows you to replace the fill-valve diaphragm and flush ring as one sealed piece"
+      ],
+      "answer": 1,
+      "explanation": "Twist-out drop valves lift cleanly out of their fixed bottom cradle so seal replacement takes minutes without separating porcelain parts."
+    },
+    {
+      "id": "q5",
+      "question": "When reconnecting a brass braided supply hose nut onto the plastic bottom threads of a new toilet fill valve, what must you be especially careful to avoid?",
+      "options": [
+        "Tightening the bottom plastic fill-valve locknut on the porcelain before fitting the hose",
+        "Leaving the flat rubber washer seated inside the swivel nut instead of adding PTFE tape",
+        "Cross-threading brass onto soft plastic by wrenching before starting by hand",
+        "Opening the cold angle valve slowly instead of turning it open all at once"
+      ],
+      "answer": 2,
+      "explanation": "Brass strips soft plastic threads instantly if started crooked; always engage several smooth turns by hand first."
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "minutes": 14,
+  "recap": "In the workshop safety lesson, you learned to prepare a stable, clear workspace and wear eye protection, sturdy shoes, and suitable gloves before working near a vehicle. Safe habits also extend to the hand tools you pick up. Choosing the right tool profile for each automotive bolt or plastic clip protects both your knuckles and the car's hardware.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Half of all beginner frustration on a car comes from using the wrong tool—rounding off a rusty hex bolt with loose pliers, snapping a brittle bumper clip with a metal screwdriver, or forcing an imperial spanner onto a metric bolt. You do not need a giant workshop chest to handle routine maintenance cleanly. A small set of well-fitted basic hand tools and the habit of recognising fastener types make every job calmer and safer.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Choosing the right socket, spanner, or screwdriver profile",
+      "body": "Almost all modern cars use metric fasteners in millimetres, though some older vehicles use imperial sizes. Never force a loose spanner onto a bolt—even a small gap rounds off the corners. Always test-fit by hand for a zero-wobble seat.\n\nFor tight bolts, a six-point socket or ring spanner beats an open-ended spanner or twelve-point socket because it grips all six flat sides evenly. Use a solid breaker bar—never a ratchet's delicate teeth—to crack stubborn bolts loose, and verify critical bolts in the manual first.\n\nMatch screwdriver tips accurately across slotted, Phillips, Pozidriv, Torx, and hex recesses, pressing straight along the axis while turning slowly. Pull spanners toward yourself with an open palm rather than pushing with a closed fist so a sudden slip cannot slam your knuckles into sharp metal."
+    },
+    {
+      "type": "text",
+      "heading": "Recognising common automotive bolts, clips, and torque tools",
+      "body": "Cars combine metal and plastic hardware. Hex bolts and flanged nuts secure brackets and covers, while six-pointed star Torx screws resist slipping on airboxes, light clusters, and interior trim. Plastic trim clips—push-pin rivets, fir-tree plugs, and quarter-turn retainers—hold liners without rusting and lift out cleanly with a wide nylon trim pry tool instead of a metal blade that snaps them.\n\nWhen reassembling, always start every bolt straight by hand for several full turns before touching a ratchet. If threads resist immediately, stop and back out to avoid cross-threading soft aluminium housings. For safety-critical fasteners such as wheel nuts or sump plugs, verify exact tightness with a calibrated torque wrench matched to the vehicle manual (usually newton-metres, N·m, with foot-pounds, ft-lb, sometimes listed alongside)."
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching common automotive fasteners to the right tool",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          { "id": "hex", "label": "Metric hex bolt or nut", "shape": "bolt", "note": "Use snug 6-point socket or ring spanner" },
+          { "id": "torx", "label": "Six-point star Torx screw", "shape": "bolt", "note": "Match exact Torx bit; avoid flat blades" },
+          { "id": "clip", "label": "Plastic push-pin trim clip", "shape": "seal", "note": "Lift centre pin first with nylon pry tool" },
+          { "id": "critical", "label": "Wheel nut or sump plug", "shape": "ring", "note": "Verify exact manual spec with torque wrench" }
+        ],
+        "notes": {
+          "hex": "Start threads by hand before using a ratchet.",
+          "torx": "Common on airboxes, headlights, and interior trim.",
+          "clip": "Keep a few spare clips; old plastic gets brittle.",
+          "critical": "Never use a torque wrench to loosen stuck bolts."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Clean habit for removing and refitting any fastener",
+      "items": [
+        "Confirm the work is a safe owner-level task and check the manual for any single-use bolt or torque notice before loosening anything.",
+        "Clean dirt out of the bolt head or star recess and test-fit your socket, spanner, or bit by hand to ensure a tight, zero-wobble fit.",
+        "Loosen steadily using a pulled open-palm grip, placing removed bolts and clips into a labelled magnetic tray or small cups by location.",
+        "When refitting, wipe threads clean and start every bolt or nut straight by hand for several turns so cross-threading is impossible.",
+        "Snug evenly and finish critical fasteners with a calibrated torque wrench matched to the vehicle manual's specification."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Starting every nut and bolt straight by hand before placing a ratchet or spanner on it.",
+        "Using a snug six-point socket on tight metric bolts and a plastic trim pry tool on bumper clips.",
+        "Organising removed fasteners in a magnetic dish or labelled cups so different bolt lengths never get mixed up.",
+        "Storing a click-type torque wrench wound back to its lowest scale setting after use so its internal spring stays accurate."
+      ],
+      "bad": [
+        "Grabbing adjustable pliers to turn a hex bolt, which chews the corners smooth in seconds.",
+        "Using a calibrated torque wrench as a breaker bar to crack loose rusted or overtightened bolts.",
+        "Forcing a slightly stiff bolt straight in with a ratchet, stripping soft aluminium threads.",
+        "Leaving loose tools resting on top of the engine bay or battery terminals where they can short out or fall into belts."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never rest metal spanners or ratchets near battery terminals—bridging the positive post to the metal car body creates violent sparks and instant red-hot burns. Also wear safety glasses whenever loosening tight fasteners in case rust flakes drop or a brittle plastic clip snaps."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Six-point socket",
+          "original": "6-point socket",
+          "meaning": "A hexagonal socket that contacts all six flat sides of a bolt head, reducing the risk of rounding corners."
+        },
+        {
+          "term": "Torx fastener",
+          "original": "Torx (star-drive) screw",
+          "meaning": "A screw or bolt with a six-lobed star recess engineered to transfer turning force cleanly without the bit slipping out."
+        },
+        {
+          "term": "Cross-threading",
+          "original": "Cross-threading",
+          "meaning": "Starting a bolt crookedly so it cuts across the existing spiral grooves, jamming and damaging the threads."
+        },
+        {
+          "term": "Torque wrench",
+          "original": "Calibrated torque wrench",
+          "meaning": "A precision tightening tool that signals when a fastener reaches the exact rotational tightness specified in the manual."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always match the exact metric socket, ring spanner, or bit profile by hand before applying force so fasteners do not round off.",
+    "Use six-point sockets on tight bolts, nylon pry tools on plastic trim clips, and open-palm pulling grips to protect your hands.",
+    "Start every nut and bolt straight by hand for several turns before using tools to prevent cross-threading.",
+    "Use a calibrated torque wrench only for final tightening to the manual's specification—never as a breaker bar."
+  ],
+  "exercise": {
+    "title": "Home tool kit audit and under-bonnet fastener spotting",
+    "steps": [
+      "Lay out any basic hand tools you already own (spanners, sockets, screwdrivers, torch, gloves, and safety glasses) on a clean table and check whether they are metric or imperial and six-point or twelve-point.",
+      "Park a cool car on level ground with the bonnet securely propped up, and—without loosening anything—visually identify one hex bolt, one plastic push-pin clip, and one Torx or cross-head screw.",
+      "Check how a nearby plastic trim clip is structured (whether it has a centre pop-up pin or a quarter-turn slot).",
+      "Write a short checklist of the essential basic tools you have versus the one or two useful additions (such as a nylon trim tool or magnetic parts tray) for future routine maintenance."
+    ],
+    "doneWhen": "You have inventoried your metric tools, visually identified three different fastener types on a real vehicle, and listed any gaps in your basic kit.",
+    "safety": [
+      "Do not loosen any bolts, clamps, or trim clips during this identification exercise.",
+      "Keep all metal tools completely away from the car battery and confirm the engine is cold and switched off.",
+      "Count every tool at the end so nothing is ever left resting in the engine bay."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is a snug six-point socket generally better on a tight metric hex bolt than an open-ended spanner?",
+      "options": [
+        "It engages faster in tight gaps because it needs half as much swing room",
+        "It grips all six flat sides evenly, reducing the chance of rounding",
+        "It automatically stops turning once the bolt reaches factory tightness",
+        "It adapts cleanly to both metric and nearby imperial bolt head sizes"
+      ],
+      "answer": 1,
+      "explanation": "A six-point socket surrounds the entire bolt head and presses on the flat faces rather than pinching only two corners."
+    },
+    {
+      "id": "q2",
+      "question": "What is the most reliable way to prevent cross-threading when refitting a bolt into a soft aluminium housing?",
+      "options": [
+        "Start the bolt with a short ratchet on low speed so the socket keeps it square",
+        "Coat the bolt tip with heavy grease so tight threads cut straight on their own",
+        "Clean the threads and turn the bolt straight by hand for several turns first",
+        "Tap the head gently with a rubber mallet until the first thread grips squarely"
+      ],
+      "answer": 2,
+      "explanation": "Your fingers feel immediately if a thread catches crookedly, whereas a ratchet provides so much leverage that it can destroy soft threads before you notice."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you never use a calibrated click-type torque wrench to break loose a seized or rusted bolt?",
+      "options": [
+        "Heavy loosening loads can knock its internal calibration out of accuracy",
+        "Click-type torque wrenches are built to engage clockwise tightening only",
+        "Reverse leverage stretches the handle threads and locks the scale ring shut",
+        "The click warning sounds too early in reverse and prevents full loosening"
+      ],
+      "answer": 0,
+      "explanation": "A torque wrench is a precision measuring instrument meant for final tightening only; use a rigid breaker bar to loosen stubborn fasteners."
+    },
+    {
+      "id": "q4",
+      "question": "What is the cleanest way to remove a plastic push-pin trim clip holding an under-bonnet cover?",
+      "options": [
+        "Pry steadily under the edge of the plastic cover so all clips pop out evenly",
+        "Grip the outer flange with needle-nose pliers and twist a quarter-turn out",
+        "Press the centre pin all the way downward until the clip drops free below",
+        "Lift the centre pin first with a wide nylon trim tool, then pull the clip"
+      ],
+      "answer": 3,
+      "explanation": "Push-pin clips expand their legs when the centre pin is pushed down; raising the centre pin with a nylon tool releases the clip without scratching paint or snapping plastic."
+    },
+    {
+      "id": "q5",
+      "question": "Why is pulling a spanner toward yourself with an open palm safer than pushing hard with a closed fist?",
+      "options": [
+        "Pulling applies straighter rotational force along the bolt head flats",
+        "If the bolt breaks free suddenly, you avoid slamming knuckles into metal",
+        "Open-palm pulling keeps your wrist aligned so the socket cannot tilt off",
+        "Pushing forward puts uneven side load on fine ratchet teeth and slips them"
+      ],
+      "answer": 1,
+      "explanation": "Sudden bolt release while pushing sends fists straight into sharp edges and brackets; controlled pulling keeps your hands safer."
+    }
+  ]
+}

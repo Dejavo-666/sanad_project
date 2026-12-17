@@ -1,0 +1,189 @@
+{
+  "minutes": 14,
+  "recap": "In Level 1 you learned to choose smooth hand tools without damaging fittings and mapped how clean water moves inside a toilet cistern into the bowl. You also know to check around fixtures carefully before tightening any fastener near ceramic.",
+  "objectiveBlocks": [0, 1, 6],
+  "intro": "A wobbling toilet seat is an everyday annoyance that takes minutes to fix once you recognise how its hinges anchor into the porcelain pan. Even more important is spotting the difference between harmless bathroom condensation and a genuine leak around the toilet base or rear outlet connector—because catching a failed waste seal early protects sub-floors and downstairs ceilings.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Securing bottom-fix and top-fix toilet seat hinges safely",
+      "body": "Toilet seats mount through two vertical holes drilled near the back rim of the porcelain pan using one of two hinge styles. On traditional open-backed toilets, you can reach underneath the ceramic rim to feel plastic wing nuts or nylon hex nuts threaded onto bolts dropping down from the hinges. Holding the hinge aligned from above while tightening the plastic wing nut snugly by hand (or gently with a small spanner) stops side-to-side sliding.\n\nModern shrouded, back-to-wall, and wall-hung toilets hide the underside completely, so they use top-fix hinges. Pop off the small chrome hinge cover caps (or press the quick-release button and lift the seat straight off) to reveal stainless machine screws threading down into expanding rubber well-nuts or toggle anchors inside the ceramic holes. Tightening those top screws expands the rubber sleeve snugly against the porcelain—never use power drivers, which can over-expand anchors and crack the vitreous china."
+    },
+    {
+      "type": "text",
+      "heading": "Condensation sweating versus a real toilet base or waste leak",
+      "body": "Finding water pooled beside a toilet base always deserves careful investigation rather than immediately squeezing fresh silicone around the floor seam. First, check for condensation (sweating): in humid bathrooms—especially after a hot shower—cold tap water refilling the cistern cools the outer porcelain, causing clear droplets to bead all over the tank exterior and drip down to the floor. Wiping the tank sides with a dry towel reveals sweating immediately.\n\nSecond, run dry tissue paper systematically from top to bottom: around the cold angle valve and braided hose, beneath the bottom cistern fill-valve nut, along the cistern-to-pan coupling bolts, around the flexible rear pan connector behind a horizontal-outlet toilet, and finally around the floor perimeter after flushing. Water appearing right at the base immediately after a flush—or smelling faintly of waste water—points to a failed floor wax/rubber seal or cracked rear pan connector rather than tank sweating."
+    },
+    {
+      "type": "order",
+      "heading": "Tightening or replacing a loose toilet seat cleanly",
+      "items": [
+        "Wear disposable household gloves, clean around the rear hinges thoroughly, and check whether the nuts are reachable under the pan rim (bottom-fix) or accessed only from above (top-fix).",
+        "If the seat uses a quick-release button, press it and lift the seat off its stainless pins; flip or slide the decorative hinge cover caps open gently to expose the screw heads.",
+        "Centre the hinge pins evenly so the seat rim lines up cleanly with the front curve of the porcelain pan when lowered.",
+        "Tighten the top screws by hand with a matching screwdriver—or tighten bottom plastic nuts snugly by hand—stopping as soon as the hinge plates sit firmly on their rubber grip pads without shifting.",
+        "Clip the cover caps and seat back onto the pins, check that soft-close hinges lower smoothly without rubbing the cistern, and wipe down the porcelain."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close view from above behind a closed white toilet seat, gloved hand gently sliding open a decorative hinge cover cap to reveal the screw head beneath, clean porcelain.", "alt": "Gloved hand opening a toilet seat hinge cover." } },
+        { "step": 3, "picture": { "brief": "Close view of a dry hand tightening a toilet seat hinge screw with a matching screwdriver while the hinge plate sits firmly on its rubber grip pad, no force.", "alt": "Hand tightening a toilet seat hinge screw gently." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never use cordless impact drivers or heavy wrench leverage on bolts passing through ceramic toilet pans, and never seal all the way around a leaking toilet base with silicone caulk to hide water—trapping sewage beneath tile rots joists silently and hides the leak until severe structural damage occurs."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Leave the plastic or rubber grip washers underneath hinge plates so metal never grinds directly against porcelain.",
+        "Trace water drops from the highest point downward with dry tissue to separate cistern sweating from a waste-seal leak.",
+        "Leave a tiny unsealed weep gap at the very back of a floor-mounted toilet base perimeter so any future floor-seal leak shows up promptly."
+      ],
+      "bad": [
+        "Using steel power drivers on ceramic hinge or floor bolts until the porcelain hairline-cracks.",
+        "Smearing heavy silicone completely around a rocking toilet base to stop water instead of fixing the underlying waste seal.",
+        "Ignoring a toilet pan that rocks on the floor every time someone sits down."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Checking leak paths from top to bottom on a toilet",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "sweat", "label": "Cistern condensation check", "kind": "sensor" },
+          { "id": "hose", "label": "Angle valve and fill nut", "kind": "control" },
+          { "id": "close", "label": "Cistern-to-pan seal", "kind": "part" },
+          { "id": "rear", "label": "Rear pan waste connector", "kind": "part" },
+          { "id": "base", "label": "Floor seal and pan bolts", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "sweat", "to": "hose", "kind": "water" },
+          { "from": "hose", "to": "close", "kind": "water" },
+          { "from": "close", "to": "rear", "kind": "water" },
+          { "from": "rear", "to": "base", "kind": "water" }
+        ],
+        "notes": {
+          "sweat": "Beads over cold tank walls after hot showers.",
+          "rear": "Drips behind the pan right after flushing.",
+          "base": "Rocking pans break floor wax or rubber seals."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "When a rocking pan or waste-seal leak calls for a plumber",
+      "body": "A toilet seat hinge repair is an easy beginner-to-intermediate win, and swapping a corroded bottom-fix nylon bolt takes only minutes. However, when the porcelain toilet pan itself rocks slightly on the floor—or when dry tissue turns wet right around the floor base or rear horizontal pan connector immediately after a flush—do not merely tighten floor bolts harder.\n\nA rocking pan compresses and tears the hidden wax ring or rubber floor flange gasket beneath a bottom-outlet toilet, or twists the finned rubber seal on a horizontal rear pan connector. Resetting a toilet properly requires shutting off and draining the cistern, disconnecting the supply, lifting the heavy porcelain pan safely, inspecting the floor flange for rot or cracks, fitting a brand-new seal, shimming the pan completely level, and re-bolting without cracking the china. Unless you are trained and equipped to lift and reset a toilet pan cleanly, call a plumber promptly as soon as you confirm a base or waste-seal leak."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Top-fix hinge",
+          "original": "Top-fix expanding anchor",
+          "meaning": "A toilet seat hinge fastened entirely from above using rubber well-nuts or toggle bolts for concealed-back pans."
+        },
+        {
+          "term": "Pan connector",
+          "original": "WC pan outlet connector",
+          "meaning": "The finned rubber-sealed collar linking a horizontal rear-outlet toilet pan to the building soil pipe."
+        },
+        {
+          "term": "Floor flange seal",
+          "original": "Wax ring / rubber closet seal",
+          "meaning": "The watertight and gas-tight ring underneath a bottom-outlet toilet that seals the pan onto the floor drain flange."
+        },
+        {
+          "term": "Close-coupled donut",
+          "original": "Cistern-to-pan donut washer",
+          "meaning": "The thick foam or rubber ring sandwiched between a cistern tank and the toilet pan below it."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Identify bottom-fix wing nuts versus top-fix expanding anchors before tightening a loose toilet seat, and never use power drivers on porcelain.",
+    "Always keep rubber grip pads under hinge plates so metal brackets do not slip or scratch ceramic.",
+    "Check from top to bottom with dry tissue to separate humid-room condensation from supply leaks or waste-seal failure.",
+    "Never trap a base leak behind thick silicone caulk; rocking pans and failed floor or rear waste seals require proper pan resetting or a plumber."
+  ],
+  "exercise": {
+    "title": "Inspect toilet seat hinges, stability, and dry base perimeter",
+    "steps": [
+      "Wear disposable gloves and gently check your toilet seat for side-to-side wobble and check whether the porcelain pan itself sits rock-solid on the floor.",
+      "Determine whether the seat uses bottom-fix nuts underneath the rim or top-fix hinge caps (or quick-release buttons) from above, and snug loose hinge screws gently by hand if needed.",
+      "Wipe dry tissue paper systematically from top to bottom: cistern exterior (condensation check), cold hose and fill-valve nut, cistern-to-pan bolts, rear pan connector, and floor edge.",
+      "Flush once and re-check the rear connector and floor perimeter with fresh dry tissue, noting any rocking or moisture in your plumbing record."
+    ],
+    "doneWhen": "You have confirmed your seat hinge style, secured any slight seat wobble gently, and verified that both the pan stability and waste connections are completely dry.",
+    "safety": [
+      "Wear household gloves and wash hands thoroughly after inspecting around toilet bases and hinges.",
+      "Never use power drills or heavy wrench force against ceramic porcelain.",
+      "If you discover a rocking pan or waste-water seepage around the base, avoid using that toilet heavily and arrange a plumber to reset the seal."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You want to tighten a wobbling toilet seat on a modern smooth-sided, back-to-wall toilet where you cannot reach underneath the ceramic rim. Where do you access the fasteners?",
+      "options": [
+        "From inside the cistern tank after draining the water and lifting the flush unit",
+        "From above by releasing the seat or flipping the hinge cover caps open",
+        "Through a small concealed access panel tucked behind the rear pan connector",
+        "From underneath the floor slab by loosening the vertical pan mounting bolts"
+      ],
+      "answer": 1,
+      "explanation": "Concealed-back pans use top-fix expanding well-nuts or toggle anchors tightened with a hand screwdriver from above."
+    },
+    {
+      "id": "q2",
+      "question": "After every long hot shower in a humid bathroom, a small puddle appears beside the toilet base, and you notice clear beads of water covering the outside of the cold ceramic cistern. What is the most likely cause?",
+      "options": [
+        "A hairline crack inside the porcelain tank wall weeping whenever the float closes",
+        "A worn close-coupled donut washer leaking water between the cistern and the pan",
+        "A loose cold supply swivel nut spraying fine mist up onto the outer cistern shell",
+        "Humid bathroom air condensing on the cold outer walls of the ceramic cistern"
+      ],
+      "answer": 3,
+      "explanation": "Warm humid air condenses directly on cold porcelain tank walls after refilling and runs down to the floor—unlike a waste leak, which stays dry on the tank exterior."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you NEVER smear heavy silicone caulk completely around the base of a toilet to stop water leaking out onto the bathroom floor?",
+      "options": [
+        "Because silicone sealant expands as it cures and can crack the glazed porcelain foot",
+        "Because sealing the floor edge blocks air needed to vent the waste trap",
+        "Because sealing over a leak traps dirty water under tiles where rot spreads",
+        "Because sanitary silicone breaks down rapidly on contact with cold clean tap water"
+      ],
+      "answer": 2,
+      "explanation": "Caulk is cosmetic and hygienic, not a plumbing waste seal; trapping sewage under the pan hides severe damage until floors or ceilings fail."
+    },
+    {
+      "id": "q4",
+      "question": "Why should you tighten toilet seat hinge screws with a hand screwdriver rather than a cordless impact driver?",
+      "options": [
+        "Excessive force in ceramic holes can over-expand anchors and crack the pan",
+        "The fast spin drags the seat sideways so it ends up fixed out of line",
+        "Impact vibrations loosen the close-coupled bolts holding the cistern upright",
+        "Impact drivers cannot fit the plastic top-fix bolts used on modern seats"
+      ],
+      "answer": 0,
+      "explanation": "Porcelain is brittle under point loads; hand-tightening gives clear tactile feedback so you stop as soon as the hinge pads grip firmly."
+    },
+    {
+      "id": "q5",
+      "question": "Your toilet pan rocks slightly whenever someone sits down, and dry tissue turns wet around the floor edge right after flushing even though the tank and hose above are bone dry. What is the right action?",
+      "options": [
+        "Tighten the floor bolts firmly with a spanner until the pan stops rocking on the tiles",
+        "Run a thick waterproof bead of sanitary silicone around the entire porcelain base edge",
+        "Replace the cistern flush seal so less water surges into the pan each flush",
+        "Limit use and arrange to lift the pan, replace the waste seal, and shim level"
+      ],
+      "answer": 3,
+      "explanation": "A rocking pan breaks the waste seal beneath it; simply cranking floor bolts risks cracking the base and does not restore a torn wax or rubber ring."
+    }
+  ]
+}

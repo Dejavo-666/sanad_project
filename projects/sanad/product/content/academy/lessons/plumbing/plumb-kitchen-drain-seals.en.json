@@ -1,0 +1,189 @@
+{
+  "minutes": 15,
+  "recap": "In Level 1 you learned how to remove, rinse, and hand-tighten a sink P-trap safely while checking every joint with dry tissue. You also saw how slip-joint nuts compress soft washers around smooth plastic drain tubes.",
+  "objectiveBlocks": [0, 1],
+  "intro": "The cabinet underneath a kitchen sink works harder than any other drain assembly in the house: it seals the heavy basket strainer beneath the bowl, joins a twin bowl if fitted, carries a dishwasher or washing-machine drain spigot, and connects smoothly into the wall waste pipe. Getting bevelled washers seated the right way round—and looping appliance drain hoses high—prevents cabinet drips and foul dish-water backflow.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Fitting bevelled slip-joint washers and basket strainer gaskets correctly",
+      "body": "Most under-sink drips appear right after someone cleans a trap and reassembles a washer backwards. Look closely at a conical slip-joint washer: one face is flat, while the opposite face tapers gently like a wedge. The flat face always sits against the inside of the threaded plastic nut, and the tapered bevelled nose always points toward the mating socket or flange so that tightening the nut drives the wedge snugly into the gap around the tube.\n\nHigher up, where the stainless-steel basket strainer bolts through the kitchen sink bowl, two seals do different jobs. Underneath the metal rim inside the bowl sits a thin foam washer or clean ring of plumber's putty (or neutral silicone if specified by a composite sink manufacturer); underneath the sink floor sits a thick black rubber sealing gasket backed by a smooth cardboard or nylon friction ring so the large locknut can tighten smoothly without bunching and tearing the rubber."
+    },
+    {
+      "type": "text",
+      "heading": "Routing appliance drain hoses with a high loop to prevent backflow",
+      "body": "Dishwashers and kitchen washing machines frequently discharge into a branched barbed spigot built onto the vertical sink tailpiece just above the P-trap. Notice how important it is that the appliance spigot sits ABOVE the P-trap water seal—connecting an appliance hose after the trap lets sewer smells enter the machine directly.\n\nJust as vital is how the corrugated grey appliance drain hose runs between the machine and that spigot. If the hose droops along the cabinet floor and rises straight into the spigot, murky sink water draining from a full kitchen bowl can flow backward down into the dishwasher sump whenever the trap slows slightly. Looping the corrugated hose as high as possible right underneath the kitchen countertop—secured with a sturdy plastic clip or strap—before dropping smoothly onto the barbed spigot creates an anti-backflow high loop. Always clamp the hose end onto the spigot firmly with a stainless worm-drive hose clip."
+    },
+    {
+      "type": "order",
+      "heading": "Realigning a dripping under-sink strainer tailpiece and appliance spigot",
+      "items": [
+        "Set a bucket and towel beneath the trap, confirm any connected appliance is switched off, and wipe joints dry to pinpoint the leak.",
+        "Loosen the weeping slip-joint nut by hand, slide the washer back, and check for splits, flattening, or reversed bevel direction.",
+        "Wipe grease and grit from both smooth tube and socket bevel, then refit the washer with its flat back toward the nut and tapered nose into the socket.",
+        "Align tailpiece, trap bend, and spigot stress-free, hand-tighten slip nuts firmly, and check the barbed hose clamp plus high-loop clip beneath the worktop.",
+        "Release a partly filled sink bowl through the trap and wipe dry tissue around the strainer base, slip nuts, and appliance clamp."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close view under a kitchen sink of a gloved hand loosening a white plastic slip-joint nut and sliding a rubber washer back to show its bevel, bucket underneath.", "alt": "Gloved hand checking a sink slip-joint washer." } },
+        { "step": 4, "picture": { "brief": "Close view under a kitchen sink of a hand wiping dry white tissue around a clean white trap joint and dishwasher hose clamp, no wet marks.", "alt": "Dry tissue checking a kitchen trap joint." } }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Always check a brand-new sink spigot or garbage-disposal inlet before attaching a dishwasher hose—many new spigots ship with a solid plastic knockout membrane or blanking disc still sealing the inside bore. Forgetting to remove that blanking disc causes the dishwasher to back up and flood the kitchen on its very first wash."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Point the tapered edge of every bevelled slip-joint washer toward the mating socket and the flat back toward the nut.",
+        "Clip the dishwasher drain hose high underneath the underside of the countertop before descending to the tailpiece spigot.",
+        "Secure corrugated appliance drain hoses onto barbed spigots with a stainless-steel worm-drive hose clamp."
+      ],
+      "bad": [
+        "Flipping a bevelled slip-joint washer backwards so the flat face jams against the socket and leaks under surge.",
+        "Letting the dishwasher hose sag along the bottom of the cupboard where dirty sink water flows back into the machine.",
+        "Connecting an appliance drain hose downstream of the P-trap where no water seal blocks sewer odours."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "High-loop appliance drain routing above a sink P-trap",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "machine", "label": "Dishwasher drain outlet", "kind": "source" },
+          { "id": "loop", "label": "High loop under worktop", "kind": "control" },
+          { "id": "spigot", "label": "Clamped tailpiece spigot", "kind": "part" },
+          { "id": "ptrap", "label": "Water-sealed P-trap", "kind": "part" },
+          { "id": "wall", "label": "Wall waste branch", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "machine", "to": "loop", "kind": "water" },
+          { "from": "loop", "to": "spigot", "kind": "water" },
+          { "from": "spigot", "to": "ptrap", "kind": "water" },
+          { "from": "ptrap", "to": "wall", "kind": "water" }
+        ],
+        "notes": {
+          "loop": "Stops sink water draining back to machine.",
+          "spigot": "Must sit above the P-trap water seal.",
+          "ptrap": "Blocks sewer gases from sink and machine."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Stopping cabinet stress and recognising strainer-body leaks",
+      "body": "One hidden cause of recurring under-sink drips has nothing to do with washers: heavy detergent bottles, waste bins, and cleaning buckets shoved blindly into the cupboard knock against plastic drain pipes and pull slip joints slightly crooked. Once pipes sit misaligned, even brand-new washers weep whenever a full sink empties. Keep heavy storage containers neatly to one side of the trap, and check that every vertical tailpiece and horizontal branch aligns without forcing the plastic.\n\nIf dry tissue shows water dripping straight down the outside of the main stainless-steel basket strainer body right beneath the metal sink bowl—above the first slip-joint nut—tightening the slip nut below will not help. That leak comes from the sink strainer gasket itself; check whether the central top screw inside the strainer basket or the large under-sink locknut has loosened slightly, or replace the thick under-bowl rubber gasket cleanly."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Bevelled slip-joint washer",
+          "original": "Conical slip-joint washer",
+          "meaning": "A wedge-shaped rubber or nylon drain washer whose tapered nose fits into a socket while its flat back faces the coupling nut."
+        },
+        {
+          "term": "High loop",
+          "original": "Appliance drain high loop",
+          "meaning": "Routing a dishwasher or washer drain hose up beneath the countertop before entering the sink spigot to block backflow."
+        },
+        {
+          "term": "Appliance spigot",
+          "original": "Barbed drain nozzle / spigot",
+          "meaning": "The angled side branch above a sink P-trap where a dishwasher or laundry drain hose clamps securely."
+        },
+        {
+          "term": "Basket strainer",
+          "original": "Kitchen sink basket waste",
+          "meaning": "The bolted stainless-steel drain outlet assembly fitted into the bottom opening of a kitchen sink bowl."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always seat bevelled slip-joint washers with their flat face toward the nut and tapered nose pointing into the mating socket.",
+    "Connect dishwasher or washer drain hoses to a clamped barbed spigot ABOVE the P-trap water seal.",
+    "Secure a high loop right beneath the underside of the countertop so dirty sink water cannot backflow into the appliance.",
+    "Remove any factory blanking disc from a new spigot, align pipes stress-free, and keep heavy cabinet clutter away from plastic drain joints."
+  ],
+  "exercise": {
+    "title": "Audit your kitchen sink strainer, trap alignment, and appliance hose loop",
+    "steps": [
+      "Clear items from beneath your kitchen sink and illuminate the entire drain assembly with a torch, checking for pipes knocked crooked by storage bins.",
+      "Locate the basket strainer locknut, every slip-joint coupling nut, the P-trap, and any dishwasher or washing-machine drain spigot.",
+      "Check whether any connected appliance drain hose rises into a secured high loop directly beneath the countertop and is held onto the spigot with a tight metal hose clamp.",
+      "Fill the sink partly, release the plug, and wipe dry tissue around the strainer underside, slip nuts, and spigot clamp to confirm every seal is bone dry."
+    ],
+    "doneWhen": "You have verified pipe alignment, checked appliance drain hose routing and clamping, and confirmed every under-sink drain joint stays dry under a full surge.",
+    "safety": [
+      "Make sure any dishwasher or washing machine connected to the spigot is completely turned off before checking or adjusting hose clips.",
+      "Keep under-sink electrical sockets and appliance plugs dry and unplugged before working near damp pipes.",
+      "Wear gloves if handling greasy under-sink drain joints and wash hands thoroughly afterwards."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which way must a bevelled (conical) slip-joint washer face when sliding it onto a smooth plastic sink drain pipe?",
+      "options": [
+        "With the tapered bevel pointing toward the nut so tightening pulls the pipe inward",
+        "With the flat face pushed inside the pipe socket to form a wide shoulder against flow",
+        "Either direction seals identically once the ribbed plastic nut is tightened by hand",
+        "With the flat face toward the coupling nut and the tapered bevel into the socket"
+      ],
+      "answer": 3,
+      "explanation": "Driving the tapered nose squarely into the socket wedges the seal tightly against the pipe wall without pinching."
+    },
+    {
+      "id": "q2",
+      "question": "Why should a dishwasher drain hose be clipped up into a high loop directly underneath the kitchen countertop before dropping down to the sink tailpiece spigot?",
+      "options": [
+        "To stop murky sink water draining from the bowl flowing back into the dishwasher",
+        "To give the dishwasher drain pump extra gravity drop so it empties cycles faster",
+        "To prevent warm dishwasher steam from softening the plastic P-trap bend underneath",
+        "To keep grease trapped inside the corrugated hose before it reaches the wall drain"
+      ],
+      "answer": 0,
+      "explanation": "Raising the hose above the sink drain level acts as a gravity barrier against kitchen sink backflow."
+    },
+    {
+      "id": "q3",
+      "question": "Why must a dishwasher or washing-machine drain spigot be installed ABOVE the sink P-trap rather than downstream between the trap and the wall?",
+      "options": [
+        "Because installing a spigot downstream reverses drainage slope along the horizontal wall arm",
+        "Because pump discharge must pass through a P-trap to cool before the stack",
+        "So the P-trap water seal sits downstream and blocks sewer gas from the machine",
+        "Because barbed spigots can only withstand pump pressure when mounted on vertical tailpieces"
+      ],
+      "answer": 2,
+      "explanation": "Connecting upstream of the P-trap ensures the standing water seal protects both the kitchen sink and the connected appliance from sewer gas."
+    },
+    {
+      "id": "q4",
+      "question": "You install a brand-new under-sink trap kit with a side spigot and clamp your dishwasher hose tightly onto it. On the first wash cycle, the dishwasher displays a drain error and refuses to empty. What common oversight should you check first?",
+      "options": [
+        "Whether the stainless worm-drive hose clamp is tightened slightly too firmly on the barb",
+        "Whether the new spigot still has its factory blanking disc sealing the bore",
+        "Whether the high loop under the worktop rises higher than the dishwasher's drain pump",
+        "Whether the sink trap needs priming with water before the cycle starts"
+      ],
+      "answer": 1,
+      "explanation": "New sink spigots ship sealed so they do not leak in homes without a dishwasher; forgetting to punch or remove the blanking disc blocks the appliance completely."
+    },
+    {
+      "id": "q5",
+      "question": "Dry tissue shows water weeping directly from the base of the stainless-steel basket strainer right against the underside of the kitchen sink bowl—above every slip-joint nut. What is leaking?",
+      "options": [
+        "The basket strainer gasket or a loose strainer locknut against the sink bowl",
+        "The upper bevelled slip-joint washer inverted inside the first plastic coupling",
+        "The stainless worm-drive clamp securing the dishwasher hose onto the side spigot",
+        "The braided supply hose nut dripping silently down the outside of the tailpiece"
+      ],
+      "answer": 0,
+      "explanation": "Water appearing above all slip-joint couplings originates at the sink-to-strainer seal rather than the lower P-trap joints."
+    }
+  ]
+}

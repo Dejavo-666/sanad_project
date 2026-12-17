@@ -1,0 +1,123 @@
+{
+  "page": {
+    "eyebrow": "AI expert",
+    "title": "Ask the practical expert",
+    "description": "Type, speak, or share photos, documents, or short videos. The expert identifies what you have first and asks for missing details instead of guessing.",
+    "backToList": "All conversations",
+    "newConversation": "New conversation",
+    "openConversations": "Conversations",
+    "linkedProject": "Linked project: {title}",
+    "openProject": "Open project"
+  },
+  "list": {
+    "heading": "Conversations",
+    "emptyTitle": "No conversations yet",
+    "emptyText": "Start by asking a question below or attaching a photo of what you are working on.",
+    "untitled": "Untitled conversation",
+    "messagesCount": "{count, plural, =0 {No messages} one {1 message} other {# messages}}",
+    "deleteLabel": "Delete conversation {title}",
+    "deleteTitle": "Delete this conversation?",
+    "deleteDescription": "This permanently removes the messages in this conversation. Photos already saved in a project stay in that project.",
+    "deleteConfirm": "Delete conversation",
+    "deleteFailed": "Could not delete the conversation. Please try again."
+  },
+  "welcome": {
+    "title": "What are you working on?",
+    "description": "Send a clear photo, a short video, a manual page, or describe what happened. Every answer is checked so unverified specifications are never guessed.",
+    "starterHeading": "Example questions",
+    "starter1": "My kitchen sink trap is leaking underneath when the tap runs.",
+    "starter2": "My washing machine stops before spinning and shows an error code.",
+    "starter3": "Help me identify this part from a photo before I buy a replacement."
+  },
+  "messages": {
+    "listLabel": "Conversation messages",
+    "you": "You",
+    "expert": "AI expert",
+    "attachedFiles": "Attached files",
+    "emptyThread": "Send your first message or photo below to start."
+  },
+  "answer": {
+    "nextStep": "Next step",
+    "identifiedHeading": "What this appears to be",
+    "askForHeading": "Helpful details to send next",
+    "sendPhoto": "Take or upload photo",
+    "sendMeasurement": "Enter measurement",
+    "sendText": "Reply to this",
+    "followUpsHeading": "Suggested follow-ups",
+    "makeProjectHeading": "Track this as a project",
+    "makeProjectDescription": "Create a project with the photos and context from this conversation.",
+    "makeProjectButton": "Make this a project",
+    "creatingProject": "Creating project...",
+    "projectCreated": "Project created and linked to this conversation.",
+    "projectCreateError": "Could not create the project right now. Please try again.",
+    "openLinkedProject": "Open linked project",
+    "rewrittenNote": "Unverified numbers were removed during checking.",
+    "maskedNote": "Some unverified numbers were hidden so you can check the official manual."
+  },
+  "safety": {
+    "stopTitle": "Stop now",
+    "noticeTitle": "Safety note"
+  },
+  "waiting": {
+    "queued": "Starting your answer...",
+    "lookingAtFiles": "Looking at your photos and files...",
+    "readingHistory": "Reviewing your conversation...",
+    "thinking": "Thinking through your question...",
+    "checkingAnswer": "Checking the answer for safety and specifications...",
+    "done": "Answer ready.",
+    "detail": "You can reload or leave this page — your answer will stay here."
+  },
+  "failed": {
+    "title": "Could not finish the answer",
+    "fallback": "Something went wrong while checking the answer. Your message is saved — try again when ready.",
+    "retry": "Try again",
+    "retrying": "Trying again..."
+  },
+  "composer": {
+    "label": "Your message",
+    "placeholder": "Describe the issue, model number, or what you see...",
+    "send": "Send",
+    "sending": "Sending...",
+    "attachFiles": "Attach files",
+    "hideFiles": "Hide uploader",
+    "filesLimit": "Up to {max} files per message ({count}/{max} attached).",
+    "maxFilesReached": "You can attach at most {max} files to one message.",
+    "charCount": "{count} / {max}",
+    "sendError": "Could not send your message. Please try again.",
+    "measurementTitle": "Add measurement: {what}",
+    "measurementValueLabel": "Value",
+    "measurementValuePlaceholder": "e.g. 13",
+    "measurementUnitLabel": "Unit",
+    "measurementAdd": "Add to message",
+    "measurementCancel": "Cancel",
+    "measurementInvalid": "Enter a valid number before adding the measurement.",
+    "photoPromptNotice": "Take or upload a photo for: {what}"
+  },
+  "aiUnavailable": {
+    "title": "AI expert is unavailable right now",
+    "noKey": "The AI expert is not configured yet. Add a Gemini API key in the environment settings to enable answers.",
+    "budgetReached": "Today's AI spending limit has been reached. The AI expert will resume when the daily limit resets."
+  },
+  "voice": {
+    "record": "Speak",
+    "stopRecording": "Stop recording",
+    "recording": "Recording...",
+    "transcribing": "Transcribing your voice...",
+    "timer": "{elapsed} / {max}",
+    "levelLabel": "Microphone level",
+    "unsupported": "Voice recording is not supported in this browser.",
+    "permissionDeniedTitle": "Microphone access is blocked",
+    "permissionDenied": "Allow microphone access for this site in your browser's address bar or site settings, then try again.",
+    "recordError": "Could not record audio. Check your microphone and try again.",
+    "transcribeError": "Could not transcribe your recording. You can type your message instead.",
+    "emptyTranscript": "No speech was detected in the recording. Please try speaking closer to the microphone."
+  },
+  "speak": {
+    "readAloud": "Read aloud",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop",
+    "loading": "Preparing audio...",
+    "error": "Could not play audio right now."
+  }
+}

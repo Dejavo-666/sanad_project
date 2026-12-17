@@ -1,0 +1,181 @@
+{
+  "minutes": 12,
+  "recap": "In the workshop safety lesson, you learned to park on firm, level ground, set the parking brake, and watch for traffic and hot parts before kneeling near a vehicle. Every tyre inspection starts with those same habits because you work close to the wheels and brake rotors. With a safe, cool car parked squarely, you can spot tyre trouble long before a blowout happens.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Your four tyres are the only part of the car that actually touches the road, carrying every steering turn, emergency stop, and wet-weather corner through four palm-sized contact patches. Tyres quietly tell you the story of your vehicle's pressure habits, alignment, and suspension health if you know how to look. A quick walk-around inspection catches dangerous wear, cracks, and nails before they leave you stranded.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Spotting tread wear patterns, sidewall damage, and embedded objects",
+      "body": "Examine the main rubber tread grooves first. Moulded inside them sit raised rubber bridges called tread wear indicator bars; once tread wears flush with any wear bar, replace the tyre promptly (checking local legal tread limits as well).\n\nLook across the full tread width from outer to inner shoulder—turning front wheels while parked to see inner edges clearly. Even wear shows healthy pressure and alignment; faster centre wear hints at overinflation, heavy wear on both edges hints at underinflation, single-edge wear points to alignment or suspension issues, and patchy cupping suggests weak shock absorbers.\n\nScan the entire sidewall for cracks, cuts, or raised bulges—a bulge signals broken internal cords and blowout risk. Finally, scan grooves for shiny nails or screws without pulling them out, as pulling can deflate the tyre immediately."
+    },
+    {
+      "type": "text",
+      "heading": "Finding the official tyre pressure placard on your vehicle",
+      "body": "Correct inflation pressure protects grip, braking distance, steering stability, and tyre life. Many beginners make the classic mistake of reading the maximum pressure moulded onto the rubber tyre sidewall and pumping the tyres to that number. The sidewall number is only the tyre's structural maximum limit—not the right pressure for your car.\n\nInstead, locate the vehicle manufacturer's tyre and loading placard. On most passenger cars, this sticker sits on the driver's door pillar (visible when you open the front door), inside the fuel filler flap, or inside the glovebox lid; your owner manual also lists the exact location and table. The placard shows the factory tyre size and the recommended cold inflation pressures for front wheels, rear wheels, and often the spare wheel, sometimes with separate rows for light loads and full passenger or luggage loads.\n\nPressures are commonly printed in metric units—kilopascals (kPa) or bar—often with pounds per square inch (psi) in brackets alongside them. Always check tyre pressures when the tyres are cold (before driving, or after the car has stood parked for a long period), because driving heats the air inside and temporarily raises the gauge reading."
+    },
+    {
+      "type": "diagram",
+      "heading": "What common tyre wear patterns reveal",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "centre", "label": "Centre worn faster", "kind": "sensor" },
+          { "id": "both-edges", "label": "Both edges worn", "kind": "sensor" },
+          { "id": "one-edge", "label": "One edge worn", "kind": "sensor" },
+          { "id": "bulge", "label": "Sidewall bulge or crack", "kind": "control" }
+        ],
+        "edges": [
+          { "from": "centre", "to": "both-edges", "label": "Pressure clues", "kind": "mechanical" },
+          { "from": "both-edges", "to": "one-edge", "label": "Alignment clue", "kind": "mechanical" },
+          { "from": "one-edge", "to": "bulge", "label": "Replace urgently", "kind": "mechanical" }
+        ],
+        "notes": {
+          "centre": "Often caused by running pressure too high.",
+          "both-edges": "Often caused by running pressure too low.",
+          "one-edge": "Have wheel alignment and suspension checked.",
+          "bulge": "Internal cord damage; stop driving and replace."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Walk-around tyre inspection sequence",
+      "items": [
+        "Park on flat, solid ground away from traffic, engage the parking brake, and confirm the wheel hubs and brakes are cool.",
+        "Open the driver's door or fuel flap to locate the tyre placard and note the recommended front, rear, and spare cold pressures.",
+        "Walk around all four tyres with a torch, checking tread depth against the moulded wear indicator bars across the inner, middle, and outer zones.",
+        "Run your eyes around each sidewall looking for bulges, cuts, dry-rot cracking, missing valve caps, or bent wheel rims.",
+        "Scan the grooves for nails or screws; if you find one or spot a sidewall bulge, leave the object in place and arrange safe repair or tyre replacement."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using the door-pillar or fuel-flap placard to confirm the exact cold pressure for your car.",
+        "Inspecting both the outer and inner tread shoulders by turning the front steering wheel on a parked car.",
+        "Keeping valve dust caps screwed on to keep grit and moisture out of the valve core.",
+        "Replacing any tyre with a sidewall bulge, exposed cords, or tread worn down to the wear bars."
+      ],
+      "bad": [
+        "Inflating tyres to the maximum pressure number moulded onto the tyre sidewall.",
+        "Pulling a nail out of a tyre in the driveway before you are ready to change or repair the wheel.",
+        "Checking only the outer edge of the tyre while ignoring uneven wear hidden on the inner shoulder.",
+        "Continuing to drive at highway speeds on a tyre with a visible sidewall lump or deep cracking."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never run bare fingers briskly across a tyre tread or sidewall—broken steel belt wires, sharp glass shards, or metal splinters can slice skin deeply. Use a bright torch and look closely first, and wear sturdy work gloves if you need to feel for uneven feathering."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Tread wear bar",
+          "original": "Tread wear indicator (TWI)",
+          "meaning": "A narrow raised rubber bridge moulded inside the main tread grooves to show when the tyre has reached its replacement limit."
+        },
+        {
+          "term": "Sidewall",
+          "original": "Tyre sidewall",
+          "meaning": "The flexible vertical side face of the tyre between the tread and the metal wheel rim that carries size codes and structural cords."
+        },
+        {
+          "term": "Contact patch",
+          "original": "Tyre contact patch",
+          "meaning": "The small footprint of rubber actually touching the road surface at any moment."
+        },
+        {
+          "term": "Valve core",
+          "original": "Schrader valve core",
+          "meaning": "The tiny spring-loaded seal inside the tyre valve stem that holds air in and opens when a gauge or inflator attaches."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Replace tyres once tread wears flush with the moulded wear indicator bars or if any sidewall bulge or deep cut appears.",
+    "Wear patterns diagnose hidden causes: centre wear suggests overinflation, both edges suggest underinflation, and one edge suggests alignment or suspension wear.",
+    "Always use the vehicle's door-pillar or fuel-flap placard—not the tyre sidewall maximum—for recommended cold pressures.",
+    "Inspect with a torch and gloves, and never pull out an embedded nail until the wheel is ready for professional repair."
+  ],
+  "exercise": {
+    "title": "Four-corner tyre health audit",
+    "steps": [
+      "Park a cool car on level ground with the parking brake set and find the tyre pressure placard on the door pillar or fuel flap.",
+      "With a torch, inspect all four tyres in turn, locating the moulded tread wear bars inside the main grooves on each wheel.",
+      "Turn the steering wheel left, then right, while parked so you can inspect the inner tread shoulders of both front tyres.",
+      "Write a short four-corner note recording wear evenness, sidewall condition, valve cap presence, and any embedded objects or rim scrapes."
+    ],
+    "doneWhen": "You have inspected all four tyres completely, located the official pressure placard, and recorded whether any tyre needs prompt attention.",
+    "safety": [
+      "Keep all four tyres firmly on level ground; do not raise the vehicle for this visual check.",
+      "Use a torch rather than sliding bare hands over the tread where sharp wires or glass may be hidden.",
+      "Ensure the car is parked well clear of passing vehicles before kneeling beside the wheels."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Both front tyres show heavy wear down the centre strip while the outer and inner shoulders still have deep grooves. What is the likeliest cause?",
+      "options": [
+        "Running the tyres consistently above their recommended pressure",
+        "Running the tyres consistently below their recommended pressure",
+        "Driving with misaligned front steering angles or worn tie-rod ends",
+        "Driving with weak shock absorbers that let the wheels bounce lightly"
+      ],
+      "answer": 0,
+      "explanation": "Excessive inflation pressure pushes the middle of the tread outward so it carries more of the load and wears faster than the shoulders."
+    },
+    {
+      "id": "q2",
+      "question": "You spot a raised egg-shaped bulge on the rubber sidewall of a front tyre. What is the correct assessment?",
+      "options": [
+        "Release a little air while cold to see whether the bulge flattens back down",
+        "Move that wheel to the rear non-steering axle so it carries less turning load",
+        "Internal structural cords have failed, so the tyre must be replaced promptly",
+        "Have a tyre shop patch the inside of the sidewall before taking highway trips"
+      ],
+      "answer": 2,
+      "explanation": "A sidewall bulge signals broken internal reinforcement cords and carries a high risk of sudden blowout; it cannot be repaired and requires replacement."
+    },
+    {
+      "id": "q3",
+      "question": "Why is the pressure moulded onto a tyre sidewall the wrong target for everyday inflation?",
+      "options": [
+        "It lists the pressure intended only for winter driving with heavy snow chains",
+        "It shows the tyre's structural maximum rather than the car's placard pressure",
+        "It gives the pressure measured hot immediately after sustained highway driving",
+        "It reflects the higher pressure required only when carrying a full trailer load"
+      ],
+      "answer": 1,
+      "explanation": "The same tyre fits many different vehicles with different weights; only the vehicle manufacturer's placard specifies the correct cold pressure for your car."
+    },
+    {
+      "id": "q4",
+      "question": "You notice the shiny head of a screw lodged in a main tread groove, and the tyre is still holding air. What should you do first?",
+      "options": [
+        "Pull the screw out with pliers immediately to measure whether it pierced the liner",
+        "Coat the screw head with soapy water and drive slowly until it wears flush with rubber",
+        "Inflate the tyre slightly above the placard pressure to hold the puncture tightly shut",
+        "Leave the screw in place so it slows air loss and arrange safe repair or a wheel swap"
+      ],
+      "answer": 3,
+      "explanation": "An embedded screw often acts as a temporary plug; pulling it out can deflate the tyre instantly before you are ready to fit a spare or reach a tyre shop."
+    },
+    {
+      "id": "q5",
+      "question": "How do the raised rubber tread wear indicator bars inside the main grooves guide replacement?",
+      "options": [
+        "They show the minimum groove width needed to keep road noise from rising",
+        "When surrounding tread wears flush with those bars, replacement is due",
+        "They mark the exact centre line where alignment gauges measure camber wear",
+        "When the bars themselves crack or peel away, the tyre compound has expired"
+      ],
+      "answer": 1,
+      "explanation": "Tread wear indicator bars sit recessed inside the main grooves; once the tread blocks wear flush with them, wet grip is severely reduced and replacement is due."
+    }
+  ]
+}

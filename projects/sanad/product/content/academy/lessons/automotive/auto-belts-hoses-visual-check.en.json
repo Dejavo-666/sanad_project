@@ -1,0 +1,176 @@
+{
+  "minutes": 12,
+  "recap": "In the workshop safety and main car parts lessons, you learned to wait until the engine is completely cold and switched off before leaning near pulleys, fans, and hot radiator hoses. You also saw how the alternator and cooling system depend on mechanical drive components and sealed rubber hoses. Now you will learn how to spot early belt and hose wear before a roadside failure strands you.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Rubber drive belts and coolant hoses work hard every day in an unforgiving environment of intense engine heat, vibration, ozone, and occasional oil drips. When a serpentine belt snaps, you can lose battery charging, water-pump circulation, and hydraulic power steering in a single second; when a radiator hose splits, the engine can overheat within moments. A calm visual check on a cold engine catches wear long before failure.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Recognising wear on serpentine drive belts safely",
+      "body": "Locate the flat ribbed serpentine belt looping over pulleys on the front or side of the engine. Always remove the ignition key (or keep a smart key well away) and confirm the engine is completely cold before inspecting, as electric cooling fans can start unexpectedly on a warm car.\n\nShine a torch across both the smooth back and ribbed underside. A healthy belt looks matte black and tracks straight on every pulley. Warning signs include shiny glazed ribs (causing wet-morning squeals), frayed edges, missing rib chunks, deep cracking, or oil soaking from a nearby leak that softens rubber fast. Modern EPDM belts can wear deep in the grooves without obvious surface cracks, so workshops also check rib wear with a gauge during services."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting soft, swollen, brittle, or weeping engine hoses",
+      "body": "Next, trace the thick upper and lower radiator hoses, smaller heater hoses leading to the cabin bulkhead, and intake hoses near the airbox—only after the engine is stone cold to a gloved hand.\n\nA healthy cold coolant hose feels uniformly firm and springy. A mushy, swollen hose—especially near a clamp exposed to oil drips—is failing internally, while a rock-hard, brittle, or crunching hose can split abruptly under operating pressure.\n\nScan every clamp and plastic tee for white, pink, green, or crusty chalky deposits. Even when dry today, crusty mineral trails prove coolant has been seeping while hot and pressurised. Bulges near hose ends also warn of broken internal reinforcing cords."
+    },
+    {
+      "type": "diagram",
+      "heading": "Belt and hose inspection checkpoints on a cold engine",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          { "id": "belt-ribs", "label": "Serpentine belt ribs and edges", "shape": "ring", "note": "Look for fraying, glazing, or missing chunks" },
+          { "id": "pulleys", "label": "Pulleys and tensioner alignment", "shape": "cylinder", "note": "Belt must sit straight and centred" },
+          { "id": "coolant-hose", "label": "Upper and lower radiator hoses", "shape": "pipe", "note": "Firm and springy cold; no bulges or mushiness" },
+          { "id": "clamps", "label": "Hose clamps and plastic junctions", "shape": "seal", "note": "Check for crusty coolant residue or dampness" }
+        ],
+        "notes": {
+          "belt-ribs": "Never inspect with the engine running.",
+          "pulleys": "Rust dust around a pulley hints at bearing wear.",
+          "coolant-hose": "Wait until completely cold before touching.",
+          "clamps": "Crusty trails reveal slow leaks under heat."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Cold-engine belt and hose visual check routine",
+      "items": [
+        "Park on level ground, switch the engine off, remove the ignition key, and wait until the engine bay is completely cold.",
+        "Open and secure the bonnet, put on safety glasses and gloves, and keep sleeves, hair, and jewellery well clear of the bay.",
+        "Use a bright torch to inspect the visible sections of the serpentine belt for glazing, fraying, oil contamination, missing ribs, or misalignment on pulleys.",
+        "Follow the upper and lower radiator hoses and smaller heater hoses with your eyes and torch, scanning every clamp and plastic fitting for crusty residue, cracks, or bulges.",
+        "Gently squeeze accessible cold coolant hoses to verify they feel evenly firm rather than mushy or rock-hard, and note any concern for timely workshop replacement."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirming the ignition key is removed and the engine is cold before inspecting any belt or hose.",
+        "Checking both the rubber hose surface and the metal clamps for crusty dry coolant trails.",
+        "Having oil leaks repaired alongside replacing an oil-soaked serpentine belt so the new belt is not ruined too.",
+        "Checking the under-bonnet belt-routing sticker or owner manual so you know which accessories the belt drives."
+      ],
+      "bad": [
+        "Reaching near drive belts, pulleys, or cooling fans while the engine is idling to listen for a squeak.",
+        "Squeezing hot pressurised coolant hoses right after driving, which risks burns or bursting a weak hose.",
+        "Spraying belt-dressing chemicals onto a worn noisy belt instead of replacing the failing belt or tensioner.",
+        "Ignoring a soft, swollen radiator hose because it has not started dripping onto the driveway yet."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never place hands, fingers, cloths, or tools near drive belts, pulleys, or electric cooling fans while the engine is running or even while the ignition is switched on. Always wait for a completely cold engine before touching coolant hoses—a weakened hot hose can burst and spray scalding liquid."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Belt glazing",
+          "original": "Glazed belt surface",
+          "meaning": "A hard, glossy shine on rubber belt ribs caused by slipping and heat, reducing grip and often producing squealing."
+        },
+        {
+          "term": "Belt tensioner",
+          "original": "Automatic belt tensioner",
+          "meaning": "A spring-loaded arm and pulley that keeps the serpentine belt at the proper tightness as it stretches with age."
+        },
+        {
+          "term": "Coolant seepage",
+          "original": "Weeping / Coolant seepage",
+          "meaning": "A slow leak that evaporates on hot engine parts, leaving white or coloured crusty mineral marks around clamps and joints."
+        },
+        {
+          "term": "Reinforced hose",
+          "original": "Fabric-reinforced radiator hose",
+          "meaning": "A layered rubber coolant hose with woven internal cords that resist high temperature and internal pressure."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always remove the key and wait for a completely cold engine before inspecting belts and hoses.",
+    "Frayed edges, missing rib chunks, oil soaking, or shiny glazing indicate a serpentine belt needs timely replacement.",
+    "Healthy cold coolant hoses feel evenly firm; mushy, swollen, bulged, or brittle hoses warn of impending failure.",
+    "Crusty white or coloured trails around hose clamps reveal slow coolant leaks that occur while the system is hot and pressurised."
+  ],
+  "exercise": {
+    "title": "Cold-engine belt and hose torch inspection",
+    "steps": [
+      "Park a completely cold car on level ground, remove the ignition key, set the parking brake, and prop the bonnet securely.",
+      "With safety glasses, gloves, and a torch, locate the serpentine drive belt and inspect its edges, backing, and visible ribs.",
+      "Trace the upper radiator hose and visible heater hoses along their full reach, inspecting every clamp and junction for crusty marks or dampness.",
+      "Gently squeeze an accessible cold radiator hose to feel normal firmness, then record your observations in your maintenance notebook."
+    ],
+    "doneWhen": "You have visually inspected the drive belt and visible cooling hoses on a cold engine and noted whether any part shows early wear.",
+    "safety": [
+      "Ensure the ignition is completely off and the key is removed before opening the bonnet.",
+      "Confirm the engine and hoses are fully cold to the touch before gently checking hose firmness.",
+      "Keep loose clothing, hair, and tools well clear of fans, pulleys, and battery terminals."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "On a completely cold engine, you spot white-and-pink crusty dried deposits around the upper radiator hose clamp. What does this usually signal?",
+      "options": [
+        "Normal dried condensation collected from humid air around the radiator",
+        "Slow coolant seepage escaping at that joint whenever hot and pressurised",
+        "Excess factory rubber grease pushed out as the clamp tightened with age",
+        "Harmless calcium residue left behind after washing the engine bay outside"
+      ],
+      "answer": 1,
+      "explanation": "Slow coolant leaks often evaporate immediately on hot engine surfaces, leaving distinctive white or coloured crusty deposits at the exact leak spot."
+    },
+    {
+      "id": "q2",
+      "question": "Why should a cold coolant hose that feels unusually soft, mushy, or swollen near a clamp be replaced soon, even without active drips?",
+      "options": [
+        "Soft hose walls restrict coolant flow by collapsing during cold start-ups",
+        "Swollen rubber absorbs antifreeze additives and lowers the boiling point",
+        "Weakened internal reinforcement lets the hose burst suddenly under hot pressure",
+        "Mushy hoses prevent the radiator cap valve from holding vacuum overnight"
+      ],
+      "answer": 2,
+      "explanation": "Cooling hoses often deteriorate from the inside out or from oil contact; mushiness or swelling signals weakened fabric reinforcement that can rupture suddenly on the road."
+    },
+    {
+      "id": "q3",
+      "question": "Which precaution belongs BEFORE leaning over an engine bay to inspect a serpentine belt?",
+      "options": [
+        "Shut off the engine, remove the key, and wait until everything is cold",
+        "Let the engine idle steadily so you can watch whether the belt wobbles",
+        "Leave the ignition switched ON so you can hear if the fan relay clicks",
+        "Loosen the coolant expansion cap first so nearby hoses feel less stiff"
+      ],
+      "answer": 0,
+      "explanation": "Running engines create severe entanglement hazards, and even a warm switched-off car can start its electric cooling fan unexpectedly."
+    },
+    {
+      "id": "q4",
+      "question": "An engine oil leak has soaked the serpentine belt, which now looks glossy and squeals on start-up. What is the proper fix?",
+      "options": [
+        "Wash the belt grooves with mild soapy water and refit the original belt",
+        "Apply commercial belt-dressing spray across the ribs to restore traction",
+        "Install a new belt straight away and wipe the engine block clean once a month",
+        "Fix the oil leak and replace the oil-soaked belt so the new one lasts"
+      ],
+      "answer": 3,
+      "explanation": "Oil breaks down belt rubber chemically and causes slipping; replacing the belt without stopping the oil leak will quickly ruin the replacement belt."
+    },
+    {
+      "id": "q5",
+      "question": "Which vehicle systems can fail abruptly while driving if the serpentine drive belt snaps?",
+      "options": [
+        "Hydraulic foot braking, anti-lock wheel sensors, and parking brake cables",
+        "Alternator charging, plus often the water-pump flow or hydraulic steering",
+        "Internal camshaft valve timing and rear differential axle lubrication",
+        "Electronic fuel tank pumping, ignition coil firing, and cabin airbags"
+      ],
+      "answer": 1,
+      "explanation": "Depending on the vehicle layout, the serpentine belt commonly drives the alternator, A/C compressor, and often the water pump or hydraulic steering pump—making a snapped belt an immediate stop-safely situation."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+Worker: agy  Model: gemini-4-neon-high  Started: 2026-12-14 17:07
+Edits mode: Gemini can change files but not run commands, except those in agy-google.json.
+Gemini quota before:
+Gemini Models	Weekly Limit Remaining	96%	2026-12-21T10:38:58Z
+Gemini Models	Five Hour Limit Remaining	87%	2026-12-14T15:38:58Z
+Completed the task described in [PROMPT.md](file:///C:/Users/user/agent-workflow/.wt/practice-02-slugify/.handoff/PROMPT.md):
+
+- Created [slugify.mjs](file:///C:/Users/user/agent-workflow/.wt/practice-02-slugify/projects/practice/product/slugify.mjs) exporting `slugify(text)` with `TypeError` validation for non-string inputs and the exact `NFKD` -> strip `\p{M}` -> lowercase -> replace non-`[\p{L}\p{N}]` runs with `-` -> trim edge `-` pipeline.
+- Created [slugify.test.mjs](file:///C:/Users/user/agent-workflow/.wt/practice-02-slugify/projects/practice/product/slugify.test.mjs) using `node:test` and `node:assert/strict` covering all required cases (punctuation, diacritics, repeated separators, numbers, Arabic letters, empty/symbol-only strings, and `TypeError` for number/`null`/`undefined`).
+- Wrote [REPORT.md](file:///C:/Users/user/agent-workflow/.wt/practice-02-slugify/.handoff/REPORT.md) and [LOGBOOK.md](file:///C:/Users/user/agent-workflow/.wt/practice-02-slugify/.handoff/LOGBOOK.md).
+
+Per the run limits, no shell commands were executed; `node --test slugify.test.mjs` (in `projects/practice/product`) is listed under **Checks not run** in [REPORT.md](file:///C:/Users/user/agent-workflow/.wt/practice-02-slugify/.handoff/REPORT.md) for the supervisor to run.
+Gemini quota after:
+Gemini Models	Weekly Limit Remaining	96%	2026-12-21T10:38:58Z
+Gemini Models	Five Hour Limit Remaining	87%	2026-12-14T15:38:58Z
+Finished: 2026-12-14 17:09  Exit code: 0

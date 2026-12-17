@@ -1,0 +1,8 @@
+{
+  "modelProvider": "gemini",
+  "permissions": {
+    "allow": [
+      "command(git --version)"
+    ]
+  }
+}

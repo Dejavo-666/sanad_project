@@ -1,0 +1,198 @@
+{
+  "minutes": 12,
+  "recap": "",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Working on a car can feel intimidating at first, and respecting safety is what makes learning enjoyable instead of risky. A passenger vehicle is heavy, stores heat and chemical energy, and contains moving metal parts that do not forgive carelessness. Before you pick up a single tool, build the habits that keep you out of harm's way every time you open the bonnet or kneel beside a wheel.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Choose the right surface and make the car immovable",
+      "body": "Always park on flat, firm, solid ground such as level concrete or paved driveway. Gravel, soil, and sloping streets allow jacks to sink or shift without warning.\n\nSwitch the engine off, place the transmission in Park or first gear, and pull the parking brake firmly. Before raising any corner of the car, wedge solid wheel chocks snugly against the tyres that will stay on the ground so the vehicle cannot roll forwards or backwards."
+    },
+    {
+      "type": "warning",
+      "body": "Never climb under a vehicle held up only by a jack. Scissors jacks and hydraulic floor jacks are lifting tools, not support devices. Their seals or threads can fail suddenly without a sound. Always lower the car onto properly rated axle stands placed at the manufacturer's reinforced support points, and gently rock the body from the side to confirm it is steady before placing any part of your body underneath."
+    },
+    {
+      "type": "text",
+      "heading": "Wait for heat, pressure, and moving parts to stop",
+      "body": "A recently driven engine holds dangerous heat in the exhaust manifold, catalytic converter, radiator, and cooling hoses for a long time after shutdown. Cooling systems also stay pressurised while hot; twisting open a hot coolant cap can spray scalding liquid across your hands and face.\n\nElectric cooling fans can also switch on unexpectedly even after the ignition is turned off. Wait until the engine is completely cool to the touch, remove loose jewellery and long scarves, tie back long hair, and keep fingers clear of pulleys and drive belts."
+    },
+    {
+      "type": "text",
+      "heading": "Protect your eyes, skin, and lungs",
+      "body": "Rust flakes, road grit, splashed washer fluid, and battery acid all find eyes quickly when you look upward or lean over an engine bay. Wear wrap-around safety glasses whenever you work under the bonnet or near the wheels. Use snug chemical-resistant gloves when checking fluids, and sturdy closed-toe shoes in case a heavy tool drops.\n\nNever run an engine inside a closed garage or poorly ventilated space. Exhaust gases contain odourless carbon monoxide that can cause dizziness or loss of consciousness within minutes."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Park on level concrete, engage the parking brake, and chock the grounded wheels before lifting.",
+        "Support the car on rated axle stands at the jacking points shown in the owner manual.",
+        "Wait for the engine and exhaust to cool fully before opening any cap or touching hoses.",
+        "Wear safety glasses, closed shoes, and gloves suited to the task, and keep the work area well ventilated."
+      ],
+      "bad": [
+        "Working underneath a car supported only by a hydraulic jack, bricks, or wooden blocks.",
+        "Opening the radiator or coolant expansion cap while the engine is still warm.",
+        "Running the engine in a closed garage to warm it up or test a repair.",
+        "Wearing dangling necklaces, rings, or loose sleeves near pulleys, fans, or battery terminals."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How the main safety ideas connect",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "surface", "label": "Stable surface", "kind": "source" },
+          { "id": "support", "label": "Approved support", "kind": "control" },
+          { "id": "energy", "label": "Heat and movement", "kind": "part" },
+          { "id": "protection", "label": "Personal protection", "kind": "control" }
+        ],
+        "edges": [
+          { "from": "surface", "to": "support", "kind": "mechanical" },
+          { "from": "support", "to": "energy", "kind": "mechanical" },
+          { "from": "energy", "to": "protection", "kind": "mechanical" }
+        ],
+        "notes": {
+          "surface": "Begin with a vehicle that cannot roll or shift.",
+          "support": "Use the support points shown in the handbook.",
+          "energy": "Wait until stored hazards have settled.",
+          "protection": "Keep eyes, skin, and lungs protected."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Prepare a repeatable vehicle safety zone",
+      "body": "Treat the space around the vehicle as part of the safety equipment. Before opening the bonnet, walk around the car and look for slopes, loose gravel, oil patches, low obstacles, and passing people. Choose firm level ground with enough room to move without stepping into traffic. Leave the area ventilated and keep doors or gates from swinging into your workspace. Children and pets need a separate supervised place.\n\nSecure the parked vehicle before consulting any lifting instructions. Apply the parking brake, select the handbook's parking position, and place suitable chocks against the wheels that remain grounded. Read the exact support-point diagram for the vehicle rather than transferring a familiar point from another model. Keep the lifting equipment together but do not raise the car during familiarisation. If any support point is rusty, crushed, covered, or unclear, stop and ask a trained technician to identify it.\n\nRemove avoidable energy and entanglement hazards next. Allow the engine, exhaust, and cooling parts to become fully cold, and remember that a fan can start after shutdown. Secure hair, remove dangling jewellery, and put on eye protection and closed footwear. Choose gloves for the actual substance or task rather than assuming one pair protects against everything. Keep cleaning sprays and vehicle fluids closed, labelled, and away from ignition sources.\n\nFinish with a short housekeeping check. Place tools where they cannot roll under the car, keep a light stable without holding it near a belt, and maintain a clear exit from the work area. Tell another person what you intend to inspect and when you expect to finish. If conditions change, such as rain, poor light, vehicle movement, or a fuel smell, stop rather than rushing through the routine. A repeatable preparation checklist makes safe behaviour independent of confidence or memory."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Wheel chock",
+          "original": "Wheel chock",
+          "meaning": "A firm wedge placed tightly against a tyre to stop a parked vehicle from rolling."
+        },
+        {
+          "term": "Axle stand",
+          "original": "Axle stand / Jack stand",
+          "meaning": "A rigid metal support placed under strong frame points to hold a raised vehicle safely."
+        },
+        {
+          "term": "Jacking point",
+          "original": "Jacking point",
+          "meaning": "A reinforced spot on the underside of the car designed by the maker to carry lifting loads."
+        },
+        {
+          "term": "Carbon monoxide",
+          "original": "Carbon monoxide",
+          "meaning": "An invisible, odourless poisonous gas found in vehicle exhaust fumes."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Wheel chocks on level ground",
+      "picture": {
+        "brief": "Close view of two solid rubber wheel chocks wedged snugly against the tyres of a parked car on level concrete, parking brake engaged, no tools under the vehicle, safety glasses on a nearby tray.",
+        "alt": "Solid chocks wedged against the tyres of a parked car on level concrete."
+      },
+      "caption": "Chock the wheels that stay on the ground before lifting."
+    },
+    {
+      "type": "image",
+      "heading": "Axle stand under the reinforced sill",
+      "picture": {
+        "brief": "Low-angle view under a raised car showing a rigid axle stand placed under a reinforced sill point, the jack lowered clear, a person in safety glasses and closed shoes standing beside the car, dry level concrete.",
+        "alt": "Axle stand supporting a raised car at a reinforced sill point with the jack lowered."
+      },
+      "caption": "A jack lifts; a rated axle stand holds the car."
+    }
+  ],
+  "keyPoints": [
+    "Only work on level, solid ground with the parking brake set and grounded tyres chocked.",
+    "A jack only lifts; rigid axle stands at approved support points hold the car safely.",
+    "Let hot engines, exhaust parts, and cooling systems cool completely before touching them.",
+    "Always wear eye protection, keep hands and loose clothing away from belts and fans, and never run an engine in an enclosed space."
+  ],
+  "exercise": {
+    "title": "Walk-around safety preparation check",
+    "steps": [
+      "Park a cool car on flat, solid ground, put it in Park or first gear, and apply the parking brake firmly.",
+      "Open the owner manual to the emergency wheel-change section and find the diagram showing the approved jacking points.",
+      "Kneel beside the car (without lifting it) and visually locate the front and rear reinforced jacking points underneath the sill.",
+      "Check your basic safety kit: confirm you have safety glasses, closed-toe shoes, work gloves, a torch, and solid wheel chocks."
+    ],
+    "doneWhen": "You can point to the exact approved lifting points in the manual and on the car, and you have confirmed your work area is flat, clear, and well ventilated.",
+    "safety": [
+      "Do not lift the vehicle during this familiarisation exercise.",
+      "Confirm the engine has been switched off long enough for the exhaust and bonnet area to be completely cool.",
+      "Keep children and pets clear of the driveway while inspecting the vehicle."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you never go underneath a car supported only by a hydraulic floor jack?",
+      "options": [
+        "Hydraulic jacks slowly lose lift height overnight when parked on cool concrete",
+        "Its internal seals can fail suddenly and drop the vehicle without any warning",
+        "The lifting saddle is too narrow to balance the front and rear axles evenly",
+        "Floor jacks are rated only for the weight of one wheel assembly at a time"
+      ],
+      "answer": 1,
+      "explanation": "A jack is designed only to lift a vehicle. Internal hydraulic seals or mechanical threads can fail instantly, so rigid axle stands are always required before getting underneath."
+    },
+    {
+      "id": "q2",
+      "question": "What is the safest way to inspect coolant on a vehicle that was just driven?",
+      "options": [
+        "Release the cap slowly with a thick rag so trapped pressure vents gradually",
+        "Run the engine at idle with the heater on to lower radiator hose pressure",
+        "Wait until the engine and cooling hoses are completely cold before opening",
+        "Check only the upper radiator hose by hand and open the cap if it feels soft"
+      ],
+      "answer": 2,
+      "explanation": "A hot cooling system stays under pressure and can spray scalding coolant when opened. Always let the engine cool completely first."
+    },
+    {
+      "id": "q3",
+      "question": "How should you choose where to position a jack and axle stands on an unfamiliar car?",
+      "options": [
+        "Place them under the thickest flat section of the floor pan behind the wheel",
+        "Check the owner manual diagram for the reinforced jacking and support points",
+        "Align them under the lower suspension arm near the wheel hub for direct load",
+        "Use the same sill notch position that worked safely on your previous vehicle"
+      ],
+      "answer": 1,
+      "explanation": "The owner manual marks the exact reinforced jacking and support points engineered to hold the car's weight without bending metal or slipping."
+    },
+    {
+      "id": "q4",
+      "question": "Why is running an engine inside a closed garage hazardous even for a brief check?",
+      "options": [
+        "Still air prevents the radiator fan from cooling the exhaust manifold properly",
+        "Exhaust moisture condenses rapidly on cold concrete and creates a slip hazard",
+        "Fuel vapour collects near the floor and can stall the engine during idle tests",
+        "Odourless carbon monoxide builds up quickly indoors and can cause poisoning"
+      ],
+      "answer": 3,
+      "explanation": "Exhaust fumes contain carbon monoxide, a colourless and odourless gas that builds up rapidly in enclosed spaces and can be fatal."
+    },
+    {
+      "id": "q5",
+      "question": "Which preparation step must be completed before raising one corner of a parked car?",
+      "options": [
+        "Engage the parking brake and firmly wedge wheel chocks against the grounded tyres",
+        "Leave the transmission in neutral so the wheels can settle as the car rises",
+        "Place the axle stands underneath the sill first so they catch the car early",
+        "Disconnect the negative battery cable so electric cooling fans stay inactive"
+      ],
+      "answer": 0,
+      "explanation": "Setting the parking brake and chocking the grounded wheels stops the vehicle from rolling off the jack as you raise it."
+    }
+  ]
+}

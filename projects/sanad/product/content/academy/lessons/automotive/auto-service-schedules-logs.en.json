@@ -1,0 +1,183 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons, you learned where to find your VIN and owner manual specification tables and how to check everyday under-bonnet fluids cleanly. You also saw how different engines and transmissions require exact fluid formulas rather than guesses. Now you will connect those specifications to the factory maintenance schedule and build a reliable service log that protects your car's longevity and resale value.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Preventive maintenance works like a calendar, not a crisis plan. Waiting until a dashboard light flashes or a belt squeals almost always turns an inexpensive routine service into a major repair. Every manufacturer publishes both a normal and a severe maintenance schedule tailored to how and where a car is actually driven—and pairing that schedule with a clear written log keeps nothing forgotten.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Comparing normal and severe driving schedules in the owner manual",
+      "body": "Open the Maintenance Schedule chapter of any owner manual and you will notice two key principles: intervals are governed by whichever comes first—distance travelled (kilometres, with miles often shown in brackets) OR calendar time (months or years). Why does time matter even if a car sits parked most of the week? Because engine oil collects moisture and acids from short cold trips, rubber belts and tyres harden with age, and brake fluid absorbs atmospheric moisture whether the odometer moves or not.\n\nYou will also find two separate schedules: Normal (Standard) Service and Severe (Arduous) Service. Most drivers assume 'severe' means racing or desert expeditions, so they follow the normal chart by mistake. In reality, manufacturers define severe driving as everyday conditions such as frequent short trips where the engine barely warms up, stop-and-go city traffic, dusty or sandy roads, steep mountainous terrain, towing trailers, or extreme hot or freezing climates. If your routine driving matches even one of those conditions, following the shorter severe intervals for engine oil, air filters, cabin filters, and transmission checks protects your vehicle far better."
+    },
+    {
+      "type": "text",
+      "heading": "Keeping a clean maintenance log of specs, dates, and odometer readings",
+      "body": "Memory fades quickly across years of ownership—especially when you try to recall whether the brake fluid was renewed two years ago or four, or which oil specification the workshop poured in last autumn. A simple dedicated maintenance notebook in the glovebox or a backed-up digital log solves that problem permanently.\n\nFor every owner check or workshop visit, record six concise facts: the date, the exact odometer reading, the task performed (inspection, top-up, or replacement), the exact fluid specification or part brand and code used, who carried out the work (yourself or a named workshop), and any early wear notes to monitor at the next check—such as front brake pads getting thin or a slightly aged battery. Keep itemised workshop invoices and parts receipts tucked into a folder alongside the log.\n\nNotice also what belongs in the log versus what stays out: never guess or invent torque values, capacities, or approval codes. Copy each standard straight from the owner manual or the product bottle and workshop invoice. A thorough, honest service history speeds up future fault diagnosis and proves careful upkeep if you ever sell the vehicle."
+    },
+    {
+      "type": "diagram",
+      "heading": "How driving conditions shape your maintenance calendar",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "manual", "label": "Owner manual schedule", "kind": "source" },
+          { "id": "driving", "label": "Normal vs severe driving", "kind": "control" },
+          { "id": "trigger", "label": "Distance OR time first", "kind": "sensor" },
+          { "id": "service", "label": "Verify specs and service", "kind": "part" },
+          { "id": "log", "label": "Record in service log", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "manual", "to": "driving", "kind": "signal" },
+          { "from": "driving", "to": "trigger", "kind": "signal" },
+          { "from": "trigger", "to": "service", "kind": "signal" },
+          { "from": "service", "to": "log", "kind": "signal" }
+        ],
+        "notes": {
+          "manual": "Check footnotes for your exact engine variant.",
+          "driving": "Short trips, dust, and city traffic count as severe.",
+          "trigger": "Service on whichever limit arrives sooner.",
+          "service": "Never substitute unverified fluid standards.",
+          "log": "Keep receipts, dates, mileage, and part codes."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "How to build your personal annual vehicle maintenance plan",
+      "items": [
+        "Open your owner manual's Maintenance section and locate the exact table matching your engine and transmission variant.",
+        "Read the severe-driving criteria honestly and decide whether your climate, dust level, city traffic, or short trips place you on the severe schedule.",
+        "List every recurring item—engine oil, air and cabin filters, brake fluid, coolant, spark plugs, belts, and transmission service—alongside its distance-or-time interval.",
+        "Review past invoices or stamps to see which items were completed recently and which are overdue or unknown (treat unknown history on a used car as due for inspection).",
+        "Enter the next target date and odometer reading into your service log and set simple calendar reminders."
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Following the 'whichever comes first' rule of distance OR calendar time for oil, coolant, and brake fluid.",
+        "Using the severe service schedule when driving mostly short city trips, in heavy dust, or in extreme heat.",
+        "Recording the exact fluid specification, part number, date, and odometer reading after every service.",
+        "Checking workshop invoices carefully to confirm the exact oil grade and parts fitted match your handbook."
+      ],
+      "bad": [
+        "Stretching oil and brake fluid changes for years simply because the car drives only short distances.",
+        "Assuming 'lifetime' transmission or coolant labels mean the fluid never needs periodic inspection or specialist review.",
+        "Relying on memory alone or losing workshop receipts so you repeat paid jobs or miss critical timing-belt intervals.",
+        "Ignoring dashboard service reminders because the car still sounds smooth today."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "When you buy a used vehicle with missing or incomplete maintenance records, never assume critical items such as brake fluid, coolant, tyres, or a rubber timing belt were changed recently. Schedule a comprehensive baseline inspection with a trusted workshop before taking long journeys."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Severe service schedule",
+          "original": "Severe / Arduous maintenance schedule",
+          "meaning": "Shorter manufacturer maintenance intervals designed for short trips, dusty air, heavy traffic, towing, or extreme heat and cold."
+        },
+        {
+          "term": "Whichever comes first",
+          "original": "Time-or-distance interval rule",
+          "meaning": "The rule that maintenance is due as soon as either the odometer distance OR the calendar time limit is reached."
+        },
+        {
+          "term": "Service log",
+          "original": "Vehicle maintenance logbook",
+          "meaning": "A dated record of inspections, fluid changes, part codes, odometer readings, and workshop invoices."
+        },
+        {
+          "term": "Odometer",
+          "original": "Odometer reading",
+          "meaning": "The dashboard instrument measuring the total cumulative distance a vehicle has travelled in kilometres or miles."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Maintenance intervals always follow whichever comes first—distance travelled or calendar time—because fluids and rubber age even when parked.",
+    "Everyday short trips, dusty roads, stop-and-go traffic, and hot climates qualify as severe driving in most handbooks.",
+    "Log every inspection and service with date, odometer reading, exact fluid or part specification, and upcoming watch items.",
+    "Treat missing service history on a used car as unknown and arrange a thorough baseline inspection."
+  ],
+  "exercise": {
+    "title": "Create a one-year maintenance schedule and log page",
+    "steps": [
+      "Open your vehicle's owner manual to the Maintenance Schedule and read the list of severe-driving conditions carefully.",
+      "Compare those conditions against your real weekly driving and write down whether your car belongs on the normal or severe schedule.",
+      "List five key recurring items from the handbook—engine oil, engine air filter, cabin filter, brake fluid, and coolant—with their exact handbook distance-or-time rules (without inventing numbers).",
+      "Start the first entry of a clean service log page with today's date, current odometer reading, and the next scheduled check due."
+    ],
+    "doneWhen": "You have a tailored maintenance schedule verified from your own handbook and the first dated entry recorded in your vehicle service log.",
+    "safety": [
+      "Complete this planning exercise at a desk with the owner manual and past invoices.",
+      "Note clearly in your log which scheduled jobs—such as timing belts, brake fluid bleeding, or hybrid inspections—are reserved for a qualified workshop."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A car does only short daily local trips and accumulates low annual distance. Why does the handbook still require time-based oil changes?",
+      "options": [
+        "Engine oil thickens permanently in the sump whenever a car sits parked overnight",
+        "Short cold trips let moisture and acidic combustion by-products build up in the oil",
+        "Oil filters gradually dissolve when exposed to cool oil over several seasons",
+        "Low-mileage driving wears down the oil pump gears faster than steady cruising"
+      ],
+      "answer": 1,
+      "explanation": "Short journeys rarely heat oil long enough to boil off moisture and fuel vapours, causing acids and sludge to form—which is why intervals always specify distance OR time, whichever comes first."
+    },
+    {
+      "id": "q2",
+      "question": "Which everyday routine commonly places a family car under the manufacturer's severe maintenance schedule?",
+      "options": [
+        "Steady moderate motorway cruising during mild spring and autumn weather",
+        "Parking indoors in a dry garage and checking tyre pressures once a month",
+        "Frequent stop-and-go city traffic, short cold trips, dust, or high heat",
+        "Using the cruise control regularly on long, flat intercity highway trips"
+      ],
+      "answer": 2,
+      "explanation": "Most manufacturers define stop-and-go traffic, short trips, dust, towing, and extreme temperatures as severe conditions requiring shorter oil and filter intervals."
+    },
+    {
+      "id": "q3",
+      "question": "Which details make a personal vehicle service log genuinely useful for future diagnosis or resale?",
+      "options": [
+        "Dates, odometer readings, tasks, exact fluid or part codes, and watch notes",
+        "Total repair bills, workshop phone numbers, and fuel-station receipt summaries",
+        "Approximate months of past visits plus the brand names of cleaners used on paint",
+        "A list of tyre pressures checked alongside the colour of each under-bonnet fluid"
+      ],
+      "answer": 0,
+      "explanation": "Dated mileage records paired with exact fluid specifications and part codes eliminate guesswork and help technicians spot patterns quickly."
+    },
+    {
+      "id": "q4",
+      "question": "You buy a smoothly running used car whose previous owner kept no receipts or service book. How should you plan its upkeep?",
+      "options": [
+        "Start a fresh normal schedule from today's odometer reading if the oil looks clean",
+        "Replace only the engine air filter now and wait until a dashboard reminder appears",
+        "Assume major items like timing belts and brake fluid were handled before the sale",
+        "Treat unknown items as overdue and arrange a baseline workshop inspection"
+      ],
+      "answer": 3,
+      "explanation": "Without documented history, safety-critical items like brake fluid, tyres, and timing belts cannot be assumed fresh; a baseline inspection protects you from surprise failures."
+    },
+    {
+      "id": "q5",
+      "question": "Why does brake fluid appear on calendar-time replacement schedules even when the pedal still feels firm?",
+      "options": [
+        "Hydraulic fluid loses lubricating oil additives rapidly whenever the car sits still",
+        "Brake fluid absorbs moisture over time, lowering its boiling point and causing rust",
+        "Heat from the exhaust manifold turns aged brake fluid thick and gummy each winter",
+        "Seal wear inside the reservoir cap lets brake fluid evaporate below the safe mark"
+      ],
+      "answer": 1,
+      "explanation": "Brake fluid is hygroscopic—it absorbs moisture over time regardless of distance driven—so periodic workshop renewal preserves stopping safety and prevents internal rust."
+    }
+  ]
+}

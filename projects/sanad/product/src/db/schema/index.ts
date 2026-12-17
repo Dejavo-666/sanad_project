@@ -1,0 +1,117 @@
+// Shared by server runtime and CLI scripts under scripts/, so this file intentionally omits 'server-only'.
+export {
+  account,
+  session,
+  user,
+  userProfiles,
+  verification,
+} from './accounts';
+
+export {
+  aiCalls,
+  auditLog,
+  categories,
+  jobs,
+  plans,
+  rateLimits,
+  uploads,
+  usageCounters,
+} from './shared';
+export type { JobStatus, UploadKind } from './shared';
+
+export {
+  conversations,
+  farmDesigns,
+  identifications,
+  measurements,
+  messages,
+  projectEvents,
+  projectRecords,
+  projects,
+  projectUploads,
+} from './projects';
+export type {
+  IdentificationStatus,
+  MeasurementSource,
+  MessageRole,
+  ProjectKind,
+  ProjectStatus,
+} from './projects';
+
+export {
+  checklistItems,
+  documentChunks,
+  documentPages,
+  documents,
+  facts,
+  guideProgress,
+  guides,
+  manualSearches,
+  manufacturerDomains,
+  projectDocuments,
+  visuals,
+} from './documents';
+export type {
+  ChecklistItemKind,
+  DocumentSourceType,
+  DocumentStatus,
+  DocumentSuggestedMeta,
+  GuideProgressStatus,
+  GuideStatus,
+  VisualKind,
+  VisualStatus,
+} from './documents';
+
+export {
+  achievements,
+  courses,
+  lessonContents,
+  lessonProgress,
+  lessons,
+  practicalSubmissions,
+  practicalTasks,
+  priceNotes,
+  quizAttempts,
+  suppliers,
+} from './learning';
+export type {
+  AchievementKind,
+  LessonContentSource,
+  LessonContentStatus,
+  LessonProgressStatus,
+  PracticalSubmissionStatus,
+  SupplierStatus,
+} from './learning';
+
+export {
+  bookmarks,
+  comments,
+  communityProfiles,
+  follows,
+  moderationDecisions,
+  posts,
+  reactions,
+  reports,
+} from './community';
+export type {
+  BookmarkTargetType,
+  CommentStatus,
+  ModerationDecisionKind,
+  ModerationSource,
+  PostKind,
+  PostStatus,
+  ProfileVisibility,
+  ReactionKind,
+  ReportStatus,
+  ReportTargetType,
+} from './community';
+
+export type {
+  ExperienceLevel,
+  LocaleCode,
+  LocalizedText,
+  RiskLevel,
+  TrustLevel,
+  UnitsSystem,
+  UserRole,
+} from './types';
