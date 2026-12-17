@@ -19,12 +19,12 @@ Last updated: 2026-12-16 17:55 UTC by "Build Sanad phase 2 tasks" (now the only 
 2. Take the lock in a fresh clone on main: `bash scripts/wf.sh orchestrator sanad take --name "<session title>"`. It refuses if another session holds it. The owner's main chat takes over with `--force` when the holder is out of Claude usage (or after 3 hours with no sign of life).
 3. After each step: `wf.sh orchestrator sanad beat --name "<title>"` and update this note. When handing over: `release`.
 4. One fresh session per task or checkpoint. The Opus fixer runs at most 3 times per task (MAX_FIXES); then STATUS.md shows "OWNER DECIDES".
-5. Wake-ups come from the review queue, draft PR #2. A new session must subscribe to it.
+5. Wake-ups come from the review queue, draft PR #1. A new session must subscribe to it.
 
 ## How the work runs (no PC needed)
 - Records live on GitHub main. `.github/workflows/records.yml` runs `wf.sh gh-records sanad` when a round ends, when a review or fix is pushed to `cloud/sanad/<task>/rN/review|fix`, or by hand (Actions > Records > Run workflow; "start" = tasks to start, "model" = OpenCode model).
   Start a task from a cloud session: `gh api -X POST repos/Dejavo-666/sanad_project/actions/workflows/records.yml/dispatches -f ref=main -f 'inputs[project]=sanad' -f 'inputs[start]=<task>' -f 'inputs[model]=opencode-go/deepseek-v4.1-flash'`
-- Review queue: draft PR #2 (never merge). The Records workflow comments there "Review due", "Fix due", approvals and problems. The project thread follows it.
+- Review queue: draft PR #1 (never merge). The Records workflow comments there "Review due", "Fix due", approvals and problems. The project thread follows it.
 - Automatic loop on GitHub: DeepSeek V4.1 Flash worker + DeepSeek senior tester (effort max via OPENCODE_VARIANTS), up to 3 attempts and 3 restarts; then one stronger-model attempt (OPENCODE_ESCALATE_MODEL, set to opencode-go/grok-4.7 by the main chat on 16 Dec ~04:06 UTC; DeepSeek V4 Pro needs "allow China-hosted models"), then the review.
 - After a review a task never goes back to a worker (owner, 15 Dec 22:16 UTC): the reviewer fixes small things; otherwise CHANGES REQUIRED with numbered instructions, the Opus 5.5 fixer (supervisor agent, high effort) pushes one commit to `cloud/sanad/<task>/rN/fix` (parent = task branch tip), gh-records records it as a new round, a fresh review checks it. An overlap with main after approval: the fixer pushes a merge commit of main into the task branch to rN/fix.
 - How to do a review or fix: a `supervisor` agent in a fresh clone under /tmp, following `projects/sanad/tasks/<task>/round-N/REVIEW-REQUEST.md`; it pushes only REVIEW.md (or the fix commit). Node 24, Chromium /opt/pw-browsers/chromium (temporary playwright config, port 3100, --retries=2). Reviews and fixes run as separate background agents so the thread stays free.
