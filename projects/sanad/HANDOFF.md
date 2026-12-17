@@ -3,9 +3,10 @@
 Shared by the project thread "Build Sanad phase 2 tasks" and the owner's main chat. Whoever takes over reads this
 first; whoever changes anything updates it (and pushes it to main) right away, and before a Claude limit hits.
 
-Last updated: 2026-12-16 17:55 UTC by "Build Sanad phase 2 tasks" (now the only orchestrator: app tasks AND lessons).
+Last updated: 2026-12-17 03:58 UTC by "Build Sanad phase 3 tasks" (now the only orchestrator: app tasks AND lessons; took over the lock from "Build Sanad phase 2 tasks", which has stopped).
 
 ## Where things stand
+- 17 Dec 03:50 UTC owner: the workflow moved to this PUBLIC repo (Actions minutes ran out on the private agent-workflow, now a backup: do not push there). Commit as "sanad-bot" <sanad-bot@users.noreply.github.com>; keep the owner's email, Windows user name and PC name out of this repo. Task 15 was reset (round 1 lives only in the old repo) and starts from scratch once the owner confirms Actions secrets OPENCODE_API_KEY and TAVILY_API_KEY are set here (cloud sessions cannot read the secrets list). Lines below about task 15 running are history.
 - 16 Dec 15:28 UTC owner: WORKER_TIMEOUT raised 45m -> 90m on main (64433f7). Task 15: first two runs hit 45m (max effort is slow); restart 2 was re-started at 15:33 with TIMEOUT=90m (start commit e269d5c on cloud/sanad/15-workspace/r1-a1/start), building on the partial work.
 - 16 Dec 13:58 UTC: owner said start task 15 (counts as passing checkpoint B for now; owner has not tried the app yet). **15-workspace round 1 running on GitHub** (DeepSeek Flash + senior tester). Every other phase 3 task waits until 15 is done AND the owner says go.
 - **CHECKPOINT B REACHED.** 20 of 64 tasks approved (see STATUS.md). Phase 2 app tasks approved: 10, 12, 13, 14, 60, 61, 62, 63. Do not start new app tasks until the owner says go (owner tries the app first).
