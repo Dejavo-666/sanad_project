@@ -1,1 +1,1 @@
-failed 1: the worker run failed on GitHub after its restarts. It needs the supervisor.
+changes 1: Fix due (Opus 5.5, high effort, fix 1 of 3): fix only what REVIEW.md lists (it names where each problem is and its error), test only the fixes (typecheck, lint and the tests of the files changed; the fresh review runs everything), and push one commit on the round's work to cloud/sanad/15-workspace/r1/fix.
