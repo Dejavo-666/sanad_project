@@ -16,8 +16,10 @@ import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { NAV_ITEMS } from '@/config/nav';
 import { listTopCategories } from '@/modules/categories/service';
+import { getConfirmedProduct } from '@/modules/identification/service';
 import { ProjectHeaderActions } from '@/modules/projects/components/ProjectHeaderActions';
 import { ProjectTimeline } from '@/modules/projects/components/ProjectTimeline';
+import { SimilarPanel } from '@/modules/projects/components/SimilarPanel';
 import { AssistantSection } from '@/modules/projects/components/sections/AssistantSection';
 import { DocumentsSection } from '@/modules/projects/components/sections/DocumentsSection';
 import { FarmSection } from '@/modules/projects/components/sections/FarmSection';
@@ -75,11 +77,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     throw error;
   }
 
-  const [t, tDetail, categories, events] = await Promise.all([
+  const [t, tDetail, categories, events, confirmedProduct] = await Promise.all([
     getTranslations('projects'),
     getTranslations('projects.detail'),
     listTopCategories(),
     listEvents(user.id, id),
+    getConfirmedProduct(user.id, id).catch(() => null),
   ]);
 
   const allowedStatuses = getAllowedStatusTransitions(project.status);
@@ -188,6 +191,23 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <FarmSection project={project} />
       ) : null}
       <IdentificationSection project={project} />
+      <SimilarPanel
+        locale={pageLocale}
+        text={project.goal ?? project.title}
+        categorySlug={project.categorySlug}
+        product={
+          confirmedProduct
+            ? {
+                itemType: confirmedProduct.itemType,
+                manufacturer: confirmedProduct.manufacturer,
+                model: confirmedProduct.model,
+                engineCode: confirmedProduct.engineCode,
+              }
+            : null
+        }
+        excludeProjectId={project.id}
+        mode="project"
+      />
       <DocumentsSection project={project} />
       <SafetySection project={project} />
       <GuideSection project={project} />

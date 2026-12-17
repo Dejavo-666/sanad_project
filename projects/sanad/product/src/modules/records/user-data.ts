@@ -1,4 +1,8 @@
 import 'server-only';
+import { registerUserData } from '@/modules/accounts/export-registry';
+import { exportUserRecords } from './service';
 
-// Stub for task 18-records-memory to register project record data via registerUserData().
-export {};
+registerUserData({
+  key: 'records',
+  export: (userId, db) => exportUserRecords(userId, { db }),
+});

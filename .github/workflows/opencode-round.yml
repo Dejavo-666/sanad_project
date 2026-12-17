@@ -131,7 +131,7 @@ jobs:
     needs: [worker, tester]
     if: always() && needs.worker.outputs.finished == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90  # the full browser test set takes about 12 minutes on top of the other checks
     permissions:
       contents: read
     steps:
@@ -165,6 +165,9 @@ jobs:
         with:
           node-version: ${{ env.NODE_MAJOR }}
       - name: Run the product's checks
+        env:
+          # The full browser test set too (the owner's rule, 17 December 2026); known failures on main do not count.
+          WF_E2E: "1"
         run: |
           bash "$RUNNER_TEMP/tools/scripts/wf.sh" ci-checks "$GITHUB_WORKSPACE/wt/${{ needs.worker.outputs.product }}" "$GITHUB_WORKSPACE/checks" "${{ needs.worker.outputs.round }}" || true
           # The guard: flags changes in this round that can make the checks prove less (wf.sh guard_flags), for the review.
@@ -240,6 +243,14 @@ jobs:
           res="$(git -c user.name="Agent Workflow" -c user.email="agent-workflow@localhost" commit-tree "$(git write-tree)" -p "$work" -m "Result of $GITHUB_REF_NAME")"
           git push -q --force origin "$res:refs/heads/$result"
           echo "Pushed $result"
+      # The cost log on main, after every attempt (the owner's request of 17 December 2026).
+      - name: Tell the costs workflow
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          p="$(cut -d/ -f2 <<< "$GITHUB_REF_NAME")"
+          gh workflow run costs.yml --repo "$GITHUB_REPOSITORY" --ref main -f project="$p" || echo "No costs workflow on main yet."
       # The records workflow on main collects the round, so the owner's computer is not needed (pushes made with
       # this workflow's own token start no workflow, so it is started here).
       - name: Tell the records workflow

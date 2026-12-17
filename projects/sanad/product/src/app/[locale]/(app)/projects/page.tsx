@@ -3,17 +3,20 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { ChevronRight, Wrench } from 'lucide-react';
 import {
+  Card,
   EmptyState,
   LinkButton,
   PageHeader,
 } from '@/components/ui';
 import type { LocaleCode, ProjectStatus } from '@/db/schema';
+import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { listTopCategories } from '@/modules/categories/service';
 import { ProjectCard } from '@/modules/projects/components/ProjectCard';
 import { ProjectFilters } from '@/modules/projects/components/ProjectFilters';
 import { listProjects } from '@/modules/projects/service';
 import { PROJECT_STATUSES } from '@/modules/projects/types';
+import { listDueMaintenanceReminders } from '@/modules/records/service';
 import { requirePageUser } from '@/server/auth';
 
 export const dynamic = 'force-dynamic';
@@ -45,7 +48,10 @@ export default async function ProjectsPage({
 
   const user = await requirePageUser({ locale: pageLocale });
   const query = await searchParams;
-  const t = await getTranslations('projects');
+  const [t, tRecords] = await Promise.all([
+    getTranslations('projects'),
+    getTranslations('records'),
+  ]);
 
   const rawStatus = firstParam(query.status);
   const status =
@@ -56,9 +62,10 @@ export default async function ProjectsPage({
   const q = firstParam(query.q);
   const cursor = firstParam(query.cursor);
 
-  const [categories, result] = await Promise.all([
+  const [categories, result, dueReminders] = await Promise.all([
     listTopCategories(),
     listProjects(user.id, { status, category, q, cursor }),
+    listDueMaintenanceReminders(user.id),
   ]);
 
   const hasFilters = Boolean(status || category || q);
@@ -93,6 +100,32 @@ export default async function ProjectsPage({
           </LinkButton>
         }
       />
+
+      {dueReminders.length > 0 ? (
+        <Card padding="md" data-testid="maintenance-due">
+          <div className="flex flex-col gap-2">
+            <h2 className="text-base font-semibold text-ink">
+              {tRecords('maintenance.dueTitle')}
+            </h2>
+            <ul className="flex flex-col gap-2">
+              {dueReminders.map((reminder) => (
+                <li key={reminder.id} className="text-sm text-ink">
+                  <Link
+                    href={`/projects/${reminder.projectId}`}
+                    className="inline-flex min-h-11 items-center rounded-control px-1 text-primary underline-offset-2 hover:underline"
+                  >
+                    {tRecords('maintenance.dueItem', {
+                      project: reminder.projectTitle,
+                      text: reminder.text,
+                      date: reminder.dueDate,
+                    })}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Card>
+      ) : null}
 
       <ProjectFilters
         categories={categories}

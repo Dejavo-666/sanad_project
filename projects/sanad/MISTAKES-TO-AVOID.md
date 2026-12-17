@@ -1,0 +1,58 @@
+# Mistakes to avoid (Sanad)
+
+Mistakes that earlier tasks made and reviews caught, grouped, most frequent first. Workers and testers read this
+before they start; reviews add each new mistake that could happen again (the owner's rule, 17 December 2026).
+Keep each line short; add the task number in brackets.
+
+## Repeated in several tasks
+1. **Browser tests that fail on their own wording, not on the app.** A locator that matches two elements (strict mode),
+   text that is not visible, a fixed short wait, or a step that races the page (reload during a wait). Use roles and
+   test ids, scope locators to their form or card, wait for the state you need, and run the browser tests before you
+   finish. [04, 05, 07, 08, 12]
+2. **Two writers of the same data at once.** Read-then-write without a guard lets two requests (or two parts of one
+   page) both pass a check: two answers started, two status changes, the newer save lost, a safety checklist emptied
+   because two sections each ran `assessRisk`. Guard the write (unique index, conditional UPDATE, advisory lock), and
+   compute shared data once per request (React `cache`). [03, 07, 08, 09, 12, 15]
+3. **Type errors that break `npm run check`**, often in tests (a variable assigned only in a callback, a missing
+   optional field, a narrowed union). Run the typecheck on test files too. [05, 06, 10]
+4. **Text only in English, or Arabic slips.** Visible text hard-coded in a component, English-only error messages from
+   a library, Arabic grammar slips, text without `dir="auto"` where the other language can appear. Every visible
+   string goes through the message files in both languages. [01, 03, 04, 08, 11, 13, 32]
+
+5. **Fixing one spot of a problem that appears in many places.** Raw `{{fact}}` codes were fixed in one field per
+   attempt and missed in tools, materials, print view and summary, three times; fixing the shared text helper solved
+   it. Search the whole product for every place first, fix the shared helper or component, and search again before
+   calling it done. [15]
+
+6. **Handing back a fix without the full checks.** A fix that ran only the tests of what it changed left "Create my
+   guide" disabled and broke all 6 workspace browser tests. Before handing back any fix, run every check, browser
+   tests on phone, tablet and desktop included, and fix what fails. [15]
+
+## Arabic and unusual input
+7. Arabic matched as substrings or only in one form: check whole words, alef forms (أ إ آ ا), taa marbuta/haa,
+   yaa/alef maqsura, attached و/ب/ال and pronoun suffixes (ه، ها، هم), dual and plural forms. [10, 12, 13, 14, 59, 62]
+8. Invisible or look-alike characters defeat checks: run NFKC, strip zero-width and bidi marks, harakat and tatweel
+   before testing text; fold Arabic-Indic and Persian digits. [10, 12, 14, 62]
+9. Numbers and units: `25` inside `25.4`, a range dash read as minus (`10–12`), unit words in other spellings
+   (`metres`, `N m`, `12v`, `كيلوفولت`). Match on token boundaries. [10, 13]
+
+## Safety text
+10. Raw `{{fact:ID}}` and `{{check}}` codes left in shown or spoken text. Every field that can hold them (titles,
+   goals, tools, materials, print view, read-aloud) goes through `resolveTokens`/`RichText`. [15]
+11. Safety word lists too broad or too narrow: an exception that hides a real danger, a safe make-safe step deleted, a
+   hands-on verb missed ("take ... off", "undo"). Test both directions in both languages. [13, 14]
+
+## Scope and honesty
+12. Changing files outside the brief, or other tasks' tests or lessons, just to make checks pass (for example adding
+    pictures to lessons to pass a content test). Report the failure instead; known failures are listed in
+    `KNOWN-FAILURES.md`. [15, 63]
+13. Claiming in REPORT.md that something is fixed everywhere when only some places were changed. List the exact
+    places. [15]
+14. Weakening a check: `.skip`, `eslint-disable`, `@ts-ignore`, a lower limit. The guard flags these; give the reason
+    or do not do it. [12, 15]
+
+## Added by reviews
+- Arabic words ending in ة change it to ت before an attached pronoun (مساعدة, مساعدته, مساعدتك): matching the bare word plus a suffix misses them. Normalise with the shared `normalizeSafetyText` and list the ت-forms with every pronoun (ك ه ها هم هن كم كما كن ي نا), with tests for each. [18]
+- An Arabic phrase check that starts at a word (لا, لم) misses it when ف or و is attached in front (فلا، ولا): allow the attached conjunction before the first word, with a test. [18]
+- Diagram labels drawn on top of a line (edge labels centred on their arrow) are crossed out and hard to read; give labels a background or place them off the line, and look at a rendered picture in both languages before finishing. [16]
+- Markers on a measured shape placed by list position instead of the side being measured ("Height" pointing at the bottom edge); a measurement picture must point at the real side, or say which side in the spec. [16]

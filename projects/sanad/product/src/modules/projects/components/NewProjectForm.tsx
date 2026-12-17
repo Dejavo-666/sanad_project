@@ -26,6 +26,7 @@ import {
 import { UploadButton } from '@/modules/uploads/components/UploadButton';
 import { UploadGrid } from '@/modules/uploads/components/UploadGrid';
 import type { Upload } from '@/modules/uploads/types';
+import { SimilarPanel } from './SimilarPanel';
 import {
   PROJECT_KINDS,
   type ProjectCategorySuggestion,
@@ -308,6 +309,13 @@ export function NewProjectForm({
           )}
         </Field>
       </Section>
+
+      <SimilarPanel
+        locale={locale}
+        text={goal}
+        categorySlug={categorySlug || null}
+        mode="new"
+      />
 
       <div ref={uploadAreaRef}>
         <Section

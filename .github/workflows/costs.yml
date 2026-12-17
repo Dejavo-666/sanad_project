@@ -1,0 +1,48 @@
+# Rebuilds the cost log (projects/<p>/COSTS.csv and COSTS.md: model, tokens, cost, time and result of every run,
+# the owner's request of 17 December 2026) after every attempt of the GitHub loop, so a running task's costs show up
+# before its round ends. Started by the OpenCode round workflow (its own pushes start no workflow), or by hand.
+name: Costs
+run-name: Costs ${{ inputs.project || 'sanad' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project
+        default: sanad
+
+# Its own group, so it never replaces a waiting Records run. A newer waiting run stands for older ones.
+concurrency:
+  group: costs
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  costs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Rebuild and push
+        env:
+          IN_PROJECT: ${{ inputs.project }}
+        run: |
+          p="${IN_PROJECT:-sanad}"
+          [[ "$p" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || { echo "Bad project name"; exit 1; }
+          git config user.name "Agent Workflow"; git config user.email "agent-workflow@localhost"
+          for i in 1 2 3 4 5; do
+            git pull -q --no-rebase origin main
+            python3 -I scripts/costs.py "projects/$p" --fetch
+            git add -- "projects/$p/COSTS.csv" "projects/$p/COSTS.md"
+            git diff --cached --quiet && { echo "No change."; exit 0; }
+            git commit -q -m "[$p] cost of every run rebuilt"
+            git push -q origin HEAD:main && { echo "Pushed."; exit 0; }
+            git reset -q --hard HEAD~1; sleep $((i * 5))
+          done
+          echo "Could not push; the next run or the Records workflow rebuilds it."
