@@ -309,7 +309,7 @@ build_prompt() { # round, conflicted files
     echo; echo "# IN THIS RUN YOU MAY RUN ONE COMMAND: wf-check"
     echo "Type exactly \`wf-check\` and nothing else: no options, no \`cd\`, no \`2>&1\`, nothing before or after it. Any other command (git, npm, a test, a script) ends your run at once and your work is lost."
     echo "wf-check copies the product folder as it is at that moment and runs the same checks the supervisor relies on: install, typecheck, lint, test (the senior tester's tests included) and build. They take a few minutes. If it prints \"Still running\", type \`wf-check\` again to wait for the result."
-    echo "This replaces rule 5 above. When your changes are written, run wf-check. Fix every failure your work causes and run it again, until it passes or what is left is not yours to fix. A failing test that a review below says is wrong: follow the review. Under \"Checks\" in REPORT.md, copy the result lines (the lines starting with - and RESULT) of your last wf-check run, and explain every failure that is left."
+    echo "In a fix attempt, the hand-off note below tells you to list test files in .handoff/QUICK-TESTS.txt first: wf-check then runs only those tests (a quick check). This replaces rule 5 above. When your changes are written, run wf-check. Fix every failure your work causes and run it again, until it passes or what is left is not yours to fix. A failing test that a review below says is wrong: follow the review. Under \"Checks\" in REPORT.md, copy the result lines (the lines starting with - and RESULT) of your last wf-check run, and explain every failure that is left."
   elif [ "$TASK_WORKER" = opencode ] || { [ "$TASK_WORKER" = agy ] && [[ " ${AGY_ARGS_GOOGLE:-} ${AGY_ARGS_APIKEY:-} " == *" accept-edits "* ]]; }; then
     echo; echo "# IN THIS RUN YOU CANNOT RUN ANY COMMAND"
     echo "Not git (not even \`git status\`), not npm, not a test, not a script. Trying one ends your run at once and your work is lost. This replaces rule 5 above: do not run the checks. Read and write files only, then write both hand-off files. Under \"Checks\" in REPORT.md, list the checks you could not run; the supervisor runs them and gives you the exact errors."
@@ -341,6 +341,7 @@ build_prompt() { # round, conflicted files
   if [ "$s" -ge 1 ] && [ -f "$TDIR/round-$s/TESTER-SENT-BACK" ]; then
     echo; echo "---"; echo "# THE TESTER SENT YOUR EARLIER WORK BACK (round $s)"
     echo "Your earlier work is already in the product folder. A tester read it and found the problems below. Fix every high and medium problem. The draft edits in SUGGESTED-CHANGES.md show the tester's proposal: apply a draft when it is right, or fix the problem in a better way; ignore a draft only when it is wrong, and say why in REPORT.md. In REPORT.md, list every problem number (P1, P2, ...) and what you did about it."
+    echo "Fix only these problems (the owner's rule, 17 December 2026): do not rewrite or re-check lessons and parts that no problem names; they stay as they are. In LOGBOOK.md, list only the files you changed now."
     grep -qs '^RESULT: FAILED' "$TDIR/round-$s/PRECHECK.md" || echo "The automatic checks passed on that round."
     echo; cat "$TDIR/round-$s/FINDINGS.md" 2>/dev/null
     [ ! -s "$TDIR/round-$s/SUGGESTED-CHANGES.md" ] || { echo; echo "## SUGGESTED-CHANGES.md"; echo; cat "$TDIR/round-$s/SUGGESTED-CHANGES.md"; }
@@ -915,7 +916,7 @@ gh_step() { # task; returns 0 when it moved the task on
       if [ "$STATUS" = changes ]; then
         # shellcheck disable=SC2012
         if [ "$(fixes_used)" -lt "${MAX_FIXES:-3}" ]; then
-          stuck "Fix due (Opus 5.5, high effort, fix $(( $(fixes_used) + 1 )) of ${MAX_FIXES:-3}): fix everything REVIEW.md lists, run the checks, and push one commit on the round's work to $b/fix."
+          stuck "Fix due (Opus 5.5, high effort, fix $(( $(fixes_used) + 1 )) of ${MAX_FIXES:-3}): fix only what REVIEW.md lists (it names where each problem is and its error), test only the fixes (typecheck, lint and the tests of the files changed; the fresh review runs everything), and push one commit on the round's work to $b/fix."
         else stuck "OWNER DECIDES: the review still asks for changes after ${MAX_FIXES:-3} Opus fixes (MAX_FIXES). No more fixes run until the owner says how to go on."; fi
         return 1
       fi
@@ -938,17 +939,27 @@ run_checks() { # product folder, output folder, path to hide in the output
     local name="$1"; shift
     ( cd "$dir" && env -u GEMINI_API_KEY -u GOOGLE_API_KEY -u OPENCODE_API_KEY CI=1 NO_COLOR=1 FORCE_COLOR=0 NEXT_TELEMETRY_DISABLED=1 timeout 1200 "$@" ) > "$out/$name.log" 2>&1 < /dev/null
   }
-  say "Installing libraries"
-  run_step install npm ci --ignore-scripts --no-audit --no-fund ||
-    { tail -n 20 "$out/install.log" >&2; echo "The libraries could not be installed, so nothing was checked. The full output is in $out." >&2; return 2; }
+  # WF_SKIP_INSTALL=1 (wf-check, when the lock file is the same as at its last run): the libraries are already there.
+  if [ "${WF_SKIP_INSTALL:-}" = 1 ] && [ -d "$dir/node_modules" ]; then say "Libraries already installed (same lock file)"
+  else
+    say "Installing libraries"
+    run_step install npm ci --ignore-scripts --no-audit --no-fund ||
+      { tail -n 20 "$out/install.log" >&2; echo "The libraries could not be installed, so nothing was checked. The full output is in $out." >&2; return 2; }
+  fi
+  # WF_QUICK_TESTS (wf-check in a fix attempt, the owner's rule of 17 December 2026): typecheck, lint and only the
+  # named test files; no build and no other tests. The full checks still run once at the end of every attempt.
+  local steps="typecheck lint test build" quick=()
+  if [ -n "${WF_QUICK_TESTS:-}" ]; then steps="typecheck lint test"; read -r -a quick <<< "$WF_QUICK_TESTS"; fi
   {
     echo "# Automatic checks, round $ROUND"; echo
     echo "Run by the workflow before the review${ON_GITHUB:+, on a GitHub Linux machine}. Passing here is not an approval."; echo
+    [ ${#quick[@]} -eq 0 ] || { echo "QUICK CHECK: typecheck, lint and only these test files: ${quick[*]}. No build and no other tests; the full checks run again at the end."; echo; }
   } > "$out/PRECHECK.md"
   # Vitest gets more time and fewer parallel files: slower computers miss its default limits.
-  for step in typecheck lint test build; do
+  for step in $steps; do
     extra=()
     [ "$step" = test ] && grep -qE '"test": *"vitest' "$dir/package.json" && extra=(-- --testTimeout=60000 --hookTimeout=60000 --maxWorkers=4)
+    [ "$step" = test ] && [ ${#quick[@]} -gt 0 ] && { [ ${#extra[@]} -gt 0 ] || extra=(--); extra+=("${quick[@]}"); }
     # A missing command counts as failed (the owner's rule, 15 December 2026): removing it must not make a check pass.
     if ! (cd "$dir" && node -e "process.exit(((require('./package.json').scripts||{})[process.argv[1]])?0:1)" "$step") 2>/dev/null; then
       failed=1; echo "- \`npm run $step\`: FAILED: package.json has no \"$step\" command, so this check could not run." >> "$out/PRECHECK.md"
@@ -965,8 +976,29 @@ run_checks() { # product folder, output folder, path to hide in the output
       } >> "$out/PRECHECK.md"
     fi
   done
+  [ -z "$failed" ] || failure_list "$out" "$here" >> "$out/PRECHECK.md"
   echo >> "$out/PRECHECK.md"; echo "RESULT: $([ -n "$failed" ] && echo FAILED || echo PASSED)" >> "$out/PRECHECK.md"
   [ -z "$failed" ]
+}
+
+# Every failure of a check run, one numbered line each (F1, F2, ...): where it is (file and line, or test file and
+# test name) and the exact error. The hand-off note of a fix attempt is built from it (the owner's rule, 17 December 2026).
+failure_list() { # output folder of run_checks, path to hide
+  local out="$1" here="${2:-}" n=0 line
+  clean() { sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' "$1" 2>/dev/null | tr '\\' '/' | { if [ -n "$here" ]; then sed "s|$here/||g"; else cat; fi; }; }
+  local lines; lines="$({
+    [ ! -f "$out/typecheck.log" ] || clean "$out/typecheck.log" | grep -E 'error TS[0-9]+' | head -n 40 | sed -E 's/^ +//; s/^/typecheck: /'
+    [ ! -f "$out/lint.log" ] || clean "$out/lint.log" | awk '/^[^ ]/{f=$0} /^ +[0-9]+:[0-9]+ +error/{l=$1; sub(/^ +[0-9]+:[0-9]+ +error +/,""); print "lint: " f ":" l ": " $0}' | head -n 40
+    [ ! -f "$out/test.log" ] || clean "$out/test.log" | awk '
+      function emit() { if (name != "" && !(name in seen)) { seen[name] = 1; printf "test: %s%s: %s\n", name, (loc != "" ? " (at " loc ")" : ""), substr(err, 1, 300) } name = "" }
+      /^ *FAIL +/ { emit(); name = $0; sub(/^ *FAIL +/, "", name); err = ""; loc = ""; next }
+      name != "" && err == "" && /[A-Za-z]*Error/ { err = $0; sub(/^ +/, "", err); next }
+      name != "" && /❯ .*:[0-9]+/ { loc = $0; sub(/^.*❯ +/, "", loc); emit(); next }
+      END { emit() }' | head -n 60
+    grep -qF '`npm run build`: FAILED' "$out/PRECHECK.md" &&
+      clean "$out/build.log" | grep -E 'Type error|Error:|error ' | head -n 5 | sed -E 's/^ +//; s/^/build: /'
+  } | while IFS= read -r line; do n=$((n + 1)); echo "F$n. $line"; done)"
+  [ -z "$lines" ] || { echo; echo "## Every failure, one per line"; echo; echo "$lines"; }
 }
 
 # The guard (the owner's rule, 15 December 2026): lists changes between two commits that can make the checks prove less.

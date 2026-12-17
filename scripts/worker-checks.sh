@@ -3,9 +3,12 @@
 # only for the models named in GITHUB_WORKER_CHECKS in workflow.conf). Runs on a GitHub machine only.
 #   worker-checks.sh setup <tools folder> <worker copy> <product path> <round>
 #       makes the user "wfcheck" and the command "wf-check" the worker may type. Needs sudo (GitHub machines have it).
-#   worker-checks.sh run
+#   worker-checks.sh run [test file...]
 #       what "wf-check" does: copies the product folder as it is now and runs the same checks as the checks job
-#       (install, typecheck, lint, test, build) as the user "wfcheck", then prints the result.
+#       (install, typecheck, lint, test, build) as the user "wfcheck", then prints the result. With test files, named
+#       after it or listed in .handoff/QUICK-TESTS.txt (a fix attempt, the owner's rule of 17 December 2026; the model
+#       may type only "wf-check", so it lists them in that file): typecheck, lint and only those tests, no build.
+#       The libraries are installed again only when package-lock.json changed since the last run.
 #   worker-checks.sh finish
 #       after the worker's run: stops any check still running and prints how often the worker ran them.
 # The checks run the product's own code, so they never run as the worker's user: "wfcheck" gets a clean environment,
@@ -32,7 +35,7 @@ setup() { # tools folder, worker copy, product path, round
   sudo -n rm -rf "$TOOLS" && sudo -n mkdir -p "$TOOLS" &&
     sudo -n cp -r "$tools/scripts" "$tools/templates" "$tools/workflow.conf" "$TOOLS/" &&
     sudo -n chmod -R a+rX,go-w "$TOOLS" || die "Could not copy the workflow's scripts."
-  printf 'SRC=%q\nPRODUCT=%q\nROUND=%q\nNODE_BIN=%q\n' "$wt/$product" "$product" "$round" "$(dirname "$node")" |
+  printf 'SRC=%q\nPRODUCT=%q\nROUND=%q\nNODE_BIN=%q\nQUICK_LIST=%q\n' "$wt/$product" "$product" "$round" "$(dirname "$node")" "$wt/.handoff/QUICK-TESTS.txt" |
     sudo -n tee "$TOOLS/job" >/dev/null || die "Could not save the round's settings."
   printf '#!/usr/bin/env bash\nexec bash %s/scripts/worker-checks.sh run "$@"\n' "$TOOLS" |
     sudo -n tee /usr/local/bin/wf-check >/dev/null && sudo -n chmod 755 /usr/local/bin/wf-check || die "Could not install wf-check."
@@ -61,20 +64,40 @@ run() {
   cd / || exit 1
   # shellcheck disable=SC1091
   source "$TOOLS/job" || die "wf-check is not set up on this machine."
-  local r i dest
+  local r i dest f quick=() lock skip="" ok='^[][A-Za-z0-9._@+/-]+$'
+  # Test files to run on their own (relative to the product folder; a leading product path is accepted).
+  local names=("$@")
+  if [ ${#names[@]} -eq 0 ] && [ -n "${QUICK_LIST:-}" ] && [ -s "$QUICK_LIST" ]; then
+    mapfile -t names < <(tr -d '\r' < "$QUICK_LIST" | sed 's/^ *- *//; s/^ *//; s/ *$//' | grep -v '^$' | grep -v '^#')
+  fi
+  for f in ${names[@]+"${names[@]}"}; do
+    f="${f#./}"; f="${f#"$PRODUCT"/}"
+    [[ "$f" =~ $ok && "$f" != *..* && "$f" != /* ]] || die "Not a test file in the product folder: $f"
+    quick+=("$f")
+  done
+  [ ${#quick[@]} -le 30 ] || die "Name at most 30 test files."
   r="$(latest)"
   if ! busy "$r"; then
     r=$(( ${r:-0} + 1 )); dest="$HOMEDIR/w/$PRODUCT"
+    lock="$(sudo -n sha256sum "$SRC/package-lock.json" 2>/dev/null | cut -c1-64)"
+    # The installed libraries are kept when package-lock.json is the same as at the last run that installed them.
+    if [ -n "$lock" ] && [ "$(sudo -n cat "$HOMEDIR/lock.sha" 2>/dev/null)" = "$lock" ] && sudo -n test -d "$dest/node_modules"; then
+      as_user rm -rf "$HOMEDIR/nm" && as_user mv "$dest/node_modules" "$HOMEDIR/nm" && skip=1
+    fi
     # A fresh copy each time, so the checks see exactly the worker's current files and nothing older.
     as_user rm -rf "$HOMEDIR/w" && as_user mkdir -p "$dest" "$RUNS/$r" || die "Could not prepare the copy."
     sudo -n tar -C "$SRC" --exclude=./node_modules --exclude=./.next -cf - . | as_user tar -C "$dest" -xf - ||
       die "Could not copy the product folder."
+    [ -z "$skip" ] || as_user mv "$HOMEDIR/nm" "$dest/node_modules" || skip=""
+    [ -n "$skip" ] || as_user rm -f "$HOMEDIR/lock.sha"
     date -u '+%Y-%m-%d %H:%M:%S' | as_user tee "$RUNS/$r/STARTED" >/dev/null
     # The output folder is two levels below the copy's root, so ci-checks hides "$HOMEDIR/w/" in its output.
     sudo -n -b -u "$U" -H /usr/bin/env -i PATH="$NODE_BIN:/usr/local/bin:/usr/bin:/bin" HOME="$HOMEDIR" LANG=C.UTF-8 \
-      /usr/bin/setsid /bin/bash -c 'bash "$1/scripts/wf.sh" ci-checks "$2" "$3" "$4" > "$3/run.log" 2>&1; echo $? > "$3/EXIT"' \
-      _ "$TOOLS" "$dest" "$RUNS/$r" "$ROUND" || die "Could not start the checks."
-    echo "Started the checks (run $r). They take a few minutes."
+      WF_SKIP_INSTALL="$skip" WF_QUICK_TESTS="${quick[*]}" \
+      /usr/bin/setsid /bin/bash -c 'bash "$1/scripts/wf.sh" ci-checks "$2" "$3" "$4" > "$3/run.log" 2>&1; c=$?; echo $c > "$3/EXIT"; [ "$c" = 2 ] || [ -z "$5" ] || echo "$5" > "$HOME/lock.sha"' \
+      _ "$TOOLS" "$dest" "$RUNS/$r" "$ROUND" "$lock" || die "Could not start the checks."
+    if [ ${#quick[@]} -gt 0 ]; then echo "Started a quick check (run $r): typecheck, lint and ${#quick[@]} test file(s)."
+    else echo "Started the checks (run $r). They take a few minutes."; fi
     sleep 3
   else echo "Checks are already running (run $r). Waiting for them."; fi
   for ((i = 0; i < WAIT; i += 5)); do
@@ -95,7 +118,7 @@ finish() {
 
 case "${1:-}" in
   setup) shift; [ $# -eq 4 ] || die "Usage: setup <tools folder> <worker copy> <product path> <round>"; setup "$@" ;;
-  run) run ;;
+  run) shift; run "$@" ;;
   finish) finish ;;
   *) sed -n '2,12p' "$0"; exit 1 ;;
 esac

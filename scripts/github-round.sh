@@ -46,6 +46,10 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
     TMODE="$(job_value "$wt" TESTER_MODE)" && TVARIANT="$(job_value "$wt" TESTER_VARIANT)" ||
     die "The round's job.env is not valid."
   TDIR="$PRODUCT/${TDIR:-tests/unit/senior}/$T"
+  # A fix attempt of the automatic loop (it has a hand-off note): the tester checks the fixes with its existing tests
+  # and adds tests only for what the fix changed (the owner's rule, 17 December 2026).
+  local FIXMODE="" ATT; ATT="$(job_value "$wt" ATTEMPT 2>/dev/null)"
+  [ "$TMODE" = report ] || [ "${ATT:-1}" -le 1 ] || [ ! -s .handoff/FIX-NOTE.md ] || FIXMODE=1
   # Whatever happens below, the checks still run on the worker's own commit.
   echo "$work" > "$out/WORK"; [ ! -f "$win/work.bundle" ] || cp "$win/work.bundle" "$out/work.bundle"
   note() { echo "$*" >> "$out/TESTER.log"; }
@@ -58,11 +62,22 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
     else note "wf-check could not be set up, so the tester cannot run the checks this round."; fi
   fi
   {
-    if [ "$TMODE" = report ]; then cat "$tools/templates/LESSON-TESTER-RULES.md"; else cat "$tools/templates/TESTER-RULES.md"; fi
+    if [ "$TMODE" = report ]; then cat "$tools/templates/LESSON-TESTER-RULES.md"
+    elif [ -n "$FIXMODE" ] && [ -f "$tools/templates/TESTER-FIX-RULES.md" ]; then cat "$tools/templates/TESTER-FIX-RULES.md"
+    else cat "$tools/templates/TESTER-RULES.md"; fi
     if [ "$TMODE" = report ]; then
       echo; echo "# IN THIS RUN YOU CANNOT RUN ANY COMMAND"
       echo "Not git, not npm, not a test. Trying one ends your run and your work is lost. Read files and write FINDINGS.md only."
       echo "You may read web pages to check facts, as \"Checking facts online\" in your rules above says."
+      if grep -q '^# THE TESTER SENT YOUR EARLIER WORK BACK' .handoff/PROMPT.md 2>/dev/null; then
+        echo; echo "# THIS IS A FIX ROUND (the owner's rule, 17 December 2026)"
+        echo "You, or another tester, already read this work. The writer was asked to fix the problems listed under \"THE TESTER SENT YOUR EARLIER WORK BACK\" in its instructions below. Check those problems first, one by one, by their numbers (P1, P2, ...), in the files changed in this round. Read other parts only where a fix touches them; do not test the whole task again or repeat fact checks that passed before. In FINDINGS.md, say for every earlier problem whether it is fixed, then list only new problems the fixes caused."
+      fi
+    elif [ "$cfgname" = opencode-checks.json ] && [ -n "$FIXMODE" ]; then
+      echo; echo "# IN THIS RUN YOU MAY RUN ONE COMMAND: wf-check (quick check)"
+      echo "First write the test files to run, one per line, relative to the product folder, in $wt/.handoff/QUICK-TESTS.txt (for example ${TDIR#"$PRODUCT"/}/example.test.ts). Then type exactly: wf-check"
+      echo "It copies the product folder as it is now and runs the typecheck, the lint and only the tests in that file. Nothing else: not git, not npm, not a test on its own, no options after wf-check. Trying another command ends your run and your work is lost."
+      echo "If it says \"Still running\", type wf-check again. Follow \"Running the checks\" in your rules above."
     elif [ "$cfgname" = opencode-checks.json ]; then
       echo; echo "# IN THIS RUN YOU MAY RUN ONE COMMAND: wf-check"
       echo "Type exactly: wf-check"
@@ -77,6 +92,10 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
     if [ "$TMODE" != report ]; then
       echo; echo "Your tester folder (the only place for your tests): $TDIR"
       echo "Its full path: $wt/$TDIR"
+      if [ -n "$FIXMODE" ]; then
+        echo; echo "Your tests from the earlier attempt (reuse them):"
+        git ls-files -- "$TDIR" | sed 's/^/- /'
+      fi
     fi
     echo "Save your report at exactly: $wt/.handoff/FINDINGS.md"
     [ "$TMODE" != report ] || echo "Save your draft edits at exactly: $wt/.handoff/SUGGESTED-CHANGES.md"
@@ -89,10 +108,10 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
         bash "$tools/scripts/check-sources.sh" "projects/$P/TESTER-SOURCES.md" 2>/dev/null
         echo "Use the ones marked OK. If one is marked NOT REACHABLE, try the site's main page, or another source, and say so."
       fi
-    else
+    elif [ -z "$FIXMODE" ]; then
       [ ! -f "projects/$P/TESTER-EDGE-CASES.md" ] || { echo; echo "---"; cat "projects/$P/TESTER-EDGE-CASES.md"; }
     fi
-    echo; echo "---"; echo "# FILES THE WORKER CHANGED IN THIS ROUND"
+    echo; echo "---"; echo "# FILES THE WORKER CHANGED IN THIS $([ -n "$FIXMODE" ] && echo "FIX ATTEMPT (read only these)" || echo ROUND)"
     if [ -s .handoff/CHANGED.txt ]; then cat .handoff/CHANGED.txt; else git diff --name-only "$before" "$work" -- "$PRODUCT"; fi
     echo; echo "---"; echo "# THE WORKER'S REPORT"
     cat "$win/REPORT.md" 2>/dev/null
@@ -126,6 +145,49 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
   elif [ "$TMODE" = report ]; then note "Report-only tester: no files kept, FINDINGS.md only."
   else note "The tester wrote no test files."; fi
   exit 0
+}
+
+# The short hand-off note for a fix attempt (the owner's rule, 17 December 2026): what the task is for, what the
+# earlier attempt changed, each problem with where it is and its exact error, and how to work: fix only those,
+# test only the fixes (quick wf-check), and leave the full checks to GitHub's final run. Printed to stdout.
+fix_note() { # project, task, round base, earlier work, artifacts folder, this attempt, CHECKS, earlier prompt
+  local p="$1" t="$2" base="$3" work="$4" in="$5" att="$6" checks="$7" old="$8" product goal n
+  product="projects/$p/product"
+  echo "Your earlier work, and the senior tester's tests, are already in the product folder. This is a fix attempt: do not start over and do not re-check the whole task."
+  echo; echo "## Hand-off note for attempt $att"
+  echo; echo "### What the task is for"
+  goal="$(awk '/^# YOUR TASK$/{t=1} t&&/^## Goal/{g=1;next} g&&/^#/{exit} g' "$old" | sed '/^$/d' | head -n 8)"
+  echo "${goal:-See the Goal part of your brief below.}"
+  echo "Your brief and the project plan are further down in this prompt. Read them only where a problem below needs them."
+  echo; echo "### What the earlier attempts changed (files)"
+  git diff --name-only "$base" "$work" -- "$product" 2>/dev/null | head -n 40 | sed 's/^/- /'
+  echo; echo "### Problems to fix: where each one is, and its exact error"
+  n="$(grep -cE '^F[0-9]+\. ' "$in/checks/PRECHECK.md" 2>/dev/null)"
+  if [ "${n:-0}" -gt 0 ]; then
+    echo "From the automatic checks (F = failure):"; grep -E '^F[0-9]+\. ' "$in/checks/PRECHECK.md"
+  elif [ -f "$in/checks/PRECHECK.md" ]; then
+    echo "From the automatic checks (their failures could not be split into lines; the end of each failed check's output):"
+    sed -n '/^- `npm run [a-z]*`: FAILED/,/^````$/p' "$in/checks/PRECHECK.md" | head -n 80
+  else echo "The automatic checks did not finish."
+  fi
+  if [ -f "$in/tester/FINDINGS.md" ]; then
+    echo; echo "From the senior tester (T = tester finding; its tests are in its folder):"
+    awk '/^## (Problems found|New problems caused by the fix)/{t=1;next} t&&/^## /{t=0} t&&/^\| *[0-9]+ *\|/' "$in/tester/FINDINGS.md" |
+      sed -E 's/^\| *([0-9]+) *\|/T\1. |/' | head -n 40
+    grep -E '^\| *(F|T)[0-9]+.*\| *(no|partly) *\|' "$in/tester/FINDINGS.md" | head -n 40 | sed 's/^/still open: /'
+  fi
+  echo; echo "Full output, only if a line above is not enough: .handoff/LAST-CHECKS.md and .handoff/LAST-FINDINGS.md."
+  echo; echo "### How to work in this attempt"
+  echo "1. Fix only the problems above. Do not rewrite, reorganise or re-check work that no problem names; it stays as it is."
+  echo "2. Read only the files the problems point to, and what they call."
+  if [ "$checks" = yes ]; then
+    echo "3. Test only your fixes, with the quick check. First write the test files to run, one per line, relative to the product folder, in .handoff/QUICK-TESTS.txt: the test files named above and the tests of the code you changed (for example tests/unit/guides/progress.test.ts). Then type wf-check, exactly as before."
+    echo "   With that file, wf-check runs the typecheck, the lint and only those tests, not the build or the other tests. Do not delete the file to get the full checks: GitHub runs every check once more at the end of this attempt."
+  else
+    echo "3. You cannot run the checks in this run. Check each fix by reading the failing test and the code it calls. GitHub runs every check at the end of this attempt."
+  fi
+  echo "4. Make the failing tests pass, the tester's included. Change a tester test only if it plainly contradicts your brief or the plan: then correct that one test, and in REPORT.md quote the brief line and say what you changed."
+  echo "5. In REPORT.md, list every problem by its number (F1, T1, ...) and what you did about it. In LOGBOOK.md, list only the files you changed in this attempt."
 }
 
 # The automatic loop (the owner's rule, 15 December 2026): no Claude between attempts. Runs in the publish job, in a
@@ -184,9 +246,7 @@ run_next() { # worker copy, artifacts folder
       if [ -n "$src" ]; then
         echo "# YOUR EARLIER ATTEMPT FAILED THE AUTOMATIC CHECKS (attempt $((att - 1)))"
         [ -z "$esc" ] || echo "Three attempts by another model failed. You are a stronger model and get one attempt: read the failures carefully and fix their causes."
-        echo "Your earlier work, and the senior tester's tests, are already in the product folder. Fix the cause of every error below. Make every test pass, the tester's included. Change a tester test only if it plainly contradicts your brief or the plan: then correct that one test, and in REPORT.md quote the brief line and say what you changed. In REPORT.md, list every problem below by its number and say what you did about it."
-        echo; cat "$in/checks/PRECHECK.md" 2>/dev/null || echo "(The checks did not finish.)"
-        if [ -f "$in/tester/FINDINGS.md" ]; then echo; echo "## The senior tester's findings"; echo; cat "$in/tester/FINDINGS.md"; fi
+        fix_note "$p" "$t" "$base" "$parent" "$in" "$att" "$(job_value "$wt" CHECKS 2>/dev/null)" "$tmp/old.md" | tee "$tmp/FIX-NOTE.md"
       else
         sed -n '/^<!-- auto:begin -->$/,/^<!-- auto:end -->$/p' "$tmp/old.md" | sed '1,2d;$d' | sed '/^# AN EARLIER RUN OF THIS ROUND STOPPED/,+1d'
       fi
@@ -208,7 +268,15 @@ run_next() { # worker copy, artifacts folder
   for f in .github scripts templates; do
     GIT_INDEX_FILE="$idx" git rm -r -q --cached --ignore-unmatch -- "$f" && GIT_INDEX_FILE="$idx" git read-tree --prefix="$f/" "HEAD:$f"
   done
-  for f in PROMPT.md job.env HISTORY.md; do
+  # The hand-off note and the full output it was made from (a restart keeps the ones of its attempt).
+  if [ "$mode" = attempt ]; then
+    cp "$in/checks/PRECHECK.md" "$tmp/LAST-CHECKS.md" 2>/dev/null || echo "(The checks did not finish.)" > "$tmp/LAST-CHECKS.md"
+    [ ! -f "$in/tester/FINDINGS.md" ] || cp "$in/tester/FINDINGS.md" "$tmp/LAST-FINDINGS.md"
+  else
+    for f in FIX-NOTE.md LAST-CHECKS.md LAST-FINDINGS.md; do git show "HEAD:.handoff/$f" > "$tmp/$f" 2>/dev/null || rm -f "$tmp/$f"; done
+  fi
+  for f in PROMPT.md job.env HISTORY.md FIX-NOTE.md LAST-CHECKS.md LAST-FINDINGS.md; do
+    [ -f "$tmp/$f" ] || continue
     blob="$(git hash-object -w "$tmp/$f")" && GIT_INDEX_FILE="$idx" git update-index --add --cacheinfo "100644,$blob,.handoff/$f"
   done
   tree="$(GIT_INDEX_FILE="$idx" git write-tree)" &&
