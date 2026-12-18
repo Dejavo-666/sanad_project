@@ -163,6 +163,23 @@ async function askLiveHelp(page: Page, locale: Locale) {
   }
 }
 
+/** On a high-risk job the first step waits until every safety item and safety tool is ticked. */
+async function tickHighRiskGate(page: Page, projectId: string) {
+  const gate = page.getByTestId('high-safety-gate');
+  if ((await gate.count()) === 0) return;
+  const boxes = gate.locator(
+    '[data-testid^="step-safety-check-"], [data-testid^="step-safety-tool-check-"]',
+  );
+  const count = await boxes.count();
+  for (let index = 0; index < count; index += 1) {
+    const box = boxes.nth(index);
+    if (await box.isChecked()) continue;
+    await box.locator('xpath=..').click();
+    await expect.poll(async () => await box.isChecked()).toBe(true);
+    await waitForPendingToClear(page, projectId);
+  }
+}
+
 async function completeSteps(
   page: Page,
   locale: Locale,
@@ -177,6 +194,7 @@ async function completeSteps(
     await expect(page.getByTestId('step-page')).toBeVisible();
     await waitForPendingToClear(page, projectId);
     if (index === 0) {
+      await tickHighRiskGate(page, projectId);
       await askLiveHelp(page, locale);
     }
     const doneCheckbox = page.getByTestId('done-when-checkbox');
@@ -213,6 +231,11 @@ async function finishProject(page: Page, locale: Locale, projectId: string) {
   const testCount = await tests.count();
   for (let index = 0; index < testCount; index += 1) {
     await page.getByTestId(`final-test-${index}`).selectOption('passed');
+  }
+  const wrongSigns = page.getByTestId('wrong-signs-checked');
+  if ((await wrongSigns.count()) > 0 && !(await wrongSigns.isChecked())) {
+    await wrongSigns.locator('xpath=..').click();
+    await expect(wrongSigns).toBeChecked();
   }
   await page.getByTestId('outcome-select').selectOption('solved');
   await page.getByTestId('rating-select').selectOption('5');
