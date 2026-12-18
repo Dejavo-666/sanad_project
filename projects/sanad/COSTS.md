@@ -29,6 +29,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 18-records-memory | 11 | 96,907,569 | 595,970 | 0.86 | 1.72 | 200 | DeepSeek API, Duet credit |
 | 19-irrigation | 14 | 108,062,654 | 958,916 | 1.20 | 2.39 | 401 | DeepSeek API, Duet credit |
 | 20-five-industries | 9 | 109,088,693 | 534,881 | 0.80 | 1.59 | 232 | DeepSeek API, Duet credit |
+| 20-five-industries-opus-parts | 4 | 6,245,000 | 136,000 | 0.00 | 0.00 | 111 | Duet credit |
 | 29-fix-library | 11 | 169,060,532 | 878,171 | 1.26 | 2.52 | 310 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -232,6 +233,10 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 20-five-industries | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 09:52 | 45 | ~900000 | ~25000 |  | Duet credit |  | fix of round 1, recorded as this round |
 | 20-five-industries | 3 |  | Opus reviewer | claude-opus-5-5 |  | 14 | ~280000 | ~9000 |  | Duet credit |  | APPROVED |
 | 20-five-industries | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 10:30 | 15 | ~350000 | ~8000 |  | Duet credit |  | fix of round 2, recorded as this round |
+| 20-five-industries-opus-parts | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~12 | ~90000 | ~6000 |  | Duet credit |  | changes-required |
+| 20-five-industries-opus-parts | 1 |  | Opus helper (build + 2 fixes) | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~75 | ~6000000 | ~120000 |  | Duet credit |  | Opus parts brought into main |
+| 20-five-industries-opus-parts | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~12 | ~60000 | ~5000 |  | Duet credit |  | changes-required |
+| 20-five-industries-opus-parts | 3 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~12 | ~95000 | ~5000 |  | Duet credit |  | approved |
 | 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~250000 | ~6000 |  | Duet credit |  | CHANGES REQUIRED |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 21:18 UTC | 30 | 24014851 | 130899 | 0.1852 | DeepSeek API | 0.3704 | finished; checks FAILED |
