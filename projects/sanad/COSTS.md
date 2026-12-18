@@ -28,7 +28,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 17-live-assistant | 9 | 118,775,073 | 769,312 | 1.40 | 2.80 | 189 | DeepSeek API, Duet credit |
 | 18-records-memory | 11 | 96,907,569 | 595,970 | 0.86 | 1.72 | 200 | DeepSeek API, Duet credit |
 | 19-irrigation | 10 | 105,712,654 | 877,916 | 1.20 | 2.39 | 261 | DeepSeek API, Duet credit |
-| 29-fix-library | 9 | 168,240,532 | 851,171 | 1.26 | 2.52 | 250 | DeepSeek API, Duet credit |
+| 29-fix-library | 10 | 168,640,532 | 866,171 | 1.26 | 2.52 | 275 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 59-lesson-kit | 8 | 0 | 0 | 0.00 | 0.00 | 41 | Claude (plan not recorded), OpenCode Go plan |
@@ -223,6 +223,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 29-fix-library | 1 | 2 (fresh pass) | fresh tester | deepseek/deepseek-flash | 2026-12-17 23:28 UTC | 35 | 24723569 | 134927 | 0.1991 | DeepSeek API | 0.3982 | finished; checks FAILED |
 | 29-fix-library | 1 | 2 (fresh pass) | worker | deepseek/deepseek-flash | 2026-12-18 00:25 UTC | 27 | 6347887 | 54402 | 0.0730 | DeepSeek API | 0.1459 | finished |
 | 29-fix-library | 1 | 2 (fresh pass) | fresh tester | deepseek/deepseek-flash | 2026-12-18 00:54 UTC | 4 | 974529 | 27293 | 0.0337 | DeepSeek API | 0.0674 | finished |
+| 29-fix-library | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 05:13 | ~25 | ~400000 | ~15000 |  | Duet credit |  | fix of round 1, recorded as this round |
 | 30-lessons-automotive-1-2 | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 08:49 PC time | 36 |  |  |  | Gemini plan |  | finished |
 | 30-lessons-automotive-1-2 | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 10:28 PC time | 15 |  |  |  | Gemini plan |  | stopped (exit code 3) |
 | 30-lessons-automotive-1-2 | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
