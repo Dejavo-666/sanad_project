@@ -6,7 +6,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createTestDb, type Db } from '@/db/client';
 import * as schema from '@/db/schema';
 import { resetEnvForTests } from '@/lib/env';
-import { calculateDesign, designGuideText } from '@/modules/farm/design';
+import { scanClaims } from '@/modules/claims/scan';
+import {
+  calculateDesign,
+  designAllowedNumbers,
+  designGuideText,
+} from '@/modules/farm/design';
 import type { FarmDesignInput } from '@/modules/farm/types';
 import { generateGuide, setGuideJobDepsForTests } from '@/modules/guides/service';
 import { guideContentSchema, type GuideContent } from '@/modules/guides/types';
@@ -193,6 +198,11 @@ describe('farm design in the guide prompts', () => {
     }
     expect(text).toContain('Pump');
     expect(text).toContain('Filter');
+    // Every number the guide is told to use passes the guide's own claim check,
+    // pipe pressure classes included; another class is still caught.
+    const allowed = designAllowedNumbers(design);
+    expect(scanClaims(text, allowed)).toEqual([]);
+    expect(scanClaims('Use PN16 pipe for the main.', allowed)).toHaveLength(1);
     expect(designGuideText({ ok: false })).toBe('');
     expect(designGuideText(null)).toBe('');
   });

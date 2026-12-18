@@ -3129,6 +3129,14 @@ export function designAllowedNumbers(design: unknown): import('@/modules/claims/
     addMaybe(pipe.flowM3h, 'm3/h');
     addMaybe(pipe.velocityMs, 'm/s');
     addMaybe(pipe.headLossM, 'm');
+    // The chosen pipe's pressure class ("PN8"), which the guide is told to use.
+    const pn =
+      typeof pipe.pressureClass === 'string'
+        ? /^PN\s*([0-9]+(?:\.[0-9]+)?)$/i.exec(pipe.pressureClass.trim())
+        : null;
+    if (pn) {
+      add(Number(pn[1]), 'PN');
+    }
   }
   const pump = isRecord(result.pump) ? result.pump : {};
   addMaybe(pump.hydraulicKw, 'kW');
