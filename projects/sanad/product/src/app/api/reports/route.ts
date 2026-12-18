@@ -1,0 +1,59 @@
+import crypto from 'node:crypto';
+import { NextResponse } from 'next/server';
+import { z } from 'zod';
+import { getDb } from '@/db/client';
+import { reports } from '@/db/schema';
+import { AppError } from '@/lib/errors';
+import { reportLesson } from '@/modules/academy/service';
+import { apiRoute } from '@/server/http';
+
+const reportSchema = z
+  .object({
+    targetType: z.enum(['post', 'comment', 'profile', 'fix', 'lesson']),
+    targetId: z.string().trim().min(1).max(200),
+    reason: z.string().trim().min(1).max(200).optional(),
+    details: z.string().trim().max(2000).optional(),
+    note: z.string().trim().max(2000).optional(),
+  })
+  .strict();
+
+export const POST = apiRoute(
+  { auth: 'user', body: reportSchema },
+  async ({ user, body }) => {
+    if (body.targetType === 'lesson') {
+      const report = await reportLesson(user.id, body.targetId, {
+        reason: body.reason,
+        details: body.details ?? body.note,
+      });
+      return NextResponse.json({ report }, { status: 201 });
+    }
+    const db = await getDb();
+    const now = new Date();
+    const id = crypto.randomUUID();
+    const [inserted] = await db
+      .insert(reports)
+      .values({
+        id,
+        reporterId: user.id,
+        targetType: body.targetType,
+        targetId: body.targetId,
+        reason: body.reason?.trim() || 'other',
+        details: (body.details ?? body.note)?.trim() || null,
+        status: 'open',
+        createdAt: now,
+        updatedAt: now,
+      })
+      .returning();
+    if (!inserted) throw new AppError('internal', 500);
+    return NextResponse.json(
+      {
+        report: {
+          ...inserted,
+          createdAt: inserted.createdAt.toISOString(),
+          updatedAt: inserted.updatedAt.toISOString(),
+        },
+      },
+      { status: 201 },
+    );
+  },
+);

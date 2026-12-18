@@ -207,7 +207,20 @@ for (const locale of ['en', 'ar'] as const) {
     await expect(page.getByTestId('lesson-recap')).toContainText(lessonData.recap);
     const orderList = page.getByTestId('lesson-order').locator('ol li');
     await expect(orderList).toHaveCount(order!.items.length);
-    await expect(orderList.first()).toContainText(order!.items[0]!);
+    const orderText = (await orderList.allTextContents()).join('\n');
+    for (const item of order!.items) {
+      expect(orderText).toContain(item);
+    }
+    await page
+      .getByTestId('lesson-order')
+      .getByRole('button', {
+        name: locale === 'ar' ? 'التحقق من الترتيب' : 'Check order',
+      })
+      .click();
+    const correctSequence = page.getByTestId('order-correct-sequence');
+    for (const item of order!.items) {
+      await expect(correctSequence).toContainText(item);
+    }
 
     const nodes = diagram!.spec.nodes ?? [];
     const diagramList = page.getByTestId('lesson-diagram').locator('ol li');

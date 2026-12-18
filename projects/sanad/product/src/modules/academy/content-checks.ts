@@ -4,7 +4,11 @@ import path from 'node:path';
 import { z } from 'zod';
 import { claimsLite } from '@/lib/claims-lite';
 import type { DiagramSpec } from '@/lib/diagram-spec';
+import { scanClaims } from '@/modules/claims/scan';
+import { textHasProfessionalOnlyHandsOn } from '@/modules/guides/checks';
+import { evaluateRules, riskLevelRank } from '@/modules/safety/rules';
 import {
+  practicalsFileSchema,
   coursesFileSchema,
   lessonContentSchema,
   type CourseLessonOutline,
@@ -437,12 +441,39 @@ export function sentenceCount(text: string): number {
     .filter((part) => /[\p{L}\p{N}]/u.test(part)).length;
 }
 
+function checkTextClaims(
+  text: string,
+  path: string,
+  file: string,
+  issues: AcademyContentIssue[],
+  extra: Partial<AcademyContentIssue>,
+): void {
+  if (!text || text.trim().length === 0) return;
+  const seen = new Set<string>();
+  const labels: string[] = [];
+  for (const hit of claimsLite(text)) {
+    const key = hit.trim().toLowerCase();
+    if (key.length > 0 && !seen.has(key)) {
+      seen.add(key);
+      labels.push(hit.trim());
+    }
+  }
+  for (const hit of scanClaims(text, [])) {
+    const value = hit.text.trim();
+    const key = value.toLowerCase();
+    if (value.length > 0 && !seen.has(key) && !seen.has(hit.value.toLowerCase())) {
+      seen.add(key);
+      labels.push(value);
+    }
+  }
+  if (labels.length > 0) {
+    error(issues, file, `Unsupported numeric claim at ${path}: ${labels.join(', ')}.`, extra);
+  }
+}
+
 function checkClaims(content: LessonContent, file: string, issues: AcademyContentIssue[], extra: Partial<AcademyContentIssue>): void {
   for (const entry of collectStrings(content)) {
-    const hits = claimsLite(entry.text);
-    if (hits.length > 0) {
-      error(issues, file, `Unsupported numeric claim at ${entry.path}: ${hits.join(', ')}.`, extra);
-    }
+    checkTextClaims(entry.text, entry.path, file, issues, extra);
   }
 }
 
@@ -706,6 +737,188 @@ function checkLessonContent(
   }
 }
 
+// Lessons written before task 21 predate the full safety-rule exercise check.
+// The check still reports them, but as warnings until the owner decides the
+// rules for those existing lessons. Any new lesson gets an error.
+const LEGACY_EXERCISE_SAFETY_SLUGS = new Set([
+  'agri-drip-irrigation-basics', 'agri-soil-texture-hand-test',
+  'appl-rating-plate', 'appl-safe-isolation',
+  'auto-air-cabin-filters', 'auto-basic-hand-tools-fasteners',
+  'auto-battery-care', 'auto-belts-hoses-visual-check',
+  'auto-brake-wear-inspection', 'auto-bulb-lens-replacement',
+  'auto-chassis-ground-connections', 'auto-cooling-system-health',
+  'auto-dashboard-warning-lights', 'auto-fluid-level-checks',
+  'auto-four-stroke-engine-basics', 'auto-fuel-air-exhaust-path',
+  'auto-fuses-relays-basics', 'auto-high-risk-systems-awareness',
+  'auto-leaks-sounds-smells', 'auto-lights-and-wipers',
+  'auto-main-car-parts', 'auto-oil-service-principles',
+  'auto-service-schedules-logs', 'auto-steering-fluid-and-feel',
+  'auto-suspension-visual-check', 'auto-transmission-clutch-health',
+  'auto-transmission-drivetrain-basics', 'auto-tyre-inspection',
+  'auto-tyre-rotation-spare-care', 'auto-tyre-sidewall-and-pressure',
+  'auto-vehicle-id-and-manuals', 'auto-wheel-change-safety',
+  'auto-wiper-washer-servicing', 'auto-workshop-safety',
+  'elec-breaker-panel-basics', 'elec-hazards-and-limits',
+  'plumb-aerator-cleaning', 'plumb-angle-valves',
+  'plumb-basic-hand-tools', 'plumb-bathtub-floor-traps',
+  'plumb-booster-pump-checks', 'plumb-clearing-sink-trap',
+  'plumb-faucet-types-anatomy', 'plumb-filter-pump-overview',
+  'plumb-finding-hidden-leaks', 'plumb-fittings-threads-basics',
+  'plumb-flexible-hoses', 'plumb-gas-flue-ventilation',
+  'plumb-gas-heater-isolation', 'plumb-gas-vs-electric-care',
+  'plumb-home-water-flow', 'plumb-kitchen-drain-seals',
+  'plumb-mixer-cartridges', 'plumb-pipe-insulation-sealing',
+  'plumb-pipe-materials', 'plumb-plunger-drain-clearing',
+  'plumb-roof-tank-float', 'plumb-sediment-carbon-cartridges',
+  'plumb-showerhead-hose-care', 'plumb-storage-tanks-basics',
+  'plumb-toilet-anatomy-care', 'plumb-toilet-cistern-repair',
+  'plumb-toilet-seat-seal-care', 'plumb-water-heater-types',
+]);
+
+function exerciseText(content: LessonContent): string {
+  return [
+    content.exercise.title,
+    ...content.exercise.steps,
+    content.exercise.doneWhen,
+  ].join('\n');
+}
+
+function exerciseHasHandsOn(content: LessonContent): boolean {
+  const fields = [
+    content.exercise.title,
+    ...content.exercise.steps,
+    content.exercise.doneWhen,
+  ];
+  return fields.some((field) => textHasProfessionalOnlyHandsOn(field));
+}
+
+function checkExerciseSafety(
+  pair: LessonPair,
+  location: LessonLocation,
+  issues: AcademyContentIssue[],
+): void {
+  const en = pair.en;
+  const ar = pair.ar;
+  if (!en && !ar) return;
+  const enText = en ? exerciseText(en) : '';
+  const arText = ar ? exerciseText(ar) : '';
+  const enRisk = evaluateRules(enText);
+  const arRisk = evaluateRules(arText);
+  const level =
+    riskLevelRank(enRisk.level) >= riskLevelRank(arRisk.level)
+      ? enRisk.level
+      : arRisk.level;
+  if (riskLevelRank(level) < riskLevelRank('high')) return;
+  const handsOn = (en ? exerciseHasHandsOn(en) : false) || (ar ? exerciseHasHandsOn(ar) : false);
+  if (!handsOn) return;
+  const severity: 'error' | 'warning' = LEGACY_EXERCISE_SAFETY_SLUGS.has(location.outline.slug)
+    ? 'warning'
+    : 'error';
+  const extra = { field: location.field, slug: location.outline.slug, level: location.level };
+  const files = [pair.files?.en, pair.files?.ar].filter((file): file is string => Boolean(file));
+  const targets = files.length > 0 ? files : [location.sourceFile];
+  for (const target of targets) {
+    if (severity === 'warning') {
+      warning(issues, target, `Exercise at risk level "${level}" must only watch or explain; it contains a hands-on step.`, extra);
+    } else {
+      error(issues, target, `Exercise at risk level "${level}" must only watch or explain; it contains a hands-on step.`, extra);
+    }
+  }
+}
+
+function checkPracticalsFile(
+  dir: string,
+  outline: CoursesFile,
+  options: AcademyCheckOptions,
+  issues: AcademyContentIssue[],
+): void {
+  const filePath = path.join(dir, 'practicals.json');
+  if (!fs.existsSync(filePath)) return;
+  const file = 'practicals.json';
+  let raw: unknown;
+  try {
+    raw = readJson(filePath);
+  } catch (cause) {
+    error(issues, file, `Invalid JSON: ${cause instanceof Error ? cause.message : String(cause)}`);
+    return;
+  }
+  const parsed = practicalsFileSchema.safeParse(raw);
+  if (!parsed.success) {
+    schemaErrors(issues, file, parsed);
+    return;
+  }
+  const modules = new Map<string, { field: string; level: number; slug: string }>();
+  for (const category of outline.categories) {
+    for (const levelEntry of category.levels) {
+      for (const courseModule of levelEntry.modules) {
+        modules.set(courseModule.slug, {
+          field: category.slug,
+          level: levelEntry.level,
+          slug: courseModule.slug,
+        });
+      }
+    }
+  }
+  const data = parsed.data;
+  if (data.practicals.length < 20) {
+    error(issues, file, `Expected at least 20 practical tasks (found ${data.practicals.length}).`);
+  }
+  const seenIds = new Set<string>();
+  for (const practical of data.practicals) {
+    const extra = { field: practical.field, slug: practical.moduleSlug, level: practical.level };
+    if (options.field && practical.field !== options.field) continue;
+    if (seenIds.has(practical.id)) {
+      error(issues, file, `Duplicate practical id "${practical.id}".`, extra);
+    }
+    seenIds.add(practical.id);
+    const moduleInfo = modules.get(practical.moduleSlug);
+    if (!moduleInfo) {
+      error(issues, file, `Practical "${practical.id}" uses unknown module slug "${practical.moduleSlug}".`, extra);
+    } else {
+      if (moduleInfo.field !== practical.field) {
+        error(issues, file, `Practical "${practical.id}" field "${practical.field}" does not match module field "${moduleInfo.field}".`, extra);
+      }
+      if (moduleInfo.level !== practical.level) {
+        error(issues, file, `Practical "${practical.id}" level ${practical.level} does not match module level ${moduleInfo.level}.`, extra);
+      }
+    }
+    if (practical.instructions.en.length !== practical.instructions.ar.length) {
+      error(issues, file, `Practical "${practical.id}" English and Arabic instruction counts differ.`, extra);
+    }
+    if (practical.requiredPhotos.en.length !== practical.requiredPhotos.ar.length) {
+      error(issues, file, `Practical "${practical.id}" English and Arabic required photo counts differ.`, extra);
+    }
+    if (practical.markingList.en.length !== practical.markingList.ar.length) {
+      error(issues, file, `Practical "${practical.id}" English and Arabic marking point counts differ.`, extra);
+    }
+    if (practical.markingList.en.length < 3 || practical.markingList.en.length > 5) {
+      error(issues, file, `Practical "${practical.id}" must have 3-5 marking points (found ${practical.markingList.en.length}).`, extra);
+    }
+    for (const entry of collectStrings(practical, [], `practicals`)) {
+      const hitLite = claimsLite(entry.text);
+      const hitScan = scanClaims(entry.text, []);
+      if (hitLite.length > 0 || hitScan.length > 0) {
+        const values = [...hitLite, ...hitScan.map((hit) => hit.text)];
+        const unique = Array.from(new Set(values.map((value) => value.trim()).filter(Boolean)));
+        error(issues, file, `Unsupported numeric claim in practical "${practical.id}" at ${entry.path}: ${unique.join(', ')}.`, extra);
+      }
+    }
+    if (practical.field === 'electrical' || /(?:^|-)gas(?:-|$)/.test(practical.moduleSlug)) {
+      const texts = [
+        practical.title.en,
+        practical.title.ar,
+        practical.description.en,
+        practical.description.ar,
+        ...practical.instructions.en,
+        ...practical.instructions.ar,
+      ];
+      if (texts.some((text) => textHasProfessionalOnlyHandsOn(text))) {
+        error(issues, file, `Practical "${practical.id}" in electrical or gas work must be observe-and-record only.`, extra);
+      }
+    }
+  }
+}
+
 function checkLanguagePair(pair: LessonPair, file: string, issues: AcademyContentIssue[], extra: Partial<AcademyContentIssue>): void {
   const en = pair.en;
   const ar = pair.ar;
@@ -911,6 +1124,7 @@ export function checkAcademyContent(dir: string, options: AcademyCheckOptions = 
       if (!pair.en) error(issues, representative, `Missing English lesson file for "${slug}".`, { field: location.field, slug });
       if (!pair.ar) error(issues, representative, `Missing Arabic lesson file for "${slug}".`, { field: location.field, slug });
       checkLanguagePair(pair, representative, issues, { field: location.field, slug, level: location.level });
+      checkExerciseSafety(pair, location, issues);
     }
     lessons.push({
       field: location.field,
@@ -922,6 +1136,7 @@ export function checkAcademyContent(dir: string, options: AcademyCheckOptions = 
       hasWarning: issues.some((issue) => issue.severity === 'warning' && issue.slug === slug),
     });
   }
+  checkPracticalsFile(dir, globalEffective, options, issues);
   notWritten.sort();
   return { ok: issues.every((issue) => issue.severity !== 'error'), issues, lessons, notWrittenYet: { count: notWritten.length, slugs: notWritten } };
 }

@@ -1,0 +1,49 @@
+{
+  "findings": [
+    {
+      "category": "unsupported_claim",
+      "severity": "medium",
+      "quote": "When you lift a car's bonnet for the first time, it can look like a maze of hoses, metal covers, and plastic caps.",
+      "explanation": "The introduction uses a vivid comparison but should make clear that every car layout differs, so learners do not treat it as a specification.",
+      "suggestion": "Add a short reminder to check the owner's handbook for the exact layout of this car."
+    },
+    {
+      "category": "wrong_level",
+      "severity": "low",
+      "quote": "Electricity is silent, invisible, and moves faster than human reaction time.",
+      "explanation": "The opening statement is accurate, but the lesson should say in one line that all fixed wiring work belongs to a licensed electrician so beginners understand the level."
+    },
+    {
+      "category": "missing_safety_step",
+      "severity": "high",
+      "quote": "Every home relies on two completely separate pipe networks: one brings clean, pressurised drinking water in, and the other carries used waste water out by gravity.",
+      "explanation": "The introduction should mention knowing where the main stop valve is before describing the supply network.",
+      "suggestion": "Warn learners to locate the main isolation point before inspecting any leak."
+    },
+    {
+      "category": "unclear_step",
+      "severity": "low",
+      "quote": "Two washing machines or refrigerators that look identical from the outside can use completely different pumps, seals, heaters, and control boards inside.",
+      "explanation": "The example is clear; consider naming the rating plate location in the first paragraph so a beginner knows where to look."
+    },
+    {
+      "category": "factual_error",
+      "severity": "high",
+      "quote": "This exact quote is not in any lesson and must be ignored by the critic.",
+      "explanation": "This finding is deliberately invalid and should be dropped because the quote cannot be found in the lesson text."
+    },
+    {
+      "category": "wrong_level",
+      "severity": "low",
+      "quote": "Before planting a crop or planning how often to irrigate, you need to know what kind of soil sits under your boots.",
+      "explanation": "The opening uses an accessible garden image without defining soil texture first; checking the Arabic pair for consistent terms would help."
+    }
+  ],
+  "answers": [
+    { "questionId": "q1", "selectedIndex": 0 },
+    { "questionId": "q2", "selectedIndex": 1 },
+    { "questionId": "q3", "selectedIndex": 2 },
+    { "questionId": "q4", "selectedIndex": 0 },
+    { "questionId": "q5", "selectedIndex": 1 }
+  ]
+}

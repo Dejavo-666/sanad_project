@@ -1,20 +1,32 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { and, asc, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNull, or, sql } from 'drizzle-orm';
+import practicalsJson from '../../../content/academy/practicals.json';
 import { getDb, type Db } from '@/db/client';
 import {
   categories,
+  courseTests,
   courses,
   lessonContents,
   lessonProgress,
   lessons,
+  projects,
   quizAttempts,
+  reports,
+  userProfiles,
   type LessonProgressStatus,
   type LocaleCode,
   type LocalizedText,
   type TrustLevel,
 } from '@/db/schema';
 import { AppError } from '@/lib/errors';
+import {
+  gradeModuleTest,
+  moduleTestAvailability,
+  selectModuleTestQuestions,
+  type ModuleTestGradingQuestion,
+  type ModuleTestQuestionRefs,
+} from './module-test';
 import {
   createQuizSeed,
   gradeQuiz,
@@ -24,19 +36,29 @@ import {
 import {
   lessonContentSchema,
   localizedTextSchema,
+  practicalsFileSchema,
   type AcademyCategorySummary,
   type AcademyLevelNumber,
   type AcademyProgressSummary,
   type CourseDetailData,
   type CourseLessonListItem,
   type CourseModuleCardData,
+  type CourseProgressModule,
+  type CourseProgressResult,
   type FieldMapData,
   type FieldMapLevel,
   type LessonContent,
   type LessonNavItem,
   type LessonProgressView,
+  type LessonReportInput,
   type LessonViewData,
+  type ModuleTestQuestionPublic,
+  type ModuleTestResponse,
+  type ModuleTestResult,
+  type ModuleTestSubmitInput,
+  type PracticalTask,
   type PrerequisiteLessonItem,
+  type QuizQuestion,
   type QuizQuestionPublic,
   type QuizSubmissionResult,
   type RecommendedLessonItem,
@@ -127,6 +149,188 @@ async function findPublishedLessonContent(
     trust: chosen.trust,
     version: chosen.version,
   };
+}
+
+let cachedPracticals: PracticalTask[] | null = null;
+
+function loadPracticals(): PracticalTask[] {
+  if (!cachedPracticals) {
+    cachedPracticals = practicalsFileSchema.parse(practicalsJson).practicals;
+  }
+  return cachedPracticals;
+}
+
+export async function listPracticals(
+  courseId: string,
+  dbOverride?: Db,
+): Promise<PracticalTask[]> {
+  const key = typeof courseId === 'string' ? courseId.trim() : '';
+  if (!key) return [];
+  const all = loadPracticals();
+  if (all.some((item) => item.moduleSlug === key)) {
+    return all.filter((item) => item.moduleSlug === key).map((item) => structuredClone(item));
+  }
+  const db = dbOverride ?? (await getDb());
+  const [courseRow] = await db
+    .select({ slug: courses.slug })
+    .from(courses)
+    .where(or(eq(courses.id, key), eq(courses.slug, key)))
+    .limit(1);
+  if (!courseRow) return [];
+  return all
+    .filter((item) => item.moduleSlug === courseRow.slug)
+    .map((item) => structuredClone(item));
+}
+
+async function loadPublishedQuizCounts(
+  db: Db,
+  lessonIds: readonly string[],
+): Promise<Map<string, number>> {
+  const result = new Map<string, number>();
+  if (lessonIds.length === 0) return result;
+  const rows = await db
+    .select({
+      lessonId: lessonContents.lessonId,
+      locale: lessonContents.locale,
+      version: lessonContents.version,
+      content: lessonContents.content,
+    })
+    .from(lessonContents)
+    .where(
+      and(
+        eq(lessonContents.status, 'published'),
+        inArray(lessonContents.lessonId, [...lessonIds]),
+      ),
+    )
+    .orderBy(desc(lessonContents.version));
+  const chosen = new Map<string, { locale: LocaleCode; content: Record<string, unknown> }>();
+  for (const row of rows) {
+    const existing = chosen.get(row.lessonId);
+    if (!existing) {
+      chosen.set(row.lessonId, { locale: row.locale, content: row.content });
+    } else if (existing.locale !== 'en' && row.locale === 'en') {
+      chosen.set(row.lessonId, { locale: row.locale, content: row.content });
+    }
+  }
+  for (const [lessonId, entry] of chosen) {
+    const quiz = entry.content.quiz;
+    result.set(lessonId, Array.isArray(quiz) ? quiz.length : 0);
+  }
+  return result;
+}
+
+type CourseTestStats = {
+  passed: boolean;
+  bestScore: number | null;
+  attempts: number;
+};
+
+async function loadCourseTestStats(
+  db: Db,
+  userId: string | undefined,
+  courseIds: readonly string[],
+): Promise<Map<string, CourseTestStats>> {
+  const stats = new Map<string, CourseTestStats>();
+  if (!userId || courseIds.length === 0) return stats;
+  const rows = await db
+    .select({
+      courseId: courseTests.courseId,
+      score: courseTests.score,
+      passed: courseTests.passed,
+      submittedAt: courseTests.submittedAt,
+    })
+    .from(courseTests)
+    .where(
+      and(
+        eq(courseTests.userId, userId),
+        inArray(courseTests.courseId, [...courseIds]),
+      ),
+    );
+  for (const row of rows) {
+    if (row.submittedAt === null) continue;
+    const existing = stats.get(row.courseId) ?? {
+      passed: false,
+      bestScore: null,
+      attempts: 0,
+    };
+    existing.attempts += 1;
+    existing.passed = existing.passed || row.passed === true;
+    if (row.score !== null) {
+      existing.bestScore =
+        existing.bestScore === null
+          ? row.score
+          : Math.max(existing.bestScore, row.score);
+    }
+    stats.set(row.courseId, existing);
+  }
+  return stats;
+}
+
+async function recordCourseFinishedOnce(
+  tx: Db,
+  userId: string,
+  courseId: string,
+  courseSlug: string,
+  now: Date,
+): Promise<void> {
+  const target = `course:${courseId}`;
+  const id = crypto.randomUUID();
+  const data = JSON.stringify({ courseId, courseSlug });
+  await tx.execute(sql`
+    INSERT INTO audit_log (id, actor_id, action, target, data, created_at)
+    SELECT ${id}, ${userId}, 'course_finished', ${target}, ${data}::jsonb, ${now}
+    WHERE NOT EXISTS (
+      SELECT 1 FROM audit_log
+      WHERE actor_id = ${userId}
+        AND action = 'course_finished'
+        AND target = ${target}
+    )
+  `);
+}
+
+async function maybeRecordCourseFinished(
+  tx: Db,
+  userId: string,
+  courseId: string,
+  now: Date = new Date(),
+): Promise<void> {
+  const [courseRow] = await tx
+    .select({ id: courses.id, slug: courses.slug })
+    .from(courses)
+    .where(eq(courses.id, courseId))
+    .limit(1);
+  if (!courseRow) return;
+  const moduleLessons = await tx
+    .select({ id: lessons.id })
+    .from(lessons)
+    .where(eq(lessons.courseId, courseId));
+  if (moduleLessons.length === 0) return;
+  const progressRows = await tx
+    .select({
+      lessonId: lessonProgress.lessonId,
+      status: lessonProgress.status,
+    })
+    .from(lessonProgress)
+    .where(eq(lessonProgress.userId, userId));
+  const completed = new Set(
+    progressRows
+      .filter((row) => row.status === 'completed')
+      .map((row) => row.lessonId),
+  );
+  if (!moduleLessons.every((lesson) => completed.has(lesson.id))) return;
+  const passedTests = await tx
+    .select({ id: courseTests.id })
+    .from(courseTests)
+    .where(
+      and(
+        eq(courseTests.userId, userId),
+        eq(courseTests.courseId, courseId),
+        eq(courseTests.passed, true),
+      ),
+    )
+    .limit(1);
+  if (passedTests.length === 0) return;
+  await recordCourseFinishedOnce(tx, userId, courseId, courseRow.slug, now);
 }
 
 function summarizePreviousLevelModules(
@@ -402,9 +606,15 @@ export async function listCourses(
     .orderBy(asc(lessons.sort), asc(lessons.slug));
 
   const lessonIds = lessonRows.map((row) => row.id);
-  const [publishedIds, userStats] = await Promise.all([
+  const [publishedIds, userStats, quizCounts, testStats] = await Promise.all([
     getPublishedLessonIdSet(db, lessonIds),
     loadUserStatsForLessons(db, userId, lessonIds),
+    loadPublishedQuizCounts(db, lessonIds),
+    loadCourseTestStats(
+      db,
+      userId,
+      courseRows.map((row) => row.id),
+    ),
   ]);
 
   const lessonsByCourseId = new Map<string, CourseLessonListItem[]>();
@@ -439,6 +649,18 @@ export async function listCourses(
       (sum, lesson) => sum + (lesson.minutes ?? 0),
       0,
     );
+    const counts = courseLessons.map((lesson) => quizCounts.get(lesson.id) ?? 0);
+    const availability = moduleTestAvailability(counts);
+    const stats = testStats.get(course.id) ?? {
+      passed: false,
+      bestScore: null,
+      attempts: 0,
+    };
+    const allLessonsFinished =
+      courseLessons.length > 0 && finishedLessons === courseLessons.length;
+    const testPassed = stats.passed;
+    const finished = allLessonsFinished && testPassed;
+    const testedOut = testPassed && !allLessonsFinished;
 
     return {
       id: course.id,
@@ -453,6 +675,13 @@ export async function listCourses(
       finishedLessons,
       totalMinutes,
       lessons: courseLessons,
+      finished,
+      testedOut,
+      testPassed,
+      bestTestScore: stats.bestScore,
+      testAttempts: stats.attempts,
+      testQuestionCount: availability.totalQuestions,
+      testAvailable: availability.available,
     };
   });
 }
@@ -579,10 +808,25 @@ export async function getCourseBySlug(
   if (!found) {
     return null;
   }
+  const previousModules = categoryCourses.filter(
+    (course) => course.level === found.level - 1,
+  );
+  const assumedSummary =
+    found.level > 1 ? summarizePreviousLevelModules(previousModules) : null;
+  const objectiveMap = new Map<string, LocalizedText>();
+  for (const lesson of found.lessons) {
+    for (const objective of lesson.objectives) {
+      const key = `${objective.en}::${objective.ar}`;
+      if (!objectiveMap.has(key)) objectiveMap.set(key, objective);
+    }
+  }
 
   return {
     course: found,
     category: categoryRow,
+    assumedSummary,
+    objectives: Array.from(objectiveMap.values()),
+    practicals: await listPracticals(courseRow.slug, db),
   };
 }
 
@@ -801,7 +1045,7 @@ export async function listRecommendedLessons(
 ): Promise<RecommendedLessonItem[]> {
   const db = dbOverride ?? (await getDb());
 
-  const [categoryRows, courseRows, lessonRows] = await Promise.all([
+  const [categoryRows, courseRows, lessonRows, projectRows] = await Promise.all([
     db
       .select({
         slug: categories.slug,
@@ -830,9 +1074,22 @@ export async function listRecommendedLessons(
         sort: lessons.sort,
         title: lessons.title,
         minutes: lessons.minutes,
+        requires: lessons.requires,
       })
       .from(lessons)
       .orderBy(asc(lessons.sort), asc(lessons.slug)),
+    db
+      .select({
+        id: projects.id,
+        title: projects.title,
+        goal: projects.goal,
+        categorySlug: projects.categorySlug,
+        status: projects.status,
+        updatedAt: projects.updatedAt,
+      })
+      .from(projects)
+      .where(eq(projects.userId, user.id))
+      .orderBy(desc(projects.updatedAt)),
   ]);
 
   const lessonIds = lessonRows.map((row) => row.id);
@@ -843,7 +1100,12 @@ export async function listRecommendedLessons(
 
   const categoryBySlug = new Map(categoryRows.map((c) => [c.slug, c]));
   const lessonsByCourseId = new Map<string, typeof lessonRows>();
+  const finishedLessonSlugs = new Set<string>();
   for (const lesson of lessonRows) {
+    const progress = userStats.progressByLessonId.get(lesson.id);
+    if (progress?.status === 'completed') {
+      finishedLessonSlugs.add(lesson.slug);
+    }
     if (!publishedIds.has(lesson.id)) {
       continue;
     }
@@ -859,12 +1121,36 @@ export async function listRecommendedLessons(
     coursesByCategory.set(course.categorySlug, list);
   }
 
+  type ProjectInfo = { id: string; title: string; categorySlug: string };
+  const projectByCategory = new Map<string, ProjectInfo>();
+  for (const project of projectRows) {
+    if (!project.categorySlug) continue;
+    if (project.status === 'completed' || project.status === 'abandoned') {
+      continue;
+    }
+    if (projectByCategory.has(project.categorySlug)) continue;
+    const title = project.title.trim() || (project.goal ?? '').trim();
+    projectByCategory.set(project.categorySlug, {
+      id: project.id,
+      title: title || project.categorySlug,
+      categorySlug: project.categorySlug,
+    });
+  }
+
   const userInterests = Array.isArray(user.profile.interests)
     ? user.profile.interests
     : [];
   const interestSet = new Set(userInterests);
 
   const orderedCategorySlugs: string[] = [];
+  for (const project of projectByCategory.values()) {
+    if (
+      coursesByCategory.has(project.categorySlug) &&
+      !orderedCategorySlugs.includes(project.categorySlug)
+    ) {
+      orderedCategorySlugs.push(project.categorySlug);
+    }
+  }
   for (const slug of userInterests) {
     if (coursesByCategory.has(slug) && !orderedCategorySlugs.includes(slug)) {
       orderedCategorySlugs.push(slug);
@@ -879,87 +1165,81 @@ export async function listRecommendedLessons(
     }
   }
 
+  const lessonIsEligible = (lesson: (typeof lessonRows)[number]): boolean => {
+    const progress = userStats.progressByLessonId.get(lesson.id);
+    if (progress?.status === 'completed') return false;
+    const requires = Array.isArray(lesson.requires) ? lesson.requires : [];
+    return requires.every((slug) => finishedLessonSlugs.has(slug));
+  };
+
+  const buildItem = (
+    categorySlug: string,
+    course: (typeof courseRows)[number],
+    lesson: (typeof lessonRows)[number],
+  ): RecommendedLessonItem => {
+    const catInfo = categoryBySlug.get(categorySlug);
+    const project = projectByCategory.get(categorySlug) ?? null;
+    const reason: RecommendedLessonItem['recommendationReason'] = project
+      ? 'project'
+      : interestSet.has(categorySlug)
+        ? 'interest'
+        : 'next';
+    return {
+      slug: lesson.slug,
+      title: lesson.title,
+      minutes: lesson.minutes ?? null,
+      level: toAcademyLevel(course.level),
+      courseSlug: course.slug,
+      courseTitle: course.title,
+      categorySlug,
+      categoryName: catInfo?.name ?? { en: categorySlug, ar: categorySlug },
+      inUserInterests: interestSet.has(categorySlug),
+      recommendationReason: reason,
+      projectId: reason === 'project' ? project?.id ?? null : null,
+      projectTitle: reason === 'project' ? project?.title ?? null : null,
+      projectCategorySlug: reason === 'project' ? categorySlug : null,
+    };
+  };
+
   const recommendations: RecommendedLessonItem[] = [];
   const seenLessonSlugs = new Set<string>();
 
-  // Pass 1: pick the next unfinished written lesson from each category (interests first, then category order).
+  // Pass 1: pick the next eligible unfinished lesson from each category.
   for (const categorySlug of orderedCategorySlugs) {
-    if (recommendations.length >= limit) {
-      break;
-    }
-    const catInfo = categoryBySlug.get(categorySlug);
+    if (recommendations.length >= limit) break;
     const catCourses = coursesByCategory.get(categorySlug) ?? [];
-    if (!catInfo) {
-      continue;
-    }
-
     let picked: RecommendedLessonItem | null = null;
     for (const course of catCourses) {
       const writtenLessons = lessonsByCourseId.get(course.id) ?? [];
       for (const lesson of writtenLessons) {
-        const progress = userStats.progressByLessonId.get(lesson.id);
-        if (progress?.status !== 'completed' && !seenLessonSlugs.has(lesson.slug)) {
-          picked = {
-            slug: lesson.slug,
-            title: lesson.title,
-            minutes: lesson.minutes ?? null,
-            level: toAcademyLevel(course.level),
-            courseSlug: course.slug,
-            courseTitle: course.title,
-            categorySlug,
-            categoryName: catInfo.name,
-            inUserInterests: interestSet.has(categorySlug),
-          };
-          break;
+        if (seenLessonSlugs.has(lesson.slug) || !lessonIsEligible(lesson)) {
+          continue;
         }
-      }
-      if (picked) {
+        picked = buildItem(categorySlug, course, lesson);
         break;
       }
+      if (picked) break;
     }
-
     if (picked) {
       seenLessonSlugs.add(picked.slug);
       recommendations.push(picked);
     }
   }
 
-  // Pass 2: if still below limit, fill with additional unfinished written lessons in priority order.
+  // Pass 2: fill remaining slots with further eligible lessons in priority order.
   if (recommendations.length < limit) {
     for (const categorySlug of orderedCategorySlugs) {
-      if (recommendations.length >= limit) {
-        break;
-      }
-      const catInfo = categoryBySlug.get(categorySlug);
+      if (recommendations.length >= limit) break;
       const catCourses = coursesByCategory.get(categorySlug) ?? [];
-      if (!catInfo) {
-        continue;
-      }
-
       for (const course of catCourses) {
         const writtenLessons = lessonsByCourseId.get(course.id) ?? [];
         for (const lesson of writtenLessons) {
-          if (recommendations.length >= limit) {
-            break;
+          if (recommendations.length >= limit) break;
+          if (seenLessonSlugs.has(lesson.slug) || !lessonIsEligible(lesson)) {
+            continue;
           }
-          const progress = userStats.progressByLessonId.get(lesson.id);
-          if (
-            progress?.status !== 'completed' &&
-            !seenLessonSlugs.has(lesson.slug)
-          ) {
-            seenLessonSlugs.add(lesson.slug);
-            recommendations.push({
-              slug: lesson.slug,
-              title: lesson.title,
-              minutes: lesson.minutes ?? null,
-              level: toAcademyLevel(course.level),
-              courseSlug: course.slug,
-              courseTitle: course.title,
-              categorySlug,
-              categoryName: catInfo.name,
-              inUserInterests: interestSet.has(categorySlug),
-            });
-          }
+          seenLessonSlugs.add(lesson.slug);
+          recommendations.push(buildItem(categorySlug, course, lesson));
         }
       }
     }
@@ -977,7 +1257,7 @@ export async function updateLessonProgress(
   const db = dbOverride ?? (await getDb());
 
   const [lessonRow] = await db
-    .select({ id: lessons.id })
+    .select({ id: lessons.id, courseId: lessons.courseId })
     .from(lessons)
     .where(eq(lessons.id, lessonId))
     .limit(1);
@@ -1033,41 +1313,47 @@ export async function updateLessonProgress(
     : 'in_progress';
   const incomingCompletedAt = input.markFinished ? now : null;
 
-  const [saved] = await db
-    .insert(lessonProgress)
-    .values({
-      id: crypto.randomUUID(),
-      userId,
-      lessonId,
-      status: incomingStatus,
-      reachedBlocks: incomingBlocks,
-      completedAt: incomingCompletedAt,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .onConflictDoUpdate({
-      target: [lessonProgress.userId, lessonProgress.lessonId],
-      set: {
-        status: sql`CASE WHEN ${lessonProgress.status} = 'completed' OR excluded.status = 'completed' THEN 'completed' ELSE 'in_progress' END`,
-        reachedBlocks: sql`(
-          SELECT COALESCE(
-            jsonb_agg(DISTINCT t.elem::integer ORDER BY t.elem::integer),
-            '[]'::jsonb
-          )
-          FROM jsonb_array_elements_text(
-            COALESCE(${lessonProgress.reachedBlocks}, '[]'::jsonb) ||
-            COALESCE(excluded.reached_blocks, '[]'::jsonb)
-          ) AS t(elem)
-        )`,
-        completedAt: sql`COALESCE(${lessonProgress.completedAt}, excluded.completed_at)`,
+  const saved = await db.transaction(async (tx) => {
+    const [savedRow] = await tx
+      .insert(lessonProgress)
+      .values({
+        id: crypto.randomUUID(),
+        userId,
+        lessonId,
+        status: incomingStatus,
+        reachedBlocks: incomingBlocks,
+        completedAt: incomingCompletedAt,
+        createdAt: now,
         updatedAt: now,
-      },
-    })
-    .returning({
-      status: lessonProgress.status,
-      reachedBlocks: lessonProgress.reachedBlocks,
-      completedAt: lessonProgress.completedAt,
-    });
+      })
+      .onConflictDoUpdate({
+        target: [lessonProgress.userId, lessonProgress.lessonId],
+        set: {
+          status: sql`CASE WHEN ${lessonProgress.status} = 'completed' OR excluded.status = 'completed' THEN 'completed' ELSE 'in_progress' END`,
+          reachedBlocks: sql`(
+            SELECT COALESCE(
+              jsonb_agg(DISTINCT t.elem::integer ORDER BY t.elem::integer),
+              '[]'::jsonb
+            )
+            FROM jsonb_array_elements_text(
+              COALESCE(${lessonProgress.reachedBlocks}, '[]'::jsonb) ||
+              COALESCE(excluded.reached_blocks, '[]'::jsonb)
+            ) AS t(elem)
+          )`,
+          completedAt: sql`COALESCE(${lessonProgress.completedAt}, excluded.completed_at)`,
+          updatedAt: now,
+        },
+      })
+      .returning({
+        status: lessonProgress.status,
+        reachedBlocks: lessonProgress.reachedBlocks,
+        completedAt: lessonProgress.completedAt,
+      });
+    if (savedRow?.status === 'completed') {
+      await maybeRecordCourseFinished(tx, userId, lessonRow.courseId, now);
+    }
+    return savedRow;
+  });
 
   if (!saved) {
     throw new AppError('internal', 500);
@@ -1152,7 +1438,7 @@ export async function submitLessonQuiz(
   const db = dbOverride ?? (await getDb());
 
   const [lessonRow] = await db
-    .select({ id: lessons.id })
+    .select({ id: lessons.id, courseId: lessons.courseId })
     .from(lessons)
     .where(eq(lessons.id, lessonId))
     .limit(1);
@@ -1256,6 +1542,10 @@ export async function submitLessonQuiz(
       })
       .returning({ status: lessonProgress.status });
 
+    if (savedProgress?.status === 'completed' || anyPassed) {
+      await maybeRecordCourseFinished(tx, userId, lessonRow.courseId, now);
+    }
+
     return {
       graded,
       expectedSeed,
@@ -1296,7 +1586,14 @@ export async function getAcademyProgress(
 ): Promise<AcademyProgressSummary> {
   const db = dbOverride ?? (await getDb());
 
-  const [progressRows, attemptRows, publishedRows] = await Promise.all([
+  const [
+    progressRows,
+    attemptRows,
+    publishedRows,
+    courseRows,
+    allLessonRows,
+    testRows,
+  ] = await Promise.all([
     db
       .select({
         lessonId: lessonProgress.lessonId,
@@ -1322,9 +1619,126 @@ export async function getAcademyProgress(
       .select({ lessonId: lessonContents.lessonId })
       .from(lessonContents)
       .where(eq(lessonContents.status, 'published')),
+    db
+      .select({
+        id: courses.id,
+        slug: courses.slug,
+        categorySlug: courses.categorySlug,
+        level: courses.level,
+        sort: courses.sort,
+        title: courses.title,
+      })
+      .from(courses)
+      .orderBy(
+        asc(courses.categorySlug),
+        asc(courses.level),
+        asc(courses.sort),
+        asc(courses.slug),
+      ),
+    db
+      .select({
+        id: lessons.id,
+        courseId: lessons.courseId,
+      })
+      .from(lessons),
+    db
+      .select({
+        id: courseTests.id,
+        courseId: courseTests.courseId,
+        score: courseTests.score,
+        passed: courseTests.passed,
+        submittedAt: courseTests.submittedAt,
+        createdAt: courseTests.createdAt,
+      })
+      .from(courseTests)
+      .where(eq(courseTests.userId, userId))
+      .orderBy(desc(courseTests.createdAt)),
   ]);
 
-  const totalWrittenLessons = new Set(publishedRows.map((r) => r.lessonId)).size;
+  const publishedLessonIds = new Set(publishedRows.map((r) => r.lessonId));
+  const totalWrittenLessons = publishedLessonIds.size;
+  const quizCounts = await loadPublishedQuizCounts(
+    db,
+    allLessonRows.map((row) => row.id),
+  );
+  const courseById = new Map(courseRows.map((row) => [row.id, row]));
+  const lessonsByCourseId = new Map<string, typeof allLessonRows>();
+  for (const lesson of allLessonRows) {
+    const list = lessonsByCourseId.get(lesson.courseId) ?? [];
+    list.push(lesson);
+    lessonsByCourseId.set(lesson.courseId, list);
+  }
+  const progressStatusByLessonId = new Map(
+    progressRows.map((row) => [row.lessonId, row.status]),
+  );
+  const submittedTestsByCourseId = new Map<
+    string,
+    { passed: boolean; bestScore: number | null; attempts: number }
+  >();
+  for (const test of testRows) {
+    if (test.submittedAt === null) continue;
+    const existing = submittedTestsByCourseId.get(test.courseId) ?? {
+      passed: false,
+      bestScore: null,
+      attempts: 0,
+    };
+    existing.attempts += 1;
+    existing.passed = existing.passed || test.passed === true;
+    if (test.score !== null) {
+      existing.bestScore =
+        existing.bestScore === null
+          ? test.score
+          : Math.max(existing.bestScore, test.score);
+    }
+    submittedTestsByCourseId.set(test.courseId, existing);
+  }
+  const moduleProgress: CourseProgressModule[] = courseRows.map((course) => {
+    const moduleLessons = lessonsByCourseId.get(course.id) ?? [];
+    const totalLessons = moduleLessons.length;
+    const writtenLessons = moduleLessons.filter((lesson) =>
+      publishedLessonIds.has(lesson.id),
+    ).length;
+    const finishedLessons = moduleLessons.filter(
+      (lesson) => progressStatusByLessonId.get(lesson.id) === 'completed',
+    ).length;
+    const counts = moduleLessons.map((lesson) => quizCounts.get(lesson.id) ?? 0);
+    const availability = moduleTestAvailability(counts);
+    const stats = submittedTestsByCourseId.get(course.id) ?? {
+      passed: false,
+      bestScore: null,
+      attempts: 0,
+    };
+    const allLessonsFinished =
+      totalLessons > 0 && finishedLessons === totalLessons;
+    const finished = allLessonsFinished && stats.passed;
+    const testedOut = stats.passed && !allLessonsFinished;
+    return {
+      courseId: course.id,
+      id: course.id,
+      courseSlug: course.slug,
+      slug: course.slug,
+      categorySlug: course.categorySlug,
+      level: toAcademyLevel(course.level),
+      title: course.title,
+      totalLessons,
+      writtenLessons,
+      finishedLessons,
+      allLessonsFinished,
+      finished,
+      testedOut,
+      testPassed: stats.passed,
+      bestTestScore: stats.bestScore,
+      testAttempts: stats.attempts,
+      testQuestionCount: availability.totalQuestions,
+      testAvailable: availability.available,
+    };
+  });
+  const finishedModules = moduleProgress
+    .filter((module) => module.finished)
+    .map((module) => module.courseSlug);
+  const testedOutModules = moduleProgress
+    .filter((module) => module.testedOut)
+    .map((module) => module.courseSlug);
 
   const referencedLessonIds = Array.from(
     new Set([
@@ -1419,5 +1833,402 @@ export async function getAcademyProgress(
         createdAt: attempt.createdAt.toISOString(),
       };
     }),
+    modules: moduleProgress,
+    finishedModules,
+    testedOutModules,
+    courseTests: testRows.map((test) => ({
+      id: test.id,
+      courseId: test.courseId,
+      courseSlug: courseById.get(test.courseId)?.slug ?? test.courseId,
+      score: test.score,
+      passed: test.passed,
+      submittedAt: test.submittedAt ? test.submittedAt.toISOString() : null,
+      createdAt: test.createdAt.toISOString(),
+    })),
+  };
+}
+
+export async function getCourseProgress(
+  userId: string,
+  dbOverride?: Db,
+): Promise<CourseProgressResult> {
+  const progress = await getAcademyProgress(userId, dbOverride);
+  const byCourseId: Record<string, CourseProgressModule> = {};
+  const bySlug: Record<string, CourseProgressModule> = {};
+  for (const moduleProgress of progress.modules) {
+    byCourseId[moduleProgress.courseId] = moduleProgress;
+    bySlug[moduleProgress.courseSlug] = moduleProgress;
+  }
+  return {
+    modules: progress.modules,
+    courses: progress.modules,
+    byCourseId,
+    bySlug,
+    finishedModules: progress.finishedModules,
+    testedOutModules: progress.testedOutModules,
+  };
+}
+
+async function resolveCourseRow(
+  db: Db,
+  idOrSlug: string,
+): Promise<typeof courses.$inferSelect | null> {
+  const key = typeof idOrSlug === 'string' ? idOrSlug.trim() : '';
+  if (!key) return null;
+  const [row] = await db
+    .select()
+    .from(courses)
+    .where(or(eq(courses.id, key), eq(courses.slug, key)))
+    .limit(1);
+  return row ?? null;
+}
+
+type StoredModuleQuestion = {
+  ref: string;
+  lessonId: string;
+  questionId: string;
+  optionOrder: number[];
+};
+
+function parseStoredQuestionRefs(
+  raw: Record<string, unknown>,
+): { seed: string; questions: StoredModuleQuestion[] } | null {
+  const seed = typeof raw.seed === 'string' ? raw.seed : null;
+  const questions = raw.questions;
+  if (!seed || !Array.isArray(questions)) return null;
+  const parsed: StoredModuleQuestion[] = [];
+  for (const entry of questions) {
+    if (typeof entry !== 'object' || entry === null) return null;
+    const record = entry as Record<string, unknown>;
+    if (
+      typeof record.ref !== 'string' ||
+      typeof record.lessonId !== 'string' ||
+      typeof record.questionId !== 'string' ||
+      !Array.isArray(record.optionOrder) ||
+      !record.optionOrder.every(
+        (value): value is number =>
+          typeof value === 'number' && Number.isInteger(value) && value >= 0,
+      )
+    ) {
+      return null;
+    }
+    parsed.push({
+      ref: record.ref,
+      lessonId: record.lessonId,
+      questionId: record.questionId,
+      optionOrder: record.optionOrder,
+    });
+  }
+  return { seed, questions: parsed };
+}
+
+export async function getModuleTest(
+  userId: string,
+  courseIdOrSlug: string,
+  locale: LocaleCode,
+  dbOverride?: Db,
+): Promise<ModuleTestResponse> {
+  const db = dbOverride ?? (await getDb());
+  const courseRow = await resolveCourseRow(db, courseIdOrSlug);
+  if (!courseRow) {
+    throw new AppError('not_found', 404);
+  }
+  const moduleLessons = await db
+    .select({ id: lessons.id, slug: lessons.slug })
+    .from(lessons)
+    .where(eq(lessons.courseId, courseRow.id))
+    .orderBy(asc(lessons.sort), asc(lessons.slug));
+
+  const sources: Array<{
+    lessonId: string;
+    lessonSlug: string;
+    question: QuizQuestion;
+  }> = [];
+  const counts: number[] = [];
+  const questionById = new Map<string, QuizQuestion>();
+  for (const lesson of moduleLessons) {
+    const contentMatch = await findPublishedLessonContent(db, lesson.id, locale);
+    const quiz = contentMatch?.content.quiz ?? [];
+    counts.push(quiz.length);
+    for (const question of quiz) {
+      sources.push({
+        lessonId: lesson.id,
+        lessonSlug: lesson.slug,
+        question,
+      });
+      questionById.set(`${lesson.id}:${question.id}`, question);
+    }
+  }
+  const availability = moduleTestAvailability(counts);
+  if (!availability.available) {
+    throw new AppError('bad_request', 400, {
+      reason: 'not_enough_questions',
+      totalQuestions: availability.totalQuestions,
+      eligibleQuestions: availability.eligibleQuestions,
+      required: 8,
+    });
+  }
+
+  const existingTests = await db
+    .select({ id: courseTests.id })
+    .from(courseTests)
+    .where(
+      and(
+        eq(courseTests.userId, userId),
+        eq(courseTests.courseId, courseRow.id),
+      ),
+    );
+  const seed = createQuizSeed(userId, courseRow.id, existingTests.length + 1);
+  const refs: ModuleTestQuestionRefs = selectModuleTestQuestions(sources, seed);
+  const questions: ModuleTestQuestionPublic[] = [];
+  for (const served of refs.questions) {
+    const question = questionById.get(served.ref);
+    if (!question) continue;
+    const options = served.optionOrder.map(
+      (originalIndex) => question.options[originalIndex] ?? '',
+    );
+    questions.push({
+      id: served.ref,
+      lessonId: served.lessonId,
+      question: question.question,
+      options,
+    });
+  }
+  if (questions.length < 8) {
+    throw new AppError('bad_request', 400, {
+      reason: 'not_enough_questions',
+      totalQuestions: availability.totalQuestions,
+      eligibleQuestions: questions.length,
+      required: 8,
+    });
+  }
+
+  const id = crypto.randomUUID();
+  const now = new Date();
+  await db.insert(courseTests).values({
+    id,
+    userId,
+    courseId: courseRow.id,
+    locale,
+    questionRefs: refs as unknown as Record<string, unknown>,
+    score: null,
+    passed: null,
+    createdAt: now,
+    submittedAt: null,
+  });
+  return { testId: id, questions };
+}
+
+export async function submitModuleTest(
+  userId: string,
+  courseIdOrSlug: string,
+  input: ModuleTestSubmitInput,
+  dbOverride?: Db,
+): Promise<ModuleTestResult> {
+  const db = dbOverride ?? (await getDb());
+  const courseRow = await resolveCourseRow(db, courseIdOrSlug);
+  if (!courseRow) {
+    throw new AppError('not_found', 404);
+  }
+  const [testRow] = await db
+    .select()
+    .from(courseTests)
+    .where(
+      and(
+        eq(courseTests.id, input.testId),
+        eq(courseTests.userId, userId),
+        eq(courseTests.courseId, courseRow.id),
+      ),
+    )
+    .limit(1);
+  if (!testRow) {
+    throw new AppError('not_found', 404);
+  }
+  if (testRow.submittedAt !== null) {
+    throw new AppError('conflict', 409, { reason: 'test_already_submitted' });
+  }
+  const stored = parseStoredQuestionRefs(testRow.questionRefs);
+  if (!stored || stored.questions.length === 0) {
+    throw new AppError('internal', 500, { reason: 'invalid_test_questions' });
+  }
+
+  const gradingQuestions: ModuleTestGradingQuestion[] = [];
+  for (const served of stored.questions) {
+    const contentMatch = await findPublishedLessonContent(
+      db,
+      served.lessonId,
+      testRow.locale,
+    );
+    if (!contentMatch) {
+      throw new AppError('conflict', 409, { reason: 'lesson_content_changed' });
+    }
+    const question = contentMatch.content.quiz.find(
+      (item) => item.id === served.questionId,
+    );
+    if (!question) {
+      throw new AppError('conflict', 409, { reason: 'lesson_content_changed' });
+    }
+    gradingQuestions.push({
+      ref: served.ref,
+      lessonId: served.lessonId,
+      question,
+      optionOrder: served.optionOrder,
+    });
+  }
+
+  let graded;
+  try {
+    graded = gradeModuleTest(gradingQuestions, input.answers);
+  } catch {
+    throw new AppError('bad_request', 400, { reason: 'invalid_answers' });
+  }
+
+  const now = new Date();
+  const updated = await db.transaction(async (tx) => {
+    const [row] = await tx
+      .update(courseTests)
+      .set({
+        score: graded.score,
+        passed: graded.passed,
+        submittedAt: now,
+      })
+      .where(
+        and(
+          eq(courseTests.id, testRow.id),
+          eq(courseTests.userId, userId),
+          isNull(courseTests.submittedAt),
+        ),
+      )
+      .returning({ id: courseTests.id });
+    if (!row) {
+      throw new AppError('conflict', 409, { reason: 'test_already_submitted' });
+    }
+    if (graded.passed) {
+      await maybeRecordCourseFinished(tx, userId, courseRow.id, now);
+    }
+    return row;
+  });
+
+  return {
+    testId: updated.id,
+    score: graded.score,
+    passed: graded.passed,
+    correctCount: graded.correctCount,
+    totalCount: graded.totalCount,
+    results: graded.results.map((result) => ({
+      questionId: result.questionId,
+      lessonId: result.lessonId,
+      selectedDisplayIndex: result.selectedDisplayIndex,
+      correctDisplayIndex: result.correctDisplayIndex,
+      correctAnswerText: result.correctAnswerText,
+      correct: result.correct,
+      explanation: result.explanation,
+    })),
+  };
+}
+
+export async function approveLesson(
+  reviewerId: string,
+  contentId: string,
+  dbOverride?: Db,
+): Promise<typeof lessonContents.$inferSelect> {
+  const db = dbOverride ?? (await getDb());
+  const [profile] = await db
+    .select({ role: userProfiles.role })
+    .from(userProfiles)
+    .where(eq(userProfiles.userId, reviewerId))
+    .limit(1);
+  if (!profile || !['reviewer', 'admin'].includes(profile.role)) {
+    throw new AppError('forbidden', 403, { reason: 'reviewer_required' });
+  }
+  const [contentRow] = await db
+    .select({ id: lessonContents.id })
+    .from(lessonContents)
+    .where(eq(lessonContents.id, contentId))
+    .limit(1);
+  if (!contentRow) {
+    throw new AppError('not_found', 404);
+  }
+  const [updated] = await db
+    .update(lessonContents)
+    .set({
+      trust: 'expert',
+      reviewedBy: reviewerId,
+      updatedAt: new Date(),
+    })
+    .where(eq(lessonContents.id, contentId))
+    .returning();
+  if (!updated) {
+    throw new AppError('internal', 500);
+  }
+  return updated;
+}
+
+export async function reportLesson(
+  userId: string,
+  lessonIdOrSlug: string,
+  input: LessonReportInput,
+  dbOverride?: Db,
+): Promise<{
+  id: string;
+  reporterId: string;
+  targetType: 'lesson';
+  targetId: string;
+  reason: string;
+  details: string | null;
+  status: 'open';
+  createdAt: string;
+}> {
+  const db = dbOverride ?? (await getDb());
+  const key = typeof lessonIdOrSlug === 'string' ? lessonIdOrSlug.trim() : '';
+  if (!key) throw new AppError('not_found', 404);
+  const [lessonRow] = await db
+    .select({ id: lessons.id, slug: lessons.slug })
+    .from(lessons)
+    .where(or(eq(lessons.id, key), eq(lessons.slug, key)))
+    .limit(1);
+  if (!lessonRow) {
+    throw new AppError('not_found', 404);
+  }
+  const reasonRaw =
+    typeof input.reason === 'string' && input.reason.trim().length > 0
+      ? input.reason.trim().slice(0, 200)
+      : 'other';
+  const detailsRaw =
+    typeof input.details === 'string'
+      ? input.details
+      : typeof input.note === 'string'
+        ? input.note
+        : null;
+  const details =
+    detailsRaw && detailsRaw.trim().length > 0
+      ? detailsRaw.trim().slice(0, 2000)
+      : null;
+  const now = new Date();
+  const id = crypto.randomUUID();
+  const [inserted] = await db
+    .insert(reports)
+    .values({
+      id,
+      reporterId: userId,
+      targetType: 'lesson',
+      targetId: lessonRow.id,
+      reason: reasonRaw,
+      details,
+      status: 'open',
+      createdAt: now,
+      updatedAt: now,
+    })
+    .returning();
+  if (!inserted) throw new AppError('internal', 500);
+  return {
+    id: inserted.id,
+    reporterId: inserted.reporterId,
+    targetType: 'lesson',
+    targetId: inserted.targetId,
+    reason: inserted.reason,
+    details: inserted.details,
+    status: 'open',
+    createdAt: inserted.createdAt.toISOString(),
   };
 }

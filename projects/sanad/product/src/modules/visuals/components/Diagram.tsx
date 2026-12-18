@@ -19,6 +19,8 @@ export type DiagramProps = {
   title?: string;
   description?: string;
   className?: string;
+  /** Optional part id to outline in the drawing, used by practice exercises. */
+  highlightId?: string;
 };
 
 const NODE_STYLES: Record<
@@ -426,9 +428,13 @@ function renderLayout(
   options: {
     isRtl: boolean;
     markerPrefix: string;
+    highlightId?: string;
   },
 ) {
-  const { isRtl, markerPrefix } = options;
+  const { isRtl, markerPrefix, highlightId } = options;
+  const highlightedShapes = highlightId
+    ? layout.shapes.filter((shape) => shape.id === highlightId)
+    : [];
   const parts = layout.shapes.filter((shape) => shape.category === 'part');
   const axisLine =
     spec.type === 'assembly' && parts.length >= 2
@@ -470,6 +476,21 @@ function renderLayout(
         />
       ))}
       {layout.shapes.map((shape, index) => renderShape(shape, index))}
+      {highlightedShapes.map((shape) => (
+        <rect
+          key={`highlight-${shape.id}`}
+          data-highlight-overlay={shape.id}
+          x={shape.rect.x - 3}
+          y={shape.rect.y - 3}
+          width={shape.rect.width + 6}
+          height={shape.rect.height + 6}
+          rx={12}
+          fill="none"
+          stroke="var(--color-action)"
+          strokeWidth={3}
+          pointerEvents="none"
+        />
+      ))}
       {layout.markers.map((marker) => (
         <g key={`marker-${marker.index}`}>
           <circle
@@ -509,6 +530,7 @@ export function Diagram({
   title,
   description,
   className,
+  highlightId,
 }: DiagramProps) {
   const t = useTranslations('visuals');
   const rawId = useId();
@@ -547,6 +569,7 @@ export function Diagram({
       data-diagram-type={spec.type}
       data-diagram-width={layout.width}
       data-diagram-height={layout.height}
+      data-highlighted-id={highlightId}
       className={cn('w-full max-w-full overflow-hidden', className)}
     >
       <svg
@@ -585,7 +608,7 @@ export function Diagram({
           height={layout.height}
           fill="var(--color-card)"
         />
-        {renderLayout(layout, spec, { isRtl, markerPrefix })}
+        {renderLayout(layout, spec, { isRtl, markerPrefix, highlightId })}
       </svg>
     </div>
   );

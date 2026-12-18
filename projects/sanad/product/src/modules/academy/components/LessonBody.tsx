@@ -19,13 +19,15 @@ import {
 import type { DiagramSpec, LessonContentPublic, VideoBlock } from '../types';
 import { diagramList } from '../diagram-list';
 import { LessonPicture } from './LessonPicture';
+import { OrderPractice } from './OrderPractice';
 
 export type LessonBodyProps = {
   content: LessonContentPublic;
-  renderDiagram?: (spec: DiagramSpec, heading: string) => ReactNode;
+  renderDiagram?: (spec: DiagramSpec, heading: string, blockIndex?: number) => ReactNode;
   reachedBlocks?: readonly number[];
   onReachBlock?: (blockIndex: number) => void;
   isAdmin?: boolean;
+  lessonId?: string;
   className?: string;
 };
 
@@ -71,6 +73,7 @@ export function LessonBody({
   reachedBlocks,
   onReachBlock,
   isAdmin = false,
+  lessonId,
   className,
 }: LessonBodyProps) {
   const t = useTranslations('academy.lesson');
@@ -173,8 +176,27 @@ export function LessonBody({
               </section>
             );
 
-          case 'steps':
-          case 'order': {
+          case 'order':
+            return (
+              <div
+                key={blockId}
+                id={blockId}
+                data-block-index={index}
+                data-testid="lesson-order"
+                className="scroll-mt-20"
+              >
+                <OrderPractice
+                  heading={block.heading}
+                  items={block.items}
+                  pictures={block.pictures}
+                  seed={lessonId ?? 'lesson'}
+                  orderKey={`order:${index}:${block.heading}`}
+                  isAdmin={isAdmin}
+                />
+              </div>
+            );
+
+          case 'steps': {
             const picturesByStep = new Map(
               (block.pictures ?? []).map((stepPicture) => [
                 stepPicture.step,
@@ -186,7 +208,6 @@ export function LessonBody({
                 key={blockId}
                 id={blockId}
                 data-block-index={index}
-                data-testid={block.type === 'order' ? 'lesson-order' : undefined}
                 className="flex flex-col gap-3 scroll-mt-20"
               >
                 <h2 className="text-xl font-semibold text-ink">
@@ -401,8 +422,11 @@ export function LessonBody({
                   </figcaption>
                   {renderDiagram ? (
                     <>
-                      {renderDiagram(block.spec, block.heading)}
-                      <div className="sr-only" data-testid="lesson-diagram-text-fallback">
+                      {renderDiagram(block.spec, block.heading, index)}
+                      <div
+                        className="sr-only"
+                        data-testid="lesson-diagram-text-fallback"
+                      >
                         {listView}
                       </div>
                     </>

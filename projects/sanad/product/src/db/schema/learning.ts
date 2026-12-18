@@ -103,6 +103,37 @@ export const lessonContents = pgTable(
   ],
 );
 
+export type CourseTestRow = typeof courseTests.$inferSelect;
+
+export const courseTests = pgTable(
+  'course_tests',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    courseId: text('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    locale: text('locale').$type<LocaleCode>().notNull().default('en'),
+    questionRefs: jsonb('question_refs')
+      .$type<Record<string, unknown>>()
+      .notNull()
+      .default({}),
+    score: integer('score'),
+    passed: boolean('passed'),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    submittedAt: timestamp('submitted_at', { withTimezone: true }),
+  },
+  (t) => [
+    index('course_tests_user_id_idx').on(t.userId),
+    index('course_tests_course_id_idx').on(t.courseId),
+    index('course_tests_user_course_idx').on(t.userId, t.courseId),
+  ],
+);
+
 export type LessonProgressStatus = 'not_started' | 'in_progress' | 'completed';
 
 export const lessonProgress = pgTable(
