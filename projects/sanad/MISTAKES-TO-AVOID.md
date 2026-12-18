@@ -3,6 +3,9 @@
 Mistakes that earlier tasks made and reviews caught, grouped, most frequent first. Workers and testers read this
 before they start; reviews add each new mistake that could happen again (the owner's rule, 17 December 2026).
 Keep each line short; add the task number in brackets.
+From 18 December 2026 (the owner's rule) every item is shown at the top and the end of an app task's prompt, with an id
+(M1... for the numbered items, R1... for "Added by reviews" in order), and the worker answers each id in
+MISTAKES-CHECK.md; a gate fails the round before the tester when it is missing, skips an item or answers vaguely.
 
 ## Repeated in several tasks
 1. **Browser tests that fail on their own wording, not on the app.** A locator that matches two elements (strict mode),

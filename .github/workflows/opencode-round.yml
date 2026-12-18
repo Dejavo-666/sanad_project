@@ -169,6 +169,9 @@ jobs:
           # The full browser test set too (the owner's rule, 17 December 2026); known failures on main do not count.
           WF_E2E: "1"
         run: |
+          # The habit checks count only what this task adds to main's product (wf.sh habits-baseline).
+          bash "$RUNNER_TEMP/tools/scripts/wf.sh" habits-baseline "$GITHUB_WORKSPACE/wt" "${{ needs.worker.outputs.product }}" "$RUNNER_TEMP/habits-baseline.txt" || true
+          [ ! -s "$RUNNER_TEMP/habits-baseline.txt" ] || export WF_HABITS_BASELINE="$RUNNER_TEMP/habits-baseline.txt"
           bash "$RUNNER_TEMP/tools/scripts/wf.sh" ci-checks "$GITHUB_WORKSPACE/wt/${{ needs.worker.outputs.product }}" "$GITHUB_WORKSPACE/checks" "${{ needs.worker.outputs.round }}" || true
           # The guard: flags changes in this round that can make the checks prove less (wf.sh guard_flags), for the review.
           bash "$RUNNER_TEMP/tools/scripts/wf.sh" guard "$GITHUB_WORKSPACE/wt" "$(git -C wt rev-parse "$GITHUB_SHA^")" "$(cat out/WORK)" "${{ needs.worker.outputs.product }}" "$GITHUB_WORKSPACE/checks/PRECHECK.md" || true
@@ -230,7 +233,7 @@ jobs:
           if [ -n "${{ needs.worker.outputs.tester }}" ] && [ "${{ needs.tester.result }}" != success ]; then
             echo "The senior tester did not finish on GitHub (job result: ${{ needs.tester.result }})." >> ../result/RUN.log
           fi
-          for f in REPORT.md LOGBOOK.md; do [ ! -f "../in/worker/$f" ] || cp "../in/worker/$f" ../result/; done
+          for f in REPORT.md LOGBOOK.md MISTAKES-CHECK.md GATE.md; do [ ! -f "../in/worker/$f" ] || cp "../in/worker/$f" ../result/; done
           [ ! -f ../in/checks/PRECHECK.md ] || cp ../in/checks/PRECHECK.md ../result/
           if [ "${{ needs.worker.outputs.finished }}" = true ] && [ "${{ needs.checks.result }}" != success ]; then
             echo "The automatic checks did not finish on GitHub (job result: ${{ needs.checks.result }})." >> ../result/RUN.log

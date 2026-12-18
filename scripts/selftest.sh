@@ -142,5 +142,39 @@ g="$T/guard"; mkdir -p "$g/projects/x/product/tests" && (
 ok "guard flags nothing on a clean change" 'echo "# c" > "$T/pc.md" && $W guard "$g" base clean projects/x/product "$T/pc.md" && grep -q "Nothing flagged" "$T/pc.md"'
 ok "guard flags weakened checks" 'echo "# c" > "$T/pb.md" && $W guard "$g" base bad projects/x/product "$T/pb.md" && grep -q "the \`test\` command" "$T/pb.md" && grep -q "settings file changed: projects/x/product/vitest.config.ts" "$T/pb.md" && grep -q "deleted (or moved): projects/x/product/tests/b.test.ts" "$T/pb.md" && grep -q "2 new line" "$T/pb.md" && [ "$(grep -c "^- Guard:" "$T/pb.md")" = 4 ]'
 
+# The forced mistakes check (the owner's rule, 18 December 2026): every item at the top and the end of an app task's
+# prompt, and a gate on MISTAKES-CHECK.md before the tester.
+printf '# Mistakes\n\nIntro line.\n\n## Often\n1. **One.** first\n   continued\n2. Two.\n\n## Added by reviews\n- Three.\n' > projects/demo/MISTAKES-TO-AVOID.md
+ok "mistakes: every item gets an id" '[ "$(node scripts/mistakes-gate.mjs list projects/demo/MISTAKES-TO-AVOID.md | grep -c "^[MR][0-9]*\. ")" = 3 ] && node scripts/mistakes-gate.mjs list projects/demo/MISTAKES-TO-AVOID.md | grep -qxF "M1. **One.** first continued"'
+task 12-l MODE-PLAIN; $W work demo 12-l >/dev/null 2>&1
+ok "mistakes: the list is at the top and at the end of the prompt" 'pr=projects/demo/tasks/12-l/round-1/PROMPT.md; head -n 1 $pr | grep -q "^# MISTAKES EARLIER TASKS MADE" && [ "$(grep -c "^M2\. Two\.$" $pr)" = 2 ] && tail -n 25 $pr | grep -q "^R1\. Three\.$" && tail -n 25 $pr | grep -q "MISTAKES-CHECK.md: REQUIRED"'
+gd="$T/.wt/gate"; mkdir -p "$gd/p/src"; touch "$gd/p/src/a.ts"; node scripts/mistakes-gate.mjs list projects/demo/MISTAKES-TO-AVOID.md > "$gd/list.md"
+printf '| Item | Status | Proof or reason |\n|---|---|---|\n| M1 | avoided | The form helper in src/a.ts scopes every locator to its own form |\n| M2 | n/a | This task writes no data to the database at all |\n| R1 | avoided | wf-check run 2 passed the typecheck and every unit test |\n' > "$gd/good.md"
+gate() { node scripts/mistakes-gate.mjs check "$gd/list.md" "$gd/$1" "$gd/p"; }
+ok "gate: a full, specific check passes" 'gate good.md'
+no "gate: a missing MISTAKES-CHECK.md fails" 'gate none.md'
+sed '/^| R1 /d' "$gd/good.md" > "$gd/skip.md"; no "gate: a skipped item fails" 'gate skip.md'
+sed 's/^| M2 | n\/a | .*/| M2 | n\/a | not relevant |/' "$gd/good.md" > "$gd/vague.md"; no "gate: a vague reason fails" 'gate vague.md'
+sed 's#src/a\.ts#src/missing.ts#' "$gd/good.md" > "$gd/fake.md"; no "gate: proof naming a file that does not exist fails" 'gate fake.md'
+sed 's/| .* |$/| The same words copied into every single row here |/; 1,2s/.*//' "$gd/good.md" | sed 's/^| \([MR][0-9]\) | [a-z/]* |/| \1 | n\/a |/' > "$gd/copy.md"; no "gate: one answer copied to every item fails" 'gate copy.md'
+# A round whose MISTAKES-CHECK.md failed the gate restarts the worker with the problems, keeping its hand-off files.
+echo false > "$lp/in/worker/FINISHED"; printf '# Mistakes gate: FAILED\n\n- M2: missing. Every item needs its own row.\n' > "$lp/in/worker/GATE.md"
+echo "| M1 | avoided | x |" > "$lp/in/worker/MISTAKES-CHECK.md"; echo r > "$lp/in/worker/REPORT.md"; echo l > "$lp/in/worker/LOGBOOK.md"
+( cd "$lp/wt" && mkdir -p .handoff && echo "M1. One." > .handoff/MISTAKES-LIST.md )
+ok "gate: a failed gate restarts the worker with its problems" '[ "$(loopnext 1 "ESCALATE_AFTER=2\n")" = continued ] && b=cloud/demo/09-i/r1-a1/start && git --git-dir="$lp/o.git" show $b:.handoff/PROMPT.md | grep -q "DID NOT PASS THE GATE" && git --git-dir="$lp/o.git" show $b:.handoff/PROMPT.md | grep -q "^- M2: missing" && for f in MISTAKES-CHECK.md MISTAKES-LIST.md REPORT.md LOGBOOK.md; do git --git-dir="$lp/o.git" cat-file -e $b:.handoff/$f || exit 1; done'
+rm -f "$lp/in/worker/GATE.md"; echo true > "$lp/in/worker/FINISHED"
+# The habit checks (the owner's rule, 18 December 2026): only what is new counts.
+hb="$T/.wt/habits"; mkdir -p "$hb/p/src" "$hb/p/tests/e2e"
+{ for i in $(seq 1 401); do echo "export const a$i = $i;"; done; } > "$hb/p/src/big.ts"
+printf 'try { f(); } catch {\n  // ignore\n}\ntry { g(); } catch (e) {\n  // wf-ok: storage is missing in private browsing\n}\ntry { h(); } catch (e) { console.error(e); }\n' > "$hb/p/src/c.ts"
+printf 'await page.reload();\nawait page.getByRole("button").click();\n' > "$hb/p/tests/e2e/a.spec.ts"
+habits() { node scripts/habit-checks.mjs check "$hb/p" > "$hb/out" 2>&1; }
+no "habits: new large file, empty catch and reload fail" 'habits'
+ok "habits: each problem is named, a wf-ok catch is not" 'habits; [ "$(grep -c "^habit: " "$hb/out")" = 3 ] && grep -q "src/big.ts:1: 401 lines" "$hb/out" && grep -q "src/c.ts:1: a catch block with only a comment" "$hb/out" && grep -q "tests/e2e/a.spec.ts:1: a page reload" "$hb/out"'
+printf 'size | src/big.ts | 395\ncatch | src/c.ts | 1\nwait | tests/e2e/a.spec.ts | 1\n' > "$hb/HABITS-BASELINE.txt"
+ok "habits: what the product already had does not count" 'habits'
+{ for i in $(seq 1 30); do echo "export const b$i = $i;"; done; } >> "$hb/p/src/big.ts"
+no "habits: a listed large file may not grow by more than 20 lines" 'habits'
+
 echo; echo "$pass passed, $fail failed"; [ "$fail" -gt 0 ] && { cat projects/demo/STATUS.md; git log --oneline | head -40; git status --short; }
 [ "$fail" -eq 0 ]

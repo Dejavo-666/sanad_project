@@ -111,7 +111,7 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
     echo "Save your report at exactly: $wt/.handoff/FINDINGS.md"
     [ "$TMODE" != report ] || echo "Save your draft edits at exactly: $wt/.handoff/SUGGESTED-CHANGES.md"
     echo "Task: $P/$T, round $ROUND."
-    echo "Any later line that asks for REPORT.md or LOGBOOK.md is not for you: write FINDINGS.md instead."
+    echo "Any later line that asks for REPORT.md, LOGBOOK.md or MISTAKES-CHECK.md is not for you: write FINDINGS.md instead."
     if [ "$TMODE" = report ]; then
       if [ -f "projects/$P/TESTER-SOURCES.md" ]; then
         echo; echo "---"; cat "projects/$P/TESTER-SOURCES.md"
@@ -204,6 +204,9 @@ fix_note() { # project, task, round base, earlier work, artifacts folder, this a
   fi
   echo "4. Make the failing tests pass, the tester's included. Change a tester test only if it plainly contradicts your brief or the plan: then correct that one test, and in REPORT.md quote the brief line and say what you changed."
   echo "5. In REPORT.md, list every problem by its number (F1, T1, ...) and what you did about it. In LOGBOOK.md, list only the files you changed in this attempt."
+  if [ -s .handoff/MISTAKES-LIST.md ] || git cat-file -e HEAD:.handoff/MISTAKES-LIST.md 2>/dev/null; then
+    echo "6. Your MISTAKES-CHECK.md from the earlier attempt is in .handoff/. Check every fix against the whole mistakes list, update the rows your fixes touch (new proof, new file names), and keep one row for every item: the gate checks it again before the tester."
+  fi
 }
 
 # The automatic loop (the owner's rule, 15 December 2026): no Claude between attempts. Runs in the publish job, in a
@@ -228,6 +231,7 @@ run_next() { # worker copy, artifacts folder
   if [ "$phase" != fresh ] && [ "$(cat "$in/worker/FINISHED" 2>/dev/null)" != true ]; then
     [ "$rs" -lt 3 ] || { echo final; return; }
     mode=restart; rs=$((rs + 1)); why="The run stopped or did not report back"
+    [ ! -s "$in/worker/GATE.md" ] || why="MISTAKES-CHECK.md did not pass the mistakes gate"
     parent="${work:-$(git rev-parse HEAD~1)}"
   else
     local failed=""
@@ -273,7 +277,12 @@ run_next() { # worker copy, artifacts folder
   awk '/^<!-- auto:begin -->$/{skip=1} !skip{print} /^<!-- auto:end -->$/{skip=0}' "$tmp/old.md" > "$tmp/clean.md"
   {
     echo "<!-- auto:begin -->"; echo "---"
-    if [ "$mode" = restart ]; then
+    if [ "$mode" = restart ] && [ -s "$in/worker/GATE.md" ]; then
+      echo "# YOUR MISTAKES-CHECK.md DID NOT PASS THE GATE"
+      echo "Your work, REPORT.md, LOGBOOK.md and MISTAKES-CHECK.md are kept as they were (the files in .handoff/). Do not start over and do not change the work, except where checking an item shows a real mistake: then fix it and add the file to LOGBOOK.md. Fix every problem below in .handoff/MISTAKES-CHECK.md, following the rules at the end of this prompt, and keep one row for every item:"
+      echo; sed -n '/^- /p' "$in/worker/GATE.md" | head -n 80
+      echo "# END OF THE GATE PROBLEMS"
+    elif [ "$mode" = restart ]; then
       echo "# AN EARLIER RUN OF THIS ROUND STOPPED BEFORE IT FINISHED"
       echo "Its files are already in the product folder. Do not start over: check them against the brief, finish what is missing, then write both hand-off files."
     fi
@@ -284,7 +293,8 @@ run_next() { # worker copy, artifacts folder
         [ -z "$esc" ] || echo "$((att - 1)) attempts by another model failed. You are a stronger model and get one attempt, the last before the review: read the failures carefully and fix their causes."
         fix_note "$p" "$t" "$base" "$parent" "$in" "$att" "$(job_value "$wt" CHECKS 2>/dev/null)" "$tmp/old.md" | tee "$tmp/FIX-NOTE.md"
       else
-        sed -n '/^<!-- auto:begin -->$/,/^<!-- auto:end -->$/p' "$tmp/old.md" | sed '1,2d;$d' | sed '/^# AN EARLIER RUN OF THIS ROUND STOPPED/,+1d'
+        sed -n '/^<!-- auto:begin -->$/,/^<!-- auto:end -->$/p' "$tmp/old.md" | sed '1,2d;$d' | sed '/^# AN EARLIER RUN OF THIS ROUND STOPPED/,+1d' |
+          sed '/^# YOUR MISTAKES-CHECK.md DID NOT PASS THE GATE$/,/^# END OF THE GATE PROBLEMS$/d'
       fi
     fi
     echo "<!-- auto:end -->"
@@ -307,6 +317,7 @@ run_next() { # worker copy, artifacts folder
   # list of every file the task changed (it reads the whole task again).
   if [ "$mode" = fresh ]; then
     for f in REPORT.md LOGBOOK.md; do cp "$in/worker/$f" "$tmp/$f" 2>/dev/null || git show "HEAD:.handoff/$f" > "$tmp/$f" 2>/dev/null || echo "(not kept)" > "$tmp/$f"; done
+    cp "$in/worker/MISTAKES-CHECK.md" "$tmp/" 2>/dev/null || git show HEAD:.handoff/MISTAKES-CHECK.md > "$tmp/MISTAKES-CHECK.md" 2>/dev/null || rm -f "$tmp/MISTAKES-CHECK.md"
     { echo "Changed by this task (all attempts; the fresh pass looks at all of it):"; git diff --name-only "$base" "$parent" -- "projects/$p/product"; } > "$tmp/CHANGED.txt"
   fi
   idx="$tmp/index"
@@ -323,7 +334,14 @@ run_next() { # worker copy, artifacts folder
   else
     for f in FIX-NOTE.md LAST-CHECKS.md LAST-FINDINGS.md; do git show "HEAD:.handoff/$f" > "$tmp/$f" 2>/dev/null || rm -f "$tmp/$f"; done
   fi
-  for f in PROMPT.md job.env HISTORY.md FIX-NOTE.md LAST-CHECKS.md LAST-FINDINGS.md REPORT.md LOGBOOK.md CHANGED.txt; do
+  # The mistakes list goes with every attempt; the worker's MISTAKES-CHECK.md goes with a fix attempt (to update) and
+  # with a gate restart, which also keeps its REPORT.md and LOGBOOK.md (only MISTAKES-CHECK.md needs work).
+  git show HEAD:.handoff/MISTAKES-LIST.md > "$tmp/MISTAKES-LIST.md" 2>/dev/null || rm -f "$tmp/MISTAKES-LIST.md"
+  if [ "$mode" = attempt ] || { [ "$mode" = restart ] && [ -s "$in/worker/GATE.md" ]; }; then
+    cp "$in/worker/MISTAKES-CHECK.md" "$tmp/" 2>/dev/null || true
+    [ "$mode" = attempt ] || for f in REPORT.md LOGBOOK.md; do cp "$in/worker/$f" "$tmp/" 2>/dev/null || true; done
+  fi
+  for f in PROMPT.md job.env HISTORY.md FIX-NOTE.md LAST-CHECKS.md LAST-FINDINGS.md REPORT.md LOGBOOK.md CHANGED.txt MISTAKES-LIST.md MISTAKES-CHECK.md; do
     [ -f "$tmp/$f" ] || continue
     blob="$(git hash-object -w "$tmp/$f")" && GIT_INDEX_FILE="$idx" git update-index --add --cacheinfo "100644,$blob,.handoff/$f"
   done
@@ -363,7 +381,7 @@ if [ "$(job_value "$wt" WORKER)" = done ]; then
   if [ "$(job_value "$wt" PHASE 2>/dev/null)" = fresh ]; then
     echo "Worker: none (fresh tester pass over the passing attempt's work): $(date -u '+%Y-%m-%d %H:%M') UTC" > "$out/RUN.log"
   else echo "Worker: ran on the computer. Sent to GitHub for the tester and the checks: $(date -u '+%Y-%m-%d %H:%M') UTC" > "$out/RUN.log"; fi
-  for f in REPORT.md LOGBOOK.md; do [ -s ".handoff/$f" ] && cp ".handoff/$f" "$out/$f"; done
+  for f in REPORT.md LOGBOOK.md MISTAKES-CHECK.md; do [ -s ".handoff/$f" ] && cp ".handoff/$f" "$out/$f"; done
   echo 0 > "$out/EXIT"; echo "$before" > "$out/WORK"
   if [ -s "$out/REPORT.md" ] && [ -s "$out/LOGBOOK.md" ]; then echo true; else echo false; fi > "$out/FINISHED"
   exit 0
@@ -398,7 +416,7 @@ code=$?
 echo "Finished on GitHub: $(date -u '+%Y-%m-%d %H:%M') UTC  Exit code: $code" >> "$out/RUN.log"
 [ "$cfgname" = opencode.json ] || bash "$tools/scripts/worker-checks.sh" finish >> "$out/RUN.log" 2>&1
 echo "$code" > "$out/EXIT"
-for f in REPORT.md LOGBOOK.md; do [ -s ".handoff/$f" ] && cp ".handoff/$f" "$out/$f"; done
+for f in REPORT.md LOGBOOK.md MISTAKES-CHECK.md; do [ -s ".handoff/$f" ] && cp ".handoff/$f" "$out/$f"; done
 for f in "$tools"/.wt/logs/*.steps.jsonl; do [ -f "$f" ] && gzip -c "$f" > "$out/steps.jsonl.gz"; done
 
 # Workers cannot delete files, so they list them in .handoff/DELETE.txt (same rule as wf.sh).
@@ -421,4 +439,16 @@ git diff --cached --quiet || git commit -q --author="opencode worker <opencode@a
 git rev-parse HEAD > "$out/WORK"
 # The checks run only on a finished round.
 if [ "$code" -eq 0 ] && [ -s "$out/REPORT.md" ] && [ -s "$out/LOGBOOK.md" ]; then echo true; else echo false; fi > "$out/FINISHED"
+# The mistakes gate (the owner's rule, 18 December 2026): a round whose prompt listed the mistakes to avoid must answer
+# every item in MISTAKES-CHECK.md. Missing, skipped or vague answers fail the round here, before the tester and the
+# checks; the automatic loop restarts the worker with the gate's problems (run_next).
+if [ "$(cat "$out/FINISHED")" = true ] && [ -s .handoff/MISTAKES-LIST.md ]; then
+  if gate="$(node "$tools/scripts/mistakes-gate.mjs" check .handoff/MISTAKES-LIST.md .handoff/MISTAKES-CHECK.md "$PRODUCT" 2>&1)"; then
+    echo "Mistakes gate: passed. $gate" >> "$out/RUN.log"
+  else
+    { echo "# Mistakes gate: FAILED"; echo; echo "MISTAKES-CHECK.md did not pass, so the tester and the checks did not run:"; echo; echo "$gate"; } > "$out/GATE.md"
+    { echo "Mistakes gate: FAILED ($(grep -c '^- ' <<< "$gate") problem(s)). The tester and the checks do not run."; echo "$gate" | head -n 20; } >> "$out/RUN.log"
+    echo false > "$out/FINISHED"
+  fi
+fi
 exit 0
