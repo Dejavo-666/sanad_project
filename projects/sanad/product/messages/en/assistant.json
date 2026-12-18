@@ -1,0 +1,116 @@
+{
+  "title": "Live help",
+  "projectTitle": "Ask about this project",
+  "description": "Ask about this step or send a progress photo. Answers use your product, guide and earlier messages.",
+  "projectDescription": "Ask a question about this project or send a photo. Answers use your product, guide and earlier messages.",
+  "openButton": "Ask for help",
+  "close": "Close",
+  "panelLabel": "Live help during this step",
+  "empty": "Ask a question or send a progress photo to get help with this step.",
+  "emptyProject": "Ask a question about this project or send a photo.",
+  "you": "You",
+  "assistantLabel": "Live help",
+  "photos": "Photos",
+  "decision": {
+    "continue": "Go on",
+    "check_first": "Check first",
+    "stop": "Stop"
+  },
+  "nextAction": "Next action",
+  "decisionReason": "Why",
+  "answer": "Answer",
+  "problem": {
+    "title": "Problem",
+    "cause": "Cause",
+    "action": "What to do"
+  },
+  "askFor": "What would help next",
+  "returnToStep": "Go back to step: {step}",
+  "safety": "Safety note",
+  "check": {
+    "whyNot": "Why this photo cannot be judged",
+    "right": "Right",
+    "wrong": "Wrong",
+    "missing": "Missing",
+    "closer": "Look closer",
+    "none": "Nothing listed.",
+    "what": "What",
+    "why": "Why",
+    "fix": "Fix",
+    "how": "How",
+    "yourPhoto": "Your photo",
+    "expectedPhoto": "Expected state",
+    "marks": "Marks on your photo",
+    "reidentify": "Photo shows another product? Identify it again"
+  },
+  "quick": {
+    "heading": "Quick questions",
+    "cannotLoosen": "I cannot loosen this",
+    "looksDifferent": "Mine looks different",
+    "foundAnotherPart": "I found another wire or part",
+    "whatIsThisPart": "What is this part?",
+    "isThisRight": "Is this right?",
+    "whatNext": "What next?",
+    "checking": "Checking your photo. Take or upload a photo, then press Send."
+  },
+  "composer": {
+    "cancelCheck": "Ask a question instead",
+    "checkError": "Add a photo before checking your work."
+  },
+  "waiting": {
+    "title": "Getting help...",
+    "reading": "Reading the product, guide and earlier messages...",
+    "thinking": "Thinking about your question...",
+    "checking": "Checking safety and values...",
+    "done": "Answer ready."
+  },
+  "failed": "Could not get an answer. Your message is saved; please try again.",
+  "loadError": "Could not load the conversation. Please reload the page.",
+  "sendError": "Could not send your message. Please try again.",
+  "feedback": {
+    "question": "Did that help?",
+    "yes": "Yes",
+    "no": "No",
+    "thanks": "Saved: this solved the problem.",
+    "noFollowUp": "That did not work. Help me find out why.",
+    "noSaved": "We will look deeper."
+  },
+  "guide": {
+    "addButton": "Add this to my guide",
+    "adding": "Adding...",
+    "added": "Added to your guide (version {version})",
+    "addedShort": "Added to your guide",
+    "addError": "Could not add this to your guide. Please try again."
+  },
+  "safetyChecks": {
+    "title": "Physical safety checks",
+    "hint": "Tick each check after you do it. A photo cannot prove these.",
+    "done": "All physical checks are ticked.",
+    "pending": "Tick every physical check before going on."
+  },
+  "server": {
+    "professionalOnlyWith": "Do not do this work yourself. {why} Contact a qualified professional: {professional}. Only make the area safe and prepare what the professional needs; no work instructions are given for this job.",
+    "professionalOnlyWithout": "Do not do this work yourself. {why} Contact a qualified professional. Only make the area safe and prepare what they need; no work instructions are given for this job.",
+    "professionalOnlyDefaultWhy": "This work needs a qualified professional.",
+    "professionalOnlyReason": "This job needs a qualified professional, so only safety guidance is given.",
+    "contactProfessional": "Contact a qualified professional: {professional}.",
+    "contactQualified": "Contact a qualified professional or the manufacturer.",
+    "highRiskHeading": "Before you go on, do these physical checks yourself:",
+    "highRiskCapReason": "A photo cannot prove these safety checks. Complete and tick every physical check for this step first.",
+    "highRiskFallbackCheck": "Check in person that the area is safe and isolated before going on.",
+    "photoBetterHint": "Take a better photo in good light, looking straight at what you are checking. {hint}",
+    "photoBetterGeneric": "Take a better photo in good light, from close enough to see {what} clearly, with the whole area in the frame.",
+    "photoProblemReason": "The photo is not clear enough to judge the work, so a new photo is needed first.",
+    "missingOrWrongReason": "Something in the photo is wrong or missing, so check and fix it before going on.",
+    "escalationHeading": "After two unsuccessful attempts, stop and contact a professional or the manufacturer.",
+    "escalationWithProfessional": "Contact a qualified professional: {professional}. Tell them: product: {product}; step: {step}; problem: {problem}; what you already tried: {tried}.",
+    "escalationWithManufacturer": "Contact a qualified professional or {manufacturer} (the manufacturer). Tell them: product: {product}; step: {step}; problem: {problem}; what you already tried: {tried}.",
+    "escalationWithoutProfessional": "Contact a qualified professional or the manufacturer. Tell them: product: {product}; step: {step}; problem: {problem}; what you already tried: {tried}.",
+    "escalationReason": "Two attempts did not solve the problem, so a professional or the manufacturer must take over.",
+    "emergencyAnswer": "This sounds like an emergency. Stop work now and follow the emergency steps below.",
+    "emergencyNextAction": "Move away from danger, keep everyone safe and call the emergency number if needed.",
+    "emergencyReason": "Danger signs were found in your message.",
+    "extraStepFallbackTitle": "Extra step from live help",
+    "extraStepFallbackAction": "Follow the accepted advice from live help for this step."
+  }
+}
