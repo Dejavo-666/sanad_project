@@ -1,6 +1,6 @@
 # sanad: status
 
-**26 of 65 tasks approved.** Updated 2026-12-18 05:24.
+**26 of 65 tasks approved.** Updated 2026-12-18 05:28.
 
 ## Now
 
@@ -45,7 +45,7 @@
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | Not started | - | 0 | - | - |  |
 | [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | Not started | - | 0 | - | - |  |
 | [28-hardening](tasks/28-hardening/BRIEF.md) Security, accessibility, backup and easy start | Not started | - | 0 | - | - |  |
-| [29-fix-library](tasks/29-fix-library/BRIEF.md) Shared fix library: save fixes, use them first next time | Waiting for review | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/29-fix-library/round-2/REPORT.md) | [round 1](tasks/29-fix-library/round-1/REVIEW.md) | `8830b83` |
+| [29-fix-library](tasks/29-fix-library/BRIEF.md) Shared fix library: save fixes, use them first next time | Waiting for review | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/29-fix-library/round-2/REPORT.md) | [round 2](tasks/29-fix-library/round-2/REVIEW.md) | `8830b83` |
 | [30-lessons-automotive-1-2](tasks/30-lessons-automotive-1-2/BRIEF.md) Academy lessons: Automotive, level 1 and 2 | **Approved** | agy | 4 | [round 4](tasks/30-lessons-automotive-1-2/round-4/REPORT.md) | [round 4](tasks/30-lessons-automotive-1-2/round-4/REVIEW.md) | `5547b03` |
 | [31-lessons-automotive-3-4](tasks/31-lessons-automotive-3-4/BRIEF.md) Academy lessons: Automotive, level 3 and 4 | Not started | - | 0 | - | - |  |
 | [32-lessons-plumbing-1-2](tasks/32-lessons-plumbing-1-2/BRIEF.md) Academy lessons: Plumbing, level 1 and 2 | **Approved** | agy | 5 | [round 5](tasks/32-lessons-plumbing-1-2/round-5/REPORT.md) | [round 5](tasks/32-lessons-plumbing-1-2/round-5/REVIEW.md) | `0002d1d` |
