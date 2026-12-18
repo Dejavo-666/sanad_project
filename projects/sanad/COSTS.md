@@ -18,7 +18,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 07-projects-home | 5 | 0 | 0 | 0.00 | 0.00 | 25 | Claude (plan not recorded), OpenCode Go plan |
 | 08-ai-expert | 10 | 0 | 0 | 0.00 | 0.00 | 28 | Claude (plan not recorded), Gemini plan |
 | 09-academy-basics | 4 | 0 | 0 | 0.00 | 0.00 | 32 | Claude (plan not recorded), Gemini plan |
-| 10-identification | 11 | 0 | 0 | 0.00 | 0.00 | 117 | Claude (plan not recorded), OpenCode Go plan |
+| 10-identification | 12 | 2,500,000 | 30,000 | 0.00 | 0.00 | 167 | Claude (plan not recorded), Duet credit, OpenCode Go plan |
 | 11-documents | 6 | 0 | 0 | 0.00 | 0.00 | 32 | Claude (plan not recorded), Gemini plan |
 | 12-manual-search | 17 | 0 | 0 | 0.00 | 0.00 | 197 | Claude (plan not recorded), OpenCode Go plan |
 | 13-safety-claims | 17 | 0 | 0 | 0.00 | 0.00 | 122 | Claude (plan not recorded), OpenCode Go plan |
@@ -102,6 +102,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 10-identification | 3 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 12:39 UTC | 30 |  |  |  | OpenCode Go plan |  | finished |
 | 10-identification | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
 | 10-identification | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 19:35 |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
+| 10-identification | 4 |  | Opus fixer (follow-up) | claude-opus-5-5 | 2026-12-18 11:19 UTC (logged) | ~50 | ~2500000 | ~30000 |  | Duet credit |  | flaky step fixed, 5 known failures cleared |
 | 11-documents | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 02:39 PC time | 18 |  |  |  | Gemini plan |  | finished |
 | 11-documents | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 08:58 PC time | 1 |  |  |  | Gemini plan |  | finished |
 | 11-documents | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
