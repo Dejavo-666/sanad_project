@@ -1,4 +1,5 @@
 // Shared fix-library extension points (task 29 fills these). Safe to import from tests.
+import { registerFixLibrary } from '@/modules/fixes/register';
 import type { Db } from '@/db/client';
 import type {
   LocaleCode,
@@ -56,7 +57,12 @@ export type ReuseProvider = {
   ): Promise<GuideContent>;
 };
 
-export type GuideReadyListener = (guideId: string) => Promise<void>;
+export type GuideReadyListener = (
+  guideId: string,
+  context?: { db?: Db; ai?: Ai; userId?: string; projectId?: string },
+) => Promise<void>;
 
 export const guideReuseProviders: ReuseProvider[] = [];
 export const guideReadyListeners: GuideReadyListener[] = [];
+
+registerFixLibrary();

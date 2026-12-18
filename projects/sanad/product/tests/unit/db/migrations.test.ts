@@ -33,6 +33,7 @@ describe('database migrations and seeding', () => {
         '0015_workspace.sql',
         '0016_visuals.sql',
         '0018_records.sql',
+        '0029_fix_library.sql',
         '0063_lesson_editor.sql',
       ]);
       expect(first.skipped).toEqual([]);

@@ -35,7 +35,7 @@ describe('database schema integrity and foreign keys', () => {
       }
     }
 
-    expect(drizzleTables.length).toBe(52);
+    expect(drizzleTables.length).toBe(54);
 
     const rows = extractRows<InfoSchemaColumnRow>(
       await db.execute(sql`

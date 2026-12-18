@@ -1464,6 +1464,7 @@ async function executeGuideGeneration(
             'reused',
             {
               db,
+              ai,
               locale,
               riskLevel,
               checks,
@@ -1874,6 +1875,7 @@ async function executeGuideGeneration(
     await handle.setProgress(93, 'save');
     const saved = await saveGuideVersionInternal(projectId, content, 'generated', {
       db,
+      ai,
       locale,
       riskLevel,
       checks: checkResult.checks as unknown as Record<string, unknown>,
@@ -2131,6 +2133,7 @@ async function saveGuideVersionInternalUnlocked(
   reason: string,
   options: {
     db?: Db;
+    ai?: Ai;
     locale?: LocaleCode;
     riskLevel?: RiskLevel;
     checks?: Record<string, unknown>;
@@ -2257,7 +2260,12 @@ async function saveGuideVersionInternalUnlocked(
 
   for (const listener of [...guideReadyListeners]) {
     try {
-      await listener(id);
+      await listener(id, {
+        db,
+        ai: options.ai,
+        userId: projectRow.userId,
+        projectId,
+      });
     } catch (error) {
       logEvent('warn', 'guide.listener_failed', {
         guideId: id,
@@ -2299,6 +2307,7 @@ export async function saveGuideVersion(
       : 'generated';
   return saveGuideVersionInternal(projectId, content, reasonText, {
     db: options.db,
+    ai: options.ai,
     locale: options.locale,
     riskLevel: options.riskLevel,
     checks: options.checks,
