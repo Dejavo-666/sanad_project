@@ -100,7 +100,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 20-five-industries | 2 | cloud reviewer (Claude) | reviewer fix | 18 Dec 09:52 | 09:52 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 20-five-industries | 3 | cloud reviewer (Claude) | reviewer fix | 18 Dec 10:30 | 10:30 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 23-regional | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 18 Dec 15:00 | 15:33 | 33 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
-| 21-academy-full | 1 |  | worker |  |  |  | no Gemini | no Gemini | no Gemini | no Gemini | none | not finished |
+| 21-academy-full | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 18 Dec 15:50 | 16:32 | 42 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 
 ## Totals per task
 
@@ -156,6 +156,7 @@ because use is counted against the plan's allowance instead.
 | 18-records-memory | 8 | 96,145,539 | 1,745,283 | 0.8589 |
 | 19-irrigation | 9 | 106,110,570 | 2,377,194 | 1.1962 |
 | 20-five-industries | 4 | 107,154,574 | 1,798,158 | 0.7954 |
+| 21-academy-full | 5 | 191,761,337 | 2,653,497 | 1.3536 |
 | 23-regional | 4 | 155,516,161 | 1,859,457 | 1.0199 |
 | 29-fix-library | 8 | 168,835,703 | 2,546,423 | 1.2612 |
 | 65-lesson-picture-slots | 5 | 37,055,029 | 1,428,277 | 0.4578 |
