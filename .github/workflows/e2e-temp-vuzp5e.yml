@@ -39,7 +39,7 @@ jobs:
       - name: Create and start the dev container as Codespaces would
         run: |
           start=$(date +%s)
-          npx -y @devcontainers/cli@0 up --workspace-folder . \
+          npx -y @devcontainers/cli@0 up --workspace-folder . --skip-post-attach \
             --remote-env CODESPACE_NAME=ci-sanad-test \
             --remote-env GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN=app.github.dev
           dc() { npx -y @devcontainers/cli@0 exec --workspace-folder . \
@@ -73,3 +73,8 @@ jobs:
           for i in $(seq 1 30); do dc curl -fsS -o /dev/null http://localhost:3000/api/health && break; sleep 2; done
           dc bash -c 'cat /tmp/sanad-app.log | grep -v "^{"; ! grep -q "Building the app" /tmp/sanad-app.log'
           dc curl -fsS http://localhost:3000/api/health
+          echo "--- start while running, and while another start holds the lock"
+          dc bash .devcontainer/start.sh | grep -q "already running"
+          echo "--- what the phone user sees when the editor opens"
+          dc timeout 60 bash .devcontainer/show.sh | tail -4 | tee /tmp/show.txt
+          grep -q "Sanad is open: https://ci-sanad-test-3000.app.github.dev" /tmp/show.txt

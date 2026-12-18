@@ -1,6 +1,7 @@
 # Shared by the Codespaces scripts. Sourced, not run.
 PRODUCT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../projects/sanad/product" && pwd)"
 LOG="${SANAD_LOG:-/tmp/sanad-app.log}"
+LOCK=/tmp/sanad-start.lock
 PORT=3000
 
 # The address the phone's browser uses: the codespace's forwarded port, or localhost elsewhere.

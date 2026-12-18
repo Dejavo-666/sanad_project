@@ -9,24 +9,30 @@ if curl -fsS -o /dev/null "http://localhost:$PORT/api/health" 2>/dev/null; then
 fi
 
 run() {
-  set -e
+  set -eE
+  # One start at a time: the lock stays held while the app runs.
+  exec 9>"$LOCK"
+  if ! flock -n 9; then echo "Sanad is already starting."; exit 0; fi
+  : > "$LOG"
+  trap 'echo; echo "Sanad could not start. The lines above say why. To try again, stop the codespace and open it again."' ERR
   echo "Starting Sanad. This takes a few minutes the first time."
   ensure_install
   ensure_env
   cd "$PRODUCT"
-  local head stamp=".next/sanad-build-commit"
-  head="$(git rev-parse HEAD 2>/dev/null || echo unknown)$(git status --porcelain -- . 2>/dev/null | sha256sum | cut -c1-12)"
-  if [ ! -f .next/BUILD_ID ] || [ ! -f "$stamp" ] || [ "$(cat "$stamp")" != "$head" ]; then
+  local stamp=".next/sanad-build-commit" now
+  # Rebuild when the commit or any change in the app's files differs from the last build.
+  now="$({ git rev-parse HEAD; git diff HEAD -- .; git ls-files -o --exclude-standard -z -- . | xargs -0 -r sha256sum; } 2>/dev/null | sha256sum | cut -c1-16 || true)"
+  if [ ! -f .next/BUILD_ID ] || [ ! -f "$stamp" ] || [ "$(cat "$stamp")" != "$now" ]; then
     echo "Building the app..."
     npm run build
-    echo "$head" > "$stamp"
+    echo "$now" > "$stamp"
   fi
-  echo "Sanad is ready: $(app_url)"
+  echo "Starting the server..."
+  trap - ERR
   exec node_modules/.bin/next start -p "$PORT"
 }
 
-: > "$LOG"
 export -f run ensure_install ensure_env set_var lock_hash app_url
-export PRODUCT LOG PORT
+export PRODUCT LOG LOCK PORT
 setsid nohup bash -c run >> "$LOG" 2>&1 < /dev/null &
 echo "Sanad is starting in the background; progress is in $LOG"
