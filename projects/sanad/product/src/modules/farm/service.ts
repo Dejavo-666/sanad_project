@@ -266,8 +266,7 @@ export async function saveFarmDesign(
   const now = new Date();
 
   const saved = await db.transaction(async (tx) => {
-    // Serialize writes for the same project. The project row lock also keeps
-    // the safety assessment and checklist update in the same critical section.
+    // Serialize design writes for the same project with the project row lock.
     const [projectRow] = await tx
       .select({ id: projects.id })
       .from(projects)
@@ -322,21 +321,26 @@ export async function saveFarmDesign(
       row = inserted;
     }
 
-    if (!options.skipSafetyCheck) {
-      try {
-        await assessRisk(id, null, safetyText.length > 0 ? safetyText : null, {
-          db: tx as unknown as Db,
-          ai: options.ai,
-        });
-      } catch (error) {
-        logEvent('warn', 'farm.safety_assess_failed', {
-          projectId: id,
-          reason: isAppError(error) ? error.code : 'unknown',
-        });
-      }
-    }
     return row;
   });
+
+  // The safety assessment may call the AI, so it runs after the design is
+  // committed: never hold a transaction (on PGlite, the only connection) or a
+  // row lock while waiting for the AI, and a failed assessment never loses the
+  // saved design.
+  if (!options.skipSafetyCheck) {
+    try {
+      await assessRisk(id, null, safetyText.length > 0 ? safetyText : null, {
+        db,
+        ai: options.ai,
+      });
+    } catch (error) {
+      logEvent('warn', 'farm.safety_assess_failed', {
+        projectId: id,
+        reason: isAppError(error) ? error.code : 'unknown',
+      });
+    }
+  }
 
   return toView(saved);
 }

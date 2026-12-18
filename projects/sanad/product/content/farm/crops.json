@@ -6,13 +6,13 @@
       "id": "olives",
       "name": { "en": "Olives", "ar": "الزيتون" },
       "category": "tree",
-      "kcEarly": 0.6,
-      "kcMid": 0.65,
-      "kcLate": 0.6,
+      "kcEarly": 0.65,
+      "kcMid": 0.7,
+      "kcLate": 0.7,
       "spacingM": 6,
       "rowSpacingM": 6,
       "defaultEmittersPerPlant": 6,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc, olives, 40 to 60% ground cover by canopy); spacing is a typical planning value"
     },
     {
       "id": "tomatoes",
@@ -24,7 +24,7 @@
       "spacingM": 0.5,
       "rowSpacingM": 1.2,
       "defaultEmittersPerPlant": 2,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "cucumbers",
@@ -36,7 +36,7 @@
       "spacingM": 0.4,
       "rowSpacingM": 1.2,
       "defaultEmittersPerPlant": 2,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "citrus",
@@ -48,7 +48,7 @@
       "spacingM": 6,
       "rowSpacingM": 6,
       "defaultEmittersPerPlant": 4,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "date_palms",
@@ -60,7 +60,7 @@
       "spacingM": 8,
       "rowSpacingM": 8,
       "defaultEmittersPerPlant": 4,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "wheat",
@@ -68,11 +68,11 @@
       "category": "field",
       "kcEarly": 0.3,
       "kcMid": 1.15,
-      "kcLate": 0.45,
+      "kcLate": 0.4,
       "spacingM": 0.15,
       "rowSpacingM": 0.2,
       "defaultEmittersPerPlant": 1,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc, spring wheat; end value 0.25-0.4, upper value used); spacing is a typical planning value"
     },
     {
       "id": "potatoes",
@@ -84,7 +84,7 @@
       "spacingM": 0.3,
       "rowSpacingM": 0.75,
       "defaultEmittersPerPlant": 1,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "grapes",
@@ -96,7 +96,7 @@
       "spacingM": 2.5,
       "rowSpacingM": 2.5,
       "defaultEmittersPerPlant": 4,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "maize",
@@ -108,7 +108,7 @@
       "spacingM": 0.25,
       "rowSpacingM": 0.75,
       "defaultEmittersPerPlant": 1,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "barley",
@@ -120,7 +120,7 @@
       "spacingM": 0.15,
       "rowSpacingM": 0.2,
       "defaultEmittersPerPlant": 1,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "onions",
@@ -132,7 +132,7 @@
       "spacingM": 0.1,
       "rowSpacingM": 0.25,
       "defaultEmittersPerPlant": 1,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "garlic",
@@ -144,7 +144,7 @@
       "spacingM": 0.1,
       "rowSpacingM": 0.2,
       "defaultEmittersPerPlant": 1,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "peppers",
@@ -156,7 +156,7 @@
       "spacingM": 0.4,
       "rowSpacingM": 0.8,
       "defaultEmittersPerPlant": 2,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "eggplant",
@@ -168,7 +168,7 @@
       "spacingM": 0.5,
       "rowSpacingM": 1.0,
       "defaultEmittersPerPlant": 2,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "watermelon",
@@ -180,7 +180,7 @@
       "spacingM": 1.0,
       "rowSpacingM": 2.0,
       "defaultEmittersPerPlant": 2,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "melon",
@@ -192,7 +192,7 @@
       "spacingM": 0.5,
       "rowSpacingM": 1.5,
       "defaultEmittersPerPlant": 2,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "strawberries",
@@ -204,19 +204,19 @@
       "spacingM": 0.3,
       "rowSpacingM": 0.5,
       "defaultEmittersPerPlant": 1,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "apples",
       "name": { "en": "Apples", "ar": "التفاح" },
       "category": "tree",
-      "kcEarly": 0.5,
+      "kcEarly": 0.6,
       "kcMid": 0.95,
       "kcLate": 0.75,
       "spacingM": 4,
       "rowSpacingM": 5,
       "defaultEmittersPerPlant": 4,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc, apples, no ground cover, no frosts); spacing is a typical planning value"
     },
     {
       "id": "almonds",
@@ -228,7 +228,7 @@
       "spacingM": 5,
       "rowSpacingM": 7,
       "defaultEmittersPerPlant": 4,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "cabbage",
@@ -240,7 +240,7 @@
       "spacingM": 0.4,
       "rowSpacingM": 0.6,
       "defaultEmittersPerPlant": 1,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "lettuce",
@@ -252,7 +252,7 @@
       "spacingM": 0.3,
       "rowSpacingM": 0.4,
       "defaultEmittersPerPlant": 1,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "carrots",
@@ -264,7 +264,7 @@
       "spacingM": 0.07,
       "rowSpacingM": 0.3,
       "defaultEmittersPerPlant": 1,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "spinach",
@@ -276,7 +276,7 @@
       "spacingM": 0.1,
       "rowSpacingM": 0.3,
       "defaultEmittersPerPlant": 1,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "green_beans",
@@ -288,7 +288,7 @@
       "spacingM": 0.1,
       "rowSpacingM": 0.5,
       "defaultEmittersPerPlant": 1,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     },
     {
       "id": "alfalfa",
@@ -300,7 +300,7 @@
       "spacingM": 0.15,
       "rowSpacingM": 0.3,
       "defaultEmittersPerPlant": 1,
-      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); typical spacing from Table 22"
+      "source": "FAO Irrigation and Drainage Paper 56 (1998), Table 12 (Kc); spacing is a typical planning value"
     }
   ]
 }

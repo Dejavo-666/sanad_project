@@ -103,7 +103,8 @@ describe('senior farm design edge cases', () => {
     if (!design.ok) return;
     expect(design.land.areaM2).toBeCloseTo(5000, 6);
     expect(design.crop.cropId).toBe('olives');
-    expect(design.crop.etcMm).toBeCloseTo(3.25, 9);
+    // ETo 5 (mild) x olive mid-season Kc 0.70 (FAO-56 Table 12).
+    expect(design.crop.etcMm).toBeCloseTo(3.5, 9);
     expect(design.inputs.method).toBe('drip');
     expect(design.inputs.soilTexture).toBe('loam');
     expect(design.inputs.waterSource).toBe('well');

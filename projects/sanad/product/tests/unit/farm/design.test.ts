@@ -56,9 +56,9 @@ describe('farm design calculator', () => {
     expect(design.land.areaM2).toBe(5000);
     expect(design.land.areaDunum).toBe(5);
     expect(design.crop.cropId).toBe('olives');
-    expect(design.crop.kc).toBeCloseTo(0.65, 6);
-    expect(design.crop.etcMm).toBeCloseTo(5 * 0.65, 6);
-    expect(design.crop.grossMm).toBeCloseTo((5 * 0.65) / 0.9, 6);
+    expect(design.crop.kc).toBeCloseTo(0.7, 6);
+    expect(design.crop.etcMm).toBeCloseTo(5 * 0.7, 6);
+    expect(design.crop.grossMm).toBeCloseTo((5 * 0.7) / 0.9, 6);
     expect(design.crop.plants).toBeGreaterThan(0);
     expect(design.emitters.emitterCount).toBeGreaterThan(0);
     expect(design.emitters.zoneCount).toBeGreaterThanOrEqual(1);
@@ -290,6 +290,30 @@ describe('farm reference data', () => {
       expect(crop.source).toMatch(/FAO Irrigation and Drainage Paper 56/i);
       expect(crop.name.en.trim().length).toBeGreaterThan(0);
       expect(crop.name.ar.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it('matches FAO-56 Table 12 for the main crops (initial, mid and end Kc)', () => {
+    // FAO Irrigation and Drainage Paper 56, Table 12, rows as named in each crop's source note.
+    const table: Record<string, [number, number, number]> = {
+      olives: [0.65, 0.7, 0.7],
+      citrus: [0.7, 0.65, 0.7],
+      date_palms: [0.9, 0.95, 0.95],
+      apples: [0.6, 0.95, 0.75],
+      grapes: [0.3, 0.85, 0.45],
+      tomatoes: [0.6, 1.15, 0.8],
+      cucumbers: [0.6, 1.0, 0.75],
+      potatoes: [0.5, 1.15, 0.75],
+      wheat: [0.3, 1.15, 0.4],
+    };
+    for (const [id, [early, mid, late]] of Object.entries(table)) {
+      const crop = FARM_CROPS.find((item) => item.id === id);
+      expect(crop, `Missing crop ${id}`).toBeDefined();
+      expect([crop?.kcEarly, crop?.kcMid, crop?.kcLate], id).toEqual([
+        early,
+        mid,
+        late,
+      ]);
     }
   });
 

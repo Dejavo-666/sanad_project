@@ -3201,6 +3201,81 @@ export function designAllowedNumbersFromResult(
   return designAllowedNumbers(result ?? {});
 }
 
+/**
+ * Plain-text summary of a feasible saved design for the guide prompts, built
+ * in code from the stored result: the calculated values and every line of the
+ * material list, so the guide's materials are the design's materials.
+ * Returns an empty string when there is no feasible design.
+ */
+export function designGuideText(design: unknown): string {
+  const root = isRecord(design) ? design : {};
+  const result = isRecord(root.result) ? root.result : root;
+  if (!isRecord(result) || result.ok !== true) {
+    return '';
+  }
+  const num = (value: unknown): string => {
+    const n = typeof value === 'number' ? value : parseNumber(value);
+    if (n === null || !Number.isFinite(n)) {
+      return '?';
+    }
+    return String(Math.round(n * 100) / 100);
+  };
+  const text = (value: unknown): string =>
+    typeof value === 'string' || typeof value === 'number' ? String(value) : '';
+  const summary = isRecord(result.summary) ? result.summary : {};
+  const crop = isRecord(result.crop) ? result.crop : {};
+  const cropName = isRecord(crop.name) ? text(crop.name.en) : '';
+  const emitters = isRecord(result.emitters) ? result.emitters : {};
+  const pump = isRecord(result.pump) ? result.pump : {};
+  const filter = isRecord(result.filter) ? result.filter : {};
+  const lines: string[] = [
+    `Method: ${text(summary.method)}`,
+    `Area: ${num(summary.areaM2)} m2`,
+    `Crop: ${cropName || text(summary.cropId)}, ${num(summary.plantCount)} plants`,
+    `Emitters: ${num(emitters.emitterCount)} emitters of ${num(emitters.emitterFlowLph)} L/h, ${num(emitters.emittersPerPlant)} per plant`,
+    `Water: ${num(summary.dailyVolumeM3)} m3 per day; ${num(summary.zoneCount)} zone(s) of ${num(summary.flowPerZoneM3h)} m3/h; ${num(summary.hoursPerZone)} h per zone, ${num(summary.hoursTotal)} h per day in total`,
+    `Storage: ${num(summary.storageVolumeM3)} m3`,
+  ];
+  const pipes = isRecord(result.pipes) ? result.pipes : {};
+  for (const role of ['main', 'submain', 'lateral']) {
+    const pipe = isRecord(pipes[role]) ? pipes[role] : null;
+    if (pipe) {
+      lines.push(
+        `${role} pipe: ${text(pipe.material)} ${num(pipe.outsideDiameterMm)} mm outside diameter, ${text(pipe.pressureClass)}, ${num(pipe.lengthM)} m per run`,
+      );
+    }
+  }
+  const mesh = text(filter.mesh);
+  lines.push(
+    `Filter: ${text(filter.type)}${filter.micron !== undefined && filter.micron !== null ? `, ${num(filter.micron)} micron` : ''}${mesh ? ` (${mesh})` : ''}`,
+    `Pump: total head ${num(pump.totalHeadM)} m at ${num(pump.flowM3h)} m3/h, motor ${num(pump.motorKw)} kW`,
+    'Materials (use exactly these items and quantities; quantities include the extra already):',
+  );
+  const bom = isRecord(result.bom) ? result.bom : {};
+  const items = Array.isArray(bom.items) ? bom.items : [];
+  for (const rawItem of items) {
+    if (!isRecord(rawItem)) {
+      continue;
+    }
+    const params = isRecord(rawItem.nameParams) ? rawItem.nameParams : {};
+    const details = [
+      text(rawItem.category),
+      text(params.material),
+      params.outsideDiameterMm !== undefined ? `${num(params.outsideDiameterMm)} mm` : '',
+      text(params.pressureClass),
+      rawItem.packages !== undefined && rawItem.packages !== null
+        ? `${num(rawItem.packages)} ${text(rawItem.packageUnit)}`
+        : '',
+    ]
+      .filter((part) => part.trim().length > 0)
+      .join(', ');
+    lines.push(
+      `- ${text(rawItem.key)}: ${num(rawItem.quantity)} ${text(rawItem.unit)}${details ? ` (${details})` : ''}`,
+    );
+  }
+  return lines.join('\n');
+}
+
 export type {
   DesignAssumption,
   DesignFormula,

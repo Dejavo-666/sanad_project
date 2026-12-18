@@ -66,7 +66,7 @@ const UNKNOWN_FIELDS: Record<StepKey, string[]> = {
   eto: ['etoMmPerDay'],
 };
 
-type FarmFormState = {
+export type FarmFormState = {
   shape: string;
   lengthM: string;
   widthM: string;
@@ -98,7 +98,7 @@ type FarmFormState = {
   usesChemicals: boolean;
 };
 
-function initialForm(): FarmFormState {
+export function initialForm(): FarmFormState {
   const olive = FARM_CROPS.find((crop) => crop.id === 'olives') ?? FARM_CROPS[0];
   return {
     shape: 'rectangle',
@@ -146,7 +146,7 @@ function formatNumber(value: number, locale: 'en' | 'ar'): string {
   }
 }
 
-function buildInputs(
+export function buildInputs(
   form: FarmFormState,
   unknown: ReadonlySet<StepKey>,
 ): FarmDesignInput {
@@ -202,8 +202,26 @@ function buildInputs(
       sources[field] = 'assumed';
     }
   }
+  // Spacing and emitters prefilled from the crop table stay "typical" until the
+  // user changes them; only a changed value is measured.
+  const crop = FARM_CROPS.find((item) => item.id === form.cropId);
+  if (crop) {
+    const cropDefaults: Array<[keyof FarmFormState & string, number]> = [
+      ['spacingM', crop.spacingM],
+      ['rowSpacingM', crop.rowSpacingM],
+      ['emittersPerPlant', crop.defaultEmittersPerPlant],
+    ];
+    for (const [field, defaultValue] of cropDefaults) {
+      const value = parseNumber(String(form[field]));
+      if (!sources[field] && value !== null && value === defaultValue) {
+        sources[field] = 'typical';
+      }
+    }
+  }
   if (unknownFields.length > 0) {
     inputs.unknownFields = unknownFields;
+  }
+  if (Object.keys(sources).length > 0) {
     inputs.sources = sources;
   }
   return inputs;
