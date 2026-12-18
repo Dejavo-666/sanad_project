@@ -206,8 +206,11 @@ export function collectStringsForQuote(value: unknown, output: string[] = []): s
 export function quoteExistsInLesson(quote: string, lesson: unknown): boolean {
   const needle = normalizeCriticText(quote);
   if (!needle) return false;
-  const haystack = normalizeCriticText(collectStringsForQuote(lesson).join('\n'));
-  return haystack.includes(needle);
+  // Check each lesson string on its own so a quote cannot match by joining the
+  // end of one field to the start of the next.
+  return collectStringsForQuote(lesson).some((text) =>
+    normalizeCriticText(text).includes(needle),
+  );
 }
 
 export function filterCriticFindings(

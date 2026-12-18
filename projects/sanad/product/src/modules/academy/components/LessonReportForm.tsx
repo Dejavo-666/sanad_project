@@ -72,6 +72,7 @@ export function LessonReportForm({ lessonId, locale }: LessonReportFormProps) {
           </label>
           <Textarea
             id={textareaId}
+            dir="auto"
             value={details}
             onChange={(event) => setDetails(event.target.value)}
             placeholder={t('reportMistakePlaceholder')}

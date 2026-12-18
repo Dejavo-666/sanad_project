@@ -847,7 +847,15 @@ function checkPracticalsFile(
     schemaErrors(issues, file, parsed);
     return;
   }
-  const modules = new Map<string, { field: string; level: number; slug: string }>();
+  const modules = new Map<
+    string,
+    {
+      field: string;
+      level: number;
+      slug: string;
+      title: { en: string; ar: string };
+    }
+  >();
   for (const category of outline.categories) {
     for (const levelEntry of category.levels) {
       for (const courseModule of levelEntry.modules) {
@@ -855,6 +863,7 @@ function checkPracticalsFile(
           field: category.slug,
           level: levelEntry.level,
           slug: courseModule.slug,
+          title: courseModule.title,
         });
       }
     }
@@ -903,7 +912,11 @@ function checkPracticalsFile(
         error(issues, file, `Unsupported numeric claim in practical "${practical.id}" at ${entry.path}: ${unique.join(', ')}.`, extra);
       }
     }
-    if (practical.field === 'electrical' || /(?:^|-)gas(?:-|$)/.test(practical.moduleSlug)) {
+    const isGasModule =
+      /(?:^|-)gas(?:-|$)/i.test(practical.moduleSlug) ||
+      (moduleInfo !== undefined &&
+        (/gas/i.test(moduleInfo.title.en) || /غاز/.test(moduleInfo.title.ar)));
+    if (practical.field === 'electrical' || isGasModule) {
       const texts = [
         practical.title.en,
         practical.title.ar,

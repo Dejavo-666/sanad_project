@@ -51,7 +51,7 @@ export function OrderPractice({
 
   return (
     <section className="flex flex-col gap-3 scroll-mt-20">
-      <h2 className="text-xl font-semibold text-ink">{heading}</h2>
+      <h2 dir="auto" className="break-words text-xl font-semibold text-ink">{heading}</h2>
       <p className="text-sm text-muted">{t('orderInstructions')}</p>
       <Card padding="md">
         <ol className="flex flex-col gap-3" data-testid="order-list">
@@ -89,7 +89,7 @@ export function OrderPractice({
                 >
                   <Tech>{displayIndex + 1}</Tech>
                 </span>
-                <div className="min-w-0 flex-1">
+                <div dir="auto" className="min-w-0 flex-1 break-words">
                   <RichText text={stepText} />
                   {stepPicture ? (
                     <LessonPicture
@@ -155,7 +155,7 @@ export function OrderPractice({
                     <span className="font-mono text-xs font-semibold text-primary">
                       <Tech>{itemIndex + 1}.</Tech>
                     </span>
-                    <span className="min-w-0 flex-1">{item}</span>
+                    <span dir="auto" className="min-w-0 flex-1 break-words">{item}</span>
                   </p>
                 ))}
               </div>

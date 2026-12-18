@@ -119,13 +119,13 @@ export function InteractiveDiagram({
                       setActivePartId(item.id);
                     }}
                     className={cn(
-                      'inline-flex min-h-11 items-center rounded-control border px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                      'inline-flex min-h-11 max-w-full items-center whitespace-normal break-words rounded-control border px-3 py-2 text-start text-sm font-medium transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary',
                       expanded
                         ? 'border-primary bg-primary-soft text-primary'
                         : 'border-line bg-card text-ink hover:border-primary hover:bg-primary-soft',
                     )}
                   >
-                    {item.label}
+                    <span dir="auto">{item.label}</span>
                   </button>
                 );
               })}
@@ -140,8 +140,8 @@ export function InteractiveDiagram({
                 data-testid={`diagram-note-${item.id}`}
                 className="rounded-control border border-primary/25 bg-primary-soft/40 p-3 text-sm text-ink"
               >
-                <p className="font-semibold">{item.label}</p>
-                <p className="mt-1 text-muted">{item.note ?? t('diagramNoNote')}</p>
+                <p dir="auto" className="break-words font-semibold">{item.label}</p>
+                <p dir="auto" className="mt-1 break-words text-muted">{item.note ?? t('diagramNoNote')}</p>
               </div>
             ))}
           </div>
@@ -188,7 +188,7 @@ export function InteractiveDiagram({
                   <span className="font-medium">
                     {t('labelPartSlot', { number: index + 1 })}
                   </span>
-                  <span className="min-w-0 flex-1 text-end">
+                  <span dir="auto" className="min-w-0 flex-1 break-words text-end">
                     {assigned ? assigned.label : t('labelPartEmpty')}
                   </span>
                   {labeledChecked ? (
@@ -216,13 +216,13 @@ export function InteractiveDiagram({
                     data-used={used ? 'true' : 'false'}
                     onClick={() => handleChooseLabel(item.id)}
                     className={cn(
-                      'inline-flex min-h-11 items-center rounded-control border px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                      'inline-flex min-h-11 max-w-full items-center whitespace-normal break-words rounded-control border px-3 py-2 text-start text-sm font-medium transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary',
                       used
                         ? 'border-success/40 bg-success-soft/40 text-ink'
                         : 'border-line bg-card text-ink hover:border-primary hover:bg-primary-soft',
                     )}
                   >
-                    {item.label}
+                    <span dir="auto">{item.label}</span>
                   </button>
                 );
               })}

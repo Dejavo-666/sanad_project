@@ -151,6 +151,9 @@ describe('academy critic script and helpers', () => {
     const lesson = { intro: 'اضبط \u200fالخلوص على ٢٥ مم ثم اتركه.' };
     expect(quoteExistsInLesson('اضبط الخلوص على 25 مم', lesson)).toBe(true);
     expect(quoteExistsInLesson('اضبط الخلوص على 30 مم', lesson)).toBe(false);
+    expect(
+      quoteExistsInLesson('Hello world', { heading: 'Hello', body: 'world' }),
+    ).toBe(false);
   });
 
   it('writes findings, drops quotes missing from the lesson, and stops at the cap', async () => {

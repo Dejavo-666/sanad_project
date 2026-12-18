@@ -60,6 +60,10 @@ export function ModuleTest({
     setError(null);
     setLoading(true);
     setStarted(true);
+    setResult(null);
+    setTestId(null);
+    setQuestions([]);
+    setAnswers({});
     try {
       const response = await fetch(
         `/api/courses/${encodeURIComponent(courseId)}/test?locale=${locale}`,
@@ -70,6 +74,7 @@ export function ModuleTest({
       if (!response.ok) {
         setError(t('moduleTestError'));
         setLoading(false);
+        setStarted(false);
         return;
       }
       const payload = (await response.json()) as {
@@ -79,11 +84,11 @@ export function ModuleTest({
       setTestId(payload.testId);
       setQuestions(payload.questions);
       setAnswers({});
-      setResult(null);
       setLoading(false);
     } catch {
       setError(t('moduleTestError'));
       setLoading(false);
+      setStarted(false);
     }
   };
 
@@ -218,6 +223,19 @@ export function ModuleTest({
                   total: result.totalCount,
                 })}
           </Notice>
+          {!result.passed ? (
+            <div className="mt-3">
+              <Button
+                type="button"
+                variant="secondary"
+                size="md"
+                onClick={() => void startTest()}
+                data-testid="module-test-retry"
+              >
+                {t('moduleTestTryAgain')}
+              </Button>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
@@ -239,7 +257,7 @@ export function ModuleTest({
                       })}
                     </Tech>
                   </span>
-                  <span className="text-base font-semibold text-ink">
+                  <span dir="auto" className="break-words text-base font-semibold text-ink">
                     {question.question}
                   </span>
                 </legend>
@@ -276,7 +294,7 @@ export function ModuleTest({
                           }}
                           className="sr-only"
                         />
-                        <span className="min-w-0 flex-1 leading-relaxed">
+                        <span dir="auto" className="min-w-0 flex-1 break-words leading-relaxed">
                           {optionText}
                         </span>
                       </label>
