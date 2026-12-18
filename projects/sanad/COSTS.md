@@ -27,7 +27,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 16-visuals | 14 | 133,187,211 | 857,175 | 1.10 | 2.19 | 294 | DeepSeek API, Duet credit |
 | 17-live-assistant | 12 | 119,415,073 | 804,312 | 1.40 | 2.80 | 233 | DeepSeek API, Duet credit, Duet credit (tokens counted in round 2 review line) |
 | 18-records-memory | 11 | 96,907,569 | 595,970 | 0.86 | 1.72 | 200 | DeepSeek API, Duet credit |
-| 19-irrigation | 12 | 107,612,654 | 942,916 | 1.20 | 2.39 | 356 | DeepSeek API, Duet credit |
+| 19-irrigation | 13 | 107,912,654 | 950,916 | 1.20 | 2.39 | 376 | DeepSeek API, Duet credit |
 | 29-fix-library | 11 | 169,060,532 | 878,171 | 1.26 | 2.52 | 310 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -191,7 +191,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 17-live-assistant | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 22:07 UTC | 3 | 1570986 | 26778 | 0.0389 | DeepSeek API | 0.0778 | finished; checks FAILED |
 | 17-live-assistant | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-17 22:30 UTC | 30 | 9859541 | 89308 | 0.1065 | DeepSeek API | 0.2129 | finished; checks FAILED |
 | 17-live-assistant | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 23:02 UTC | 4 | 1991034 | 44221 | 0.0475 | DeepSeek API | 0.0951 | finished; checks FAILED |
-| 17-live-assistant | 1 | 3 | worker | deepseek/deepseek-v4-pro | 2026-12-17 23:21 UTC | 25 | 10114823 | 61895 | 0.4357 | DeepSeek API | 0.8715 | finished |
+| 17-live-assistant | 1 | 3 | worker (stronger model) | deepseek/deepseek-v4-pro | 2026-12-17 23:21 UTC | 25 | 10114823 | 61895 | 0.4357 | DeepSeek API | 0.8715 | finished |
 | 17-live-assistant | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 23:47 UTC | 3 | 1354886 | 37520 | 0.0427 | DeepSeek API | 0.0855 | finished |
 | 17-live-assistant | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~40 | ~400000 | ~25000 |  | Duet credit |  | APPROVED |
 | 17-live-assistant | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 05:25 UTC (logged) |  |  |  |  | Duet credit (tokens counted in round 2 review line) |  | fix 1 of 3 |
@@ -203,7 +203,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 18-records-memory | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 15:09 UTC | 2 | 979383 | 29007 | 0.0360 | DeepSeek API | 0.0721 | finished; checks FAILED |
 | 18-records-memory | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-17 15:24 UTC | 2 | 769977 | 10279 | 0.0174 | DeepSeek API | 0.0349 | finished; checks FAILED |
 | 18-records-memory | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 15:27 UTC | 2 | 532107 | 23285 | 0.0268 | DeepSeek API | 0.0536 | finished; checks FAILED |
-| 18-records-memory | 1 | 3 | worker | deepseek/deepseek-v4-pro | 2026-12-17 15:42 UTC | 5 | 842705 | 15673 | 0.0824 | DeepSeek API | 0.1647 | finished |
+| 18-records-memory | 1 | 3 | worker (stronger model) | deepseek/deepseek-v4-pro | 2026-12-17 15:42 UTC | 5 | 842705 | 15673 | 0.0824 | DeepSeek API | 0.1647 | finished |
 | 18-records-memory | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 15:48 UTC | 2 | 335682 | 9274 | 0.0146 | DeepSeek API | 0.0292 | finished |
 | 18-records-memory | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~25 | ~300000 | ~12000 |  | Duet credit |  | APPROVED |
 | 18-records-memory | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 16:41 | ~35 | ~600000 | ~12000 |  | Duet credit |  | fix of round 1, recorded as this round |
@@ -219,6 +219,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 19-irrigation | 1 | 4 | tester | deepseek/deepseek-flash | 2026-12-18 00:56 UTC | 8 | 10031765 | 86743 | 0.1213 | DeepSeek API | 0.2425 | stopped (exit code 1) |
 | 19-irrigation | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~40 | ~400000 | ~20000 |  | Duet credit |  | APPROVED |
 | 19-irrigation | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 05:17 | ~55 | ~1500000 | ~45000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 19-irrigation | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 06:05 | ~20 | ~300000 | ~8000 |  | Duet credit |  | fix of round 2, recorded as this round |
 | 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~250000 | ~6000 |  | Duet credit |  | CHANGES REQUIRED |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 21:18 UTC | 30 | 24014851 | 130899 | 0.1852 | DeepSeek API | 0.3704 | finished; checks FAILED |
