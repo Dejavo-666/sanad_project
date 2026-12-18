@@ -1,0 +1,35 @@
+# Temporary: the loop's full checks (every browser test on phone, tablet and desktop) with the new habit checks,
+# on this branch only (never main). Removed before the merge.
+name: E2E habit checks (temporary)
+on:
+  push:
+    branches: ['claude/project-thread-nius33']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Full checks with all browser tests
+        env:
+          WF_E2E: "1"
+        run: |
+          bash scripts/wf.sh habits-baseline "$GITHUB_WORKSPACE" projects/sanad/product "$RUNNER_TEMP/hb.txt" || true
+          [ ! -s "$RUNNER_TEMP/hb.txt" ] || export WF_HABITS_BASELINE="$RUNNER_TEMP/hb.txt"
+          wc -l "$RUNNER_TEMP/hb.txt" || true
+          rc=0; bash scripts/wf.sh ci-checks "$GITHUB_WORKSPACE/projects/sanad/product" "$GITHUB_WORKSPACE/checks" 3 || rc=$?
+          cat checks/PRECHECK.md; echo "--- habits.log"; cat checks/habits.log || true
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checks
+          path: checks/
+          retention-days: 7

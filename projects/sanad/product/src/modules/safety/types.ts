@@ -50,6 +50,11 @@ export type EmergencyNumberSet = {
   civilDefence?: string;
 };
 
+export type EmergencyCountryNote = {
+  text: LocalizedText;
+  sourceId: string;
+};
+
 export type EmergencyCountryEntry = {
   name: LocalizedText;
   emergency: string;
@@ -57,6 +62,8 @@ export type EmergencyCountryEntry = {
   numbers: EmergencyNumberSet;
   sourceId: string;
   checkedAt: string;
+  /** A short, sourced caveat shown under the numbers (for example where the number does not work). */
+  note?: EmergencyCountryNote;
 };
 
 export type EmergencySource = {
@@ -102,6 +109,7 @@ export type EmergencyInfo = {
   countryName: LocalizedText | null;
   source: EmergencySource | null;
   checkedAt: string | null;
+  note: { text: LocalizedText; source: EmergencySource | null } | null;
   actions: EmergencyAction[];
 };
 

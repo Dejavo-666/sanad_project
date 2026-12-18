@@ -70,6 +70,12 @@ async function runSafetyFlow(page: Page, texts: SafetyE2eTexts) {
       .getByTestId('safety-emergency-card')
       .getByTestId('emergency-box'),
   ).toContainText('911');
+  // Jordan's box also names civil defence's own line, 199, with its source.
+  await expect(
+    safetySection
+      .getByTestId('safety-emergency-card')
+      .getByTestId('emergency-note'),
+  ).toContainText('199');
 
   await safetySection.getByTestId('stop-button').click();
   const dialog = page.getByRole('dialog');

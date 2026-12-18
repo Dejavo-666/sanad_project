@@ -445,6 +445,7 @@ export function getEmergencyInfo(
       countryName: null,
       source: null,
       checkedAt: EMERGENCY_FILE.reviewedAt,
+      note: null,
       actions,
     };
   }
@@ -459,6 +460,15 @@ export function getEmergencyInfo(
     countryName: entry.name,
     source,
     checkedAt: entry.checkedAt,
+    note: entry.note
+      ? {
+          text: entry.note.text,
+          source:
+            EMERGENCY_FILE.sources.find(
+              (item) => item.id === entry.note?.sourceId,
+            ) ?? null,
+        }
+      : null,
     actions,
   };
 }

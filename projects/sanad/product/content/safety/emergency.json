@@ -10,6 +10,12 @@
       "checkedAt": "2026-12-18"
     },
     {
+      "id": "jo-civil-defence-199",
+      "name": "Jordan e-Government portal, important numbers: Civil Defense emergency phone 199",
+      "url": "https://form.jordan.gov.jo/wps/portal/Home/Connect/ImportantNumbers",
+      "checkedAt": "2026-12-18"
+    },
+    {
       "id": "eu-112",
       "name": "European Commission: 112, the EU's emergency phone number",
       "url": "https://digital-strategy.ec.europa.eu/en/policies/112",
@@ -52,7 +58,14 @@
         "civilDefence": "911"
       },
       "sourceId": "jo-civil-defence",
-      "checkedAt": "2026-12-18"
+      "checkedAt": "2026-12-18",
+      "note": {
+        "text": {
+          "en": "Civil defence also has its own emergency line: 199.",
+          "ar": "للدفاع المدني أيضاً خط طوارئ خاص به: 199."
+        },
+        "sourceId": "jo-civil-defence-199"
+      }
     },
     "AT": {
       "name": { "en": "Austria", "ar": "النمسا" },
@@ -268,7 +281,14 @@
       "emergency": "911",
       "numbers": { "police": "911", "ambulance": "911", "fire": "911", "civilDefence": "911" },
       "sourceId": "ca-911",
-      "checkedAt": "2026-12-18"
+      "checkedAt": "2026-12-18",
+      "note": {
+        "text": {
+          "en": "9-1-1 does not work everywhere in Canada. In a few places, such as Nunavut, emergency services use a normal local phone number, so find your local emergency numbers before you start.",
+          "ar": "رقم 9-1-1 لا يعمل في كل أنحاء كندا. في بعض الأماكن، مثل إقليم نونافوت، تستخدم خدمات الطوارئ رقم هاتف محلياً عادياً، لذا اعرف أرقام الطوارئ المحلية لديك قبل أن تبدأ."
+        },
+        "sourceId": "ca-911"
+      }
     }
   },
   "firstActions": {

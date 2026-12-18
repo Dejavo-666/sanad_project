@@ -158,6 +158,21 @@ describe('safety fixed rules', () => {
     expect(evaluateRules(long).level).toBe('professional_only');
   });
 
+  it('shows sourced notes: Jordan civil defence 199 and places in Canada without 9-1-1', () => {
+    const jordan = getEmergencyInfo('JO');
+    expect(jordan.emergency).toBe('911');
+    expect(jordan.note?.text.en).toContain('199');
+    expect(jordan.note?.text.ar).toContain('199');
+    expect(jordan.note?.source?.id).toBe('jo-civil-defence-199');
+    expect(jordan.note?.source?.url).toMatch(/^https:\/\/form\.jordan\.gov\.jo\//);
+    const canada = getEmergencyInfo('ca');
+    expect(canada.note?.text.en).toMatch(/Nunavut/);
+    expect(canada.note?.text.ar).toContain('نونافوت');
+    expect(canada.note?.source?.id).toBe('ca-911');
+    expect(getEmergencyInfo('DE').note).toBeNull();
+    expect(getEmergencyInfo('US').note).toBeNull();
+  });
+
   it('provides emergency information for Jordan and confirmed countries only', () => {
     const jordan = getEmergencyInfo('JO');
     expect(jordan.known).toBe(true);
@@ -170,6 +185,7 @@ describe('safety fixed rules', () => {
     expect(getEmergencyInfo('US').emergency).toBe('911');
     expect(getEmergencyInfo('CA').emergency).toBe('911');
     const unknown = getEmergencyInfo('ZZ');
+    expect(unknown.note).toBeNull();
     expect(unknown.known).toBe(false);
     expect(unknown.generalText.en).toMatch(/local emergency number/i);
     expect(unknown.generalText.ar.length).toBeGreaterThan(5);

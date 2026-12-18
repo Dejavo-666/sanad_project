@@ -122,6 +122,24 @@ export function EmergencyBox({
               })}
             </p>
           ) : null}
+          {info.note ? (
+            <div
+              data-testid="emergency-note"
+              className="rounded-control border border-line bg-card px-3 py-2"
+            >
+              <p className="text-sm text-ink">
+                {emergencyLocalized(info.note.text, locale)}
+              </p>
+              {info.note.source && info.note.source.id !== info.source?.id ? (
+                <p className="mt-1 text-xs text-muted">
+                  {t('emergency.source', {
+                    source: info.note.source.name,
+                    date: info.note.source.checkedAt,
+                  })}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       ) : null}
 
