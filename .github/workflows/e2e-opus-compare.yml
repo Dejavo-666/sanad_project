@@ -23,6 +23,8 @@ jobs:
         run: |
           bash scripts/wf.sh ci-checks "$GITHUB_WORKSPACE/projects/sanad/product" "$GITHUB_WORKSPACE/checks" 2 || true
           cat checks/PRECHECK.md
+          echo "---- browser test details for journeys.spec.ts ----"
+          grep -n -A50 "journeys.spec.ts:[0-9]* ›" checks/e2e.log | head -1500 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

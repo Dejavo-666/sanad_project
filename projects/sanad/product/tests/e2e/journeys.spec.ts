@@ -69,18 +69,24 @@ async function confirmIdentificationIfAsked(page: Page, locale: Locale) {
   await expect(section.getByTestId('identification-best-candidate')).toBeVisible({
     timeout: 60_000,
   });
-  await section.getByTestId('identification-confirm-button').click();
+  const confirmButton = section.getByTestId('identification-confirm-button');
   const doubtConfirm = page.getByTestId('identification-doubt-confirm-button');
-  const confirmed = section.getByTestId('identification-confidence');
+  const confidence = section.getByTestId('identification-confidence');
+  const confirmedText = locale === 'ar' ? 'تم تأكيده' : 'Confirmed by you';
+  // The scripted answer is only "likely", so the app asks once more before it
+  // takes the confirmation. A click made before the page is ready is lost, so
+  // each pass clicks whichever button is showing until the answer is confirmed.
   await expect(async () => {
-    if (await doubtConfirm.isVisible()) {
-      await doubtConfirm.click();
+    const text = (await confidence.textContent()) ?? '';
+    if (!text.includes(confirmedText)) {
+      if (await doubtConfirm.isVisible()) {
+        await doubtConfirm.click();
+      } else if ((await confirmButton.isVisible()) && (await confirmButton.isEnabled())) {
+        await confirmButton.click();
+      }
     }
-    await expect(confirmed).toContainText(
-      locale === 'ar' ? 'تم تأكيده' : 'Confirmed by you',
-      { timeout: 2_000 },
-    );
-  }).toPass({ timeout: 30_000 });
+    await expect(confidence).toContainText(confirmedText, { timeout: 3_000 });
+  }).toPass({ timeout: 60_000, intervals: [1_000, 2_000, 3_000] });
 }
 
 /** Ticks every box of a high-risk safety checklist, one saved tick at a time. */
