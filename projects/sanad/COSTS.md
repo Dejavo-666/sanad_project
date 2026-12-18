@@ -32,7 +32,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 20-five-industries-opus-parts | 4 | 6,245,000 | 136,000 | 0.00 | 0.00 | 111 | Duet credit |
 | 21-academy-full | 4 | 174,427,122 | 730,149 | 1.16 | 2.31 | 188 | DeepSeek API, Duet credit |
 | 21-word-list-fix | 3 | 5,905,000 | 126,000 | 0.00 | 0.00 | 88 | Duet credit |
-| 23-regional | 2 | 146,653,181 | 557,615 | 0.91 | 1.83 | 124 | DeepSeek API |
+| 23-regional | 4 | 154,893,874 | 622,287 | 1.02 | 2.04 | 156 | DeepSeek API |
 | 29-fix-library | 11 | 169,060,532 | 878,171 | 1.26 | 2.52 | 310 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -252,6 +252,8 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 21-word-list-fix | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~9 | ~205000 | ~8000 |  | Duet credit |  | changes-required, fixed |
 | 23-regional | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 12:32 UTC | 71 | 94991477 | 316936 | 0.5578 | DeepSeek API | 1.1156 | finished; checks FAILED |
 | 23-regional | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 13:45 UTC | 53 | 51661704 | 240679 | 0.3568 | DeepSeek API | 0.7137 | finished; checks FAILED |
+| 23-regional | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 15:00 UTC | 29 | 6326646 | 40197 | 0.0650 | DeepSeek API | 0.1300 | finished |
+| 23-regional | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 15:30 UTC | 3 | 1914047 | 24475 | 0.0403 | DeepSeek API | 0.0806 | finished |
 | 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~250000 | ~6000 |  | Duet credit |  | CHANGES REQUIRED |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 21:18 UTC | 30 | 24014851 | 130899 | 0.1852 | DeepSeek API | 0.3704 | finished; checks FAILED |
