@@ -28,6 +28,27 @@ async function expectAccessibleAndNoOverflow(page: Page) {
   expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth);
 }
 
+function unwrittenAutomotiveLessonSlugs(): string[] {
+  const academy = path.join(process.cwd(), 'content', 'academy');
+  const syllabus = JSON.parse(
+    fs.readFileSync(path.join(academy, 'syllabus', 'automotive.json'), 'utf8'),
+  ) as {
+    categories: Array<{
+      levels: Array<{ modules: Array<{ lessons: Array<{ slug: string }> }> }>;
+    }>;
+  };
+  const slugs = syllabus.categories.flatMap((category) =>
+    category.levels.flatMap((level) =>
+      level.modules.flatMap((module) => module.lessons.map((lesson) => lesson.slug)),
+    ),
+  );
+  return slugs.filter(
+    (slug) =>
+      !fs.existsSync(path.join(academy, 'lessons', 'automotive', `${slug}.ar.json`)) &&
+      !fs.existsSync(path.join(academy, 'lessons', 'automotive', `${slug}.en.json`)),
+  );
+}
+
 test('Arabic academy flow: field map, jump straight to written lesson, good-to-know list, quiz without leaked answers, reload persistence, and map tick', async ({
   page,
 }) => {
@@ -47,12 +68,14 @@ test('Arabic academy flow: field map, jump straight to written lesson, good-to-k
   await expect(page).toHaveURL(/\/ar\/academy\/automotive$/);
   await expectAccessibleAndNoOverflow(page);
 
-  // Verify unwritten lessons show "لم يُكتب بعد" with no link
-  const unwrittenRow = page.locator(
-    '[data-lesson-slug="auto-dashboard-warning-lights"]',
-  );
-  await expect(unwrittenRow).toContainText('لم يُكتب بعد');
-  await expect(unwrittenRow.locator('a')).toHaveCount(0);
+  // Verify unwritten lessons show "لم يُكتب بعد" with no link. Lesson tasks keep writing lessons, so the row is a
+  // syllabus lesson that has no lesson file yet (none left: nothing to check here).
+  const unwrittenSlug = unwrittenAutomotiveLessonSlugs()[0];
+  if (unwrittenSlug) {
+    const unwrittenRow = page.locator(`[data-lesson-slug="${unwrittenSlug}"]`);
+    await expect(unwrittenRow).toContainText('لم يُكتب بعد');
+    await expect(unwrittenRow.locator('a')).toHaveCount(0);
+  }
 
   // Jump straight to the second written level 1 lesson from its module card (nothing locked)
   const targetLessonLink = page
