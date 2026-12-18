@@ -188,6 +188,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 20-five-industries,2,,Opus fixer,claude-opus-5-5,2026-12-18 09:52,45,~900000,~25000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log
 20-five-industries,3,,Opus reviewer,claude-opus-5-5,,14,~280000,~9000,,,Duet credit,,APPROVED,REVIEW.md
 20-five-industries,3,,Opus fixer,claude-opus-5-5,2026-12-18 10:30,15,~350000,~8000,,,Duet credit,,"fix of round 2, recorded as this round",RUN.log
+21-academy-full,,,Opus brief sharpening,claude-opus-5-5,2026-12-18 11:33 UTC (logged),~7,~3500000,~12000,,,Duet credit,,builder notes added to BRIEF.md,CLAUDE-RUNS.csv
 29-fix-library,1,,Opus reviewer,claude-opus-5-5,,~12,~250000,~6000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:47 UTC,90,86799898,264513,86339328,0.4868,DeepSeek API,0.9736,stopped (exit code 124),RUN.log
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 21:18 UTC,30,24014851,130899,23779456,0.1852,DeepSeek API,0.3704,finished; checks FAILED,RUN.log

@@ -7,3 +7,4 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 17-live-assistant,2,,Opus fixer,claude-opus-5-5,2026-12-18 05:25 UTC (logged),,,,,,Duet credit (tokens counted in round 2 review line),,fix 1 of 3,CLAUDE-RUNS.csv
 17-live-assistant,2,,Opus reviewer (second reader),claude-opus-5-5,2026-12-18 05:25 UTC (logged),~4,~240000,~10000,,,Duet credit,,found 3 gaps in the fix before hand-back,CLAUDE-RUNS.csv
 10-identification,4,,Opus fixer (follow-up),claude-opus-5-5,2026-12-18 11:19 UTC (logged),~50,~2500000,~30000,,,Duet credit,,"flaky step fixed, 5 known failures cleared",CLAUDE-RUNS.csv
+21-academy-full,,,Opus brief sharpening,claude-opus-5-5,2026-12-18 11:33 UTC (logged),~7,~3500000,~12000,,,Duet credit,,builder notes added to BRIEF.md,CLAUDE-RUNS.csv
