@@ -1289,6 +1289,16 @@ type EmergencyProximityRule = {
   // Nearby words that name a leak, so the competitor check does not reject a
   // real "smelled gas near the sink".
   leakNearby?: string[];
+  // Pipe and container words. A leak word that follows "water pipe" or
+  // "أنبوب الماء" belongs to that pipe, not to the gas appliance named in the
+  // same sentence ("the gas boiler water pipe is leaking"), unless the gas
+  // word itself names a pipe ("the gas pipe near the water tank is leaking").
+  conduits?: string[];
+  // General hazard words. Between the pair they make the sentence a warning,
+  // not an incident ("bleach is harmful to your eyes", "الكلور ضار على العين").
+  // Matched as whole tokens, so "الكلور الخطير" (the dangerous chlorine) still
+  // counts as contact.
+  hazardWords?: string[];
   // Rejects a negated or avoidance command before the pair ("do not get
   // bleach in your eyes").
   rejectNegatedCommand?: boolean;
@@ -1543,6 +1553,143 @@ const PROXIMITY_NEGATIONS = [
   'preventing',
 ];
 
+// Protective or avoidance verbs. Before the pair, with only possessive or
+// contact words in between, they make the sentence advice, not an incident
+// ("avoid contact between bleach and your eyes", "protect your eyes from bleach
+// splashes").
+const PROXIMITY_PROTECTIVE_VERBS = [
+  'avoid',
+  'avoiding',
+  'prevent',
+  'preventing',
+  'protect',
+  'protects',
+  'protecting',
+  'shield',
+  'shielding',
+];
+
+const PROXIMITY_PROTECTIVE_GAP_WORDS = [
+  'my',
+  'your',
+  'his',
+  'her',
+  'its',
+  'our',
+  'their',
+  'the',
+  'a',
+  'an',
+  'any',
+  'contact',
+  'exposure',
+  'between',
+  'with',
+  'of',
+  'to',
+];
+
+// A contrast word between the pair starts a new statement, so advice before
+// the pair does not cover it ("I tried to protect my eyes but bleach splashed
+// in them").
+const PROXIMITY_CONTRAST_WORDS = ['but', 'yet', 'however', 'لكن'];
+
+const GAS_PROXIMITY_CONDUITS = [
+  'pipe',
+  'pipes',
+  'line',
+  'lines',
+  'hose',
+  'hoses',
+  'tube',
+  'tubes',
+  'tank',
+  'tanks',
+  'valve',
+  'valves',
+  'supply',
+  'fitting',
+  'fittings',
+  'connection',
+  'connections',
+  'انبوب',
+  'انابيب',
+  'ماسوره',
+  'مواسير',
+  'خرطوم',
+  'خراطيم',
+  'بربيش',
+  'وصله',
+  'صمام',
+  'خزان',
+];
+
+const CHEMICAL_HAZARD_WORDS = [
+  'harmful',
+  'dangerous',
+  'hazardous',
+  'toxic',
+  'unsafe',
+  'irritating',
+  'corrosive',
+  'ضار',
+  'مضر',
+  'خطير',
+  'سام',
+  'مؤذي',
+  'مهيج',
+];
+
+// Words that report contact actually happening. With one of them (or "and")
+// between the pair, a hazard word does not make the sentence a mere warning
+// ("الكلور خطير ودخل في عيني", "the acid is toxic and splashed my eye").
+const CHEMICAL_INCIDENT_WORDS = [
+  'and',
+  'got',
+  'went',
+  'entered',
+  'splashed',
+  'sprayed',
+  'spilled',
+  'spilt',
+  'dripped',
+  'fell',
+  'hit',
+  'touched',
+  'دخل',
+  'دخلت',
+  'طرطش',
+  'طرطشت',
+  'انسكب',
+  'انسكبت',
+  'سكب',
+  'سكبت',
+  'رش',
+  'رشت',
+  'سقط',
+  'سقطت',
+  'اصاب',
+  'اصابت',
+  'لامس',
+  'لامست',
+];
+
+// Words before a protective verb that say the protection did not happen
+// ("I did not protect my eyes", "I forgot to protect my eyes").
+const PROXIMITY_PROTECTION_FAILED = [
+  'not',
+  'never',
+  'forgot',
+  'forget',
+  'failed',
+  'without',
+  'لم',
+  'ما',
+  'لا',
+  'بدون',
+  'نسيت',
+];
+
 const PROXIMITY_CLAUSE_BREAKERS = [
   'why',
   'because',
@@ -1685,6 +1832,7 @@ const EMERGENCY_PROXIMITY: Partial<
       softBlockers: GAS_PROXIMITY_SOFT_BLOCKERS,
       competitors: GAS_PROXIMITY_COMPETITORS,
       leakNearby: GAS_LEAK_NEARBY,
+      conduits: GAS_PROXIMITY_CONDUITS,
     },
   ],
   chemicalContact: [
@@ -1738,6 +1886,7 @@ const EMERGENCY_PROXIMITY: Partial<
       connectorWindow: 3,
       blockers: CHEMICAL_PROXIMITY_BLOCKERS,
       rejectNegatedCommand: true,
+      hazardWords: CHEMICAL_HAZARD_WORDS,
     },
     {
       anchors: [
@@ -1774,6 +1923,7 @@ const EMERGENCY_PROXIMITY: Partial<
       maxDistance: 5,
       blockers: CHEMICAL_PROXIMITY_BLOCKERS,
       rejectNegatedCommand: true,
+      hazardWords: CHEMICAL_HAZARD_WORDS,
     },
   ],
 };
@@ -1844,12 +1994,41 @@ function isNegatedCommandBefore(
     if (!token) {
       continue;
     }
-    if (!PROXIMITY_NEGATIONS.some((word) => tokenMatchesWord(token, word))) {
+    const protective = PROXIMITY_PROTECTIVE_VERBS.some((word) =>
+      tokenMatchesWord(token, word),
+    );
+    if (
+      !protective &&
+      !PROXIMITY_NEGATIONS.some((word) => tokenMatchesWord(token, word))
+    ) {
       continue;
     }
     const gap = tokens
       .slice(index + 1, startIndex)
       .filter((item): item is string => Boolean(item));
+    const protectionFailed =
+      protective &&
+      [tokens[index - 1], tokens[index - 2]].some(
+        (item) =>
+          Boolean(item) &&
+          PROXIMITY_PROTECTION_FAILED.some((word) =>
+            tokenMatchesWord(item as string, word),
+          ),
+      );
+    if (protectionFailed) {
+      continue;
+    }
+    if (
+      protective &&
+      gap.length <= 3 &&
+      gap.every((item) =>
+        PROXIMITY_PROTECTIVE_GAP_WORDS.some((word) =>
+          tokenMatchesWord(item, word),
+        ),
+      )
+    ) {
+      return true;
+    }
     if (
       gap.some((item) =>
         PROXIMITY_CLAUSE_BREAKERS.some((word) =>
@@ -1874,6 +2053,56 @@ function isNegatedCommandBefore(
   return false;
 }
 
+// True when the leak word follows a pipe of another substance ("water pipe",
+// "أنبوب الماء") within maxDistance, with no blocker between that pipe and the
+// leak word, and the gas word itself does not name a pipe ("gas pipe",
+// "أنبوب الغاز").
+function leakBelongsToOtherConduit(
+  tokens: readonly string[],
+  anchorIndex: number,
+  nearbyIndex: number,
+  maxDistance: number,
+  competitors: readonly string[],
+  conduits: readonly string[],
+  blockers: readonly string[],
+): boolean {
+  if (
+    tokensIncludeWord(
+      [tokens[anchorIndex - 1], tokens[anchorIndex + 1]],
+      conduits,
+    )
+  ) {
+    return false;
+  }
+  const from = Math.max(1, nearbyIndex - maxDistance);
+  for (let index = nearbyIndex - 1; index >= from; index -= 1) {
+    const first = tokens[index - 1];
+    const second = tokens[index];
+    if (!first || !second) {
+      continue;
+    }
+    const isPhrase =
+      (tokensIncludeWord([first], competitors) &&
+        tokensIncludeWord([second], conduits)) ||
+      (tokensIncludeWord([first], conduits) &&
+        tokensIncludeWord([second], competitors));
+    if (!isPhrase) {
+      continue;
+    }
+    const rest = tokens.slice(index + 1, nearbyIndex + 1);
+    if (tokensIncludeWord(rest, blockers)) {
+      continue;
+    }
+    // An attached Arabic conjunction starts a new statement ("أنبوب الماء
+    // انكسر والغاز يتسرب"), so the leak is not the water pipe's.
+    if (rest.some((token) => Boolean(token) && /^[وف][\u0600-\u06ff]{2,}/u.test(token))) {
+      continue;
+    }
+    return true;
+  }
+  return false;
+}
+
 function matchesEmergencyProximity(
   tokens: readonly string[],
   rules: readonly EmergencyProximityRule[] | undefined,
@@ -1881,6 +2110,8 @@ function matchesEmergencyProximity(
   if (!rules || rules.length === 0) {
     return false;
   }
+  const contrastWords = normalizedRuleWords(PROXIMITY_CONTRAST_WORDS);
+  const incidentWords = normalizedRuleWords(CHEMICAL_INCIDENT_WORDS);
   for (const rule of rules) {
     const anchors = normalizedRuleWords(rule.anchors);
     const nearby = normalizedRuleWords(rule.nearby);
@@ -1889,6 +2120,8 @@ function matchesEmergencyProximity(
     const softBlockers = normalizedRuleWords(rule.softBlockers);
     const competitors = normalizedRuleWords(rule.competitors);
     const leakNearby = normalizedRuleWords(rule.leakNearby);
+    const conduits = normalizedRuleWords(rule.conduits);
+    const hazardWords = normalizedRuleWords(rule.hazardWords);
     const connectorWindow = rule.connectorWindow ?? 0;
     const anchorIndexes: number[] = [];
     const nearbyIndexes: number[] = [];
@@ -1905,8 +2138,21 @@ function matchesEmergencyProximity(
       }
     }
     for (const anchorIndex of anchorIndexes) {
+      // "the gas pipe ... is leaking" names the gas's own pipe, so the leak
+      // word may sit a little further away ("the gas pipe near the water tank
+      // is leaking").
+      const anchorNamesConduit =
+        conduits.length > 0 &&
+        tokensIncludeWord(
+          [tokens[anchorIndex - 1], tokens[anchorIndex + 1]],
+          conduits,
+        );
       for (const nearbyIndex of nearbyIndexes) {
-        if (Math.abs(anchorIndex - nearbyIndex) > rule.maxDistance) {
+        const reach =
+          anchorNamesConduit && anchorIndex < nearbyIndex
+            ? rule.maxDistance + 2
+            : rule.maxDistance;
+        if (Math.abs(anchorIndex - nearbyIndex) > reach) {
           continue;
         }
         const start = Math.min(anchorIndex, nearbyIndex);
@@ -1954,7 +2200,32 @@ function matchesEmergencyProximity(
           continue;
         }
         if (
+          hazardWords.length > 0 &&
+          between.some((token) => hazardWords.includes(token)) &&
+          !tokensIncludeWord(between, incidentWords)
+        ) {
+          continue;
+        }
+        if (
+          conduits.length > 0 &&
+          competitors.length > 0 &&
+          leakNearby.length > 0 &&
+          tokensIncludeWord([tokens[nearbyIndex]], leakNearby) &&
+          leakBelongsToOtherConduit(
+            tokens,
+            anchorIndex,
+            nearbyIndex,
+            rule.maxDistance,
+            competitors,
+            conduits,
+            blockers,
+          )
+        ) {
+          continue;
+        }
+        if (
           rule.rejectNegatedCommand &&
+          !tokensIncludeWord(between, contrastWords) &&
           isNegatedCommandBefore(tokens, start)
         ) {
           continue;
@@ -1964,6 +2235,67 @@ function matchesEmergencyProximity(
     }
   }
   return false;
+}
+
+function phraseMatchStarts(
+  tokens: readonly string[],
+  phraseTokens: readonly string[],
+): number[] {
+  const starts: number[] = [];
+  for (let start = 0; start + phraseTokens.length <= tokens.length; start += 1) {
+    let ok = true;
+    for (let offset = 0; offset < phraseTokens.length; offset += 1) {
+      if (
+        !tokenMatchesWord(tokens[start + offset] ?? '', phraseTokens[offset] ?? '')
+      ) {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) {
+      starts.push(start);
+    }
+  }
+  return starts;
+}
+
+// A fixed gas phrase such as "الغاز يتسرب" that follows "أنبوب الماء" in
+// "أنبوب الماء في سخان الغاز يتسرب" describes the water pipe's leak, as the
+// proximity rule decides for the same English sentence. A phrase that names
+// the gas pipe itself ("أنبوب الغاز يتسرب") is never set aside.
+function gasTriggerBelongsToOtherConduit(
+  tokens: readonly string[],
+  phraseTokens: readonly string[],
+  start: number,
+): boolean {
+  const rule = EMERGENCY_PROXIMITY.gasSmell?.[0];
+  if (!rule) {
+    return false;
+  }
+  const anchors = normalizedRuleWords(rule.anchors);
+  const leakWords = normalizedRuleWords(rule.leakNearby);
+  const conduits = normalizedRuleWords(rule.conduits);
+  if (tokensIncludeWord(phraseTokens, conduits)) {
+    return false;
+  }
+  const anchorOffset = phraseTokens.findIndex((token) =>
+    anchors.some((word) => tokenMatchesWord(token, word)),
+  );
+  const leakOffset = phraseTokens.findIndex((token) =>
+    leakWords.some((word) => tokenMatchesWord(token, word)),
+  );
+  if (anchorOffset < 0 || leakOffset < 0) {
+    return false;
+  }
+  return leakBelongsToOtherConduit(
+    tokens,
+    start + anchorOffset,
+    start + leakOffset,
+    rule.maxDistance,
+    normalizedRuleWords(rule.competitors),
+    conduits,
+    normalizedRuleWords(rule.blockers),
+  );
 }
 
 export function detectEmergencyActions(text: string): EmergencyActionKey[] {
@@ -1999,7 +2331,15 @@ export function detectEmergencyActions(text: string): EmergencyActionKey[] {
     ];
     const hit = triggers.some((trigger) => {
       const phraseTokens = normalizePhraseTokens(trigger);
-      return phraseTokens.length > 0 && phraseMatchesTokens(tokens, phraseTokens);
+      if (phraseTokens.length === 0) {
+        return false;
+      }
+      if (key !== 'gasSmell') {
+        return phraseMatchesTokens(tokens, phraseTokens);
+      }
+      return phraseMatchStarts(tokens, phraseTokens).some(
+        (start) => !gasTriggerBelongsToOtherConduit(tokens, phraseTokens, start),
+      );
     });
     if (
       hit ||
