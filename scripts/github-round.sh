@@ -24,7 +24,7 @@ job_value() { # worker copy, name
     ROUND) [[ "$v" =~ ^[0-9]+$ ]] ;;
     PRODUCT) [[ "$v" =~ ^projects/[a-z0-9][a-z0-9-]{0,40}/product$ ]] ;;
     TESTER_DIR) [[ "$v" =~ ^[A-Za-z0-9._/-]*$ && "$v" != *..* && "$v" != /* ]] ;;
-    ATTEMPT|RESTARTS) [[ "$v" =~ ^[0-9]*$ ]] ;;
+    ATTEMPT|RESTARTS|GATE_RESTARTS) [[ "$v" =~ ^[0-9]*$ ]] ;;
     BASE) [[ "$v" =~ ^[0-9a-f]*$ ]] ;;
     *) [[ "$v" =~ ^[A-Za-z0-9._/:-]*$ ]] ;;
   esac || die "Bad $2 in job.env: '$v'"
@@ -221,6 +221,7 @@ run_next() { # worker copy, artifacts folder
   [ "$(job_value "$wt" WORKER 2>/dev/null)" != done ] || [ "$phase" = fresh ] || { echo final; return; }
   p="$(job_value "$wt" P)" && t="$(job_value "$wt" T)" && round="$(job_value "$wt" ROUND)" || { echo final; return; }
   att="$(job_value "$wt" ATTEMPT)"; att="${att:-1}"; rs="$(job_value "$wt" RESTARTS)"; rs="${rs:-0}"
+  local grs; grs="$(job_value "$wt" GATE_RESTARTS 2>/dev/null)"; grs="${grs:-0}"
   base="$(job_value "$wt" BASE)"; [ -n "$base" ] || base="$(git rev-parse HEAD~1)"
   # Which commit holds this attempt's work: the tester's (work plus its tests), else the worker's, else none.
   work=""
@@ -229,9 +230,14 @@ run_next() { # worker copy, artifacts folder
     work="$(cat "$f/WORK")"; [ ! -f "$f/work.bundle" ] || git fetch -q "$f/work.bundle" "$work" 2>/dev/null; break
   done
   if [ "$phase" != fresh ] && [ "$(cat "$in/worker/FINISHED" 2>/dev/null)" != true ]; then
-    [ "$rs" -lt 3 ] || { echo final; return; }
-    mode=restart; rs=$((rs + 1)); why="The run stopped or did not report back"
-    [ ! -s "$in/worker/GATE.md" ] || why="MISTAKES-CHECK.md did not pass the mistakes gate"
+    if [ -s "$in/worker/GATE.md" ]; then
+      # A gate restart has its own count (at most 2 a round), so it never uses up the restarts after a stopped run.
+      [ "$grs" -lt 2 ] || { echo final; return; }
+      mode=restart; grs=$((grs + 1)); why="MISTAKES-CHECK.md did not pass the mistakes gate"
+    else
+      [ "$rs" -lt 3 ] || { echo final; return; }
+      mode=restart; rs=$((rs + 1)); why="The run stopped or did not report back"
+    fi
     parent="${work:-$(git rev-parse HEAD~1)}"
   else
     local failed=""
@@ -304,10 +310,10 @@ run_next() { # worker copy, artifacts folder
     { head -n $((plan - 2)) "$tmp/clean.md"; cat "$tmp/section.md"; tail -n +$((plan - 1)) "$tmp/clean.md"; } > "$tmp/PROMPT.md"
   else { cat "$tmp/clean.md"; cat "$tmp/section.md"; } > "$tmp/PROMPT.md"; fi
   if [ -n "$esc" ]; then
-    git show HEAD:.handoff/job.env | grep -vE '^(ATTEMPT|RESTARTS|BASE|MODEL|VARIANT|ESCALATE|ESCALATE_VARIANT|WORKER|PHASE)=' > "$tmp/job.env"
+    git show HEAD:.handoff/job.env | grep -vE '^(ATTEMPT|RESTARTS|GATE_RESTARTS|BASE|MODEL|VARIANT|ESCALATE|ESCALATE_VARIANT|WORKER|PHASE)=' > "$tmp/job.env"
     { echo "MODEL=$esc"; echo "VARIANT=$escv"; echo "ESCALATED=yes"; } >> "$tmp/job.env"
-  else git show HEAD:.handoff/job.env | grep -vE '^(ATTEMPT|RESTARTS|BASE|WORKER|PHASE)=' > "$tmp/job.env"; fi
-  { echo "ATTEMPT=$att"; echo "RESTARTS=$rs"; echo "BASE=$base"
+  else git show HEAD:.handoff/job.env | grep -vE '^(ATTEMPT|RESTARTS|GATE_RESTARTS|BASE|WORKER|PHASE)=' > "$tmp/job.env"; fi
+  { echo "ATTEMPT=$att"; echo "RESTARTS=$rs"; echo "GATE_RESTARTS=$grs"; echo "BASE=$base"
     case "$mode" in
       fresh) echo "WORKER=done"; echo "PHASE=fresh" ;;
       attempt) [ "$phase" != fresh ] || echo "PHASE=afterfresh" ;;
@@ -337,9 +343,9 @@ run_next() { # worker copy, artifacts folder
   # The mistakes list goes with every attempt; the worker's MISTAKES-CHECK.md goes with a fix attempt (to update) and
   # with a gate restart, which also keeps its REPORT.md and LOGBOOK.md (only MISTAKES-CHECK.md needs work).
   git show HEAD:.handoff/MISTAKES-LIST.md > "$tmp/MISTAKES-LIST.md" 2>/dev/null || rm -f "$tmp/MISTAKES-LIST.md"
-  if [ "$mode" = attempt ] || { [ "$mode" = restart ] && [ -s "$in/worker/GATE.md" ]; }; then
-    cp "$in/worker/MISTAKES-CHECK.md" "$tmp/" 2>/dev/null || true
-    [ "$mode" = attempt ] || for f in REPORT.md LOGBOOK.md; do cp "$in/worker/$f" "$tmp/" 2>/dev/null || true; done
+  if [ "$mode" = attempt ] || [ "$mode" = restart ]; then
+    cp "$in/worker/MISTAKES-CHECK.md" "$tmp/" 2>/dev/null || git show HEAD:.handoff/MISTAKES-CHECK.md > "$tmp/MISTAKES-CHECK.md" 2>/dev/null || rm -f "$tmp/MISTAKES-CHECK.md"
+    [ "$mode" = restart ] && [ -s "$in/worker/GATE.md" ] && for f in REPORT.md LOGBOOK.md; do cp "$in/worker/$f" "$tmp/" 2>/dev/null || true; done
   fi
   for f in PROMPT.md job.env HISTORY.md FIX-NOTE.md LAST-CHECKS.md LAST-FINDINGS.md REPORT.md LOGBOOK.md CHANGED.txt MISTAKES-LIST.md MISTAKES-CHECK.md; do
     [ -f "$tmp/$f" ] || continue
@@ -442,13 +448,25 @@ if [ "$code" -eq 0 ] && [ -s "$out/REPORT.md" ] && [ -s "$out/LOGBOOK.md" ]; the
 # The mistakes gate (the owner's rule, 18 December 2026): a round whose prompt listed the mistakes to avoid must answer
 # every item in MISTAKES-CHECK.md. Missing, skipped or vague answers fail the round here, before the tester and the
 # checks; the automatic loop restarts the worker with the gate's problems (run_next).
-if [ "$(cat "$out/FINISHED")" = true ] && [ -s .handoff/MISTAKES-LIST.md ]; then
-  if gate="$(node "$tools/scripts/mistakes-gate.mjs" check .handoff/MISTAKES-LIST.md .handoff/MISTAKES-CHECK.md "$PRODUCT" 2>&1)"; then
+# The list is read from this attempt's start commit, never from the worker's copy (the worker could edit it).
+# The gate restarts the worker at most twice a round (GATE_RESTARTS, apart from the restarts after a stopped run); after
+# that the round goes on to the tester and the checks with GATE.md, and the review judges MISTAKES-CHECK.md.
+gatelist="$(mktemp)"
+if [ "$(cat "$out/FINISHED")" = true ] && git show "$before:.handoff/MISTAKES-LIST.md" > "$gatelist" 2>/dev/null && [ -s "$gatelist" ]; then
+  gate="$(node "$tools/scripts/mistakes-gate.mjs" check "$gatelist" .handoff/MISTAKES-CHECK.md "$PRODUCT" 2>&1)"; gcode=$?
+  grs="$(job_value "$wt" GATE_RESTARTS 2>/dev/null)"; grs="${grs:-0}"
+  if [ "$gcode" -eq 0 ]; then
     echo "Mistakes gate: passed. $gate" >> "$out/RUN.log"
+  elif [ "$gcode" -ne 1 ]; then
+    { echo "Mistakes gate: could not run (exit $gcode), so the round goes on; the review checks MISTAKES-CHECK.md."; echo "$gate" | head -n 5; } >> "$out/RUN.log"
+  elif [ "$grs" -ge 2 ]; then
+    { echo "# Mistakes gate: FAILED (again, after 2 gate restarts)"; echo; echo "The round went on to the tester and the checks. The review must judge MISTAKES-CHECK.md against these problems:"; echo; echo "$gate"; } > "$out/GATE.md"
+    { echo "Mistakes gate: FAILED again after 2 gate restarts ($(grep -c '^- ' <<< "$gate") problem(s)). The tester and the checks run; the review judges it."; echo "$gate" | head -n 20; } >> "$out/RUN.log"
   else
     { echo "# Mistakes gate: FAILED"; echo; echo "MISTAKES-CHECK.md did not pass, so the tester and the checks did not run:"; echo; echo "$gate"; } > "$out/GATE.md"
     { echo "Mistakes gate: FAILED ($(grep -c '^- ' <<< "$gate") problem(s)). The tester and the checks do not run."; echo "$gate" | head -n 20; } >> "$out/RUN.log"
     echo false > "$out/FINISHED"
   fi
 fi
+rm -f "$gatelist"
 exit 0

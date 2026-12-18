@@ -33,8 +33,8 @@ const STOP = new Set(('a an the this that these those it its is are was were be 
   'any all every each my our we i you there here as at by with from so do does did done has have had applies apply ' +
   'applicable relevant task tasks round item items mistake mistakes yes ok okay n/a na none followed avoided checked ' +
   'see above same also only just').split(' '));
-const VAGUE = /\b(see above|same as (above|before|m\d+|r\d+)|as above|ditto|etc\.?$|tbd|todo|to do|will check|not needed)\b/i;
-const PATH = /(?:^|[\s`'"(\[])((?:[\w@.()[\]-]+\/)+[\w@.()[\]-]+\.[a-z]{1,5})(?::\d+)?/gi;
+const VAGUE = /\b(see above|same as (above|before|m\d+|r\d+)|as above|ditto|tbd|todo|will check later)\b|^\W*etc\W*$/i;
+const PATH = /(?:^|[\s`'"(\[])(\/?(?:[\w@.()[\]-]+\/)+[\w@.()[\]-]+\.[a-z]{1,5})(?::\d+)?/gi;
 
 const contentWords = (t) => t.toLowerCase().replace(/[`*_|]/g, ' ').split(/[^\p{L}\p{N}/.-]+/u)
   .filter((w) => w.length > 1 && !STOP.has(w));
@@ -46,7 +46,9 @@ export function checkAnswers(listText, checkText, productDir) {
   if (!ids.length) return ['MISTAKES-LIST.md has no items, so nothing can be checked (a workflow problem, not yours).'];
   const rows = new Map(); const problems = []; const seenText = new Map();
   for (const line of checkText.split('\n')) {
-    const cells = line.split('|').map((c) => c.trim());
+    let cells = line.split('|').map((c) => c.trim().replace(/^[*`]+|[*`]+$/g, ''));
+    // A row may lack its leading pipe ("M3 | avoided | ..."): line the cells up as if it had one.
+    if (/^[MR]\d+$/i.test(cells[0])) cells = ['', ...cells, ''];
     if (cells.length < 4 || !/^[MR]\d+$/i.test(cells[1])) continue;
     const id = cells[1].toUpperCase(); const status = cells[2].toLowerCase().replace(/[*`.]/g, '').trim();
     const why = cells.slice(3, -1).join(' | ').trim() || cells[3];
@@ -67,7 +69,7 @@ export function checkAnswers(listText, checkText, productDir) {
     }
     if (words.length < 4) { problems.push(`${id}: "avoided" needs a short sentence of proof. Got: "${why.slice(0, 60)}".`); continue; }
     const paths = citedPaths(why);
-    const real = paths.filter((p) => existsSync(join(productDir, p.replace(/^projects\/[^/]+\/product\//, ''))));
+    const real = paths.filter((p) => existsSync(join(productDir, p.replace(/^.*?\/product\//, '').replace(/^projects\/[^/]+\/product\//, ''))));
     const ranChecks = /\bwf-check\b/i.test(why) && /\bpass(ed|es)?\b/i.test(why);
     if (!real.length && !ranChecks) {
       problems.push(paths.length

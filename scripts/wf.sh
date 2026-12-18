@@ -410,8 +410,8 @@ mistakes_end() { # the numbered list
   local here="$WT"; command -v cygpath >/dev/null && here="$(cygpath -m "$WT")"
   echo; echo "---"; echo "# MISTAKES EARLIER TASKS MADE, AGAIN: CHECK YOUR WORK AGAINST EVERY ONE BEFORE YOU FINISH"; echo
   echo "$1"
-  echo; echo "# MISTAKES-CHECK.md: REQUIRED, CHECKED BEFORE THE TESTER"
-  echo "Before you finish, save $here/.handoff/MISTAKES-CHECK.md next to REPORT.md and LOGBOOK.md. A gate reads it as soon as you stop: if it is missing, skips an item, or an answer is vague, the round fails and goes back to you before the tester or the checks run."
+  echo; echo "# MISTAKES-CHECK.md: REQUIRED, CHECKED BEFORE THE TESTER (ON GITHUB) OR BY THE REVIEWER"
+  echo "Before you finish, save $here/.handoff/MISTAKES-CHECK.md next to REPORT.md and LOGBOOK.md. On GitHub a gate reads it as soon as you stop: if it is missing, skips an item, or an answer is vague, the round fails and goes back to you before the tester or the checks run. Elsewhere the reviewer checks it the same way."
   echo "One table row for EVERY item above, by its id, in this form:"
   echo; echo "| Item | Status | Proof or reason |"; echo "|---|---|---|"
   echo "| M1 | avoided | tests/e2e/expert.spec.ts: every locator uses getByRole or a test id scoped to its form; no fixed waits; wf-check run 4 passed the browser tests |"
@@ -1217,7 +1217,9 @@ guard_flags() { # repo, base commit, new commit, product path (projects/<p>/prod
 cmd_habits-baseline() { # repo, product path (projects/<p>/product), output file
   [ $# -eq 3 ] || die "Usage: habits-baseline <repo> <product path> <output file>"
   local tmp; tmp="$(mktemp -d)"
-  git -C "$1" fetch -q --depth=1 origin main 2>/dev/null && git -C "$1" archive FETCH_HEAD -- "$2" 2>/dev/null | tar -x -C "$tmp" 2>/dev/null &&
+  # A shallow fetch only in a shallow copy (GitHub's), so the computer's full copy never becomes shallow.
+  local depth=""; [ "$(git -C "$1" rev-parse --is-shallow-repository 2>/dev/null)" = true ] && depth=--depth=1
+  git -C "$1" fetch -q $depth origin main 2>/dev/null && git -C "$1" archive FETCH_HEAD -- "$2" 2>/dev/null | tar -x -C "$tmp" 2>/dev/null &&
     [ -d "$tmp/$2" ] && node "$ROOT/scripts/habit-checks.mjs" baseline "$tmp/$2" > "$3" 2>/dev/null
   local code=$?; rm -rf "$tmp"
   [ "$code" -eq 0 ] && say "Habit checks: compared with main's product." || { rm -f "$3"; say "Habit checks: main could not be read; using the project's HABITS-BASELINE.txt."; }
@@ -1269,6 +1271,9 @@ cmd_precheck() {
   here="$WT"; command -v cygpath >/dev/null && here="$(cygpath -m "$WT")"
   out="$WT_ROOT/precheck-$$"; mkdir -p "$out"
   say "$P/$T round $ROUND: checking the worker's copy"
+  # The habit checks count only what this task adds to main's product, as on GitHub.
+  cmd_habits-baseline "$ROOT" "$PRODUCT" "$out/habits-baseline.txt" >/dev/null 2>&1 || true
+  [ ! -s "$out/habits-baseline.txt" ] || export WF_HABITS_BASELINE="$out/habits-baseline.txt"
   run_checks "$dir" "$out" "$here"; code=$?
   [ "$code" -eq 2 ] && die "Nothing was checked."
   [ "$code" -eq 0 ] || failed=1

@@ -18,7 +18,8 @@ import { execFile } from 'node:child_process';
 
 const CODE = /\.(ts|tsx|js|jsx|mjs|cjs)$/;
 const TEXT = /\.(ts|tsx|js|jsx|mjs|cjs|json|md|mdx|ya?ml|txt|html)$/;
-const LIMIT_CODE = 400; const LIMIT_TEST = 600; const GROW = 20;
+const LIMIT_CODE = 400; const LIMIT_TEST = 600; const GROW = 20; const GROW_MAX = 100;
+const WF_OK = /wf-ok:\s*\S+(\s+\S+){3,}/;
 const SKIP_DIRS = new Set(['node_modules', '.next', '.git', 'coverage', 'playwright-report', 'test-results', 'dist', 'build']);
 
 function walk(dir, root, out = []) {
@@ -40,13 +41,15 @@ function emptyCatches(text) {
   const block = /\bcatch\s*(\([^()]*\))?\s*\{((?:\s|\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)*)\}/g;
   let m;
   while ((m = block.exec(text))) {
-    if (/wf-ok:\s*\S+(\s+\S+){3,}/.test(m[2])) continue;
+    if (WF_OK.test(m[2])) continue;
     hits.push({ line: lineOf(text, m.index), what: m[2].trim() ? 'a catch block with only a comment in it (the error is lost)' : 'an empty catch block (the error is lost)' });
   }
-  const arrow = /\.catch\(\s*(?:\(\s*\w*\s*\)|\w+)\s*=>\s*(?:\{\s*\}|undefined|null|void 0|false|\[\]|'')\s*\)/g;
+  const body = '(?:\\{(?:\\s|\\/\\/[^\\n]*\\n|\\/\\*[\\s\\S]*?\\*\\/)*\\}|undefined|null|void 0|false|\\[\\]|\'\')';
+  const arrow = new RegExp(`\\.catch\\(\\s*(?:(?:\\(\\s*(?:\\w+(?:\\s*:\\s*\\w+)?)?\\s*\\)|\\w+)\\s*=>\\s*${body}|function\\s*\\w*\\s*\\(\\s*\\w*\\s*\\)\\s*\\{\\s*\\})\\s*\\)`, 'g');
+  const lines = text.split('\n');
   while ((m = arrow.exec(text))) {
-    const ln = lineOf(text, m.index); const lines = text.split('\n');
-    if (/wf-ok:\s*\S+(\s+\S+){3,}/.test(`${lines[ln - 2] || ''}\n${lines[ln - 1] || ''}`)) continue;
+    const ln = lineOf(text, m.index);
+    if (WF_OK.test(`${lines[ln - 2] || ''}\n${m[0]}`)) continue;
     hits.push({ line: ln, what: `${m[0].slice(0, 40)} swallows the error with no log` });
   }
   return hits;
@@ -54,9 +57,12 @@ function emptyCatches(text) {
 
 function e2eWaits(text) {
   const hits = []; const re = /\.reload\s*\(|\bwaitForTimeout\s*\(|\bsetTimeout\s*\(|\.goto\(\s*page\.url\(\)\s*\)/g; let m;
+  const lines = text.split('\n');
   while ((m = re.exec(text))) {
+    // A wait that is part of what the test sets up (a slow network in page.route) can carry "wf-ok: <reason>".
+    const ln = lineOf(text, m.index); if (WF_OK.test(`${lines[ln - 2] || ''}\n${lines[ln - 1] || ''}`)) continue;
     const what = /reload|goto/.test(m[0]) ? 'a page reload in a browser test (it hides a screen that does not update by itself)' : 'a fixed wait in a browser test (wait for the state you need instead)';
-    hits.push({ line: lineOf(text, m.index), what });
+    hits.push({ line: ln, what });
   }
   return hits;
 }
@@ -68,6 +74,8 @@ function urls(text) {
     if (/\$\{|\{\{|\{/.test(u)) continue;
     let host; try { host = new URL(u).hostname; } catch { continue; }
     if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$|(^|\.)example\.(com|org|net)$|(^|\.)w3\.org$|(^|\.)schema\.org$/.test(host)) continue;
+    // Addresses the app calls (AI and other APIs) are not links for people to open.
+    if (/^(api|generativelanguage)\./.test(host) || /^\/(v\d+|api)(\/|$)/.test(new URL(u).pathname)) continue;
     out.push({ url: u, line: lineOf(text, m.index) });
   }
   return out;
@@ -125,8 +133,11 @@ async function check(product, withLinks) {
   for (const [f, n] of s.size) {
     const lim = isTest(f) ? LIMIT_TEST : LIMIT_CODE; const old = b.size.get(f);
     if (n <= lim) continue;
-    if (old === undefined) fails.push(`${f}:1: ${n} lines, over the limit of ${lim}. Split it into smaller files, each with one job.`);
-    else if (n > old + GROW) fails.push(`${f}:1: ${n} lines; it already had ${old} (over the limit of ${lim}) and may grow by ${GROW} at most. Move a part with one job into a new file.`);
+    // The senior tester's own files: the worker may not split them, so they are for the review to judge.
+    const out = /(^|\/)senior\//.test(f) ? notes : fails;
+    if (old === undefined) out.push(`${f}:1: ${n} lines, over the limit of ${lim}. Split it into smaller files, each with one job.`);
+    else if (n > old + GROW_MAX) fails.push(`${f}:1: ${n} lines; it already had ${old} (over the limit of ${lim}) and grew by more than ${GROW_MAX}. Move the new part, with its one job, into a new file.`);
+    else if (n > old + GROW) notes.push(`${f}:1: grew from ${old} to ${n} lines (over the limit of ${lim}); the review judges whether a part should move to its own file.`);
   }
   for (const kind of ['catch', 'wait']) {
     for (const [f, hits] of s[kind]) {
@@ -139,11 +150,13 @@ async function check(product, withLinks) {
     }
   }
   if (withLinks) {
-    const uniq = new Map(); for (const l of s.links) if (!uniq.has(l.url)) uniq.set(l.url, l);
+    // Links main already had are not fetched again on every run (the review hears about a dead one from the owner).
+    const uniq = new Map(); for (const l of s.links) if (!uniq.has(l.url) && !b.link.has(l.url)) uniq.set(l.url, l);
     const list = [...uniq.values()]; const results = [];
     for (let i = 0; i < list.length; i += 8) results.push(...await Promise.all(list.slice(i, i + 8).map(async (l) => ({ l, r: await checkLink(l.url) }))));
+    // Every address gave no answer: if a well-known site does not answer either, there is no network here.
     const all0 = results.length > 0 && results.every(({ r }) => r.dead && /no answer/.test(r.why));
-    if (all0 && results.length > 2) {
+    if (all0 && (await curl('https://github.com/')).code === 0) {
       const msg = 'the outside-link check could not reach any address (no network?), so links were not checked';
       if (process.env.GITHUB_ACTIONS === 'true') fails.push(`(links):1: ${msg}.`); else notes.push(msg);
     } else {

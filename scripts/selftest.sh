@@ -161,7 +161,11 @@ sed 's/| .* |$/| The same words copied into every single row here |/; 1,2s/.*//'
 echo false > "$lp/in/worker/FINISHED"; printf '# Mistakes gate: FAILED\n\n- M2: missing. Every item needs its own row.\n' > "$lp/in/worker/GATE.md"
 echo "| M1 | avoided | x |" > "$lp/in/worker/MISTAKES-CHECK.md"; echo r > "$lp/in/worker/REPORT.md"; echo l > "$lp/in/worker/LOGBOOK.md"
 ( cd "$lp/wt" && mkdir -p .handoff && echo "M1. One." > .handoff/MISTAKES-LIST.md )
-ok "gate: a failed gate restarts the worker with its problems" '[ "$(loopnext 1 "ESCALATE_AFTER=2\n")" = continued ] && b=cloud/demo/09-i/r1-a1/start && git --git-dir="$lp/o.git" show $b:.handoff/PROMPT.md | grep -q "DID NOT PASS THE GATE" && git --git-dir="$lp/o.git" show $b:.handoff/PROMPT.md | grep -q "^- M2: missing" && for f in MISTAKES-CHECK.md MISTAKES-LIST.md REPORT.md LOGBOOK.md; do git --git-dir="$lp/o.git" cat-file -e $b:.handoff/$f || exit 1; done'
+ok "gate: a failed gate restarts the worker with its problems" '[ "$(loopnext 1 "ESCALATE_AFTER=2\nRESTARTS=3\n")" = continued ] && b=cloud/demo/09-i/r1-a1/start && git --git-dir="$lp/o.git" show $b:.handoff/PROMPT.md | grep -q "DID NOT PASS THE GATE" && git --git-dir="$lp/o.git" show $b:.handoff/PROMPT.md | grep -q "^- M2: missing" && for f in MISTAKES-CHECK.md MISTAKES-LIST.md REPORT.md LOGBOOK.md; do git --git-dir="$lp/o.git" cat-file -e $b:.handoff/$f || exit 1; done'
+ok "gate: gate restarts have their own count" 'git --git-dir="$lp/o.git" show cloud/demo/09-i/r1-a1/start:.handoff/job.env | grep -qx GATE_RESTARTS=1 && git --git-dir="$lp/o.git" show cloud/demo/09-i/r1-a1/start:.handoff/job.env | grep -qx RESTARTS=3'
+ok "gate: after 2 gate restarts the loop stops restarting for the gate" '[ "$(loopnext 1 "ESCALATE_AFTER=2
+GATE_RESTARTS=2
+")" = final ]'
 rm -f "$lp/in/worker/GATE.md"; echo true > "$lp/in/worker/FINISHED"
 # The habit checks (the owner's rule, 18 December 2026): only what is new counts.
 hb="$T/.wt/habits"; mkdir -p "$hb/p/src" "$hb/p/tests/e2e"
@@ -174,7 +178,9 @@ ok "habits: each problem is named, a wf-ok catch is not" 'habits; [ "$(grep -c "
 printf 'size | src/big.ts | 395\ncatch | src/c.ts | 1\nwait | tests/e2e/a.spec.ts | 1\n' > "$hb/HABITS-BASELINE.txt"
 ok "habits: what the product already had does not count" 'habits'
 { for i in $(seq 1 30); do echo "export const b$i = $i;"; done; } >> "$hb/p/src/big.ts"
-no "habits: a listed large file may not grow by more than 20 lines" 'habits'
+ok "habits: a listed large file that grows by 21 to 100 lines gets a note" 'habits; grep -q "^note: src/big.ts" "$hb/out"'
+{ for i in $(seq 1 80); do echo "export const c$i = $i;"; done; } >> "$hb/p/src/big.ts"
+no "habits: a listed large file may not grow by more than 100 lines" 'habits'
 
 echo; echo "$pass passed, $fail failed"; [ "$fail" -gt 0 ] && { cat projects/demo/STATUS.md; git log --oneline | head -40; git status --short; }
 [ "$fail" -eq 0 ]
