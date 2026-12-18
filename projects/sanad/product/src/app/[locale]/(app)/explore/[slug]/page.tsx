@@ -13,6 +13,8 @@ import { routing } from '@/i18n/routing';
 import { CourseCard } from '@/modules/academy/components/CourseCard';
 import { listCourses } from '@/modules/academy/service';
 import { getCategoryDetail } from '@/modules/categories/service';
+import { TryExamples } from '@/modules/examples/components/TryExamples';
+import { listExamples } from '@/modules/examples/service';
 import { ProjectCard } from '@/modules/projects/components/ProjectCard';
 import { listProjects } from '@/modules/projects/service';
 import { requirePageUser } from '@/server/auth';
@@ -65,6 +67,12 @@ export default async function ExploreCategoryPage({
           <span>{t('startInField')}</span>
         </LinkButton>
       </div>
+
+      <TryExamples
+        locale={pageLocale}
+        examples={listExamples(pageLocale, detail.category.slug)}
+        variant="category"
+      />
 
       {detail.children.length > 0 ? (
         <Section id="explore-subcategories" title={t('subcategoriesTitle')}>

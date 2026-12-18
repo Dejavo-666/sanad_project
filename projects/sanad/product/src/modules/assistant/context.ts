@@ -12,6 +12,7 @@ import { getDb, type Db } from '@/db/client';
 import {
   checklistItems,
   conversations,
+  farmDesigns,
   guideProgress,
   guides,
   messages,
@@ -28,6 +29,7 @@ import { factsToAllowed, listFacts } from '@/modules/claims/facts';
 import { extractAllowedNumbers, type AllowedNumber } from '@/modules/claims/scan';
 import { normalizeUnit } from '@/modules/claims/units';
 import type { FactView } from '@/modules/claims/types';
+import { designAllowedNumbers, designGuideText } from '@/modules/farm/design';
 import { searchPassages } from '@/modules/documents/service';
 import type { Passage } from '@/modules/documents/types';
 import { toGuideView } from '@/modules/guides/compose';
@@ -148,6 +150,8 @@ export type AssistantContext = {
   photos: AssistantContextPhotos;
   imageUploadIds: string[];
   allowedNumbers: AllowedNumber[];
+  /** Calculated farm design (pipe sizes, flows, zones, materials) for farm projects, else ''. */
+  farmDesignText: string;
   failedAttempts: number;
   safetyChecks: AssistantContextSafetyCheck[];
   physicalChecks: string[];
@@ -389,6 +393,33 @@ export function buildAssistantAllowedNumbers(
     }
   }
   return allowed;
+}
+
+async function loadFarmDesignForAssistant(
+  db: Db,
+  projectId: string,
+): Promise<{ allowed: AllowedNumber[]; text: string }> {
+  try {
+    const [row] = await db
+      .select({ result: farmDesigns.result })
+      .from(farmDesigns)
+      .where(eq(farmDesigns.projectId, projectId))
+      .orderBy(desc(farmDesigns.version), desc(farmDesigns.updatedAt))
+      .limit(1);
+    if (!row) {
+      return { allowed: [], text: '' };
+    }
+    return {
+      allowed: designAllowedNumbers(row.result),
+      text: designGuideText(row.result),
+    };
+  } catch (error) {
+    logEvent('warn', 'assistant.farm_design_failed', {
+      projectId,
+      reason: error instanceof Error ? error.name : 'unknown',
+    });
+    return { allowed: [], text: '' };
+  }
 }
 
 async function loadUserLocale(
@@ -805,6 +836,21 @@ export async function loadAssistantContext(
       ...userTexts,
     ],
   );
+  // Projects with a calculated farm design (task 19): the assistant sees the
+  // design and may use its numbers (our own tested calculation), as the guide
+  // writer does.
+  const farmDesign = await loadFarmDesignForAssistant(db, projectId);
+  const allowedKeys = new Set(
+    allowedNumbers.map((entry) => `${entry.unit}:${entry.value}`),
+  );
+  for (const entry of farmDesign.allowed) {
+    const unit = normalizeUnit(entry.unit) ?? entry.unit;
+    const key = `${unit}:${entry.value}`;
+    if (unit && Number.isFinite(entry.value) && !allowedKeys.has(key)) {
+      allowedKeys.add(key);
+      allowedNumbers.push({ value: entry.value, unit, source: 'calculated' });
+    }
+  }
 
   const context: AssistantContext = {
     projectId: project.id,
@@ -844,6 +890,7 @@ export async function loadAssistantContext(
     },
     imageUploadIds,
     allowedNumbers,
+    farmDesignText: farmDesign.text,
     failedAttempts,
     safetyChecks,
     physicalChecks,
@@ -1038,6 +1085,13 @@ export function renderAssistantContextText(context: AssistantContext): string {
       3_000,
     ),
   );
+
+  if (context.farmDesignText.trim().length > 0) {
+    push(
+      '3a. Calculated farm design (our own tested calculation; its numbers may be used and are labelled Calculated)',
+      clipText(context.farmDesignText, 4_000),
+    );
+  }
 
   push(
     '4. Verified facts (only these fact ids may be referenced)',

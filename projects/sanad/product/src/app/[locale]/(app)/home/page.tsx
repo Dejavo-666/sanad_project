@@ -18,6 +18,8 @@ import {
   listTopCategories,
   orderCategoriesByInterests,
 } from '@/modules/categories/service';
+import { TryExamples } from '@/modules/examples/components/TryExamples';
+import { listExamples } from '@/modules/examples/service';
 import { HomeSearchBar } from '@/modules/home/components/HomeSearchBar';
 import { CommunitySlot } from '@/modules/home/components/slots/CommunitySlot';
 import { LessonsSlot } from '@/modules/home/components/slots/LessonsSlot';
@@ -108,6 +110,14 @@ export default async function HomePage({ params }: HomePageProps) {
             </ol>
           </CardContent>
         </Card>
+      ) : null}
+
+      {firstTime ? (
+        <TryExamples
+          locale={pageLocale}
+          examples={listExamples(pageLocale)}
+          variant="home"
+        />
       ) : (
         <Section
           id="home-continue"
