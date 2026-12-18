@@ -1,6 +1,6 @@
 # sanad: status
 
-**25 of 65 tasks approved.** Updated 2026-12-18 04:44.
+**25 of 65 tasks approved.** Updated 2026-12-18 04:47.
 
 ## Now
 
@@ -34,7 +34,7 @@
 | [14-guide-engine](tasks/14-guide-engine/BRIEF.md) Guide engine: complete project plans | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 4 | [round 4](tasks/14-guide-engine/round-4/REPORT.md) | [round 4](tasks/14-guide-engine/round-4/REVIEW.md) | `a3bbde7` |
 | [15-workspace](tasks/15-workspace/BRIEF.md) Project workspace: follow the guide step by step | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/15-workspace/round-3/REPORT.md) | [round 3](tasks/15-workspace/round-3/REVIEW.md) | `18126ff` |
 | [16-visuals](tasks/16-visuals/BRIEF.md) Pictures for every step | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/16-visuals/round-3/REPORT.md) | [round 3](tasks/16-visuals/round-3/REVIEW.md) | `e85716f` |
-| [17-live-assistant](tasks/17-live-assistant/BRIEF.md) Live help during a step | Waiting for review | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/17-live-assistant/round-1/REPORT.md) | - | `6573983` |
+| [17-live-assistant](tasks/17-live-assistant/BRIEF.md) Live help during a step | Waiting for review | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/17-live-assistant/round-1/REPORT.md) | [round 1](tasks/17-live-assistant/round-1/REVIEW.md) | `6573983` |
 | [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/18-records-memory/round-2/REPORT.md) | [round 2](tasks/18-records-memory/round-2/REVIEW.md) | `7e17f02` |
 | [19-irrigation](tasks/19-irrigation/BRIEF.md) Farm planner and irrigation design | Waiting for review | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/19-irrigation/round-1/REPORT.md) | - | `e321e68` |
 | [20-five-industries](tasks/20-five-industries/BRIEF.md) Five industries, proven from start to finish | Not started | - | 0 | - | - |  |
