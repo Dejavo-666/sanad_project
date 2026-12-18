@@ -5,6 +5,7 @@ import { getDb, type Db } from '@/db/client';
 import {
   categories,
   conversations,
+  farmDesigns,
   jobs,
   messages,
   projects,
@@ -12,6 +13,7 @@ import {
   type LocaleCode,
   type ProjectKind,
 } from '@/db/schema';
+import { designAllowedNumbers } from '@/modules/farm/design';
 import { getAuthSecret } from '@/lib/env';
 import { AppError, isAppError } from '@/lib/errors';
 import {
@@ -1041,6 +1043,30 @@ export async function getConversationContext(
         seenAllowed.add(key);
         allowedNumbers.push(item);
       }
+    }
+  }
+
+  // A linked farm design contributes its calculated values (source 'calculated')
+  // to the answer claim check, so the assistant can quote them without masking.
+  if (conv.projectId) {
+    try {
+      const [farmRow] = await db
+        .select({ result: farmDesigns.result })
+        .from(farmDesigns)
+        .where(eq(farmDesigns.projectId, conv.projectId))
+        .orderBy(desc(farmDesigns.version), desc(farmDesigns.updatedAt))
+        .limit(1);
+      if (farmRow) {
+        for (const item of designAllowedNumbers(farmRow.result)) {
+          const key = `${item.unit}:${item.value}`;
+          if (!seenAllowed.has(key)) {
+            seenAllowed.add(key);
+            allowedNumbers.push(item);
+          }
+        }
+      }
+    } catch {
+      // Missing or unreadable farm design never blocks the assistant.
     }
   }
 

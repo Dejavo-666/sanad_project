@@ -48,7 +48,7 @@ const FILLED_SECTIONS = {
   guide: false, // task 15-workspace
   assistant: false, // task 17-live-assistant
   record: false, // task 18-records-memory
-  farm: false, // task 19-irrigation
+  farm: true, // task 19-irrigation
 } as const;
 
 type ProjectPageProps = {
@@ -93,7 +93,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const expertEnabled =
     NAV_ITEMS.find((item) => item.key === 'expert')?.enabled === true;
 
-  const anySectionFilled = Object.values(FILLED_SECTIONS).some(Boolean);
+  const anySectionFilled =
+    FILLED_SECTIONS.identification ||
+    FILLED_SECTIONS.documents ||
+    FILLED_SECTIONS.safety ||
+    FILLED_SECTIONS.guide ||
+    FILLED_SECTIONS.assistant ||
+    FILLED_SECTIONS.record ||
+    (isAgriculture && FILLED_SECTIONS.farm);
   const statusTone = PROJECT_STATUS_TONES[project.status];
 
   return (

@@ -5,12 +5,14 @@ import { getDb, type Db } from '@/db/client';
 import {
   documentPages,
   documents,
+  farmDesigns,
   guides,
   projects,
   userProfiles,
   type LocaleCode,
   type RiskLevel,
 } from '@/db/schema';
+import { designAllowedNumbers } from '@/modules/farm/design';
 import { AppError, isAppError } from '@/lib/errors';
 import {
   extractAllowedNumbers,
@@ -562,6 +564,7 @@ function allowedNumbersForGuide(
   facts: readonly FactRowView[],
   measurements: readonly MeasurementView[],
   project: typeof projects.$inferSelect,
+  farmAllowed: readonly AllowedNumber[] = [],
 ): AllowedNumber[] {
   const allowed: AllowedNumber[] = [];
   const seen = new Set<string>();
@@ -579,6 +582,10 @@ function allowedNumbersForGuide(
       allowed.push({ value: entry.value, unit: normalizedUnit, source: entry.source });
     }
   };
+
+  for (const entry of farmAllowed) {
+    add(entry);
+  }
 
   for (const entry of factsToAllowed(
     facts.map((fact) => ({
@@ -605,6 +612,30 @@ function allowedNumbersForGuide(
     add(entry);
   }
   return allowed;
+}
+
+async function loadFarmAllowedNumbers(
+  db: Db,
+  projectId: string,
+): Promise<AllowedNumber[]> {
+  try {
+    const [row] = await db
+      .select({ result: farmDesigns.result })
+      .from(farmDesigns)
+      .where(eq(farmDesigns.projectId, projectId))
+      .orderBy(desc(farmDesigns.version), desc(farmDesigns.updatedAt))
+      .limit(1);
+    if (!row) {
+      return [];
+    }
+    return designAllowedNumbers(row.result);
+  } catch (error) {
+    logEvent('warn', 'guide.farm_allowed_numbers_failed', {
+      projectId,
+      reason: error instanceof Error ? error.name : 'unknown',
+    });
+    return [];
+  }
 }
 
 function normalizePlan(raw: unknown): GuidePlan {
@@ -1221,6 +1252,7 @@ async function executeGuideGeneration(
   });
   const existingFacts = await loadEffectiveFacts(db, projectId, docs, doubt);
   const existingMeasurements = await loadGuideMeasurements(db, projectId);
+  const farmAllowed = await loadFarmAllowedNumbers(db, projectId);
 
   let userHistoryText = '';
   try {
@@ -1356,6 +1388,7 @@ async function executeGuideGeneration(
               existingFacts,
               existingMeasurements,
               projectRow,
+              farmAllowed,
             ),
             topics: [],
             ai,
@@ -1520,7 +1553,12 @@ async function executeGuideGeneration(
       resumeDirty = true;
     }
     const measurements = await loadGuideMeasurements(db, projectId);
-    const allowed = allowedNumbersForGuide(facts, measurements, projectRow);
+    const allowed = allowedNumbersForGuide(
+      facts,
+      measurements,
+      projectRow,
+      farmAllowed,
+    );
 
     await handle.setProgress(38, 'facts');
     await handle.setProgress(42, 'write');

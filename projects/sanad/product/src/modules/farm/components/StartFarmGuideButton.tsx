@@ -1,0 +1,135 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
+import { Button, LinkButton, Notice } from '@/components/ui';
+import type { LocaleCode } from '@/db/schema';
+import { useJob } from '@/lib/use-job';
+
+export type StartFarmGuideButtonProps = {
+  projectId: string;
+  locale: LocaleCode;
+  activeGuide?: { id: string; version: number } | null;
+};
+
+export function StartFarmGuideButton({
+  projectId,
+  locale,
+  activeGuide = null,
+}: StartFarmGuideButtonProps) {
+  const t = useTranslations('farm');
+  const [jobId, setJobId] = useState<string | null>(null);
+  const [starting, setStarting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [guideId, setGuideId] = useState<string | null>(activeGuide?.id ?? null);
+  const handledJobRef = useRef<string | null>(null);
+  const job = useJob<{ guideId?: string }>(jobId);
+
+  useEffect(() => {
+    if (!jobId || (job.status !== 'done' && job.status !== 'failed')) {
+      return;
+    }
+    const key = `${jobId}:${job.status}:${job.error ?? ''}`;
+    if (handledJobRef.current === key) {
+      return;
+    }
+    handledJobRef.current = key;
+    const timer = window.setTimeout(() => {
+      if (job.status === 'done') {
+        if (job.result?.guideId) {
+          setGuideId(job.result.guideId);
+        }
+        setStarting(false);
+        setError(null);
+        setJobId(null);
+        return;
+      }
+      setStarting(false);
+      setError(t('result.guideError'));
+      setJobId(null);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [jobId, job.status, job.error, job.result, t]);
+
+  const startGuide = async () => {
+    if (starting || jobId !== null) {
+      return;
+    }
+    setError(null);
+    setStarting(true);
+    try {
+      const response = await fetch(
+        `/api/projects/${encodeURIComponent(projectId)}/guides`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-locale': locale,
+          },
+          body: JSON.stringify({}),
+        },
+      );
+      let payload: { jobId?: string; error?: { message?: string } } = {};
+      try {
+        payload = (await response.json()) as typeof payload;
+      } catch {
+        payload = {};
+      }
+      if (!response.ok) {
+        setError(payload.error?.message ?? t('result.guideError'));
+        setStarting(false);
+        return;
+      }
+      if (payload.jobId) {
+        handledJobRef.current = null;
+        setJobId(payload.jobId);
+      } else {
+        setStarting(false);
+      }
+    } catch {
+      setError(t('result.guideError'));
+      setStarting(false);
+    }
+  };
+
+  const busy =
+    starting ||
+    (jobId !== null &&
+      (job.status === null || job.status === 'queued' || job.status === 'running'));
+
+  if (guideId) {
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        <LinkButton
+          href={`/projects/${projectId}/guide`}
+          variant="action"
+          size="lg"
+          data-testid="farm-open-guide"
+        >
+          {t('result.openGuide')}
+        </LinkButton>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col items-start gap-3">
+      {error ? (
+        <div data-testid="farm-guide-error">
+          <Notice tone="danger" live>
+            {error}
+          </Notice>
+        </div>
+      ) : null}
+      <Button
+        variant="action"
+        size="lg"
+        loading={busy}
+        onClick={() => void startGuide()}
+        data-testid="farm-start-guide"
+      >
+        {busy ? t('result.startingGuide') : t('result.startGuide')}
+      </Button>
+    </div>
+  );
+}
