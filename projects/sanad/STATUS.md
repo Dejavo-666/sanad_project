@@ -1,6 +1,6 @@
 # sanad: status
 
-**27 of 65 tasks approved.** Updated 2026-12-18 05:28.
+**27 of 65 tasks approved.** Updated 2026-12-18 05:31.
 
 ## Now
 
@@ -34,7 +34,7 @@
 | [16-visuals](tasks/16-visuals/BRIEF.md) Pictures for every step | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/16-visuals/round-3/REPORT.md) | [round 3](tasks/16-visuals/round-3/REVIEW.md) | `e85716f` |
 | [17-live-assistant](tasks/17-live-assistant/BRIEF.md) Live help during a step | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/17-live-assistant/round-2/REPORT.md) | [round 2](tasks/17-live-assistant/round-2/REVIEW.md) | `5626dc7` |
 | [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/18-records-memory/round-2/REPORT.md) | [round 2](tasks/18-records-memory/round-2/REVIEW.md) | `7e17f02` |
-| [19-irrigation](tasks/19-irrigation/BRIEF.md) Farm planner and irrigation design | Waiting for review | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/19-irrigation/round-2/REPORT.md) | [round 1](tasks/19-irrigation/round-1/REVIEW.md) | `bcb9e40` |
+| [19-irrigation](tasks/19-irrigation/BRIEF.md) Farm planner and irrigation design | Waiting for review | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/19-irrigation/round-2/REPORT.md) | [round 2](tasks/19-irrigation/round-2/REVIEW.md) | `bcb9e40` |
 | [20-five-industries](tasks/20-five-industries/BRIEF.md) Five industries, proven from start to finish | Not started | - | 0 | - | - |  |
 | [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | Not started | - | 0 | - | - |  |
 | [22-skills](tasks/22-skills/BRIEF.md) Skill profile, practical assessment and certificates | Not started | - | 0 | - | - |  |
