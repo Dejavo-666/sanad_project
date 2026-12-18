@@ -193,7 +193,6 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 20-five-industries-opus-parts,2,,Opus reviewer,claude-opus-5-5,2026-12-18 11:35 UTC (logged),~12,~60000,~5000,,,Duet credit,,changes-required,CLAUDE-RUNS.csv
 20-five-industries-opus-parts,3,,Opus reviewer,claude-opus-5-5,2026-12-18 11:35 UTC (logged),~12,~95000,~5000,,,Duet credit,,approved,CLAUDE-RUNS.csv
 21-academy-full,,,Opus brief sharpening,claude-opus-5-5,2026-12-18 11:33 UTC (logged),~7,~3500000,~12000,,,Duet credit,,builder notes added to BRIEF.md,CLAUDE-RUNS.csv
-21-academy-full,1,1,worker,deepseek/deepseek-flash,2026-12-18 12:26 UTC,90,87605313,302500,87033472,0.5284,DeepSeek API,1.0568,stopped (exit code 124),running on GitHub
 21-word-list-fix,1,,Opus helper (fix + 2 review fixes),claude-opus-5-5,2026-12-18 12:55 UTC (logged),~75,~5500000,~110000,,,Duet credit,,"word list fixed, merged",CLAUDE-RUNS.csv
 21-word-list-fix,1,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~4,~200000,~8000,,,Duet credit,,changes-required,CLAUDE-RUNS.csv
 21-word-list-fix,2,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~9,~205000,~8000,,,Duet credit,,"changes-required, fixed",CLAUDE-RUNS.csv
@@ -268,5 +267,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 65-lesson-picture-slots,1,2,worker,deepseek/deepseek-flash,2026-12-17 15:56 UTC,23,5562061,32008,5407744,0.0586,DeepSeek API,0.1172,finished; checks PASSED,RUN.log
 65-lesson-picture-slots,1,2,tester,deepseek/deepseek-flash,2026-12-17 16:21 UTC,1,694918,7928,622080,0.0175,DeepSeek API,0.0351,finished; checks PASSED,RUN.log
 65-lesson-picture-slots,1,2,tester,deepseek/deepseek-flash,2026-12-17 16:41 UTC,13,7414628,74808,7186560,0.1007,DeepSeek API,0.2013,finished,RUN.log
+emergency-links-fix,1,,"Opus helper (fix, checks, merge)",claude-opus-5-5,2026-12-18 14:27 UTC (logged),~40,~2000000,~30000,,,Duet credit,,"4 emergency links replaced, merged",CLAUDE-RUNS.csv
+emergency-links-fix,1,,Opus reviewer (fresh review),claude-opus-5-5,2026-12-18 14:27 UTC (logged),~2,~160000,~5000,,,Duet credit,,approved,CLAUDE-RUNS.csv
 mistakes-gate-habits-audit,1,,Opus helper (build + audit + 2 review fixes),claude-opus-5-5,2026-12-18 13:32 UTC (logged),~50,~9000000,~180000,,,Duet credit,,"gate, habit checks and audit merged",CLAUDE-RUNS.csv
 mistakes-gate-habits-audit,1,,Opus reviewer (3 fresh reviews),claude-opus-5-5,2026-12-18 13:32 UTC (logged),~8,~595000,~25000,,,Duet credit,,"2 rounds of changes, then approved",CLAUDE-RUNS.csv
