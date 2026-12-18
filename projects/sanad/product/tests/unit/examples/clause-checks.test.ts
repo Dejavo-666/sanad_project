@@ -15,6 +15,11 @@ describe('professional-only free text is judged clause by clause', () => {
     'اتصل بكهربائي مرخص لاستبدال القاطع الرئيسي.',
     'استعن بفني مؤهل لفتح اللوحة واستبدال القاطع.',
     'فقط الكهربائي المرخص يمكنه فتح اللوحة.',
+    'Call a licensed electrician, who will replace the breaker.',
+    'Call a licensed electrician or the electricity company to replace the meter.',
+    'Have a licensed electrician turn off the main supply and replace the breaker.',
+    'Call a licensed electrician if you notice heat or a burning smell.',
+    'Keep everyone away from the panel and call a licensed electrician.',
   ])('accepts a hand-off to a professional: %s', (text) => {
     expect(professionalOnlyTextHasWork(text)).toBe(false);
   });
@@ -28,6 +33,12 @@ describe('professional-only free text is judged clause by clause', () => {
     'فقط الكهربائي المرخص يمكنه فتح اللوحة؛ افتح الغطاء وشد براغي الأطراف بنفسك.',
     'اتصل بكهربائي مرخص، ثم افتح اللوحة وشد براغي الأطراف.',
     'افتح اللوحة وشد براغي الأطراف.',
+    'Have a licensed electrician turn off the main supply, and replace the breaker.',
+    'Call a licensed electrician or replace the breaker.',
+    'A licensed electrician should inspect the panel, so remove the cover first and tighten the loose screws.',
+    'Get a qualified electrician to check it before you open the panel and tighten the busbar screws.',
+    'Licensed electricians open the panel, and you tighten the screws',
+    'اتصل بكهربائي مرخص، وافتح اللوحة وشد البراغي.',
   ])('still finds hands-on work for the reader: %s', (text) => {
     expect(professionalOnlyTextHasWork(text)).toBe(true);
   });

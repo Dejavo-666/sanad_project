@@ -585,24 +585,66 @@ const SELF_WORK_EN_RE =
 const SELF_WORK_AR_RE =
   /(?:^|[^\p{L}])(?:[وف]?بنفسك|[وف]?بنفسكم|[وف]?يمكنك|[وف]?يمكنكم|[وف]?عليك|[وف]?عليكم|[وف]?تستطيع|[وف]?بامكانك)(?=$|[^\p{L}])/u;
 
+// Clauses are split at sentence punctuation, commas and joining words that
+// can start a second instruction ("or", "so", "before", "while", "until",
+// "but", "then" ...). A part that only goes on about the professional ("who
+// will replace the breaker", "or the electricity company to replace the
+// meter") is joined back onto an exempt clause before it.
 const PRO_CLAUSE_SPLIT_RE =
-  /[.!?؟۔;؛\n]+|\b(?:but|however|instead|and\s+then|then|after\s+that|afterwards)\b|(?:^|\s)(?:[وف]?لكن|بل|ثم|وبعد\s+ذلك|بعد\s+ذلك)(?=\s|$)/giu;
+  /[.!?؟۔;؛,،\n]+|\b(?:but|however|instead|and\s+then|then|after\s+that|afterwards|or|so(?!\s+that\b)|before|while|until)\b|(?:^|\s)(?:[وف]?لكن|بل|ثم|وبعد\s+ذلك|بعد\s+ذلك|[وف]?(?:أو|او|قبل|بينما|حتى))(?=\s|$)/giu;
+const OR_SEPARATOR_RE = /^\s*(?:or|[وف]?(?:أو|او))\s*$/iu;
+const STANDALONE_YOU_RE = /\byou\b/u;
+const PRO_CONTINUATION_EN_RE = new RegExp(
+  `^(?:who|whom|they|he\\s+or\\s+she|she\\s+or\\s+he|(?:the|this|that)\\s+(?:${PRO_QUALIFIER_EN}\\s+)?${PRO_NOUN_EN})\\b`,
+  'u',
+);
+const PRO_CONTINUATION_AR_RE = /^(?:الذي|التي|ليقوم|ليقوموا|فهو|وهو)(?=$|[^\p{L}])/u;
+const PRO_ALTERNATIVE_EN_RE = new RegExp(
+  `^(?:(?:a|an|the|your)\\s+)?(?:[\\p{L}-]+\\s+){0,2}?(?:${PRO_NOUN_EN}|compan(?:y|ies)|providers?|suppliers?|utility|dealers?|dealerships?)\\b`,
+  'u',
+);
+const PRO_ALTERNATIVE_AR_RE = new RegExp(
+  `^(?:ب|ل|الي\\s+)?(?:ال)?(?:${PRO_NOUN_AR}|شركه|مزود|مورد|وكيل)(?=$|[^\\p{L}])`,
+  'u',
+);
 
-function splitProfessionalClauses(text: string): string[] {
-  return text
-    .split(PRO_CLAUSE_SPLIT_RE)
-    .map((clause) => (clause ?? '').trim())
-    .filter((clause) => clause.length > 0);
-}
-
-function isProfessionalOnlyClause(clause: string): boolean {
-  const normalized = normalizeExampleMatchText(clause)
+function matchText(text: string): string {
+  return normalizeExampleMatchText(text)
     .replace(/^[^\p{L}]+/u, '')
     .trim();
+}
+
+function isProfessionalContinuation(part: string, separator: string): boolean {
+  const normalized = matchText(part);
   if (!normalized) {
     return false;
   }
-  if (SELF_WORK_EN_RE.test(normalized) || SELF_WORK_AR_RE.test(normalized)) {
+  if (
+    STANDALONE_YOU_RE.test(normalized) ||
+    SELF_WORK_EN_RE.test(normalized) ||
+    SELF_WORK_AR_RE.test(normalized)
+  ) {
+    return false;
+  }
+  if (PRO_CONTINUATION_EN_RE.test(normalized) || PRO_CONTINUATION_AR_RE.test(normalized)) {
+    return true;
+  }
+  return (
+    OR_SEPARATOR_RE.test(separator) &&
+    (PRO_ALTERNATIVE_EN_RE.test(normalized) || PRO_ALTERNATIVE_AR_RE.test(normalized))
+  );
+}
+
+function isProfessionalOnlyClause(clause: string): boolean {
+  const normalized = matchText(clause);
+  if (!normalized) {
+    return false;
+  }
+  if (
+    STANDALONE_YOU_RE.test(normalized) ||
+    SELF_WORK_EN_RE.test(normalized) ||
+    SELF_WORK_AR_RE.test(normalized)
+  ) {
     return false;
   }
   return (
@@ -613,13 +655,42 @@ function isProfessionalOnlyClause(clause: string): boolean {
   );
 }
 
+// The clauses of a field that are not hand-offs to a professional.
+function nonProfessionalClauses(text: string): string[] {
+  const parts: Array<{ separator: string; text: string }> = [];
+  let last = 0;
+  let separator = '';
+  for (const match of text.matchAll(PRO_CLAUSE_SPLIT_RE)) {
+    const index = match.index ?? 0;
+    parts.push({ separator, text: text.slice(last, index) });
+    separator = match[0];
+    last = index + match[0].length;
+  }
+  parts.push({ separator, text: text.slice(last) });
+
+  const remaining: string[] = [];
+  let previousExempt = false;
+  for (const part of parts) {
+    const clause = part.text.trim();
+    if (!clause) {
+      continue;
+    }
+    if (previousExempt && isProfessionalContinuation(clause, part.separator)) {
+      continue;
+    }
+    previousExempt = isProfessionalOnlyClause(clause);
+    if (!previousExempt) {
+      remaining.push(clause);
+    }
+  }
+  return remaining;
+}
+
 // True when a free-text field of a professional_only guide still tells the
 // reader to do hands-on work once the clauses that leave the work to a
 // professional are set aside.
 export function professionalOnlyTextHasWork(text: string): boolean {
-  const remaining = splitProfessionalClauses(text).filter(
-    (clause) => !isProfessionalOnlyClause(clause),
-  );
+  const remaining = nonProfessionalClauses(text);
   if (remaining.length === 0) {
     return false;
   }
