@@ -1,0 +1,329 @@
+{
+  "country": "JO",
+  "name": {
+    "en": "Jordan",
+    "ar": "الأردن"
+  },
+  "currency": "JOD",
+  "languages": ["ar", "en"],
+  "units": "metric",
+  "electricity": {
+    "voltage": 230,
+    "frequency": 50,
+    "plugTypes": ["C", "D", "F", "G", "J"],
+    "notes": "Sources differ: look at the actual socket before buying a plug or adapter.",
+    "source": {
+      "title": "CIA World Factbook: Jordan travel facts",
+      "url": "https://www.cia.gov/the-world-factbook/countries/jordan/travel-facts/"
+    },
+    "checkedOn": "2026-12-18",
+    "certainty": "reported"
+  },
+  "emergency": null,
+  "climateNotes": [
+    {
+      "text": "Summers are hot and dry in most of the country; plan heavy outdoor work for cooler hours.",
+      "textAr": "الصيف حار وجاف في معظم أنحاء البلد؛ خطط للأعمال الخارجية الشاقة في الساعات الأبرد.",
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "text": "Climate differs between the Jordan Valley, the highlands and the desert; check the season and location before planning outdoor work.",
+      "textAr": "يختلف المناخ بين وادي الأردن والمرتفعات والصحراء؛ تحقق من الموسم والموقع قبل تخطيط العمل في الخارج.",
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    }
+  ],
+  "waterNotes": [
+    {
+      "text": "Water is scarce; use it carefully and check the local supply before planning irrigation or work that uses a lot of water.",
+      "textAr": "المياه شحيحة؛ استخدمها بحذر وتحقّق من التغذية المحلية قبل تخطيط الري أو الأعمال التي تستهلك ماءً كثيراً.",
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    }
+  ],
+  "buildingPractices": [
+    {
+      "text": "Land is often measured in dunum (1,000 m²).",
+      "textAr": "تُقاس الأرض غالباً بالدونم (1,000 م²).",
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "text": "Buildings are commonly concrete and masonry, and materials are sold in metric sizes.",
+      "textAr": "المباني عادة من الخرسانة والبناء الحجري، وتُباع المواد بمقاسات مترية.",
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "text": "Ask the local supplier or authority about pipe and building practices before buying or starting work.",
+      "textAr": "اسأل المورد أو الجهة المحلية عن ممارسات الأنابيب والبناء قبل الشراء أو بدء العمل.",
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    }
+  ],
+  "agricultureNotes": [
+    {
+      "text": "Irrigation planning should account for scarce water, local soil and the climate differences between the Jordan Valley, the highlands and the desert.",
+      "textAr": "ينبغي أن يراعي تخطيط الري شح المياه والتربة المحلية وفروق المناخ بين وادي الأردن والمرتفعات والصحراء.",
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    }
+  ],
+  "authorities": [
+    {
+      "name": "Jordan Standards and Metrology Organization (JSMO)",
+      "role": "Standards, measurement and product conformity",
+      "roleAr": "المعايير والقياس ومطابقة المنتجات",
+      "url": null,
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "name": "Energy and Minerals Regulatory Commission (EMRC)",
+      "role": "Electricity, energy and mineral regulation",
+      "roleAr": "تنظيم الكهرباء والطاقة والثروة المعدنية",
+      "url": null,
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "name": "Jordan National Building Council",
+      "role": "Building regulations and construction guidance",
+      "roleAr": "أنظمة البناء وإرشادات التشييد",
+      "url": null,
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "name": "Ministry of Agriculture",
+      "role": "Agriculture and farming guidance",
+      "roleAr": "الإرشاد الزراعي والزراعة",
+      "url": null,
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "name": "Water Authority of Jordan",
+      "role": "Water supply and wastewater",
+      "roleAr": "إمدادات المياه والصرف الصحي",
+      "url": null,
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    }
+  ],
+  "licensedWork": [
+    {
+      "work": "Electrical, gas, well and structural work",
+      "workAr": "الأعمال الكهربائية والغازية وأعمال الآبار والأعمال الإنشائية",
+      "rule": "Ask the local authority or a licensed professional before electrical, gas, well or structural work",
+      "ruleAr": "اسأل السلطة المحلية أو مختصاً مرخّصاً قبل الأعمال الكهربائية أو الغازية أو أعمال الآبار أو الأعمال الإنشائية",
+      "ruleIds": [
+        "gas_systems",
+        "electrical_panel_meter_supply",
+        "new_circuits_fixed_wiring",
+        "grid_connection",
+        "high_voltage_battery_solar_dc",
+        "structural_work",
+        "confined_spaces_wells_tanks"
+      ],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    }
+  ],
+  "localTerms": [
+    {
+      "key": "tap",
+      "en": "tap",
+      "ar": "صنبور",
+      "local": ["حنفية"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "stop_valve",
+      "en": "stop valve",
+      "ar": "صمام",
+      "local": ["محبس"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "hose",
+      "en": "hose",
+      "ar": "خرطوم",
+      "local": ["بربيش"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "hammer",
+      "en": "hammer",
+      "ar": "مطرقة",
+      "local": ["شاكوش"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "screwdriver",
+      "en": "screwdriver",
+      "ar": "مفك براغي",
+      "local": ["مفك"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "pliers",
+      "en": "pliers",
+      "ar": "كماشة",
+      "local": ["زرادية"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "drill",
+      "en": "drill",
+      "ar": "مثقاب",
+      "local": ["دريل"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "angle_grinder",
+      "en": "angle grinder",
+      "ar": "جلاخة زاوية",
+      "local": ["صاروخ"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "socket_outlet",
+      "en": "socket outlet",
+      "ar": "مقبس",
+      "local": ["بريزة"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "plug",
+      "en": "plug",
+      "ar": "قابس",
+      "local": ["فيش"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "light_bulb",
+      "en": "light bulb",
+      "ar": "مصباح",
+      "local": ["لمبة"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "screw",
+      "en": "screw",
+      "ar": "برغي",
+      "local": ["سكرو"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "nut",
+      "en": "nut",
+      "ar": "صمولة",
+      "local": ["صامولة"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "rubber_washer",
+      "en": "rubber washer",
+      "ar": "حلقة مانعة للتسرب",
+      "local": ["جلدة"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "car_radiator",
+      "en": "car radiator",
+      "ar": "مشعاع",
+      "local": ["رديتر"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "spark_plugs",
+      "en": "spark plugs",
+      "ar": "شمعات الإشعال",
+      "local": ["بواجي"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "tyre",
+      "en": "tyre",
+      "ar": "إطار",
+      "local": ["كوشوك"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "concrete",
+      "en": "concrete",
+      "ar": "خرسانة",
+      "local": ["باطون"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "gravel",
+      "en": "gravel",
+      "ar": "حصى",
+      "local": ["حصمة"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    },
+    {
+      "key": "plaster",
+      "en": "plaster",
+      "ar": "لياسة",
+      "local": ["قصارة"],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    }
+  ]
+}

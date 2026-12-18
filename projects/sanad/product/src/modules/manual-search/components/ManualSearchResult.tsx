@@ -1,12 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLink } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import {
-  Badge,
   Button,
-  Card,
   Checkbox,
   Notice,
 } from '@/components/ui';
@@ -21,7 +18,7 @@ import {
   type ManualSearchProductSummary,
   type ManualSearchView,
 } from '../types';
-import SuggestionFrames from './SuggestionFrames';
+import SearchAnswerView from './SearchAnswerView';
 
 export type ManualSearchResultProps = {
   search: ManualSearchView;
@@ -86,18 +83,6 @@ function assessmentMessageKey(
     return 'add.fitSameFamily';
   }
   return null;
-}
-
-function noteTone(
-  link: ManualSearchLinkView,
-): 'success' | 'neutral' | 'info' {
-  if (link.note === 'official_site') {
-    return 'success';
-  }
-  if (link.note === 'source_known_after_opening') {
-    return 'info';
-  }
-  return 'neutral';
 }
 
 export function ManualSearchResult({
@@ -336,18 +321,28 @@ export function ManualSearchResult({
         </span>
       </div>
 
-      <div className="flex flex-col gap-2" data-testid="manual-search-answer">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-          {t('result.answerLabel')}
-        </p>
-        <p
-          dir="auto"
-          className="max-w-[68ch] whitespace-pre-wrap rounded-control border border-line bg-page p-3 text-sm text-ink"
-          data-testid="manual-search-answer-text"
-        >
-          {search.answer.text}
-        </p>
-      </div>
+      <SearchAnswerView
+        answer={search.answer}
+        links={search.links}
+        testIdPrefix="manual-search"
+        linkKind="manual"
+        renderLinkAction={(link) => (
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setSelectedIndex(link.index);
+                setForModel(false);
+                setMayUse(false);
+                setOutcome(null);
+              }}
+              data-testid="manual-search-add-button"
+            >
+              {t('add.button')}
+            </Button>
+          </div>
+        )}
+      />
 
       {search.nothingOfficial ? (
         <div data-testid="manual-search-nothing-found">
@@ -370,84 +365,6 @@ export function ManualSearchResult({
               <p>{t('nothingFound.generalGuidance')}</p>
             </div>
           </Notice>
-        </div>
-      ) : null}
-
-      {search.links.length > 0 ? (
-        <div className="flex flex-col gap-3" data-testid="manual-search-links">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-            {t('result.linksTitle')}
-          </p>
-          <ul className="flex flex-col gap-3">
-            {search.links.map((link) => (
-              <li key={`${link.url}-${link.index}`}>
-                <Card
-                  padding="sm"
-                  className="flex flex-col gap-2 bg-page"
-                  data-testid="manual-search-link-item"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    {link.isSafeHttp ? (
-                      <a
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-testid="manual-search-link"
-                        dir="ltr"
-                        className="inline-flex min-h-11 min-w-0 items-center gap-2 break-all rounded-control px-1 text-sm font-medium text-primary underline underline-offset-2 hover:text-primary-hover"
-                      >
-                        <ExternalLink
-                          aria-hidden="true"
-                          className="h-4 w-4 shrink-0"
-                        />
-                        <span>{link.title || link.url}</span>
-                      </a>
-                    ) : (
-                      <span
-                        className="break-all text-sm text-muted"
-                        data-testid="manual-search-link"
-                        dir="ltr"
-                      >
-                        {link.title || link.url}
-                      </span>
-                    )}
-                  </div>
-
-                  <div
-                    className="flex flex-wrap items-center gap-2 border-t border-line pt-2 text-xs text-muted"
-                    data-testid="manual-search-link-note"
-                  >
-                    <span className="font-semibold text-ink">
-                      {t('result.ourNote')}:
-                    </span>
-                    <Badge tone={noteTone(link)}>
-                      {t(`result.${link.note}`)}
-                    </Badge>
-                    {link.isPdf ? (
-                      <Badge tone="neutral">{t('result.pdfNote')}</Badge>
-                    ) : null}
-                  </div>
-
-                  {link.isSafeHttp ? (
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Button
-                        variant="secondary"
-                        onClick={() => {
-                          setSelectedIndex(link.index);
-                          setForModel(false);
-                          setMayUse(false);
-                          setOutcome(null);
-                        }}
-                        data-testid="manual-search-add-button"
-                      >
-                        {t('add.button')}
-                      </Button>
-                    </div>
-                  ) : null}
-                </Card>
-              </li>
-            ))}
-          </ul>
         </div>
       ) : null}
 
@@ -526,10 +443,6 @@ export function ManualSearchResult({
         </div>
       ) : null}
 
-      <SuggestionFrames
-        blocks={search.answer.suggestionsHtml}
-        titlePrefix={t('suggestions.title')}
-      />
     </div>
   );
 }

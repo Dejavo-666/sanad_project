@@ -283,7 +283,7 @@ type GlobalWithGuideVersionLocks = typeof globalThis & {
   [GUIDE_VERSION_LOCKS_KEY]?: Map<string, Promise<void>>;
 };
 
-async function withGuideVersionLock<T>(
+export async function withGuideVersionLock<T>(
   projectId: string,
   fn: () => Promise<T>,
 ): Promise<T> {

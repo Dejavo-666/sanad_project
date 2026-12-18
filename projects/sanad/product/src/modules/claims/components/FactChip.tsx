@@ -4,20 +4,40 @@ import { useState } from 'react';
 import { Bookmark, BookOpen, ExternalLink } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Badge, Tech, TrustBadge } from '@/components/ui';
-import type { LocaleCode } from '@/db/schema';
+import type { LocaleCode, UnitsSystem } from '@/db/schema';
 import { cn } from '@/lib/cn';
+import { formatMeasure } from '@/lib/units';
 import type { FactView } from '../types';
 
 export type FactChipProps = {
   fact: FactView;
   locale?: LocaleCode;
+  guideLocale?: LocaleCode | null;
+  units?: UnitsSystem;
   className?: string;
 };
 
-export function FactChip({ fact, locale, className }: FactChipProps) {
+export function FactChip({
+  fact,
+  locale,
+  guideLocale,
+  units,
+  className,
+}: FactChipProps) {
   const t = useTranslations('claims');
   const [open, setOpen] = useState(false);
   const unitSuffix = fact.unit.trim().length > 0 ? ` ${fact.unit}` : '';
+  const measure =
+    units && fact.unit.trim().length > 0
+      ? formatMeasure(fact.value, fact.unit, {
+          system: units,
+          locale: locale ?? 'en',
+        })
+      : null;
+  const valueText =
+    measure && measure.converted
+      ? measure.text
+      : `${fact.value}${unitSuffix}`;
   const pageNumber = fact.page !== null ? String(fact.page) : '-';
   const documentLink =
     fact.documentUrl ??
@@ -33,7 +53,8 @@ export function FactChip({ fact, locale, className }: FactChipProps) {
       data-fact-id={fact.id}
       data-verified={fact.verified ? 'true' : 'false'}
       data-conflict={fact.conflict ? 'true' : 'false'}
-      lang={locale}
+      lang={guideLocale ?? locale}
+      dir="auto"
       className={cn(
         'flex flex-col gap-2 rounded-control border border-line bg-card p-3 text-start',
         fact.conflict && 'border-danger/40 bg-danger-soft/30',
@@ -46,7 +67,7 @@ export function FactChip({ fact, locale, className }: FactChipProps) {
           <span>{fact.name}</span>
         </span>
         <Tech mono className="text-sm font-semibold text-ink">
-          {`${fact.value}${unitSuffix}`}
+          {valueText}
         </Tech>
         <TrustBadge level={fact.trust} />
         {!fact.verified ? (
