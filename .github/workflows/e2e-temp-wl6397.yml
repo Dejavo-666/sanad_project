@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Audit of every outside link in main's product (no baseline)
+        run: WF_HABITS_BASELINE=/dev/null node scripts/habit-checks.mjs check projects/sanad/product --links | grep -E 'does not open|home page|outside link' || true
       - name: Full checks with all browser tests
         env:
           WF_E2E: "1"

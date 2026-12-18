@@ -374,6 +374,7 @@ mkdir -p "$out"
 cd "$wt" || exit 1
 # The start commit is the worker's copy plus its hand-off files. Step back to the copy itself;
 # the hand-off files stay on disk, untracked and ignored, as they are on the computer.
+start_commit="$(git rev-parse HEAD)"   # holds the hand-off files the worker cannot change (the mistakes gate reads them)
 git reset -q --soft HEAD~1 && git rm -r -q --cached .handoff || die "Unexpected start commit."
 before="$(git rev-parse HEAD)"
 # A round that cannot start still sends a result back, so the computer is not left waiting.
@@ -448,13 +449,16 @@ if [ "$code" -eq 0 ] && [ -s "$out/REPORT.md" ] && [ -s "$out/LOGBOOK.md" ]; the
 # The mistakes gate (the owner's rule, 18 December 2026): a round whose prompt listed the mistakes to avoid must answer
 # every item in MISTAKES-CHECK.md. Missing, skipped or vague answers fail the round here, before the tester and the
 # checks; the automatic loop restarts the worker with the gate's problems (run_next).
-# The list is read from this attempt's start commit, never from the worker's copy (the worker could edit it).
+# The list and GATE_RESTARTS are read from this attempt's start commit, never from the worker's copy (it could edit them).
 # The gate restarts the worker at most twice a round (GATE_RESTARTS, apart from the restarts after a stopped run); after
 # that the round goes on to the tester and the checks with GATE.md, and the review judges MISTAKES-CHECK.md.
 gatelist="$(mktemp)"
-if [ "$(cat "$out/FINISHED")" = true ] && git show "$before:.handoff/MISTAKES-LIST.md" > "$gatelist" 2>/dev/null && [ -s "$gatelist" ]; then
+if [ "$(cat "$out/FINISHED")" = true ] && git show "$start_commit:.handoff/MISTAKES-LIST.md" > "$gatelist" 2>/dev/null && [ -s "$gatelist" ]; then
   gate="$(node "$tools/scripts/mistakes-gate.mjs" check "$gatelist" .handoff/MISTAKES-CHECK.md "$PRODUCT" 2>&1)"; gcode=$?
-  grs="$(job_value "$wt" GATE_RESTARTS 2>/dev/null)"; grs="${grs:-0}"
+  grs="$(git show "$start_commit:.handoff/job.env" 2>/dev/null | sed -n 's/^GATE_RESTARTS=//p' | head -n 1 | tr -d '\r')"
+  [[ "$grs" =~ ^[0-9]+$ ]] || grs=0
+  # A crash of the gate itself (no "- " problem lines) counts as "could not run", not as a failed gate.
+  [ "$gcode" -ne 1 ] || grep -q '^- ' <<< "$gate" || gcode=3
   if [ "$gcode" -eq 0 ]; then
     echo "Mistakes gate: passed. $gate" >> "$out/RUN.log"
   elif [ "$gcode" -ne 1 ]; then

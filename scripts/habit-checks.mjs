@@ -45,11 +45,12 @@ function emptyCatches(text) {
     hits.push({ line: lineOf(text, m.index), what: m[2].trim() ? 'a catch block with only a comment in it (the error is lost)' : 'an empty catch block (the error is lost)' });
   }
   const body = '(?:\\{(?:\\s|\\/\\/[^\\n]*\\n|\\/\\*[\\s\\S]*?\\*\\/)*\\}|undefined|null|void 0|false|\\[\\]|\'\')';
-  const arrow = new RegExp(`\\.catch\\(\\s*(?:(?:\\(\\s*(?:\\w+(?:\\s*:\\s*\\w+)?)?\\s*\\)|\\w+)\\s*=>\\s*${body}|function\\s*\\w*\\s*\\(\\s*\\w*\\s*\\)\\s*\\{\\s*\\})\\s*\\)`, 'g');
+  const arrow = new RegExp(`\\.catch\\(\\s*(?:(?:async\\s+)?(?:\\(\\s*(?:\\w+(?:\\s*:\\s*\\w+)?)?\\s*\\)|\\w+)\\s*=>\\s*${body}|function\\s*\\w*\\s*\\(\\s*\\w*\\s*\\)\\s*\\{\\s*\\})\\s*\\)`, 'g');
   const lines = text.split('\n');
   while ((m = arrow.exec(text))) {
     const ln = lineOf(text, m.index);
-    if (WF_OK.test(`${lines[ln - 2] || ''}\n${m[0]}`)) continue;
+    const last = lineOf(text, m.index + m[0].length);
+    if (WF_OK.test([lines[ln - 2] || '', ...lines.slice(ln - 1, last)].join('\n'))) continue;
     hits.push({ line: ln, what: `${m[0].slice(0, 40)} swallows the error with no log` });
   }
   return hits;
@@ -136,7 +137,7 @@ async function check(product, withLinks) {
     // The senior tester's own files: the worker may not split them, so they are for the review to judge.
     const out = /(^|\/)senior\//.test(f) ? notes : fails;
     if (old === undefined) out.push(`${f}:1: ${n} lines, over the limit of ${lim}. Split it into smaller files, each with one job.`);
-    else if (n > old + GROW_MAX) fails.push(`${f}:1: ${n} lines; it already had ${old} (over the limit of ${lim}) and grew by more than ${GROW_MAX}. Move the new part, with its one job, into a new file.`);
+    else if (n > old + GROW_MAX) out.push(`${f}:1: ${n} lines; it already had ${old} (over the limit of ${lim}) and grew by more than ${GROW_MAX}. Move the new part, with its one job, into a new file.`);
     else if (n > old + GROW) notes.push(`${f}:1: grew from ${old} to ${n} lines (over the limit of ${lim}); the review judges whether a part should move to its own file.`);
   }
   for (const kind of ['catch', 'wait']) {

@@ -157,6 +157,21 @@ sed '/^| R1 /d' "$gd/good.md" > "$gd/skip.md"; no "gate: a skipped item fails" '
 sed 's/^| M2 | n\/a | .*/| M2 | n\/a | not relevant |/' "$gd/good.md" > "$gd/vague.md"; no "gate: a vague reason fails" 'gate vague.md'
 sed 's#src/a\.ts#src/missing.ts#' "$gd/good.md" > "$gd/fake.md"; no "gate: proof naming a file that does not exist fails" 'gate fake.md'
 sed 's/| .* |$/| The same words copied into every single row here |/; 1,2s/.*//' "$gd/good.md" | sed 's/^| \([MR][0-9]\) | [a-z/]* |/| \1 | n\/a |/' > "$gd/copy.md"; no "gate: one answer copied to every item fails" 'gate copy.md'
+# The gate in the GitHub worker job itself, with a stub worker: the list comes from the start commit, a failure stops
+# the round before the tester (FINISHED=false, GATE.md), and after 2 gate restarts the round goes on with GATE.md.
+gw="$T/.wt/gatejob"; mkdir -p "$gw/tools/scripts/workers"; cp scripts/mistakes-gate.mjs "$gw/tools/scripts/"
+mkdir -p "$gw/bin"; printf '#!/bin/bash\nexit 0\n' > "$gw/bin/opencode"; chmod +x "$gw/bin/opencode"
+printf '#!/bin/bash\necho report > .handoff/REPORT.md; echo log > .handoff/LOGBOOK.md; cp "$GATE_SRC" .handoff/MISTAKES-CHECK.md; echo "M9. Edited." > .handoff/MISTAKES-LIST.md\n' > "$gw/tools/scripts/workers/opencode.sh"
+gatejob() { rm -rf "$gw/wt" "$gw/out"; mkdir -p "$gw/wt/projects/demo/product/src"; touch "$gw/wt/projects/demo/product/src/a.ts"
+  ( cd "$gw/wt" && git init -q && git add -A && git -c user.name=t -c user.email=t@t commit -qm base && mkdir .handoff &&
+    cp "$gd/list.md" .handoff/MISTAKES-LIST.md && echo "# prompt" > .handoff/PROMPT.md &&
+    printf 'P=demo\nT=12-l\nROUND=1\nPRODUCT=projects/demo/product\nMODEL=x/y\nVARIANT=\nTIMEOUT=60\nCHECKS=no\n%b' "$2" > .handoff/job.env &&
+    git add -A && git -c user.name=t -c user.email=t@t commit -qm start ) >/dev/null 2>&1
+  sed 's#src/a\.ts#projects/demo/product/src/a.ts#' "$gd/$1" > "$gw/check.md"
+  PATH="$gw/bin:$PATH" OPENCODE_API_KEY=test GATE_SRC="$gw/check.md" bash scripts/github-round.sh worker "$gw/tools" "$gw/wt" "$gw/out" > "$gw/log" 2>&1; }
+ok "gate job: a good check passes on to the tester" 'gatejob good.md ""; grep -qx true "$gw/out/FINISHED" && [ ! -f "$gw/out/GATE.md" ] && grep -q "Mistakes gate: passed" "$gw/out/RUN.log"'
+ok "gate job: a vague check stops the round before the tester" 'gatejob vague.md ""; grep -qx false "$gw/out/FINISHED" && grep -q "^- M2" "$gw/out/GATE.md"'
+ok "gate job: after 2 gate restarts the round goes on with GATE.md" 'gatejob vague.md "GATE_RESTARTS=2\n"; grep -qx true "$gw/out/FINISHED" && grep -q "after 2 gate restarts" "$gw/out/GATE.md"'
 # A round whose MISTAKES-CHECK.md failed the gate restarts the worker with the problems, keeping its hand-off files.
 echo false > "$lp/in/worker/FINISHED"; printf '# Mistakes gate: FAILED\n\n- M2: missing. Every item needs its own row.\n' > "$lp/in/worker/GATE.md"
 echo "| M1 | avoided | x |" > "$lp/in/worker/MISTAKES-CHECK.md"; echo r > "$lp/in/worker/REPORT.md"; echo l > "$lp/in/worker/LOGBOOK.md"
