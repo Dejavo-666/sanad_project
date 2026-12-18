@@ -146,6 +146,12 @@ now_section() {
   if [ -n "$lines" ]; then printf '%s' "$lines"; else echo "- Nothing is running or waiting."; fi
   echo "- **Can start on GitHub** (dependencies approved, not started):${ready:- none}"
   echo "- **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on):${ready_pc:- none}"
+  # The loop's stronger last attempt, so the status says who builds (the owner's request of 18 December 2026).
+  # DeepSeek rounds (deepseek/...) use OPENCODE_ESCALATE_MODEL_DEEPSEEK; both are Grok 4.7 from 18 December 2026.
+  local esc="${OPENCODE_ESCALATE_MODEL_DEEPSEEK:-${OPENCODE_ESCALATE_MODEL:-}}"
+  if [ -n "$esc" ]; then
+    echo "- **GitHub loop:** ${ESCALATE_AFTER:-3} attempts by the task's worker model, then 1 by ${esc#*/}, then the Opus review"
+  else echo "- **GitHub loop:** up to 3 attempts by the task's worker model, then the Opus review"; fi
   echo "- **Orchestrator session:** $holder"
   echo
 }
@@ -593,6 +599,7 @@ start_on_github() { # optional: "done" when the worker already ran on this compu
   [ -z "$fromhere" ] || oops=die
   for v in "$OPENCODE_VARIANT" "$WORKER_TIMEOUT"; do [[ "$v" =~ ^[A-Za-z0-9._-]*$ ]] || "$oops" "Bad setting value: '$v'"; done
   [[ "${OPENCODE_ESCALATE_MODEL:-}${OPENCODE_ESCALATE_MODEL_DEEPSEEK:-}" =~ ^[A-Za-z0-9._/:-]*$ && "${OPENCODE_VARIANTS:-}" =~ ^[A-Za-z0-9._/:=\ -]*$ ]] || "$oops" "Bad OPENCODE_ESCALATE_MODEL or OPENCODE_VARIANTS."
+  [[ "${ESCALATE_AFTER:-3}" =~ ^[1-3]$ ]] || "$oops" "Bad ESCALATE_AFTER (1 to 3): '${ESCALATE_AFTER:-}'"
   for v in "$(senior_tester)" "${TESTER_DIR:-}"; do [[ "$v" =~ ^[A-Za-z0-9._/:-]*$ && "$v" != *..* ]] || "$oops" "Bad tester setting: '$v'"; done
   [ -z "${conflicts:-}" ] || "$oops" "This round has merge conflicts to resolve. Run it on this computer (without --github)."
   git -C "$WT" cat-file -e "HEAD:.github/workflows/opencode-round.yml" 2>/dev/null || "$oops" "The worker's copy has no GitHub workflow file."
@@ -600,12 +607,14 @@ start_on_github() { # optional: "done" when the worker already ran on this compu
     echo "P=$P"; echo "T=$T"; echo "ROUND=$ROUND"; echo "PRODUCT=$PRODUCT"
     echo "MODEL=${OPENCODE_MODEL:-opencode-go/glm-5.3}"; echo "VARIANT=$(variant_for "${OPENCODE_MODEL:-opencode-go/glm-5.3}")"; echo "TIMEOUT=${WORKER_TIMEOUT:-45m}"
     echo "TESTER=$(senior_tester)"; echo "TESTER_VARIANT=$(variant_for "$(senior_tester)")"; echo "TESTER_DIR=${TESTER_DIR:-tests/unit/senior}"
-    # After 3 failed attempts in the loop, one attempt by a stronger model (the owner's rule, 16 December 2026).
-    # A worker on DeepSeek's own API escalates on that API too (OPENCODE_ESCALATE_MODEL_DEEPSEEK).
+    # After ESCALATE_AFTER failed attempts in the loop (2 from 18 December 2026), one attempt by a stronger model (the
+    # owner's rule, 16 December 2026). A worker on DeepSeek's own API uses OPENCODE_ESCALATE_MODEL_DEEPSEEK (Grok 4.7).
     local esc="${OPENCODE_ESCALATE_MODEL:-}"
     [[ "${OPENCODE_MODEL:-}" != deepseek/* ]] || esc="${OPENCODE_ESCALATE_MODEL_DEEPSEEK:-}"
     if [ -z "$fromhere" ] && [ -n "$esc" ]; then
       echo "ESCALATE=$esc"; echo "ESCALATE_VARIANT=$(variant_for "$esc")"
+      # How many failed attempts come before it (the owner's rule of 18 December 2026: 2).
+      echo "ESCALATE_AFTER=${ESCALATE_AFTER:-3}"
     fi
     echo "CHECKS=$(worker_runs_checks && echo yes || echo no)"
     echo "TESTER_CHECKS=$(tester_runs_checks && echo yes || echo no)"

@@ -92,8 +92,10 @@ def parse_log(text, task, rnd, source):
             if fresh:
                 attempt += " (fresh pass)"
         elif m := re.match(r"Worker: (\S+)\s+Model: (\S+)\s+Started( on GitHub)?: (\S+ \S+)", line):
-            role = "worker" if not attempt.startswith("4") else "worker (stronger model)"
             model = m.group(2) if m.group(1) != "agy" else f"agy {m.group(2)}"
+            # The stronger model's attempt: attempt 4 before 18 December 2026, attempt 3 (Grok 4.7) from then on.
+            strong = attempt.startswith("4") or "grok" in model or model.endswith("v4-pro")
+            role = "worker (stronger model)" if strong else "worker"
             new(role, model, m.group(4) + (" UTC" if m.group(3) else " PC time"))
             if m.group(1) == "agy":
                 cur["paid_by"] = "Gemini plan"

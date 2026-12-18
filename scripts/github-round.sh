@@ -9,7 +9,7 @@
 #       With TESTER_CHECKS=yes it may also type wf-check to run the checks on the work plus its tests (scripts/worker-checks.sh).
 #   github-round.sh next <worker copy> <artifacts folder>
 #       after a round with AUTO=yes: decides whether GitHub starts another attempt by itself (failed checks or tester
-#       tests: up to 3 attempts; a worker that stopped or never reported: restarted up to 3 times). Prints "continued"
+#       tests: up to 3 attempts, or 2 and then one by the stronger model; a worker that stopped or never reported: restarted up to 3 times). Prints "continued"
 #       after pushing and dispatching the next start, or "final" when the result should be published.
 #   github-round.sh job <worker copy> <name>
 #       prints one value from the round's job.env (P, T, ROUND, PRODUCT, MODEL, VARIANT, TIMEOUT, TESTER, TESTER_DIR, CHECKS, TESTER_CHECKS).
@@ -247,13 +247,16 @@ run_next() { # worker copy, artifacts folder
     fi
   fi
   if [ -z "$mode" ]; then
-    # After 3 failed attempts: one more attempt by a stronger model (ESCALATE, the owner's rule of 16 December 2026),
-    # tested and checked again like the others. Then the result goes to the review.
-    if [ "$att" -ge 3 ]; then
-      esc="$(job_value "$wt" ESCALATE 2>/dev/null)"
-      [ "$att" -eq 3 ] && [ -n "$esc" ] || { echo final; return; }
+    # After ESCALATE_AFTER failed attempts (3 before 18 December 2026, then 2: the owner's rule): one more attempt by a
+    # stronger model (ESCALATE, Grok 4.7), tested and checked again like the others. Then the result goes to the review.
+    # With no stronger model the loop stops after 3 attempts.
+    local after; after="$(job_value "$wt" ESCALATE_AFTER 2>/dev/null)"
+    esc="$(job_value "$wt" ESCALATE 2>/dev/null)"
+    [[ "$after" =~ ^[1-3]$ ]] && [ -n "$esc" ] || after=3
+    if [ "$att" -ge "$after" ]; then
+      [ "$att" -eq "$after" ] && [ -n "$esc" ] || { echo final; return; }
       escv="$(job_value "$wt" ESCALATE_VARIANT 2>/dev/null)"
-    fi
+    else esc=""; fi
     mode=attempt; att=$((att + 1)); parent="$work"; why="The automatic checks or the tester's tests failed"
   fi
   git cat-file -e "$parent^{commit}" 2>/dev/null || { echo final; return; }
@@ -276,7 +279,7 @@ run_next() { # worker copy, artifacts folder
       local src="$in"; [ "$mode" = attempt ] || src=""
       if [ -n "$src" ]; then
         echo "# YOUR EARLIER ATTEMPT FAILED THE AUTOMATIC CHECKS (attempt $((att - 1)))"
-        [ -z "$esc" ] || echo "Three attempts by another model failed. You are a stronger model and get one attempt: read the failures carefully and fix their causes."
+        [ -z "$esc" ] || echo "$((att - 1)) attempts by another model failed. You are a stronger model and get one attempt, the last before the review: read the failures carefully and fix their causes."
         fix_note "$p" "$t" "$base" "$parent" "$in" "$att" "$(job_value "$wt" CHECKS 2>/dev/null)" "$tmp/old.md" | tee "$tmp/FIX-NOTE.md"
       else
         sed -n '/^<!-- auto:begin -->$/,/^<!-- auto:end -->$/p' "$tmp/old.md" | sed '1,2d;$d' | sed '/^# AN EARLIER RUN OF THIS ROUND STOPPED/,+1d'
