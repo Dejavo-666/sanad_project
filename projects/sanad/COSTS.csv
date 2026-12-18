@@ -176,6 +176,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 19-irrigation,1,4,tester,deepseek/deepseek-flash,2026-12-18 00:56 UTC,8,10031765,86743,9765632,0.1213,DeepSeek API,0.2425,stopped (exit code 1),RUN.log
 19-irrigation,2,,Opus reviewer,claude-opus-5-5,,~40,~400000,~20000,,,Duet credit,,APPROVED,REVIEW.md
 19-irrigation,2,,Opus fixer,claude-opus-5-5,2026-12-18 05:17,~55,~1500000,~45000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log
+19-irrigation,3,,Opus reviewer,claude-opus-5-5,,~25,~150000,~8000,,,Duet credit,,APPROVED,REVIEW.md
 19-irrigation,3,,Opus fixer,claude-opus-5-5,2026-12-18 06:05,~20,~300000,~8000,,,Duet credit,,"fix of round 2, recorded as this round",RUN.log
 29-fix-library,1,,Opus reviewer,claude-opus-5-5,,~12,~250000,~6000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:47 UTC,90,86799898,264513,86339328,0.4868,DeepSeek API,0.9736,stopped (exit code 124),RUN.log
