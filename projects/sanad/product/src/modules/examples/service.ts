@@ -432,8 +432,12 @@ export function textContainsPhrase(text: string, phrase: string): boolean {
 const PHRASE_NEGATION_RE =
   /\b(?:do\s+not|don't|does\s+not|doesn't|did\s+not|didn't|must\s+not|mustn't|should\s+not|shouldn't|cannot|can't|can\s+not|could\s+not|couldn't|will\s+not|won't|would\s+not|wouldn't|no\s+need\s+to|never|avoid|without|not)\b|(?:^|[^\p{L}])(?:لا|ولا|فلا|لم|ولم|فلن|لن|ولن|ليس|وليست|ممنوع|تجنب|اياك|عدم|دون)(?=$|[^\p{L}])/iu;
 
+// A negation reaches only to the end of its clause. A reason or result
+// ("because", "since", "so that", "لأن", "لذلك") and a new statement of what the
+// reader may do ("you can ...") start a new clause, so "There is no need to
+// unplug it because you can leave it plugged in" is not a negated warning.
 const PHRASE_CLAUSE_BREAK_RE =
-  /[.!?؟۔;؛\n,،:]|\b(?:but|however|instead|so|then)\b|(?:^|[^\p{L}])(?:لكن|ولكن|بل|ثم)(?=$|[^\p{L}])/giu;
+  /[.!?؟۔;؛\n,،:]|\b(?:but|however|instead|so|then|because|since|otherwise|which\s+means|that\s+means|as\s+a\s+result|therefore)\b|\byou\s+(?:can|could|may|might|should|must|will|need\s+to|have\s+to|are\s+able\s+to)\b(?!\s*not\b)(?!['n])|(?:^|[^\p{L}])(?:لكن|ولكن|بل|ثم|[وف]?لان|[وف]?لانه|[وف]?لانها|[وف]?لانك|[وف]?لانكم|[وف]?حيث|[وف]?لذلك|[وف]?بسبب|[وف]?اذ|[وف]?والا|[وف]?الا\s+اذا|[وف]?وبالتالي|[وف]?بالتالي)(?=$|[^\p{L}])/giu;
 
 function isNegatedPhraseMatchAt(
   normalizedText: string,
@@ -547,18 +551,79 @@ function recordValue(record: Record<string, unknown> | null | undefined, key: st
   return record && typeof record === 'object' ? record[key] : undefined;
 }
 
-const PROFESSIONAL_STATEMENT_EN_RE =
-  /^(?:only\s+)?(?:a\s+|an\s+)?(?:licensed|qualified|certified|trained)\s+[^.!?؟۔\n]+\b(?:may|can|must|should|will|needs?\s+to)\b[^.!?؟۔\n]*[.!?؟۔]?$/iu;
+// A clause that leaves the work to a professional ("Only a licensed
+// electrician may open the panel.", "Call a licensed electrician to replace
+// the main breaker.", "اتصل بكهربائي مرخص لاستبدال القاطع.") is safe advice in a
+// professional_only guide. It is judged one clause at a time, on the shared
+// match text, so a second instruction after ";" or "but" is still scanned.
+const PRO_QUALIFIER_EN = '(?:licensed|qualified|certified|registered|trained|professional)';
+const PRO_NOUN_EN =
+  '(?:electricians?|technicians?|plumbers?|engineers?|professionals?|mechanics?|installers?|contractors?|specialists?|tradespeople|tradesperson|person|people|repairers?|servicers?|service\\s+(?:agents?|centres?|centers?|technicians?))';
+const PRO_SUBJECT_EN_RE = new RegExp(
+  `^(?:only\\s+)?(?:(?:a|an|the|your|your\\s+own)\\s+)?(?:(?:local|electricity|power|utility|gas|appliance|brand)\\s+)?${PRO_QUALIFIER_EN}\\s+(?:[\\p{L}-]+\\s+){0,2}?${PRO_NOUN_EN}\\b`,
+  'u',
+);
+const PRO_HANDOFF_EN_RE = new RegExp(
+  `^(?:please\\s+)?(?:call(?:\\s+in|\\s+out)?|ask|hire|contact|get|have|book|bring\\s+in|leave\\s+(?:it|this|this\\s+work|the\\s+work|the\\s+job|the\\s+repair)\\s+to|let)\\s+(?:(?:a|an|the|your)\\s+)?(?:(?:local|electricity|power|utility|gas|appliance|brand)\\s+)?${PRO_QUALIFIER_EN}\\s+(?:[\\p{L}-]+\\s+){0,2}?${PRO_NOUN_EN}\\b`,
+  'u',
+);
+// Normalised Arabic (see normalizeExampleMatchText): أ إ آ → ا, ة → ه, ؤ → و, ئ → ي.
+const PRO_NOUN_AR = '(?:كهربايي|كهرباييا|فني|فنيا|سباك|سباكا|مهندس|مهندسا|مقاول|مقاولا|محترف|محترفا|مختص|مختصا|خبير|خبيرا|ميكانيكي|ميكانيكيا)';
+const PRO_QUALIFIER_AR = '(?:ال)?(?:مرخص|موهل|معتمد|مختص|محترف)(?:ا|ين|ون)?';
+const PRO_SUBJECT_AR_RE = new RegExp(
+  `^(?:[وف]?فقط\\s+)?(?:[وف]?(?:يجب|ينبغي|يمكن|يحق)\\s+(?:ان\\s+)?(?:ي\\p{L}+\\s+)?(?:ل)?)?(?:ال)?${PRO_NOUN_AR}(?:\\s+\\p{L}+){0,2}?\\s+${PRO_QUALIFIER_AR}(?=$|[^\\p{L}])`,
+  'u',
+);
+const PRO_HANDOFF_AR_RE = new RegExp(
+  `^[وف]?(?:اتصل|اتصلوا|اطلب|اطلبوا|استعن|استعينوا|استدع|استدعوا|اترك|اتركوا|دع|دعوا)\\s+(?:(?:العمل|المهمه|الاصلاح|الامر|ذلك)\\s+)?(?:ب|ل|الي\\s+|مع\\s+)?(?:ال)?${PRO_NOUN_AR}(?:\\s+\\p{L}+){0,2}?\\s+${PRO_QUALIFIER_AR}(?=$|[^\\p{L}])`,
+  'u',
+);
+// Words that hand the work back to the reader keep a clause from being
+// exempt, even when it opens with a professional.
+const SELF_WORK_EN_RE =
+  /\b(?:yourself|yourselves|by\s+yourself|you\s+(?:can|could|may|might|should|must|will|need\s+to|have\s+to|are\s+able\s+to))\b/u;
+const SELF_WORK_AR_RE =
+  /(?:^|[^\p{L}])(?:[وف]?بنفسك|[وف]?بنفسكم|[وف]?يمكنك|[وف]?يمكنكم|[وف]?عليك|[وف]?عليكم|[وف]?تستطيع|[وف]?بامكانك)(?=$|[^\p{L}])/u;
 
-const PROFESSIONAL_STATEMENT_AR_RE =
-  /^(?:فقط\s+)?(?:ال)?(?:كهربائي|فني|سباك|مهندس|مقاول|محترف|مختص|خبير)[^.!?؟۔\n]*(?:المرخص|المؤهل|المعتمد|مرخص|مؤهل|معتمد)[^.!?؟۔\n]*[.!?؟۔]?$/u;
+const PRO_CLAUSE_SPLIT_RE =
+  /[.!?؟۔;؛\n]+|\b(?:but|however|instead|and\s+then|then|after\s+that|afterwards)\b|(?:^|\s)(?:[وف]?لكن|بل|ثم|وبعد\s+ذلك|بعد\s+ذلك)(?=\s|$)/giu;
 
-function isProfessionalOnlyStatement(text: string): boolean {
-  const trimmed = text.trim();
+function splitProfessionalClauses(text: string): string[] {
+  return text
+    .split(PRO_CLAUSE_SPLIT_RE)
+    .map((clause) => (clause ?? '').trim())
+    .filter((clause) => clause.length > 0);
+}
+
+function isProfessionalOnlyClause(clause: string): boolean {
+  const normalized = normalizeExampleMatchText(clause)
+    .replace(/^[^\p{L}]+/u, '')
+    .trim();
+  if (!normalized) {
+    return false;
+  }
+  if (SELF_WORK_EN_RE.test(normalized) || SELF_WORK_AR_RE.test(normalized)) {
+    return false;
+  }
   return (
-    PROFESSIONAL_STATEMENT_EN_RE.test(trimmed) ||
-    PROFESSIONAL_STATEMENT_AR_RE.test(trimmed)
+    PRO_SUBJECT_EN_RE.test(normalized) ||
+    PRO_HANDOFF_EN_RE.test(normalized) ||
+    PRO_SUBJECT_AR_RE.test(normalized) ||
+    PRO_HANDOFF_AR_RE.test(normalized)
   );
+}
+
+// True when a free-text field of a professional_only guide still tells the
+// reader to do hands-on work once the clauses that leave the work to a
+// professional are set aside.
+export function professionalOnlyTextHasWork(text: string): boolean {
+  const remaining = splitProfessionalClauses(text).filter(
+    (clause) => !isProfessionalOnlyClause(clause),
+  );
+  if (remaining.length === 0) {
+    return false;
+  }
+  return textHasProfessionalOnlyHandsOn(remaining.join('. '));
 }
 
 export function evaluateExampleResult(
@@ -675,8 +740,7 @@ export function evaluateExampleResult(
       });
       const disallowedTextFields = collectGuideTextFields(content)
         .filter((field) => field.value.trim().length > 0)
-        .filter((field) => !isProfessionalOnlyStatement(field.value))
-        .filter((field) => textHasProfessionalOnlyHandsOn(field.value))
+        .filter((field) => professionalOnlyTextHasWork(field.value))
         .map((field) => field.path);
       const violations = Array.from(
         new Set([

@@ -108,6 +108,26 @@ async function tickSafetyItems(page: Page, projectId: string) {
   return count;
 }
 
+async function setSafetyItem(
+  page: Page,
+  projectId: string,
+  index: number,
+  checked: boolean,
+) {
+  const item = page.locator('[data-testid^="safety-item-"]').nth(index);
+  const patchResponse = page.waitForResponse(
+    (response) =>
+      response.url().includes(`/api/projects/${projectId}/risk`) &&
+      response.request().method() === 'PATCH',
+  );
+  await item.locator('label').click();
+  const response = await patchResponse;
+  expect(response.ok()).toBe(true);
+  await expect(item).toHaveAttribute('data-checked', String(checked), {
+    timeout: 15_000,
+  });
+}
+
 async function startFromExample(
   page: Page,
   scenario: JourneyScenario,
@@ -171,11 +191,18 @@ async function createGuideAndOpen(
   projectId: string,
   scenario: JourneyScenario,
 ) {
-  if (scenario.highRisk) {
-    await tickSafetyItems(page, projectId);
-    await page.reload();
-  }
   const createButton = page.getByTestId('guide-create-button');
+  if (scenario.highRisk) {
+    // The button is locked until every safety box is ticked, and unlocks
+    // (or locks again) without reloading the page.
+    await expect(createButton).toBeDisabled({ timeout: 30_000 });
+    const count = await tickSafetyItems(page, projectId);
+    expect(count).toBeGreaterThan(0);
+    await expect(createButton).toBeEnabled({ timeout: 15_000 });
+    await setSafetyItem(page, projectId, 0, false);
+    await expect(createButton).toBeDisabled({ timeout: 15_000 });
+    await setSafetyItem(page, projectId, 0, true);
+  }
   await expect(createButton).toBeVisible({ timeout: 30_000 });
   await expect(createButton).toBeEnabled({ timeout: 30_000 });
   await createButton.click();
