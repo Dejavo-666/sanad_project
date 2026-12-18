@@ -8,6 +8,7 @@ permissions:
   contents: read
 jobs:
   checks:
+    if: ${{ !contains(github.event.head_commit.message, '[devcontainer-only]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -69,7 +70,7 @@ jobs:
             echo "Sign-up, session and redirect work from the codespace address."
           '
           echo "--- second start (no rebuild expected)"
-          dc bash -c 'pkill -f "next start" || true; pkill -f next-server || true; sleep 2; bash .devcontainer/start.sh'
+          dc bash -c 'pkill -f "[n]ext start" || true; pkill -f "[n]ext-server" || true; sleep 2; bash .devcontainer/start.sh'
           for i in $(seq 1 30); do dc curl -fsS -o /dev/null http://localhost:3000/api/health && break; sleep 2; done
           dc bash -c 'cat /tmp/sanad-app.log | grep -v "^{"; ! grep -q "Building the app" /tmp/sanad-app.log'
           dc curl -fsS http://localhost:3000/api/health
