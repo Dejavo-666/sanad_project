@@ -111,8 +111,10 @@ async function tickSafetyChecklist(page: Page, projectId: string) {
   await expect(safety.getByTestId('safety-confirmed')).toBeVisible({
     timeout: 15_000,
   });
-  // The guide card is drawn on the server and is not redrawn when the last box
-  // is ticked, so its button unlocks only after the page loads again.
+  // KNOWN APP BUG (on main too, outside task 20): SafetyPanel saves each tick
+  // but never refreshes the page, and GuideSection decides on the server
+  // whether "Create guide" is allowed, so the button stays locked until the
+  // page loads again. Remove this reload once SafetyPanel refreshes the page.
   await page.reload();
   await expect(page.locator('#project-safety').getByTestId('safety-confirmed')).toBeVisible({
     timeout: 30_000,
