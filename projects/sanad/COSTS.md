@@ -30,7 +30,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 19-irrigation | 14 | 108,062,654 | 958,916 | 1.20 | 2.39 | 401 | DeepSeek API, Duet credit |
 | 20-five-industries | 9 | 109,088,693 | 534,881 | 0.80 | 1.59 | 232 | DeepSeek API, Duet credit |
 | 20-five-industries-opus-parts | 4 | 6,245,000 | 136,000 | 0.00 | 0.00 | 111 | Duet credit |
-| 21-academy-full | 1 | 3,500,000 | 12,000 | 0.00 | 0.00 | 7 | Duet credit |
+| 21-academy-full | 2 | 91,105,313 | 314,500 | 0.53 | 1.06 | 97 | DeepSeek API, Duet credit |
 | 21-word-list-fix | 3 | 5,905,000 | 126,000 | 0.00 | 0.00 | 88 | Duet credit |
 | 29-fix-library | 11 | 169,060,532 | 878,171 | 1.26 | 2.52 | 310 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -240,6 +240,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 20-five-industries-opus-parts | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~12 | ~60000 | ~5000 |  | Duet credit |  | changes-required |
 | 20-five-industries-opus-parts | 3 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~12 | ~95000 | ~5000 |  | Duet credit |  | approved |
 | 21-academy-full |  |  | Opus brief sharpening | claude-opus-5-5 | 2026-12-18 11:33 UTC (logged) | ~7 | ~3500000 | ~12000 |  | Duet credit |  | builder notes added to BRIEF.md |
+| 21-academy-full | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 12:26 UTC | 90 | 87605313 | 302500 | 0.5284 | DeepSeek API | 1.0568 | stopped (exit code 124) |
 | 21-word-list-fix | 1 |  | Opus helper (fix + 2 review fixes) | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~75 | ~5500000 | ~110000 |  | Duet credit |  | word list fixed, merged |
 | 21-word-list-fix | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~4 | ~200000 | ~8000 |  | Duet credit |  | changes-required |
 | 21-word-list-fix | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~9 | ~205000 | ~8000 |  | Duet credit |  | changes-required, fixed |
