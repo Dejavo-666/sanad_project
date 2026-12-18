@@ -234,9 +234,15 @@ function normalizeWaterSource(value: string): FarmWaterSource {
 const ARABIC_PARTICIPLE_SUFFIX = '(?:ه|ان|تان|ون|ين|ات)?';
 const ARABIC_GRID_WORD = String.raw`(?<![\u0600-\u06FF])(?:[وف])?(?:(?:[بلك])?(?:ال)?|ل(?:ل|ال))شبك${ARABIC_PARTICIPLE_SUFFIX}(?![\u0600-\u06FF])`;
 const ARABIC_GRID_PATTERN = new RegExp(ARABIC_GRID_WORD, 'u');
+// "غير منفصل عن الشبكة" ("not disconnected from the grid") is a double
+// negation: the farm IS connected to the grid, so it is not off-grid.
+const ARABIC_NEGATED_DISCONNECT_PATTERN = new RegExp(
+  String.raw`(?:غير|ليس(?:ت)?|مش)\s+(?:ال)?(?:منفصل|مفصول|منقطع|بعيد|مستقل)${ARABIC_PARTICIPLE_SUFFIX}\s+(?:عن|من)\s+${ARABIC_GRID_WORD}`,
+  'u',
+);
 const ARABIC_OFF_GRID_PATTERNS: readonly RegExp[] = [
   new RegExp(
-    String.raw`(?:غير|ليس(?:ت)?|مش)\s+(?:ال)?(?:متصل|موصول|مربوط|مرتبط|مفصول|منفصل)${ARABIC_PARTICIPLE_SUFFIX}\s+(?:(?:ب|مع|على|في|عن|من)\s+)?${ARABIC_GRID_WORD}`,
+    String.raw`(?:غير|ليس(?:ت)?|مش)\s+(?:ال)?(?:متصل|موصول|مربوط|مرتبط)${ARABIC_PARTICIPLE_SUFFIX}\s+(?:(?:ب|مع|على|في|عن|من)\s+)?${ARABIC_GRID_WORD}`,
     'u',
   ),
   new RegExp(
@@ -265,7 +271,7 @@ const ARABIC_OFF_GRID_PATTERNS: readonly RegExp[] = [
     'u',
   ),
   new RegExp(
-    String.raw`(?:ما\s+(?:في|فيه|يوجد|توجد)|مفيش|ماكو|ليس\s+(?:هناك|في|فيها|يوجد|توجد))\s+(?:اي\s+)?(?:(?:اتصال|ربط|توصيل)\s+)?${ARABIC_GRID_WORD}`,
+    String.raw`(?:ما\s+(?:في|فيه|فيها|يوجد|توجد)|مفيش|ماكو|ليس(?:ت)?\s+(?:هناك|في|فيها|يوجد|توجد))\s+(?:اي\s+)?(?:(?:اتصال|ربط|توصيل)\s+)?${ARABIC_GRID_WORD}`,
     'u',
   ),
 ];
@@ -287,6 +293,7 @@ const ENGLISH_NEGATIONS = new Set([
   'non',
 ]);
 const ENGLISH_LINKING_WORDS = new Set([
+  'actually',
   'is',
   'are',
   'was',
@@ -303,6 +310,7 @@ const ENGLISH_LINKING_WORDS = new Set([
   'tie',
   'linked',
   'link',
+  'main',
   'hooked',
   'plugged',
   'attached',
@@ -401,6 +409,9 @@ function detectGridConnection(value: unknown): boolean {
     .replace(/[_-]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+  if (ARABIC_NEGATED_DISCONNECT_PATTERN.test(arabic)) {
+    return true;
+  }
   if (ARABIC_OFF_GRID_PATTERNS.some((pattern) => pattern.test(arabic))) {
     return false;
   }
