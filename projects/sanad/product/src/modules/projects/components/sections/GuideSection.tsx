@@ -109,6 +109,7 @@ export async function GuideSection({ project }: GuideSectionProps) {
   let activeSummary: {
     id: string;
     version: number;
+    locale?: LocaleCode;
     riskLevel: RiskLevel;
     trust: TrustLevel;
     goal: string;
@@ -125,6 +126,7 @@ export async function GuideSection({ project }: GuideSectionProps) {
     activeSummary = {
       id: active.id,
       version: active.version,
+      locale: active.locale,
       riskLevel: active.riskLevel,
       trust: active.trust,
       goal:
@@ -177,6 +179,7 @@ export async function GuideSection({ project }: GuideSectionProps) {
           version: guide.version,
           status: guide.status,
           riskLevel: guide.riskLevel,
+          locale: guide.locale,
           createdAt: guide.createdAt,
           isActive: active?.id === guide.id,
         }))}

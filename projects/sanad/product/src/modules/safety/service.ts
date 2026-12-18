@@ -9,6 +9,7 @@ import {
   checklistItems,
   projectEvents,
   projects,
+  userProfiles,
   type RiskLevel,
 } from '@/db/schema';
 import { AppError } from '@/lib/errors';
@@ -16,6 +17,7 @@ import { RISK_LEVELS } from '@/lib/trust';
 import { aiStatus, createAi, getAi, type Ai } from '@/server/ai';
 import { buildSharedSystemPrompt } from '@/server/ai/prompts';
 import { logEvent } from '@/server/log';
+import { getRegionPack } from '@/modules/regions/packs';
 import {
   SAFETY_RULES,
   emergencyLocalized,
@@ -471,6 +473,22 @@ function parseAssessArguments(
   };
 }
 
+async function loadProjectOwnerCountry(
+  db: Db,
+  userId: string | null,
+): Promise<string | null> {
+  if (!userId) {
+    return null;
+  }
+  const [row] = await db
+    .select({ country: userProfiles.country })
+    .from(userProfiles)
+    .where(eq(userProfiles.userId, userId))
+    .limit(1);
+  const value = row?.country?.trim().toUpperCase() ?? '';
+  return value.length > 0 ? value : null;
+}
+
 async function resolveProjectForRisk(
   db: Db,
   input: SafetyProjectInput | string,
@@ -818,6 +836,27 @@ export async function assessRisk(
     code: `rule:${match.ruleId}`,
     text: match.why,
   }));
+  const matchedRuleIds = evaluation.matchedRuleIds;
+  const ownerCountry = await loadProjectOwnerCountry(db, project.userId);
+  const regionPack = getRegionPack(ownerCountry);
+  const licensingEntry = regionPack.licensedWork.find((entry) =>
+    matchedRuleIds.some((ruleId) => entry.ruleIds.includes(ruleId)),
+  );
+  if (licensingEntry) {
+    reasons.push({
+      ruleId: null,
+      source: 'rule',
+      code: 'local_licensing',
+      text: {
+        en: licensingEntry.rule || licensingEntry.work,
+        ar:
+          licensingEntry.ruleAr ||
+          licensingEntry.rule ||
+          licensingEntry.workAr ||
+          licensingEntry.work,
+      },
+    });
+  }
   for (const hazard of aiHazards) {
     reasons.push({
       ruleId: null,
@@ -884,7 +923,6 @@ export async function assessRisk(
         aiResult.missingInformation ?? aiResult.missing_information,
       )
     : [];
-  const matchedRuleIds = evaluation.matchedRuleIds;
   const ruleIds = Array.from(
     new Set([...matchedRuleIds, ...aiRuleIds]),
   );

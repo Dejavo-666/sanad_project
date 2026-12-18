@@ -1,4 +1,8 @@
 import 'server-only';
+import { registerUserData } from '@/modules/accounts/export-registry';
+import { exportRegionalData } from './data';
 
-// Stub for task 23-regional to register regional notes and supplier submissions via registerUserData().
-export {};
+registerUserData({
+  key: 'regions',
+  export: (userId, db) => exportRegionalData(userId, db ? { db } : {}),
+});

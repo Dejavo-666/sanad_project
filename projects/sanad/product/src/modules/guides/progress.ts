@@ -297,6 +297,39 @@ async function requireGuideRow(
   return row;
 }
 
+function guideNotActiveError(guideId: string): AppError {
+  return new AppError('conflict', 409, {
+    code: 'guide_not_active',
+    detail: 'guide_not_active',
+    guideId,
+  });
+}
+
+async function resolveActiveOrTwinGuide(
+  db: Db,
+  projectRow: typeof projects.$inferSelect,
+  guideRow: typeof guides.$inferSelect,
+): Promise<typeof guides.$inferSelect> {
+  if (projectRow.activeGuideId === guideRow.id) {
+    return guideRow;
+  }
+  if (!projectRow.activeGuideId) {
+    throw guideNotActiveError(guideRow.id);
+  }
+  const activeRow = await requireGuideRow(
+    db,
+    projectRow.id,
+    projectRow.activeGuideId,
+  );
+  if (
+    activeRow.version !== guideRow.version ||
+    activeRow.locale === guideRow.locale
+  ) {
+    throw guideNotActiveError(guideRow.id);
+  }
+  return activeRow;
+}
+
 function emptyProgressView(projectId: string): GuideProgressView {
   return {
     projectId,
@@ -687,14 +720,8 @@ async function setStepStatusLocked(
   if (!GUIDE_STEP_STATUSES.includes(input.status)) {
     throw new AppError('bad_request', 400, { detail: 'invalid_status' });
   }
-  const guideRow = await requireGuideRow(db, projectRow.id, guideId);
-  if (projectRow.activeGuideId !== guideRow.id) {
-    throw new AppError('conflict', 409, {
-      code: 'guide_not_active',
-      detail: 'guide_not_active',
-      guideId: guideRow.id,
-    });
-  }
+  const requestedGuideRow = await requireGuideRow(db, projectRow.id, guideId);
+  const guideRow = await resolveActiveOrTwinGuide(db, projectRow, requestedGuideRow);
   const content = parseStoredGuideContent(guideRow.content);
   const stepIndex = content.steps.findIndex((step) => step.key === stepKey);
   if (stepIndex < 0) {
@@ -1038,13 +1065,7 @@ async function setChecklistItemLocked(
     // to one guide version. Still refuse writes addressed to an old version.
     if (requestedGuideId) {
       const guideRow = await requireGuideRow(db, projectRow.id, requestedGuideId);
-      if (projectRow.activeGuideId !== guideRow.id) {
-        throw new AppError('conflict', 409, {
-          code: 'guide_not_active',
-          detail: 'guide_not_active',
-          guideId: guideRow.id,
-        });
-      }
+      await resolveActiveOrTwinGuide(db, projectRow, guideRow);
     }
     guideId = null;
   } else {
@@ -1052,14 +1073,16 @@ async function setChecklistItemLocked(
     if (!targetGuideId) {
       throw new AppError('bad_request', 400, { detail: 'guide_required' });
     }
-    const guideRow = await requireGuideRow(db, projectRow.id, targetGuideId);
-    if (projectRow.activeGuideId !== guideRow.id) {
-      throw new AppError('conflict', 409, {
-        code: 'guide_not_active',
-        detail: 'guide_not_active',
-        guideId: guideRow.id,
-      });
-    }
+    const requestedGuideRow = await requireGuideRow(
+      db,
+      projectRow.id,
+      targetGuideId,
+    );
+    const guideRow = await resolveActiveOrTwinGuide(
+      db,
+      projectRow,
+      requestedGuideRow,
+    );
     guideId = guideRow.id;
   }
 

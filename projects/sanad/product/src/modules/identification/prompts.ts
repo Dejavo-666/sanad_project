@@ -2,6 +2,7 @@ import 'server-only';
 import type { LocaleCode } from '@/db/schema';
 import type { AiPart } from '@/server/ai';
 import { buildSharedSystemPrompt } from '@/server/ai/prompts';
+import { regionContext } from '@/modules/regions/packs';
 import {
   formatMeasurementNumber,
   neutralizeUntrustedText,
@@ -55,6 +56,7 @@ const MATCH_INSTRUCTIONS: readonly string[] = [
   'Set `enoughToProceed` to true only when the best candidate is clearly ahead (not within 15 points of the second) and its confidence is at least 70 and its deciding facts are supported, not only estimated from a photo. If not, set it false and give a clear `reasonIfNot` and at least one useful item in `needed`.',
   'Set `safetyNow` only when there is an immediate safety concern visible or described (for example gas smell, exposed live wiring, a hot breaker panel, a vehicle raised on a jack, unstable equipment or a burning smell); otherwise null. Keep it to one short practical instruction that does not give repair steps.',
   'Write human-readable fields in the user\'s language. Preserve codes, model numbers and units verbatim. Never invent a specification or number.',
+  'Use local names and locally sold sizes only as "often sold as", never as fact, and say that licensed electrical, gas, well or structural work must be asked about locally.',
 ];
 
 export function buildIdentifyMatchSystemPrompt(opts: { locale?: LocaleCode } = {}): string {
@@ -88,6 +90,7 @@ export type IdentifyMatchContext = {
   measurements: readonly MeasurementInput[];
   locale: LocaleCode;
   photoCount: number;
+  country?: string | null;
 };
 
 export function buildIdentifyMatchUserParts(
@@ -124,6 +127,9 @@ export function buildIdentifyMatchUserParts(
     '',
     'Measurements given by the user:',
     measurementLines,
+    '',
+    'Region context (certainty tags; use local names only as "often sold as", never as fact; licensed work must be asked about locally):',
+    regionContext({ country: context.country ?? null }),
     '',
     'Identify the item as accurately as the evidence allows. Use only the attached images, transcription, user text and measurements. Return JSON only.',
   ].join('\n');

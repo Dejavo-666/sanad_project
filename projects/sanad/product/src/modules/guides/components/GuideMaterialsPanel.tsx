@@ -16,8 +16,11 @@ import {
   TableRow,
   Tech,
 } from '@/components/ui';
-import type { LocaleCode } from '@/db/schema';
+import type { LocaleCode, UnitsSystem } from '@/db/schema';
+import { normalizeForComparison } from '@/modules/claims/numbers';
 import type { FactView } from '@/modules/claims/types';
+import type { PriceNoteView } from '@/modules/regions/types';
+import { formatMoney } from '@/lib/units';
 import type { ChecklistItemView } from '../progress';
 import { flattenTokens } from '../tokens';
 import type { GuideMaterial } from '../types';
@@ -32,7 +35,49 @@ export type GuideMaterialsPanelProps = {
   readOnly?: boolean;
   facts?: readonly FactView[];
   locale?: LocaleCode;
+  guideLocale?: LocaleCode | null;
+  units?: UnitsSystem;
+  priceNotes?: readonly PriceNoteView[];
+  currentUserId?: string;
+  userCurrency?: string;
+  userCountry?: string | null;
+  twinMaterialNames?: Record<string, string>;
 };
+
+function noteSortTime(note: PriceNoteView): number {
+  const noted = Date.parse(note.notedOn);
+  if (Number.isFinite(noted)) return noted;
+  const created = Date.parse(note.createdAt);
+  return Number.isFinite(created) ? created : 0;
+}
+
+export function findMaterialPriceNote(
+  material: Pick<GuideMaterial, 'key' | 'name'>,
+  priceNotes: readonly PriceNoteView[],
+  options: {
+    currentUserId?: string;
+    twinMaterialNames?: Record<string, string>;
+  } = {},
+): PriceNoteView | null {
+  const names = new Set<string>([normalizeForComparison(material.name)]);
+  const twinName = options.twinMaterialNames?.[material.key];
+  if (twinName) {
+    names.add(normalizeForComparison(twinName));
+  }
+  const matching = [...priceNotes]
+    .filter((note) => names.has(normalizeForComparison(note.item)))
+    .sort((a, b) => noteSortTime(b) - noteSortTime(a));
+  const isOwnNote = (note: PriceNoteView): boolean => {
+    if (note.isOwn) return true;
+    const raw = note as PriceNoteView & { userId?: string };
+    return Boolean(options.currentUserId && raw.userId === options.currentUserId);
+  };
+  const own = matching.find(isOwnNote);
+  if (own) {
+    return own;
+  }
+  return matching.find((note) => note.status === 'approved') ?? null;
+}
 
 function fallbackCopy(text: string): boolean {
   try {
@@ -62,9 +107,17 @@ export function GuideMaterialsPanel({
   readOnly = false,
   facts = [],
   locale,
+  guideLocale,
+  units,
+  priceNotes = [],
+  currentUserId,
+  userCurrency,
+  userCountry,
+  twinMaterialNames = {},
 }: GuideMaterialsPanelProps) {
   const t = useTranslations('workspace');
   const tClaims = useTranslations('claims');
+  const tRegions = useTranslations('regions');
   const [checked, setChecked] = useState<Record<string, boolean>>(() => {
     const map: Record<string, boolean> = {};
     for (const item of initialChecklist) {
@@ -215,6 +268,43 @@ export function GuideMaterialsPanel({
     }
   };
 
+  const visiblePriceNotes = userCountry
+    ? priceNotes.filter(
+        (note) =>
+          !note.country ||
+          note.country.trim().toUpperCase() ===
+            userCountry.trim().toUpperCase(),
+      )
+    : priceNotes;
+  const matchedPrices = materials.map((material) => ({
+    material,
+    note: findMaterialPriceNote(material, visiblePriceNotes, {
+      currentUserId,
+      twinMaterialNames,
+    }),
+  }));
+  const matchedNotes = matchedPrices
+    .map((entry) => entry.note)
+    .filter((note): note is PriceNoteView => Boolean(note));
+  const totalCurrency =
+    userCurrency?.trim().toUpperCase() ||
+    matchedNotes[0]?.currency.toUpperCase() ||
+    'USD';
+  const notesInCurrency = matchedNotes.filter(
+    (note) => note.currency.toUpperCase() === totalCurrency,
+  );
+  const totalMinor = notesInCurrency.reduce(
+    (sum, note) => sum + (note.amountMinor ?? note.amount),
+    0,
+  );
+  const missingPriceCount = matchedPrices.filter((entry) => !entry.note).length;
+  const otherCurrencyCount = matchedNotes.length - notesInCurrency.length;
+  const isOwnNote = (note: PriceNoteView): boolean => {
+    if (note.isOwn) return true;
+    const raw = note as PriceNoteView & { userId?: string };
+    return Boolean(currentUserId && raw.userId === currentUserId);
+  };
+
   return (
     <div className="flex flex-col gap-4" data-testid="guide-materials">
       <div className="flex flex-wrap items-center gap-2">
@@ -274,11 +364,16 @@ export function GuideMaterialsPanel({
               <TableHeaderCell>{t('materials.unit')}</TableHeaderCell>
               <TableHeaderCell>{t('materials.spec')}</TableHeaderCell>
               <TableHeaderCell>{t('materials.compatibility')}</TableHeaderCell>
+              <TableHeaderCell>{tRegions('prices.priceColumn')}</TableHeaderCell>
               <TableHeaderCell>{t('materials.haveIt')}</TableHeaderCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {materials.map((material) => {
+              const matched = matchedPrices.find(
+                (entry) => entry.material.key === material.key,
+              );
+              const priceNote = matched?.note ?? null;
               const checkedValue = effectiveChecked[material.key] === true;
               const pendingItem = pendingKeys.has(material.key);
               const checkboxId =
@@ -298,6 +393,8 @@ export function GuideMaterialsPanel({
                           text={material.name}
                           facts={facts}
                           locale={locale}
+                          guideLocale={guideLocale}
+                          units={units}
                           as="span"
                         />
                       </span>
@@ -306,6 +403,8 @@ export function GuideMaterialsPanel({
                           text={material.note}
                           facts={facts}
                           locale={locale}
+                          guideLocale={guideLocale}
+                          units={units}
                           as="span"
                           className="text-xs text-muted"
                         />
@@ -323,6 +422,8 @@ export function GuideMaterialsPanel({
                         text={String(material.quantity ?? '')}
                         facts={facts}
                         locale={locale}
+                        guideLocale={guideLocale}
+                        units={units}
                         as="span"
                       />
                     </Tech>
@@ -334,6 +435,8 @@ export function GuideMaterialsPanel({
                           text={material.unit}
                           facts={facts}
                           locale={locale}
+                          guideLocale={guideLocale}
+                          units={units}
                           as="span"
                         />
                       ) : (
@@ -347,6 +450,8 @@ export function GuideMaterialsPanel({
                         text={material.spec}
                         facts={facts}
                         locale={locale}
+                        guideLocale={guideLocale}
+                        units={units}
                         as="span"
                       />
                     ) : (
@@ -359,11 +464,53 @@ export function GuideMaterialsPanel({
                         text={material.compatibility}
                         facts={facts}
                         locale={locale}
+                        guideLocale={guideLocale}
+                        units={units}
                         as="span"
                       />
                     ) : (
                       '—'
                     )}
+                  </TableCell>
+                  <TableCell>
+                    <div
+                      className="flex min-w-[9rem] flex-col gap-1"
+                      data-testid={`material-price-${material.key}`}
+                    >
+                      {priceNote ? (
+                        <>
+                          <span className="text-sm font-medium text-ink">
+                            <Tech>
+                              {`${formatMoney(
+                                priceNote.amountMinor ?? priceNote.amount,
+                                priceNote.currency,
+                                locale ?? 'en',
+                              )} ${priceNote.currency}`}
+                            </Tech>
+                          </span>
+                          <span className="text-xs text-muted">
+                            <Tech>{priceNote.notedOn.slice(0, 10)}</Tech>
+                          </span>
+                          <Badge
+                            tone={isOwnNote(priceNote) ? 'info' : 'neutral'}
+                          >
+                            {isOwnNote(priceNote)
+                              ? tRegions('prices.yourNote')
+                              : tRegions('prices.fromOthers')}
+                          </Badge>
+                          {priceNote.status === 'pending' &&
+                          isOwnNote(priceNote) ? (
+                            <Badge tone="warning">
+                              {tRegions('prices.waitingForApproval')}
+                            </Badge>
+                          ) : null}
+                        </>
+                      ) : (
+                        <span className="text-xs text-muted">
+                          {tRegions('prices.noPrice')}
+                        </span>
+                      )}
+                    </div>
                   </TableCell>
                   <TableCell>
                     <Checkbox
@@ -384,6 +531,31 @@ export function GuideMaterialsPanel({
           </TableBody>
         </Table>
       )}
+
+      {materials.length > 0 ? (
+        <div
+          className="flex flex-col gap-1 rounded-card border border-line bg-page p-3 text-sm text-ink"
+          data-testid="materials-price-total"
+        >
+          <p className="font-semibold">
+            {tRegions('prices.total', {
+              amount: formatMoney(totalMinor, totalCurrency, locale ?? 'en'),
+              currency: totalCurrency,
+            })}
+          </p>
+          <p className="text-xs text-muted">
+            {tRegions('prices.totalNote', { currency: totalCurrency })}
+          </p>
+          <p className="text-xs text-muted">
+            {tRegions('prices.missingCount', { count: missingPriceCount })}
+          </p>
+          {otherCurrencyCount > 0 ? (
+            <p className="text-xs text-muted">
+              {tRegions('prices.otherCurrencyNote')}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }

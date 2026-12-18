@@ -9,6 +9,7 @@ import { buildSharedSystemPrompt } from '@/server/ai/prompts';
 import type { Passage } from '@/modules/documents/types';
 import type { FactRowView } from '@/modules/claims/types';
 import type { MeasurementView } from '@/modules/identification/types';
+import { regionContext } from '@/modules/regions/packs';
 import type { GuidePlan, GuideTool, GuideMaterial } from './types';
 
 export const GUIDE_WRITING_RULES: readonly string[] = [
@@ -20,7 +21,8 @@ export const GUIDE_WRITING_RULES: readonly string[] = [
   'Include at least 6 troubleshooting entries, common ones first and at least 2 uncommon ones.',
   'Explain each tool: what it is used for, why it is needed, alternatives, and what to look for when buying it.',
   'Give quantities in the materials with the calculation or reason for the quantity.',
-  'Respect the user region and units system. Use local names with the original technical term in brackets.',
+  'Respect the user region and units system. Use local names with the original technical term in brackets, and say local names and sizes sold locally only as "often sold as", never as fact.',
+  'For licensed electrical, gas, well or structural work, tell the reader that this work must be asked about locally with the local authority or a licensed professional.',
   'When a needed value has no verified fact, do not guess it. Write what value to look up and where (for example, the rating plate or the manual section).',
   'Never invent a torque, pressure, voltage, current, power, clearance, thread or fastener size, pipe size, fluid quantity, chemical dose or temperature setting.',
   'Verified facts are given as {{fact:ID}} together with their name and value. Whenever you state one of those values, write the token {{fact:ID}} instead of the number, and include the ID in the step factIds list.',
@@ -153,6 +155,7 @@ export function buildGuidePlanUserPrompt(input: GuidePlanPromptInput): string {
     ),
     '',
     `User country: ${input.country ?? 'unknown'}`,
+    ...regionContext({ country: input.country ?? null }).split('\n'),
     `Units system: ${input.units ?? 'metric'}`,
     `Experience level: ${input.experience ?? 'beginner'}`,
     `Locale: ${input.locale ?? 'en'}`,
@@ -304,6 +307,7 @@ export function buildGuideWriteUserPrompt(input: GuideWritePromptInput): string 
     ),
     '',
     `User country: ${input.country ?? 'unknown'}`,
+    ...regionContext({ country: input.country ?? null }).split('\n'),
     `Units system: ${input.units ?? 'metric'}`,
     `Experience level: ${input.experience ?? 'beginner'}`,
     `Locale: ${input.locale ?? 'en'}`,

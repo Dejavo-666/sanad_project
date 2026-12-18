@@ -1,18 +1,46 @@
 'use client';
 
-import type { CSSProperties } from 'react';
+import {
+  createContext,
+  useContext,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import { TriangleAlert } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { RichText } from '@/components/ui';
-import type { LocaleCode } from '@/db/schema';
+import type { LocaleCode, UnitsSystem } from '@/db/schema';
 import { FactChip } from '@/modules/claims/components/FactChip';
 import type { FactView } from '@/modules/claims/types';
 import { hasResolvableToken, resolveTokens } from '../tokens';
+
+export type GuideLocaleContextValue = {
+  locale: LocaleCode | null;
+  units?: UnitsSystem;
+};
+
+const GuideLocaleContext = createContext<GuideLocaleContextValue>({
+  locale: null,
+});
+
+export function GuideLocaleProvider({
+  locale,
+  units,
+  children,
+}: GuideLocaleContextValue & { children: ReactNode }) {
+  return (
+    <GuideLocaleContext.Provider value={{ locale, units }}>
+      {children}
+    </GuideLocaleContext.Provider>
+  );
+}
 
 export type GuideTextProps = {
   text: string;
   facts: readonly FactView[];
   locale?: LocaleCode;
+  guideLocale?: LocaleCode | null;
+  units?: UnitsSystem;
   className?: string;
   style?: CSSProperties;
 };
@@ -56,10 +84,16 @@ export function GuideText({
   text,
   facts,
   locale,
+  guideLocale,
+  units,
   className,
   style,
 }: GuideTextProps) {
   const tClaims = useTranslations('claims');
+  const context = useContext(GuideLocaleContext);
+  const effectiveGuideLocale =
+    guideLocale ?? context.locale ?? locale ?? undefined;
+  const effectiveUnits = units ?? context.units;
   if (!text) {
     return null;
   }
@@ -70,7 +104,12 @@ export function GuideText({
   }
 
   return (
-    <div className={className} style={style}>
+    <div
+      className={className}
+      style={style}
+      lang={effectiveGuideLocale}
+      dir="auto"
+    >
       {parts.map((part, index) => {
         if (part.type === 'text') {
           return (
@@ -87,7 +126,12 @@ export function GuideText({
             byId.get(part.factId) ?? fallbackFactView(part.factId, part.fact);
           return (
             <div key={`fact-${part.factId}-${index}`} className="my-2">
-              <FactChip fact={liveFact} locale={locale} />
+              <FactChip
+                fact={liveFact}
+                locale={locale}
+                guideLocale={effectiveGuideLocale}
+                units={effectiveUnits}
+              />
             </div>
           );
         }
@@ -116,10 +160,16 @@ export function GuideField({
   text,
   facts,
   locale,
+  guideLocale,
+  units,
   className,
   style,
   as = 'div',
 }: GuideTextProps & { as?: 'div' | 'span' | 'p' }) {
+  const context = useContext(GuideLocaleContext);
+  const effectiveGuideLocale =
+    guideLocale ?? context.locale ?? locale ?? undefined;
+  const effectiveUnits = units ?? context.units;
   if (!text) {
     return null;
   }
@@ -129,6 +179,8 @@ export function GuideField({
         text={text}
         facts={facts}
         locale={locale}
+        guideLocale={effectiveGuideLocale}
+        units={effectiveUnits}
         className={className}
         style={style}
       />
@@ -136,7 +188,12 @@ export function GuideField({
   }
   const Tag = as;
   return (
-    <Tag className={className} style={style}>
+    <Tag
+      className={className}
+      style={style}
+      lang={effectiveGuideLocale}
+      dir="auto"
+    >
       {text}
     </Tag>
   );

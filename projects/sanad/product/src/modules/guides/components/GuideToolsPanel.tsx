@@ -10,7 +10,7 @@ import {
   Notice,
   Tech,
 } from '@/components/ui';
-import type { LocaleCode } from '@/db/schema';
+import type { LocaleCode, UnitsSystem } from '@/db/schema';
 import type { FactView } from '@/modules/claims/types';
 import { ToolPicture } from '@/modules/visuals/components/ToolPicture';
 import type { ChecklistItemView } from '../progress';
@@ -31,6 +31,8 @@ export type GuideToolsPanelProps = {
   readOnly?: boolean;
   facts?: readonly FactView[];
   locale?: LocaleCode;
+  guideLocale?: LocaleCode | null;
+  units?: UnitsSystem;
 };
 
 export function GuideToolsPanel({
@@ -41,6 +43,8 @@ export function GuideToolsPanel({
   readOnly = false,
   facts = [],
   locale,
+  guideLocale,
+  units,
 }: GuideToolsPanelProps) {
   const t = useTranslations('workspace');
   const tClaims = useTranslations('claims');
@@ -204,6 +208,8 @@ export function GuideToolsPanel({
                             text={tool.name}
                             facts={facts}
                             locale={locale}
+                            guideLocale={guideLocale}
+                            units={units}
                             as="span"
                           />
                         </h4>
@@ -216,6 +222,8 @@ export function GuideToolsPanel({
                                   text={tool.size}
                                   facts={facts}
                                   locale={locale}
+                                  guideLocale={guideLocale}
+                                  units={units}
                                   as="span"
                                 />
                               </Tech>
@@ -232,6 +240,8 @@ export function GuideToolsPanel({
                         text={tool.purpose}
                         facts={facts}
                         locale={locale}
+                        guideLocale={guideLocale}
+                        units={units}
                         as="p"
                         className="mt-1 text-sm text-muted"
                       />
@@ -272,6 +282,8 @@ export function GuideToolsPanel({
                             text={tool.why}
                             facts={facts}
                             locale={locale}
+                            guideLocale={guideLocale}
+                            units={units}
                             as="p"
                             className="text-muted"
                           />
@@ -289,6 +301,8 @@ export function GuideToolsPanel({
                                   text={alternative}
                                   facts={facts}
                                   locale={locale}
+                                  guideLocale={guideLocale}
+                                  units={units}
                                   as="span"
                                 />
                               </li>
@@ -305,6 +319,8 @@ export function GuideToolsPanel({
                             text={tool.buyingTips}
                             facts={facts}
                             locale={locale}
+                            guideLocale={guideLocale}
+                            units={units}
                             as="p"
                             className="text-muted"
                           />

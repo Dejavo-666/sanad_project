@@ -5,7 +5,10 @@ import { Card, PageHeader } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { routing } from '@/i18n/routing';
 import { listFacts } from '@/modules/claims/facts';
-import { selectGuideFromState } from '@/modules/guides/display';
+import {
+  selectGuideFromState,
+  stepHasUntranslatedParts,
+} from '@/modules/guides/display';
 import {
   getChecklist,
   getGuideState,
@@ -110,6 +113,7 @@ export default async function GuideStepPage({
   }));
 
   const readOnly = !selected.isActive;
+  const untranslatedStep = stepHasUntranslatedParts(guide, step.key);
 
   return (
     <StepWorkspace
@@ -118,11 +122,13 @@ export default async function GuideStepPage({
       stepKey={step.key}
       locale={pageLocale}
       country={user.profile.country ?? null}
+      units={user.profile?.units}
       facts={facts}
       initialProgress={progress}
       initialChecklist={checklist}
       safetyItems={safetyItems}
       readOnly={readOnly}
+      untranslatedStep={untranslatedStep}
       visualsSlot={
         <StepVisuals
           project={project}

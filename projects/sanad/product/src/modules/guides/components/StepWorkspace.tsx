@@ -33,7 +33,7 @@ import {
   TrustBadge,
   getButtonClasses,
 } from '@/components/ui';
-import type { LocaleCode } from '@/db/schema';
+import type { LocaleCode, UnitsSystem } from '@/db/schema';
 import { Link, useRouter } from '@/i18n/navigation';
 import { SpeakButton } from '@/modules/expert/components/SpeakButton';
 import { StopButton } from '@/modules/safety/components/StopButton';
@@ -52,7 +52,8 @@ import {
   type GuideView,
 } from '../types';
 import { flattenTokens, hasResolvableToken, resolveTokens } from '../tokens';
-import { GuideField, GuideText } from './GuideText';
+import { GuideLanguageSwitch } from '@/modules/regions/components/GuideLanguageSwitch';
+import { GuideField, GuideLocaleProvider, GuideText } from './GuideText';
 import {
   subscribeQueueEvents,
   usePendingQueue,
@@ -125,11 +126,13 @@ export type StepWorkspaceProps = {
   stepKey: string;
   locale: LocaleCode;
   country: string | null;
+  units?: UnitsSystem;
   facts: readonly FactView[];
   initialProgress: GuideProgressView;
   initialChecklist: readonly ChecklistItemView[];
   safetyItems: readonly { itemKey: string; label: string }[];
   readOnly?: boolean;
+  untranslatedStep?: boolean;
   visualsSlot?: ReactNode;
   assistantSlot?: ReactNode;
 };
@@ -356,16 +359,19 @@ export function StepWorkspace({
   stepKey,
   locale,
   country,
+  units,
   facts,
   initialProgress,
   initialChecklist,
   safetyItems,
   readOnly = false,
+  untranslatedStep = false,
   visualsSlot,
   assistantSlot,
 }: StepWorkspaceProps) {
   const t = useTranslations('workspace');
   const tClaims = useTranslations('claims');
+  const tRegions = useTranslations('regions');
   const router = useRouter();
   const content = guide.content;
   const stepIndex = content.steps.findIndex((item) => item.key === stepKey);
@@ -989,6 +995,7 @@ export function StepWorkspace({
     !(stepIndex === 0 && highRisk && !highSafetyReady);
 
   return (
+    <GuideLocaleProvider locale={guide.locale} units={units}>
     <div
       className="mx-auto flex w-full max-w-4xl flex-col gap-6 pb-[calc(14rem+env(safe-area-inset-bottom))] lg:max-w-5xl lg:pb-44"
       data-testid="step-page"
@@ -1006,6 +1013,11 @@ export function StepWorkspace({
           <span>{t('backToGuide')}</span>
         </Link>
         <div className="flex flex-wrap items-center justify-end gap-2">
+          <GuideLanguageSwitch
+            projectId={project.id}
+            currentLocale={guide.locale}
+            disabled={stepPending || readOnly}
+          />
           <Switch
             label={t('step.textSize')}
             description={`${t('step.normalText')} / ${t('step.largeText')}`}
@@ -1080,6 +1092,13 @@ export function StepWorkspace({
         </div>
         {readOnly ? (
           <Notice tone="info">{t('readOnlyStep')}</Notice>
+        ) : null}
+        {untranslatedStep ? (
+          <div data-testid="step-untranslated-notice">
+            <Notice tone="warning">
+              {tRegions('languageSwitch.untranslatedStepNotice')}
+            </Notice>
+          </div>
         ) : null}
       </header>
 
@@ -1733,5 +1752,6 @@ export function StepWorkspace({
         variant="action"
       />
     </div>
+    </GuideLocaleProvider>
   );
 }
