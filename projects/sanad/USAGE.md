@@ -90,8 +90,8 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 16-visuals | 2 | cloud reviewer (Claude) | reviewer fix | 17 Dec 17:46 | 17:46 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 16-visuals | 3 | cloud reviewer (Claude) | reviewer fix | 17 Dec 18:30 | 18:30 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 17-live-assistant | 1 | opencode deepseek/deepseek-v4-pro (GitHub) | worker | 17 Dec 23:21 | 23:50 | 29 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 29-fix-library | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 18 Dec 00:25 | 00:58 | 33 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 19-irrigation | 1 |  | worker |  |  |  | no Gemini | no Gemini | no Gemini | no Gemini | none | not finished |
-| 29-fix-library | 1 |  | worker |  |  |  | no Gemini | no Gemini | no Gemini | no Gemini | none | not finished |
 
 ## Totals per task
 
@@ -142,4 +142,5 @@ because use is counted against the plan's allowance instead.
 | 16-visuals | 9 | 126,710,386 | 2,501,490 | 1.0958 |
 | 17-live-assistant | 8 | 119,355,385 | 2,389,369 | 1.3987 |
 | 18-records-memory | 8 | 96,145,539 | 1,745,283 | 0.8589 |
+| 29-fix-library | 8 | 168,835,703 | 2,546,423 | 1.2612 |
 | 65-lesson-picture-slots | 5 | 37,055,029 | 1,428,277 | 0.4578 |
