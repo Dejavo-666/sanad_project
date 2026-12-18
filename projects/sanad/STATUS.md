@@ -5,7 +5,7 @@
 ## Now
 
 - **17-live-assistant**: review asked for changes; round 1; Opus fixes used 0 of 3; last change 2026-12-18 04:47. **Waiting:** Fix due (Opus 5.5, high effort, fix 1 of 3): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, th
-- **19-irrigation**: review asked for changes; round 1; Opus fixes used 0 of 3; last change 2026-12-18 04:48
+- **19-irrigation**: review asked for changes; round 1; Opus fixes used 0 of 3; last change 2026-12-18 04:48. **Waiting:** Fix due (Opus 5.5, high effort, fix 1 of 3): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, th
 - **29-fix-library**: review asked for changes; round 1; Opus fixes used 0 of 3; last change 2026-12-18 04:44. **Waiting:** Fix due (Opus 5.5, high effort, fix 1 of 3): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, th
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
 - **Can start on GitHub** (dependencies approved, not started): none
