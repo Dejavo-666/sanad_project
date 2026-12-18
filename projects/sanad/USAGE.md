@@ -96,6 +96,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 19-irrigation | 2 | cloud reviewer (Claude) | reviewer fix | 18 Dec 05:17 | 05:17 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 17-live-assistant | 2 | cloud reviewer (Claude) | reviewer fix | 18 Dec 05:21 | 05:21 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 19-irrigation | 3 | cloud reviewer (Claude) | reviewer fix | 18 Dec 06:05 | 06:05 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 20-five-industries | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 18 Dec 08:06 | 08:41 | 35 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 
 ## Totals per task
 
@@ -123,6 +124,7 @@ so the column adds up to more than the real total.
 | 17-live-assistant | 0 | 0 | 0% | 2 |
 | 18-records-memory | 0 | 0 | 0% | 2 |
 | 19-irrigation | 0 | 0 | 0% | 3 |
+| 20-five-industries | 0 | 0 | 0% | 1 |
 | 29-fix-library | 0 | 0 | 0% | 2 |
 | 30-lessons-automotive-1-2 | 3 | 72 | 31% | 1 |
 | 32-lessons-plumbing-1-2 | 4 | 79 | 30% | 1 |
@@ -147,5 +149,6 @@ because use is counted against the plan's allowance instead.
 | 17-live-assistant | 8 | 119,355,385 | 2,389,369 | 1.3987 |
 | 18-records-memory | 8 | 96,145,539 | 1,745,283 | 0.8589 |
 | 19-irrigation | 9 | 106,110,570 | 2,377,194 | 1.1962 |
+| 20-five-industries | 4 | 107,154,574 | 1,798,158 | 0.7954 |
 | 29-fix-library | 8 | 168,835,703 | 2,546,423 | 1.2612 |
 | 65-lesson-picture-slots | 5 | 37,055,029 | 1,428,277 | 0.4578 |
