@@ -1,12 +1,13 @@
 # sanad: status
 
-**29 of 65 tasks approved.** Updated 2026-12-18 12:25.
+**29 of 65 tasks approved.** Updated 2026-12-18 12:32.
 
 ## Now
 
 - **21-academy-full**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-18 12:25
+- **23-regional**: worker busy on the computer; round 1; Opus fixes used 0 of 3; last change 2026-12-18 12:32
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
-- **Can start on GitHub** (dependencies approved, not started): 23-regional
+- **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
 - **GitHub loop:** up to 2 attempts by the task's worker model, then the Opus review (no stronger-model try)
 - **Orchestrator session:** Owner's main chat (until Sun 20 Dec 02:00 Amman) since 2026-12-17 15:28 UTC
@@ -39,7 +40,7 @@
 | [20-five-industries](tasks/20-five-industries/BRIEF.md) Five industries, proven from start to finish | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/20-five-industries/round-3/REPORT.md) | [round 3](tasks/20-five-industries/round-3/REVIEW.md) | `823ea3f` |
 | [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | Worker busy on GitHub | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
 | [22-skills](tasks/22-skills/BRIEF.md) Skill profile, practical assessment and certificates | Not started | - | 0 | - | - |  |
-| [23-regional](tasks/23-regional/BRIEF.md) Regional knowledge and translation | Not started | - | 0 | - | - |  |
+| [23-regional](tasks/23-regional/BRIEF.md) Regional knowledge and translation | Worker busy | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
 | [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | Not started | - | 0 | - | - |  |
 | [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | Not started | - | 0 | - | - |  |
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | Not started | - | 0 | - | - |  |
