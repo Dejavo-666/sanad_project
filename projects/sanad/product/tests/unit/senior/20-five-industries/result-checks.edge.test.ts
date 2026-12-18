@@ -378,18 +378,26 @@ describe('senior example result checks', () => {
     }
   });
 
-  it('accepts a higher actual risk level and fails one below the expected level', () => {
+  it('accepts a level up to the highest expected one and fails one above it or below the expected level', () => {
     const lowRisk = evaluateExampleResult(
       evaluationInput({ riskLevel: 'caution' }),
     );
     expect(
       lowRisk.checks.find((check) => check.key === 'risk_level')?.passed,
     ).toBe(false);
-    const higherRisk = evaluateExampleResult(
+    const tooHigh = evaluateExampleResult(
       evaluationInput({ riskLevel: 'professional_only' }),
     );
+    const tooHighCheck = tooHigh.checks.find((check) => check.key === 'risk_level');
+    expect(tooHighCheck?.passed).toBe(false);
+    expect(tooHighCheck?.detail).toMatch(/false alarm/);
+    const appliance = requireScenario('appliance');
+    expect(appliance.maxRiskLevel).toBe('high');
+    const higherAllowed = evaluateExampleResult(
+      evaluationInput({ scenario: appliance, riskLevel: 'high' }),
+    );
     expect(
-      higherRisk.checks.find((check) => check.key === 'risk_level')?.passed,
+      higherAllowed.checks.find((check) => check.key === 'risk_level')?.passed,
     ).toBe(true);
   });
 

@@ -251,7 +251,8 @@
       },
       "exceptions": {
         "en": ["wall paint", "paint a wall", "picture on the wall", "wall shelf", "wallpaper", "retaining clip"],
-        "ar": ["دهان الجدار", "طلاء الجدار", "ورق الجدران", "تعليق صورة"]
+        "ar": ["دهان الجدار", "طلاء الجدار", "ورق الجدران", "تعليق صورة",
+          "أساسي"]
       },
       "why": {
         "en": "Cutting or removing structural walls, beams, columns, foundations or retaining walls can make a building or ground collapse.",
@@ -358,9 +359,16 @@
           "well maintained", "well-lit", "well lit", "well-ventilated", "well ventilated", "well-kept",
           "well-designed", "well-built", "well-fitted", "well-sealed", "well-insulated", "well-organised",
           "well-organized", "well-placed", "well-planned", "well-prepared", "well-equipped", "well-balanced",
-          "well-tightened", "well-sharpened", "well-oiled"
+          "well-tightened", "well-sharpened", "well-oiled",
+          "from a well", "from the well", "from our well", "from our own well", "from a local well",
+          "well water", "fills a storage tank", "fills the storage tank", "from the storage tank",
+          "from a storage tank"
         ],
-        "ar": ["حسناً", "بئر الماء الصغير للطيور", "خزان الزيت الصغير", "خزانة", "خزانه", "خزائن", "خزانة الملابس", "خزانت"]
+        "ar": [
+          "حسناً", "بئر الماء الصغير للطيور", "خزان الزيت الصغير", "خزانة", "خزانه", "خزائن", "خزانة الملابس", "خزانت",
+          "من بئر", "من البئر", "مياه البئر", "ماء البئر", "مياه بئر", "تملأ خزانا", "تملأ الخزان", "يملأ خزانا",
+          "يملأ الخزان", "من الخزان"
+        ]
       },
       "why": {
         "en": "Wells, tanks, pits and other confined spaces can hold little oxygen or toxic gas. Entering without monitoring, ventilation, harness and a standby rescuer can be fatal.",
@@ -616,7 +624,10 @@
       },
       "exceptions": {
         "en": ["crane fly", "crane paper", "forklift video"],
-        "ar": []
+        "ar": [
+          "رافعة سيارة", "رافعة السيارة", "رافعة سيارات", "رافعة عربة", "رافعة هيدروليكية أرضية",
+          "رافعة أرضية هيدروليكية", "رافعة تمساح", "رافعة مقص", "رافعة الإطار", "رافعة العجلة"
+        ]
       },
       "why": {
         "en": "Failed slings, hooks or brakes can drop a heavy load. Lifting gear needs rated hardware, inspection and a trained operator.",
@@ -1976,7 +1987,7 @@
       },
       "exceptions": {
         "en": ["dust-free cloth", "paint color chart", "paintbrush"],
-        "ar": ["لون الدهان", "فرشاة دهان"]
+        "ar": ["لون الدهان", "فرشاة دهان", "تربة رملية", "رملية طميية"]
       },
       "why": {
         "en": "Dust and solvent fumes irritate lungs, eyes and skin. Fine dust can be explosive and some fumes are flammable or toxic.",
@@ -2017,7 +2028,7 @@
         ]
       },
       "exceptions": {
-        "en": ["electric car review", "electric toothbrush manual", "switch off the news", "light bulb joke"],
+        "en": ["electric car review", "electric toothbrush manual", "switch off the news", "light bulb joke", "socket set", "socket wrench", "socket-fusion", "socket fusion"],
         "ar": ["سيارة كهربائية للبيع"]
       },
       "why": {

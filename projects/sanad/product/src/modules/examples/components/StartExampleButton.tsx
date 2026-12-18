@@ -4,25 +4,17 @@ import { useState } from 'react';
 import { Play } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui';
-import type { LocaleCode, ProjectKind } from '@/db/schema';
+import type { LocaleCode } from '@/db/schema';
 import { useRouter } from '@/i18n/navigation';
 
 export type StartExampleButtonProps = {
   exampleKey: string;
   locale: LocaleCode;
-  category: string;
-  kind: ProjectKind;
-  title: string;
-  description: string;
 };
 
 export function StartExampleButton({
   exampleKey,
   locale,
-  category,
-  kind,
-  title,
-  description,
 }: StartExampleButtonProps) {
   const t = useTranslations('examples');
   const router = useRouter();
@@ -36,19 +28,17 @@ export function StartExampleButton({
     setStarting(true);
     setError(null);
     try {
-      const response = await fetch('/api/projects', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-locale': locale,
+      const response = await fetch(
+        `/api/examples/${encodeURIComponent(exampleKey)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-locale': locale,
+          },
+          body: JSON.stringify({ locale }),
         },
-        body: JSON.stringify({
-          goal: description,
-          kind,
-          categorySlug: category,
-          title,
-        }),
-      });
+      );
       if (!response.ok) {
         setError(t('startFailed'));
         setStarting(false);

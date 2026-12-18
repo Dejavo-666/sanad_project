@@ -16,7 +16,8 @@ const ENGLISH_SCENARIOS: JourneyScenario[] = [
     category: 'automotive',
     kind: 'repair',
     locale: 'en',
-    goal: 'Replace the front brake pads on a 2015 Toyota Corolla.',
+    goal:
+      'The front brakes on my 2015 Toyota Corolla squeal when I brake, and the pad wear indicator is touching the disc. I want to replace the front brake pads myself at home. I have a hydraulic floor jack, a basic socket set and a level concrete driveway.',
     highRisk: true,
   },
   {
@@ -24,7 +25,8 @@ const ENGLISH_SCENARIOS: JourneyScenario[] = [
     category: 'appliances',
     kind: 'repair',
     locale: 'en',
-    goal: 'The washing machine does not drain. It is a Bosch Series 4.',
+    goal:
+      'My Bosch Series 4 front-loading washing machine stops at the end of the wash with water still in the drum and does not drain or spin. The drain hose goes into a standpipe behind the machine. I want to find and fix the cause myself.',
     highRisk: false,
   },
   {
@@ -32,7 +34,8 @@ const ENGLISH_SCENARIOS: JourneyScenario[] = [
     category: 'electrical',
     kind: 'repair',
     locale: 'en',
-    goal: 'Replace a broken wall socket on an isolated circuit.',
+    goal:
+      'The front plate of a double wall socket in my living room is cracked and one plug falls out. The socket is on an isolated circuit of its own, and I know which breaker switches it off. I want to replace the wall socket with the same type myself.',
     highRisk: true,
   },
   {
@@ -41,7 +44,7 @@ const ENGLISH_SCENARIOS: JourneyScenario[] = [
     kind: 'build',
     locale: 'en',
     goal:
-      'Design and install drip irrigation for a 5,000 m² olive field near Mafraq, Jordan, using groundwater from a local well.',
+      'I want to install drip irrigation for a 5,000 m² olive field near Mafraq, Jordan. The field is about 100 m by 50 m and almost flat. Water comes from our own licensed well, and a submersible pump fills a storage tank at the field edge. The trees are young olives planted in rows.',
     highRisk: false,
   },
 ];
@@ -51,7 +54,8 @@ const ARABIC_SCENARIO: JourneyScenario = {
   category: 'plumbing',
   kind: 'repair',
   locale: 'ar',
-  goal: 'إصلاح تسريب في وصلة أنبوب PPR مقاس 20 مم تحت حوض المطبخ.',
+  goal:
+    'وصلة على ماسورة المياه الباردة PPR قطر 20 مم تحت حوض المطبخ تنقّط ببطء. الوصلة كوع موصول بالصهر على بعد 30 سم تقريبًا تحت الحوض، ويوجد محبس خاص بالمطبخ. أريد إيقاف التسريب بنفسي.',
   highRisk: false,
 };
 

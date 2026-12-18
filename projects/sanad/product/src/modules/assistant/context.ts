@@ -670,7 +670,13 @@ export async function loadAssistantContext(
       .orderBy(desc(farmDesigns.version), desc(farmDesigns.updatedAt))
       .limit(1);
     farmDesignRow = row ?? null;
-  } catch {
+  } catch (error) {
+    // The answer can go on without the farm design, but the failure is
+    // logged so a broken table or query does not go unnoticed.
+    logEvent('warn', 'assistant.farm_design_failed', {
+      projectId,
+      reason: error instanceof Error ? error.name : 'unknown',
+    });
     farmDesignRow = null;
   }
   const farmDesignText = farmDesignRow

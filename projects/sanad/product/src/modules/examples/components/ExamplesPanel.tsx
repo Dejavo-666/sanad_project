@@ -85,10 +85,6 @@ export function ExamplesPanel({
                   <StartExampleButton
                     exampleKey={example.key}
                     locale={locale}
-                    category={example.category}
-                    kind={example.kind}
-                    title={example.title}
-                    description={example.description}
                   />
                 </div>
               </CardContent>

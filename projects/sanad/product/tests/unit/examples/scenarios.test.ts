@@ -6,6 +6,7 @@ import {
   getScenario,
   listScenarios,
   requireScenario,
+  requiredWordAlternatives,
 } from '@/modules/examples/service';
 
 const EXPECTED_KEYS = ['car', 'plumbing', 'appliance', 'electrical', 'irrigation'];
@@ -66,7 +67,8 @@ describe('content/examples/scenarios.json', () => {
     const car = requireScenario('car');
     expect(car.description.en).toContain('2015 Toyota Corolla');
     expect(car.description.en.toLowerCase()).toContain('front brake pads');
-    expect(car.mustContain.en).toEqual(
+    const carRequired = car.mustContain.en.flatMap(requiredWordAlternatives);
+    expect(carRequired).toEqual(
       expect.arrayContaining(['axle stands', 'wheel chocks', 'bed the pads']),
     );
     const plumbing = requireScenario('plumbing');
