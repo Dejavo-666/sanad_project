@@ -20,6 +20,7 @@ import {
   Tech,
 } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
+import { useRouter } from '@/i18n/navigation';
 import type {
   RiskAssessment,
   SafetyChecklistState,
@@ -53,6 +54,7 @@ export function SafetyPanel({
   country,
 }: SafetyPanelProps) {
   const t = useTranslations('safety');
+  const router = useRouter();
   const [checklist, setChecklist] = useState<SafetyChecklistState[]>(
     initialChecklist,
   );
@@ -99,9 +101,12 @@ export function SafetyPanel({
       const payload = (await response.json()) as {
         checklist?: SafetyChecklistState[];
       };
-      if (Array.isArray(payload.checklist)) {
+      const serverChecklist = Array.isArray(payload.checklist)
+        ? payload.checklist
+        : null;
+      if (serverChecklist) {
         const serverByKey = new Map(
-          payload.checklist.map((item) => [item.itemKey, item.checked]),
+          serverChecklist.map((item) => [item.itemKey, item.checked]),
         );
         setChecklist((items) =>
           items.map((item) =>
@@ -113,6 +118,22 @@ export function SafetyPanel({
               : item,
           ),
         );
+      }
+      // The guide section is rendered on the server from the saved checklist,
+      // so "Create my guide" unlocks (or locks again) only after a refresh.
+      // Refresh when every box is ticked now or was before this save (ticks
+      // made quickly one after another may each see an older list).
+      const before =
+        previous.length > 0 && previous.every((item) => item.checked);
+      const after = serverChecklist
+        ? serverChecklist.length > 0 &&
+          serverChecklist.every((item) => item.checked)
+        : previous.length > 0 &&
+          previous.every((item) =>
+            item.itemKey === itemKey ? checked : item.checked,
+          );
+      if (before || after) {
+        router.refresh();
       }
     } catch {
       setChecklist(previous);

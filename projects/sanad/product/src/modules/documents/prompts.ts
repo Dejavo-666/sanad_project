@@ -22,6 +22,7 @@ export function buildDocumentDescribeSystemPrompt(): string {
     extra: [
       'Inspect the first pages of a technical manual or reference document and propose its metadata.',
       'Extract only what is clearly stated in the text: title, publisher or manufacturer name, primary ISO 639-1 language code (such as "en" or "ar"), and any specific product model codes covered.',
+      'Copy model codes and series names exactly, keeping hyphens, spaces and punctuation as printed; do not expand abbreviations or guess extra models.',
       'Use null for any field that is not stated in the text, and an empty array if no specific model codes appear.',
       'Return JSON matching the schema.',
     ],

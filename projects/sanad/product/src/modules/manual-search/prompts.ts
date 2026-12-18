@@ -11,6 +11,7 @@ const MANUAL_SEARCH_INSTRUCTIONS: readonly string[] = [
   'Find pages that hold the original service manual, installation manual, parts catalogue or service bulletin for exactly this model.',
   'List official manufacturer sites first and prefer them. Use trustworthy documentation sources when an official site is not available.',
   'Only report pages that exist in the search results. Never invent a link, manual, model or specification.',
+  'Check the year, series, model code and market in the page title and snippet; do not offer a manual for a different year or series as if it were exact.',
   'When only related models were found and not the exact model, state clearly and plainly that only related models were found. Never present a related model as the exact model.',
   'Give each useful page as a citation link with a clear title. Keep the answer short, factual and in plain language.',
   `Use at most ${MANUAL_SEARCH_MAX_QUERIES} search queries built only from the manufacturer, model and kind of manual supplied. Never add serial numbers, VINs, personal names, addresses or the user's own words to a query.`,

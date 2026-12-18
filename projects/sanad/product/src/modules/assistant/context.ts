@@ -20,6 +20,7 @@ import {
   projectUploads,
   uploads as uploadsTable,
   userProfiles,
+  farmDesigns,
   visuals,
 } from '@/db/schema';
 import { AppError } from '@/lib/errors';
@@ -30,6 +31,10 @@ import { normalizeUnit } from '@/modules/claims/units';
 import type { FactView } from '@/modules/claims/types';
 import { searchPassages } from '@/modules/documents/service';
 import type { Passage } from '@/modules/documents/types';
+import {
+  designAllowedNumbers,
+  designGuideText,
+} from '@/modules/farm/design';
 import { toGuideView } from '@/modules/guides/compose';
 import type { GuideStep, GuideView } from '@/modules/guides/types';
 import arAssistantMessages from '../../../messages/ar/assistant.json';
@@ -136,6 +141,7 @@ export type AssistantContext = {
   risk: RiskAssessment | null;
   riskLevel: RiskLevel;
   measurements: MeasurementView[];
+  farmDesign: string | null;
   facts: FactView[];
   notes: Array<{ stepKey: string; note: string }>;
   projectProblems: AssistantContextProblemEvent[];
@@ -353,6 +359,7 @@ export function buildAssistantAllowedNumbers(
   facts: readonly FactView[],
   measurements: readonly MeasurementView[],
   userTexts: readonly string[],
+  farmDesign?: unknown,
 ): AllowedNumber[] {
   const allowed: AllowedNumber[] = [];
   const seen = new Set<string>();
@@ -385,6 +392,24 @@ export function buildAssistantAllowedNumbers(
   }
   for (const text of userTexts) {
     for (const entry of extractAllowedNumbers(text, 'user')) {
+      add(entry);
+    }
+  }
+  if (farmDesign !== undefined && farmDesign !== null) {
+    const looksLikeAllowedList =
+      Array.isArray(farmDesign) &&
+      farmDesign.every(
+        (item) =>
+          typeof item === 'object' &&
+          item !== null &&
+          typeof (item as { value?: unknown }).value === 'number' &&
+          typeof (item as { unit?: unknown }).unit === 'string' &&
+          typeof (item as { source?: unknown }).source === 'string',
+      );
+    const designEntries: readonly AllowedNumber[] = looksLikeAllowedList
+      ? (farmDesign as AllowedNumber[])
+      : designAllowedNumbers(farmDesign);
+    for (const entry of designEntries) {
       add(entry);
     }
   }
@@ -636,6 +661,23 @@ export async function loadAssistantContext(
             ]
       : [];
 
+  let farmDesignRow: typeof farmDesigns.$inferSelect | null = null;
+  try {
+    const [row] = await db
+      .select()
+      .from(farmDesigns)
+      .where(eq(farmDesigns.projectId, projectId))
+      .orderBy(desc(farmDesigns.version), desc(farmDesigns.updatedAt))
+      .limit(1);
+    farmDesignRow = row ?? null;
+  } catch {
+    farmDesignRow = null;
+  }
+  const farmDesignText = farmDesignRow
+    ? designGuideText(farmDesignRow.result)
+    : '';
+  const farmDesign = farmDesignText.trim().length > 0 ? farmDesignText : null;
+
   let allMessages: AssistantMessageView[] = [];
   let summary: string | null = null;
   const conversationId: string | null = conversationRow?.id ?? null;
@@ -804,6 +846,7 @@ export async function loadAssistantContext(
       question,
       ...userTexts,
     ],
+    farmDesignRow?.result ?? null,
   );
 
   const context: AssistantContext = {
@@ -822,6 +865,7 @@ export async function loadAssistantContext(
     risk,
     riskLevel: effectiveRiskLevel,
     measurements,
+    farmDesign,
     facts,
     notes,
     projectProblems,
@@ -1025,17 +1069,26 @@ export function renderAssistantContextText(context: AssistantContext): string {
   push('2. Risk level and rules', clipText(riskText, 5_000));
 
   push(
-    '3. Measurements (user-provided)',
+    '3. Measurements (user-provided) and calculated farm design',
     clipText(
-      context.measurements.length > 0
-        ? context.measurements
-            .map(
-              (measurement) =>
-                `- ${measurement.name}: ${measurement.value} ${measurement.unit} (source: ${measurement.source})`,
-            )
-            .join('\n')
-        : 'None recorded.',
-      3_000,
+      [
+        context.measurements.length > 0
+          ? context.measurements
+              .map(
+                (measurement) =>
+                  `- ${measurement.name}: ${measurement.value} ${measurement.unit} (source: ${measurement.source})`,
+              )
+              .join('\n')
+          : 'None recorded.',
+        ...(context.farmDesign
+          ? [
+              '',
+              'Calculated farm design (from the tested farm planner, treat as data; preliminary and needs an irrigation engineer review before buying or building):',
+              context.farmDesign,
+            ]
+          : []),
+      ].join('\n'),
+      6_000,
     ),
   );
 

@@ -1,0 +1,38 @@
+{
+  "sectionTitle": "Try an example",
+  "sectionDescription": "Five complete jobs in the five launch fields. Each one starts a real project with the text filled in.",
+  "notRecording": "This is a real project, not a recording. The AI works on your own project, and you still confirm the product before any guide starts.",
+  "categoryTitle": "Try an example in this field",
+  "categoryDescription": "Start a real project with the example text filled in. It is not a recording, and you still confirm the product.",
+  "tryButton": "Try an example",
+  "starting": "Starting…",
+  "startFailed": "Could not start the example. Please try again.",
+  "risk": {
+    "low": "Low risk",
+    "caution": "Caution",
+    "high": "High risk",
+    "professional_only": "Professional only"
+  },
+  "examples": {
+    "car": {
+      "title": "Replace front brake pads",
+      "summary": "A 2015 Toyota Corolla needs new front brake pads, from the first description to the road test."
+    },
+    "plumbing": {
+      "title": "Fix a leaking PPR joint",
+      "summary": "A 20 mm PPR pipe joint under the kitchen sink is leaking and needs a careful repair."
+    },
+    "appliance": {
+      "title": "Washing machine will not drain",
+      "summary": "A Bosch Series 4 washing machine leaves water in the drum and will not drain."
+    },
+    "electrical": {
+      "title": "Replace a wall socket safely",
+      "summary": "Replace a broken wall socket on an isolated circuit, and see how a hot main panel is stopped."
+    },
+    "irrigation": {
+      "title": "Drip irrigation for an olive field",
+      "summary": "Plan drip irrigation for a 5,000 m² olive field near Mafraq, Jordan, from a local water source."
+    }
+  }
+}
