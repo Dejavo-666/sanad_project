@@ -6,6 +6,7 @@ import {
   checklistItems,
   documentPages,
   documents,
+  farmDesigns,
   guideProgress,
   guides,
   projects,
@@ -13,6 +14,7 @@ import {
   type LocaleCode,
   type RiskLevel,
 } from '@/db/schema';
+import { designAllowedNumbers, designGuideText } from '@/modules/farm/design';
 import { AppError, isAppError } from '@/lib/errors';
 import {
   extractAllowedNumbers,
@@ -600,6 +602,7 @@ function allowedNumbersForGuide(
   facts: readonly FactRowView[],
   measurements: readonly MeasurementView[],
   project: typeof projects.$inferSelect,
+  farmAllowed: readonly AllowedNumber[] = [],
 ): AllowedNumber[] {
   const allowed: AllowedNumber[] = [];
   const seen = new Set<string>();
@@ -617,6 +620,10 @@ function allowedNumbersForGuide(
       allowed.push({ value: entry.value, unit: normalizedUnit, source: entry.source });
     }
   };
+
+  for (const entry of farmAllowed) {
+    add(entry);
+  }
 
   for (const entry of factsToAllowed(
     facts.map((fact) => ({
@@ -643,6 +650,35 @@ function allowedNumbersForGuide(
     add(entry);
   }
   return allowed;
+}
+
+async function loadFarmDesignForGuide(
+  db: Db,
+  projectId: string,
+): Promise<{ allowed: AllowedNumber[]; text: string }> {
+  try {
+    const [row] = await db
+      .select({ result: farmDesigns.result })
+      .from(farmDesigns)
+      .where(eq(farmDesigns.projectId, projectId))
+      .orderBy(desc(farmDesigns.version), desc(farmDesigns.updatedAt))
+      .limit(1);
+    if (!row) {
+      return { allowed: [], text: '' };
+    }
+    // The guide writer sees the calculated design itself (pipe sizes, filter,
+    // pump, zones, materials), not only the numbers it may use.
+    return {
+      allowed: designAllowedNumbers(row.result),
+      text: designGuideText(row.result),
+    };
+  } catch (error) {
+    logEvent('warn', 'guide.farm_allowed_numbers_failed', {
+      projectId,
+      reason: error instanceof Error ? error.name : 'unknown',
+    });
+    return { allowed: [], text: '' };
+  }
 }
 
 function normalizePlan(raw: unknown): GuidePlan {
@@ -1275,6 +1311,8 @@ async function executeGuideGeneration(
   });
   const existingFacts = await loadEffectiveFacts(db, projectId, docs, doubt);
   const existingMeasurements = await loadGuideMeasurements(db, projectId);
+  const farmDesign = await loadFarmDesignForGuide(db, projectId);
+  const farmAllowed = farmDesign.allowed;
 
   let userHistoryText = '';
   try {
@@ -1410,6 +1448,7 @@ async function executeGuideGeneration(
               existingFacts,
               existingMeasurements,
               projectRow,
+              farmAllowed,
             ),
             topics: [],
             ai,
@@ -1516,6 +1555,7 @@ async function executeGuideGeneration(
                 locale,
                 experience: profile.experience,
                 userHistory: userHistoryText,
+                farmDesign: farmDesign.text,
                 product,
                 project: {
                   title: projectRow.title,
@@ -1575,7 +1615,12 @@ async function executeGuideGeneration(
       resumeDirty = true;
     }
     const measurements = await loadGuideMeasurements(db, projectId);
-    const allowed = allowedNumbersForGuide(facts, measurements, projectRow);
+    const allowed = allowedNumbersForGuide(
+      facts,
+      measurements,
+      projectRow,
+      farmAllowed,
+    );
 
     await handle.setProgress(38, 'facts');
     await handle.setProgress(42, 'write');
@@ -1601,6 +1646,7 @@ async function executeGuideGeneration(
                 locale,
                 experience: profile.experience,
                 userHistory: userHistoryText,
+                farmDesign: farmDesign.text,
                 part: 'a',
                 product,
                 project: {
@@ -1653,6 +1699,7 @@ async function executeGuideGeneration(
                 locale,
                 experience: profile.experience,
                 userHistory: userHistoryText,
+                farmDesign: farmDesign.text,
                 part: 'b',
                 product,
                 project: {
@@ -1724,6 +1771,7 @@ async function executeGuideGeneration(
                 locale,
                 experience: profile.experience,
                 userHistory: userHistoryText,
+                farmDesign: farmDesign.text,
                 part: 'c',
                 product,
                 project: {
@@ -1797,6 +1845,7 @@ async function executeGuideGeneration(
                 locale,
                 experience: profile.experience,
                 userHistory: userHistoryText,
+                farmDesign: farmDesign.text,
                 part: 'd',
                 product,
                 project: {
@@ -2283,6 +2332,7 @@ async function saveGuideVersionInternal(
   reason: string,
   options: {
     db?: Db;
+    ai?: Ai;
     locale?: LocaleCode;
     riskLevel?: RiskLevel;
     checks?: Record<string, unknown>;

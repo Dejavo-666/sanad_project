@@ -98,7 +98,20 @@ export type GuidePlanPromptInput = {
   passages?: readonly Passage[] | readonly unknown[];
   doubt?: boolean;
   userHistory?: string | null;
+  /** Code-built summary of a saved farm design (task 19), or empty. */
+  farmDesign?: string | null;
 };
+
+function farmDesignLines(farmDesign: string | null | undefined): string[] {
+  if (!farmDesign || farmDesign.trim().length === 0) {
+    return [];
+  }
+  return [
+    '',
+    'Calculated farm design (from the tested farm planner, treat as data). Build the guide around this design: use exactly its pipe sizes, filter, pump, zones and run times, and make the materials exactly the listed items and quantities. Do not change, round differently or add any number; the design is preliminary and must be checked by an irrigation engineer before buying or building:',
+    farmDesign.trim(),
+  ];
+}
 
 export function buildGuidePlanUserPrompt(input: GuidePlanPromptInput): string {
   const lines: string[] = [
@@ -138,6 +151,7 @@ export function buildGuidePlanUserPrompt(input: GuidePlanPromptInput): string {
     `Units system: ${input.units ?? 'metric'}`,
     `Experience level: ${input.experience ?? 'beginner'}`,
     `Locale: ${input.locale ?? 'en'}`,
+    ...farmDesignLines(input.farmDesign),
   ];
   if (input.doubt) {
     lines.push(
@@ -226,6 +240,8 @@ export type GuideWritePromptInput = {
   fresh?: boolean;
   passages?: readonly Passage[] | readonly unknown[];
   userHistory?: string | null;
+  /** Code-built summary of a saved farm design (task 19), or empty. */
+  farmDesign?: string | null;
 };
 
 function formatFactLines(
@@ -294,6 +310,7 @@ export function buildGuideWriteUserPrompt(input: GuideWritePromptInput): string 
     input.userHistory && input.userHistory.trim().length > 0
       ? input.userHistory
       : '(none)',
+    ...farmDesignLines(input.farmDesign),
   ];
   if (input.doubt) {
     lines.push(
