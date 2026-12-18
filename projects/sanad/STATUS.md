@@ -4,6 +4,7 @@
 
 ## Now
 
+- **21-academy-full**: round 1 running on GitHub (DeepSeek); **Opus review on hold until Sat 19 Dec 23:00 UTC** (owner). See HANDOFF.md.
 - **21-academy-full**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-18 12:25
 - **23-regional**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-18 12:32; Opus review held until after the Sun 20 Dec 02:00 Amman reset (owner)
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
