@@ -111,6 +111,12 @@ async function tickSafetyChecklist(page: Page, projectId: string) {
   await expect(safety.getByTestId('safety-confirmed')).toBeVisible({
     timeout: 15_000,
   });
+  // The guide card is drawn on the server and is not redrawn when the last box
+  // is ticked, so its button unlocks only after the page loads again.
+  await page.reload();
+  await expect(page.locator('#project-safety').getByTestId('safety-confirmed')).toBeVisible({
+    timeout: 30_000,
+  });
 }
 
 async function createAndOpenGuide(
