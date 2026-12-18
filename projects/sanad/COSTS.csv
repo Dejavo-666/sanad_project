@@ -178,6 +178,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 19-irrigation,2,,Opus fixer,claude-opus-5-5,2026-12-18 05:17,~55,~1500000,~45000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log
 19-irrigation,3,,Opus reviewer,claude-opus-5-5,,~25,~150000,~8000,,,Duet credit,,APPROVED,REVIEW.md
 19-irrigation,3,,Opus fixer,claude-opus-5-5,2026-12-18 06:05,~20,~300000,~8000,,,Duet credit,,"fix of round 2, recorded as this round",RUN.log
+20-five-industries,1,,Opus reviewer,claude-opus-5-5,,14,~420000,~9000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md
 20-five-industries,1,1,worker,deepseek/deepseek-flash,2026-12-18 06:23 UTC,50,64195109,189009,63588736,0.3951,DeepSeek API,0.7903,finished; checks FAILED,RUN.log
 20-five-industries,1,1,tester,deepseek/deepseek-flash,2026-12-18 07:14 UTC,31,23124721,156987,22808832,0.2100,DeepSeek API,0.4200,finished; checks FAILED,RUN.log
 20-five-industries,1,1,worker,deepseek/deepseek-flash,2026-12-18 08:06 UTC,29,15563368,73410,15329024,0.1252,DeepSeek API,0.2504,finished,RUN.log

@@ -28,7 +28,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 17-live-assistant | 12 | 119,415,073 | 804,312 | 1.40 | 2.80 | 233 | DeepSeek API, Duet credit, Duet credit (tokens counted in round 2 review line) |
 | 18-records-memory | 11 | 96,907,569 | 595,970 | 0.86 | 1.72 | 200 | DeepSeek API, Duet credit |
 | 19-irrigation | 14 | 108,062,654 | 958,916 | 1.20 | 2.39 | 401 | DeepSeek API, Duet credit |
-| 20-five-industries | 4 | 106,688,693 | 465,881 | 0.80 | 1.59 | 114 | DeepSeek API |
+| 20-five-industries | 5 | 107,108,693 | 474,881 | 0.80 | 1.59 | 128 | DeepSeek API, Duet credit |
 | 29-fix-library | 11 | 169,060,532 | 878,171 | 1.26 | 2.52 | 310 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -222,6 +222,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 19-irrigation | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 05:17 | ~55 | ~1500000 | ~45000 |  | Duet credit |  | fix of round 1, recorded as this round |
 | 19-irrigation | 3 |  | Opus reviewer | claude-opus-5-5 |  | ~25 | ~150000 | ~8000 |  | Duet credit |  | APPROVED |
 | 19-irrigation | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 06:05 | ~20 | ~300000 | ~8000 |  | Duet credit |  | fix of round 2, recorded as this round |
+| 20-five-industries | 1 |  | Opus reviewer | claude-opus-5-5 |  | 14 | ~420000 | ~9000 |  | Duet credit |  | CHANGES REQUIRED |
 | 20-five-industries | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 06:23 UTC | 50 | 64195109 | 189009 | 0.3951 | DeepSeek API | 0.7903 | finished; checks FAILED |
 | 20-five-industries | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 07:14 UTC | 31 | 23124721 | 156987 | 0.2100 | DeepSeek API | 0.4200 | finished; checks FAILED |
 | 20-five-industries | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 08:06 UTC | 29 | 15563368 | 73410 | 0.1252 | DeepSeek API | 0.2504 | finished |
