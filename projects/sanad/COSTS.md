@@ -27,7 +27,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 16-visuals | 14 | 133,187,211 | 857,175 | 1.10 | 2.19 | 294 | DeepSeek API, Duet credit |
 | 17-live-assistant | 9 | 118,775,073 | 769,312 | 1.40 | 2.80 | 189 | DeepSeek API, Duet credit |
 | 18-records-memory | 11 | 96,907,569 | 595,970 | 0.86 | 1.72 | 200 | DeepSeek API, Duet credit |
-| 19-irrigation | 9 | 105,262,654 | 847,916 | 1.20 | 2.39 | 231 | DeepSeek API |
+| 19-irrigation | 10 | 105,712,654 | 877,916 | 1.20 | 2.39 | 261 | DeepSeek API, Duet credit |
 | 29-fix-library | 9 | 168,240,532 | 851,171 | 1.26 | 2.52 | 250 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -204,6 +204,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 18-records-memory | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 15:48 UTC | 2 | 335682 | 9274 | 0.0146 | DeepSeek API | 0.0292 | finished |
 | 18-records-memory | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~25 | ~300000 | ~12000 |  | Duet credit |  | APPROVED |
 | 18-records-memory | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 16:41 | ~35 | ~600000 | ~12000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 19-irrigation | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~30 | ~450000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
 | 19-irrigation | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:46 UTC | 62 | 50257978 | 318084 | 0.3908 | DeepSeek API | 0.7816 | finished; checks FAILED |
 | 19-irrigation | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 20:50 UTC | 27 | 14446401 | 166308 | 0.1848 | DeepSeek API | 0.3696 | finished; checks FAILED |
 | 19-irrigation | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 21:38 UTC | 57 | 15014301 | 84421 | 0.1227 | DeepSeek API | 0.2453 | finished; checks FAILED |
