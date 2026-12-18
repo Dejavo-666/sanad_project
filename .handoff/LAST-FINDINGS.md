@@ -1,0 +1,66 @@
+# Senior tester findings, sanad/21-academy-full, round 1
+
+## Summary
+
+The academy work is broad and most of the brief behaves as requested: module tests, test-out state, approvals, practical coverage, recommendations, interactive practice components, and the critic run/cap/budget flow all pass their edge tests. The checks exposed one substantive critic quote-normalisation bug and three gaps in the practical observe-and-record check, plus two low UI/accessibility defects and two minor content/code-organization slips. Typecheck, lint, and build pass; the 11 failing tests are all in my senior folder and demonstrate these problems.
+
+## Problems found
+
+| # | Severity | What goes wrong | Exact input | Expected | Test (file and test name) |
+|---|---|---|---|---|---|
+| 1 | medium | Critic quote checking does not use the claim scanner's normalisation (`normalizeForComparison` in `src/modules/claims/numbers.ts`). It misses Arabic alef/hamza, taa marbuta/haa, yaa/alef maqsura folding, decimal commas, curly/prime quotes, multiplication signs, and words hyphenated across line ends. Valid findings are therefore dropped as "quote not found". | Quote `اغلق محبس الماء الرئيسي قبل فحص الانبوب` against lesson `أغلق محبس الماء الرئيسي قبل فحص الأنبوب.`; quote `اضبط الخلوص على 2.5 مم` against `اضبط الخلوص على 2,5 مم`; quote `Fit a 3/4" pipe and seal the joint` against `Fit a 3/4″ pipe and seal the joint.`; quote `Use an M8x1.25 bolt here` against `Use an M8×1.25 bolt here.`; quote `check the tightening of every bolt` against `After the repair, check the tight-\nening of every bolt.`; also `normalizeCriticText('أغلق الأسطوانة على الحافة')` returns unchanged Arabic letters instead of `اغلق الاسطوانه علي الحافه`. | Brief step 3 and builder note 6 require quotes to be compared after the same normalisation as the claim scanner, Arabic included, so a real quote with these equivalent forms must be kept (and `normalizeCriticText` must match `normalizeForComparison`). | tests/unit/senior/21-academy-full/critic-normalization.edge.test.ts: "matches quotes across Arabic alef, taa marbuta, yaa and alef maqsura forms", "matches a quote when a decimal comma and a decimal point differ", "matches a quote with a straight inch mark against a double prime in the lesson", "matches a quote with a Latin x against a multiplication sign in the lesson", "joins words hyphenated at a line end when checking a quote", "normalises critic text the same way as the claim scanner" |
+| 2 | medium | The electrical/gas practical observe-and-record check only scans title, description and instructions, so hands-on text in a practical's marking list or required-photo list passes the final content checks. | Electrical practicals fixture with `markingList.en[0] = "The learner removes the breaker cover and replaces the fuse."`, or `requiredPhotos.en[0] = "A photo of you removing the fuse from the breaker."`; `checkAcademyContent` returns `ok: true`. | Brief step 7 / builder note 7: in an electrical or gas module the practical must be observe-and-record only, so a hands-on marking point or required photo must fail with the observe-and-record error. | tests/unit/senior/21-academy-full/content-checks-practicals.edge.test.ts: "rejects an electrical practical whose marking list asks for hands-on work", "rejects an electrical practical whose required photo asks for hands-on work" |
+| 3 | medium | The gas/electrical practical observe check relies only on `textHasProfessionalOnlyHandsOn`, which does not recognise gas-specific dangerous actions such as opening a gas valve or lighting a pilot burner in instructions. | Plumbing level 2 gas module `plumb-l2-gas-water-heaters` with a practical whose `instructions.en[0] = "Open the gas valve and light the pilot burner."`; `checkAcademyContent` returns `ok: true`. | Brief step 7 / builder note 7: the practical is observe-and-record only in any gas module; opening the gas valve and lighting the burner must be rejected. | tests/unit/senior/21-academy-full/content-checks-practicals.edge.test.ts: "rejects a gas practical that tells the learner to open the gas valve" |
+| 4 | low | `InteractiveDiagram` builds note-panel and `aria-controls` ids by replacing every non-ASCII-alphanumeric part id character with `-`. Two distinct valid diagram ids that sanitize to the same string produce duplicate DOM ids and ambiguous `aria-controls` associations. | Valid flow diagram nodes with ids `a:b` and `a-b`, rendered by `InteractiveDiagram`; HTML has 10 `id` attributes but only 9 unique ids (both panels get `...-note-a-b`). | Each diagram part button and note panel must have a unique DOM id (standard HTML/ARIA; the brief requires one real button per part with `aria-expanded`/panel notes). | tests/unit/senior/21-academy-full/practice-ui.edge.test.ts: "gives every diagram part button and note panel a unique DOM id even when ids sanitize alike" |
+| 5 | low | The lesson report submit button renders the heading message (`reportMistake`) instead of the existing submit message (`reportMistakeSubmit`), so both languages show a repeated "Report a mistake" label and the "Send report"/"إرسال البلاغ" translation is unused. | Render `LessonReportForm` in English or Arabic; the `lesson-report-submit` button text is `Report a mistake` (English) / `الإبلاغ عن خطأ` (Arabic). | Both new visible strings should use their messages in both languages (brief step 7 / messages), i.e. the submit button uses `reportMistakeSubmit`. | tests/unit/senior/21-academy-full/practice-ui.edge.test.ts: "uses the send-report message on the lesson report submit button" |
+| 6 | low | Arabic practical marking list contains a stray duplicated verb: `"وُضع وُصف موضع المقبض المغلق."` (practical `plumb-l2-valves-angle-valve-operation`). | `content/academy/practicals.json`, `plumb-l2-valves-angle-valve-operation`, `markingList.ar[0]`. | Natural Modern Standard Arabic with no stray duplicated verb (brief step 7: Arabic written naturally). | — (direct content observation; no automated test) |
+| 7 | low | The new `src/modules/academy/critic.ts` is 804 lines and mixes prompt builders, normalisation, lesson discovery, AI running/budgeting and markdown rendering; `service.ts` (2234 lines) and `content-checks.ts` (1155 lines) also remain very large multi-job files. | Static source review. | Worker rules step 14 / tester step 8: keep files small and focused and split a file that grows past a few hundred lines into parts with one job each. | — (static review; no automated test) |
+
+## Brief items not covered by the code
+
+- Brief step 7 / builder note 7 ("In electrical and any gas module the practical is observe-and-record only") : the practical content check does not inspect `requiredPhotos` or `markingList` and does not catch gas actions such as "Open the gas valve and light the pilot burner" (problems 2 and 3); current practicals happen to be observe-only, but the check accepts unsafe ones.
+
+## Report claims that do not hold
+
+- Worker report step 3 ("filters missing quotes after claim-scanner-style normalisation (including Arabic digits/hidden marks)") : `normalizeCriticText` only strips marks/digits and lowercases; it does not match `normalizeForComparison` for Arabic letter forms, decimal commas, curly/prime quotes, multiplication signs, or line-end hyphenation, so valid quotes are dropped (F4–F9).
+- Worker report summary/step 1 ("final content checks now run ... the safety rules") and step 7 practicals "strictly observe-and-record as required for electrical work" : the practical observe check has the gaps above (F1–F3).
+
+## Questions for the supervisor
+
+- Should the critic reuse the shared `normalizeForComparison` from `src/modules/claims/numbers.ts` directly, so critic quote matching and fact/claim verification can never drift apart again?
+- If `markingList` and `requiredPhotos` are added to the practical observe-only check, how should the known Arabic false positive `غير الواضحة` (in `elec-l1-circuits-breaker-map-record` marking list) be handled without editing the shared helper or bending content?
+- Should `discoverCriticLessons` fail or log on a malformed lesson file name instead of silently skipping it (currently `Bad Name.en.json` is silently ignored)?
+
+## Tests written
+
+- tests/unit/senior/21-academy-full/critic-normalization.edge.test.ts: 7 tests, critic quote normalisation versus claim-scanner normalisation (Arabic letter forms, decimal comma, primes/quotes, multiplication, line-end hyphenation, Arabic digits/hidden marks, cross-field rejection).
+- tests/unit/senior/21-academy-full/critic-run.edge.test.ts: 5 tests, critic findings/quiz calls, answer-free quiz prompt, output confinement, cap stopping between findings and quiz, max-usd budget override, invalid max-usd/unknown field, scripted fixture schemas.
+- tests/unit/senior/21-academy-full/content-checks-practicals.edge.test.ts: 9 tests, all scanClaims-only claim examples and ordinary counts, Arabic-Indic digits, high-risk new/legacy exercise safety verdicts, practical observe-record gaps, practical module coverage and actual practicals check.
+- tests/unit/senior/21-academy-full/module-test-service.edge.test.ts: 5 tests, module-test availability/selection, 75% boundary and shuffled grading, answer privacy/cross-user/single-submit, hidden test under 8 eligible questions, one-time `course_finished` audit after test-out and lesson quizzes.
+- tests/unit/senior/21-academy-full/approval-practicals-recommendations.edge.test.ts: 6 tests, lesson reporting defaults/isolation, approval role/version behavior, loader trust preservation in both locales, editor new-version trust drop, practical listing coverage/isolation, recommendations project/interest/privacy/locale line.
+- tests/unit/senior/21-academy-full/practice-ui.edge.test.ts: 7 tests, order/label helper edge cases, interactive diagram compare/label-practice rendering in both languages, diagram id uniqueness, order-practice rendering, module-test unavailable/start states, lesson report submit label.
+
+## Check results
+
+wf-check run 2:
+
+- `npm run typecheck`: passed
+- `npm run lint`: passed
+- `npm run test`: FAILED (exit code 1). End of its output:
+- `npm run build`: passed
+
+RESULT: FAILED
+
+Failing tests (all mine; no failures outside my tests):
+
+- F1. tests/unit/senior/21-academy-full/content-checks-practicals.edge.test.ts > senior academy final content checks edge cases > rejects an electrical practical whose marking list asks for hands-on work: AssertionError: expected true to be false // Object.is equality
+- F2. tests/unit/senior/21-academy-full/content-checks-practicals.edge.test.ts > senior academy final content checks edge cases > rejects an electrical practical whose required photo asks for hands-on work: AssertionError: expected true to be false // Object.is equality
+- F3. tests/unit/senior/21-academy-full/content-checks-practicals.edge.test.ts > senior academy final content checks edge cases > rejects a gas practical that tells the learner to open the gas valve: AssertionError: expected true to be false // Object.is equality
+- F4. tests/unit/senior/21-academy-full/critic-normalization.edge.test.ts > senior academy critic quote normalisation > matches quotes across Arabic alef, taa marbuta, yaa and alef maqsura forms: AssertionError: اغلق محبس الماء الرئيسي قبل فحص الانبوب should match أغلق محبس الماء الرئيسي قبل فحص الأنبوب.: expected false to be true // Object.is equality
+- F5. tests/unit/senior/21-academy-full/critic-normalization.edge.test.ts > senior academy critic quote normalisation > matches a quote when a decimal comma and a decimal point differ: AssertionError: expected false to be true // Object.is equality
+- F6. tests/unit/senior/21-academy-full/critic-normalization.edge.test.ts > senior academy critic quote normalisation > matches a quote with a straight inch mark against a double prime in the lesson: AssertionError: expected false to be true // Object.is equality
+- F7. tests/unit/senior/21-academy-full/critic-normalization.edge.test.ts > senior academy critic quote normalisation > matches a quote with a Latin x against a multiplication sign in the lesson: AssertionError: expected false to be true // Object.is equality
+- F8. tests/unit/senior/21-academy-full/critic-normalization.edge.test.ts > senior academy critic quote normalisation > joins words hyphenated at a line end when checking a quote: AssertionError: expected false to be true // Object.is equality
+- F9. tests/unit/senior/21-academy-full/critic-normalization.edge.test.ts > senior academy critic quote normalisation > normalises critic text the same way as the claim scanner: AssertionError: expected 'أغلق الأسطوانة على الحافة' to be 'اغلق الاسطوانه علي الحافه' // Object.is equality
+- F10. tests/unit/senior/21-academy-full/practice-ui.edge.test.ts > senior academy interactive lesson components > gives every diagram part button and note panel a unique DOM id even when ids sanitize alike: AssertionError: expected 9 to be 10 // Object.is equality
+- F11. tests/unit/senior/21-academy-full/practice-ui.edge.test.ts > senior academy interactive lesson components > uses the send-report message on the lesson report submit button: AssertionError: en: expected 'Report a mistake' to be 'Send report' // Object.is equality
