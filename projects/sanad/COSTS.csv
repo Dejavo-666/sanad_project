@@ -267,6 +267,8 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 65-lesson-picture-slots,1,2,worker,deepseek/deepseek-flash,2026-12-17 15:56 UTC,23,5562061,32008,5407744,0.0586,DeepSeek API,0.1172,finished; checks PASSED,RUN.log
 65-lesson-picture-slots,1,2,tester,deepseek/deepseek-flash,2026-12-17 16:21 UTC,1,694918,7928,622080,0.0175,DeepSeek API,0.0351,finished; checks PASSED,RUN.log
 65-lesson-picture-slots,1,2,tester,deepseek/deepseek-flash,2026-12-17 16:41 UTC,13,7414628,74808,7186560,0.1007,DeepSeek API,0.2013,finished,RUN.log
+canada-911-note,1,,"Opus helper (Canada note, checks, merge)",claude-opus-5-5,2026-12-18 14:59 UTC (logged),~45,~1500000,~25000,,,Duet credit,,Canada 9-1-1 note merged; Jordan 199 held (no source that opens from GitHub),CLAUDE-RUNS.csv
+canada-911-note,1,,Opus reviewer (fresh review),claude-opus-5-5,2026-12-18 14:59 UTC (logged),~1,~150000,~3000,,,Duet credit,,"approved, 2 wording fixes",CLAUDE-RUNS.csv
 emergency-links-fix,1,,"Opus helper (fix, checks, merge)",claude-opus-5-5,2026-12-18 14:27 UTC (logged),~40,~2000000,~30000,,,Duet credit,,"4 emergency links replaced, merged",CLAUDE-RUNS.csv
 emergency-links-fix,1,,Opus reviewer (fresh review),claude-opus-5-5,2026-12-18 14:27 UTC (logged),~2,~160000,~5000,,,Duet credit,,approved,CLAUDE-RUNS.csv
 mistakes-gate-habits-audit,1,,Opus helper (build + audit + 2 review fixes),claude-opus-5-5,2026-12-18 13:32 UTC (logged),~50,~9000000,~180000,,,Duet credit,,"gate, habit checks and audit merged",CLAUDE-RUNS.csv
