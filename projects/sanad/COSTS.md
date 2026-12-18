@@ -25,7 +25,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 14-guide-engine | 14 | 0 | 0 | 0.00 | 0.00 | 244 | Claude (plan not recorded), OpenCode Go plan |
 | 15-workspace | 15 | 131,684,790 | 764,976 | 0.00 | 2.50 | 233 | Duet credit (owner's main chat; tokens not recorded), OpenCode Go plan |
 | 16-visuals | 14 | 133,187,211 | 857,175 | 1.10 | 2.19 | 294 | DeepSeek API, Duet credit |
-| 17-live-assistant | 11 | 119,175,073 | 794,312 | 1.40 | 2.80 | 229 | Claude (plan not recorded), DeepSeek API, Duet credit |
+| 17-live-assistant | 12 | 119,415,073 | 804,312 | 1.40 | 2.80 | 233 | DeepSeek API, Duet credit, Duet credit (tokens counted in round 2 review line) |
 | 18-records-memory | 11 | 96,907,569 | 595,970 | 0.86 | 1.72 | 200 | DeepSeek API, Duet credit |
 | 19-irrigation | 11 | 107,212,654 | 922,916 | 1.20 | 2.39 | 316 | DeepSeek API, Duet credit |
 | 29-fix-library | 10 | 168,640,532 | 866,171 | 1.26 | 2.52 | 275 | DeepSeek API, Duet credit |
@@ -194,7 +194,8 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 17-live-assistant | 1 | 3 | worker | deepseek/deepseek-v4-pro | 2026-12-17 23:21 UTC | 25 | 10114823 | 61895 | 0.4357 | DeepSeek API | 0.8715 | finished |
 | 17-live-assistant | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 23:47 UTC | 3 | 1354886 | 37520 | 0.0427 | DeepSeek API | 0.0855 | finished |
 | 17-live-assistant | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~40 | ~400000 | ~25000 |  | Duet credit |  | APPROVED |
-| 17-live-assistant | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 05:21 |  |  |  |  | Claude (plan not recorded) |  | fix of round 1, recorded as this round |
+| 17-live-assistant | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 05:25 UTC (logged) |  |  |  |  | Duet credit (tokens counted in round 2 review line) |  | fix 1 of 3 |
+| 17-live-assistant | 2 |  | Opus reviewer (second reader) | claude-opus-5-5 | 2026-12-18 05:25 UTC (logged) | ~4 | ~240000 | ~10000 |  | Duet credit |  | found 3 gaps in the fix before hand-back |
 | 18-records-memory | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~25 | ~420000 | ~14000 |  | Duet credit |  | CHANGES REQUIRED |
 | 18-records-memory | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 13:16 UTC | 63 | 74105570 | 305491 | 0.4668 | DeepSeek API | 0.9337 | finished; checks FAILED |
 | 18-records-memory | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 14:20 UTC | 33 | 15085863 | 127654 | 0.1623 | DeepSeek API | 0.3246 | finished; checks FAILED |
