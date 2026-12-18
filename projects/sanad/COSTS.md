@@ -41,6 +41,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 62-lesson-media | 9 | 0 | 0 | 0.00 | 0.00 | 196 | Claude (plan not recorded), OpenCode Go plan |
 | 63-lesson-editor | 12 | 0 | 0 | 0.00 | 0.00 | 302 | Claude (plan not recorded), OpenCode Go plan |
 | 65-lesson-picture-slots | 6 | 39,151,158 | 328,871 | 0.46 | 0.92 | 97 | DeepSeek API, Duet credit |
+| mistakes-gate-habits-audit | 2 | 9,595,000 | 205,000 | 0.00 | 0.00 | 58 | Duet credit |
 
 ## Every run
 
@@ -314,3 +315,5 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 65-lesson-picture-slots | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 15:56 UTC | 23 | 5562061 | 32008 | 0.0586 | DeepSeek API | 0.1172 | finished; checks PASSED |
 | 65-lesson-picture-slots | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 16:21 UTC | 1 | 694918 | 7928 | 0.0175 | DeepSeek API | 0.0351 | finished; checks PASSED |
 | 65-lesson-picture-slots | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 16:41 UTC | 13 | 7414628 | 74808 | 0.1007 | DeepSeek API | 0.2013 | finished |
+| mistakes-gate-habits-audit | 1 |  | Opus helper (build + audit + 2 review fixes) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~50 | ~9000000 | ~180000 |  | Duet credit |  | gate, habit checks and audit merged |
+| mistakes-gate-habits-audit | 1 |  | Opus reviewer (3 fresh reviews) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~8 | ~595000 | ~25000 |  | Duet credit |  | 2 rounds of changes, then approved |

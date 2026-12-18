@@ -12,7 +12,7 @@ What was checked, for the 29 merged tasks (01-20, 29, 30, 32, 59-63, 65):
 - **Large files (M24):** 97 files over the limit (code in src and scripts 400 lines, tests 600). The worst: `assistant/service.ts` 4,448 lines (17), `records/service.ts` 3,368 (18), `farm/design.ts` 3,297 (19), `lesson-editor/service.ts` 2,772 (63), `visuals/service.ts` 2,765 (16), `guides/service.ts` 2,502 (14), `guides/checks.ts` 2,202 (14), `scripts/evaluate.ts` 2,041 (20).
 - **Silent error handlers (M24):** 125 catch blocks or `.catch(...)` that do nothing with the error. Many have a sensible comment ("storage may be missing in private mode"); the worst are page sections that turn a failed data load into an empty section with no log (`.catch(() => null)` in projects sections, 07, and the guide's FinishPanel, 15).
 - **Reloads and fixed waits in browser tests (M26):** 12 (4 reloads, 8 fixed waits). Some reloads are on purpose (checking that a setting survives a reload, 61; the brief's "reload during the wait", 08); these need a `wf-ok:` reason, not removal.
-- **Outside links (M22):** 8 in the product. One is a home page: `https://www.cdd.gov.jo/` (Jordan civil defence, `content/safety/emergency.json`, 13). One is a made-up address shown as a hint in a form: `https://www.bosch-home.com/manual.pdf` (`messages/*/documents.json`, 11). Whether the other six open the right page is checked on GitHub (this computer has no outside network); see "Link check" at the end.
+- **Outside links (M22):** 8 in the product, checked from GitHub. **5 do not open, and 4 of them are emergency-number links in the safety box** (`content/safety/emergency.json`, task 13): Jordan `https://www.cdd.gov.jo/` (no answer, and a home page), EU 112 and UK ("404, page not found" to the checker) and Canada 911 (404 in one run, no answer in the next). The Bosch address shown as a hint in a form (`messages/*/documents.json`, task 11) is made up and also gives 404. FAO-56, the Wavin PDF and the US FCC page open. A site can refuse an automatic checker, so open each failing link by hand before changing it.
 - **Real-looking examples, flexible matching (M21):** the five example scenarios of task 20 now pass (long descriptions, several wordings per required word). No other merged task has example data of this kind; reviews found this habit only in 20 and in the quiz option lengths of 30 and 32.
 - **Content bent to pass a check (M23):** none found in the merged product. The reviews of 13 and 14 show repeated near misses: exceptions added to a word list to silence a false alarm also hid real hazards (13 rounds 4-6). The word-list fix merged today addresses the false alarms.
 - **App's own path (M25):** one case in the reviews: 15 round 1, the guide section ran its own `assessRisk(project.id, null, null)` instead of using the safety section's result, and progress guessed the argument order. Both were fixed in review.
@@ -53,7 +53,7 @@ Large files and silent handlers are counted in files the task made. "Fix" is a s
 | 10 identification | 3 large files (`normalize.ts` 1,584, `IdentificationWorkspace.tsx` 1,336, `service.ts` 1,310) | none | Split normalize.ts (units, labels, masking) |
 | 11 documents | 7 large files (`documents/service.ts` 1,640, `fetcher.ts` 1,089, `service-search.test.ts` 910); 10 silent catches (service x5, search x2) | Made-up Bosch address used as a form hint | Use `https://example.com/manual.pdf` as the hint; log failed deletions and searches |
 | 12 manual search | 4 large files (`manual-search/types.ts` 914, `service.ts` 894); 4 silent catches | Wait raised to 30 s in the browser test (r4) | Move the query rules out of types.ts |
-| 13 safety claims | 5 large files (`claims/facts.ts` 1,293, `safety/service.ts` 1,084); 1 silent catch (`StopButton.tsx`) | Home-page link `https://www.cdd.gov.jo/`; exceptions that hid hazards (r4-r6) | Link the exact civil defence emergency page, or drop the link; show a Stop failure to the user |
+| 13 safety claims | 5 large files (`claims/facts.ts` 1,293, `safety/service.ts` 1,084); 1 silent catch (`StopButton.tsx`) | 4 of 5 emergency-number links do not open (Jordan, EU, UK, Canada); exceptions that hid hazards (r4-r6) | Replace each with the official page, checked, or drop the link and keep the number; show a Stop failure to the user |
 | 14 guide engine | 6 large files (`guides/service.ts` 2,502, `checks.ts` 2,202, two tests over 600); 3 silent catches | none beyond the brief | Split checks.ts by check |
 | 15 workspace | 5 large files (`StepWorkspace.tsx` 1,737, `progress.ts` 1,191, guide page 902); 23 silent catches (FinishPanel x5, StepWorkspace x4, StepAssistant x4, 2 in its senior tests) | Own risk call instead of the safety section's (r1, fixed); changed another task's lessons and test (r1, fixed) | Split StepWorkspace; FinishPanel's five `.catch(() => null)` hide failed loads |
 | 16 visuals | 4 large files (`visuals/service.ts` 2,765, `layout.ts` 1,673, `types.ts` 985); 4 silent catches | none | Split service and layout by diagram type |
@@ -75,4 +75,17 @@ Large files and silent handlers are counted in files the task made. "Fix" is a s
 
 ## Link check
 
-Results of every outside link on GitHub, run without a baseline: see the end of this file once the run has finished.
+Every outside link in main's product, checked from GitHub on 18 December 2026 (`curl`, following redirects):
+
+| Link | File (task) | Result |
+|---|---|---|
+| https://www.cdd.gov.jo/ | content/safety/emergency.json (13) | No answer; also a home page |
+| https://commission.europa.eu/strategic-planning/112-emergency-number_en | content/safety/emergency.json (13) | 404 |
+| https://www.gov.uk/emergency-numbers | content/safety/emergency.json (13) | 404 |
+| https://www.canada.ca/en/innovation-science-economic-development/services/emergency-9-1-1.html | content/safety/emergency.json (13) | 404, then no answer |
+| https://www.fcc.gov/consumers/guides/911-guide | content/safety/emergency.json (13) | Opens |
+| https://www.bosch-home.com/manual.pdf | messages/*/documents.json (11), a form hint | 404 (made up) |
+| https://www.fao.org/4/x0490e/x0490e00.htm | content/examples/scenarios.json (20) | Opens |
+| https://mediahub.wavin.com/m/367f4fa673383eb/original/Installation-manual-Ekoplastik-PPR-system.pdf | content/examples/scenarios.json (20) | Opens |
+
+Suggested fix: a small task for 13 that finds each country's official emergency-number page (opened and checked, never a home page) or drops the link and keeps the number; for 11, change the hint to `https://example.com/manual.pdf`. Until then these links stay in HABITS-BASELINE.txt, so they do not fail other tasks.

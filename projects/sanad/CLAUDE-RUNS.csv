@@ -15,3 +15,5 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 21-word-list-fix,1,,Opus helper (fix + 2 review fixes),claude-opus-5-5,2026-12-18 12:55 UTC (logged),~75,~5500000,~110000,,,Duet credit,,"word list fixed, merged",CLAUDE-RUNS.csv
 21-word-list-fix,1,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~4,~200000,~8000,,,Duet credit,,changes-required,CLAUDE-RUNS.csv
 21-word-list-fix,2,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~9,~205000,~8000,,,Duet credit,,"changes-required, fixed",CLAUDE-RUNS.csv
+mistakes-gate-habits-audit,1,,Opus helper (build + audit + 2 review fixes),claude-opus-5-5,2026-12-18 13:32 UTC (logged),~50,~9000000,~180000,,,Duet credit,,"gate, habit checks and audit merged",CLAUDE-RUNS.csv
+mistakes-gate-habits-audit,1,,Opus reviewer (3 fresh reviews),claude-opus-5-5,2026-12-18 13:32 UTC (logged),~8,~595000,~25000,,,Duet credit,,"2 rounds of changes, then approved",CLAUDE-RUNS.csv
