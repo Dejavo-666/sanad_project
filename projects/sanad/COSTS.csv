@@ -141,6 +141,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 16-visuals,2,,Opus fixer,claude-opus-5-5,2026-12-17 17:46,~25,~1500000,~20000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log
 16-visuals,3,,Opus reviewer,claude-opus-5-5,,~15,~150000,~6000,,,Duet credit,,APPROVED,REVIEW.md
 16-visuals,3,,Opus fixer,claude-opus-5-5,2026-12-17 18:30,~20,~700000,~10000,,,Duet credit,,"fix of round 2, recorded as this round",RUN.log
+17-live-assistant,1,,Opus reviewer,claude-opus-5-5,,~12,~180000,~9000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md
 17-live-assistant,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:46 UTC,53,59518895,289897,59052672,0.4210,DeepSeek API,0.8421,finished; checks FAILED,RUN.log
 17-live-assistant,1,1,tester,deepseek/deepseek-flash,2026-12-17 20:40 UTC,31,15933180,129676,15697280,0.1603,DeepSeek API,0.3206,finished; checks FAILED,RUN.log
 17-live-assistant,1,2,worker,deepseek/deepseek-flash,2026-12-17 21:38 UTC,28,18251728,81017,17961088,0.1461,DeepSeek API,0.2922,finished; checks FAILED,RUN.log
