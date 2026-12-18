@@ -90,6 +90,12 @@ export type IdentificationWorkspaceProps = {
   initialMeasurements: MeasurementView[];
   initialConfirmedId: string | null;
   initialPhotos: Upload[];
+  /**
+   * Changes whenever the server's identification data changes. The workspace takes the new server data in place
+   * of its own copy, but keeps what the person has open (the photo panel, dialogs, messages), so a page refresh
+   * after a run never closes a panel they are using.
+   */
+  dataKey: string;
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -145,6 +151,7 @@ export function IdentificationWorkspace({
   initialMeasurements,
   initialConfirmedId,
   initialPhotos,
+  dataKey,
 }: IdentificationWorkspaceProps) {
   const t = useTranslations('identification');
   const router = useRouter();
@@ -160,6 +167,16 @@ export function IdentificationWorkspace({
   const [confirmedId, setConfirmedId] = useState<string | null>(
     initialConfirmedId,
   );
+  const [syncedDataKey, setSyncedDataKey] = useState(dataKey);
+  if (syncedDataKey !== dataKey) {
+    // New server data after a page refresh: take it in during render (no effect, no remount).
+    setSyncedDataKey(dataKey);
+    setLatest(initialLatest);
+    setVersions(initialVersions);
+    setMeasurements(initialMeasurements);
+    setPhotos(initialPhotos);
+    setConfirmedId(initialConfirmedId);
+  }
 
   const [activeJobId, setActiveJobId] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
