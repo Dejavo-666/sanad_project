@@ -169,6 +169,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 19-irrigation,1,4,worker (stronger model),deepseek/deepseek-v4-pro,2026-12-17 23:55 UTC,29,3625635,37090,3571328,0.1879,DeepSeek API,0.3757,finished; checks PASSED,RUN.log
 19-irrigation,1,4,tester,deepseek/deepseek-flash,2026-12-18 00:25 UTC,2,610142,19490,549248,0.0225,DeepSeek API,0.0450,finished; checks PASSED,RUN.log
 19-irrigation,1,4,tester,deepseek/deepseek-flash,2026-12-18 00:56 UTC,8,10031765,86743,9765632,0.1213,DeepSeek API,0.2425,stopped (exit code 1),RUN.log
+29-fix-library,1,,Opus reviewer,claude-opus-5-5,,~12,~250000,~6000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:47 UTC,90,86799898,264513,86339328,0.4868,DeepSeek API,0.9736,stopped (exit code 124),RUN.log
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 21:18 UTC,30,24014851,130899,23779456,0.1852,DeepSeek API,0.3704,finished; checks FAILED,RUN.log
 29-fix-library,1,1,tester,deepseek/deepseek-flash,2026-12-17 21:50 UTC,28,20714662,163519,20431872,0.2018,DeepSeek API,0.4037,finished; checks FAILED,RUN.log
