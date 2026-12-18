@@ -5,21 +5,21 @@
   "sources": [
     {
       "id": "jo-civil-defence",
-      "name": "Jordan Civil Defence and Public Security (911)",
-      "url": "https://www.cdd.gov.jo/",
-      "checkedAt": "2026-12-15"
+      "name": "Jordan Government Portal: emergency numbers (unified emergency number 911)",
+      "url": "https://form.jordan.gov.jo/wps/portal/Home/Connect/ImportantNumbers",
+      "checkedAt": "2026-12-18"
     },
     {
       "id": "eu-112",
-      "name": "European Commission: 112, the single European emergency number",
-      "url": "https://commission.europa.eu/strategic-planning/112-emergency-number_en",
-      "checkedAt": "2026-12-15"
+      "name": "European Commission: 112, the EU's emergency phone number",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/112",
+      "checkedAt": "2026-12-18"
     },
     {
       "id": "uk-999-112",
-      "name": "GOV.UK: emergency numbers 999 and 112",
-      "url": "https://www.gov.uk/emergency-numbers",
-      "checkedAt": "2026-12-15"
+      "name": "GOV.UK: 999 and 112, the UK's national emergency numbers",
+      "url": "https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers",
+      "checkedAt": "2026-12-18"
     },
     {
       "id": "us-911",
@@ -29,9 +29,9 @@
     },
     {
       "id": "ca-911",
-      "name": "Government of Canada: 9-1-1 emergency",
-      "url": "https://www.canada.ca/en/innovation-science-economic-development/services/emergency-9-1-1.html",
-      "checkedAt": "2026-12-15"
+      "name": "CRTC (Government of Canada): 9-1-1 emergency services",
+      "url": "https://crtc.gc.ca/eng/phone/911/can.htm",
+      "checkedAt": "2026-12-18"
     }
   ],
   "default": {
@@ -52,196 +52,196 @@
         "civilDefence": "911"
       },
       "sourceId": "jo-civil-defence",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "AT": {
       "name": { "en": "Austria", "ar": "النمسا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "BE": {
       "name": { "en": "Belgium", "ar": "بلجيكا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "BG": {
       "name": { "en": "Bulgaria", "ar": "بلغاريا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "HR": {
       "name": { "en": "Croatia", "ar": "كرواتيا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "CY": {
       "name": { "en": "Cyprus", "ar": "قبرص" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "CZ": {
       "name": { "en": "Czechia", "ar": "التشيك" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "DK": {
       "name": { "en": "Denmark", "ar": "الدنمارك" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "EE": {
       "name": { "en": "Estonia", "ar": "إستونيا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "FI": {
       "name": { "en": "Finland", "ar": "فنلندا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "FR": {
       "name": { "en": "France", "ar": "فرنسا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "DE": {
       "name": { "en": "Germany", "ar": "ألمانيا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "GR": {
       "name": { "en": "Greece", "ar": "اليونان" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "HU": {
       "name": { "en": "Hungary", "ar": "المجر" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "IE": {
       "name": { "en": "Ireland", "ar": "أيرلندا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "IT": {
       "name": { "en": "Italy", "ar": "إيطاليا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "LV": {
       "name": { "en": "Latvia", "ar": "لاتفيا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "LT": {
       "name": { "en": "Lithuania", "ar": "ليتوانيا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "LU": {
       "name": { "en": "Luxembourg", "ar": "لوكسمبورغ" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "MT": {
       "name": { "en": "Malta", "ar": "مالطا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "NL": {
       "name": { "en": "Netherlands", "ar": "هولندا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "PL": {
       "name": { "en": "Poland", "ar": "بولندا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "PT": {
       "name": { "en": "Portugal", "ar": "البرتغال" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "RO": {
       "name": { "en": "Romania", "ar": "رومانيا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "SK": {
       "name": { "en": "Slovakia", "ar": "سلوفاكيا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "SI": {
       "name": { "en": "Slovenia", "ar": "سلوفينيا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "ES": {
       "name": { "en": "Spain", "ar": "إسبانيا" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "SE": {
       "name": { "en": "Sweden", "ar": "السويد" },
       "emergency": "112",
       "numbers": { "police": "112", "ambulance": "112", "fire": "112", "civilDefence": "112" },
       "sourceId": "eu-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "GB": {
       "name": { "en": "United Kingdom", "ar": "المملكة المتحدة" },
@@ -254,7 +254,7 @@
         "civilDefence": "999"
       },
       "sourceId": "uk-999-112",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     },
     "US": {
       "name": { "en": "United States", "ar": "الولايات المتحدة" },
@@ -268,7 +268,7 @@
       "emergency": "911",
       "numbers": { "police": "911", "ambulance": "911", "fire": "911", "civilDefence": "911" },
       "sourceId": "ca-911",
-      "checkedAt": "2026-12-15"
+      "checkedAt": "2026-12-18"
     }
   },
   "firstActions": {

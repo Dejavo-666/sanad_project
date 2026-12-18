@@ -5,13 +5,16 @@
 //   - empty error handlers: a catch block with nothing but comments in it, or .catch(() => null / {} / undefined);
 //   - browser tests: page reloads, waitForTimeout and setTimeout sleeps in tests/e2e;
 //   - outside links (with --links): every http(s) address in content/, src/ and messages/ must open (no 404, no dead
-//     host) and must not be, or land on, a site's home page.
+//     host) and must not be, or land on, a site's home page. Safety links (content/safety/, for example the
+//     emergency-number sources) are fetched on every full run even when listed, so a dead one is never silent.
 // What the product already had on 18 December 2026 is listed in HABITS-BASELINE.txt next to the product folder and
 // does not count: a listed file may keep its count (a listed large file may grow by 20 lines at most), and a listed link
 // that fails is only a warning. Anything new fails. A catch that must stay empty needs a comment "wf-ok: <reason>"
 // inside it (the guard flags those for the review).
 //   node habit-checks.mjs check <product folder> [--links]   prints "habit: <file>:<line>: <problem>"; exit 1 if any
 //   node habit-checks.mjs baseline <product folder>           prints a new HABITS-BASELINE.txt (the orchestrator's job)
+//   node habit-checks.mjs safety-links <product folder>       fetches only the safety links; exit 1 if any is dead
+//                                                             or a home page (.github/workflows/safety-links.yml)
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { execFile } from 'node:child_process';
@@ -33,6 +36,8 @@ function walk(dir, root, out = []) {
 }
 const read = (f) => readFileSync(f, 'utf8');
 const lineOf = (text, idx) => text.slice(0, idx).split('\n').length;
+// Links people rely on in an emergency: never exempt from fetching (the owner's request, 18 December 2026).
+const isSafety = (f) => /^content\/safety\//.test(f);
 const isTest = (f) => /^tests\//.test(f) || /\.(test|spec)\.[cm]?[jt]sx?$/.test(f);
 
 // Code with comments and strings kept, but positions unchanged; good enough for the patterns below.
@@ -151,8 +156,9 @@ async function check(product, withLinks) {
     }
   }
   if (withLinks) {
-    // Links main already had are not fetched again on every run (the review hears about a dead one from the owner).
-    const uniq = new Map(); for (const l of s.links) if (!uniq.has(l.url) && !b.link.has(l.url)) uniq.set(l.url, l);
+    // Links main already had are not fetched again on every run (the review hears about a dead one from the owner),
+    // except safety links, which are fetched every time; a listed one that is dead is a loud note for the review.
+    const uniq = new Map(); for (const l of s.links) if (!uniq.has(l.url) && (!b.link.has(l.url) || isSafety(l.file))) uniq.set(l.url, l);
     const list = [...uniq.values()]; const results = [];
     for (let i = 0; i < list.length; i += 8) results.push(...await Promise.all(list.slice(i, i + 8).map(async (l) => ({ l, r: await checkLink(l.url) }))));
     // Every address gave no answer: if a well-known site does not answer either, there is no network here.
@@ -166,7 +172,8 @@ async function check(product, withLinks) {
         const problems = [];
         if (r.dead) problems.push(r.why);
         if (isHome(l.url)) problems.push("is a site's home page: link the exact page (manual, guide or source) or leave the link out");
-        for (const p of problems) (known ? notes : fails).push(`${l.file}:${l.line}: ${l.url} ${p}${known ? ' (listed in HABITS-BASELINE.txt, so only a warning)' : '.'}`);
+        const loud = known && isSafety(l.file) ? 'SAFETY LINK, tell the owner: ' : '';
+        for (const p of problems) (known ? notes : fails).push(`${loud}${l.file}:${l.line}: ${l.url} ${p}${known ? ' (listed in HABITS-BASELINE.txt, so only a warning)' : '.'}`);
       }
       notes.push(`${results.length} outside link(s) checked.`);
     }
@@ -187,8 +194,23 @@ function baseline(product) {
   for (const u of [...new Set(s.links.map((l) => l.url))].sort()) console.log(`link | ${u} | known`);
 }
 
+// The safety links alone, every one fetched; for the scheduled check, so a link that dies between tasks is found.
+async function safetyLinks(product) {
+  const list = [...new Map(scan(product).links.filter((l) => isSafety(l.file)).map((l) => [l.url, l])).values()];
+  if (!list.length) { console.log('habit: (safety links):1: no safety links found; the check looked in content/safety/.'); return 1; }
+  let bad = 0;
+  for (const l of list) {
+    const r = await checkLink(l.url);
+    const why = r.dead ? r.why : isHome(l.url) ? "is a site's home page: link the exact page" : '';
+    if (why) { bad++; console.log(`habit: ${l.file}:${l.line}: ${l.url} ${why}.`); } else console.log(`ok: ${l.url} (HTTP ${r.code})`);
+  }
+  console.log(`note: ${list.length} safety link(s) checked, ${bad} failed.`);
+  return bad ? 1 : 0;
+}
+
 const [cmd, product, flag] = process.argv.slice(2);
-if (!product || !existsSync(product)) { console.error('Usage: habit-checks.mjs check|baseline <product folder> [--links]'); process.exit(2); }
+if (!product || !existsSync(product)) { console.error('Usage: habit-checks.mjs check|baseline|safety-links <product folder> [--links]'); process.exit(2); }
 if (cmd === 'check') process.exit(await check(product, flag === '--links'));
 else if (cmd === 'baseline') baseline(product);
-else { console.error('Usage: habit-checks.mjs check|baseline <product folder> [--links]'); process.exit(2); }
+else if (cmd === 'safety-links') process.exit(await safetyLinks(product));
+else { console.error('Usage: habit-checks.mjs check|baseline|safety-links <product folder> [--links]'); process.exit(2); }

@@ -1,0 +1,28 @@
+# Opens every safety link in the product (content/safety/, for example the emergency-number sources) once a week and
+# whenever one changes, so a link that dies between tasks is found (the owner's request, 18 December 2026). A failed
+# run here means a safety link no longer opens: replace it with the official page, checked, or drop the link.
+name: Safety links check
+on:
+  push:
+    paths: ['projects/*/product/content/safety/**', 'scripts/habit-checks.mjs']
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Open every safety link
+        run: |
+          rc=0
+          for p in projects/*/product; do
+            [ -d "$p/content/safety" ] || continue
+            echo "== $p"; node scripts/habit-checks.mjs safety-links "$p" || rc=1
+          done
+          exit $rc

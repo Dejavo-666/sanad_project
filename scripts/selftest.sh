@@ -196,6 +196,12 @@ ok "habits: what the product already had does not count" 'habits'
 ok "habits: a listed large file that grows by 21 to 100 lines gets a note" 'habits; grep -q "^note: src/big.ts" "$hb/out"'
 { for i in $(seq 1 80); do echo "export const c$i = $i;"; done; } >> "$hb/p/src/big.ts"
 no "habits: a listed large file may not grow by more than 100 lines" 'habits'
+# Safety links (content/safety/) are always fetched; the scheduled safety-links check fails on a dead one.
+sl="$T/.wt/safety"; mkdir -p "$sl/none" "$sl/p/content/safety"
+no "habits: safety-links fails when no safety link is found" 'node scripts/habit-checks.mjs safety-links "$sl/none"'
+printf '{"url": "https://emergency-source.invalid/page"}\n' > "$sl/p/content/safety/e.json"
+no "habits: safety-links fails on a safety link that does not open" 'node scripts/habit-checks.mjs safety-links "$sl/p" > "$sl/out" 2>&1'
+ok "habits: the dead safety link is named" 'grep -q "^habit: content/safety/e.json:1: https://emergency-source.invalid/page does not open" "$sl/out"'
 
 echo; echo "$pass passed, $fail failed"; [ "$fail" -gt 0 ] && { cat projects/demo/STATUS.md; git log --oneline | head -40; git status --short; }
 [ "$fail" -eq 0 ]
