@@ -18,6 +18,8 @@ import {
   listTopCategories,
   orderCategoriesByInterests,
 } from '@/modules/categories/service';
+import { ExamplesPanel } from '@/modules/examples/components/ExamplesPanel';
+import { listScenarios, localizeScenarioText } from '@/modules/examples/service';
 import { HomeSearchBar } from '@/modules/home/components/HomeSearchBar';
 import { CommunitySlot } from '@/modules/home/components/slots/CommunitySlot';
 import { LessonsSlot } from '@/modules/home/components/slots/LessonsSlot';
@@ -69,6 +71,14 @@ export default async function HomePage({ params }: HomePageProps) {
     topCategories,
     user.profile.interests,
   );
+  const exampleScenarios = listScenarios().map((scenario) => ({
+    key: scenario.id,
+    category: scenario.category,
+    kind: scenario.kind,
+    expectedRiskLevel: scenario.expectedRiskLevel,
+    title: localizeScenarioText(scenario.title, pageLocale),
+    description: localizeScenarioText(scenario.description, pageLocale),
+  }));
 
   return (
     <div className="flex flex-col gap-8">
@@ -86,28 +96,35 @@ export default async function HomePage({ params }: HomePageProps) {
       <HomeSearchBar />
 
       {firstTime ? (
-        <Card padding="lg" data-testid="home-first-time">
-          <CardHeader>
-            <h2 className="text-lg font-semibold text-ink">{t('firstTimeTitle')}</h2>
-          </CardHeader>
-          <CardContent className="mt-2">
-            <ol className="flex flex-col gap-3">
-              {[1, 2, 3].map((step) => (
-                <li
-                  key={step}
-                  className="flex items-start gap-3 rounded-control border border-line bg-page p-3 text-start"
-                >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-on-solid">
-                    <Tech>{step}</Tech>
-                  </span>
-                  <span className="text-sm text-ink">
-                    {t(`firstTimeStep${step}`)}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </CardContent>
-        </Card>
+        <>
+          <Card padding="lg" data-testid="home-first-time">
+            <CardHeader>
+              <h2 className="text-lg font-semibold text-ink">{t('firstTimeTitle')}</h2>
+            </CardHeader>
+            <CardContent className="mt-2">
+              <ol className="flex flex-col gap-3">
+                {[1, 2, 3].map((step) => (
+                  <li
+                    key={step}
+                    className="flex items-start gap-3 rounded-control border border-line bg-page p-3 text-start"
+                  >
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-on-solid">
+                      <Tech>{step}</Tech>
+                    </span>
+                    <span className="text-sm text-ink">
+                      {t(`firstTimeStep${step}`)}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </CardContent>
+          </Card>
+          <ExamplesPanel
+            examples={exampleScenarios}
+            locale={pageLocale}
+            context="home"
+          />
+        </>
       ) : (
         <Section
           id="home-continue"

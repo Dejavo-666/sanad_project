@@ -1486,6 +1486,16 @@ function professionalOnlyHandsOn(text: string): boolean {
   return entryIsHandsOn(text) || hasProfessionalOnlyHandsOnClause(text);
 }
 
+// Shared with the example result checker so professional-only free-text
+// instructions are judged by the same rule as the guide safety scrubber.
+export function textHasProfessionalOnlyHandsOn(text: string): boolean {
+  return professionalOnlyHandsOn(text);
+}
+
+export function stepHasProfessionalOnlyHandsOn(step: GuideStep): boolean {
+  return professionalOnlyHandsOn(stepText(step));
+}
+
 export function stepIsHandsOn(step: GuideStep): boolean {
   const normalizedKind = normalizeGuideStepKind(step.kind);
   const text = stepText(step);

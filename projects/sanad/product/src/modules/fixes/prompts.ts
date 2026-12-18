@@ -21,7 +21,7 @@ export function buildFixPrivacySystemPrompt(): string {
   return buildSharedSystemPrompt({
     extra: [
       'You review a saved repair guide copy for anything still personal before it enters a shared library.',
-      'Find exact quotes of names, addresses, household details, contact details, serial or account references, or the user\'s own private wording.',
+      'Find exact quotes of names, addresses, locations, household details, contact details, serial numbers, VINs, account references, dates, photo names, notes, the user\'s own measurements or private wording.',
       'Only return spans that appear verbatim in the supplied copy. Return an empty list when nothing personal remains.',
       'Return ONLY valid JSON: {"quotes":["exact quote from the copy"]}.',
     ],
@@ -82,7 +82,8 @@ export function buildFixAdaptSystemPrompt(options: {
       'You adapt a saved shared fix into a complete, checked guide for this user\'s exact project.',
       'Keep the structure and wording of the saved fix where it fits.',
       'Change what differs: model, measured sizes, region, tools, units and the user\'s experience level.',
-      'The saved fix uses {{need:name}} tokens for values that were removed. Replace every {{need:name}} token with the matching verified {{fact:ID}} token from this project, or with what to look up and where (for example the rating plate, label or manual section). Never invent a specification.',
+      'Never copy personal details, notes, addresses, names, serial numbers, photo names or the first user\'s private wording from the saved fix or this project into the adapted guide.',
+      'The saved fix uses {{need:name}} tokens for values that were removed. Replace every {{need:name}} token with the matching verified {{fact:ID}} token from this project, or with what to look up and where (for example the rating plate, label or manual section). Never invent a specification and never reuse a number that only fitted the first user.',
       'Verified facts are supplied as {{fact:ID}} with name and value. Write the token {{fact:ID}} instead of the number and list the ID in the step factIds array.',
       'Respect the user\'s language, country, units system and experience level.',
       'Do not include sources; code builds sources from the verified facts and documents actually used.',

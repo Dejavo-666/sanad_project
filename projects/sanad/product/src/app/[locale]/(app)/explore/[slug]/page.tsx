@@ -13,6 +13,11 @@ import { routing } from '@/i18n/routing';
 import { CourseCard } from '@/modules/academy/components/CourseCard';
 import { listCourses } from '@/modules/academy/service';
 import { getCategoryDetail } from '@/modules/categories/service';
+import { ExamplesPanel } from '@/modules/examples/components/ExamplesPanel';
+import {
+  getExamplesForCategory,
+  localizeScenarioText,
+} from '@/modules/examples/service';
 import { ProjectCard } from '@/modules/projects/components/ProjectCard';
 import { listProjects } from '@/modules/projects/service';
 import { requirePageUser } from '@/server/auth';
@@ -49,6 +54,15 @@ export default async function ExploreCategoryPage({
     notFound();
   }
 
+  const categoryExamples = getExamplesForCategory(slug).map((scenario) => ({
+    key: scenario.id,
+    category: scenario.category,
+    kind: scenario.kind,
+    expectedRiskLevel: scenario.expectedRiskLevel,
+    title: localizeScenarioText(scenario.title, pageLocale),
+    description: localizeScenarioText(scenario.description, pageLocale),
+  }));
+
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
@@ -65,6 +79,12 @@ export default async function ExploreCategoryPage({
           <span>{t('startInField')}</span>
         </LinkButton>
       </div>
+
+      <ExamplesPanel
+        examples={categoryExamples}
+        locale={pageLocale}
+        context="category"
+      />
 
       {detail.children.length > 0 ? (
         <Section id="explore-subcategories" title={t('subcategoriesTitle')}>

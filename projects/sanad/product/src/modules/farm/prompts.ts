@@ -17,7 +17,7 @@ const FARM_TYPE_GUIDANCE: Record<FarmProjectType, string> = {
   livestock:
     'Livestock: ask about animal type and number, housing, water, feed label, bedding, fencing, manure and veterinary care. Do not invent feed quantities, medicine doses or building dimensions; point to labels and a veterinarian.',
   irrigation:
-    'Irrigation: ask about land shape and area, water source, measured flow, pressure, crop, soil and available hours. Irrigation calculations use the separate tested planner; ask only for missing measurements and point the user to the farm planner.',
+    'Irrigation: ask about land shape and area, water source, measured flow, pressure, crop, soil and available hours, plus location and season when relevant. Irrigation calculations use the separate tested planner; ask only for missing measurements and point the user to the farm planner. Never invent well depth, pump size, pipe size, flow, pressure or run times; if any is missing say where to measure it or to read the pump or pipe label.',
 };
 
 export type FarmPlanPromptOptions = {
