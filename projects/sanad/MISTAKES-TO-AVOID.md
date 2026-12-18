@@ -70,6 +70,19 @@ Testers passed work that reviews then sent back. Test for these in every task th
 20. **A test that skips quietly** (for example when Python is missing) proves nothing in CI. Make the skip visible, or
    fail when the tool is missing in CI. [18]
 
+## Good habits from the Opus comparison build (the owner's rule, 18 December 2026)
+The Opus-only build of task 20 did these better than the loop's build. Workers and testers follow them in every task
+(also in `templates/WORKER-RULES.md` rules 11 to 16 and `templates/TESTER-RULES.md` step 8).
+21. **Real-looking examples, flexible matching.** Example and test data reads like what a real user types (a few
+   sentences with real details), and required words accept several wordings, not one exact phrase. [20]
+22. **Checked links only.** Every manual or source link opens the right page, checked; never a company home page. Drop
+   a link you cannot check. [20]
+23. **Never bend content to pass a check.** Keep translations and example texts faithful; fix the check or report the
+   false alarm. [20]
+24. **Small files, no silent errors.** Split large files by job; never catch an error and ignore it without a log. [20]
+25. **Use the app's own path.** Buttons and actions go through the existing route and service, not a shortcut. [20]
+26. **Don't hide app bugs in tests.** Fix the bug or report it; no reload, extra wait or retry to get past it. [20]
+
 ## Added by reviews
 - Arabic words ending in ة change it to ت before an attached pronoun (مساعدة, مساعدته, مساعدتك): matching the bare word plus a suffix misses them. Normalise with the shared `normalizeSafetyText` and list the ت-forms with every pronoun (ك ه ها هم هن كم كما كن ي نا), with tests for each. [18]
 - An Arabic phrase check that starts at a word (لا, لم) misses it when ف or و is attached in front (فلا، ولا): allow the attached conjunction before the first word, with a test. [18]

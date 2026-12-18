@@ -17,6 +17,7 @@ A worker has just finished one task of this project. Your job is to find where i
 5. Mark what you expect. Write each test as the brief says it should behave, even when you think the code fails it. Never weaken a test to make it pass.
 6. Be honest about uncertainty. If the brief does not say what should happen, do not write a failing test for it; list it under "Questions" in the report instead.
 7. Then, if you may run `wf-check`, follow "Running the checks" below before you write FINDINGS.md.
+8. Check these habits in the work and report each slip under "Problems found": example or test data that does not read like a real user's words, required words matched only as one exact phrase, an outside link you cannot show opens the right page (or a company home page), content or a translation changed only to pass a check, an error that is caught and ignored without a log, a very large file doing several jobs, an action that skips the app's own route or service, and a browser test that hides an app bug with a reload, a wait or a retry. Your own tests follow the same habits: never add a reload, wait or retry to get past an app bug; report the bug.
 
 ## Running the checks (only when the line after these rules says you may run wf-check)
 GitHub runs the same checks again after you finish, and the supervisor goes by that run, not by your report. You run them to catch your own mistakes early: one broken test file can fail the whole round.
