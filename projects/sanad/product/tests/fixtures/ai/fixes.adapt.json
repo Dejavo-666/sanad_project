@@ -1,0 +1,149 @@
+{
+  "overview": {
+    "goal": "Replace a leaking kitchen tap cartridge so the tap stops dripping.",
+    "finalResult": "The tap turns smoothly, water flows normally and no drip appears when it is closed.",
+    "howItWorks": "Stop the water at the isolation valve, swap the worn cartridge for a matching one, then restore and test the water.",
+    "difficulty": 2,
+    "timeMinutes": [20, 40],
+    "experience": "A first-time DIY repair with basic hand tools.",
+    "limitations": ["Confirm the cartridge type from the old part or the tap manual before buying a replacement."]
+  },
+  "tools": [
+    {
+      "key": "adjustable_spanner",
+      "name": "Adjustable spanner",
+      "group": "essential",
+      "purpose": "Loosens and tightens the cartridge retaining nut.",
+      "why": "It gives controlled leverage without burring the nut.",
+      "alternatives": ["A set of open-ended spanners", "A basin wrench"],
+      "buyingTips": "Choose one with smooth jaws and a compact head that fits under the sink."
+    },
+    {
+      "key": "flat_screwdriver",
+      "name": "Flat screwdriver",
+      "group": "essential",
+      "purpose": "Lifts the cap and removes the handle screw.",
+      "why": "It reaches recessed screws without damaging the finish.",
+      "alternatives": ["A small trim tool"],
+      "buyingTips": "Pick a narrow tip that fits the handle screw closely."
+    }
+  ],
+  "materials": [
+    {
+      "key": "replacement_cartridge",
+      "name": "Replacement tap cartridge",
+      "group": "replacement",
+      "quantity": "1",
+      "unit": "piece",
+      "compatibility": "Must match the old cartridge body and handle splines.",
+      "note": "One cartridge is needed because only one cartridge is replaced."
+    },
+    {
+      "key": "cleaning_cloth",
+      "name": "Clean lint-free cloth",
+      "group": "material",
+      "quantity": "2",
+      "unit": "cloths",
+      "note": "One cloth dries the seat and one checks for drips."
+    }
+  ],
+  "preparation": {
+    "workspace": ["Clear the cupboard under the sink so you can reach the valve with both hands."],
+    "inspect": ["Look for corrosion, cracks or a valve that will not turn."],
+    "isolate": ["Close the nearest isolation valve and open the tap to release pressure."],
+    "precautions": ["Place a bucket and towels under the work area and wear eye protection."],
+    "checkBefore": ["Confirm the replacement cartridge matches the old one."],
+    "unsuitableIf": ["Stop if the valve is seized or a pipe is cracked and call a licensed plumber."]
+  },
+  "steps": [
+    {
+      "key": "isolate_water",
+      "title": "Isolate the water and prepare the sink",
+      "goal": "Stop the water supply and make the area safe before touching the tap.",
+      "kind": "make_safe",
+      "toolKeys": ["adjustable_spanner"],
+      "materialKeys": ["cleaning_cloth"],
+      "instructions": ["Find the isolation valve on the pipe under the sink and turn the handle clockwise until it stops.", "Open the tap fully to release pressure and watch for several seconds to confirm the water stops."],
+      "observe": "Watch the tap spout for any remaining drip.",
+      "doneWhen": "No water comes from the open tap.",
+      "mistakes": ["Forcing the valve against its stop."],
+      "problems": [{"sign": "Water still runs", "cause": "The wrong valve was closed.", "action": "Close the correct valve and check again.", "stop": true}],
+      "warnings": ["Do not force a seized valve; stop if it cracks."],
+      "photoCheck": "Photograph the valve handle position.",
+      "visualHint": "The valve sits on the small pipe entering the wall under the sink.",
+      "factIds": []
+    },
+    {
+      "key": "remove_cartridge",
+      "title": "Remove the old tap cartridge",
+      "goal": "Take out the worn cartridge without damaging the seat.",
+      "kind": "work",
+      "toolKeys": ["flat_screwdriver", "adjustable_spanner"],
+      "materialKeys": ["cleaning_cloth"],
+      "instructions": ["Lift the small cap from the handle with the flat screwdriver, unscrew the handle screw and pull the handle straight off.", "Turn the retaining nut anticlockwise with the adjustable spanner, lift the old cartridge out and lay it on the cloth."],
+      "observe": "Look at the old seals and check the tap body for debris.",
+      "doneWhen": "The old cartridge is out and the seat is clean and dry.",
+      "mistakes": ["Dropping the small handle screw."],
+      "problems": [{"sign": "Cartridge will not move", "cause": "Limescale has seized it.", "action": "Use a little descaler and stop if the body cracks.", "stop": true}],
+      "warnings": ["Keep small parts in a bowl."],
+      "photoCheck": "Photograph the old cartridge beside the new one.",
+      "visualHint": "The cartridge sits under the handle inside the tap body.",
+      "factIds": []
+    },
+    {
+      "key": "fit_cartridge",
+      "title": "Fit the new cartridge",
+      "goal": "Seat and secure the new cartridge in the correct orientation.",
+      "kind": "work",
+      "toolKeys": ["adjustable_spanner"],
+      "materialKeys": ["replacement_cartridge", "cleaning_cloth"],
+      "instructions": ["Wipe the tap seat with the cloth and fit the new cartridge with its pins lined up with the body slots.", "Turn the retaining nut clockwise by hand, then snug it gently with the spanner."],
+      "observe": "Check that the cartridge sits flat in the tap body.",
+      "doneWhen": "The cartridge cannot rotate and the nut is snug without force.",
+      "mistakes": ["Crushing the new seals by overtightening."],
+      "problems": [{"sign": "Handle will not fit", "cause": "The cartridge is turned the wrong way.", "action": "Remove it, check the pins and refit it.", "stop": false}],
+      "warnings": ["Do not overtighten the nut."],
+      "photoCheck": "Photograph the seated cartridge before fitting the handle.",
+      "visualHint": "The two small pins on the cartridge align with matching slots.",
+      "factIds": []
+    },
+    {
+      "key": "test_tap",
+      "title": "Restore the water and check for leaks",
+      "goal": "Turn the water back on, test the tap and confirm there are no leaks.",
+      "kind": "test",
+      "toolKeys": ["adjustable_spanner"],
+      "materialKeys": ["cleaning_cloth"],
+      "instructions": ["Refit the handle and screw, then turn the isolation valve anticlockwise slowly to restore the water.", "Open the tap for a few seconds, close it and dry the joints with the cloth, then watch for a full minute."],
+      "observe": "Watch the spout and joints while the tap is closed.",
+      "doneWhen": "The tap turns smoothly and no drip appears after one minute.",
+      "mistakes": ["Using a wet cloth that hides a slow leak."],
+      "problems": [{"sign": "Slow drip from the spout", "cause": "The cartridge is not seated or is the wrong type.", "action": "Close the valve, refit it or fit the exact matching cartridge.", "stop": true}],
+      "warnings": ["Stop and close the valve if water sprays from a joint."],
+      "photoCheck": "Photograph the dry joint after one minute.",
+      "visualHint": "The joint under the handle should stay completely dry.",
+      "factIds": []
+    }
+  ],
+  "troubleshooting": [
+    {"problem": "Tap still drips", "common": true, "signs": "A drop forms at the spout when closed.", "causes": ["Wrong cartridge type.", "Cartridge not seated flat."], "diagnose": ["Check the cartridge sits flat."], "fix": ["Refit it straight or buy the exact matching cartridge."]},
+    {"problem": "Leak under the sink", "common": true, "signs": "Drops appear on the floor of the cupboard.", "causes": ["Loose nut.", "Pinched seal."], "diagnose": ["Dry the joint and watch where the first drop forms."], "fix": ["Close the valve, reseat the seal and tighten gently."]},
+    {"problem": "Stiff handle", "common": true, "signs": "The handle is hard to turn.", "causes": ["Twisted cartridge.", "Handle screw too tight."], "diagnose": ["Remove the handle and test the cartridge."], "fix": ["Refit the cartridge and snug the screw gently."]},
+    {"problem": "No water after reopening", "common": true, "signs": "The tap is open but nothing flows.", "causes": ["Valve still closed.", "Trapped air."], "diagnose": ["Check the valve handle."], "fix": ["Open the valve fully and let water run."]},
+    {"problem": "Cloudy water for a short time", "common": false, "signs": "Water looks milky then clears.", "causes": ["Air bubbles after draining."], "diagnose": ["Fill a glass and watch it clear."], "fix": ["Run the tap until clear."]},
+    {"problem": "Old valve will not shut off", "common": false, "signs": "Water keeps flowing when the valve turns.", "causes": ["Worn valve washer."], "diagnose": ["Try the main stop valve."], "fix": ["Turn off the main supply and fit a new valve."], "professionalWhen": "Call a licensed plumber if the main valve will not close."}
+  ],
+  "finalCheck": {
+    "checklist": [{"key": "dry_joint", "text": "All joints are dry after one minute."}, {"key": "smooth_handle", "text": "The handle turns smoothly and stops the water."}],
+    "tests": ["Open the tap, close it and wait one minute while watching for drips."],
+    "expected": ["No water appears at the spout or under the sink."],
+    "wrongSigns": ["A drip remains at the spout or a joint stays wet."],
+    "maintenance": ["Wipe the tap dry after use and check for drips once a month."],
+    "professionalInspection": "Call a licensed plumber if the tap body cracks or the valve is seized."
+  },
+  "emergency": {
+    "stopSigns": ["Water sprays from a pipe or a joint will not stop leaking."],
+    "actions": ["Close the main water valve if it is safe, move electrical items away and call a licensed plumber."]
+  },
+  "sources": []
+}

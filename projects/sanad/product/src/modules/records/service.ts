@@ -1,5 +1,6 @@
 import 'server-only';
 import crypto from 'node:crypto';
+import { registerFixLibrary } from '@/modules/fixes/register';
 import { and, asc, desc, eq, lte } from 'drizzle-orm';
 import type { ZodType } from 'zod';
 import { getDb, type Db } from '@/db/client';
@@ -126,12 +127,15 @@ export type CompleteProjectResult = {
   jobId: string | null;
 };
 
-export type CompletionListener = (p: {
-  projectId: string;
-  userId: string;
-  guideId: string | null;
-  outcome: string;
-}) => Promise<void>;
+export type CompletionListener = (
+  p: {
+    projectId: string;
+    userId: string;
+    guideId: string | null;
+    outcome: string;
+  },
+  context?: { db?: Db },
+) => Promise<void>;
 
 export const completionListeners: CompletionListener[] = [];
 
@@ -2211,12 +2215,15 @@ export async function completeProject(
 
   for (const listener of [...completionListeners]) {
     try {
-      await listener({
-        projectId: projectRow.id,
-        userId,
-        guideId: projectRow.activeGuideId ?? guide?.id ?? null,
-        outcome: body.outcome,
-      });
+      await listener(
+        {
+          projectId: projectRow.id,
+          userId,
+          guideId: projectRow.activeGuideId ?? guide?.id ?? null,
+          outcome: body.outcome,
+        },
+        { db },
+      );
     } catch (error) {
       try {
         logEvent('warn', 'records.completion_listener_failed', {
@@ -3357,3 +3364,5 @@ export async function getUserHistoryForPrompt(
 export { getActiveGuide };
 export { finalCheckInputSchema, photoRoleEntrySchema, professionalInspectionInputSchema };
 export { aiStatus };
+
+registerFixLibrary();

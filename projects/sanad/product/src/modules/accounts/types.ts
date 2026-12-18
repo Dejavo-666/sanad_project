@@ -43,6 +43,7 @@ export type UserProfile = {
   adultConfirmedAt: Date | null;
   onboardedAt: Date | null;
   planId: string | null;
+  shareFixes?: boolean;
 };
 
 export type AccountProfileView = {
@@ -60,6 +61,7 @@ export type AccountProfileView = {
   adultConfirmedAt: string | null;
   onboardedAt: string | null;
   planId: string | null;
+  shareFixes?: boolean;
 };
 
 export const COUNTRIES: readonly CountryOption[] =
@@ -152,6 +154,8 @@ export const profileUpdateSchema = z
       .max(20)
       .transform((items) => Array.from(new Set(items)))
       .optional(),
+    shareFixes: z.boolean().optional(),
+    share_fixes: z.boolean().optional(),
     completeOnboarding: z.boolean().optional(),
   })
   .strict();

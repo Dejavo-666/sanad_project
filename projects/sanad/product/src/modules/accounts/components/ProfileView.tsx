@@ -28,6 +28,7 @@ import type {
   UnitsSystem,
 } from '@/db/schema';
 import { authClient } from '@/lib/auth-client';
+import { ShareFixesSetting } from '@/modules/fixes/components/ShareFixesSetting';
 import { ArabicFontPicker } from '@/modules/preferences/components/ArabicFontPicker';
 import {
   CURRENCIES,
@@ -52,6 +53,7 @@ export function ProfileView({ initialProfile, categories }: ProfileViewProps) {
   const tErrors = useTranslations('errors');
   const tUi = useTranslations('ui');
   const tPreferences = useTranslations('preferences');
+  const tFixes = useTranslations('fixes');
   const { toast } = useToast();
 
   // Profile form state
@@ -486,6 +488,16 @@ export function ProfileView({ initialProfile, categories }: ProfileViewProps) {
         description={tPreferences('help')}
       >
         <ArabicFontPicker />
+      </Section>
+
+      <Section
+        id="profile-fixes"
+        title={tFixes('share.sectionTitle')}
+        description={tFixes('share.sectionDescription')}
+      >
+        <ShareFixesSetting
+          initialShareFixes={initialProfile.shareFixes ?? true}
+        />
       </Section>
 
       <Section

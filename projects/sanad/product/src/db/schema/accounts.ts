@@ -120,6 +120,7 @@ export const userProfiles = pgTable(
     planId: text('plan_id')
       .default('free')
       .references((): AnyPgColumn => plans.id, { onDelete: 'set null' }),
+    shareFixes: boolean('share_fixes').notNull().default(true),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),

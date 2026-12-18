@@ -32,6 +32,7 @@ import { GuideField, GuideText } from '@/modules/guides/components/GuideText';
 import { GuideToolsPanel } from '@/modules/guides/components/GuideToolsPanel';
 import { FinishPanel } from '@/modules/guides/components/slots/FinishPanel';
 import { GuideNotice } from '@/modules/guides/components/slots/GuideNotice';
+import { shouldShowFirstGuideShareNoticeForProject } from '@/modules/fixes/service';
 import type { GuidePreparation } from '@/modules/guides/types';
 import { getProject } from '@/modules/projects/service';
 import { isAppError } from '@/lib/errors';
@@ -113,13 +114,14 @@ export default async function GuidePage({
     );
   }
 
-  const [progress, checklist, facts] = await Promise.all([
+  const [progress, checklist, facts, showShareFixesNotice] = await Promise.all([
     getProgress(project.id, {
       userId: user.id,
       guideId: guide.id,
     }),
     getChecklist(project.id, { userId: user.id }),
     listFacts(project.id),
+    shouldShowFirstGuideShareNoticeForProject(project.id).catch(() => false),
   ]);
 
   const content = guide.content;
@@ -314,7 +316,11 @@ export default async function GuidePage({
             title={t('sections.overview')}
             className="scroll-mt-24"
           >
-            <GuideNotice project={project} guide={guide} />
+            <GuideNotice
+              project={project}
+              guide={guide}
+              showShareFixesNotice={showShareFixesNotice}
+            />
             <Card padding="lg">
               <CardContent className="mt-0 flex flex-col gap-4 text-base text-ink">
                 <div>
