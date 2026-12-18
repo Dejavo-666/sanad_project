@@ -27,7 +27,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 16-visuals | 14 | 133,187,211 | 857,175 | 1.10 | 2.19 | 294 | DeepSeek API, Duet credit |
 | 17-live-assistant | 8 | 118,595,073 | 760,312 | 1.40 | 2.80 | 177 | DeepSeek API |
 | 18-records-memory | 11 | 96,907,569 | 595,970 | 0.86 | 1.72 | 200 | DeepSeek API, Duet credit |
-| 19-irrigation | 6 | 90,995,112 | 704,593 | 0.86 | 1.73 | 192 | DeepSeek API |
+| 19-irrigation | 8 | 95,230,889 | 761,173 | 1.07 | 2.15 | 223 | DeepSeek API |
 | 29-fix-library | 6 | 160,668,116 | 763,476 | 1.15 | 2.31 | 207 | DeepSeek API |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -209,6 +209,8 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 19-irrigation | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 22:36 UTC | 4 | 1845008 | 40356 | 0.0464 | DeepSeek API | 0.0929 | finished; checks FAILED |
 | 19-irrigation | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-17 22:54 UTC | 38 | 8499608 | 63954 | 0.0850 | DeepSeek API | 0.1701 | finished; checks FAILED |
 | 19-irrigation | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 23:34 UTC | 4 | 931816 | 31470 | 0.0348 | DeepSeek API | 0.0695 | finished; checks FAILED |
+| 19-irrigation | 1 | 4 | worker (stronger model) | deepseek/deepseek-v4-pro | 2026-12-17 23:55 UTC | 29 | 3625635 | 37090 | 0.1879 | DeepSeek API | 0.3757 | finished; checks PASSED |
+| 19-irrigation | 1 | 4 | tester | deepseek/deepseek-flash | 2026-12-18 00:25 UTC | 2 | 610142 | 19490 | 0.0225 | DeepSeek API | 0.0450 | finished; checks PASSED |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 21:18 UTC | 30 | 24014851 | 130899 | 0.1852 | DeepSeek API | 0.3704 | finished; checks FAILED |
 | 29-fix-library | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 21:50 UTC | 28 | 20714662 | 163519 | 0.2018 | DeepSeek API | 0.4037 | finished; checks FAILED |

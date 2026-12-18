@@ -166,6 +166,8 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 19-irrigation,1,2,tester,deepseek/deepseek-flash,2026-12-17 22:36 UTC,4,1845008,40356,1731456,0.0464,DeepSeek API,0.0929,finished; checks FAILED,running on GitHub
 19-irrigation,1,3,worker,deepseek/deepseek-flash,2026-12-17 22:54 UTC,38,8499608,63954,8355584,0.0850,DeepSeek API,0.1701,finished; checks FAILED,running on GitHub
 19-irrigation,1,3,tester,deepseek/deepseek-flash,2026-12-17 23:34 UTC,4,931816,31470,842752,0.0348,DeepSeek API,0.0695,finished; checks FAILED,running on GitHub
+19-irrigation,1,4,worker (stronger model),deepseek/deepseek-v4-pro,2026-12-17 23:55 UTC,29,3625635,37090,3571328,0.1879,DeepSeek API,0.3757,finished; checks PASSED,running on GitHub
+19-irrigation,1,4,tester,deepseek/deepseek-flash,2026-12-18 00:25 UTC,2,610142,19490,549248,0.0225,DeepSeek API,0.0450,finished; checks PASSED,running on GitHub
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:47 UTC,90,86799898,264513,86339328,0.4868,DeepSeek API,0.9736,stopped (exit code 124),running on GitHub
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 21:18 UTC,30,24014851,130899,23779456,0.1852,DeepSeek API,0.3704,finished; checks FAILED,running on GitHub
 29-fix-library,1,1,tester,deepseek/deepseek-flash,2026-12-17 21:50 UTC,28,20714662,163519,20431872,0.2018,DeepSeek API,0.4037,finished; checks FAILED,running on GitHub
