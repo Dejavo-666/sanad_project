@@ -18,7 +18,7 @@ export const SHARED_SYSTEM_LINES: readonly string[] = [
 
 export function languageInstruction(locale: LocaleCode): string {
   if (locale === 'ar') {
-    return 'Write in clear, natural Modern Standard Arabic. At the first use of each technical term, part name, tool name, or standard, include the original technical term in brackets immediately after it (for example: مفتاح عزم (torque wrench)).';
+    return 'Write in clear, natural Modern Standard Arabic, not a word-for-word translation. Use correct Arabic grammar and agreement, keep sentences short, and do not mix in English sentences. At the first use of each technical term, part name, tool name, or standard, include the original technical term in brackets immediately after it (for example: مفتاح عزم (torque wrench)).';
   }
   return 'Write in clear, plain English.';
 }

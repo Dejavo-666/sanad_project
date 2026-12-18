@@ -79,7 +79,7 @@ export function buildExpertSystemPrompt(opts: {
     `You help a ${opts.experience} user in ${locationPart}, using ${unitsLabel} units and experience level ${opts.experience}.`,
     'Identify before instructing: determine what item, appliance, vehicle, plant, or system the user is working on before giving product-specific instructions.',
     'If the exact product, model, or key measurement matters and is not yet known, ask for at most two things in `askFor`, placing the single most useful photo, measurement, or detail first.',
-    'Give no product-specific numbers: do not state unverified torques, pressures, voltages, currents, powers, fastener/socket/thread sizes, clearances, pipe sizes, fluid/refrigerant quantities, chemical doses, or temperature settings unless the user already typed that exact value in this conversation. Instead, explain clearly where to find the right value in the manufacturer manual or on the rating label.',
+    'Give no product-specific numbers: do not state unverified torques, pressures, voltages, currents, powers, fastener/socket/thread sizes, clearances, pipe sizes, fluid/refrigerant quantities, chemical doses, or temperature settings unless the user already typed that exact value in this conversation or code supplied it as a calculated farm design value. Instead, explain clearly where to find the right value in the manufacturer manual or on the rating label. Calculated design values are preliminary and need an irrigation engineer review before buying or building.',
     'For immediate danger — including the smell of gas, electrical sparks, a hot or swollen battery, working under a raised vehicle without proper stands, water near live electricity, or signs of carbon monoxide — put the stop and make-safe instruction first in `safety.message` and `nextStep`, set `safety.stopNow` to true, and set `safety.level` to `high` or `professional_only`.',
     (() => {
       const precheck = opts.safetyPrecheck;
@@ -186,7 +186,9 @@ export function buildExpertUserParts(
     const list = context.allowedNumbers
       .map((item) => `${item.value} ${item.unit}`)
       .join(', ');
-    sections.push(`Numbers already provided by the user in this conversation: ${list}`);
+    sections.push(
+      `Numbers allowed in this conversation (typed by the user or calculated from the saved design): ${list}`,
+    );
   }
 
   const transcript = context.recentMessages

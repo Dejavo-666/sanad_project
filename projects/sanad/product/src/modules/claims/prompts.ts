@@ -8,6 +8,7 @@ export function buildFactExtractSystemPrompt(): string {
       'Extract only concrete technical specifications that are written word for word in the provided manual passages.',
       'For each fact return: name, value (digits or a short exact value), unit, the exact quote from the passage, documentId, and 1-based page number.',
       'The quote must be a faithful contiguous excerpt of the manual page, at least 15 characters long, with no paraphrase or ellipsis.',
+      'Keep each value and unit exactly as printed, including ranges, tolerances and table units; do not convert or round them.',
       'Only use passages from the allowed documents and pages listed. If a value is not clearly present, omit it instead of guessing.',
       'Return ONLY valid JSON matching the schema.',
     ],
