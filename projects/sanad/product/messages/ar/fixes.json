@@ -1,0 +1,128 @@
+{
+  "reused": {
+    "counts": "مبني على إصلاح محفوظ لنفس المشكلة. نجح مع {worked} أشخاص، ولم يساعد {notHelped}.",
+    "notYet": "مبني على إصلاح محفوظ لنفس المشكلة، ولم يؤكده آخرون بعد.",
+    "similarModel": "مكتوب لطراز مشابه؛ تحقق من كل قيمة مقابل منتجك",
+    "freshButton": "اكتب دليلاً جديداً بدلاً من ذلك",
+    "freshError": "تعذّر بدء الدليل الجديد. حاول مرة أخرى.",
+    "viewFix": "اعرض الإصلاح المحفوظ",
+    "firstGuide": "ساعد الآخرين ممن لديهم المشكلة نفسها: احفظ إصلاحاتي من دون تفاصيل شخصية",
+    "firstGuideLink": "افتح إعدادات المشاركة"
+  },
+  "share": {
+    "sectionTitle": "حفظ الإصلاحات للآخرين",
+    "sectionDescription": "تحكّم في حفظ إصلاحات مشاريعك من دون تفاصيل شخصية.",
+    "toggleLabel": "ساعد الآخرين ممن لديهم المشكلة نفسها: احفظ إصلاحاتي من دون تفاصيل شخصية",
+    "toggleHelp": "تُحفظ خطوات الإصلاح فقط، ولا تُحفظ الأسماء ولا الصور ولا أرقام التسلسل ولا الملاحظات ولا القياسات.",
+    "saved": "تم حفظ إعداد المشاركة",
+    "saveError": "تعذّر حفظ الإعداد. حاول مرة أخرى.",
+    "removeButton": "احذف الإصلاحات المحفوظة من مشاريعي",
+    "removed": "تم حذف الإصلاحات المحفوظة من مشاريعك",
+    "removeError": "تعذّر حذف الإصلاحات المحفوظة. حاول مرة أخرى."
+  },
+  "page": {
+    "eyebrow": "إصلاح مشترك",
+    "back": "رجوع",
+    "productLabel": "المنتج",
+    "faultLabel": "المشكلة",
+    "symptomsTitle": "العلامات",
+    "countsTitle": "النتائج",
+    "workedCount": "نجح مع {count} أشخاص",
+    "notHelpedCount": "لم يساعد {count}",
+    "needValue": "قيمة عليك التحقق منها في دليلك",
+    "needLookup": "تحقق من قيمة {name} في دليلك وعلى ملصق المنتج",
+    "startProject": "ابدأ مشروعاً من هذا الإصلاح",
+    "startProjectHint": "ستتعرف على منتجك وتؤكده قبل إنشاء الدليل.",
+    "reportTitle": "أبلغ عن هذا الإصلاح",
+    "reportHelp": "أخبرنا بما الخطأ في هذا الإصلاح المشترك.",
+    "reportPlaceholder": "ما الخطأ؟ (اختياري)",
+    "reportButton": "أبلغ عن هذا الإصلاح",
+    "reportSent": "شكراً لك. تم إرسال الإبلاغ عن هذا الإصلاح للمراجعة.",
+    "reportError": "تعذّر إرسال الإبلاغ. حاول مرة أخرى.",
+    "sections": {
+      "overview": "نظرة عامة",
+      "tools": "الأدوات",
+      "materials": "المواد",
+      "preparation": "التحضير",
+      "steps": "الخطوات",
+      "troubleshooting": "المشكلات وحلّها",
+      "finalCheck": "الفحص الأخير",
+      "emergency": "الطوارئ"
+    },
+    "overview": {
+      "goal": "الهدف",
+      "finalResult": "النتيجة",
+      "howItWorks": "كيف يعمل",
+      "experience": "الخبرة المطلوبة",
+      "limitations": "الحدود"
+    },
+    "tools": {
+      "name": "الاسم",
+      "purpose": "الغرض",
+      "why": "لماذا",
+      "size": "المقاس",
+      "alternatives": "البدائل",
+      "buyingTips": "نصائح الشراء"
+    },
+    "materials": {
+      "name": "الاسم",
+      "quantity": "الكمية",
+      "spec": "المواصفة",
+      "compatibility": "التوافق",
+      "note": "ملاحظة"
+    },
+    "preparation": {
+      "workspace": "مساحة العمل",
+      "inspect": "الفحص",
+      "isolate": "العزل",
+      "precautions": "الاحتياطات",
+      "checkBefore": "تحقق قبل البدء",
+      "unsuitableIf": "لا تبدأ إذا"
+    },
+    "steps": {
+      "step": "الخطوة {number}",
+      "goal": "الهدف",
+      "instructions": "التعليمات",
+      "observe": "راقب",
+      "doneWhen": "تكون منتهية عندما",
+      "mistakes": "أخطاء شائعة",
+      "warnings": "تحذيرات",
+      "problems": "المشكلات",
+      "photoCheck": "فحص بالصورة",
+      "visualHint": "تلميح بصري"
+    },
+    "troubleshooting": {
+      "signs": "العلامات",
+      "causes": "الأسباب",
+      "diagnose": "التشخيص",
+      "fix": "الإصلاح",
+      "replaceWhen": "استبدله عندما",
+      "professionalWhen": "اتصل بالمختص عندما"
+    },
+    "finalCheck": {
+      "checklist": "قائمة الفحص",
+      "tests": "الاختبارات",
+      "expected": "المتوقع",
+      "wrongSigns": "علامات الخطأ",
+      "maintenance": "الصيانة",
+      "professionalInspection": "فحص مختص"
+    },
+    "emergency": {
+      "stopSigns": "علامات التوقف",
+      "actions": "الإجراءات"
+    },
+    "toolGroups": {
+      "essential": "أساسية",
+      "optional": "اختيارية",
+      "measuring": "قياس",
+      "specialized": "متخصصة",
+      "safety": "سلامة",
+      "consumable": "مستهلكة"
+    },
+    "materialGroups": {
+      "material": "مادة",
+      "replacement": "قطعة بديلة",
+      "additional": "إضافية"
+    }
+  }
+}

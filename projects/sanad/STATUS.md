@@ -1,13 +1,12 @@
 # sanad: status
 
-**25 of 65 tasks approved.** Updated 2026-12-17 19:46.
+**27 of 65 tasks approved.** Updated 2026-12-18 05:31.
 
 ## Now
 
-- **17-live-assistant**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-17 19:46
-- **19-irrigation**: worker busy on the computer; round 1; Opus fixes used 0 of 3; last change 2026-12-17 19:46
+- **19-irrigation**: overlaps main; merge fix due; round 2; Opus fixes used 1 of 3; last change 2026-12-18 05:31. **Waiting:** the merge could not be recorded: ERROR: The fix is not one merge of main into the reviewed work.
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
-- **Can start on GitHub** (dependencies approved, not started): 29-fix-library
+- **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
 - **Orchestrator session:** Owner's main chat (until Sun 20 Dec 02:00 Amman) since 2026-12-17 15:28 UTC
 
@@ -33,9 +32,9 @@
 | [14-guide-engine](tasks/14-guide-engine/BRIEF.md) Guide engine: complete project plans | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 4 | [round 4](tasks/14-guide-engine/round-4/REPORT.md) | [round 4](tasks/14-guide-engine/round-4/REVIEW.md) | `a3bbde7` |
 | [15-workspace](tasks/15-workspace/BRIEF.md) Project workspace: follow the guide step by step | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/15-workspace/round-3/REPORT.md) | [round 3](tasks/15-workspace/round-3/REVIEW.md) | `18126ff` |
 | [16-visuals](tasks/16-visuals/BRIEF.md) Pictures for every step | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/16-visuals/round-3/REPORT.md) | [round 3](tasks/16-visuals/round-3/REVIEW.md) | `e85716f` |
-| [17-live-assistant](tasks/17-live-assistant/BRIEF.md) Live help during a step | Worker busy on GitHub | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
+| [17-live-assistant](tasks/17-live-assistant/BRIEF.md) Live help during a step | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/17-live-assistant/round-2/REPORT.md) | [round 2](tasks/17-live-assistant/round-2/REVIEW.md) | `5626dc7` |
 | [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/18-records-memory/round-2/REPORT.md) | [round 2](tasks/18-records-memory/round-2/REVIEW.md) | `7e17f02` |
-| [19-irrigation](tasks/19-irrigation/BRIEF.md) Farm planner and irrigation design | Worker busy | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
+| [19-irrigation](tasks/19-irrigation/BRIEF.md) Farm planner and irrigation design | Overlaps another task; sent back | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/19-irrigation/round-2/REPORT.md) | [round 2](tasks/19-irrigation/round-2/REVIEW.md) | `63c7d83` |
 | [20-five-industries](tasks/20-five-industries/BRIEF.md) Five industries, proven from start to finish | Not started | - | 0 | - | - |  |
 | [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | Not started | - | 0 | - | - |  |
 | [22-skills](tasks/22-skills/BRIEF.md) Skill profile, practical assessment and certificates | Not started | - | 0 | - | - |  |
@@ -45,7 +44,7 @@
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | Not started | - | 0 | - | - |  |
 | [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | Not started | - | 0 | - | - |  |
 | [28-hardening](tasks/28-hardening/BRIEF.md) Security, accessibility, backup and easy start | Not started | - | 0 | - | - |  |
-| [29-fix-library](tasks/29-fix-library/BRIEF.md) Shared fix library: save fixes, use them first next time | Not started | - | 0 | - | - |  |
+| [29-fix-library](tasks/29-fix-library/BRIEF.md) Shared fix library: save fixes, use them first next time | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/29-fix-library/round-2/REPORT.md) | [round 2](tasks/29-fix-library/round-2/REVIEW.md) | `8830b83` |
 | [30-lessons-automotive-1-2](tasks/30-lessons-automotive-1-2/BRIEF.md) Academy lessons: Automotive, level 1 and 2 | **Approved** | agy | 4 | [round 4](tasks/30-lessons-automotive-1-2/round-4/REPORT.md) | [round 4](tasks/30-lessons-automotive-1-2/round-4/REVIEW.md) | `5547b03` |
 | [31-lessons-automotive-3-4](tasks/31-lessons-automotive-3-4/BRIEF.md) Academy lessons: Automotive, level 3 and 4 | Not started | - | 0 | - | - |  |
 | [32-lessons-plumbing-1-2](tasks/32-lessons-plumbing-1-2/BRIEF.md) Academy lessons: Plumbing, level 1 and 2 | **Approved** | agy | 5 | [round 5](tasks/32-lessons-plumbing-1-2/round-5/REPORT.md) | [round 5](tasks/32-lessons-plumbing-1-2/round-5/REVIEW.md) | `0002d1d` |

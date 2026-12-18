@@ -1,0 +1,7 @@
+# Log book: attempt 4
+
+| # | File | Action | What changed | Why |
+|---|---|---|---|---|
+| 1 | projects/sanad/product/src/modules/assistant/service.ts | Changed | Split `GAS_PROXIMITY_BLOCKERS` into hard blockers and new `GAS_PROXIMITY_SOFT_BLOCKERS`; added `softBlockers`/`connectorWindow` to `EmergencyProximityRule`; `matchesEmergencyProximity` applies soft blockers only when the leak word comes before the anchor and checks contact connectors also in a 3-token window before/after the pair; `nearbyHasCompetitor` checks the second-previous token only in that direction; added exposure/contact connector words (`exposed`, `تعرض` family, …) to `CHEMICAL_CONTACT_CONNECTORS`; added possessive English and plural Arabic fire-alarm exceptions to `EMERGENCY_EXCEPTIONS` | Fix F1 (real gas leaks swallowed by location/competitor words), F2 (contact described outside the pair), F3/F4 (past fire-alarm tests raised as fire) |
+| 2 | projects/sanad/product/content/safety/rules.json | Changed | Added possessive English forms (`tested our fire alarm`, `check your fire alarms`, …) and Arabic plural forms (`اختبرنا جرس الحريق`, `اختبروا/فحصتم إنذار الحريق`, …) to the `fire_emergency` rule's exceptions | Fix F3/F4 for `evaluateRules`, the same rules data every module shares |
+| 3 | .handoff/QUICK-TESTS.txt | Created, then emptied | Listed the 11 relevant test files for the quick check, then emptied it for the full check | The fix-attempt procedure: quick check first, full check before handing back |

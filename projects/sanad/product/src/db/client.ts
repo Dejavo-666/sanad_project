@@ -122,5 +122,8 @@ export async function createTestDb(): Promise<Db> {
   await runMigrations({ kind: 'pglite', client: pglite });
   const db = drizzlePglite({ client: pglite, schema }) as unknown as Db;
   await seedDatabase(db);
+  // Fix-library helpers whose brief signatures take no options (getFix,
+  // listFixesForReview, searchFixes) use the latest in-memory test database.
+  (globalThis as { __sanadActiveTestDb__?: Db }).__sanadActiveTestDb__ = db;
   return db;
 }

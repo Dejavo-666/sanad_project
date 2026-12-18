@@ -45,6 +45,7 @@ function toUserProfile(row: typeof userProfiles.$inferSelect): UserProfile {
     adultConfirmedAt: row.adultConfirmedAt,
     onboardedAt: row.onboardedAt,
     planId: row.planId,
+    shareFixes: row.shareFixes,
   };
 }
 

@@ -87,6 +87,7 @@ export async function getProfileView(
       : null,
     onboardedAt: profile.onboardedAt ? profile.onboardedAt.toISOString() : null,
     planId: profile.planId,
+    shareFixes: profile.shareFixes !== false,
   };
 }
 
@@ -171,6 +172,11 @@ export async function updateProfile(
     if (input.interests !== undefined) {
       profileUpdates.interests = input.interests;
     }
+    if (input.shareFixes !== undefined) {
+      profileUpdates.shareFixes = input.shareFixes;
+    } else if (input.share_fixes !== undefined) {
+      profileUpdates.shareFixes = input.share_fixes;
+    }
     if (input.completeOnboarding && existingProfile.onboardedAt === null) {
       profileUpdates.onboardedAt = now;
     }
@@ -217,6 +223,7 @@ export async function exportAccountData(userId: string, dbOverride?: Db) {
       adultConfirmedAt: userProfiles.adultConfirmedAt,
       onboardedAt: userProfiles.onboardedAt,
       planId: userProfiles.planId,
+      shareFixes: userProfiles.shareFixes,
       createdAt: userProfiles.createdAt,
       updatedAt: userProfiles.updatedAt,
     })
@@ -252,6 +259,7 @@ export async function exportAccountData(userId: string, dbOverride?: Db) {
             ? profileRow.onboardedAt.toISOString()
             : null,
           planId: profileRow.planId,
+          shareFixes: profileRow.shareFixes,
           createdAt: profileRow.createdAt.toISOString(),
           updatedAt: profileRow.updatedAt.toISOString(),
         }

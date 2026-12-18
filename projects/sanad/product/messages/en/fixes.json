@@ -1,0 +1,128 @@
+{
+  "reused": {
+    "counts": "Based on a saved fix for the same problem. Worked for {worked} people, did not help {notHelped}.",
+    "notYet": "Based on a saved fix for the same problem, not yet confirmed by others.",
+    "similarModel": "Written for a similar model; check each value against your own",
+    "freshButton": "Write a fresh guide instead",
+    "freshError": "The new guide could not be started. Please try again.",
+    "viewFix": "View saved fix",
+    "firstGuide": "Help others with the same problem: save my fixes without personal details",
+    "firstGuideLink": "Open sharing settings"
+  },
+  "share": {
+    "sectionTitle": "Saving fixes for others",
+    "sectionDescription": "Control whether fixes from your projects are saved without personal details.",
+    "toggleLabel": "Help others with the same problem: save my fixes without personal details",
+    "toggleHelp": "Only the repair steps are saved — never names, photos, serial numbers, notes or measurements.",
+    "saved": "Sharing setting saved",
+    "saveError": "The setting could not be saved. Please try again.",
+    "removeButton": "Remove fixes saved from my projects",
+    "removed": "Removed fixes saved from your projects",
+    "removeError": "The saved fixes could not be removed. Please try again."
+  },
+  "page": {
+    "eyebrow": "Shared fix",
+    "back": "Back",
+    "productLabel": "Product",
+    "faultLabel": "Problem",
+    "symptomsTitle": "Signs",
+    "countsTitle": "Results",
+    "workedCount": "Worked for {count} people",
+    "notHelpedCount": "Did not help {count}",
+    "needValue": "value to check in your manual",
+    "needLookup": "check the value for {name} in your manual and on the product label",
+    "startProject": "Start a project from this fix",
+    "startProjectHint": "You will still identify and confirm your own product before a guide is made.",
+    "reportTitle": "Report this fix",
+    "reportHelp": "Tell us what is wrong with this shared fix.",
+    "reportPlaceholder": "What is wrong? (optional)",
+    "reportButton": "Report this fix",
+    "reportSent": "Thank you. This fix has been reported for review.",
+    "reportError": "The report could not be sent. Please try again.",
+    "sections": {
+      "overview": "Overview",
+      "tools": "Tools",
+      "materials": "Materials",
+      "preparation": "Preparation",
+      "steps": "Steps",
+      "troubleshooting": "Problems and troubleshooting",
+      "finalCheck": "Final check",
+      "emergency": "Emergency"
+    },
+    "overview": {
+      "goal": "Goal",
+      "finalResult": "Result",
+      "howItWorks": "How it works",
+      "experience": "Experience",
+      "limitations": "Limits"
+    },
+    "tools": {
+      "name": "Name",
+      "purpose": "Purpose",
+      "why": "Why",
+      "size": "Size",
+      "alternatives": "Alternatives",
+      "buyingTips": "Buying tips"
+    },
+    "materials": {
+      "name": "Name",
+      "quantity": "Quantity",
+      "spec": "Specification",
+      "compatibility": "Compatibility",
+      "note": "Note"
+    },
+    "preparation": {
+      "workspace": "Workspace",
+      "inspect": "Inspect",
+      "isolate": "Isolate",
+      "precautions": "Precautions",
+      "checkBefore": "Check before",
+      "unsuitableIf": "Do not start if"
+    },
+    "steps": {
+      "step": "Step {number}",
+      "goal": "Goal",
+      "instructions": "Instructions",
+      "observe": "Look for",
+      "doneWhen": "Done when",
+      "mistakes": "Common mistakes",
+      "warnings": "Warnings",
+      "problems": "Problems",
+      "photoCheck": "Photo check",
+      "visualHint": "Visual hint"
+    },
+    "troubleshooting": {
+      "signs": "Signs",
+      "causes": "Causes",
+      "diagnose": "Diagnose",
+      "fix": "Fix",
+      "replaceWhen": "Replace when",
+      "professionalWhen": "Call a professional when"
+    },
+    "finalCheck": {
+      "checklist": "Checklist",
+      "tests": "Tests",
+      "expected": "Expected",
+      "wrongSigns": "Wrong signs",
+      "maintenance": "Maintenance",
+      "professionalInspection": "Professional inspection"
+    },
+    "emergency": {
+      "stopSigns": "Stop signs",
+      "actions": "Actions"
+    },
+    "toolGroups": {
+      "essential": "Essential",
+      "optional": "Optional",
+      "measuring": "Measuring",
+      "specialized": "Specialized",
+      "safety": "Safety",
+      "consumable": "Consumable"
+    },
+    "materialGroups": {
+      "material": "Material",
+      "replacement": "Replacement",
+      "additional": "Additional"
+    }
+  }
+}

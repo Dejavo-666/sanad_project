@@ -89,6 +89,12 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 18-records-memory | 2 | cloud reviewer (Claude) | reviewer fix | 17 Dec 16:41 | 16:41 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | 65 r1, 16 r1 | ok |
 | 16-visuals | 2 | cloud reviewer (Claude) | reviewer fix | 17 Dec 17:46 | 17:46 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 16-visuals | 3 | cloud reviewer (Claude) | reviewer fix | 17 Dec 18:30 | 18:30 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 17-live-assistant | 1 | opencode deepseek/deepseek-v4-pro (GitHub) | worker | 17 Dec 23:21 | 23:50 | 29 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 19-irrigation | 1 | opencode deepseek/deepseek-v4-pro (GitHub) | worker | 17 Dec 23:55 | 01:04 | 69 | no Gemini | no Gemini | no Gemini | no Gemini | 29 r1 | exit code 1 |
+| 29-fix-library | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 18 Dec 00:25 | 00:58 | 33 | no Gemini | no Gemini | no Gemini | no Gemini | 19 r1 | ok |
+| 29-fix-library | 2 | cloud reviewer (Claude) | reviewer fix | 18 Dec 05:13 | 05:13 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 19-irrigation | 2 | cloud reviewer (Claude) | reviewer fix | 18 Dec 05:17 | 05:17 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 17-live-assistant | 2 | cloud reviewer (Claude) | reviewer fix | 18 Dec 05:21 | 05:21 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 
 ## Totals per task
 
@@ -113,7 +119,10 @@ so the column adds up to more than the real total.
 | 14-guide-engine | 0 | 0 | 0% | 4 |
 | 15-workspace | 0 | 0 | 0% | 3 |
 | 16-visuals | 0 | 0 | 0% | 3 |
+| 17-live-assistant | 0 | 0 | 0% | 2 |
 | 18-records-memory | 0 | 0 | 0% | 2 |
+| 19-irrigation | 0 | 0 | 0% | 2 |
+| 29-fix-library | 0 | 0 | 0% | 2 |
 | 30-lessons-automotive-1-2 | 3 | 72 | 31% | 1 |
 | 32-lessons-plumbing-1-2 | 4 | 79 | 30% | 1 |
 | 59-lesson-kit | 0 | 0 | 0% | 5 |
@@ -134,5 +143,8 @@ because use is counted against the plan's allowance instead.
 |---|---|---|---|---|
 | 15-workspace | 10 | 132,449,766 | 4,058,214 | 0.0000 |
 | 16-visuals | 9 | 126,710,386 | 2,501,490 | 1.0958 |
+| 17-live-assistant | 8 | 119,355,385 | 2,389,369 | 1.3987 |
 | 18-records-memory | 8 | 96,145,539 | 1,745,283 | 0.8589 |
+| 19-irrigation | 9 | 106,110,570 | 2,377,194 | 1.1962 |
+| 29-fix-library | 8 | 168,835,703 | 2,546,423 | 1.2612 |
 | 65-lesson-picture-slots | 5 | 37,055,029 | 1,428,277 | 0.4578 |
