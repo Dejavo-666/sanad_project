@@ -216,20 +216,60 @@ const FIX_NEGATION_RE = new RegExp(
   'iu',
 );
 
-function stripNegatedClauses(text: string): string {
+const FIX_NEGATION_SCOPE_END_RE = /\s+and\s+/iu;
+
+/** Prefix for concepts and words that the text says are absent ("not draining"). */
+const NEGATED_PREFIX = 'not:';
+
+interface FixMeaningParts {
+  /** Text said plainly, for concepts and words as they are. */
+  positive: string;
+  /** Text after a negation word, negation words included, for "not:" concepts. */
+  negatedWithCue: string;
+  /** Text after a negation word, without the negation words, for "not:" words. */
+  negatedWords: string;
+}
+
+/**
+ * Splits text into what it says plainly and what it says is absent. A negated
+ * fault ("the sink is not draining") stays a fault, marked "not:", so it matches
+ * the same negated fault and never the plain one ("leaking" against "not leaking").
+ * The negation lasts to the end of its clause or to a standalone "and".
+ */
+function splitFixMeaning(text: string): FixMeaningParts {
   const normalized = normalizeSearch(stripInvisibleFixMarks(text));
-  const kept: string[] = [];
+  const positive: string[] = [];
+  const negatedWithCue: string[] = [];
+  const negatedWords: string[] = [];
   for (const clause of normalized.split(FIX_CLAUSE_BREAK_RE)) {
-    const negation = FIX_NEGATION_RE.exec(clause);
-    const positive = negation ? clause.slice(0, negation.index) : clause;
-    if (positive.trim().length > 0) {
-      kept.push(positive.trim());
+    for (const segment of clause.split(FIX_NEGATION_SCOPE_END_RE)) {
+      const negation = FIX_NEGATION_RE.exec(segment);
+      if (!negation) {
+        if (segment.trim()) positive.push(segment.trim());
+        continue;
+      }
+      const before = segment.slice(0, negation.index).trim();
+      if (before) positive.push(before);
+      const withCue = segment.slice(negation.index).trim();
+      if (withCue) negatedWithCue.push(withCue);
+      const after = segment
+        .slice(negation.index + negation[0].length)
+        .replace(new RegExp(FIX_NEGATION_RE.source, 'giu'), ' ')
+        .trim();
+      if (after) negatedWords.push(after);
     }
   }
-  return kept.join(' ');
+  return {
+    positive: positive.join(' \n '),
+    negatedWithCue: negatedWithCue.join(' \n '),
+    negatedWords: negatedWords.join(' \n '),
+  };
 }
 
 function extractFixConcepts(cleaned: string): string[] {
+  if (!cleaned.trim()) {
+    return [];
+  }
   const values = new Set<string>(extractConcepts(cleaned));
   for (const { concept, patterns } of EXTRA_CONCEPT_PATTERNS) {
     if (patterns.some((pattern) => pattern.test(cleaned))) {
@@ -239,26 +279,50 @@ function extractFixConcepts(cleaned: string): string[] {
   return Array.from(values);
 }
 
+function fixMeaningConcepts(parts: FixMeaningParts): string[] {
+  return [
+    ...extractFixConcepts(parts.positive),
+    ...extractFixConcepts(parts.negatedWithCue).map(
+      (concept) => `${NEGATED_PREFIX}${concept}`,
+    ),
+  ];
+}
+
+function fixMeaningWords(parts: FixMeaningParts): string[] {
+  return [
+    ...tokenizeMeaningWords(parts.positive),
+    ...tokenizeMeaningWords(parts.negatedWords).map(
+      (word) => `${NEGATED_PREFIX}${word}`,
+    ),
+  ];
+}
+
+function isFaultConcept(concept: string): boolean {
+  const base = concept.startsWith(NEGATED_PREFIX)
+    ? concept.slice(NEGATED_PREFIX.length)
+    : concept;
+  return !PRODUCT_CONCEPTS.has(base) && base !== 'malfunction';
+}
+
 export function semanticFixSimilarity(leftText: string, rightText: string): number {
-  const leftCleaned = stripNegatedClauses(leftText);
-  const rightCleaned = stripNegatedClauses(rightText);
-  const leftConcepts = extractFixConcepts(leftCleaned);
-  const rightConcepts = extractFixConcepts(rightCleaned);
+  const leftParts = splitFixMeaning(leftText);
+  const rightParts = splitFixMeaning(rightText);
+  const leftConcepts = fixMeaningConcepts(leftParts);
+  const rightConcepts = fixMeaningConcepts(rightParts);
   let conceptScore = 0;
   if (leftConcepts.length > 0 && rightConcepts.length > 0) {
     const rightSet = new Set(rightConcepts);
     const shared = leftConcepts.filter((concept) => rightSet.has(concept));
     const coverage = shared.length / leftConcepts.length;
-    const hasFaultMatch = shared.some(
-      (concept) => !PRODUCT_CONCEPTS.has(concept) && concept !== 'malfunction',
-    );
+    const hasFaultMatch = shared.some(isFaultConcept);
     conceptScore = hasFaultMatch
       ? Math.min(1, coverage + 0.35)
       : coverage * 0.35;
   }
-  const leftWords = tokenizeMeaningWords(leftCleaned);
-  const rightWords = tokenizeMeaningWords(rightCleaned);
-  const wordScore = jaccardSimilarity(leftWords, rightWords);
+  const wordScore = jaccardSimilarity(
+    fixMeaningWords(leftParts),
+    fixMeaningWords(rightParts),
+  );
   return Math.max(conceptScore, wordScore);
 }
 

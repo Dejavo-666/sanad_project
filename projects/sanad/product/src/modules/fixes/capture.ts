@@ -709,30 +709,36 @@ function maskMeasurementText(
   return result;
 }
 
+const WORD_CHAR_RE = /[\p{L}\p{N}]/u;
+const ARABIC_LETTER_RE = /[\u0600-\u06FF]/u;
+const ARABIC_JOINED_PREFIX = '(?:وال|بال|فال|كال|لل|ال|[وفبلك])';
+
+/**
+ * Removes every case-insensitive copy of a quoted span (a note, a fact quote, a
+ * privacy quote). Whitespace in the span matches any run of whitespace. An edge of
+ * the span that is a letter or digit must sit on a word boundary, so "ali" never
+ * cuts "quality" and "seal" never cuts "sealant".
+ */
 function removeLiteralCaseInsensitive(text: string, literal: string): string {
-  if (!literal) {
+  const trimmed = literal.replace(/\s+/g, ' ').trim();
+  if (trimmed.length === 0) {
     return text;
   }
-  let result = text.split(literal).join('');
-  const collapsed = literal.replace(/\s+/g, ' ').trim();
-  const variants = new Set<string>([literal]);
-  if (collapsed.length >= 2 && collapsed !== literal) {
-    variants.add(collapsed);
-  }
-  for (const variant of variants) {
-    const trimmed = variant.trim();
-    if (trimmed.length === 0) continue;
-    const escaped = escapeRegExp(trimmed);
-    const shortWholeWord =
-      trimmed.length <= 3 && /^[\p{L}\p{N}]+$/u.test(trimmed);
-    result = result.replace(
-      shortWholeWord
-        ? new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'giu')
-        : new RegExp(escaped, 'gi'),
-      '',
-    );
-  }
-  return result;
+  const body = trimmed.split(' ').map(escapeRegExp).join('\\s+');
+  const first = trimmed.charAt(0);
+  const last = trimmed.charAt(trimmed.length - 1);
+  // Arabic joins و ف ب ل ك and ال to the next word ("وعلي"), so a span that starts
+  // with an Arabic letter may follow one of them and is still removed.
+  const leftBoundary = ARABIC_LETTER_RE.test(first)
+    ? `(?<=^|[^\\p{L}\\p{N}]|(?:^|[^\\p{L}\\p{N}])${ARABIC_JOINED_PREFIX})`
+    : WORD_CHAR_RE.test(first)
+      ? '(?<![\\p{L}\\p{N}])'
+      : '';
+  const rightBoundary = WORD_CHAR_RE.test(last) ? '(?![\\p{L}\\p{N}])' : '';
+  return text.replace(
+    new RegExp(`${leftBoundary}${body}${rightBoundary}`, 'giu'),
+    '',
+  );
 }
 
 function maskOutsideTokens(
