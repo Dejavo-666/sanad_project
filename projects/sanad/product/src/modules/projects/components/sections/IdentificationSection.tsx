@@ -36,7 +36,9 @@ export async function IdentificationSection({
       }
     : null;
   const photos = project.uploads.filter((upload) => upload.kind === 'image');
-  const workspaceKey = [
+  // Remount only for another project. A change in the data is passed as dataKey, so a refresh after a run or a
+  // confirmation updates the workspace without closing what the person has open (task 10's flaky browser step).
+  const dataKey = [
     project.id,
     latest?.id ?? '',
     latest?.updatedAt ?? '',
@@ -56,7 +58,8 @@ export async function IdentificationSection({
 
   return (
     <IdentificationWorkspace
-      key={workspaceKey}
+      key={project.id}
+      dataKey={dataKey}
       projectId={project.id}
       locale={locale}
       aiStatus={aiStatus()}

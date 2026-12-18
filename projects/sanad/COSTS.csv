@@ -58,6 +58,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 10-identification,3,1,tester,opencode-go/deepseek-v4.1-flash,2026-12-15 12:39 UTC,30,,,,,OpenCode Go plan,,finished,RUN.log
 10-identification,4,,Opus reviewer,claude-opus-5-5,,,,,,,Claude (plan not recorded),,APPROVED,REVIEW.md
 10-identification,4,,Opus fixer,claude-opus-5-5,2026-12-15 19:35,,,,,,Claude (plan not recorded),,"fix of round 3, recorded as this round",RUN.log
+10-identification,4,,Opus fixer (follow-up),claude-opus-5-5,2026-12-18 11:19 UTC (logged),~50,~2500000,~30000,,,Duet credit,,"flaky step fixed, 5 known failures cleared",CLAUDE-RUNS.csv
 11-documents,1,1,worker,agy gemini-4-neon-high,2026-12-15 02:39 PC time,18,,,,,Gemini plan,,finished,RUN.log
 11-documents,2,1,worker,agy gemini-4-neon-high,2026-12-15 08:58 PC time,1,,,,,Gemini plan,,finished,RUN.log
 11-documents,3,,Opus reviewer,claude-opus-5-5,,,,,,,Claude (plan not recorded),,CHANGES REQUIRED,REVIEW.md
