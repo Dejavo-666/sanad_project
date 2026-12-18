@@ -3,8 +3,10 @@ import crypto from 'node:crypto';
 import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import {
+  checklistItems,
   documentPages,
   documents,
+  guideProgress,
   guides,
   projects,
   userProfiles,
@@ -187,6 +189,8 @@ export type GuideServiceOptions = {
   locale?: LocaleCode;
   riskLevel?: RiskLevel;
   checks?: Record<string, unknown>;
+  /** Copy progress and checklist ticks for steps/tools/materials that did not change. */
+  keepProgress?: boolean;
 };
 
 export type RequestGuideOptions = {
@@ -269,6 +273,40 @@ function readStringArray(value: unknown): string[] {
   return value
     .map((item) => readString(item))
     .filter((item) => item.length > 0);
+}
+
+const GUIDE_VERSION_LOCKS_KEY = '__sanadGuideVersionLocks__' as const;
+
+type GlobalWithGuideVersionLocks = typeof globalThis & {
+  [GUIDE_VERSION_LOCKS_KEY]?: Map<string, Promise<void>>;
+};
+
+async function withGuideVersionLock<T>(
+  projectId: string,
+  fn: () => Promise<T>,
+): Promise<T> {
+  const store = globalThis as GlobalWithGuideVersionLocks;
+  let map = store[GUIDE_VERSION_LOCKS_KEY];
+  if (!map) {
+    map = new Map<string, Promise<void>>();
+    store[GUIDE_VERSION_LOCKS_KEY] = map;
+  }
+  const previous = map.get(projectId) ?? Promise.resolve();
+  let release: () => void = () => {};
+  const current = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const tail = previous.then(() => current);
+  map.set(projectId, tail);
+  await previous.catch(() => undefined);
+  try {
+    return await fn();
+  } finally {
+    release();
+    if (map.get(projectId) === tail) {
+      map.delete(projectId);
+    }
+  }
 }
 
 function resolveAiClient(opts: GuideServiceOptions, db: Db): Ai {
@@ -789,7 +827,7 @@ function parseResumeState(
   return row.checks.resume as GuideResumeState;
 }
 
-async function persistFailedGuide(input: {
+async function persistFailedGuideUnlocked(input: {
   db: Db;
   projectId: string;
   locale: LocaleCode;
@@ -848,6 +886,22 @@ async function persistFailedGuide(input: {
     updatedAt: now,
   });
   return id;
+}
+
+async function persistFailedGuide(input: {
+  db: Db;
+  projectId: string;
+  locale: LocaleCode;
+  riskLevel: RiskLevel;
+  resume: GuideResumeState;
+  failedStage: string;
+  failedPart: string;
+  errorCode: string;
+  existingRowId: string | null;
+}): Promise<string> {
+  return withGuideVersionLock(input.projectId, () =>
+    persistFailedGuideUnlocked(input),
+  );
 }
 
 type CheckStageInput = {
@@ -1921,7 +1975,157 @@ function normalizeSaveOptions(
   return optionsInput ?? {};
 }
 
-async function saveGuideVersionInternal(
+function guideValuesEqual(a: unknown, b: unknown): boolean {
+  if (a === b) {
+    return true;
+  }
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return (
+      a.length === b.length &&
+      a.every((value, index) => guideValuesEqual(value, b[index]))
+    );
+  }
+  if (
+    typeof a === 'object' &&
+    a !== null &&
+    typeof b === 'object' &&
+    b !== null &&
+    !Array.isArray(a) &&
+    !Array.isArray(b)
+  ) {
+    const aRecord = a as Record<string, unknown>;
+    const bRecord = b as Record<string, unknown>;
+    const aKeys = Object.keys(aRecord).filter(
+      (key) => aRecord[key] !== undefined,
+    );
+    const bKeys = Object.keys(bRecord).filter(
+      (key) => bRecord[key] !== undefined,
+    );
+    if (aKeys.length !== bKeys.length) {
+      return false;
+    }
+    return aKeys.every(
+      (key) =>
+        Object.prototype.hasOwnProperty.call(bRecord, key) &&
+        guideValuesEqual(aRecord[key], bRecord[key]),
+    );
+  }
+  return false;
+}
+
+async function copyProgressForUnchangedGuideItems(
+  db: Db,
+  input: {
+    projectId: string;
+    newGuideId: string;
+    oldGuideId: string;
+    oldContent: GuideContent;
+    newContent: GuideContent;
+    now: Date;
+  },
+): Promise<void> {
+  const oldStepByKey = new Map(
+    input.oldContent.steps.map((step) => [step.key, step]),
+  );
+  const newStepByKey = new Map(
+    input.newContent.steps.map((step) => [step.key, step]),
+  );
+  const unchangedStepKeys = new Set<string>();
+  for (const [key, oldStep] of oldStepByKey) {
+    const newStep = newStepByKey.get(key);
+    if (newStep && guideValuesEqual(oldStep, newStep)) {
+      unchangedStepKeys.add(key);
+    }
+  }
+
+  const oldProgressRows = await db
+    .select()
+    .from(guideProgress)
+    .where(
+      and(
+        eq(guideProgress.projectId, input.projectId),
+        eq(guideProgress.guideId, input.oldGuideId),
+      ),
+    );
+  for (const row of oldProgressRows) {
+    if (!unchangedStepKeys.has(row.stepKey)) {
+      continue;
+    }
+    await db
+      .insert(guideProgress)
+      .values({
+        id: crypto.randomUUID(),
+        projectId: input.projectId,
+        guideId: input.newGuideId,
+        stepKey: row.stepKey,
+        status: row.status,
+        note: row.note,
+        completedAt: row.completedAt,
+        createdAt: row.createdAt,
+        updatedAt: row.updatedAt,
+      })
+      .onConflictDoNothing();
+  }
+
+  const oldToolByKey = new Map(
+    input.oldContent.tools.map((tool) => [tool.key, tool]),
+  );
+  const newToolByKey = new Map(
+    input.newContent.tools.map((tool) => [tool.key, tool]),
+  );
+  const oldMaterialByKey = new Map(
+    input.oldContent.materials.map((material) => [material.key, material]),
+  );
+  const newMaterialByKey = new Map(
+    input.newContent.materials.map((material) => [material.key, material]),
+  );
+  const oldChecklistRows = await db
+    .select()
+    .from(checklistItems)
+    .where(
+      and(
+        eq(checklistItems.projectId, input.projectId),
+        eq(checklistItems.guideId, input.oldGuideId),
+      ),
+    );
+  for (const row of oldChecklistRows) {
+    let keep = false;
+    if (row.kind === 'inspection') {
+      keep = unchangedStepKeys.has(row.itemKey);
+    } else if (row.kind === 'tool') {
+      const oldTool = oldToolByKey.get(row.itemKey);
+      const newTool = newToolByKey.get(row.itemKey);
+      keep = Boolean(oldTool && newTool && guideValuesEqual(oldTool, newTool));
+    } else if (row.kind === 'material') {
+      const oldMaterial = oldMaterialByKey.get(row.itemKey);
+      const newMaterial = newMaterialByKey.get(row.itemKey);
+      keep = Boolean(
+        oldMaterial &&
+          newMaterial &&
+          guideValuesEqual(oldMaterial, newMaterial),
+      );
+    }
+    if (!keep) {
+      continue;
+    }
+    await db
+      .insert(checklistItems)
+      .values({
+        id: crypto.randomUUID(),
+        projectId: input.projectId,
+        guideId: input.newGuideId,
+        kind: row.kind,
+        itemKey: row.itemKey,
+        checked: row.checked,
+        createdAt: row.createdAt,
+        updatedAt: row.updatedAt,
+      })
+      .onConflictDoNothing();
+  }
+  void input.now;
+}
+
+async function saveGuideVersionInternalUnlocked(
   projectId: string,
   content: GuideContent,
   reason: string,
@@ -1930,6 +2134,7 @@ async function saveGuideVersionInternal(
     locale?: LocaleCode;
     riskLevel?: RiskLevel;
     checks?: Record<string, unknown>;
+    keepProgress?: boolean;
   } = {},
 ): Promise<GuideView> {
   const db = options.db ?? (await getDb());
@@ -1937,6 +2142,7 @@ async function saveGuideVersionInternal(
     .select({
       id: projects.id,
       userId: projects.userId,
+      activeGuideId: projects.activeGuideId,
     })
     .from(projects)
     .where(eq(projects.id, projectId))
@@ -1944,6 +2150,7 @@ async function saveGuideVersionInternal(
   if (!projectRow) {
     throw new AppError('not_found', 404);
   }
+  const previousActiveGuideId = projectRow.activeGuideId;
   let locale = options.locale;
   if (!locale) {
     const [profile] = await db
@@ -1992,6 +2199,43 @@ async function saveGuideVersionInternal(
     .update(projects)
     .set({ activeGuideId: id, updatedAt: now })
     .where(eq(projects.id, projectId));
+
+  if (
+    options.keepProgress === true &&
+    previousActiveGuideId &&
+    previousActiveGuideId !== id
+  ) {
+    try {
+      const [oldGuideRow] = await db
+        .select()
+        .from(guides)
+        .where(
+          and(
+            eq(guides.id, previousActiveGuideId),
+            eq(guides.projectId, projectId),
+          ),
+        )
+        .limit(1);
+      if (oldGuideRow) {
+        const oldContent = parseStoredGuideContent(oldGuideRow.content);
+        await copyProgressForUnchangedGuideItems(db, {
+          projectId,
+          newGuideId: id,
+          oldGuideId: previousActiveGuideId,
+          oldContent,
+          newContent: parsedContent,
+          now,
+        });
+      }
+    } catch (error) {
+      logEvent('warn', 'guide.keep_progress_failed', {
+        projectId,
+        guideId: id,
+        reason: isAppError(error) ? error.code : 'unknown',
+      });
+    }
+  }
+
   try {
     await logProjectEvent(
       projectId,
@@ -2025,6 +2269,23 @@ async function saveGuideVersionInternal(
   return toGuideView(inserted);
 }
 
+async function saveGuideVersionInternal(
+  projectId: string,
+  content: GuideContent,
+  reason: string,
+  options: {
+    db?: Db;
+    locale?: LocaleCode;
+    riskLevel?: RiskLevel;
+    checks?: Record<string, unknown>;
+    keepProgress?: boolean;
+  } = {},
+): Promise<GuideView> {
+  return withGuideVersionLock(projectId, () =>
+    saveGuideVersionInternalUnlocked(projectId, content, reason, options),
+  );
+}
+
 export async function saveGuideVersion(
   projectId: string,
   content: GuideContent,
@@ -2041,6 +2302,7 @@ export async function saveGuideVersion(
     locale: options.locale,
     riskLevel: options.riskLevel,
     checks: options.checks,
+    keepProgress: options.keepProgress === true,
   });
 }
 
