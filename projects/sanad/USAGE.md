@@ -97,6 +97,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 17-live-assistant | 2 | cloud reviewer (Claude) | reviewer fix | 18 Dec 05:21 | 05:21 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 19-irrigation | 3 | cloud reviewer (Claude) | reviewer fix | 18 Dec 06:05 | 06:05 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 20-five-industries | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 18 Dec 08:06 | 08:41 | 35 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 20-five-industries | 2 | cloud reviewer (Claude) | reviewer fix | 18 Dec 09:52 | 09:52 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 
 ## Totals per task
 
@@ -124,7 +125,7 @@ so the column adds up to more than the real total.
 | 17-live-assistant | 0 | 0 | 0% | 2 |
 | 18-records-memory | 0 | 0 | 0% | 2 |
 | 19-irrigation | 0 | 0 | 0% | 3 |
-| 20-five-industries | 0 | 0 | 0% | 1 |
+| 20-five-industries | 0 | 0 | 0% | 2 |
 | 29-fix-library | 0 | 0 | 0% | 2 |
 | 30-lessons-automotive-1-2 | 3 | 72 | 31% | 1 |
 | 32-lessons-plumbing-1-2 | 4 | 79 | 30% | 1 |
