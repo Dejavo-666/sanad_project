@@ -27,7 +27,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 16-visuals | 14 | 133,187,211 | 857,175 | 1.10 | 2.19 | 294 | DeepSeek API, Duet credit |
 | 17-live-assistant | 12 | 119,415,073 | 804,312 | 1.40 | 2.80 | 233 | DeepSeek API, Duet credit, Duet credit (tokens counted in round 2 review line) |
 | 18-records-memory | 11 | 96,907,569 | 595,970 | 0.86 | 1.72 | 200 | DeepSeek API, Duet credit |
-| 19-irrigation | 11 | 107,212,654 | 922,916 | 1.20 | 2.39 | 316 | DeepSeek API, Duet credit |
+| 19-irrigation | 12 | 107,612,654 | 942,916 | 1.20 | 2.39 | 356 | DeepSeek API, Duet credit |
 | 29-fix-library | 11 | 169,060,532 | 878,171 | 1.26 | 2.52 | 310 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -217,6 +217,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 19-irrigation | 1 | 4 | worker (stronger model) | deepseek/deepseek-v4-pro | 2026-12-17 23:55 UTC | 29 | 3625635 | 37090 | 0.1879 | DeepSeek API | 0.3757 | finished; checks PASSED |
 | 19-irrigation | 1 | 4 | tester | deepseek/deepseek-flash | 2026-12-18 00:25 UTC | 2 | 610142 | 19490 | 0.0225 | DeepSeek API | 0.0450 | finished; checks PASSED |
 | 19-irrigation | 1 | 4 | tester | deepseek/deepseek-flash | 2026-12-18 00:56 UTC | 8 | 10031765 | 86743 | 0.1213 | DeepSeek API | 0.2425 | stopped (exit code 1) |
+| 19-irrigation | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~40 | ~400000 | ~20000 |  | Duet credit |  | APPROVED |
 | 19-irrigation | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 05:17 | ~55 | ~1500000 | ~45000 |  | Duet credit |  | fix of round 1, recorded as this round |
 | 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~250000 | ~6000 |  | Duet credit |  | CHANGES REQUIRED |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
