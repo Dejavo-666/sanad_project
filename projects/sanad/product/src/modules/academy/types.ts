@@ -444,6 +444,13 @@ export type CourseModuleCardData = {
   finishedLessons: number;
   totalMinutes: number;
   lessons: CourseLessonListItem[];
+  finished: boolean;
+  testedOut: boolean;
+  testPassed: boolean;
+  bestTestScore: number | null;
+  testAttempts: number;
+  testQuestionCount: number;
+  testAvailable: boolean;
 };
 
 export type FieldMapLevel = {
@@ -477,6 +484,9 @@ export type CourseDetailData = {
     name: LocalizedText;
     description: LocalizedText;
   };
+  assumedSummary: LocalizedText | null;
+  objectives: LocalizedText[];
+  practicals: PracticalTask[];
 };
 
 export type PrerequisiteLessonItem = {
@@ -552,6 +562,10 @@ export type RecommendedLessonItem = {
   categorySlug: string;
   categoryName: LocalizedText;
   inUserInterests: boolean;
+  recommendationReason: 'project' | 'interest' | 'next';
+  projectId: string | null;
+  projectTitle: string | null;
+  projectCategorySlug: string | null;
 };
 
 export type QuizQuestionResult = {
@@ -561,6 +575,21 @@ export type QuizQuestionResult = {
   correctAnswerText: string;
   correct: boolean;
   explanation: string;
+};
+
+export const moduleTestSubmitSchema = z
+  .object({
+    testId: z.string().trim().min(1).max(128),
+    answers: z.record(nonEmptyString, z.number().int().min(0).max(10)),
+  })
+  .strict();
+
+export type ModuleTestSubmitInput = z.infer<typeof moduleTestSubmitSchema>;
+
+export type LessonReportInput = {
+  reason?: string;
+  details?: string;
+  note?: string;
 };
 
 export type QuizSubmissionResult = {
@@ -604,5 +633,128 @@ export type AcademyProgressSummary = {
     passed: boolean;
     seed: string | null;
     createdAt: string;
+  }>;
+  modules: CourseProgressModule[];
+  finishedModules: string[];
+  testedOutModules: string[];
+  courseTests: Array<{
+    id: string;
+    courseId: string;
+    courseSlug: string;
+    score: number | null;
+    passed: boolean | null;
+    submittedAt: string | null;
+    createdAt: string;
+  }>;
+};
+
+export type CourseProgressModule = {
+  courseId: string;
+  id: string;
+  courseSlug: string;
+  slug: string;
+  categorySlug: string;
+  level: AcademyLevelNumber;
+  title: LocalizedText;
+  totalLessons: number;
+  writtenLessons: number;
+  finishedLessons: number;
+  allLessonsFinished: boolean;
+  finished: boolean;
+  testedOut: boolean;
+  testPassed: boolean;
+  bestTestScore: number | null;
+  testAttempts: number;
+  testQuestionCount: number;
+  testAvailable: boolean;
+};
+
+export type CourseProgressResult = {
+  modules: CourseProgressModule[];
+  courses: CourseProgressModule[];
+  byCourseId: Record<string, CourseProgressModule>;
+  bySlug: Record<string, CourseProgressModule>;
+  finishedModules: string[];
+  testedOutModules: string[];
+};
+
+export type PracticalLocalizedList = {
+  en: string[];
+  ar: string[];
+};
+
+export type PracticalTask = {
+  id: string;
+  field: string;
+  level: AcademyLevelNumber;
+  moduleSlug: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  instructions: PracticalLocalizedList;
+  requiredPhotos: PracticalLocalizedList;
+  markingList: PracticalLocalizedList;
+};
+
+export const PRACTICAL_FIELDS = [
+  'automotive',
+  'plumbing',
+  'appliances',
+  'electrical',
+  'agriculture',
+] as const;
+
+export const practicalListSchema = z
+  .object({
+    en: z.array(nonEmptyString).min(1),
+    ar: z.array(nonEmptyString).min(1),
+  })
+  .strict();
+
+export const practicalTaskSchema = z
+  .object({
+    id: slugSchema,
+    field: z.enum(PRACTICAL_FIELDS),
+    level: z.union([z.literal(1), z.literal(2)]),
+    moduleSlug: slugSchema,
+    title: localizedTextSchema,
+    description: localizedTextSchema,
+    instructions: practicalListSchema,
+    requiredPhotos: practicalListSchema,
+    markingList: practicalListSchema,
+  })
+  .strict();
+
+export const practicalsFileSchema = z
+  .object({
+    version: z.number().int().min(1),
+    practicals: z.array(practicalTaskSchema).min(1),
+  })
+  .strict();
+
+export type PracticalsFile = z.infer<typeof practicalsFileSchema>;
+
+export type ModuleTestQuestionPublic = QuizQuestionPublic & {
+  lessonId: string;
+};
+
+export type ModuleTestResponse = {
+  testId: string;
+  questions: ModuleTestQuestionPublic[];
+};
+
+export type ModuleTestResult = {
+  testId: string;
+  score: number;
+  passed: boolean;
+  correctCount: number;
+  totalCount: number;
+  results: Array<{
+    questionId: string;
+    lessonId: string;
+    selectedDisplayIndex: number;
+    correctDisplayIndex: number;
+    correctAnswerText: string;
+    correct: boolean;
+    explanation: string;
   }>;
 };

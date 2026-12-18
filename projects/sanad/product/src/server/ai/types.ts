@@ -14,6 +14,8 @@ export type AiCtx = {
   userId: string | null;
   purpose: string;
   projectId?: string;
+  /** Override the daily AI budget for this call context, e.g. a capped script. */
+  budgetUsd?: number;
 };
 
 export type AiTier = 'main' | 'lite';
