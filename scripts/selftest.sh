@@ -79,6 +79,20 @@ ok "other GitHub models run no command" 'grep -q "CANNOT RUN ANY COMMAND" projec
 ok "wf-check settings differ only by wf-check" '[ "$(diff scripts/workers/opencode.json scripts/workers/opencode-checks.json | grep "^[<>]" | grep -cv -e "git --version" -e "wf-check")" = 0 ]'
 ok "wf-check is allowed only in its own settings" 'grep -q "\"wf-check\": \"allow\"" scripts/workers/opencode-checks.json && ! grep -q wf-check scripts/workers/opencode.json'
 ok "DeepSeek tester on GitHub may run wf-check" 'grep -qx TESTER_CHECKS=yes .wt/demo-09-i/.handoff/job.env && grep -qx TESTER_CHECKS=no .wt/demo-10-j/.handoff/job.env'
+ok "loop: new rounds get 2 worker attempts and no stronger try" 'grep -qx ESCALATE_AFTER=2 .wt/demo-09-i/.handoff/job.env && ! grep -q "^ESCALATE=" .wt/demo-09-i/.handoff/job.env'
+# The GitHub loop's next step (the owner's rule of 18 December 2026: 2 worker attempts, then the review; a stronger
+# model's try only for a round with ESCALATE). A local bare repo stands in for GitHub, and a stub for gh.
+lp="$T/.wt/loop"; mkdir -p "$lp/in/worker" "$lp/in/checks" "$lp/bin"; printf '#!/bin/sh\nexit 0\n' > "$lp/bin/gh"; chmod +x "$lp/bin/gh"
+git init -q --bare "$lp/o.git"; git init -q "$lp/wt"; git -C "$lp/wt" remote add origin "$lp/o.git"; git -C "$lp/wt" commit -q --allow-empty -m start
+echo true > "$lp/in/worker/FINISHED"; echo "RESULT: FAILED" > "$lp/in/checks/PRECHECK.md"
+loopnext() { ( cd "$lp/wt" && mkdir -p .handoff && echo "# prompt" > .handoff/PROMPT.md &&
+    printf 'AUTO=yes\nP=demo\nT=09-i\nROUND=1\nMODEL=deepseek/deepseek-flash\nATTEMPT=%s\n%b' "$1" "$2" > .handoff/job.env &&
+    git add -A && git commit -qm "a$1" && git rev-parse HEAD > "$lp/in/worker/WORK" ) >/dev/null 2>&1
+  PATH="$lp/bin:$PATH" bash scripts/github-round.sh next "$lp/wt" "$lp/in" 2>/dev/null; }
+ok "loop: a failed 1st attempt gets a 2nd" '[ "$(loopnext 1 "ESCALATE_AFTER=2\n")" = continued ]'
+ok "loop: a failed 2nd attempt goes to the review" '[ "$(loopnext 2 "ESCALATE_AFTER=2\n")" = final ]'
+ok "loop: with ESCALATE the 3rd try is the stronger model" '[ "$(loopnext 2 "ESCALATE_AFTER=2\nESCALATE=opencode-go/grok-4.7\n")" = continued ] && git --git-dir="$lp/o.git" show cloud/demo/09-i/r1-a3/start:.handoff/job.env | grep -qx MODEL=opencode-go/grok-4.7'
+ok "loop: older rounds keep 3 attempts" '[ "$(loopnext 2 "")" = continued ]'
 ok "tester rules cover both cases" 'grep -q "^## Running the checks" templates/TESTER-RULES.md && grep -q "^## When you cannot run the checks" templates/TESTER-RULES.md'
 # Report-only tester (academy lessons): the worker runs here, the tester and the checks on GitHub (a local bare repo here).
 git init -q --bare "$T/.wt/remote.git" && git remote add origin "$T/.wt/remote.git"

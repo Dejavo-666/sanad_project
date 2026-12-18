@@ -9,7 +9,8 @@
 #       With TESTER_CHECKS=yes it may also type wf-check to run the checks on the work plus its tests (scripts/worker-checks.sh).
 #   github-round.sh next <worker copy> <artifacts folder>
 #       after a round with AUTO=yes: decides whether GitHub starts another attempt by itself (failed checks or tester
-#       tests: up to 3 attempts, or 2 and then one by the stronger model; a worker that stopped or never reported: restarted up to 3 times). Prints "continued"
+#       tests: up to ESCALATE_AFTER attempts (2 from 18 Dec 2026; 3 in older rounds), plus one by the stronger model only
+#       if the round has ESCALATE; a worker that stopped or never reported: restarted up to 3 times). Prints "continued"
 #       after pushing and dispatching the next start, or "final" when the result should be published.
 #   github-round.sh job <worker copy> <name>
 #       prints one value from the round's job.env (P, T, ROUND, PRODUCT, MODEL, VARIANT, TIMEOUT, TESTER, TESTER_DIR, CHECKS, TESTER_CHECKS).
@@ -247,12 +248,13 @@ run_next() { # worker copy, artifacts folder
     fi
   fi
   if [ -z "$mode" ]; then
-    # After ESCALATE_AFTER failed attempts (3 before 18 December 2026, then 2: the owner's rule): one more attempt by a
-    # stronger model (ESCALATE, Grok 4.7), tested and checked again like the others. Then the result goes to the review.
-    # With no stronger model the loop stops after 3 attempts.
+    # ESCALATE_AFTER failed attempts by the worker model (3 before 18 December 2026, then 2: the owner's rule). After
+    # them, one more attempt by a stronger model if the round has ESCALATE (off from 18 Dec 06:08 UTC: the owner's
+    # "only two deep seek flash rounds and move to review"), tested and checked again; otherwise the review.
+    # A round with no ESCALATE_AFTER (started before 18 December 2026) keeps 3.
     local after; after="$(job_value "$wt" ESCALATE_AFTER 2>/dev/null)"
     esc="$(job_value "$wt" ESCALATE 2>/dev/null)"
-    [[ "$after" =~ ^[1-3]$ ]] && [ -n "$esc" ] || after=3
+    [[ "$after" =~ ^[1-3]$ ]] || after=3
     if [ "$att" -ge "$after" ]; then
       [ "$att" -eq "$after" ] && [ -n "$esc" ] || { echo final; return; }
       escv="$(job_value "$wt" ESCALATE_VARIANT 2>/dev/null)"
