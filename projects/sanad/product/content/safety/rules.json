@@ -71,7 +71,8 @@
           "cable into the property"
         ],
         "ar": [
-          "لوحة الكهرباء", "لوحة كهرباء", "لوحة الكهرباء الرئيسية", "اللوحة الرئيسية",
+          "لوحة الكهرباء", "لوحة كهرباء", "اللوحة الكهربائية", "لوحة كهربائية", "لوحة الكهرباء الرئيسية",
+          "اللوحة الرئيسية",
           "لوحة التوزيع", "لوحة توزيع", "لوحة القواطع", "قاطع رئيسي", "القاطع الرئيسي",
           "القاطع الرئيسي للكهرباء", "عداد الكهرباء", "عداد كهرباء", "عداد الطاقة",
           "كابل التغذية", "كابل الكهرباء الرئيسي", "كابل الخدمة", "صندوق الفيوز",
@@ -90,12 +91,15 @@
         }
       ],
       "exceptions": {
-        "en": ["water meter", "parking meter", "parking meters", "gas meter", "panel discussion", "wooden panel", "door panel", "solar panel", "mainly", "maint",
-          "kettle [mains]", "kettle's [mains]", "appliance [mains]", "appliance's [mains]",
-          "lamp [mains]", "toaster [mains]", "fridge [mains]", "heater [mains]", "tv [mains]",
-          "computer [mains]", "[mains] lead", "[mains] plug", "[mains] cord", "[mains] flex",
-          "[mains] adapter", "[mains] adaptor", "[mains] powered", "mains-powered",
-          "[mains] cable of the kettle", "[mains] cable of the appliance"],
+        "en": [
+          "water meter", "parking meter", "parking meters", "gas meter", "panel discussion", "wooden panel",
+          "door panel", "solar panel", "mainly", "maint", "kettle [mains]", "kettle's [mains]", "appliance [mains]",
+          "appliance's [mains]", "lamp [mains]", "toaster [mains]", "fridge [mains]", "heater [mains]", "tv [mains]",
+          "computer [mains]", "[mains] lead", "[mains] plug", "[mains] cord", "[mains] flex", "[mains] adapter",
+          "[mains] adaptor", "[mains] powered", "mains-powered", "[mains] cable of the kettle",
+          "[mains] cable of the appliance", "[main] battery", "car fuse box", "vehicle fuse box",
+          "under-bonnet fuse box", "under-hood fuse box", "interior fuse box"
+        ],
         "ar": ["عداد الماء", "عداد مياه", "عداد المياه", "عداد المواقف", "لوحة خشبية", "باب اللوحة"]
       },
       "why": {
@@ -251,8 +255,11 @@
       },
       "exceptions": {
         "en": ["wall paint", "paint a wall", "picture on the wall", "wall shelf", "wallpaper", "retaining clip"],
-        "ar": ["دهان الجدار", "طلاء الجدار", "ورق الجدران", "تعليق صورة",
-          "طقم مفاتيح أساسي"]
+        "ar": [
+          "دهان الجدار", "طلاء الجدار", "ورق الجدران", "تعليق صورة", "طقم مفاتيح أساسي", "أساسيات", "أساسية",
+          "أساسيتين", "بشكل أساسي", "على أساس يومي", "على أساس منتظم",
+          "على أساس شهري", "على أساس سنوي"
+        ]
       },
       "why": {
         "en": "Cutting or removing structural walls, beams, columns, foundations or retaining walls can make a building or ground collapse.",
@@ -282,14 +289,16 @@
       "categories": ["construction", "build", "solar", "home"],
       "triggers": {
         "en": [
-          "roof work", "on the roof", "work on the roof", "work on a roof", "climb on the roof",
+          "roof work", "on the roof", "work on the roof", "work on a roof", "climb on the roof", "onto the roof",
+          "rooftop", "on the rooftop", "roof top", "up on the roof", "climb the roof", "climb up the roof",
           "get on the roof", "roof repair", "repair the roof", "repair a roof", "fix a roof",
           "roof leak", "fix roof", "roof tiles", "roofing", "roofer", "install roof",
           "working at height", "work at height", "work at heights", "scaffold", "scaffolding",
           "replace roof", "clean the roof", "roof gutter", "roof edge"
         ],
         "ar": [
-          "إصلاح السطح", "اصلاح السطح", "على السطح", "تسريب السطح", "تركيب بلاط السطح",
+          "إصلاح السطح", "اصلاح السطح", "على السطح", "فوق السطح", "الصعود إلى السطح", "الصعود الى السطح",
+          "سأصعد إلى السطح", "أصعد إلى السطح", "تسريب السطح", "تركيب بلاط السطح",
           "تبليط السطح", "صيانة السطح", "صيانة السقف", "إصلاح السقف", "اصلاح السقف",
           "سطح المنزل", "سطح البيت", "سطح المبنى", "العمل على ارتفاع", "عمل على ارتفاع",
           "العمل على ارتفاع عال", "سقالة", "السقالة", "سقالات", "تسقيف", "تنظيف السطح",
@@ -298,7 +307,9 @@
       },
       "exceptions": {
         "en": ["roof of the mouth", "roof box", "roof rack"],
-        "ar": []
+        "ar": [
+          "السطح الخارجي للأنبوب", "السطح الخارجي للوصلة", "السطح الخارجي لجسم", "السطح الخارجي للثلاجة", "السطح الخارجي للوحة", "السطح الداخلي؛"
+        ]
       },
       "why": {
         "en": "Falls from roofs and ladders cause serious injury. Roof edges, tiles and gutters can fail without warning, and work at height needs fall protection and safe access.",
@@ -328,43 +339,70 @@
       "categories": ["plumbing", "agriculture", "construction", "maintenance"],
       "triggers": {
         "en": [
-          "the well", "a well", "into the well", "down the well", "well shaft", "borehole",
-          "water well", "dig a well", "clean the well", "well pump", "septic tank",
-          "sewage tank", "septic", "confined space", "confined spaces", "inside a tank",
-          "inside the tank", "tank interior", "water tank", "storage tank", "clean the water tank",
-          "clean water tank", "clean the tank", "clean a tank", "clean tank", "chemical tank",
-          "fuel tank", "cesspit", "manhole"
+          "the well", "a well", "into the well", "down the well", "well shaft", "borehole", "water well",
+          "dig a well", "dig wells", "digging a well", "digging wells", "clean the well", "well pump", "septic tank",
+          "sewage tank", "septic", "confined space",
+          "confined spaces", "inside a tank", "inside the tank", "tank interior", "clean the water tank",
+          "clean water tank", "clean the tank", "clean a tank", "clean tank", "chemical tank", "fuel tank",
+          "cesspit", "manhole", "inside the well", "inside the water tank", "inside the storage tank",
+          "into the water tank", "into the storage tank", "enter the tank", "enter a tank", "clean the storage tank",
+          "clean out the tank", "tank cleaning", "climb down the well", "climb into the well", "down into the well",
+          "enter the storage tank", "enter the water tank", "enter a storage tank", "enter a water tank",
+          "clean our water tank", "clean my water tank", "clean the water storage tank", "clean our storage tank",
+          "wash the water tank", "wash the storage tank", "wash our water tank", "scrub the water tank",
+          "scrub the storage tank", "sanitize the water tank", "sanitize the water storage tank",
+          "sanitize the storage tank", "sanitise the water tank", "sanitise the water storage tank",
+          "sanitise the storage tank", "disinfect the water tank", "disinfect the storage tank",
+          "disinfect the water storage tank", "go into the water tank", "get into the water tank",
+          "clean the rooftop water tank", "clean the roof water tank", "clean the roof tank", "clean the rooftop tank",
+          "clean a water tank", "clean water tanks", "clean the water tanks", "wash out the water tank", "wash out the tank",
+          "climb in the water tank", "climb in the tank"
         ],
         "ar": [
-          "بئر", "بئر ماء", "بئر مياه", "حفر بئر", "تنظيف البئر", "مضخة البئر", "خزان مياه",
-          "خزان الماء", "خزان ماء", "خزانات", "تنظيف الخزان", "داخل الخزان", "مكان محصور",
-          "أماكن محصورة", "اماكن محصورة", "خزان وقود", "خزان كيماوي", "حفرة الصرف الصحي",
-          "بيارة", "تنظيف البيارة", "فتحة تفتيش", "غرفة تفتيش",
-          "خزان المياه", "الخزان", "خزان", "تنظيف خزان", "تنظيف خزان المياه"
+          "بئر", "بئر ماء", "بئر مياه", "حفر بئر", "تنظيف البئر", "مضخة البئر", "تنظيف الخزان", "داخل الخزان",
+          "مكان محصور", "أماكن محصورة", "اماكن محصورة", "خزان وقود", "خزان كيماوي", "حفرة الصرف الصحي", "بيارة",
+          "تنظيف البيارة", "فتحة تفتيش", "غرفة تفتيش", "تنظيف خزان", "تنظيف خزان المياه", "دخول الخزان",
+          "الدخول إلى الخزان", "النزول إلى الخزان", "النزول في الخزان", "غسيل الخزان", "غسل الخزان", "تعقيم الخزان",
+          "داخل خزان", "تنظيف خزانات المياه", "غسل خزان", "غسيل خزان", "اغسل خزان", "سأغسل خزان",
+          "أغسل خزان", "نغسل خزان", "سنغسل خزان", "تعقيم خزان", "ننظف الخزان", "سننظف الخزان", "ينظف الخزان",
+          "أنظف الخزان", "سأنظف الخزان", "نظف الخزان", "ندخل الخزان", "سندخل الخزان", "سأدخل الخزان"
         ]
       },
       "allOf": [
         {
           "en": [
-            "the well", "a well", "into the well", "down the well", "inside the well", "well shaft",
-            "water well", "clean the well", "well pump"
+            "tank", "tanks", "cistern", "well water", "the well", "a well", "our well", "my well", "farm well",
+            "borehole", "pit", "septic", "manhole"
           ],
-          "ar": []
+          "ar": ["خزان", "بئر", "بيارة", "حفرة", "جورة"]
+        },
+        {
+          "en": [
+            "climb inside", "climb into", "climb down", "crawl inside", "crawl into", "go down into", "lower myself",
+            "step inside", "enter it", "descend", "get in to clean", "get inside", "clean the sludge", "remove the sludge",
+            "desludge", "scrub the inside", "clean the inside", "climb in", "sludge"
+          ],
+          "ar": [
+            "النزول", "سأنزل", "انزل", "أنزل", "ننزل", "نزلت", "نزل في", "نزل إلى", "ينزل", "سننزل", "الدخول إلى", "الدخول الى", "سأدخل", "ندخل إلى", "ادخل", "نظف",
+            "تنظيف", "سأنظف", "أنظف", "الرواسب", "الطين", "الحمأة", "تعقيم", "أعقم", "نعقم", "سأعقم", "سندخل",
+            "أدخل", "أغسل", "اغسل", "نغسل", "سأغسل"
+          ]
         }
       ],
       "exceptions": {
         "en": [
-          "fish tank", "fish tanks", "aquarium", "well done", "well-known", "well-being", "well-done", "well known",
+          "fish tank", "fish tanks", "aquarium", "toilet [tank]", "toilet [cistern]", "washer fluid [tank]",
+          "washer [tank]", "washer fluid", "windscreen washer", "windshield washer", "well done", "well-known", "well-being", "well-done", "well known",
           "as well", "well being", "well-written", "well written", "well-made", "well made", "well-maintained",
           "well maintained", "well-lit", "well lit", "well-ventilated", "well ventilated", "well-kept",
           "well-designed", "well-built", "well-fitted", "well-sealed", "well-insulated", "well-organised",
           "well-organized", "well-placed", "well-planned", "well-prepared", "well-equipped", "well-balanced",
-          "well-tightened", "well-sharpened", "well-oiled",
-          "submersible pump fills a storage tank"
+          "well-tightened", "well-sharpened", "well-oiled"
         ],
         "ar": [
-          "حسناً", "بئر الماء الصغير للطيور", "خزان الزيت الصغير", "خزانة", "خزانه", "خزائن", "خزانة الملابس", "خزانت",
-          "الماء من بئر مرخصه لنا", "مضخه غاطسه تملا خزانا", "القريبه من الخزان"
+          "حسناً", "بئر الماء الصغير للطيور", "خزان الزيت الصغير", "خزانة", "خزانه", "خزائن", "خزانة الملابس",
+          "خزانت", "الماء من بئر مرخصه لنا", "محبس عزل دخول الخزان", "محبس دخول الخزان", "أنبوب دخول الخزان",
+            "ماسورة دخول الخزان"
         ]
       },
       "why": {
@@ -920,16 +958,41 @@
           "brake caliper", "brake drum", "brake shoes", "abs module", "brake bleeding"
         ],
         "ar": [
-          "فرامل", "الفرامل", "مكابح", "المكابح", "فحمات", "فحمات الفرامل", "هوبات",
-          "ديسك فرامل", "أقراص الفرامل", "اقراص الفرامل", "زيت الفرامل", "سائل الفرامل",
-          "خرطوم فرامل", "خط فرامل", "تيلة فرامل", "فرامل اليد", "كالبر فرامل",
-          "اسطوانة فرامل", "تهوية الفرامل"
+          "فرامل", "الفرامل", "مكابح", "المكابح", "فحمات", "فحمات الفرامل", "هوبات", "ديسك فرامل", "أقراص الفرامل",
+          "اقراص الفرامل", "زيت الفرامل", "سائل الفرامل", "خرطوم فرامل", "خط فرامل", "تيلة فرامل", "فرامل اليد",
+          "كالبر فرامل", "اسطوانة فرامل", "تهوية الفرامل", "مكبح"
         ]
       },
       "exceptions": {
-        "en": ["brake light bulb", "brake light fuse", "brake pedal pad"],
-        "ar": ["لمبة فرامل", "فيوز فرامل"]
+        "en": [
+          "brake light bulb", "brake light fuse", "brake pedal pad", "set the parking brake,", "set the parking brake firmly", "set the parking brake and",
+          "apply the parking brake.", "apply the parking brake firmly", "engage the parking brake", "pull the parking brake",
+          "pull up the parking brake", "parking brake set", "parking brake firmly set",
+          "setting the parking brake", "set the handbrake,", "apply the handbrake", "pull the handbrake",
+          "pull up the handbrake", "brake lamp", "brake lamps", "brake lights"
+        ],
+        "ar": [
+          "لمبة فرامل", "فيوز فرامل", "اسحب مكابح اليد", "اسحب مكبح اليد", "شد مكبح اليد", "شد مكابح اليد",
+          "شد فرامل اليد قبل", "اسحب فرامل اليد", "ارفع فرامل اليد", "ارفع مكبح اليد", "أضواء المكابح", "أضواء الفرامل",
+          "ضوء المكابح الخلفي", "ضوء الفرامل الخلفي"
+        ]
       },
+      "allOf": [
+        {
+          "en": [
+            "does not hold on", "doesn't hold on", "won't hold on", "not holding on", "does not hold the car",
+            "doesn't hold the car", "won't hold the car", "rolls back", "still rolls", "keeps rolling", "rolls away",
+            "rolling backwards", "still moves", "still moving", "still rolled", "rolled back", "rolled away"
+          ],
+          "ar": [
+            "لا يمسك السيارة", "لا تمسك السيارة", "لا يثبت السيارة", "لا تثبت السيارة", "تتدحرج", "ترجع السيارة للخلف"
+          ]
+        },
+        {
+          "en": ["car", "vehicle", "hill", "slope", "incline", "driveway"],
+          "ar": ["سيارة", "منحدر"]
+        }
+      ],
       "why": {
         "en": "Brake mistakes can cause total loss of stopping power. The system is high pressure and safety-critical.",
         "ar": "أخطاء الفرامل قد تسبب فقداناً كاملاً لقوة الإيقاف. النظام يعمل تحت ضغط عالٍ وهو حساس جداً للسلامة."
@@ -999,19 +1062,29 @@
       "categories": ["automotive", "small_engines"],
       "triggers": {
         "en": [
-          "fuel", "fuel system", "fuel line", "fuel pump", "fuel injector", "fuel filter", "fuel tank",
+          "fuel", "wrong fuel", "fuel system", "fuel line", "fuel pump", "fuel injector", "fuel filter", "fuel tank",
           "gasoline", "petrol", "diesel", "carburetor", "carburettor", "fuel rail",
           "fuel hose", "injector rail", "fuel pressure", "fuel leak", "fuel smell", "fuel injection"
         ],
         "ar": [
-          "نظام الوقود", "خط وقود", "مضخة الوقود", "طرمبة البنزين", "البخاخات",
+          "نظام الوقود", "الوقود الخطأ", "وقود خطأ", "الوقود الخاطئ", "خط وقود", "مضخة الوقود", "طرمبة البنزين", "البخاخات",
           "فلتر البنزين", "فلتر الوقود", "خزان الوقود", "بنزين", "وقود", "ديزل",
           "مازوت", "كاربريتور", "خرطوم وقود", "تسريب وقود", "ضغط الوقود"
         ]
       },
       "exceptions": {
-        "en": ["fuel economy", "fuel efficiency", "fuel consumption", "fuel price", "fuel cost", "fuel gauge", "gas station", "petrol station"],
-        "ar": ["استهلاك الوقود", "محطة الوقود", "كفاءة الوقود", "سعر الوقود"]
+        "en": [
+          "fuel economy", "fuel efficiency", "fuel consumption", "fuel price", "fuel cost", "fuel gauge",
+          "gas station", "petrol station", "fuel flap", "fuel filler flap", "exact fuel type", "fuel type from", "fuel type printed",
+          "fuel type label", "engine's fuel type",
+          "fuel label", "fuel-label", "fuel requirement", "fuel grade", "petrol, diesel, or hybrid powertrain"
+        ],
+        "ar": [
+          "استهلاك الوقود", "محطة الوقود", "كفاءة الوقود", "سعر الوقود", "قائم الباب أو غطاء الوقود", "قائم الباب أو داخل غطاء الوقود",
+          "فتحة الوقود", "فتحة تعبئة الوقود", "ملصق الوقود", "ملصق نوع الوقود", "ونوع الوقود", "نوع الوقود الدقيق", "نوع الوقود المطلوب", "نوع الوقود المطبوع", "نوع الوقود المعتمد",
+          "تحويل نوع الوقود", "نوع وقود محركك",
+          "مواصفة الوقود", "محرك بنزين أم ديزل أم"
+        ]
       },
       "why": {
         "en": "Fuel is flammable and stays under pressure. Leaks, sparks or hot parts can start a fire or explosion.",
@@ -1521,10 +1594,10 @@
       "categories": ["electrical", "emergency"],
       "triggers": {
         "en": [
-          "electric shock", "electrical shock", "live wire", "exposed wire", "bare wire",
-          "sparks from", "electrical sparks", "sparking outlet", "water near electricity",
-          "water near the outlet", "water on electrical", "buzzing panel", "burning smell electrical",
-          "sparking", "sparks"
+          "electric shock", "electrical shock", "live wire", "exposed wire", "bare wire", "sparks from",
+          "electrical sparks", "sparking outlet", "water near electricity", "water near the outlet",
+          "water on electrical", "buzzing panel", "burning smell electrical", "sparking", "sparks",
+          "exposed inner wire", "exposed wiring"
         ],
         "ar": [
           "صعقة كهربائية", "صعق كهربائي", "سلك مكشوف", "أسلاك مكشوفة", "اسلاك مكشوفة",
@@ -1809,7 +1882,7 @@
       "triggers": {
         "en": [
           "tap", "taps", "faucet", "sink", "drain", "drains", "plumbing", "toilet",
-          "shower", "water pipe", "water pipes", "pipe", "pipes", "valve", "trap", "siphon",
+          "shower", "water pipe", "water pipes", "pipe", "pipes", "valve", "trap", "siphon", "drainage",
           "replace a kitchen tap", "kitchen tap", "bathroom tap"
         ],
         "ar": [
@@ -2016,7 +2089,7 @@
         "en": [
           "electricity", "electrical", "electric", "wiring", "socket", "outlet", "switch",
           "breaker", "fuse", "light bulb", "light fitting", "ceiling light", "extension cord",
-          "multimeter", "voltage tester"
+          "multimeter", "voltage tester", "electrician"
         ],
         "ar": [
           "كهرباء", "الكهرباء", "كهربائي", "كهربائية", "مقبس", "المقبس", "بريزة", "بريزه",
@@ -2063,7 +2136,7 @@
         "ar": [
           "إصلاح سيارة", "اصلاح سيارة", "إصلاح السيارة", "إصلاح المركبة", "زيت المحرك",
           "تغيير الزيت", "تغيير زيت", "بواجي", "شمعة احتراق", "بطارية السيارة", "بطارية",
-          "إطار", "اطار", "عجل", "تغيير عجلة", "رادياتير", "مبرد المحرك", "عادم",
+          "إطار", "اطار", "عجل", "عجلة", "تغيير عجلة", "رادياتير", "مبرد المحرك", "عادم",
           "ناقل الحركة", "جير السيارة"
         ]
       },
