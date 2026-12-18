@@ -70,6 +70,12 @@ async function runSafetyFlow(page: Page, texts: SafetyE2eTexts) {
       .getByTestId('safety-emergency-card')
       .getByTestId('emergency-box'),
   ).toContainText('911');
+  // Jordan's box has no extra note.
+  await expect(
+    safetySection
+      .getByTestId('safety-emergency-card')
+      .getByTestId('emergency-note'),
+  ).toHaveCount(0);
 
   await safetySection.getByTestId('stop-button').click();
   const dialog = page.getByRole('dialog');
@@ -122,4 +128,30 @@ for (const texts of [EN_TEXTS, AR_TEXTS]) {
       await runSafetyFlow(page, texts);
     },
   );
+}
+
+// A user in Canada sees 911 and the note that 9-1-1 does not work everywhere (Nunavut).
+for (const locale of ['en', 'ar'] as const) {
+  test(`${locale === 'en' ? 'English' : 'Arabic'} emergency box in Canada notes places without 9-1-1`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name === 'tablet',
+      'The safety flow runs at phone and desktop size only.',
+    );
+    await signUp(page, { locale, country: 'CA', city: 'Toronto' });
+    const goal = locale === 'en' ? EN_TEXTS.gasGoal : AR_TEXTS.gasGoal;
+    const projectId = await createProjectThroughApi(page, goal);
+    await page.goto(`/${locale}/projects/${projectId}`);
+    const box = page
+      .locator('#project-safety')
+      .getByTestId('safety-emergency-card')
+      .getByTestId('emergency-box');
+    await expect(box).toBeVisible({ timeout: 30_000 });
+    await expect(box).toHaveAttribute('data-country', 'CA');
+    await expect(box).toContainText('911');
+    await expect(box.getByTestId('emergency-note')).toContainText(
+      locale === 'en' ? 'Nunavut' : 'نونافوت',
+    );
+  });
 }

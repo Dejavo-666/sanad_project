@@ -158,6 +158,16 @@ describe('safety fixed rules', () => {
     expect(evaluateRules(long).level).toBe('professional_only');
   });
 
+  it('notes that 9-1-1 does not work everywhere in Canada, with its source', () => {
+    const canada = getEmergencyInfo('ca');
+    expect(canada.emergency).toBe('911');
+    expect(canada.note?.text.en).toMatch(/Nunavut/);
+    expect(canada.note?.text.ar).toContain('نونافوت');
+    expect(canada.note?.source?.id).toBe('ca-911');
+    expect(getEmergencyInfo('JO').note).toBeNull();
+    expect(getEmergencyInfo('US').note).toBeNull();
+  });
+
   it('provides emergency information for Jordan and confirmed countries only', () => {
     const jordan = getEmergencyInfo('JO');
     expect(jordan.known).toBe(true);
@@ -170,6 +180,7 @@ describe('safety fixed rules', () => {
     expect(getEmergencyInfo('US').emergency).toBe('911');
     expect(getEmergencyInfo('CA').emergency).toBe('911');
     const unknown = getEmergencyInfo('ZZ');
+    expect(unknown.note).toBeNull();
     expect(unknown.known).toBe(false);
     expect(unknown.generalText.en).toMatch(/local emergency number/i);
     expect(unknown.generalText.ar.length).toBeGreaterThan(5);
