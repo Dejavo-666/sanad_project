@@ -4,8 +4,9 @@
 
 ## Now
 
+- **20-five-industries**: worker busy on the computer; round 1; Opus fixes used 0 of 3; last change 2026-12-18 06:22
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
-- **Can start on GitHub** (dependencies approved, not started): 20-five-industries
+- **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
 - **GitHub loop:** up to 2 attempts by the task's worker model, then the Opus review (no stronger-model try)
 - **Orchestrator session:** Owner's main chat (until Sun 20 Dec 02:00 Amman) since 2026-12-17 15:28 UTC
@@ -35,7 +36,7 @@
 | [17-live-assistant](tasks/17-live-assistant/BRIEF.md) Live help during a step | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/17-live-assistant/round-2/REPORT.md) | [round 2](tasks/17-live-assistant/round-2/REVIEW.md) | `5626dc7` |
 | [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/18-records-memory/round-2/REPORT.md) | [round 2](tasks/18-records-memory/round-2/REVIEW.md) | `7e17f02` |
 | [19-irrigation](tasks/19-irrigation/BRIEF.md) Farm planner and irrigation design | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/19-irrigation/round-3/REPORT.md) | [round 3](tasks/19-irrigation/round-3/REVIEW.md) | `15b46b8` |
-| [20-five-industries](tasks/20-five-industries/BRIEF.md) Five industries, proven from start to finish | Not started | - | 0 | - | - |  |
+| [20-five-industries](tasks/20-five-industries/BRIEF.md) Five industries, proven from start to finish | Worker busy | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
 | [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | Not started | - | 0 | - | - |  |
 | [22-skills](tasks/22-skills/BRIEF.md) Skill profile, practical assessment and certificates | Not started | - | 0 | - | - |  |
 | [23-regional](tasks/23-regional/BRIEF.md) Regional knowledge and translation | Not started | - | 0 | - | - |  |
