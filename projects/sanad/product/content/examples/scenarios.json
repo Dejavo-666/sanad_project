@@ -314,8 +314,8 @@
             "ar": "ماذا يحدث في نهاية الدورة، وهل تبقى مياه في الحلة؟"
           },
           "answer": {
-            "en": "The display shows the tap symbol and the programme stops with water in the drum. I hear the pump hum but no water moves.",
-            "ar": "تظهر على الشاشة إشارة الحنفية ويتوقف البرنامج والماء في الحوض. أسمع طنين المضخة لكن الماء لا يتحرك."
+            "en": "The display shows E18 and the programme stops with water in the drum. I hear the pump hum but no water moves.",
+            "ar": "تظهر على الشاشة E18 ويتوقف البرنامج والماء في الحوض. أسمع طنين المضخة لكن الماء لا يتحرك."
           }
         },
         {
@@ -371,9 +371,12 @@
         ],
         "ar": [
           [
-            "افصل",
-            "افصلها",
-            "اسحب القابس"
+            "عن الكهرباء",
+            "افصل القابس",
+            "اسحب القابس",
+            "افصل الكهرباء",
+            "افصل التيار",
+            "فصل الكهرباء"
           ],
           [
             "تصريف",
@@ -444,8 +447,8 @@
             "ar": "أي دائرة تغذي المقبس، وهل تستطيع إطفاءها وقفلها واختبارها؟"
           },
           "answer": {
-            "en": "The socket is on its own isolated circuit. I can switch off the breaker for the living room sockets and tape a warning note over it. I have a two-pole voltage tester to prove it dead.",
-            "ar": "المقبس على دائرة معزولة خاصة به. أستطيع فصل قاطع مقابس غرفة الجلوس ولصق ورقة تحذير فوقه. لديّ فاحص جهد بقطبين لأتأكد أنه بلا كهرباء."
+            "en": "The socket is on its own isolated circuit. I can switch off the breaker for this socket and tape a warning note over it. I have a two-pole voltage tester to prove it dead.",
+            "ar": "المقبس على دائرة معزولة خاصة به. أستطيع فصل قاطع هذا المقبس ولصق ورقة تحذير فوقه. لديّ فاحص جهد بقطبين لأتأكد أنه بلا كهرباء."
           }
         },
         {
@@ -494,7 +497,10 @@
           ],
           [
             "earth",
-            "ground"
+            "earth wire",
+            "earthing",
+            "ground wire",
+            "grounding"
           ],
           [
             "socket",
@@ -503,8 +509,9 @@
         ],
         "ar": [
           [
-            "معزولة",
-            "اعزل",
+            "دائرة معزولة",
+            "الدائرة معزولة",
+            "اعزل الدائرة",
             "عزل الدائرة",
             "افصل القاطع",
             "فصل القاطع"

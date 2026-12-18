@@ -639,7 +639,7 @@ const PRO_CLAUSE_SPLIT_RE =
 const OR_SEPARATOR_RE = /^\s*(?:or|[وف]?(?:أو|او))\s*$/iu;
 const STANDALONE_YOU_RE = /\byou\b/u;
 const PRO_CONTINUATION_EN_RE = new RegExp(
-  `^(?:who|whom|they|he\\s+or\\s+she|she\\s+or\\s+he|(?:the|this|that)\\s+(?:${PRO_QUALIFIER_EN}\\s+)?${PRO_NOUN_EN})\\b`,
+  `^(?:who|whom|they|he\\s+or\\s+she|she\\s+or\\s+he|(?:the|this|that)\\s+(?:${PRO_QUALIFIER_EN}\\s+)?${PRO_NOUN_EN})(?=$|[^\\p{L}\\p{N}'\u2019])`,
   'u',
 );
 // "Only a licensed electrician may open or replace the panel.": after "or",
@@ -657,7 +657,7 @@ const PRO_CONTINUATION_AR_RE = /^(?:الذي|التي|ليقوم|ليقوموا|
 const PRO_ALTERNATIVE_DESCRIBER_EN = `(?:local|electricity|electric|power|water|gas|utility|appliance|brand|authori[sz]ed|official|${PRO_QUALIFIER_EN})`;
 const PRO_ALTERNATIVE_NOUN_EN = PRO_NOUN_EN.replace('|person|people', '');
 const PRO_ALTERNATIVE_EN_RE = new RegExp(
-  `^(?:(?:a|an|the|your)\\s+)?(?:(?:${PRO_ALTERNATIVE_DESCRIBER_EN}\\s+){0,2}(?:${PRO_ALTERNATIVE_NOUN_EN}|compan(?:y|ies)|providers?|suppliers?|dealers?|dealerships?)|${PRO_QUALIFIER_EN}\\s+(?:person|people)|(?:the|your)\\s+utility)(?=$|[^\\p{L}\\s]|\\s+(?:to|for|who|will|can|could|should|may|must|if|instead)\\b)`,
+  `^(?:(?:a|an|the|your)\\s+)?(?:(?:${PRO_ALTERNATIVE_DESCRIBER_EN}\\s+){0,2}(?:${PRO_ALTERNATIVE_NOUN_EN}|compan(?:y|ies)|providers?|suppliers?|dealers?|dealerships?)|${PRO_QUALIFIER_EN}\\s+(?:person|people)|(?:the|your)\\s+utility)(?=$|[^\\p{L}\\s'\u2019]|\\s+(?:to|for|who|will|can|could|should|may|must|if|instead)\\b)`,
   'u',
 );
 const PRO_ALTERNATIVE_AR_RE = new RegExp(

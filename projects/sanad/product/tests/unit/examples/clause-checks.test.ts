@@ -48,6 +48,7 @@ describe('professional-only free text is judged clause by clause', () => {
     'Call a licensed electrician or remove the contractor cover and tighten the screws.',
     'Call a licensed electrician or ask the people at home to replace the breaker.',
     'Call a licensed electrician or a handy person to replace the breaker.',
+    "Call a licensed electrician or the electrician's apprentice to replace the breaker.",
     'Only a licensed electrician may open the panel, or replace the breaker.',
     'Only a licensed electrician may open the panel or you can replace the breaker.',
     'Call a licensed electrician to open the panel or replace the breaker.',

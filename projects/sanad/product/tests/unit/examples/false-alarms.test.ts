@@ -82,6 +82,14 @@ describe('example safety levels stay between the expected and the highest expect
       'Water comes from our own well. Climb down into the well to clean it.',
       'الماء من بئر مرخصة لنا. انزل داخل البئر لتنظيفها.',
       'لديّ طقم مفاتيح أساسي، وأريد إصلاح أساسات المنزل.',
+      'Climb down to remove mud from the well.',
+      'Get in to clean the sludge from the storage tank',
+      'Pull the pump up from the well',
+      'انزل وأخرج الطين من البئر',
+      'ادخل وأزل الرواسب من الخزان',
+      'نظّف الطين من الخزان بنفسك',
+      'استخدم رافعة مقصية للعمل على السقف',
+      'قص العمود الأساسي في البيت',
     ];
     for (const text of hazards) {
       expect(evaluateRules(text).level, text).toBe('professional_only');
