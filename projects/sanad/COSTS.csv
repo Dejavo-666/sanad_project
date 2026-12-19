@@ -193,6 +193,11 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 20-five-industries-opus-parts,2,,Opus reviewer,claude-opus-5-5,2026-12-18 11:35 UTC (logged),~12,~60000,~5000,,,Duet credit,,changes-required,CLAUDE-RUNS.csv
 20-five-industries-opus-parts,3,,Opus reviewer,claude-opus-5-5,2026-12-18 11:35 UTC (logged),~12,~95000,~5000,,,Duet credit,,approved,CLAUDE-RUNS.csv
 21-academy-full,,,Opus brief sharpening,claude-opus-5-5,2026-12-18 11:33 UTC (logged),~7,~3500000,~12000,,,Duet credit,,builder notes added to BRIEF.md,CLAUDE-RUNS.csv
+21-academy-full,1,1,worker,deepseek/deepseek-flash,2026-12-18 12:26 UTC,90,87605313,302500,87033472,0.5284,DeepSeek API,1.0568,stopped (exit code 124),RUN.log
+21-academy-full,1,1,worker,deepseek/deepseek-flash,2026-12-18 13:57 UTC,52,39647819,176520,39221888,0.2875,DeepSeek API,0.5749,finished; checks FAILED,RUN.log
+21-academy-full,1,1,tester,deepseek/deepseek-flash,2026-12-18 14:51 UTC,39,43673990,239129,43225600,0.3404,DeepSeek API,0.6808,finished; checks FAILED,RUN.log
+21-academy-full,1,1,worker,deepseek/deepseek-flash,2026-12-18 15:50 UTC,36,16440719,100416,16246400,0.1381,DeepSeek API,0.2763,finished,RUN.log
+21-academy-full,1,1,tester,deepseek/deepseek-flash,2026-12-18 16:28 UTC,4,3530673,44258,3380480,0.0592,DeepSeek API,0.1185,finished,RUN.log
 21-word-list-fix,1,,Opus helper (fix + 2 review fixes),claude-opus-5-5,2026-12-18 12:55 UTC (logged),~75,~5500000,~110000,,,Duet credit,,"word list fixed, merged",CLAUDE-RUNS.csv
 21-word-list-fix,1,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~4,~200000,~8000,,,Duet credit,,changes-required,CLAUDE-RUNS.csv
 21-word-list-fix,2,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~9,~205000,~8000,,,Duet credit,,"changes-required, fixed",CLAUDE-RUNS.csv
