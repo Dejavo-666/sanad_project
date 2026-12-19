@@ -15,7 +15,7 @@ for _ in $(seq 1 900); do # up to 30 minutes
     echo
     exit 0
   fi
-  if grep -q "Sanad could not start" "$LOG"; then kill "$tailer" 2>/dev/null; exit 0; fi
+  if grep -q "Sanad could not start" "$LOG"; then sleep 1; kill "$tailer" 2>/dev/null; exit 0; fi
   sleep 2
 done
 kill "$tailer" 2>/dev/null

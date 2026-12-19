@@ -22,6 +22,7 @@ run() {
   local stamp=".next/sanad-build-commit" now
   # Rebuild when the commit or any change in the app's files differs from the last build.
   now="$({ git rev-parse HEAD; git diff HEAD -- .; git ls-files -o --exclude-standard -z -- . | xargs -0 -r sha256sum; } 2>/dev/null | sha256sum | cut -c1-16 || true)"
+  git rev-parse HEAD >/dev/null 2>&1 || now="nogit-$(date +%s)" # without git, always rebuild
   if [ ! -f .next/BUILD_ID ] || [ ! -f "$stamp" ] || [ "$(cat "$stamp")" != "$now" ]; then
     echo "Building the app..."
     npm run build

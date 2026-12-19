@@ -21,3 +21,5 @@ emergency-links-fix,1,,"Opus helper (fix, checks, merge)",claude-opus-5-5,2026-1
 emergency-links-fix,1,,Opus reviewer (fresh review),claude-opus-5-5,2026-12-18 14:27 UTC (logged),~2,~160000,~5000,,,Duet credit,,approved,CLAUDE-RUNS.csv
 canada-911-note,1,,"Opus helper (Canada note, checks, merge)",claude-opus-5-5,2026-12-18 14:59 UTC (logged),~45,~1500000,~25000,,,Duet credit,,Canada 9-1-1 note merged; Jordan 199 held (no source that opens from GitHub),CLAUDE-RUNS.csv
 canada-911-note,1,,Opus reviewer (fresh review),claude-opus-5-5,2026-12-18 14:59 UTC (logged),~1,~150000,~3000,,,Duet credit,,"approved, 2 wording fixes",CLAUDE-RUNS.csv
+codespaces-setup,1,,"Opus helper (setup, tests, merge)",claude-opus-5-5,2026-12-18 16:50 UTC (logged),~40,~2500000,~30000,,,Duet credit,,Codespaces auto setup merged; real dev container ready in ~70 s; full checks incl. all browser tests passed,CLAUDE-RUNS.csv
+codespaces-setup,1,,Opus reviewer (2 fresh reviews),claude-opus-5-5,2026-12-18 16:50 UTC (logged),~6,~310000,~10000,,,Duet credit,,"5 fixes asked, then approved",CLAUDE-RUNS.csv
