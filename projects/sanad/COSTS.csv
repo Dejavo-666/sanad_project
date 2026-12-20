@@ -248,6 +248,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 22-skills,1,3,fresh tester,deepseek/deepseek-flash,2026-12-20 15:47 UTC,2,724130,8695,668672,0.0155,DeepSeek API,0.0311,finished,RUN.log,0.1,105
 22-skills,1,3,checks,,2026-12-20 15:49 UTC,30,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
 22-skills,1,,Opus reviewer,claude-opus-5-5,2026-12-20T15:16:20Z,22,~230000,~14000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
+22-skills,2,,Opus fixer,claude-opus-5-5,2026-12-20T15:46:13Z,42,~420000,~38000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,,18
 22-skills+24-global-search,,,Opus brief sharpening,claude-opus-5-5,2026-12-20 04:15 UTC (logged),~25,~4500000,~25000,,,Duet credit,,builder notes added to both BRIEF.md files,CLAUDE-RUNS.csv,,
 22-skills+24-global-search,,,Opus brief recheck after 21/23 merged,claude-opus-5-5,2026-12-20 05:36 UTC (logged),~6,~1000000,~6000,,,Duet credit,,recheck notes added to both BRIEF.md files,CLAUDE-RUNS.csv,,
 23-regional,1,,Opus reviewer,claude-opus-5-5,,45,~650000,~30000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,~2113,

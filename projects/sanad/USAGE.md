@@ -107,6 +107,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 23-regional | 2 | cloud reviewer (Claude) | reviewer fix | 20 Dec 04:48 | 04:48 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 23-regional | 3 | cloud reviewer (Claude) | reviewer fix | 20 Dec 05:21 | 05:21 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 22-skills | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 20 Dec 15:13 | 15:49 | 36 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 22-skills | 2 | cloud reviewer (Claude) | reviewer fix | 20 Dec 16:44 | 16:44 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 64-lesson-pictures | 1 |  | worker |  |  |  | no Gemini | no Gemini | no Gemini | no Gemini | none | not finished |
 
 ## Totals per task
@@ -137,7 +138,7 @@ so the column adds up to more than the real total.
 | 19-irrigation | 0 | 0 | 0% | 3 |
 | 20-five-industries | 0 | 0 | 0% | 3 |
 | 21-academy-full | 0 | 0 | 0% | 4 |
-| 22-skills | 0 | 0 | 0% | 1 |
+| 22-skills | 0 | 0 | 0% | 2 |
 | 23-regional | 0 | 0 | 0% | 3 |
 | 29-fix-library | 0 | 0 | 0% | 2 |
 | 30-lessons-automotive-1-2 | 3 | 72 | 31% | 1 |
