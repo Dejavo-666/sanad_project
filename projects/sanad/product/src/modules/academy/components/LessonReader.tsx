@@ -26,10 +26,11 @@ import {
 } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { useRouter } from '@/i18n/navigation';
-import { Diagram } from '@/modules/visuals/components/Diagram';
 import type { Block, DiagramSpec, LessonViewData } from '../types';
 import { GoodToKnow } from './GoodToKnow';
+import { InteractiveDiagram } from './InteractiveDiagram';
 import { LessonBody } from './LessonBody';
+import { LessonReportForm } from './LessonReportForm';
 import { ProgressBar } from './ProgressBar';
 import { Quiz } from './Quiz';
 
@@ -37,7 +38,7 @@ export type LessonReaderProps = {
   lesson: LessonViewData;
   locale: LocaleCode;
   isAdmin?: boolean;
-  renderDiagram?: (spec: DiagramSpec, heading: string) => ReactNode;
+  renderDiagram?: (spec: DiagramSpec, heading: string, blockIndex?: number) => ReactNode;
 };
 
 function getBlockLabel(
@@ -263,6 +264,7 @@ export function LessonReader({
 
           <LessonBody
             content={content}
+            lessonId={lesson.id}
             reachedBlocks={reachedBlocks}
             onReachBlock={(index) => {
               void handleReachBlock(index);
@@ -270,8 +272,14 @@ export function LessonReader({
             isAdmin={isAdmin}
             renderDiagram={
               renderDiagram ??
-              ((spec, heading) => (
-                <Diagram spec={spec} heading={heading} locale={locale} />
+              ((spec, heading, blockIndex = 0) => (
+                <InteractiveDiagram
+                  spec={spec}
+                  heading={heading}
+                  locale={locale}
+                  seed={lesson.id}
+                  blockKey={`diagram:${blockIndex}:${heading}`}
+                />
               ))
             }
           />
@@ -322,6 +330,8 @@ export function LessonReader({
               </div>
             )}
           </Card>
+
+          <LessonReportForm lessonId={lesson.id} locale={locale} />
 
           <nav
             aria-label={t('lessonNavigation')}

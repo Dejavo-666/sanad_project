@@ -46,6 +46,30 @@ function readJsonFile(filePath: string): unknown {
   return JSON.parse(raw) as unknown;
 }
 
+function jsonValuesEqual(left: unknown, right: unknown): boolean {
+  if (left === right) return true;
+  if (typeof left !== typeof right) return false;
+  if (left === null || right === null) return false;
+  if (Array.isArray(left) || Array.isArray(right)) {
+    if (!Array.isArray(left) || !Array.isArray(right)) return false;
+    if (left.length !== right.length) return false;
+    return left.every((item, index) => jsonValuesEqual(item, right[index]));
+  }
+  if (typeof left === 'object' && typeof right === 'object') {
+    const leftRecord = left as Record<string, unknown>;
+    const rightRecord = right as Record<string, unknown>;
+    const leftKeys = Object.keys(leftRecord);
+    const rightKeys = Object.keys(rightRecord);
+    if (leftKeys.length !== rightKeys.length) return false;
+    return leftKeys.every(
+      (key) =>
+        Object.prototype.hasOwnProperty.call(rightRecord, key) &&
+        jsonValuesEqual(leftRecord[key], rightRecord[key]),
+    );
+  }
+  return false;
+}
+
 /**
  * Validates courses.json structure and prerequisite rules:
  * - all slugs are unique
@@ -562,34 +586,71 @@ export async function loadAcademyContent(
       }
 
       const contentRecord: Record<string, unknown> = { ...fileEntry.content };
-
-      await tx
-        .insert(lessonContents)
-        .values({
-          id: crypto.randomUUID(),
-          lessonId,
-          locale: fileEntry.locale,
-          version: fileEntry.version,
-          content: contentRecord,
-          trust: 'general_ai',
-          status: 'published',
-          source: 'file',
-          updatedAt: now,
+      const [existingRow] = await tx
+        .select({
+          content: lessonContents.content,
+          trust: lessonContents.trust,
+          reviewedBy: lessonContents.reviewedBy,
         })
-        .onConflictDoUpdate({
-          target: [
-            lessonContents.lessonId,
-            lessonContents.locale,
-            lessonContents.version,
-          ],
-          set: {
+        .from(lessonContents)
+        .where(
+          and(
+            eq(lessonContents.lessonId, lessonId),
+            eq(lessonContents.locale, fileEntry.locale),
+            eq(lessonContents.version, fileEntry.version),
+          ),
+        )
+        .limit(1);
+      const sameContent =
+        existingRow !== undefined &&
+        jsonValuesEqual(existingRow.content, contentRecord);
+
+      if (existingRow && sameContent) {
+        await tx
+          .update(lessonContents)
+          .set({
+            content: contentRecord,
+            status: 'published',
+            source: 'file',
+            updatedAt: now,
+          })
+          .where(
+            and(
+              eq(lessonContents.lessonId, lessonId),
+              eq(lessonContents.locale, fileEntry.locale),
+              eq(lessonContents.version, fileEntry.version),
+            ),
+          );
+      } else {
+        await tx
+          .insert(lessonContents)
+          .values({
+            id: crypto.randomUUID(),
+            lessonId,
+            locale: fileEntry.locale,
+            version: fileEntry.version,
             content: contentRecord,
             trust: 'general_ai',
             status: 'published',
             source: 'file',
             updatedAt: now,
-          },
-        });
+          })
+          .onConflictDoUpdate({
+            target: [
+              lessonContents.lessonId,
+              lessonContents.locale,
+              lessonContents.version,
+            ],
+            set: {
+              content: contentRecord,
+              trust: 'general_ai',
+              reviewedBy: null,
+              status: 'published',
+              source: 'file',
+              updatedAt: now,
+            },
+          });
+      }
 
       contentsLoaded += 1;
     }

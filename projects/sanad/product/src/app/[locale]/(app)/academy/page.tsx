@@ -129,6 +129,9 @@ export default async function AcademyPage({ params }: AcademyPageProps) {
                         {t('inYourInterests')}
                       </Badge>
                     ) : null}
+                    {item.recommendationReason === 'project' ? (
+                      <Badge tone="action">{t('forYourProject')}</Badge>
+                    ) : null}
                   </div>
                   <h3 className="text-base font-semibold text-ink">
                     <Link
@@ -141,6 +144,15 @@ export default async function AcademyPage({ params }: AcademyPageProps) {
                   <p className="text-sm text-muted">
                     {item.courseTitle[locale]}
                   </p>
+                  {item.projectTitle ? (
+                    <p
+                      dir="auto"
+                      className="text-sm text-action-hover"
+                      data-testid="recommendation-project-line"
+                    >
+                      {t('workingOnProject', { project: item.projectTitle })}
+                    </p>
+                  ) : null}
                 </div>
 
                 <div className="flex items-center justify-between gap-2 border-t border-line pt-3 text-xs text-muted">
