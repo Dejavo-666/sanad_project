@@ -259,8 +259,11 @@ run_id,branch,job,created,started,completed,result
 50624862156,cloud/sanad/22-skills/r1-a2/start,tester,2026-12-20T13:01:02Z,2026-12-20T13:01:02Z,2026-12-20T13:01:01Z,skipped
 50624862156,cloud/sanad/22-skills/r1-a2/start,checks,2026-12-20T13:01:02Z,2026-12-20T13:01:02Z,2026-12-20T13:01:01Z,skipped
 50624862156,cloud/sanad/22-skills/r1-a2/start,(run),2026-12-20T12:25:28Z,2026-12-20T12:25:28Z,2026-12-20T13:01:18Z,success
-50628484947,cloud/sanad/22-skills/r1-a2/start,worker,2026-12-20T13:02:25Z,2026-12-20T13:02:30Z,,in_progress
-50628484947,cloud/sanad/22-skills/r1-a2/start,(run),2026-12-20T13:01:14Z,2026-12-20T13:01:14Z,,in_progress
+50628484947,cloud/sanad/22-skills/r1-a2/start,worker,2026-12-20T13:02:25Z,2026-12-20T13:02:30Z,2026-12-20T13:26:58Z,success
+50628484947,cloud/sanad/22-skills/r1-a2/start,tester,2026-12-20T13:26:58Z,2026-12-20T13:27:05Z,2026-12-20T13:31:45Z,success
+50628484947,cloud/sanad/22-skills/r1-a2/start,checks,2026-12-20T13:31:45Z,2026-12-20T13:31:52Z,2026-12-20T14:01:43Z,success
+50628484947,cloud/sanad/22-skills/r1-a2/start,publish,2026-12-20T14:01:43Z,2026-12-20T14:02:01Z,2026-12-20T14:02:15Z,success
+50628484947,cloud/sanad/22-skills/r1-a2/start,(run),2026-12-20T13:01:14Z,2026-12-20T13:01:14Z,2026-12-20T14:02:16Z,success
 50628751202,cloud/sanad/64-lesson-pictures/r1/start,worker,2026-12-20T13:03:50Z,2026-12-20T13:03:57Z,2026-12-20T13:15:19Z,cancelled
 50628751202,cloud/sanad/64-lesson-pictures/r1/start,tester,2026-12-20T13:15:19Z,2026-12-20T13:15:19Z,2026-12-20T13:15:19Z,cancelled
 50628751202,cloud/sanad/64-lesson-pictures/r1/start,publish,2026-12-20T13:15:19Z,2026-12-20T13:15:19Z,2026-12-20T13:15:19Z,cancelled
@@ -268,3 +271,5 @@ run_id,branch,job,created,started,completed,result
 50628751202,cloud/sanad/64-lesson-pictures/r1/start,(run),2026-12-20T13:03:48Z,2026-12-20T13:03:48Z,2026-12-20T13:15:19Z,cancelled
 50630051993,cloud/sanad/64-lesson-pictures/r1/start,worker,2026-12-20T13:16:23Z,2026-12-20T13:16:29Z,,in_progress
 50630051993,cloud/sanad/64-lesson-pictures/r1/start,(run),2026-12-20T13:16:21Z,2026-12-20T13:16:21Z,,in_progress
+50634740220,cloud/sanad/22-skills/r1-a2f/start,worker,2026-12-20T14:02:13Z,2026-12-20T14:02:18Z,,in_progress
+50634740220,cloud/sanad/22-skills/r1-a2f/start,(run),2026-12-20T14:02:11Z,2026-12-20T14:02:11Z,,in_progress
