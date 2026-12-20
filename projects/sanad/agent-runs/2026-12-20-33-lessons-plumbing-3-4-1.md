@@ -16,7 +16,21 @@
   2. Read `templates/WORKER-RULES.md`, `projects/sanad/PLAN.md`, `projects/sanad/tasks/33-lessons-plumbing-3-4/BRIEF.md`, `projects/sanad/product/content/academy/syllabus/plumbing.json`, `content-checks.ts`, `dangerous-topics.json`, and two approved Level 2 plumbing lessons (`plumb-booster-pump-checks` and `plumb-gas-heater-isolation`) in both languages.
   3. Wrote all 14 Level 3 lessons (28 files across `plumb-l3-pipe-joining`, `plumb-l3-hot-water-filters`, `plumb-l3-fixtures-drains-diag`, `plumb-l3-pumps-pressure-diag`) and all 11 Level 4 lessons (22 files across `plumb-l4-layout-testing`, `plumb-l4-gas-heating-boundaries`, `plumb-l4-water-quality-records`). All four lessons in the dangerous gas module (`plumb-l4-gas-heating-boundaries`), plus gas/electrical/solar/tank/boiler lessons, keep exercises strictly observational, planning, or explaining only.
   4. Audited every lesson with `npx tsx scripts/academy/check.ts plumbing --levels 3-4` and a custom read-only Node audit script. Fixed two picture-brief forbidden-word warnings (`brand` / `شعارات` in `plumb-commissioning-checks`), rephrased false-positive exercise wording flagged by `textHasProfessionalOnlyHandsOn` / `dangerous-topics.json`, fixed two small Arabic grammar/typo slips (`عايري` -> `عاير`, `تنظّفت` -> `نظّفت`), replaced unrealistic quiz distractors across 12 lessons with serious beginner misconceptions, rotated quiz answer indices evenly (`[30, 33, 30, 32]`), and tightened option lengths so zero lessons have the right answer uniquely longest in 3 or more of 5 questions in either English or Arabic (EN longest: 35/125, AR longest: 37/125).
-- **Checks:** Will run `bash scripts/agent-quick-check.sh lessons plumbing --levels 3-4` immediately after committing and update this section with its exact output lines before pushing.
+- **Checks:**
+  - `npx tsx scripts/academy/check.ts plumbing --levels 3-4`:
+    - `PASS: 0 error(s), 0 warning(s).`
+    - `Not written yet: 0 lesson(s).`
+    - `Review sample: 8 lesson(s).` (`plumb-central-heating-overview`, `plumb-commissioning-checks`, `plumb-drain-slope-venting`, `plumb-gas-heater-commissioning-limits`, `plumb-main-drain-specialist`, `plumb-manifold-sizing-concepts`, `plumb-thermostatic-mixers`, `plumb-water-heater-safety`).
+  - `bash scripts/agent-quick-check.sh lessons plumbing --levels 3-4` (run after committing):
+    - `== lesson checker` -> `- lesson checker: passed`
+    - `== academy unit tests` -> `- academy unit tests: FAILED` (`Test Files 3 failed | 4 passed (7)`, `Tests 12 failed | 55 passed (67)`, `Duration 55.28s`, due to `TestTimeoutError: Test timed out in 5000ms` in `createTestDb()` tests — not content assertions; cannot fix `vitest.config.ts` or test timeouts in the lessons lane)
+    - `== change log` -> `Change log: PASSED. 52 file(s) compared with the run log.` -> `- change log: passed`
+    - `RESULT: FAILED`
+  - Diagnostic confirmation (`npx vitest run tests/unit/academy --testTimeout=30000`, read-only, no code/config changed):
+    - `Test Files  7 passed (7)`
+    - `Tests  67 passed (67)`
+    - `Duration  51.84s` (several PGlite `createTestDb()` + seeding tests take 5.2s-11.1s on this VM with the 50 added plumbing lessons included, so Vitest's default 5000ms timeout tripped during `agent-quick-check.sh`; `content.test.ts` passed all 23 tests including checking every lesson and outline).
+  - Note: GitHub's CI runner may also hit the 5000ms timeout on `tests/unit/academy/service.test.ts`, `full-service.test.ts`, and `kit.test.ts` if CPU contention slows PGlite seeding; raising the timeout in test code/config is outside the lessons lane.
 - **Notes and uncertainties for review:**
   - `projects/sanad/product/src/modules/guides/checks.ts` (`textHasProfessionalOnlyHandsOn`) triggered false positives on nouns/adjectives inside observation-only exercises (such as `drain`, `discharge`, `flush`, `push-fit`, `fitting`, `installed`, `fitted`, `mounting`, `lid fit`, `disconnect`, `Assemble`, `fits`, and Arabic negated `دون فك` or nouns `توصيل`, `تبديل`, `تغيير`, `تركيب`). Those sentences were rephrased naturally in both languages without losing meaning or changing code. The same note applies to `open` inside `safety[1]` of `plumb-main-drain-specialist.en.json` (`uncovered sewer pits`).
   - No outside links were added anywhere, so no link could break or land on a home page.
