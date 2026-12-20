@@ -128,10 +128,12 @@ export function parseQuery(
   }
 
   const queryTokens = tokenizeNormalizedText(normalized);
+  const queryTokenSet = new Set(queryTokens);
   const manufacturers = context.manufacturers.filter((manufacturer) => {
     const nameTokens = phraseTokens(manufacturer);
     if (nameTokens.length === 0) return false;
-    return nameTokens.some((nameToken) => queryTokens.includes(nameToken));
+    if (queryTokenSet.has(nameTokens[0] ?? '')) return true;
+    return phraseInTokens(queryTokens, nameTokens);
   });
 
   const categories: string[] = [];

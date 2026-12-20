@@ -90,8 +90,9 @@ export const SIZE_UNIT_WORDS = [
   'مئوية', 'بوصة', 'بوصه', 'متر', 'غرام', 'كجم', 'كغ', 'فولت', 'امبير',
   'واط', 'لتر', 'بار', 'باسكال', 'مم', 'سم', 'مل', 'غم', 'كم', '°c', '°f',
   'ºc', 'ºf', '℃', '℉', 'mm2', 'mm²', 'm3', 'm³', 'km', 'cm', 'mm', 'psi',
-  'kpa', 'mpa', 'nm', 'ml', 'kg', 'kw', 'pa', 'bar', 'ft', 'in', 'lb', 'mm',
-  'cm', 'mm', 'م', 'غ', 'ل', 'v', 'a', 'w', 'g', 'l', 'm',
+  'kpa', 'mpa', 'nm', 'n m', 'n·m', 'n.m', 'ml', 'kg', 'kw', 'pa', 'bar',
+  'ft', 'in', 'lb', 'mm', 'cm', 'mm', 'مئويه', 'م', 'غ', 'ل', 'v', 'a',
+  'w', 'g', 'l', 'm',
 ] as const;
 
 export const SIZE_UNIT_PATTERN = [...SIZE_UNIT_WORDS]

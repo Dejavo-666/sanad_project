@@ -40,6 +40,8 @@ describe('search query parsing', () => {
     'WAN\u200B28281GB',
     'WAN٢٨٢٨١GB',
     'bosch WAN 28281 gb E18',
+    'wan 28281 gb not draining',
+    'my WAN 28281 GB washer says E18',
   ])('recognises %s as the same model code', (input) => {
     expect(extractModelCodes(input)).toContain('WAN28281GB');
     expect(parseQuery(input, CONTEXT).codes).toContain('WAN28281GB');
@@ -75,6 +77,9 @@ describe('search query parsing', () => {
     ['½', 'fraction'],
     ['10–12 bar', 'range'],
     ['PN10', 'pipe_class'],
+    ['10 N m', 'dimension'],
+    ['10 N·m', 'dimension'],
+    ['20 مئوية', 'dimension'],
   ])('extracts %s as one size token', (input, kind) => {
     const sizes = extractSizes(input);
     expect(sizes).toHaveLength(1);
@@ -92,6 +97,14 @@ describe('search query parsing', () => {
       'Bosch Home Appliances',
     ]);
     expect(parseQuery('a boschx gadget', CONTEXT).manufacturers).toEqual([]);
+    expect(parseQuery('home appliances', CONTEXT).manufacturers).toEqual([]);
+  });
+
+  it('keeps the model code intact when short words follow it in a question', () => {
+    const parsed = parseQuery('wan 28281 gb not draining', CONTEXT);
+    expect(parsed.codes).toEqual(['WAN28281GB']);
+    expect(parsed.words).toContain('not');
+    expect(parsed.words).toContain('draining');
   });
 
   it('recognises categories and tools in English and Arabic', () => {

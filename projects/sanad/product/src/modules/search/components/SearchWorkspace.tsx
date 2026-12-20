@@ -36,6 +36,7 @@ function buildSearchUrl(
   query: string,
   filters: SearchFilterValues,
   extra: Record<string, string> = {},
+  path = '/search',
 ): string {
   const params = new URLSearchParams();
   if (query.trim()) params.set('q', query.trim());
@@ -50,7 +51,7 @@ function buildSearchUrl(
     params.set(key, value);
   }
   const text = params.toString();
-  return text ? `/search?${text}` : '/search';
+  return text ? `${path}?${text}` : path;
 }
 
 export function SearchWorkspace({
@@ -140,7 +141,12 @@ export function SearchWorkspace({
     setLoadAllErrorEdit(null);
     try {
       const response = await fetch(
-        buildSearchUrl(initialQuery, initialFilters, { limit: '50' }),
+        buildSearchUrl(
+          initialQuery,
+          initialFilters,
+          { limit: '50' },
+          '/api/search',
+        ),
         {
           cache: 'no-store',
           headers: { 'x-locale': locale },

@@ -174,14 +174,23 @@ export function extractCodesFromNormalized(
 
   const codes: string[] = [];
   const spans: TextSpan[] = [];
+  const isLatinWord = (token: string) => /^[a-z]+$/.test(token);
+  const isDigits = (token: string) => /^\d+$/.test(token);
+  const overlapsExisting = (start: number, end: number) =>
+    spans.some((span) => start < span.end && end > span.start);
   const addCode = (code: string, start: number, end: number) => {
+    if (code.length < 4 || overlapsExisting(start, end)) return;
     if (!codes.includes(code)) {
       codes.push(code);
     }
     spans.push({ start, end });
   };
-  const isLatinWord = (token: string) => /^[a-z]+$/.test(token);
-  const isDigits = (token: string) => /^\d+$/.test(token);
+  const allowedLetterPart = (candidate: string) =>
+    isLatinWord(candidate) &&
+    candidate.length >= 1 &&
+    candidate.length <= 4 &&
+    !FILLER_WORDS.has(candidate) &&
+    !CODE_COUNTING_WORDS.has(candidate);
 
   let index = 0;
   while (index < tokens.length) {
@@ -193,61 +202,64 @@ export function extractCodesFromNormalized(
       /\d/.test(compact);
 
     if (mixed) {
-      if (compact.length >= 4) {
-        addCode(compact.toUpperCase(), token.start, token.end);
-      }
+      addCode(compact.toUpperCase(), token.start, token.end);
       index += 1;
       continue;
     }
 
-    if (!isLatinWord(token.text) && !isDigits(token.text)) {
+    if (!isDigits(token.text)) {
       index += 1;
       continue;
     }
 
-    const run: typeof tokens = [];
-    let runIndex = index;
-    while (runIndex < tokens.length) {
-      const candidate = tokens[runIndex]!;
-      const lettersOnly = isLatinWord(candidate.text);
-      const digitsOnly = isDigits(candidate.text);
-      if (!lettersOnly && !digitsOnly) break;
-      if (lettersOnly) {
-        if (
-          candidate.text.length < 1 ||
-          candidate.text.length > 4 ||
-          FILLER_WORDS.has(candidate.text) ||
-          CODE_COUNTING_WORDS.has(candidate.text)
-        ) {
-          break;
-        }
-      }
-      run.push(candidate);
-      runIndex += 1;
+    let digitEnd = index;
+    let digitCount = 0;
+    while (digitEnd < tokens.length && isDigits(tokens[digitEnd]!.text)) {
+      digitCount += tokens[digitEnd]!.text.length;
+      digitEnd += 1;
+    }
+    if (digitCount < 3) {
+      index = Math.max(digitEnd, index + 1);
+      continue;
+    }
+    const firstDigit = tokens[index]!;
+    const lastDigit = tokens[digitEnd - 1]!;
+    if (overlapsExisting(firstDigit.start, lastDigit.end)) {
+      index = digitEnd;
+      continue;
     }
 
-    const validRun =
-      run.length >= 2 &&
-      run.some((item) => isLatinWord(item.text)) &&
-      run.some((item) => isDigits(item.text) && item.text.length >= 3) &&
-      run
-        .map((item) => item.text.toUpperCase())
-        .join('')
-        .replace(/[^A-Z0-9]/g, '').length >= 4;
+    let left = index;
+    let leftLetters = 0;
+    while (left > 0) {
+      const candidate = tokens[left - 1]!;
+      if (!allowedLetterPart(candidate.text)) break;
+      if (leftLetters + candidate.text.length > 4) break;
+      if (overlapsExisting(candidate.start, candidate.end)) break;
+      leftLetters += candidate.text.length;
+      left -= 1;
+    }
 
-    if (validRun) {
-      const first = run[0]!;
-      const last = run[run.length - 1]!;
-      const key = run
+    let right = digitEnd - 1;
+    let rightLetters = 0;
+    while (right + 1 < tokens.length) {
+      const candidate = tokens[right + 1]!;
+      if (!allowedLetterPart(candidate.text)) break;
+      if (rightLetters + candidate.text.length > 4) break;
+      if (overlapsExisting(candidate.start, candidate.end)) break;
+      rightLetters += candidate.text.length;
+      right += 1;
+    }
+
+    if (leftLetters + rightLetters > 0) {
+      const runTokens = tokens.slice(left, right + 1);
+      const key = runTokens
         .map((item) => item.text.toUpperCase())
         .join('')
         .replace(/[^A-Z0-9]/g, '');
-      addCode(key, first.start, last.end);
-      index = runIndex;
-      continue;
+      addCode(key, runTokens[0]!.start, runTokens[runTokens.length - 1]!.end);
     }
-
-    index += 1;
+    index = right + 1;
   }
 
   return { codes, spans };
