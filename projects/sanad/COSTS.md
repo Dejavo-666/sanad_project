@@ -56,7 +56,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 61-font-choice | 5 | 0 | 0 | 0.00 | 0.00 | 49 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 62-lesson-media | 9 | 0 | 0 | 0.00 | 0.00 | 196 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 63-lesson-editor | 12 | 0 | 0 | 0.00 | 0.00 | 302 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
-| 64-lesson-pictures | 11 | 107,853,372 | 640,493 | 0.79 | 1.58 | 336 | 38 | 5 | 24 | 38 | 16 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
+| 64-lesson-pictures | 12 | 107,973,372 | 646,493 | 0.79 | 1.58 | 340 | 38 | 6 | 24 | 38 | 16 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 65-lesson-picture-slots | 9 | 39,151,158 | 328,871 | 0.46 | 0.92 | 138 | 41 | 0 | 0 | 51 | 0 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | canada-911-note | 2 | 1,650,000 | 28,000 | 0.00 | 0.00 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | codespaces-setup | 2 | 2,810,000 | 40,000 | 0.00 | 0.00 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
@@ -417,6 +417,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 64-lesson-pictures | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-20T16:43:19Z | 26 |  |  | ~380000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
 | 64-lesson-pictures | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-20 17:46 UTC | 8 | 1 |  | ~150000 | ~9000 |  | Duet credit |  | APPROVED |
 | 64-lesson-pictures | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-20T17:01:08Z | 45 | ~0 | 1 | ~900000 | ~45000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 64-lesson-pictures | 3 |  | Opus reviewer | claude-opus-5-5 | 2026-12-20 18:56 UTC | 4 | 1 |  | ~120000 | ~6000 |  | Duet credit |  | APPROVED |
 | 64-lesson-pictures | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-20T17:51:08Z | 63 | ~3 | 15 | ~600000 | ~15000 |  | Duet credit |  | fix of round 2, recorded as this round |
 | 65-lesson-picture-slots | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~30 | ~0 |  | ~2400000 | ~25000 |  | Duet credit |  | APPROVED |
 | 65-lesson-picture-slots | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 15:12 UTC | 16 | 0.0 |  | 10616448 | 79929 | 0.1287 | DeepSeek API | 0.2575 | finished; checks FAILED |
