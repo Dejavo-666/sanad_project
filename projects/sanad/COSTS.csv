@@ -208,6 +208,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 21-word-list-fix,1,,Opus helper (fix + 2 review fixes),claude-opus-5-5,2026-12-18 12:55 UTC (logged),~75,~5500000,~110000,,,Duet credit,,"word list fixed, merged",CLAUDE-RUNS.csv
 21-word-list-fix,1,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~4,~200000,~8000,,,Duet credit,,changes-required,CLAUDE-RUNS.csv
 21-word-list-fix,2,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~9,~205000,~8000,,,Duet credit,,"changes-required, fixed",CLAUDE-RUNS.csv
+22-skills,1,1,worker,deepseek/deepseek-flash,2026-12-20 07:47 UTC,61,95675601,349930,95313664,0.5502,DeepSeek API,1.1004,finished,running on GitHub
 22-skills+24-global-search,,,Opus brief sharpening,claude-opus-5-5,2026-12-20 04:15 UTC (logged),~25,~4500000,~25000,,,Duet credit,,builder notes added to both BRIEF.md files,CLAUDE-RUNS.csv
 22-skills+24-global-search,,,Opus brief recheck after 21/23 merged,claude-opus-5-5,2026-12-20 05:36 UTC (logged),~6,~1000000,~6000,,,Duet credit,,recheck notes added to both BRIEF.md files,CLAUDE-RUNS.csv
 23-regional,1,,Opus reviewer,claude-opus-5-5,,45,~650000,~30000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md
