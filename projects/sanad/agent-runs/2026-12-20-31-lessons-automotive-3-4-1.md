@@ -21,9 +21,24 @@ Steps taken:
 - Audited all 140 English and 140 Arabic quiz questions after authoring to remove off-topic distractors, balance option lengths, and balance answer positions (`[34, 35, 36, 35]` across indices 0–3; no lesson has 3+ questions where the right answer is strictly longest or strictly shortest in either EN or AR). Fixed a swapped answer key in `auto-reading-factory-manuals` q2 (EN/AR) and a duplicate option in `auto-brake-hydraulics-overview.ar.json` q1.
 
 Checks:
-- Pending run of `bash scripts/agent-quick-check.sh lessons automotive --levels 3-4` after initial commit (results will be recorded here before pushing).
+- `bash scripts/agent-quick-check.sh lessons automotive --levels 3-4`:
+  - `== lesson checker` -> `- lesson checker: passed`
+  - `== academy unit tests` -> `- academy unit tests: FAILED.` (`Test Files  3 failed | 4 passed (7)`, `Tests  11 failed | 56 passed (67)`, `Duration  55.51s`) — all 11 failures were `TestTimeoutError: Test timed out in 5000ms.` (zero assertion errors), all in tests calling `createTestDb()`.
+  - `== change log` -> `Change log: PASSED. 58 file(s) compared with the run log.` / `- change log: passed`
+  - `RESULT: FAILED`
+- `npx tsx scripts/academy/check.ts automotive --levels 3-4`:
+  - `Academy content check: automotive, levels 3, 4`
+  - `PASS: 0 error(s), 0 warning(s).`
+  - `Not written yet: 0 lesson(s).`
+  - `Review sample: 8 lesson(s).` (`auto-ac-refrigerant-rules`, `auto-adas-calibration-awareness`, `auto-automatic-shift-symptoms`, `auto-intermittent-fault-strategy`, `auto-multimeter-voltage-drop` ar, `auto-post-repair-verification` ar, `auto-wheel-bearings-cv-joints`, `auto-wiring-diagram-reading`)
+- Diagnostic re-run `npx vitest run tests/unit/academy --testTimeout=30000 --reporter=verbose` (to rule out assertion failures):
+  - `Test Files  7 passed (7)`
+  - `Tests  67 passed (67)`
+  - `Duration  46.05s`
+  - The 11 previously timed-out tests all passed with durations between 4,644 ms and 8,054 ms (`full-service.test.ts` lines 78, 166, 219, 265; `kit.test.ts` lines 287, 312, 327, 364; `service.test.ts` lines 63, 99, 140).
 
 Anything unfinished, uncertain, or different from the brief:
+- **Not ours to fix (timeouts in academy unit tests):** `vitest.config.ts` uses Vitest's default 5,000 ms timeout, and `createTestDb()` seeds all 184 lesson JSON files (up from 128 before this task) inside each test. Under parallel test-file execution, 11 tests in `tests/unit/academy/{full-service,kit,service}.test.ts` took 4.6–8.1 s and hit the 5,000 ms timeout, though all 67/67 tests pass with `--testTimeout=30000`. Because the `lessons` lane forbids editing code, tests, or config outside `content/academy/`, those test files and `vitest.config.ts` were left untouched; the maintainer/CI may want to raise the timeout or reuse a seeded template DB.
 - No external links were included in any lesson (none are required by the brief, matching the approved level 1–2 Automotive lessons and avoiding broken-link risk).
 - `projects/sanad/product/content/academy/syllabus/automotive.json` was not modified. No issues were found in the level 3–4 syllabus entries.
 - Earlier level 1–2 legacy Automotive lessons were not touched; any warnings printed for them by the full-category checker are pre-existing and out of scope for this task.
