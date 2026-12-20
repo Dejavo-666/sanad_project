@@ -4,7 +4,7 @@
 # run, then one Opus review fixes or approves and merges. No second DeepSeek or Gemini round.
 #
 # Security (the agent works in a fork, and fork pull requests get no secrets): the tester needs the DeepSeek key, so
-# this runs on pull_request_target, which always uses MAIN's copy of this file and of every script it runs. Code
+# this runs from main (workflow_dispatch on main), so it uses MAIN's copy of this file and of every script it runs. Code
 # from the pull request is never run, installed or checked out as a working copy:
 #   gather   no secrets, read-only token: reads the pull request's lesson files from git as plain data (regular files,
 #            lesson .json and run-log .md only, no links) and hands them on as an artifact.
@@ -14,17 +14,16 @@
 #            files and web pages. The key is removed from everything the job hands on.
 #   publish  no model key: saves the findings on main (projects/sanad/agent-tester/) for the Opus review, comments on
 #            the pull request, tells the review queue and rebuilds the cost log. It only writes text.
-# Only for pull requests opened by the agent's account from its own fork (variable AGENT_ACCOUNT, default sanad-agents)
-# on agent/<task> branches (not -content). Automatic once per pull request (opened, reopened or ready for review), and
-# never twice for the same commit: pushes to the branch later (an Opus fix) do not start it again. Start it by hand for a pull request that was open before this
-# existed, or again: Actions > Agent lesson tester > Run workflow, with the pull request's number.
+# Only for pull requests from the agent's own fork (variable AGENT_ACCOUNT, default sanad-agents), opened by the agent
+# or by the owner (by hand or by "Agent PR opener"), on agent/<task> branches (not -content).
+# GitHub blocks pull_request_target in public repositories by default since 2 December 2026, so this starts by
+# workflow_dispatch: "Agent PR opener" (agent-pr-opener.yml, every 30 minutes) starts it once for each open lesson
+# pull request that was never tested; later pushes (an Opus fix) do not start it again, and a commit already tested is
+# never tested twice. Start it by hand, or again: Actions > Agent lesson tester > Run workflow, with the number.
 name: Agent lesson tester
-run-name: Agent lesson tester PR ${{ github.event.pull_request.number || inputs.pr }}
+run-name: Agent lesson tester PR ${{ inputs.pr }}
 
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, ready_for_review]
   workflow_dispatch:
     inputs:
       pr:
@@ -38,7 +37,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: agent-lesson-tester-${{ github.event.pull_request.number || inputs.pr }}
+  group: agent-lesson-tester-${{ inputs.pr }}
   cancel-in-progress: false
 
 env:
@@ -47,14 +46,6 @@ env:
 
 jobs:
   gather:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.pull_request.draft == false &&
-       github.event.pull_request.head.repo.full_name != github.repository &&
-       github.event.pull_request.head.repo.owner.login == (vars.AGENT_ACCOUNT || 'sanad-agents') &&
-       github.event.pull_request.user.login == (vars.AGENT_ACCOUNT || 'sanad-agents') &&
-       startsWith(github.event.pull_request.head.ref, 'agent/') &&
-       !endsWith(github.event.pull_request.head.ref, '-content'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -73,26 +64,26 @@ jobs:
         id: pr
         env:
           GH_TOKEN: ${{ github.token }}
-          IN_PR: ${{ github.event.pull_request.number || inputs.pr }}
+          IN_PR: ${{ inputs.pr }}
           AGENT: ${{ vars.AGENT_ACCOUNT || 'sanad-agents' }}
           AGAIN: ${{ inputs.again }}
         run: |
           [[ "$IN_PR" =~ ^[0-9]{1,6}$ ]] || { echo "Bad pull request number."; exit 1; }
           gh api "repos/$GITHUB_REPOSITORY/pulls/$IN_PR" > "$RUNNER_TEMP/pr.json"
           # The same rules for a manual start as for an automatic one.
-          python3 -I - "$RUNNER_TEMP/pr.json" "$AGENT" "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/pr.env" <<'PY'
+          python3 -I - "$RUNNER_TEMP/pr.json" "$AGENT" "$GITHUB_REPOSITORY" "$GITHUB_REPOSITORY_OWNER" > "$RUNNER_TEMP/pr.env" <<'PY'
           import json, re, sys
-          d = json.load(open(sys.argv[1])); agent = sys.argv[2].lower(); repo = sys.argv[3].lower()
+          d = json.load(open(sys.argv[1])); agent = sys.argv[2].lower(); repo = sys.argv[3].lower(); owner_login = sys.argv[4].lower()
           head = d.get("head") or {}; hrepo = head.get("repo") or {}
           ref, sha = head.get("ref") or "", head.get("sha") or ""
           owner = ((hrepo.get("owner") or {}).get("login") or "").lower()
           author = ((d.get("user") or {}).get("login") or "").lower()
           ok = (d.get("state") == "open" and d.get("draft") is False and (d.get("base") or {}).get("ref") == "main"
-                and owner == agent and author == agent
+                and owner == agent and author in (agent, owner_login)
                 and (hrepo.get("full_name") or "").lower() != repo and re.fullmatch(r"[0-9a-f]{40}", sha)
                 and re.fullmatch(r"agent/[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*", ref) and not ref.endswith("-content"))
           if not ok:
-              sys.exit(f"Not an open lesson pull request from {agent} on an agent/<task> branch: {ref}")
+              sys.exit(f"Not an open lesson pull request from {agent}'s fork on an agent/<task> branch: {ref}")
           print(f"HEAD={sha}\nBRANCH={ref}")
           PY
           cat "$RUNNER_TEMP/pr.env"

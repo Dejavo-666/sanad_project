@@ -1,0 +1,62 @@
+# Agent PR opener (the owner's request of 20 December 2026: "Find a way to automate"). The remote Gemini agent in
+# Antigravity cannot open pull requests on Sanad from its fork (GitHub answers 403), and GitHub now blocks
+# pull_request_target in public repositories by default (2 December 2026), so the change log check and the lesson
+# tester no longer start by themselves. Every 30 minutes this job, with main's own script (scripts/agent-pr-opener.py):
+#   1. opens the missing pull request for every finished agent/<task> branch in the agent's fork (pushed work, a new
+#      run log, quiet for 15 minutes, never had a pull request), with the owner's token (secret AGENT_PR_TOKEN), so
+#      "Agent PR checks" runs on it as on any pull request of the owner's;
+#   2. starts "Agent change log" for each open agent pull request whose newest commit has no change-log status, and
+#      "Agent lesson tester" once for each open lesson pull request that was never tested.
+# Security: nothing from the fork is checked out or run here; the fork is read through GitHub's API as data. The
+# token is used only for the one call that opens a pull request. Start it by hand: Actions > Agent PR opener > Run.
+name: Agent PR opener
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only print what it would do
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/agent-pr-opener.yml
+      - scripts/agent-pr-opener.py
+
+permissions: {}
+
+concurrency:
+  group: agent-pr-opener
+  cancel-in-progress: false
+
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read        # main's script and task folders
+      pull-requests: read   # which pull requests exist
+      statuses: read        # whether the change log was checked
+      actions: write        # starting the change log check and the lesson tester
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Open missing agent pull requests and start their checks
+        env:
+          REPO: ${{ github.repository }}
+          AGENT: ${{ vars.AGENT_ACCOUNT || 'sanad-agents' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          AGENT_PR_TOKEN: ${{ secrets.AGENT_PR_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          MAIN_ROOT: ${{ github.workspace }}
+        run: |
+          # Branch names and run logs come from the fork: no line of them may act as a workflow command.
+          set +e
+          t="$(openssl rand -hex 16)"; echo "::stop-commands::$t"
+          python3 -I scripts/agent-pr-opener.py; code=$?
+          echo "::$t::"; exit "$code"

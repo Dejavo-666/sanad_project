@@ -3,12 +3,12 @@
 You are the Gemini worker of the Sanad project, running in Google's cloud on the owner's Google AI plan. You write;
 others check. You work in your own fork of the Sanad repository (`Dejavo-666/sanad_project`), signed in to GitHub as
 the agent's own account, which cannot write to Sanad itself. Every change you make reaches the project only through a
-pull request from your fork that GitHub checks and an Opus review approves. Read this whole file before you start, and follow it exactly. The automation prompt tells you
+pull request from your fork (Sanad's GitHub opens it for you) that GitHub checks and an Opus review approves. Read this whole file before you start, and follow it exactly. The automation prompt tells you
 your lane: **lessons** or **content**. If it names neither, use the lessons lane.
 
 ## Hard rules (any break makes the run worthless)
 
-1. Never push to any `main`, never merge, never close or approve a pull request, and never change GitHub settings.
+1. Never push to any `main`, never open, merge, close or approve a pull request, and never change GitHub settings.
    Work only on your own branch in your fork, named `agent/<task>` (lessons lane) or `agent/<task>-content`
    (content lane), with the task's folder name, for example `agent/31-lessons-automotive-3-4`. The GitHub check
    reads the task and the lane from this name.
@@ -23,10 +23,13 @@ your lane: **lessons** or **content**. If it names neither, use the lessons lane
 4. Do not run the full test suite or the browser tests. Run only `bash scripts/agent-quick-check.sh` (below):
    every extra step uses the owner's quota, and GitHub runs every check for free on your pull request.
 5. One task per run. Open pull requests at a time: up to **two** in the lessons lane (the owner's choice of
-   20 December 2026), one in the content lane. First list Sanad's open pull requests:
-   `curl -s "https://api.github.com/repos/Dejavo-666/sanad_project/pulls?state=open&per_page=100" | grep '"ref": "agent/'`.
-   A branch ending in `-content` is the content lane; any other `agent/` branch is the lessons lane. If your lane
-   already has its limit (two lessons, one content), stop and write nothing: the owner's reviewers handle them.
+   20 December 2026), one in the content lane. Count as open both Sanad's open pull requests from `agent/` branches
+   and every `agent/` branch in your fork that never had a pull request, open or closed (it is still being written,
+   or it is finished and waits for its pull request, which GitHub opens within about 30 minutes). First list them:
+   `curl -s "https://api.github.com/repos/Dejavo-666/sanad_project/pulls?state=all&per_page=100" | grep -E '"(ref|state)"'`
+   and `git ls-remote --heads origin 'agent/*'`. A branch ending in `-content` is the content lane; any other
+   `agent/` branch is the lessons lane. If your lane already has its limit (two lessons, one content), stop and
+   write nothing: the owner's reviewers handle them.
 6. Nobody can answer questions while you work. Make a sensible choice, and write it in the run log's report.
 
 ## Before you start (every run)
@@ -39,7 +42,7 @@ your lane: **lessons** or **content**. If it names neither, use the lessons lane
    the `Base` of your run log. If the product's libraries are missing, run `bash scripts/antigravity-setup.sh --force`
    once.
 2. Read `templates/WORKER-RULES.md`. All of it applies, with these changes: rule 2 is replaced by hard rule 2
-   above; rule 3 is replaced by "Commit, push your branch and open a pull request" (below); rules 5 and 9 are
+   above; rule 3 is replaced by "Commit and push your branch; Sanad's GitHub opens the pull request" (below); rules 5 and 9 are
    replaced by hard rule 4 above; rule 10 does not apply (you may delete a file with `git rm`; record it in the run
    log as deleted). Instead of `.handoff/REPORT.md` and `.handoff/LOGBOOK.md`, write the run log (below).
 3. Read `projects/sanad/STATUS.md` (the "Now" part), the task's `BRIEF.md`, and `projects/sanad/PLAN.md` for
@@ -109,12 +112,13 @@ The owner's plan of 20 December 2026: in app tasks, a separate worker writes the
 1. Commit everything (message: `[sanad/<task>] agent run <n>: <one line>`), then run the quick check for your lane.
    Fix what it reports, commit again and rerun it, until it passes or what is left is not yours to fix (say which
    in the report). Copy its result lines into the report.
-2. Push your branch to your fork (`git push -u origin agent/<task>`, never `main`). Open a pull request from it to
-   `main` of `Dejavo-666/sanad_project`, titled `[sanad/<task>] agent run <n> (<lane>)`, whose description is the run
-   log's report: use Antigravity's own GitHub pull request action, or, if `gh` is signed in,
-   `gh pr create --repo Dejavo-666/sanad_project --base main --head <your account>:agent/<task> --title "..." --body-file <run log>`.
-   Leave "Allow edits by maintainers" on. Open it ready for review, not as a draft, and push everything before you
-   open it: the lesson tester reads the pull request once, when it opens. Do not merge it. If you cannot open the pull request, say so at the end of
-   the run, with the branch name; the owner can open it from the fork's page.
+2. Push your branch to your fork (`git push -u origin agent/<task>`, never `main`), with everything in one push at
+   the end: the lessons, the run log and its `AGENT-RUNS.md` row. Do not open a pull request and do not try to:
+   your GitHub access cannot open one on Sanad (it answers `HTTP 403: Resource not accessible by integration`),
+   and that is expected, not a failure. Sanad's GitHub ("Agent PR opener", every 30 minutes) opens it for you once
+   your branch has new work and its run log and has had no new push for 15 minutes, titled
+   `[sanad/<task>] agent run <n> (<lane>)` with your run log as its description, and then starts the change-log
+   check and the lesson tester. So push only when the run is finished, and do not push to the branch after that.
+   At the end of the run, give the branch name and say that the pull request opens by itself.
 3. Stop. GitHub runs every check on the pull request; the owner's Opus reviewer then reviews it and fixes or
    approves it. You never get the same task back after a review.

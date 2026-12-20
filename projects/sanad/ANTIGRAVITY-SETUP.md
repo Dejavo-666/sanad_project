@@ -12,14 +12,19 @@ task 25 on: it writes user-facing text and examples while DeepSeek writes the co
    access to Sanad, so it cannot push to Sanad's main or any Sanad branch, and it cannot reach the repository's
    secrets (the DeepSeek and OpenCode keys): workflows of a pull request from a fork get none.
 3. It works on a branch named `agent/<task>` (or `agent/<task>-content`), runs only the quick check
-   (`scripts/agent-quick-check.sh`), writes a run log, and opens a pull request to Sanad's main.
+   (`scripts/agent-quick-check.sh`), writes a run log, and pushes the branch to its fork. It cannot open a pull
+   request on Sanad (GitHub answers 403), so Sanad's GitHub opens it: "Agent PR opener"
+   (`.github/workflows/agent-pr-opener.yml`, every 30 minutes) opens the pull request for each finished branch (new
+   work, a new run log, no push for 15 minutes, never had a pull request) with the owner's token, then starts the
+   checks below. It never checks out or runs anything from the fork; it reads it through GitHub's API as data.
 4. Every run log lists each file it added, changed or deleted, with what changed and why:
    [agent-runs/](agent-runs/), one file per run, and one row per run in [AGENT-RUNS.md](AGENT-RUNS.md).
-5. On the pull request, GitHub runs two checks. "Agent change log" always uses main's own copy, so a pull request
+5. On the pull request, GitHub runs two checks. "Agent change log" (started by the opener for each new commit of the
+   pull request, shown on it as a status) always uses main's own copy, so a pull request
    cannot change it: the log must match the real changes, and only the lane's area may change (lessons: the academy
    content only; content lane: only the files its CONTENT-BRIEF.md on main lists). "Agent PR checks" runs every
    product check, browser tests on phone, tablet and desktop included. Both are free, because the repository is public.
-6. On a lesson pull request, the DeepSeek lesson tester ("Agent lesson tester") also runs: it reads the changed
+6. On a lesson pull request, the DeepSeek lesson tester ("Agent lesson tester", started once by the opener) also runs: it reads the changed
    lessons, answers the quizzes blind, checks facts, steps, safety wording, Arabic against English and links online,
    and writes findings and draft edits. It changes nothing. See "The lesson tester" below.
 7. An Opus review in Claude Duet then reviews the pull request, judges the tester's findings, fixes or approves it,
@@ -41,13 +46,21 @@ check; the long browser tests run on GitHub.
    make a second automation with the same prompt at the other time). Model: Gemini 4 Neon, effort High, for lessons (the owner's choice of 20 December 2026). Prompt (copy as is,
    the same for both):
    `Read .agents/REMOTE-AGENT.md in the sanad_project repository and follow it exactly. Lane: lessons.`
-   Each run writes one lesson task and opens one pull request; a run that finds two lesson pull requests still
-   open stops at once and writes nothing, so two runs a day keep up to two going.
+   Each run writes one lesson task and pushes one branch (Sanad's GitHub opens its pull request); a run that finds
+   two lesson pull requests or unfinished branches stops at once and writes nothing, so two runs a day keep up to two going.
 5. Let it make its test run with the "Request Review" setting, and approve only these commands: git, curl, node,
-   npm ci, npx, bash scripts/antigravity-setup.sh, bash scripts/agent-quick-check.sh, and gh pr create if it asks.
+   npm ci, npx, bash scripts/antigravity-setup.sh and bash scripts/agent-quick-check.sh.
    Then turn the automation on (it starts paused).
-6. On its first pull request, GitHub asks you to approve the checks of a new contributor: tap "Approve and run
-   workflows". After its first pull request is merged, GitHub stops asking.
+6. Let Sanad's GitHub open the agent's pull requests (once, about two minutes; added 20 December 2026). Signed in
+   as yourself (Dejavo-666), on GitHub: Settings (your account's, top right picture) > Developer settings >
+   Personal access tokens > Fine-grained tokens > Generate new token. Name it `Sanad agent PR opener`, pick an
+   expiry (it stops when it expires; make a new one then), Repository access: Only select repositories >
+   `sanad_project`, Permissions: Repository permissions > Pull requests: Read and write (nothing else). Generate it,
+   copy it, then in sanad_project: Settings > Secrets and variables > Actions > New repository secret, name
+   `AGENT_PR_TOKEN`, paste, Add secret. The agent's pull requests are then opened in your name, so GitHub runs their
+   checks without asking you to approve a new contributor. Until the secret is set, the opener only lists the
+   finished branches (Actions > Agent PR opener, the run's summary), each with its link to open it by hand, and
+   still starts the change-log check and the tester on pull requests you open.
 
 ## Not done yet
 
@@ -55,6 +68,8 @@ check; the long browser tests run on GitHub.
   pull request's own copy of its workflow file, and only the first (which always uses main's copy) proves the
   branch did not change it. The Opus review checks both.
 - "Agent change log" reads the pull request without signing in, which works while the repository is public.
+- The opener runs on a schedule; GitHub can start scheduled runs some minutes late, and pauses scheduled workflows of
+  a public repository after 60 days with no commits (not a risk while the project is active).
 - Never name a task so that it ends in `-content`: the branch name `agent/<task>-content` means the content lane.
 
 - A merged agent pull request is recorded in the task's records by the orchestrator, not by `wf.sh` itself.
@@ -68,8 +83,10 @@ The flow for an agent lesson: Gemini writes it, the DeepSeek lesson tester check
   lessons the pull request changed (main's other lessons are there for context), answers the quizzes blind, checks
   facts and links online (does the link open the right page, not a home page), and writes `FINDINGS.md` and draft
   edits. It runs no command and writes no lesson.
-- When: by itself once per pull request, when the agent opens it (or reopens it, or marks a draft ready). A later
-  push to the branch, such as the Opus fix, does not start it again. By hand, for a pull request that was open
+- When: once per pull request, started by "Agent PR opener" (within about 30 minutes of the pull request opening,
+  also for one opened by hand). GitHub blocks `pull_request_target` in public repositories by default since 2
+  December 2026, so nothing starts it on the pull request's own events. A later push to the branch, such as the
+  Opus fix, does not start it again. By hand, for a pull request that was open
   before the tester existed or to run it again: on GitHub, Actions > Agent lesson tester > Run workflow, and type the
   pull request's number. Only open lesson pull requests from the agent's account on `agent/<task>` branches are
   tested, either way.
@@ -79,13 +96,13 @@ The flow for an agent lesson: Gemini writes it, the DeepSeek lesson tester check
 - Its verdict (PASS or FAIL) sends nothing back. The Opus review judges every problem and draft, applies what is
   right, checks what the tester could not, and approves.
 - Security: the agent's pull requests come from a fork, and GitHub gives fork pull requests no secrets, on purpose.
-  The tester needs the DeepSeek key, so it runs on `pull_request_target`, which always uses main's own copy of the
-  workflow and its scripts; nothing from the pull request is run, installed or checked out as a working copy. One
+  The tester needs the DeepSeek key, so it runs from main (started by workflow_dispatch on main), with main's own
+  copy of the workflow and its scripts; nothing from the pull request is run, installed or checked out as a working copy. One
   job, with no secrets, reads the pull request's lesson files out of git as plain data (regular files only, lesson
   `.json` and the run log only, no links). A second job, the only one with the key, runs OpenCode with main's
   `opencode-agent-tester.json`: deny by default, no commands, no files outside its own folder, no formatters or
   language servers, edits to its two reports only, web pages allowed; the lesson folder is read-only, and the key is
-  removed from everything it hands on. Only pull requests opened by the agent's account from its fork are tested,
+  removed from everything it hands on. Only pull requests from the agent's fork (opened by the agent or the owner) are tested,
   and each commit once. A third job, with no model key, saves the findings and comments. Details at the top of
   `.github/workflows/agent-lesson-tester.yml`.
 - The agent's account name is `sanad-agents`. If it changes, set the repository variable `AGENT_ACCOUNT` (Settings >
