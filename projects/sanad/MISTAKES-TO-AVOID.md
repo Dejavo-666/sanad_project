@@ -126,3 +126,4 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - Every new per-user rate-limit key must be deleted in the module's user-data delete hook and checked in the every-table test. [23]
 - A wording change made by find-and-replace across a content file must be reread in every place it landed: it can split a phrase ("للوحة من الأمام مباشرة البيانات") or carry the wrong meaning into another item ("before and after cleaning" in a watering task). [21]
 - When a regex is tightened (word boundary, distance limit), rerun the cases the old version caught, plurals included, so the fix does not quietly drop them. [21]
+- A reviewer that asks for changes must not also push its own fix commit: the workflow records it as a separate fix round and uses up one of the three Opus fixes. [21]
