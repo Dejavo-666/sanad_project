@@ -79,7 +79,7 @@ ok "other GitHub models run no command" 'grep -q "CANNOT RUN ANY COMMAND" projec
 ok "wf-check settings differ only by wf-check" '[ "$(diff scripts/workers/opencode.json scripts/workers/opencode-checks.json | grep "^[<>]" | grep -cv -e "git --version" -e "wf-check")" = 0 ]'
 ok "wf-check is allowed only in its own settings" 'grep -q "\"wf-check\": \"allow\"" scripts/workers/opencode-checks.json && ! grep -q wf-check scripts/workers/opencode.json'
 ok "DeepSeek tester on GitHub may run wf-check" 'grep -qx TESTER_CHECKS=yes .wt/demo-09-i/.handoff/job.env && grep -qx TESTER_CHECKS=no .wt/demo-10-j/.handoff/job.env'
-ok "loop: new rounds get 2 worker attempts and no stronger try" 'grep -qx ESCALATE_AFTER=2 .wt/demo-09-i/.handoff/job.env && ! grep -q "^ESCALATE=" .wt/demo-09-i/.handoff/job.env'
+ok "loop: new rounds build once and the tester fixes (TESTER_FIXES=yes)" 'grep -qx ESCALATE_AFTER=1 .wt/demo-09-i/.handoff/job.env && grep -qx TESTER_FIX=yes .wt/demo-09-i/.handoff/job.env && ! grep -q "^ESCALATE=" .wt/demo-09-i/.handoff/job.env'
 # The GitHub loop's next step (the owner's rule of 18 December 2026: 2 worker attempts, then the review; a stronger
 # model's try only for a round with ESCALATE). A local bare repo stands in for GitHub, and a stub for gh.
 lp="$T/.wt/loop"; mkdir -p "$lp/in/worker" "$lp/in/checks" "$lp/bin"; printf '#!/bin/sh\nexit 0\n' > "$lp/bin/gh"; chmod +x "$lp/bin/gh"
@@ -93,6 +93,17 @@ ok "loop: a failed 1st attempt gets a 2nd" '[ "$(loopnext 1 "ESCALATE_AFTER=2\n"
 ok "loop: a failed 2nd attempt goes to the review" '[ "$(loopnext 2 "ESCALATE_AFTER=2\n")" = final ]'
 ok "loop: with ESCALATE the 3rd try is the stronger model" '[ "$(loopnext 2 "ESCALATE_AFTER=2\nESCALATE=opencode-go/grok-4.7\n")" = continued ] && git --git-dir="$lp/o.git" show cloud/demo/09-i/r1-a3/start:.handoff/job.env | grep -qx MODEL=opencode-go/grok-4.7'
 ok "loop: older rounds keep 3 attempts" '[ "$(loopnext 2 "")" = continued ]'
+# The owner's rule of 20 December 2026: one build; if it fails, the senior tester fixes the code (PHASE=testerfix,
+# branch rN-a2t, no worker run), then the review whatever the result. No fresh tester pass any more.
+tf="ESCALATE_AFTER=1\nTESTER_FIX=yes\nTESTER=deepseek/deepseek-flash\nTESTER_MODE=tests\nTESTER_CHECKS=yes\n"
+ok "tester fix: a failed build goes to the tester's fix step, not to a 2nd worker try" '[ "$(loopnext 1 "$tf")" = continued ] && b=cloud/demo/09-i/r1-a2t/start && j="$(git --git-dir="$lp/o.git" show $b:.handoff/job.env)" && grep -qx WORKER=done <<< "$j" && grep -qx PHASE=testerfix <<< "$j" && grep -qx ATTEMPT=2 <<< "$j"'
+ok "tester fix: it gets its own hand-off note, the build's checks and report, and the worker's prompt unchanged" 'b=cloud/demo/09-i/r1-a2t/start; git --git-dir="$lp/o.git" show $b:.handoff/FIX-NOTE.md | grep -q "YOU FIX IT" && for f in LAST-CHECKS.md REPORT.md LOGBOOK.md CHANGED.txt; do git --git-dir="$lp/o.git" cat-file -e $b:.handoff/$f || exit 1; done && ! git --git-dir="$lp/o.git" show $b:.handoff/PROMPT.md | grep -q "auto:begin" && git --git-dir="$lp/o.git" show $b:.handoff/HISTORY.md | grep -q "attempt 1 .*Next: testerfix"'
+ok "tester fix: after it, the review comes, pass or fail" '[ "$(loopnext 2 "${tf}WORKER=done\nPHASE=testerfix\n")" = final ]'
+ok "tester fix: a round with no tester goes from a failed build to the review" '[ "$(loopnext 1 "ESCALATE_AFTER=1\nTESTER_FIX=yes\n")" = final ]'
+echo "RESULT: PASSED" > "$lp/in/checks/PRECHECK.md"
+ok "tester fix: a build that passed goes straight to the review" '[ "$(loopnext 1 "$tf")" = final ]'
+ok "loop: a passed 2nd attempt of an old round goes to the review (the fresh pass is gone)" '[ "$(loopnext 2 "ESCALATE_AFTER=2\nTESTER=deepseek/deepseek-flash\nTESTER_MODE=tests\n")" = final ]'
+echo "RESULT: FAILED" > "$lp/in/checks/PRECHECK.md"
 ok "tester rules cover both cases" 'grep -q "^## Running the checks" templates/TESTER-RULES.md && grep -q "^## When you cannot run the checks" templates/TESTER-RULES.md'
 # Report-only tester (academy lessons): the worker runs here, the tester and the checks on GitHub (a local bare repo here).
 git init -q --bare "$T/.wt/remote.git" && git remote add origin "$T/.wt/remote.git"
@@ -119,6 +130,10 @@ printf '# Automatic checks, round 1\n\nQUICK CHECK AFTER THE FRESH PASS (the own
 ok "fresh pass quick check: the review is told to run the full checks once" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "FULL CHECKS BEFORE YOU APPROVE" <<< "$out" && grep -q "after the full checks named above" <<< "$out" && ! grep -q "Do not run the checks again" <<< "$out"'
 cp "$T/pc.bak" projects/demo/tasks/11-k/round-1/PRECHECK.md
 ok "a full GitHub run keeps the review's old wording" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "Do not run the checks again unless you change code" <<< "$out" && grep -q "without re-running the checks" <<< "$out" && ! grep -q "FULL CHECKS BEFORE YOU APPROVE" <<< "$out"'
+echo "# Tester fix guard" > projects/demo/tasks/11-k/round-1/TESTER-GUARD.md
+ok "tester fix: the review is told to do the guard check" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "^   TESTER FIX" <<< "$out" && grep -q "GUARD CHECK (required" <<< "$out" && grep -q "git -C .wt/demo-11-k rev-parse HEAD:<path>" <<< "$out" && grep -q "the senior tester its one fix run" <<< "$out"'
+rm projects/demo/tasks/11-k/round-1/TESTER-GUARD.md
+ok "no tester fix: no guard check wording" '! bash scripts/cloud-review.sh send demo 11-k | grep -q "GUARD CHECK"'
 # The owner's rule of 20 December 2026: the review of an app task fixes its own findings; OLD-REVIEW-FLOW keeps the old flow.
 ok "app task: the reviewer is told to fix its own findings and run the full checks once" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "^5\. REVIEWER FIXES ITS OWN FINDINGS" <<< "$out" && grep -q "fix what you find yourself" <<< "$out" && grep -q "run the FULL checks once" <<< "$out" && ! grep -q "use VERDICT: CHANGES REQUIRED and turn each" <<< "$out"'
 touch projects/demo/tasks/11-k/OLD-REVIEW-FLOW
@@ -218,49 +233,19 @@ printf '{"url": "https://emergency-source.invalid/page"}\n' > "$sl/p/content/saf
 no "habits: safety-links fails on a safety link that does not open" 'node scripts/habit-checks.mjs safety-links "$sl/p" > "$sl/out" 2>&1'
 ok "habits: the dead safety link is named" 'grep -q "^habit: content/safety/e.json:1: https://emergency-source.invalid/page does not open" "$sl/out"'
 
-# Checks after a fresh tester pass (the owner's rule, 20 December 2026): quick when the diff holds test files only.
-ck="$T/.wt/ck"; pp=projects/demo/product; tf="$pp/tests/unit/senior/09-i"; mkdir -p "$ck"
-( cd "$ck" && git init -q && mkdir -p $pp/src $tf $pp/tests/unit/stubs && echo a > $pp/src/a.ts && echo 'it("a",()=>{})' > $tf/a.test.ts &&
-  git add -A && git commit -qm base && git tag base &&
-  mkdir .handoff && printf 'P=demo\nT=09-i\nROUND=1\nPRODUCT=projects/demo/product\nWORKER=done\nPHASE=fresh\n' > .handoff/job.env &&
-  git add -A && git commit -qm start && git tag fresh && sed -i '/^PHASE=/d' .handoff/job.env && git commit -qam plain && git tag plain
-  mk() { git checkout -q base && eval "$2" && git add -A && git commit -q --allow-empty -m "$1" && git tag "$1"; }
-  mk tests "echo 'it(\"b\",()=>{})' > $tf/fresh-b.test.ts && echo 'it(\"a2\",()=>{})' >> $tf/a.test.ts"
-  mk src "echo 'it(\"b\",()=>{})' > $tf/fresh-b.test.ts && echo b >> $pp/src/a.ts"
-  mk e2e "mkdir -p $pp/tests/e2e && echo x > $pp/tests/e2e/fresh-c.spec.ts"
-  mk helper "echo x > $tf/helpers.ts && echo 'it(\"d\",()=>{})' > $tf/fresh-d.test.ts"
-  mk shared "echo x > $pp/tests/unit/stubs/shared.ts && echo 'it(\"d\",()=>{})' > $tf/fresh-d.test.ts"
-  mk deleted "git rm -q $tf/a.test.ts"
-  mk none "true" ) >/dev/null 2>&1
-kind() { bash scripts/github-round.sh checks-kind "$ck" "$(git -C "$ck" rev-parse "$1")" "$(git -C "$ck" rev-parse "$2")" "${3:-success}"; }
-ok "fresh checks: tests only means quick, with every added or changed test" 'o="$(kind fresh tests)"; grep -qx kind=quick <<< "$o" && grep -qx "unit=tests/unit/senior/09-i/a.test.ts tests/unit/senior/09-i/fresh-b.test.ts" <<< "$o" && grep -qx e2e= <<< "$o"'
-ok "fresh checks: a changed app file means the full checks" 'o="$(kind fresh src)"; grep -qx kind=full <<< "$o" && grep -q "not a test file: projects/demo/product/src/a.ts" <<< "$o"'
-ok "fresh checks: browser tests go to the browser list" 'o="$(kind fresh e2e)"; grep -qx kind=quick <<< "$o" && grep -qx "e2e=tests/e2e/fresh-c.spec.ts" <<< "$o" && grep -qx unit= <<< "$o"'
-ok "fresh checks: a helper in the tester folder runs all its tests" 'o="$(kind fresh helper)"; grep -qx kind=quick <<< "$o" && grep -qx "unit=tests/unit/senior/09-i/" <<< "$o"'
-ok "fresh checks: a shared test helper outside its folder means the full checks" 'grep -qx kind=full <<< "$(kind fresh shared)"'
-ok "fresh checks: a deleted test means the full checks" 'grep -qx kind=full <<< "$(kind fresh deleted)"'
-ok "fresh checks: no new tests is a quick typecheck and lint" 'o="$(kind fresh none)"; grep -qx kind=quick <<< "$o" && grep -qx unit= <<< "$o" && grep -qx e2e= <<< "$o"'
-ok "fresh checks: not a fresh pass means the full checks" 'grep -qx "reason=not a fresh tester pass" <<< "$(kind plain tests)"'
-ok "fresh checks: a tester that did not finish means the full checks" 'grep -qx kind=full <<< "$(kind fresh tests failure)"'
-# The quick run itself: typecheck, lint and only the named tests; no build, no other tests.
+# The checks run: the full suite with every browser test.
 qc="$T/.wt/qc"; mkdir -p "$qc/projects/demo/product/node_modules" "$qc/bin"; qp="$qc/projects/demo/product"
 printf 'echo "$*" >> "$(dirname "$0")/ran.log"\n' > "$qp/log.sh"; echo 'export default {}' > "$qp/playwright.config.ts"
 echo '{"scripts":{"typecheck":"sh log.sh typecheck","lint":"sh log.sh lint","test":"sh log.sh test","build":"sh log.sh build","e2e":"sh log.sh e2e"}}' > "$qp/package.json"
 printf '#!/bin/sh\necho "npx $*" >> ran.log\n' > "$qc/bin/npx"; chmod +x "$qc/bin/npx"
 qrun() { rm -f "$qp/ran.log"; rm -rf "$qc/out"; PATH="$qc/bin:$PATH" WF_SKIP_INSTALL=1 WF_E2E=1 "$@" bash scripts/wf.sh ci-checks "$qp" "$qc/out" 1 >/dev/null 2>&1; }
-ok "fresh checks: the quick run is typecheck, lint and only the named tests" 'qrun env WF_QUICK_AFTER_FRESH=1 WF_QUICK_TESTS="tests/unit/x.test.ts" WF_QUICK_E2E="tests/e2e/y.spec.ts"; [ "$(cat "$qp/ran.log")" = "typecheck
-lint
-test tests/unit/x.test.ts
-npx playwright test -c .wf-e2e.config.ts tests/e2e/y.spec.ts" ] && grep -q "^QUICK CHECK AFTER THE FRESH PASS" "$qc/out/PRECHECK.md" && grep -qx "RESULT: PASSED" "$qc/out/PRECHECK.md"'
-ok "fresh checks: with no new tests the quick run is typecheck and lint" 'qrun env WF_QUICK_AFTER_FRESH=1; [ "$(cat "$qp/ran.log")" = "typecheck
-lint" ]'
-ok "fresh checks: otherwise the full checks with every browser test, as before" 'qrun env; [ "$(cat "$qp/ran.log")" = "typecheck
+ok "checks: the full checks run every browser test" 'qrun env; [ "$(cat "$qp/ran.log")" = "typecheck
 lint
 test
 build
 npx playwright test -c .wf-e2e.config.ts" ] && ! grep -q "^QUICK CHECK" "$qc/out/PRECHECK.md"'
-ok "fresh checks: the workflow runs the quick checks only when chosen, and the full ones otherwise or after a failure" 'w=.github/workflows/opencode-round.yml; grep -q "if: steps.kind.outputs.kind == '"'"'quick'"'"'" $w && grep -q "if: steps.kind.outputs.kind != '"'"'quick'"'"' || steps.quick.outputs.passed != '"'"'yes'"'"'" $w && grep -q "checks-kind" $w'
-ok "fresh checks: the cost log names which checks ran" 'python3 -c "import sys; sys.path.insert(0, \"scripts\"); import costs as c; q=\"Quick checks (the fresh pass added only tests)\"; f=\"Run the product'"'"'s checks\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"success\"}, {\"name\": f, \"conclusion\": \"skipped\"}]) == \"quick\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"failure\"}, {\"name\": f, \"conclusion\": \"success\"}]) == \"quick, then full\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"skipped\"}, {\"name\": f, \"conclusion\": \"success\"}]) == \"full\"; assert c.checks_variant([]) == \"full\"" && grep -q "name: Quick checks (the fresh pass added only tests)" .github/workflows/opencode-round.yml && grep -q "name: Run the product'"'"'s checks" .github/workflows/opencode-round.yml'
+ok "checks: the workflow always runs the full checks (the fresh pass and its quick check are gone)" 'w=.github/workflows/opencode-round.yml; ! grep -qiE "quick|checks-kind" $w && grep -q "name: Run the product'"'"'s checks" $w && ! grep -q "WF_QUICK_AFTER_FRESH" scripts/wf.sh'
+ok "cost log: older rounds still show which checks ran" 'python3 -c "import sys; sys.path.insert(0, \"scripts\"); import costs as c; q=\"Quick checks (the fresh pass added only tests)\"; f=\"Run the product'"'"'s checks\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"success\"}, {\"name\": f, \"conclusion\": \"skipped\"}]) == \"quick\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"failure\"}, {\"name\": f, \"conclusion\": \"success\"}]) == \"quick, then full\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"skipped\"}, {\"name\": f, \"conclusion\": \"success\"}]) == \"full\"; assert c.checks_variant([]) == \"full\"" && grep -q "name: Run the product'"'"'s checks" .github/workflows/opencode-round.yml'
 
 # A review that fixed its own findings with a larger fix: the fix becomes a BY-REVIEWER round (Opus fix 1) for a lean
 # re-review, and its cost stays on the review's row (the owner's rule of 20 December 2026).
@@ -277,6 +262,38 @@ git init -q --bare "$T/.wt/remote2.git" && git remote add origin "$T/.wt/remote2
 ok "own larger fix: the next review is a lean re-review of the fix" 'out="$(bash scripts/cloud-review.sh send demo 12-l)"; grep -q "LEAN RE-REVIEW" <<< "$out" && grep -q "git diff $(git rev-parse --short "$fx^") HEAD" <<< "$out" && ! grep -q "REVIEWER FIXES ITS OWN" <<< "$out"'
 git remote remove origin
 ok "own larger fix: the cost log shows it with no tokens of its own" 'python3 scripts/costs.py projects/demo >/dev/null && grep "^12-l,2," projects/demo/COSTS.csv | grep -q "Opus reviewer'"'"'s own fix"'
+
+# The tester's fix step (the owner's rule, 20 December 2026): a stub tester bends its locked tests, a check setting
+# and a worker test, fixes the code and adds a test. The guard puts back what it may not change and lists the rest.
+tg="$T/.wt/tfix"; tp=projects/demo/product; ts=$tp/tests/unit/senior/14-n; mkdir -p "$tg/tools/scripts/workers" "$tg/tools/templates" "$tg/bin" "$tg/win" "$tg/rt"
+cp templates/TESTER-CODEFIX-RULES.md "$tg/tools/templates/"; printf '#!/bin/bash\nexit 0\n' > "$tg/bin/opencode"; chmod +x "$tg/bin/opencode"
+cat > "$tg/tools/scripts/workers/opencode.sh" <<'M'
+S=projects/demo/product/tests/unit/senior/14-n
+echo 'it("loosened", () => {})' >> $S/a.test.ts; rm $S/b.test.ts; echo 'it("new", () => { expect(1).toBe(1) })' > $S/fix-1.test.ts
+echo fixed >> projects/demo/product/src/a.ts; sed -i '/expect(2)/d' projects/demo/product/tests/unit/w.test.ts
+echo '// exclude senior' >> projects/demo/product/vitest.config.ts; echo x > outside.txt
+echo "# Senior tester fix" > .handoff/FINDINGS.md
+M
+( mkdir -p "$tg/wt" && cd "$tg/wt" && git init -q && mkdir -p $tp/src $tp/tests/unit $ts && echo a > $tp/src/a.ts && echo 'export default {}' > $tp/vitest.config.ts &&
+  printf 'it("w", () => {\n  expect(1).toBe(1)\n  expect(2).toBe(2)\n})\n' > $tp/tests/unit/w.test.ts && git add -A && git commit -qm base &&
+  echo 'it("a", () => { expect(f()).toBe(1) })' > $ts/a.test.ts && echo 'it("b", () => { expect(g()).toBe(2) })' > $ts/b.test.ts && git add -A && git commit -qm build &&
+  git rev-parse HEAD > "$tg/win/WORK" && mkdir .handoff && echo "# worker prompt" > .handoff/PROMPT.md && echo "# THE BUILD FAILED ITS CHECKS: YOU FIX IT" > .handoff/FIX-NOTE.md &&
+  echo "# findings on the build" > .handoff/LAST-FINDINGS.md && echo r > "$tg/win/REPORT.md" &&
+  printf 'P=demo\nT=14-n\nROUND=1\nPRODUCT=projects/demo/product\nVARIANT=\nTIMEOUT=60\nTESTER=x/y\nTESTER_VARIANT=\nTESTER_DIR=tests/unit/senior\nTESTER_CHECKS=no\nTESTER_MODE=tests\nWORKER=done\nPHASE=testerfix\nATTEMPT=2\n' > .handoff/job.env &&
+  git add -A && git commit -qm start ) >/dev/null 2>&1
+build="$(cat "$tg/win/WORK")"
+PATH="$tg/bin:$PATH" OPENCODE_API_KEY=test RUNNER_TEMP="$tg/rt" bash scripts/github-round.sh tester "$tg/tools" "$tg/wt" "$tg/win" "$tg/out" >/dev/null 2>&1
+tres="$(cat "$tg/out/WORK" 2>/dev/null)"; tshow() { git -C "$tg/wt" show "$tres:$1"; }
+ok "tester fix guard: its changed and deleted earlier tests are put back" '[ "$tres" != "$build" ] && [ "$(tshow $ts/a.test.ts)" = "$(git -C "$tg/wt" show $build:$ts/a.test.ts)" ] && [ "$(tshow $ts/b.test.ts)" = "$(git -C "$tg/wt" show $build:$ts/b.test.ts)" ]'
+ok "tester fix guard: check settings put back, outside files thrown away" '[ "$(tshow $tp/vitest.config.ts)" = "export default {}" ] && ! git -C "$tg/wt" cat-file -e "$tres:outside.txt" 2>/dev/null'
+ok "tester fix guard: the code fix, a new test and the worker-test change are kept" 'tshow $tp/src/a.ts | grep -qx fixed && tshow $ts/fix-1.test.ts | grep -q new && ! tshow $tp/tests/unit/w.test.ts | grep -q "expect(2)"'
+ok "tester fix guard: TESTER-GUARD.md lists the locked ids, what was put back and the weakened worker test" 'g="$tg/out/TESTER-GUARD.md"; grep -q "^- \`$ts/a.test.ts\` $(git -C "$tg/wt" rev-parse $build:$ts/a.test.ts)$" $g && grep -qx -- "- $ts/b.test.ts" $g && grep -qx -- "- $tp/vitest.config.ts" $g && grep -qx -- "- outside.txt" $g && grep -q "^- $tp/tests/unit/w.test.ts: 1 assertion line(s) and 0 test(s) removed" $g && grep -qx -- "- $ts/fix-1.test.ts" $g && grep -qx -- "- $tp/src/a.ts" $g'
+ok "tester fix: its prompt has the fix rules, the locked list and the hand-off note; its log names the fix step" 'p="$tg/out/TESTER-PROMPT.md"; grep -q "^# You are the senior tester, now fixing the work" $p && grep -q "LOCKED" $p && grep -qx -- "- $ts/b.test.ts" $p && grep -q "YOU FIX IT" $p && grep -q "^Senior tester (fixing): opencode" "$tg/out/TESTER.log" && [ -s "$tg/out/FINDINGS-BEFORE-FIX.md" ] && [ -s "$tg/out/FINDINGS.md" ]'
+ok "tester fix: the cost log names the fix step" 'python3 -c "import sys; sys.path.insert(0, \"scripts\"); import costs as c; r=c.parse_log(\"Senior tester (fixing): opencode  Model: deepseek/deepseek-flash  Started on GitHub: 2026-12-20 10:00 UTC\nFinished on GitHub: 2026-12-20 10:40 UTC  Exit code: 0\nRESULT: PASSED\n\", \"14-n\", \"1\", \"x\"); assert r[0][\"role\"] == \"tester (fixing)\" and r[0][\"minutes\"] == \"40\", r; assert c.ATTEMPT_KIND[\"t\"] == \" (tester fix)\" and \"tester (fixing)\" in c.TESTER_ROLES"'
+# A task with OLD-LOOP keeps the old loop (rounds started before the owner's rule of 20 December 2026: tasks 24 and 64).
+task 13-m MODE-PLAIN; echo opencode-go/deepseek-v4.1-flash > projects/demo/tasks/13-m/SENIOR-TESTER; touch projects/demo/tasks/13-m/OLD-LOOP
+$W work demo 13-m --worker opencode --model opencode-go/deepseek-v4.1-flash --github >/dev/null 2>&1
+ok "OLD-LOOP: the task keeps 2 worker attempts and no tester fix" 'grep -qx ESCALATE_AFTER=2 .wt/demo-13-m/.handoff/job.env && ! grep -q "^TESTER_FIX=" .wt/demo-13-m/.handoff/job.env'
 
 # The change-log check of the remote Gemini agent's pull requests (its own throwaway repository).
 ok "change log: scripts/change-log-check.test.sh passes" 'bash scripts/change-log-check.test.sh > "$T/clc.out" 2>&1 || { cat "$T/clc.out" >&2; false; }'

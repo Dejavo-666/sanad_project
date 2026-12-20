@@ -394,9 +394,9 @@ Gemini finishes tasks 05 and 09, then writes only the lesson tasks (30-58). The 
 
 ## Checks in the build loop on GitHub
 
-Each app task round runs on GitHub: the worker builds, the senior tester adds tests, and the checks job runs the full checks (typecheck, lint, every unit test, the build and every browser test on phone, tablet and desktop). When a fix attempt passes, the senior tester takes one fresh look at the whole task and adds tests for what nothing covers yet (the owner's rule, 17 December 2026).
+Each app task round runs on GitHub (the owner's decision, 20 December 2026: "No second rounds"). The worker builds once, the senior tester adds tests, and the checks job runs the full checks (typecheck, lint, every unit test, the build and every browser test on phone, tablet and desktop). If the checks or the tester's tests fail, the worker gets no second try: the senior tester fixes the code itself in one more run, and the full checks run again. Once the tester starts fixing, it may not loosen, skip or delete any test it wrote before; the workflow puts back any change to those tests, to the check settings and to the package files, and lists every change to the worker's tests for the review. Then the Opus review reads everything, checks that guard and fixes what is left, whatever the result before it.
 
-**Lighter checks after the fresh look** (the owner's decision, 20 December 2026). The fresh look stays. If its changes are test files only, read from the diff and not from the tester's report, the checks job runs only the typecheck, the lint and the tests it added or changed (unit or browser), and the round goes to the Opus review if they pass. The work under those tests already passed the full checks in the attempt before. If the fresh look changed anything else, or one of its new tests fails, the full checks run as before. The Opus review then runs the full checks once, every browser test included, before it approves, and the cost log says which checks ran.
+The earlier fresh look and its lighter checks (17 and 20 December 2026) are gone: with no worker fix attempts, nothing calls for them.
 
 ## Academy lesson tasks
 

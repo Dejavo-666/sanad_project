@@ -22,11 +22,15 @@ Where the numbers come from:
   started_at, completed_at), kept in <project>/GITHUB-JOBS.csv so a rebuild without --fetch (or without gh) keeps them.
   The checks job gets a row of its own, role "checks", whose result names the checks it ran: "full" (whole suite
   plus all browser tests), "quick" (after a fresh tester pass that added only tests: typecheck, lint and those tests,
-  the owner's rule of 20 December 2026) or "quick, then full" (the quick checks failed). Opus reviewer and fixer
+  the owner's rule of 20 December 2026) or "quick, then full" (the quick checks failed); quick ones only in rounds
+  started before the tester's fix step replaced the fresh pass (also 20 December 2026). Opus reviewer and fixer
   waits come from git history on main: from the round's REVIEW-REQUEST.md (reviewer) or the earlier round's REVIEW.md
   (fixer) to the run's start. The start is started= on the Run usage line when given, else its end (the commit that
   added REVIEW.md, or the fix round's RUN.log) minus its minutes, an estimate shown with ~. In a shallow clone, or
   with no minutes and no started=, an Opus wait is left empty.
+- The senior tester's fix step (the owner's rule of 20 December 2026: the build runs once; if it fails, the tester
+  fixes the code): role "tester (fixing)", attempt "<N> (tester fix)" (branch rN-aNt), with its own tokens, time,
+  queue wait and checks row. Its tests count on its row (the round's last tester row).
 - Tests written in a round (the owner's request of 20 December 2026), column tests_added: new it()/test() cases (added
   minus removed, per file) in the round's own commit (the "Commit:" line of its CHANGES.md) against its parent, in the
   product's test files. Those under tests/unit/senior/<task>/ are the senior tester's (on the round's last tester row);
@@ -50,7 +54,10 @@ from pathlib import Path
 COLS = ["task", "round", "attempt", "role", "model", "started", "minutes", "tokens_in", "tokens_out",
         "cache_read", "cost_usd", "paid_by", "list_price_usd", "result", "source", "queue_min", "tests_added"]
 JOB_COLS = ["run_id", "branch", "job", "created", "started", "completed", "result", "variant"]
-QUICK_STEP = "Quick checks (the fresh pass added only tests)"
+QUICK_STEP = "Quick checks (the fresh pass added only tests)"  # rounds started before the tester's fix step (20 Dec 2026)
+TESTER_ROLES = ("tester", "fresh tester", "tester (fixing)")
+# Attempt branches: r1-a2f = the fresh tester pass (until 20 December 2026), r1-a2t = the tester's fix step.
+ATTEMPT_KIND = {"f": " (fresh pass)", "t": " (tester fix)"}
 FULL_STEP = "Run the product's checks"
 
 
@@ -173,8 +180,9 @@ def parse_log(text, task, rnd, source):
             new(role, model, m.group(4) + (" UTC" if m.group(3) else " PC time"))
             if m.group(1) == "agy":
                 cur["paid_by"] = "Gemini plan"
-        elif m := re.match(r"Senior tester: \S+\s+Model: (\S+)\s+Started on GitHub: (\S+ \S+)", line):
-            new("fresh tester" if fresh else "tester", m.group(1), m.group(2) + " UTC")
+        elif m := re.match(r"Senior tester( \(fixing\))?: \S+\s+Model: (\S+)\s+Started on GitHub: (\S+ \S+)", line):
+            # The tester's fix step (the owner's rule, 20 December 2026): "Senior tester (fixing):".
+            new("tester (fixing)" if m.group(1) else "fresh tester" if fresh else "tester", m.group(2), m.group(3) + " UTC")
         elif line.startswith("OpenCode usage:") and cur is not None:
             apply_usage(cur, line)
         elif (m := re.match(r"Finished(?: on GitHub)?: (\S+ \S+)( UTC)?\s+Exit code: (\d+)", line)) and cur is not None:
@@ -230,8 +238,8 @@ def running_history(repo, project, task, rnd):
     refs = git("ls-remote", "origin", f"refs/heads/cloud/{project}/{task}/r{rnd}-a*/start", cwd=repo).split()
     best = None
     for ref in refs[1::2]:
-        if m := re.search(rf"/r{rnd}-a(\d+)(f?)/start$", ref):
-            key = (int(m.group(1)), m.group(2) == "f")
+        if m := re.search(rf"/r{rnd}-a(\d+)([ft]?)/start$", ref):
+            key = (int(m.group(1)), m.group(2) != "")
             if best is None or key > best[0]:
                 best = (key, ref)
     if not best:
@@ -313,11 +321,11 @@ def github_jobs(pdir, repo, fetch):
     jobs = []
     for rows in runs.values():
         for j in rows:
-            m = re.fullmatch(rf"cloud/{re.escape(pdir.name)}/([^/]+)/r(\d+)(?:-a(\d+)(f?))?/start", j["branch"])
+            m = re.fullmatch(rf"cloud/{re.escape(pdir.name)}/([^/]+)/r(\d+)(?:-a(\d+)([ft]?))?/start", j["branch"])
             if not m or j["job"] == "(run)" or j["result"] == "skipped":
                 continue
             att = m.group(3) or "1"
-            j = dict(j, task=m.group(1), round=m.group(2), attempt=att + (" (fresh pass)" if m.group(4) else ""),
+            j = dict(j, task=m.group(1), round=m.group(2), attempt=att + ATTEMPT_KIND.get(m.group(4), ""),
                      t_created=iso(j["created"]), t_started=iso(j["started"]), t_completed=iso(j["completed"]))
             if j["t_started"] and j["t_created"]:
                 j["queue_min"] = f'{max(0.0, (j["t_started"] - j["t_created"]).total_seconds()) / 60:.1f}'
@@ -333,7 +341,7 @@ def add_job_times(rows, jobs, tasks):
     its number; a matched row takes the attempt of its GitHub branch, which is the right one."""
     used = set()
     for r in rows:
-        name = "worker" if r["role"].startswith("worker") else "tester" if r["role"] in ("tester", "fresh tester") else ""
+        name = "worker" if r["role"].startswith("worker") else "tester" if r["role"] in TESTER_ROLES else ""
         start = utc_minute(r["started"])
         if not name or not start:
             continue
@@ -430,7 +438,7 @@ def add_tests(rows, pdir, repo):
             mine = [r for r in rows if r["task"] == tdir.name and r["round"] == rnd]
             fixer = [r for r in mine if r["role"] in ("Opus fixer", "Opus reviewer's own fix")]
             workers = [r for r in mine if r["role"].startswith("worker")]
-            testers = [r for r in mine if r["role"] in ("tester", "fresh tester")]
+            testers = [r for r in mine if r["role"] in TESTER_ROLES]
             if fixer:
                 fixer[-1]["tests_added"] = str(counts[0] + counts[1])
                 continue
@@ -510,6 +518,7 @@ def main():
            "Empty where it cannot be measured (rounds on the owner's computer, Opus runs with no minutes). The \"checks\" rows",
            "are the checks job on GitHub; its result says which ran: full (whole suite plus all browser tests), quick (after",
            "a fresh tester pass that added only tests: typecheck, lint and those tests) or quick, then full (the quick failed).",
+           "\"tester (fixing)\" is the senior tester fixing a failed build (the owner's rule of 20 December 2026; no second worker try).",
            "\"Tests\" counts new it()/test() cases",
            "in the round's own commit: the senior tester's (tests/unit/senior/<task>/), the worker's (the rest), or the Opus",
            "fixer's in a round made by the reviewer. Empty for rounds still running or older than this repository.",

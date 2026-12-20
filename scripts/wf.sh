@@ -154,7 +154,9 @@ now_section() {
   # DeepSeek rounds (deepseek/...) use OPENCODE_ESCALATE_MODEL_DEEPSEEK. Off while ESCALATE_ON=no (owner, 18 Dec 06:08 UTC).
   local esc="${OPENCODE_ESCALATE_MODEL_DEEPSEEK:-${OPENCODE_ESCALATE_MODEL:-}}"
   [ "${ESCALATE_ON:-yes}" != no ] || esc=""
-  if [ -n "$esc" ]; then
+  if [ "${TESTER_FIXES:-no}" = yes ]; then
+    echo "- **GitHub loop (app tasks):** one build by the task's worker model; if its checks fail, the senior tester fixes them in one run (its earlier tests locked); then the full checks and the Opus review, which fixes what is left. Tasks with OLD-LOOP keep the old loop."
+  elif [ -n "$esc" ]; then
     echo "- **GitHub loop:** ${ESCALATE_AFTER:-3} attempts by the task's worker model, then 1 by ${esc#*/}, then the Opus review"
   else echo "- **GitHub loop:** up to ${ESCALATE_AFTER:-3} attempts by the task's worker model, then the Opus review (no stronger-model try)"; fi
   echo "- **Orchestrator session:** $holder"
@@ -647,6 +649,7 @@ start_on_github() { # optional: "done" when the worker already ran on this compu
   [[ "${OPENCODE_ESCALATE_MODEL:-}${OPENCODE_ESCALATE_MODEL_DEEPSEEK:-}" =~ ^[A-Za-z0-9._/:-]*$ && "${OPENCODE_VARIANTS:-}" =~ ^[A-Za-z0-9._/:=\ -]*$ ]] || "$oops" "Bad OPENCODE_ESCALATE_MODEL or OPENCODE_VARIANTS."
   [[ "${ESCALATE_AFTER:-3}" =~ ^[1-3]$ ]] || "$oops" "Bad ESCALATE_AFTER (1 to 3): '${ESCALATE_AFTER:-}'"
   [[ "${ESCALATE_ON:-yes}" =~ ^(yes|no)$ ]] || "$oops" "Bad ESCALATE_ON (yes or no): '${ESCALATE_ON:-}'"
+  [[ "${TESTER_FIXES:-no}" =~ ^(yes|no)$ ]] || "$oops" "Bad TESTER_FIXES (yes or no): '${TESTER_FIXES:-}'"
   for v in "$(senior_tester)" "${TESTER_DIR:-}"; do [[ "$v" =~ ^[A-Za-z0-9._/:-]*$ && "$v" != *..* ]] || "$oops" "Bad tester setting: '$v'"; done
   [ -z "${conflicts:-}" ] || "$oops" "This round has merge conflicts to resolve. Run it on this computer (without --github)."
   git -C "$WT" cat-file -e "HEAD:.github/workflows/opencode-round.yml" 2>/dev/null || "$oops" "The worker's copy has no GitHub workflow file."
@@ -660,7 +663,13 @@ start_on_github() { # optional: "done" when the worker already ran on this compu
     local esc="${OPENCODE_ESCALATE_MODEL:-}"
     [[ "${OPENCODE_MODEL:-}" != deepseek/* ]] || esc="${OPENCODE_ESCALATE_MODEL_DEEPSEEK:-}"
     [ "${ESCALATE_ON:-yes}" != no ] || esc=""
-    if [ -z "$fromhere" ]; then
+    # TESTER_FIXES=yes (the owner's rule, 20 December 2026: "DeepSeek builds once"): one build, no second worker try
+    # and no stronger model; if the build fails its checks, the senior tester fixes the code (TESTER_FIX=yes, only for a
+    # tester that writes tests), then the review. A task with OLD-LOOP in its folder keeps the old loop.
+    if [ -z "$fromhere" ] && [ "${TESTER_FIXES:-no}" = yes ] && [ ! -f "$TDIR/OLD-LOOP" ]; then
+      echo "ESCALATE_AFTER=1"
+      [ -z "$(senior_tester)" ] || tester_report_only || echo "TESTER_FIX=yes"
+    elif [ -z "$fromhere" ]; then
       [ -z "$esc" ] || { echo "ESCALATE=$esc"; echo "ESCALATE_VARIANT=$(variant_for "$esc")"; }
       echo "ESCALATE_AFTER=${ESCALATE_AFTER:-3}"
     fi
@@ -862,7 +871,7 @@ cmd_collect() {
     { [ "$(git rev-parse "$work^")" = "$(git -C "$WT" rev-parse HEAD)" ] && [ "$(git rev-parse "$work^^")" = "$before" ]; } ||
     die "The result on GitHub does not belong to this round."
   rm -f "$(notes_file)" # the round is back: its notes go with the next commit of records
-  for f in RUN.log REPORT.md LOGBOOK.md MISTAKES-CHECK.md GATE.md PRECHECK.md FINDINGS.md SUGGESTED-CHANGES.md EXIT; do
+  for f in RUN.log REPORT.md LOGBOOK.md MISTAKES-CHECK.md GATE.md PRECHECK.md FINDINGS.md SUGGESTED-CHANGES.md TESTER-GUARD.md FINDINGS-BEFORE-FIX.md EXIT; do
     git cat-file -e "$res:.github-round/$f" 2>/dev/null || continue
     case "$f" in
       RUN.log) { echo "--- run on GitHub ---"; git show "$res:.github-round/$f"; } >> "$RDIR/RUN.log" ;;
@@ -872,7 +881,7 @@ cmd_collect() {
   done
   [[ "${code:-}" =~ ^[0-9]+$ ]] || code=1
   echo "Collected: $(now)" >> "$RDIR/RUN.log"
-  for f in REPORT.md LOGBOOK.md MISTAKES-CHECK.md GATE.md FINDINGS.md SUGGESTED-CHANGES.md; do [ -s "$WT_ROOT/github/$P-$T.$f" ] && mv "$WT_ROOT/github/$P-$T.$f" "$RDIR/$f"; done
+  for f in REPORT.md LOGBOOK.md MISTAKES-CHECK.md GATE.md FINDINGS.md SUGGESTED-CHANGES.md TESTER-GUARD.md FINDINGS-BEFORE-FIX.md; do [ -s "$WT_ROOT/github/$P-$T.$f" ] && mv "$WT_ROOT/github/$P-$T.$f" "$RDIR/$f"; done
   git -C "$WT" merge --abort 2>/dev/null
   if [ "$code" -ne 0 ] || [ ! -f "$RDIR/REPORT.md" ] || [ ! -f "$RDIR/LOGBOOK.md" ]; then
     # Leave the unfinished files as uncommitted changes, so fail_round keeps a copy for --resume.
@@ -1058,20 +1067,10 @@ run_checks() { # product folder, output folder, path to hide in the output
   # WF_E2E=1 (GitHub's checks job, the owner's rule of 17 December 2026): the full browser test set as well.
   [ "${WF_E2E:-}" != 1 ] || steps="$steps e2e"
   if [ -n "${WF_QUICK_TESTS:-}" ]; then steps="typecheck lint test"; read -r -a quick <<< "$WF_QUICK_TESTS"; isquick=1; fi
-  # WF_QUICK_AFTER_FRESH=1 (GitHub's checks job after a fresh tester pass that added only tests, the owner's rule of
-  # 20 December 2026): typecheck, lint and only the tests it added or changed, unit (WF_QUICK_TESTS) or browser
-  # (WF_QUICK_E2E); no build and no other tests. The work under them passed the full checks in the attempt before.
-  if [ "${WF_QUICK_AFTER_FRESH:-}" = 1 ]; then
-    isquick=1; steps="typecheck lint"; quick=(); read -r -a quick <<< "${WF_QUICK_TESTS:-}"; read -r -a quick_e2e <<< "${WF_QUICK_E2E:-}"
-    [ ${#quick[@]} -eq 0 ] || steps="$steps test"
-    [ ${#quick_e2e[@]} -eq 0 ] || steps="$steps e2e"
-  fi
   {
     echo "# Automatic checks, round $ROUND"; echo
     echo "Run by the workflow before the review${ON_GITHUB:+, on a GitHub Linux machine}. Passing here is not an approval."; echo
-    if [ "${WF_QUICK_AFTER_FRESH:-}" = 1 ]; then
-      echo "QUICK CHECK AFTER THE FRESH PASS (the owner's rule, 20 December 2026): the fresh tester pass changed only test files, so this run is the typecheck, the lint and only the tests it added or changed (unit: ${quick[*]:-none}; browser: ${quick_e2e[*]:-none}). No build and no other tests here: the work under these tests passed the full checks, browser tests included, in the attempt before. The review must run the full checks once before it approves."; echo
-    elif [ ${#quick[@]} -gt 0 ]; then echo "QUICK CHECK: typecheck, lint and only these test files: ${quick[*]}. No build and no other tests; the full checks run again at the end."; echo; fi
+    if [ ${#quick[@]} -gt 0 ]; then echo "QUICK CHECK: typecheck, lint and only these test files: ${quick[*]}. No build and no other tests; the full checks run again at the end."; echo; fi
   } > "$out/PRECHECK.md"
   # The habit checks (the owner's rule, 18 December 2026; scripts/habit-checks.mjs): file size, empty error handlers,
   # reloads and fixed waits in browser tests and, in a full run, outside links. What the product already had is listed

@@ -164,36 +164,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_MAJOR }}
-      # After a fresh tester pass that changed only test files (read from the diff), only the typecheck, the lint and
-      # the tests it added or changed; anything else, or a failure there, gets the full checks below (the owner's rule,
-      # 20 December 2026). The step names show in the Actions API, so the cost log can tell which ran.
-      - name: Choose full or quick checks
-        id: kind
-        env:
-          TESTER_RESULT: ${{ needs.tester.result }}
-        run: |
-          bash "$RUNNER_TEMP/tools/scripts/github-round.sh" checks-kind "$GITHUB_WORKSPACE/wt" "$GITHUB_SHA" "$(cat out/WORK)" "$TESTER_RESULT" | tee -a "$GITHUB_OUTPUT"
-      - name: Quick checks (the fresh pass added only tests)
-        id: quick
-        if: steps.kind.outputs.kind == 'quick'
-        env:
-          WF_QUICK_AFTER_FRESH: "1"
-          WF_QUICK_TESTS: ${{ steps.kind.outputs.unit }}
-          WF_QUICK_E2E: ${{ steps.kind.outputs.e2e }}
-        run: |
-          bash "$RUNNER_TEMP/tools/scripts/wf.sh" habits-baseline "$GITHUB_WORKSPACE/wt" "${{ needs.worker.outputs.product }}" "$RUNNER_TEMP/habits-baseline.txt" || true
-          [ ! -s "$RUNNER_TEMP/habits-baseline.txt" ] || export WF_HABITS_BASELINE="$RUNNER_TEMP/habits-baseline.txt"
-          bash "$RUNNER_TEMP/tools/scripts/wf.sh" ci-checks "$GITHUB_WORKSPACE/wt/${{ needs.worker.outputs.product }}" "$GITHUB_WORKSPACE/checks" "${{ needs.worker.outputs.round }}" || true
-          bash "$RUNNER_TEMP/tools/scripts/wf.sh" guard "$GITHUB_WORKSPACE/wt" "$(git -C wt rev-parse "$GITHUB_SHA^")" "$(cat out/WORK)" "${{ needs.worker.outputs.product }}" "$GITHUB_WORKSPACE/checks/PRECHECK.md" || true
-          if [ -f checks/PRECHECK.md ]; then cat checks/PRECHECK.md; else echo "No package.json, so there was nothing to check."; fi
-          if grep -qs '^RESULT: PASSED' checks/PRECHECK.md; then echo "passed=yes" >> "$GITHUB_OUTPUT"
-          else
-            echo "passed=no" >> "$GITHUB_OUTPUT"
-            [ ! -f checks/PRECHECK.md ] || mv checks/PRECHECK.md "$RUNNER_TEMP/QUICK-PRECHECK.md"
-            echo "The quick checks did not pass, so the full checks run next, as before the owner's rule of 20 December 2026."
-          fi
       - name: Run the product's checks
-        if: steps.kind.outputs.kind != 'quick' || steps.quick.outputs.passed != 'yes'
         env:
           # The full browser test set too (the owner's rule, 17 December 2026); known failures on main do not count.
           WF_E2E: "1"
@@ -204,10 +175,6 @@ jobs:
           bash "$RUNNER_TEMP/tools/scripts/wf.sh" ci-checks "$GITHUB_WORKSPACE/wt/${{ needs.worker.outputs.product }}" "$GITHUB_WORKSPACE/checks" "${{ needs.worker.outputs.round }}" || true
           # The guard: flags changes in this round that can make the checks prove less (wf.sh guard_flags), for the review.
           bash "$RUNNER_TEMP/tools/scripts/wf.sh" guard "$GITHUB_WORKSPACE/wt" "$(git -C wt rev-parse "$GITHUB_SHA^")" "$(cat out/WORK)" "${{ needs.worker.outputs.product }}" "$GITHUB_WORKSPACE/checks/PRECHECK.md" || true
-          if [ -f "$RUNNER_TEMP/QUICK-PRECHECK.md" ] && [ -f checks/PRECHECK.md ]; then
-            { echo; echo "Before these full checks, the quick checks after the fresh pass (typecheck, lint and its new tests) did not pass:"
-              grep -E '^- |^RESULT' "$RUNNER_TEMP/QUICK-PRECHECK.md" | sed 's/^/  /'; } >> checks/PRECHECK.md
-          fi
           if [ -f checks/PRECHECK.md ]; then cat checks/PRECHECK.md; else echo "No package.json, so there was nothing to check."; fi
       - uses: actions/upload-artifact@v4
         if: always()
@@ -255,7 +222,7 @@ jobs:
           if [ -n "$base" ] && [ "$work" != "$base" ]; then
             work="$(git -c user.name="opencode worker" -c user.email="opencode@agent-workflow.local" commit-tree "$work^{tree}" -p "$base" -m "Work of ${GITHUB_REF_NAME%/start}, all attempts")"
           fi
-          result="$(printf '%s' "${GITHUB_REF_NAME%/start}" | sed -E 's#/(r[0-9]+)-a[0-9]+f?$#/\1#')/result"
+          result="$(printf '%s' "${GITHUB_REF_NAME%/start}" | sed -E 's#/(r[0-9]+)-a[0-9]+[ft]?$#/\1#')/result"
           mkdir -p ../result
           git show "$start:.handoff/HISTORY.md" > ../result/RUN.log 2>/dev/null || : > ../result/RUN.log
           if [ -f ../in/worker/RUN.log ]; then cat ../in/worker/RUN.log >> ../result/RUN.log; cp ../in/worker/EXIT ../result/
@@ -263,6 +230,8 @@ jobs:
           [ ! -f ../in/tester/TESTER.log ] || { echo "--- senior tester ---"; cat ../in/tester/TESTER.log; } >> ../result/RUN.log
           [ ! -f ../in/tester/FINDINGS.md ] || cp ../in/tester/FINDINGS.md ../result/
           [ ! -f ../in/tester/SUGGESTED-CHANGES.md ] || cp ../in/tester/SUGGESTED-CHANGES.md ../result/
+          # The tester's fix step (the owner's rule, 20 December 2026): what its guard put back, and the build's findings.
+          for f in TESTER-GUARD.md FINDINGS-BEFORE-FIX.md; do [ ! -f "../in/tester/$f" ] || cp "../in/tester/$f" ../result/; done
           if [ -n "${{ needs.worker.outputs.tester }}" ] && [ "${{ needs.tester.result }}" != success ]; then
             echo "The senior tester did not finish on GitHub (job result: ${{ needs.tester.result }})." >> ../result/RUN.log
           fi
