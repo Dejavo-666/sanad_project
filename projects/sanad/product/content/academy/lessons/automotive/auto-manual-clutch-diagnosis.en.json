@@ -1,0 +1,263 @@
+{
+  "minutes": 18,
+  "recap": "In the transmission and clutch health lesson, you learned to recognise early signs of clutch slip, harsh gear shifts, and leaking drivetrain seals before major damage spreads. You also saw how manual clutches connect engine rotation smoothly to the gearbox input shaft. Now you will separate worn friction-disc slip from hydraulic release faults by pedal feel and recognise release-bearing and dual-mass flywheel noises.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A manual car that struggles to shift into first gear or climbs in engine revs without gaining speed does not always need a complete gearbox rebuild. Sometimes the problem is a weeping hydraulic slave cylinder or air trapped in the clutch fluid line; other times the friction disc itself is worn thin or oil-soaked. Reading pedal feel and mechanical noises cleanly directs the workshop to the real repair.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Separating worn friction-disc slip from hydraulic release faults by pedal feel",
+      "body": "Clutch problems divide cleanly into two opposite behaviours: failing to hold power (slip) and failing to disconnect power (drag). A worn or oil-contaminated friction disc slips under heavy load: press the throttle firmly in a higher gear on an incline and engine revs flare upwards momentarily while road speed lags behind, often accompanied by a sharp burnt-toast smell and a very high pedal bite point.\n\nBy contrast, hydraulic release faults (air in the line, leaking master or slave cylinder, or damaged hydraulic hose) prevent the clutch plate from freeing completely. The pedal feels spongy, low, or sinks steadily toward the carpet when held down; gears crunch when selecting reverse or resist entering first while stopped. Always check the shared or separate hydraulic reservoir fluid level through its closed plastic wall and look for dampness near the pedal box before assuming the clutch plate itself has failed."
+    },
+    {
+      "type": "text",
+      "heading": "Recognising release-bearing and dual-mass flywheel noises requiring gearbox removal",
+      "body": "Two internal noises warn that clutch assembly wear has reached a stage requiring professional gearbox removal on a rated workshop lift. First, a dry whirring, chirping, or grinding noise that appears the instant you depress the clutch pedal—and vanishes when you release it—points strongly to a worn release (throw-out) bearing spinning under axial load.\n\nSecond, modern manual diesels and many petrol cars fit a dual-mass flywheel (DMF) containing internal damping springs that absorb engine pulses. A failing DMF commonly produces a rattling clatter at idle that changes tone when pressing the clutch pedal, heavy shudder on take-off, or a distinct metallic clunk when shutting the engine off. Because inspecting or replacing any clutch disc, release bearing, or DMF requires supporting the engine, dropping the heavy gearbox, checking rear main oil seals, and matching factory flywheel specs, it belongs solely in a properly equipped workshop."
+    },
+    {
+      "type": "diagram",
+      "heading": "Separating clutch slip, hydraulic drag, and bearing/flywheel wear",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          {
+            "id": "sym",
+            "label": "Observe pedal feel & symptom",
+            "kind": "sensor"
+          },
+          {
+            "id": "slip",
+            "label": "Revs flare, high bite, burnt smell",
+            "kind": "part"
+          },
+          {
+            "id": "drag",
+            "label": "Low/spongy pedal, gears crunch",
+            "kind": "part"
+          },
+          {
+            "id": "noise",
+            "label": "Whir on press or idle clatter",
+            "kind": "control"
+          },
+          {
+            "id": "fix",
+            "label": "Inspect hydraulics or remove box",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "sym",
+            "to": "slip",
+            "label": "Won't hold",
+            "kind": "mechanical"
+          },
+          {
+            "from": "sym",
+            "to": "drag",
+            "label": "Won't release",
+            "kind": "water"
+          },
+          {
+            "from": "sym",
+            "to": "noise",
+            "label": "Bearing / DMF",
+            "kind": "signal"
+          },
+          {
+            "from": "slip",
+            "to": "fix",
+            "label": "Disc wear/oil",
+            "kind": "mechanical"
+          },
+          {
+            "from": "drag",
+            "to": "fix",
+            "label": "Bleed/cylinders",
+            "kind": "water"
+          },
+          {
+            "from": "noise",
+            "to": "fix",
+            "label": "Workshop drop",
+            "kind": "mechanical"
+          }
+        ],
+        "notes": {
+          "sym": "Note whether symptom changes when pressing the pedal.",
+          "slip": "Confirm oil leak versus normal friction lining wear.",
+          "drag": "Hydraulic cylinders are external on many older designs.",
+          "noise": "Internal noises require gearbox removal in a workshop.",
+          "fix": "Replace matched clutch kits and inspect flywheel face."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Structured clutch symptom check before booking gearbox work",
+      "items": [
+        "Notice pedal return and bite height gently while parked (engine off first): note whether the pedal feels spongy, sticks halfway down, or has normal spring return.",
+        "With the engine idling in neutral and parking brake firmly set, listen closely for idle clatter that changes or quiets as you gently depress the clutch pedal.",
+        "During normal gentle driving, record whether engine speed flares unexpectedly ahead of road speed on slight inclines (slip) or gears resist engaging at traffic lights (drag).",
+        "Check the engine bay for any low clutch/brake fluid level through the closed reservoir wall and glance beneath the driver's footwell mat for oily seepage along the clutch pushrod.",
+        "Share your exact symptom notes with a qualified workshop so they rule out external hydraulic cylinders first and inspect the rear oil seal and DMF if removing the gearbox."
+      ],
+      "pictures": [
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close daylight view inside a driver footwell under the dashboard showing a dry black rubber clutch-pedal master-cylinder pushrod boot next to a clean pedal arm, torch shining gently upward, no hands touching.",
+            "alt": "Clutch pedal pushrod boot inspected visually under the dashboard."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Clean workshop bench view showing a detached circular manual clutch friction disc with visible rivets beside a ribbed metal pressure plate and small cylindrical release bearing, even studio light, no hands.",
+            "alt": "Manual clutch friction disc, pressure plate, and release bearing on a bench."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Oil contamination versus normal clutch wear",
+      "picture": {
+        "brief": "Close-up daylight view on a grey workshop tray showing a worn shiny glazed clutch friction surface with dark oily patches beside a fresh matte textured friction ring, crisp lighting, no hands.",
+        "alt": "Oil-stained glazed clutch friction lining beside a fresh textured lining."
+      },
+      "caption": "Dark oily staining on a slipped clutch warns of a leaking engine rear seal or gearbox input seal that must be replaced alongside the new clutch kit."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Rule out low hydraulic fluid, air bubbles, or leaking master/slave cylinders before dropping a gearbox.",
+        "Recording whether whirring noise starts ON pedal press (release bearing) or changes in neutral.",
+        "Avoiding riding the clutch pedal on hills so the friction disc stays cool and lasts longer.",
+        "Replacing the rear main seal or inspecting the dual-mass flywheel whenever a gearbox is removed."
+      ],
+      "bad": [
+        "Paying for a full clutch overhaul solely because gears crunched from an air-filled slave cylinder.",
+        "Resting your foot lightly on the clutch pedal while cruising, wearing the release bearing early.",
+        "Revving hard repeatedly against a slipping clutch to test it, overheating and warping the flywheel.",
+        "Attempting gearbox removal beneath a car raised only on a roadside jack or flimsy supports."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Heavy manual gearboxes can crush anyone if supported poorly—NEVER crawl under a car held by a jack alone or attempt gearbox removal without certified workshop lifting equipment and a transmission jack. A severely dragging clutch that refuses to disengage can make a vehicle lurch unexpectedly in traffic; stop driving and arrange towing to a qualified workshop."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Clutch slip",
+          "original": "Worn / Oil-soaked friction disc slip",
+          "meaning": "Failure of the clamped friction disc to transmit full engine torque, causing revs to rise faster than road speed under load."
+        },
+        {
+          "term": "Clutch drag",
+          "original": "Incomplete clutch disengagement",
+          "meaning": "Condition where the friction disc stays partly pinched against the flywheel even with the pedal pressed, causing gear crunching."
+        },
+        {
+          "term": "Release bearing",
+          "original": "Throw-out bearing",
+          "meaning": "The spinning bearing pushed by the clutch fork or concentric slave cylinder against pressure-plate fingers to disengage drive."
+        },
+        {
+          "term": "Dual-mass flywheel",
+          "original": "DMF (damped flywheel)",
+          "meaning": "A two-piece spring-damped flywheel that smooths engine vibration before power enters the gearbox; worn units rattle at idle and shutoff."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Revs flaring ahead of road speed with a high bite point signal clutch slip; a spongy low pedal that crunches gears points to hydraulic drag.",
+    "Check hydraulic fluid levels and footwell cylinder seepage before condemning internal clutch plates.",
+    "Whirring appearing on pedal press flags the release bearing, while idle rattle and shutoff clunk suggest a failing dual-mass flywheel.",
+    "Gearbox removal belongs strictly in equipped workshops on rated lifts, and oil leaks behind the flywheel should be cured during the same job."
+  ],
+  "exercise": {
+    "title": "Map clutch symptoms to hydraulic versus mechanical causes",
+    "steps": [
+      "Create a four-row diagnostic table headed Clutch Slip, Hydraulic Drag, Release Bearing Wear, and Dual-Mass Flywheel Wear.",
+      "Under each row, record: typical pedal feel, distinct sound or smell, and whether external hydraulic checks or gearbox removal are required.",
+      "With the car parked and engine off, note visually under the driver's footwell whether the clutch pedal linkage looks dry and clean (if your car has a manual gearbox; otherwise note your observation from the diagram).",
+      "Write two everyday driving habits that double clutch and release-bearing life."
+    ],
+    "doneWhen": "Your four-row table clearly separates slip, drag, bearing noise, and flywheel rattle alongside two practical longevity habits.",
+    "safety": [
+      "Perform this exercise strictly while parked with the engine off and handbrake set—never attempt harsh stall tests or rev against a slipping clutch.",
+      "Never crawl beneath a car supported only on a jack; gearbox work requires certified lifting gear and transmission jacks."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Driving uphill in fourth gear, engine speed flares upward briefly while vehicle speed hardly rises, and you catch a sharp burnt smell. What is happening?",
+      "options": [
+        "The friction disc is slipping under load instead of gripping",
+        "Air in the clutch hydraulics is stopping the plate from freeing",
+        "The release bearing is worn and spinning under the pedal load",
+        "A brake caliper is dragging and overheating on the long climb"
+      ],
+      "answer": 0,
+      "explanation": "When engine revs climb faster than wheel speed under load, the clamped clutch lining is losing grip—typically from wear or oil contamination."
+    },
+    {
+      "id": "q2",
+      "question": "A clutch pedal feels spongy and low, and reverse gear crunches even with the pedal pushed fully to the carpet. Which cause belongs first on your check list?",
+      "options": [
+        "A worn friction disc that no longer grips the flywheel",
+        "A failing dual-mass flywheel rattling at idle",
+        "Air or a leak in the clutch master or slave cylinder",
+        "Low gearbox oil leaving the synchro rings too dry"
+      ],
+      "answer": 2,
+      "explanation": "Hydraulic loss prevents full travel at the clutch fork, leaving the disc partly engaged (dragging) so synchronisers and reverse teeth grind."
+    },
+    {
+      "id": "q3",
+      "question": "A dry whirring sound appears immediately whenever you push the clutch pedal down and disappears completely when you release it in neutral. What part is the classic suspect?",
+      "options": [
+        "A gearbox input-shaft bearing spinning in neutral",
+        "A slipping friction disc glazing under load",
+        "A worn release bearing loaded by the pedal",
+        "Air trapped inside the clutch slave cylinder"
+      ],
+      "answer": 2,
+      "explanation": "Depressing the pedal puts axial pressure directly onto the release bearing; a dry or pitted bearing whirs or chirps specifically while loaded."
+    },
+    {
+      "id": "q4",
+      "question": "Why should a technician inspect the engine rear main oil seal whenever a manual gearbox is removed for a slipped clutch?",
+      "options": [
+        "The seal comes free inside every new clutch kit",
+        "A fresh seal makes the new clutch bite more smoothly",
+        "Warranty rules demand it whenever a gearbox comes out",
+        "Oil on the new lining makes the clutch slip again"
+      ],
+      "answer": 3,
+      "explanation": "Even a tiny rear seal weep slings oil onto a brand-new friction plate, destroying grip and forcing the entire gearbox job to be repeated."
+    },
+    {
+      "id": "q5",
+      "question": "Which everyday driving habit prematurely wears out both the clutch release bearing and friction lining?",
+      "options": [
+        "Shifting cleanly into neutral when stopped at long red lights",
+        "Resting your foot on the clutch pedal while cruising or waiting uphill",
+        "Releasing the handbrake smoothly right as the engine picks up load",
+        "Pressing the pedal fully to the floor for every single gear change"
+      ],
+      "answer": 1,
+      "explanation": "Riding the pedal loads the release bearing continuously and partially unloads the pressure plate, causing heat and rapid wear."
+    }
+  ]
+}

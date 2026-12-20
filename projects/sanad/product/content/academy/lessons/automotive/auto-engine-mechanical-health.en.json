@@ -1,0 +1,251 @@
+{
+  "minutes": 18,
+  "recap": "In the overheating diagnosis and oil service lessons, you learned to recognise cooling failures, internal head-gasket clues, and clean oil inspection habits. Now you will interpret exhaust smoke colours, oil emulsion warnings, and uneven cranking cadence safely—and know exactly when workshop compression, leak-down, or cooling pressure tests belong ahead of expensive repair bills.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Before spending heavily on coils, injectors, radiators, or external sensors, a seasoned technician asks one decisive question: is the core mechanical engine healthy underneath? Worn piston rings, leaking valve guides, a blown head gasket, or one low-compression cylinder quietly sabotage every tune-up bolted around them. Spotting external clues safely lets you order objective workshop proof before opening your wallet.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Interpreting exhaust smoke colours, oil emulsion clues, and uneven cranking cadence",
+      "body": "Three simple sensory observations catch serious internal engine wear early. First, watch tailpipe smoke ONLY once the engine reaches normal warmth outdoors: thin wispy steam that vanishes quickly in cold mornings is harmless condensation, whereas thick persistent sweet-smelling WHITE smoke signals coolant entering combustion; BLUE or grey-blue smoke with a sharp oily smell points to oil burning past piston rings or valve stem seals; and heavy dry BLACK smoke indicates rich excess fuel from leaky injectors, blocked air filters, or mixture faults.\n\nSecond, inspect the dipstick and oil-cap underside cool and off: heavy pale beige milky emulsion alongside falling coolant points toward oil-coolant mixing, while faint butter-coloured foam on the cap alone after short chilly commutes can be minor condensation. Third, listen to cranking cadence during starting: a healthy engine cranks smoothly ('ruh-ruh-ruh-ruh'), whereas one cylinder losing compression sounds distinctly uneven ('ruh-ruh-WHEEE-ruh') as the starter speeds effortlessly past the weak stroke."
+    },
+    {
+      "type": "text",
+      "heading": "When workshop compression, leak-down, or cooling pressure tests belong before spending",
+      "body": "Sensory clues justify deeper testing—they NEVER replace hard numbers before authorising an engine rebuild. When blue smoke, sweet white smoke, uneven cranking, vanishing coolant, or unexplained single-cylinder misfires persist despite healthy ignition and intake seals, request three objective workshop tests: a cooling-system pressure test (pressurising a cold system to expose hidden external drips or internal leaks), a combustion-gas block test (detecting exhaust gas inside the coolant neck), and compression or cylinder leak-down tests.\n\nA compression gauge compares cylinder cranking strength across all cylinders against factory uniformity limits, while leak-down testing injects controlled air with the piston at top dead centre to show whether air escapes past intake valves, exhaust valves, piston rings, or the head gasket—stopping wasted spending before any head or engine is removed."
+    },
+    {
+      "type": "diagram",
+      "heading": "Linking external health clues to objective workshop proof",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          {
+            "id": "white",
+            "label": "Warm thick sweet white smoke",
+            "kind": "sensor"
+          },
+          {
+            "id": "blue",
+            "label": "Blue smoke & falling oil level",
+            "kind": "sensor"
+          },
+          {
+            "id": "cadence",
+            "label": "Uneven fast-skip cranking sound",
+            "kind": "sensor"
+          },
+          {
+            "id": "black",
+            "label": "Heavy dry black sooty smoke",
+            "kind": "sensor"
+          },
+          {
+            "id": "tests",
+            "label": "Compression, leak-down, pressure",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "white",
+            "to": "tests",
+            "label": "Coolant/block test",
+            "kind": "water"
+          },
+          {
+            "from": "blue",
+            "to": "tests",
+            "label": "Rings/valves test",
+            "kind": "signal"
+          },
+          {
+            "from": "cadence",
+            "to": "tests",
+            "label": "Compression test",
+            "kind": "mechanical"
+          },
+          {
+            "from": "black",
+            "to": "tests",
+            "label": "Fuel/air scan first",
+            "kind": "fuel"
+          }
+        ],
+        "notes": {
+          "white": "Rule out brief cold-morning harmless condensation first.",
+          "blue": "Watch oil level closely between scheduled services.",
+          "cadence": "Starter speeds up noticeably past one dead cylinder.",
+          "black": "Often rich fueling or clogged air filter, not rebuild.",
+          "tests": "Demand hard test printouts before major repairs."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe assessment sequence for suspected internal engine wear",
+      "items": [
+        "Verify engine oil and coolant levels safely cold through the dipstick and closed translucent expansion tank, noting any milky cap sludge or petrol smell on the dipstick.",
+        "Warm the engine outdoors in open well-ventilated air (never inside a closed garage) and check whether exhaust haze vanishes normally or persists as white, blue, or black smoke.",
+        "Listen carefully to cranking rhythm during normal cold start-up: smooth even rhythm supports balanced compression, while a surging skip points toward one weak cylinder.",
+        "Rule out simple external causes first—clogged air filter, PCV breather issues, leaky hoses, or ignition misfires—before assuming major mechanical failure.",
+        "Order printed workshop compression, leak-down, cooling pressure, and block-test results before committing funds to head-gasket repairs, turbo work, or engine replacement."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close daylight rear view outdoors beside a parked car tailpipe emitting a noticeable light bluish-grey haze into cool air against a dark neutral backdrop, safe open driveway, no people near exhaust.",
+            "alt": "Persistent light bluish-grey exhaust haze exiting a tailpipe outdoors."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium workshop view inside a clean open bay showing a cylinder leak-down dual gauge set lying neatly on a red tool cloth beside an open blank test-sheet clipboard and safety glasses, clean plain dial faces.",
+            "alt": "Workshop cylinder leak-down gauge kit beside an inspection clipboard."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Reading coolant-in-oil clues calmly",
+      "picture": {
+        "brief": "Close overhead daylight view of a clean steel engine oil dipstick resting over a white lint-free towel showing a streak of pale milky tan emulsion contrasting against a dark normal used oil droplet beside it, no hands.",
+        "alt": "Dipstick showing pale milky emulsion beside a normal dark oil droplet."
+      },
+      "caption": "Tiny cap moisture on chilly short trips can be harmless; milky emulsion running right down the dipstick paired with lost coolant needs immediate workshop testing."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Distinguishing brief cold-morning steam from thick persistent sweet white smoke once warm.",
+        "Listening safely outdoors for smooth even cranking versus a skipping low-compression stroke.",
+        "Requesting printed compression, leak-down, and pressure-test results before approving teardown.",
+        "Fixing PCV valves, filters, or rich fueling before condemning an engine over black smoke."
+      ],
+      "bad": [
+        "Spending heavily on coils and plugs while ignoring a clear uneven cranking skip.",
+        "Assuming every faint puff of winter morning condensation means a blown head gasket.",
+        "Running an engine inside an enclosed garage to observe tailpipe smoke colour.",
+        "Approving a costly engine rebuild purely from a mechanic's casual guess without tests."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Always evaluate exhaust smoke strictly outdoors—exhaust carries odourless, lethal carbon monoxide that fills enclosed garages silently in minutes. Never open hot coolant caps, reach near moving belts, or continue driving an engine losing coolant into oil, as ruined bearings can seize the engine abruptly in traffic."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Compression test",
+          "original": "Cylinder cranking compression test",
+          "meaning": "A workshop gauge test measuring peak cylinder pressure during cranking to compare mechanical sealing evenly across all cylinders."
+        },
+        {
+          "term": "Leak-down test",
+          "original": "Cylinder leak-down test",
+          "meaning": "Injecting regulated workshop air into a cylinder at top dead centre to hear exactly whether air escapes past valves, rings, or the head gasket."
+        },
+        {
+          "term": "Cranking cadence",
+          "original": "Starter cranking rhythm",
+          "meaning": "The even or surging rhythmic sound made while the starter turns the engine—an uneven skip hints at lost compression in one cylinder."
+        },
+        {
+          "term": "Valve stem seals",
+          "original": "Oil-control valve guide seals",
+          "meaning": "Small rubber seals controlling oil around valve stems; worn seals let oil drip into cylinders causing puffs of blue exhaust smoke."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Once warm outdoors: persistent sweet white smoke flags coolant, blue oily smoke flags burning oil, and heavy black smoke flags rich fuel.",
+    "Distinguish minor short-trip cap foam from deep dipstick emulsion paired with falling coolant levels.",
+    "An uneven fast-skip cranking cadence signals one cylinder may be losing compression.",
+    "Always demand objective workshop compression, leak-down, or cooling pressure test results before paying for major engine teardown."
+  ],
+  "exercise": {
+    "title": "Compile an engine-health smoke and test reference card",
+    "steps": [
+      "Draw a four-row reference chart headed White Warm Smoke, Blue Oily Smoke, Black Dry Smoke, and Uneven Cranking Cadence.",
+      "Beside each row, write the likeliest cause, one simple harmless false alarm to rule out (where applicable), and the exact workshop test that proves it.",
+      "Write down the outdoor ventilation rule you must follow whenever watching tailpipe smoke on any running car.",
+      "List three questions you would ask a workshop before signing off on a costly cylinder-head or engine rebuild quote."
+    ],
+    "doneWhen": "Your four-row chart, ventilation rule, and three quote-check questions are saved inside your maintenance folder.",
+    "safety": [
+      "Complete this reference sheet safely at a desk; if ever observing smoke on a real vehicle, stay strictly outdoors in open air away from hot tailpipes.",
+      "Never open a hot coolant cap or keep driving an engine with falling coolant and milky dipstick emulsion."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Thick, persistent smoke with a sweet odour continues streaming from the exhaust even after the engine is fully warm outdoors. What does that point toward?",
+      "options": [
+        "Coolant entering cylinders through a leak",
+        "Harmless condensation clearing out of cold exhaust",
+        "Rich petrol mixture from a clogged air filter",
+        "Oil burning past worn piston rings"
+      ],
+      "answer": 0,
+      "explanation": "Brief morning steam clears rapidly; persistent sweet white smoke on a hot engine signals internal coolant burning."
+    },
+    {
+      "id": "q2",
+      "question": "Which workshop test injects controlled air into a cylinder at top dead centre to show WHETHER a leak escapes past valves, rings, or the head gasket?",
+      "options": [
+        "A compression gauge test at cranking speed",
+        "A cylinder leak-down test at a qualified shop",
+        "A cooling-system pressure test on a cold engine",
+        "A combustion-gas block test at the coolant neck"
+      ],
+      "answer": 1,
+      "explanation": "Listening at the oil cap, intake, exhaust, and coolant neck during a leak-down test pinpoints exactly which seal failed."
+    },
+    {
+      "id": "q3",
+      "question": "While starting the engine, you hear the starter speed surge briefly once every engine cycle instead of turning with a smooth even beat. What might cause that uneven cadence?",
+      "options": [
+        "Worn brushes inside the starter motor",
+        "A weak battery sagging under cranking",
+        "One weak cylinder offers less drag",
+        "Cold thick oil slowing every stroke"
+      ],
+      "answer": 2,
+      "explanation": "Low compression reduces resistance on one stroke, letting the starter spin faster momentarily past that cylinder."
+    },
+    {
+      "id": "q4",
+      "question": "Heavy dry BLACK exhaust smoke under acceleration usually points to which condition first?",
+      "options": [
+        "Coolant boiling internally through head passages",
+        "Engine oil slipping past worn valve stem seals",
+        "Normal soot from a cold engine warming up",
+        "Rich fuel mixture, sticky injector, or low airflow"
+      ],
+      "answer": 3,
+      "explanation": "Black smoke is unburnt carbon soot from too much fuel or too little air—check intake and fueling faults before assuming engine rebuild."
+    },
+    {
+      "id": "q5",
+      "question": "Why must exhaust smoke colour be assessed STRICTLY outdoors rather than inside a closed home garage?",
+      "options": [
+        "Garage lighting changes how smoke colour looks",
+        "Lethal odourless carbon monoxide builds up fast",
+        "Smoke stains the garage walls and ceiling",
+        "Still indoor air hides the smoke trail"
+      ],
+      "answer": 1,
+      "explanation": "Carbon monoxide gas gives no warning smell and can incapacitate or kill within minutes in poorly ventilated spaces."
+    }
+  ]
+}
