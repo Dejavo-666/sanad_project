@@ -1,18 +1,23 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import {
   achievements,
+  courseTests,
   courses,
+  lessonProgress,
+  lessons,
   practicalSubmissions,
   practicalTasks,
   type AchievementKind,
 } from '@/db/schema';
 import { AppError } from '@/lib/errors';
 import { getCourseProgress } from '@/modules/academy/service';
+import type { CourseProgressModule } from '@/modules/academy/types';
 import { getPracticalDefinition } from './practical-definitions';
 import { levelsDoneForCategory } from './level-facts';
+import { isModuleDone } from './rules';
 import {
   isUniqueViolation,
   resolveSkillsDb,
@@ -105,24 +110,172 @@ export async function insertAchievementIfMissing(
   });
 }
 
+type ModuleCompletionFacts = {
+  latestLessonCompletedAt: Date | null;
+  firstPassedTestAt: Date | null;
+};
+
+function earlierDate(current: Date | null, candidate: Date): Date {
+  if (!current || candidate.getTime() < current.getTime()) return candidate;
+  return current;
+}
+
+function laterDate(current: Date | null, candidate: Date | null): Date | null {
+  if (!candidate) return current;
+  if (!current || candidate.getTime() > current.getTime()) return candidate;
+  return current;
+}
+
+async function loadModuleCompletionFacts(
+  db: Db,
+  userId: string,
+): Promise<Map<string, ModuleCompletionFacts>> {
+  const [lessonRows, testRows] = await Promise.all([
+    db
+      .select({
+        courseId: lessons.courseId,
+        completedAt: lessonProgress.completedAt,
+        updatedAt: lessonProgress.updatedAt,
+        createdAt: lessonProgress.createdAt,
+      })
+      .from(lessonProgress)
+      .innerJoin(lessons, eq(lessonProgress.lessonId, lessons.id))
+      .where(
+        and(
+          eq(lessonProgress.userId, userId),
+          eq(lessonProgress.status, 'completed'),
+        ),
+      ),
+    db
+      .select({
+        courseId: courseTests.courseId,
+        submittedAt: courseTests.submittedAt,
+      })
+      .from(courseTests)
+      .where(
+        and(eq(courseTests.userId, userId), eq(courseTests.passed, true)),
+      ),
+  ]);
+
+  const facts = new Map<string, ModuleCompletionFacts>();
+  const factsFor = (courseId: string): ModuleCompletionFacts => {
+    const existing = facts.get(courseId);
+    if (existing) return existing;
+    const created: ModuleCompletionFacts = {
+      latestLessonCompletedAt: null,
+      firstPassedTestAt: null,
+    };
+    facts.set(courseId, created);
+    return created;
+  };
+
+  for (const row of lessonRows) {
+    const completedAt = row.completedAt ?? row.updatedAt ?? row.createdAt;
+    const entry = factsFor(row.courseId);
+    entry.latestLessonCompletedAt = laterDate(
+      entry.latestLessonCompletedAt,
+      completedAt,
+    );
+  }
+  for (const row of testRows) {
+    if (!row.submittedAt) continue;
+    const entry = factsFor(row.courseId);
+    entry.firstPassedTestAt = earlierDate(
+      entry.firstPassedTestAt,
+      row.submittedAt,
+    );
+  }
+  return facts;
+}
+
+function moduleEarnedAt(
+  courseModule: CourseProgressModule,
+  facts: ModuleCompletionFacts | undefined,
+  fallback: Date,
+): Date {
+  const passedAt = facts?.firstPassedTestAt ?? null;
+  if (courseModule.finished) {
+    return (
+      laterDate(facts?.latestLessonCompletedAt ?? null, passedAt) ??
+      passedAt ??
+      fallback
+    );
+  }
+  if (courseModule.testedOut) {
+    return passedAt ?? fallback;
+  }
+  return fallback;
+}
+
+function sameDataValue(current: unknown, next: unknown): boolean {
+  if (current === next) return true;
+  return JSON.stringify(current) === JSON.stringify(next);
+}
+
+async function upsertAchievementFacts(
+  db: Db,
+  input: InsertAchievementInput,
+): Promise<{ id: string; inserted: boolean; updated: boolean }> {
+  const inserted = await insertAchievementIfMissing(db, input);
+  if (inserted.inserted) {
+    return { id: inserted.id, inserted: true, updated: false };
+  }
+  const [existing] = await db
+    .select({ id: achievements.id, data: achievements.data })
+    .from(achievements)
+    .where(eq(achievements.id, inserted.id))
+    .limit(1);
+  if (!existing) {
+    return { id: inserted.id, inserted: false, updated: false };
+  }
+  const changedKeys = Object.entries(input.data)
+    .filter(([key, value]) => !sameDataValue(existing.data[key], value))
+    .map(([key]) => key);
+  if (changedKeys.length === 0) {
+    return { id: existing.id, inserted: false, updated: false };
+  }
+  const nextData = { ...existing.data, ...input.data };
+  const conditions = changedKeys.map(
+    (key) =>
+      sql`${achievements.data}->>${key} IS DISTINCT FROM ${String(input.data[key])}`,
+  );
+  const updated = await db
+    .update(achievements)
+    .set({ data: nextData })
+    .where(and(eq(achievements.id, existing.id), ...conditions))
+    .returning({ id: achievements.id });
+  return {
+    id: existing.id,
+    inserted: false,
+    updated: updated.length > 0,
+  };
+}
+
 export async function syncAchievements(
   userId: string,
   dbOrOptions?: DbOrSkillsOptions,
 ): Promise<number> {
   const db = await resolveSkillsDb(dbOrOptions);
   const now = new Date();
-  const nowIso = now.toISOString();
   let insertedCount = 0;
 
   const progress = await getCourseProgress(userId, db);
+  const completionFacts = await loadModuleCompletionFacts(db, userId);
+  const moduleDoneAt = new Map<string, Date>();
   for (const courseModule of progress.modules) {
+    const doneAt = moduleEarnedAt(
+      courseModule,
+      completionFacts.get(courseModule.courseId),
+      now,
+    );
+    moduleDoneAt.set(courseModule.courseId, doneAt);
     if (!courseModule.finished && !courseModule.testedOut) continue;
     const status = courseModule.finished ? 'finished' : 'tested_out';
-    const result = await insertAchievementIfMissing(db, {
+    const result = await upsertAchievementFacts(db, {
       userId,
       kind: 'course',
       refId: courseModule.courseId,
-      data: { status, earnedAt: nowIso },
+      data: { status, earnedAt: doneAt.toISOString() },
     });
     if (result.inserted) insertedCount += 1;
   }
@@ -134,11 +287,26 @@ export async function syncAchievements(
     const levelsDone = levelsDoneForCategory(progress.modules, categorySlug);
     for (const level of [1, 2, 3, 4] as const) {
       if (!levelsDone[String(level) as '1' | '2' | '3' | '4']) continue;
-      const result = await insertAchievementIfMissing(db, {
+      const levelModules = progress.modules.filter(
+        (courseModule) =>
+          courseModule.categorySlug === categorySlug &&
+          courseModule.level === level &&
+          isModuleDone({
+            finished: courseModule.finished,
+            testedOut: courseModule.testedOut,
+            writtenLessons: courseModule.writtenLessons,
+          }),
+      );
+      const levelDoneAt = levelModules.reduce<Date | null>((latest, module) => {
+        const doneAt = moduleDoneAt.get(module.courseId) ?? null;
+        return laterDate(latest, doneAt);
+      }, null);
+      const earnedAt = levelDoneAt ?? now;
+      const result = await upsertAchievementFacts(db, {
         userId,
         kind: 'skill',
         refId: `${categorySlug}:${level}`,
-        data: { field: categorySlug, level, earnedAt: nowIso },
+        data: { field: categorySlug, level, earnedAt: earnedAt.toISOString() },
       });
       if (result.inserted) insertedCount += 1;
     }

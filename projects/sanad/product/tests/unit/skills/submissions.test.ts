@@ -16,6 +16,7 @@ import {
 import { createAi, clearScripts, setScriptFailure } from '@/server/ai';
 import { LocalStorage } from '@/server/storage';
 import {
+  LEARNER_TYRE_NOTES,
   createEvidenceImages,
   createEvidenceVideo,
   createTestStorage,
@@ -133,7 +134,11 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
       submitPractical(
         learner.id,
         TASK_ID,
-        { uploadIds: images, notes: 'My own work', ownWorkConfirmed: false },
+        {
+          uploadIds: images,
+          notes: LEARNER_TYRE_NOTES,
+          ownWorkConfirmed: false,
+        },
         { db },
       ),
     ).rejects.toMatchObject({ status: 400 });
@@ -141,7 +146,11 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
       submitPractical(
         learner.id,
         TASK_ID,
-        { uploadIds: oneImage, notes: 'Only one photo', ownWorkConfirmed: true },
+        {
+          uploadIds: oneImage,
+          notes: LEARNER_TYRE_NOTES,
+          ownWorkConfirmed: true,
+        },
         { db },
       ),
     ).rejects.toMatchObject({ status: 400 });
@@ -151,7 +160,7 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
         TASK_ID,
         {
           uploadIds: [images[0]!, images[0]!],
-          notes: 'Duplicate upload ids',
+          notes: LEARNER_TYRE_NOTES,
           ownWorkConfirmed: true,
         },
         { db },
@@ -163,7 +172,7 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
         TASK_ID,
         {
           uploadIds: [images[0]!, ownVideo],
-          notes: 'Mixed photos and video',
+          notes: LEARNER_TYRE_NOTES,
           ownWorkConfirmed: true,
         },
         { db },
@@ -175,7 +184,7 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
         TASK_ID,
         {
           uploadIds: otherImages,
-          notes: 'Someone else photos',
+          notes: LEARNER_TYRE_NOTES,
           ownWorkConfirmed: true,
         },
         { db },
@@ -187,7 +196,7 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
         TASK_ID,
         {
           uploadIds: images,
-          notes: 'Linked to someone else project',
+          notes: LEARNER_TYRE_NOTES,
           projectId: otherProjectId,
           ownWorkConfirmed: true,
         },
@@ -198,7 +207,11 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
       submitPractical(
         learner.id,
         'missing-task-id',
-        { uploadIds: images, notes: 'Unknown task', ownWorkConfirmed: true },
+        {
+          uploadIds: images,
+          notes: LEARNER_TYRE_NOTES,
+          ownWorkConfirmed: true,
+        },
         { db },
       ),
     ).rejects.toMatchObject({ status: 404 });
@@ -208,7 +221,8 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
       TASK_ID,
       {
         uploadIds: [video],
-        notes: 'Short video of the tyre sidewall and wheel position.',
+        notes:
+          'Short walk-around video of the front-left wheel on my 2016 Hyundai Elantra. The sidewall shows 205/55 R16 91V and the DOT code ends 2319.',
         ownWorkConfirmed: true,
         locale: 'ar',
       },
@@ -254,7 +268,7 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
         task.id,
         {
           uploadIds: images,
-          notes: 'Real notes for the tyre practical task in my driveway.',
+          notes: LEARNER_TYRE_NOTES,
           ownWorkConfirmed: true,
         },
         { db },
@@ -267,7 +281,7 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
         automotive[10]!.id,
         {
           uploadIds: images,
-          notes: 'Eleventh submission in the same day should be refused.',
+          notes: LEARNER_TYRE_NOTES,
           ownWorkConfirmed: true,
         },
         { db },
@@ -287,7 +301,7 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
     const images = await createEvidenceImages(db, storage, learner.id, 2);
     const payload = {
       uploadIds: images,
-      notes: 'Front-left tyre of my car with size and date codes noted.',
+      notes: LEARNER_TYRE_NOTES,
       ownWorkConfirmed: true,
     };
     const first = await submitPractical(learner.id, TASK_ID, payload, { db });
@@ -330,7 +344,7 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
     const images = await createEvidenceImages(db, storage, learner.id, 2);
     const payload = {
       uploadIds: images,
-      notes: 'Simultaneous submission attempt from two tabs.',
+      notes: LEARNER_TYRE_NOTES,
       ownWorkConfirmed: true,
     };
     const results = await Promise.allSettled([
@@ -439,7 +453,7 @@ describe('practical submissions, validation, rate limits and pre-check', () => {
       TASK_ID,
       {
         uploadIds: images,
-        notes: 'Real tyre notes for the submission.',
+        notes: LEARNER_TYRE_NOTES,
         ownWorkConfirmed: true,
       },
       { db },

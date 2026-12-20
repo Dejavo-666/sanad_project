@@ -10,6 +10,7 @@ import {
 } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { Link } from '@/i18n/navigation';
+import { formatPublicCode } from '../rules';
 import type { SkillCategoryProfile } from '../types';
 import { MissingRequirementsList } from './MissingRequirementsList';
 
@@ -151,7 +152,7 @@ export async function SkillCategoryCard({
                       className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                     >
                       <span>{t('category.viewCertificate')}</span>
-                      <Tech mono>{task.publicCode}</Tech>
+                      <Tech mono>{formatPublicCode(task.publicCode)}</Tech>
                     </Link>
                   ) : null}
                 </li>

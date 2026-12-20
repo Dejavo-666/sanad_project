@@ -11,6 +11,9 @@ import { LocalStorage } from '@/server/storage';
 import type { SessionUser } from '@/server/auth';
 import { createMp4Fixture, createSmallJpeg } from '../../fixtures/uploads';
 
+export const LEARNER_TYRE_NOTES =
+  'Front-left tyre of my 2016 Hyundai Elantra, parked on the flat driveway with the handbrake on. Size 205/55 R16 91V: 205 mm wide, sidewall 55% of the width, radial, fits a 16-inch rim, load index 91, speed rating V. The DOT code ends 2319, so it was made in week 23 of 2019.';
+
 export type SeededUser = {
   id: string;
   name: string;
@@ -274,7 +277,7 @@ export async function seedApprovedSubmission(
     taskId,
     userId: learnerId,
     uploadIds: [],
-    notes: 'Seeded approved practical submission with real notes.',
+    notes: LEARNER_TYRE_NOTES,
     status: 'approved',
     reviewerId,
     feedback: null,

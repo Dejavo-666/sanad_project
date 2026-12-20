@@ -104,7 +104,9 @@ export function startSkillsServer(dataDir: string): ChildProcess {
 export async function waitForSkillsHealth(): Promise<void> {
   for (let attempt = 0; attempt < 160; attempt += 1) {
     try {
-      const response = await fetch(`${SKILLS_ORIGIN}/api/health`);
+      const response = await fetch(`${SKILLS_ORIGIN}/api/health`, {
+        signal: AbortSignal.timeout(5000),
+      });
       if (response.ok) return;
     } catch {
       // wf-ok: the local test server health endpoint is still starting.
@@ -115,7 +117,7 @@ export async function waitForSkillsHealth(): Promise<void> {
 }
 
 export async function stopSkillsServer(server: ChildProcess): Promise<void> {
-  if (server.exitCode !== null) return;
+  if (server.exitCode !== null || server.signalCode !== null) return;
   const exited = new Promise<void>((resolve) => {
     server.once('exit', () => resolve());
   });
@@ -123,7 +125,9 @@ export async function stopSkillsServer(server: ChildProcess): Promise<void> {
   await Promise.race([
     exited,
     sleep(8000).then(() => {
-      if (server.exitCode === null) server.kill('SIGKILL');
+      if (server.exitCode === null && server.signalCode === null) {
+        server.kill('SIGKILL');
+      }
     }),
   ]);
   await exited;

@@ -194,7 +194,7 @@ for (const locale of ['en', 'ar'] as const) {
         .fill(LEARNER_NOTES[locale]);
       await form
         .locator('label')
-        .filter({ has: form.getByTestId('own-work-checkbox') })
+        .filter({ hasText: message(locale, 'practical.ownWorkLabel') })
         .click();
       await expect(form.getByTestId('own-work-checkbox')).toBeChecked();
       const submitPromise = learnerPage.waitForResponse(

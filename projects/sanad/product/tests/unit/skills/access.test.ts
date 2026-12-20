@@ -16,6 +16,7 @@ import {
   submitPractical,
 } from '@/modules/skills/service';
 import {
+  LEARNER_TYRE_NOTES,
   createEvidenceImages,
   createTestStorage,
   seedSkillsUser,
@@ -75,7 +76,7 @@ describe('practical evidence upload privacy', () => {
       TASK_ID,
       {
         uploadIds: imagesA,
-        notes: 'My own tyre photo notes for learner A.',
+        notes: LEARNER_TYRE_NOTES,
         ownWorkConfirmed: true,
       },
       { db },
@@ -85,7 +86,8 @@ describe('practical evidence upload privacy', () => {
       TASK_ID,
       {
         uploadIds: imagesB,
-        notes: 'My own tyre photo notes for learner B.',
+        notes:
+          'Rear-right tyre of my 2014 Toyota Corolla, parked on level ground with the handbrake on. Size 195/65 R15 91H: 195 mm wide, sidewall 65% of the width, radial, fits a 15-inch rim, load index 91, speed rating H. The DOT code ends 1842, so it was made in week 18 of 2022.',
         ownWorkConfirmed: true,
       },
       { db },

@@ -34,6 +34,16 @@ import type {
   SkillProfile,
 } from './types';
 
+function achievementEarnedAt(
+  entry: AchievementView | undefined,
+): string | null {
+  if (!entry) return null;
+  return typeof entry.data.earnedAt === 'string' &&
+    entry.data.earnedAt.length > 0
+    ? entry.data.earnedAt
+    : entry.createdAt;
+}
+
 export async function getSkillProfile(
   userId: string,
   dbOrOptions?: DbOrSkillsOptions,
@@ -163,8 +173,9 @@ export async function getSkillProfile(
         .map((courseModule) =>
           moduleSummary(
             courseModule,
-            courseAchievementByCourseId.get(courseModule.courseId)?.createdAt ??
-              null,
+            achievementEarnedAt(
+              courseAchievementByCourseId.get(courseModule.courseId),
+            ),
           ),
         );
       const testedOutModules = modulesForCategory
@@ -172,8 +183,9 @@ export async function getSkillProfile(
         .map((courseModule) =>
           moduleSummary(
             courseModule,
-            courseAchievementByCourseId.get(courseModule.courseId)?.createdAt ??
-              null,
+            achievementEarnedAt(
+              courseAchievementByCourseId.get(courseModule.courseId),
+            ),
           ),
         );
 
