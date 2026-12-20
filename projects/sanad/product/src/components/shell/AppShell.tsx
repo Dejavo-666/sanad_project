@@ -59,13 +59,13 @@ export async function AppShell({
           id="main-content"
           tabIndex={-1}
           className={cn(
-            'min-w-0 flex-1 focus:outline-none',
+            'min-w-0 flex-1 focus:outline-none print:pb-0',
             navItems.length > 0
               ? 'pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-10'
               : 'pb-10',
           )}
         >
-          <div className="mx-auto w-full max-w-[1120px] px-4 py-6 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-[1120px] px-4 py-6 sm:px-6 lg:px-8 print:max-w-none print:p-0">
             {children}
           </div>
         </main>

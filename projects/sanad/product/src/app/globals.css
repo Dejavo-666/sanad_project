@@ -119,6 +119,28 @@ html[data-ar-font="almarai"] {
   }
 }
 
+@page {
+  size: A4;
+  margin: 16mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  [data-print-document] .text-xs,
+  [data-print-document] .text-sm,
+  [data-print-document] p,
+  [data-print-document] dd,
+  [data-print-document] dt,
+  [data-print-document] li,
+  [data-print-document] span {
+    font-size: 12pt !important;
+    line-height: 1.5;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
