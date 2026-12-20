@@ -76,6 +76,14 @@ Making pictures in the same run that writes a lesson looks faster, and it was we
    (`test-picture.png` from the owner's test stays uncommitted; delete it from the agent's copy).
 9. **Quick check.** `bash scripts/agent-quick-check.sh pictures`: runs Part A's picture test and check script only.
 10. **Run log.** As for lessons: one row per added or deleted file in "Files changed".
+11. **Usage on every run (owner, 20 December 2026: "Can usage be documanted when the task run").** The run log gets a
+    "## Usage" part, and the cost log (`projects/sanad/COSTS.md` and `.csv`, through `scripts/costs.py`, as other
+    runs are logged) gets one row per agent run, pictures lane and lessons lane alike: start and end time in UTC,
+    pictures made, redo tries, pictures the agent rejected itself, slots skipped, and the plan quota before and after
+    if the agent can read it inside its machine. Part B tries once whether any command there shows the quota and
+    writes down whether it works; if it does not, the run log says "quota: not visible (read Antigravity Settings >
+    Models)", so the owner knows where to look. The PR opener or the change-log job copies these numbers from the
+    run log into the cost log on GitHub, so the agent never edits the cost log itself (hard rule 2).
 
 ## On GitHub
 
