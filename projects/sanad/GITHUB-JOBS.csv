@@ -279,7 +279,12 @@ run_id,branch,job,created,started,completed,result,variant
 50634740220,cloud/sanad/22-skills/r1-a2f/start,checks,2026-12-20T14:42:11Z,2026-12-20T14:42:18Z,2026-12-20T15:13:07Z,success,full
 50634740220,cloud/sanad/22-skills/r1-a2f/start,publish,2026-12-20T15:13:07Z,2026-12-20T15:13:21Z,2026-12-20T15:13:36Z,success,
 50634740220,cloud/sanad/22-skills/r1-a2f/start,(run),2026-12-20T14:02:11Z,2026-12-20T14:02:11Z,2026-12-20T15:13:36Z,success,
-50642319932,cloud/sanad/22-skills/r1-a3/start,worker,2026-12-20T15:13:33Z,2026-12-20T15:13:40Z,,in_progress,
-50642319932,cloud/sanad/22-skills/r1-a3/start,(run),2026-12-20T15:13:32Z,2026-12-20T15:13:32Z,,in_progress,
-50645211968,cloud/sanad/64-lesson-pictures/r1-a2/start,worker,2026-12-20T15:40:17Z,2026-12-20T15:40:17Z,,queued,
-50645211968,cloud/sanad/64-lesson-pictures/r1-a2/start,(run),2026-12-20T15:40:15Z,2026-12-20T15:40:15Z,,queued,
+50642319932,cloud/sanad/22-skills/r1-a3/start,worker,2026-12-20T15:13:33Z,2026-12-20T15:13:40Z,2026-12-20T15:46:43Z,success,
+50642319932,cloud/sanad/22-skills/r1-a3/start,tester,2026-12-20T15:46:43Z,2026-12-20T15:46:50Z,2026-12-20T15:49:48Z,success,
+50642319932,cloud/sanad/22-skills/r1-a3/start,checks,2026-12-20T15:49:48Z,2026-12-20T15:49:55Z,2026-12-20T16:20:31Z,success,full
+50642319932,cloud/sanad/22-skills/r1-a3/start,publish,2026-12-20T16:20:31Z,2026-12-20T16:20:37Z,2026-12-20T16:20:50Z,success,
+50642319932,cloud/sanad/22-skills/r1-a3/start,(run),2026-12-20T15:13:32Z,2026-12-20T15:13:32Z,2026-12-20T16:20:50Z,success,
+50645211968,cloud/sanad/64-lesson-pictures/r1-a2/start,worker,2026-12-20T15:40:17Z,2026-12-20T15:40:38Z,2026-12-20T16:05:01Z,success,
+50645211968,cloud/sanad/64-lesson-pictures/r1-a2/start,tester,2026-12-20T16:05:01Z,2026-12-20T16:05:07Z,2026-12-20T16:09:52Z,success,
+50645211968,cloud/sanad/64-lesson-pictures/r1-a2/start,checks,2026-12-20T16:09:53Z,2026-12-20T16:10:00Z,,in_progress,
+50645211968,cloud/sanad/64-lesson-pictures/r1-a2/start,(run),2026-12-20T15:40:15Z,2026-12-20T15:40:15Z,,in_progress,
