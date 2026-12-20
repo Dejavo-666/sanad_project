@@ -22,18 +22,22 @@ your lane: **lessons** or **content**. If it names neither, use the lessons lane
 3. Never put a key, password or token in any file, a commit message or a pull request.
 4. Do not run the full test suite or the browser tests. Run only `bash scripts/agent-quick-check.sh` (below):
    every extra step uses the owner's quota, and GitHub runs every check for free on your pull request.
-5. One task per run, and one open pull request per lane at a time. First list Sanad's open pull requests:
+5. One task per run. Open pull requests at a time: up to **two** in the lessons lane (the owner's choice of
+   20 December 2026), one in the content lane. First list Sanad's open pull requests:
    `curl -s "https://api.github.com/repos/Dejavo-666/sanad_project/pulls?state=open&per_page=100" | grep '"ref": "agent/'`.
-   If your lane already has one (a branch ending in `-content` is the content lane; any other `agent/` branch is the
-   lessons lane), stop and write nothing: the owner's reviewers handle it.
+   A branch ending in `-content` is the content lane; any other `agent/` branch is the lessons lane. If your lane
+   already has its limit (two lessons, one content), stop and write nothing: the owner's reviewers handle them.
 6. Nobody can answer questions while you work. Make a sensible choice, and write it in the run log's report.
 
 ## Before you start (every run)
 
 1. Sanad's main is `upstream/main` (the setup adds the `upstream` remote; if it is missing:
    `git remote add upstream https://github.com/Dejavo-666/sanad_project.git`). Run `git fetch upstream main`, then
-   `git checkout -b agent/<task> upstream/main`. Note that commit (`git rev-parse upstream/main`): it is the `Base`
-   of your run log. If the product's libraries are missing, run `bash scripts/antigravity-setup.sh --force` once.
+   choose the task (see your lane), then `git checkout -b agent/<task> upstream/main` and **at once** claim it:
+   `git push -u origin agent/<task>` (the branch still equals Sanad's main). Another run that starts while you work
+   sees the branch in your fork and picks a different task. Note the commit (`git rev-parse upstream/main`): it is
+   the `Base` of your run log. If the product's libraries are missing, run `bash scripts/antigravity-setup.sh --force`
+   once.
 2. Read `templates/WORKER-RULES.md`. All of it applies, with these changes: rule 2 is replaced by hard rule 2
    above; rule 3 is replaced by "Commit, push your branch and open a pull request" (below); rules 5 and 9 are
    replaced by hard rule 4 above; rule 10 does not apply (you may delete a file with `git rm`; record it in the run
@@ -43,8 +47,20 @@ your lane: **lessons** or **content**. If it names neither, use the lessons lane
 
 ## Lessons lane
 
-Which task: the task the automation prompt names; otherwise the first task listed under "Lessons that can start"
-in the "Now" part of `projects/sanad/STATUS.md` that has no pull request from an `agent/` branch yet (open or merged).
+Which task: the task the automation prompt names; otherwise the first task listed under "Lessons for the Antigravity
+agent" in the "Now" part of `projects/sanad/STATUS.md` (on `upstream/main`) that is free. Take only tasks from that
+line: the others are written on the owner's PC. A task is free when both are true:
+
+- Sanad has no pull request from a branch `agent/<task>`, open or closed:
+  `curl -s "https://api.github.com/repos/Dejavo-666/sanad_project/pulls?state=all&per_page=100" | grep '"ref": "agent/'`.
+- Your fork has no branch `agent/<task>`: `git ls-remote --heads origin 'agent/*'`. A branch there means another
+  run took it. Exception: if that branch has no pull request and its last commit is more than 12 hours old
+  (`git fetch origin agent/<task>` then `git log -1 --format=%cI FETCH_HEAD`), the earlier run stopped without
+  finishing; you may take the task over: check the branch out (`git checkout -B agent/<task> FETCH_HEAD`), start
+  again from `upstream/main` (`git reset --hard upstream/main`), and claim it with
+  `git push --force-with-lease origin agent/<task>`. Say so in the report. Never force-push any other branch.
+
+If no task is free, stop and write nothing.
 
 1. Read the task's `BRIEF.md` (`projects/sanad/tasks/<task>/BRIEF.md`) and do exactly what it says: the lessons,
    their quizzes, English and Arabic, in `projects/sanad/product/content/academy/`. Read two approved lessons of

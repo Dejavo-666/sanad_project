@@ -33,8 +33,12 @@ check; the long browser tests run on GitHub.
 2. Signed in as that account, open github.com/Dejavo-666/sanad_project and tap Fork, then Create fork.
 3. In Antigravity on the web, sign in to GitHub as the agent's account (not your own) and attach its fork of
    sanad_project.
-4. Type `/automation`. Schedule: once a day (or as you like). Model: Pro for lessons. Prompt (copy as is):
+4. Type `/automation`. Schedule: twice a day, about 12 hours apart (if the schedule offers only one time a day,
+   make a second automation with the same prompt at the other time). Model: Pro for lessons. Prompt (copy as is,
+   the same for both):
    `Read .agents/REMOTE-AGENT.md in the sanad_project repository and follow it exactly. Lane: lessons.`
+   Each run writes one lesson task and opens one pull request; a run that finds two lesson pull requests still
+   open stops at once and writes nothing, so two runs a day keep up to two going.
 5. Let it make its test run with the "Request Review" setting, and approve only these commands: git, curl, node,
    npm ci, npx, bash scripts/antigravity-setup.sh, bash scripts/agent-quick-check.sh, and gh pr create if it asks.
    Then turn the automation on (it starts paused).
@@ -51,4 +55,15 @@ check; the long browser tests run on GitHub.
 
 - A lesson pull request does not yet go through the report-only lesson tester; the Opus review covers it for now.
 - A merged agent pull request is recorded in the task's records by the orchestrator, not by `wf.sh` itself.
-- Before turning the automation on, tell Claude which lesson tasks go to Antigravity, so the PC does not start the same ones.
+## Which lessons are the agent's
+
+The owner's choice of 20 December 2026 ("all but two at a time"): the 14 lesson tasks that were ready then (31, 33,
+34, 36, 38, 41, 43, 45, 47, 49, 51, 53, 55, 57) are the agent's, with up to two open lesson pull requests at a time.
+
+- Each of them has a `REMOTE-AGENT` file in its task folder. STATUS.md lists them under "Lessons for the Antigravity
+  agent", not under "Lessons that can start", and `wf.sh work` and `wf.sh auto` refuse them on the PC.
+- The agent takes only tasks from that line, one per run: the first one with no agent pull request (open or closed)
+  and no `agent/<task>` branch in its fork. It pushes that branch at the start of the run, so two runs never take
+  the same task. A branch with no pull request and no commit for 12 hours is taken over by the next run.
+- Lesson tasks that become ready later are not the agent's by themselves: they stay on the PC's line until
+  someone adds a `REMOTE-AGENT` file to the task folder (tell Claude to).

@@ -112,7 +112,7 @@ task_deps() { sed -n 's/^Depends on: *//p' "$1/BRIEF.md" | head -n 1 | tr ',' ' 
 # The short part at the top of STATUS.md (the owner's request, 16 December 2026): the one place to read what is
 # happening now. Rebuilt with STATUS.md after every step. Runs inside write_status's subshell.
 now_section() {
-  local d t n w lines="" ready="" ready_pc="" dep ok2 holder
+  local d t n w lines="" ready="" ready_pc="" ready_agent="" dep ok2 holder
   for d in "$PDIR"/tasks/*/; do
     d="${d%/}"; t="$(basename "$d")"; load_state "$d"
     case "$STATUS" in
@@ -124,7 +124,9 @@ now_section() {
         done
         if [ -f "$d/WAITS-FOR-OWNER" ]; then lines="$lines- **$t**: not started; **waits for the owner:** $(head -n 1 "$d/WAITS-FOR-OWNER" | cut -c1-200)"$'\n'
         elif [ -n "$ok2" ]; then
-          if [ "$(sed -n 2p "$d/SENIOR-TESTER" 2>/dev/null | tr -d ' \r')" = report-only ]; then ready_pc="$ready_pc $t"; else ready="$ready $t"; fi
+          # REMOTE-AGENT: the task is the Antigravity agent's (the owner's choice of 20 December 2026); the PC never starts it.
+          if [ -f "$d/REMOTE-AGENT" ]; then ready_agent="$ready_agent $t"
+          elif [ "$(sed -n 2p "$d/SENIOR-TESTER" 2>/dev/null | tr -d ' \r')" = report-only ]; then ready_pc="$ready_pc $t"; else ready="$ready $t"; fi
         fi; continue ;;
       github) w="running on GitHub (automatic worker and tester loop)" ;;
       running) w="worker busy on the computer" ;;
@@ -146,6 +148,7 @@ now_section() {
   if [ -n "$lines" ]; then printf '%s' "$lines"; else echo "- Nothing is running or waiting."; fi
   echo "- **Can start on GitHub** (dependencies approved, not started):${ready:- none}"
   echo "- **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on):${ready_pc:- none}"
+  echo "- **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them):${ready_agent:- none}"
   # The loop's stronger last attempt, so the status says who builds (the owner's request of 18 December 2026).
   # DeepSeek rounds (deepseek/...) use OPENCODE_ESCALATE_MODEL_DEEPSEEK. Off while ESCALATE_ON=no (owner, 18 Dec 06:08 UTC).
   local esc="${OPENCODE_ESCALATE_MODEL_DEEPSEEK:-${OPENCODE_ESCALATE_MODEL:-}}"
@@ -503,6 +506,7 @@ cmd_work() {
 
   # Checks before any work starts
   grep -q '^STATUS: READY' "$PDIR/ACCOUNTS.md" || die "Accounts are not confirmed yet. See $PDIR/ACCOUNTS.md"
+  [ ! -f "$TDIR/REMOTE-AGENT" ] || die "$T is the Antigravity agent's task ($TDIR/REMOTE-AGENT): the PC does not start it. Remove that file only on the owner's word."
   grep -q 'FILL-IN' "$PDIR/PLAN.md" "$TDIR/BRIEF.md" && die "PLAN.md or BRIEF.md still has FILL-IN parts."
   deps="$(sed -n 's/^Depends on: *//p' "$TDIR/BRIEF.md" | head -n 1 | tr ',' ' ' | tr -d '\r')"
   for dep in $deps; do
@@ -744,6 +748,7 @@ cmd_auto() {
   [ $# -eq 2 ] || die "Usage: auto <project> <task>"
   set_paths "$1" "$2"
   tester_report_only || die "auto is for report-only tester tasks (line 2 of $TDIR/SENIOR-TESTER: report-only)."
+  [ ! -f "$TDIR/REMOTE-AGENT" ] || die "$T is the Antigravity agent's task ($TDIR/REMOTE-AGENT): the PC does not start it. Remove that file only on the owner's word."
   local wf="$ROOT/scripts/wf.sh" restarts=0 rd kept wait="${WF_AUTO_COLLECT_WAIT:-180}"
   while true; do
     load_state "$TDIR"; rd="$TDIR/round-$ROUND"
