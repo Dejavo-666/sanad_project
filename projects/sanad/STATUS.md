@@ -1,6 +1,6 @@
 # sanad: status
 
-**29 of 65 tasks approved.** Updated 2026-12-20 03:48.
+**29 of 65 tasks approved.** Updated 2026-12-20 03:49.
 
 ## Now
 
@@ -40,7 +40,7 @@
 | [20-five-industries](tasks/20-five-industries/BRIEF.md) Five industries, proven from start to finish | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/20-five-industries/round-3/REPORT.md) | [round 3](tasks/20-five-industries/round-3/REVIEW.md) | `823ea3f` |
 | [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | Sent back for edits | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/21-academy-full/round-1/REPORT.md) | [round 1](tasks/21-academy-full/round-1/REVIEW.md) | `98264e0` |
 | [22-skills](tasks/22-skills/BRIEF.md) Skill profile, practical assessment and certificates | Not started | - | 0 | - | - |  |
-| [23-regional](tasks/23-regional/BRIEF.md) Regional knowledge and translation | Waiting for review | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/23-regional/round-1/REPORT.md) | - | `221796d` |
+| [23-regional](tasks/23-regional/BRIEF.md) Regional knowledge and translation | Waiting for review | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/23-regional/round-1/REPORT.md) | [round 1](tasks/23-regional/round-1/REVIEW.md) | `221796d` |
 | [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | Not started | - | 0 | - | - |  |
 | [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | Not started | - | 0 | - | - |  |
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | Not started | - | 0 | - | - |  |
