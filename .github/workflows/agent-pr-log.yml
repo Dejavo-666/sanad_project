@@ -1,0 +1,53 @@
+# The change-log check for pull requests from the remote Gemini agent in Antigravity (branches agent/*, from the
+# agent's own fork), the owner's choice of 20 December 2026. It runs on pull_request_target, so GitHub always uses
+# main's copy of this file, and it runs only main's checker (scripts/change-log-check.mjs): a pull request cannot
+# change what checks it. It never runs the pull request's code; it only reads its git data. Read-only token, no secrets.
+name: Agent change log
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: agent-pr-log-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  change-log:
+    if: startsWith(github.head_ref, 'agent/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Keep main's checker, then take the pull request's commits (data only)
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools"
+          cp -r scripts "$RUNNER_TEMP/tools/"
+          git fetch -q origin "refs/pull/$PR/head"
+          [ "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA" ] || echo "The pull request moved on; checking its newest commit."
+          git checkout -q --detach FETCH_HEAD
+      - name: Compare the run log with the branch's changes
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          set +e
+          node "$RUNNER_TEMP/tools/scripts/change-log-check.mjs" --base origin/main --branch "$HEAD_REF" --repo "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/change-log.txt" 2>&1
+          code=$?
+          cat "$RUNNER_TEMP/change-log.txt"
+          { echo '## Change log'; echo; echo '```'; cat "$RUNNER_TEMP/change-log.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"

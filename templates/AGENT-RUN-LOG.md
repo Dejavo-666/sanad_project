@@ -3,8 +3,8 @@
 - Date: <YYYY-MM-DD, UTC>
 - Task: <task folder name, for example 31-lessons-automotive-3-4>
 - Lane: <lessons or content>
-- Branch: <this branch, for example agent/31-lessons-automotive-3-4>
-- Base: <the main commit this branch started from: git rev-parse origin/main, at the start>
+- Branch: <this branch: agent/<task> for lessons, agent/<task>-content for content>
+- Base: <the Sanad main commit this branch started from: git rev-parse upstream/main, at the start>
 - Model: <the Gemini model this run used>
 - Started by: <automation name, or "by hand">
 

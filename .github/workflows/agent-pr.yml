@@ -1,11 +1,8 @@
-# Checks every pull request from the remote Gemini agent in Antigravity (branches agent/*), the owner's choice of
-# 20 December 2026. Two jobs, both with main's own scripts (never the pull request's copy, so a branch cannot weaken
-# its own checks):
-#   change-log: the run log must list every file the branch changed, with the right action and a reason, and the
-#               branch may change only the agent's area (scripts/change-log-check.mjs);
-#   checks:     every product check, the full browser test set on phone, tablet and desktop included (WF_E2E=1),
-#               as for every other round. Free here, because the repository is public.
-# Neither job can merge anything: the Opus review and the owner decide.
+# Checks every pull request from the remote Gemini agent in Antigravity (branches agent/*, from the agent's own
+# fork), the owner's choice of 20 December 2026: every product check, the full browser test set on phone, tablet and
+# desktop included (WF_E2E=1), as for every other round, with main's own workflow scripts. Free here, because the
+# repository is public. The change log is checked apart, by "Agent change log" (agent-pr-log.yml), which a pull
+# request cannot change. Neither can merge anything: the Opus review and the owner decide.
 name: Agent PR checks
 
 on:
@@ -20,37 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  change-log:
-    if: startsWith(github.head_ref, 'agent/')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - name: Take the checker from main
-        run: |
-          git fetch -q origin main
-          mkdir -p "$RUNNER_TEMP/tools"
-          git archive origin/main scripts | tar -x -C "$RUNNER_TEMP/tools"
-      - name: Compare the run log with the branch's changes
-        env:
-          HEAD_REF: ${{ github.head_ref }}
-        run: |
-          node "$RUNNER_TEMP/tools/scripts/change-log-check.mjs" --base origin/main --branch "$HEAD_REF" --repo "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/change-log.txt"
-          code=${PIPESTATUS[0]}
-          { echo '## Change log'; echo; echo '```'; cat "$RUNNER_TEMP/change-log.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          exit "$code"
-
   checks:
-    needs: change-log
+    if: startsWith(github.head_ref, 'agent/')
     runs-on: ubuntu-latest
     timeout-minutes: 90  # the full browser test set takes about 12 minutes on top of the other checks
     permissions:
@@ -75,8 +43,12 @@ jobs:
       - name: Run the product's checks
         env:
           WF_E2E: "1"
+          HEAD_REF: ${{ github.head_ref }}
         run: |
           product=projects/sanad/product
+          # The task, from agent/<task> or agent/<task>-content, so that its own KNOWN-FAILURES lines apply.
+          t="${HEAD_REF#agent/}"; t="${t%-content}"
+          [[ "$t" =~ ^[0-9]{2}-[a-z0-9-]+$ ]] && export WF_TASK="$t"
           bash "$RUNNER_TEMP/tools/scripts/wf.sh" habits-baseline "$GITHUB_WORKSPACE/wt" "$product" "$RUNNER_TEMP/habits-baseline.txt" || true
           [ ! -s "$RUNNER_TEMP/habits-baseline.txt" ] || export WF_HABITS_BASELINE="$RUNNER_TEMP/habits-baseline.txt"
           bash "$RUNNER_TEMP/tools/scripts/wf.sh" ci-checks "$GITHUB_WORKSPACE/wt/$product" "$GITHUB_WORKSPACE/checks" 1 || true

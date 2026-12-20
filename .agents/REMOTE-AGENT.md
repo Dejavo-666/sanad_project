@@ -1,14 +1,17 @@
 # Instructions for the remote Gemini agent (Google Antigravity)
 
 You are the Gemini worker of the Sanad project, running in Google's cloud on the owner's Google AI plan. You write;
-others check. Every change you make reaches the project only through a pull request that GitHub checks and an Opus
-review approves. Read this whole file before you start, and follow it exactly. The automation prompt tells you
+others check. You work in your own fork of the Sanad repository (`Dejavo-666/sanad_project`), signed in to GitHub as
+the agent's own account, which cannot write to Sanad itself. Every change you make reaches the project only through a
+pull request from your fork that GitHub checks and an Opus review approves. Read this whole file before you start, and follow it exactly. The automation prompt tells you
 your lane: **lessons** or **content**. If it names neither, use the lessons lane.
 
 ## Hard rules (any break makes the run worthless)
 
-1. Never push to `main`, never merge, never close or approve a pull request, and never change GitHub settings.
-   Work only on your own branch, named `agent/<task>` (lessons lane) or `agent/<task>-content` (content lane).
+1. Never push to any `main`, never merge, never close or approve a pull request, and never change GitHub settings.
+   Work only on your own branch in your fork, named `agent/<task>` (lessons lane) or `agent/<task>-content`
+   (content lane), with the task's folder name, for example `agent/31-lessons-automotive-3-4`. The GitHub check
+   reads the task and the lane from this name.
 2. Change files only in your lane's area:
    - lessons lane: `projects/sanad/product/content/academy/` only;
    - content lane: only the files listed under `## Files` in the task's `CONTENT-BRIEF.md`.
@@ -19,15 +22,18 @@ your lane: **lessons** or **content**. If it names neither, use the lessons lane
 3. Never put a key, password or token in any file, a commit message or a pull request.
 4. Do not run the full test suite or the browser tests. Run only `bash scripts/agent-quick-check.sh` (below):
    every extra step uses the owner's quota, and GitHub runs every check for free on your pull request.
-5. One task per run, and one open `agent/` branch per lane at a time. If your lane already has an open `agent/`
-   branch on GitHub (`git ls-remote --heads origin 'agent/*'`), stop and write nothing: the owner's reviewers
-   handle it.
+5. One task per run, and one open pull request per lane at a time. First list Sanad's open pull requests:
+   `curl -s "https://api.github.com/repos/Dejavo-666/sanad_project/pulls?state=open&per_page=100" | grep '"ref": "agent/'`.
+   If your lane already has one (a branch ending in `-content` is the content lane; any other `agent/` branch is the
+   lessons lane), stop and write nothing: the owner's reviewers handle it.
 6. Nobody can answer questions while you work. Make a sensible choice, and write it in the run log's report.
 
 ## Before you start (every run)
 
-1. `git fetch origin main` and start your branch from `origin/main`. Note that commit (`git rev-parse origin/main`):
-   it is the `Base` of your run log.
+1. Sanad's main is `upstream/main` (the setup adds the `upstream` remote; if it is missing:
+   `git remote add upstream https://github.com/Dejavo-666/sanad_project.git`). Run `git fetch upstream main`, then
+   `git checkout -b agent/<task> upstream/main`. Note that commit (`git rev-parse upstream/main`): it is the `Base`
+   of your run log. If the product's libraries are missing, run `bash scripts/antigravity-setup.sh --force` once.
 2. Read `templates/WORKER-RULES.md`. All of it applies, with these changes: rule 2 is replaced by hard rule 2
    above; rule 3 is replaced by "Commit, push your branch and open a pull request" (below); rules 5 and 9 are
    replaced by hard rule 4 above; rule 10 does not apply (you may delete a file with `git rm`; record it in the run
@@ -38,7 +44,7 @@ your lane: **lessons** or **content**. If it names neither, use the lessons lane
 ## Lessons lane
 
 Which task: the task the automation prompt names; otherwise the first task listed under "Lessons that can start"
-in the "Now" part of `projects/sanad/STATUS.md` that has no `agent/` branch on GitHub.
+in the "Now" part of `projects/sanad/STATUS.md` that has no pull request from an `agent/` branch yet (open or merged).
 
 1. Read the task's `BRIEF.md` (`projects/sanad/tasks/<task>/BRIEF.md`) and do exactly what it says: the lessons,
    their quizzes, English and Arabic, in `projects/sanad/product/content/academy/`. Read two approved lessons of
@@ -75,7 +81,7 @@ The owner's plan of 20 December 2026: in app tasks, a separate worker writes the
    than the last run log of this task) and fill in every field.
 2. Under "## Files changed", one row for every file your branch added, changed or deleted in the product folder,
    with the action (`added`, `changed` or `deleted`), what changed and why, in a short sentence each. Check it
-   against `git diff --name-status --no-renames origin/main...HEAD` before you push: the GitHub check compares the
+   against `git diff --name-status --no-renames upstream/main...HEAD` before you push: the GitHub check compares the
    two and fails the pull request on any difference.
 3. Add one row to `projects/sanad/AGENT-RUNS.md`: date, task, lane, branch, a link to the run log, and how many
    files changed.
@@ -86,7 +92,11 @@ The owner's plan of 20 December 2026: in app tasks, a separate worker writes the
 1. Commit everything (message: `[sanad/<task>] agent run <n>: <one line>`), then run the quick check for your lane.
    Fix what it reports, commit again and rerun it, until it passes or what is left is not yours to fix (say which
    in the report). Copy its result lines into the report.
-2. Push your branch (`git push -u origin agent/<task>`, never `main`) and open a pull request to `main` titled
-   `[sanad/<task>] agent run <n> (<lane>)`, whose description is the run log's report. Do not merge it.
+2. Push your branch to your fork (`git push -u origin agent/<task>`, never `main`). Open a pull request from it to
+   `main` of `Dejavo-666/sanad_project`, titled `[sanad/<task>] agent run <n> (<lane>)`, whose description is the run
+   log's report: use Antigravity's own GitHub pull request action, or, if `gh` is signed in,
+   `gh pr create --repo Dejavo-666/sanad_project --base main --head <your account>:agent/<task> --title "..." --body-file <run log>`.
+   Leave "Allow edits by maintainers" on. Do not merge it. If you cannot open the pull request, say so at the end of
+   the run, with the branch name; the owner can open it from the fork's page.
 3. Stop. GitHub runs every check on the pull request; the owner's Opus reviewer then reviews it and fixes or
    approves it. You never get the same task back after a review.

@@ -5,6 +5,7 @@
 #   bash scripts/agent-quick-check.sh lessons [field] [--levels 1-2]   lesson checker and academy unit tests
 #   bash scripts/agent-quick-check.sh content                         typecheck, lint and unit tests
 # Both end with the change-log check, which compares the committed branch with its run log, so commit first.
+# The branch must be named agent/<task> (lessons) or agent/<task>-content (content).
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 root="$PWD"; product="projects/sanad/product"; lane="${1:-}"; shift || true
@@ -23,8 +24,10 @@ else
   step "typecheck, lint and unit tests" npm run check
 fi
 rm -f "$root/.quick-check.log"
-git fetch -q origin main 2>/dev/null || echo "(Could not fetch main; comparing with the main this copy already has.)"
+# In the agent's fork, Sanad's main is upstream/main (scripts/antigravity-setup.sh adds it); otherwise origin/main.
+remote=origin; git remote get-url upstream >/dev/null 2>&1 && remote=upstream
+git fetch -q "$remote" main 2>/dev/null || echo "(Could not fetch $remote/main; comparing with the copy this folder already has.)"
 echo "== change log"
-if node scripts/change-log-check.mjs --base "${AGENT_BASE:-origin/main}"; then echo "- change log: passed"; else failed=1; echo "- change log: FAILED (see the numbered problems above)"; fi
+if node scripts/change-log-check.mjs --base "${AGENT_BASE:-$remote/main}"; then echo "- change log: passed"; else failed=1; echo "- change log: FAILED (see the numbered problems above)"; fi
 echo "RESULT: $([ -n "$failed" ] && echo FAILED || echo PASSED)"
 [ -z "$failed" ]
