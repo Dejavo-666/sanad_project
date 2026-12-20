@@ -4,7 +4,7 @@
 
 ## Now
 
-- **24-global-search**: waiting for review; round 1; Opus fixes used 0 of 3; last change 2026-12-20 22:53
+- **24-global-search**: waiting for review; round 2; Opus fixes used 1 of 3; last change 2026-12-20 23:38
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
 - **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them): 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
@@ -41,7 +41,7 @@
 | [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | **Approved** | opencode (deepseek/deepseek-flash) | 4 | [round 4](tasks/21-academy-full/round-4/REPORT.md) | [round 4](tasks/21-academy-full/round-4/REVIEW.md) | `26402d8` |
 | [22-skills](tasks/22-skills/BRIEF.md) Skill profile, practical assessment and certificates | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/22-skills/round-2/REPORT.md) | [round 2](tasks/22-skills/round-2/REVIEW.md) | `b01b2ae` |
 | [23-regional](tasks/23-regional/BRIEF.md) Regional knowledge and translation | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/23-regional/round-3/REPORT.md) | [round 3](tasks/23-regional/round-3/REVIEW.md) | `9622ffe` |
-| [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | Waiting for review | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/24-global-search/round-1/REPORT.md) | [round 1](tasks/24-global-search/round-1/REVIEW.md) | `67a3af8` |
+| [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | Waiting for review | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/24-global-search/round-2/REPORT.md) | [round 1](tasks/24-global-search/round-1/REVIEW.md) | `0819472` |
 | [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | Not started | - | 0 | - | - |  |
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | Not started | - | 0 | - | - |  |
 | [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | Not started | - | 0 | - | - |  |
