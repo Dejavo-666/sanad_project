@@ -123,7 +123,8 @@ export async function main(argv: readonly string[] = process.argv.slice(2)): Pro
         `${result.ownerEdited} owner-edited, ${result.stale} stale, ${result.failed.length} failed.\n`,
     );
     for (const failure of result.failed) {
-      process.stdout.write(`Failed ${failure.file}: ${failure.reason}\n`);
+      const where = failure.lesson ? `${failure.lesson}/${failure.file}` : failure.file;
+      process.stdout.write(`Failed ${where}: ${failure.reason}\n`);
     }
     if (result.failed.length > 0) process.exitCode = 1;
   } finally {

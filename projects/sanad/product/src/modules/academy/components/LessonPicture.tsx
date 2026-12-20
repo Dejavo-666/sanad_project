@@ -178,30 +178,6 @@ export function LessonPicture({
           open
           onClose={handleClose}
           images={[viewerImage]}
-          overlay={
-            hasCaption || creditLabel ? (
-              <div className="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 bg-card/90 px-3 py-2 text-start">
-                {hasCaption ? (
-                  <p
-                    data-testid="lesson-picture-viewer-caption"
-                    className="text-sm text-ink"
-                    dir="auto"
-                  >
-                    {caption}
-                  </p>
-                ) : null}
-                {creditLabel ? (
-                  <p
-                    data-testid="lesson-picture-viewer-credit"
-                    className="text-xs font-medium text-muted"
-                    dir="auto"
-                  >
-                    {creditLabel}
-                  </p>
-                ) : null}
-              </div>
-            ) : undefined
-          }
         />
       ) : null}
     </figure>

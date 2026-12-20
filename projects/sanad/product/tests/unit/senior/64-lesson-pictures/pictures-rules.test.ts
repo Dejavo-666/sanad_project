@@ -4,8 +4,8 @@ import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
+import { applyLessonPictures } from '@/modules/academy/picture-merge';
 import {
-  applyLessonPictures,
   briefHash,
   checkPictureFile,
   checkPictureManifests,

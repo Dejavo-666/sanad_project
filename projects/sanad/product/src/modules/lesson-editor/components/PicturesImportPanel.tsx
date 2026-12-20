@@ -12,7 +12,7 @@ export type PictureImportResult = {
   alreadyImported: number;
   ownerEdited: number;
   stale: number;
-  failed: Array<{ file: string; reason: string }>;
+  failed: Array<{ lesson?: string; file: string; reason: string }>;
 };
 
 export type PictureImportJobState = {
@@ -32,26 +32,12 @@ export type PicturesImportState = {
   job: PictureImportJobState | null;
 };
 
-function formatCount(value: number, locale: LessonEditorLocale): string {
-  return new Intl.NumberFormat(locale === 'ar' ? 'ar-JO' : 'en-US', {
-    maximumFractionDigits: 0,
-  }).format(value);
-}
-
 type ImportReasonTranslator = (
   key: string,
   values?: Record<string, string | number>,
 ) => string;
 
-function localizedFailureReason(
-  reason: string,
-  locale: LessonEditorLocale,
-  translate: ImportReasonTranslator,
-): string {
-  const formatNumber = (raw: string): string => {
-    const value = Number(raw);
-    return Number.isFinite(value) ? formatCount(value, locale) : raw;
-  };
+function localizedFailureReason(reason: string, translate: ImportReasonTranslator): string {
   const parts = reason
     .split(';')
     .map((part) => part.trim())
@@ -63,7 +49,7 @@ function localizedFailureReason(
     if (match?.[1]) {
       translated.push(
         translate('picturesImport.reasons.tooLarge', {
-          size: formatNumber(match[1]),
+          size: Number(match[1]),
         }),
       );
       continue;
@@ -72,8 +58,8 @@ function localizedFailureReason(
     if (match?.[1] && match[2]) {
       translated.push(
         translate('picturesImport.reasons.wrongSize', {
-          width: formatNumber(match[1]),
-          height: formatNumber(match[2]),
+          width: Number(match[1]),
+          height: Number(match[2]),
         }),
       );
       continue;
@@ -112,6 +98,26 @@ function localizedFailureReason(
     return translate('picturesImport.reasons.generic');
   }
   return translated.join(translate('picturesImport.reasonSeparator'));
+}
+
+const FILE_PLACEHOLDER = '\u2060FILE\u2060';
+
+/** `<lesson>/<file>` for a picture's failure, or the file alone (a manifest's own failure already has its path). */
+function failurePath(failure: { lesson?: string; file: string }): string {
+  return failure.lesson ? `${failure.lesson}/${failure.file}` : failure.file;
+}
+
+/** The translated sentence with the left-to-right file path isolated, so it does not scramble inside Arabic text. */
+function FailedFileText({ text, path }: { text: string; path: string }) {
+  const at = text.indexOf(FILE_PLACEHOLDER);
+  if (at === -1) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <bdi dir="ltr">{path}</bdi>
+      {text.slice(at + FILE_PLACEHOLDER.length)}
+    </>
+  );
 }
 
 export function PicturesImportPanel({
@@ -248,9 +254,7 @@ export function PicturesImportPanel({
   const failedFiles = summary?.failed ?? [];
   const summaryParts = summary
     ? [
-        t('picturesImport.summaryAdded', {
-          count: formatCount(summary.imported, locale),
-        }),
+        t('picturesImport.summaryAdded', { count: summary.imported }),
         ...(summary.ownerEdited > 0
           ? [t('picturesImport.summaryKept', { count: summary.ownerEdited })]
           : []),
@@ -275,8 +279,8 @@ export function PicturesImportPanel({
           {isRunning ? (
             <p data-testid="pictures-import-progress-text" className="text-sm text-muted">
               {t('picturesImport.progress', {
-                done: formatCount(doneCount, locale),
-                total: formatCount(totalCount, locale),
+                done: doneCount,
+                total: totalCount,
               })}
             </p>
           ) : null}
@@ -320,10 +324,19 @@ export function PicturesImportPanel({
         <Notice tone="danger" live title={t('picturesImport.errorsTitle')}>
           <ul className="flex flex-col gap-1">
             {failedFiles.map((failure, index) => (
-              <li key={`${failure.file}-${index}`} className="flex flex-col gap-0.5" dir="auto">
-                <span>{t('picturesImport.fileFailed', { file: failure.file })}</span>
+              <li
+                key={`${failure.lesson ?? ''}/${failure.file}-${index}`}
+                className="flex flex-col gap-0.5"
+                dir="auto"
+              >
+                <span>
+                  <FailedFileText
+                    text={t('picturesImport.fileFailed', { file: FILE_PLACEHOLDER })}
+                    path={failurePath(failure)}
+                  />
+                </span>
                 <span className="text-xs text-muted">
-                  {localizedFailureReason(failure.reason, locale, translator)}
+                  {localizedFailureReason(failure.reason, translator)}
                 </span>
               </li>
             ))}

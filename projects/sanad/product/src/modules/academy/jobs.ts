@@ -11,6 +11,7 @@ import {
   countReadyPictures,
   importLessonPictures,
   type ImportLessonPicturesResult,
+  type PictureImportFailure,
 } from './picture-import';
 
 export type PictureImportJobState = {
@@ -61,8 +62,8 @@ export async function runImportPicturesJob(
   };
   const failedKeys = new Set<string>();
   const handledKeys = new Set<string>();
-  const appendFailure = (failure: { file: string; reason: string }) => {
-    const key = `${failure.file}\u0000${failure.reason}`;
+  const appendFailure = (failure: PictureImportFailure) => {
+    const key = `${failure.lesson ?? ''}\u0000${failure.file}\u0000${failure.reason}`;
     if (failedKeys.has(key)) return;
     failedKeys.add(key);
     combined.failed.push(failure);
@@ -88,8 +89,7 @@ export async function runImportPicturesJob(
     combined.stale += result.stale;
     for (const failure of result.failed) appendFailure(failure);
     processed += result.imported;
-    if (result.imported === 0) break;
-    if ((await countReadyPictures(db)) === 0) break;
+    if (result.imported < limit) break;
   }
   await handle.setProgress(100, 'pictures');
   await audit(

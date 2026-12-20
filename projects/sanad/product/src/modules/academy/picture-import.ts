@@ -22,7 +22,7 @@ import { lessonContentSchema } from './types';
 
 export const IMPORT_PICTURES_JOB_TYPE = 'academy.import-pictures';
 
-export type PictureImportFailure = { file: string; reason: string };
+export type PictureImportFailure = { lesson?: string; file: string; reason: string };
 
 export type ImportLessonPicturesResult = {
   imported: number;
@@ -257,6 +257,11 @@ async function importLessonPicturesInternal(
     const itemKey = `${item.lessonSlug}:${item.entry.slot}`;
     if (handled?.has(itemKey)) continue;
     const markHandled = () => handled?.add(itemKey);
+    if (item.sha256 && context.importedBySha.has(item.sha256)) {
+      result.alreadyImported += 1;
+      markHandled();
+      continue;
+    }
     const state = context.states.get(item.lessonSlug);
     if (isOwnerEdited(state)) {
       result.ownerEdited += 1;
@@ -271,15 +276,23 @@ async function importLessonPicturesInternal(
     let data: Buffer;
     try {
       if (!fs.existsSync(item.filePath) || !fs.statSync(item.filePath).isFile()) {
-        result.failed.push({ file: item.entry.file, reason: 'The picture file is missing.' });
+        result.failed.push({
+          lesson: item.lessonSlug,
+          file: item.entry.file,
+          reason: 'The picture file is missing.',
+        });
         markHandled();
         continue;
       }
       data = fs.readFileSync(item.filePath);
     } catch (cause) {
       const reason = `The picture file could not be read (${cause instanceof Error ? cause.message : String(cause)}).`;
-      result.failed.push({ file: item.entry.file, reason });
-      logEvent('warn', 'academy.picture_import_failed', { file: item.entry.file, reason });
+      result.failed.push({ lesson: item.lessonSlug, file: item.entry.file, reason });
+      logEvent('warn', 'academy.picture_import_failed', {
+        lesson: item.lessonSlug,
+        file: item.entry.file,
+        reason,
+      });
       markHandled();
       continue;
     }
@@ -292,7 +305,11 @@ async function importLessonPicturesInternal(
     try {
       const problems = await checkPictureFile(data);
       if (problems.length > 0) {
-        result.failed.push({ file: item.entry.file, reason: problems.join('; ') });
+        result.failed.push({
+          lesson: item.lessonSlug,
+          file: item.entry.file,
+          reason: problems.join('; '),
+        });
         markHandled();
         continue;
       }
@@ -336,8 +353,12 @@ async function importLessonPicturesInternal(
       if (options.onProgress) await options.onProgress(result.imported, totalReady);
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      result.failed.push({ file: item.entry.file, reason });
-      logEvent('warn', 'academy.picture_import_failed', { file: item.entry.file, reason });
+      result.failed.push({ lesson: item.lessonSlug, file: item.entry.file, reason });
+      logEvent('warn', 'academy.picture_import_failed', {
+        lesson: item.lessonSlug,
+        file: item.entry.file,
+        reason,
+      });
       markHandled();
     }
   }

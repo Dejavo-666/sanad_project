@@ -4,8 +4,8 @@ import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
+import { applyLessonPictures } from '@/modules/academy/picture-merge';
 import {
-  applyLessonPictures,
   briefHash,
   checkPictureManifests,
   lessonPictureSlots,
@@ -258,9 +258,29 @@ describe('pictureSafety', () => {
   function contentWithBrief(brief: string): LessonContent {
     return sampleContent([{ type: 'image', heading: 'Picture', picture: { brief, alt: 'A lesson picture.' }, caption: '' }]);
   }
-  it('marks a slot inside a warning block and dangerous topics', () => {
-    const warning = sampleContent([{ type: 'warning', body: 'Hot coolant can scald.' }]);
-    expect(pictureSafety({ field: 'plumbing', content: warning }, 'image:0')).toBe('warning');
+  it('marks a picture next to a warning block, and dangerous topics', () => {
+    const plainPicture = { brief: normalBrief, alt: 'A lesson picture.' };
+    const stepsThenWarning = sampleContent([
+      {
+        type: 'steps',
+        heading: 'Checks',
+        items: ['Open the cap.', 'Look at the level.'],
+        pictures: [{ step: 0, picture: plainPicture }],
+      },
+      { type: 'warning', body: 'Hot coolant can scald.' },
+    ]);
+    expect(pictureSafety({ field: 'plumbing', content: stepsThenWarning }, 'steps:0:0')).toBe('warning');
+    const warningThenImage = sampleContent([
+      { type: 'warning', body: 'Hot coolant can scald.' },
+      { type: 'image', heading: 'Picture', picture: plainPicture, caption: '' },
+    ]);
+    expect(pictureSafety({ field: 'plumbing', content: warningThenImage }, 'image:1')).toBe('warning');
+    const warningFarAway = sampleContent([
+      { type: 'image', heading: 'Picture', picture: plainPicture, caption: '' },
+      { type: 'text', heading: 'Next', body: 'Wipe the dipstick and read the level.' },
+      { type: 'warning', body: 'Hot coolant can scald.' },
+    ]);
+    expect(pictureSafety({ field: 'plumbing', content: warningFarAway }, 'image:0')).toBe('normal');
     expect(pictureSafety({
       field: 'plumbing',
       moduleTitle: { en: 'Working safely with gas appliances', ar: 'العمل بأمان مع الغاز' },

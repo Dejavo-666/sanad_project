@@ -319,7 +319,7 @@ test('an administrator imports pictures from the lesson files', async ({ browser
     await expect(importButton).toContainText('Add them to the lessons');
     await importButton.click();
     await expect(adminPage.getByTestId('pictures-import-summary')).toContainText(
-      'Added 2.',
+      'Added 2 pictures.',
       { timeout: 60_000 },
     );
     await expect(adminPage.getByTestId('pictures-import-panel')).not.toContainText(
@@ -440,9 +440,6 @@ test('a learner sees imported pictures with AI illustration and can tap to zoom'
         thumbAlt!,
       );
       await expect(viewer).toContainText(creditText);
-      await expect(
-        viewer.getByTestId('lesson-picture-viewer-credit'),
-      ).toHaveText(creditText);
       const zoomReadout = viewer.getByTestId('photo-viewer-zoom');
       await expect(zoomReadout).toContainText('100%');
       await viewer

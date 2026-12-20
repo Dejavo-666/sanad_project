@@ -13,7 +13,8 @@ import {
   lessons,
   type LocaleCode,
 } from '../../db/schema';
-import { applyLessonPictures, loadPictureEntriesByLesson, picturesRoot } from './pictures';
+import { applyLessonPictures, loadPictureEntriesByLesson } from './picture-merge';
+import { picturesRoot } from './pictures';
 import {
   coursesFileSchema,
   lessonContentSchema,

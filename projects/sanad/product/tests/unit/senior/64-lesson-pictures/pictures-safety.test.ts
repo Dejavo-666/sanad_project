@@ -61,9 +61,17 @@ describe('pictureSafety word and topic matching', () => {
     }
   });
 
-  it('returns warning for a warning-block slot and danger for an electrical field or risky module title', () => {
-    const warning = sampleContent([{ type: 'warning', body: 'Hot coolant can scald.' }]);
-    expect(pictureSafety({ field: 'plumbing', content: warning }, 'image:0')).toBe(
+  it('returns warning for a picture next to a warning block and danger for an electrical field or risky module title', () => {
+    const warning = sampleContent([
+      { type: 'warning', body: 'Hot coolant can scald.' },
+      {
+        type: 'image',
+        heading: 'Picture',
+        picture: { brief: 'A hand holding a clean cloth beside a bench.', alt: 'A lesson picture.' },
+        caption: '',
+      },
+    ]);
+    expect(pictureSafety({ field: 'plumbing', content: warning }, 'image:1')).toBe(
       'warning',
     );
     expect(

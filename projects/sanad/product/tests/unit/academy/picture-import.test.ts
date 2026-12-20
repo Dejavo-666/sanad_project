@@ -286,6 +286,49 @@ describe('lesson picture import', () => {
     }
   });
 
+  it('reports an imported picture as already imported after the owner publishes an edit of its lesson', async () => {
+    await writeValidPictures();
+    const first = await importLessonPictures(db, { actorUserId: adminId });
+    expect(first.imported).toBe(2);
+    const [lessonRow] = await db
+      .select({ id: schema.lessons.id })
+      .from(schema.lessons)
+      .where(eq(schema.lessons.slug, SLUG));
+    if (!lessonRow) throw new Error('Lesson row missing');
+    const [latest] = await db
+      .select({
+        version: schema.lessonContents.version,
+        content: schema.lessonContents.content,
+        trust: schema.lessonContents.trust,
+      })
+      .from(schema.lessonContents)
+      .where(
+        and(
+          eq(schema.lessonContents.lessonId, lessonRow.id),
+          eq(schema.lessonContents.locale, 'en'),
+          eq(schema.lessonContents.status, 'published'),
+        ),
+      )
+      .orderBy(desc(schema.lessonContents.version))
+      .limit(1);
+    if (!latest) throw new Error('Published content missing');
+    await db.insert(schema.lessonContents).values({
+      id: crypto.randomUUID(),
+      lessonId: lessonRow.id,
+      locale: 'en',
+      version: latest.version + 1,
+      content: latest.content,
+      trust: latest.trust,
+      status: 'published',
+      source: 'admin',
+      editedBy: adminId,
+    });
+    const second = await importLessonPictures(db, { actorUserId: adminId });
+    expect(second).toMatchObject({ imported: 0, alreadyImported: 2, ownerEdited: 0, stale: 0 });
+    expect(second.failed).toEqual([]);
+    expect(await uploadCount()).toBe(2);
+  });
+
   it('makes one upload per file when two imports run at once', async () => {
     await writeValidPictures();
     const [first, second] = await Promise.all([
