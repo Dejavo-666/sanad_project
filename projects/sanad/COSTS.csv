@@ -203,6 +203,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 21-academy-full,2,,Opus fixer,claude-opus-5-5,2026-12-20 04:16,50,~1300000,~35000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log
 21-academy-full,3,,Opus reviewer,claude-opus-5-5,,5,~150000,~4000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md
 21-academy-full,3,,Opus fixer,claude-opus-5-5,2026-12-20 04:21,,,,,,Claude (plan not recorded),,"fix of round 2, recorded as this round",RUN.log
+21-academy-full,4,,Opus fixer,claude-opus-5-5,2026-12-20 04:41,30,~400000,~8000,,,Duet credit,,"fix of round 3, recorded as this round",RUN.log
 21-word-list-fix,1,,Opus helper (fix + 2 review fixes),claude-opus-5-5,2026-12-18 12:55 UTC (logged),~75,~5500000,~110000,,,Duet credit,,"word list fixed, merged",CLAUDE-RUNS.csv
 21-word-list-fix,1,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~4,~200000,~8000,,,Duet credit,,changes-required,CLAUDE-RUNS.csv
 21-word-list-fix,2,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~9,~205000,~8000,,,Duet credit,,"changes-required, fixed",CLAUDE-RUNS.csv
