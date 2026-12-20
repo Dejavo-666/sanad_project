@@ -13,9 +13,17 @@ export const dynamic = 'force-dynamic';
 
 type ExpertPageProps = {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-export default async function ExpertPage({ params }: ExpertPageProps) {
+function firstParam(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default async function ExpertPage({
+  params,
+  searchParams,
+}: ExpertPageProps) {
   const { locale } = await params;
 
   if (!hasLocale(routing.locales, locale)) {
@@ -24,6 +32,7 @@ export default async function ExpertPage({ params }: ExpertPageProps) {
 
   setRequestLocale(locale);
   const pageLocale = locale as LocaleCode;
+  const query = await searchParams;
 
   const user = await requirePageUser({ locale: pageLocale });
   const [t, conversations] = await Promise.all([
@@ -46,6 +55,7 @@ export default async function ExpertPage({ params }: ExpertPageProps) {
         aiStatus={status}
         initialConversations={conversations}
         initialConversation={null}
+        initialText={firstParam(query.text) ?? ''}
       />
     </div>
   );

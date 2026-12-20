@@ -12,6 +12,7 @@ import {
   lessons,
   type LocaleCode,
 } from '../../db/schema';
+import { logEvent } from '../../server/log';
 import {
   coursesFileSchema,
   lessonContentSchema,
@@ -655,6 +656,20 @@ export async function loadAcademyContent(
       contentsLoaded += 1;
     }
   });
+
+  try {
+    const jobs = await import('../../server/jobs');
+    if (jobs.isJobRegistered('search.index-lessons')) {
+      await jobs.enqueueJob('search.index-lessons', null, {}, {
+        dedupeKey: 'search.index-lessons',
+        db,
+      });
+    }
+  } catch (error) {
+    logEvent('warn', 'academy.search_index_enqueue_failed', {
+      reason: error instanceof Error ? error.message : 'unknown',
+    });
+  }
 
   return {
     version: outline.version,
