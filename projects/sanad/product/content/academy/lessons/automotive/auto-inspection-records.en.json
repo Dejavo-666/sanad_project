@@ -1,0 +1,188 @@
+{
+  "minutes": 15,
+  "recap": "In the factory manuals lesson, you learned to match procedures to exact VIN, engine variant, and build date details and obey tightening sequences and single-use fastener notices. Those disciplined steps matter twice as much when written down cleanly. Now you will record parts, measurements, and test results systematically so recurring faults are solved quickly—and prepare crisp hand-off notes for specialist workshops.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Ask a veteran mechanic what cuts diagnostic bills in half and the answer is rarely a magic scanner—it is an honest, structured history. When an intermittent rattle or slow coolant loss returns six months later, nobody remembers which brand of oil, which sensor brand, or what voltage drop was recorded last time. Clean records protect your wallet, your vehicle's resale value, and every technician who touches it next.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Recording parts, measurements, and test results to speed up recurring fixes",
+      "body": "A reliable vehicle record replaces vague notes like 'fixed miss' with verifiable facts. Every entry—whether in a paper binder or digital folder—should hold five core items: exact date and odometer reading, complaint description (under what speed, weather, or engine warmth it occurred), verified measurements and codes (exact code list plus freeze-frame conditions, battery resting/charging readings, cold tyre pressures, or alignment printout), exact parts and fluid specifications installed (viscosity grade, approval code, single-use fasteners renewed), and final verification result.\n\nPair written notes with clear dated photographs of old failed parts, worn tyre shoulders, oil-cap residue, or scan printouts before clearing codes. Trend tracking catches slow issues early: noticing brake fluid dropping steadily over two entries or coolant vanishing between oil changes alerts you months before a roadside breakdown happens."
+    },
+    {
+      "type": "text",
+      "heading": "Preparing clear hand-off notes when referring complex faults to specialists",
+      "body": "When a fault crosses beyond home inspection—into airbags, ABS hydraulics, high-voltage hybrid systems, internal engine leaks, or intermittent CAN-bus glitches—never walk in saying 'something feels weird.' A crisp half-page hand-off note lets a master technician skip hours of duplicated guesswork and bill strictly for targeted diagnosis.\n\nInclude six plain sections in any specialist brief: exact symptoms and exact conditions to reproduce them (cold start vs hot soak, steady speed, rain), frequency (every drive vs once a week), recent work or bumps immediately preceding the issue, unedited trouble codes and freeze-frame data BEFORE clearing, measurements already observed (and which checks you did NOT run), and clear honesty about anything disturbed or unplugged. Never alter or hide failed DIY attempts—telling the truth up front saves safety risks and diagnostic hours."
+    },
+    {
+      "type": "diagram",
+      "heading": "Anatomy of a reliable service and fault-history record",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "when", "label": "Date, odometer, and driving symptom", "thickness": "thin" },
+          { "id": "data", "label": "Codes, freeze-frame & measurements", "thickness": "medium" },
+          { "id": "parts", "label": "Part codes, specs & single-use items", "thickness": "medium" },
+          { "id": "verify", "label": "Post-work check & hand-off notes", "thickness": "thick" }
+        ],
+        "notes": {
+          "when": "Context matters: cold start, highway climb, or wet weather.",
+          "data": "Keep unedited scan snapshots before anyone clears memory.",
+          "parts": "Store fluid approvals and receipts alongside the log.",
+          "verify": "Document leak-free warm-up or open questions clearly."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Building a specialist hand-off sheet in five quick steps",
+      "items": [
+        "Write the exact date, odometer reading, and whether the symptom is constant, seasonal, or weather-dependent—stating plainly how a technician can reproduce it.",
+        "Attach unedited photos of dashboard warning lamps, saved fault codes, freeze-frame data, and any recent service receipts covering work done right before the fault began.",
+        "Record objective observations cleanly (fluid level through closed tanks, dry versus damp seams, voltage readings) while avoiding guesswork diagnoses like 'needs new ECU'.",
+        "State plainly what you checked and what you deliberately left untouched—especially SRS, brake, A/C refrigerant, or hybrid high-voltage zones.",
+        "File a copy in the vehicle binder alongside the workshop's final invoice and post-repair measurements so future trends stay visible across years."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Overhead daylight flat-lay on a wooden desk showing an open clean service binder with blank lined sheets, a black pen, paper receipts clipped neatly together, and a smartphone laid face down, plain unmarked pages.", "alt": "Service binder, receipts, pen, and blank sheets arranged neatly on a desk." } },
+        { "step": 4, "picture": { "brief": "Medium workshop reception scene showing a car owner handing a neat folded folder of maintenance records across a clean counter to a technician holding a clipboard, bright neutral office light, friendly handoff posture.", "alt": "Car owner handing organised maintenance records to a workshop technician." } }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Organising visual evidence by date",
+      "picture": {
+        "brief": "Clean close-up on a neutral desk of clear plastic archival sleeves holding printed alignment chart shapes and colour-coded tabs beside a small pencil cup and sticky markers, blank illegible charts, neat soft daylight.",
+        "alt": "Plastic archival sleeves organising vehicle inspection charts and tabs."
+      },
+      "caption": "Keeping dated tyre, alignment, and fluid snapshots together reveals gradual drifts and wear patterns that single visits miss."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Recording exact odometer readings, fluid specs, part codes, and measurements at every service.",
+        "Saving unedited codes and freeze-frame data before handing a car to a specialist.",
+        "Stating honestly what checks or repairs were attempted before the referral.",
+        "Tracking repeated measurements (coolant level, tyre wear, battery health) to spot slow trends."
+      ],
+      "bad": [
+        "Writing vague notes like 'fixed car noise' with zero odometer reading or part detail.",
+        "Clearing fault codes at home right before dropping the vehicle at a diagnostic workshop.",
+        "Telling a technician 'just swap the oxygen sensor' instead of reporting real symptoms.",
+        "Leaving out recent DIY work or disturbed plugs out of embarrassment during hand-off."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Keep personal identifiers (full VIN, home address, or licence plate details) out of public posts and online forums when asking for advice—share them only privately with trusted workshops. Never erase fault memory right before a safety-related workshop inspection, and always disclose if warning lamps flashed or any safety system was disturbed."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Hand-off brief",
+          "original": "Diagnostic referral / Customer symptom sheet",
+          "meaning": "A concise structured summary giving a receiving technician exact conditions, unedited codes, recent work, and observations."
+        },
+        {
+          "term": "Trend tracking",
+          "original": "Longitudinal maintenance record",
+          "meaning": "Comparing dated measurements such as fluid levels, battery resting voltage, or tread depths across multiple services to catch gradual faults early."
+        },
+        {
+          "term": "Reproducible condition",
+          "original": "Fault reproduction profile",
+          "meaning": "The exact combination of temperature, speed, load, and weather that reliably makes an intermittent fault reappear."
+        },
+        {
+          "term": "Baseline reading",
+          "original": "Known-good reference value",
+          "meaning": "A measurement taken while a vehicle works properly, saved for fast future comparison when symptoms later arise."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Good records log five facts every time: date/odometer, symptom conditions, raw measurements/codes, exact parts/fluids used, and post-work verification.",
+    "Track dated readings over time so slow coolant losses, draining batteries, or uneven tread wear jump out early.",
+    "Never clear codes or hide recent work before a specialist hand-off; objective facts save diagnostic hours.",
+    "Keep full VINs and personal records private when seeking general help online."
+  ],
+  "exercise": {
+    "title": "Design a reusable one-page fault hand-off template",
+    "steps": [
+      "Take a clean sheet of paper (or blank document) and lay out six tidy sections: Vehicle Summary (offline only), Symptom & Conditions, Frequency, Recent Work, Saved Codes & Measurements, and Untouched Safety Zones.",
+      "Fill in a practice example using an imaginary cold-morning intermittent rough idle that appeared two weeks after a battery replacement.",
+      "Circle two pieces of information in your practice sheet that a mechanic would find most valuable right away—and cross out any guesswork command like 'replace coils'.",
+      "File the blank template inside your vehicle's glovebox or home maintenance folder ready for future use."
+    ],
+    "doneWhen": "You have a neat reusable hand-off template and one completed realistic practice example saved in your folder.",
+    "safety": [
+      "Keep real VIN digits and personal contact details off public sites; store personal vehicle logs offline or securely.",
+      "Never clear live safety fault codes before handing a vehicle to a workshop."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which service-log entry helps a future mechanic most when tracking a subtle recurring misfire?",
+      "options": [
+        "Date, odometer, exact weather/load symptom, raw codes, and part specs",
+        "A brief single line stating 'engine tuned smoothly on Tuesday morning'",
+        "A receipt total without listing which plugs, oil grade, or brand ran",
+        "A note declaring 'cleared warning light until next inspection arrives'"
+      ],
+      "answer": 0,
+      "explanation": "Complete entries capture conditions, measurements, and exact specs so recurring faults or bad replacement batches stand out quickly."
+    },
+    {
+      "id": "q2",
+      "question": "Why should you hand over a vehicle to a specialist workshop WITHOUT erasing stored trouble codes beforehand?",
+      "options": [
+        "Workshops cannot read charging voltage once fault codes disappear",
+        "Erasing wipes freeze-frame clues and resets diagnostic readiness data",
+        "Cleared codes automatically disable power steering during test drives",
+        "Deleting history locks the glovebox diagnostic socket until dealer reset"
+      ],
+      "answer": 1,
+      "explanation": "Raw codes and freeze-frame snapshots reveal exact conditions at the instant of failure—saving hours of trying to recreate intermittent faults."
+    },
+    {
+      "id": "q3",
+      "question": "While preparing a hand-off note after an unsuccessful home fuse check, what is the smartest and safest thing to include?",
+      "options": [
+        "Leave out the fuse check completely so the shop runs fresh checks",
+        "Write strictly 'needs brand-new alternator installed by afternoon'",
+        "State plainly which fuses were checked and left untouched or swapped",
+        "Include guesses copied straight from an unrelated car forum thread"
+      ],
+      "answer": 2,
+      "explanation": "Honest disclosure of recent checks prevents duplicated effort and alerts technicians immediately if any circuit or plug was disturbed."
+    },
+    {
+      "id": "q4",
+      "question": "How does trend tracking across multiple dated records catch hidden automotive faults early?",
+      "options": [
+        "It raises cold battery cranking power throughout harsh winter frost",
+        "It predicts exact petrol station prices across local city districts",
+        "It eliminates the need for periodic brake-fluid renewal schedules",
+        "Small gradual drops in coolant, oil, or tread show up clearly over time"
+      ],
+      "answer": 3,
+      "explanation": "Comparing baseline values across months exposes tiny leaks, alignment shifts, or ageing batteries long before sudden failure occurs."
+    },
+    {
+      "id": "q5",
+      "question": "Why should vehicle records containing full VIN numbers stay out of public internet forum posts?",
+      "options": [
+        "Posting VINs publicly erases electronic airbag calibration settings",
+        "They reveal private ownership identity details best kept offline",
+        "Manufacturers cancel tyre warranties whenever VIN digits appear online",
+        "Forum software corrupts metric torque conversions linked to VIN text"
+      ],
+      "answer": 1,
+      "explanation": "Share full VINs only privately with trusted workshops or parts counters to protect personal privacy and vehicle security."
+    }
+  ]
+}

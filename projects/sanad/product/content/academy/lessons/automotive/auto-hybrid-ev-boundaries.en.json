@@ -1,0 +1,223 @@
+{
+  "minutes": 18,
+  "recap": "In the workshop safety and wiring-diagram lessons, you learned to keep clear of unfamiliar hazards and trace vehicle power feeds and earth returns safely across schematic pages. You also saw in level one that bright orange cables flag lethal hybrid and electric circuits. Now you will map exact high-voltage boundaries in hybrid and electric vehicles and separate safe owner-level checks from accredited specialist work.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A modern hybrid or electric vehicle is quiet, smooth, and deceptively calm when parked—yet its traction battery stores lethal direct-current energy capable of fatal shock, arc-flash burns, or violent thermal fires. Because the propulsion system operates independently of the ordinary low-voltage starter battery, ordinary automotive habits fail here. Knowing the exact visual markers and stop boundaries protects your life every time you inspect under a bonnet.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Identifying high-voltage orange cabling and restricted components",
+      "body": "Manufacturers mark high-voltage (HV) propulsion circuits across hybrid, plug-in hybrid, and battery-electric vehicles using bright safety orange corrugated conduit, orange connector housings, and yellow-and-black lightning warning decals. Follow those orange paths and you locate every restricted assembly: the traction battery pack beneath the floor or rear seats, the inverter/converter box inside the engine bay, the orange-cabled electric A/C compressor, electric cabin heater, onboard charger, and traction electric motor.\n\nCrucially, high voltage stays dangerous even when the vehicle is silent, key-off, or switched into 'ready' standby mode—and internal inverter capacitors retain lethal charge for several minutes after professional shutdown. Never pry, probe, cut, disconnect, or aim a pressure washer at orange cables, orange plugs, or sealed HV enclosures. Damaged orange insulation after a crash or deep floodwater creates an immediate life-safety zone: keep everyone well away and call emergency responders."
+    },
+    {
+      "type": "text",
+      "heading": "Separating safe owner-level checks from accredited high-voltage technician work",
+      "body": "Routine owner care on a hybrid or electric vehicle stays strictly outside orange-marked hardware: reading tyre pressures and tread depth, inspecting wiper blades, checking exterior lamps, filling windscreen washer fluid, and viewing translucent coolant or brake-fluid reservoirs from outside without opening HV shields. Some hybrids even require a separate inverter-coolant reservoir check using a specific manufacturer fluid—always read the manual first and stop if caps warn against owner opening.\n\nAnything involving the traction battery, service disconnect plug, orange cables, inverter cooling loops inside the housing, electric A/C compressor, or HV isolation testing belongs solely to accredited high-voltage technicians wearing certified insulated gloves, face shields, rated insulated tools, and live-dead-live testing gear following exact factory lock-out procedures. Do not jump-start other cars from an EV or hybrid without reading its dedicated handbook page first."
+    },
+    {
+      "type": "diagram",
+      "heading": "Safe owner checks versus accredited high-voltage boundaries",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          {
+            "id": "owner",
+            "label": "Owner zone: tyres, wipers, washer",
+            "shape": "box",
+            "note": "Keep strictly outside orange cables and covers"
+          },
+          {
+            "id": "orange",
+            "label": "Orange conduit & lightning decals",
+            "shape": "pipe",
+            "note": "Strict stop boundary; never probe or wash"
+          },
+          {
+            "id": "inverter",
+            "label": "Inverter, charger & A/C compressor",
+            "shape": "box",
+            "note": "Internal capacitors hold lethal charge"
+          },
+          {
+            "id": "pack",
+            "label": "Traction battery & service plug",
+            "shape": "cylinder",
+            "note": "Accredited HV technician & PPE required"
+          }
+        ],
+        "notes": {
+          "owner": "Follow handbook rules strictly before touching fluids.",
+          "orange": "Keep metal tools, hands, and water jets far away.",
+          "inverter": "Silent vehicle does NOT mean zero stored voltage.",
+          "pack": "Crash or flood damage calls for emergency services."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe boundary routine around a hybrid or electric vehicle",
+      "items": [
+        "Consult the vehicle's own manual and emergency-response sheet BEFORE raising the bonnet to confirm where orange cabling, traction packs, and low-voltage jump posts sit.",
+        "Confirm the dashboard 'READY' indicator is completely OFF and move the smart key well away from the car so silent remote start cannot wake the vehicle.",
+        "Perform visual checks strictly around ordinary owner items—tyres, lights, wipers, washer fill, and closed translucent reservoir walls—keeping hands off orange hardware.",
+        "Keep pressure washers, spilled fluids, stray wrenches, and ordinary multimeter probes completely away from orange harnesses and sealed HV covers.",
+        "If an orange warning light appears, a cable jacket looks nicked, or the vehicle suffered impact or flooding, step well back and contact an accredited HV technician or emergency service."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium daylight view beside an open cool hybrid car engine bay showing bright orange corrugated cable conduit routed across a sealed metal inverter unit with a person standing well back wearing safety glasses and empty hands.",
+            "alt": "Person standing back from bright orange high-voltage conduit under a bonnet."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Side-angle daylight illustration showing a parked electric vehicle on a flat bay behind safety cones while an accredited technician wearing insulated rubber gloves and a face shield prepares to inspect the exterior perimeter safely.",
+            "alt": "Accredited technician in insulated PPE beside a cordoned electric vehicle."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Spotting bright orange cables at a glance",
+      "picture": {
+        "brief": "Close daylight view under a clean hybrid car bonnet highlighting thick bright orange ribbed protective cable conduit ending in a locked weather-sealed orange housing plug beside dark grey metal brackets, dry surroundings, no hands or tools.",
+        "alt": "Thick bright orange high-voltage cable conduit and locked plug."
+      },
+      "caption": "Bright orange conduit marks high-voltage propulsion circuits across hybrid and electric cars—treat every orange cable and plug as live and untouchable."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirming vehicle 'READY' status is OFF and moving the smart key clear before visual bonnet checks.",
+        "Keeping routine owner care limited to tyres, wipers, lamps, washer fluid, and handbook-listed checks.",
+        "Referring orange cable damage, hybrid warnings, or electric A/C faults to accredited HV specialists.",
+        "Following emergency-response distancing immediately after any hybrid or EV collision or flooding."
+      ],
+      "bad": [
+        "Assuming a quiet, switched-off hybrid car carries zero dangerous electrical energy.",
+        "Probing orange connectors with an ordinary hobby multimeter or pulling the service plug yourself.",
+        "Aiming a high-pressure water jet across orange harnesses and sealed inverter housings.",
+        "Using an electric vehicle to jump-start another car against the handbook's explicit warning."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "High-voltage hybrid and electric systems can electrocute instantly or start severe thermal-runaway fires even when silent and turned off. NEVER touch, probe, open, or wash orange cables, inverters, electric A/C compressors, or traction battery packs. After a crash, deep water entry, hissing sound, or burning smell from beneath the floor, move everyone far away and call emergency services immediately."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Traction battery",
+          "original": "High-voltage propulsion battery pack",
+          "meaning": "The heavy energy-storage battery driving the electric motor, sealed beneath the vehicle and distinct from the low-voltage starter battery."
+        },
+        {
+          "term": "Inverter / Converter",
+          "original": "HV power electronics unit",
+          "meaning": "The sealed metal unit controlling propulsion power and stepping battery voltage down; holds dangerous capacitor charge even after shutdown."
+        },
+        {
+          "term": "Service disconnect plug",
+          "original": "Manual HV service plug",
+          "meaning": "A safety-interlock plug reserved strictly for accredited HV technicians wearing rated insulated PPE following factory discharge waits."
+        },
+        {
+          "term": "READY mode",
+          "original": "Hybrid / EV live propulsion state",
+          "meaning": "A silent dashboard state where the vehicle is energised and can move instantly with zero engine sound."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Bright orange conduit, orange plugs, and lightning warning decals universally mark lethal hybrid and EV high-voltage circuits.",
+    "High voltage remains hazardous even when a car is silent or shut off because capacitors retain stored energy.",
+    "Owner-level checks stay strictly outside orange hardware (tyres, wipers, lamps, washer fill, and manual-approved closed reservoir views).",
+    "Crash damage, flooding, or orange-wiring alerts require distancing and accredited HV technicians or emergency responders."
+  ],
+  "exercise": {
+    "title": "Study hybrid high-voltage zones in the owner handbook",
+    "steps": [
+      "Sit at a desk with a hybrid or EV owner handbook (or a manufacturer emergency-response guide PDF) and list every component shown linked by orange cabling.",
+      "Draw a simple outline of the vehicle from above marking the restricted HV zones in orange and the ordinary owner-check zones in green.",
+      "Note which specific accredited specialist and protective equipment are mandatory whenever a hybrid warning alert illuminates.",
+      "Explain aloud in three sentences why a silent parked hybrid vehicle still poses fatal shock danger even with its ignition key set aside."
+    ],
+    "doneWhen": "Your desk diagram separates owner-check zones from restricted orange HV zones and your spoken explanation covers stored capacitor energy clearly.",
+    "safety": [
+      "Complete this entire study strictly from handbooks and diagrams at a desk; stay well away from orange cables and sealed HV covers.",
+      "Always leave high-voltage warnings, crash-damaged hybrids, and flooded electric vehicles solely to emergency responders and accredited specialists."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a hybrid or electric car remain a severe shock hazard even when silent and parked with its starter key switched off?",
+      "options": [
+        "Packs and inverter capacitors retain lethal charge",
+        "Regenerative brakes pulse voltage into door frames",
+        "High-voltage coolant turns conductive once cooled",
+        "Low-voltage cells step up automatically when parked"
+      ],
+      "answer": 0,
+      "explanation": "Orange HV packs and power-electronics capacitors remain hazardous without accredited isolation and verified discharge waits."
+    },
+    {
+      "id": "q2",
+      "question": "Which exterior colour universally marks hybrid and electric vehicle high-voltage cabling and connectors?",
+      "options": [
+        "Bright blue corrugated sleeves along fuel lines",
+        "Bright orange conduit and sealed orange plugs",
+        "Yellow ribbed looms beside under-seat frames",
+        "White braided jackets near radiator hoses"
+      ],
+      "answer": 1,
+      "explanation": "Bright safety orange identifies lethal HV traction wiring universally so owners and emergency crews recognise no-go zones instantly."
+    },
+    {
+      "id": "q3",
+      "question": "Which routine check belongs safely inside the owner-level boundary on a hybrid or electric car?",
+      "options": [
+        "Unplugging the orange manual service disconnect plug",
+        "Checking inverter cooling hoses inside sealed covers",
+        "Reading tyre pressure, wipers, lamps, and washer fill",
+        "Probing orange compressor plugs with a meter"
+      ],
+      "answer": 2,
+      "explanation": "Ordinary exterior items and handbook-approved washer/reservoir views stay completely outside high-voltage circuits."
+    },
+    {
+      "id": "q4",
+      "question": "An electric vehicle has sat partially submerged in deep floodwater and later makes a faint hissing noise underneath. What is the right action?",
+      "options": [
+        "Switch to READY mode briefly to dry internal seals",
+        "Remove underbody shields to drain water faster",
+        "Pull the orange pack plug with rubber household gloves",
+        "Keep everyone back and call emergency specialists"
+      ],
+      "answer": 3,
+      "explanation": "Flooded traction batteries risk lethal shock and delayed thermal-runaway fires; establish distance and call emergency responders immediately."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you read the vehicle handbook before attempting to jump-start another car using a hybrid or EV?",
+      "options": [
+        "DC converters dislike heavy donor jump currents",
+        "Jump cables reset high-voltage cell balancing",
+        "EVs lack ordinary low-voltage fuses completely",
+        "Donor loads trigger permanent airbag warning locks"
+      ],
+      "answer": 0,
+      "explanation": "Hybrid DC-to-DC converters supply low-voltage systems instead of a heavy alternator and can be damaged instantly by improper jump-starting."
+    }
+  ]
+}

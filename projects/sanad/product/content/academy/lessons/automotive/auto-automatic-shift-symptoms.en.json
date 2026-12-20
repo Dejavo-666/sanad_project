@@ -1,0 +1,219 @@
+{
+  "minutes": 18,
+  "recap": "In the clutch and transmission health lesson and the trouble-code context lesson, you learned to check whether a gearbox has an owner dipstick or requires sealed-unit servicing, and why fault codes never prove a bad mechanical unit on their own. Now you will connect automatic shift delays, flares, and shudder to fluid, sensor, or internal wear causes—and see why exact fluid specs and temperature checks are critical.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Many drivers fear the worst the instant an automatic transmission shifts late, pauses into Drive, or shudders gently up a mild slope. Yet automatic gearboxes depend tightly on hydraulic fluid condition, exact fluid level at a specific temperature, and clean electronic sensor data from the engine. Catching wrong fluid, low level, or a faulty speed sensor early can save a complete transmission rebuild.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Connecting delayed engagement, shift flare, and shudder to root causes",
+      "body": "Three common shift symptoms guide diagnosis without opening the gearbox. First, delayed engagement—pausing noticeably after moving from Park into Drive or Reverse, especially when cold—often points to low fluid level, degraded seals hardening with age, or a partially clogged filter screen starving the hydraulic pump.\n\nSecond, shift flare happens when engine revs jump upwards briefly between gears before the next gear bites with a slight thump. Flare hints at slipping internal clutch packs, worn valve-body solenoids, or contaminated fluid losing friction grip. Third, gentle rhythmic shudder at steady cruising speed—feeling like driving over faint rumble strips—commonly signals torque-converter clutch (TCC) shudder from aged fluid or a misfiring engine transferring vibration through the locked converter.\n\nAlways scan both engine and transmission control modules first: an inaccurate throttle-position, mass-airflow, or wheel-speed signal frequently forces harsh or erratic shifts even when internal gears remain completely healthy."
+    },
+    {
+      "type": "text",
+      "heading": "Why exact fluid specifications and temperature procedures are mandatory",
+      "body": "Modern automatic, dual-clutch (DCT), and continuously variable (CVT) transmissions rely on tightly engineered chemical friction modifiers. Pouring in a generic 'universal' oil—or mixing conventional automatic fluid into a CVT belt drive—causes instant shudder, slipping clutches, or ruined valve solenoids.\n\nJust as crucial, transmission fluid expands noticeably as it heats up. Many modern sealed gearboxes eliminate the under-bonnet dipstick entirely and require a workshop technician to read live transmission-fluid temperature via a diagnostic scanner before inspecting a standpipe overflow plug on a level lift. Overfilling whips fluid into foamy bubbles that starve pumps and overheat seals; underfilling lets clutches burn dry. Check your manual for exact fluid codes, never power-flush a neglected dark-smelling unit blindly without specialist advice, and refer leaks or internal codes to an equipped transmission workshop."
+    },
+    {
+      "type": "diagram",
+      "heading": "Separating automatic shift clues before condemning the gearbox",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "delay",
+            "label": "Delayed Drive/Reverse engage",
+            "thickness": "medium"
+          },
+          {
+            "id": "flare",
+            "label": "Rev flare between gear shifts",
+            "thickness": "medium"
+          },
+          {
+            "id": "shudder",
+            "label": "Rumble-strip cruise shudder",
+            "thickness": "medium"
+          },
+          {
+            "id": "rules",
+            "label": "Exact spec fluid + temp check + scan",
+            "thickness": "thick"
+          }
+        ],
+        "notes": {
+          "delay": "Check level, cold seals, and filter restriction first.",
+          "flare": "Often worn packs, solenoid lag, or tired fluid grip.",
+          "shudder": "Rule out engine misfires before blaming torque converter.",
+          "rules": "Scan engine and gearbox modules; match factory fluid code."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Disciplined automatic-transmission triage sequence",
+      "items": [
+        "Save every engine and transmission trouble code before erasing memory, noting misfires, wheel-speed glitches, or shift-solenoid electrical faults.",
+        "Record exact symptom timing in a notebook: cold-only delay into Drive, flare between specific gears, or gentle shudder while cruising at steady light throttle.",
+        "Look underneath a parked cold vehicle without lifting for reddish, brown, or amber oily puddles around the transmission pan seam, cooler lines, or axle seals.",
+        "Consult your owner manual to verify whether your gearbox has a dipstick (checking warm/level rules exactly) or is sealed for workshop temperature-controlled level inspection.",
+        "Confirm the exact manufacturer fluid specification before any service; if fluid smells sharply burnt or dark glitter appears, consult a transmission specialist before requesting a flush."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close low-angle daylight view under the front edge of a parked car showing a clean dry concrete floor beside a transmission sump pan seam with faint dark amber oil dampness along the gasket edge, no hands or tools.",
+            "alt": "Transmission sump pan seam showing faint oil dampness."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close side-angle macro comparison on clean white lint-free paper towels showing two small drops of automatic transmission fluid: one translucent ruby-red clean drop beside one dark brown murky burnt drop, crisp even light.",
+            "alt": "Clean translucent red transmission fluid beside dark burnt brown fluid."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Distinguishing sealed gearboxes from dipstick units",
+      "picture": {
+        "brief": "Close view inside a cool open engine bay showing a technician's gloved hand pointing at a locked capped transmission fill port beside a bright red engine oil dipstick handle to show the difference, safety glasses worn, engine off.",
+        "alt": "Capped transmission port compared with a standard engine oil dipstick."
+      },
+      "caption": "Never confuse an engine dipstick with a sealed gearbox fill cap; modern automatics and CVTs commonly require scanner-monitored temperature checks on a level lift."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Scanning engine and transmission modules together because engine misfires mimic gearbox shudder.",
+        "Using strictly the exact factory fluid code designed for your automatic, DCT, or CVT unit.",
+        "Checking fluid level only on flat ground at the exact temperature procedure in the manual.",
+        "Seeking specialist advice before performing aggressive flushes on severely dark burnt fluid."
+      ],
+      "bad": [
+        "Pouring universal 'one-fluid-fits-all' bottle oil into a CVT or dual-clutch transmission.",
+        "Checking a cold parked automatic when the manual requires warm engine-idling level checks.",
+        "Overfilling fluid to compensate for delayed shifting, whipping air foam inside the pump.",
+        "Ignoring small cooler-line drips until low fluid burns internal friction packs dry."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never reach into a running engine bay near cooling fans or belts when checking an idling transmission dipstick, and never crawl beneath a raised car on a jack to inspect sealed drain/overflow plugs. Automatic fluid leaks near scorching exhaust pipes can ignite an underbody fire—fix active leaks promptly at a qualified workshop."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Shift flare",
+          "original": "Transmission shift flare",
+          "meaning": "A brief unwanted jump in engine revs between gear changes caused by delayed clutch hand-off, low pressure, or slipping packs."
+        },
+        {
+          "term": "TCC shudder",
+          "original": "Torque-converter clutch shudder",
+          "meaning": "A gentle vibration like faint rumble strips at light cruising load when the converter lock-up clutch slips repeatedly."
+        },
+        {
+          "term": "CVT / DCT",
+          "original": "Continuously variable / Dual-clutch transmission",
+          "meaning": "Specialist automatic architectures needing dedicated friction-matched fluids incompatible with conventional automatic oils."
+        },
+        {
+          "term": "Standpipe check",
+          "original": "Temperature-controlled overflow check",
+          "meaning": "A sealed-gearbox level procedure done on a level workshop lift once a scanner confirms exact factory fluid temperature."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Delayed Drive/Reverse engagement hints at low level or ageing seals; shift flare signals slipping hand-off; cruise shudder often traces to converter lock-up or engine misfires.",
+    "Always scan both engine and transmission modules before condemning mechanical internals.",
+    "Never mix fluids—automatics, CVTs, and DCTs demand exact factory specifications checked at the prescribed temperature.",
+    "Stop for active leaks near hot exhausts and consult specialists before flushing dark burnt fluid."
+  ],
+  "exercise": {
+    "title": "Verify your vehicle's transmission type and fluid rules",
+    "steps": [
+      "Read your owner manual's Specifications and Maintenance pages to record your exact transmission type (conventional automatic, CVT, DCT, or manual).",
+      "Write down the exact fluid specification code and whether the handbook lists an owner dipstick check or directs servicing to a workshop.",
+      "Build a three-row note matching Delayed Engagement, Shift Flare, and Cruise Shudder to the fluid/sensor checks needed before assuming internal failure.",
+      "List two dangers of overfilling transmission fluid and one reason an engine misfire can masquerade as converter shudder."
+    ],
+    "doneWhen": "You have verified your exact transmission type, fluid code, and check method alongside the three-row symptom notes.",
+    "safety": [
+      "Complete this lookup strictly in the owner manual and notebook; keep hands clear of moving fans and belts on any running vehicle.",
+      "Never crawl beneath a jacked car to inspect a sealed gearbox overflow plug."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "While accelerating steadily, engine revs briefly jump upwards between second and third gear before the next gear engages with a slight thump. What is this symptom called?",
+      "options": [
+        "Shift flare from slipping hand-off or pressure lag",
+        "Hydraulic drag from air in a clutch master unit",
+        "Driveline whine from low rear differential oil",
+        "Overrun braking caused by a sticky throttle flap"
+      ],
+      "answer": 0,
+      "explanation": "Shift flare means the outgoing clutch released slightly before the incoming clutch grabbed firmly—pointing toward fluid, solenoid, or pack wear."
+    },
+    {
+      "id": "q2",
+      "question": "Why can pouring a 'universal' automatic transmission oil into a modern CVT or dual-clutch gearbox cause immediate damage?",
+      "options": [
+        "Universal oils thicken solidly inside cooler lines",
+        "Wrong friction chemistry ruins clutches and valves",
+        "Generic fluid raises exhaust back-pressure sharply",
+        "CVT chains corrode faster when cooled properly"
+      ],
+      "answer": 1,
+      "explanation": "Friction modifiers differ sharply between conventional torque-converter units, wet dual clutches, and CVT steel push-belts; wrong fluid destroys grip and valves."
+    },
+    {
+      "id": "q3",
+      "question": "Why do workshops read live transmission-fluid temperature with a scan tool before opening a sealed gearbox overflow plug?",
+      "options": [
+        "Hot oil clears stored transmission solenoid codes",
+        "Scanners align shift-fork sensors during draining",
+        "Fluid expands with heat, shifting true full level",
+        "Cold fluid locks overdrive clutches permanently"
+      ],
+      "answer": 2,
+      "explanation": "Automatic fluid changes volume noticeably across temperature; setting level too hot leaves it low when cold, and too cold causes overfilling."
+    },
+    {
+      "id": "q4",
+      "question": "Which problem outside the gearbox itself can closely mimic torque-converter shudder during gentle highway cruising?",
+      "options": [
+        "Worn front control-arm bushes over small ripples",
+        "Slightly low cold tyre pressure on one rear wheel",
+        "Mild suspension bounce after crossing speed bumps",
+        "Light engine misfire felt through locked drive"
+      ],
+      "answer": 3,
+      "explanation": "A locked converter couples engine torque directly to the wheels, letting mild ignition misfires feel almost identical to TCC shudder."
+    },
+    {
+      "id": "q5",
+      "question": "What happens inside an automatic transmission if someone overfills fluid well above its specified full level?",
+      "options": [
+        "Extra pressure cleans sludge from valve springs",
+        "Gears whip air foam, starving pumps and seals",
+        "Higher level keeps torque converters cooler uphill",
+        "Overfilling protects worn clutches from slipping"
+      ],
+      "answer": 1,
+      "explanation": "Aeration foams the hydraulic fluid so it compresses like air instead of clamping clutches smoothly, causing heat, slipping, and foaming leaks."
+    }
+  ]
+}

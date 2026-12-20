@@ -1,0 +1,219 @@
+{
+  "minutes": 20,
+  "recap": "In the multimeter voltage-drop and wiring-diagram lessons, you learned to measure voltage drop cleanly across live circuits without damaging delicate connector pins and to trace shared fuses and splices across pages. Now you will apply those exact skills to parasitic battery drain—explaining module sleep cycles and using non-intrusive fuse voltage-drop checks to pinpoint a wakeful circuit without waking the whole car.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A healthy battery that dies silently after two parked days leaves owners replacing batteries twice before discovering a stubborn control module or boot light staying awake overnight. The classic beginner method—pulling fuses one by one with a series ammeter—breaks modern cars' sleep cycles and triggers false readings every time a door opens or a fuse clicks back in. Non-intrusive fuse voltage-drop testing catches the culprit cleanly without disturbing a single sleep state.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why module sleep cycles matter and why waking a car distorts draw measurements",
+      "body": "Modern vehicles never switch completely off the moment you lock the doors. Dozens of networked computers—body control, infotainment, keyless entry, telematics, instrument cluster, and alarm modules—remain awake communicating briefly before stepping down into low-power sleep mode after a manufacturer-specified settle wait.\n\nIf you open a door, pop a bonnet switch carelessly, press a key fob, or pull and reinsert a fuse, control modules wake back up immediately and draw heavy temporary current that mimics a massive battery drain. That is why the old fuse-pulling habit wastes hours: pulling a fuse resets a module, waking its neighbours again when replaced. Always tape or latch door and bonnet switches in the 'closed' state first (remembering to remove clamps before shutting anything!), keep smart keys well out of wireless range, and wait through the factory sleep window undisturbed before measuring."
+    },
+    {
+      "type": "text",
+      "heading": "Using fuse voltage-drop checks and wiring diagrams to isolate a wakeful circuit",
+      "body": "Every blade fuse carries a calibrated thin metal link inside that has a tiny, predictable electrical resistance. When ZERO current crosses that fuse (circuit asleep), measuring DC millivolts across its two exposed top test tabs reads zero. When ANY current flows through a wakeful circuit, that tiny flow creates a measurable voltage drop right across the fuse's own two test tabs—without ever pulling the fuse or breaking the sleep cycle.\n\nWork systematically across each fuse box using your meter set carefully to its low DC millivolt scale. Record every fuse reading that sits above zero, then check the fuse-to-current conversion chart for that exact blade style and rating (or verify against factory specifications) to see which circuit draws far more than normal sleep allowance. Finally, open the wiring diagram for that fuse to trace EVERY branch downstream—boot lamp, glovebox switch, aftermarket dashcam or tracker, stuck relay, or damp control module—before unplugging or condemning parts. Never pull SRS, hybrid high-voltage, or locked main fuses."
+    },
+    {
+      "type": "diagram",
+      "heading": "Non-intrusive parasitic draw workflow",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "prep",
+            "label": "1. Latch switches & hide keys"
+          },
+          {
+            "id": "sleep",
+            "label": "2. Wait full module sleep time"
+          },
+          {
+            "id": "probe",
+            "label": "3. Measure DC mV across fuse tops"
+          },
+          {
+            "id": "chart",
+            "label": "4. Compare fuse readings to spec"
+          },
+          {
+            "id": "map",
+            "label": "5. Trace branch on wiring diagram"
+          }
+        ],
+        "notes": {
+          "prep": "Keep doors/bonnet latched; move smart keys far away.",
+          "sleep": "Wait the manual's settle window undisturbed.",
+          "probe": "Leave every fuse seated so nothing wakes back up.",
+          "chart": "Match fuse blade size and rating to millivolt chart.",
+          "map": "Check aftermarket stereos, dashcams, and boot lamps."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Step-by-step non-intrusive fuse voltage-drop strategy",
+      "items": [
+        "Confirm first that the battery itself passes a workshop health test and the charging system meets factory specs—a weak dying battery mimics parasitic drain overnight.",
+        "Open all accessible fuse-box lids BEFORE the sleep wait, tape or latch the bonnet/door ajar switches closed (never forgetting to clear latches afterwards), and place smart keys well out of range.",
+        "Leave the vehicle completely undisturbed through the manufacturer's sleep-mode settle period so networked modules power down normally.",
+        "With a digital multimeter on DC millivolts, touch both exposed metal test tabs on the top of each standard low-voltage fuse WITHOUT removing it—logging any non-zero readings.",
+        "Cross-reference active fuses against the factory wiring diagram to trace downstream branches (especially aftermarket add-ons, boot lamps, and relays), escalating SRS or EV circuits to specialists."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close daylight view under a parked open car bonnet showing a bright orange reminder ribbon hanging next to the manually latched bonnet safety switch and open fuse-box lid, no hands or tools touching.",
+            "alt": "Open fuse-box lid beside a flagged manually latched bonnet switch."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close overhead workshop view of gloved hands holding insulated multimeter probe tips gently onto the two exposed metallic test tabs on top of a seated coloured blade fuse inside an under-bonnet box, safety glasses worn.",
+            "alt": "Multimeter probes reading across the exposed top tabs of a seated fuse."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Common hidden causes of overnight battery drain",
+      "picture": {
+        "brief": "Clean tabletop arrangement on a grey mat showing three tidy automotive items side by side: a small rear boot lamp bulb, a hardwired aftermarket camera plug lead, and a square relay cube, even daylight, no readable markings.",
+        "alt": "Boot lamp bulb, aftermarket camera lead, and relay representing common drains."
+      },
+      "caption": "Aftermarket dashcams, trackers, stuck relays, and boot lamps that stay lit after closing the lid account for a large share of overnight battery drains."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Waiting through the vehicle's full sleep-mode window undisturbed before recording any draw.",
+        "Checking DC millivolts across the top tabs of seated fuses without pulling them out.",
+        "Checking battery state-of-health and aftermarket wired accessories early in the hunt.",
+        "Tracing a live fuse through the wiring diagram to find every shared downstream branch."
+      ],
+      "bad": [
+        "Pulling fuses out one by one on a modern car, repeatedly waking networked modules.",
+        "Opening the passenger door or pressing key-fob buttons right in the middle of testing.",
+        "Forgetting to restore a taped door or bonnet switch latch after finishing inspection.",
+        "Replacing three new starter batteries in a row without verifying resting overnight draw."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never insert an ordinary multimeter set to amps across the battery posts or disturb bright orange high-voltage hybrid cables or yellow SRS airbag fuses during drain checks. Always test hybrid, EV, or warranty-covered network draw faults through accredited technicians who follow factory shutdown guides. Remember to remove any switch clips or tape before slamming the bonnet shut."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Parasitic draw",
+          "original": "Key-off parasitic battery drain",
+          "meaning": "Excessive quiet electrical current continuing to flow out of the starter battery after the vehicle is switched off and asleep."
+        },
+        {
+          "term": "Sleep cycle",
+          "original": "Module power-down / sleep mode",
+          "meaning": "The programmed low-power standby state that networked vehicle computers enter gradually after doors lock and bus activity stops."
+        },
+        {
+          "term": "Fuse test tabs",
+          "original": "Top exposed fuse probe points",
+          "meaning": "Tiny bare metal notches visible on the outer top edge of blade fuses allowing voltage-drop measurement without removing the fuse."
+        },
+        {
+          "term": "Aftermarket draw",
+          "original": "Accessory hardwire drain",
+          "meaning": "Overnight drain caused by non-factory equipment such as dashcams, alarms, trackers, or stereo amplifiers wired incorrectly to constant power."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Modern cars wake control modules whenever doors open, keys approach, or fuses are pulled—always latch switches, move keys away, and wait the full sleep period first.",
+    "Reading DC millivolts across the exposed top tabs of seated fuses catches live circuits without interrupting sleep mode.",
+    "Cross-reference live readings against the fuse rating chart and wiring diagram, paying special attention to aftermarket hardwired devices and boot lamps.",
+    "Rule out a weak failing battery first, avoid SRS and orange HV zones, and clear all switch tape before closing the bonnet."
+  ],
+  "exercise": {
+    "title": "Plan a parasitic-draw prep and fuse-mapping sheet",
+    "steps": [
+      "Read your vehicle manual's fuse chart on a desk and pick six constant-battery-fed circuits (for example, interior lamps, boot light, radio, body module, diagnostic port, accessory socket).",
+      "List every aftermarket accessory currently plugged in or hardwired to your car (chargers, trackers, dashcams, aftermarket alarms).",
+      "Write a four-step preparation checklist explaining how you would simulate closed doors/bonnet, isolate smart keys, and wait undisturbed before touching a multimeter.",
+      "Explain in three sentences why reading millivolts across seated fuse tops beats pulling fuses one by one on modern networked vehicles."
+    ],
+    "doneWhen": "Your six-circuit map, accessory inventory, preparation checklist, and fuse-drop explanation are ready in your notebook.",
+    "safety": [
+      "Complete this planning sheet at a desk without leaving tools on a battery, slamming taped latches, or touching SRS/hybrid circuits.",
+      "Never switch a multimeter into amps mode directly across battery posts."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does pulling fuses one by one frequently ruin parasitic-draw testing on a modern networked car?",
+      "options": [
+        "Pulling fuses wakes sleeping modules and skews readings",
+        "Pulled fuses blow the main starter solenoid link",
+        "Open slots trigger permanent immobiliser lock-outs",
+        "Refitting fuses raises alternator charging output"
+      ],
+      "answer": 0,
+      "explanation": "Reinserting a fuse powers up its computer briefly, triggering network messages across multiple modules and hiding true asleep draw."
+    },
+    {
+      "id": "q2",
+      "question": "How does measuring DC millivolts across the two top test tabs of a seated fuse reveal a wakeful circuit?",
+      "options": [
+        "It senses magnetic fields around live relay coils",
+        "Current through fuse resistance makes a voltage drop",
+        "It measures starter-battery electrolyte density live",
+        "Meter current pushes backward through chassis earth"
+      ],
+      "answer": 1,
+      "explanation": "Zero flow gives zero drop; any sleeping-period current creates a small measurable millivolt reading without pulling the fuse out."
+    },
+    {
+      "id": "q3",
+      "question": "Before running the sleep wait period, why must smart keys be moved well away from the parked vehicle?",
+      "options": [
+        "Key fobs drain their own coin cells near hot engines",
+        "Nearby transmitters unlock the steering lock motor",
+        "Proximity signals keep keyless modules wide awake",
+        "Wireless signals distort multimeter DC readings"
+      ],
+      "answer": 2,
+      "explanation": "Passive-entry receivers sense nearby fobs repeatedly and keep body-control modules from entering deep sleep mode."
+    },
+    {
+      "id": "q4",
+      "question": "After finding one fuse showing live millivolts during sleep, what smart step comes BEFORE replacing a costly factory control module?",
+      "options": [
+        "Install a slightly larger fuse to stop repeat drain",
+        "Remove the alternator fuse overnight after driving",
+        "Clear all fault codes before scanning live modules",
+        "Trace lamps, relays, and add-ons on the schematic"
+      ],
+      "answer": 3,
+      "explanation": "A stuck boot light, damp connector, stuck relay, or hardwired aftermarket dashcam commonly keeps a module awake."
+    },
+    {
+      "id": "q5",
+      "question": "Which step belongs FIRST when someone complains their starter battery dies after two parked days?",
+      "options": [
+        "Test every chassis earth strap on ohms mode first",
+        "Confirm battery health and charging output first",
+        "Replace the starter motor solenoid contacts first",
+        "Pull the infotainment main fuse overnight first"
+      ],
+      "answer": 1,
+      "explanation": "A tired battery losing capacity from age or weak alternator charging looks identical to parasitic drain until properly load-tested."
+    }
+  ]
+}

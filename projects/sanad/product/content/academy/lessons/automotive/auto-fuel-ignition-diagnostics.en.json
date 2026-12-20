@@ -1,0 +1,225 @@
+{
+  "minutes": 20,
+  "recap": "In the fuel-air-exhaust path and misfire lessons, you traced how air and fuel enter each cylinder and why ignition coils, spark plugs, and vacuum seals must cooperate. You also learned to spot lean codes and carbon tracking before buying parts. Now you will compare weak-spark versus starved-fuel symptoms and apply strict fire and fuel-pressure precautions around fuel lines and ignition coils.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "When an engine cranks briskly yet refuses to catch—or stumbles whenever you press the throttle—two suspects lead the list: fuel delivery and spark ignition. Guessing wrong is expensive and hazardous, because pressurised petrol mist and high-energy ignition sparks sit centimetres apart under every bonnet. Comparing timing and sound clues safely narrows the fault before anyone opens a single fuel fitting.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Comparing weak-spark and starved-fuel no-start or rough-running clues",
+      "body": "Subtle behaviour clues help separate spark faults from fuel starvation without touching dangerous parts. On a normal petrol car, switching the ignition ON (before cranking) wakes the in-tank electric fuel pump for a brief prime—often audible as a soft steady hum beneath the rear seat or boot floor in a quiet garage. Complete silence paired with healthy dash lights can hint at a blown fuel-pump fuse, failed relay, tripped inertia cutoff switch, or dead pump.\n\nWatch load and weather clues too. Starved fuel delivery (weak pump, clogged inline filter, failing pressure regulator) often lets an engine idle roughly yet fall flat, surge, or cut out during sustained uphill climbs when fuel demand peaks. It may also take extra cranking after sitting overnight if a check valve drains rail pressure. By contrast, weak ignition spark (damp plug leads, cracked coil housing, worn gaps) often worsens sharply in humid rainy weather, trips crisp single-cylinder misfire codes, or stumbles right at low-rpm throttle tip-in under dense cylinder pressure."
+    },
+    {
+      "type": "text",
+      "heading": "Fire-safety and fuel-pressure precautions near fuel lines and ignition coils",
+      "body": "Modern petrol port-injection rails stay pressurised even after key-off, and direct-injection petrol or diesel rails run at extreme high pressure capable of injecting fuel directly through skin—a severe medical emergency. Never loosen a fuel line, rail fitting, or injector seal casually, and never check for fuel by spraying liquid into an open tray or onto hot exhaust parts.\n\nWork strictly in well-ventilated outdoor or open-bay air away from water heaters, grinders, smoking, or hot manifolds, and keep a dry-chemical fire extinguisher within arm's reach whenever fuel smells appear. If you smell raw fuel under the bonnet or see wet glistening lines or dripping seams, DO NOT crank the engine—keep everyone back and call a qualified technician or recovery service.\n\nLikewise, ignition coils step low battery voltage up to high spark energy: never unplug coils or hold spark plugs against metal while cranking to 'look for blue spark' near open fuel vapours. Let equipped workshops test fuel pressure with proper gauges and relief hoses."
+    },
+    {
+      "type": "diagram",
+      "heading": "Separating spark faults from fuel starvation clues",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "sequence",
+          "boxes": [
+            {
+              "id": "r1",
+              "label": "Listen for brief pump prime"
+            },
+            {
+              "id": "r2",
+              "label": "Check pump fuse and relay chart"
+            },
+            {
+              "id": "r3",
+              "label": "Refer pressure test to workshop"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "sequence",
+          "boxes": [
+            {
+              "id": "w1",
+              "label": "Loosen live fuel rail fitting"
+            },
+            {
+              "id": "w2",
+              "label": "Check spark near fuel vapours"
+            },
+            {
+              "id": "w3",
+              "label": "Crank engine with raw fuel smell"
+            }
+          ]
+        },
+        "reason": "Pressurised petrol mist and live ignition sparks cause flash fires and injection injuries; use safe listening, fuse checks, and workshop gauges."
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe triage sequence for a crank-no-start petrol vehicle",
+      "items": [
+        "Stop immediately if you smell strong raw petrol or see damp fuel lines; do not crank, move away, ventilate the bay, and call a qualified workshop.",
+        "Confirm strong battery cranking speed and check dashboard security or immobiliser lamps first, since an unrecognised key transponder cuts fuel and spark deliberately.",
+        "In quiet air with key switched ON (not cranking), listen briefly near the rear seat or boot for the electric fuel pump's soft prime hum, then check the pump fuse and relay on the chart.",
+        "Save all stored trouble codes (such as crank-sensor, cam-sensor, lean, or misfire alerts) and note whether the fault worsened in rain (spark/moisture) or sustained uphill pull (fuel flow).",
+        "Hand pressurised fuel-rail checks, direct-injection pressure testing, and safe spark testing straight to an equipped workshop with calibrated pressure gauges."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Side interior view of a parked car rear seat bench in calm daylight with a person seated quietly listening near the lower floor area, key held in hand, clean cabin, no tools or dismantled trim.",
+            "alt": "Person listening calmly near the rear seat for a fuel-pump prime hum."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Wide daylight workshop view of a stationary cold car engine bay showing an intact fire extinguisher standing clearly accessible beside the front wing while a technician in safety glasses inspects closed metal fuel-line routing from a distance with a torch.",
+            "alt": "Accessible fire extinguisher beside a technician inspecting closed fuel lines visually."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Recognising a high-pressure fuel line warning area",
+      "picture": {
+        "brief": "Close daylight view under a cool car bonnet showing a shiny rigid metal fuel rail and braided feed pipe clamped neatly along the intake manifold, dry clean fittings with zero leaks, no hands or wrenches near the pipe.",
+        "alt": "Dry clamped rigid metal fuel rail and feed line along an intake manifold."
+      },
+      "caption": "Rigid metal fuel rails stay pressurised even with the engine off; direct-injection systems carry extreme pressure that demands workshop relief procedures."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Listening quietly for the rear pump prime and checking fuse/relay diagrams before ordering pumps.",
+        "Stopping immediately and keeping fire extinguishers ready if raw fuel smell or wet lines appear.",
+        "Noting rain/humidity patterns (ignition) versus sustained high-load bogging (fuel delivery).",
+        "Leaving fuel-pressure gauge hookups and direct-injection rail work strictly to equipped workshops."
+      ],
+      "bad": [
+        "Cracking open a fuel-rail fitting with a spanner to see whether petrol squirts out.",
+        "Holding a loose spark plug beside open fuel vapours while a helper cranks the engine.",
+        "Cranking repeatedly with a strong petrol odour beneath the bonnet or exhaust.",
+        "Blaming the fuel pump before checking the immobiliser lamp, pump fuse, or crank sensor codes."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Fuel lines stay pressurised even after key-off, and direct-injection petrol or diesel rails can pierce skin and inject fuel into tissue—a life-threatening emergency requiring hospital care. Never loosen fuel lines, test sparks near fuel vapours, or crank a car that smells strongly of raw fuel. Call a qualified workshop immediately for any fuel leak or high-pressure system fault."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Fuel pump prime",
+          "original": "Key-on fuel rail prime",
+          "meaning": "A brief electric hum when the ignition switches ON as the tank pump builds starting pressure in the closed fuel rail."
+        },
+        {
+          "term": "Inertia cutoff switch",
+          "original": "Fuel-pump crash cutoff switch",
+          "meaning": "A safety switch fitted on many vehicles that shuts the electric fuel pump off after a bump or impact to reduce fire risk."
+        },
+        {
+          "term": "Immobiliser",
+          "original": "Key transponder anti-theft system",
+          "meaning": "An electronic system that blocks fuel injection or ignition if the key chip is not recognised, causing crank-no-start."
+        },
+        {
+          "term": "High-pressure injection",
+          "original": "Direct-injection / Common-rail fuel system",
+          "meaning": "A specialist system delivering fuel at extreme pressure via rigid metal pipes that must never be cracked open by amateurs."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Sustained uphill bogging or long cold-start cranks lean toward fuel starvation; humid-weather stumbles and single-cylinder codes lean toward weak ignition spark.",
+    "Always verify the immobiliser light, fuel-pump prime hum, and pump fuse/relay before suspecting the pump itself.",
+    "Never loosen pressurised fuel fittings or test open sparks near fuel vapours—direct-injection pressure can cause severe skin-injection injury.",
+    "If you smell raw petrol or spot damp lines, stop cranking immediately, ventilate, keep ignition sources clear, and call a qualified workshop."
+  ],
+  "exercise": {
+    "title": "Build a safe fuel-versus-spark triage card",
+    "steps": [
+      "Sit at your desk with the owner manual and locate the fuel-pump fuse, fuel-pump relay, and whether your vehicle lists a fuel cutoff switch location.",
+      "Read your dashboard key/immobiliser indicator icon explanation so you never mistake a security lock-out for a fuel failure.",
+      "Write a short two-column comparison contrasting four clues pointing to Weak Spark versus four clues pointing to Starved Fuel Delivery.",
+      "List four fire- and pressure-safety rules you would follow before letting anyone near a vehicle with a raw fuel smell."
+    ],
+    "doneWhen": "You have mapped the pump fuse/relay, noted the immobiliser icon, built the two-column clue card, and recorded four safety stop rules.",
+    "safety": [
+      "This exercise is strictly desk research and handbook reading; do not loosen fuel lines, unplug coils, or crank a vehicle suspected of leaking fuel.",
+      "Remember that direct-injection fuel lines hold extreme pressure long after shutdown and require professional servicing only."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A car idles roughly and starts normally on gentle roads, yet loses power, surges, and hesitates on steep highway climbs. Which cause fits best?",
+      "options": [
+        "Restricted fuel delivery failing to meet sustained demand",
+        "Sticking thermostat keeping coolant slightly cool uphill",
+        "Mild intake-boot whistle lowering idle manifold vacuum",
+        "Weak battery terminals dropping charging volts during cruise"
+      ],
+      "answer": 0,
+      "explanation": "Fuel demand peaks during sustained uphill load; a tired pump or clogged fuel filter often lets a car idle fine yet starves the engine under heavy throttle."
+    },
+    {
+      "id": "q2",
+      "question": "Before assuming a silent fuel pump has failed on a crank-no-start car, which two simple checks belong first?",
+      "options": [
+        "Loosening the rigid metal fuel rail and swapping the filter",
+        "Replacing all spark plugs before reading stored fault codes",
+        "Checking the immobiliser light, pump fuse, and pump relay",
+        "Spraying starting fluid into the throttle to test injectors"
+      ],
+      "answer": 2,
+      "explanation": "An active immobiliser lock-out, blown fuse, or stuck relay mimics a dead pump completely and takes minutes to verify safely."
+    },
+    {
+      "id": "q3",
+      "question": "Why must nobody crack open a rigid metal direct-injection fuel pipe to see whether fuel pressure is present?",
+      "options": [
+        "It corrupts crank-sensor learning values stored in memory",
+        "It reverses alternator charging current back into the pump",
+        "Extreme pressure can pierce skin and spark a flash fire",
+        "Opening rails drains engine oil from the timing cover"
+      ],
+      "answer": 2,
+      "explanation": "High-pressure petrol or diesel mist causes both instant fire risk and severe tissue injection injury requiring emergency surgical treatment."
+    },
+    {
+      "id": "q4",
+      "question": "Which misfire pattern points more closely toward weak ignition insulation than a clogged fuel filter?",
+      "options": [
+        "Stalling strictly as the fuel gauge approaches empty reserve",
+        "Longer cranking exclusively after sitting parked overnight",
+        "Fading power exclusively during long sustained uphill climbs",
+        "Sharp hesitation worsening clearly in damp or rainy weather"
+      ],
+      "answer": 3,
+      "explanation": "Moisture lets high-energy spark leak across hairline cracks in old coils, boots, or leads—exposing ignition insulation faults immediately."
+    },
+    {
+      "id": "q5",
+      "question": "You open the bonnet of a non-starting car and smell strong raw petrol while seeing glistening wetness along a fuel hose. What must you do right away?",
+      "options": [
+        "Crank briefly while observing the damp seam with a torch",
+        "Stop cranking, keep sparks clear, ventilate, call a shop",
+        "Wrap the weeping hose tightly in tape to check idle speed",
+        "Pull a battery clamp while running to halt stray sparks"
+      ],
+      "answer": 1,
+      "explanation": "Raw fuel plus cranking sparks creates an immediate engine-bay fire risk; stop all start attempts and call qualified help."
+    }
+  ]
+}

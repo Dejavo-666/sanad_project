@@ -1,0 +1,263 @@
+{
+  "minutes": 18,
+  "recap": "In the battery care and chassis ground lessons, you learned to inspect low-voltage battery terminals safely, wear eye protection, and recognise how the metal body completes electrical return paths back to the negative post. You saw that corrosion, paint, or loose straps starve circuits even when a battery is healthy. Now you will separate battery, earth, starter, and alternator faults logically before replacing any major assembly.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A silent car on a cold morning often triggers expensive guesswork: a driver swaps a starter motor only to discover a loose earth strap, or buys a new battery when a slipping drive belt stopped the alternator charging. Separating no-crank faults from charging failures follows a simple cause-and-effect chain from the battery posts outward. Checking the low-cost, visible links first catches most everyday failures.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Separating battery, earth strap, starter motor, and alternator symptoms",
+      "body": "Start by observing what happens the moment you turn the key or press the start button with the gearbox in Park or Neutral and brakes firmly held. Distinct clues point to distinct parts of the circuit.\n\nIf dashboard lights are very dim or vanish completely and the cabin goes quiet, suspect a discharged or failing battery, loose corroded terminals, or a poor main earth strap linking the battery negative post to the body and engine block. A single loud mechanical click with healthy bright lights can point to starter solenoid contacts, worn starter brushes, high resistance on the thick starter feed cable, or—rarely—a seized engine or accessory.\n\nRapid machine-gun clicking almost always means the battery lacks enough current to hold the starter engaged: turning the key pulls voltage down, the solenoid releases, voltage recovers slightly, and the cycle repeats. By contrast, a car that cranks strongly, starts cleanly, and then stalls with the red battery lamp glowing while driving usually has a charging fault—slipping serpentine belt, failed alternator, blown main charging fuse, or damaged sense wire. Confirm resting and running voltages against the vehicle manual's specification sheet."
+    },
+    {
+      "type": "text",
+      "heading": "Checking belts, cable corrosion, earth paths, and fuses before swapping assemblies",
+      "body": "Before condemning an expensive starter or alternator, inspect the external links that feed both units with the engine completely off and cool. First, examine the battery clamp joints and posts for white-green powdery corrosion, cracked clamps, or sideways looseness. A terminal that turns by hand cannot pass heavy starting current reliably, even if small cabin bulbs glow.\n\nSecond, trace the heavy negative cable to the chassis earth bolt and engine-block strap. Look for green copper staining hidden under heat-shrink sleeves, oil saturation, loose mounting bolts, or fresh paint blocking metal-to-metal contact. Clean shiny contact matters more than tight paint.\n\nThird, check the serpentine drive belt driving the alternator: glazing, cracks, oil soak, missing ribs, or a weak spring tensioner allow silent slipping that triggers dim headlights and low-charge warnings under load. Finally, inspect the high-current main battery fuse or fusible link (often bolted inside the under-bonnet box or positive terminal assembly) and the smaller alternator fuse listed in the owner manual chart. If testing shows a failed starter buried under manifolds, a seized alternator bearing, or any hybrid vehicle starting fault, book a qualified workshop."
+    },
+    {
+      "type": "diagram",
+      "heading": "Separating starting and charging symptoms step by step",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          {
+            "id": "symptom",
+            "label": "Turn key: watch lights & hear",
+            "kind": "sensor"
+          },
+          {
+            "id": "dim",
+            "label": "Rapid clicks or fading lamps",
+            "kind": "part"
+          },
+          {
+            "id": "oneclick",
+            "label": "One loud click, bright lamps",
+            "kind": "part"
+          },
+          {
+            "id": "runlamp",
+            "label": "Starts fine, red battery lamp",
+            "kind": "control"
+          },
+          {
+            "id": "check",
+            "label": "Check clamps, belt, fuses",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "symptom",
+            "to": "dim",
+            "label": "Low current",
+            "kind": "power"
+          },
+          {
+            "from": "symptom",
+            "to": "oneclick",
+            "label": "No spin",
+            "kind": "mechanical"
+          },
+          {
+            "from": "symptom",
+            "to": "runlamp",
+            "label": "Not charging",
+            "kind": "power"
+          },
+          {
+            "from": "dim",
+            "to": "check",
+            "label": "Battery or earth",
+            "kind": "signal"
+          },
+          {
+            "from": "oneclick",
+            "to": "check",
+            "label": "Feed or starter",
+            "kind": "signal"
+          },
+          {
+            "from": "runlamp",
+            "to": "check",
+            "label": "Belt or alternator",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "symptom": "Always keep parking brake applied and gearbox neutral or Park.",
+          "dim": "Check battery charge state, terminals, and main earth first.",
+          "oneclick": "High resistance on starter feed or worn solenoid contacts.",
+          "runlamp": "Inspect alternator drive belt, main charging fuse, and plugs.",
+          "check": "Verify against manual voltage specs before replacing parts."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe inspection order for no-crank or charging faults",
+      "items": [
+        "Set the parking brake firmly, confirm Park or Neutral, wear eye protection, and note dashboard light behaviour and any clicks during one brief start attempt without holding the key continuously.",
+        "Switch the ignition off completely, keep metal tools and jewellery clear of live battery posts, and inspect both clamps for tightness, cracking, or powdery sulphate buildup.",
+        "Follow the heavy negative lead to the body and engine earth bolts, checking for corrosion, oil soak, or loose straps while looking for damaged insulation on the starter feed cable.",
+        "Inspect the alternator serpentine belt and tensioner visually on a stationary cold engine for glazing, splitting, oil contamination, or slack.",
+        "Consult the fuse chart to inspect the main charging fuse and alternator sense fuse visually, and arrange professional testing if the issue lies in the starter, alternator, or hybrid system."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view under a cold open bonnet showing a technician wearing safety glasses and insulated gloves shining a torch onto a car starter battery terminal clamp with pale whitish powdery corrosion around the post, no metal wrenches resting nearby.",
+            "alt": "Gloved technician examining corroded battery terminal clamp under torchlight."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium view beside a stationary cold car engine showing a gloved hand pointing at a smooth cracked serpentine drive belt wrapped over the alternator pulley, safety glasses worn, engine completely switched off.",
+            "alt": "Gloved hand pointing at a worn serpentine belt on the alternator pulley."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Inspecting main earth strap contact points",
+      "picture": {
+        "brief": "Close-up daylight view inside an engine bay showing a braided metal chassis earth strap bolted to a painted fender bracket with faint rust and greenish copper staining near the crimp ring, clean dry surroundings, no hands or tools touching.",
+        "alt": "Braided chassis earth strap showing faint corrosion near its bolted lug."
+      },
+      "caption": "Corrosion creeping beneath a crimp lug or paint blocking the bolt face can starve the starter and mimic a dead battery."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Listening carefully for rapid clicking versus a single heavy click to narrow down the fault zone.",
+        "Checking battery clamp tightness, main earth straps, serpentine belt condition, and main fuses first.",
+        "Testing battery state and alternator output against exact vehicle manual specifications.",
+        "Stopping repeated crank attempts so the starter motor and battery cables do not overheat."
+      ],
+      "bad": [
+        "Replacing a starter motor purely because the engine refused to spin without checking battery clamps.",
+        "Assuming a brand-new battery fixes a red charging warning light when the alternator belt is slipping.",
+        "Disconnecting a battery cable while the engine runs to test charging, risking voltage spikes to modules.",
+        "Shorting starter solenoid terminals blindly with a screwdriver while leaning over the engine bay."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never disconnect a battery cable while the engine is running—voltage spikes can destroy sensitive control modules—and never bypass safety switches or bridge starter terminals with metal tools, as the car can lurch suddenly. Starter batteries emit explosive hydrogen gas during heavy charging or cranking; wear eye protection and avoid sparks. Hybrid and electric vehicles use separate high-voltage systems—leave their charging and start-up faults strictly to certified technicians."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Rapid solenoid clicking",
+          "original": "Starter solenoid chatter",
+          "meaning": "Repeated fast clicking during cranking caused when battery voltage drops too low under load to keep the starter relay closed."
+        },
+        {
+          "term": "Earth strap",
+          "original": "Chassis / Engine ground strap",
+          "meaning": "A heavy braided or insulated cable returning high starter and charging current from the engine block and body back to the battery negative post."
+        },
+        {
+          "term": "Fusible link",
+          "original": "Main charging fuse / Fusible link",
+          "meaning": "A heavy-duty protective fuse or sacrificial wire section placed between the alternator, battery, and main fuse box to prevent cable fires."
+        },
+        {
+          "term": "Alternator",
+          "original": "Vehicle charging generator",
+          "meaning": "A belt-driven unit that powers vehicle electrics and recharges the starter battery whenever the engine runs."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Dim lights and rapid clicks usually point to low battery charge, loose clamps, or poor earth paths, while one loud click with bright lights shifts focus toward the starter circuit.",
+    "A glowing red battery lamp while running means the charging system—belt, fuse, sense wire, or alternator—is not replenishing the battery.",
+    "Always inspect cable clamps, earth straps, drive belts, and main charging fuses on a cold switched-off engine before ordering major units.",
+    "Never disconnect battery leads while running or bridge starter terminals blindly; escalate complex starter, alternator, and hybrid faults to specialists."
+  ],
+  "exercise": {
+    "title": "Classify four starting and charging scenarios from clues",
+    "steps": [
+      "Copy these four cases into your notebook: (A) strong bright headlights, one loud click, no spin; (B) dashboard goes very dim with fast machine-gun clicking; (C) engine starts smoothly yet red battery lamp glows and a squeal sounds on acceleration; (D) silent turn of the key in Drive, normal start in Park.",
+      "Beside each case, write the most likely fault group (battery/earth, starter/solenoid, drive belt/alternator, or transmission interlock safety switch).",
+      "List two external visual checks you would perform on a cold switched-off engine for each of cases A, B, and C before buying any part.",
+      "Look up in your own vehicle's manual where the alternator fuse and main battery fuse box sit and note whether a workshop manual is needed to inspect the starter."
+    ],
+    "doneWhen": "All four scenarios are matched logically to their fault group with two low-cost visual checks each and your vehicle's charging fuse location recorded.",
+    "safety": [
+      "Keep this diagnostic exercise strictly to notebook reasoning and visual handbook lookup; do not bridge terminals or disconnect cables on a running vehicle.",
+      "Confirm no sparks, open flames, or loose metal jewellery go near a starter battery, and wear eye protection during any future cold-engine visual check."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You turn the key on a cold morning and hear rapid machine-gun clicking while the dashboard lamps flicker dim. What is the likeliest cause?",
+      "options": [
+        "The engine has seized internally from driving on dirty engine oil",
+        "The starter safety switch has drifted slightly out of neutral gear",
+        "The alternator drive belt has snapped while sitting parked overnight",
+        "Weak battery power or high terminal resistance drops voltage"
+      ],
+      "answer": 3,
+      "explanation": "Rapid clicking occurs when weak battery charge or high terminal resistance lets voltage collapse as soon as the starter solenoid engages, releasing and repeating."
+    },
+    {
+      "id": "q2",
+      "question": "An engine cranks vigorously and starts normally, then the red battery warning lamp stays lit while driving and a squeal comes from the bonnet. What should you inspect first?",
+      "options": [
+        "The alternator serpentine belt, tensioner, and charging fuse",
+        "The starter motor solenoid contacts mounted on the flywheel housing",
+        "The starter relay inside the under-bonnet secondary fuse holder",
+        "The negative earth strap feeding the ignition coil pack harness"
+      ],
+      "answer": 0,
+      "explanation": "A red battery lamp while running warns of lost charging output; a slipping or broken serpentine belt produces squealing and stops the alternator spinning properly."
+    },
+    {
+      "id": "q3",
+      "question": "Why must you never pull off a battery terminal while the engine is running to test whether the alternator works?",
+      "options": [
+        "It lets engine coolant drain back inside the starter housing",
+        "It engages the steering column lock while the engine idles",
+        "Sudden load loss sends damaging voltage spikes to control modules",
+        "It prevents the alternator pulley from turning on the belt"
+      ],
+      "answer": 2,
+      "explanation": "The starter battery acts as a voltage buffer; disconnecting it live exposes modern electronic control units to destructive voltage surges."
+    },
+    {
+      "id": "q4",
+      "question": "A car shows bright steady interior lights and gives one sharp single click each time you turn the key, without spinning the engine. Which area deserves closer testing?",
+      "options": [
+        "The battery charge state compared with a smaller cabin fuse chart",
+        "The starter relay ground inside the rear boot wiring harness",
+        "The alternator rectifier bridge driving the headlights at idle",
+        "The starter feed cable, solenoid contacts, or worn motor brushes"
+      ],
+      "answer": 3,
+      "explanation": "Bright lights show the battery has surface power to hold the solenoid pulled in, pointing suspicion to the thick feed cable, solenoid contacts, or starter motor itself."
+    },
+    {
+      "id": "q5",
+      "question": "Before replacing an expensive starter on a vehicle that only clicks, which simple negative-side check is essential?",
+      "options": [
+        "Checking whether the battery hold-down bracket feels slightly warm",
+        "Checking whether the alternator belt tensioner squeals when cold",
+        "Verifying negative earth straps are clean, tight, and undamaged",
+        "Checking the starter pinion gear teeth through the gearbox plug"
+      ],
+      "answer": 2,
+      "explanation": "A loose, oil-soaked, or corroded engine earth strap blocks the heavy return current the starter needs, mimicking a dead starter or dead battery."
+    }
+  ]
+}

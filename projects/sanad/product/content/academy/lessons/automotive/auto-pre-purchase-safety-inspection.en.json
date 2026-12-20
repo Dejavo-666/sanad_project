@@ -1,0 +1,189 @@
+{
+  "minutes": 20,
+  "recap": "In the inspection records, suspension wear, and brake wear lessons, you learned to keep structured dated logs, spot damaged suspension components from road noise, and recognise worn brake pads, discs, and hoses. Now you will bring all of those checks together into a repeatable pre-purchase and safety inspection—separating minor cosmetic wear from structural rust, brake defects, and deferred major maintenance.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Shiny paint and fresh cabin scent hide costly mechanical neglect remarkably well. Buyers regularly fall in love with a clean hatchback only to discover rusted brake lines, structural sill corrosion, a masked overheating problem, or overdue timing-belt work a week later. Following the exact same cold-start-to-road checklist every time keeps emotions quiet and uncovers expensive deal-breakers early.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Following a repeatable cold-start, under-bonnet, body, and road-behaviour checklist",
+      "body": "Request a genuine cold start before driving: place your hand gently near the bonnet (never on exhaust parts) to confirm the seller did not pre-warm the car to hide noisy timing chains, smoky starts, or rough idling. Start cleanly and watch every dashboard warning lamp illuminate on self-test and switch OFF normally—missing lamps that never glow at key-on hint at masked faults.\n\nWith the engine cool and off, inspect fluids through closed translucent walls, check the oil filler cap for creamy emulsion, inspect serpentine belts and hoses, and scan tyres for matching age codes and even shoulder wear. Walk around body panels in daylight checking uniform panel gaps, mismatched paint texture, fogged headlights, and windscreen cracks in the wiper sweep. During a calm legal road test (ideally with the owner or dealer), listen for wheel-bearing hums, CV clicks, brake pull, harsh gearbox shifts, and overheating in traffic—then follow up with an independent workshop lifted inspection before committing money."
+    },
+    {
+      "type": "text",
+      "heading": "Separating cosmetic wear from structural corrosion, brake defects, and deferred maintenance",
+      "body": "Not every flaw means walking away—the skill lies in sorting inexpensive wear from safety deal-breakers. Stone chips, minor bumper scuffs, faded trim plastic, and worn wiper blades are ordinary cosmetic items priced modestly into negotiation.\n\nBy contrast, three categories demand walking away or factoring major workshop costs first: structural corrosion (bubbling rust flaking right through load-bearing sills, subframe mounts, spring towers, or seatbelt anchor floors), safety-critical brake or steering defects (soft pedal, cracked flexible hoses, red brake/ABS/SRS lamps, uneven severe pull, snapped springs), and deferred major maintenance (missing proof of timing-belt service, dark burnt transmission fluid, missing coolant history, or four mismatched bald tyres). Always match service-book stamps against odometer readings and request an independent pre-purchase lift inspection before final purchase."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four-stage pre-purchase and safety inspection order",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "cold", "label": "1. True cold start & dash lamps" },
+          { "id": "bay", "label": "2. Engine bay, fluids & oil cap" },
+          { "id": "body", "label": "3. Tyres, paint gaps & rust zones" },
+          { "id": "drive", "label": "4. Road feel, noises & shifts" },
+          { "id": "lift", "label": "5. Independent lift inspection" }
+        ],
+        "notes": {
+          "cold": "Verify ABS, SRS, and engine lamps self-test on key-on.",
+          "bay": "Inspect closed reservoirs, hoses, belt, and milky sludge.",
+          "body": "Check sills, subframe edges, and strut towers for rot.",
+          "drive": "Watch straight tracking, braking pull, and temp gauge.",
+          "lift": "Catch hidden underside leaks, brake wear, and rust."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Structured buyer inspection workflow",
+      "items": [
+        "Verify paperwork, VIN match (privately with seller), odometer consistency across service receipts, and whether recall checks are up to date before inspecting metalwork.",
+        "Confirm the engine is genuinely cold, switch ignition ON to verify every warning lamp (engine, oil, battery, ABS, SRS) lights briefly and turns off cleanly, and observe cold start smoke or rattles.",
+        "Scan under the bonnet on a cool switched-off engine for crusty coolant stains, oil-cap sludge, belt cracks, wet leaks, and disturbed wiring or fresh paint over repairs.",
+        "Walk the exterior inspecting tyres (brand match, tread shoulders, sidewall cracks), glass, lights, uniform panel gaps, and visible lower sills or wheel arches for bubbling structural rust.",
+        "Complete a calm road observation and arrange an independent workshop lift check covering underside chassis rust, brake hydraulics, exhaust, suspension play, and fault-code scan before paying."
+      ],
+      "pictures": [
+        { "step": 1, "picture": { "brief": "Close daylight view of a modern car dashboard instrument cluster switched on showing small warning icons glowing clearly across a dark dial face during self-test, steering wheel rim partly visible, markings soft and unreadable.", "alt": "Dashboard warning icons illuminating cleanly during key-on self-test." } },
+        { "step": 3, "picture": { "brief": "Close low-angle daylight view of a parked older car's lower steel body sill beside the front wheel arch showing flaking deep structural rust bubbles cracking through dark paint, clean tarmac beneath, no hands or tools.", "alt": "Flaking structural rust bubbling along a vehicle lower body sill." } }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Spotting uneven panel gaps from past body repairs",
+      "picture": {
+        "brief": "Side-angle daylight photo of the front corner seam of a parked car showing a visibly wider uneven gap between the bonnet edge and front wing alongside slightly mismatched paint sheen, clean outdoor lot, no hands.",
+        "alt": "Uneven wide bonnet-to-wing panel gap indicating possible past repair."
+      },
+      "caption": "Wide uneven seams or orange-peel paint edges do not prove an unsafe car alone, but they flag past impacts worth inspecting underneath for chassis damage."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirming a cold engine and verifying every warning lamp lights up on key-on self-test.",
+        "Sorting cheap cosmetic scuffs cleanly apart from structural rust and brake defects.",
+        "Matching service-book receipts against mileage for expensive items like timing belts.",
+        "Paying for an independent lifted pre-purchase inspection BEFORE signing or transferring funds."
+      ],
+      "bad": [
+        "Buying a car straight after a seller warms the engine fully before you arrive.",
+        "Ignoring bubbling structural rust around sills or spring towers because paint gleams.",
+        "Assuming a blank dashboard means healthy airbags without seeing the SRS bulb self-test.",
+        "Skipping underside lift checks because a short sunny test drive felt smooth."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never buy or drive a vehicle showing structural chassis rot near suspension mounts or seatbelt anchors, red brake warnings, spongy pedals, or disabled SRS warning lamps—these compromise crash survival immediately. Never crawl beneath a seller's car on a roadside jack; always use an independent workshop lift."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Structural corrosion",
+          "original": "Load-bearing chassis / sill rot",
+          "meaning": "Deep penetrating rust weakening frame rails, sills, subframe mounts, or suspension towers—far worse than surface cosmetic scuffs."
+        },
+        {
+          "term": "Key-on self-test",
+          "original": "Instrument bulb self-check",
+          "meaning": "The brief moment on ignition-ON when safety warning lamps (ABS, SRS, engine, oil) light up to prove nobody covered or disabled the bulb."
+        },
+        {
+          "term": "Deferred maintenance",
+          "original": "Overdue major servicing",
+          "meaning": "Skipped scheduled items such as timing belts, brake fluid, coolant, or transmission oil whose backlog adds major hidden post-purchase costs."
+        },
+        {
+          "term": "Pre-purchase inspection (PPI)",
+          "original": "Independent workshop lift check",
+          "meaning": "An unbiased inspection paid by the buyer to verify underside rust, leaks, safety brakes, suspension play, and stored fault scans before purchase."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always insist on a true cold start and watch safety lamps (engine, ABS, SRS) illuminate during key-on self-test before extinguishing.",
+    "Follow the exact same cold-start, engine-bay, exterior-rust, road-feel, and independent-lift sequence every time.",
+    "Separate minor cosmetic wear from structural rust, brake/steering/SRS defects, and costly deferred maintenance.",
+    "Never crawl under a car on a roadside jack—always book an independent workshop lift inspection before buying."
+  ],
+  "exercise": {
+    "title": "Build a printable one-page buyer inspection checklist",
+    "steps": [
+      "Divide a blank page into five clear boxes: Paperwork & History, Cold Start & Dash Self-Test, Cool Under-Bonnet & Tyres, Exterior & Rust Zones, and Workshop Lift Requests.",
+      "Add three specific pass/warn/walk-away items inside every box—separating cheap cosmetic items from red-flag structural or safety issues.",
+      "Circle the three mandatory warning lamps that MUST illuminate briefly at key-on so you spot tampered bulbs right away.",
+      "Write two plain sentences explaining why an independent workshop lift check beats trusting shiny paint and a short sunny test drive."
+    ],
+    "doneWhen": "Your five-box printable checklist clearly separates cosmetic wear from walk-away safety defects and is ready for any future car viewing.",
+    "safety": [
+      "Prepare this checklist completely at a desk; never inspect underneath a parked car on a roadside jack during a viewing.",
+      "Walk away from any vehicle showing disabled warning lamps, soft brake pedals, or severe structural corrosion near mounts."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a buyer switch the ignition ON before starting and check that the SRS, ABS, and engine lamps glow briefly?",
+      "options": [
+        "To prove the warning bulbs work and were not covered or disabled",
+        "To recharge the alternator bearings gently before cold oil flows",
+        "To calibrate cabin air-conditioning vents automatically before driving",
+        "To verify rear spare-tyre air pressure inside the boot floor well"
+      ],
+      "answer": 0,
+      "explanation": "A lamp that never illuminates at key-on self-test may be blown, taped over, or wired out to hide a serious active fault."
+    },
+    {
+      "id": "q2",
+      "question": "Which finding during a pre-purchase inspection belongs in the 'walk away or major safety defect' category rather than cosmetic wear?",
+      "options": [
+        "Small faint stone chips scattered across the plastic front bumper",
+        "Deep flaking rust weakening sills near suspension mounting points",
+        "A slightly faded rubber wiper blade streaking during light drizzle",
+        "Minor dull sun-haze on plastic outer fog-light trim surrounds"
+      ],
+      "answer": 1,
+      "explanation": "Structural corrosion near frame rails, sills, or suspension mounts compromises crash strength and roadworthiness far beyond paint repair."
+    },
+    {
+      "id": "q3",
+      "question": "Why do careful buyers ask the seller to leave the car cold before arriving for a viewing?",
+      "options": [
+        "Cold engines hide worn wheel bearings during slow parking turns",
+        "Cold tyres show deeper tread depth than warm highway tyres",
+        "Warming beforehand can mask noisy chains, smoke, or rough starts",
+        "Cold batteries stop diagnostic scanners from erasing fault codes"
+      ],
+      "answer": 2,
+      "explanation": "Many engine, starter, and gasket faults appear clearest in the first minute of a true cold start before metal expands and smooths out."
+    },
+    {
+      "id": "q4",
+      "question": "A car has gleaming fresh paint and drives smoothly down a straight sunny street, yet lacks any timing-belt or fluid service receipts. What does that represent?",
+      "options": [
+        "Guaranteed factory lifetime fluids needing zero future maintenance",
+        "Proof that the vehicle never drove outside dry city carparks",
+        "A clear sign that aftermarket wheel alignment was freshly completed",
+        "Deferred maintenance risk carrying significant hidden repair costs"
+      ],
+      "answer": 3,
+      "explanation": "Missing documentation forces a careful buyer to treat critical overdue items as due right away and adjust budget or walk away."
+    },
+    {
+      "id": "q5",
+      "question": "Why does an independent workshop lift check remain essential even after a neat walk-around inspection?",
+      "options": [
+        "Roadside jacks cannot read odometer numbers from inside the cabin",
+        "It exposes hidden underside rust, leaks, play, and stored fault scans",
+        "Only dealership lifts unlock front bonnet latches on newer cars",
+        "Walk-around checks cannot notice mismatched exterior paint colours"
+      ],
+      "answer": 1,
+      "explanation": "Lifting safely reveals rotten brake lines, subframe rust, weeping seals, and loose ball joints completely invisible from standing height."
+    }
+  ]
+}

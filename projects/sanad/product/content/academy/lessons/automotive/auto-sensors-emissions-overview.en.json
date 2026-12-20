@@ -1,0 +1,251 @@
+{
+  "minutes": 18,
+  "recap": "In the trouble-code context and fuel-air-exhaust lessons, you learned that sensors report real conditions inside a system rather than automatically failing themselves, and you traced intake air and exhaust flow through after-treatment parts. Now you will understand how upstream and downstream oxygen sensors monitor mixture and catalytic converter health—and why you must fix root misfires or oil burning before ever replacing a converter.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A catalytic-efficiency code is one of the costliest traps in car ownership: drivers frequently pay for a brand-new converter only to watch the exact same warning return a few months later. Converters rarely die of old age alone; most are poisoned, melted, or clogged by an unresolved engine fault upstream. Reading upstream and downstream oxygen sensors together explains both how the engine balances fuel and why converters fail.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How upstream and downstream oxygen sensors monitor mixture and converter efficiency",
+      "body": "Most petrol vehicles fit two sensors around each catalytic converter. The upstream (sensor one) sits ahead of the converter right after the exhaust manifold and tracks leftover oxygen inside fresh exhaust gas. As the engine computer balances air and fuel continuously, a healthy upstream switching sensor oscillates briskly back and forth between lean and rich readings (wideband sensors express this as smooth ratio or current shifts in live data).\n\nThe downstream (sensor two) sits behind the converter, whose coated honeycomb stores and releases oxygen to neutralise harmful exhaust gases cleanly. Because a healthy converter absorbs those rapid mixture swings, the downstream sensor trace should look noticeably steadier and flatter than the busy upstream trace.\n\nIf the downstream signal begins mirroring the upstream sensor's rapid peaks and valleys on live graphs—once warmed up and with zero exhaust leaks—the computer concludes the converter can no longer buffer oxygen effectively and sets an efficiency warning."
+    },
+    {
+      "type": "text",
+      "heading": "Root engine faults that damage catalytic converters and must be fixed first",
+      "body": "Replacing a failed converter without curing what killed it simply cooks the replacement. Three upstream faults ruin converters rapidly. First, unburnt fuel from repeated misfires, stuck-open injectors, or rich faults ignites right inside the scorching honeycomb, melting ceramic passages or causing glowing-red overheating.\n\nSecond, burning engine oil or internal coolant leaks coat the precious-metal catalyst layer in glassy ash or silica deposits, choking reactions and blocking exhaust flow. Third, cracked exhaust manifolds or weeping gaskets ahead of either sensor draw outside air into the pipe, skewing oxygen readings and sending fuel trims haywire.\n\nCheck live sensor trends, fuel trims, exhaust smells, and oil/coolant consumption together—and remember converters and exhaust pipes reach blistering temperatures that stay dangerously hot long after shutdown."
+    },
+    {
+      "type": "diagram",
+      "heading": "Comparing upstream and downstream oxygen sensor behaviour",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "eng",
+            "label": "Engine combustion exhaust",
+            "kind": "source"
+          },
+          {
+            "id": "up",
+            "label": "Upstream O2: active swings",
+            "kind": "sensor"
+          },
+          {
+            "id": "cat",
+            "label": "Catalytic converter core",
+            "kind": "part"
+          },
+          {
+            "id": "down",
+            "label": "Downstream O2: steady line",
+            "kind": "sensor"
+          },
+          {
+            "id": "out",
+            "label": "Cleaner tailpipe exhaust",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "eng",
+            "to": "up",
+            "label": "Raw gas",
+            "kind": "air"
+          },
+          {
+            "from": "up",
+            "to": "cat",
+            "label": "Feedback",
+            "kind": "signal"
+          },
+          {
+            "from": "cat",
+            "to": "down",
+            "label": "Buffered gas",
+            "kind": "air"
+          },
+          {
+            "from": "down",
+            "to": "out",
+            "label": "Verified",
+            "kind": "air"
+          }
+        ],
+        "notes": {
+          "eng": "Fix misfires, oil burning, or coolant leaks first.",
+          "up": "Adjusts air-fuel ratio continuously in closed loop.",
+          "cat": "Stores oxygen to convert harmful exhaust gases.",
+          "down": "Mirrors upstream only when converter loses efficiency.",
+          "out": "Exhaust leaks ahead of sensors distort both traces."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Sensible diagnostic sequence before condemning a catalytic converter",
+      "items": [
+        "Save all oxygen-sensor, mixture, misfire, and converter-efficiency trouble codes alongside freeze-frame data before erasing memory.",
+        "Solve any active misfires, lean/rich mixture faults, flashing engine lamps, oil consumption, or coolant loss FIRST—never install a new converter onto a sick engine.",
+        "On a cold parked vehicle at a workshop lift, inspect exhaust gaskets, flex pipes, and manifold seams visually for black soot trails indicating leaks that suck in outside air.",
+        "Watch warmed-up live data graphs comparing the busy upstream sensor signal against the steadier downstream trace, checking fuel trims remain sensible.",
+        "Refer converter replacement, back-pressure testing, and seized exhaust oxygen-sensor work to a qualified workshop using genuine approved parts matching local emissions rules."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close low-angle workshop view under a cold raised car on a proper two-post lift showing an exhaust flex-pipe joint with dark black soot streaks marking a small leak seam beside a clean flange, torchlight, no hands touching.",
+            "alt": "Exhaust flex-pipe joint showing dark soot streaks around a leak seam."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close daylight view on a clean workshop tray showing a healthy hollow ceramic catalytic honeycomb cell structure beside a melted slumped collapsed ceramic block, plain background, no hands.",
+            "alt": "Healthy honeycomb catalytic converter core beside a melted damaged core."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Spotting upstream and downstream sensor positions",
+      "picture": {
+        "brief": "Clean side-angle illustration view of a detached stainless exhaust downpipe and oval catalytic converter body resting on a bench, showing one threaded sensor ahead of the converter shell and one sensor mounted behind the shell, even lighting, no hands.",
+        "alt": "Exhaust downpipe showing sensors positioned before and after the converter."
+      },
+      "caption": "Sensor one sits ahead of the converter to guide fuel mixture, while sensor two sits behind it to verify that exhaust cleanup actually works."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Fixing misfires, oil burning, coolant leaks, and exhaust cracks before replacing any converter.",
+        "Checking warmed-up upstream versus downstream live graphs rather than guessing from a code title.",
+        "Waiting until exhaust components are completely cold before inspecting sensors or pipes underneath.",
+        "Using certified compliant replacement converters rather than removing emissions hardware."
+      ],
+      "bad": [
+        "Buying a new catalytic converter immediately when an efficiency code appears alongside a misfire.",
+        "Replacing both oxygen sensors blindly when an upstream exhaust leak draws fresh air into the pipe.",
+        "Using spacer adapters or removing converters illegally to hide a warning lamp instead of fixing faults.",
+        "Touching exhaust pipes or oxygen sensors shortly after driving, risking severe contact burns."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Catalytic converters and exhaust pipes stay dangerously hot long after shutdown—never touch them or park over tall dry grass where a glowing overheating converter can start a brush fire. Exhaust gases contain odourless, deadly carbon monoxide; never run a vehicle inside a closed garage. Removing or bypassing emissions equipment breaks air-quality law in most regions—always diagnose root engine faults first."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Upstream oxygen sensor",
+          "original": "Bank sensor 1 (Pre-catalyst O2 / AFR)",
+          "meaning": "The sensor mounted before the catalytic converter that measures exhaust oxygen to help the computer balance fuel mixture."
+        },
+        {
+          "term": "Downstream oxygen sensor",
+          "original": "Bank sensor 2 (Post-catalyst O2)",
+          "meaning": "The sensor mounted behind the catalytic converter that verifies the converter is smoothing out oxygen swings effectively."
+        },
+        {
+          "term": "Catalytic converter",
+          "original": "Three-way catalyst",
+          "meaning": "A honeycomb exhaust chamber coated with catalysts that turn harmful combustion gases into cleaner emissions at high heat."
+        },
+        {
+          "term": "Back-pressure",
+          "original": "Exhaust restriction / Back-pressure",
+          "meaning": "Trapped pressure ahead of a melted or clogged converter that chokes engine power and causes sluggish acceleration."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Healthy upstream oxygen sensors fluctuate rapidly to guide mixture, while downstream sensors behind a working converter stay noticeably steadier.",
+    "Always inspect for upstream exhaust leaks first, because stray outside air mimics a lean condition and confuses both sensors.",
+    "Converters rarely fail alone: fix misfires, rich running, oil burning, and coolant leaks BEFORE fitting a new converter.",
+    "Avoid blistering exhaust heat, never idle inside closed spaces due to carbon monoxide, and never bypass legal emissions hardware."
+  ],
+  "exercise": {
+    "title": "Sketch an emissions diagnosis tree before approving a converter",
+    "steps": [
+      "Draw a simple inline diagram of Engine -> Exhaust Manifold -> Sensor One -> Catalytic Converter -> Sensor Two -> Tailpipe.",
+      "Mark three spots where upstream problems can trigger a false or repeat converter warning (exhaust leak, misfire/raw fuel, burning oil or coolant).",
+      "Beside Sensor One and Sensor Two, note in plain words what a healthy warmed-up live graph looks like for each.",
+      "Write three questions you would ask a workshop before approving a catalytic converter quote."
+    ],
+    "doneWhen": "You have drawn the sensor layout with three upstream failure spots, described both healthy graphs, and drafted three quote-check questions.",
+    "safety": [
+      "Complete this diagram and question list safely at a desk without running a vehicle indoors or touching exhaust pipes or sensors.",
+      "Remember that overheating converters can ignite dry grass and stay hot enough to cause severe burns long after parking."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "On a warmed-up engine running cleanly in live data, how should a healthy downstream oxygen sensor behave compared with a switching upstream sensor?",
+      "options": [
+        "Steadier and flatter than the busy upstream trace",
+        "Mirroring every upstream peak twice as rapidly",
+        "Staying completely flat at zero after warm-up",
+        "Switching high and low whenever the fan cycles"
+      ],
+      "answer": 0,
+      "explanation": "A healthy converter stores and releases oxygen as it cleans exhaust gases, smoothing out the rapid oscillations entering from the engine."
+    },
+    {
+      "id": "q2",
+      "question": "A car shows both an occasional cylinder misfire code and a catalytic-efficiency code. What must be repaired first?",
+      "options": [
+        "Install a larger muffler to lower tailpipe heat",
+        "Fit an exhaust spacer to shift sensor readings",
+        "Swap the downstream sensor to silence the lamp",
+        "Fix the root misfire before fitting a converter"
+      ],
+      "answer": 3,
+      "explanation": "Unburnt fuel from an unresolved misfire ignites inside a brand-new converter and melts it rapidly, wasting the entire repair."
+    },
+    {
+      "id": "q3",
+      "question": "How can a small crack or leaking gasket ahead of the upstream oxygen sensor mislead engine fueling?",
+      "options": [
+        "It cools the ceramic core so exhaust stays quieter",
+        "It blocks fuel trim adjustments during idle runs",
+        "It pulls outside air in, skewing readings lean",
+        "It builds excess back-pressure ahead of valves"
+      ],
+      "answer": 2,
+      "explanation": "Outside oxygen entering before the sensor tricks the computer into believing the mixture is lean, prompting extra fuel delivery that hurts economy and catalyst life."
+    },
+    {
+      "id": "q4",
+      "question": "Besides unburnt fuel from misfires, which two chronic internal leaks poison or coat a catalytic converter?",
+      "options": [
+        "Washer-fluid spray and alternator belt rubber dust",
+        "Exhaust condensation and brief morning cold steam",
+        "Minor air-filter dust and wheel-rim brake debris",
+        "Burning engine oil and internal coolant leaks"
+      ],
+      "answer": 3,
+      "explanation": "Oil ash and coolant silicates coat the microscopic precious-metal layer inside the honeycomb, blocking chemical cleanup and restricting flow."
+    },
+    {
+      "id": "q5",
+      "question": "Why must nobody park a car suffering an active severe misfire over tall dry grass?",
+      "options": [
+        "Tall grass fouls the rear oxygen sensor threads",
+        "An overheating converter can ignite dry grass",
+        "Dry stems crack cold exhaust flex-pipe seams",
+        "Moisture under the car disables fuel injectors"
+      ],
+      "answer": 1,
+      "explanation": "Raw fuel burning inside a converter can heat its metal shell to extreme glowing temperatures capable of starting fires underneath the car."
+    }
+  ]
+}

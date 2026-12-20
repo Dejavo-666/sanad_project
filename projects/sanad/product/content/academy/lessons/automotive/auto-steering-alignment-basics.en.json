@@ -1,0 +1,219 @@
+{
+  "minutes": 16,
+  "recap": "In the tyre inspection and suspension wear lessons, you learned to read uneven tread patterns and recognise worn shocks, drop links, bushings, and ball joints from road noises. Those chassis components directly hold your wheels at the exact angles intended by the manufacturer. Now you will connect pulling, crooked steering wheels, and edge tyre wear to alignment angles—and see why worn parts must be replaced before an alignment machine can hold.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Drivers often treat wheel alignment as a quick fix whenever a car drifts sideways or shreds a tyre edge. Yet alignment shops adjust angles only as precisely as the rubber bushings, tie-rod ends, and ball joints allow them to stay still. Understanding toe, camber, and caster in plain words lets you spot real alignment symptoms, avoid wasted alignment fees, and know when a simple tyre pressure check explains the pull first.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Connecting pulling, off-centre steering, and edge tyre wear to alignment angles",
+      "body": "Three basic wheel angles govern tracking and tyre life. First, toe describes whether the front edges of paired tyres point slightly inward (toe-in) or outward (toe-out) when viewed from above. Incorrect toe drags tyres slightly sideways down the road, creating rapid feathered tread edges—sharp on one edge of each tread block when rubbed gently by hand—and an off-centre steering wheel even on straight ground.\n\nSecond, camber measures the inward or outward tilt of the wheel top when viewed from the front. Excessive tilt wears either the inner shoulder or outer shoulder far faster than the centre tread, leaving smooth bald strips along one rim edge.\n\nThird, caster measures the forward or rearward tilt of the steering pivot axis viewed from the side, much like a shopping-trolley wheel that centres itself naturally. Uneven left-to-right caster—often after hitting a deep pothole or kerb—makes a car drift gently toward the side with less positive caster even on a flat road. Before blaming alignment for a gentle pull, always verify cold tyre pressures match the door placard and swap-check visually for obvious uneven tread or a dragging brake smell."
+    },
+    {
+      "type": "text",
+      "heading": "Why worn suspension and steering parts must be fixed before alignment",
+      "body": "A wheel alignment rig uses laser or camera targets mounted on each wheel to set angles to factory specifications. That calibration assumes every pivot stays rigid once the technician tightens the adjusters. If a tie-rod end has slop, a rack inner joint moves, a control-arm bushing is torn, a ball joint knocks, or a wheel bearing wiggles, the wheel simply shifts back out of angle on the very first corner after leaving the workshop.\n\nThat is why honest technicians perform a thorough pry-bar shake-down check BEFORE putting the car onto the alignment rack. Replacing a worn tie-rod, bushing, strut mount, or bent control arm FIRST—and then setting alignment ONCE—saves paying twice and prevents destroying a fresh pair of tyres.\n\nAfter severe kerb strikes, pothole impacts, or new suspension work, request a printed before-and-after four-wheel alignment sheet comparing current measurements against the vehicle's exact factory target range. Modern vehicles with lane-keeping cameras or steering-angle sensors may also require electronic sensor calibration after alignment adjustments."
+    },
+    {
+      "type": "diagram",
+      "heading": "How the three main wheel alignment angles affect driving",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "toe",
+            "label": "Toe (from above: in or out)",
+            "thickness": "thick"
+          },
+          {
+            "id": "camber",
+            "label": "Camber (from front: inward/outward tilt)",
+            "thickness": "medium"
+          },
+          {
+            "id": "caster",
+            "label": "Caster (from side: pivot axis lean)",
+            "thickness": "medium"
+          },
+          {
+            "id": "prereq",
+            "label": "Tight joints & exact cold tyre pressure",
+            "thickness": "thin"
+          }
+        ],
+        "notes": {
+          "toe": "Wrong toe scrubs rubber sideways and causes feathered tread.",
+          "camber": "Excess tilt wears inner or outer tyre shoulder quickly.",
+          "caster": "Uneven caster pulls the car gently toward one side.",
+          "prereq": "Loose bearings, tie-rods, or low pressure ruin every reading."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Sensible checklist before booking a four-wheel alignment",
+      "items": [
+        "Verify cold tyre pressures across all four corners match the door-pillar placard, noting any matching tyre brand, size, or severe tread-depth mismatch that can mimic pulling.",
+        "Walk around a parked car and lightly inspect visible front and rear tread shoulders for smooth inner-edge wear or saw-tooth feathering along the blocks.",
+        "Note driving clues cleanly: straight-line pull on a flat road (accounting for road camber crown), off-centre steering spokes, or delayed self-centring after corners.",
+        "Ask the alignment technician to inspect tie-rod ends, ball joints, bushings, wheel bearings, and bent rims first—replacing any loose part before paying for adjustments.",
+        "Collect the printed before-and-after measurement sheet and confirm whether your car needs electronic steering-angle or driver-assistance sensor calibration afterwards."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close daylight view of a parked car's front tyre turned outward showing smooth worn rubber along the inner tread shoulder compared with deeper grooves across the outer edge, clean dry tarmac, no tools or hands.",
+            "alt": "Front tyre showing uneven wear along the inner tread shoulder."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium workshop bay view showing a passenger car parked level on a four-post alignment rack with reflective target plates clamped to all four wheels while a technician inspects under-chassis steering joints with a torch, safety glasses worn.",
+            "alt": "Car mounted on an alignment rack during pre-alignment joint inspection."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Checking tyre tread feathering by feel",
+      "picture": {
+        "brief": "Close side-angle photo of a gloved hand gently brushing palm flat across dry front tyre tread blocks on a parked cool car to feel sharp raised edges versus smooth rubber, wheel turned outward for clear view, daylight.",
+        "alt": "Gloved hand checking parked tyre tread blocks for feathering."
+      },
+      "caption": "Feathered tread feels smooth stroked one way and sharp or stepped stroked the other, signalling sideways scrubbing from incorrect toe."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking cold tyre pressures and tread matching before blaming alignment for a gentle drift.",
+        "Fixing loose tie-rods, torn bushings, ball joints, or bearings BEFORE adjusting alignment angles.",
+        "Booking a four-wheel alignment after suspension repairs, new tyres, or hard kerb impacts.",
+        "Keeping the printed before-and-after sheet inside the vehicle's service log."
+      ],
+      "bad": [
+        "Paying for a fresh alignment while knowingly driving on a knocking tie-rod end or torn bush.",
+        "Straightening a crooked steering wheel by pulling and rotating the wheel on its spline instead of aligning.",
+        "Assuming every gentle road drift means bent steering without accounting for sloped road drainage.",
+        "Skipping steering-angle or camera calibration notices on lane-assist-equipped vehicles."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never reposition a steering wheel off its spline to hide a crooked steering angle—doing so can damage the airbag clock-spring ribbon inside the steering column and disable driver-assist calibration. If a vehicle pulls hard suddenly after a pothole or kerb strike, stop and inspect for tyre or rim damage and have the chassis checked professionally before high-speed driving."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Toe-in / Toe-out",
+          "original": "Wheel toe angle",
+          "meaning": "The slight inward or outward pointing direction of left and right tyres relative to straight ahead when viewed from above."
+        },
+        {
+          "term": "Camber",
+          "original": "Wheel camber angle",
+          "meaning": "The inward or outward lean of the top of a wheel when viewed straight from the front or rear of the vehicle."
+        },
+        {
+          "term": "Caster",
+          "original": "Steering caster angle",
+          "meaning": "The forward or rearward tilt of the steering pivot axis viewed from the side, responsible for straight-line tracking and wheel self-centring."
+        },
+        {
+          "term": "Feathering",
+          "original": "Feathered tyre tread wear",
+          "meaning": "Saw-tooth edge wear across individual tread blocks caused by tyres scrubbing sideways when toe is misadjusted."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Incorrect toe scrubs tyres sideways causing feathered edges and crooked steering, excess camber wears one shoulder bald, and uneven caster pulls toward one side.",
+    "Always check cold tyre pressures and normal road crown slope before assuming alignment has shifted.",
+    "Worn tie-rods, ball joints, bushings, and wheel bearings must be replaced before alignment—otherwise angles slip immediately.",
+    "Never move a steering wheel off its spline (risking the airbag clock-spring), and ask whether electronic sensor calibration is required after alignment."
+  ],
+  "exercise": {
+    "title": "Run a parked tyre-shoulder and tread-pattern check",
+    "steps": [
+      "Walk around a cool parked car sitting on flat ground with the engine switched off and observe the front tyre shoulders visible from outside the arches.",
+      "Compare the outer shoulder, centre ribs, and inner shoulder visually with a torch, and sweep a gloved palm gently across the blocks to feel for sharp feathered edges.",
+      "Inspect the rear tyres visually for matching tread wear and check the last alignment date recorded in the vehicle's service file.",
+      "Write a short checklist (five items) showing what you would verify on your car and ask the workshop before approving a four-wheel alignment."
+    ],
+    "doneWhen": "Both front and rear wear patterns are recorded cleanly alongside a five-item pre-alignment workshop checklist.",
+    "safety": [
+      "Keep all four tyres on flat ground with the engine switched off and stay clear of passing traffic during visual checks.",
+      "Never reach behind moving wheels or attempt steering-wheel removal or airbag clock-spring work yourself."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You rub a gloved palm lightly across front tyre tread blocks and feel smooth edges one way but sharp saw-tooth edges the other. Which angle is the prime suspect?",
+      "options": [
+        "Incorrect toe dragging tyres slightly sideways",
+        "Too much positive caster slowing wheel return",
+        "Uneven camber wearing only the inner shoulder",
+        "Weak rear shock dampers bouncing on chip-seal"
+      ],
+      "answer": 0,
+      "explanation": "Feathered saw-tooth tread wear happens when misaligned toe pulls tyres sideways across the tarmac instead of letting them roll cleanly forward."
+    },
+    {
+      "id": "q2",
+      "question": "Why does a reputable workshop inspect tie-rod ends, ball joints, and bushings before mounting alignment targets?",
+      "options": [
+        "Laser heads will not clamp onto worn rubber sidewalls",
+        "Computer rigs require fresh bolts before storing angles",
+        "Loose pivots let wheels slip straight out of spec again",
+        "Torn bushings block wheel rotation during rack sweeps"
+      ],
+      "answer": 2,
+      "explanation": "An alignment only stays true if every joint holds rigidly; worn steering or suspension joints ruin the measurement on the first bump or turn."
+    },
+    {
+      "id": "q3",
+      "question": "Both front tyres wear smoothly bald along their inner shoulders while the centre tread stays deep. Which alignment angle most closely explains this wear?",
+      "options": [
+        "Uneven caster pulling the steering slightly to one side",
+        "Balanced zero toe allowing smooth straight rolling grip",
+        "Excess negative camber leaning wheel tops too far in",
+        "Tight handbrake cable dragging inside one rear drum"
+      ],
+      "answer": 2,
+      "explanation": "When wheel tops lean too far inward (excess negative camber), weight rides heavily on the inner shoulders and wears them bald prematurely."
+    },
+    {
+      "id": "q4",
+      "question": "A car drives straight but the steering wheel spokes sit slightly crooked after a kerb strike. Why must nobody fix it by moving the steering wheel on its spline?",
+      "options": [
+        "Spline teeth align solely while the ignition stays switched on",
+        "Moving it bends the lower steering rack mount immediately",
+        "It hides worn ball-joint play during slow speed parking",
+        "It risks tearing the airbag clock-spring and skews sensors"
+      ],
+      "answer": 3,
+      "explanation": "Crooked spokes mean steering toe geometry changed; shifting the wheel off-centre risks snapping the coiled airbag clock-spring ribbon and breaks electronic calibration."
+    },
+    {
+      "id": "q5",
+      "question": "Before booking an alignment for a gentle drift to one side, what quick zero-cost check should come first?",
+      "options": [
+        "Inspecting steering-rack inner tie-rods with a pry bar first",
+        "Checking cold tyre pressures against the door placard first",
+        "Replacing both front wheel bearings as a precaution first",
+        "Resetting the steering-angle sensor with a scan tool first"
+      ],
+      "answer": 1,
+      "explanation": "A single under-inflated front tyre rolls with higher drag and quickly causes a gentle pull that looks just like misaligned steering."
+    }
+  ]
+}

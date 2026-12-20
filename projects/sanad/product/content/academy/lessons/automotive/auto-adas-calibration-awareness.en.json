@@ -1,0 +1,223 @@
+{
+  "minutes": 16,
+  "recap": "In the steering alignment and factory manuals lessons, you learned why suspension work must precede alignment and why modern chassis adjustments carry electronic calibration footnotes. Today's cars rely on optical cameras, radar units, and ultrasonic sensors wired directly into steering and braking aids. Now you will locate those driver-assistance sensors and know which glass, body, or alignment repairs require specialist post-repair calibration.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A modern bumper scrape or windscreen stone chip looks purely cosmetic—until lane-keeping steers slightly late or emergency braking triggers false warnings. Advanced driver-assistance systems (ADAS) depend on tiny alignment tolerances aimed precisely through clean glass, straight bumpers, and level suspension. Knowing where those sensors live prevents accidental mis-aiming and explains why specialist calibration protects lives after everyday repairs.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Locating windscreen cameras, grille radars, and bumper ultrasonic sensors",
+      "body": "Three sensor families feed modern steering and braking aids. First, forward optical cameras sit inside dark trapezoidal brackets behind the top centre of the windscreen next to the interior mirror—watching painted lane lines, traffic signs, and pedestrians. Even cheap aftermarket glass distortion, dangling charms, dirty haze, or slight bracket shift spoils optical geometry.\n\nSecond, millimetre-wave radar modules hide behind glossy smooth front grille emblems or recessed lower bumper panels—measuring closing speed and distance for adaptive cruise control and automatic emergency braking. Thick paint layers, metallic wraps, bullbars, or twisted plastic brackets deflect radar beams invisibly. Third, small circular ultrasonic discs dot front and rear bumpers and outer arches for parking aids and blind-spot radar pods tucked behind rear bumper corners."
+    },
+    {
+      "type": "text",
+      "heading": "Which repairs require specialist ADAS calibration before returning to service",
+      "body": "Never treat ADAS sensors as plug-and-play trim. Manufacturer manuals mandate static target-board calibration, dynamic road-drive calibration, or both immediately after key repairs: replacing or disturbing a windscreen housing a camera, minor bumper/grille impacts near radar mounts, four-wheel alignments or ride-height changes affecting vehicle thrust line and pitch, airbag/steering-angle sensor work, and rear-quarter repairs near blind-spot radar pods.\n\nEven a tiny angular mis-aim projects metres off target further down a highway—making lane-keeping or emergency braking act early, late, or blind. Always verify calibration receipts from equipped specialist workshops using flat floors, exact lighting, and target boards, and keep sensor zones free of stickers, heavy mud, ice, or thick bumper coatings."
+    },
+    {
+      "type": "diagram",
+      "heading": "Main ADAS sensor locations and calibration triggers",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          {
+            "id": "cam",
+            "label": "Windscreen optical camera",
+            "shape": "box",
+            "note": "Glass swap or pitch shift needs calibration"
+          },
+          {
+            "id": "rad",
+            "label": "Front emblem / bumper radar",
+            "shape": "plate",
+            "note": "Grille knock, thick paint, or wrap skews aim"
+          },
+          {
+            "id": "us",
+            "label": "Bumper ultrasonic sensors",
+            "shape": "ring",
+            "note": "Keep free of mud, ice, and thick body filler"
+          },
+          {
+            "id": "bsm",
+            "label": "Rear corner blind-spot radar",
+            "shape": "box",
+            "note": "Rear bumper repairs trigger radar aiming"
+          }
+        ],
+        "notes": {
+          "cam": "Keep glass clean inside and out ahead of lens.",
+          "rad": "Never mount metal plates or bars in front of radar.",
+          "us": "Short-range discs guide slow parking distances.",
+          "bsm": "Hidden behind painted plastic—no metal patches."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe owner checks and calibration questions after repair",
+      "items": [
+        "Locate your vehicle's cameras, front radar panel, parking discs, and rear blind-spot markers using the driver-assistance chapter of the owner handbook.",
+        "Keep the windscreen camera sweep, glossy front radar badge, and bumper discs cleanly wiped of mud, frost, insects, stickers, and thick wax.",
+        "Before approving any windscreen swap, bumper respray, suspension repair, or four-wheel alignment, ask whether factory procedures require ADAS calibration.",
+        "Do not hang heavy ornaments across the camera view or place wraps, plates, or thick touch-up paint over radar emblem panels or blind-spot corners.",
+        "Confirm you receive a printed post-repair calibration completion sheet before driving at highway speeds—stopping for specialist checks if any ADAS warning icon appears."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close daylight exterior view of the upper centre of a modern car windscreen showing a clean trapezoidal dark sensor window behind the glass ahead of the interior mirror bracket, spotless glass, no hands or reflections.",
+            "alt": "Upper windscreen camera housing window viewed cleanly from outside."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Wide indoor workshop scene showing a modern parked passenger car facing a tall black-and-white geometric calibration target board mounted squarely on a tripod stand across a spotless level bay floor, even overhead light.",
+            "alt": "Vehicle lined up facing a geometric ADAS calibration target board."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Recognising smooth front radar emblem panels",
+      "picture": {
+        "brief": "Close daylight view of the front centre grille of a modern parked car showing a smooth glossy sealed oval emblem panel with small clean bumper parking discs visible lower down, plain unmarked design, no hands.",
+        "alt": "Smooth glossy sealed front radar cover panel and bumper sensors."
+      },
+      "caption": "Flat sealed front emblems frequently conceal delicate radar units; stickers, wraps, or even a mild parking bump can skew distance sensing off-axis."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking calibration requirements BEFORE signing off windscreen, bumper, or alignment jobs.",
+        "Keeping windscreen glass, glossy radar panels, and bumper discs clean and sticker-free.",
+        "Asking for the printed specialist calibration verification sheet after major body or glass work.",
+        "Treating flickering lane-assist or radar warnings as immediate specialist inspection items."
+      ],
+      "bad": [
+        "Applying dark vinyl wraps, thick paint, or accessories across smooth radar grille panels.",
+        "Skipping calibration after a windscreen replacement solely to cut repair bills.",
+        "Ignoring mild parking bumps to rear bumper corners housing blind-spot radar pods.",
+        "Assuming ordinary wheel alignment automatically calibrates steering-angle and camera units."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Misaligned driver-assistance cameras or radars can apply sudden phantom braking, miss stopped hazards, or steer off lane lines unexpectedly—especially after glass, suspension, or bumper repairs. Always keep sensors unobstructed and require documented calibration from equipped specialists before relying on lane-keeping, cruise, or braking aids."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "ADAS",
+          "original": "Advanced Driver-Assistance Systems",
+          "meaning": "Cameras, radar, and ultrasonic aids assisting emergency braking, lane keeping, adaptive cruise, and blind-spot alerts."
+        },
+        {
+          "term": "Static calibration",
+          "original": "Target-board workshop calibration",
+          "meaning": "Stationary aiming performed on a precisely level bay floor using manufacturer geometric target boards and scan-tool routines."
+        },
+        {
+          "term": "Dynamic calibration",
+          "original": "Road-drive sensor calibration",
+          "meaning": "A prescribed scan-tool-guided road drive letting cameras and radars lock onto real lane markings and roadside references."
+        },
+        {
+          "term": "Blind-spot radar",
+          "original": "Rear corner BSM radar pod",
+          "meaning": "Short-range radar hidden behind rear bumper plastic corners that tracks overtaking traffic; sensitive to bumper thickness and brackets."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Cameras sit behind the top centre windscreen, radar hides behind glossy front panels or rear corners, and ultrasonic discs dot bumpers.",
+    "Windscreen swaps, bumper knocks, wheel alignments, and ride-height changes routinely require static or dynamic ADAS calibration.",
+    "Keep sensor surfaces free of mud, ice, stickers, wraps, and thick non-factory paint layers.",
+    "Never assume calibration happened—request printed confirmation before trusting braking or steering aids."
+  ],
+  "exercise": {
+    "title": "Walk around your vehicle handbook to map ADAS sensors",
+    "steps": [
+      "Sit at a desk with the Driver Assistance chapter of your owner handbook and list which aids your vehicle carries (lane assist, emergency braking, parking discs, blind-spot alerts).",
+      "Mark each listed sensor position on a simple top-down sketch of your car (windscreen top, front grille, front/rear bumpers, rear corners).",
+      "Write down three everyday repairs (windscreen, four-wheel alignment, bumper scrape) beside the calibration questions you would ask any workshop beforehand.",
+      "Explain aloud in three sentences why a tiny angle error on a grille radar or camera becomes dangerous further ahead on a highway."
+    ],
+    "doneWhen": "Your sensor inventory, top-down car map, calibration questions, and spoken geometry explanation are complete.",
+    "safety": [
+      "Complete this mapping strictly with the handbook and paper at a desk; stay clear of sensor brackets, wiring, and bumper interiors.",
+      "Always leave camera aiming, radar calibration, and warning alerts strictly to equipped specialist workshops."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which everyday repair commonly requires recalibrating a forward-facing optical camera mounted behind the interior mirror?",
+      "options": [
+        "Replacing the windscreen holding the camera bracket",
+        "Rotating matched tyres front-to-rear at a tyre shop",
+        "Fitting fresh wiper blades along the outer sweep",
+        "Replacing the interior cabin pollen air filter"
+      ],
+      "answer": 0,
+      "explanation": "Even slight glass thickness or bracket differences tilt the optical camera axis, throwing lane and braking geometry far off downrange."
+    },
+    {
+      "id": "q2",
+      "question": "Why should nobody apply vinyl wraps, thick body filler, or metallic emblems over a smooth front radar grille panel?",
+      "options": [
+        "Wraps trap condenser heat behind the front grille",
+        "Extra layers deflect radar beams and skew distance",
+        "Dark vinyl shorts out nearby fog-light wiring looms",
+        "Thick emblems block washer jets from cleaning glass"
+      ],
+      "answer": 1,
+      "explanation": "Millimetre-wave radar signals must pass cleanly through factory-spec panels; added metal or thick paint blocks or distorts detection."
+    },
+    {
+      "id": "q3",
+      "question": "After a minor bump to the rear bumper corner, which hidden driver-assistance unit may need specialist checking even if paint barely scuffed?",
+      "options": [
+        "The front anti-roll link bush on the same side",
+        "The lower alternator belt tensioner pulley arm",
+        "The blind-spot radar pod behind rear bumper plastic",
+        "The fuel-evaporation canister beside the rear tank"
+      ],
+      "answer": 2,
+      "explanation": "Blind-spot radar brackets hide behind flexible rear bumper corners; light parking impacts can bend the mount out of aim invisibly."
+    },
+    {
+      "id": "q4",
+      "question": "What happens further down a highway if a front camera or radar sits even slightly out of angular aim?",
+      "options": [
+        "Steering effort grows heavier during low-speed turns",
+        "Fuel consumption rises sharply at highway cruising",
+        "Braking pads overheat rapidly on flat urban roads",
+        "Small angle errors grow huge downrange on highways"
+      ],
+      "answer": 3,
+      "explanation": "Small angular errors diverge rapidly over distance, causing braking or lane-keeping systems to misjudge vehicle position."
+    },
+    {
+      "id": "q5",
+      "question": "What distinguishes static ADAS calibration from dynamic calibration in workshop procedures?",
+      "options": [
+        "Static uses floor target boards; dynamic uses a road drive",
+        "Static calibrates rear cameras; dynamic calibrates headlights",
+        "Static runs with engine off; dynamic runs on a lift",
+        "Static adjusts mechanical toe; dynamic sets tyre pressure"
+      ],
+      "answer": 0,
+      "explanation": "Some makers require stationary geometric target boards on a level bay floor, others a prescribed road drive, and many require both."
+    }
+  ]
+}
