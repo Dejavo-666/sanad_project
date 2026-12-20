@@ -62,11 +62,12 @@ M
   ok "convert: no alpha, no metadata, WebP" 'node "$T/inspect.mjs" "$T/plain.webp" | grep -q "\"format\":\"webp\",\"width\":1024,\"height\":768,\"alpha\":false,\"meta\":false"'
   ok "convert: a portrait is cropped from its middle (red above, blue below)" 'node "$C" "$T/portrait.png" "$T/portrait.webp" >/dev/null && node "$T/inspect.mjs" "$T/portrait.webp" | node -e "let s=\"\";process.stdin.on(\"data\",(d)=>(s+=d)).on(\"end\",()=>{const j=JSON.parse(s);process.exit(j.top[0]>150&&j.top[2]<90&&j.bottom[2]>150&&j.bottom[0]<90?0:1)})"'
   ok "convert: a picture too detailed for 220 KB even at quality 40 fails with a plain message" 'if node "$C" "$T/noise.png" "$T/noise.webp" > "$T/noise.txt" 2>&1; then false; else [ ! -e "$T/noise.webp" ] && grep -q "larger than 220 KB" "$T/noise.txt"; fi'
+  ok "convert: a lesson's first picture makes its folder" 'node "$C" "$T/plain.png" "$T/new/l1/image-1.webp" >/dev/null && [ -s "$T/new/l1/image-1.webp" ]'
   no "convert: a missing source fails" 'node "$C" "$T/none.png" "$T/x.webp"'
   ok "convert: wrong use prints the usage and exits 2" 'node "$C" "$T/plain.png"; [ $? -eq 2 ]'
   ok "change log: the same slots and brief hashes as pictures.ts on every real lesson" '(cd "$PRODUCT" && npx tsx .agent-pictures-test.ts slots "$PRODUCT/content/academy/lessons" "$SRC/scripts/change-log-pictures.mjs")'
 else
-  skip=$((skip+8)); echo "SKIPPED 8 picture tests: the product's libraries are missing (${SANAD_PRODUCT_DIR:-$SRC/projects/sanad/product}/node_modules). Run npm ci there first."
+  skip=$((skip+9)); echo "SKIPPED 9 picture tests: the product's libraries are missing (${SANAD_PRODUCT_DIR:-$SRC/projects/sanad/product}/node_modules). Run npm ci there first."
 fi
 
 ok "opener: pictures branches, their run logs and titles" 'REPO=o/r python3 -I -c "

@@ -24,8 +24,9 @@ self-test. Choices made while building:
 - A redo is marked done by the agent itself: when it keeps a new picture for a REDO.json slot, it removes that entry
   (tries 1 only) in the same branch; the change-log check fails a redo picture whose entry stays, a removal with no
   new picture, any added or edited entry, and any `tries: 2` entry touched. A skipped redo stays in REDO.json.
-- The review's rejections (delete + REDO.json entry) go in one commit of the reviewer's own on main right after the
-  merge, not on the branch: on the branch, "Agent change log" would fail on the reviewer's commit.
+- The review's rejections (delete + REDO.json entry) go in one commit of the reviewer's own, pushed to main in the
+  same push as the merge (so a rejected picture is never on main alone), not on the branch: on the branch, "Agent
+  change log" would fail on the reviewer's commit.
 - The agent copies `briefHash` from the queue and never computes it; the check's own slot and hash code is tested
   against `pictures.ts` on every real lesson.
 - The agent claims its branch only after the queue shows work (an empty queue: no push, nothing written).

@@ -127,6 +127,10 @@ $MROW" 2026-12-21-pictures-7; check; expect "pictures: a run log named after ano
 fresh $PB; echo new2 > $PL/steps-2-2.webp; pmanifest "$E1" "$E0" "$(pentry steps:2:2 "$(hash 'Step two')" someone)"; picrun 1 "$(prow 1 $PL/steps-2-2.webp added)
 $MROW"; check; expect "pictures: a new entry by another maker fails" fail $? '"maker": "gemini-antigravity"'
 fresh $PB; echo new2 > $PL/steps-2-2.webp; pmanifest "$E1" "$E0"; picrun 1 "$(prow 1 $PL/steps-2-2.webp added)"; check; expect "pictures: a picture with no manifest entry fails" fail $? "no new entry in pictures.json names it"
+fresh $PB; pmanifest "$E1" "$E0" "$E2"; picrun 0 "$MROW"; check; expect "pictures: a new entry with no picture file fails" fail $? "adds or replaces no picture file steps-2-2.webp"
+E3="$(pentry steps:2:3 "$(hash 'Step three')")"
+fresh $PB; echo new3 > $PL/steps-2-3.webp; pmanifest "$E1" "$E0" "$E3"; picrun 1 "$(prow 1 $PL/steps-2-3.webp added)
+$MROW"; check; expect "pictures: a picture for a tries-2 slot fails" fail $? "that slot is the owner's to redo"
 fresh agent/pictures-1221-1; echo new2 > $PL/steps-2-2.webp; pmanifest "$E1" "$E0" "$E2"; picrun 1 "$(prow 1 $PL/steps-2-2.webp added)
 $MROW"; check; expect "pictures: a branch without its date fails" fail $? "must be agent/<task>"
 git checkout -q -f main

@@ -146,7 +146,9 @@ briefs, `WORKER-RULES.md`, other `.md` files or the rest of the repository: you 
    `alt`, `safety` (`warning` or `danger` = a safety picture: check it twice), `context` (the lesson text the picture
    sits on) and, for a redo, `redo` with the review's `reason`. An empty `queue` means there is nothing to do: stop
    and write nothing, and do not push.
-5. **Claim it at once:** `git push -u origin agent/pictures-<YYYYMMDD>-<n>` (the branch still equals Sanad's main).
+5. **Claim it at once:** first run `git ls-remote --heads origin 'agent/pictures-*'` once more; if a pictures branch
+   appeared since step 1, another run took the batch: stop and write nothing. Otherwise
+   `git push -u origin agent/pictures-<YYYYMMDD>-<n>` (the branch still equals Sanad's main).
 6. **Make each picture** with Antigravity's own image generation (as in the owner's test picture), in queue order,
    from this prompt, with the entry's `brief` in place of `<brief>`:
    "Photorealistic photograph, natural light, landscape 4:3. <brief>. Setting: an ordinary home, garage, workshop or

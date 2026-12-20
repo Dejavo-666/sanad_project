@@ -6,7 +6,7 @@
 //   node scripts/agent-picture-convert.mjs <source picture> <out.webp>
 // It uses the product's own sharp (projects/sanad/product/node_modules), so nothing new is installed.
 import { createRequire } from 'node:module';
-import { existsSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -80,6 +80,7 @@ async function main(argv) {
     return 1;
   }
   const { data, quality } = await convertPicture(input);
+  mkdirSync(dirname(output), { recursive: true }); // a lesson's first picture: its folder is new
   writeFileSync(output, data);
   console.log(`Wrote ${output}: ${WIDTH} x ${HEIGHT}, ${Math.ceil(data.byteLength / 1024)} KB, WebP quality ${quality}.`);
   return 0;

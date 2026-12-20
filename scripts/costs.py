@@ -171,6 +171,11 @@ def agent_time(text):
     return f"{m.group(1)} {m.group(2)}" if m else ""
 
 
+def agent_text(value, limit=200):
+    """A run-log value as one safe table cell: no pipes or control characters, at most `limit` characters."""
+    return re.sub(r"[|\x00-\x1f\x7f]", " ", str(value or "")).strip()[:limit]
+
+
 def agent_run_rows(pdir):
     """The remote Gemini agent's runs (Antigravity): one row per run log with a "## Usage" part."""
     rows = []
@@ -190,10 +195,12 @@ def agent_run_rows(pdir):
         elif u.get("quota"):
             counts.append(f'quota {u["quota"]}')
         row = dict.fromkeys(COLS, "")
-        row.update(task=head.get("Task", "").strip("`"), attempt=f.stem, role=f"Gemini agent ({lane or 'unknown lane'})",
-                   model=head.get("Model", "").strip("`"), started=f"{start} UTC" if start else "",
+        # A run log is the agent's text (merged, but written in its fork): every value is cut to a safe cell.
+        row.update(task=agent_text(head.get("Task", "").strip("`"), 60), attempt=agent_text(f.stem, 80),
+                   role=f"Gemini agent ({agent_text(lane, 20) or 'unknown lane'})",
+                   model=agent_text(head.get("Model", "").strip("`"), 60), started=f"{start} UTC" if start else "",
                    minutes=minutes(start, end), paid_by=AGENT_PLAN, queue_min="n/a",
-                   result="; ".join(counts) or "no counts", source=f"agent-runs/{f.name}")
+                   result=agent_text("; ".join(counts) or "no counts", 300), source=agent_text(f"agent-runs/{f.name}", 120))
         rows.append(row)
     return rows
 

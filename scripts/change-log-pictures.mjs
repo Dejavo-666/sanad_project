@@ -5,6 +5,8 @@
 //     or lesson is gone) together with its entry;
 //   - replace the picture and entry of a slot that REDO.json lists, and remove that slot's REDO.json entry (tries 1)
 //     in the same change, so the queue stops offering it.
+// Every new or changed entry comes with its picture file added or replaced; a slot with a tries-2 REDO.json entry
+// gets no picture from the agent.
 // Anything else (a lesson file, README.md, another entry changed or removed, a REDO.json entry added or edited) fails.
 // The slot ids and the brief hash follow projects/sanad/product/src/modules/academy/pictures.ts (lessonPictureSlots,
 // briefHash); scripts/agent-pictures.test.sh compares the two on the real lessons.
@@ -77,6 +79,7 @@ export function checkPictures({ diff, readHead, readStart, readMain, product, ma
     }
   }
   const redoSlots = new Map(redoStart.filter((e) => e?.tries === 1).map((e) => [redoKey(e), e]));
+  const ownerSlots = new Set(redoStart.filter((e) => e?.tries !== 1).map(redoKey)); // tries 2: the owner's editor
 
   // Each lesson folder the branch touched: compare its manifest where the branch started with the branch's.
   const folders = new Map();
@@ -121,8 +124,12 @@ export function checkPictures({ diff, readHead, readStart, readMain, product, ma
       allowedFiles.set(e?.file, 'A');
       madeSlots.add(`${lesson}|${slot}`);
     }
+    const changed = new Set(files.filter((f) => f.status === 'A' || f.status === 'M').map((f) => f.name));
     for (const [slot, e] of after) {
-      if (madeSlots.has(`${lesson}|${slot}`) && e?.maker !== MAKER) problems.push(`${dir}pictures.json: the new entry for ${slot} must have "maker": "${MAKER}".`);
+      if (!madeSlots.has(`${lesson}|${slot}`)) continue;
+      if (e?.maker !== MAKER) problems.push(`${dir}pictures.json: the new entry for ${slot} must have "maker": "${MAKER}".`);
+      if (!changed.has(e?.file)) problems.push(`${dir}pictures.json: the entry for ${slot} is new or changed, but the branch adds or replaces no picture file ${e?.file}.`);
+      if (ownerSlots.has(`${lesson}|${slot}`)) problems.push(`${dir}pictures.json: ${slot} has a REDO.json entry with tries 2; that slot is the owner's to redo, never the agent's.`);
     }
     for (const f of files) {
       if (f.name === 'pictures.json') continue;
