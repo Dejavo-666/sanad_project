@@ -39,7 +39,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 20-five-industries-opus-parts | 4 | 6,245,000 | 136,000 | 0.00 | 0.00 | 111 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | 21-academy-full | 15 | 198,073,514 | 966,823 | 1.35 | 2.71 | 416 | 39 | 2050 | 15 | 44 | 0 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 21-word-list-fix | 3 | 5,905,000 | 126,000 | 0.00 | 0.00 | 88 | 0 | 0 | 0 | 0 | 0 | Duet credit |
-| 22-skills | 4 | 137,745,260 | 612,408 | 0.89 | 1.78 | 183 | 58 | 0 | 0 | 0 | 0 | DeepSeek API, GitHub Actions (free, public repo) |
+| 22-skills | 5 | 168,895,210 | 723,090 | 1.09 | 2.17 | 274 | 58 | 1 | 0 | 0 | 0 | DeepSeek API, GitHub Actions (free, public repo) |
 | 22-skills+24-global-search | 2 | 5,500,000 | 31,000 | 0.00 | 0.00 | 31 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | 23-regional | 11 | 161,708,874 | 764,287 | 1.02 | 2.04 | 310 | 37 | 2116 | 21 | 74 | 3 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 2.52 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
@@ -299,6 +299,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 22-skills | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-20 08:49 UTC | 13 | 0.1 |  | 1508301 | 17366 | 0.0250 | DeepSeek API | 0.0500 | finished; checks FAILED |
 | 22-skills | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-20 09:03 UTC | 51 | 0.2 |  | 40561358 | 245112 | 0.3129 | DeepSeek API | 0.6258 | finished; checks FAILED |
 | 22-skills | 1 | 1 | checks |  | 2026-12-20 09:55 UTC | 58 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 22-skills | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-20 10:54 UTC | 91 | 0.2 |  | 31149950 | 110682 | 0.1983 | DeepSeek API | 0.3966 | stopped (exit code 124) |
 | 22-skills+24-global-search |  |  | Opus brief sharpening | claude-opus-5-5 | 2026-12-20 04:15 UTC (logged) | ~25 |  |  | ~4500000 | ~25000 |  | Duet credit |  | builder notes added to both BRIEF.md files |
 | 22-skills+24-global-search |  |  | Opus brief recheck after 21/23 merged | claude-opus-5-5 | 2026-12-20 05:36 UTC (logged) | ~6 |  |  | ~1000000 | ~6000 |  | Duet credit |  | recheck notes added to both BRIEF.md files |
 | 23-regional | 1 |  | Opus reviewer | claude-opus-5-5 |  | 45 | ~2113 |  | ~650000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |

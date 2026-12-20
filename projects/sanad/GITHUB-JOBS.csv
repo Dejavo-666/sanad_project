@@ -249,5 +249,10 @@ run_id,branch,job,created,started,completed,result
 50603915664,cloud/sanad/22-skills/r1-a1/start,checks,2026-12-20T09:54:58Z,2026-12-20T09:55:05Z,2026-12-20T10:53:57Z,success
 50603915664,cloud/sanad/22-skills/r1-a1/start,publish,2026-12-20T10:53:57Z,2026-12-20T10:54:03Z,2026-12-20T10:54:12Z,success
 50603915664,cloud/sanad/22-skills/r1-a1/start,(run),2026-12-20T08:49:27Z,2026-12-20T08:49:27Z,2026-12-20T10:54:13Z,success
-50615897482,cloud/sanad/22-skills/r1-a2/start,worker,2026-12-20T10:54:11Z,2026-12-20T10:54:21Z,,in_progress
-50615897482,cloud/sanad/22-skills/r1-a2/start,(run),2026-12-20T10:54:10Z,2026-12-20T10:54:10Z,,in_progress
+50615897482,cloud/sanad/22-skills/r1-a2/start,worker,2026-12-20T10:54:11Z,2026-12-20T10:54:21Z,2026-12-20T12:25:14Z,success
+50615897482,cloud/sanad/22-skills/r1-a2/start,publish,2026-12-20T12:25:14Z,2026-12-20T12:25:21Z,2026-12-20T12:25:31Z,success
+50615897482,cloud/sanad/22-skills/r1-a2/start,checks,2026-12-20T12:25:15Z,2026-12-20T12:25:15Z,2026-12-20T12:25:14Z,skipped
+50615897482,cloud/sanad/22-skills/r1-a2/start,tester,2026-12-20T12:25:15Z,2026-12-20T12:25:15Z,2026-12-20T12:25:14Z,skipped
+50615897482,cloud/sanad/22-skills/r1-a2/start,(run),2026-12-20T10:54:10Z,2026-12-20T10:54:10Z,2026-12-20T12:25:32Z,cancelled
+50624862156,cloud/sanad/22-skills/r1-a2/start,worker,2026-12-20T12:25:32Z,2026-12-20T12:25:39Z,,in_progress
+50624862156,cloud/sanad/22-skills/r1-a2/start,(run),2026-12-20T12:25:28Z,2026-12-20T12:25:28Z,,in_progress
