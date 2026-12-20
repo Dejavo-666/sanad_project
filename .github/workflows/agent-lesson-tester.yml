@@ -1,0 +1,225 @@
+# The DeepSeek lesson tester for lesson pull requests from the remote Gemini agent (Antigravity), the owner's choice of
+# 20 December 2026: Gemini writes the lessons, this tester reads them and checks facts, steps, safety wording,
+# Arabic against English and links online (report-only, it changes nothing), "Agent change log" and "Agent PR checks"
+# run, then one Opus review fixes or approves and merges. No second DeepSeek or Gemini round.
+#
+# Security (the agent works in a fork, and fork pull requests get no secrets): the tester needs the DeepSeek key, so
+# this runs on pull_request_target, which always uses MAIN's copy of this file and of every script it runs. Code
+# from the pull request is never run, installed or checked out as a working copy:
+#   gather   no secrets, read-only token: reads the pull request's lesson files from git as plain data (regular files,
+#            lesson .json and run-log .md only, no links) and hands them on as an artifact.
+#   tester   the DeepSeek key, read-only token: OpenCode (version pinned here) with main's opencode-agent-tester.json:
+#            deny by default, no commands, no files outside its own folder, no formatters or language servers (which
+#            could run planted files), edits to its two reports only; the lesson folder is read-only. It may read
+#            files and web pages. The key is removed from everything the job hands on.
+#   publish  no model key: saves the findings on main (projects/sanad/agent-tester/) for the Opus review, comments on
+#            the pull request, tells the review queue and rebuilds the cost log. It only writes text.
+# Only for pull requests opened by the agent's account from its own fork (variable AGENT_ACCOUNT, default sanad-agents)
+# on agent/<task> branches (not -content). Automatic once per pull request (opened, reopened or ready for review), and
+# never twice for the same commit: pushes to the branch later (an Opus fix) do not start it again. Start it by hand for a pull request that was open before this
+# existed, or again: Actions > Agent lesson tester > Run workflow, with the pull request's number.
+name: Agent lesson tester
+run-name: Agent lesson tester PR ${{ github.event.pull_request.number || inputs.pr }}
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number (an agent lesson pull request)
+        required: true
+      again:
+        description: Test again even if this commit was already tested
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: agent-lesson-tester-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: false
+
+env:
+  # The same OpenCode version as the GitHub loop (opencode-round.yml).
+  OPENCODE_VERSION: "2.5.1"
+
+jobs:
+  gather:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.draft == false &&
+       github.event.pull_request.head.repo.full_name != github.repository &&
+       github.event.pull_request.head.repo.owner.login == (vars.AGENT_ACCOUNT || 'sanad-agents') &&
+       github.event.pull_request.user.login == (vars.AGENT_ACCOUNT || 'sanad-agents') &&
+       startsWith(github.event.pull_request.head.ref, 'agent/') &&
+       !endsWith(github.event.pull_request.head.ref, '-content'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      pr: ${{ steps.pr.outputs.pr }}
+      skip: ${{ steps.pr.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Which pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IN_PR: ${{ github.event.pull_request.number || inputs.pr }}
+          AGENT: ${{ vars.AGENT_ACCOUNT || 'sanad-agents' }}
+          AGAIN: ${{ inputs.again }}
+        run: |
+          [[ "$IN_PR" =~ ^[0-9]{1,6}$ ]] || { echo "Bad pull request number."; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$IN_PR" > "$RUNNER_TEMP/pr.json"
+          # The same rules for a manual start as for an automatic one.
+          python3 -I - "$RUNNER_TEMP/pr.json" "$AGENT" "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/pr.env" <<'PY'
+          import json, re, sys
+          d = json.load(open(sys.argv[1])); agent = sys.argv[2].lower(); repo = sys.argv[3].lower()
+          head = d.get("head") or {}; hrepo = head.get("repo") or {}
+          ref, sha = head.get("ref") or "", head.get("sha") or ""
+          owner = ((hrepo.get("owner") or {}).get("login") or "").lower()
+          author = ((d.get("user") or {}).get("login") or "").lower()
+          ok = (d.get("state") == "open" and d.get("draft") is False and (d.get("base") or {}).get("ref") == "main"
+                and owner == agent and author == agent
+                and (hrepo.get("full_name") or "").lower() != repo and re.fullmatch(r"[0-9a-f]{40}", sha)
+                and re.fullmatch(r"agent/[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*", ref) and not ref.endswith("-content"))
+          if not ok:
+              sys.exit(f"Not an open lesson pull request from {agent} on an agent/<task> branch: {ref}")
+          print(f"HEAD={sha}\nBRANCH={ref}")
+          PY
+          cat "$RUNNER_TEMP/pr.env"
+          cat "$RUNNER_TEMP/pr.env" >> "$GITHUB_ENV"
+          echo "pr=$IN_PR" >> "$GITHUB_OUTPUT"
+          # Once per commit: a commit already tested with a verdict (findings on main name it) is not tested again, unless asked.
+          h="$(sed -n 's/^HEAD=//p' "$RUNNER_TEMP/pr.env")"
+          if [ "$AGAIN" != true ] && grep -qs "^Tester run: pr=$IN_PR .*head=$h .* exit=0 verdict=\(PASS\|FAIL\)$" projects/sanad/agent-tester/pr-"$IN_PR"-*.md; then
+            echo "Commit $h of pull request #$IN_PR was already tested; nothing to do (start it by hand with \"again\" to test it again)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Take the pull request's lesson files as data (nothing from it is run)
+        if: steps.pr.outputs.skip != 'true'
+        env:
+          PR: ${{ steps.pr.outputs.pr }}
+        run: |
+          set +e
+          mkdir -p "$RUNNER_TEMP/tools"; cp scripts/agent-lesson-tester.sh "$RUNNER_TEMP/tools/"
+          git fetch -q origin "refs/pull/$PR/head" || exit 1
+          [ "$(git rev-parse FETCH_HEAD)" = "$HEAD" ] || echo "The pull request moved on; testing $HEAD, the commit the pull request showed."
+          git cat-file -e "$HEAD^{commit}" 2>/dev/null || git fetch -q origin "$HEAD" || exit 1
+          # File names from the pull request are printed: no line of them may act as a workflow command.
+          t="$(openssl rand -hex 16)"; echo "::stop-commands::$t"
+          bash "$RUNNER_TEMP/tools/agent-lesson-tester.sh" gather "$GITHUB_WORKSPACE" "$PR" "$HEAD" "$BRANCH" "$RUNNER_TEMP/lessons"; code=$?
+          echo "::$t::"; exit "$code"
+      - uses: actions/upload-artifact@v4
+        if: steps.pr.outputs.skip != 'true'
+        with:
+          name: lessons
+          path: ${{ runner.temp }}/lessons/
+          include-hidden-files: true
+          retention-days: 3
+
+  tester:
+    needs: gather
+    if: needs.gather.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lessons
+          path: ${{ runner.temp }}/lessons
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install OpenCode
+        continue-on-error: true
+        run: npm install -g --no-audit --no-fund "@opencode/cli@$OPENCODE_VERSION" && opencode --version
+      - name: Run the lesson tester
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API || secrets.DEEPSEEK_API_KEY }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          # Optional: a web search key lets the tester search, not only open pages.
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: |
+          bash "$GITHUB_WORKSPACE/main/scripts/agent-lesson-tester.sh" run "$GITHUB_WORKSPACE/main" "$RUNNER_TEMP/lessons" "$RUNNER_TEMP/tout"
+          # The log can quote the model: no line of it may act as a workflow command.
+          t="$(openssl rand -hex 16)"; echo "::stop-commands::$t"; cat "$RUNNER_TEMP/tout/TESTER.log"; echo "::$t::"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tester
+          path: |
+            ${{ runner.temp }}/tout/FINDINGS.md
+            ${{ runner.temp }}/tout/SUGGESTED-CHANGES.md
+            ${{ runner.temp }}/tout/TESTER.log
+            ${{ runner.temp }}/tout/run.env
+          if-no-files-found: ignore
+          retention-days: 7
+
+  publish:
+    needs: [gather, tester]
+    if: always() && needs.gather.result == 'success' && needs.gather.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write       # the findings file on main
+      pull-requests: write  # the comment on the lesson pull request and on the review queue
+      actions: write        # the tester job's times, and starting the cost log rebuild
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: lessons
+          path: ${{ runner.temp }}/lessons
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: tester
+          path: ${{ runner.temp }}/tout
+      - name: Save the findings on main, comment, and log the cost
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.gather.outputs.pr }}
+        run: |
+          [[ "$PR" =~ ^[0-9]+$ ]] || exit 1
+          mkdir -p "$RUNNER_TEMP/tout" "$RUNNER_TEMP/tools"
+          cp scripts/agent-lesson-tester.sh "$RUNNER_TEMP/tools/"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" > "$RUNNER_TEMP/jobs.json" || echo '{}' > "$RUNNER_TEMP/jobs.json"
+          git config user.name "sanad-bot"; git config user.email "sanad-bot@users.noreply.github.com"
+          saved=""
+          for i in 1 2 3 4 5; do
+            git pull -q --no-rebase origin main
+            file="$(bash "$RUNNER_TEMP/tools/agent-lesson-tester.sh" record "$RUNNER_TEMP/lessons" "$RUNNER_TEMP/tout" "$RUNNER_TEMP/jobs.json" projects/sanad)" || exit 1
+            git add -- "$file"
+            git diff --cached --quiet && { saved="$file"; break; }
+            git commit -q -m "[sanad] lesson tester findings for agent pull request #$PR"
+            git push -q origin HEAD:main && { saved="$file"; break; }
+            git reset -q --hard HEAD~1; sleep $((i * 5))
+          done
+          [ -n "$saved" ] || echo "Could not save the findings on main; they are still in this run's artifacts and the comment."
+          jq -Rs '{body: .}' "$RUNNER_TEMP/tout/COMMENT.md" > "$RUNNER_TEMP/comment.json"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --input "$RUNNER_TEMP/comment.json" > /dev/null || echo "Could not comment on the pull request."
+          q="$(sed -n 's/^REVIEW_QUEUE_PR="\{0,1\}\([0-9]*\).*/\1/p' workflow.conf | head -n 1)"
+          if [[ "$q" =~ ^[0-9]+$ ]]; then
+            v="$(grep -o 'verdict=[A-Za-z]*' "${saved:-/dev/null}" 2>/dev/null | head -n 1)"
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$q/comments" \
+              -f body="Agent lesson pull request #$PR: the lesson tester finished (${v:-no verdict}); findings in ${saved:-the pull request's comment}. The Opus review is due once \"Agent change log\" and \"Agent PR checks\" are green; it fixes or approves and merges, with no second round." > /dev/null || true
+          fi
+          gh workflow run costs.yml --ref main -f project=sanad || echo "Could not start the cost log rebuild."

@@ -205,6 +205,10 @@ ok "habits: the dead safety link is named" 'grep -q "^habit: content/safety/e.js
 
 # The change-log check of the remote Gemini agent's pull requests (its own throwaway repository).
 ok "change log: scripts/change-log-check.test.sh passes" 'bash scripts/change-log-check.test.sh > "$T/clc.out" 2>&1 || { cat "$T/clc.out" >&2; false; }'
+# The DeepSeek lesson tester on the agent's lesson pull requests: fork code never runs where the key is.
+ok "agent lesson tester: its OpenCode settings deny by default, with no formatters or language servers" 'c=scripts/workers/opencode-agent-tester.json; grep -q "\"formatter\": false" $c && grep -q "\"lsp\": false" $c && grep -q "^    \"\*\": \"deny\"" $c && grep -q "\"external_directory\": \"deny\"" $c && ! grep -q "\"bash\": \"allow\"" $c'
+ok "agent lesson tester: scripts/agent-lesson-tester.test.sh passes" 'bash scripts/agent-lesson-tester.test.sh > "$T/alt.out" 2>&1 || { cat "$T/alt.out" >&2; false; }'
+ok "agent lesson tester: never checks out or runs the pull request's code" 'w=.github/workflows/agent-lesson-tester.yml; grep -q "pull_request_target:" $w && ! grep -qE "head\.(sha|ref) }}|github\.head_ref|npm (ci|run)" $w && [ "$(grep -c "ref: main" $w)" = 3 ] && [ "$(grep -c "secrets\." $w)" = 3 ]'
 
 echo; echo "$pass passed, $fail failed"; [ "$fail" -gt 0 ] && { cat projects/demo/STATUS.md; git log --oneline | head -40; git status --short; }
 [ "$fail" -eq 0 ]

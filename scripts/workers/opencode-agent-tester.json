@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "share": "disabled",
+  "formatter": false,
+  "lsp": false,
+  "permission": {
+    "*": "deny",
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny"
+    },
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "edit": {
+      "*": "deny",
+      ".handoff/FINDINGS.md": "allow",
+      ".handoff/SUGGESTED-CHANGES.md": "allow",
+      "*/.handoff/FINDINGS.md": "allow",
+      "*/.handoff/SUGGESTED-CHANGES.md": "allow"
+    },
+    "write": {
+      "*": "deny",
+      ".handoff/FINDINGS.md": "allow",
+      ".handoff/SUGGESTED-CHANGES.md": "allow",
+      "*/.handoff/FINDINGS.md": "allow",
+      "*/.handoff/SUGGESTED-CHANGES.md": "allow"
+    },
+    "bash": {
+      "*": "deny"
+    },
+    "webfetch": "allow",
+    "websearch": "allow",
+    "todowrite": "allow",
+    "todoread": "allow",
+    "external_directory": "deny",
+    "task": "deny",
+    "question": "deny"
+  }
+}

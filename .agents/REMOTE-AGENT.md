@@ -69,8 +69,9 @@ If no task is free, stop and write nothing.
    stop and call a professional. The Arabic is a faithful, natural translation of the English, not a summary.
 3. Every outside link must open the right page: open it and check. If you cannot check a link, leave it out and
    say so in the report. Never link a home page or a search page.
-4. After your round, other lanes check your work: a tester answers the quizzes blind and checks facts and links,
-   and a reviewer checks the Arabic. Write so that a careful reader finds nothing to report.
+4. After your round, other lanes check your work: the lesson tester on GitHub answers the quizzes blind and checks
+   facts, safety wording, the Arabic and every link online, and then one Opus review fixes or approves. Write so
+   that a careful reader finds nothing to report.
 5. Quick check: `bash scripts/agent-quick-check.sh lessons <field> --levels <levels>` (the field and levels of your
    task, for example `automotive --levels 3-4`).
 
@@ -112,7 +113,8 @@ The owner's plan of 20 December 2026: in app tasks, a separate worker writes the
    `main` of `Dejavo-666/sanad_project`, titled `[sanad/<task>] agent run <n> (<lane>)`, whose description is the run
    log's report: use Antigravity's own GitHub pull request action, or, if `gh` is signed in,
    `gh pr create --repo Dejavo-666/sanad_project --base main --head <your account>:agent/<task> --title "..." --body-file <run log>`.
-   Leave "Allow edits by maintainers" on. Do not merge it. If you cannot open the pull request, say so at the end of
+   Leave "Allow edits by maintainers" on. Open it ready for review, not as a draft, and push everything before you
+   open it: the lesson tester reads the pull request once, when it opens. Do not merge it. If you cannot open the pull request, say so at the end of
    the run, with the branch name; the owner can open it from the fork's page.
 3. Stop. GitHub runs every check on the pull request; the owner's Opus reviewer then reviews it and fixes or
    approves it. You never get the same task back after a review.

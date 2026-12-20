@@ -14,6 +14,8 @@ Where the numbers come from:
       Run usage: model=claude-opus-5-5 tokens_in=120000 tokens_out=30000 paid_by="Duet credit" minutes=25
   at the end of REVIEW.md (reviewer) or in the fix commit's message (fixer, copied into the round's RUN.log), and
   any line added by hand to <project>/CLAUDE-RUNS.csv (same columns as COSTS.csv; `wf.sh cost` adds one).
+- The DeepSeek lesson tester on the remote agent's lesson pull requests: the "Tester run:" line (times, queue wait
+  from the Actions API, verdict) and "OpenCode usage:" line of each <project>/agent-tester/pr-<N>-<task>.md.
 - Gemini rounds on the owner's computer: time only; Gemini shows % of the plan, not tokens (see USAGE.md).
 - Running time and queue wait of each step (the owner's request of 20 December 2026), column queue_min:
   GitHub jobs (worker, tester, checks) come from the Actions API (created_at = queued once the jobs it needs ended,
@@ -81,6 +83,50 @@ def kv(text):
     return {k: (v1 if v1 else v2) for k, v1, v2 in re.findall(r'(\w+)=(?:"([^"]*)"|(\S+))', text)}
 
 
+def apply_usage(cur, line):
+    """Tokens, cost and DeepSeek list price from an "OpenCode usage:" line."""
+    u = kv(line)
+    n = lambda k: int(u.get(k, 0) or 0) if str(u.get(k, 0) or 0).isdigit() else 0
+    cur["tokens_in"] = str(n("input") + n("cache_read") + n("cache_write"))
+    cur["tokens_out"] = str(n("output") + n("reasoning"))
+    cur["cache_read"] = str(n("cache_read"))
+    try:
+        c = float(u.get("cost_usd", ""))
+        cur["cost_usd"] = f"{c:.4f}" if c > 0 else ""
+    except ValueError:
+        pass
+    k = price_kind(cur["model"])
+    if k:
+        pi, pc, po = PRICES[k]
+        est = (n("input") + n("cache_write")) * pi + n("cache_read") * pc + (n("output") + n("reasoning")) * po
+        cur["list_price_usd"] = f"{est / 1e6:.4f}"
+
+
+def agent_tester_rows(pdir):
+    """The DeepSeek lesson tester on the remote agent's lesson pull requests (the owner's choice of 20 December 2026):
+    one row per file in <project>/agent-tester/, from its "Tester run:" and "OpenCode usage:" lines."""
+    rows = []
+    for f in sorted((pdir / "agent-tester").glob("pr-*.md")) if (pdir / "agent-tester").is_dir() else []:
+        # Only the head of the file: the findings below it are the model's text.
+        text = f.read_text(encoding="utf-8", errors="replace").split("\n## ", 1)[0]
+        run = next((l for l in text.splitlines() if l.startswith("Tester run:")), None)
+        if run is None:
+            continue
+        u = kv(run)
+        row = dict.fromkeys(COLS, "")
+        model = u.get("model", "")
+        start, end = (u.get(k, "").replace("T", " ").rstrip("Z") for k in ("started", "finished"))
+        row.update(task=u.get("task", ""), attempt=f'PR {u.get("pr", "")}', role="lesson tester (agent PR)", model=model,
+                   started=f"{start} UTC" if start else "", minutes=minutes(start, end), paid_by=paid_by(model),
+                   queue_min=u.get("queue_min", ""), source=f"agent-tester/{f.name}",
+                   result=f'verdict {u.get("verdict", "none")}' + ("" if u.get("exit", "0") == "0" else f' (exit code {u.get("exit")})'))
+        usage = next((l for l in text.splitlines() if l.startswith("OpenCode usage:")), None)
+        if usage:
+            apply_usage(row, usage)
+        rows.append(row)
+    return rows
+
+
 def parse_log(text, task, rnd, source):
     """Rows from a RUN.log (or an attempt branch's HISTORY.md)."""
     rows, cur, attempt, fresh = [], None, "1", False
@@ -118,21 +164,7 @@ def parse_log(text, task, rnd, source):
         elif m := re.match(r"Senior tester: \S+\s+Model: (\S+)\s+Started on GitHub: (\S+ \S+)", line):
             new("fresh tester" if fresh else "tester", m.group(1), m.group(2) + " UTC")
         elif line.startswith("OpenCode usage:") and cur is not None:
-            u = kv(line)
-            n = lambda k: int(u.get(k, 0) or 0)
-            cur["tokens_in"] = str(n("input") + n("cache_read") + n("cache_write"))
-            cur["tokens_out"] = str(n("output") + n("reasoning"))
-            cur["cache_read"] = str(n("cache_read"))
-            try:
-                c = float(u.get("cost_usd", ""))
-                cur["cost_usd"] = f"{c:.4f}" if c > 0 else ""
-            except ValueError:
-                pass
-            k = price_kind(cur["model"])
-            if k:
-                pi, pc, po = PRICES[k]
-                est = (n("input") + n("cache_write")) * pi + n("cache_read") * pc + (n("output") + n("reasoning")) * po
-                cur["list_price_usd"] = f"{est / 1e6:.4f}"
+            apply_usage(cur, line)
         elif (m := re.match(r"Finished(?: on GitHub)?: (\S+ \S+)( UTC)?\s+Exit code: (\d+)", line)) and cur is not None:
             cur["minutes"] = minutes(cur["started"][:16], m.group(1))
             cur["result"] = "finished" if m.group(3) == "0" else f"stopped (exit code {m.group(3)})"
@@ -414,6 +446,7 @@ def main():
                 rows += parse_log(log.read_text(encoding="utf-8", errors="replace"), task, rnd, "RUN.log")
             if (rdir / "REVIEW.md").exists():
                 rows.append(review_row(rdir / "REVIEW.md", task, rnd))
+    rows += agent_tester_rows(pdir)
     ledger = pdir / "CLAUDE-RUNS.csv"
     if ledger.exists():
         with ledger.open(encoding="utf-8", newline="") as f:
