@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Button, Field, Textarea } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { useRouter } from '@/i18n/navigation';
+import { readSkillsApiError } from '../error-messages';
 
 export type WithdrawFormProps = {
   submissionId: string;
@@ -13,6 +14,7 @@ export type WithdrawFormProps = {
 
 export function WithdrawForm({ submissionId, locale }: WithdrawFormProps) {
   const t = useTranslations('skills.review');
+  const tErrors = useTranslations('skills.errors');
   const router = useRouter();
   const [reason, setReason] = useState('');
   const [saving, setSaving] = useState(false);
@@ -38,16 +40,12 @@ export function WithdrawForm({ submissionId, locale }: WithdrawFormProps) {
         },
       );
       if (!response.ok) {
-        let message = t('withdrawError');
-        try {
-          const payload = (await response.json()) as {
-            error?: { message?: string };
-          };
-          if (payload.error?.message) message = payload.error.message;
-        } catch {
-          // wf-ok: keep the localized fallback when the error body is not JSON.
-        }
-        setError(message);
+        const apiError = await readSkillsApiError(response);
+        setError(
+          apiError.key
+            ? tErrors(apiError.key)
+            : (apiError.message ?? t('withdrawError')),
+        );
         setSaving(false);
         return;
       }

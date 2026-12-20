@@ -58,6 +58,7 @@ export {
 } from './service-reviews';
 export {
   getReviewSubmission,
+  getReviewSubmissionForReviewer,
   listReviewQueue,
   listReviewHistory,
 } from './service-review-view';

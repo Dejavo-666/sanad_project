@@ -17,6 +17,8 @@ ALTER TABLE practical_submissions
 ALTER TABLE practical_submissions
   ADD COLUMN decided_at timestamptz;
 
+CREATE INDEX practical_submissions_project_id_idx ON practical_submissions(project_id);
+
 CREATE UNIQUE INDEX practical_submissions_one_submitted_uidx
   ON practical_submissions(task_id, user_id)
   WHERE status = 'submitted';

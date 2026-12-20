@@ -15,7 +15,7 @@
     "lesson": "Lesson finished",
     "certificate": "Certificate"
   },
-  "reviewedBy": "{count, plural, zero {Not reviewed by a person yet} one {Reviewed by # reviewer} other {Reviewed by # reviewers}}",
+  "reviewedBy": "{count, plural, =0 {Not reviewed by a person yet} one {Reviewed by # reviewer} other {Reviewed by # reviewers}}",
   "page": {
     "eyebrow": "Skills",
     "title": "Your skills and certificates",
@@ -55,7 +55,7 @@
     "level": "Finish level {level} in {category}",
     "module": "Finish the module: {module}",
     "moduleNotWritten": "Lessons not written yet: {module}",
-    "finishLesson": "{count, plural, zero {Finish lessons in {category}} one {Finish # more lesson in {category}} other {Finish # more lessons in {category}}}",
+    "finishLesson": "{count, plural, =0 {Finish lessons in {category}} one {Finish # more lesson in {category}} other {Finish # more lessons in {category}}}",
     "startProject": "{count, plural, one {Start # project in {category}} other {Start # projects in {category}}}",
     "completeProject": "{count, plural, one {Complete # project in {category}} other {Complete # projects in {category}}}",
     "solvedProject": "{count, plural, one {Finish # more solved project in {category}} other {Finish # more solved projects in {category}}}",

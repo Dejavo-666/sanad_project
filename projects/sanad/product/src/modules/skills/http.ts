@@ -17,7 +17,7 @@ import { getAchievementsForUser } from './achievement-views';
 import { setAchievementVisibility } from './service-certificates';
 import { getSkillProfile } from './service-profile';
 import {
-  getReviewSubmission,
+  getReviewSubmissionForReviewer,
   listReviewQueue,
 } from './service-review-view';
 import {
@@ -153,8 +153,8 @@ export function createPracticalSubmissionGetRoute(
 export function createReviewQueueGetRoute(deps: SkillsRouteDeps = {}) {
   return apiRoute(
     { auth: 'reviewer', getSession: deps.getSession },
-    async () => ({
-      items: await listReviewQueue({ db: deps.db }),
+    async ({ user }) => ({
+      items: await listReviewQueue(user.id, { db: deps.db }),
     }),
   );
 }
@@ -162,10 +162,12 @@ export function createReviewQueueGetRoute(deps: SkillsRouteDeps = {}) {
 export function createReviewDetailGetRoute(deps: SkillsRouteDeps = {}) {
   return apiRoute(
     { auth: 'reviewer', getSession: deps.getSession },
-    async ({ params }) => ({
-      submission: await getReviewSubmission(requireParam(params, 'id'), {
-        db: deps.db,
-      }),
+    async ({ user, params }) => ({
+      submission: await getReviewSubmissionForReviewer(
+        user.id,
+        requireParam(params, 'id'),
+        { db: deps.db },
+      ),
     }),
   );
 }

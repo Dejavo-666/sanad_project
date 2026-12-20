@@ -166,7 +166,7 @@ describe('senior skills pre-check AI edge cases', () => {
   it('stores a schema-valid answer, strips extra fields and keeps the pre-check private to the reviewer', async () => {
     clearScripts();
     const learner = await seedSkillsUser(db);
-    const reviewer = await seedSkillsUser(db, { role: 'reviewer' });
+    await seedSkillsUser(db, { role: 'reviewer' });
     const task = automotive[0]!;
     const submission = await submitWithRealImages(learner.id, task.id);
     registerScript('skills.precheck', () => ({

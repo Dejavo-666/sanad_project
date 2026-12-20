@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Button, Field, Textarea } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { useRouter } from '@/i18n/navigation';
+import { readSkillsApiError } from '../error-messages';
 import type {
   LocalizedList,
   MarkingResult,
@@ -23,6 +24,7 @@ export function ReviewDecisionForm({
   locale,
 }: ReviewDecisionFormProps) {
   const t = useTranslations('skills.review');
+  const tErrors = useTranslations('skills.errors');
   const router = useRouter();
   const [results, setResults] = useState<Record<number, MarkingResult>>({});
   const [feedback, setFeedback] = useState('');
@@ -64,21 +66,12 @@ export function ReviewDecisionForm({
         },
       );
       if (!response.ok) {
-        let message = t('approveError');
-        try {
-          const payload = (await response.json()) as {
-            error?: {
-              message?: string;
-              details?: { reason?: string };
-            };
-          };
-          if (payload.error?.details?.reason === 'self_review') {
-            message = t('selfReviewError');
-          } else if (payload.error?.message) {
-            message = payload.error.message;
-          }
-        } catch {
-          // wf-ok: keep the localized fallback when the error body is not JSON.
+        const apiError = await readSkillsApiError(response);
+        let message = apiError.message ?? t('approveError');
+        if (apiError.reason === 'self_review') {
+          message = t('selfReviewError');
+        } else if (apiError.key) {
+          message = tErrors(apiError.key);
         }
         setError(message);
         setSaving(false);

@@ -93,14 +93,16 @@ export default async function VerifyCertificatePage({
             {formatSkillDate(certificate.date, pageLocale)}
           </dd>
         </div>
-        <div>
-          <dt className="text-sm font-medium text-muted">
-            {t('certificate.reviewLabel')}
-          </dt>
-          <dd className="font-medium text-ink">
-            {t('reviewedBy', { count: certificate.reviewerCount })}
-          </dd>
-        </div>
+        {certificate.kindKey === 'practical' ? (
+          <div data-testid="verify-review-row">
+            <dt className="text-sm font-medium text-muted">
+              {t('certificate.reviewLabel')}
+            </dt>
+            <dd className="font-medium text-ink">
+              {t('reviewedBy', { count: certificate.reviewerCount })}
+            </dd>
+          </div>
+        ) : null}
       </dl>
 
       <p

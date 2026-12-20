@@ -23,7 +23,6 @@ import {
   createTestStorage,
   makeSession,
   restoreEnv,
-  saveEnv,
   seedApprovedSubmission,
   seedSkillsUser,
   seedUploadRows,

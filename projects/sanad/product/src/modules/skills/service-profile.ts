@@ -14,6 +14,7 @@ import {
   loadApprovedTasks,
   makeRootResolver,
   moduleSummary,
+  toPublicCategory,
 } from './profile-builders';
 import { buildCompetencyMissing, type MissingContext } from './profile-missing';
 import {
@@ -300,7 +301,9 @@ export async function getPublicSkills(
 ): Promise<PublicSkillsResult> {
   const profile = await getSkillProfile(userId, dbOrOptions);
   return {
-    categories: profile.categories.filter((category) => category.isPublic),
+    categories: profile.categories
+      .filter((category) => category.isPublic)
+      .map((category) => toPublicCategory(category, profile.achievements)),
     experience: profile.experience,
   };
 }

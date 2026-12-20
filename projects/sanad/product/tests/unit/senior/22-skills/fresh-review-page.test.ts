@@ -134,14 +134,18 @@ vi.mock('@/modules/skills/service', () => ({
     state.historyCalls += 1;
     return state.history;
   },
-  getReviewSubmission: async (id: string) => {
-    state.detailCalls.push(id);
-    if (state.detailError) throw state.detailError;
-    const found = state.submissions.find((entry) => entry.id === id);
-    if (!found) throw new Error(`Missing review fixture for ${id}.`);
-    return found;
-  },
+  getReviewSubmission: async (id: string) => findReviewFixture(id),
+  getReviewSubmissionForReviewer: async (_viewerId: string, id: string) =>
+    findReviewFixture(id),
 }));
+
+function findReviewFixture(id: string) {
+  state.detailCalls.push(id);
+  if (state.detailError) throw state.detailError;
+  const found = state.submissions.find((entry) => entry.id === id);
+  if (!found) throw new Error(`Missing review fixture for ${id}.`);
+  return found;
+}
 
 vi.mock('@/modules/skills/components/ReviewDetail', async () => {
   const ReactModule = await import('react');

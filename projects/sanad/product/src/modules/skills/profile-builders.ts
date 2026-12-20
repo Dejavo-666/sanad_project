@@ -14,11 +14,14 @@ import {
   buildMissingForNextLevel,
   type MissingContext,
 } from './profile-missing';
-import { nextLevelFor } from './rules';
+import { nextLevelFor, REQUIRED_COMPETENCY_LEVEL } from './rules';
 import { parseLocalizedText } from './service-helpers';
 import type {
+  AchievementView,
   ApprovedTaskSummary,
   ModuleSummary,
+  PublicApprovedTask,
+  PublicSkillCategory,
   SkillCategoryProfile,
   SkillNextStep,
 } from './types';
@@ -177,5 +180,73 @@ export function buildNextStep(
     targetLevel: null,
     missing,
     href: missing[0]?.href ?? ctx.fieldHref,
+  };
+}
+
+/**
+ * The public shape of one category (task 25's public profile): only approved
+ * tasks whose practical certificate is public and not revoked, a reviewer
+ * count instead of reviewer user ids, competency counted on those tasks, and
+ * no owner guidance (next step, missing list).
+ */
+export function toPublicCategory(
+  category: SkillCategoryProfile,
+  achievements: readonly AchievementView[],
+): PublicSkillCategory {
+  const shownById = new Map(
+    achievements
+      .filter(
+        (entry) =>
+          entry.kind === 'practical' && entry.public && entry.revokedAt === null,
+      )
+      .map((entry) => [entry.id, entry]),
+  );
+  const shownTasks = category.approvedTasks.filter(
+    (task) => task.achievementId !== null && shownById.has(task.achievementId),
+  );
+  const toPublicTask = (task: ApprovedTaskSummary): PublicApprovedTask => ({
+    submissionId: task.submissionId,
+    taskId: task.taskId,
+    title: task.title,
+    level: task.level,
+    field: task.field,
+    approvedAt: task.approvedAt,
+    reviewerCount: task.reviewerIds.length,
+    publicCode: shownById.get(task.achievementId ?? '')?.publicCode ?? null,
+    achievementId: task.achievementId,
+  });
+  const distinctReviewers = new Set(
+    shownTasks.flatMap((task) => task.reviewerIds),
+  ).size;
+  const hasLevel2OrAbove = shownTasks.some(
+    (task) => task.level >= REQUIRED_COMPETENCY_LEVEL,
+  );
+  const owner = category.competency;
+  return {
+    slug: category.slug,
+    icon: category.icon,
+    name: category.name,
+    description: category.description,
+    level: category.level,
+    levelsDone: category.levelsDone,
+    modules: category.modules,
+    finishedModules: category.finishedModules,
+    testedOutModules: category.testedOutModules,
+    projects: category.projects,
+    isPublic: category.isPublic,
+    approvedTasks: shownTasks.map(toPublicTask),
+    competency: {
+      demonstrated:
+        owner.demonstrated &&
+        shownTasks.length >= owner.requiredApprovedTasks &&
+        hasLevel2OrAbove &&
+        distinctReviewers >= owner.requiredReviewers,
+      tasks: shownTasks.map(toPublicTask),
+      requiredApprovedTasks: owner.requiredApprovedTasks,
+      requiredLevel2Task: owner.requiredLevel2Task,
+      requiredReviewers: owner.requiredReviewers,
+      distinctReviewers,
+      hasLevel2OrAbove,
+    },
   };
 }

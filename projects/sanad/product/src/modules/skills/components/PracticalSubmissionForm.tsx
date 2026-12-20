@@ -16,6 +16,7 @@ import { useRouter } from '@/i18n/navigation';
 import { UploadButton } from '@/modules/uploads/components/UploadButton';
 import { UploadGrid } from '@/modules/uploads/components/UploadGrid';
 import type { Upload } from '@/modules/uploads/types';
+import { readSkillsApiError } from '../error-messages';
 import type {
   PracticalSubmissionStatus,
   SkillProjectChoice,
@@ -35,6 +36,7 @@ export function PracticalSubmissionForm({
   lockedStatus,
 }: PracticalSubmissionFormProps) {
   const t = useTranslations('skills.practical');
+  const tErrors = useTranslations('skills.errors');
   const router = useRouter();
   const [uploads, setUploads] = useState<Upload[]>([]);
   const [notes, setNotes] = useState('');
@@ -95,16 +97,12 @@ export function PracticalSubmissionForm({
         },
       );
       if (!response.ok) {
-        let message = t('errorGeneric');
-        try {
-          const payload = (await response.json()) as {
-            error?: { message?: string };
-          };
-          if (payload.error?.message) message = payload.error.message;
-        } catch {
-          // wf-ok: keep the localized fallback when the error body is not JSON.
-        }
-        setError(message);
+        const apiError = await readSkillsApiError(response);
+        setError(
+          apiError.key
+            ? tErrors(apiError.key)
+            : (apiError.message ?? t('errorGeneric')),
+        );
         setSubmitting(false);
         return;
       }

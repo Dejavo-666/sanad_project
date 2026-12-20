@@ -14,7 +14,7 @@ import { isAppError } from '@/lib/errors';
 import { formatSkillDate } from '@/modules/skills/format';
 import { ReviewDetail } from '@/modules/skills/components/ReviewDetail';
 import {
-  getReviewSubmission,
+  getReviewSubmissionForReviewer,
   listReviewHistory,
   listReviewQueue,
 } from '@/modules/skills/service';
@@ -51,15 +51,15 @@ export default async function ReviewPage({
   const requestedId = firstParam(query.submission)?.trim();
   const [t, queue, history] = await Promise.all([
     getTranslations('skills.review'),
-    listReviewQueue(),
-    listReviewHistory(),
+    listReviewQueue(user.id),
+    listReviewHistory(user.id),
   ]);
   const selectedId = requestedId ?? queue[0]?.id ?? null;
 
   let selected: ReviewSubmissionView | null = null;
   if (selectedId) {
     try {
-      selected = await getReviewSubmission(selectedId);
+      selected = await getReviewSubmissionForReviewer(user.id, selectedId);
     } catch (error) {
       if (isAppError(error) && error.code === 'not_found') {
         notFound();

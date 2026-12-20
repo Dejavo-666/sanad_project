@@ -1,5 +1,5 @@
 import 'server-only';
-import { asc, desc, eq, inArray } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, ne } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import {
   practicalReviews,
@@ -163,17 +163,43 @@ export async function getReviewSubmission(
   return buildReviewView(db, row);
 }
 
+/**
+ * Reviewer-facing detail. A reviewer or admin never sees their own submission
+ * here (brief section 7: the learner never sees the AI pre-check), so it reads
+ * as not found.
+ */
+export async function getReviewSubmissionForReviewer(
+  viewerId: string,
+  submissionId: string,
+  dbOrOptions?: DbOrSkillsOptions,
+): Promise<ReviewSubmissionView> {
+  const db = await resolveSkillsDb(dbOrOptions);
+  const [row] = await db
+    .select()
+    .from(practicalSubmissions)
+    .where(eq(practicalSubmissions.id, submissionId))
+    .limit(1);
+  if (!row || row.userId === viewerId) throw new AppError('not_found', 404);
+  return buildReviewView(db, row);
+}
+
 async function listByStatuses(
   db: Db,
   statuses: readonly PracticalSubmissionStatus[],
   order: 'oldest' | 'newest',
+  viewerId: string | null,
   limit?: number,
 ): Promise<ReviewSubmissionView[]> {
   await ensurePracticalTasks({ db });
+  const statusFilter = inArray(practicalSubmissions.status, [...statuses]);
   const base = db
     .select()
     .from(practicalSubmissions)
-    .where(inArray(practicalSubmissions.status, [...statuses]));
+    .where(
+      viewerId
+        ? and(statusFilter, ne(practicalSubmissions.userId, viewerId))
+        : statusFilter,
+    );
   const rows =
     order === 'oldest'
       ? await base.orderBy(
@@ -194,16 +220,46 @@ async function listByStatuses(
   return views;
 }
 
+/**
+ * Splits the optional viewer id from the db options, so both
+ * `listReviewQueue({ db })` and `listReviewQueue(viewerId, { db })` work.
+ */
+function splitViewerArgs(
+  viewerOrOptions?: string | null | DbOrSkillsOptions,
+  dbOrOptions?: DbOrSkillsOptions,
+): { viewerId: string | null; options: DbOrSkillsOptions | undefined } {
+  if (typeof viewerOrOptions === 'string') {
+    return { viewerId: viewerOrOptions, options: dbOrOptions };
+  }
+  if (viewerOrOptions === null) {
+    return { viewerId: null, options: dbOrOptions };
+  }
+  return { viewerId: null, options: viewerOrOptions ?? dbOrOptions };
+}
+
+/**
+ * Submissions waiting for a decision, oldest first. Pass the viewer's id so a
+ * reviewer who is also a learner never sees their own submission.
+ */
 export async function listReviewQueue(
+  viewerOrOptions?: string | null | DbOrSkillsOptions,
   dbOrOptions?: DbOrSkillsOptions,
 ): Promise<ReviewSubmissionView[]> {
-  const db = await resolveSkillsDb(dbOrOptions);
-  return listByStatuses(db, ['submitted'], 'oldest');
+  const { viewerId, options } = splitViewerArgs(viewerOrOptions, dbOrOptions);
+  const db = await resolveSkillsDb(options);
+  return listByStatuses(db, ['submitted'], 'oldest', viewerId);
 }
 
 export async function listReviewHistory(
+  viewerOrOptions?: string | null | DbOrSkillsOptions,
   dbOrOptions?: DbOrSkillsOptions,
 ): Promise<ReviewSubmissionView[]> {
-  const db = await resolveSkillsDb(dbOrOptions);
-  return listByStatuses(db, ['approved', 'returned', 'withdrawn'], 'newest');
+  const { viewerId, options } = splitViewerArgs(viewerOrOptions, dbOrOptions);
+  const db = await resolveSkillsDb(options);
+  return listByStatuses(
+    db,
+    ['approved', 'returned', 'withdrawn'],
+    'newest',
+    viewerId,
+  );
 }

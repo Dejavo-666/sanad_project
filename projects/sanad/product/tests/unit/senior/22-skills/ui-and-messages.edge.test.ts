@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { ComponentProps, ReactNode } from 'react';
+import { IntlMessageFormat } from 'intl-messageformat';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import type {
@@ -179,7 +180,11 @@ describe('senior skills messages in both languages', () => {
     );
     expect(arabicPlurals.length).toBeGreaterThanOrEqual(8);
     for (const text of arabicPlurals) {
-      for (const category of ['zero', 'one', 'two', 'few', 'many', 'other']) {
+      // Arabic's CLDR zero category is exactly n = 0, so an exact `=0 {`
+      // branch is the same zero form (review item 3 asks for it on
+      // reviewedBy so English and Arabic agree).
+      expect(text, `zero in ${text}`).toMatch(/(?:\bzero|=0) \{/);
+      for (const category of ['one', 'two', 'few', 'many', 'other']) {
         expect(text, `${category} in ${text}`).toContain(`${category} {`);
       }
     }
@@ -417,5 +422,46 @@ describe('senior skills print documents', () => {
       );
       expect(source, shellFile).toContain('print:hidden');
     }
+  });
+});
+
+// Review item 4: Arabic text that says what the English says, in good Arabic.
+describe('Arabic skills wording matches the English meaning', () => {
+  const ar = readJson('messages/ar/skills.json') as {
+    missing: { reviewers: string };
+    practical: { withdrawnTitle: string };
+    record: { approvedOn: string };
+    page: { description: string };
+    review: { feedbackHint: string; returnRequiresFeedback: string };
+  };
+
+  function formatAr(message: string, values: Record<string, string | number>) {
+    return String(new IntlMessageFormat(message, 'ar').format(values));
+  }
+
+  it('words missing reviewers as an instruction to get approval, in every plural form', () => {
+    const category = 'السيارات';
+    expect(formatAr(ar.missing.reviewers, { count: 1, category })).toBe(
+      'اطلب موافقة مراجع آخر مختلف على عملك في السيارات',
+    );
+    expect(formatAr(ar.missing.reviewers, { count: 2, category })).toBe(
+      'اطلب موافقة مراجعَين آخرَين مختلفَين على عملك في السيارات',
+    );
+    expect(formatAr(ar.missing.reviewers, { count: 3, category })).toBe(
+      'اطلب موافقة 3 مراجعين آخرين مختلفين على عملك في السيارات',
+    );
+    for (const count of [0, 1, 2, 3, 11, 100]) {
+      const text = formatAr(ar.missing.reviewers, { count, category });
+      expect(text.startsWith('اطلب موافقة'), String(count)).toBe(true);
+      expect(text).not.toContain('راجع عملك');
+    }
+  });
+
+  it('keeps gender agreement and plain wording in the fixed Arabic strings', () => {
+    expect(ar.practical.withdrawnTitle).toBe('سُحبت الموافقة على العمل');
+    expect(ar.record.approvedOn).toBe('تمت الموافقة عليه في {date}');
+    expect(ar.page.description).toContain('بعد أن يؤكد مراجع دليلك');
+    expect(ar.review.feedbackHint).toContain('إلى المتعلّم لتعديله');
+    expect(ar.review.returnRequiresFeedback).toContain('قبل إعادته إلى المتعلّم');
   });
 });

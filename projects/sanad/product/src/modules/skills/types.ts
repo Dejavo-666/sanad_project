@@ -246,8 +246,26 @@ export type SkillProfile = {
   achievements: AchievementView[];
 };
 
+/** A task on a public profile: reviewer count only, never reviewer ids. */
+export type PublicApprovedTask = Omit<ApprovedTaskSummary, 'reviewerIds'> & {
+  reviewerCount: number;
+};
+
+/** Competency counted on public, unrevoked tasks only; no owner guidance. */
+export type PublicSkillCompetency = Omit<SkillCompetency, 'tasks' | 'missing'> & {
+  tasks: PublicApprovedTask[];
+};
+
+export type PublicSkillCategory = Omit<
+  SkillCategoryProfile,
+  'approvedTasks' | 'competency' | 'nextStep'
+> & {
+  approvedTasks: PublicApprovedTask[];
+  competency: PublicSkillCompetency;
+};
+
 export type PublicSkillsResult = {
-  categories: SkillCategoryProfile[];
+  categories: PublicSkillCategory[];
   experience: SkillProfile['experience'];
 };
 

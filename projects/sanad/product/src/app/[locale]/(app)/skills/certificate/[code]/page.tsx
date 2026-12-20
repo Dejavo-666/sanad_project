@@ -110,14 +110,16 @@ export default async function CertificatePage({
               <Tech mono>{certificate.codeFormatted}</Tech>
             </dd>
           </div>
-          <div className="min-w-0">
-            <dt className="text-sm font-medium text-muted">
-              {t('certificate.reviewLabel')}
-            </dt>
-            <dd className="text-base font-medium text-ink">
-              {t('reviewedBy', { count: certificate.reviewerCount })}
-            </dd>
-          </div>
+          {certificate.kindKey === 'practical' ? (
+            <div className="min-w-0" data-testid="certificate-review-row">
+              <dt className="text-sm font-medium text-muted">
+                {t('certificate.reviewLabel')}
+              </dt>
+              <dd className="text-base font-medium text-ink">
+                {t('reviewedBy', { count: certificate.reviewerCount })}
+              </dd>
+            </div>
+          ) : null}
         </dl>
 
         <div className="border-t border-line pt-4">
