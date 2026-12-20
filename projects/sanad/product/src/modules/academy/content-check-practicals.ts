@@ -25,9 +25,9 @@ const GAS_OBJECT_EN =
 // word orders ("turn on the heater", "turn the gas valve on").
 const EN_WORD = "[a-z'-]+";
 const GAS_ACTION_EN_RE = new RegExp(
-  `\\b(?:open(?:s|ed|ing)?|light(?:s|ed|ing)?|ignit(?:e|es|ed|ing)|relight(?:s|ed|ing)?|operat(?:e|es|ed|ing)|start(?:s|ed|ing)?|repair(?:s|ed|ing)?|replac(?:e|es|ed|ing)|install(?:s|ed|ing)?|connect(?:s|ed|ing)?|disconnect(?:s|ed|ing)?|adjust(?:s|ed|ing)?|test(?:s|ed|ing)?|bleed(?:s|ing)?|bled)\\b(?=\\s+(?:${EN_WORD}\\s+){0,2}${GAS_OBJECT_EN}\\b)` +
-    `|\\b(?:turn(?:s|ed|ing)?|switch(?:es|ed|ing)?)\\s+on\\b(?=\\s+(?:${EN_WORD}\\s+){0,2}${GAS_OBJECT_EN}\\b)` +
-    `|\\b(?:turn(?:s|ed|ing)?|switch(?:es|ed|ing)?)\\b(?=\\s+(?:${EN_WORD}\\s+){0,2}${GAS_OBJECT_EN}(?:\\s+${EN_WORD})?\\s+on\\b)`,
+  `\\b(?:open(?:s|ed|ing)?|light(?:s|ed|ing)?|ignit(?:e|es|ed|ing)|relight(?:s|ed|ing)?|operat(?:e|es|ed|ing)|start(?:s|ed|ing)?|repair(?:s|ed|ing)?|replac(?:e|es|ed|ing)|install(?:s|ed|ing)?|connect(?:s|ed|ing)?|disconnect(?:s|ed|ing)?|adjust(?:s|ed|ing)?|test(?:s|ed|ing)?|bleed(?:s|ing)?|bled)\\b(?=\\s+(?:${EN_WORD}\\s+){0,2}${GAS_OBJECT_EN}(?:e?s)?\\b)` +
+    `|\\b(?:turn(?:s|ed|ing)?|switch(?:es|ed|ing)?)\\s+on\\b(?=\\s+(?:${EN_WORD}\\s+){0,2}${GAS_OBJECT_EN}(?:e?s)?\\b)` +
+    `|\\b(?:turn(?:s|ed|ing)?|switch(?:es|ed|ing)?)\\b(?=\\s+(?:${EN_WORD}\\s+){0,2}${GAS_OBJECT_EN}(?:e?s)?(?:\\s+${EN_WORD})?\\s+on\\b)`,
   'g',
 );
 

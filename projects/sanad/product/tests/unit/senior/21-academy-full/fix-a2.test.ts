@@ -266,6 +266,18 @@ describe('senior academy fix attempt 2 edge cases', () => {
             'Turn on the gas heater and photograph the flame.';
         },
       },
+      {
+        label: 'light the burners (plural)',
+        edit: (practical) => {
+          practical.instructions.en[0] = 'Light the burners on the hob.';
+        },
+      },
+      {
+        label: 'turn the burners on (plural)',
+        edit: (practical) => {
+          practical.instructions.en[0] = 'Turn the burners on before the photo.';
+        },
+      },
     ];
     const accepted: string[] = [];
     for (const item of cases) {
@@ -305,6 +317,12 @@ describe('senior academy fix attempt 2 edge cases', () => {
         edit: (practical) => {
           practical.instructions.ar[0] =
             'افتح النافذة للتهوية ثم صوّر السخان من بعيد.';
+        },
+      },
+      {
+        label: 'photograph the burners from a distance',
+        edit: (practical) => {
+          practical.instructions.en[0] = 'Photograph the burners from a distance.';
         },
       },
     ];
