@@ -8,390 +8,392 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 queued (once the jobs it needs ended) to starting; for Opus reviews and fixes, from the round being ready (review
 request, or the review asking for changes) to the start, ~ when the start is worked out from the end and minutes.
 Empty where it cannot be measured (rounds on the owner's computer, Opus runs with no minutes). The "checks" rows
-are the full checks job on GitHub (whole suite plus all browser tests).
+are the full checks job on GitHub (whole suite plus all browser tests). "Tests" counts new it()/test() cases
+in the round's own commit: the senior tester's (tests/unit/senior/<task>/), the worker's (the rest), or the Opus
+fixer's in a round made by the reviewer. Empty for rounds still running or older than this repository.
 
 ## Totals per task
 
-| Task | Runs | Tokens in | Tokens out | Cost charged ($) | DeepSeek list price ($) | Minutes | Checks minutes | Queue wait (min) | Paid by |
-|---|---|---|---|---|---|---|---|---|---|
-| 01-foundation | 6 | 0 | 0 | 0.00 | 0.00 | 14 | 0 | 0 | Claude (plan not recorded), Gemini plan |
-| 02-database | 5 | 0 | 0 | 0.00 | 0.00 | 37 | 0 | 0 | Claude (plan not recorded), Gemini plan |
-| 03-design-shell | 4 | 0 | 0 | 0.00 | 0.00 | 21 | 0 | 0 | Claude (plan not recorded), Gemini plan |
-| 04-accounts | 4 | 0 | 0 | 0.00 | 0.00 | 25 | 0 | 0 | Claude (plan not recorded), Gemini plan |
-| 05-uploads | 6 | 0 | 0 | 0.00 | 0.00 | 25 | 0 | 0 | Claude (plan not recorded), Gemini plan |
-| 06-ai-core | 4 | 0 | 0 | 0.00 | 0.00 | 18 | 0 | 0 | Claude (plan not recorded), Gemini plan |
-| 07-projects-home | 5 | 0 | 0 | 0.00 | 0.00 | 25 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
-| 08-ai-expert | 10 | 0 | 0 | 0.00 | 0.00 | 28 | 0 | 0 | Claude (plan not recorded), Gemini plan |
-| 09-academy-basics | 4 | 0 | 0 | 0.00 | 0.00 | 32 | 0 | 0 | Claude (plan not recorded), Gemini plan |
-| 10-identification | 12 | 2,500,000 | 30,000 | 0.00 | 0.00 | 167 | 0 | 0 | Claude (plan not recorded), Duet credit, OpenCode Go plan |
-| 11-documents | 6 | 0 | 0 | 0.00 | 0.00 | 32 | 0 | 0 | Claude (plan not recorded), Gemini plan |
-| 12-manual-search | 17 | 0 | 0 | 0.00 | 0.00 | 197 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
-| 13-safety-claims | 17 | 0 | 0 | 0.00 | 0.00 | 122 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
-| 14-guide-engine | 14 | 0 | 0 | 0.00 | 0.00 | 244 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
-| 15-workspace | 18 | 131,684,790 | 764,976 | 0.00 | 2.50 | 255 | 22 | 0 | Duet credit (owner's main chat; tokens not recorded), GitHub Actions (free, public repo), OpenCode Go plan |
-| 16-visuals | 19 | 133,187,211 | 857,175 | 1.10 | 2.19 | 334 | 40 | 1 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
-| 17-live-assistant | 16 | 119,415,073 | 804,312 | 1.40 | 2.80 | 319 | 86 | 256 | DeepSeek API, Duet credit, Duet credit (tokens counted in round 2 review line), GitHub Actions (free, public repo) |
-| 18-records-memory | 15 | 96,907,569 | 595,970 | 0.86 | 1.72 | 238 | 38 | 1 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
-| 19-irrigation | 19 | 108,062,654 | 958,916 | 1.20 | 2.39 | 502 | 101 | 183 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
-| 20-five-industries | 11 | 109,088,693 | 534,881 | 0.80 | 1.59 | 270 | 38 | 22 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
-| 20-five-industries-opus-parts | 4 | 6,245,000 | 136,000 | 0.00 | 0.00 | 111 | 0 | 0 | Duet credit |
-| 21-academy-full | 15 | 198,073,514 | 966,823 | 1.35 | 2.71 | 416 | 39 | 2050 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
-| 21-word-list-fix | 3 | 5,905,000 | 126,000 | 0.00 | 0.00 | 88 | 0 | 0 | Duet credit |
-| 22-skills | 2 | 95,675,601 | 349,930 | 0.55 | 1.10 | 61 | 0 | 0 | DeepSeek API, GitHub Actions (free, public repo) |
-| 22-skills+24-global-search | 2 | 5,500,000 | 31,000 | 0.00 | 0.00 | 31 | 0 | 0 | Duet credit |
-| 23-regional | 11 | 161,708,874 | 764,287 | 1.02 | 2.04 | 310 | 37 | 2116 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
-| 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 2.52 | 391 | 81 | 200 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
-| 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
-| 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
-| 59-lesson-kit | 8 | 0 | 0 | 0.00 | 0.00 | 41 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
-| 60-arabic-font | 2 | 0 | 0 | 0.00 | 0.00 | 1 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
-| 61-font-choice | 5 | 0 | 0 | 0.00 | 0.00 | 49 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
-| 62-lesson-media | 9 | 0 | 0 | 0.00 | 0.00 | 196 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
-| 63-lesson-editor | 12 | 0 | 0 | 0.00 | 0.00 | 302 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
-| 65-lesson-picture-slots | 9 | 39,151,158 | 328,871 | 0.46 | 0.92 | 138 | 41 | 0 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
-| canada-911-note | 2 | 1,650,000 | 28,000 | 0.00 | 0.00 | 46 | 0 | 0 | Duet credit |
-| codespaces-setup | 2 | 2,810,000 | 40,000 | 0.00 | 0.00 | 46 | 0 | 0 | Duet credit |
-| emergency-links-fix | 2 | 2,160,000 | 35,000 | 0.00 | 0.00 | 42 | 0 | 0 | Duet credit |
-| mistakes-gate-habits-audit | 2 | 9,595,000 | 205,000 | 0.00 | 0.00 | 58 | 0 | 0 | Duet credit |
-| quality-rules-briefs-22-24 | 1 | 1,100,000 | 15,000 | 0.00 | 0.00 | 12 | 0 | 0 | Duet credit |
+| Task | Runs | Tokens in | Tokens out | Cost charged ($) | DeepSeek list price ($) | Minutes | Checks minutes | Queue wait (min) | Worker tests | Tester tests | Fixer tests | Paid by |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 01-foundation | 6 | 0 | 0 | 0.00 | 0.00 | 14 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan |
+| 02-database | 5 | 0 | 0 | 0.00 | 0.00 | 37 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan |
+| 03-design-shell | 4 | 0 | 0 | 0.00 | 0.00 | 21 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan |
+| 04-accounts | 4 | 0 | 0 | 0.00 | 0.00 | 25 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan |
+| 05-uploads | 6 | 0 | 0 | 0.00 | 0.00 | 25 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan |
+| 06-ai-core | 4 | 0 | 0 | 0.00 | 0.00 | 18 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan |
+| 07-projects-home | 5 | 0 | 0 | 0.00 | 0.00 | 25 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
+| 08-ai-expert | 10 | 0 | 0 | 0.00 | 0.00 | 28 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan |
+| 09-academy-basics | 4 | 0 | 0 | 0.00 | 0.00 | 32 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan |
+| 10-identification | 12 | 2,500,000 | 30,000 | 0.00 | 0.00 | 167 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Duet credit, OpenCode Go plan |
+| 11-documents | 6 | 0 | 0 | 0.00 | 0.00 | 32 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan |
+| 12-manual-search | 17 | 0 | 0 | 0.00 | 0.00 | 197 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
+| 13-safety-claims | 17 | 0 | 0 | 0.00 | 0.00 | 122 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
+| 14-guide-engine | 14 | 0 | 0 | 0.00 | 0.00 | 244 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
+| 15-workspace | 18 | 131,684,790 | 764,976 | 0.00 | 2.50 | 255 | 22 | 0 | 10 | 81 | 12 | Duet credit (owner's main chat; tokens not recorded), GitHub Actions (free, public repo), OpenCode Go plan |
+| 16-visuals | 19 | 133,187,211 | 857,175 | 1.10 | 2.19 | 334 | 40 | 1 | 27 | 114 | 2 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
+| 17-live-assistant | 16 | 119,415,073 | 804,312 | 1.40 | 2.80 | 319 | 86 | 256 | 18 | 76 | 4 | DeepSeek API, Duet credit, Duet credit (tokens counted in round 2 review line), GitHub Actions (free, public repo) |
+| 18-records-memory | 15 | 96,907,569 | 595,970 | 0.86 | 1.72 | 238 | 38 | 1 | 13 | 71 | 0 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
+| 19-irrigation | 19 | 108,062,654 | 958,916 | 1.20 | 2.39 | 502 | 101 | 183 | 25 | 61 | 7 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
+| 20-five-industries | 11 | 109,088,693 | 534,881 | 0.80 | 1.59 | 270 | 38 | 22 | 24 | 57 | 2 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
+| 20-five-industries-opus-parts | 4 | 6,245,000 | 136,000 | 0.00 | 0.00 | 111 | 0 | 0 | 0 | 0 | 0 | Duet credit |
+| 21-academy-full | 15 | 198,073,514 | 966,823 | 1.35 | 2.71 | 416 | 39 | 2050 | 15 | 44 | 0 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
+| 21-word-list-fix | 3 | 5,905,000 | 126,000 | 0.00 | 0.00 | 88 | 0 | 0 | 0 | 0 | 0 | Duet credit |
+| 22-skills | 2 | 95,675,601 | 349,930 | 0.55 | 1.10 | 61 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, GitHub Actions (free, public repo) |
+| 22-skills+24-global-search | 2 | 5,500,000 | 31,000 | 0.00 | 0.00 | 31 | 0 | 0 | 0 | 0 | 0 | Duet credit |
+| 23-regional | 11 | 161,708,874 | 764,287 | 1.02 | 2.04 | 310 | 37 | 2116 | 21 | 74 | 3 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
+| 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 2.52 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
+| 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
+| 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
+| 59-lesson-kit | 8 | 0 | 0 | 0.00 | 0.00 | 41 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
+| 60-arabic-font | 2 | 0 | 0 | 0.00 | 0.00 | 1 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
+| 61-font-choice | 5 | 0 | 0 | 0.00 | 0.00 | 49 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
+| 62-lesson-media | 9 | 0 | 0 | 0.00 | 0.00 | 196 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
+| 63-lesson-editor | 12 | 0 | 0 | 0.00 | 0.00 | 302 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
+| 65-lesson-picture-slots | 9 | 39,151,158 | 328,871 | 0.46 | 0.92 | 138 | 41 | 0 | 0 | 51 | 0 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
+| canada-911-note | 2 | 1,650,000 | 28,000 | 0.00 | 0.00 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
+| codespaces-setup | 2 | 2,810,000 | 40,000 | 0.00 | 0.00 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
+| emergency-links-fix | 2 | 2,160,000 | 35,000 | 0.00 | 0.00 | 42 | 0 | 0 | 0 | 0 | 0 | Duet credit |
+| mistakes-gate-habits-audit | 2 | 9,595,000 | 205,000 | 0.00 | 0.00 | 58 | 0 | 0 | 0 | 0 | 0 | Duet credit |
+| quality-rules-briefs-22-24 | 1 | 1,100,000 | 15,000 | 0.00 | 0.00 | 12 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 
 ## Every run
 
-| Task | Round | Attempt | Role | Model | Started | Min | Wait (min) | Tokens in | Tokens out | Cost ($) | Paid by | List price ($) | Result |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 01-foundation | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 01-foundation | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 15:48 PC time | 8 |  |  |  |  | Gemini plan |  | finished |
-| 01-foundation | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 01-foundation | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 16:02 PC time | 4 |  |  |  |  | Gemini plan |  | finished |
-| 01-foundation | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 01-foundation | 3 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 16:25 PC time | 2 |  |  |  |  | Gemini plan |  | finished |
-| 02-database | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 17:38 PC time |  |  |  |  |  | Gemini plan |  |  |
-| 02-database | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 17:48 PC time | 15 |  |  |  |  | Gemini plan |  | finished |
-| 02-database | 3 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 18:15 PC time | 16 |  |  |  |  | Gemini plan |  | finished |
-| 02-database | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 02-database | 4 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 18:37 PC time | 6 |  |  |  |  | Gemini plan |  | finished |
-| 03-design-shell | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 03-design-shell | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 19:09 PC time | 13 |  |  |  |  | Gemini plan |  | finished |
-| 03-design-shell | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 03-design-shell | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 19:36 PC time | 8 |  |  |  |  | Gemini plan |  | finished |
-| 04-accounts | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 04-accounts | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 19:53 PC time | 17 |  |  |  |  | Gemini plan |  | finished |
-| 04-accounts | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 04-accounts | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 20:25 PC time | 8 |  |  |  |  | Gemini plan |  | finished |
-| 05-uploads | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 05-uploads | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 21:09 PC time | 16 |  |  |  |  | Gemini plan |  | finished |
-| 05-uploads | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 05-uploads | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 22:42 PC time | 7 |  |  |  |  | Gemini plan |  | finished |
-| 05-uploads | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 05-uploads | 3 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 23:04 PC time | 2 |  |  |  |  | Gemini plan |  | finished |
-| 06-ai-core | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 06-ai-core | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 19:35 PC time | 14 |  |  |  |  | Gemini plan |  | finished |
-| 06-ai-core | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 06-ai-core | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 19:58 PC time | 4 |  |  |  |  | Gemini plan |  | finished |
-| 07-projects-home | 1 | 1 | worker | opencode-go/glm-5.3 | 2026-12-14 22:29 UTC | 21 |  |  |  |  | OpenCode Go plan |  | finished |
-| 07-projects-home | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 07-projects-home | 2 | 1 | worker | opencode-go/glm-5.3 | 2026-12-14 22:56 UTC | 4 |  |  |  |  | OpenCode Go plan |  | finished |
-| 07-projects-home | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 07-projects-home | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 01:51 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
-| 08-ai-expert | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 08-ai-expert | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 02:38 PC time | 19 |  |  |  |  | Gemini plan |  | finished |
-| 08-ai-expert | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 08-ai-expert | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 09:01 PC time | 7 |  |  |  |  | Gemini plan |  | finished |
-| 08-ai-expert | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 08-ai-expert | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 09:44 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
-| 08-ai-expert | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 08-ai-expert | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 10:00 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
-| 08-ai-expert | 5 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 08-ai-expert | 5 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 10:27 PC time | 2 |  |  |  |  | Gemini plan |  | finished |
-| 09-academy-basics | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 09-academy-basics | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 22:43 PC time | 25 |  |  |  |  | Gemini plan |  | finished |
-| 09-academy-basics | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 09-academy-basics | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 23:39 PC time | 7 |  |  |  |  | Gemini plan |  | finished |
-| 10-identification | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 10-identification | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 09:03 UTC | 26 |  |  |  |  | OpenCode Go plan |  | finished |
-| 10-identification | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 09:29 UTC | 14 |  |  |  |  | OpenCode Go plan |  | finished |
-| 10-identification | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 10-identification | 2 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 11:36 UTC | 20 |  |  |  |  | OpenCode Go plan |  | finished |
-| 10-identification | 2 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 11:56 UTC | 16 |  |  |  |  | OpenCode Go plan |  | finished |
-| 10-identification | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 10-identification | 3 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 12:27 UTC | 11 |  |  |  |  | OpenCode Go plan |  | finished |
-| 10-identification | 3 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 12:39 UTC | 30 |  |  |  |  | OpenCode Go plan |  | finished |
-| 10-identification | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 10-identification | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 19:35 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
-| 10-identification | 4 |  | Opus fixer (follow-up) | claude-opus-5-5 | 2026-12-18 11:19 UTC (logged) | ~50 |  | ~2500000 | ~30000 |  | Duet credit |  | flaky step fixed, 5 known failures cleared |
-| 11-documents | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 02:39 PC time | 18 |  |  |  |  | Gemini plan |  | finished |
-| 11-documents | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 08:58 PC time | 1 |  |  |  |  | Gemini plan |  | finished |
-| 11-documents | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 11-documents | 3 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 09:01 PC time | 6 |  |  |  |  | Gemini plan |  | finished |
-| 11-documents | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 11-documents | 4 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 09:25 PC time | 7 |  |  |  |  | Gemini plan |  | finished |
-| 12-manual-search | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 12-manual-search | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 18:09 UTC | 52 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 12-manual-search | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 19:03 UTC | 50 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 12-manual-search | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 20:00 UTC | 45 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 12-manual-search | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 20:46 UTC | 22 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 12-manual-search | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 21:18 UTC | 12 |  |  |  |  | OpenCode Go plan |  | finished |
-| 12-manual-search | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 21:31 UTC | 16 |  |  |  |  | OpenCode Go plan |  | finished |
-| 12-manual-search | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 12-manual-search | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 22:51 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 1, recorded as this round |
-| 12-manual-search | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 12-manual-search | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 23:28 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
-| 12-manual-search | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 12-manual-search | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 23:53 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
-| 12-manual-search | 5 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 12-manual-search | 5 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 00:17 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 4, recorded as this round |
-| 12-manual-search | 6 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 12-manual-search | 6 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 00:59 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 5, recorded as this round |
-| 13-safety-claims | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 13-safety-claims | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 09:05 UTC | 42 |  |  |  |  | OpenCode Go plan |  | finished |
-| 13-safety-claims | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 09:47 UTC | 7 |  |  |  |  | OpenCode Go plan |  | finished |
-| 13-safety-claims | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 13-safety-claims | 2 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 11:36 UTC | 18 |  |  |  |  | OpenCode Go plan |  | finished |
-| 13-safety-claims | 2 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 11:55 UTC | 12 |  |  |  |  | OpenCode Go plan |  | finished |
-| 13-safety-claims | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 13-safety-claims | 3 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 12:27 UTC | 16 |  |  |  |  | OpenCode Go plan |  | finished |
-| 13-safety-claims | 3 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 12:43 UTC | 27 |  |  |  |  | OpenCode Go plan |  | finished |
-| 13-safety-claims | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 13-safety-claims | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 19:35 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
-| 13-safety-claims | 5 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 13-safety-claims | 5 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 18:30 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 4, recorded as this round |
-| 13-safety-claims | 6 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 13-safety-claims | 6 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 22:35 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 5, recorded as this round |
-| 13-safety-claims | 7 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 13-safety-claims | 7 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 23:13 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 6, recorded as this round |
-| 14-guide-engine | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 14-guide-engine | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 23:29 UTC | 46 |  |  |  |  | OpenCode Go plan |  | stopped (exit code 124) |
-| 14-guide-engine | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 00:16 UTC | 28 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 14-guide-engine | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-16 00:45 UTC | 45 |  |  |  |  | OpenCode Go plan |  | stopped (exit code 124) |
-| 14-guide-engine | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 01:42 UTC | 15 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 14-guide-engine | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-16 01:57 UTC | 33 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 14-guide-engine | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 02:38 UTC | 34 |  |  |  |  | OpenCode Go plan |  | finished |
-| 14-guide-engine | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-16 03:13 UTC | 43 |  |  |  |  | OpenCode Go plan |  | finished |
-| 14-guide-engine | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 14-guide-engine | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 04:47 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 1, recorded as this round |
-| 14-guide-engine | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 14-guide-engine | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 05:13 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
-| 14-guide-engine | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 14-guide-engine | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 05:32 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
-| 15-workspace | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-17 03:56 UTC | 74 | 0.1 | 51813908 | 248241 |  | OpenCode Go plan | 0.9566 | finished; checks FAILED |
-| 15-workspace | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-17 05:10 UTC | 34 | 0.0 | 25100085 | 185952 |  | OpenCode Go plan | 0.5364 | finished; checks FAILED |
-| 15-workspace | 1 | 1 | checks |  | 2026-12-17 05:45 UTC | 7 | 0.3 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 15-workspace | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-17 05:52 UTC | 35 | 0.0 | 13899834 | 71897 |  | OpenCode Go plan | 0.2657 | finished; checks FAILED |
-| 15-workspace | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-17 06:28 UTC | 25 | 0.1 | 14682942 | 93445 |  | OpenCode Go plan | 0.3058 | finished; checks FAILED |
-| 15-workspace | 1 | 2 | checks |  | 2026-12-17 06:53 UTC | 8 | 0.0 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 15-workspace | 1 | 3 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-17 07:02 UTC | 26 | 0.0 | 8201768 | 47582 |  | OpenCode Go plan | 0.2095 | finished; checks FAILED |
-| 15-workspace | 1 | 3 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-17 07:29 UTC | 29 | 0.0 | 10357905 | 66309 |  | OpenCode Go plan | 0.2270 | finished; checks FAILED |
-| 15-workspace | 1 | 3 | checks |  | 2026-12-17 07:58 UTC | 7 | 0.0 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 15-workspace | 1 | 4 | worker (stronger model) | opencode-go/grok-4.7 | 2026-12-17 08:05 UTC | 9 | 0.0 | 7628348 | 51550 |  | OpenCode Go plan |  | stopped (exit code 1) |
-| 15-workspace | 1 | 4 | worker (stronger model) | opencode-go/grok-4.7 | 2026-12-17 08:15 UTC | 0 | 0.0 | 0 | 0 |  | OpenCode Go plan |  | stopped (exit code 1) |
-| 15-workspace | 1 | 4 | worker (stronger model) | opencode-go/grok-4.7 | 2026-12-17 08:16 UTC | 1 | 0.0 | 0 | 0 |  | OpenCode Go plan |  | stopped (exit code 1) |
-| 15-workspace | 1 | 4 | worker (stronger model) | opencode-go/grok-4.7 | 2026-12-17 08:18 UTC | 0 | 0.0 | 0 | 0 |  | OpenCode Go plan |  | stopped (exit code 1) |
-| 15-workspace | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-17 15:09 UTC (logged) |  |  |  |  |  | Duet credit (owner's main chat; tokens not recorded) |  | CHANGES REQUIRED |
-| 15-workspace | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 15:09 UTC (logged) |  |  |  |  |  | Duet credit (owner's main chat; tokens not recorded) |  | fix of round 1, recorded as this round |
-| 15-workspace | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-17 15:09 UTC (logged) |  |  |  |  |  | Duet credit (owner's main chat; tokens not recorded) |  | CHANGES REQUIRED |
-| 15-workspace | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 15:09 UTC (logged) |  |  |  |  |  | Duet credit (owner's main chat; tokens not recorded) |  | fix of round 2, recorded as this round |
-| 15-workspace | 3 |  | Opus reviewer | claude-opus-5-5 | 2026-12-17 15:09 UTC (logged) |  |  |  |  |  | Duet credit (owner's main chat; tokens not recorded) |  | APPROVED |
-| 16-visuals | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~32 | ~0 | ~3600000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
-| 16-visuals | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 13:15 UTC | 44 | 0.0 | 53298955 | 275533 | 0.3834 | DeepSeek API | 0.7667 | finished; checks FAILED |
-| 16-visuals | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 14:01 UTC | 41 | 0.0 | 23007851 | 139761 | 0.1918 | DeepSeek API | 0.3837 | finished; checks FAILED |
-| 16-visuals | 1 | 1 | checks |  | 2026-12-17 14:42 UTC | 10 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 16-visuals | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 14:53 UTC | 6 | 0.2 | 4433886 | 40598 | 0.0642 | DeepSeek API | 0.1285 | finished; checks FAILED |
-| 16-visuals | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 15:00 UTC | 4 | 0.2 | 2567995 | 37496 | 0.0490 | DeepSeek API | 0.0979 | finished; checks FAILED |
-| 16-visuals | 1 | 2 | checks |  | 2026-12-17 15:04 UTC | 7 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 16-visuals | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-17 15:12 UTC | 21 | 0.0 | 11935499 | 66350 | 0.1032 | DeepSeek API | 0.2064 | finished; checks PASSED |
-| 16-visuals | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 15:33 UTC | 3 | 0.1 | 746120 | 13402 | 0.0189 | DeepSeek API | 0.0378 | finished; checks PASSED |
-| 16-visuals | 1 | 3 | checks |  | 2026-12-17 15:36 UTC | 8 | 0.0 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 16-visuals | 1 | 3 (fresh pass) | fresh tester | deepseek/deepseek-flash | 2026-12-17 15:46 UTC | 42 | 0.1 | 27824972 | 167702 | 0.2304 | DeepSeek API | 0.4608 | finished; checks FAILED |
-| 16-visuals | 1 | 3 (fresh pass) | checks |  | 2026-12-17 16:28 UTC | 7 | 0.0 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 16-visuals | 1 | 4 | worker | deepseek/deepseek-flash | 2026-12-17 16:37 UTC | 3 | 0.0 | 1247285 | 12346 | 0.0255 | DeepSeek API | 0.0510 | finished |
-| 16-visuals | 1 | 4 | fresh tester | deepseek/deepseek-flash | 2026-12-17 16:41 UTC | 3 | 0.0 | 874648 | 19987 | 0.0294 | DeepSeek API | 0.0587 | finished |
-| 16-visuals | 1 | 4 | checks |  | 2026-12-17 16:44 UTC | 8 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 16-visuals | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~35 | ~0 | ~1300000 | ~18000 |  | Duet credit |  | APPROVED |
-| 16-visuals | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 17:46 | ~25 | ~0 | ~1500000 | ~20000 |  | Duet credit |  | fix of round 1, recorded as this round |
-| 16-visuals | 3 |  | Opus reviewer | claude-opus-5-5 |  | ~15 | ~0 | ~150000 | ~6000 |  | Duet credit |  | APPROVED |
-| 16-visuals | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 18:30 | ~20 | ~0 | ~700000 | ~10000 |  | Duet credit |  | fix of round 2, recorded as this round |
-| 17-live-assistant | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~255 | ~180000 | ~9000 |  | Duet credit |  | CHANGES REQUIRED |
-| 17-live-assistant | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:46 UTC | 53 | 0.1 | 59518895 | 289897 | 0.4210 | DeepSeek API | 0.8421 | finished; checks FAILED |
-| 17-live-assistant | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 20:40 UTC | 31 | 0.0 | 15933180 | 129676 | 0.1603 | DeepSeek API | 0.3206 | finished; checks FAILED |
-| 17-live-assistant | 1 | 1 | checks |  | 2026-12-17 21:11 UTC | 25 | 0.4 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 17-live-assistant | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 21:38 UTC | 28 | 0.0 | 18251728 | 81017 | 0.1461 | DeepSeek API | 0.2922 | finished; checks FAILED |
-| 17-live-assistant | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 22:07 UTC | 3 | 0.0 | 1570986 | 26778 | 0.0389 | DeepSeek API | 0.0778 | finished; checks FAILED |
-| 17-live-assistant | 1 | 2 | checks |  | 2026-12-17 22:10 UTC | 19 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 17-live-assistant | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-17 22:30 UTC | 30 | 0.0 | 9859541 | 89308 | 0.1065 | DeepSeek API | 0.2129 | finished; checks FAILED |
-| 17-live-assistant | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 23:02 UTC | 4 | 0.3 | 1991034 | 44221 | 0.0475 | DeepSeek API | 0.0951 | finished; checks FAILED |
-| 17-live-assistant | 1 | 3 | checks |  | 2026-12-17 23:06 UTC | 14 | 0.0 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 17-live-assistant | 1 | 4 | worker (stronger model) | deepseek/deepseek-v4-pro | 2026-12-17 23:21 UTC | 25 | 0.3 | 10114823 | 61895 | 0.4357 | DeepSeek API | 0.8715 | finished |
-| 17-live-assistant | 1 | 4 | tester | deepseek/deepseek-flash | 2026-12-17 23:47 UTC | 3 | 0.1 | 1354886 | 37520 | 0.0427 | DeepSeek API | 0.0855 | finished |
-| 17-live-assistant | 1 | 4 | checks |  | 2026-12-17 23:51 UTC | 28 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 17-live-assistant | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~40 | ~0 | ~400000 | ~25000 |  | Duet credit |  | APPROVED |
-| 17-live-assistant | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 05:25 UTC (logged) |  |  |  |  |  | Duet credit (tokens counted in round 2 review line) |  | fix 1 of 3 |
-| 17-live-assistant | 2 |  | Opus reviewer (second reader) | claude-opus-5-5 | 2026-12-18 05:25 UTC (logged) | ~4 |  | ~240000 | ~10000 |  | Duet credit |  | found 3 gaps in the fix before hand-back |
-| 18-records-memory | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~25 | ~0 | ~420000 | ~14000 |  | Duet credit |  | CHANGES REQUIRED |
-| 18-records-memory | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 13:16 UTC | 63 | 0.0 | 74105570 | 305491 | 0.4668 | DeepSeek API | 0.9337 | finished; checks FAILED |
-| 18-records-memory | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 14:20 UTC | 33 | 0.1 | 15085863 | 127654 | 0.1623 | DeepSeek API | 0.3246 | finished; checks FAILED |
-| 18-records-memory | 1 | 1 | checks |  | 2026-12-17 14:53 UTC | 8 | 0.0 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 18-records-memory | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 15:02 UTC | 6 | 0.0 | 2936282 | 37307 | 0.0526 | DeepSeek API | 0.1052 | finished; checks FAILED |
-| 18-records-memory | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 15:09 UTC | 2 | 0.2 | 979383 | 29007 | 0.0360 | DeepSeek API | 0.0721 | finished; checks FAILED |
-| 18-records-memory | 1 | 2 | checks |  | 2026-12-17 15:11 UTC | 11 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 18-records-memory | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-17 15:24 UTC | 2 | 0.0 | 769977 | 10279 | 0.0174 | DeepSeek API | 0.0349 | finished; checks FAILED |
-| 18-records-memory | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 15:27 UTC | 2 | 0.0 | 532107 | 23285 | 0.0268 | DeepSeek API | 0.0536 | finished; checks FAILED |
-| 18-records-memory | 1 | 3 | checks |  | 2026-12-17 15:29 UTC | 11 | 0.0 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 18-records-memory | 1 | 4 | worker (stronger model) | deepseek/deepseek-v4-pro | 2026-12-17 15:42 UTC | 5 | 0.1 | 842705 | 15673 | 0.0824 | DeepSeek API | 0.1647 | finished |
-| 18-records-memory | 1 | 4 | tester | deepseek/deepseek-flash | 2026-12-17 15:48 UTC | 2 | 0.0 | 335682 | 9274 | 0.0146 | DeepSeek API | 0.0292 | finished |
-| 18-records-memory | 1 | 4 | checks |  | 2026-12-17 15:50 UTC | 8 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 18-records-memory | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~25 | ~0 | ~300000 | ~12000 |  | Duet credit |  | APPROVED |
-| 18-records-memory | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 16:41 | ~35 | ~0 | ~600000 | ~12000 |  | Duet credit |  | fix of round 1, recorded as this round |
-| 19-irrigation | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~30 | ~168 | ~450000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
-| 19-irrigation | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:46 UTC | 62 | 0.0 | 50257978 | 318084 | 0.3908 | DeepSeek API | 0.7816 | finished; checks FAILED |
-| 19-irrigation | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 20:50 UTC | 27 | 0.2 | 14446401 | 166308 | 0.1848 | DeepSeek API | 0.3696 | finished; checks FAILED |
-| 19-irrigation | 1 | 1 | checks |  | 2026-12-17 21:17 UTC | 20 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 19-irrigation | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 21:38 UTC | 57 | 0.0 | 15014301 | 84421 | 0.1227 | DeepSeek API | 0.2453 | finished; checks FAILED |
-| 19-irrigation | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 22:36 UTC | 4 | 0.1 | 1845008 | 40356 | 0.0464 | DeepSeek API | 0.0929 | finished; checks FAILED |
-| 19-irrigation | 1 | 2 | checks |  | 2026-12-17 22:40 UTC | 13 | 0.0 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 19-irrigation | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-17 22:54 UTC | 38 | 0.1 | 8499608 | 63954 | 0.0850 | DeepSeek API | 0.1701 | finished; checks FAILED |
-| 19-irrigation | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 23:34 UTC | 4 | 0.1 | 931816 | 31470 | 0.0348 | DeepSeek API | 0.0695 | finished; checks FAILED |
-| 19-irrigation | 1 | 3 | checks |  | 2026-12-17 23:38 UTC | 16 | 0.0 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 19-irrigation | 1 | 4 | worker (stronger model) | deepseek/deepseek-v4-pro | 2026-12-17 23:55 UTC | 29 | 0.0 | 3625635 | 37090 | 0.1879 | DeepSeek API | 0.3757 | finished; checks PASSED |
-| 19-irrigation | 1 | 4 | tester | deepseek/deepseek-flash | 2026-12-18 00:25 UTC | 2 | 0.1 | 610142 | 19490 | 0.0225 | DeepSeek API | 0.0450 | finished; checks PASSED |
-| 19-irrigation | 1 | 4 | checks |  | 2026-12-18 00:27 UTC | 27 | 0.0 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 19-irrigation | 1 | 4 (fresh pass) | tester | deepseek/deepseek-flash | 2026-12-18 00:56 UTC | 8 | 0.0 | 10031765 | 86743 | 0.1213 | DeepSeek API | 0.2425 | stopped (exit code 1) |
-| 19-irrigation | 1 | 4 (fresh pass) | checks |  | 2026-12-18 01:04 UTC | 25 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 19-irrigation | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~40 | ~0 | ~400000 | ~20000 |  | Duet credit |  | APPROVED |
-| 19-irrigation | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 05:17 | ~55 | ~0 | ~1500000 | ~45000 |  | Duet credit |  | fix of round 1, recorded as this round |
-| 19-irrigation | 3 |  | Opus reviewer | claude-opus-5-5 |  | ~25 | ~0 | ~150000 | ~8000 |  | Duet credit |  | APPROVED |
-| 19-irrigation | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 06:05 | ~20 | ~14 | ~300000 | ~8000 |  | Duet credit |  | fix of round 2, recorded as this round |
-| 20-five-industries | 1 |  | Opus reviewer | claude-opus-5-5 |  | 14 | ~4 | ~420000 | ~9000 |  | Duet credit |  | CHANGES REQUIRED |
-| 20-five-industries | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 06:23 UTC | 50 | 0.1 | 64195109 | 189009 | 0.3951 | DeepSeek API | 0.7903 | finished; checks FAILED |
-| 20-five-industries | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 07:14 UTC | 31 | 0.1 | 23124721 | 156987 | 0.2100 | DeepSeek API | 0.4200 | finished; checks FAILED |
-| 20-five-industries | 1 | 1 | checks |  | 2026-12-18 07:46 UTC | 19 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 20-five-industries | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-18 08:06 UTC | 29 | 0.3 | 15563368 | 73410 | 0.1252 | DeepSeek API | 0.2504 | finished |
-| 20-five-industries | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-18 08:37 UTC | 4 | 0.1 | 3805495 | 46475 | 0.0651 | DeepSeek API | 0.1303 | finished |
-| 20-five-industries | 1 | 2 | checks |  | 2026-12-18 08:41 UTC | 19 | 0.3 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 20-five-industries | 2 |  | Opus reviewer | claude-opus-5-5 |  | 30 | ~0 | ~450000 | ~18000 |  | Duet credit |  | CHANGES REQUIRED |
-| 20-five-industries | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 09:52 | 45 | ~0 | ~900000 | ~25000 |  | Duet credit |  | fix of round 1, recorded as this round |
-| 20-five-industries | 3 |  | Opus reviewer | claude-opus-5-5 |  | 14 | ~0 | ~280000 | ~9000 |  | Duet credit |  | APPROVED |
-| 20-five-industries | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 10:30 | 15 | ~17 | ~350000 | ~8000 |  | Duet credit |  | fix of round 2, recorded as this round |
-| 20-five-industries-opus-parts | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~12 |  | ~90000 | ~6000 |  | Duet credit |  | changes-required |
-| 20-five-industries-opus-parts | 1 |  | Opus helper (build + 2 fixes) | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~75 |  | ~6000000 | ~120000 |  | Duet credit |  | Opus parts brought into main |
-| 20-five-industries-opus-parts | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~12 |  | ~60000 | ~5000 |  | Duet credit |  | changes-required |
-| 20-five-industries-opus-parts | 3 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~12 |  | ~95000 | ~5000 |  | Duet credit |  | approved |
-| 21-academy-full |  |  | Opus brief sharpening | claude-opus-5-5 | 2026-12-18 11:33 UTC (logged) | ~7 |  | ~3500000 | ~12000 |  | Duet credit |  | builder notes added to BRIEF.md |
-| 21-academy-full | 1 |  | Opus reviewer | claude-opus-5-5 |  | 45 | ~2049 | ~1600000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
-| 21-academy-full | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 12:26 UTC | 90 | 0.1 | 87605313 | 302500 | 0.5284 | DeepSeek API | 1.0568 | stopped (exit code 124) |
-| 21-academy-full | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 13:57 UTC | 52 | 0.1 | 39647819 | 176520 | 0.2875 | DeepSeek API | 0.5749 | finished; checks FAILED |
-| 21-academy-full | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 14:51 UTC | 39 | 0.3 | 43673990 | 239129 | 0.3404 | DeepSeek API | 0.6808 | finished; checks FAILED |
-| 21-academy-full | 1 | 1 | checks |  | 2026-12-18 15:30 UTC | 19 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 21-academy-full | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-18 15:50 UTC | 36 | 0.1 | 16440719 | 100416 | 0.1381 | DeepSeek API | 0.2763 | finished |
-| 21-academy-full | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-18 16:28 UTC | 4 | 0.1 | 3530673 | 44258 | 0.0592 | DeepSeek API | 0.1185 | finished |
-| 21-academy-full | 1 | 2 | checks |  | 2026-12-18 16:33 UTC | 20 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 21-academy-full | 2 |  | Opus reviewer | claude-opus-5-5 |  | 15 | ~0 | ~180000 | ~12000 |  | Duet credit |  | CHANGES REQUIRED |
-| 21-academy-full | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 04:16 | 50 | ~0 | ~1300000 | ~35000 |  | Duet credit |  | fix of round 1, recorded as this round |
-| 21-academy-full | 3 |  | Opus reviewer | claude-opus-5-5 |  | 5 | ~0 | ~150000 | ~4000 |  | Duet credit |  | CHANGES REQUIRED |
-| 21-academy-full | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 04:21 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
-| 21-academy-full | 4 |  | Opus reviewer | claude-opus-5-5 |  | 4 | ~0 | ~45000 | ~3000 |  | Duet credit |  | APPROVED |
-| 21-academy-full | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 04:41 | 30 | ~0 | ~400000 | ~8000 |  | Duet credit |  | fix of round 3, recorded as this round |
-| 21-word-list-fix | 1 |  | Opus helper (fix + 2 review fixes) | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~75 |  | ~5500000 | ~110000 |  | Duet credit |  | word list fixed, merged |
-| 21-word-list-fix | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~4 |  | ~200000 | ~8000 |  | Duet credit |  | changes-required |
-| 21-word-list-fix | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~9 |  | ~205000 | ~8000 |  | Duet credit |  | changes-required, fixed |
-| 22-skills | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-20 07:47 UTC | 61 | 0.1 | 95675601 | 349930 | 0.5502 | DeepSeek API | 1.1004 | finished |
-| 22-skills | 1 | 1 | checks |  | 2026-12-20 09:55 UTC |  | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | running |
-| 22-skills+24-global-search |  |  | Opus brief sharpening | claude-opus-5-5 | 2026-12-20 04:15 UTC (logged) | ~25 |  | ~4500000 | ~25000 |  | Duet credit |  | builder notes added to both BRIEF.md files |
-| 22-skills+24-global-search |  |  | Opus brief recheck after 21/23 merged | claude-opus-5-5 | 2026-12-20 05:36 UTC (logged) | ~6 |  | ~1000000 | ~6000 |  | Duet credit |  | recheck notes added to both BRIEF.md files |
-| 23-regional | 1 |  | Opus reviewer | claude-opus-5-5 |  | 45 | ~2113 | ~650000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
-| 23-regional | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 12:32 UTC | 71 | 0.1 | 94991477 | 316936 | 0.5578 | DeepSeek API | 1.1156 | finished; checks FAILED |
-| 23-regional | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 13:45 UTC | 53 | 0.1 | 51661704 | 240679 | 0.3568 | DeepSeek API | 0.7137 | finished; checks FAILED |
-| 23-regional | 1 | 1 | checks |  | 2026-12-18 14:38 UTC | 20 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 23-regional | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-18 15:00 UTC | 29 | 0.1 | 6326646 | 40197 | 0.0650 | DeepSeek API | 0.1300 | finished |
-| 23-regional | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-18 15:30 UTC | 3 | 0.2 | 1914047 | 24475 | 0.0403 | DeepSeek API | 0.0806 | finished |
-| 23-regional | 1 | 2 | checks |  | 2026-12-18 15:34 UTC | 17 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 23-regional | 2 |  | Opus reviewer | claude-opus-5-5 |  | 6 | ~0 | ~120000 | ~8000 |  | Duet credit |  | APPROVED |
-| 23-regional | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 04:48 | 65 | ~0 | ~6000000 | ~100000 |  | Duet credit |  | fix of round 1, recorded as this round |
-| 23-regional | 3 |  | Opus reviewer | claude-opus-5-5 |  | 1 | ~2 | ~45000 | ~4000 |  | Duet credit |  | APPROVED |
-| 23-regional | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 05:21 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
-| 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~194 | ~250000 | ~6000 |  | Duet credit |  | CHANGES REQUIRED |
-| 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 0.1 | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
-| 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 21:18 UTC | 30 | 0.1 | 24014851 | 130899 | 0.1852 | DeepSeek API | 0.3704 | finished; checks FAILED |
-| 29-fix-library | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 21:50 UTC | 28 | 0.4 | 20714662 | 163519 | 0.2018 | DeepSeek API | 0.4037 | finished; checks FAILED |
-| 29-fix-library | 1 | 1 | checks |  | 2026-12-17 22:18 UTC | 22 | 0.0 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 29-fix-library | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 22:41 UTC | 20 | 0.1 | 3666717 | 37218 | 0.0488 | DeepSeek API | 0.0975 | finished; checks PASSED |
-| 29-fix-library | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 23:02 UTC | 4 | 0.0 | 748419 | 32400 | 0.0328 | DeepSeek API | 0.0656 | finished; checks PASSED |
-| 29-fix-library | 1 | 2 | checks |  | 2026-12-17 23:06 UTC | 19 | 0.3 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 29-fix-library | 1 | 2 (fresh pass) | fresh tester | deepseek/deepseek-flash | 2026-12-17 23:28 UTC | 35 | 0.0 | 24723569 | 134927 | 0.1991 | DeepSeek API | 0.3982 | finished; checks FAILED |
-| 29-fix-library | 1 | 2 (fresh pass) | checks |  | 2026-12-18 00:03 UTC | 21 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 29-fix-library | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-18 00:25 UTC | 27 | 0.3 | 6347887 | 54402 | 0.0730 | DeepSeek API | 0.1459 | finished |
-| 29-fix-library | 1 | 3 | fresh tester | deepseek/deepseek-flash | 2026-12-18 00:54 UTC | 4 | 0.1 | 974529 | 27293 | 0.0337 | DeepSeek API | 0.0674 | finished |
-| 29-fix-library | 1 | 3 | checks |  | 2026-12-18 00:58 UTC | 19 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 29-fix-library | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~35 | ~0 | ~420000 | ~12000 |  | Duet credit |  | APPROVED |
-| 29-fix-library | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 05:13 | ~25 | ~4 | ~400000 | ~15000 |  | Duet credit |  | fix of round 1, recorded as this round |
-| 30-lessons-automotive-1-2 | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 08:49 PC time | 36 |  |  |  |  | Gemini plan |  | finished |
-| 30-lessons-automotive-1-2 | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 10:28 PC time | 15 |  |  |  |  | Gemini plan |  | stopped (exit code 3) |
-| 30-lessons-automotive-1-2 | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 30-lessons-automotive-1-2 | 3 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 13:29 UTC | 1 |  |  |  |  | OpenCode Go plan |  | finished |
-| 30-lessons-automotive-1-2 | 3 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 13:31 UTC | 19 |  |  |  |  | OpenCode Go plan |  | finished |
-| 30-lessons-automotive-1-2 | 3 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 14:13 PC time | 18 |  |  |  |  | Gemini plan |  | finished |
-| 30-lessons-automotive-1-2 | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 30-lessons-automotive-1-2 | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 14:13 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
-| 32-lessons-plumbing-1-2 | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 08:50 PC time | 31 |  |  |  |  | Gemini plan |  | finished |
-| 32-lessons-plumbing-1-2 | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 32-lessons-plumbing-1-2 | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 09:32 PC time | 2 |  |  |  |  | Gemini plan |  | finished |
-| 32-lessons-plumbing-1-2 | 3 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 10:27 PC time | 16 |  |  |  |  | Gemini plan |  | stopped (exit code 3) |
-| 32-lessons-plumbing-1-2 | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 32-lessons-plumbing-1-2 | 4 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 13:29 UTC | 6 |  |  |  |  | OpenCode Go plan |  | finished |
-| 32-lessons-plumbing-1-2 | 4 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 13:36 UTC | 23 |  |  |  |  | OpenCode Go plan |  | finished |
-| 32-lessons-plumbing-1-2 | 4 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 14:14 PC time | 17 |  |  |  |  | Gemini plan |  | finished |
-| 32-lessons-plumbing-1-2 | 5 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 32-lessons-plumbing-1-2 | 5 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 19:35 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 4, recorded as this round |
-| 59-lesson-kit | 1 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:19 UTC | 19 |  |  |  |  | OpenCode Go plan |  | finished |
-| 59-lesson-kit | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 59-lesson-kit | 2 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:44 UTC | 1 |  |  |  |  | OpenCode Go plan |  | finished |
-| 59-lesson-kit | 3 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 23:01 UTC | 9 |  |  |  |  | OpenCode Go plan |  | finished |
-| 59-lesson-kit | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 59-lesson-kit | 4 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 23:25 UTC | 12 |  |  |  |  | OpenCode Go plan |  | finished |
-| 59-lesson-kit | 5 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 59-lesson-kit | 5 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 02:08 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 4, recorded as this round |
-| 60-arabic-font | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 60-arabic-font | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 10:36 UTC | 1 |  |  |  |  | OpenCode Go plan |  | finished |
-| 61-font-choice | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 12:28 UTC | 36 |  |  |  |  | OpenCode Go plan |  | finished |
-| 61-font-choice | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 61-font-choice | 2 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 18:09 UTC | 13 |  |  |  |  | OpenCode Go plan |  | finished |
-| 61-font-choice | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 61-font-choice | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 22:09 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
-| 62-lesson-media | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 13:30 UTC | 42 |  |  |  |  | OpenCode Go plan |  | finished |
-| 62-lesson-media | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 14:13 UTC | 31 |  |  |  |  | OpenCode Go plan |  | finished |
-| 62-lesson-media | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 62-lesson-media | 2 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 18:08 UTC | 41 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 62-lesson-media | 2 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 18:50 UTC | 26 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 62-lesson-media | 2 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 19:25 UTC | 11 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 62-lesson-media | 2 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 19:38 UTC | 19 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 62-lesson-media | 2 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 20:04 UTC | 10 |  |  |  |  | OpenCode Go plan |  | finished |
-| 62-lesson-media | 2 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 20:15 UTC | 16 |  |  |  |  | OpenCode Go plan |  | finished |
-| 63-lesson-editor | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
-| 63-lesson-editor | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 23:54 UTC | 46 |  |  |  |  | OpenCode Go plan |  | stopped (exit code 124) |
-| 63-lesson-editor | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 00:40 UTC | 46 |  |  |  |  | OpenCode Go plan |  | stopped (exit code 124) |
-| 63-lesson-editor | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 01:27 UTC | 45 |  |  |  |  | OpenCode Go plan |  | stopped (exit code 124) |
-| 63-lesson-editor | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 02:13 UTC | 37 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 63-lesson-editor | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-16 02:51 UTC | 44 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 63-lesson-editor | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 03:45 UTC | 19 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 63-lesson-editor | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-16 04:05 UTC | 25 |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
-| 63-lesson-editor | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 04:42 UTC | 15 |  |  |  |  | OpenCode Go plan |  | finished |
-| 63-lesson-editor | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-16 04:58 UTC | 25 |  |  |  |  | OpenCode Go plan |  | finished |
-| 63-lesson-editor | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
-| 63-lesson-editor | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 06:02 |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 1, recorded as this round |
-| 65-lesson-picture-slots | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~30 | ~0 | ~2400000 | ~25000 |  | Duet credit |  | APPROVED |
-| 65-lesson-picture-slots | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 15:12 UTC | 16 | 0.0 | 10616448 | 79929 | 0.1287 | DeepSeek API | 0.2575 | finished; checks FAILED |
-| 65-lesson-picture-slots | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 15:29 UTC | 14 | 0.0 | 12463103 | 109198 | 0.1523 | DeepSeek API | 0.3047 | finished; checks FAILED |
-| 65-lesson-picture-slots | 1 | 1 | checks |  | 2026-12-17 15:43 UTC | 12 | 0.0 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 65-lesson-picture-slots | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 15:56 UTC | 23 | 0.0 | 5562061 | 32008 | 0.0586 | DeepSeek API | 0.1172 | finished; checks PASSED |
-| 65-lesson-picture-slots | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 16:21 UTC | 1 | 0.1 | 694918 | 7928 | 0.0175 | DeepSeek API | 0.0351 | finished; checks PASSED |
-| 65-lesson-picture-slots | 1 | 2 | checks |  | 2026-12-17 16:23 UTC | 16 | 0.1 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| 65-lesson-picture-slots | 1 | 2 (fresh pass) | tester | deepseek/deepseek-flash | 2026-12-17 16:41 UTC | 13 | 0.1 | 7414628 | 74808 | 0.1007 | DeepSeek API | 0.2013 | finished |
-| 65-lesson-picture-slots | 1 | 2 (fresh pass) | checks |  | 2026-12-17 16:54 UTC | 13 | 0.0 |  |  |  | GitHub Actions (free, public repo) |  | checks success |
-| canada-911-note | 1 |  | Opus helper (Canada note, checks, merge) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~45 |  | ~1500000 | ~25000 |  | Duet credit |  | Canada 9-1-1 note merged; Jordan 199 held (no source that opens from GitHub) |
-| canada-911-note | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~1 |  | ~150000 | ~3000 |  | Duet credit |  | approved, 2 wording fixes |
-| codespaces-setup | 1 |  | Opus helper (setup, tests, merge) | claude-opus-5-5 | 2026-12-18 16:50 UTC (logged) | ~40 |  | ~2500000 | ~30000 |  | Duet credit |  | Codespaces auto setup merged; real dev container ready in ~70 s; full checks incl. all browser tests passed |
-| codespaces-setup | 1 |  | Opus reviewer (2 fresh reviews) | claude-opus-5-5 | 2026-12-18 16:50 UTC (logged) | ~6 |  | ~310000 | ~10000 |  | Duet credit |  | 5 fixes asked, then approved |
-| emergency-links-fix | 1 |  | Opus helper (fix, checks, merge) | claude-opus-5-5 | 2026-12-18 14:27 UTC (logged) | ~40 |  | ~2000000 | ~30000 |  | Duet credit |  | 4 emergency links replaced, merged |
-| emergency-links-fix | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:27 UTC (logged) | ~2 |  | ~160000 | ~5000 |  | Duet credit |  | approved |
-| mistakes-gate-habits-audit | 1 |  | Opus helper (build + audit + 2 review fixes) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~50 |  | ~9000000 | ~180000 |  | Duet credit |  | gate, habit checks and audit merged |
-| mistakes-gate-habits-audit | 1 |  | Opus reviewer (3 fresh reviews) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~8 |  | ~595000 | ~25000 |  | Duet credit |  | 2 rounds of changes, then approved |
-| quality-rules-briefs-22-24 | 1 |  | Opus helper (3 quality rules: checklist, mistakes list, briefs 22 and 24) | claude-opus-5-5 | 2026-12-20 07:40 UTC (logged) | ~12 |  | ~1100000 | ~15000 |  | Duet credit |  | rules and 7 checked links added to main |
+| Task | Round | Attempt | Role | Model | Started | Min | Wait (min) | Tests | Tokens in | Tokens out | Cost ($) | Paid by | List price ($) | Result |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 01-foundation | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 01-foundation | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 15:48 PC time | 8 |  |  |  |  |  | Gemini plan |  | finished |
+| 01-foundation | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 01-foundation | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 16:02 PC time | 4 |  |  |  |  |  | Gemini plan |  | finished |
+| 01-foundation | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 01-foundation | 3 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 16:25 PC time | 2 |  |  |  |  |  | Gemini plan |  | finished |
+| 02-database | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 17:38 PC time |  |  |  |  |  |  | Gemini plan |  |  |
+| 02-database | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 17:48 PC time | 15 |  |  |  |  |  | Gemini plan |  | finished |
+| 02-database | 3 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 18:15 PC time | 16 |  |  |  |  |  | Gemini plan |  | finished |
+| 02-database | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 02-database | 4 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 18:37 PC time | 6 |  |  |  |  |  | Gemini plan |  | finished |
+| 03-design-shell | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 03-design-shell | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 19:09 PC time | 13 |  |  |  |  |  | Gemini plan |  | finished |
+| 03-design-shell | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 03-design-shell | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 19:36 PC time | 8 |  |  |  |  |  | Gemini plan |  | finished |
+| 04-accounts | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 04-accounts | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 19:53 PC time | 17 |  |  |  |  |  | Gemini plan |  | finished |
+| 04-accounts | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 04-accounts | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 20:25 PC time | 8 |  |  |  |  |  | Gemini plan |  | finished |
+| 05-uploads | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 05-uploads | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 21:09 PC time | 16 |  |  |  |  |  | Gemini plan |  | finished |
+| 05-uploads | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 05-uploads | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 22:42 PC time | 7 |  |  |  |  |  | Gemini plan |  | finished |
+| 05-uploads | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 05-uploads | 3 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 23:04 PC time | 2 |  |  |  |  |  | Gemini plan |  | finished |
+| 06-ai-core | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 06-ai-core | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 19:35 PC time | 14 |  |  |  |  |  | Gemini plan |  | finished |
+| 06-ai-core | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 06-ai-core | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 19:58 PC time | 4 |  |  |  |  |  | Gemini plan |  | finished |
+| 07-projects-home | 1 | 1 | worker | opencode-go/glm-5.3 | 2026-12-14 22:29 UTC | 21 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 07-projects-home | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 07-projects-home | 2 | 1 | worker | opencode-go/glm-5.3 | 2026-12-14 22:56 UTC | 4 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 07-projects-home | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 07-projects-home | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 01:51 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
+| 08-ai-expert | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 08-ai-expert | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 02:38 PC time | 19 |  |  |  |  |  | Gemini plan |  | finished |
+| 08-ai-expert | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 08-ai-expert | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 09:01 PC time | 7 |  |  |  |  |  | Gemini plan |  | finished |
+| 08-ai-expert | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 08-ai-expert | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 09:44 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
+| 08-ai-expert | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 08-ai-expert | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 10:00 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
+| 08-ai-expert | 5 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 08-ai-expert | 5 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 10:27 PC time | 2 |  |  |  |  |  | Gemini plan |  | finished |
+| 09-academy-basics | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 09-academy-basics | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 22:43 PC time | 25 |  |  |  |  |  | Gemini plan |  | finished |
+| 09-academy-basics | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 09-academy-basics | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-14 23:39 PC time | 7 |  |  |  |  |  | Gemini plan |  | finished |
+| 10-identification | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 10-identification | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 09:03 UTC | 26 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 10-identification | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 09:29 UTC | 14 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 10-identification | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 10-identification | 2 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 11:36 UTC | 20 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 10-identification | 2 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 11:56 UTC | 16 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 10-identification | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 10-identification | 3 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 12:27 UTC | 11 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 10-identification | 3 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 12:39 UTC | 30 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 10-identification | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 10-identification | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 19:35 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
+| 10-identification | 4 |  | Opus fixer (follow-up) | claude-opus-5-5 | 2026-12-18 11:19 UTC (logged) | ~50 |  |  | ~2500000 | ~30000 |  | Duet credit |  | flaky step fixed, 5 known failures cleared |
+| 11-documents | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 02:39 PC time | 18 |  |  |  |  |  | Gemini plan |  | finished |
+| 11-documents | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 08:58 PC time | 1 |  |  |  |  |  | Gemini plan |  | finished |
+| 11-documents | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 11-documents | 3 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 09:01 PC time | 6 |  |  |  |  |  | Gemini plan |  | finished |
+| 11-documents | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 11-documents | 4 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 09:25 PC time | 7 |  |  |  |  |  | Gemini plan |  | finished |
+| 12-manual-search | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 12-manual-search | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 18:09 UTC | 52 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 12-manual-search | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 19:03 UTC | 50 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 12-manual-search | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 20:00 UTC | 45 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 12-manual-search | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 20:46 UTC | 22 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 12-manual-search | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 21:18 UTC | 12 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 12-manual-search | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 21:31 UTC | 16 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 12-manual-search | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 12-manual-search | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 22:51 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 1, recorded as this round |
+| 12-manual-search | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 12-manual-search | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 23:28 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
+| 12-manual-search | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 12-manual-search | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 23:53 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
+| 12-manual-search | 5 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 12-manual-search | 5 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 00:17 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 4, recorded as this round |
+| 12-manual-search | 6 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 12-manual-search | 6 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 00:59 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 5, recorded as this round |
+| 13-safety-claims | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 13-safety-claims | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 09:05 UTC | 42 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 13-safety-claims | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 09:47 UTC | 7 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 13-safety-claims | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 13-safety-claims | 2 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 11:36 UTC | 18 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 13-safety-claims | 2 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 11:55 UTC | 12 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 13-safety-claims | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 13-safety-claims | 3 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 12:27 UTC | 16 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 13-safety-claims | 3 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 12:43 UTC | 27 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 13-safety-claims | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 13-safety-claims | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 19:35 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
+| 13-safety-claims | 5 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 13-safety-claims | 5 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 18:30 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 4, recorded as this round |
+| 13-safety-claims | 6 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 13-safety-claims | 6 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 22:35 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 5, recorded as this round |
+| 13-safety-claims | 7 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 13-safety-claims | 7 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 23:13 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 6, recorded as this round |
+| 14-guide-engine | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 14-guide-engine | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 23:29 UTC | 46 |  |  |  |  |  | OpenCode Go plan |  | stopped (exit code 124) |
+| 14-guide-engine | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 00:16 UTC | 28 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 14-guide-engine | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-16 00:45 UTC | 45 |  |  |  |  |  | OpenCode Go plan |  | stopped (exit code 124) |
+| 14-guide-engine | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 01:42 UTC | 15 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 14-guide-engine | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-16 01:57 UTC | 33 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 14-guide-engine | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 02:38 UTC | 34 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 14-guide-engine | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-16 03:13 UTC | 43 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 14-guide-engine | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 14-guide-engine | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 04:47 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 1, recorded as this round |
+| 14-guide-engine | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 14-guide-engine | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 05:13 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
+| 14-guide-engine | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 14-guide-engine | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 05:32 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
+| 15-workspace | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-17 03:56 UTC | 74 | 0.1 |  | 51813908 | 248241 |  | OpenCode Go plan | 0.9566 | finished; checks FAILED |
+| 15-workspace | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-17 05:10 UTC | 34 | 0.0 |  | 25100085 | 185952 |  | OpenCode Go plan | 0.5364 | finished; checks FAILED |
+| 15-workspace | 1 | 1 | checks |  | 2026-12-17 05:45 UTC | 7 | 0.3 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 15-workspace | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-17 05:52 UTC | 35 | 0.0 |  | 13899834 | 71897 |  | OpenCode Go plan | 0.2657 | finished; checks FAILED |
+| 15-workspace | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-17 06:28 UTC | 25 | 0.1 |  | 14682942 | 93445 |  | OpenCode Go plan | 0.3058 | finished; checks FAILED |
+| 15-workspace | 1 | 2 | checks |  | 2026-12-17 06:53 UTC | 8 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 15-workspace | 1 | 3 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-17 07:02 UTC | 26 | 0.0 |  | 8201768 | 47582 |  | OpenCode Go plan | 0.2095 | finished; checks FAILED |
+| 15-workspace | 1 | 3 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-17 07:29 UTC | 29 | 0.0 | 81 | 10357905 | 66309 |  | OpenCode Go plan | 0.2270 | finished; checks FAILED |
+| 15-workspace | 1 | 3 | checks |  | 2026-12-17 07:58 UTC | 7 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 15-workspace | 1 | 4 | worker (stronger model) | opencode-go/grok-4.7 | 2026-12-17 08:05 UTC | 9 | 0.0 |  | 7628348 | 51550 |  | OpenCode Go plan |  | stopped (exit code 1) |
+| 15-workspace | 1 | 4 | worker (stronger model) | opencode-go/grok-4.7 | 2026-12-17 08:15 UTC | 0 | 0.0 |  | 0 | 0 |  | OpenCode Go plan |  | stopped (exit code 1) |
+| 15-workspace | 1 | 4 | worker (stronger model) | opencode-go/grok-4.7 | 2026-12-17 08:16 UTC | 1 | 0.0 |  | 0 | 0 |  | OpenCode Go plan |  | stopped (exit code 1) |
+| 15-workspace | 1 | 4 | worker (stronger model) | opencode-go/grok-4.7 | 2026-12-17 08:18 UTC | 0 | 0.0 | 10 | 0 | 0 |  | OpenCode Go plan |  | stopped (exit code 1) |
+| 15-workspace | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-17 15:09 UTC (logged) |  |  |  |  |  |  | Duet credit (owner's main chat; tokens not recorded) |  | CHANGES REQUIRED |
+| 15-workspace | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 15:09 UTC (logged) |  |  | 5 |  |  |  | Duet credit (owner's main chat; tokens not recorded) |  | fix of round 1, recorded as this round |
+| 15-workspace | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-17 15:09 UTC (logged) |  |  |  |  |  |  | Duet credit (owner's main chat; tokens not recorded) |  | CHANGES REQUIRED |
+| 15-workspace | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 15:09 UTC (logged) |  |  | 7 |  |  |  | Duet credit (owner's main chat; tokens not recorded) |  | fix of round 2, recorded as this round |
+| 15-workspace | 3 |  | Opus reviewer | claude-opus-5-5 | 2026-12-17 15:09 UTC (logged) |  |  |  |  |  |  | Duet credit (owner's main chat; tokens not recorded) |  | APPROVED |
+| 16-visuals | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~32 | ~0 |  | ~3600000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
+| 16-visuals | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 13:15 UTC | 44 | 0.0 |  | 53298955 | 275533 | 0.3834 | DeepSeek API | 0.7667 | finished; checks FAILED |
+| 16-visuals | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 14:01 UTC | 41 | 0.0 |  | 23007851 | 139761 | 0.1918 | DeepSeek API | 0.3837 | finished; checks FAILED |
+| 16-visuals | 1 | 1 | checks |  | 2026-12-17 14:42 UTC | 10 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 16-visuals | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 14:53 UTC | 6 | 0.2 |  | 4433886 | 40598 | 0.0642 | DeepSeek API | 0.1285 | finished; checks FAILED |
+| 16-visuals | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 15:00 UTC | 4 | 0.2 |  | 2567995 | 37496 | 0.0490 | DeepSeek API | 0.0979 | finished; checks FAILED |
+| 16-visuals | 1 | 2 | checks |  | 2026-12-17 15:04 UTC | 7 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 16-visuals | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-17 15:12 UTC | 21 | 0.0 |  | 11935499 | 66350 | 0.1032 | DeepSeek API | 0.2064 | finished; checks PASSED |
+| 16-visuals | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 15:33 UTC | 3 | 0.1 |  | 746120 | 13402 | 0.0189 | DeepSeek API | 0.0378 | finished; checks PASSED |
+| 16-visuals | 1 | 3 | checks |  | 2026-12-17 15:36 UTC | 8 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 16-visuals | 1 | 3 (fresh pass) | fresh tester | deepseek/deepseek-flash | 2026-12-17 15:46 UTC | 42 | 0.1 |  | 27824972 | 167702 | 0.2304 | DeepSeek API | 0.4608 | finished; checks FAILED |
+| 16-visuals | 1 | 3 (fresh pass) | checks |  | 2026-12-17 16:28 UTC | 7 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 16-visuals | 1 | 4 | worker | deepseek/deepseek-flash | 2026-12-17 16:37 UTC | 3 | 0.0 | 27 | 1247285 | 12346 | 0.0255 | DeepSeek API | 0.0510 | finished |
+| 16-visuals | 1 | 4 | fresh tester | deepseek/deepseek-flash | 2026-12-17 16:41 UTC | 3 | 0.0 | 114 | 874648 | 19987 | 0.0294 | DeepSeek API | 0.0587 | finished |
+| 16-visuals | 1 | 4 | checks |  | 2026-12-17 16:44 UTC | 8 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 16-visuals | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~35 | ~0 |  | ~1300000 | ~18000 |  | Duet credit |  | APPROVED |
+| 16-visuals | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 17:46 | ~25 | ~0 | 2 | ~1500000 | ~20000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 16-visuals | 3 |  | Opus reviewer | claude-opus-5-5 |  | ~15 | ~0 |  | ~150000 | ~6000 |  | Duet credit |  | APPROVED |
+| 16-visuals | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 18:30 | ~20 | ~0 | 0 | ~700000 | ~10000 |  | Duet credit |  | fix of round 2, recorded as this round |
+| 17-live-assistant | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~255 |  | ~180000 | ~9000 |  | Duet credit |  | CHANGES REQUIRED |
+| 17-live-assistant | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:46 UTC | 53 | 0.1 |  | 59518895 | 289897 | 0.4210 | DeepSeek API | 0.8421 | finished; checks FAILED |
+| 17-live-assistant | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 20:40 UTC | 31 | 0.0 |  | 15933180 | 129676 | 0.1603 | DeepSeek API | 0.3206 | finished; checks FAILED |
+| 17-live-assistant | 1 | 1 | checks |  | 2026-12-17 21:11 UTC | 25 | 0.4 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 17-live-assistant | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 21:38 UTC | 28 | 0.0 |  | 18251728 | 81017 | 0.1461 | DeepSeek API | 0.2922 | finished; checks FAILED |
+| 17-live-assistant | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 22:07 UTC | 3 | 0.0 |  | 1570986 | 26778 | 0.0389 | DeepSeek API | 0.0778 | finished; checks FAILED |
+| 17-live-assistant | 1 | 2 | checks |  | 2026-12-17 22:10 UTC | 19 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 17-live-assistant | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-17 22:30 UTC | 30 | 0.0 |  | 9859541 | 89308 | 0.1065 | DeepSeek API | 0.2129 | finished; checks FAILED |
+| 17-live-assistant | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 23:02 UTC | 4 | 0.3 |  | 1991034 | 44221 | 0.0475 | DeepSeek API | 0.0951 | finished; checks FAILED |
+| 17-live-assistant | 1 | 3 | checks |  | 2026-12-17 23:06 UTC | 14 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 17-live-assistant | 1 | 4 | worker (stronger model) | deepseek/deepseek-v4-pro | 2026-12-17 23:21 UTC | 25 | 0.3 | 18 | 10114823 | 61895 | 0.4357 | DeepSeek API | 0.8715 | finished |
+| 17-live-assistant | 1 | 4 | tester | deepseek/deepseek-flash | 2026-12-17 23:47 UTC | 3 | 0.1 | 76 | 1354886 | 37520 | 0.0427 | DeepSeek API | 0.0855 | finished |
+| 17-live-assistant | 1 | 4 | checks |  | 2026-12-17 23:51 UTC | 28 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 17-live-assistant | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~40 | ~0 |  | ~400000 | ~25000 |  | Duet credit |  | APPROVED |
+| 17-live-assistant | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 05:25 UTC (logged) |  |  | 4 |  |  |  | Duet credit (tokens counted in round 2 review line) |  | fix 1 of 3 |
+| 17-live-assistant | 2 |  | Opus reviewer (second reader) | claude-opus-5-5 | 2026-12-18 05:25 UTC (logged) | ~4 |  |  | ~240000 | ~10000 |  | Duet credit |  | found 3 gaps in the fix before hand-back |
+| 18-records-memory | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~25 | ~0 |  | ~420000 | ~14000 |  | Duet credit |  | CHANGES REQUIRED |
+| 18-records-memory | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 13:16 UTC | 63 | 0.0 |  | 74105570 | 305491 | 0.4668 | DeepSeek API | 0.9337 | finished; checks FAILED |
+| 18-records-memory | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 14:20 UTC | 33 | 0.1 |  | 15085863 | 127654 | 0.1623 | DeepSeek API | 0.3246 | finished; checks FAILED |
+| 18-records-memory | 1 | 1 | checks |  | 2026-12-17 14:53 UTC | 8 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 18-records-memory | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 15:02 UTC | 6 | 0.0 |  | 2936282 | 37307 | 0.0526 | DeepSeek API | 0.1052 | finished; checks FAILED |
+| 18-records-memory | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 15:09 UTC | 2 | 0.2 |  | 979383 | 29007 | 0.0360 | DeepSeek API | 0.0721 | finished; checks FAILED |
+| 18-records-memory | 1 | 2 | checks |  | 2026-12-17 15:11 UTC | 11 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 18-records-memory | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-17 15:24 UTC | 2 | 0.0 |  | 769977 | 10279 | 0.0174 | DeepSeek API | 0.0349 | finished; checks FAILED |
+| 18-records-memory | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 15:27 UTC | 2 | 0.0 |  | 532107 | 23285 | 0.0268 | DeepSeek API | 0.0536 | finished; checks FAILED |
+| 18-records-memory | 1 | 3 | checks |  | 2026-12-17 15:29 UTC | 11 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 18-records-memory | 1 | 4 | worker (stronger model) | deepseek/deepseek-v4-pro | 2026-12-17 15:42 UTC | 5 | 0.1 | 13 | 842705 | 15673 | 0.0824 | DeepSeek API | 0.1647 | finished |
+| 18-records-memory | 1 | 4 | tester | deepseek/deepseek-flash | 2026-12-17 15:48 UTC | 2 | 0.0 | 71 | 335682 | 9274 | 0.0146 | DeepSeek API | 0.0292 | finished |
+| 18-records-memory | 1 | 4 | checks |  | 2026-12-17 15:50 UTC | 8 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 18-records-memory | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~25 | ~0 |  | ~300000 | ~12000 |  | Duet credit |  | APPROVED |
+| 18-records-memory | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-17 16:41 | ~35 | ~0 | 0 | ~600000 | ~12000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 19-irrigation | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~30 | ~168 |  | ~450000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
+| 19-irrigation | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:46 UTC | 62 | 0.0 |  | 50257978 | 318084 | 0.3908 | DeepSeek API | 0.7816 | finished; checks FAILED |
+| 19-irrigation | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 20:50 UTC | 27 | 0.2 |  | 14446401 | 166308 | 0.1848 | DeepSeek API | 0.3696 | finished; checks FAILED |
+| 19-irrigation | 1 | 1 | checks |  | 2026-12-17 21:17 UTC | 20 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 19-irrigation | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 21:38 UTC | 57 | 0.0 |  | 15014301 | 84421 | 0.1227 | DeepSeek API | 0.2453 | finished; checks FAILED |
+| 19-irrigation | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 22:36 UTC | 4 | 0.1 |  | 1845008 | 40356 | 0.0464 | DeepSeek API | 0.0929 | finished; checks FAILED |
+| 19-irrigation | 1 | 2 | checks |  | 2026-12-17 22:40 UTC | 13 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 19-irrigation | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-17 22:54 UTC | 38 | 0.1 |  | 8499608 | 63954 | 0.0850 | DeepSeek API | 0.1701 | finished; checks FAILED |
+| 19-irrigation | 1 | 3 | tester | deepseek/deepseek-flash | 2026-12-17 23:34 UTC | 4 | 0.1 |  | 931816 | 31470 | 0.0348 | DeepSeek API | 0.0695 | finished; checks FAILED |
+| 19-irrigation | 1 | 3 | checks |  | 2026-12-17 23:38 UTC | 16 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 19-irrigation | 1 | 4 | worker (stronger model) | deepseek/deepseek-v4-pro | 2026-12-17 23:55 UTC | 29 | 0.0 | 25 | 3625635 | 37090 | 0.1879 | DeepSeek API | 0.3757 | finished; checks PASSED |
+| 19-irrigation | 1 | 4 | tester | deepseek/deepseek-flash | 2026-12-18 00:25 UTC | 2 | 0.1 |  | 610142 | 19490 | 0.0225 | DeepSeek API | 0.0450 | finished; checks PASSED |
+| 19-irrigation | 1 | 4 | checks |  | 2026-12-18 00:27 UTC | 27 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 19-irrigation | 1 | 4 (fresh pass) | tester | deepseek/deepseek-flash | 2026-12-18 00:56 UTC | 8 | 0.0 | 61 | 10031765 | 86743 | 0.1213 | DeepSeek API | 0.2425 | stopped (exit code 1) |
+| 19-irrigation | 1 | 4 (fresh pass) | checks |  | 2026-12-18 01:04 UTC | 25 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 19-irrigation | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~40 | ~0 |  | ~400000 | ~20000 |  | Duet credit |  | APPROVED |
+| 19-irrigation | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 05:17 | ~55 | ~0 | 7 | ~1500000 | ~45000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 19-irrigation | 3 |  | Opus reviewer | claude-opus-5-5 |  | ~25 | ~0 |  | ~150000 | ~8000 |  | Duet credit |  | APPROVED |
+| 19-irrigation | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 06:05 | ~20 | ~14 | 0 | ~300000 | ~8000 |  | Duet credit |  | fix of round 2, recorded as this round |
+| 20-five-industries | 1 |  | Opus reviewer | claude-opus-5-5 |  | 14 | ~4 |  | ~420000 | ~9000 |  | Duet credit |  | CHANGES REQUIRED |
+| 20-five-industries | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 06:23 UTC | 50 | 0.1 |  | 64195109 | 189009 | 0.3951 | DeepSeek API | 0.7903 | finished; checks FAILED |
+| 20-five-industries | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 07:14 UTC | 31 | 0.1 |  | 23124721 | 156987 | 0.2100 | DeepSeek API | 0.4200 | finished; checks FAILED |
+| 20-five-industries | 1 | 1 | checks |  | 2026-12-18 07:46 UTC | 19 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 20-five-industries | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-18 08:06 UTC | 29 | 0.3 | 24 | 15563368 | 73410 | 0.1252 | DeepSeek API | 0.2504 | finished |
+| 20-five-industries | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-18 08:37 UTC | 4 | 0.1 | 57 | 3805495 | 46475 | 0.0651 | DeepSeek API | 0.1303 | finished |
+| 20-five-industries | 1 | 2 | checks |  | 2026-12-18 08:41 UTC | 19 | 0.3 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 20-five-industries | 2 |  | Opus reviewer | claude-opus-5-5 |  | 30 | ~0 |  | ~450000 | ~18000 |  | Duet credit |  | CHANGES REQUIRED |
+| 20-five-industries | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 09:52 | 45 | ~0 | 2 | ~900000 | ~25000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 20-five-industries | 3 |  | Opus reviewer | claude-opus-5-5 |  | 14 | ~0 |  | ~280000 | ~9000 |  | Duet credit |  | APPROVED |
+| 20-five-industries | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 10:30 | 15 | ~17 | 0 | ~350000 | ~8000 |  | Duet credit |  | fix of round 2, recorded as this round |
+| 20-five-industries-opus-parts | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~12 |  |  | ~90000 | ~6000 |  | Duet credit |  | changes-required |
+| 20-five-industries-opus-parts | 1 |  | Opus helper (build + 2 fixes) | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~75 |  |  | ~6000000 | ~120000 |  | Duet credit |  | Opus parts brought into main |
+| 20-five-industries-opus-parts | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~12 |  |  | ~60000 | ~5000 |  | Duet credit |  | changes-required |
+| 20-five-industries-opus-parts | 3 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~12 |  |  | ~95000 | ~5000 |  | Duet credit |  | approved |
+| 21-academy-full |  |  | Opus brief sharpening | claude-opus-5-5 | 2026-12-18 11:33 UTC (logged) | ~7 |  |  | ~3500000 | ~12000 |  | Duet credit |  | builder notes added to BRIEF.md |
+| 21-academy-full | 1 |  | Opus reviewer | claude-opus-5-5 |  | 45 | ~2049 |  | ~1600000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
+| 21-academy-full | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 12:26 UTC | 90 | 0.1 |  | 87605313 | 302500 | 0.5284 | DeepSeek API | 1.0568 | stopped (exit code 124) |
+| 21-academy-full | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 13:57 UTC | 52 | 0.1 |  | 39647819 | 176520 | 0.2875 | DeepSeek API | 0.5749 | finished; checks FAILED |
+| 21-academy-full | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 14:51 UTC | 39 | 0.3 |  | 43673990 | 239129 | 0.3404 | DeepSeek API | 0.6808 | finished; checks FAILED |
+| 21-academy-full | 1 | 1 | checks |  | 2026-12-18 15:30 UTC | 19 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 21-academy-full | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-18 15:50 UTC | 36 | 0.1 | 15 | 16440719 | 100416 | 0.1381 | DeepSeek API | 0.2763 | finished |
+| 21-academy-full | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-18 16:28 UTC | 4 | 0.1 | 44 | 3530673 | 44258 | 0.0592 | DeepSeek API | 0.1185 | finished |
+| 21-academy-full | 1 | 2 | checks |  | 2026-12-18 16:33 UTC | 20 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 21-academy-full | 2 |  | Opus reviewer | claude-opus-5-5 |  | 15 | ~0 |  | ~180000 | ~12000 |  | Duet credit |  | CHANGES REQUIRED |
+| 21-academy-full | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 04:16 | 50 | ~0 | 0 | ~1300000 | ~35000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 21-academy-full | 3 |  | Opus reviewer | claude-opus-5-5 |  | 5 | ~0 |  | ~150000 | ~4000 |  | Duet credit |  | CHANGES REQUIRED |
+| 21-academy-full | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 04:21 |  |  | 0 |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
+| 21-academy-full | 4 |  | Opus reviewer | claude-opus-5-5 |  | 4 | ~0 |  | ~45000 | ~3000 |  | Duet credit |  | APPROVED |
+| 21-academy-full | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 04:41 | 30 | ~0 | 0 | ~400000 | ~8000 |  | Duet credit |  | fix of round 3, recorded as this round |
+| 21-word-list-fix | 1 |  | Opus helper (fix + 2 review fixes) | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~75 |  |  | ~5500000 | ~110000 |  | Duet credit |  | word list fixed, merged |
+| 21-word-list-fix | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~4 |  |  | ~200000 | ~8000 |  | Duet credit |  | changes-required |
+| 21-word-list-fix | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~9 |  |  | ~205000 | ~8000 |  | Duet credit |  | changes-required, fixed |
+| 22-skills | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-20 07:47 UTC | 61 | 0.1 |  | 95675601 | 349930 | 0.5502 | DeepSeek API | 1.1004 | finished |
+| 22-skills | 1 | 1 | checks |  | 2026-12-20 09:55 UTC |  | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | running |
+| 22-skills+24-global-search |  |  | Opus brief sharpening | claude-opus-5-5 | 2026-12-20 04:15 UTC (logged) | ~25 |  |  | ~4500000 | ~25000 |  | Duet credit |  | builder notes added to both BRIEF.md files |
+| 22-skills+24-global-search |  |  | Opus brief recheck after 21/23 merged | claude-opus-5-5 | 2026-12-20 05:36 UTC (logged) | ~6 |  |  | ~1000000 | ~6000 |  | Duet credit |  | recheck notes added to both BRIEF.md files |
+| 23-regional | 1 |  | Opus reviewer | claude-opus-5-5 |  | 45 | ~2113 |  | ~650000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
+| 23-regional | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 12:32 UTC | 71 | 0.1 |  | 94991477 | 316936 | 0.5578 | DeepSeek API | 1.1156 | finished; checks FAILED |
+| 23-regional | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 13:45 UTC | 53 | 0.1 |  | 51661704 | 240679 | 0.3568 | DeepSeek API | 0.7137 | finished; checks FAILED |
+| 23-regional | 1 | 1 | checks |  | 2026-12-18 14:38 UTC | 20 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 23-regional | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-18 15:00 UTC | 29 | 0.1 | 21 | 6326646 | 40197 | 0.0650 | DeepSeek API | 0.1300 | finished |
+| 23-regional | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-18 15:30 UTC | 3 | 0.2 | 74 | 1914047 | 24475 | 0.0403 | DeepSeek API | 0.0806 | finished |
+| 23-regional | 1 | 2 | checks |  | 2026-12-18 15:34 UTC | 17 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 23-regional | 2 |  | Opus reviewer | claude-opus-5-5 |  | 6 | ~0 |  | ~120000 | ~8000 |  | Duet credit |  | APPROVED |
+| 23-regional | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 04:48 | 65 | ~0 | 3 | ~6000000 | ~100000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 23-regional | 3 |  | Opus reviewer | claude-opus-5-5 |  | 1 | ~2 |  | ~45000 | ~4000 |  | Duet credit |  | APPROVED |
+| 23-regional | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 05:21 |  |  | 0 |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
+| 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~194 |  | ~250000 | ~6000 |  | Duet credit |  | CHANGES REQUIRED |
+| 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 0.1 |  | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
+| 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 21:18 UTC | 30 | 0.1 |  | 24014851 | 130899 | 0.1852 | DeepSeek API | 0.3704 | finished; checks FAILED |
+| 29-fix-library | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 21:50 UTC | 28 | 0.4 |  | 20714662 | 163519 | 0.2018 | DeepSeek API | 0.4037 | finished; checks FAILED |
+| 29-fix-library | 1 | 1 | checks |  | 2026-12-17 22:18 UTC | 22 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 29-fix-library | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 22:41 UTC | 20 | 0.1 |  | 3666717 | 37218 | 0.0488 | DeepSeek API | 0.0975 | finished; checks PASSED |
+| 29-fix-library | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 23:02 UTC | 4 | 0.0 |  | 748419 | 32400 | 0.0328 | DeepSeek API | 0.0656 | finished; checks PASSED |
+| 29-fix-library | 1 | 2 | checks |  | 2026-12-17 23:06 UTC | 19 | 0.3 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 29-fix-library | 1 | 2 (fresh pass) | fresh tester | deepseek/deepseek-flash | 2026-12-17 23:28 UTC | 35 | 0.0 |  | 24723569 | 134927 | 0.1991 | DeepSeek API | 0.3982 | finished; checks FAILED |
+| 29-fix-library | 1 | 2 (fresh pass) | checks |  | 2026-12-18 00:03 UTC | 21 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 29-fix-library | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-18 00:25 UTC | 27 | 0.3 | 6 | 6347887 | 54402 | 0.0730 | DeepSeek API | 0.1459 | finished |
+| 29-fix-library | 1 | 3 | fresh tester | deepseek/deepseek-flash | 2026-12-18 00:54 UTC | 4 | 0.1 | 93 | 974529 | 27293 | 0.0337 | DeepSeek API | 0.0674 | finished |
+| 29-fix-library | 1 | 3 | checks |  | 2026-12-18 00:58 UTC | 19 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 29-fix-library | 2 |  | Opus reviewer | claude-opus-5-5 |  | ~35 | ~0 |  | ~420000 | ~12000 |  | Duet credit |  | APPROVED |
+| 29-fix-library | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-18 05:13 | ~25 | ~4 | 11 | ~400000 | ~15000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 30-lessons-automotive-1-2 | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 08:49 PC time | 36 |  |  |  |  |  | Gemini plan |  | finished |
+| 30-lessons-automotive-1-2 | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 10:28 PC time | 15 |  |  |  |  |  | Gemini plan |  | stopped (exit code 3) |
+| 30-lessons-automotive-1-2 | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 30-lessons-automotive-1-2 | 3 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 13:29 UTC | 1 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 30-lessons-automotive-1-2 | 3 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 13:31 UTC | 19 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 30-lessons-automotive-1-2 | 3 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 14:13 PC time | 18 |  |  |  |  |  | Gemini plan |  | finished |
+| 30-lessons-automotive-1-2 | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 30-lessons-automotive-1-2 | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 14:13 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
+| 32-lessons-plumbing-1-2 | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 08:50 PC time | 31 |  |  |  |  |  | Gemini plan |  | finished |
+| 32-lessons-plumbing-1-2 | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 32-lessons-plumbing-1-2 | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 09:32 PC time | 2 |  |  |  |  |  | Gemini plan |  | finished |
+| 32-lessons-plumbing-1-2 | 3 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 10:27 PC time | 16 |  |  |  |  |  | Gemini plan |  | stopped (exit code 3) |
+| 32-lessons-plumbing-1-2 | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 32-lessons-plumbing-1-2 | 4 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 13:29 UTC | 6 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 32-lessons-plumbing-1-2 | 4 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 13:36 UTC | 23 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 32-lessons-plumbing-1-2 | 4 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 14:14 PC time | 17 |  |  |  |  |  | Gemini plan |  | finished |
+| 32-lessons-plumbing-1-2 | 5 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 32-lessons-plumbing-1-2 | 5 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 19:35 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 4, recorded as this round |
+| 59-lesson-kit | 1 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:19 UTC | 19 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 59-lesson-kit | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 59-lesson-kit | 2 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:44 UTC | 1 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 59-lesson-kit | 3 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 23:01 UTC | 9 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 59-lesson-kit | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 59-lesson-kit | 4 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 23:25 UTC | 12 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 59-lesson-kit | 5 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 59-lesson-kit | 5 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 02:08 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 4, recorded as this round |
+| 60-arabic-font | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 60-arabic-font | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 10:36 UTC | 1 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 61-font-choice | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 12:28 UTC | 36 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 61-font-choice | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 61-font-choice | 2 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 18:09 UTC | 13 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 61-font-choice | 3 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 61-font-choice | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 22:09 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
+| 62-lesson-media | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 13:30 UTC | 42 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 62-lesson-media | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 14:13 UTC | 31 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 62-lesson-media | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 62-lesson-media | 2 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 18:08 UTC | 41 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 62-lesson-media | 2 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 18:50 UTC | 26 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 62-lesson-media | 2 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 19:25 UTC | 11 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 62-lesson-media | 2 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 19:38 UTC | 19 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 62-lesson-media | 2 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 20:04 UTC | 10 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 62-lesson-media | 2 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-15 20:15 UTC | 16 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 63-lesson-editor | 1 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
+| 63-lesson-editor | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-15 23:54 UTC | 46 |  |  |  |  |  | OpenCode Go plan |  | stopped (exit code 124) |
+| 63-lesson-editor | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 00:40 UTC | 46 |  |  |  |  |  | OpenCode Go plan |  | stopped (exit code 124) |
+| 63-lesson-editor | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 01:27 UTC | 45 |  |  |  |  |  | OpenCode Go plan |  | stopped (exit code 124) |
+| 63-lesson-editor | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 02:13 UTC | 37 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 63-lesson-editor | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-16 02:51 UTC | 44 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 63-lesson-editor | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 03:45 UTC | 19 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 63-lesson-editor | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-16 04:05 UTC | 25 |  |  |  |  |  | OpenCode Go plan |  | finished; checks FAILED |
+| 63-lesson-editor | 1 | 2 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-16 04:42 UTC | 15 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 63-lesson-editor | 1 | 2 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-16 04:58 UTC | 25 |  |  |  |  |  | OpenCode Go plan |  | finished |
+| 63-lesson-editor | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
+| 63-lesson-editor | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 06:02 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 1, recorded as this round |
+| 65-lesson-picture-slots | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~30 | ~0 |  | ~2400000 | ~25000 |  | Duet credit |  | APPROVED |
+| 65-lesson-picture-slots | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 15:12 UTC | 16 | 0.0 |  | 10616448 | 79929 | 0.1287 | DeepSeek API | 0.2575 | finished; checks FAILED |
+| 65-lesson-picture-slots | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 15:29 UTC | 14 | 0.0 |  | 12463103 | 109198 | 0.1523 | DeepSeek API | 0.3047 | finished; checks FAILED |
+| 65-lesson-picture-slots | 1 | 1 | checks |  | 2026-12-17 15:43 UTC | 12 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 65-lesson-picture-slots | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 15:56 UTC | 23 | 0.0 | 0 | 5562061 | 32008 | 0.0586 | DeepSeek API | 0.1172 | finished; checks PASSED |
+| 65-lesson-picture-slots | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 16:21 UTC | 1 | 0.1 |  | 694918 | 7928 | 0.0175 | DeepSeek API | 0.0351 | finished; checks PASSED |
+| 65-lesson-picture-slots | 1 | 2 | checks |  | 2026-12-17 16:23 UTC | 16 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| 65-lesson-picture-slots | 1 | 2 (fresh pass) | tester | deepseek/deepseek-flash | 2026-12-17 16:41 UTC | 13 | 0.1 | 51 | 7414628 | 74808 | 0.1007 | DeepSeek API | 0.2013 | finished |
+| 65-lesson-picture-slots | 1 | 2 (fresh pass) | checks |  | 2026-12-17 16:54 UTC | 13 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
+| canada-911-note | 1 |  | Opus helper (Canada note, checks, merge) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~45 |  |  | ~1500000 | ~25000 |  | Duet credit |  | Canada 9-1-1 note merged; Jordan 199 held (no source that opens from GitHub) |
+| canada-911-note | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~1 |  |  | ~150000 | ~3000 |  | Duet credit |  | approved, 2 wording fixes |
+| codespaces-setup | 1 |  | Opus helper (setup, tests, merge) | claude-opus-5-5 | 2026-12-18 16:50 UTC (logged) | ~40 |  |  | ~2500000 | ~30000 |  | Duet credit |  | Codespaces auto setup merged; real dev container ready in ~70 s; full checks incl. all browser tests passed |
+| codespaces-setup | 1 |  | Opus reviewer (2 fresh reviews) | claude-opus-5-5 | 2026-12-18 16:50 UTC (logged) | ~6 |  |  | ~310000 | ~10000 |  | Duet credit |  | 5 fixes asked, then approved |
+| emergency-links-fix | 1 |  | Opus helper (fix, checks, merge) | claude-opus-5-5 | 2026-12-18 14:27 UTC (logged) | ~40 |  |  | ~2000000 | ~30000 |  | Duet credit |  | 4 emergency links replaced, merged |
+| emergency-links-fix | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:27 UTC (logged) | ~2 |  |  | ~160000 | ~5000 |  | Duet credit |  | approved |
+| mistakes-gate-habits-audit | 1 |  | Opus helper (build + audit + 2 review fixes) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~50 |  |  | ~9000000 | ~180000 |  | Duet credit |  | gate, habit checks and audit merged |
+| mistakes-gate-habits-audit | 1 |  | Opus reviewer (3 fresh reviews) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~8 |  |  | ~595000 | ~25000 |  | Duet credit |  | 2 rounds of changes, then approved |
+| quality-rules-briefs-22-24 | 1 |  | Opus helper (3 quality rules: checklist, mistakes list, briefs 22 and 24) | claude-opus-5-5 | 2026-12-20 07:40 UTC (logged) | ~12 |  |  | ~1100000 | ~15000 |  | Duet credit |  | rules and 7 checked links added to main |

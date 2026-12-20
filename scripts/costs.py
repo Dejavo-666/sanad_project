@@ -23,6 +23,11 @@ Where the numbers come from:
   (fixer) to the run's start. The start is started= on the Run usage line when given, else its end (the commit that
   added REVIEW.md, or the fix round's RUN.log) minus its minutes, an estimate shown with ~. In a shallow clone, or
   with no minutes and no started=, an Opus wait is left empty.
+- Tests written in a round (the owner's request of 20 December 2026), column tests_added: new it()/test() cases (added
+  minus removed, per file) in the round's own commit (the "Commit:" line of its CHANGES.md) against its parent, in the
+  product's test files. Those under tests/unit/senior/<task>/ are the senior tester's (on the round's last tester row);
+  the rest are the worker's (on its last worker row), or the Opus fixer's in a round made by the reviewer. Empty when
+  the round has no commit yet (still running) or its commit is not in this repository (rounds before 17 December 2026).
 
 tokens_in = fresh input + cached input; tokens_out = output + reasoning. cost_usd is what the provider charged;
 a plan that reports no price (OpenCode Go, Gemini, Claude plan, Duet credit) leaves it empty and names the plan in
@@ -39,7 +44,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 COLS = ["task", "round", "attempt", "role", "model", "started", "minutes", "tokens_in", "tokens_out",
-        "cache_read", "cost_usd", "paid_by", "list_price_usd", "result", "source", "queue_min"]
+        "cache_read", "cost_usd", "paid_by", "list_price_usd", "result", "source", "queue_min", "tests_added"]
 JOB_COLS = ["run_id", "branch", "job", "created", "started", "completed", "result"]
 
 # DeepSeek list prices per 1M tokens (api-docs.deepseek.com pricing, checked 17 Dec 2026): input cache miss, cache hit, output.
@@ -332,6 +337,61 @@ def add_claude_waits(rows, pdir, repo):
             r["queue_min"] = f"{est}{max(0.0, (start - ready).total_seconds()) / 60:.0f}"
 
 
+TEST_CASE = re.compile(r"^[+-]\s*(?:it|test)(?:\.(?:only|skip|fixme|todo|concurrent))?\s*\(")
+
+
+def round_tests(repo, product, task, commit):
+    """(worker or fixer tests, tester tests) added by one round's commit, or None if the commit is not here."""
+    if not commit or subprocess.run(["git", "cat-file", "-e", f"{commit}^{{commit}}"], cwd=repo, capture_output=True).returncode:
+        return None
+    parents = git("rev-list", "--parents", "-n1", commit, cwd=repo).split()[1:]
+    if not parents:
+        return None
+    files = git("diff", "--name-only", parents[0], commit, "--", product, cwd=repo).split("\n")
+    if len(parents) > 1:  # a merge with main: only files that are not just main's version
+        own = set(git("diff", "--name-only", parents[1], commit, "--", product, cwd=repo).split("\n"))
+        files = [f for f in files if f in own]
+    senior = f"{product}/tests/unit/senior/{task}/"
+    worker = tester = 0
+    for f in files:
+        if not f or not (f.startswith(f"{product}/tests/") or re.search(r"\.(test|spec)\.[cm]?[jt]sx?$", f)):
+            continue
+        n = 0
+        for line in git("diff", "-U0", parents[0], commit, "--", f, cwd=repo).splitlines():
+            if not line.startswith(("+++", "---")) and TEST_CASE.match(line):
+                n += 1 if line[0] == "+" else -1
+        if f.startswith(senior):
+            tester += max(0, n)
+        else:
+            worker += max(0, n)
+    return worker, tester
+
+
+def add_tests(rows, pdir, repo):
+    product = str((pdir / "product").resolve().relative_to(repo.resolve()))
+    for tdir in sorted(p for p in (pdir / "tasks").iterdir() if p.is_dir()):
+        for rdir in tdir.glob("round-*"):
+            ch = rdir / "CHANGES.md"
+            m = re.search(r"Commit: `([0-9a-f]{7,40})`", ch.read_text(errors="replace")) if ch.exists() else None
+            counts = round_tests(repo, product, tdir.name, m.group(1) if m else "")
+            if counts is None:
+                continue
+            rnd = rdir.name.split("-")[1]
+            mine = [r for r in rows if r["task"] == tdir.name and r["round"] == rnd]
+            fixer = [r for r in mine if r["role"] == "Opus fixer"]
+            workers = [r for r in mine if r["role"].startswith("worker")]
+            testers = [r for r in mine if r["role"] in ("tester", "fresh tester")]
+            if fixer:
+                fixer[-1]["tests_added"] = str(counts[0] + counts[1])
+                continue
+            if workers:
+                workers[-1]["tests_added"] = str(counts[0])
+            if testers:
+                testers[-1]["tests_added"] = str(counts[1])
+            elif workers and counts[1]:
+                workers[-1]["tests_added"] = str(counts[0] + counts[1])
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     pdir = Path(sys.argv[1])
@@ -371,6 +431,8 @@ def main():
                     rows.append(r | {"source": r["source"] or "CLAUDE-RUNS.csv"})
     add_job_times(rows, github_jobs(pdir, repo, fetch), {p.name for p in (pdir / "tasks").iterdir() if p.is_dir()})
     add_claude_waits(rows, pdir, repo)
+    rows.sort(key=lambda r: (r["task"], int(r["round"] or 0), r["started"]))
+    add_tests(rows, pdir, repo)
     # Empty restarts (a run that stopped at once, 0 tokens) add nothing but noise: keep them, they show stalls.
     rows.sort(key=lambda r: (r["task"], int(r["round"] or 0), r["started"]))
 
@@ -395,13 +457,19 @@ def main():
            "queued (once the jobs it needs ended) to starting; for Opus reviews and fixes, from the round being ready (review",
            "request, or the review asking for changes) to the start, ~ when the start is worked out from the end and minutes.",
            "Empty where it cannot be measured (rounds on the owner's computer, Opus runs with no minutes). The \"checks\" rows",
-           "are the full checks job on GitHub (whole suite plus all browser tests).", "", "## Totals per task", "",
+           "are the full checks job on GitHub (whole suite plus all browser tests). \"Tests\" counts new it()/test() cases",
+           "in the round's own commit: the senior tester's (tests/unit/senior/<task>/), the worker's (the rest), or the Opus",
+           "fixer's in a round made by the reviewer. Empty for rounds still running or older than this repository.",
+           "", "## Totals per task", "",
            "| Task | Runs | Tokens in | Tokens out | Cost charged ($) | DeepSeek list price ($) | Minutes | Checks minutes "
-           "| Queue wait (min) | Paid by |",
-           "|---|---|---|---|---|---|---|---|---|---|"]
+           "| Queue wait (min) | Worker tests | Tester tests | Fixer tests | Paid by |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     tasks = {}
     for r in rows:
-        t = tasks.setdefault(r["task"], [0, 0, 0, 0.0, 0.0, 0, set(), 0, 0.0])
+        t = tasks.setdefault(r["task"], [0, 0, 0, 0.0, 0.0, 0, set(), 0, 0.0, 0, 0, 0])
+        if r["tests_added"]:
+            k = 9 if r["role"].startswith("worker") else 10 if "tester" in r["role"] else 11
+            t[k] += int(num(r["tests_added"]))
         t[0] += 1; t[1] += int(num(r["tokens_in"])); t[2] += int(num(r["tokens_out"]))
         t[3] += num(r["cost_usd"]); t[4] += num(r["list_price_usd"]); t[5] += int(num(r["minutes"]))
         if r["role"] == "checks":
@@ -410,14 +478,14 @@ def main():
         if r["paid_by"]:
             t[6].add(r["paid_by"])
     for task, t in tasks.items():
-        out.append(f"| {task} | {t[0]} | {t[1]:,} | {t[2]:,} | {t[3]:.2f} | {t[4]:.2f} | {t[5]} | {t[7]} | {t[8]:.0f} "
+        out.append(f"| {task} | {t[0]} | {t[1]:,} | {t[2]:,} | {t[3]:.2f} | {t[4]:.2f} | {t[5]} | {t[7]} | {t[8]:.0f} | {t[9]} | {t[10]} | {t[11]} "
                    f"| {', '.join(sorted(t[6]))} |")
     out += ["", "## Every run", "",
-            "| Task | Round | Attempt | Role | Model | Started | Min | Wait (min) | Tokens in | Tokens out | Cost ($) | Paid by "
-            "| List price ($) | Result |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            "| Task | Round | Attempt | Role | Model | Started | Min | Wait (min) | Tests | Tokens in | Tokens out | Cost ($) | Paid by "
+            "| List price ($) | Result |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         out.append(f'| {r["task"]} | {r["round"]} | {r["attempt"]} | {r["role"]} | {r["model"]} | {r["started"]} | '
-                   f'{r["minutes"]} | {r["queue_min"]} | {r["tokens_in"]} | {r["tokens_out"]} | {r["cost_usd"]} | {r["paid_by"]} | '
+                   f'{r["minutes"]} | {r["queue_min"]} | {r["tests_added"]} | {r["tokens_in"]} | {r["tokens_out"]} | {r["cost_usd"]} | {r["paid_by"]} | '
                    f'{r["list_price_usd"]} | {r["result"]} |')
     (pdir / "COSTS.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Costs: {len(rows)} runs written to {pdir.name}/COSTS.csv and COSTS.md")
