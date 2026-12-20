@@ -153,33 +153,33 @@
       "question": "A booster pump turns on and off every second while a single bathroom tap runs softly, and the gauge needle plunges immediately between start and stop. What is the likeliest fault?",
       "options": [
         "A partly scaled spout aerator restricting water leaving the kitchen basin",
-        "A clean stainless Y-strainer installed correctly ahead of the tank valve",
-        "A waterlogged vessel that lost its air cushion",
-        "An extra pipe support clip fastened tightly along the indoor discharge line"
+        "A pressure switch set too high for the size of the pump",
+        "A suction pipe slightly longer than the pump manual suggests",
+        "A waterlogged expansion vessel that has lost its air cushion"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Without a compressible air cushion inside the expansion vessel, even a tiny flow drops pressure instantly and makes the switch chatter on and off."
     },
     {
       "id": "q2",
       "question": "Why can even a tiny pinhole leak at a suction-side union keep a pump above a tank from priming even though no water sprays outward?",
       "options": [
+        "Because the leak lets water drip out and slowly empty the casing",
         "Because negative suction pressure pulls outside air inward and breaks prime",
-        "Because suction lines carry boiling steam that seals rubber rings open",
-        "Because municipal mains water flows backward through the roof vent stack",
-        "Because the pressure switch shuts off whenever a dry union feels cool"
+        "Because the pinhole lowers the pump's power until it cannot lift water",
+        "It cannot; a leak too small to spray has no effect on priming"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "On the suction side below atmospheric pressure, a gap sucks air in rather than spraying water out, airlocking the impeller."
     },
     {
       "id": "q3",
       "question": "What happens to a pump's mechanical shaft seal if the motor spins continuously while airlocked and unprimed?",
       "options": [
-        "It cleans mineral scale away automatically and doubles the pump lifespan",
+        "Nothing, as long as the motor casing itself does not get too hot",
         "It seals tighter against the spinning shaft to restore lost line pressure",
-        "It loses cooling water, overheats, and starts leaking",
-        "It shifts the expansion vessel air cushion forward into the cold taps"
+        "It loses its cooling water, overheats quickly, and soon starts to leak",
+        "It wears very slowly, so hours of dry running cause no harm"
       ],
       "answer": 2,
       "explanation": "Pumped water cools and lubricates the precision seal faces; running dry scores or cracks them within minutes, causing shaft leaks."
@@ -201,11 +201,11 @@
       "question": "When is it appropriate for a qualified technician to check and adjust the air pre-charge inside an expansion vessel?",
       "options": [
         "By adding short bursts of air with taps closed until cycling sounds quieter",
-        "While the booster pump is running steadily at full discharge line pressure",
         "With power off, water isolated, and the vessel fully drained per the manual",
-        "Right after removing the check valve permanently from the suction pipe"
+        "While the booster pump is running steadily at full discharge line pressure",
+        "At any time, since the air charge does not depend on the water level"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "An accurate pre-charge reading requires zero water pressure on the bladder side; always isolate power/water, drain down, and follow the manual."
     }
   ]

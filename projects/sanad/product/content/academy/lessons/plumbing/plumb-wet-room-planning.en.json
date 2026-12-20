@@ -178,24 +178,24 @@
       "id": "q1",
       "question": "Why is grouping bathroom and kitchen supply shut-offs into an accessible manifold box better than hiding a single valve under the whole house?",
       "options": [
-        "Central headers allow buried pipes to cross safely at diagonal wall angles",
+        "A manifold box lowers the risk of leaks by using thicker pipes",
         "Manifold boxes double municipal mains pressure automatically on top floors",
-        "Manifold panels eliminate any need for P-traps under basins or showers",
-        "Repairs in one room leave water running normally to the rest of the home"
+        "Repairs in one room leave water running normally to the rest of the home",
+        "A manifold box lets each room have its own water meter reading"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Dedicated zone isolation stops only the affected fixture or wet room, letting households keep using other bathrooms and kitchens during repairs."
     },
     {
       "id": "q2",
       "question": "Why should installers run concealed supply pipes strictly vertically and horizontally rather than taking diagonal shortcuts across a wall?",
       "options": [
-        "Diagonal plastic pipes burst immediately when warm soapy water flows inside",
         "Predictable straight paths reduce the risk of future screws hitting pipes",
+        "Straight runs use noticeably less pipe than any diagonal shortcut would need",
         "Water slows dramatically inside slanted tubes under municipal pressure",
-        "Diagonal paths cause sewer odours to rise backward out of cold aerators"
+        "Pipes laid diagonally cannot be pressure tested properly"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Orthogonal runs make hidden pipe routes predictable when owners or tradespeople later drill walls to mount shelves, rails, or cabinets."
     },
     {
@@ -214,9 +214,9 @@
       "id": "q4",
       "question": "Why are pipes passing directly through concrete or masonry walls placed inside a protective outer sleeve?",
       "options": [
-        "To let rainwater enter freely inside the wall cavity around the joint",
+        "To hold the pipe rigidly so it can never move inside the wall",
         "To cushion thermal movement and shield pipe walls from harsh abrasion",
-        "To increase hot-water temperature along the path toward bathroom mixers",
+        "To make the wall waterproof around the pipe without any sealant",
         "To hide loose threaded joints so they never require pressure testing"
       ],
       "answer": 1,
@@ -226,12 +226,12 @@
       "id": "q5",
       "question": "Before allowing builders to cut deep horizontal channels into a masonry wall for new wet-room plumbing, what check must happen first?",
       "options": [
-        "Removing every local angle valve to lighten the weight on the wall",
-        "Checking whether the bathroom floor drain smells dry after two days",
-        "Running hot water at full flow through the adjacent kitchen basin tap",
-        "Confirming with a qualified builder or engineer that structure stays safe"
+        "Confirming with a qualified builder or engineer that structure stays safe",
+        "Checking that the new pipes will fit inside the planned channel",
+        "Asking the tiler which wall will be easiest to cut",
+        "Marking the channel with a spirit level so that it runs perfectly straight along the wall"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Unplanned deep chasing weakens load-bearing walls and structural columns; always verify structural limits before cutting masonry."
     }
   ]

@@ -185,36 +185,36 @@
       "id": "q1",
       "question": "Every cold tap in the house gives strong flow, including the kitchen and upstairs bath, yet every hot tap runs weakly. Where does the restriction most likely lie?",
       "options": [
-        "Along the hot feed side, such as the heater valve",
         "Inside the whole-home water meter or street isolation valve",
         "Inside the spout aerator screen mounted on the kitchen basin tap",
+        "Somewhere on the hot side, such as a part-closed heater valve or outlet",
         "Inside the rubber diaphragm of the main cold booster expansion vessel"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Strong flow at all cold taps clears the shared cold supply and pump; weak flow across every hot tap points to the shared hot circuit or heater."
     },
     {
       "id": "q2",
       "question": "What happens to a domestic booster system when its one-way check valve wears out and stops sealing cleanly?",
       "options": [
-        "The expansion vessel fills completely with hot air and prevents taps flowing",
-        "Tap water changes colour quickly as sediment enters from the discharge pipe",
         "Pressurised water leaks backward toward the tank, making the pump restart repeatedly",
-        "The pressure switch locks permanently open and floods the bathroom ceiling"
+        "The pump runs non-stop because it can no longer sense the pressure it was set to reach",
+        "Pressure at the taps rises sharply because nothing holds it back",
+        "The pump stops completely and will not start until it is reset by hand"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "A weeping check valve lets line pressure bleed backward when taps are shut, forcing the pressure switch to trigger repeated short pump runs."
     },
     {
       "id": "q3",
       "question": "Why does a booster pump setup include an expansion vessel alongside the pressure switch?",
       "options": [
-        "It stores a cushioned reserve of water so small draws do not start the motor constantly",
         "It filters dissolved calcium out of hard water before it enters bathroom mixers",
-        "It heats incoming tank water slightly to stop cold pipes sweating indoors",
-        "It replaces the main shut-off valve so technicians never have to isolate supply"
+        "It cools the pump motor by keeping water moving around its casing",
+        "It catches sediment so grit does not reach the pressure switch",
+        "It stores a cushioned reserve of water so small draws do not start the motor constantly"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The compressed air cushion behind the vessel diaphragm absorbs brief draws and minor pressure changes, preventing excessive rapid motor cycling."
     },
     {
@@ -222,11 +222,11 @@
       "question": "Which observation points most clearly to a shared sediment pre-filter or half-closed main valve rather than a single clogged aerator?",
       "options": [
         "One bathroom basin sputters while the tub next to it delivers strong flow",
-        "Only the upstairs cold tap drops slightly when a second shower opens",
         "Every tap, shower, and garden hose drops together across the whole home",
+        "Only the upstairs cold tap drops slightly when a second shower opens",
         "The kitchen spray head dribbles while its side tap pours a steady jet"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "A home-wide simultaneous flow drop directs attention to upstream shared items such as main valves, tank level, pre-filters, or the pump itself."
     },
     {
@@ -236,7 +236,7 @@
         "In the manufacturer manual and rating plate for that pump and vessel model",
         "By guessing a tight spring turn until the highest shower feels firm enough",
         "By copying the dial reading seen on a neighbour's completely different pump",
-        "From the markings stamped on the plastic drain pipe beneath the laundry sink"
+        "From a general figure printed in any plumbing store catalogue"
       ],
       "answer": 0,
       "explanation": "Cut-in, cut-out, and vessel pre-charge settings vary by pump model, pipe rating, and building height; always follow manufacturer documentation."

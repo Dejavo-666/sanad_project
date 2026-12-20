@@ -180,10 +180,10 @@
       "id": "q1",
       "question": "Why should you remove the P-trap and feed a hand drum auger directly into the open wall stub instead of pushing it through the sink strainer and trap?",
       "options": [
-        "So the auger thumbscrew can remain loose throughout the whole clearing run",
-        "So the curved P-trap stays dry and fills with air from the roof vent",
-        "So soapy water stays inside the basin bowl while the crank turns backward",
-        "So the cable skips tight trap bends that snag or crack"
+        "So the auger reaches the main sewer without being fed out as far",
+        "Because a drum auger only turns properly when it starts inside a wall pipe",
+        "So the basin can still be used while the cable is in the drain",
+        "So the cable avoids the trap's tight bends, where it can snag or crack it"
       ],
       "answer": 3,
       "explanation": "Direct entry through the wall stub protects delicate trap bends and gives much better control and feel right inside the branch pipe."
@@ -193,11 +193,11 @@
       "question": "A tenant poured liquid caustic drain opener down a slow kitchen sink yesterday and it is still standing full. What MUST you do regarding a hand auger?",
       "options": [
         "Run the auger faster so spinning flushes chemical liquid down into the sewer",
-        "Do not insert an auger; warn any plumber because splashes burn skin and eyes",
         "Pour hot vinegar over the standing cleaner to turn it into safe clear water",
+        "Do not insert an auger; warn any plumber because splashes burn skin and eyes",
         "Push the cable downward blindly without removing the plastic P-trap nuts"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Lingering caustic chemicals inside a standing drain splash aggressively when agitated by a rotating cable, causing severe chemical burns."
     },
     {
@@ -205,35 +205,35 @@
       "question": "While feeding a hand auger patiently into a bathroom branch pipe, you suddenly hit a sharp, hard, unyielding stop with no spongy give at all. What is the safest response?",
       "options": [
         "Attach a cordless power drill to push steadily through the solid obstruction",
+        "Stop forcing, retract gently, and assess whether it is a rigid tee or sewer issue",
         "Lean harder on the drum crank until you hear a sharp snap ahead",
-        "Release three metres of loose slack cable and whip it rapidly back and forth",
-        "Stop forcing, retract gently, and assess whether it is a rigid tee or sewer issue"
+        "Release three metres of loose slack cable and whip it rapidly back and forth"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Hard unyielding knocks often mark a rigid tee, tight bend, collapsed joint, or root mass; forcing risks breaking concealed pipes or kinking the cable."
     },
     {
       "id": "q4",
       "question": "When using a manual drum auger correctly, why do you pull out only a short section of cable and tighten the thumbscrew lock before cranking?",
       "options": [
-        "To keep the steel coil spinning backward inside the PVC horizontal pipe",
         "To transmit turning force smoothly and stop loose cable kinking or whipping",
+        "To let the cable spin freely while you push the drum forward",
         "To let the flexible cable reach down into the street sewer in one single push",
-        "To seal sewer odours completely behind the rubber knob of the auger body"
+        "To stop the cable turning at all so it slides in more easily"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Short locked advances maintain steady control and prevent long unsupported lengths from twisting violently or damaging hands and cabinets."
     },
     {
       "id": "q5",
       "question": "You find that a slow sink, shower floor drain, and downstairs toilet all back up together whenever laundry drains. Should you reach for a small hand sink auger?",
       "options": [
-        "No—unscrew every toilet pan bolt indoors to inspect beneath the porcelain",
+        "No—pour drain cleaner into each fixture and wait overnight",
         "Yes—feed the sink auger farther down until the upstairs basin drains clear",
-        "Yes—block the floor drain grate with tape so pressure forces the clog open",
-        "No—multiple fixtures backing up indicate a main-line fault needing a specialist"
+        "No—multiple fixtures backing up indicate a main-line fault needing a specialist",
+        "Yes—block the floor drain grate with tape so pressure forces the clog open"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Simultaneous backup across multiple fixtures points past any individual branch line into the main drain, requiring professional inspection and clearing."
     }
   ]

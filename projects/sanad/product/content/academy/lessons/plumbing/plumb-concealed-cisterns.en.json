@@ -163,20 +163,20 @@
       "question": "A wall-hung toilet with a concealed cistern trickles clear water continuously down the back inside the ceramic bowl, while the bathroom tiles and floor stay bone dry. What does this usually mean?",
       "options": [
         "The structural steel carrier frame behind the wall has snapped loose",
-        "An accessible internal fill valve or flush seal needs cleaning or replacement",
         "The rear rubber waste pipe behind the tiles has cracked right through",
+        "An accessible internal fill valve or flush seal needs cleaning or replacement",
         "Bathroom tiles must be removed immediately to reach the hidden tank"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Continuous trickling confined inside the bowl points to the fill valve or flush-basket seal, both removable directly through the flush plate opening."
     },
     {
       "id": "q2",
       "question": "Why should you photograph moulded reference codes inside a concealed cistern before visiting a plumbing supplier for spare seals?",
       "options": [
-        "Because concealed flush plates never contain plastic clips or push rods",
-        "Because merchants require a tile photo to calculate main sewer pipe slope",
-        "Because exposed ceramic tanks always share the exact same flush basket ring",
+        "Because the outer flush plate design is enough to identify the part",
+        "Because any universal seal from the shop fits all concealed cisterns",
+        "Because suppliers ask for proof that the cistern is still under its original warranty",
         "Because spare valves and seals are specific to each maker and model generation"
       ],
       "answer": 3,
@@ -186,12 +186,12 @@
       "id": "q3",
       "question": "After removing the flush plate, mounting frame, and splash guard, what MUST you do before unclipping the braided hose or lifting out the fill valve?",
       "options": [
-        "Pour acidic descaler into the tank to dissolve mineral dust overnight",
         "Close the internal shut-off valve and flush once to lower water level",
+        "Pour acidic descaler into the tank to dissolve mineral dust overnight",
         "Loosen the rear steel wall-hung pan bolts to relieve tank pressure",
-        "Slide the decorative flush actuator plate half back onto its hooks"
+        "Unclip the braided hose first so the tank drains itself out"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Closing the internal isolation valve stops mains water flooding out through the wall opening once the flexible supply hose or fill valve is released."
     },
     {
@@ -199,23 +199,23 @@
       "question": "Which symptom points to a concealed frame or rear pan-connector leak rather than a simple worn flush-basket seal?",
       "options": [
         "A soft hiss inside the hidden tank that stops once refill reaches full level",
+        "Damp darkened tile grout below the pan or staining on the ceiling downstairs",
         "A dual-flush button that sticks down slightly until nudged upward",
-        "Faint mineral scale forming strictly along the ceramic rim under the seat",
-        "Damp darkened tile grout below the pan or staining on the ceiling downstairs"
+        "Faint mineral scale forming strictly along the ceramic rim under the seat"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Water emerging outside the ceramic bowl along grout lines, walls, or downstairs ceilings signals a leak outside the tank waterway."
     },
     {
       "id": "q5",
       "question": "Why are harsh acidic tank-cleaning tablets strongly discouraged inside concealed plastic cisterns?",
       "options": [
-        "They force the roof vent stack to siphon neighbouring kitchen traps dry",
-        "They degrade rubber seals and weaken plastic latches",
-        "They cool cold incoming water enough to crack porcelain cistern lids",
-        "They dissolve the outer chrome finish on the bathroom shower hose"
+        "They cost more than plain cleaning, yet in the end they do exactly the same job",
+        "They work only in exposed ceramic cisterns, not in plastic ones",
+        "They stain the visible bowl blue for many weeks after use",
+        "They slowly degrade rubber seals and weaken the plastic clips and latches"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Strong acids and chlorine blocks attack elastomers and concealed plastic parts, causing early blisters, weeping seals, and brittle clips."
     }
   ]

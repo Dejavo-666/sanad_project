@@ -24,7 +24,7 @@
         "Stop all indoor water use at once—pausing washing machines, dishwashers, showers, and upstairs toilets so sewage cannot overflow low floor drains.",
         "Notify household members clearly and keep children and pets well away from any damp bathroom floor, yard gully, or overflowing outdoor chamber.",
         "Write down exact symptoms: which fixtures interacted, when backups started, whether trees sit near the sewer path, and whether any chemical cleaner was poured earlier.",
-        "Ventilate affected rooms calmly and avoid lifting heavy buried manhole covers alone without gloves, firm footing, and proper tools.",
+        "Open windows to air affected rooms, and leave manhole and inspection chamber covers closed for the specialist to lift.",
         "Book a licensed drain specialist able to carry out cleanout access, CCTV camera diagnosis, and appropriate clearing—keeping the report and video clip in your property log."
       ],
       "pictures": [
@@ -46,7 +46,7 @@
     },
     {
       "type": "warning",
-      "body": "Raw sewage carries harmful bacteria and dangerous gases—never wade barefoot through backed-up floor water, never enter a sewer manhole or underground pit, and never mix or pour caustic drain chemicals before a specialist arrives. If sewage backs up into living spaces or electrical floor sockets, isolate the affected breaker safely and call licensed professionals immediately."
+      "body": "Raw sewage carries harmful bacteria and dangerous gases—never wade barefoot through backed-up floor water, never enter a sewer manhole or underground pit, and never mix or pour caustic drain chemicals before a specialist arrives. If sewage reaches living spaces or floor sockets, keep out of the water; switch off power at the breaker only if you can reach it from a dry spot, and call licensed professionals immediately."
     },
     {
       "type": "compare",
@@ -174,12 +174,12 @@
       "id": "q1",
       "question": "Every time the washing machine empties, soapy water bubbles up out of a downstairs shower floor gully even though the shower itself stays unused. What does this indicate?",
       "options": [
-        "A scaled aerator screen sitting inside the upstairs bathroom basin spout",
+        "A blocked trap inside the shower itself that needs plunging",
+        "The washing machine pump pushing its water out too hard",
         "A main-line blockage shared downstream by both the laundry and shower",
-        "Low municipal supply pressure restricting the garden hose bib valve",
-        "A worn rubber float seal inside the ground-floor toilet cistern tank"
+        "A blocked roof vent pulling water up through the low shower gully each time"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Interaction between separate fixtures means waste cannot escape past a shared downstream pipe—classic evidence of a main-line obstruction."
     },
     {
@@ -187,7 +187,7 @@
       "question": "What should a household do FIRST the moment multiple low-level drains begin gurgling and backing up together?",
       "options": [
         "Run every hot tap indoors simultaneously to flush the line warmer",
-        "Tighten the local brass angle valve underneath the kitchen basin",
+        "Plunge the lowest drain hard to push the blockage through",
         "Pour two bottles of liquid caustic opener into the downstairs toilet",
         "Stop all water use across the home so sewage stops rising indoors"
       ],
@@ -198,36 +198,36 @@
       "id": "q3",
       "question": "When a drain blocks repeatedly every few weeks near mature garden trees, what diagnostic step avoids pointless guesswork digging?",
       "options": [
-        "Pumping air pressure continuously into the roof vent stack cap",
         "Arranging a CCTV camera inspection to locate roots, cracks, or sag",
-        "Swapping the kitchen sink P-trap for a longer flexible ribbed hose",
-        "Lowering the storage water heater thermostat before calling plumbers"
+        "Pouring a stronger drain cleaner down the line each time the drain blocks",
+        "Digging beside the tree where the roots look thickest",
+        "Replacing the indoor sink traps with larger ones"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "A waterproof sewer camera reveals exactly whether roots, grease, pipe belly sag, or collapsed joints sit underground before excavation or clearing."
     },
     {
       "id": "q4",
       "question": "Why must you avoid pouring caustic chemical openers down a suspected main-line blockage before hiring a specialist?",
       "options": [
-        "Chemicals harden clean drinking water inside roof storage tanks overnight",
-        "Chemicals instantly widen clay sewer cracks into clean smooth bends",
-        "Chemicals force the main water meter indicator to spin backward rapidly",
-        "They rarely clear roots or breaks and trap hazardous burn risk for crews"
+        "Chemicals work well but take several days to reach the main line",
+        "They rarely clear roots or breaks and leave a burn risk for the crew",
+        "Chemicals are fine, since they only harm plastic pipes",
+        "Nothing; specialists use chemicals as their first step anyway"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Caustic liquids stay pooled behind solid obstructions, posing severe eye and skin burn hazards when technicians introduce cameras or jetters."
     },
     {
       "id": "q5",
       "question": "Why do homeowners save the camera inspection clip and written notes in their property plumbing file?",
       "options": [
-        "To calculate exact voltage inside electric booster pump windings later",
-        "To document exact pipe path, depth, and condition for future repairs",
-        "To replace local safety certificates required for gas water heaters",
-        "To measure drinking-water hardness inside under-sink RO membranes"
+        "So the drain company cannot charge for a second visit",
+        "Because insurers require a video before any repair at all",
+        "To prove to neighbours whose tree caused the damage",
+        "To document exact pipe path, depth, and condition for future repairs"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Saved camera reports preserve exact pipe layouts, repair spots, and tree-root monitoring history for future owners or tradespeople."
     }
   ]

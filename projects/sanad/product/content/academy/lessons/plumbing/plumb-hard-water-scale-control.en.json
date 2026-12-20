@@ -190,58 +190,58 @@
       "id": "q1",
       "question": "Why does hard-water limescale build up far faster inside water heaters and showerheads than inside cool untouched supply pipes?",
       "options": [
-        "Water-heater anodes attract chalky crystals exclusively toward rubber seals",
-        "Cold copper pipes dissolve white calcium straight back into drinking water",
         "Heating, pressure drops, and evaporation push dissolved minerals out as crust",
-        "Municipal utilities inject extra calcium strictly into hot-water risers"
+        "Hot water picks up extra calcium from the heater's own tank",
+        "Cold pipes are smoother inside, so scale cannot stick to them",
+        "Showerheads are made from special metals that attract the dissolved minerals in water"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Calcium and magnesium stay dissolved easily in cool pressurised water, but precipitate rapidly when warmed or evaporated."
     },
     {
       "id": "q2",
       "question": "How does a salt-free scale conditioner differ from a traditional salt-regenerated ion-exchange water softener?",
       "options": [
-        "Softeners swap hardness ions chemically; conditioners leave solids dissolved",
         "Conditioners completely sterilise bacteria without changing mineral shape",
         "Softeners work solely on cold taps and leave hot-water tanks untreated",
+        "Softeners swap hardness ions chemically; conditioners leave solids dissolved",
         "Conditioners require weekly bags of industrial rock salt and sewer drains"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Ion-exchange removes hardness ions and replaces them with sodium/potassium; salt-free conditioners alter crystal behaviour without lowering dissolved solids."
     },
     {
       "id": "q3",
       "question": "What should a homeowner obtain FIRST before spending money on whole-home water-treatment equipment?",
       "options": [
-        "A box of industrial muriatic acid for flushing the stainless kitchen sink",
-        "Three matching brass thermostatic shower valves for upstairs bathrooms",
+        "A quote for the largest softener the supplier sells",
         "An official utility water-quality report or accredited lab water analysis",
+        "Advice from a neighbour whose softener works well",
         "Extra magnetic clamps copied from a glossy online advertisement brochure"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Accurate hardness, iron, silt, and pH data match equipment to real supply problems and prevent paying for unsuitable hardware."
     },
     {
       "id": "q4",
       "question": "Why does a whole-home water softener include a three-valve bypass loop on its wall piping?",
       "options": [
-        "To keep household water supplied while isolating the softener for service",
-        "To blend unsoftened sewer waste into warm bath water during winter months",
-        "To increase mains pressure upward into upper-floor gravity storage tanks",
-        "To let garden hoses drain directly backward into the resin tank overnight"
+        "To let the softener regenerate faster by doubling the flow through its resin",
+        "To send softened water only to the hot side of the house",
+        "To drain the brine tank straight into the garden",
+        "To keep household water supplied while isolating the softener for service"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "A bypass loop sends mains water cleanly past the softener whenever the unit needs maintenance, replacement, or emergency shutdown."
     },
     {
       "id": "q5",
       "question": "Why should homeowners avoid pouring strong industrial acids onto scaled chrome mixers and brass valve seats?",
       "options": [
-        "Acids widen pipe diameters permanently until pressure switches stop working",
-        "Industrial acids leave harmless chalky films that still block flow quickly",
+        "Nothing; strong acid works fastest and rinses off completely with plain water",
+        "Acids are fine on chrome but must be kept off plastic parts",
         "Strong acids strip plating, etch brass, ruin seals, and cause severe burns",
-        "Strong acids attract algae rapidly inside shaded rooftop storage tanks"
+        "Acids only fail because the scale comes back within days"
       ],
       "answer": 2,
       "explanation": "Aggressive acids corrode delicate finishes, rubber O-rings, and valve seats quickly and pose serious skin and eye hazards."

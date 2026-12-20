@@ -178,7 +178,7 @@
         "The open-loop system always requires an electric mains pump on the roof",
         "The closed-loop system sends drinking water straight through glass tubes outdoors",
         "The closed-loop collector fluid heats drinking water through an internal exchanger",
-        "The closed-loop system works only at night using stored room-air heat"
+        "The closed-loop system needs no storage tank, only the roof panel"
       ],
       "answer": 2,
       "explanation": "Indirect closed loops keep solar fluid (often glycol blend) separate from potable water via a heat-exchanger coil or jacket, guarding against frost and scale."
@@ -187,48 +187,48 @@
       "id": "q2",
       "question": "Why is an anti-scald thermostatic mixing valve fitted on the hot outlet of many domestic solar water heaters?",
       "options": [
-        "To blend cold water automatically when bright sun overheats tank water",
-        "To push warm water down into the roof collector overnight for cooling",
+        "To raise the water temperature on cloudy days so it stays hot",
         "To filter dissolved calcium crystals out before water enters showerheads",
-        "To vent trapped nitrogen bubbles out of the sealed collector coil"
+        "To stop the tank losing heat through the pipes during the night",
+        "To blend cold water automatically when bright sun overheats tank water"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Solar tanks can reach dangerously hot temperatures in summer; a mixing valve blends cold supply to maintain a safer maximum outlet temperature."
     },
     {
       "id": "q3",
       "question": "In a natural thermosyphon solar heater with the tank mounted directly above the panel, what drives water circulation during sunny hours?",
       "options": [
-        "Static mains pressure pulsing upward every time a cold tap opens",
-        "Electric current generated inside the copper backing behind the glass",
         "Warm collector water rising naturally while cooler tank water sinks",
-        "Evaporating steam pushing down against a spring-loaded roof check valve"
+        "Static mains pressure pulsing upward every time a cold tap opens",
+        "A small hidden pump powered by the panel's own sunlight",
+        "Cold mains water pushing the heated water up and out of the roof collector"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Heated water becomes less dense and rises upward into the elevated tank, drawing denser cooler water down into the panel without a pump."
     },
     {
       "id": "q4",
       "question": "Why is topping up a leaking closed-loop solar circuit with plain tap water a poor shortcut in freezing climates?",
       "options": [
+        "None, as tap water only changes the colour of the loop fluid",
         "Diluting the antifreeze blend risks frozen burst collector pipes and scale",
-        "Plain water stops the indoor electric backup breaker from resetting",
-        "Plain water causes the anti-scald valve to pump water back to the street",
-        "Plain water turns roof glass opaque immediately during morning sunshine"
+        "Plain water carries heat less well, so the tank just warms slower",
+        "None, since antifreeze is only ever needed in car engines, not on house roofs"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Weakening the glycol antifreeze mix removes freeze protection and introduces scale-forming minerals into narrow collector channels."
     },
     {
       "id": "q5",
       "question": "What is the role of an automatic air vent placed at the highest point of a solar collector loop?",
       "options": [
-        "It balances pressure inside the bathroom sink trap underneath the basin",
-        "It admits cool outdoor rain into the sealed glycol loop during summer",
-        "It releases trapped air bubbles that could block fluid circulation",
-        "It replaces the electric isolator switch beside the indoor storage tank"
+        "It lets the fluid boil off safely whenever the panel overheats",
+        "It adds fresh water automatically when the loop runs low",
+        "It measures the loop temperature for the controller",
+        "It releases trapped air bubbles that could block fluid circulation"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Airlocks halt thermosyphon or pumped heat transfer; high-point air vents bleed trapped air so the loop stays completely filled."
     }
   ]

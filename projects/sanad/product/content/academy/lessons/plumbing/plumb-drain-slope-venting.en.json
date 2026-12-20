@@ -175,12 +175,12 @@
       "id": "q1",
       "question": "Why can making a horizontal waste pipe much steeper than local code allows still lead to recurring blockages?",
       "options": [
-        "Excess slope dissolves plastic pipe walls rapidly where hot soapy water enters",
-        "Gravity pulls fresh water back toward the sink trap before waste leaves the room",
-        "Steep pipes trap large air pockets that block flow inside narrow elbows",
-        "Fast water rushes ahead down the steep wall and leaves heavy solids stranded dry"
+        "Fast water rushes ahead down the steep wall and leaves heavy solids stranded dry",
+        "Steep pipes vibrate so much that their joints work loose over time",
+        "Sewer air pushes up a steep pipe against the flow and holds it back",
+        "Steep pipes trap large air pockets that block flow inside narrow elbows"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Liquid needs to carry solids along together; overly steep slopes separate water from heavier waste, leaving solids to dry and build up."
     },
     {
@@ -188,33 +188,33 @@
       "question": "Every time the upstairs toilet flushes, the shower drain down the hall makes a loud glugging sound and faint odours appear later. What is the most likely mechanism?",
       "options": [
         "High mains water pressure is forcing clean water sideways through the shower valve",
-        "A missing or clogged vent allows suction to pull water out of the shower trap",
-        "Cold outdoor air blowing under the bathroom door is vibrating the chrome grate",
-        "The hot-water expansion vessel is overflowing directly into the hall vent branch"
+        "A partly blocked shower trap holding a pocket of trapped air",
+        "Toilet flush water flowing backward up into the shower branch",
+        "A missing or clogged vent allows suction to pull water out of the shower trap"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Without free air flow from the vent, the falling flush acts like a piston and siphons nearby traps dry, producing glugging and allowing sewer smells indoors."
     },
     {
       "id": "q3",
       "question": "What is the key limitation of a one-way air admittance valve (AAV) compared with an open roof vent stack?",
       "options": [
-        "It blocks downward liquid flow and cannot sit anywhere near a kitchen cabinet",
+        "It lets sewer gas leak back indoors whenever the drain is not being used, day or night",
         "It requires constant electric power from a wall switch to stay sealed shut",
-        "It traps sewer moisture inside until manually emptied into a bucket every week",
-        "It only admits air inward against suction and cannot release positive pressure surges"
+        "It only admits air inward against suction and cannot release positive pressure surges",
+        "It must be opened by hand before each large discharge of water"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Mechanical AAVs open only under negative pressure to protect traps from siphonage; they stay closed under positive pressure and cannot replace main roof venting everywhere."
     },
     {
       "id": "q4",
       "question": "Under a kitchen basin, you find a long flexible corrugated drain hose looping downward well below the wall outlet before curving back up. What fault will this create?",
       "options": [
-        "It speeds up water drainage so strongly that nearby toilet bowls overflow regularly",
+        "Nothing, since a looped flexible hose drains just as well as a straight rigid pipe does",
         "It forms an unintended low belly where grease and food particles collect and clog",
         "It creates a high loop that blocks dishwashers from emptying dirty rinse water",
-        "It acts as a natural roof vent that eliminates any need for a main soil stack"
+        "It works as a second trap that improves the seal against odours"
       ],
       "answer": 1,
       "explanation": "Standing water inside a sagging corrugated loop loses speed and catches grease and debris along its ridges, causing frequent blockages and smells."
@@ -223,12 +223,12 @@
       "id": "q5",
       "question": "Before assuming a dry smell in a seldom-used bathroom means a broken sewer pipe, what simple check should you try first?",
       "options": [
-        "Turn off the main water isolation valve overnight and sniff the shower grate",
+        "Lift the floor drain grate and spray air freshener into the pipe",
+        "Pour clean water into the floor drains and basins to refill dry traps",
         "Seal the roof vent cap with plastic wrap to stop wind pulling scents upward",
-        "Pour caustic lye crystals down every drain simultaneously to clear dry crusts",
-        "Pour clean water into floor drains to refill dry traps"
+        "Pour caustic lye crystals down every drain simultaneously to clear dry crusts"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Water seals in rarely used traps slowly evaporate, especially in warm or dry weather; refilling them with clean water immediately restores the odour barrier."
     }
   ]

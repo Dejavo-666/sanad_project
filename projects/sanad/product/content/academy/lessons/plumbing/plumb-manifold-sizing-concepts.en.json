@@ -21,7 +21,7 @@
     {
       "type": "text",
       "heading": "When engineering design tables or licensed plumbers are essential",
-      "body": "Small bathroom swaps rarely demand complex hydraulics, yet sizing full homes or multi-storey buildings must never rely on rule-of-thumb guesses. Too small a pipe starves upper showers and creates noisy high-velocity hiss that erodes bends; too large a hot-water pipe wastes fuel and drinking water every morning because gallons of cooled standing water sit waiting to be purged.\n\nPlumbers and mechanical engineers use local plumbing-code design tables based on fixture demand units, pipe material roughness, fitting equivalent lengths, elevation height, and minimum supply pressure—always keeping water velocity within manufacturer limits. Engage a licensed plumber or engineer whenever planning new multi-storey risers, adding extra bathrooms, replacing a main service line, or feeding high-demand fixtures like rain showers or hydronic boilers."
+      "body": "Small bathroom swaps rarely demand complex hydraulics, yet sizing full homes or multi-storey buildings must never rely on rule-of-thumb guesses. Too small a pipe starves upper showers and creates noisy high-velocity hiss that erodes bends; too large a hot-water pipe wastes fuel and drinking water every morning because litres of cooled standing water sit waiting to be purged.\n\nPlumbers and mechanical engineers use local plumbing-code design tables based on fixture demand units, pipe material roughness, fitting equivalent lengths, elevation height, and minimum supply pressure—always keeping water velocity within manufacturer limits. Engage a licensed plumber or engineer whenever planning new multi-storey risers, adding extra bathrooms, replacing a main service line, or feeding high-demand fixtures like rain showers or hydronic boilers."
     },
     {
       "type": "order",
@@ -197,43 +197,43 @@
       "id": "q1",
       "question": "Compared with a traditional trunk-and-branch layout, what is a major maintenance advantage of a home-run PEX manifold system?",
       "options": [
-        "Dedicated tubes cut hidden tees and isolate fixtures",
         "Manifold layouts eliminate any need for pressure-reducing valves on mains",
-        "Home-run systems allow cold supply tubes to pass through sewer stacks",
+        "Each fixture's own tube avoids hidden tees and can be shut off alone",
+        "Manifold systems need no shut-off valves anywhere in the home",
         "Dedicated tubes boost street gravity pressure automatically above the roof"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Each fixture runs directly from an accessible header with no concealed tees between, reducing leak points and easing single-fixture shut-off."
     },
     {
       "id": "q2",
       "question": "An upper-floor shower runs strongly when nobody else uses water, yet drops to a trickle whenever a downstairs tap and washing machine run together. What design factor explains this?",
       "options": [
-        "A missing roof vent stack cap siphoning air out of the hot storage cylinder",
-        "An over-lubricated rubber O-ring inside the under-sink carbon filter bowl",
         "Friction losses across shared narrow lines combined with peak elevation demand",
-        "Static pressure creep holding the outdoor garden vacuum breaker sealed"
+        "A faulty shower mixer that cannot cope with any change",
+        "The washing machine drawing all its water from the hot side",
+        "Air trapped in the upper-floor pipes during busy hours"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Higher combined flow multiplies friction loss through shared undersized trunks, robbing pressure from the highest, farthest outlet first."
     },
     {
       "id": "q3",
       "question": "Why is carelessly installing an oversized hot-water pipe just as undesirable as installing one that is too narrow?",
       "options": [
-        "They hold extra cooled standing water, increasing wait time and waste",
-        "Wide tubes prevent water-heater T&P relief valves from opening on heat",
+        "Oversized pipes lower the water pressure everywhere in the house",
         "Oversized hot pipes increase pump cycling rapidly during mild summer weeks",
-        "Larger diameters reverse flow direction back into municipal street mains"
+        "Oversized pipes are more likely to burst under normal pressure",
+        "They hold extra cooled standing water, increasing wait time and waste"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Larger pipe volumes take longer to clear cooled standing water before fresh hot water arrives, wasting both energy and water."
     },
     {
       "id": "q4",
       "question": "How do unnecessary sharp right-angle elbows scattered along a supply corridor affect performance?",
       "options": [
-        "They polish dissolved calcium away before hard water reaches shower valves",
+        "They have no effect, as long as the pipe diameter stays the same",
         "They act like sealed hammer arrestors that silence solenoid valve bangs",
         "They add extra flow resistance and pressure drop along the pipe route",
         "They turn gravity tank supply into higher pressure without any pump"
@@ -245,7 +245,7 @@
       "id": "q5",
       "question": "When adding an extra upper-floor bathroom or repiping a multi-storey home, how should final pipe diameters be selected?",
       "options": [
-        "Local code tables via a licensed plumber or engineer",
+        "From local code tables, worked out by a licensed plumber or engineer",
         "Copying the narrowest pipe size visible under a single ground-floor basin",
         "Picking whichever diameter costs least at the hardware shop that morning",
         "Matching the outdoor flexible garden hose diameter across every floor"

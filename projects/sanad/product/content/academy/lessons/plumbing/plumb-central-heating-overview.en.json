@@ -101,12 +101,12 @@
             "kind": "water"
           },
           {
-            "from": "pump",
-            "to": "vessel",
+            "from": "vessel",
+            "to": "pump",
             "kind": "water"
           },
           {
-            "from": "vessel",
+            "from": "pump",
             "to": "trv",
             "kind": "water"
           },
@@ -179,24 +179,24 @@
       "id": "q1",
       "question": "During a winter heating cycle, one steel radiator feels piping hot along its lower half yet completely cold along its upper edge. What symptom pattern does that describe?",
       "options": [
-        "A missing roof vent stack screen siphoning water out of the bathroom",
-        "Excessive pressure inside the boiler gas regulator valve outdoors",
-        "Air trapped at the top of the radiator preventing warm water reaching there",
-        "Black corrosion sludge packed densely along the very lowest panel seam"
+        "A stuck thermostatic radiator valve letting far too little hot water into it",
+        "A boiler set too low to heat the whole radiator",
+        "Black corrosion sludge packed densely along the very lowest panel seam",
+        "Air trapped at the top of the radiator preventing warm water reaching there"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Air is lighter than water and collects along the top rail of a radiator, keeping the upper edge cold while warm water runs underneath."
     },
     {
       "id": "q2",
       "question": "Why should homeowners avoid repeatedly topping up a closed heating loop that loses pressure every week?",
       "options": [
+        "Topping up is harmless, though it wastes a little water every single week of the year",
         "Fresh oxygenated water dilutes inhibitor and accelerates internal rust sludge",
-        "Fresh tap water immediately blocks the outdoor gas emergency control lever",
-        "Topping up reverses circulator flow direction through every room radiator",
-        "Added water destroys the ceramic cartridge inside the kitchen basin mixer"
+        "Fresh water makes the boiler pressure gauge read wrongly",
+        "Topping up is the right fix, as long as it is done every week"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Each refill adds dissolved oxygen and minerals while diluting corrosion inhibitor; engineers must locate the underlying leak or faulty expansion vessel."
     },
     {
@@ -204,9 +204,9 @@
       "question": "What role does the balancing lockshield valve on the opposite end of a radiator serve?",
       "options": [
         "It adds fresh municipal drinking water automatically when pressure dips",
-        "It vents toxic combustion exhaust gases safely out through the wall",
-        "Restricts flow so near units do not starve far rooms",
-        "It cuts mains electricity to the boiler whenever window frames open"
+        "It lets the owner set each room's temperature by hand",
+        "It limits flow so near radiators do not take water from far rooms",
+        "It releases trapped air from the top of the radiator"
       ],
       "answer": 2,
       "explanation": "Balancing ensures flow distributes evenly across the entire loop so rooms closest to the pump do not steal all warm circulation."
@@ -216,9 +216,9 @@
       "question": "Why does a sealed hydronic heating loop include an expansion tank alongside the boiler and circulator pump?",
       "options": [
         "To absorb growing water volume as the sealed loop heats up safely",
-        "To cool hot radiator water down below room temperature before return",
-        "To filter dissolved chlorine out of municipal kitchen drinking supply",
-        "To collect dark rainwater dripping down from outdoor solar roof panels"
+        "To store extra hot water for the radiators on very cold days",
+        "To remove air bubbles before they can reach the pump",
+        "To keep the loop topped up from the mains automatically"
       ],
       "answer": 0,
       "explanation": "Water expands when warmed; without the air-cushioned expansion tank, pressure would spike dangerously and trip the boiler relief valve."
@@ -228,11 +228,11 @@
       "question": "Which heating fault task belongs strictly to a licensed heating engineer rather than homeowner logging?",
       "options": [
         "Recording the external dial needle position cold versus warm on paper",
-        "Noting which bedroom radiator feels cooler across its upper metal edge",
         "Diagnosing inside a sealed gas boiler casing or changing gas controls",
+        "Noting which bedroom radiator feels cooler across its upper metal edge",
         "Writing down a digital status message shown on the front closed screen"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Sealed combustion chambers, gas valves, flues, safety sensors, and boiler electronics carry serious explosion, shock, and carbon monoxide hazards."
     }
   ]

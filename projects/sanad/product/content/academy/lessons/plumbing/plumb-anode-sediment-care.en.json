@@ -161,36 +161,36 @@
       "id": "q1",
       "question": "Why do manufacturers place a sacrificial magnesium or aluminium anode rod inside a steel storage water heater?",
       "options": [
-        "It corrodes first so the steel tank resists rusting",
         "It softens dissolved calcium so limescale never settles onto the bottom",
-        "It boosts heating element speed when morning hot-water demand peaks",
-        "It seals microscopic pinholes inside the cold-inlet brass check valve"
+        "It spreads heat evenly so the tank warms without hot spots",
+        "It corrodes in place of the steel so the tank lining lasts longer",
+        "It holds the dip tube in place so cold water enters low down"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Being more reactive than steel, the anode sacrifices itself through corrosion to protect exposed steel spots in the tank wall."
     },
     {
       "id": "q2",
       "question": "A storage water heater begins making popping and crackling sounds like boiling popcorn whenever it heats up. What is happening inside?",
       "options": [
-        "Trapped air from the roof vent stack is bubbling back through the hot outlet",
-        "Cold supply pressure has dropped suddenly below the check valve rating",
         "Water trapped beneath thick bottom sediment flashes into tiny steam bubbles",
-        "The outer foam insulation jacket is shrinking quietly as the room cools"
+        "The thermostat clicking on and off rapidly as the water heats",
+        "Cold supply pressure has dropped suddenly below the check valve rating",
+        "The steel tank expanding and creaking as it warms up"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Sediment insulates the heating zone; pockets of water trapped underneath overheat and pop as small steam bubbles collapse."
     },
     {
       "id": "q3",
       "question": "Cold water from every tap runs crystal clear, yet hot water consistently comes out rust-tinted with fine metallic specks. Where should investigation focus?",
       "options": [
-        "Inside the storage water heater cylinder, anode rod, or hot steel nipples",
         "Inside the shared whole-house sediment cartridge before the pump",
         "Inside the municipal street main or the property roof storage tank",
-        "Inside the plastic P-trap drain elbow located under the kitchen basin"
+        "Inside the plastic P-trap drain elbow located under the kitchen basin",
+        "Inside the storage water heater cylinder, anode rod, or hot steel nipples"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Clear cold water clears the upstream cold supply; persistent rust confined to hot taps points to internal heater or hot-line corrosion."
     },
     {
@@ -198,11 +198,11 @@
       "question": "You discover rusty water droplets weeping straight out of the welded lower seam of a storage tank jacket while all top pipe fittings are dry. What is the right action?",
       "options": [
         "Smear waterproof epoxy putty across the damp seam after wiping it dry",
-        "Tighten the cold-inlet check valve nut until the outer seam stops dripping",
         "Isolate energy and water safely and arrange replacement with a specialist",
-        "Raise the thermostat slightly so heat evaporates moisture along the seam"
+        "Tighten the cold-inlet check valve nut until the outer seam stops dripping",
+        "Place a tray under the seam and keep using the heater as normal"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Moisture weeping from the cylinder shell signals internal steel failure that cannot be patched safely; replacement prevents sudden flooding."
     },
     {

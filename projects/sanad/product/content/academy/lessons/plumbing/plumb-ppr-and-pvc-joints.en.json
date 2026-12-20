@@ -172,12 +172,12 @@
       "id": "q1",
       "question": "A newly renovated bathroom shows strong water flow at the basin, yet the shower fed from the same PPR manifold delivers only a weak trickle. Assuming the showerhead and cartridge are clean, what joint defect fits best?",
       "options": [
-        "A PVC primer smudge left along the outside of the hot supply pipe",
         "An overheated PPR joint whose inner bead narrowed the pipe bore",
-        "A missing pencil mark on the cold pipe outside the shower wall",
-        "A slightly dusty outer collar wiped clean after the pipe cooled down"
+        "A joint pushed in short of its depth mark, leaving a weak but open seam",
+        "A cold-side PPR joint that was moved before it had cooled and set",
+        "A loose wall clip letting the hot pipe sag slightly behind the tiles"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "When a PPR pipe is overheated or pushed too far into a socket, molten plastic bunches inside and restricts the waterway, cutting flow downstream."
     },
     {
@@ -186,8 +186,8 @@
       "options": [
         "PPR requires a full rotation while sliding, whereas PVC pushes straight only",
         "Both PPR and PVC must be tapped home gently with a rubber mallet",
-        "Both PPR and PVC require spinning rapidly until the fitting cools solid",
-        "PPR pushes straight in; PVC takes a slight quarter-turn"
+        "Both are pushed straight in and held still without any turning",
+        "PPR pushes straight in without twisting; PVC gets a slight quarter-turn"
       ],
       "answer": 3,
       "explanation": "Twisting molten PPR shears the forming bond and leaves weak internal layers; a quarter-turn spreads solvent cement evenly around a PVC socket."
@@ -196,24 +196,24 @@
       "id": "q3",
       "question": "Why must the cut end of a rigid PVC pipe be square and free of burrs before solvent welding?",
       "options": [
-        "So the coloured rim blends neatly with chrome cover plates later on",
+        "So the cement has a sharp edge to bite into and grips harder",
+        "So the joint needs less cement and dries in a shorter time",
         "So the pipe seats evenly in the socket without scraping off wet cement",
-        "So gravity waste water spins faster through the bend without gurgling",
-        "So the solvent stays permanently liquid inside the joint for easy removal"
+        "So the cut end lines up with the arrows printed on the fitting"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "An angled or burred edge leaves one side poorly seated and scrapes solvent away, creating weak spots that can leak or crack."
     },
     {
       "id": "q4",
       "question": "You inspect a visible PPR tee after installation and notice a brownish, blistered collar on one branch. What does that appearance usually indicate?",
       "options": [
-        "Normal hardening caused by adding pipe insulation sleeves too early",
+        "A normal colour change that every fusion joint shows once it cools",
+        "Overheating during fusion that degraded the plastic strength at the seam",
         "Mineral scale deposited by hard water on the outside of the collar",
-        "The pipe was cut slightly too short to reach the fitting socket stop",
-        "Overheating during fusion that degraded the plastic strength at the seam"
+        "The pipe was cut slightly too short to reach the fitting socket stop"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Discoloured, scorched, or bubbled PPR plastic signals excessive heat or dwell time, which weakens the fused joint and warrants replacement."
     },
     {
@@ -221,9 +221,9 @@
       "question": "Where should a plumber obtain the exact heating, insertion, and cooling or curing times for a specific plastic pipe joint?",
       "options": [
         "From a standard fixed rule shared equally by every plastic pipe brand",
-        "From the pipe or solvent manufacturer instructions",
+        "From the instructions of that pipe or solvent cement's manufacturer",
         "By touching the outside collar until it feels cool enough to squeeze",
-        "By timing how long water takes to run clear through an adjacent tap"
+        "From the times a plumber used on a different pipe brand last month"
       ],
       "answer": 1,
       "explanation": "Pipe materials, wall thicknesses, room temperatures, and solvent blends vary; always follow the manufacturer's written tables and tin directions."

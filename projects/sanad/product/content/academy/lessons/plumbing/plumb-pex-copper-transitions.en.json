@@ -167,35 +167,35 @@
       "question": "A plumber finds heavy rust flaking and a pinhole leak right where a bare copper adapter was screwed straight into a galvanised steel nipple. What caused this rapid damage?",
       "options": [
         "Excessive pipe support clips squeezing the copper wall out of round",
-        "Solvent cement fumes weakening the outside brass coating of the pipe",
-        "Galvanic corrosion between dissimilar metals joined in flowing water",
-        "Using a rotary wheel cutter instead of a plastic shear on steel pipe"
+        "Hard-water scale building up where the thread meets the copper",
+        "Overtightening the threads until the galvanised nipple cracked",
+        "Galvanic corrosion between dissimilar metals joined in flowing water"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Direct contact between copper and steel inside water creates a galvanic cell that rapidly corrodes the less noble steel pipe."
     },
     {
       "id": "q2",
       "question": "Why does wrapping thread tape onto the male threads of a standard brass compression fitting fail to improve its seal?",
       "options": [
-        "The watertight seal forms at the brass olive wedge, not on those outer threads",
-        "Thread tape melts instantly when cold drinking water enters copper pipes",
+        "Thread tape only ever seals plastic fittings and never works on brass compression threads",
         "The plastic tape blocks water flow inside the copper pipe bore downstream",
+        "The watertight seal forms at the brass olive wedge, not on those outer threads",
         "Compression nuts require solvent weld cement rather than dry wrapping"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "In a compression joint, the nut simply pulls the brass olive tightly against the pipe and body seat; tape on the nut threads can impede seating."
     },
     {
       "id": "q3",
       "question": "When preparing a freshly cut copper pipe for a push-fit connector, why is deburring the outer edge critical?",
       "options": [
-        "To let the coloured plastic release ring match the brass fitting finish",
-        "To thin the copper wall so it melts easily under a hot fusion iron",
+        "So the pipe slides past the grab ring without needing a firm push by hand",
         "To prevent sharp metal burrs from slicing the internal rubber O-ring",
-        "To make thread tape stick tightly around the outside of the bare tube"
+        "So water flows faster through the smoother pipe end",
+        "So the push-fit can be removed and reused later without a tool"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Push-fit fittings seal against an internal O-ring; any sharp burr left by cutting can nick that ring and cause an immediate or delayed leak."
     },
     {
@@ -204,7 +204,7 @@
       "options": [
         "Check the ring with its matching go/no-go gauge and verify depth marks",
         "Squeeze the ring twice with ordinary slip-joint pliers until flat edges show",
-        "Listen for a hollow echo when tapping the fitting body with a spanner",
+        "Turn the water on and wait a day to see whether a drip appears",
         "Twist the plastic pipe forcefully in a circle until the fitting stops moving"
       ],
       "answer": 0,
@@ -214,8 +214,8 @@
       "id": "q5",
       "question": "How does a dielectric union stop corrosion between a galvanised steel riser and a copper hot-water branch?",
       "options": [
-        "It adds a small electric battery that neutralises hard-water minerals",
-        "It cools the hot-water stream down so chemical reactions cease entirely",
+        "It coats both metals with zinc so that neither of them can rust",
+        "It clamps the joint more tightly than an ordinary union can",
         "It separates the metals with an insulating plastic washer and rubber gasket",
         "It narrows the copper bore to block rusty flakes from entering the house"
       ],

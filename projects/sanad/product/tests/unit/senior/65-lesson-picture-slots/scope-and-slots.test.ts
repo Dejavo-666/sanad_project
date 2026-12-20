@@ -62,6 +62,19 @@ function scopedSlugs(field: Field): string[] {
     );
 }
 
+function allSyllabusSlugs(field: Field): string[] {
+  const raw = JSON.parse(
+    fs.readFileSync(path.join(syllabusRoot, `${field}.json`), 'utf8'),
+  ) as SyllabusFile;
+  return raw.categories.flatMap((category) =>
+    category.levels.flatMap((level) =>
+      level.modules.flatMap((courseModule) =>
+        courseModule.lessons.map((lesson) => lesson.slug),
+      ),
+    ),
+  );
+}
+
 function lessonFilePath(field: Field, slug: string, locale: Locale): string {
   return path.join(lessonsRoot, field, `${slug}.${locale}.json`);
 }
@@ -137,7 +150,7 @@ function picturePlaces(content: LessonContent): string[] {
 }
 
 describe('senior task 65 scope and picture slot structure', () => {
-  it('covers every level 1-2 automotive and plumbing lesson in both languages and no extra files', () => {
+  it('covers every level 1-2 automotive and plumbing lesson in both languages and no files outside the syllabus', () => {
     expect(scopedSlugs('automotive')).toHaveLength(30);
     expect(scopedSlugs('plumbing')).toHaveLength(28);
 
@@ -153,7 +166,17 @@ describe('senior task 65 scope and picture slot structure', () => {
         .filter((name) => name.endsWith('.json')),
     ).sort();
 
-    expect(actualFiles).toEqual(expectedFiles);
+    // Later lesson tasks add level 3-4 files to the same folders, so every
+    // level 1-2 file must be present and every file must be a syllabus lesson.
+    const syllabusFiles = new Set(
+      fields.flatMap((field) =>
+        allSyllabusSlugs(field).flatMap((slug) =>
+          (['en', 'ar'] as const).map((locale) => `${slug}.${locale}.json`),
+        ),
+      ),
+    );
+    expect(actualFiles).toEqual(expect.arrayContaining(expectedFiles));
+    expect(actualFiles.filter((name) => !syllabusFiles.has(name))).toEqual([]);
     for (const field of fields) {
       for (const slug of scopedSlugs(field)) {
         for (const locale of ['en', 'ar'] as const) {

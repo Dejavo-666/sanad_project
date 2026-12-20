@@ -175,19 +175,19 @@
       "id": "q1",
       "question": "A homeowner notices the water heater T&P relief valve discharge pipe occasionally drips into the utility tray and considers threading a brass cap onto the end to keep the floor dry. Why is that extremely dangerous?",
       "options": [
-        "It traps normal air bubbles inside the tank and turns tap water milky white",
         "It blocks the cylinder's emergency pressure release and risks a tank rupture",
+        "It traps normal air bubbles inside the tank and turns tap water milky white",
         "It prevents cold water from entering through the main isolation valve below",
-        "It forces mineral scale backward into the kitchen drinking-water aerator"
+        "It voids the warranty but puts the tank itself in no real danger"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "A relief valve opens to protect the tank from dangerous overheating or pressure; capping the outlet disables that safety barrier and risks catastrophic failure."
     },
     {
       "id": "q2",
       "question": "Why is a one-way check valve installed on the cold-water inlet pipe entering a storage water heater?",
       "options": [
-        "To let cold water rush through faster whenever a shower valve opens wide",
+        "To lower the incoming mains pressure before it reaches the tank",
         "To filter rust flakes out before water reaches the electric heating element",
         "To eliminate any need for a temperature and pressure relief valve on top",
         "To block hot backflow and stop the tank draining dry during supply outages"
@@ -199,12 +199,12 @@
       "id": "q3",
       "question": "When water heats inside a closed cylinder fitted with a cold-inlet check valve, why can pressure rise noticeably even with every tap shut?",
       "options": [
-        "The hot-water thermostat continuously pumps extra water from the drain trap",
+        "The heating element adds air to the water as it warms it up",
+        "More cold water keeps flowing in from the mains the whole time the tank heats",
         "Expanding heated water has nowhere to push back past the closed check valve",
-        "Dissolved oxygen inside cold pipes turns instantly into explosive steam gas",
-        "The sacrificial anode rod swells rapidly whenever the electricity switches on"
+        "The tank walls shrink slightly as the metal warms up"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Thermal expansion increases water volume; with a check valve blocking reverse flow toward the main, pressure builds unless an expansion vessel or relief path absorbs it."
     },
     {
@@ -212,11 +212,11 @@
       "question": "Which task around a water heater belongs strictly to a licensed specialist rather than an adult homeowner?",
       "options": [
         "Writing down the heater type and model details seen on the outer rating plate",
+        "Replacing a failed thermostat, heating element, gas valve, or flue collar",
         "Checking visually that no clutter blocks access to the shut-off valve handle",
-        "Glancing at the open end of the relief discharge line to spot unexpected drips",
-        "Replacing a failed thermostat, heating element, gas valve, or flue collar"
+        "Glancing at the open end of the relief discharge line to spot unexpected drips"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Energy-carrying components, gas assemblies, flues, and fixed electrical wiring carry shock, fire, gas, and carbon monoxide hazards requiring licensed professionals."
     },
     {
@@ -225,8 +225,8 @@
       "options": [
         "Normal morning warm-up that requires only removing the discharge pipe",
         "A real fault—excess pressure, overheating, or a failing valve needing a pro",
-        "An empty roof storage tank that can be solved by opening every cold tap",
-        "A blocked sink trap directly underneath the bathroom basin mixer"
+        "Normal behaviour after a power cut that stops by itself within a day",
+        "A sign the valve is working well and needs no attention at all"
       ],
       "answer": 1,
       "explanation": "Persistent weeping or steady discharge signals a pressure, thermal-expansion, thermostat, or valve-seat fault that a qualified specialist must diagnose promptly."

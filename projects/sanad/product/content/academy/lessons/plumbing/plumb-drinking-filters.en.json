@@ -177,30 +177,30 @@
       "options": [
         "The cold feed angle valve under the kitchen sink is partly closed",
         "The sediment pre-filter has split completely and let coarse sand flow past",
-        "The O-ring inside the sump bowl has dried out from lacking silicone grease",
-        "The activated carbon stage is exhausted and needs scheduled replacement"
+        "The activated carbon stage is exhausted and needs scheduled replacement",
+        "The O-ring inside the sump bowl has dried out from lacking silicone grease"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Activated carbon loses its adsorptive capacity silently without necessarily blocking flow, so chlorine taste and odour return before pressure drops."
     },
     {
       "id": "q2",
       "question": "Why must you avoid putting petroleum jelly or cooking oil on a drinking-water filter housing O-ring?",
       "options": [
-        "Both lubricants seal too loosely and wash straight out during the first flush",
         "They can degrade rubber seals over time and taint potable drinking water",
-        "They push loose carbon dust backward into the building's main cold riser",
-        "They trigger the pressure-relief valve inside the kitchen water heater"
+        "Both lubricants seal too loosely and wash straight out during the first flush",
+        "They make the bowl too slippery to tighten properly by hand",
+        "Nothing, since any grease keeps rubber seals soft and supple"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Petroleum and food oils swell or weaken standard elastomer O-rings and leave residues; use only approved food-grade silicone grease."
     },
     {
       "id": "q3",
       "question": "In a three-stage sediment, carbon, and membrane filter, why does the activated carbon stage sit ahead of the delicate membrane?",
       "options": [
-        "To warm the incoming water gently so the membrane flows faster in winter",
-        "To boost water pressure automatically using porous carbon grains",
+        "To catch sand and rust before they can reach the membrane",
+        "To soften hard water so scale does not form further along",
         "To add trace minerals back after the membrane strips drinking water clean",
         "To remove chlorine and organics that can damage or foul the membrane"
       ],
@@ -214,7 +214,7 @@
         "Shut off the main house valve immediately because the housing has cracked",
         "Flush the tap steadily to the drain per the manual until water runs clear",
         "Unscrew the filter bowl under pressure and scrub the cartridge with soap",
-        "Drink the water straight away because carbon powder improves tap pressure"
+        "Return the cartridge to the shop because it is clearly faulty"
       ],
       "answer": 1,
       "explanation": "Harmless loose carbon fines routinely rinse out of new cartridges; flushing to the drain per manual directions prepares the unit for drinking."
@@ -223,12 +223,12 @@
       "id": "q5",
       "question": "How should empty filter sump bowls be sanitised when changing cartridges?",
       "options": [
-        "By wiping bowls exclusively with oily workshop rags to repel sediment",
+        "With warm clean water and the exact approved procedure in the filter manual",
+        "By scrubbing them hard with a stiff wire brush to remove every trace of film",
         "By pouring undiluted household bleach by eye and refitting without rinsing",
-        "By soaking every rubber O-ring overnight inside caustic drain cleaner",
-        "With warm clean water and the exact approved procedure in the filter manual"
+        "By running them through a dishwasher on its hottest cycle"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Never guess chemical doses for drinking-water parts; follow the manufacturer's instructions and rinse completely before restoring drinking supply."
     }
   ]

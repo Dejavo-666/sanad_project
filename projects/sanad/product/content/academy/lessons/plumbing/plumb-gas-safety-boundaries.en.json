@@ -146,9 +146,9 @@
       "id": "q1",
       "question": "Why must you avoid flipping on a kitchen extractor fan when you walk in and smell a sharp rotten-egg gas odour?",
       "options": [
-        "Exhaust blades pull outdoor water into the indoor gas boiler heat exchanger",
-        "The fan motor cools LPG vapour down into pools inside floor drains",
-        "Running the fan blocks the outdoor emergency control valve permanently",
+        "The fan pulls the gas deeper into the house instead of outside",
+        "The fan spreads the smell around so you can no longer trace where the leak is",
+        "Nothing; a fan is the quickest way to clear gas from a room",
         "The internal switch contacts can spark and ignite accumulated fuel gas"
       ],
       "answer": 3,
@@ -158,10 +158,10 @@
       "id": "q2",
       "question": "Why should residents trace an unknown metal pipe back to the meter or cylinder instead of assuming only yellow pipes carry gas?",
       "options": [
-        "Because municipal cold-water mains are always painted bright yellow indoors",
-        "Older sites may hold unpainted copper or steel gas",
-        "Because hot solar pipes turn permanently yellow after one summer season",
-        "Because plastic PVC drain pipes are legally required to carry yellow bands"
+        "Because yellow paint fades within a year on any indoor pipe",
+        "Because older buildings may have unpainted copper or steel gas pipes",
+        "Because only the gas meter itself is ever marked in yellow",
+        "Because yellow bands mark hot-water pipes in most homes"
       ],
       "answer": 1,
       "explanation": "Colour marking varies by age and country; older properties frequently contain bare steel or copper gas runs with faded markings."
@@ -172,22 +172,22 @@
       "options": [
         "Beside the gas water heater so you can describe any faint hissing noise",
         "Inside the utility cupboard right next to the indoor appliance valve",
-        "Directly inside the unventilated basement beside the main gas meter",
-        "Outdoors at a safe distance away from the building and cylinder area"
+        "Outdoors at a safe distance away from the building and cylinder area",
+        "Directly inside the unventilated basement beside the main gas meter"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Phones belong well away from any suspected leak zone; never linger indoors searching for sounds or using devices near gas vapour."
     },
     {
       "id": "q4",
       "question": "Why are household water plumbing tools and ordinary white water-pipe thread tape unsuitable for tightening a suspect gas union?",
       "options": [
-        "Water thread tape makes gas burners burn with a crisp steady blue flame",
         "Gas work demands approved sealants, calibrated gauges, and legal licensing",
-        "Gas leaks stop automatically whenever hot taps remain closed overnight",
-        "Gas unions carry only cold rainwater under low roof-tank gravity pressure"
+        "White tape works on gas too, but water tools are too heavy",
+        "Nothing; a gas union is tightened the same way as a water one",
+        "Water tools are fine to use, but gas joints simply need twice as much white tape"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Fuel gas poses explosive and toxic risks; only licensed technicians using gas-rated materials and calibrated test gear may alter gas joints."
     },
     {
@@ -195,11 +195,11 @@
       "question": "On a quarter-turn emergency control valve beside an outdoor gas meter, which lever angle stops fuel flow?",
       "options": [
         "Unwound several full turns outward away from the valve",
+        "Positioned crosswise at a right angle across the gas pipe",
         "Pointing straight along the gas pipe in line with flow",
-        "Resting diagonally halfway across the yellow metal body",
-        "Positioned crosswise at a right angle across the gas pipe"
+        "Resting diagonally halfway across the yellow metal body"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Quarter-turn valves indicate closed when the lever sits perpendicular across the pipe and open when parallel to the pipe."
     }
   ]

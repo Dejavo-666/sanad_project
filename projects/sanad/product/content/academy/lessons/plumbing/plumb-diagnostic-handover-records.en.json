@@ -172,8 +172,8 @@
       "options": [
         "The close-up replaces any need for a licensed technician to visit on site",
         "The wide shot shows access and valves while the close-up pinpoints the joint",
-        "The wide shot reveals hidden steel reinforcing bars deep inside concrete",
-        "Two photos automatically double the manufacturer warranty on brass valves"
+        "The wide shot proves to the insurer that the room was kept clean",
+        "Two photos are needed only when the leak is on a hot pipe"
       ],
       "answer": 1,
       "explanation": "A wide view lets the plumber judge workspace, shut-offs, and pipe layout, while the close-up shows the exact fitting and damage."
@@ -182,48 +182,48 @@
       "id": "q2",
       "question": "Which omission commonly voids a storage water heater or boiler warranty even while the appliance looks almost brand new?",
       "options": [
+        "Skipping periodic checks, PRVs, or licensed commissioning proof",
         "Replacing a dripping tap aerator screen using gentle hand tightening",
         "Closing the main cold valve cleanly during a week-long family holiday",
-        "Recording the water heater model family inside a paper handover binder",
-        "Skipping periodic checks, PRVs, or licensed commissioning proof"
+        "Recording the water heater model family inside a paper handover binder"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Manufacturers regularly tie warranties to proof of proper installation, pressure limits, scheduled anode/service checks, and licensed commissioning."
     },
     {
       "id": "q3",
       "question": "What four details turn a vague plumber message ('my bathroom leaks') into a genuinely useful pre-visit briefing?",
       "options": [
-        "The hardware shop address, original painter name, and tile supplier code",
-        "Symptom timeline, exact clues, isolation steps taken, and clear photos",
+        "The age of the house, the tile colour, and the shower brand",
         "Monthly utility totals, total room floor area, and number of bathroom taps",
-        "Only a single rushed voice note stating water appeared near the doorway"
+        "Only a single rushed voice note stating water appeared near the doorway",
+        "Symptom timeline, exact clues, isolation steps taken, and clear photos"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Timeline, specific observations, completed shut-offs, and good photos let the plumber arrive prepared with the right tools and spare parts."
     },
     {
       "id": "q4",
       "question": "Why is keeping a spare-parts register inside your home plumbing log valuable years after a renovation ends?",
       "options": [
-        "It prevents hard-water calcium from settling inside storage tank bottoms",
-        "It turns gravity tank water into high-pressure supply without any pump",
-        "It removes the legal licence requirement on future gas heater replacements",
-        "It identifies exact cartridges, cistern seals, and filters without tearing apart"
+        "It lets you claim replacement parts under the warranty without keeping any receipts",
+        "It shows the plumber which jobs to charge less for",
+        "It identifies exact cartridges, cistern seals, and filters without tearing apart",
+        "It replaces the need to photograph pipes before tiling"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Knowing the exact brand and series saves emergency disassembly solely to identify a worn cartridge or concealed cistern seal."
     },
     {
       "id": "q5",
       "question": "What safety rule applies whenever photographing a plumbing or heater fault to send to a technician?",
       "options": [
-        "Always hold a bare phone directly underneath hot relief discharge outlets",
-        "Keep panels, gas casings, and manholes shut",
-        "Always unscrew gas unions slightly so camera flashes show inside threads",
-        "Always stand inside backed-up floor water to get closer lighting angles"
+        "Keep covers, gas casings, and manholes closed while you photograph",
+        "Remove the heater cover so the photo shows the real fault",
+        "Lift the manhole cover to show the technician how high the water has risen",
+        "Turn the gas knob on and off to film what happens"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Photos must be taken from dry, safe external viewpoints; internal electrical, gas, and sewer areas belong strictly to qualified professionals."
     }
   ]

@@ -175,12 +175,12 @@
       "id": "q1",
       "question": "A bathroom basin hot tap runs piping hot, yet the thermostatic shower next to it stays stubbornly lukewarm even at its normal warm stop. Which component check makes sense first?",
       "options": [
-        "Inspect the hot inlet mesh screen and non-return valve for blockage or grit",
         "Lower the water-heater thermostat setting to match the shower knob stop",
-        "Flush the roof drain vent stack with warm soapy water from outside",
-        "Replace the basin P-trap washer beneath the adjacent washstand"
+        "Replace the shower hose and head, since they set the temperature",
+        "Turn the temperature stop past its limit to get hotter water",
+        "Inspect the hot inlet mesh screen and non-return valve for blockage or grit"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "A strong hot basin tap confirms heater supply; a grit-clogged hot inlet screen or stuck valve inside the shower starves hot water into the mix."
     },
     {
@@ -188,9 +188,9 @@
       "question": "What symptom specifically warns that a thermostatic mixer's internal non-return check valve is stuck open and allowing cross-flow?",
       "options": [
         "Only the shower hose whistles softly when the diverter lever closes",
-        "Soap scum builds up rapidly across the rubber screen inside the aerator",
-        "Warm water creeps briefly into cold lines or pressure pushes hot back",
-        "The decorative chrome escutcheon plate slips slightly along the tile wall"
+        "The shower takes longer than usual to reach its full temperature",
+        "Warm water appears at a cold tap elsewhere while the shower is in use",
+        "The shower flow drops slowly and steadily over several weeks"
       ],
       "answer": 2,
       "explanation": "Non-return valves isolate the hot and cold ports from one another; if one fails, the higher-pressure line pushes backward into the opposite pipe."
@@ -199,36 +199,36 @@
       "id": "q3",
       "question": "How does a healthy thermostatic shower cartridge keep water temperature steady when someone flushes a nearby toilet?",
       "options": [
-        "Its wax element shifts a piston to offset pressure drops",
-        "The showerhead nozzles shrink automatically to hold back excess cold",
-        "An electric wall sensor switches off the booster pump until flushing ends",
+        "The cold inlet screen filters out the sudden change in pressure",
+        "Its wax element moves a piston that rebalances the hot and cold flow",
+        "It doesn't; the shower simply turns cold until the cistern refills",
         "The non-return check valve blocks hot flow completely for several seconds"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "When cold pressure drops momentarily, the rapid thermal response of the wax capsule slides the internal piston to rebalance hot and cold ratios."
     },
     {
       "id": "q4",
       "question": "After fitting a replacement thermostatic cartridge, what essential step must happen before handing the shower back for household use?",
       "options": [
+        "Follow the maker's calibration procedure to verify the safety-stop position",
         "Remove the physical scald-stop button so the handle turns freely all round",
         "Coat the internal brass shuttle piston with thick automotive chassis grease",
-        "Follow the maker's calibration procedure to verify the safety-stop position",
         "Tighten the chrome handle cap with heavy steel pipe-wrench teeth"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "A newly seated cartridge can index off-position; calibrating it per the manual ensures the handle stop aligns safely and prevents accidental scalding."
     },
     {
       "id": "q5",
       "question": "Why should a homeowner avoid scouring a sticky thermostatic cartridge piston with sandpaper or steel wool?",
       "options": [
-        "Abrasive marks ruin precision sliding clearances and damage sealing O-rings",
         "Coarse grit traps inside the shower hose until the diverter button locks shut",
-        "Scratches widen the hot supply pipe downstream of the storage tank",
-        "Sanding removes required insulation tape wrapped around the wall unions"
+        "Sanding is fine; it only changes how the cartridge looks",
+        "Abrasive marks ruin precision sliding clearances and damage sealing O-rings",
+        "The cartridge then needs a stronger spring to move freely again"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Thermostatic cartridges rely on smooth machined surfaces and intact O-rings; abrasives scar the piston and create permanent jamming or internal leaks."
     }
   ]

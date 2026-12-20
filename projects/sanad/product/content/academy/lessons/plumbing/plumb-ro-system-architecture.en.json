@@ -190,48 +190,48 @@
       "id": "q1",
       "question": "Where MUST the RO reject-water drain saddle clamp onto the pipe beneath a kitchen sink?",
       "options": [
-        "Inside the rubber overflow gasket mounted behind the dishwasher door",
+        "On the vertical tailpiece, above the P-trap's water seal",
+        "Anywhere on the drain pipe, as long as it is easy to reach",
         "Directly below the P-trap curve facing the main horizontal sewer pipe",
-        "Straight onto the cold-water supply braided hose feeding the mixer",
-        "Above the P-trap seal on the vertical tailpiece"
+        "Straight onto the cold-water supply braided hose feeding the mixer"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Placing the saddle above the trap seal blocks sewer gases and bacteria from rising into the RO reject tube."
     },
     {
       "id": "q2",
       "question": "Why do many plumbing codes mandate an air-gap faucet or fitting along an under-sink RO reject line?",
       "options": [
-        "To push extra air bubbles into drinking glasses for a sparkling texture",
+        "To let the RO tank refill faster after heavy use",
+        "To stop the faucet dripping after the tap is closed",
         "To prevent backed-up sink waste siphoning backward to the RO membrane",
-        "To boost weak street pressure so the membrane fills twice as fast",
-        "To stop cold pipes sweating underneath ceramic kitchen countertops"
+        "To cool the reject water before it reaches the drain"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "An open air break ensures dirty water from a clogged sink escapes harmlessly rather than entering the purified-water unit."
     },
     {
       "id": "q3",
       "question": "Hours after anyone used the RO drinking tap, you still hear steady water trickling down the sink drain from the reject tube. Which fault fits best?",
       "options": [
-        "A clean white sediment pre-filter replaced just two weeks earlier",
-        "A decorative chrome spout cover resting lightly on the countertop",
-        "An intact vertical air gap preventing odour entry above the P-trap",
-        "A stuck automatic shut-off valve or weeping permeate check valve"
+        "A reject flow restrictor that is working normally",
+        "A stuck automatic shut-off valve or weeping permeate check valve",
+        "A carbon post-filter that is now due for its routine scheduled change",
+        "A storage tank whose air charge is slightly low"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Normally the ASOV shuts feed off once the tank fills; nonstop drain flow wastes water because the valve fails to close or pressure leaks backward."
     },
     {
       "id": "q4",
       "question": "Which two valves should you close BEFORE releasing tubing or unscrewing an RO cartridge bowl during scheduled servicing?",
       "options": [
-        "The upstairs shower mixer and outdoor garden hose bib valve",
-        "Both the cold feed valve and RO tank valve",
+        "The drinking tap and the kitchen mixer's hot valve",
         "Only the drain saddle clamp beneath the kitchen sink tailpiece",
-        "The kitchen extractor switch and the bathroom ceiling exhaust fan"
+        "The main house valve and the dishwasher's valve",
+        "The cold feed valve to the unit and the valve on the RO tank"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Even with street feed shut, the pressurised RO storage tank will spray water backward unless its top valve is closed too."
     },
     {
@@ -240,10 +240,10 @@
       "options": [
         "To prevent the automatic shut-off valve closing when the tank fills",
         "To halt all wastewater completely so zero water ever leaves the unit",
-        "To filter dissolved chlorine out before incoming water hits carbon",
-        "To hold membrane pressure while flushing brine out"
+        "To keep pressure on the membrane while letting brine flush away",
+        "To filter dissolved chlorine out before incoming water hits carbon"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Without the flow restrictor, incoming water would dump straight down the drain without building the pressure required to drive water across the membrane."
     }
   ]

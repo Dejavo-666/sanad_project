@@ -146,12 +146,12 @@
       "id": "q1",
       "question": "Why should installers flush brand-new supply lines BEFORE running water through fine aerators and thermostatic shower cartridges?",
       "options": [
-        "To warm cold plastic pipes gently so solvent glue stays flexible longer",
         "To clear pipe shavings and grit before they jam precision discs and screens",
+        "To check the water meter turns before any fixture is used",
         "To drain out the permanent air cushion inside sealed hammer arrestors",
-        "To make concealed wall manifold valves rust slightly into tight seats"
+        "To fill the pipes slowly so the pressure gauge settles"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Construction debris left inside new pipes scratches ceramic discs and clogs mesh screens immediately if lines are not flushed first."
     },
     {
@@ -159,21 +159,21 @@
       "question": "Why is testing drain flow by dumping a full basin at once more informative than running a gentle trickle for ten seconds?",
       "options": [
         "A slow trickle dries out the P-trap water seal faster than a full basin",
-        "Cold slow trickles cannot pass through brass compression olives cleanly",
-        "Dumping full water boosts mains pressure upstream at the street meter",
-        "A full surge tests real pipe capacity, joint sealing, and vent gurgling"
+        "A trickle shows the same thing, only more slowly and safely",
+        "A full surge tests real pipe capacity, joint sealing, and vent gurgling",
+        "A full basin is needed only to test that the overflow works"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "A realistic surge reveals sluggish slope, weeping slip-joint nuts under load, and venting siphonage that a weak trickle hides."
     },
     {
       "id": "q3",
       "question": "What is the main safety reason for verifying hot-cold orientation consistently at every single mixer during final handover?",
       "options": [
-        "Reversed pipes cause toilet cisterns to flush backward into cold mains",
-        "Predictable hot-left helps prevent scalding",
-        "Reversed feeds stop plastic roof vent caps from breathing cleanly",
-        "Incorrect orientation empties the sacrificial anode rod within one week"
+        "Reversed feeds make mixers wear out faster and start dripping",
+        "Users expect hot on the left, so a reversed tap can scald them",
+        "It matters only for looks, so handles match across the house",
+        "Reversed feeds lower the hot-water temperature at that tap"
       ],
       "answer": 1,
       "explanation": "Unexpected scalding water from the cold side injures users and also confuses thermostatic shower cartridges designed for specific inlet ports."
@@ -182,10 +182,10 @@
       "id": "q4",
       "question": "Why do careful plumbers brush dry paper tissue right around newly pressurised nuts and traps during final checks?",
       "options": [
-        "To polish brushed chrome plating until minor scratches disappear",
-        "To insulate cold brass fittings permanently against winter condensation",
-        "To absorb excess thread tape hanging outside compression joints",
-        "To spot faint clear drips darkening dry paper"
+        "To wipe away dust so the fittings look finished at handover",
+        "To dry the nuts so they can be tightened further without slipping",
+        "To check the nuts are warm, showing hot water has reached them",
+        "To spot faint clear drips that quickly darken the dry paper"
       ],
       "answer": 3,
       "explanation": "Clear water on bright metal or white plastic is hard to see; even a pinpoint weep instantly darkens dry tissue."
@@ -194,12 +194,12 @@
       "id": "q5",
       "question": "Which set of handover records saves a future property owner the most time during repairs years later?",
       "options": [
-        "Empty cardboard fitting boxes stacked beside the utility room floor gully",
-        "Tagged valve map, measured pre-tiling photos, manuals, and part references",
+        "The final invoice listing the total price of the whole job",
         "One simple floor plan naming room titles without valves or part references",
-        "Receipts showing total tile weight without naming valves or fixtures"
+        "Tagged valve map, measured pre-tiling photos, manuals, and part references",
+        "A note of the plumber's phone number and the date of the job"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Valves, pre-tiling photos, certificates, and part codes let anyone isolate quickly, drill safely, and order exact seals or cartridges."
     }
   ]

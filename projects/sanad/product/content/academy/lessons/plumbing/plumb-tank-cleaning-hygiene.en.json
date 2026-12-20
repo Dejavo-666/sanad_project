@@ -163,46 +163,46 @@
       "id": "q1",
       "question": "Why should you close the tank's outlet valve leading into the house BEFORE brushing sediment and draining wash water?",
       "options": [
+        "To keep the tank full so the sludge stays wet and easy to brush",
         "To stop disturbed sludge flowing into household pipes, cartridges, and aerators",
-        "To let air bubbles float the heavy plastic lid safely upward out of the way",
         "To increase booster pump pressure during draining so the tank empties fast",
-        "To keep household bleach fumes trapped permanently inside the bathroom traps"
+        "To stop the float valve refilling the tank while you work"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Isolating the house outlet keeps loosened silt out of supply lines, mixer cartridges, and filter housings while draining through the bottom port."
     },
     {
       "id": "q2",
       "question": "Why must you NEVER guess a household bleach dose by eye when disinfecting a drinking-water storage tank?",
       "options": [
+        "Bleach strength varies, so too little fails and too much harms people and fittings",
         "A household capful gives identical disinfection across every tank volume",
         "Extra bleach automatically dissolves hardened tank silt into clean water",
-        "Strength varies; too little fails, too much harms",
         "Disinfectant strength changes only for concrete tanks, not plastic ones"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Safe disinfection requires approved potable-grade products, exact strength-based dilution, contact time, and thorough rinsing per official guidelines."
     },
     {
       "id": "q3",
       "question": "Which tank feature plays the BIGGEST role in stopping green algae from growing inside an outdoor plastic water tank?",
       "options": [
-        "Keeping a tight opaque lid latched to block sunlight",
-        "Replacing the brass float ball with a larger stainless-steel drain hose",
-        "Painting the bottom concrete support pad a glossy dark grey colour",
-        "Installing an extra check valve directly on the bottom sludge drain port"
+        "Adding a little bleach to the tank every few days",
+        "Placing the tank in full sun so the heat kills the algae",
+        "Fitting a sediment filter on the tank's outlet pipe",
+        "Keeping a tight opaque lid latched to block sunlight"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Algae require sunlight to grow; an opaque, light-blocking, tightly latched lid cuts off both light and dust/insect contamination."
     },
     {
       "id": "q4",
       "question": "What hazard makes climbing inside an empty underground cistern or deep enclosed water tank strictly professional work?",
       "options": [
-        "Warm trapped air making stainless ladder rungs too slick for bare hands",
-        "Residual mains pressure building rapidly inside an empty drained chamber",
+        "Only the risk of slipping on the wet tank floor, which good rubber boots solve",
+        "None, once the tank is empty and its lid is fully open",
         "Confined-space risks including poor ventilation, slips, and chemical fumes",
-        "Cool water weakening copper pipe compression nuts along the exterior wall"
+        "Only the cold inside, which warm clothing deals with"
       ],
       "answer": 2,
       "explanation": "Enclosed tanks pose serious confined-space hazards (limited air, toxic fumes, slips, rescue difficulty) that demand trained, equipped specialists."
@@ -211,7 +211,7 @@
       "id": "q5",
       "question": "Which cleaning tool choice protects a plastic drinking-water tank's inner surface during scrubbing?",
       "options": [
-        "Soft non-scratch brushes kept for potable tanks",
+        "Soft non-scratch brushes and scoops kept only for drinking-water tanks",
         "A general bathroom scrub brush rinsed once quickly with hot tap water",
         "Coarse steel-wool pads that scour stubborn biofilm grooves aggressively",
         "Stiff abrasive scouring sponges soaked in scented dishwashing liquid"

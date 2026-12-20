@@ -21,7 +21,7 @@
     {
       "type": "text",
       "heading": "Recognising non-compliant legacy installations needing prompt inspection",
-      "body": "Older buildings sometimes hold gas water heaters fitted decades ago before modern flue, ventilation, and carbon monoxide rules existed—or moved carelessly during past renovations. Visual red flags include open-flue heaters inside tiny bedrooms or windowless bathrooms, flexible corrugated exhaust ducts drooping horizontally or stained dark with soot, rusted or disconnected flue collars, sealed-over wall air vents, taped-over labels, indoor LPG cylinders tucked inside cupboards, or missing carbon monoxide alarms.\n\nNone of these legacy setups should be patched with foil tape, cardboard shields, or DIY vents. Stop relying on a suspect legacy unit showing soot, fumes, or yellow flames and book a licensed gas inspection promptly so the installation can be assessed formally against current local codes."
+      "body": "Older buildings sometimes hold gas water heaters fitted decades ago before modern flue, ventilation, and carbon monoxide rules existed—or moved carelessly during past renovations. Visual red flags include open-flue heaters inside tiny bedrooms or windowless bathrooms, flexible corrugated exhaust ducts drooping horizontally or stained dark with soot, rusted or disconnected flue collars, sealed-over wall air vents, taped-over labels, indoor LPG cylinders tucked inside cupboards, or missing carbon monoxide alarms.\n\nNone of these legacy setups should be patched with foil tape, cardboard shields, or DIY vents. Stop using a suspect legacy unit that shows soot, fumes, or yellow flames, and book a licensed gas inspection promptly so the installation can be assessed formally against current local codes."
     },
     {
       "type": "order",
@@ -52,7 +52,7 @@
     },
     {
       "type": "warning",
-      "body": "Gas water heater siting, flue termination, ventilation sizing, combustion testing, and commissioning are strictly licensed professional work under local regulations. Never attempt to seal a leaking flue with foil tape, block a draughty air grille, relocate a heater, or run an indoor open-flue unit in a bathroom or sleeping area."
+      "body": "Gas water heater siting, flue termination, ventilation sizing, combustion testing, and commissioning are strictly licensed professional work under local regulations. Never attempt to seal a leaking flue with foil tape, block a draughty air grille, relocate a heater, or run an indoor open-flue unit in a bathroom or sleeping area. If the carbon monoxide alarm sounds, or people near the heater get headaches, dizziness, or nausea, get everyone into fresh air at once and call the gas emergency number from outside."
     },
     {
       "type": "compare",
@@ -180,12 +180,12 @@
       "id": "q1",
       "question": "During a cold winter snap, a tenant tapes plastic sheeting over the permanent wall air grille beside an open-flue gas water heater to block draughts. Why is this hazardous?",
       "options": [
-        "It starves the burner of combustion air and risks deadly carbon monoxide",
         "It traps cool humid room air that slowly rusts the outer painted casing",
-        "It prevents the hot-water temperature knob from turning down smoothly",
-        "It pushes domestic hot water backward through the cold inlet check valve"
+        "It starves the burner of combustion air and risks deadly carbon monoxide",
+        "It only makes the heater less efficient, so gas bills go up",
+        "It is safe as long as the heater runs for short periods only"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Open-flue heaters require continuous room air for clean combustion; sealing vents leads to incomplete burning and toxic exhaust buildup."
     },
     {
@@ -194,10 +194,10 @@
       "options": [
         "Only a handwritten cash receipt showing the total labour charge",
         "A blank warranty postcard left unsigned inside the cardboard box",
-        "Installer licence, commissioning record, certificate, and manuals",
-        "A verbal assurance that the flue looks straight during warm weather"
+        "A verbal assurance that the flue looks straight during warm weather",
+        "Installer licence, commissioning record, certificate, and manuals"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Written commissioning proof, regulatory certificates, manuals, and licence details confirm safe compliant handover for future care and warranties."
     },
     {
@@ -228,12 +228,12 @@
       "id": "q5",
       "question": "What distinguishes a room-sealed balanced-flue gas heater from an open-flue heater?",
       "options": [
-        "It draws combustion air and vents exhaust outdoors via a sealed twin duct",
         "It requires zero outdoor exhaust termination and vents into the cupboard",
-        "It burns bottled LPG safely indoors inside unventilated small cellars",
-        "It allows untrained owners to adjust internal burner jets themselves"
+        "It must always be installed in a room with a large, permanently open air vent",
+        "It heats the water with electricity instead of burning gas",
+        "It draws combustion air and vents exhaust outdoors via a sealed twin duct"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Room-sealed balanced flues isolate combustion from indoor air, though they still require licensed installation, clearance checks, and inspection."
     }
   ]

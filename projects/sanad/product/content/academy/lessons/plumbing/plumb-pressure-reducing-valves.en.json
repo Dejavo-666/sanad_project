@@ -192,8 +192,8 @@
       "options": [
         "Induced trap siphonage pulling water out of the standpipe behind the dryer",
         "Water hammer from a fast valve stopping moving water",
-        "Galvanic corrosion flaking steel rust out of the cold-water floor drain",
-        "Air entering a roof solar collector loop during bright afternoon sunshine"
+        "A loose drain hose knocking against the wall as the machine empties",
+        "Air trapped in the pipes escaping each time the valve shuts"
       ],
       "answer": 1,
       "explanation": "Fast-closing solenoid valves stop water momentum instantaneously, sending a hydraulic shock wave that shakes poorly secured pipes."
@@ -203,9 +203,9 @@
       "question": "What indicates that a brass pressure-reducing valve (PRV) on the main entry line is suffering from static pressure creep?",
       "options": [
         "Pressure stays low whenever one downstairs garden tap opens wide",
-        "Water stops flowing entirely right after the roof tank float closes",
-        "Hot taps run cool briefly while cold taps deliver strong steady streams",
-        "Pressure climbs slowly while every tap stays shut"
+        "Pressure drops sharply whenever two taps are opened together",
+        "The gauge needle shakes for a moment each time a tap closes",
+        "The gauge reading creeps upward slowly while every tap stays shut"
       ],
       "answer": 3,
       "explanation": "A worn seat or speck of grit keeps a PRV from closing cleanly, allowing high street pressure to seep slowly downstream during idle periods."
@@ -214,24 +214,24 @@
       "id": "q3",
       "question": "Why are sealed piston or diaphragm water hammer arrestors preferred over simple dead-end capped vertical pipe stubs?",
       "options": [
-        "Sealed arrestors automatically filter dissolved calcium out of hard water",
         "Dead-end air stubs eventually fill with water, whereas sealed units keep air",
-        "Dead-end stubs release sewer smells back through kitchen sink aerators",
+        "Sealed arrestors work only on hot pipes, while stubs work on both",
+        "Capped stubs are avoided only because they look untidy in a wall",
         "Sealed arrestors boost street pressure up to upper-floor shower heads"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Water gradually absorbs air from open capped pipe stubs until they become waterlogged and ineffective; sealed arrestors isolate their air cushion."
     },
     {
       "id": "q4",
-      "question": "What indirect hot-water system requirement must be respected whenever a PRV creates a closed household supply line?",
+      "question": "Once a PRV turns the household supply into a closed system, what must be in place for the water heater?",
       "options": [
-        "The main cold shut-off valve must stay half closed throughout summer",
-        "The storage water heater thermostat must be removed from the tank wall",
-        "The drinking-water carbon filter must relocate directly onto the roof",
-        "Approved thermal expansion control must handle expanding heated water"
+        "The main cold shut-off valve must be kept half closed right through the summer",
+        "The heater's relief valve must be capped to hold the extra pressure",
+        "Approved thermal expansion control must handle expanding heated water",
+        "Nothing extra, because the PRV already protects the heater"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Because most PRVs act as a one-way barrier stopping expansion back toward the street, closed systems need expansion vessels or code-approved relief."
     },
     {
@@ -239,11 +239,11 @@
       "question": "Which combination of symptoms across a home hints most strongly at excessive resting water pressure rather than a single worn washer?",
       "options": [
         "One bathroom aerator sputtering gently while every other tap runs quiet",
-        "Repeated weeping cisterns, heater relief drips, and harsh first-tap blasts",
         "A slow kitchen sink drain that gurgles whenever the upstairs toilet flushes",
-        "Faint rust staining strictly inside a spare bathroom's ceramic floor trap"
+        "Faint rust staining strictly inside a spare bathroom's ceramic floor trap",
+        "Repeated weeping cisterns, heater relief drips, and harsh first-tap blasts"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Multiple unrelated valves weeping and relief discharges together point to a shared whole-home pressure problem rather than one fixture defect."
     }
   ]
