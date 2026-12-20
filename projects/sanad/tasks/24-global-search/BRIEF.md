@@ -98,7 +98,11 @@ Added after reading main, task 21's round-1 code (`cloud/sanad/21-academy-full/r
 - No results: "Nothing matched “<text>”." with "Ask the AI expert" (`/<locale>/expert?text=...`) and "Start a project" (`/<locale>/projects/new?text=...`), the text URL-encoded; check both links open with the text filled in. `projects/new` already reads `text`; the expert page does not yet: read `searchParams.text` in `src/app/[locale]/(app)/expert/page.tsx` and pass it as the new message box's starting value in `ExpertWorkspace` (one optional prop, nothing sent until the user presses Send). Both files are outside "Files"; list them in REPORT.md.
 - The search text and snippets can be in either language: `dir="auto"` on each, codes in `<bdi>`.
 
-### 11. Depends on task 21 and 23 details that their fix rounds may still change (recheck after both merge)
-- Task 21: the loader's seeding function (name and where it ends) for the enqueue call; the published-content query helper (`findPublishedLessonContent`) and lesson content fields (title, objectives, key points); the `lesson_contents.trust` values.
-- Task 23: `getRegionPack(country)` and the `localTerms` shape; task 23's review asks for Arabic wording fixes in packs, which may change local words but not the shape. Guides in two locales (`translateGuide`) and how the newest version per locale is chosen (`selectGuideFromState` in `guides/display.ts`).
-- Migration numbers after both merge: confirm `0024_search.sql` is still free.
+### 11. Rechecked on merged main (20 Dec, after tasks 21 and 23 merged)
+- Lesson indexing trigger: the loader's seeding function is `loadAcademyContent(db)` in `src/modules/academy/loader.ts`, called from `src/db/seed.ts`. Add the one guarded enqueue (same `db`) at its end.
+- Published lesson content: `findPublishedLessonContent(db, lessonId, locale)` in `src/modules/academy/service-data.ts`. Content fields to index: `title`, `objectives` and `keyPoints` (types in `src/modules/academy/types.ts`).
+- Local words: `getRegionPack(country)` is in `src/modules/regions/packs.ts` (re-exported by `regions/service.ts`); `RegionPack.localTerms: RegionLocalTerm[]` with `key`, `en`, `ar`, `local`. Use the caller's profile country; with none, the generic pack.
+- Guide versions per language: `selectGuideFromState` in `src/modules/guides/display.ts`.
+- `src/modules/search/jobs.ts` is still an empty stub; no `src/modules/search/user-data.ts` exists, so create it and add it to `USER_DATA_LOADERS` (and the `search` area) in `src/modules/accounts/export-registry.ts`.
+- The expert page still does not read `?text=`, so the change in section 10 is still needed.
+- Migrations on main: `0021_academy_full.sql`, `0023_regional.sql`, `0064_academy_full_reports.sql`; `0024_search.sql` is free (task 22 will use `0022_skills.sql`; if 22 and 24 run side by side they touch `db/schema/learning.ts` and the migration tests, so run 22 first or merge carefully).

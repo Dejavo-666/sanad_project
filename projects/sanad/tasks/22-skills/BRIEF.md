@@ -103,8 +103,9 @@ Not in "Files", needed. Task 21 already uses `0021_academy_full.sql` and `0064_a
 - The "what is missing for the next level" list uses real counts ("Finish 1 more solved project in plumbing", "أنهِ مشروعًا محلولًا واحدًا آخر في السباكة") and links each item to where it can be done.
 - The pre-check is shown only to reviewers, labelled "AI pre-check, not a decision". The learner never sees it, in the UI or in any API response (test: the learner's GET of their own submission has no `precheck` key).
 
-### 8. Depends on task 21 details that its fix round may still change (recheck after 21 merges)
-- Practical-task types may move from `src/modules/academy/types.ts` to a new file (21's review item 2): import from wherever `PracticalTask` ends up.
-- `content/academy/practicals.json` wording and some instructions change (21's review item 4); ids and `moduleSlug` values should not. If an id changes, update the browser test's chosen task.
-- `getCourseProgress` return shape (`bySlug`, `finishedModules`, `testedOutModules`) and the `course_tests` table: confirm unchanged.
-- Migration numbers in use after 21 and 23 merge: confirm `0022_skills.sql` is still free.
+### 8. Rechecked on merged main (20 Dec, after tasks 21 and 23 merged)
+- `PracticalTask` and the practicals file schema now live in `src/modules/academy/types-practicals.ts`; import them from there (not from `types.ts`).
+- `content/academy/practicals.json`: 56 tasks; ids, `moduleSlug` and `level` are unchanged by 21's fixes, only wording. `auto-l1-basics-tyre-sidewall-record` still exists.
+- `getCourseProgress(userId)` still returns `modules`, `bySlug`, `byCourseId`, `finishedModules`, `testedOutModules`; `course_tests` as described.
+- Migrations on main: `0021_academy_full.sql`, `0023_regional.sql`, `0064_academy_full_reports.sql`; `0022_skills.sql` is free. Neither 21 nor 23 touched `practical_submissions` or `achievements`.
+- `uploadAccessRules` in `uploads/service.ts` still holds the three rules listed in section 3.
