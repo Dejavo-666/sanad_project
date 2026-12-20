@@ -1,0 +1,251 @@
+{
+  "minutes": 18,
+  "recap": "In the misfire and wiring-diagram lessons, you learned to inspect intake rubber and electrical loops cleanly without damaging pins or replacing healthy sensors on a guess. Intermittent faults test that discipline hardest because the car behaves perfectly the moment you reach the workshop. Now you will log environmental triggers and use freeze-frame data plus safe harness checks to trap elusive faults reliably.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Every mechanic dreads the phrase 'it only happens sometimes.' Swap parts blindly on an intermittent stall or warning light and you could spend heavily before catching a hairline cracked relay solder joint, damp sensor plug, or chafed wire touching a bracket only over bumps. Reproducing the exact trigger conditions beats luck every single time.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Logging temperature, moisture, load, and vibration to reproduce intermittent faults",
+      "body": "Almost zero intermittent faults are truly random—each one depends on a physical trigger crossing a threshold. Build a simple five-item fault diary for a week before booking parts or workshop hours: temperature (dead cold morning, hot traffic soak, or cool-down restart), moisture (heavy rain, car wash, morning dew, or dry heat), road motion (sharp bumps, braking dives, or left/right cornering), electrical load (headlights, A/C fan, rear defroster switched on together), and fuel/duration (low tank, long highway climb, or short city trips).\n\nPatterns leap out immediately once written down. Morning-dew misfires point to hairline ignition insulation cracks; hot-soak stalls hint at tired crank sensors or heat-sensitive relays; bump-triggered lights expose loose connector latches, broken harness cores inside smooth PVC, or chafed loom edges rubbing metal brackets."
+    },
+    {
+      "type": "text",
+      "heading": "Using freeze-frame data and safe harness inspection without replacing good parts",
+      "body": "Combine your diary with unedited freeze-frame snapshots saved the instant a code returns—comparing coolant warmth, speed, load, fuel trim, and system voltage against the diary conditions. Next, inspect ONLY accessible ordinary low-voltage looms visually and with a gentle hand wiggle test (engine cool or safely stationary away from fans and belts): watch live scanner data or listen smoothly while flexing suspect outer boots and checking connector strain-relief clips.\n\nIf a harness rubs against a sharp alternator bracket, battery tray edge, or A/C line, protect and inspect without yanking hard. Never wiggle, disconnect, or probe yellow SRS airbag harnesses, orange hybrid HV cables, or live ignition coils—and never slap a replacement sensor onto a car before verifying the symptom disappears permanently under the exact same trigger conditions."
+    },
+    {
+      "type": "diagram",
+      "heading": "Five-clue diary workflow for isolating intermittent faults",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "log",
+            "label": "Log temp, wet, load, bump",
+            "kind": "sensor"
+          },
+          {
+            "id": "ff",
+            "label": "Match freeze-frame snapshot",
+            "kind": "part"
+          },
+          {
+            "id": "vis",
+            "label": "Trace loom rub & seal edges",
+            "kind": "part"
+          },
+          {
+            "id": "wig",
+            "label": "Gentle safe wiggle test",
+            "kind": "control"
+          },
+          {
+            "id": "proof",
+            "label": "Retest exact same trigger",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "log",
+            "to": "ff",
+            "label": "Pattern",
+            "kind": "signal"
+          },
+          {
+            "from": "ff",
+            "to": "vis",
+            "label": "Target zone",
+            "kind": "signal"
+          },
+          {
+            "from": "vis",
+            "to": "wig",
+            "label": "Low-voltage only",
+            "kind": "signal"
+          },
+          {
+            "from": "wig",
+            "to": "proof",
+            "label": "Confirm fix",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "log": "Record five triggers right after each occurrence.",
+          "ff": "Keep raw snapshots unedited before clearing codes.",
+          "vis": "Inspect near sharp brackets, trays, and wet arches.",
+          "wig": "Never wiggle SRS yellow or orange HV looms.",
+          "proof": "A fix is proven only under the triggering condition."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Disciplined intermittent-fault isolation sequence",
+      "items": [
+        "Stop clearing fault lights out of impatience—instead photograph the dashboard immediately and record temperature, moisture, speed, bump, and accessory load.",
+        "Capture raw pending codes and freeze-frame data so you can compare exact computer numbers against your written diary.",
+        "Review recent work (windscreen, battery, stereo, wheel arch liner) performed just before the glitch first appeared.",
+        "On a cool parked vehicle with hands clear of belts and fans, inspect accessible low-voltage harnesses near sharp brackets and moisture traps for chafing, pulled grommets, or broken locking tabs.",
+        "Present the completed diary and raw snapshots to a qualified workshop if the symptom repeats near fuel, braking, steering, SRS, or hybrid zones—proving any repair under the same trigger afterwards."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Overhead daylight view of a tidy open pocket logbook beside a black pen and car key fob sitting on a wooden desk, clean lined grid columns drawn ready for notes, no readable words or marks.",
+            "alt": "Pocket fault diary, pen, and car key ready for logging triggers."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close daylight view inside a cool parked engine bay showing a dark insulated wiring harness gently rubbing against the sharp corner of a metal mounting bracket with faint scuffing on the tape, torchlight, no hands touching.",
+            "alt": "Engine-bay wiring harness chafing lightly against a metal bracket corner."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Spotting hidden copper breaks beneath smooth insulation",
+      "picture": {
+        "brief": "Close macro side-angle workshop photo on a grey mat showing two flexible automotive wire pieces: one smooth uncreased jacket and one with a faint stretched pale waist line where copper bent repeatedly near a plug neck, crisp lighting, no hands.",
+        "alt": "Healthy wire jacket beside a stretched fatigued wire near a connector neck."
+      },
+      "caption": "Repeated bending or vibration snaps copper strands inside unbroken plastic—creating a stretched thin spot that fails only when flexed over bumps."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Logging exact temperature, weather, road motion, and electrical load right after each glitch.",
+        "Matching written diary clues directly against raw freeze-frame snapshots before replacing parts.",
+        "Checking recent repair areas and sharp metal bracket edges where harnesses can chafe.",
+        "Confirming a repair by reproducing the exact original trigger condition afterwards."
+      ],
+      "bad": [
+        "Swapping three random sensors hoping one of them happens to stop an occasional stutter.",
+        "Telling a technician 'it acts weird sometimes' with zero diary notes or freeze-frame data.",
+        "Yanking violently on wiring looms or poking needles through seals during wiggle checks.",
+        "Wiggling or probing bright yellow SRS harnesses or orange hybrid high-voltage looms."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Intermittent stalling in traffic, flickering brake alerts, or momentary steering loss are serious safety hazards—do not keep driving hoping the symptom cures itself. Never wiggle, disconnect, or inspect live yellow airbag (SRS) harnesses, orange high-voltage cables, or ignition primary wires; refer intermittent safety-system faults straight to a qualified workshop."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Wiggle test",
+          "original": "Gentle harness flex test",
+          "meaning": "Lightly flexing accessible low-voltage wiring and connectors while watching for signal dropouts—never used on SRS or HV looms."
+        },
+        {
+          "term": "Hot soak",
+          "original": "Post-drive heat soak",
+          "meaning": "Heat buildup inside a stationary parked engine bay right after shutdown, exposing tired relays or failing temperature-sensitive sensors."
+        },
+        {
+          "term": "Harness chafe",
+          "original": "Wire-loom abrasion",
+          "meaning": "Protective tape and jacket worn thin from vibrating against a sharp metal bracket until copper occasionally shorts or opens."
+        },
+        {
+          "term": "Trigger profile",
+          "original": "Intermittent fault conditions",
+          "meaning": "The repeatable combination of heat, moisture, electrical load, and vibration that wakes a hidden fault reliably."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Intermittent faults almost always follow physical triggers: temperature, moisture, load, vibration, or duration.",
+    "Pair a one-week five-clue diary with unedited freeze-frame snapshots before ordering any replacement part.",
+    "Look near sharp brackets, moisture traps, and recent repair sites for chafed jackets or stretched wires beside plug necks.",
+    "Never wiggle SRS yellow or orange HV looms, and prove any fix by repeating the original trigger condition safely."
+  ],
+  "exercise": {
+    "title": "Draft a five-trigger intermittent fault diary",
+    "steps": [
+      "Draw a neat grid on paper with six columns: Date/Time, Temperature State, Wet/Dry Weather, Road/Bump/Turn Motion, Electrical Load On, and Exact Symptom.",
+      "Fill in three realistic practice entries modelling a classic damp-morning misfire OR a bump-triggered accessory light flicker.",
+      "Beside your practice grid, circle which single inspection zone you would examine visually first (for example, ignition coils/boots for dew, or bracket edges for bump flicker).",
+      "Write two sentences explaining why you cannot declare an intermittent fault 'fixed' simply because it ran smoothly during one dry five-minute idle."
+    ],
+    "doneWhen": "Your six-column diary grid, three practice entries, targeted visual zone, and fix-verification note are complete.",
+    "safety": [
+      "Complete this diary planning exercise safely at a desk on paper.",
+      "Never wiggle or probe yellow SRS harnesses, orange hybrid cables, or live ignition wiring; stop driving any car that stalls unpredictably in traffic."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "An engine stalls right after shutting off hot for ten minutes at a shop, then restarts once cool an hour later. Which trigger category explains that clue?",
+      "options": [
+        "Hot-soak heat affecting a sensor or relay joint",
+        "Low battery rest voltage caused by cold oil drag",
+        "Exhaust back-pressure cooling the intake manifold",
+        "Worn engine mounts shifting during slow idling"
+      ],
+      "answer": 0,
+      "explanation": "Heat trapped under a parked bonnet during hot soak raises under-bonnet temperatures, classically exposing cracked solder joints or tired crank sensors."
+    },
+    {
+      "id": "q2",
+      "question": "A dashboard accessory flickers out strictly when hitting sharp potholes yet runs flawlessly on smooth tarmac. Where should your visual check focus first?",
+      "options": [
+        "Low coolant level inside the rear heater matrix",
+        "Loose plug latches, chafed looms, or cracked wire",
+        "Slightly aged spark plugs running rich at idle",
+        "Minor tyre imbalance felt at steady motorway pace"
+      ],
+      "answer": 1,
+      "explanation": "Vibration-triggered dropouts point straight to loose pin drag, unlatched plugs, chafed insulation touching metal, or broken strands inside PVC."
+    },
+    {
+      "id": "q3",
+      "question": "A rough idle appears exclusively after heavy overnight rain or early morning dew and vanishes once the engine bay dries. Which clue fits best?",
+      "options": [
+        "Mild toe misalignment pulling gently in crosswinds",
+        "Hardened control-arm bushes creaking over bumps",
+        "Moisture bridging cracks in boots, plugs, or seals",
+        "Worn wheel bearing growing louder on wet bends"
+      ],
+      "answer": 2,
+      "explanation": "Dampness lowers insulation resistance across aged boots, wires, and connector seals, letting spark or sensor signals leak until warmed dry."
+    },
+    {
+      "id": "q4",
+      "question": "Why does declaring a bump- or heat-triggered intermittent fault 'fixed' after a smooth five-minute dry workshop idle mislead everyone?",
+      "options": [
+        "Short idles never wake the main engine computer",
+        "Workshops keep fuel pressure lower than outdoors",
+        "Fault lights turn off automatically inside bays",
+        "A fix is proven only under the triggering condition"
+      ],
+      "answer": 3,
+      "explanation": "Until heat, rain, load, or vibration matches the recorded failure trigger without the fault returning, the root cause may still be hiding."
+    },
+    {
+      "id": "q5",
+      "question": "Which wiring zone must NEVER be subjected to a DIY wiggle test during intermittent fault hunting?",
+      "options": [
+        "Accessible low-voltage headlamp relay plug looms",
+        "Yellow SRS harnesses and orange HV hybrid looms",
+        "Exterior horn feed wires clipped beside the grille",
+        "Rear boot lamp sockets seated in dry interior trim"
+      ],
+      "answer": 1,
+      "explanation": "Disturbing yellow SRS or orange HV harnesses risks accidental explosive deployment or lethal shock—leave them strictly to certified technicians."
+    }
+  ]
+}

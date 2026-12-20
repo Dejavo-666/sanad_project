@@ -1,0 +1,225 @@
+{
+  "minutes": 16,
+  "recap": "In the inspection records and factory manuals lessons, you learned to match procedures strictly to VIN variants, follow fastener specs, and build clean hand-off notes for specialists. Now you will close the loop on every maintenance job—verifying fluid levels, fastener security, cleared warnings, and leak-free warm-up while setting crisp stop criteria whenever work crosses into specialist territory.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "More comeback faults and roadside breakdowns happen in the hurried last five minutes of a service than anywhere else: an unlatched oil filler cap, a forgotten wrench sitting on the cowl, a loose wheel fastener, or a slow drip hidden behind a plastic undertray. Treat post-repair verification as a mandatory final step—never a bonus—and know exactly when to park the job and hand over cleanly to a specialist.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Verifying fluid levels, fastener security, warning clears, and leak-free warm-up",
+      "body": "Work through the exact same five-point closeout check after every approved routine service. First, complete a full tool-and-rag count beside the vehicle so zero sockets, plastic clips, rags, or switch tape stay trapped near belts, fans, or bonnet latches. Second, verify every cap, clamp, dipstick, airbox clip, and under-bonnet fuse-box lid sits latched flat on its weather seal.\n\nThird, confirm fluid levels on flat ground before starting—and again after a calm leak-check warm-up outdoors where oil filters fill, coolant settles, and pressure builds lightly against fresh gaskets. Fourth, double-check any touched fasteners against your written torque sheet and verify wheel fasteners with a calibrated torque wrench after lowering off stands (plus the manual's follow-up re-check distance). Fifth, confirm dashboard warning lights switch off cleanly and zero fresh smells, hisses, or drips appear on clean cardboard laid beneath."
+    },
+    {
+      "type": "text",
+      "heading": "Defining clear stop criteria and specialist hand-off documentation",
+      "body": "Professional judgement shows clearest when knowing when to STOP. Set written stop criteria before touching any tool: unexpected structural rust, seized bolts threatening to shear inside aluminium castings, stripped threads, fluid leaks that resist spec-torqued sealing, repeat blown fuses, flashing warning lights, OR discovering orange HV cables, yellow SRS wiring, pressurised A/C lines, brake hydraulics, or compressed springs inside the work zone.\n\nThe instant a stop trigger appears, pause cleanly—never force, botch, or improvise temporary patches to 'get it running.' Secure the car safely, document exact state (what was loosened, what stayed untouched, photos, unedited fault codes, and exact part specs used), and attach that crisp hand-off note when towing or referring to a certified workshop."
+    },
+    {
+      "type": "diagram",
+      "heading": "Closing out routine work safely versus stopping for specialist hand-off",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "sequence",
+          "boxes": [
+            {
+              "id": "r1",
+              "label": "Tool count, caps & latches"
+            },
+            {
+              "id": "r2",
+              "label": "Cold level, warm-up & cardboard"
+            },
+            {
+              "id": "r3",
+              "label": "Final torque log & re-check date"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "sequence",
+          "boxes": [
+            {
+              "id": "w1",
+              "label": "Skip tool count & oil re-check"
+            },
+            {
+              "id": "w2",
+              "label": "Force a seized aluminium bolt"
+            },
+            {
+              "id": "w3",
+              "label": "Hide disturbed plugs on hand-off"
+            }
+          ]
+        },
+        "reason": "Structured closeouts catch forgotten caps and early leaks immediately, while clean stop criteria stop small surprises turning unsafe."
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Five-point post-service verification checklist",
+      "items": [
+        "Count every tool, rag, clip, cap, and piece of reminder tape back into your tray so nothing stays hidden near belts, fans, or cowl drains.",
+        "Confirm oil cap, coolant cap, fuse-box weather lid, dipstick, airbox latches, and hose clamps are seated squarely and snugly.",
+        "Confirm cold fluid levels on level ground, place clean cardboard beneath, start briefly outdoors to watch warning lamps clear, and monitor calmly for fresh drips or odd smells.",
+        "Shut off, wait for oil to settle, recheck dipstick and closed coolant walls, and record exact odometer reading, torque specs verified, and follow-up wheel-nut re-check reminder.",
+        "If ANY leak, repeat fuse blow, flashing warning, seized bolt, or specialist boundary appears, halt immediately and complete a truthful hand-off sheet for a qualified workshop."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Overhead daylight view of a tidy dark foam tool shadow tray beside a parked car showing every socket, ratchet, torch, and cloth returned neatly into its matching empty recess, no missing slot, no hands.",
+            "alt": "Foam tool tray showing every tool accounted for after service."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Low daylight view beside the front bumper of a parked car showing a fresh spotless sheet of flat brown cardboard slid cleanly on concrete underneath the engine sump to spot any fresh oil or coolant drips, dry ground.",
+            "alt": "Clean flat brown cardboard beneath a parked car checking for fresh drips."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Logging the completed job and follow-up reminder",
+      "picture": {
+        "brief": "Close daylight desk photo of a neat vehicle maintenance notebook open beside a torque wrench case, sealed leftover oil cap, and adhesive paper windshield reminder tag left blank with zero readable print, crisp soft lighting.",
+        "alt": "Maintenance logbook, wrench case, and blank service reminder tag."
+      },
+      "caption": "Recording date, odometer, specs, and follow-up checks closes the service loop cleanly and builds a trustworthy history for future inspections."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Counting every tool and rag back into the tray before starting an engine.",
+        "Placing clean cardboard underneath during outdoor warm-up to catch tiny drips early.",
+        "Rechecking oil levels after settling on flat ground and scheduling wheel-nut re-checks.",
+        "Stopping cleanly when seized bolts or safety boundaries appear and handing off honestly."
+      ],
+      "bad": [
+        "Starting the engine straight away with sockets or loose rags resting along the cowl.",
+        "Ignoring one tiny post-service weep on the sump plug hoping road grime seals it.",
+        "Forcing a badly seized bolt in soft aluminium instead of calling a machine specialist.",
+        "Clearing warnings or hiding disturbed work when handing a vehicle off to a workshop."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never road-test a vehicle with unresolved leaks, unlatched bonnet catches, unsecured wheels, or active red/flashing warnings—verify everything stationary outdoors first. If a stop trigger hits (seized critical bolts, safety-system wiring, hydraulic brakes, or hybrid HV hardware), secure the vehicle and call a qualified specialist immediately."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Tool-and-rag count",
+          "original": "Post-job FOD / tool accountability check",
+          "meaning": "Returning and counting every tool, socket, clip, and cloth before starting up so stray items cannot jam moving belts or fans."
+        },
+        {
+          "term": "Stop criterion",
+          "original": "Pre-set safety halt threshold",
+          "meaning": "A clear rule decided BEFORE starting work stating the exact condition (rust, seized bolt, HV cable, leak) that pauses DIY work immediately."
+        },
+        {
+          "term": "Drip sheet",
+          "original": "Clean leak-check cardboard",
+          "meaning": "Flat clean dry cardboard placed beneath a stationary vehicle during post-service warm-up so even a single fresh drop stands out clearly."
+        },
+        {
+          "term": "Follow-up re-check",
+          "original": "Post-service torque/level re-verification",
+          "meaning": "A scheduled quick check—such as re-verifying wheel fasteners after short driving or glancing at fresh oil level—confirming nothing settled loose."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Every routine service ends with a mandatory closeout: tool/rag count, latched caps/clamps, outdoor warm-up over clean cardboard, settled level re-check, and log entry.",
+    "Never drive straight out without watching warning lamps clear and verifying zero drips, smoke, or loose cowl items.",
+    "Pre-define stop criteria before starting so seized bolts, stripped threads, or safety systems trigger an immediate calm pause.",
+    "Attach honest hand-off notes—listing touched and untouched parts, specs used, and raw codes—when passing a job to a specialist."
+  ],
+  "exercise": {
+    "title": "Create a closeout and stop-criteria card for your toolbox",
+    "steps": [
+      "Reserve one index-sized card (or notebook cover sheet) divided into two sides: Five-Point Closeout and My Stop Criteria.",
+      "On the Closeout side, copy the five checks in order: tool/rag count, caps/lids/clamps, cold-to-warm cardboard leak check, settled level/torque log, and follow-up reminder.",
+      "On the Stop Criteria side, list five clear conditions that make you stop immediately and call a specialist (for example, orange HV/yellow SRS harnesses, brake hydraulics, seized aluminium bolt, repeat blown fuse, or red warning lamp).",
+      "Store the card inside your home toolbox or maintenance binder so every future job finishes with the same calm habit."
+    ],
+    "doneWhen": "Your durable two-sided closeout and stop-criteria card is written out cleanly and placed with your maintenance tools or binder.",
+    "safety": [
+      "Complete this card strictly on paper at a desk.",
+      "Never road-test a car with unresolved warning lamps, loose fasteners, or active fluid drips beneath the engine bay."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Before starting a car after completing routine under-bonnet work, why is counting every tool and rag back into the tray mandatory?",
+      "options": [
+        "Loose items can jam belts, fans, or bonnet latches",
+        "Missing tools lower battery charging voltage fast",
+        "Open trays trigger idle-speed recalibration alerts",
+        "Empty slots stop scanners from reading saved codes"
+      ],
+      "answer": 0,
+      "explanation": "A single forgotten wrench or rag can jam a serpentine belt, shatter a cooling fan, or stop a bonnet latch from locking."
+    },
+    {
+      "id": "q2",
+      "question": "Why place clean flat cardboard beneath a parked car during its outdoor post-service warm-up check?",
+      "options": [
+        "To warm the lower oil sump faster in cold air",
+        "To expose even a single fresh fluid drip at once",
+        "To absorb exhaust fumes drifting beneath the car",
+        "To catch stray rust flakes from the wheel arches"
+      ],
+      "answer": 1,
+      "explanation": "Dark driveways hide fresh drips easily; clean light cardboard exposes exact colour, drip rate, and position right away."
+    },
+    {
+      "id": "q3",
+      "question": "During a routine job you hit a badly seized steel bolt threaded into soft aluminium housing that threatens to snap. What matches a professional stop criterion?",
+      "options": [
+        "Use a longer breaker bar to break corrosion free",
+        "Heat surrounding harnesses lightly before turning",
+        "Pause cleanly, secure it, and ask a specialist",
+        "Reassemble the cover missing that single fastener"
+      ],
+      "answer": 2,
+      "explanation": "Forcing a seized bolt shears heads or tears expensive castings; pausing calmly turns a small job from disaster into a straightforward shop fix."
+    },
+    {
+      "id": "q4",
+      "question": "When handing an unfinished job over to a specialist workshop after hitting a stop criterion, what belongs inside your hand-off note?",
+      "options": [
+        "Omit touched bolts so shops inspect from scratch",
+        "Ask simply for a part swap without extra context",
+        "Clear all stored fault codes before towing away",
+        "Honest list of work done, specs, photos, and codes"
+      ],
+      "answer": 3,
+      "explanation": "Full transparency protects the technician, prevents hidden safety hazards like loose fasteners, and cuts duplicated diagnostic labour."
+    },
+    {
+      "id": "q5",
+      "question": "Why should oil level be rechecked AFTER the post-service warm-up and a brief shutoff settle on flat ground?",
+      "options": [
+        "The new filter fills, lowering sump level slightly",
+        "Warm oil stops leaking past the new crush washer",
+        "Computers reset service counters only after dipping",
+        "Second checks keep coolant caps tightly pressurised"
+      ],
+      "answer": 0,
+      "explanation": "Confirming settled level after the new filter fills guarantees the engine enters real driving neither starved nor overfilled."
+    }
+  ]
+}

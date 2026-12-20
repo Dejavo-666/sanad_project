@@ -1,0 +1,223 @@
+{
+  "minutes": 20,
+  "recap": "In the air and cabin filter lesson, you learned how restricted airflow harms comfort and engine efficiency and why the airbox seal matters. In the trouble-code context lesson, you saw how a lean code or misfire alert points to a system condition rather than a guaranteed bad part. Now you will connect air, fuel, compression, and spark inside each cylinder and learn to spot split intake hoses, vacuum leaks, and fouled ignition parts.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "An engine misfire feels unmistakable—a rough tremble at idle, hesitation under load, or a flashing warning lamp. Yet guessing between spark plugs, coils, injectors, and air leaks quickly drains a budget. Every petrol cylinder needs just four cooperating ingredients at the exact right moment: measured air, atomised fuel, sealed compression, and a strong spark. Diagnosing a misfire calmly means finding which of those four fell out of step.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How air, fuel, compression, and spark interact inside each cylinder",
+      "body": "Inside a four-stroke cylinder, combustion rests on four cooperating legs: measured air past the throttle plate, atomised fuel sprayed to match it, sealed compression from piston rings and valves, and a crisp spark just before top dead centre.\n\nIf one leg weakens, that cylinder loses push and the engine shakes. A single-cylinder misfire—from a tired coil, cracked plug insulator, fouled tip, or sticky injector—causes a rhythmic stumble felt through the seat. Random multiple-cylinder misfires at idle that ease slightly at higher speed often signal an unmetered air leak after the airflow sensor, because stray air dominates small idle airflow.\n\nA misfire under firm acceleration or uphill climbs commonly exposes a weak coil or widened spark-plug gap struggling under dense cylinder pressure. Never ignore repeated misfires: unburnt fuel entering the hot exhaust overheats and ruins the catalytic converter."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting split intake boots, loose vacuum hoses, and fouled ignition components",
+      "body": "Before buying coils or plugs, inspect the intake tract and visible ignition parts with the engine cool and off. Gently flex the corrugated intake boot between airbox and throttle body—hidden underside splits open only when bent. Check every clamp sits squarely around its spigot.\n\nTrace the thinner vacuum hoses on the intake manifold (brake booster, breather, and purge tubes). Heat makes old rubber brittle or oil-swollen so hoses split at bends or slip off nipples. From a safe distance on a cool idling engine, a steady hiss near the manifold hints at stray air.\n\nCheck coils for arc-tracking lines, oil pooled in plug wells from a weeping gasket, or green terminal corrosion. Black soot on a plug signals rich running, wet oil points to mechanical wear, and rounded tips show overdue service. Leave hot plugs, pressurised fuel rails, and compression tests to workshops when unsure."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four cooperating legs of smooth cylinder combustion",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          {
+            "id": "air",
+            "label": "Measured intake air",
+            "shape": "pipe",
+            "note": "Filtered and metered; leaks cause lean stumble"
+          },
+          {
+            "id": "fuel",
+            "label": "Atomised fuel spray",
+            "shape": "cylinder",
+            "note": "Matched by computer trim to incoming air"
+          },
+          {
+            "id": "comp",
+            "label": "Sealed piston compression",
+            "shape": "box",
+            "note": "Valves, rings, and head gasket hold pressure"
+          },
+          {
+            "id": "spark",
+            "label": "Timed ignition spark",
+            "shape": "bolt",
+            "note": "Clean plug gap and healthy coil fire under load"
+          }
+        ],
+        "notes": {
+          "air": "Underside cracks in corrugated boots hide easily.",
+          "fuel": "Starved or leaking injectors upset mixture balance.",
+          "comp": "Requires workshop gauge test when external checks pass.",
+          "spark": "Oil in plug wells or cracked boots misfire under load."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe step-by-step triage for a rough-running or misfiring engine",
+      "items": [
+        "Save all single-cylinder and random-multiple misfire codes plus freeze-frame load and coolant conditions before erasing anything; stop driving immediately if the engine lamp flashes.",
+        "Note whether the stumble feels sharpest at cold idle (often air leak or fouling), hot idle, or firm uphill acceleration (often weak spark under cylinder load).",
+        "On a cool switched-off engine, inspect and gently flex the corrugated intake boot, airbox lid clips, breather pipes, and small vacuum lines for splits, hardened elbows, or loose clamps.",
+        "Inspect accessible ignition wiring connectors, coil boots, and cam-cover edges for moisture, oil seepage into plug wells, or white arc-tracking marks on rubber boots.",
+        "Consult the factory service chart before swapping or ordering parts; refer suspected compression losses, fuel-rail faults, or persistent flashing misfires to a qualified workshop."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view inside a cool parked engine bay showing gloved hands gently flexing a pleated black rubber air-intake boot to reveal a hidden split inside the lower fold beside a loose metal worm clamp, safety glasses worn, engine off.",
+            "alt": "Gloved hands inspecting a folded rubber intake boot for hidden cracks."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close top-down view above an exposed ignition coil opening in a cool valve cover showing a dry clean recess beside an oily stained spark-plug well rim, clean gloved finger pointing without tools, daylight.",
+            "alt": "Top-down comparison of a dry versus oil-stained spark-plug recess."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Typical visual clues on removed spark plugs",
+      "picture": {
+        "brief": "Side-by-side macro photograph on a plain grey cloth showing three clean metallic spark-plug tips arranged horizontally: one dry light tan, one heavily coated with fluffy black carbon soot, and one slick with dark oil deposits, soft even light.",
+        "alt": "Three spark-plug tips showing normal tan, black soot, and oily fouling."
+      },
+      "caption": "Reading plug tip deposits points you toward the root condition: dry soot hints at rich fuel or short runs, whereas wet oil points to oil entering the cylinder."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Separating idle-only stumble from heavy-acceleration misfires before testing ignition or intake parts.",
+        "Checking the underside of corrugated intake boots and brittle vacuum hoses on a cool engine first.",
+        "Fixing oil leaks into spark-plug wells alongside replacement coils or boots so new parts stay dry.",
+        "Stopping promptly if the engine warning lamp flashes to protect the catalytic converter."
+      ],
+      "bad": [
+        "Replacing all ignition coils and spark plugs blindly without checking for a torn intake hose.",
+        "Unplugging coils while the engine runs to test spark—risking shock and computer or catalyst damage.",
+        "Spraying flammable brake cleaner across a hot engine manifold to hunt for vacuum leaks.",
+        "Driving long distances with a heavy misfire while raw fuel cooks the exhaust converter."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never spray flammable solvents or carburettor cleaner around a running or hot engine to search for vacuum leaks—engine heat or an ignition arc can ignite a flash fire. Never unplug live high-tension ignition leads or coils while running: modern coils deliver painful, hazardous shock and risk damaging control modules and the catalytic converter. Stop driving if the warning lamp flashes and seek professional diagnosis."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Unmetered air leak",
+          "original": "False air / Vacuum leak",
+          "meaning": "Air sneaking into the intake after the airflow sensor through a crack or loose hose, upsetting the air-fuel ratio especially at idle."
+        },
+        {
+          "term": "Fouled spark plug",
+          "original": "Carbon- or oil-fouled plug",
+          "meaning": "A spark plug whose firing tip is coated in soot or oil, letting spark leak away instead of igniting the compressed mixture cleanly."
+        },
+        {
+          "term": "Carbon tracking",
+          "original": "Ignition arc / Carbon track",
+          "meaning": "A thin dark or chalky scorch line along a coil boot or plug insulator where high-voltage spark leaks to metal instead of jumping the tip gap."
+        },
+        {
+          "term": "Ignition coil pack",
+          "original": "Coil-on-plug (COP) unit",
+          "meaning": "An electromagnetic unit mounted over or near a spark plug that steps low vehicle voltage up to spark-gap energy."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Every cylinder needs measured air, atomised fuel, sealed compression, and a strong timed spark; weak spots in any one leg cause misfire.",
+    "Idle-only rough running that eases at higher speed often signals an unmetered air leak, while misfires under uphill load often point to weak ignition spark.",
+    "Inspect flexible intake boots, vacuum lines, and oil seepage inside spark-plug wells on a cool switched-off engine before buying parts.",
+    "Never use flammable sprays near running engines or unplug live coils; stop driving if the engine lamp flashes."
+  ],
+  "exercise": {
+    "title": "Cold-engine intake and vacuum hose visual audit",
+    "steps": [
+      "Park on flat ground with the engine completely cool, switch the ignition off, open the bonnet securely, and set up a bright torch.",
+      "Trace the air-intake path from the grille and airbox lid past the airflow sensor and rubber boot to the throttle body, checking that every lid clip and hose clamp sits squarely.",
+      "Without pulling hoses off brittle plastic nipples, gently look underneath the pleated folds of the intake boot and along visible breather and vacuum lines for cracking, flattening, or oil softening.",
+      "Locate the top of the ignition coils or plug leads (without disconnecting anything) and write down whether the surrounding valve-cover seam looks dry or shows oil seepage."
+    ],
+    "doneWhen": "You have mapped your vehicle's intake and visible vacuum hoses and logged any perished rubber, loose clamp, or valve-cover oil seepage for follow-up.",
+    "safety": [
+      "Ensure the engine, exhaust, and radiator are completely cool and the ignition key is out before reaching near hoses or belts.",
+      "Do not spray flammable cleaners, do not pull brittle vacuum tubes off plastic fittings, and never unplug coils or spark-plug leads during this visual audit."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "An engine idles roughly with a lean-mixture alert, yet smooths out somewhat as road speed rises. Why does an unmetered air leak fit that pattern?",
+      "options": [
+        "Extra stray air forms a larger share of the small airflow at idle",
+        "Air leaks grow physically wider whenever the radiator fan turns off",
+        "The fuel injectors shut down completely during steady highway cruise",
+        "Intake rubber hardens only after engine speed rises past idle range"
+      ],
+      "answer": 0,
+      "explanation": "At idle the throttle plate is nearly closed, so a small crack admits a large fraction of total cylinder air; at higher throttle openings that fraction becomes much smaller."
+    },
+    {
+      "id": "q2",
+      "question": "A car idles fairly evenly when parked but stumbles sharply during firm uphill acceleration. Which fault deserves early attention?",
+      "options": [
+        "A weak coil or widened spark-plug gap failing under dense load",
+        "A clogged cabin pollen filter restricting windscreen airflow speed",
+        "A slightly overfilled windscreen washer reservoir beneath the wing",
+        "A loose rubber boot covering the rear hatchback wiring harness"
+      ],
+      "answer": 0,
+      "explanation": "Higher cylinder pressure during firm acceleration makes it harder for a spark to jump the gap, quickly exposing weak coils, worn gaps, or carbon-tracked boots."
+    },
+    {
+      "id": "q3",
+      "question": "Why should a DIY learner never spray flammable brake cleaner around a running engine to hunt for a vacuum leak?",
+      "options": [
+        "Brake cleaner turns coolant acidic inside the metal radiator core",
+        "It erases freeze-frame history stored inside the dashboard module",
+        "Vapours can ignite on hot exhaust parts or a stray ignition spark",
+        "It permanently melts plastic throttle plates during idle operation"
+      ],
+      "answer": 2,
+      "explanation": "Flammable aerosol sprays carry severe flash-fire and burn risks around hot engine bays and ignition sparks; workshops use safe smoke machines or visual checks instead."
+    },
+    {
+      "id": "q4",
+      "question": "While checking above the engine you discover engine oil pooled inside a spark-plug well around a rubber coil boot. What must be repaired alongside any fouled ignition parts?",
+      "options": [
+        "The brake master cylinder seal mounted on the opposite bulkhead",
+        "The radiator expansion cap controlling coolant overflow venting",
+        "The serpentine belt tensioner arm driving the charging unit",
+        "The weeping cam-cover or plug-well gasket causing the oil leak"
+      ],
+      "answer": 3,
+      "explanation": "Oil softens rubber coil boots and creates a conductive path that causes fresh coils to misfire again unless the leaking gasket is fixed at the same time."
+    },
+    {
+      "id": "q5",
+      "question": "Why is inspecting only the top of a corrugated rubber intake boot insufficient during a misfire check?",
+      "options": [
+        "Airflow sensors always sit sealed underneath the metal battery tray",
+        "Intake air bypasses the upper wall of corrugated hoses at idle",
+        "Plastic clamps only secure the upper half of the throttle ducting",
+        "Hidden splits commonly open inside lower underside pleats when flexed"
+      ],
+      "answer": 3,
+      "explanation": "Engine torque rock stretches the underside folds repeatedly, opening splits underneath that remain completely invisible from a quick glance overhead."
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "minutes": 18,
+  "recap": "In the suspension wear and drivetrain basics lessons, you learned how shock absorbers, bushings, and drive shafts link the engine to the road wheels. You also saw why torn rubber CV boots quickly admit sand and water into hardened axle joints. Now you will separate wheel bearing hum, tyre tread roar, and turning CV joint clicks cleanly—and understand why hub bearings and axle nuts demand factory procedures and torque verification.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A deep drone from underneath a moving car confuses even experienced motorists: drivers frequently buy four brand-new tyres only to discover the exact same roar came from a worn wheel bearing, or swap a bearing when scalloped tread blocks caused the hum. Paying attention to pitch, road surface changes, and gentle lane shifts helps you pinpoint the rotating corner before paying for parts.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Distinguishing wheel bearing hum from tyre tread roar and CV joint clicks",
+      "body": "Three rotating noises share the lower corners of a car, yet each follows a distinct pattern. First, a worn wheel bearing produces a steady low hum, growl, or aeroplane-like drone whose pitch climbs smoothly with road speed—regardless of engine gear or surface texture. On a wide quiet road (within safe traffic limits), gentle load transfer left versus right often shifts a bearing's volume: leaning weight onto the loaded outside corner makes a failing bearing grow noticeably louder while unloading it softens the drone.\n\nSecond, tyre tread roar—especially from cupped, saw-tooth, or old hardened tyres—changes tone dramatically the instant the car moves from coarse chip-seal asphalt onto freshly paved smooth tarmac, and remains largely unchanged during gentle steering sways. Third, a worn outer CV (constant-velocity) joint creates a rhythmic metallic click-click-click mainly during sharp low-speed turns under light power, such as pulling out of a tight junction. Inner CV joints more often show up as a rhythmic shudder felt through the car during firm acceleration straight ahead."
+    },
+    {
+      "type": "text",
+      "heading": "Why hub bearings and drive-axle nuts require factory procedures and torque verification",
+      "body": "Both hub wheel bearings and CV drive-axle nuts carry immense corner loads while keeping the wheel hub, brake rotor, and axle shaft locked tightly together. Modern sealed hub assemblies also house integrated magnetic ABS encoder rings right inside the bearing seal—meaning poor pressing, hammering, or fitting a bearing backwards destroys ABS tracking immediately.\n\nDrive-axle hub nuts are typically single-use locking or stake nuts tightened to exact factory torque and sometimes angular specifications using calibrated workshop wrenches—never guessed with an air impact gun. Under-tightening leaves bearing preload loose and ruins a brand-new hub rapidly, while over-tightening crushes bearing races or snaps the axle shaft. Because replacement requires safe vehicle lifting, rated hub pullers or presses, brake caliper removal, ABS sensor clearance, and verified torque values from the manual, hub and axle work belongs in a properly equipped workshop."
+    },
+    {
+      "type": "diagram",
+      "heading": "Comparing the three rotating wheel-corner noises",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "sequence",
+          "boxes": [
+            {
+              "id": "b1",
+              "label": "Bearing: smooth pitch vs speed"
+            },
+            {
+              "id": "b2",
+              "label": "Bearing: louder on loaded turns"
+            },
+            {
+              "id": "b3",
+              "label": "CV outer: clicks on tight turns"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "sequence",
+          "boxes": [
+            {
+              "id": "t1",
+              "label": "Assume every drone is a tyre"
+            },
+            {
+              "id": "t2",
+              "label": "Ignore torn grease-flinging boots"
+            },
+            {
+              "id": "t3",
+              "label": "Reuse axle nuts with impact gun"
+            }
+          ]
+        },
+        "reason": "Matching pitch, tarmac texture, and turn load prevents buying the wrong rotating part and keeps critical axle torque safe."
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Structured listening and visual check for rotating corner noises",
+      "items": [
+        "Note the exact speed band where the hum appears and whether shifting from coarse to smooth asphalt abruptly alters the tone (a strong clue for tyre roar rather than bearing wear).",
+        "Pay safe attention during gentle sweeping bends: a growl rising predictably on a right bend loads the left-side bearing, and vice versa.",
+        "Listen during slow sharp parking turns under light throttle for rhythmic metallic clicking—classic evidence of a grit-worn outer CV joint.",
+        "Park safely on flat ground with wheels turned outward and inspect the inner alloy rim and ribbed rubber CV boot visually with a torch for flung dark grease or split rubber.",
+        "Refer roaring bearings, clicking axles, or hot wheel hubs straight to a workshop for lifted play checks, ABS-safe hub presses, and factory-torque axle nut renewal."
+      ],
+      "pictures": [
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close daylight view behind a turned front wheel of a parked cool car showing a black ribbed CV rubber boot split cleanly open with dark grease flicked across the inner alloy rim edge, torch shining clearly, no hands touching.",
+            "alt": "Split CV axle boot with dark grease flung inside the wheel rim."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium workshop view showing a clean sealed metal wheel-hub bearing assembly resting on a clean bench beside a fresh single-use flanged axle nut and torque wrench, neat lighting, no hands.",
+            "alt": "New sealed wheel-hub bearing assembly beside a fresh axle nut and torque wrench."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Spotting a worn magnetic hub encoder risk",
+      "picture": {
+        "brief": "Close side-angle workshop photo of a technician wearing safety glasses and clean gloves holding a bright torch toward the rear side of a new sealed hub bearing showing its dark rubber magnetic seal ring undamaged, clean cloth underneath.",
+        "alt": "Close view of an undamaged sealed hub bearing magnetic encoder ring."
+      },
+      "caption": "Modern hub bearings carry delicate magnetic ABS encoder rings built into the seal; hammering or installing them backwards kills anti-lock sensing instantly."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Testing whether a hum changes instantly across smooth versus rough asphalt before blaming bearings.",
+        "Inspecting inner wheel barrels early for flung CV grease to catch torn boots before joints click.",
+        "Using brand-new single-use drive-axle nuts tightened strictly to manual torque procedures.",
+        "Stopping promptly if a wheel hub feels unusually hot, rumbles loudly, or triggers ABS alerts."
+      ],
+      "bad": [
+        "Replacing four tyres solely because a speed-dependent drone grew louder on sweeping corners.",
+        "Reusing stretched stake-style axle nuts or guessing tightness with a pneumatic impact wrench.",
+        "Driving for months with loud CV clicking until the drive shaft binds or separates.",
+        "Hammering pressed wheel bearings into place, denting races and magnetic ABS seals."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "A severely failing wheel bearing can overheat, lock up, or detach a wheel hub, and a snapped CV joint strands the vehicle or damages braking and suspension hoses. Never drive fast on a loud grinding bearing or violently shuddering axle, and never attempt DIY hub pressing or axle-nut tightening without proper lifting gear, rated presses, and calibrated factory torque specs."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Wheel bearing",
+          "original": "Sealed hub bearing unit",
+          "meaning": "A precision greased ball- or roller-bearing assembly supporting the car's weight while allowing the wheel hub to spin quietly with minimal friction."
+        },
+        {
+          "term": "Outer CV joint",
+          "original": "Outer constant-velocity joint",
+          "meaning": "The flexible rotating ball joint at the wheel end of a drive shaft that delivers power smoothly through tight steering angles."
+        },
+        {
+          "term": "Cupped tyre tread",
+          "original": "Scalloped / Cupped tread blocks",
+          "meaning": "Alternating high and low worn spots along tyre edges that produce a rhythmic tyre drone mimicking a bad bearing."
+        },
+        {
+          "term": "Stake nut",
+          "original": "Single-use crimped axle nut",
+          "meaning": "A factory-specified drive-axle retaining nut with a collar indented into a shaft groove to stop loosening; discarded after removal."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Tyre roar changes sharply with road-surface texture, wheel-bearing hum rises smoothly with speed and shifts volume on sweeping bends, and outer CV joints click sharply on tight slow turns.",
+    "Always verify surface changes and inspect ribbed rubber CV boots visually before purchasing expensive rotating assemblies.",
+    "Modern hub bearings house fragile magnetic ABS rings, and drive-axle nuts rely on single-use factory torque procedures to hold safe preload.",
+    "Hot hubs, loud grinding, or heavy shudder require stopping safely and booking a properly equipped workshop."
+  ],
+  "exercise": {
+    "title": "Build a rotating-noise diagnostic log sheet",
+    "steps": [
+      "Draw a three-column comparison sheet headed Tyre Tread Roar, Wheel Bearing Hum, and Outer CV Joint Click.",
+      "Under each column, write down how the noise reacts to smooth versus coarse tarmac, straight versus gentle sweeping bends, and slow tight parking turns.",
+      "Standing beside a cool parked car on flat ground, look carefully at the visible inner rims and outer CV boots with a torch for grease splatter, recording your findings.",
+      "List in three bullet points why reusing an old drive-axle nut or hammering a new hub bearing puts safety and ABS braking at risk."
+    ],
+    "doneWhen": "You have a crisp three-column reference chart, a logged visual CV-boot check, and clear safety notes on axle-nut torque and ABS seals.",
+    "safety": [
+      "Observe road behaviour strictly during normal safe driving—never swerve sharply in traffic to test bearings.",
+      "Keep all four tyres firmly on level ground and the engine switched off during the visual boot check; never lift the car or loosen hub nuts yourself."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A humming drone stays fairly steady in tone on smooth tarmac and rough chip-seal alike, yet grows louder when sweeping smoothly right and quieter sweeping left. What does that pattern suggest?",
+      "options": [
+        "Worn front-left wheel bearing loaded on right bends",
+        "Cupped front-right tyre blocks reacting to smooth roads",
+        "Dry outer CV joint clicking during straight cruising",
+        "Sticking brake caliper warming only the rear disc"
+      ],
+      "answer": 0,
+      "explanation": "Right-hand turns shift vehicle weight onto the outside left corner; a worn wheel bearing reacts predictably to changing corner load while staying independent of tarmac texture."
+    },
+    {
+      "id": "q2",
+      "question": "A drone from underneath abruptly turns much quieter the instant your car leaves rough chip-seal onto freshly laid smooth asphalt. What is the likeliest source?",
+      "options": [
+        "An inner drive-axle joint binding under steady cruise",
+        "A failing hub bearing losing grease preload quietly",
+        "Tyre tread roar from cupped or hardened tread blocks",
+        "A loose anti-roll drop link knocking on smooth tarmac"
+      ],
+      "answer": 2,
+      "explanation": "True bearing hum tracks vehicle speed regardless of tarmac smoothness; sudden noise shifts right at a surface change point squarely to tyres."
+    },
+    {
+      "id": "q3",
+      "question": "Which symptom points classically to a grit-damaged outer CV joint rather than a failing wheel bearing?",
+      "options": [
+        "Low humming climbing steadily along straight motorways",
+        "High whining rising with engine speed while in neutral",
+        "Metallic clicking on tight slow turns under light power",
+        "Soft spongy pedal feel during long downhill braking"
+      ],
+      "answer": 2,
+      "explanation": "Sharp steering angles force the outer CV balls through worn grooves, producing unmistakable clicking when turning under power."
+    },
+    {
+      "id": "q4",
+      "question": "Why must workshops tighten a brand-new single-use drive-axle nut strictly by calibrated manual procedure instead of guessing with an impact gun?",
+      "options": [
+        "Impact guns magnetise steel rotors beside wheel sensors",
+        "Excess speed strips inner steering-rack rubber gaiters",
+        "Hand wrenches keep brake fluid cool inside the caliper",
+        "Wrong clamping force ruins preload or snaps the axle"
+      ],
+      "answer": 3,
+      "explanation": "Bearing clamping preload is unforgiving: too loose causes rapid wobble and wear, while too tight crushes bearing races or fractures the axle end."
+    },
+    {
+      "id": "q5",
+      "question": "What extra safety hazard occurs if a technician hammers a modern sealed wheel bearing roughly or installs it facing backwards?",
+      "options": [
+        "Braking rotors warp immediately across flat tarmac",
+        "The magnetic ABS encoder ring fails and disables sensing",
+        "Transmission fluid leaks straight past the dust cover",
+        "Coil springs lose tension on the front strut tower"
+      ],
+      "answer": 1,
+      "explanation": "Most modern hub seals contain delicate magnetic strips read by the ABS wheel speed sensor; rough impact or backwards fitting causes immediate ABS errors."
+    }
+  ]
+}

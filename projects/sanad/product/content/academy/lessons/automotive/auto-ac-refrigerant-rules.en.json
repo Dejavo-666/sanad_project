@@ -1,0 +1,225 @@
+{
+  "minutes": 15,
+  "recap": "In the air and cabin filters lesson, you learned how a clogged pollen filter strangles airflow and makes healthy cabin air conditioning feel weak. You also saw in level one that pressurised A/C refrigerant pipes carry strict no-touch rules. Now you will understand why refrigerant must never be vented to the air and separate safe cabin-airflow checks from licensed refrigerant recovery service.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "When summer cabin vents blow warm air, it is tempting to grab a disposable top-up canister or crack open a metal valve to check for gas. Both shortcuts cause real harm: releasing pressurised refrigerant injures skin and eyes with instant frostbite, harms the atmosphere severely, breaks environmental law in most countries, and leaves underlying leaks unfixed. Knowing where owner airflow care stops saves health, money, and legal penalties.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why pressurised refrigerant circuits must never be vented to the atmosphere",
+      "body": "Automotive air-conditioning systems operate as sealed loops filled with pressurised chemical refrigerant plus a precise volume of specialised compressor oil. Cracking a Schrader service valve, loosening an aluminium hose joint, or cutting a damaged line vents cold liquid refrigerant instantaneously. Expanding gas drops below freezing in seconds—causing severe frostbite burns to exposed fingers or eyes—and displaces oxygen inside closed workshops.\n\nJust as importantly, automotive refrigerants act as potent greenhouse gases or carry mild flammability ratings depending on the exact generation stamped on the under-bonnet specification sticker. Never vent gas into open air to 'empty the pipe' or mix incompatible refrigerant types inside one loop. Environmental regulations require certified technicians to capture every gram safely into sealed recovery cylinders so it can be cleaned and reused properly."
+    },
+    {
+      "type": "text",
+      "heading": "Separating safe cabin-filter and airflow checks from licensed A/C recovery service",
+      "body": "Before blaming low refrigerant for weak cooling, owners can run four completely safe non-refrigerant checks. First, check whether the cabin pollen filter is packed with dust or leaves, starving vent airflow even while the system works fine. Second, on a cold switched-off engine, look through the front grille to see whether leaves, plastic bags, or bent fins block the A/C condenser sitting ahead of the radiator.\n\nThird, listen and watch gently from outside the cabin: does switching A/C on trigger the radiator fan and alter idle feel smoothly, and is the condensation drain tube dripping clean clear water beneath the car after humid running? Fourth, note whether air blows cold on one side and warm on the other (often a blend-door actuator flap, not refrigerant). Anything touching service ports, pressure gauges, oil injection, leaks, hoses, compressors, or high-voltage electric A/C units on hybrids requires a licensed A/C technician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Owner airflow checks versus licensed refrigerant recovery zone",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "sequence",
+          "boxes": [
+            {
+              "id": "r1",
+              "label": "Inspect cabin filter airflow"
+            },
+            {
+              "id": "r2",
+              "label": "Check condenser grille debris"
+            },
+            {
+              "id": "r3",
+              "label": "Book licensed recovery service"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "sequence",
+          "boxes": [
+            {
+              "id": "w1",
+              "label": "Press A/C valve to check gas"
+            },
+            {
+              "id": "w2",
+              "label": "Vent circuit into open garage"
+            },
+            {
+              "id": "w3",
+              "label": "Mix unknown DIY top-up cans"
+            }
+          ]
+        },
+        "reason": "Venting refrigerant risks frostbite, suffocation, fire on newer gases, and legal breaches; stick to airflow checks and licensed recovery."
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe owner triage sequence for weak cabin cooling",
+      "items": [
+        "Set the cabin blower to maximum and verify whether weak cooling is actually weak airflow caused by a dusty clogged cabin pollen filter.",
+        "Confirm whether temperature stays unevenly warm on one vent side only—pointing toward a stuck cabin blend-door flap rather than refrigerant loss.",
+        "On a cool parked vehicle, look through the front grille from outside for leaves, insects, or packed mud coating the aluminium condenser fins.",
+        "Check your under-bonnet A/C specification decal visually without touching valves or caps so you know the exact approved system generation when booking service.",
+        "Refer poor cooling, oily stains along aluminium pipes, hissing sounds, or electric hybrid A/C issues directly to a licensed A/C recovery workshop."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close daylight view through a parked car's lower front bumper grille showing dry leaves and fluff clinging across clean aluminium condenser fins, dry exterior tarmac, no hands or tools.",
+            "alt": "Front condenser fins partly obstructed by dry leaves inside the bumper grille."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium workshop bay view showing a certified technician wearing safety glasses and protective gloves standing beside a modern sealed refrigerant recovery cart parked next to a car with closed bonnet, clean bright floor.",
+            "alt": "Licensed technician with a sealed A/C refrigerant recovery machine."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Spotting oily leak clues along closed A/C lines",
+      "picture": {
+        "brief": "Close daylight view inside a cool engine bay showing a rigid aluminium air-conditioning pipe flange collecting dark dusty oil grit around its bolted joint, dry surroundings nearby, no hands touching the pipe.",
+        "alt": "Rigid aluminium A/C line joint showing dark oily dust seepage."
+      },
+      "caption": "Refrigerant evaporates invisibly, leaving behind its circulating lubricant oil mixed with grit—pointing licensed workshops directly to the leak."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking cabin filter airflow and front condenser cleanliness first before assuming low gas.",
+        "Noting one-sided warm vents as a possible cabin flap issue rather than refrigerant loss.",
+        "Reading the under-bonnet A/C specification sticker so a licensed shop prepares matched gas.",
+        "Using certified workshops equipped with sealed recovery machines and UV leak detection."
+      ],
+      "bad": [
+        "Depressing an aluminium A/C service valve briefly with a key to hear whether pressure remains.",
+        "Adding generic disposable top-up cans containing stop-leak sealant that ruins recovery gear.",
+        "Venting residual gas outdoors before swapping an A/C hose or damaged front condenser.",
+        "Ignoring hybrid electric A/C compressor warnings that involve lethal high-voltage oil limits."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Pressurised refrigerant causes severe frostbite burns on contact, displaces oxygen in enclosed spaces, and newer generations may carry mild flammability ratings—NEVER vent, loosen, or pierce A/C pipes. Hybrid and electric cars also power A/C compressors at lethal high voltage requiring dedicated dielectric oils. Leave all refrigerant handling solely to licensed technicians."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Condenser",
+          "original": "A/C radiator condenser",
+          "meaning": "The thin aluminium heat exchanger mounted right in front of the engine radiator that releases cabin heat into incoming airflow."
+        },
+        {
+          "term": "Recovery machine",
+          "original": "Licensed refrigerant recovery station",
+          "meaning": "A sealed workshop machine that captures, filters, weighs, and stores automotive refrigerant legally without venting it to air."
+        },
+        {
+          "term": "Blend-door actuator",
+          "original": "HVAC temperature-flap motor",
+          "meaning": "A small electric flap motor inside the dashboard controlling warm-versus-cool airflow mix, separate from the refrigerant loop."
+        },
+        {
+          "term": "Frostbite hazard",
+          "original": "Cryogenic refrigerant burn",
+          "meaning": "Rapid freezing injury to skin or eyes caused by escaping liquid refrigerant boiling instantaneously at atmospheric pressure."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Never depress valves, loosen fittings, or vent refrigerant—it risks frostbite burns, oxygen displacement, environmental harm, and legal penalties.",
+    "Safe owner checks cover cabin filter airflow, front condenser debris, clear drain drips, and noticing one-sided warm vents (blend doors).",
+    "Oily gritty patches on closed aluminium A/C joints help licensed shops locate leaks cleanly without DIY guessing.",
+    "Hybrid and electric A/C compressors run at lethal high voltage and require licensed specialist service."
+  ],
+  "exercise": {
+    "title": "Plan a non-refrigerant cabin-cooling checklist",
+    "steps": [
+      "Sit at a desk with your vehicle handbook and note the cabin pollen-filter location alongside the maker's recommended airflow-care interval.",
+      "Build a two-column chart titled Safe Owner Airflow Checks versus Licensed Recovery Workshops Only, placing four clear items in each column.",
+      "Look through your front bumper grille from a standing distance while parked cold to note whether leaves or road debris obstruct the visible condenser fins.",
+      "Explain aloud in three sentences why releasing refrigerant or using stop-leak top-up cans damages both safety and certified workshop equipment."
+    ],
+    "doneWhen": "Your handbook notes, two-column chart, grille debris observation, and spoken safety explanation are complete.",
+    "safety": [
+      "Keep this entire exercise strictly outside sealed refrigerant loops—stand clear of pressure valves, aluminium A/C hoses, and moving fans.",
+      "Always leave A/C gas recovery, leak checks, and hybrid electric compressor work solely to licensed technicians."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What immediate physical hazard occurs if someone depresses an automotive A/C service valve with a key to see if gas remains?",
+      "options": [
+        "Escaping liquid flashes freezing cold, causing frostbite",
+        "Compressed compressor oil blows out as hot steam",
+        "Sudden drop shatters the aluminium evaporator core",
+        "Released air draws engine coolant into A/C hoses"
+      ],
+      "answer": 0,
+      "explanation": "Liquid refrigerant under pressure boils rapidly upon release, plunging below freezing and causing severe eye or skin burns."
+    },
+    {
+      "id": "q2",
+      "question": "Which completely safe clue suggests a cabin cooling complaint may come from an airflow or flap fault rather than lost refrigerant?",
+      "options": [
+        "Engine coolant gauge running slightly warm in traffic",
+        "Cold air on left vents while right vents blow warm",
+        "Soft humming heard near the front belt tensioner",
+        "Condensation dripping clean water under the car"
+      ],
+      "answer": 1,
+      "explanation": "Split left-right temperatures on dual-zone systems often point to an interior blend-door actuator flap rather than an empty sealed gas loop."
+    },
+    {
+      "id": "q3",
+      "question": "Why do workshops warn owners against pouring disposable top-up cans containing stop-leak additives into an A/C loop?",
+      "options": [
+        "Stop-leak eats through exterior rubber belt ribs",
+        "Sealant lowers cabin blower fan top motor speed",
+        "Stop-leak clogs valves and harms recovery machines",
+        "Additives force condenser fans to run continuously"
+      ],
+      "answer": 2,
+      "explanation": "Moisture-activated stop-leak hardens inside expansion valves, condensers, and expensive professional recovery machines."
+    },
+    {
+      "id": "q4",
+      "question": "Which visual clue on a closed aluminium A/C pipe joint helps a licensed workshop pinpoint a slow leak cleanly?",
+      "options": [
+        "Dry road dust gathered smoothly along plastic ducts",
+        "Clear water drips beneath the passenger firewall",
+        "Light surface corrosion on exterior bracket bolts",
+        "Oily gritty residue collected around a pipe seam"
+      ],
+      "answer": 3,
+      "explanation": "Refrigerant gas leaves no puddle when escaping, but the circulating compressor oil carried along with it leaves dark oily grit at the leak."
+    },
+    {
+      "id": "q5",
+      "question": "Why do electric A/C compressors on hybrid and electric cars carry an extra severe safety requirement?",
+      "options": [
+        "They run at lethal high voltage with special oil",
+        "They vent excess pressure beside the cabin filter",
+        "They share cooling loops with rear brake lines",
+        "They require manual bleeding with ordinary gauges"
+      ],
+      "answer": 0,
+      "explanation": "Hybrid and EV compressors use high-voltage propulsion electricity and dedicated non-conductive oils; wrong service contaminates isolation."
+    }
+  ]
+}

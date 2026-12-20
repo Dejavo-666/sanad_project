@@ -1,0 +1,251 @@
+{
+  "minutes": 22,
+  "recap": "In the starting-charging and multimeter voltage-drop lessons, you learned to diagnose low-voltage power feeds, earth straps, and fuses safely under load without damaging control modules. Now you will read factory automotive wiring diagrams—tracing feeds, relays, connectors, and earth points across pages while planning non-destructive connector checks that never spread or bend terminal pins.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A modern car carries kilometres of bundled wiring hidden behind carpets and fenders, yet every single circuit boils down to one tidy loop drawn on paper: power source, protection, switch or relay, load, and earth return. Learning how to read colour codes, connector views, and splice symbols turns an intimidating multi-page schematic into a calm roadmap—saving hours of guesswork and protecting delicate pins.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Tracing power feeds, relays, connectors, and earth points across schematic pages",
+      "body": "Factory wiring diagrams draw power flowing vertically from the top (battery constant feed, ignition-switched feed, or accessory feed) through fuses and relays down to the load, and finally straight to numbered chassis earth points (such as G101 or E12) along the bottom border. Always start by checking the legend page for wire-colour abbreviations—typically main jacket colour plus stripe—and splice icons linking several circuits together.\n\nWhen a line ends inside a small reference arrow or box pointing to another sheet, match the exact grid coordinate or circuit code to follow it cleanly across pages. Pay close attention to inline connector tags (identifying cavity numbers, male versus female plug views, and harness routing locations) plus relay internals: dashed boxes show the control coil separately from the heavy switched contacts. Spotting one shared fuse, splice, or earth point immediately explains why two seemingly unrelated accessories quit at the same time."
+    },
+    {
+      "type": "text",
+      "heading": "Planning non-destructive connector checks without damaging terminal pins",
+      "body": "More intermittent electrical faults are CAUSED by clumsy testing than by original factory parts. Ramming oversized multimeter probes directly into the front face of a delicate female connector spreads its tiny spring jaws wide open—guaranteeing permanent loose contact once plugged back in. Piercing PVC insulation with sharp needles lets road salt wick inside and rot copper green.\n\nPlan non-destructive checks first. Identify which accessible plug sits easiest to reach on the diagram's location view, verify whether it is a normal low-voltage plug (never yellow SRS or orange HV), and choose the right test access: approved slim back-probe pins slid gently behind the weather seal, matching terminal-test adapters, or loaded voltage-drop checks at exposed bolt lugs and fuse test tops. Always inspect plug seals and latch locks carefully before re-seating, and check terminal pin tension only with the exact matching spare male pin—never a paperclip or thick nail."
+    },
+    {
+      "type": "diagram",
+      "heading": "Reading a schematic loop from top feed down to chassis earth",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          {
+            "id": "feed",
+            "label": "Top bus: battery or ignition",
+            "kind": "source"
+          },
+          {
+            "id": "fuse",
+            "label": "Fuse & relay contacts",
+            "kind": "control"
+          },
+          {
+            "id": "conn",
+            "label": "Inline connector (cavity map)",
+            "kind": "part"
+          },
+          {
+            "id": "load",
+            "label": "Motor, lamp, or actuator",
+            "kind": "outlet"
+          },
+          {
+            "id": "earth",
+            "label": "Bottom numbered earth point",
+            "kind": "part"
+          }
+        ],
+        "edges": [
+          {
+            "from": "feed",
+            "to": "fuse",
+            "label": "Protected feed",
+            "kind": "power"
+          },
+          {
+            "from": "fuse",
+            "to": "conn",
+            "label": "Colour code",
+            "kind": "power"
+          },
+          {
+            "from": "conn",
+            "to": "load",
+            "label": "Pin cavity",
+            "kind": "power"
+          },
+          {
+            "from": "load",
+            "to": "earth",
+            "label": "Return path",
+            "kind": "power"
+          }
+        ],
+        "notes": {
+          "feed": "Check legend for constant vs switched ignition feed.",
+          "fuse": "Dashed relay box separates trigger coil from load switch.",
+          "conn": "Note plug view side—wire end versus terminal face.",
+          "load": "Locate the shared splice if two items fail together.",
+          "earth": "Trace earth point onto the car's ground-location diagram."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Disciplined multi-page wiring-diagram tracing sequence",
+      "items": [
+        "Confirm the diagram matches your exact VIN, build date, steering side, and market region, and open the legend page to verify wire-colour abbreviations.",
+        "Start at the non-working component and highlight its full power feed upward (through connectors, splices, relays, and fuses) and its return path downward to a numbered earth point.",
+        "Check every shared splice, fuse, or earth dot to see whether another working or dead circuit helps you rule out half the harness before picking up a meter.",
+        "Open the harness-location and connector-face views to confirm whether each pin numbering sketch shows the wire side or mating terminal face.",
+        "Plan non-destructive checks using fuse tops, exposed earth lugs, or approved slim back-probes—staying completely clear of yellow SRS and orange high-voltage plugs."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Overhead desk view of an open blank-grid wiring schematic sheet traced gently with a yellow highlighter and pencil beside a pair of reading glasses and multimeter leads, plain unmarked lines, crisp daylight.",
+            "alt": "Wiring schematic overview traced with pencil and highlighter on a desk."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close macro workshop view of a multi-pin automotive electrical plug held in a gloved hand showing an approved ultra-slim probe sliding gently beside the rear rubber weather seal without forcing the front terminal face, safety glasses.",
+            "alt": "Slim probe gently back-probing behind a connector weather seal."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "How oversized probes spread female pin terminals",
+      "picture": {
+        "brief": "Macro side-by-side photo on a neutral dark mat showing two tiny brass automotive female pin sockets: one tight closed parallel spring jaws and one flared wide bent open from a thick probe tip, bright studio light, no hands.",
+        "alt": "Tight intact female terminal pin beside a flared damaged socket pin."
+      },
+      "caption": "Forcing a thick meter tip into a delicate female pin spreads its contact jaws open permanently, creating frustrating intermittent faults later."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Highlighting both the top power feed and bottom earth return across sheets before testing.",
+        "Checking whether a connector-face diagram depicts the mating face or the rear wire side.",
+        "Using fuse test tops, exposed lugs, or approved slim back-probes without piercing jackets.",
+        "Confirming wire colours match the exact legend sheet and model-year build range."
+      ],
+      "bad": [
+        "Forcing thick multimeter probes straight into front female sockets, spreading pin jaws.",
+        "Poking bare sharp needles through under-bonnet wire insulation exposed to water spray.",
+        "Ignoring numbered chassis earth points at the bottom of the diagram while hunting faults.",
+        "Probing yellow SRS connectors or orange hybrid high-voltage looms from general schematics."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never probe yellow SRS airbag connectors, orange hybrid/EV high-voltage harnesses, or live ignition coils using ordinary wiring-diagram checks—both carry severe shock or accidental-deployment danger. Always match schematics to the exact steering side and VIN before testing, and leave damaged pin replacement inside safety-critical modules to qualified technicians."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Splice",
+          "original": "Harness wire splice joint",
+          "meaning": "A factory junction inside a taped harness loom where one main wire branches out to feed or earth two or more circuits."
+        },
+        {
+          "term": "Cavity view",
+          "original": "Connector pinout face view",
+          "meaning": "An enlarged drawing showing exact pin positions inside a plug, clearly marked as viewed from the wire side or mating terminal side."
+        },
+        {
+          "term": "Pin drag / tension",
+          "original": "Terminal spring contact force",
+          "meaning": "The firm snug grip a female socket exerts on its matching male blade; loose grip triggers intermittent voltage drops."
+        },
+        {
+          "term": "Off-page reference",
+          "original": "Schematic cross-sheet pointer",
+          "meaning": "An arrow or boxed coordinate marking where a single wire continues onto another page of the factory diagram set."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Factory wiring diagrams read top-to-bottom from power feeds through fuses, relays, splices, and loads down to numbered chassis earth points.",
+    "Always match VIN, steering side, legend colour codes, and connector-face orientation (wire side vs mating face) before testing.",
+    "Never jam thick probes into female sockets or pierce wire insulation; use fuse test tops, exposed lugs, or approved slim back-probes.",
+    "Never back-probe yellow SRS airbag plugs or orange high-voltage hybrid harnesses."
+  ],
+  "exercise": {
+    "title": "Trace a paper lighting schematic and plan safe test points",
+    "steps": [
+      "Draw a tidy schematic of a single rear-fog or accessory lamp: battery bus -> fuse -> relay switch contacts -> inline connector -> lamp -> chassis earth point, adding a small control coil beside the relay.",
+      "Mark one shared earth junction leading to a second lamp, then explain how testing whether the second lamp works saves unplugging the relay.",
+      "Label three non-destructive test points on your drawing (for example, fuse top, earth bolt, and approved rear seal back-probe).",
+      "Write two short sentences explaining why inserting thick probes or paperclips into female sockets creates new intermittent faults."
+    ],
+    "doneWhen": "Your schematic shows feeds, relay internals, inline plug, shared earth junction, three safe test points, and the pin-damage note.",
+    "safety": [
+      "Complete this schematic planning exercise completely on paper at a desk.",
+      "Never probe yellow SRS wiring, orange high-voltage hybrid plugs, or live ignition coils during any later workshop test."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Two unrelated cabin accessories stop working at the exact same moment. Checking the wiring diagram, what shared feature deserves inspection first?",
+      "options": [
+        "A shared fuse, splice joint, or earth point",
+        "Two identical dashboard switch housings",
+        "Separate spare fuses stored in the lid",
+        "Two matching relay cubes on different buses"
+      ],
+      "answer": 0,
+      "explanation": "A single failed splice, shared power fuse, or corroded common earth point cuts off every branch drawn downstream of it simultaneously."
+    },
+    {
+      "id": "q2",
+      "question": "Why must you verify whether a connector pinout diagram shows the wire side or the mating terminal face before probing?",
+      "options": [
+        "Wire-side views omit earth symbols entirely",
+        "Wrong view mirrors pin order to wrong wires",
+        "Mating views list older model wire colours",
+        "Flipping views alters fuse rating assignments"
+      ],
+      "answer": 1,
+      "explanation": "Flipping a connector front-to-back produces a mirror image; reading the wrong orientation directs you to probe the wrong circuit pin."
+    },
+    {
+      "id": "q3",
+      "question": "What damage occurs if someone shoves an oversized multimeter probe into the front of a small female socket pin?",
+      "options": [
+        "It erases module fault history immediately",
+        "It fuses neighbouring copper pins together",
+        "It bends spring jaws open, causing loose contact",
+        "It triggers reverse polarity through the relay"
+      ],
+      "answer": 2,
+      "explanation": "Delicate female jaws bend open easily and never spring tight again, leaving a loose connection that fails whenever the car hits bumps."
+    },
+    {
+      "id": "q4",
+      "question": "On a factory wiring diagram, what do the arrows and boxed sheet codes placed at the edge of a page indicate?",
+      "options": [
+        "Replacement harness part ordering reference codes",
+        "Preferred airflow path across cooling ducts",
+        "Torque tightening order for loom brackets",
+        "Cross-sheet pointers tracking the same wire"
+      ],
+      "answer": 3,
+      "explanation": "Complex schematics split circuits across many sheets; cross-page reference pointers keep you tracing the exact same circuit without losing track."
+    },
+    {
+      "id": "q5",
+      "question": "Which electrical test method gathers a reliable signal WITHOUT spreading pins or puncturing protective insulation?",
+      "options": [
+        "Poking fine needles straight through loom jackets",
+        "Using fuse tops or slim approved back-probes",
+        "Checking socket grip with bent wire paperclips",
+        "Slitting connector boots to expose bare pins"
+      ],
+      "answer": 1,
+      "explanation": "Checking exposed fuse test tops, ground lugs, or gently back-probing with slim approved tips keeps copper sealed and female pins snug."
+    }
+  ]
+}
