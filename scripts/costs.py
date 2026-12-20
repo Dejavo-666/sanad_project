@@ -16,6 +16,11 @@ Where the numbers come from:
   any line added by hand to <project>/CLAUDE-RUNS.csv (same columns as COSTS.csv; `wf.sh cost` adds one).
 - The DeepSeek lesson tester on the remote agent's lesson pull requests: the "Tester run:" line (times, queue wait
   from the Actions API, verdict) and "OpenCode usage:" line of each <project>/agent-tester/pr-<N>-<task>.md.
+- The remote Gemini agent in Antigravity (lessons, content and pictures lanes; task 64 Part B, the owner's request of
+  20 December 2026 "Can usage be documanted when the task run"): one row per run log in <project>/agent-runs/ that has
+  a "## Usage" part (started, ended, lane, counts, the plan quota if the agent could read it). Its counts and quota go
+  in the result column; queue wait is n/a. Only run logs merged to main are read (a run log reaches main with its pull
+  request), so a run shows up once its pull request merges. The agent never edits the cost log itself.
 - Gemini rounds on the owner's computer: time only; Gemini shows % of the plan, not tokens (see USAGE.md).
 - Running time and queue wait of each step (the owner's request of 20 December 2026), column queue_min:
   GitHub jobs (worker, tester, checks) come from the Actions API (created_at = queued once the jobs it needs ended,
@@ -142,6 +147,53 @@ def agent_tester_rows(pdir):
         usage = next((l for l in text.splitlines() if l.startswith("OpenCode usage:")), None)
         if usage:
             apply_usage(row, usage)
+        rows.append(row)
+    return rows
+
+
+AGENT_PLAN = "Google AI plan (Antigravity)"
+
+
+def run_log_usage(text):
+    """The "- key: value" lines under "## Usage" of an agent run log, keys in lower case; None when there is none."""
+    m = re.search(r"^## Usage[ \t]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if not m:
+        return None
+    out = {}
+    for k, v in re.findall(r"^- ([A-Za-z][A-Za-z -]*?):[ \t]*(.*)$", m.group(1), re.M):
+        out.setdefault(k.lower(), v.strip().strip("`"))
+    return out
+
+
+def agent_time(text):
+    """"2026-12-21 06:02", "2026-12-21T06:02Z" or with " UTC" -> "2026-12-21 06:02"; "" when it is not such a time."""
+    m = re.match(r"(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d)", (text or "").strip())
+    return f"{m.group(1)} {m.group(2)}" if m else ""
+
+
+def agent_run_rows(pdir):
+    """The remote Gemini agent's runs (Antigravity): one row per run log with a "## Usage" part."""
+    rows = []
+    folder = pdir / "agent-runs"
+    for f in sorted(folder.glob("*.md")) if folder.is_dir() else []:
+        text = f.read_text(encoding="utf-8", errors="replace")
+        u = run_log_usage(text)
+        if u is None:
+            continue
+        head = dict(re.findall(r"^- ([A-Za-z]+):[ \t]*(.*)$", text.split("\n## ", 1)[0], re.M))
+        start, end = (agent_time(u.get(k, "")) for k in ("started", "ended"))
+        lane = u.get("lane") or head.get("Lane", "")
+        counts = [f"{k} {u[k]}" for k in ("lessons written", "pictures made", "redo tries", "rejected by self-check",
+                                         "slots skipped") if u.get(k, "") not in ("", "0")]
+        if u.get("quota before") or u.get("quota after"):
+            counts.append(f'quota {u.get("quota before", "?")} -> {u.get("quota after", "?")}')
+        elif u.get("quota"):
+            counts.append(f'quota {u["quota"]}')
+        row = dict.fromkeys(COLS, "")
+        row.update(task=head.get("Task", "").strip("`"), attempt=f.stem, role=f"Gemini agent ({lane or 'unknown lane'})",
+                   model=head.get("Model", "").strip("`"), started=f"{start} UTC" if start else "",
+                   minutes=minutes(start, end), paid_by=AGENT_PLAN, queue_min="n/a",
+                   result="; ".join(counts) or "no counts", source=f"agent-runs/{f.name}")
         rows.append(row)
     return rows
 
@@ -473,6 +525,7 @@ def main():
             if (rdir / "REVIEW.md").exists():
                 rows.append(review_row(rdir / "REVIEW.md", task, rnd))
     rows += agent_tester_rows(pdir)
+    rows += agent_run_rows(pdir)
     ledger = pdir / "CLAUDE-RUNS.csv"
     if ledger.exists():
         with ledger.open(encoding="utf-8", newline="") as f:

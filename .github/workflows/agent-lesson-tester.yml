@@ -15,7 +15,7 @@
 #   publish  no model key: saves the findings on main (projects/sanad/agent-tester/) for the Opus review, comments on
 #            the pull request, tells the review queue and rebuilds the cost log. It only writes text.
 # Only for pull requests from the agent's own fork (variable AGENT_ACCOUNT, default sanad-agents), opened by the agent
-# or by the owner (by hand or by "Agent PR opener"), on agent/<task> branches (not -content).
+# or by the owner (by hand or by "Agent PR opener"), on agent/<task> branches (not -content, not agent/pictures-*).
 # GitHub blocks pull_request_target in public repositories by default since 2 December 2026, so this starts by
 # workflow_dispatch: "Agent PR opener" (agent-pr-opener.yml, every 30 minutes) starts it once for each open lesson
 # pull request that was never tested; later pushes (an Opus fix) do not start it again, and a commit already tested is
@@ -58,7 +58,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: 0       # the merge base with the pull request is needed
+          filter: blob:none    # but not the contents of old files (pictures make the history large; task 64 Part B)
           persist-credentials: false
       - name: Which pull request
         id: pr
@@ -81,7 +82,8 @@ jobs:
           ok = (d.get("state") == "open" and d.get("draft") is False and (d.get("base") or {}).get("ref") == "main"
                 and owner == agent and author in (agent, owner_login)
                 and (hrepo.get("full_name") or "").lower() != repo and re.fullmatch(r"[0-9a-f]{40}", sha)
-                and re.fullmatch(r"agent/[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*", ref) and not ref.endswith("-content"))
+                and re.fullmatch(r"agent/[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*", ref) and not ref.endswith("-content")
+                and not ref.startswith("agent/pictures-"))  # the pictures lane has no lesson tester (task 64 Part B)
           if not ok:
               sys.exit(f"Not an open lesson pull request from {agent}'s fork on an agent/<task> branch: {ref}")
           print(f"HEAD={sha}\nBRANCH={ref}")

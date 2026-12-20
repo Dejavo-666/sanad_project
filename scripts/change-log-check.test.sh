@@ -7,7 +7,7 @@ mkdir -p "$T/repo"; cd "$T/repo" || exit 1; OUT="$T/out.txt"
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@localhost GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@localhost
 git init -q -b main .
 mkdir -p scripts projects/p/tasks/31-lessons projects/p/tasks/25-app projects/q/tasks/31-lessons projects/p/product/content/academy/lessons/auto projects/p/product/src
-cp "$SRC/scripts/change-log-check.mjs" "$SRC/scripts/mistakes-gate.mjs" scripts/
+cp "$SRC/scripts/change-log-check.mjs" "$SRC/scripts/change-log-pictures.mjs" "$SRC/scripts/mistakes-gate.mjs" scripts/
 echo brief > projects/p/tasks/31-lessons/BRIEF.md; echo brief > projects/p/tasks/25-app/BRIEF.md; echo brief > projects/q/tasks/31-lessons/BRIEF.md
 printf '# Content brief\n\n## Files\n\n- `projects/p/product/messages/`\n- `src/text.ts`\n- `../../../scripts/`\n' > projects/p/tasks/25-app/CONTENT-BRIEF.md
 printf '# Mistakes\n\n1. Do not hide errors.\n2. Keep examples real.\n' > projects/p/MISTAKES-TO-AVOID.md
@@ -15,6 +15,19 @@ L=projects/p/product/content/academy/lessons/auto
 echo old > $L/old.en.json; echo keep > $L/keep.en.json; echo code > projects/p/product/src/app.ts
 printf '| Date | Task | Lane | Branch | Run log | Files |\n|---|---|---|---|---|---|\n| 2026-12-01 | 31-lessons | lessons | agent/31-lessons | [r0](agent-runs/r0.md) | 1 |\n' > projects/p/AGENT-RUNS.md
 mkdir -p projects/p/agent-runs; echo "# old run" > projects/p/agent-runs/r0.md
+# The pictures lane (task 64 Part B): lesson l1 has 4 picture slots. image:1 has a picture that matches; steps:2:0 has a
+# stale one (its brief changed); steps:2:1 is a redo (tries 1); steps:2:2 is empty; steps:2:3 is a redo left to the owner (tries 2).
+hash() { node --input-type=module -e "import { briefHash } from './scripts/change-log-pictures.mjs'; console.log(briefHash(process.argv[1]))" "$1"; }
+PIC=projects/p/product/content/academy/pictures; PL=$PIC/auto/l1
+printf '{"blocks":[{"type":"text"},{"type":"image","picture":{"brief":"A  wrench on a bench ","alt":"Wrench"}},{"type":"steps","items":["a","b","c","d"],"pictures":[{"step":0,"picture":{"brief":"Step zero now","alt":"a"}},{"step":1,"picture":{"brief":"Step one","alt":"b"}},{"step":2,"picture":{"brief":"Step two","alt":"c"}},{"step":3,"picture":{"brief":"Step three","alt":"d"}}]}]}\n' > $L/l1.en.json
+mkdir -p $PL; echo img1 > $PL/image-1.webp; echo old0 > $PL/steps-2-0.webp; echo '# pictures' > $PIC/README.md
+pentry() { printf '{"slot":"%s","file":"%s","brief":"%s","credit":"ai_illustration","made":"2026-12-20","maker":"%s"}' "$1" "$(tr : - <<< "$1").webp" "$2" "${3:-gemini-antigravity}"; }
+pmanifest() { local IFS=,; printf '{"lesson":"l1","pictures":[%s]}\n' "$*" > $PL/pictures.json; }
+E1="$(pentry image:1 "$(hash 'A wrench on a bench')")"; E0="$(pentry steps:2:0 "$(hash 'Step zero')")"
+pmanifest "$E1" "$E0"
+R1='{"lesson":"l1","slot":"steps:2:1","brief":"'"$(hash 'Step one')"'","reason":"The hand had six fingers.","rejected":"2026-12-20","tries":1}'
+R2='{"lesson":"l1","slot":"steps:2:3","brief":"'"$(hash 'Step three')"'","reason":"Wrong pipe again.","rejected":"2026-12-20","tries":2}'
+printf '[%s,%s]\n' "$R1" "$R2" > $PIC/REDO.json
 git add -A && git commit -qm start && BASE="$(git rev-parse HEAD)"
 pass=0; fail=0; BR=agent/31-lessons
 REPORT="I wrote two lessons for level 3 and removed an old draft that the brief replaces. Quick check: RESULT: PASSED."
@@ -72,6 +85,50 @@ fresh agent/25-app-content; content_change; runlog r1 content 25-app "$CROWS"; c
 fresh agent/25-app-content; content_change; runlog r1 content 25-app "$CROWS" "$(sed -n 1p <<< "$MC")"; check; expect "an unanswered mistake fails" fail $? "M2: missing"
 fresh agent/31-lessons-content; content_change; runlog r1 content 31-lessons "$CROWS" "$MC"; check; expect "the content lane needs a content brief" fail $? "needs projects/p/tasks/31-lessons/CONTENT-BRIEF.md on main"
 fresh agent/25-app-content; content_change; runlog r1 content 25-app "$CROWS" "$MC"; check "agent/../p/product/evil-content"; expect "a task name with .. is refused" fail $? "must be agent/<task>"
+# Pictures lane.
+PB=agent/pictures-20261221-1
+picrun() { # made, rows, [log name], [usage: yes|no]
+  local name="${3:-2026-12-21-pictures-1}"
+  { printf '# Agent run\n\n- Date: 2026-12-21\n- Task: pictures\n- Lane: pictures\n- Branch: %s\n- Base: %s\n\n## Report\n\n%s\n\n' "$BR" "$BASE" "$REPORT"
+    [ "${4:-yes}" = no ] || printf '## Usage\n\n- started: 2026-12-21 06:02\n- ended: 2026-12-21 06:50\n- lane: pictures\n- pictures made: %s\n- quota: not visible (read Antigravity Settings > Models)\n\n' "$1"
+    printf '## Files changed\n\n| # | File | Action | What changed | Why |\n|---|---|---|---|---|\n%s\n' "$2"; } > "projects/p/agent-runs/$name.md"
+  echo "| 2026-12-21 | pictures | pictures | $BR | [$name](agent-runs/$name.md) | 2 |" >> projects/p/AGENT-RUNS.md
+}
+prow() { echo "| $1 | $2 | $3 | Picture for the slot as the queue gave it | The queue listed this empty slot |"; }
+MROW="$(prow 9 $PL/pictures.json changed)"
+E2="$(pentry steps:2:2 "$(hash 'Step two')")"; E2b="$(pentry steps:2:1 "$(hash 'Step one')")"
+fresh $PB; echo new2 > $PL/steps-2-2.webp; pmanifest "$E1" "$E0" "$E2"; picrun 1 "$(prow 1 $PL/steps-2-2.webp added)
+$MROW"; check; expect "pictures: a new picture for an empty slot passes" pass $?
+fresh $PB; echo new1 > $PL/steps-2-1.webp; pmanifest "$E1" "$E0" "$E2b"; printf '[%s]\n' "$R2" > $PIC/REDO.json; picrun 1 "$(prow 1 $PL/steps-2-1.webp added)
+$MROW
+$(prow 3 $PIC/REDO.json changed)"; check; expect "pictures: a redo with its REDO.json entry removed passes" pass $?
+fresh $PB; echo new1 > $PL/steps-2-1.webp; pmanifest "$E1" "$E0" "$E2b"; picrun 1 "$(prow 1 $PL/steps-2-1.webp added)
+$MROW"; check; expect "pictures: a redo that keeps its REDO.json entry fails" fail $? "remove its entry from REDO.json"
+fresh $PB; printf '[%s]\n' "$R2" > $PIC/REDO.json; picrun 0 "$(prow 1 $PIC/REDO.json changed)"; check; expect "pictures: removing a redo with no new picture fails" fail $? "made no picture for that slot"
+fresh $PB; git rm -q $PL/steps-2-0.webp; pmanifest "$E1"; picrun 0 "$(prow 1 $PL/steps-2-0.webp deleted)
+$MROW"; check; expect "pictures: deleting a stale picture passes" pass $?
+fresh $PB; git rm -q $PL/image-1.webp; pmanifest "$E0"; picrun 0 "$(prow 1 $PL/image-1.webp deleted)
+$MROW"; check; expect "pictures: deleting a picture that still matches fails" fail $? "still matches its slot"
+fresh $PB; git rm -q $PL/image-1.webp; picrun 0 "$(prow 1 $PL/image-1.webp deleted)"; check; expect "pictures: deleting a picture file but keeping its entry fails" fail $? "only a stale picture may be deleted"
+fresh $PB; pmanifest "$(sed 's/2026-12-20/2026-12-21/' <<< "$E1")" "$E0"; picrun 0 "$MROW"; check; expect "pictures: changing an existing entry fails" fail $? "existing entry for image:1 was changed"
+fresh $PB; echo other > $PL/image-1.webp; picrun 0 "$(prow 1 $PL/image-1.webp changed)"; check; expect "pictures: replacing a picture REDO.json does not list fails" fail $? "REDO.json does not list its slot"
+fresh $PB; echo new2 > $PL/steps-2-2.webp; pmanifest "$E1" "$E0" "$E2"; echo more >> $L/keep.en.json; picrun 1 "$(prow 1 $PL/steps-2-2.webp added)
+$MROW
+$(prow 3 $L/keep.en.json changed)"; check; expect "pictures: a lesson file fails" fail $? "the pictures lane changes only"
+fresh $PB; printf '[%s,%s,%s]\n' "$R1" "$R2" "$(sed 's/steps:2:1/image:1/' <<< "$R1")" > $PIC/REDO.json; picrun 0 "$(prow 1 $PIC/REDO.json changed)"; check; expect "pictures: adding a REDO.json entry fails" fail $? "was added or edited"
+fresh $PB; printf '[%s]\n' "$R1" > $PIC/REDO.json; picrun 0 "$(prow 1 $PIC/REDO.json changed)"; check; expect "pictures: removing a tries-2 redo fails" fail $? "it is the owner's to redo"
+fresh $PB; echo x >> $PIC/README.md; picrun 0 "$(prow 1 $PIC/README.md changed)"; check; expect "pictures: the folder's README fails" fail $? "adds only <field>/<lesson>/pictures.json"
+fresh $PB; echo new2 > $PL/steps-2-2.webp; pmanifest "$E1" "$E0" "$E2"; picrun 2 "$(prow 1 $PL/steps-2-2.webp added)
+$MROW"; check; expect "pictures: a wrong count of pictures made fails" fail $? "says 2 picture(s) made, but the branch adds or replaces 1"
+fresh $PB; echo new2 > $PL/steps-2-2.webp; pmanifest "$E1" "$E0" "$E2"; picrun 1 "$(prow 1 $PL/steps-2-2.webp added)
+$MROW" "" no; check; expect "pictures: a run log with no Usage part fails" fail $? '"## Usage" part is missing'
+fresh $PB; echo new2 > $PL/steps-2-2.webp; pmanifest "$E1" "$E0" "$E2"; picrun 1 "$(prow 1 $PL/steps-2-2.webp added)
+$MROW" 2026-12-21-pictures-7; check; expect "pictures: a run log named after another run fails" fail $? "is named 2026-12-21-pictures-1.md"
+fresh $PB; echo new2 > $PL/steps-2-2.webp; pmanifest "$E1" "$E0" "$(pentry steps:2:2 "$(hash 'Step two')" someone)"; picrun 1 "$(prow 1 $PL/steps-2-2.webp added)
+$MROW"; check; expect "pictures: a new entry by another maker fails" fail $? '"maker": "gemini-antigravity"'
+fresh $PB; echo new2 > $PL/steps-2-2.webp; pmanifest "$E1" "$E0"; picrun 1 "$(prow 1 $PL/steps-2-2.webp added)"; check; expect "pictures: a picture with no manifest entry fails" fail $? "no new entry in pictures.json names it"
+fresh agent/pictures-1221-1; echo new2 > $PL/steps-2-2.webp; pmanifest "$E1" "$E0" "$E2"; picrun 1 "$(prow 1 $PL/steps-2-2.webp added)
+$MROW"; check; expect "pictures: a branch without its date fails" fail $? "must be agent/<task>"
 git checkout -q -f main
 echo; echo "change-log-check: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

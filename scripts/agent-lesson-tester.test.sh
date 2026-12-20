@@ -36,6 +36,7 @@ ok "gather: the run log is there" '[ -f "$G/data/projects/sanad/agent-runs/2026-
 ok "gather: only run logs by their own name, no AGENTS.md beside them" '[ ! -e "$G/data/projects/sanad/agent-runs/AGENTS.md" ]'
 ok "gather: meta.env names the pull request and task" 'grep -qx PR=5 "$G/meta.env" && grep -qx TASK=31-lessons-auto "$G/meta.env"'
 no "gather: a content-lane branch is refused" 'bash "$S" gather "$R" 5 "$H" agent/31-lessons-auto-content "$T/g2"'
+no "gather: a pictures-lane branch is refused (task 64 Part B: no lesson tester for pictures)" 'bash "$S" gather "$R" 5 "$H" agent/pictures-20261221-1 "$T/g6"'
 no "gather: a branch outside agent/ is refused" 'bash "$S" gather "$R" 5 "$H" feature/31-lessons-auto "$T/g3"'
 no "gather: a task without REMOTE-AGENT on main is refused" 'bash "$S" gather "$R" 5 "$H" agent/32-not-agent "$T/g4"'
 no "gather: a bad commit id is refused" 'bash "$S" gather "$R" 5 "zz$H" agent/31-lessons-auto "$T/g5"'

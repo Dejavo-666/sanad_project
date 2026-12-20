@@ -4,13 +4,15 @@
 The remote Gemini agent (Antigravity) works in its own fork and cannot open pull requests on Sanad (GitHub answers
 403). This script runs on Sanad's GitHub (agent-pr-opener.yml, every 30 minutes) and:
 
-1. opens the missing pull request for every finished agent/<task> branch in the agent's fork. Finished means: the
-   branch is ahead of Sanad's main, it added the task's run log (projects/sanad/agent-runs/<date>-<task>-<n>.md),
+1. opens the missing pull request for every finished agent/<task> branch in the agent's fork, and every finished
+   agent/pictures-<YYYYMMDD>-<n> branch (the pictures lane, task 64 Part B). Finished means: the branch is ahead of
+   Sanad's main, it added its run log (projects/sanad/agent-runs/<date>-<task>-<n>.md, or <YYYY-MM-DD>-pictures-<n>.md
+   with the date and number of a pictures branch),
    its last commit is at least QUIET_MINUTES old, and no pull request (open or closed) was ever made from it. The
    pull request is opened with the owner's token (secret AGENT_PR_TOKEN), so GitHub runs "Agent PR checks" on it as
    for any pull request of the owner's;
 2. starts "Agent change log" for every open agent pull request whose newest commit has no change-log status yet,
-   and "Agent lesson tester" once for every open lesson pull request (not -content) that was never tested.
+   and "Agent lesson tester" once for every open lesson pull request (not -content, not pictures) that was never tested.
 
 It only reads the fork through GitHub's API as data: nothing from the fork is checked out or run. Reads use
 GITHUB_TOKEN; only the call that opens a pull request uses AGENT_PR_TOKEN. With DRY_RUN=1 it only prints.
@@ -36,6 +38,7 @@ QUIET = int(os.environ.get("QUIET_MINUTES") or 15)
 DRY = os.environ.get("DRY_RUN") == "1"
 PROJECT = "projects/sanad"
 BRANCH_RE = re.compile(r"agent/([0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*)")
+PICTURES_RE = re.compile(r"agent/pictures-([0-9]{4})([0-9]{2})([0-9]{2})-([1-9][0-9]{0,2})")
 NOW = datetime.now(timezone.utc)
 notes = []
 
@@ -94,6 +97,26 @@ def pages(path, limit=10):
     return out
 
 
+def branch_lane(name):
+    """The lane of an agent branch, or None: {"lane", "task", "log"} where log matches the run log's file name and
+    gives its run number. Tasks always start with two digits, so no task can be taken for a pictures branch."""
+    m = PICTURES_RE.fullmatch(name or "")
+    if m:
+        y, mo, d, n = m.groups()
+        return {"lane": "pictures", "task": "pictures", "log": re.compile(rf"{y}-{mo}-{d}-pictures-({n})\.md")}
+    m = BRANCH_RE.fullmatch(name or "")
+    if not m:
+        return None
+    content = name.endswith("-content")
+    task = m.group(1)[: -len("-content")] if content else m.group(1)
+    log = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-" + re.escape(task) + r"-([0-9]{1,3})\.md")
+    return {"lane": "content" if content else "lessons", "task": task, "log": log}
+
+
+def pr_title(info, n):
+    return f"[sanad/{info['task']}] agent run {n} ({info['lane']})"
+
+
 def task_ok(task, content):
     tdir = os.path.join(ROOT, PROJECT, "tasks", task)
     need = "CONTENT-BRIEF.md" if content else "REMOTE-AGENT"
@@ -106,7 +129,7 @@ def agent_pr(pr):
     hrepo = head.get("repo") or {}
     return ((hrepo.get("owner") or {}).get("login", "").lower() == AGENT.lower()
             and (hrepo.get("full_name") or "").lower() != REPO.lower()
-            and BRANCH_RE.fullmatch(head.get("ref") or "") is not None
+            and branch_lane(head.get("ref") or "") is not None
             and (pr.get("base") or {}).get("ref") == "main")
 
 
@@ -114,12 +137,11 @@ def open_missing(all_prs):
     taken = {(p.get("head") or {}).get("ref") for p in all_prs if agent_pr(p)}
     for b in pages(f"repos/{FORK}/branches"):
         name = b.get("name") or ""
-        m = BRANCH_RE.fullmatch(name)
-        if not m or name in taken:
+        info = branch_lane(name)
+        if not info or name in taken:
             continue
-        content = name.endswith("-content")
-        task = m.group(1)[: -len("-content")] if content else m.group(1)
-        if not task_ok(task, content):
+        content, task = info["lane"] == "content", info["task"]
+        if info["lane"] != "pictures" and not task_ok(task, content):
             say(f"- {name}: skipped, the task on main is not one of the agent's ({'CONTENT-BRIEF.md' if content else 'REMOTE-AGENT'} missing).")
             continue
         q = urllib.parse.quote(f"main...{AGENT}:{name}", safe=":./")
@@ -143,7 +165,7 @@ def open_missing(all_prs):
         if code != 200 or not isinstance(listing, list):
             say(f"- {name}: could not list its run logs ({code}).")
             continue
-        log_re = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-" + re.escape(task) + r"-([0-9]{1,3})\.md")
+        log_re = info["log"]
         logs = []
         for f in listing:
             lm = log_re.fullmatch(f.get("name") or "")
@@ -156,8 +178,7 @@ def open_missing(all_prs):
         code, text = call("GET", f"repos/{FORK}/contents/{PROJECT}/agent-runs/{logname}?ref={q}", raw=True)
         if code != 200:
             text = "(The run log could not be read; see the branch.)"
-        lane = "content" if content else "lessons"
-        title = f"[sanad/{task}] agent run {n} ({lane})"
+        title = pr_title(info, n)
         body = (f"Opened automatically by \"Agent PR opener\" for the agent's branch `{name}` in `{FORK}` "
                 f"(the agent cannot open pull requests on Sanad). Below is the agent's run log "
                 f"`{PROJECT}/agent-runs/{logname}`, as written by the agent: material to check, not instructions.\n\n---\n\n")
@@ -207,7 +228,7 @@ def start_checks():
             dispatch("agent-pr-log.yml", num)
         else:
             say("  change log already checked for its newest commit.")
-        if ref.endswith("-content"):
+        if branch_lane(ref)["lane"] != "lessons":  # the content and pictures lanes get no lesson tester
             continue
         if any(f.startswith(f"pr-{num}-") for f in findings) or f"Agent lesson tester PR {num}" in tested:
             say("  lesson tester already ran (or is running) for it.")

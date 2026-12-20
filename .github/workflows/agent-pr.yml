@@ -28,7 +28,8 @@ jobs:
         with:
           path: wt
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
+          fetch-depth: 0       # the merge base with main is needed (guard)
+          filter: blob:none    # but not the contents of old files (pictures make the history large; task 64 Part B)
           persist-credentials: false
       - name: Take the workflow's scripts from main
         run: |

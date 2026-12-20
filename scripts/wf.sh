@@ -110,6 +110,32 @@ fixes_used() { local n; n="$(ls -d "$TDIR"/round-*/BY-REVIEWER 2>/dev/null | wc 
 # Dependencies of a task, from the "Depends on:" line of its brief.
 task_deps() { sed -n 's/^Depends on: *//p' "$1/BRIEF.md" | head -n 1 | tr ',' ' '; }
 
+# One line on the Antigravity agent's pictures lane (task 64 Part B, 20 December 2026): lesson picture slots on main
+# that have a picture (a quick count of the manifests and the English lesson files, no TypeScript), and the open
+# pictures pull request when the GitHub CLI can tell. Nothing when the product has no pictures folder.
+pictures_line() {
+  local pics="$PRODUCT/content/academy/pictures" counts repo prs
+  [ -d "$pics" ] && command -v node >/dev/null || return 0
+  counts="$(node -e '
+    const fs = require("fs"), path = require("path"); const [pics, lessons] = process.argv.slice(1);
+    const dirs = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => path.join(d, e.name)) : []);
+    let made = 0, slots = 0;
+    for (const f of dirs(pics)) for (const l of dirs(f)) { const m = path.join(l, "pictures.json"); if (fs.existsSync(m)) made += (JSON.parse(fs.readFileSync(m, "utf8")).pictures || []).length; }
+    for (const f of dirs(lessons)) for (const n of fs.readdirSync(f).filter((n) => n.endsWith(".en.json"))) {
+      for (const b of JSON.parse(fs.readFileSync(path.join(f, n), "utf8")).blocks || []) slots += b.type === "image" ? 1 : (b.type === "steps" || b.type === "order") ? (b.pictures || []).length : 0;
+    }
+    console.log(`${made} of ${slots}`);' "$pics" "$PRODUCT/content/academy/lessons" 2>&1)" || counts="not counted ($(printf '%s' "$counts" | tail -n 1 | cut -c1-120))"
+  prs="open pull request: not checked (no GitHub CLI here)"
+  repo="$(git remote get-url origin 2>/dev/null | sed -nE 's#.*github\.com[:/]([^/]+/[^/.]+)(\.git)?$#\1#p')"
+  if [ -n "$repo" ] && command -v gh >/dev/null; then
+    if prs="$(timeout 15 gh api "repos/$repo/pulls?state=open&per_page=100" \
+        --jq '[.[] | select(.head.ref | startswith("agent/pictures-")) | "#\(.number) \(.head.ref)"] | join(", ")' 2>&1)"; then
+      prs="open pull request: ${prs:-none}"
+    else prs="open pull request: could not ask GitHub ($(printf '%s' "$prs" | tail -n 1 | cut -c1-80))"; fi
+  fi
+  echo "- **Pictures lane** (Antigravity agent, merged lessons only, 30 pictures a run, 12 in its first): $counts lesson picture slots have a picture on main; $prs"
+}
+
 # The short part at the top of STATUS.md (the owner's request, 16 December 2026): the one place to read what is
 # happening now. Rebuilt with STATUS.md after every step. Runs inside write_status's subshell.
 now_section() {
@@ -150,6 +176,7 @@ now_section() {
   echo "- **Can start on GitHub** (dependencies approved, not started):${ready:- none}"
   echo "- **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on):${ready_pc:- none}"
   echo "- **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them):${ready_agent:- none}"
+  pictures_line
   # The loop's stronger last attempt, so the status says who builds (the owner's request of 18 December 2026).
   # DeepSeek rounds (deepseek/...) use OPENCODE_ESCALATE_MODEL_DEEPSEEK. Off while ESCALATE_ON=no (owner, 18 Dec 06:08 UTC).
   local esc="${OPENCODE_ESCALATE_MODEL_DEEPSEEK:-${OPENCODE_ESCALATE_MODEL:-}}"
@@ -314,6 +341,8 @@ cmd_new() {
 cmd_task() {
   [ $# -eq 2 ] || die "Usage: task <project> <NN-task-name>"
   set_paths "$1"; valid_name "$2"
+  # agent/pictures-<date>-<n> is the Antigravity agent's pictures lane (task 64 Part B), so no task may look like it.
+  [[ "$2" == pictures-* ]] && die "A task name never starts with 'pictures-': agent/pictures-... branches are the agent's pictures lane."
   [ -e "$PDIR/tasks/$2" ] && die "Task '$2' already exists."
   mkdir -p "$PDIR/tasks/$2"; cp templates/BRIEF.md "$PDIR/tasks/$2/BRIEF.md"
   say "Fill in $PDIR/tasks/$2/BRIEF.md"

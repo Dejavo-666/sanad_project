@@ -11,3 +11,6 @@
 node_modules/
 __pycache__/
 .venv/
+# the Antigravity agent's pictures lane (task 64 Part B): its slot list and its source pictures never go into git
+.picture-queue.json
+.picture-src/

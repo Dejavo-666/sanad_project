@@ -2,7 +2,8 @@
 
 The owner's choice of 20 December 2026: the lessons step, which needs Gemini on the owner's PC today, can run as an
 Antigravity remote agent on the owner's Google AI plan, with the PC off. The same agent is the content lane from
-task 25 on: it writes user-facing text and examples while DeepSeek writes the code.
+task 25 on: it writes user-facing text and examples while DeepSeek writes the code. It also makes the lesson
+pictures (task 64), in the runs that would otherwise find no lesson work: see "Lesson pictures" below.
 
 ## How it works
 
@@ -71,6 +72,8 @@ check; the long browser tests run on GitHub.
 - The opener runs on a schedule; GitHub can start scheduled runs some minutes late, and pauses scheduled workflows of
   a public repository after 60 days with no commits (not a risk while the project is active).
 - Never name a task so that it ends in `-content`: the branch name `agent/<task>-content` means the content lane.
+  Never name one so that it starts with `pictures-` either (`agent/pictures-...` is the pictures lane; `wf.sh task`
+  refuses such a name).
 
 - A merged agent pull request is recorded in the task's records by the orchestrator, not by `wf.sh` itself.
 ## The lesson tester (the owner's choice of 20 December 2026)
@@ -131,3 +134,76 @@ The owner's choice of 20 December 2026 ("all but two at a time"): the 14 lesson 
   the same task. A branch with no pull request and no commit for 12 hours is taken over by the next run.
 - Lesson tasks that become ready later are not the agent's by themselves: they stay on the PC's line until
   someone adds a `REMOTE-AGENT` file to the task folder (tell Claude to).
+
+## Lesson pictures (task 64; the owner's choices of 20 December 2026)
+
+The agent makes photographs for the picture slots of lessons that are already merged, in a lane of its own
+(`.agents/REMOTE-AGENT.md`, "Pictures lane"): at most one open pictures pull request, 30 pictures per run and 12 in the
+very first one, from a short list of empty slots (`scripts/academy/picture-queue.ts`), so it never reads whole
+lessons. Each picture is checked by the agent itself against a fixed list before it keeps it, converted to the app's
+file rules (`scripts/agent-picture-convert.mjs`, no installs), and committed with its manifest entry. No paid image
+API (off, `tasks/64-lesson-pictures/PAID-FALLBACK.md`) and no night automation of its own.
+
+### What the owner does in Antigravity
+
+Nothing new. The two "Lane: lessons" automations already running pick up a picture batch by themselves whenever the
+lessons lane has its two open pull requests or no free lesson task (today those runs stop and write nothing). Two
+things only if they come up:
+- If Antigravity asks to approve a command it has not seen before, the pictures lane uses only these new ones:
+  `npx tsx scripts/academy/picture-queue.ts ...`, `node scripts/agent-picture-convert.mjs ...`, the `curl ... | node -e`
+  pull request list, `date -u`, `git ls-tree` and the one quota try `timeout 60 agy usage`. Approve them.
+- To see what pictures cost on your plan: look at Antigravity Settings > Models before and after the first pictures
+  run (12 pictures). Every run log also has a "## Usage" part (times, counts, and the quota if the agent can read it
+  inside its machine; if not, it says "quota: not visible (read Antigravity Settings > Models)").
+
+A separate night automation with `Lane: pictures` stays off (the owner's pick); add one, with the prompt
+`Read .agents/REMOTE-AGENT.md in the sanad_project repository and follow it exactly. Lane: pictures.`, only if pictures
+fall far behind the lessons.
+
+### On GitHub
+
+- "Agent PR opener" opens a pictures pull request like a lesson one, titled `[sanad/pictures] agent run <n> (pictures)`,
+  and starts "Agent change log" for it. The lesson tester never runs on it (it cannot see pictures).
+- "Agent change log" (lane `pictures`, `scripts/change-log-pictures.mjs`): only `content/academy/pictures/` may change;
+  it fails on any lesson file, any change to an existing manifest entry, any deleted picture except a stale one, and on
+  REDO.json changes other than removing the entries of slots the run made again; the run log must have a "## Usage"
+  part whose "pictures made" matches the branch.
+- "Agent PR checks": unchanged; the product's picture test checks every manifest and picture file.
+- Each merged run log adds a row to [COSTS.md](COSTS.md) (paid by "Google AI plan (Antigravity)", running time from the
+  Usage part, counts and quota in the result column). Lesson and content runs get one too once their run logs have a
+  Usage part.
+
+### The Opus review of an agent pictures pull request
+
+One review per pull request, in Claude Duet (Duet credit).
+1. Wait until "Agent change log" and "Agent PR checks" are green.
+2. Check out the branch and, in `projects/sanad/product`, run
+   `npx tsx scripts/academy/picture-sheets.ts --out <a temporary folder> --files <every changed pictures.json>`. Look at
+   every sheet (12 pictures each, with lesson, slot and brief under each), and at full size every picture the sheets'
+   `safety.md` lists and any that looks doubtful on a sheet. Read the lesson text around the slot where needed.
+3. The checklist, for every picture: it shows everything the brief names, from its angle, and the parts look right
+   for the trade (shapes, colours, wire colours, fittings as the lesson describes them); no text, numbers, letters,
+   logos, brand shapes or watermarks anywhere, even blurred; protective equipment as the step needs it and no unsafe
+   act shown as correct (a hand near a live part, a car held only by a jack, chemicals without gloves, a ladder used
+   wrongly); natural hands and tools (no extra fingers, melted or merged tools), nothing gory or frightening, no child
+   doing risky work; the alt text still describes it.
+4. A picture that fails is rejected: its file and manifest entry are deleted, and `content/academy/pictures/REDO.json`
+   gets an entry: `lesson`, `slot`, `brief` (the entry's brief hash), `reason` (one plain sentence the agent can act
+   on), `rejected` (today), `tries: 1`, or `tries: 2` when the pull request removed an earlier REDO.json entry for that
+   slot (it was already a redo; `tries: 2` leaves the slot to the owner's editor). Never edit a lesson in a pictures
+   pull request, and never send the batch back to the agent.
+5. Merge the pull request as the agent made it (both checks green on its own commit), then at once push one commit
+   of your own to main with the rejections of step 4 (`[sanad/pictures] review of PR #<N>: <k> rejected`; it touches
+   only the pictures folder). Not on the branch: "Agent change log" would then fail on your commit, because a deleted
+   picture no longer matches the agent's run log. Report:
+   pictures made, approved, rejected (each with its reason), and the Run usage line with `started=<UTC>`, as for
+   every Opus review. Rough cost: about 30,000-50,000 Claude tokens per 30-picture batch (3 sheets, a few full-size
+   pictures, reading and merging); about 90 batches for the whole academy.
+6. In the first few batch reports, say that nothing reaches the app yet (next part).
+
+### After merging: getting the pictures into the app
+
+Merged pictures are files in the repository only. Nothing reaches the lessons until an admin, wherever the app runs,
+opens "Pictures wanted" and presses "Add them to the lessons" (or runs
+`npx tsx scripts/academy/import-pictures.ts --admin <email>` in `projects/sanad/product`). The import never replaces a
+picture the owner uploaded or removed in the lesson editor.
