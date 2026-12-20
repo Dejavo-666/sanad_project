@@ -1,6 +1,6 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { and, eq, gte, inArray, isNotNull, lt, sql } from 'drizzle-orm';
+import { and, eq, gte, inArray, isNotNull, isNull, lt, sql } from 'drizzle-orm';
 import type { ZodType } from 'zod';
 import { getDb, type Db } from '../db/client';
 import { jobs, type JobStatus } from '../db/schema';
@@ -84,6 +84,10 @@ export function unregisterJobForTests(type: string): void {
   getRegistryState().handlers.delete(type);
 }
 
+export function isJobRegistered(type: string): boolean {
+  return getRegistryState().handlers.has(type);
+}
+
 export function clearJobsRegistryForTests(): void {
   getRegistryState().handlers.clear();
 }
@@ -111,7 +115,7 @@ function notifyJobEnqueued(): void {
 // collision never returns another user's job ID.
 export async function enqueueJob(
   type: string,
-  userId: string,
+  userId: string | null,
   payload: unknown,
   opts?: EnqueueJobOptions,
 ): Promise<string> {
@@ -136,6 +140,8 @@ export async function enqueueJob(
 
   const db = opts?.db ?? (await getDb());
   const dedupeKey = opts?.dedupeKey?.trim() || null;
+  const userCondition =
+    userId === null ? isNull(jobs.userId) : eq(jobs.userId, userId);
 
   if (dedupeKey) {
     const existing = await db
@@ -143,7 +149,7 @@ export async function enqueueJob(
       .from(jobs)
       .where(
         and(
-          eq(jobs.userId, userId),
+          userCondition,
           eq(jobs.dedupeKey, dedupeKey),
           inArray(jobs.status, ['queued', 'running']),
         ),
@@ -199,7 +205,7 @@ export async function enqueueJob(
       .from(jobs)
       .where(
         and(
-          eq(jobs.userId, userId),
+          userCondition,
           eq(jobs.dedupeKey, dedupeKey),
           inArray(jobs.status, ['queued', 'running']),
         ),

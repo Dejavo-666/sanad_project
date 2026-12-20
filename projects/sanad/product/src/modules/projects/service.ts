@@ -13,7 +13,7 @@ import {
   type LocalizedText,
   type ProjectStatus,
 } from '@/db/schema';
-import { normalizeSearch } from '@/db/text';
+import { normalizeSearch, toSearchVector } from '@/db/text';
 import { AppError, isAppError } from '@/lib/errors';
 import {
   deleteUpload,
@@ -272,6 +272,7 @@ export async function createProject(
     goal,
     kind: input.kind,
     status: 'draft',
+    search: toSearchVector(`${title} ${goal}`),
     createdAt: now,
     updatedAt: now,
   });
@@ -435,10 +436,21 @@ export async function updateProject(
     statusChanged = true;
   }
 
+  const textChanged =
+    changedFields.includes('title') || changedFields.includes('goal');
+  const nextTitle = changed.title ?? row.title;
+  const nextGoal = changed.goal ?? row.goal ?? '';
+
   if (changedFields.length > 0 || statusChanged) {
     await db
       .update(projects)
-      .set({ ...changed, updatedAt: now })
+      .set({
+        ...changed,
+        ...(textChanged
+          ? { search: toSearchVector(`${nextTitle} ${nextGoal}`) }
+          : {}),
+        updatedAt: now,
+      })
       .where(and(eq(projects.id, projectId), eq(projects.userId, userId)));
 
     if (changedFields.length > 0) {

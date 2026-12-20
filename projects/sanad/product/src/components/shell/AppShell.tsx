@@ -18,6 +18,7 @@ export type AppShellProps = {
   items?: readonly NavItem[];
   activeKey?: NavItemKey;
   showTestBanner?: boolean;
+  showSearch?: boolean;
 };
 
 export async function AppShell({
@@ -26,6 +27,7 @@ export async function AppShell({
   items,
   activeKey,
   showTestBanner = false,
+  showSearch,
 }: AppShellProps) {
   const rawLocale = await getLocale();
   const locale: AppLocale = hasLocale(routing.locales, rawLocale)
@@ -34,6 +36,7 @@ export async function AppShell({
   const t = await getTranslations('nav');
   const brandName = getBrandName(locale);
   const navItems = items ?? getNavItems();
+  const searchVisible = showSearch ?? navItems.length > 0;
 
   return (
     <div className="flex min-h-dvh flex-col bg-page text-ink">
@@ -47,12 +50,13 @@ export async function AppShell({
       <TestModeBanner forceShow={showTestBanner} />
 
       <div className="flex flex-1 flex-col lg:flex-row">
-        <TopBar brandName={brandName} user={user} />
+        <TopBar brandName={brandName} user={user} showSearch={searchVisible} />
         <SideNav
           brandName={brandName}
           items={navItems}
           activeKey={activeKey}
           user={user}
+          showSearch={searchVisible}
         />
 
         <main
