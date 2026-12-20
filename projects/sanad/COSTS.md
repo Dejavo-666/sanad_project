@@ -45,7 +45,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 22-skills | 17 | 221,270,919 | 1,060,975 | 1.54 | 3.09 | 568 | 147 | 26 | 26 | 105 | 18 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 22-skills+24-global-search | 2 | 5,500,000 | 31,000 | 0.00 | 0.00 | 31 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | 23-regional | 11 | 161,708,874 | 764,287 | 1.02 | 2.04 | 310 | 37 | 2116 | 21 | 74 | 3 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
-| 24-global-search | 1 | 124,968,685 | 424,238 | 0.70 | 1.39 | 91 | 0 | 0 | 0 | 0 | 0 | DeepSeek API |
+| 24-global-search | 2 | 145,118,043 | 522,845 | 0.85 | 1.70 | 158 | 0 | 0 | 0 | 0 | 0 | DeepSeek API |
 | 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 2.52 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 31-lessons-automotive-3-4 | 2 | 18,042,436 | 143,389 | 0.13 | 0.25 | 56 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit |
@@ -334,6 +334,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 23-regional | 3 |  | Opus reviewer | claude-opus-5-5 |  | 1 | ~2 |  | ~45000 | ~4000 |  | Duet credit |  | APPROVED |
 | 23-regional | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 05:21 |  |  | 0 |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
 | 24-global-search | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-20 17:19 UTC | 91 | 0.1 |  | 124968685 | 424238 | 0.6957 | DeepSeek API | 1.3913 | stopped (exit code 124) |
+| 24-global-search | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-20 18:50 UTC | 67 | 0.1 |  | 20149358 | 98607 | 0.1565 | DeepSeek API | 0.3129 | finished |
 | 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~194 |  | ~250000 | ~6000 |  | Duet credit |  | CHANGES REQUIRED |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 0.1 |  | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 21:18 UTC | 30 | 0.1 |  | 24014851 | 130899 | 0.1852 | DeepSeek API | 0.3704 | finished; checks FAILED |
