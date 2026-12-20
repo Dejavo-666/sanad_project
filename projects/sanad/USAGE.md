@@ -110,6 +110,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 64-lesson-pictures | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 20 Dec 15:40 | 16:09 | 29 | no Gemini | no Gemini | no Gemini | no Gemini | 22 r1 | ok |
 | 22-skills | 2 | cloud reviewer (Claude) | reviewer fix | 20 Dec 16:44 | 16:44 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 64-lesson-pictures | 2 | cloud reviewer (Claude) | reviewer fix | 20 Dec 17:44 | 17:44 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 64-lesson-pictures | 3 | cloud reviewer (Claude) | reviewer fix | 20 Dec 18:54 | 18:54 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 24-global-search | 1 |  | worker |  |  |  | no Gemini | no Gemini | no Gemini | no Gemini | none | not finished |
 
 ## Totals per task
@@ -151,7 +152,7 @@ so the column adds up to more than the real total.
 | 61-font-choice | 0 | 0 | 0% | 3 |
 | 62-lesson-media | 0 | 0 | 0% | 2 |
 | 63-lesson-editor | 0 | 0 | 0% | 2 |
-| 64-lesson-pictures | 0 | 0 | 0% | 2 |
+| 64-lesson-pictures | 0 | 0 | 0% | 3 |
 | 65-lesson-picture-slots | 0 | 0 | 0% | 1 |
 
 ## OpenCode tokens per task

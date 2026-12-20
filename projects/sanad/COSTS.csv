@@ -347,6 +347,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 64-lesson-pictures,1,,Opus reviewer,claude-opus-5-5,2026-12-20T16:43:19Z,26,~380000,~30000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
 64-lesson-pictures,2,,Opus reviewer,claude-opus-5-5,2026-12-20 17:46 UTC,8,~150000,~9000,,,Duet credit,,APPROVED,REVIEW.md,1,
 64-lesson-pictures,2,,Opus fixer,claude-opus-5-5,2026-12-20T17:01:08Z,45,~900000,~45000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,~0,1
+64-lesson-pictures,3,,Opus fixer,claude-opus-5-5,2026-12-20T17:51:08Z,63,~600000,~15000,,,Duet credit,,"fix of round 2, recorded as this round",RUN.log,,15
 65-lesson-picture-slots,1,,Opus reviewer,claude-opus-5-5,,~30,~2400000,~25000,,,Duet credit,,APPROVED,REVIEW.md,~0,
 65-lesson-picture-slots,1,1,worker,deepseek/deepseek-flash,2026-12-17 15:12 UTC,16,10616448,79929,10283520,0.1287,DeepSeek API,0.2575,finished; checks FAILED,RUN.log,0.0,
 65-lesson-picture-slots,1,1,tester,deepseek/deepseek-flash,2026-12-17 15:29 UTC,14,12463103,109198,12126848,0.1523,DeepSeek API,0.3047,finished; checks FAILED,RUN.log,0.0,
