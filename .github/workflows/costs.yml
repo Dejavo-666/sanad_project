@@ -1,6 +1,7 @@
 # Rebuilds the cost log (projects/<p>/COSTS.csv and COSTS.md: model, tokens, cost, time and result of every run,
 # the owner's request of 17 December 2026; running time and queue wait of every step, 20 December 2026) after every attempt of the GitHub loop, so a running task's costs show up
-# before its round ends. Started by the OpenCode round workflow (its own pushes start no workflow), or by hand.
+# before its round ends. Started by the OpenCode round workflow (its own pushes start no workflow), by a merged agent
+# run log, or by hand.
 name: Costs
 run-name: Costs ${{ inputs.project || 'sanad' }}
 
@@ -10,6 +11,11 @@ on:
       project:
         description: Project
         default: sanad
+  # A merged run log of the remote Gemini agent (Antigravity) adds its usage row (task 64 Part B, 20 December 2026).
+  push:
+    branches: [main]
+    paths:
+      - "projects/*/agent-runs/*.md"
 
 # Its own group, so it never replaces a waiting Records run. A newer waiting run stands for older ones.
 concurrency:

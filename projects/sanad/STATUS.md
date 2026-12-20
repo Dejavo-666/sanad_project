@@ -1,15 +1,15 @@
 # sanad: status
 
-**34 of 65 tasks approved.** Updated 2026-12-20 17:19.
+**35 of 65 tasks approved.** Updated 2026-12-20 22:53.
 
 ## Now
 
-- **24-global-search**: worker busy on the computer; round 1; Opus fixes used 0 of 3; last change 2026-12-20 17:19
-- **64-lesson-pictures**: review asked for changes; round 1; Opus fixes used 0 of 3; last change 2026-12-20 17:00. **Waiting:** Fix due (Opus 5.5, high effort, fix 1 of 3): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, th
+- **24-global-search**: waiting for review; round 1; Opus fixes used 0 of 3; last change 2026-12-20 22:53
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
 - **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them): 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
-- **GitHub loop:** up to 2 attempts by the task's worker model, then the Opus review (no stronger-model try)
+- **Pictures lane** (Antigravity agent, merged lessons only, 30 pictures a run, 12 in its first): 0 of 271 lesson picture slots have a picture on main; open pull request: none
+- **GitHub loop (app tasks):** one build by the task's worker model; if its checks fail, the senior tester fixes them in one run (its earlier tests locked); then the full checks and the Opus review, which fixes what is left. Tasks with OLD-LOOP keep the old loop.
 - **Orchestrator session:** Owner's main chat (until Sun 20 Dec 02:00 Amman) since 2026-12-17 15:28 UTC
 
 [Accounts](ACCOUNTS.md) | [Plan](PLAN.md) | [Finished product](product/) | [Handoff note](HANDOFF.md) | [Usage](USAGE.md)
@@ -41,7 +41,7 @@
 | [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | **Approved** | opencode (deepseek/deepseek-flash) | 4 | [round 4](tasks/21-academy-full/round-4/REPORT.md) | [round 4](tasks/21-academy-full/round-4/REVIEW.md) | `26402d8` |
 | [22-skills](tasks/22-skills/BRIEF.md) Skill profile, practical assessment and certificates | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/22-skills/round-2/REPORT.md) | [round 2](tasks/22-skills/round-2/REVIEW.md) | `b01b2ae` |
 | [23-regional](tasks/23-regional/BRIEF.md) Regional knowledge and translation | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/23-regional/round-3/REPORT.md) | [round 3](tasks/23-regional/round-3/REVIEW.md) | `9622ffe` |
-| [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | Worker busy | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
+| [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | Waiting for review | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/24-global-search/round-1/REPORT.md) | - | `67a3af8` |
 | [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | Not started | - | 0 | - | - |  |
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | Not started | - | 0 | - | - |  |
 | [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | Not started | - | 0 | - | - |  |
@@ -81,5 +81,5 @@
 | [61-font-choice](tasks/61-font-choice/BRIEF.md) Arabic font choice for each user | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/61-font-choice/round-3/REPORT.md) | [round 3](tasks/61-font-choice/round-3/REVIEW.md) | `2181d8a` |
 | [62-lesson-media](tasks/62-lesson-media/BRIEF.md) Lesson pictures and videos: format, checks and display | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/62-lesson-media/round-2/REPORT.md) | [round 2](tasks/62-lesson-media/round-2/REVIEW.md) | `34353cb` |
 | [63-lesson-editor](tasks/63-lesson-editor/BRIEF.md) Lesson editor for the administrator | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/63-lesson-editor/round-2/REPORT.md) | [round 2](tasks/63-lesson-editor/round-2/REVIEW.md) | `9eaf177` |
-| [64-lesson-pictures](tasks/64-lesson-pictures/BRIEF.md) Lesson pictures made by Gemini: picture files in the repository, imported into the app | Sent back for edits | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/64-lesson-pictures/round-1/REPORT.md) | [round 1](tasks/64-lesson-pictures/round-1/REVIEW.md) | `25722e2` |
+| [64-lesson-pictures](tasks/64-lesson-pictures/BRIEF.md) Lesson pictures made by Gemini: picture files in the repository, imported into the app | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/64-lesson-pictures/round-3/REPORT.md) | [round 3](tasks/64-lesson-pictures/round-3/REVIEW.md) | `a7c39f2` |
 | [65-lesson-picture-slots](tasks/65-lesson-picture-slots/BRIEF.md) Picture slots for the automotive and plumbing lessons of level 1 and 2 | **Approved** | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/65-lesson-picture-slots/round-1/REPORT.md) | [round 1](tasks/65-lesson-picture-slots/round-1/REVIEW.md) | `06e844c` |

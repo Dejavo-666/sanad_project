@@ -6,6 +6,40 @@ the Antigravity lessons lane was set up: it changes `.agents/REMOTE-AGENT.md`, `
 `projects/sanad/ANTIGRAVITY-SETUP.md`, and the "Now" part that `wf.sh status` writes. Written 20 December 2026; the
 owner chose the four picks at the end the same day ("Go with those picks").
 
+**Built (20 December 2026, Opus helper in the main chat, branch `claude/project-thread-lhiaro`; waits for review and
+merge).** Where each part is: the lane's rules in `.agents/REMOTE-AGENT.md` ("Pictures lane", and the Usage step of
+"The run log"); `scripts/agent-picture-convert.mjs` (the conversion of step 6, with sharp instead of Pillow);
+`scripts/change-log-pictures.mjs` (step 3's rules, used by `scripts/change-log-check.mjs`); `scripts/agent-quick-check.sh
+pictures` (step 9); `scripts/agent-pr-opener.py` (titles, no lesson tester); the Usage part in
+`templates/AGENT-RUN-LOG.md` and its cost-log row in `scripts/costs.py` (step 11); the "Pictures lane" line of the
+status (`scripts/wf.sh`); the owner's steps and the review in `projects/sanad/ANTIGRAVITY-SETUP.md` ("Lesson pictures").
+Tests: `scripts/agent-pictures.test.sh` and the pictures part of `scripts/change-log-check.test.sh`, both in the
+self-test. Choices made while building:
+- Conversion uses the product's own sharp (`scripts/agent-picture-convert.mjs`), so the agent installs nothing:
+  centre crop to 4:3, 1024 x 768, WebP quality 75 down by 5 to 40 until at most 220 KB, no metadata, no alpha
+  (flattened on white). Below 40 it stops with a plain message and the agent makes the picture again.
+- Names: branch `agent/pictures-<YYYYMMDD>-<n>`, run log `<YYYY-MM-DD>-pictures-<n>.md` with the same date and n,
+  Task `pictures`, Lane `pictures`. Tasks always start with two digits, so no task can match; `wf.sh task` also
+  refuses a name starting with `pictures-`.
+- A redo is marked done by the agent itself: when it keeps a new picture for a REDO.json slot, it removes that entry
+  (tries 1 only) in the same branch; the change-log check fails a redo picture whose entry stays, a removal with no
+  new picture, any added or edited entry, and any `tries: 2` entry touched. A skipped redo stays in REDO.json.
+- The review's rejections (delete + REDO.json entry) go in one commit of the reviewer's own, pushed to main in the
+  same push as the merge (so a rejected picture is never on main alone), not on the branch: on the branch, "Agent
+  change log" would fail on the reviewer's commit.
+- The agent copies `briefHash` from the queue and never computes it; the check's own slot and hash code is tested
+  against `pictures.ts` on every real lesson.
+- The agent claims its branch only after the queue shows work (an empty queue: no push, nothing written).
+- Usage: one quota try per run, `timeout 60 agy usage </dev/null | grep '^Gemini'` (the command `wf.sh quota` uses on
+  the PC); if it shows nothing, the exact line "quota: not visible (read Antigravity Settings > Models)". The change-log
+  check requires the Usage part only in the pictures lane (with "pictures made" equal to the pictures the branch adds
+  or replaces), so lesson runs already under way are not failed for it; their rows appear once they write one.
+- The cost log reads merged run logs only (as it does for everything else); "Costs" now also starts when a run log
+  reaches main. Counts and quota go in the result column (COSTS.csv has no notes column); queue wait is "n/a".
+- Agent workflows that need the merge base ("Agent change log", "Agent PR checks", the tester's gather job) keep full
+  history but now clone with `filter: blob:none`, so old picture contents are not downloaded; the opener's checkout
+  was already shallow. "Costs" keeps a full clone (it ran 20 s faster that way on today's history).
+
 ## Why pictures are a lane of their own (the owner asked: why not make them in the lesson run?)
 
 Making pictures in the same run that writes a lesson looks faster, and it was weighed seriously:
@@ -55,7 +89,7 @@ Making pictures in the same run that writes a lesson looks faster, and it was we
    "Photorealistic photograph, natural light, landscape 4:3. <brief>. Setting: an ordinary home, garage, workshop or
    farm of the kind found in Jordan and the region, with no landmark. People: adults; faces out of frame or out of
    focus. Correct protective equipment where the task needs it. Strictly no text, letters, numbers, labels, signs,
-   screens with writing, logos, brand marks or watermarks." Convert with Pillow to WebP 1024 x 768 (crop to 4:3 from
+   screens with writing, logos, brand marks or watermarks." Convert (built: `scripts/agent-picture-convert.mjs`, sharp, not Pillow) to WebP 1024 x 768 (crop to 4:3 from
    the centre, then resize), quality about 75, no metadata (do not pass `exif`, `icc_profile` or `xmp`), at most
    220 KB (lower the quality in steps of 5 until it fits).
 7. **The agent checks each picture before keeping it**, by looking at it against the brief, the alt text and the

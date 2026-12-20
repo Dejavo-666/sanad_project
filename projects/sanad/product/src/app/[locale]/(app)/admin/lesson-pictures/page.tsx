@@ -3,7 +3,10 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { ImagePlus } from 'lucide-react';
 import { Button, PageHeader, Select } from '@/components/ui';
+import { getDb } from '@/db/client';
 import { routing } from '@/i18n/routing';
+import { getLatestPictureImportJob } from '@/modules/academy/jobs';
+import { countReadyPictures } from '@/modules/academy/picture-import';
 import {
   PicturesWantedClient,
   type PicturesWantedData,
@@ -52,11 +55,20 @@ export default async function LessonPicturesPage({
   const field = firstParam(query.field)?.trim() || undefined;
   const page = parsePage(firstParam(query.page));
   const t = await getTranslations('lessonEditor');
-  const result = await listMissingPictures({
-    locale: pageLocale,
-    field: field ?? null,
-    page,
-  });
+  const db = await getDb();
+  const [result, readyCount, latestJob] = await Promise.all([
+    listMissingPictures({
+      locale: pageLocale,
+      field: field ?? null,
+      page,
+    }),
+    countReadyPictures(db),
+    getLatestPictureImportJob(db),
+  ]);
+  const activeJob =
+    latestJob && (latestJob.status === 'queued' || latestJob.status === 'running')
+      ? latestJob
+      : null;
   const initial: PicturesWantedData = {
     items: result.items,
     totalPictures: result.totalPictures,
@@ -102,7 +114,11 @@ export default async function LessonPicturesPage({
           <span>{t('picturesWanted.applyFilter')}</span>
         </Button>
       </form>
-      <PicturesWantedClient initial={initial} locale={pageLocale} />
+      <PicturesWantedClient
+        initial={initial}
+        importState={{ ready: readyCount, job: activeJob }}
+        locale={pageLocale}
+      />
     </div>
   );
 }

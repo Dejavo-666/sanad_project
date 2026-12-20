@@ -110,6 +110,32 @@ fixes_used() { local n; n="$(ls -d "$TDIR"/round-*/BY-REVIEWER 2>/dev/null | wc 
 # Dependencies of a task, from the "Depends on:" line of its brief.
 task_deps() { sed -n 's/^Depends on: *//p' "$1/BRIEF.md" | head -n 1 | tr ',' ' '; }
 
+# One line on the Antigravity agent's pictures lane (task 64 Part B, 20 December 2026): lesson picture slots on main
+# that have a picture (a quick count of the manifests and the English lesson files, no TypeScript), and the open
+# pictures pull request when the GitHub CLI can tell. Nothing when the product has no pictures folder.
+pictures_line() {
+  local pics="$PRODUCT/content/academy/pictures" counts repo prs
+  [ -d "$pics" ] && command -v node >/dev/null || return 0
+  counts="$(node -e '
+    const fs = require("fs"), path = require("path"); const [pics, lessons] = process.argv.slice(1);
+    const dirs = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => path.join(d, e.name)) : []);
+    let made = 0, slots = 0;
+    for (const f of dirs(pics)) for (const l of dirs(f)) { const m = path.join(l, "pictures.json"); if (fs.existsSync(m)) made += (JSON.parse(fs.readFileSync(m, "utf8")).pictures || []).length; }
+    for (const f of dirs(lessons)) for (const n of fs.readdirSync(f).filter((n) => n.endsWith(".en.json"))) {
+      for (const b of JSON.parse(fs.readFileSync(path.join(f, n), "utf8")).blocks || []) slots += b.type === "image" ? 1 : (b.type === "steps" || b.type === "order") ? (b.pictures || []).length : 0;
+    }
+    console.log(`${made} of ${slots}`);' "$pics" "$PRODUCT/content/academy/lessons" 2>&1)" || counts="not counted ($(printf '%s' "$counts" | tail -n 1 | cut -c1-120))"
+  prs="open pull request: not checked (no GitHub CLI here)"
+  repo="$(git remote get-url origin 2>/dev/null | sed -nE 's#.*github\.com[:/]([^/]+/[^/.]+)(\.git)?$#\1#p')"
+  if [ -n "$repo" ] && command -v gh >/dev/null; then
+    if prs="$(timeout 15 gh api "repos/$repo/pulls?state=open&per_page=100" \
+        --jq '[.[] | select(.head.ref | startswith("agent/pictures-")) | "#\(.number) \(.head.ref)"] | join(", ")' 2>&1)"; then
+      prs="open pull request: ${prs:-none}"
+    else prs="open pull request: could not ask GitHub ($(printf '%s' "$prs" | tail -n 1 | cut -c1-80))"; fi
+  fi
+  echo "- **Pictures lane** (Antigravity agent, merged lessons only, 30 pictures a run, 12 in its first): $counts lesson picture slots have a picture on main; $prs"
+}
+
 # The short part at the top of STATUS.md (the owner's request, 16 December 2026): the one place to read what is
 # happening now. Rebuilt with STATUS.md after every step. Runs inside write_status's subshell.
 now_section() {
@@ -150,11 +176,14 @@ now_section() {
   echo "- **Can start on GitHub** (dependencies approved, not started):${ready:- none}"
   echo "- **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on):${ready_pc:- none}"
   echo "- **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them):${ready_agent:- none}"
+  pictures_line
   # The loop's stronger last attempt, so the status says who builds (the owner's request of 18 December 2026).
   # DeepSeek rounds (deepseek/...) use OPENCODE_ESCALATE_MODEL_DEEPSEEK. Off while ESCALATE_ON=no (owner, 18 Dec 06:08 UTC).
   local esc="${OPENCODE_ESCALATE_MODEL_DEEPSEEK:-${OPENCODE_ESCALATE_MODEL:-}}"
   [ "${ESCALATE_ON:-yes}" != no ] || esc=""
-  if [ -n "$esc" ]; then
+  if [ "${TESTER_FIXES:-no}" = yes ]; then
+    echo "- **GitHub loop (app tasks):** one build by the task's worker model; if its checks fail, the senior tester fixes them in one run (its earlier tests locked); then the full checks and the Opus review, which fixes what is left. Tasks with OLD-LOOP keep the old loop."
+  elif [ -n "$esc" ]; then
     echo "- **GitHub loop:** ${ESCALATE_AFTER:-3} attempts by the task's worker model, then 1 by ${esc#*/}, then the Opus review"
   else echo "- **GitHub loop:** up to ${ESCALATE_AFTER:-3} attempts by the task's worker model, then the Opus review (no stronger-model try)"; fi
   echo "- **Orchestrator session:** $holder"
@@ -312,6 +341,8 @@ cmd_new() {
 cmd_task() {
   [ $# -eq 2 ] || die "Usage: task <project> <NN-task-name>"
   set_paths "$1"; valid_name "$2"
+  # agent/pictures-<date>-<n> is the Antigravity agent's pictures lane (task 64 Part B), so no task may look like it.
+  [[ "$2" == pictures-* ]] && die "A task name never starts with 'pictures-': agent/pictures-... branches are the agent's pictures lane."
   [ -e "$PDIR/tasks/$2" ] && die "Task '$2' already exists."
   mkdir -p "$PDIR/tasks/$2"; cp templates/BRIEF.md "$PDIR/tasks/$2/BRIEF.md"
   say "Fill in $PDIR/tasks/$2/BRIEF.md"
@@ -647,6 +678,7 @@ start_on_github() { # optional: "done" when the worker already ran on this compu
   [[ "${OPENCODE_ESCALATE_MODEL:-}${OPENCODE_ESCALATE_MODEL_DEEPSEEK:-}" =~ ^[A-Za-z0-9._/:-]*$ && "${OPENCODE_VARIANTS:-}" =~ ^[A-Za-z0-9._/:=\ -]*$ ]] || "$oops" "Bad OPENCODE_ESCALATE_MODEL or OPENCODE_VARIANTS."
   [[ "${ESCALATE_AFTER:-3}" =~ ^[1-3]$ ]] || "$oops" "Bad ESCALATE_AFTER (1 to 3): '${ESCALATE_AFTER:-}'"
   [[ "${ESCALATE_ON:-yes}" =~ ^(yes|no)$ ]] || "$oops" "Bad ESCALATE_ON (yes or no): '${ESCALATE_ON:-}'"
+  [[ "${TESTER_FIXES:-no}" =~ ^(yes|no)$ ]] || "$oops" "Bad TESTER_FIXES (yes or no): '${TESTER_FIXES:-}'"
   for v in "$(senior_tester)" "${TESTER_DIR:-}"; do [[ "$v" =~ ^[A-Za-z0-9._/:-]*$ && "$v" != *..* ]] || "$oops" "Bad tester setting: '$v'"; done
   [ -z "${conflicts:-}" ] || "$oops" "This round has merge conflicts to resolve. Run it on this computer (without --github)."
   git -C "$WT" cat-file -e "HEAD:.github/workflows/opencode-round.yml" 2>/dev/null || "$oops" "The worker's copy has no GitHub workflow file."
@@ -660,7 +692,13 @@ start_on_github() { # optional: "done" when the worker already ran on this compu
     local esc="${OPENCODE_ESCALATE_MODEL:-}"
     [[ "${OPENCODE_MODEL:-}" != deepseek/* ]] || esc="${OPENCODE_ESCALATE_MODEL_DEEPSEEK:-}"
     [ "${ESCALATE_ON:-yes}" != no ] || esc=""
-    if [ -z "$fromhere" ]; then
+    # TESTER_FIXES=yes (the owner's rule, 20 December 2026: "DeepSeek builds once"): one build, no second worker try
+    # and no stronger model; if the build fails its checks, the senior tester fixes the code (TESTER_FIX=yes, only for a
+    # tester that writes tests), then the review. A task with OLD-LOOP in its folder keeps the old loop.
+    if [ -z "$fromhere" ] && [ "${TESTER_FIXES:-no}" = yes ] && [ ! -f "$TDIR/OLD-LOOP" ]; then
+      echo "ESCALATE_AFTER=1"
+      [ -z "$(senior_tester)" ] || tester_report_only || echo "TESTER_FIX=yes"
+    elif [ -z "$fromhere" ]; then
       [ -z "$esc" ] || { echo "ESCALATE=$esc"; echo "ESCALATE_VARIANT=$(variant_for "$esc")"; }
       echo "ESCALATE_AFTER=${ESCALATE_AFTER:-3}"
     fi
@@ -862,7 +900,7 @@ cmd_collect() {
     { [ "$(git rev-parse "$work^")" = "$(git -C "$WT" rev-parse HEAD)" ] && [ "$(git rev-parse "$work^^")" = "$before" ]; } ||
     die "The result on GitHub does not belong to this round."
   rm -f "$(notes_file)" # the round is back: its notes go with the next commit of records
-  for f in RUN.log REPORT.md LOGBOOK.md MISTAKES-CHECK.md GATE.md PRECHECK.md FINDINGS.md SUGGESTED-CHANGES.md EXIT; do
+  for f in RUN.log REPORT.md LOGBOOK.md MISTAKES-CHECK.md GATE.md PRECHECK.md FINDINGS.md SUGGESTED-CHANGES.md TESTER-GUARD.md FINDINGS-BEFORE-FIX.md EXIT; do
     git cat-file -e "$res:.github-round/$f" 2>/dev/null || continue
     case "$f" in
       RUN.log) { echo "--- run on GitHub ---"; git show "$res:.github-round/$f"; } >> "$RDIR/RUN.log" ;;
@@ -872,7 +910,7 @@ cmd_collect() {
   done
   [[ "${code:-}" =~ ^[0-9]+$ ]] || code=1
   echo "Collected: $(now)" >> "$RDIR/RUN.log"
-  for f in REPORT.md LOGBOOK.md MISTAKES-CHECK.md GATE.md FINDINGS.md SUGGESTED-CHANGES.md; do [ -s "$WT_ROOT/github/$P-$T.$f" ] && mv "$WT_ROOT/github/$P-$T.$f" "$RDIR/$f"; done
+  for f in REPORT.md LOGBOOK.md MISTAKES-CHECK.md GATE.md FINDINGS.md SUGGESTED-CHANGES.md TESTER-GUARD.md FINDINGS-BEFORE-FIX.md; do [ -s "$WT_ROOT/github/$P-$T.$f" ] && mv "$WT_ROOT/github/$P-$T.$f" "$RDIR/$f"; done
   git -C "$WT" merge --abort 2>/dev/null
   if [ "$code" -ne 0 ] || [ ! -f "$RDIR/REPORT.md" ] || [ ! -f "$RDIR/LOGBOOK.md" ]; then
     # Leave the unfinished files as uncommitted changes, so fail_round keeps a copy for --resume.
@@ -1058,20 +1096,10 @@ run_checks() { # product folder, output folder, path to hide in the output
   # WF_E2E=1 (GitHub's checks job, the owner's rule of 17 December 2026): the full browser test set as well.
   [ "${WF_E2E:-}" != 1 ] || steps="$steps e2e"
   if [ -n "${WF_QUICK_TESTS:-}" ]; then steps="typecheck lint test"; read -r -a quick <<< "$WF_QUICK_TESTS"; isquick=1; fi
-  # WF_QUICK_AFTER_FRESH=1 (GitHub's checks job after a fresh tester pass that added only tests, the owner's rule of
-  # 20 December 2026): typecheck, lint and only the tests it added or changed, unit (WF_QUICK_TESTS) or browser
-  # (WF_QUICK_E2E); no build and no other tests. The work under them passed the full checks in the attempt before.
-  if [ "${WF_QUICK_AFTER_FRESH:-}" = 1 ]; then
-    isquick=1; steps="typecheck lint"; quick=(); read -r -a quick <<< "${WF_QUICK_TESTS:-}"; read -r -a quick_e2e <<< "${WF_QUICK_E2E:-}"
-    [ ${#quick[@]} -eq 0 ] || steps="$steps test"
-    [ ${#quick_e2e[@]} -eq 0 ] || steps="$steps e2e"
-  fi
   {
     echo "# Automatic checks, round $ROUND"; echo
     echo "Run by the workflow before the review${ON_GITHUB:+, on a GitHub Linux machine}. Passing here is not an approval."; echo
-    if [ "${WF_QUICK_AFTER_FRESH:-}" = 1 ]; then
-      echo "QUICK CHECK AFTER THE FRESH PASS (the owner's rule, 20 December 2026): the fresh tester pass changed only test files, so this run is the typecheck, the lint and only the tests it added or changed (unit: ${quick[*]:-none}; browser: ${quick_e2e[*]:-none}). No build and no other tests here: the work under these tests passed the full checks, browser tests included, in the attempt before. The review must run the full checks once before it approves."; echo
-    elif [ ${#quick[@]} -gt 0 ]; then echo "QUICK CHECK: typecheck, lint and only these test files: ${quick[*]}. No build and no other tests; the full checks run again at the end."; echo; fi
+    if [ ${#quick[@]} -gt 0 ]; then echo "QUICK CHECK: typecheck, lint and only these test files: ${quick[*]}. No build and no other tests; the full checks run again at the end."; echo; fi
   } > "$out/PRECHECK.md"
   # The habit checks (the owner's rule, 18 December 2026; scripts/habit-checks.mjs): file size, empty error handlers,
   # reloads and fixed waits in browser tests and, in a full run, outside links. What the product already had is listed
@@ -1120,6 +1148,23 @@ run_checks() { # product folder, output folder, path to hide in the output
       } >> "$out/PRECHECK.md"
     fi
   done
+  # Lint warnings compared with main (the owner's rule, 20 December 2026: "Add the lint check"; MISTAKES-TO-AVOID item
+  # 17; scripts/lint-warnings.mjs): a change may not add ESLint warnings. Only the files it changed are linted, now and
+  # as on main, per file and rule. Main's product comes from wf.sh habits-baseline (WF_MAIN_PRODUCT).
+  if [ -n "${WF_MAIN_PRODUCT:-}" ] && [ -d "$WF_MAIN_PRODUCT" ]; then
+    say "Running: lint warnings compared with main"
+    ( cd "$dir" && env -u GEMINI_API_KEY -u GOOGLE_API_KEY -u OPENCODE_API_KEY -u DEEPSEEK_API_KEY timeout 600 node "$ROOT/scripts/lint-warnings.mjs" check "$dir" "$WF_MAIN_PRODUCT" ) > "$out/lintwarn.log" 2>&1 < /dev/null; code=$?
+    case "$code" in
+      0) echo "- lint warnings compared with main: no new warnings" ;;
+      1) failed=1
+         echo "- lint warnings compared with main: FAILED. This change adds ESLint warnings (mistake 17). Fix each one in the code; do not switch the rule off:"; echo
+         grep '^lint-warning: ' "$out/lintwarn.log" | head -n 40 | sed 's/^lint-warning: /  - /'; echo ;;
+      *) echo "- lint warnings compared with main: not compared ($(grep -m1 '^note: ' "$out/lintwarn.log" | sed 's/^note: //' | cut -c1-200))" ;;
+    esac >> "$out/PRECHECK.md"
+    [ "$code" -eq 2 ] || grep '^note: ' "$out/lintwarn.log" | sed 's/^note: /  - note: /' >> "$out/PRECHECK.md"
+  else
+    echo "- lint warnings compared with main: not compared (main's product could not be read here)" >> "$out/PRECHECK.md"
+  fi
   [ -z "$failed" ] || failure_list "$out" "$here" "$dir" >> "$out/PRECHECK.md"
   echo >> "$out/PRECHECK.md"; echo "RESULT: $([ -n "$failed" ] && echo FAILED || echo PASSED)" >> "$out/PRECHECK.md"
   [ -z "$failed" ]
@@ -1175,6 +1220,7 @@ failure_list() { # output folder of run_checks, path to hide
   local lines; lines="$({
     [ ! -f "$out/habits.log" ] || grep '^habit: ' "$out/habits.log" | head -n 40
     [ ! -f "$out/typecheck.log" ] || clean "$out/typecheck.log" | grep -E 'error TS[0-9]+' | head -n 40 | sed -E 's/^ +//; s/^/typecheck: /'
+    [ ! -f "$out/lintwarn.log" ] || grep '^lint-warning: ' "$out/lintwarn.log" | head -n 40 | sed 's/^lint-warning: /lint warning (new compared with main): /'
     [ ! -f "$out/lint.log" ] || clean "$out/lint.log" | awk '/^[^ ]/{f=$0} /^ +[0-9]+:[0-9]+ +error/{l=$1; sub(/^ +[0-9]+:[0-9]+ +error +/,""); print "lint: " f ":" l ": " $0}' | head -n 40
     [ ! -f "$out/test.log" ] || clean "$out/test.log" | awk -v known="$out/known.txt" '
       function emit() { if (name != "" && !(name in seen)) { seen[name] = 1; printf "test: %s%s: %s\n", name, (loc != "" ? " (at " loc ")" : ""), substr(err, 1, 300) } name = "" }
@@ -1229,15 +1275,28 @@ guard_flags() { # repo, base commit, new commit, product path (projects/<p>/prod
 
 # Used on GitHub (the checks job and wf-check's setup): writes the habit checks' list of what main's product already
 # has (scripts/habit-checks.mjs), so only what a task adds counts, also after other tasks merged. Fails quietly: the
-# checks then use projects/<p>/HABITS-BASELINE.txt.
-cmd_habits-baseline() { # repo, product path (projects/<p>/product), output file
-  [ $# -eq 3 ] || die "Usage: habits-baseline <repo> <product path> <output file>"
-  local tmp; tmp="$(mktemp -d)"
+# checks then use projects/<p>/HABITS-BASELINE.txt. With a fourth argument, it also keeps a copy of main's product
+# there (without libraries), for the lint warnings compared with main (export it as WF_MAIN_PRODUCT).
+cmd_habits-baseline() { # repo, product path (projects/<p>/product), output file [, folder for main's product]
+  [ $# -eq 3 ] || [ $# -eq 4 ] || die "Usage: habits-baseline <repo> <product path> <output file> [main copy folder]"
+  local tmp keep="${4:-}"; tmp="$(mktemp -d)"
+  [ -z "$keep" ] || rm -rf "$keep"
   # A shallow fetch only in a shallow copy (GitHub's), so the computer's full copy never becomes shallow.
   local depth=""; [ "$(git -C "$1" rev-parse --is-shallow-repository 2>/dev/null)" = true ] && depth=--depth=1
   git -C "$1" fetch -q $depth origin main 2>/dev/null && git -C "$1" archive FETCH_HEAD -- "$2" 2>/dev/null | tar -x -C "$tmp" 2>/dev/null &&
     [ -d "$tmp/$2" ] && node "$ROOT/scripts/habit-checks.mjs" baseline "$tmp/$2" > "$3" 2>/dev/null
-  local code=$?; rm -rf "$tmp"
+  local code=$?
+  if [ -n "$keep" ] && [ -d "$tmp/$2" ]; then
+    # Where the history allows it, main as it was when this work branched off, so files main changed since then
+    # (and this work did not) are not compared; a shallow copy (GitHub's rounds) uses main as it is now.
+    local base; base="$(git -C "$1" merge-base HEAD FETCH_HEAD 2>/dev/null)"
+    if [ -n "$base" ] && [ "$base" != "$(git -C "$1" rev-parse FETCH_HEAD 2>/dev/null)" ]; then
+      rm -rf "$tmp/base" && mkdir -p "$tmp/base" && git -C "$1" archive "$base" -- "$2" 2>/dev/null | tar -x -C "$tmp/base" 2>/dev/null &&
+        [ -d "$tmp/base/$2" ] && rm -rf "$tmp/$2" && mv "$tmp/base/$2" "$tmp/$2"
+    fi
+    mkdir -p "$(dirname "$keep")" && mv "$tmp/$2" "$keep" 2>/dev/null || rm -rf "$keep"
+  fi
+  rm -rf "$tmp"
   [ "$code" -eq 0 ] && say "Habit checks: compared with main's product." || { rm -f "$3"; say "Habit checks: main could not be read; using the project's HABITS-BASELINE.txt."; }
   return 0
 }
@@ -1288,9 +1347,11 @@ cmd_precheck() {
   out="$WT_ROOT/precheck-$$"; mkdir -p "$out"
   say "$P/$T round $ROUND: checking the worker's copy"
   # The habit checks count only what this task adds to main's product, as on GitHub.
-  cmd_habits-baseline "$ROOT" "$PRODUCT" "$out/habits-baseline.txt" >/dev/null 2>&1 || true
+  cmd_habits-baseline "$WT" "$PRODUCT" "$out/habits-baseline.txt" "$out/main-product" >/dev/null 2>&1 || true
   [ ! -s "$out/habits-baseline.txt" ] || export WF_HABITS_BASELINE="$out/habits-baseline.txt"
+  [ ! -d "$out/main-product" ] || export WF_MAIN_PRODUCT="$out/main-product"
   run_checks "$dir" "$out" "$here"; code=$?
+  rm -rf "$out/main-product"
   [ "$code" -eq 2 ] && die "Nothing was checked."
   [ "$code" -eq 0 ] || failed=1
   { echo; guard_flags "$ROOT" "$(git merge-base main "$BRANCH")" "$BRANCH" "$PRODUCT"; } >> "$out/PRECHECK.md"

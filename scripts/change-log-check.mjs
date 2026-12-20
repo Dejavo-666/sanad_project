@@ -3,13 +3,16 @@
 // 20 December 2026: "make organized logs of file changes on repo saved, to be checked").
 //   node scripts/change-log-check.mjs [--base <ref>] [--branch <name>] [--repo <folder>] [--project <name>]
 // Compares the branch's changes since it left <base> (default origin/main) with the run log the agent wrote:
-//   - the branch is agent/<task> (lessons lane) or agent/<task>-content (content lane), for a task main has;
+//   - the branch is agent/<task> (lessons lane) or agent/<task>-content (content lane), for a task main has, or
+//     agent/pictures-<YYYYMMDD>-<n> (pictures lane, task 64 Part B: the rules are in scripts/change-log-pictures.mjs);
 //   - exactly one new run log, projects/<project>/agent-runs/<name>.md, and one new row for it in
 //     projects/<project>/AGENT-RUNS.md, which loses no earlier line;
 //   - the run log's fields (Date, Task, Lane, Branch, Base) match the branch, its report is filled in, and its file
 //     table has one row for every file the branch added, changed or deleted, with the right action, and no other row;
 //   - nothing changes outside the lane's area: the lessons lane only content/academy, the content lane only the
-//     files its CONTENT-BRIEF.md (as main has it) lists; never scripts, workflows, records, secrets, links or submodules;
+//     files its CONTENT-BRIEF.md (as main has it) lists, the pictures lane only content/academy/pictures (new pictures,
+//     stale ones deleted, REDO.json slots replaced); never scripts, workflows, records, secrets, links or submodules;
+//   - in the pictures lane, a "## Usage" part (started, ended, pictures made) whose count matches the branch;
 //   - in the content lane, a mistakes check that answers every item of MISTAKES-TO-AVOID.md (scripts/mistakes-gate.mjs).
 // The task's brief, content brief and mistakes list are read from <base>, never from the branch.
 // Prints every problem, numbered; exit code 1 when there are any, 2 when it cannot run.
@@ -17,6 +20,7 @@ import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseMistakes, checkAnswers } from './mistakes-gate.mjs';
+import { checkPictures, picturesBranch, picturesLogName } from './change-log-pictures.mjs';
 
 const ACTIONS = { A: 'added', M: 'changed', D: 'deleted' };
 const TASK = /^\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -51,11 +55,24 @@ export function parseRaw(text) {
 
 // The branch name says the task and the lane: agent/<task> (lessons) or agent/<task>-content (content).
 export function branchInfo(branch) {
+  if (picturesBranch(branch)) return { task: 'pictures', lane: 'pictures' };
   const m = /^agent\/(.+)$/.exec(branch || '');
   if (!m) return null;
   const content = m[1].endsWith('-content');
   const task = content ? m[1].slice(0, -'-content'.length) : m[1];
   return TASK.test(task) ? { task, lane: content ? 'content' : 'lessons' } : null;
+}
+
+// The "- key: value" lines under "## Usage" (templates/AGENT-RUN-LOG.md), keys in lower case.
+export function parseUsage(text) {
+  const body = section(text, 'Usage');
+  if (body === null) return null;
+  const out = {};
+  for (const line of body.split('\n')) {
+    const m = line.match(/^- ([A-Za-z][A-Za-z -]*?):\s*(.*)$/);
+    if (m && !(m[1].toLowerCase() in out)) out[m[1].toLowerCase()] = m[2].trim().replace(/^`|`$/g, '');
+  }
+  return out;
 }
 
 // The "- Field: value" lines at the top of a run log.
@@ -109,14 +126,14 @@ export function allowedFromBrief(text, product) {
 const vague = (s) => !s || s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/).filter(Boolean).length < 3;
 
 // The whole check. readHead/readBase return a file's text on the branch / on the base, or null when it is not there.
-export function checkRun({ diff, branch, project = 'sanad', readHead, readBase, isAncestor, indexDeletions = 0, root = '.' }) {
+export function checkRun({ diff, branch, project = 'sanad', readHead, readBase, readStart = readBase, isAncestor, indexDeletions = 0, root = '.' }) {
   const problems = [];
   const pdir = `projects/${project}`;
   const product = `${pdir}/product/`;
   const index = `${pdir}/AGENT-RUNS.md`;
   const info = branchInfo(branch);
-  if (!info) problems.push(`The branch "${branch || '(unknown)'}" must be agent/<task> (lessons) or agent/<task>-content (content), with the task's folder name, for example agent/31-lessons-automotive-3-4.`);
-  else if (readBase(`${pdir}/tasks/${info.task}/BRIEF.md`) === null) problems.push(`Task "${info.task}" (from the branch name) has no ${pdir}/tasks/${info.task}/BRIEF.md on main.`);
+  if (!info) problems.push(`The branch "${branch || '(unknown)'}" must be agent/<task> (lessons), agent/<task>-content (content), with the task's folder name, for example agent/31-lessons-automotive-3-4, or agent/pictures-<YYYYMMDD>-<n> (pictures).`);
+  else if (info.lane !== 'pictures' && readBase(`${pdir}/tasks/${info.task}/BRIEF.md`) === null) problems.push(`Task "${info.task}" (from the branch name) has no ${pdir}/tasks/${info.task}/BRIEF.md on main.`);
 
   const logs = diff.filter((d) => d.path.startsWith(`${pdir}/agent-runs/`) && /^[^/]+\.md$/.test(d.path.slice(`${pdir}/agent-runs/`.length)) && !d.path.endsWith('/README.md'));
   const added = logs.filter((d) => d.status === 'A');
@@ -129,6 +146,8 @@ export function checkRun({ diff, branch, project = 'sanad', readHead, readBase, 
 
   const logPath = added[0].path;
   const text = (readHead(logPath) || '').replace(/\r/g, '');
+  const wantLog = info && info.lane === 'pictures' ? picturesLogName(branch) : null;
+  if (wantLog && logPath !== `${pdir}/agent-runs/${wantLog}`) problems.push(`${logPath}: a pictures run log is named ${wantLog} (date and number from the branch name).`);
   const f = parseFields(text);
   for (const k of ['date', 'task', 'lane', 'branch', 'base']) if (!f[k]) problems.push(`${logPath}: the field "- ${k[0].toUpperCase()}${k.slice(1)}:" is missing or empty.`);
   if (f.date && !/^\d{4}-\d{2}-\d{2}$/.test(f.date)) problems.push(`${logPath}: Date must look like 2026-12-21.`);
@@ -189,6 +208,14 @@ export function checkRun({ diff, branch, project = 'sanad', readHead, readBase, 
     if (!touched.length) problems.push('The branch changes no product file.');
   }
 
+  if (lane === 'pictures') {
+    const usage = parseUsage(text);
+    if (!usage) problems.push(`${logPath}: the "## Usage" part is missing (templates/AGENT-RUN-LOG.md).`);
+    else for (const k of ['started', 'ended']) if (!/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(usage[k] || '')) problems.push(`${logPath}: Usage "- ${k}:" must be a UTC time like 2026-12-21 06:05.`);
+    const made = usage && /^\d+$/.test(usage['pictures made'] || '') ? Number(usage['pictures made']) : null;
+    problems.push(...checkPictures({ diff: touched, readHead, readStart, readMain: readBase, product, made }));
+  }
+
   if (lane === 'content') {
     const mt = readBase(`${pdir}/MISTAKES-TO-AVOID.md`);
     const items = mt ? parseMistakes(mt.replace(/\r/g, '')) : [];
@@ -223,6 +250,7 @@ if (main) {
     diff, branch, project: opts.project, indexDeletions, root: opts.repo,
     readHead: (p) => show('HEAD', p),
     readBase: (p) => show(opts.base, p),
+    readStart: (p) => show(mergeBase, p),
     isAncestor: (c) => { try { git('merge-base', '--is-ancestor', c, 'HEAD'); return true; } catch { return false; } },
   });
   if (problems.length) {

@@ -68,6 +68,7 @@ export {
   courseTests,
   courses,
   lessonContents,
+  lessonPictureFiles,
   lessonProgress,
   lessons,
   practicalReviews,
