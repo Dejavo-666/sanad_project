@@ -57,6 +57,23 @@ describe('regional packs', () => {
     }
   });
 
+  it('gives every pack an Arabic electricity note', () => {
+    for (const fileName of listRegionPackFiles()) {
+      const raw = JSON.parse(
+        fs.readFileSync(
+          path.join(process.cwd(), 'content', 'regions', 'packs', fileName),
+          'utf8',
+        ),
+      ) as Record<string, unknown>;
+      const electricity = raw.electricity as Record<string, unknown>;
+      expect(typeof electricity.notesAr, `${fileName} electricity.notesAr`).toBe(
+        'string',
+      );
+      expect(String(electricity.notesAr).trim().length).toBeGreaterThan(0);
+      expect(String(electricity.notesAr)).toMatch(/[\u0600-\u06FF]/);
+    }
+  });
+
   it('contains the checked Jordan facts and local terms without inventing rules', () => {
     const raw = JSON.parse(
       fs.readFileSync(
@@ -70,11 +87,11 @@ describe('regional packs', () => {
     const electricity = raw.electricity as Record<string, unknown>;
     expect(electricity.voltage).toBe(230);
     expect(electricity.frequency).toBe(50);
-    expect(electricity.plugTypes).toEqual(['C', 'D', 'F', 'G', 'J']);
+    expect(electricity.plugTypes).toEqual(['C', 'F', 'G']);
     expect(electricity.certainty).toBe('reported');
     expect(electricity.source).toEqual({
-      title: 'CIA World Factbook: Jordan travel facts',
-      url: 'https://www.cia.gov/the-world-factbook/countries/jordan/travel-facts/',
+      title: 'WorldStandards: Power plug, socket and mains voltage in Jordan',
+      url: 'https://www.worldstandards.eu/electricity/plug-voltage-by-country/jordan/',
     });
     expect(String(electricity.notes)).toMatch(/actual socket/i);
 

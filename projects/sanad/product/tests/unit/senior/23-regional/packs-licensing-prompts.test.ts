@@ -37,7 +37,6 @@ import {
   seedProject,
   seedUser,
   setupTestEnv,
-  type SavedEnv,
 } from './helpers';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -105,13 +104,13 @@ describe('senior regional packs', () => {
     const electricity = raw.electricity as Record<string, unknown>;
     expect(electricity.voltage).toBe(230);
     expect(electricity.frequency).toBe(50);
-    expect(electricity.plugTypes).toEqual(['C', 'D', 'F', 'G', 'J']);
+    expect(electricity.plugTypes).toEqual(['C', 'F', 'G']);
     expect(electricity.certainty).toBe('reported');
     expect(electricity.source).toEqual({
-      title: 'CIA World Factbook: Jordan travel facts',
-      url: 'https://www.cia.gov/the-world-factbook/countries/jordan/travel-facts/',
+      title: 'WorldStandards: Power plug, socket and mains voltage in Jordan',
+      url: 'https://www.worldstandards.eu/electricity/plug-voltage-by-country/jordan/',
     });
-    expect(electricity.checkedOn).toBe('2026-12-18');
+    expect(electricity.checkedOn).toBe('2026-12-20');
     expect(String(electricity.notes)).toMatch(/actual socket/i);
 
     const authorities = raw.authorities as Array<Record<string, unknown>>;

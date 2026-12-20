@@ -12,6 +12,7 @@
     "frequency": null,
     "plugTypes": [],
     "notes": "Mains voltage, frequency and plug types differ by country. Check the actual socket and ask a local electrician.",
+    "notesAr": "يختلف جهد الكهرباء وترددها وأنواع القوابس من بلد إلى آخر. افحص المقبس الفعلي واسأل كهربائياً محلياً.",
     "source": null,
     "checkedOn": "2026-12-18",
     "certainty": "general"
@@ -57,9 +58,9 @@
   "licensedWork": [
     {
       "work": "Electrical, gas, well and structural work",
-      "workAr": "الأعمال الكهربائية والغازية وأعمال الآبار والأعمال الإنشائية",
+      "workAr": "أعمال الكهرباء والغاز والآبار والأعمال الإنشائية",
       "rule": "Ask the local authority or a licensed professional before electrical, gas, well or structural work",
-      "ruleAr": "اسأل السلطة المحلية أو مختصاً مرخّصاً قبل الأعمال الكهربائية أو الغازية أو أعمال الآبار أو الأعمال الإنشائية",
+      "ruleAr": "اسأل الجهة المحلية المختصة أو مختصاً مرخّصاً قبل البدء بأعمال الكهرباء أو الغاز أو الآبار أو الأعمال الإنشائية",
       "ruleIds": [
         "gas_systems",
         "electrical_panel_meter_supply",

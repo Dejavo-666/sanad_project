@@ -10,13 +10,14 @@
   "electricity": {
     "voltage": 230,
     "frequency": 50,
-    "plugTypes": ["C", "D", "F", "G", "J"],
-    "notes": "Sources differ: look at the actual socket before buying a plug or adapter.",
+    "plugTypes": ["C", "F", "G"],
+    "notes": "Sources differ: the most common sockets take type C (and type A) plugs, and type F and G are also used. Look at the actual socket before buying a plug or adapter.",
+    "notesAr": "تختلف المصادر: أكثر المقابس انتشاراً تقبل القوابس من النوع C (والنوع A)، وتُستخدم أيضاً الأنواع F وG. انظر إلى المقبس الفعلي قبل شراء قابس أو محوّل.",
     "source": {
-      "title": "CIA World Factbook: Jordan travel facts",
-      "url": "https://www.cia.gov/the-world-factbook/countries/jordan/travel-facts/"
+      "title": "WorldStandards: Power plug, socket and mains voltage in Jordan",
+      "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/jordan/"
     },
-    "checkedOn": "2026-12-18",
+    "checkedOn": "2026-12-20",
     "certainty": "reported"
   },
   "emergency": null,
@@ -127,9 +128,9 @@
   "licensedWork": [
     {
       "work": "Electrical, gas, well and structural work",
-      "workAr": "الأعمال الكهربائية والغازية وأعمال الآبار والأعمال الإنشائية",
+      "workAr": "أعمال الكهرباء والغاز والآبار والأعمال الإنشائية",
       "rule": "Ask the local authority or a licensed professional before electrical, gas, well or structural work",
-      "ruleAr": "اسأل السلطة المحلية أو مختصاً مرخّصاً قبل الأعمال الكهربائية أو الغازية أو أعمال الآبار أو الأعمال الإنشائية",
+      "ruleAr": "اسأل الجهة المحلية المختصة أو مختصاً مرخّصاً قبل البدء بأعمال الكهرباء أو الغاز أو الآبار أو الأعمال الإنشائية",
       "ruleIds": [
         "gas_systems",
         "electrical_panel_meter_supply",

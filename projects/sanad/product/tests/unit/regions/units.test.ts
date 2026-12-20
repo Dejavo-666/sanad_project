@@ -55,6 +55,15 @@ describe('regional money and units', () => {
     expect(acreMetric.original).toBe('2.47 acre');
     expect(acreMetric.converted).toBe('10.0 dunum');
 
+    const dunumArabicImperial = formatMeasure(10, 'dunum', {
+      system: 'imperial',
+      locale: 'ar',
+    });
+    expect(dunumArabicImperial.text).toContain('إيكر');
+    expect(dunumArabicImperial.text).not.toContain('فدان');
+    const feddan = formatMeasure(5, 'فدان', { system: 'metric', locale: 'ar' });
+    expect(feddan.converted).toBeNull();
+
     const mmOut = formatMeasure(20, 'mm', {
       system: 'imperial',
       locale: 'en',

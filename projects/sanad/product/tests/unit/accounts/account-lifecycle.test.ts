@@ -55,6 +55,7 @@ import {
   setStorageForTests,
 } from '@/server/storage';
 import { resetPasswordByEmail } from '../../../scripts/reset-password';
+import { seedRegionalUserData } from './regional-seed';
 
 function extractRows<T>(result: unknown): T[] {
   if (
@@ -319,6 +320,8 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
         UPLOAD_RATE_WINDOW_SECONDS,
         { db },
       );
+      // Seed one row of each kind of regional data and the regional rate-limit rows.
+      const hashedRegionalKeys = await seedRegionalUserData(db, userId);
 
       // Seed an expert conversation, message, expert/voice rate limits, and cached TTS file.
       const conversationId = crypto.randomUUID();
@@ -571,6 +574,12 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
               serialized.includes(hashedSpeakKey),
               `Deleted user speak rate-limit key leaked in ${tableName}.${columnName}`,
             ).toBe(false);
+            for (const regionalKey of hashedRegionalKeys) {
+              expect(
+                serialized.includes(regionalKey),
+                `Deleted user regional rate-limit key leaked in ${tableName}.${columnName}`,
+              ).toBe(false);
+            }
           }
         }
       }

@@ -18,6 +18,7 @@ import type { LocaleCode, RiskLevel, TrustLevel } from '@/db/schema';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useJob } from '@/lib/use-job';
 import type { FactView } from '@/modules/claims/types';
+import { GuideLanguageLabel } from '@/modules/regions/components/GuideLanguageLabel';
 import { GuideField, GuideLocaleProvider } from './GuideText';
 
 export type GuideSectionMissingKey =
@@ -78,7 +79,6 @@ export function GuideSectionClient({
 }: GuideSectionClientProps) {
   const t = useTranslations('workspace');
   const tGuides = useTranslations('guides');
-  const tRegions = useTranslations('regions');
   const router = useRouter();
 
   const [jobId, setJobId] = useState<string | null>(null);
@@ -360,11 +360,7 @@ export function GuideSectionClient({
                   data-testid={`guide-version-link-${guide.version}`}
                 >
                   {t('versionLabel', { version: guide.version })}
-                  {guide.locale ? (
-                    <span lang={guide.locale} className="font-normal text-muted">
-                      {' '}· {tRegions(`languageSwitch.languageNames.${guide.locale}`)}
-                    </span>
-                  ) : null}
+                  <GuideLanguageLabel locale={guide.locale} />
                 </Link>
                 {guide.isActive ? (
                   <Badge tone="primary">{t('activeVersion')}</Badge>

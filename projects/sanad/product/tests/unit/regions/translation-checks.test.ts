@@ -67,6 +67,8 @@ describe('guide translation checks', () => {
     );
     expect(extractTranslationNumbers('2\u200b5')).toEqual(['25']);
     expect(extractTranslationNumbers('1,000.50')).toEqual(['1000.5']);
+    expect(extractTranslationNumbers('Set 10 - 12 bar')).toEqual(['10', '12']);
+    expect(extractTranslationNumbers('Between -5 and -10 °C')).toEqual(['-10', '-5']);
 
     const goodNumbers = validateTranslatedField(
       'Use 2,5 bar, 1,000 mm and 10–12 Nm.',

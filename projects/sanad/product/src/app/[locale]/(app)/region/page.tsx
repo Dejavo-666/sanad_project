@@ -1,7 +1,6 @@
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { ExternalLink } from 'lucide-react';
 import {
   Badge,
   Card,
@@ -13,7 +12,14 @@ import {
 import type { LocaleCode } from '@/db/schema';
 import { routing } from '@/i18n/routing';
 import { formatMoney } from '@/lib/units';
+import { RegionElectricitySection } from '@/modules/regions/components/RegionElectricitySection';
+import { RegionNotesSections } from '@/modules/regions/components/RegionNotesSections';
 import { RegionReportForm } from '@/modules/regions/components/RegionReportForm';
+import {
+  RegionStatementMeta,
+  certaintyTone,
+  localizedPackText,
+} from '@/modules/regions/components/RegionStatementMeta';
 import { SuppliersPanel } from '@/modules/regions/components/SuppliersPanel';
 import { PriceNotesPanel } from '@/modules/regions/components/PriceNotesPanel';
 import {
@@ -24,7 +30,6 @@ import {
 } from '@/modules/regions/service';
 import type {
   PriceNoteView,
-  RegionCertainty,
   RegionSource,
   SupplierSearchView,
   SupplierView,
@@ -36,14 +41,6 @@ export const dynamic = 'force-dynamic';
 type RegionPageProps = {
   params: Promise<{ locale: string }>;
 };
-
-function localizedPackText(
-  text: string,
-  textAr: string | undefined,
-  locale: LocaleCode,
-): string {
-  return locale === 'ar' ? textAr || text : text;
-}
 
 export default async function RegionPage({ params }: RegionPageProps) {
   const { locale } = await params;
@@ -71,45 +68,6 @@ export default async function RegionPage({ params }: RegionPageProps) {
     priceNotes = priceRows;
     initialSearch = searchRow;
   }
-
-  const certaintyTone = (
-    certainty: RegionCertainty,
-  ): 'success' | 'info' | 'neutral' => {
-    if (certainty === 'official') return 'success';
-    if (certainty === 'reported') return 'info';
-    return 'neutral';
-  };
-
-  const statementMeta = (
-    certainty: RegionCertainty,
-    source: RegionSource | null,
-    checkedOn: string,
-  ) => (
-    <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-      <Badge tone={certaintyTone(certainty)}>
-        {t(`certainty.${certainty}`)}
-      </Badge>
-      {source ? (
-        <a
-          href={source.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-testid="region-source-link"
-          className="inline-flex min-h-9 items-center gap-1 break-all font-medium text-primary underline underline-offset-2"
-        >
-          <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-          <span dir="auto">{source.title}</span>
-        </a>
-      ) : (
-        <span>{t('statement.noSource')}</span>
-      )}
-      {checkedOn ? (
-        <span>
-          <Tech>{t('statement.checkedOn', { date: checkedOn })}</Tech>
-        </span>
-      ) : null}
-    </div>
-  );
 
   const countryName = pack.name[pageLocale] || pack.name.en;
   const currencyName =
@@ -183,68 +141,11 @@ export default async function RegionPage({ params }: RegionPageProps) {
         </dl>
       </Card>
 
-      <Section title={t('sections.electricity')}>
-        <Card padding="md">
-          <div className="flex flex-col gap-3 text-sm text-ink">
-            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div>
-                <dt className="text-xs font-semibold text-muted">
-                  {t('sections.voltage')}
-                </dt>
-                <dd className="mt-0.5 font-medium" dir="auto">
-                  {pack.electricity.voltage !== null
-                    ? t('sections.voltageValue', {
-                        value: pack.electricity.voltage,
-                      })
-                    : t('sections.unknownValue')}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs font-semibold text-muted">
-                  {t('sections.frequency')}
-                </dt>
-                <dd className="mt-0.5 font-medium" dir="auto">
-                  {pack.electricity.frequency !== null
-                    ? t('sections.frequencyValue', {
-                        value: pack.electricity.frequency,
-                      })
-                    : t('sections.unknownValue')}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs font-semibold text-muted">
-                  {t('sections.plugTypes')}
-                </dt>
-                <dd className="mt-0.5 font-medium">
-                  {pack.electricity.plugTypes.length > 0 ? (
-                    <Tech>
-                      {pack.electricity.plugTypes.join(', ')}
-                    </Tech>
-                  ) : (
-                    t('sections.unknownValue')
-                  )}
-                </dd>
-              </div>
-            </dl>
-            <p className="max-w-[68ch] text-sm text-muted" dir="auto">
-              {localizedPackText(
-                pack.electricity.notes,
-                pack.electricity.notesAr,
-                pageLocale,
-              )}
-            </p>
-            {statementMeta(
-              pack.electricity.certainty,
-              pack.electricity.source,
-              pack.electricity.checkedOn,
-            )}
-            <RegionReportForm
-              country={reportCountry}
-              statementKey="electricity"
-            />
-          </div>
-        </Card>
-      </Section>
+      <RegionElectricitySection
+        electricity={pack.electricity}
+        locale={pageLocale}
+        reportCountry={reportCountry}
+      />
 
       <Section title={t('sections.emergency')}>
         <Card padding="md">
@@ -263,11 +164,11 @@ export default async function RegionPage({ params }: RegionPageProps) {
                     })}
                   </p>
                 ) : null}
-                {statementMeta(
-                  'official',
-                  emergencySource,
-                  emergency.checkedAt ?? '',
-                )}
+                <RegionStatementMeta
+                  certainty="official"
+                  source={emergencySource}
+                  checkedOn={emergency.checkedAt ?? ''}
+                />
               </>
             ) : (
               <>
@@ -278,7 +179,11 @@ export default async function RegionPage({ params }: RegionPageProps) {
                     pageLocale,
                   )}
                 </p>
-                {statementMeta('general', null, emergency.checkedAt ?? '')}
+                <RegionStatementMeta
+                  certainty="general"
+                  source={null}
+                  checkedOn={emergency.checkedAt ?? ''}
+                />
               </>
             )}
             <RegionReportForm country={reportCountry} statementKey="emergency" />
@@ -286,39 +191,11 @@ export default async function RegionPage({ params }: RegionPageProps) {
         </Card>
       </Section>
 
-      {(
-        [
-          ['climate', pack.climateNotes, t('sections.climate')],
-          ['water', pack.waterNotes, t('sections.water')],
-          ['building', pack.buildingPractices, t('sections.building')],
-          ['agriculture', pack.agricultureNotes, t('sections.agriculture')],
-        ] as const
-      ).map(([key, notes, title]) =>
-        notes.length > 0 ? (
-          <Section key={key} title={title}>
-            <div className="flex flex-col gap-3">
-              {notes.map((note, index) => (
-                <Card key={`${key}-${index}`} padding="md">
-                  <div className="flex flex-col gap-3 text-sm text-ink">
-                    <p className="max-w-[68ch]" dir="auto">
-                      {localizedPackText(note.text, note.textAr, pageLocale)}
-                    </p>
-                    {statementMeta(
-                      note.certainty,
-                      note.source,
-                      note.checkedOn,
-                    )}
-                    <RegionReportForm
-                      country={reportCountry}
-                      statementKey={`${key}[${index}]`}
-                    />
-                  </div>
-                </Card>
-              ))}
-            </div>
-          </Section>
-        ) : null,
-      )}
+      <RegionNotesSections
+        pack={pack}
+        locale={pageLocale}
+        reportCountry={reportCountry}
+      />
 
       {pack.localTerms.length > 0 ? (
         <Section
@@ -372,11 +249,11 @@ export default async function RegionPage({ params }: RegionPageProps) {
                   <p className="max-w-[68ch]" dir="auto">
                     {localizedPackText(entry.rule, entry.ruleAr, pageLocale)}
                   </p>
-                  {statementMeta(
-                    entry.certainty,
-                    entry.source,
-                    entry.checkedOn,
-                  )}
+                  <RegionStatementMeta
+                    certainty={entry.certainty}
+                    source={entry.source}
+                    checkedOn={entry.checkedOn}
+                  />
                   <RegionReportForm
                     country={reportCountry}
                     statementKey={`licensedWork[${index}]`}
@@ -415,11 +292,11 @@ export default async function RegionPage({ params }: RegionPageProps) {
                       {authority.url}
                     </a>
                   ) : null}
-                  {statementMeta(
-                    authority.certainty,
-                    authority.source,
-                    authority.checkedOn,
-                  )}
+                  <RegionStatementMeta
+                    certainty={authority.certainty}
+                    source={authority.source}
+                    checkedOn={authority.checkedOn}
+                  />
                   <RegionReportForm
                     country={reportCountry}
                     statementKey={`authority[${index}]`}

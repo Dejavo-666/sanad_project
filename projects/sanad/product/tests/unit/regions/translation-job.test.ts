@@ -19,6 +19,7 @@ import {
   translateGuide,
 } from '@/modules/regions/service';
 import type { Env } from '@/lib/env';
+import { AppError } from '@/lib/errors';
 import { createAi, type Ai } from '@/server/ai';
 import plumbingEn from '../../fixtures/guides/plumbing.en.json';
 
@@ -322,6 +323,39 @@ describe('guide translation job and language switching', () => {
     expect(result.guide.content.steps[3]?.warnings[0]).toBe(
       'توقف وأغلق الصمام إذا تطاير الماء من وصلة.',
     );
+  });
+  it('fails the translation and saves nothing when the AI itself is unavailable', async () => {
+    const { userId, projectId, guideId } = await seed(db);
+    let generateCalls = 0;
+    const ai = {
+      json: async () => ({}),
+      async generate() {
+        generateCalls += 1;
+        throw new AppError('ai_unavailable', 503);
+      },
+    } as unknown as Ai;
+
+    await expect(
+      translateGuide(userId, projectId, 'ar', { db, ai }),
+    ).rejects.toMatchObject({ code: 'ai_unavailable', status: 503 });
+
+    const arabicRows = await db
+      .select()
+      .from(schema.guides)
+      .where(
+        and(
+          eq(schema.guides.projectId, projectId),
+          eq(schema.guides.version, 1),
+          eq(schema.guides.locale, 'ar'),
+        ),
+      );
+    expect(arabicRows).toHaveLength(0);
+    const [project] = await db
+      .select()
+      .from(schema.projects)
+      .where(eq(schema.projects.id, projectId));
+    expect(project?.activeGuideId).toBe(guideId);
+    expect(generateCalls).toBeLessThanOrEqual(2);
   });
 });
 

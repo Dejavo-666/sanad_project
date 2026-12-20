@@ -242,9 +242,10 @@ test('Arabic region page: unknown country, Jordan facts, adding a shop, privacy,
   await expect(regionPage).toContainText('230');
   await expect(
     regionPage.locator(
-      'a[href="https://www.cia.gov/the-world-factbook/countries/jordan/travel-facts/"]',
+      'a[href="https://www.worldstandards.eu/electricity/plug-voltage-by-country/jordan/"]',
     ),
   ).toBeVisible();
+  await expect(regionPage).toContainText('انظر إلى المقبس الفعلي');
   await expect(regionPage).toContainText('911');
 
   const suffix = crypto.randomUUID().slice(0, 8);
@@ -267,11 +268,22 @@ test('Arabic region page: unknown country, Jordan facts, adding a shop, privacy,
   try {
     const secondUser = await signUp(secondPage, { locale: 'ar' });
     expect(secondUser.email).not.toBe(user.email);
+    // The second person lives in the same country and city, so the shop list for
+    // Amman is shown to them; the first person's shop still waits for approval and
+    // must not be in it.
+    const secondUpdated = await secondPage.request.patch(
+      `${origin}/api/profile`,
+      {
+        data: { country: 'JO', city: 'عمّان', currency: 'JOD', units: 'metric' },
+        headers: { origin },
+      },
+    );
+    expect(secondUpdated.ok()).toBe(true);
     await secondPage.goto('/ar/region');
     await expect(secondPage.getByTestId('region-page')).toBeVisible();
-    await expect(secondPage.getByTestId('region-page')).not.toContainText(
-      shopName,
-    );
+    const secondList = secondPage.getByTestId('suppliers-list-section');
+    await expect(secondList).toBeVisible();
+    await expect(secondList).not.toContainText(shopName);
   } finally {
     await secondContext.close();
   }

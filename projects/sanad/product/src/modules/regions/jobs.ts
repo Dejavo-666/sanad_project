@@ -4,7 +4,7 @@ import {
   ensureSupplierSearchJobsRegistered,
   runRegionsCleanupJob,
 } from './supplier-search';
-import { ensureTranslateGuideJobRegistered } from './translate';
+import { ensureTranslateGuideJobRegistered } from './translate-job';
 
 export const REGIONS_CLEANUP_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
