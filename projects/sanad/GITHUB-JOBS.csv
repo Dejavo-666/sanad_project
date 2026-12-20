@@ -299,5 +299,10 @@ run_id,branch,job,created,started,completed,result,variant
 50665618829,cloud/sanad/24-global-search/r1-a1/start,tester,2026-12-20T19:57:48Z,2026-12-20T19:57:48Z,2026-12-20T19:57:48Z,skipped,
 50665618829,cloud/sanad/24-global-search/r1-a1/start,checks,2026-12-20T19:57:48Z,2026-12-20T19:57:48Z,2026-12-20T19:57:48Z,skipped,full
 50665618829,cloud/sanad/24-global-search/r1-a1/start,(run),2026-12-20T18:50:38Z,2026-12-20T18:50:38Z,2026-12-20T19:58:08Z,cancelled,
-50672721619,cloud/sanad/24-global-search/r1-a1/start,worker,2026-12-20T19:58:07Z,2026-12-20T19:58:13Z,,in_progress,
-50672721619,cloud/sanad/24-global-search/r1-a1/start,(run),2026-12-20T19:58:03Z,2026-12-20T19:58:03Z,,in_progress,
+50672721619,cloud/sanad/24-global-search/r1-a1/start,worker,2026-12-20T19:58:07Z,2026-12-20T19:58:13Z,2026-12-20T19:59:46Z,success,
+50672721619,cloud/sanad/24-global-search/r1-a1/start,tester,2026-12-20T19:59:47Z,2026-12-20T19:59:54Z,2026-12-20T20:31:51Z,success,
+50672721619,cloud/sanad/24-global-search/r1-a1/start,checks,2026-12-20T20:31:51Z,2026-12-20T20:31:56Z,2026-12-20T20:54:02Z,success,full
+50672721619,cloud/sanad/24-global-search/r1-a1/start,publish,2026-12-20T20:54:03Z,2026-12-20T20:54:09Z,2026-12-20T20:54:23Z,success,
+50672721619,cloud/sanad/24-global-search/r1-a1/start,(run),2026-12-20T19:58:03Z,2026-12-20T19:58:03Z,2026-12-20T20:54:23Z,success,
+50678654049,cloud/sanad/24-global-search/r1-a2/start,worker,2026-12-20T20:54:20Z,2026-12-20T20:54:20Z,,queued,
+50678654049,cloud/sanad/24-global-search/r1-a2/start,(run),2026-12-20T20:54:19Z,2026-12-20T20:54:19Z,,queued,
