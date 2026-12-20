@@ -1,0 +1,256 @@
+{
+  "minutes": 18,
+  "recap": "In the dashboard warning lights lesson, you learned the difference between red warnings that require stopping immediately and amber alerts that mean a system needs diagnosis. You also practised working safely around the vehicle battery and reading the owner manual before touching components. Now you will learn how on-board diagnostic trouble codes fit into a real investigation so you confirm the root fault before buying any part.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Plug in a handheld code reader and it is tempting to treat the message on the screen like a shopping list. In real workshops, that habit wastes money: a perfectly healthy sensor often reports a symptom caused by a split rubber hose, a weak battery, a corroded connector, or a clogged filter upstream. Level three diagnosis starts with understanding what a trouble code actually sees—and what it leaves for you to prove.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why a trouble code reports a circuit or symptom rather than a guaranteed bad part",
+      "body": "A vehicle's engine control module monitors sensors and actuators continuously. When a signal stays outside the expected range, changes too slowly, or fails to match another sensor's reading, the computer stores a diagnostic trouble code and illuminates the amber engine lamp. Crucially, the computer can only observe electrical values at its own connector pins; it cannot see under the bonnet.\n\nConsider a lean-mixture code. Beginners often replace the upstream oxygen sensor straight away, yet the sensor may simply be reporting the truth: unmetered air is leaking into the intake manifold behind the airflow sensor through a cracked boot or perished vacuum line. Likewise, a circuit-low or circuit-high code points anywhere along the whole path—fuse, relay, rubbed wire, loose terminal pin, earth strap, sensor, or control module input.\n\nReading the exact wording matters too. Generic powertrain codes tell you which system tripped a rule, while pending codes indicate a fault seen once and not yet confirmed across repeated drive cycles. Stored history codes can even remain after an unrelated repair if nobody documented when they appeared. Treating the code as a starting address rather than a verdict keeps good parts on the car."
+    },
+    {
+      "type": "text",
+      "heading": "Combining live data, freeze-frame clues, visual inspection, and factory procedures",
+      "body": "Before ordering any component, gather three additional layers of evidence alongside the code list. First, save the full scan report and freeze-frame snapshot before clearing anything. Freeze-frame data records the conditions present the moment the code set—coolant state, engine load, vehicle motion, and fuel trim—showing whether the fault happened on a cold start, at steady cruise, or under heavy acceleration.\n\nSecond, watch live data carefully while comparing related sensors against each other. Check whether temperature readings look sensible on a cold parked engine, whether fuel trims shift cleanly between idle and raised engine speed, and whether battery charging voltage stays steady inside the factory specification. Note any wide swings or flat-lined readings.\n\nThird, carry out a calm visual check of the exact area suggested by the code: intake hoses, wiring looms near sharp brackets, connector locks, fluid levels, and recent repair work. Finally, consult the vehicle's factory diagnostic chart for that specific code; manufacturers list the exact set conditions, preconditions, and verification tests required to prove a part has failed. If the fault involves red warnings, airbags, brakes, or high-voltage hybrid circuits, hand the scan report straight to a qualified technician."
+    },
+    {
+      "type": "diagram",
+      "heading": "From trouble code to confirmed root fault",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "code",
+            "label": "Scan and save all codes",
+            "kind": "sensor"
+          },
+          {
+            "id": "freeze",
+            "label": "Save freeze-frame data",
+            "kind": "part"
+          },
+          {
+            "id": "visual",
+            "label": "Inspect hoses and wiring",
+            "kind": "part"
+          },
+          {
+            "id": "live",
+            "label": "Compare live sensor data",
+            "kind": "control"
+          },
+          {
+            "id": "manual",
+            "label": "Verify by factory chart",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "code",
+            "to": "freeze",
+            "label": "Before clearing",
+            "kind": "signal"
+          },
+          {
+            "from": "freeze",
+            "to": "visual",
+            "label": "Conditions",
+            "kind": "signal"
+          },
+          {
+            "from": "visual",
+            "to": "live",
+            "label": "No obvious tear",
+            "kind": "signal"
+          },
+          {
+            "from": "live",
+            "to": "manual",
+            "label": "Test plan",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "code": "Write down active, pending, and stored history codes together.",
+          "freeze": "Records coolant state, load, and trim at the moment of failure.",
+          "visual": "A cracked hose or loose plug often beats replacing sensors.",
+          "live": "Spot implausible cold-engine values or drifting trims.",
+          "manual": "Order a part only after the test chart confirms failure."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Disciplined code-reading and verification workflow",
+      "items": [
+        "Confirm the dashboard warning colour and park safely on flat ground with the engine cool enough for visual checks, then verify battery health so low voltage does not create false codes.",
+        "Connect an approved diagnostic scanner to the interior port, read every module that reports, and photograph or save active codes, pending codes, and freeze-frame data before erasing anything.",
+        "Group related codes together to see whether several faults share one fuse, earth strap, vacuum source, or wiring harness branch.",
+        "Inspect the targeted area visually for split intake boots, loose connector latches, fluid contamination, rubbed wiring, or recent disturbed work.",
+        "Compare live sensor data against sensible real-world values and follow the factory troubleshooting tree to confirm the failed component before ordering replacements."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Over-the-shoulder view inside a parked car cabin showing a technician's hands plugging a compact handheld diagnostic scanner into the lower dashboard port beside the steering column, vehicle stationary, daylight, no screens facing camera.",
+            "alt": "Hands plugging a diagnostic scanner into the lower dashboard port."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view under an open cold car bonnet with a gloved hand gently holding a torch beside an intake rubber boot and sensor electrical plug to inspect for splits or loose latches, wearing safety glasses, no tools pulling wires.",
+            "alt": "Gloved hand inspecting an intake boot and sensor plug with a torch."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Documenting symptoms alongside scan records",
+      "picture": {
+        "brief": "Top-down flat-lay view on a clean workshop bench showing an open spiral notebook, a pencil, a folded paper wiring sheet without readable marks, a small torch, and safety glasses neatly arranged beside a handheld scanner lying face down.",
+        "alt": "Diagnostic notebook, pencil, torch, safety glasses, and scanner on a bench."
+      },
+      "caption": "Keeping a written record of codes, freeze-frame clues, and visual findings prevents repeating tests or erasing useful readiness data."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Saving every stored code and freeze-frame snapshot before ever touching the clear button.",
+        "Looking for shared power feeds, earths, or intake hoses when multiple codes appear together.",
+        "Checking whether cold-engine temperature readings match outdoor air before suspecting a sensor.",
+        "Following the factory diagnostic test tree to prove a fault before buying replacement parts."
+      ],
+      "bad": [
+        "Ordering the first sensor named in a code description without inspecting hoses or connectors.",
+        "Clearing fault codes immediately to see if the warning light stays off, erasing readiness monitors.",
+        "Ignoring pending codes or weak-battery history that triggered several unrelated module alerts.",
+        "Attempting DIY diagnosis on active airbag, brake-control, or high-voltage hybrid fault codes."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never ignore a flashing engine warning light or a red stop warning while scanning codes—stop driving and arrange recovery or professional help to prevent catalyst damage or unsafe loss of control. Leave airbag (SRS), anti-lock brake, and hybrid high-voltage trouble codes to certified technicians with factory-level equipment."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Diagnostic trouble code",
+          "original": "DTC / OBD-II code",
+          "meaning": "A standardised identifier stored by a vehicle control module when a monitored signal falls outside expected limits."
+        },
+        {
+          "term": "Freeze-frame data",
+          "original": "Freeze-frame snapshot",
+          "meaning": "Saved operating conditions—such as coolant state, load, and fuel trim—captured at the exact instant a fault code was recorded."
+        },
+        {
+          "term": "Pending code",
+          "original": "Pending DTC",
+          "meaning": "A tentative fault recorded after one failed test cycle that has not yet repeated enough times to trigger a confirmed warning."
+        },
+        {
+          "term": "Fuel trim",
+          "original": "Short- and long-term fuel trim",
+          "meaning": "The percentage correction the engine computer applies to keep the air-fuel mixture balanced when leaks or delivery shifts occur."
+        },
+        {
+          "term": "Readiness monitors",
+          "original": "Emissions readiness monitors",
+          "meaning": "Internal self-tests the computer runs over driving cycles; clearing codes resets them and delays fault confirmation or inspection."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A trouble code names the circuit, sensor reading, or symptom that tripped a limit—not a guaranteed broken part.",
+    "Always record all active, pending, and freeze-frame data before clearing memory, because erasing wipes valuable clues and resets readiness monitors.",
+    "Combine visual checks, shared-circuit thinking, live data plausibility, and the factory troubleshooting chart before spending money on components.",
+    "Escalate flashing engine lamps, red warnings, and any SRS, brake, or hybrid high-voltage codes straight to a qualified specialist."
+  ],
+  "exercise": {
+    "title": "Build a mock diagnostic case sheet from a symptom report",
+    "steps": [
+      "Read this scenario at your desk: a car displays a lean-mixture code along with a rough idle when cold, after a recent air-filter service, and the owner wants to buy a new oxygen sensor immediately.",
+      "Write down four non-part checks you would perform first (hint: disturbed intake ducting, clamps, vacuum hoses, and freeze-frame snapshot data).",
+      "List three live-data readings or freeze-frame details you would compare to decide whether the oxygen sensor is simply reporting a real air leak.",
+      "Explain in three sentences why clearing the code immediately without saving records would make the next workshop visit slower and more expensive."
+    ],
+    "doneWhen": "You have a structured one-page diagnostic plan showing what to record, what to inspect visually, and what proof you need before ordering any part.",
+    "safety": [
+      "Complete this scenario planning exercise entirely on paper without clearing any live vehicle codes or driving an impaired car.",
+      "Keep clear of hot exhaust manifolds, moving cooling fans, and any yellow SRS or orange high-voltage wiring when later inspecting a cold parked vehicle."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A scanner reports a lean-mixture code right after an air-filter change. What is the smartest first action?",
+      "options": [
+        "Replace the upstream oxygen sensor because it triggered the alert",
+        "Erase the code and drive hard until the ECU relearns the filter",
+        "Inspect intake clamps, rubber boots, and vacuum hoses for a leak",
+        "Add concentrated injector cleaner before running any engine checks"
+      ],
+      "answer": 2,
+      "explanation": "Recent work around the airbox strongly points to a disturbed hose, crooked housing seal, or split boot letting unmetered air enter behind the airflow sensor."
+    },
+    {
+      "id": "q2",
+      "question": "Why should you photograph or save freeze-frame data before clearing trouble codes on a customer or family car?",
+      "options": [
+        "Workshops cannot read any codes without it",
+        "Clearing codes is blocked until it is saved",
+        "It keeps the exact conditions when the fault set",
+        "It names the exact part that must be replaced"
+      ],
+      "answer": 2,
+      "explanation": "Freeze-frame snapshots show load, coolant state, and trim values at the moment the code occurred; clearing memory wipes those clues and resets readiness monitors."
+    },
+    {
+      "id": "q3",
+      "question": "Several unrelated warning codes appear together across different control modules right after cold-morning hesitation. What common root cause belongs high on your check list?",
+      "options": [
+        "A weak battery or corroded main earth dropping system voltage",
+        "Multiple separate sensors failing at the exact same mileage",
+        "A faulty thermostat keeping coolant cold during morning starts",
+        "Slightly aged engine oil thickening around the oil pump pickup"
+      ],
+      "answer": 0,
+      "explanation": "Low system voltage during cranking or poor main earth returns commonly cause multiple control modules to store simultaneous communication or circuit alerts."
+    },
+    {
+      "id": "q4",
+      "question": "What does a pending trouble code indicate compared with a confirmed active code?",
+      "options": [
+        "The circuit is open now and requires immediate part renewal",
+        "The warning applies strictly to an old scheduled service alert",
+        "The scanner lost power before completing its full bus sweep",
+        "A fault appeared once and awaits repeat test-cycle confirmation"
+      ],
+      "answer": 3,
+      "explanation": "Pending codes warn that a monitor failed at least once without yet meeting the repeat threshold needed to illuminate the dashboard lamp permanently."
+    },
+    {
+      "id": "q5",
+      "question": "After plugging in a reader you see a flashing amber engine lamp and a stored misfire code while the exhaust smells hot. What should you do?",
+      "options": [
+        "Clear the code quickly and cruise home to reset the monitors",
+        "Keep driving gently until your next scheduled oil appointment",
+        "Stop driving safely to protect the converter from heat",
+        "Disconnect the negative terminal briefly so the miss resets"
+      ],
+      "answer": 2,
+      "explanation": "A flashing engine lamp signals an active severe misfire capable of sending unburnt fuel into the catalytic converter and overheating it rapidly."
+    }
+  ]
+}

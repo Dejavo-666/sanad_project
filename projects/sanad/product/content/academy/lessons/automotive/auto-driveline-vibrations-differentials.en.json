@@ -1,0 +1,251 @@
+{
+  "minutes": 16,
+  "recap": "In the tyre rotation and wheel-bearing lessons, you learned to match rotation patterns, spot uneven tread wear, and separate wheel-bearing hum from tyre roar and CV clicks. Now you will zoom out along the full driveline—comparing road-speed versus throttle-load vibrations to distinguish tyre imbalance from driveshaft, universal-joint, and differential faults, and recognising seal leaks during safe inspections.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A shaking steering wheel at highway speed makes almost every driver book a tyre balance—yet vibration through the seat floor that flares on acceleration and vanishes when coasting tells a totally different story. Tracing vibrations by where you feel them, at what speed they appear, and whether throttle load changes them cleanly separates cheap tyre balancing from driveshaft, universal-joint, or rear differential wear.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Comparing vibration patterns by road speed, acceleration, and coasting",
+      "body": "Two simple clues separate wheel imbalance from driveline vibration. First, notice where your body feels the shake. Front tyre imbalance or a lightly bent front wheel transmits a distinct shimmy through the steering wheel rim within a narrow highway speed band, easing above or below that band. Rear wheel imbalance or a flat-spotted rear tyre tends to buzz through the seat cushion and mirrors.\n\nSecond, watch what happens when you lift off the throttle and coast gently at the exact same speed. Tyre imbalance depends purely on wheel rotation speed, so it continues steadily whether accelerating or coasting. By contrast, worn driveshaft universal joints (U-joints), fatigued centre support bearings, or inner CV joints respond sharply to torque load: they shudder noticeably during firm acceleration, smooth out when coasting, and often emit a sharp metallic clunk when shifting between Drive and Reverse."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting differential seal leaks and universal-joint play during structured checks",
+      "body": "Rear-wheel-drive, all-wheel-drive, and four-wheel-drive vehicles add extra rotating components beneath the floor: prop-shafts, centre bearings, U-joints, and axle differentials. When inspecting a vehicle professionally on a level workshop lift (never beneath an unsupported jack), technicians look for three telltale failures.\n\nFirst, differential pinion and axle output seals leave dark oily wetness collecting thick gritty dust across the cast casing around the input shaft or axle exits; low gear oil whines sharply on acceleration or ruins ring-and-pinion gears permanently. Second, worn U-joints show dry rusty red-brown powder around bearing caps and crisp rotational play when rocked safely by hand with the wheels chocked and gearbox in neutral. Third, torn rubber centre-bearing collars let the heavy prop-shaft slap against the floor tunnel on take-off. Report heavy driveline thuds, high-pitched whines, or missing driveshaft balance weights immediately—a detached driveshaft at speed causes severe loss of control."
+    },
+    {
+      "type": "diagram",
+      "heading": "Separating tyre imbalance from driveline and differential faults",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "feel",
+            "label": "Feel seat vs steering rim",
+            "kind": "sensor"
+          },
+          {
+            "id": "coast",
+            "label": "Compare accel vs coasting",
+            "kind": "control"
+          },
+          {
+            "id": "tyre",
+            "label": "Steady shake: wheel balance",
+            "kind": "part"
+          },
+          {
+            "id": "shaft",
+            "label": "Load shudder: shaft / U-joint",
+            "kind": "part"
+          },
+          {
+            "id": "diff",
+            "label": "Whine or leak: differential",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "feel",
+            "to": "coast",
+            "label": "Same speed",
+            "kind": "signal"
+          },
+          {
+            "from": "coast",
+            "to": "tyre",
+            "label": "Unchanged",
+            "kind": "mechanical"
+          },
+          {
+            "from": "coast",
+            "to": "shaft",
+            "label": "Changes on load",
+            "kind": "mechanical"
+          },
+          {
+            "from": "shaft",
+            "to": "diff",
+            "label": "Check seals",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "feel": "Steering rim suggests front wheels; seat suggests rear or shaft.",
+          "coast": "Lifting off throttle keeps road speed similar while dropping torque.",
+          "tyre": "Also check mud packed inside rims or missing stick-on weights.",
+          "shaft": "Worn U-joints clunk sharply shifting Drive to Reverse.",
+          "diff": "Dark oily crust near pinion or axle seals needs level check."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe triage sequence for highway vibrations and driveline noises",
+      "items": [
+        "Note cleanly during normal driving whether the shake lives mainly in the steering wheel (front) or floor/seat (rear or shaft), and which steady speed band triggers it.",
+        "Test mentally or gently on a clear straight road whether lifting off the throttle changes the vibration intensity—load sensitivity points away from simple tyre balancing.",
+        "Check from outside a parked cold car for mud cakes inside wheel barrels, obvious sidewall bulges, missing balance weights, or recent kerb strikes.",
+        "Note any crisp metallic clunk when shifting between Drive and Reverse or any rising whine on acceleration, especially on rear- or all-wheel-drive cars.",
+        "Book a workshop lift check for wheel balancing, run-out checks, differential oil level and seals, and hand-play inspection of U-joints and centre bearings."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close daylight view inside the lower edge of a parked car's alloy wheel barrel showing dried thick mud buildup beside an empty clean patch where an adhesive balance weight fell off, no hands or tools.",
+            "alt": "Dried mud buildup and missing balance weight mark inside a wheel rim."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Low workshop view underneath a vehicle securely supported on a four-post lift showing a rear differential cast housing with oily dark residue collecting dust around the front pinion shaft seal, bright torchlight, no hands.",
+            "alt": "Rear differential pinion seal showing oily dust buildup."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Spotting dry rust dust on a failing universal joint",
+      "picture": {
+        "brief": "Close macro workshop view of a metal driveshaft universal joint spider showing fine reddish-brown dry rust powder escaping around one bearing cap seal, clean steel yoke beside it, crisp even lighting, no hands.",
+        "alt": "Universal joint bearing cap showing reddish-brown dry rust powder."
+      },
+      "caption": "Reddish-brown dry powder around a U-joint cap proves internal needle bearings are grinding dry even before severe clunking begins."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Comparing steering-wheel versus seat vibrations and checking load sensitivity when coasting.",
+        "Inspecting wheel rims visually for dried mud cakes or missing adhesive balance weights first.",
+        "Catching damp differential pinion or axle seals early before low gear oil burns gears.",
+        "Having U-joints and centre bearings inspected properly on a rated workshop lift."
+      ],
+      "bad": [
+        "Paying repeatedly for wheel balancing while ignoring heavy shudder under firm acceleration.",
+        "Ignoring sharp metallic clunks shifting Drive to Reverse on rear-wheel-drive vehicles.",
+        "Running a differential dry after noticing oily drips underneath the rear axle housing.",
+        "Crawling under a car supported only on a roadside jack to shake the driveshaft."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "A failed universal joint or detached driveshaft spinning at road speed can smash through floor panels or cause sudden loss of control. Never crawl under an unsupported vehicle to inspect drivelines or differential plugs; stop driving immediately if a heavy rhythmic banging or severe new shudder erupts beneath the cabin and call a workshop recovery truck."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Universal joint (U-joint)",
+          "original": "Driveshaft cross / Cardan joint",
+          "meaning": "A cross-shaped needle-bearing joint connecting rigid driveshaft sections so power passes smoothly as the suspension moves."
+        },
+        {
+          "term": "Differential",
+          "original": "Axle differential unit",
+          "meaning": "A gear housing splitting engine drive torque between left and right wheels while letting them rotate at different speeds during corners."
+        },
+        {
+          "term": "Pinion seal",
+          "original": "Differential input pinion oil seal",
+          "meaning": "The shaft lip seal where the driveshaft enters the differential housing; leaks leave dark oily crust on the front snout."
+        },
+        {
+          "term": "Centre support bearing",
+          "original": "Prop-shaft carrier bearing",
+          "meaning": "A rubber-mounted bearing supporting the middle of a long two-piece driveshaft beneath the vehicle floor."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Tyre imbalance stays steady at one speed band whether accelerating or coasting, while driveshaft and U-joint faults surge under throttle load and clunk on gear shifts.",
+    "Steering-wheel shimmy points toward front wheels; floor and seat vibration points toward rear wheels, shafts, or mounts.",
+    "Watch for dark oily crust around differential pinion or axle seals and reddish dry powder on U-joint caps during workshop lift checks.",
+    "Never ignore severe new underbody banging—a broken driveshaft is a major safety hazard—and never inspect beneath a car held only by a jack."
+  ],
+  "exercise": {
+    "title": "Create a vibration-source decision matrix",
+    "steps": [
+      "Draw a four-row matrix headed Front Tyre Imbalance, Rear Tyre Imbalance, Worn U-Joint / Shaft, and Differential Wear / Leak.",
+      "Fill three columns: Where You Feel/Hear It, Effect of Coasting vs Accelerating, and Visual Inspection Clue.",
+      "On a parked cold car, walk around all four rims and check visually through the spokes (without lifting) for obvious mud clumps or clean patches where stick-on weights fell off.",
+      "Write two plain sentences explaining why differential seal dampness deserves early attention even before a loud whine starts."
+    ],
+    "doneWhen": "Your four-row matrix is complete, all four visible wheel barrels are checked cleanly, and your leak-prevention note is written.",
+    "safety": [
+      "Keep all four tyres on flat ground with the engine off during rim checks—never crawl underneath the vehicle or climb under a jack.",
+      "Observe road symptoms strictly during calm normal driving inside posted speed limits."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A steady shimmy shakes your steering wheel within one narrow highway speed band, staying identical whether accelerating or lifting off the throttle to coast. What fits best?",
+      "options": [
+        "Front tyre imbalance or a bent front wheel",
+        "Worn driveshaft U-joints shuddering under load",
+        "A tired propshaft centre support bearing",
+        "Rear wheel imbalance or a flat-spotted rear tyre"
+      ],
+      "answer": 0,
+      "explanation": "Wheel imbalance depends strictly on rotation speed rather than engine load, and steering-rim shimmy directs focus to the front wheels."
+    },
+    {
+      "id": "q2",
+      "question": "A heavy vibration pulses through the floor under firm acceleration yet vanishes almost instantly when coasting at the same road speed. Which source deserves closer workshop inspection?",
+      "options": [
+        "Front tyre imbalance at that road speed",
+        "Worn U-joints, centre bearing, or inner CV joints",
+        "A bent rear wheel rim from a kerb strike",
+        "Loose exhaust hangers knocking under the floor"
+      ],
+      "answer": 1,
+      "explanation": "Load-sensitive vibrations that disappear while coasting point squarely to torque-carrying drivetrain joints rather than ordinary wheel balance."
+    },
+    {
+      "id": "q3",
+      "question": "On a rear-wheel-drive vehicle raised safely on a workshop lift, what does fine reddish-brown dry rust powder escaping around a U-joint cap reveal?",
+      "options": [
+        "Ordinary road grit settling on fresh chassis paint",
+        "Surface rust left after washing the underside",
+        "Dry needle bearings grinding internally without grease",
+        "Normal break-in dust seen on new factory joints"
+      ],
+      "answer": 2,
+      "explanation": "Sealed needle bearings that run dry grind microscopic iron dust out past the cap seal, warning of imminent U-joint wear and failure."
+    },
+    {
+      "id": "q4",
+      "question": "Why should dark oily residue collecting around a differential pinion seal be addressed early even if the axle is still quiet?",
+      "options": [
+        "Oil drips only stain the driveway and tyres",
+        "Dust in the oily crust blocks the axle breather",
+        "Leaks make the differential run cooler and quieter",
+        "Low gear oil burns axle gears and bearings fast"
+      ],
+      "answer": 3,
+      "explanation": "Differentials hold relatively small volumes of heavy gear oil; a steady weep lowers level quietly until whining and permanent gear damage follow."
+    },
+    {
+      "id": "q5",
+      "question": "You feel sudden loud rhythmic banging beneath the floor tunnel while pulling away in a rear-wheel-drive car. What is the safest response?",
+      "options": [
+        "Accelerate smoothly past that speed to settle it",
+        "Stop safely at once and call for recovery",
+        "Keep driving slowly to the nearest garage",
+        "Inspect the shaft underneath on a roadside jack"
+      ],
+      "answer": 1,
+      "explanation": "Severe underbody banging can precede a driveshaft or joint failure that damages the floor and compromises control—stop and recover safely."
+    }
+  ]
+}

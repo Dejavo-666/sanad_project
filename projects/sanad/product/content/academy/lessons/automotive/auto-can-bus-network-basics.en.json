@@ -1,0 +1,251 @@
+{
+  "minutes": 20,
+  "recap": "In the trouble-code context and wiring-diagram lessons, you learned to spot shared splices, fuses, and earth points before swapping parts and to avoid forcing probes into delicate connector pins. Now you will understand how modern vehicle modules talk over Controller Area Network (CAN) twisted-pair lines—and how to interpret widespread lost-communication trouble codes cleanly.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Plug a scanner into a modern car with one damaged wire and the screen can erupt with twenty alarming 'lost communication' alerts across engine, ABS, transmission, airbag, and dashboard modules. A beginner panics and pictures a whole shelf of dead computers. Understanding the shared twisted-pair network turns that wall of red codes into a single calm clue pointing to power, ground, termination, or one corroded connector.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How twisted-pair CAN network lines let vehicle modules share sensor data",
+      "body": "Instead of running separate copper wires from every sensor to every computer, modern cars connect control modules onto shared data highways called Controller Area Network (CAN) buses. A single wheel-speed sensor talks to the ABS module, which broadcasts that speed across a pair of tightly twisted wires (CAN High and CAN Low) so engine, gearbox, steering, and instrument modules all read it simultaneously.\n\nWhy are the two wires twisted together like a braid? Electromagnetic noise from starter motors, alternators, and ignition coils strikes both twisted wires equally, allowing receiver chips to cancel interference cleanly and keep messages reliable. Two built-in terminating resistors sit at opposite ends of each high-speed backbone to stop digital signals bouncing back like echoes. One damaged connector, shorted splice, or missing power feed can interrupt messages across the whole shared highway."
+    },
+    {
+      "type": "text",
+      "heading": "Interpreting widespread lost-communication codes by checking power, grounds, and connectors first",
+      "body": "Lost-communication codes (commonly beginning with the letter U) rarely mean five computers broke on the same afternoon. When multiple modules report losing touch with one specific unit—say, the ABS or transmission controller—start at that silent unit's basic survival supplies: constant battery feed, ignition-switched feed, fuse, relay, and chassis ground return.\n\nIf an entire network bus goes quiet or throws cross-module alerts together, inspect shared junction blocks, water-prone footwell connectors, and recent body or windscreen repairs first—corrosion, crushed loom brackets, or an unplugged module disrupts the shared pair for everyone. Never cut, splice casually, or jam thick probes into twisted-pair network plugs, and never probe yellow SRS or orange hybrid HV network branches. Refer waveform checks, resistance verification against factory backbone specs, and module programming strictly to qualified diagnostic technicians."
+    },
+    {
+      "type": "diagram",
+      "heading": "Shared CAN-bus twisted-pair backbone linking vehicle modules",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "res1",
+            "label": "End A + terminator resistor",
+            "kind": "control"
+          },
+          {
+            "id": "ecm",
+            "label": "Engine control module",
+            "kind": "part"
+          },
+          {
+            "id": "abs",
+            "label": "ABS & traction module",
+            "kind": "part"
+          },
+          {
+            "id": "tcm",
+            "label": "Transmission module",
+            "kind": "part"
+          },
+          {
+            "id": "res2",
+            "label": "End B + terminator resistor",
+            "kind": "control"
+          }
+        ],
+        "edges": [
+          {
+            "from": "res1",
+            "to": "ecm",
+            "label": "CAN pair",
+            "kind": "signal"
+          },
+          {
+            "from": "ecm",
+            "to": "abs",
+            "label": "Shared data",
+            "kind": "signal"
+          },
+          {
+            "from": "abs",
+            "to": "tcm",
+            "label": "Shared data",
+            "kind": "signal"
+          },
+          {
+            "from": "tcm",
+            "to": "res2",
+            "label": "Terminated",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "res1": "Absorbs signal edges to stop digital reflections.",
+          "ecm": "Reads wheel speed and torque requests over two wires.",
+          "abs": "Shares wheel speed with gearbox, cluster, and dash.",
+          "tcm": "One dead module triggers alerts in every listener.",
+          "res2": "Never alter backbone twists or add random splices."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Structured triage for widespread lost-communication alerts",
+      "items": [
+        "Save a complete full-vehicle topology scan listing which modules responded and which stayed completely silent before clearing any codes.",
+        "Spot the common denominator: if four modules complain about losing ONE silent unit, check that unit's fuses, feeds, and earth points FIRST on the wiring diagram.",
+        "Check system battery voltage health, recent stereo/dashcam/windscreen work, and water-prone footwell carpets or boot corners for green connector corrosion.",
+        "Inspect accessible shared junction blocks visually (leaving yellow SRS and orange HV harnesses completely alone) for loose latches or rubbed wire sheathing.",
+        "Refer twisted-pair resistance checks, oscilloscope signal checks, and any replacement module coding straight to an equipped diagnostic workshop."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Overhead desk view showing a clean printed block-map sketch of interconnected grey squares linked by bold coloured lines beside a pencil and folded handbook, crisp daylight, blank unmarked squares.",
+            "alt": "Module network topology sketch laid beside a pencil on a desk."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close macro daylight photo on a neutral mat showing a tightly twisted pair of thin insulated automotive data wires (one solid colour, one striped) lying beside a clean weather-sealed junction plug, no hands.",
+            "alt": "Tightly twisted automotive CAN-bus data wire pair beside a sealed plug."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Spotting moisture damage in shared footwell junctions",
+      "picture": {
+        "brief": "Close daylight workshop view of a dry open plastic footwell harness junction beside a damp carpet corner showing powdery greenish-white corrosion gathered along one brass multi-pin plug edge, torch shining clearly, no hands.",
+        "alt": "Greenish moisture corrosion along a footwell wiring junction connector."
+      },
+      "caption": "Sunroof drains and leaking windscreen seals soak low footwell junctions, corroding shared network connectors and causing cascades of communication codes."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Saving the full-vehicle module scan to spot whether ONE silent module explains every alert.",
+        "Checking battery voltage, fuses, feeds, and chassis earths before blaming a computer.",
+        "Looking for damp carpets, blocked sunroof drains, or recent aftermarket wiring additions.",
+        "Preserving factory wire twists and referring oscilloscope/coding checks to specialists."
+      ],
+      "bad": [
+        "Ordering three replacement control modules because several lost-communication codes appeared.",
+        "Twisting random untwisted repair wires loosely into a CAN bus, inviting signal noise.",
+        "Clearing twenty network codes immediately without printing the full topology report first.",
+        "Probing or tampering with airbag or hybrid high-voltage network connectors yourself."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Lost-communication faults can affect braking stability, steering assist, airbags, and hybrid powertrains simultaneously—do not drive a vehicle showing multiple brake, steering, or warning-lamp losses. Never probe or modify SRS airbag or orange high-voltage network branches, and leave module reprogramming to certified workshops."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "CAN bus",
+          "original": "Controller Area Network",
+          "meaning": "A shared high-reliability digital communications highway letting vehicle control modules exchange sensor data over two twisted wires."
+        },
+        {
+          "term": "Twisted pair",
+          "original": "CAN High / CAN Low twisted wire pair",
+          "meaning": "Two closely twisted data lines that reject stray electrical interference equally so signals stay clean across the vehicle."
+        },
+        {
+          "term": "Terminating resistor",
+          "original": "Backbone network termination resistor",
+          "meaning": "Fixed precision resistors placed at opposite ends of a CAN backbone to absorb pulses and prevent echoing distortion."
+        },
+        {
+          "term": "U-code",
+          "original": "Network lost-communication DTC",
+          "meaning": "A trouble code starting with U indicating one module stopped receiving expected messages from another module on the bus."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "CAN networks share sensor data across modules over twisted-pair wires protected against electrical noise by twisting and end-of-line termination resistors.",
+    "Multiple U-codes rarely mean multiple broken computers—check the silent module's fuses, power feeds, and earth returns first.",
+    "Water leaks in footwells, low battery voltage, and disturbed aftermarket wiring commonly spark cascades of network errors.",
+    "Preserve wire twists, save the full module scan before clearing, and leave oscilloscope/coding work and safety networks to qualified specialists."
+  ],
+  "exercise": {
+    "title": "Read a mock multi-module lost-communication scan",
+    "steps": [
+      "Study this desk scenario: Engine, Cluster, Steering, and Transmission modules ALL store 'lost communication with ABS module', while ABS itself fails to reply to the scanner.",
+      "Circle which single module deserves power, fuse, earth, and connector inspection FIRST—and explain why swapping the Engine or Cluster computers would waste money.",
+      "Draw a simple five-box backbone line linking End Terminator, Engine, ABS, Transmission, and End Terminator, shading the single twisted pair between them.",
+      "Write two common non-computer causes (moisture in footwell plugs, low battery voltage, disturbed aftermarket gear) you would inspect against the circuit schematic."
+    ],
+    "doneWhen": "Your scenario analysis identifies the silent unit, explains why other modules complained, and includes the sketched terminated backbone.",
+    "safety": [
+      "Keep this entire network exercise on paper at a desk; never probe or splice SRS airbag or orange high-voltage network branches.",
+      "Do not drive a vehicle displaying widespread brake, steering, or communication warning alerts."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why are CAN High and CAN Low wires twisted tightly together throughout a vehicle wiring harness?",
+      "options": [
+        "Both wires cancel stray noise equally for clean data",
+        "Twisting makes the pair stronger against snapping",
+        "Twisting keeps the pair shorter and lighter to route",
+        "The twist shows technicians which wires carry data"
+      ],
+      "answer": 0,
+      "explanation": "Twisting ensures electromagnetic noise hits both wires identically, letting receiver circuits reject noise cleanly by comparing the pair."
+    },
+    {
+      "id": "q2",
+      "question": "Engine, cluster, steering, and gearbox modules ALL report losing communication with the ABS unit, and ABS does not reply to the scanner. What should be checked first?",
+      "options": [
+        "Replace the ABS module, since it does not reply",
+        "Check ABS fuses, power feeds, earths, and plug",
+        "Replace the engine module, which reported first",
+        "Clear all U-codes and watch which ones return"
+      ],
+      "answer": 1,
+      "explanation": "When every listener misses the same silent module, that single module almost always lacks power, earth, or a clean plug connection."
+    },
+    {
+      "id": "q3",
+      "question": "What role do the terminating resistors placed at opposite ends of a CAN-bus backbone perform?",
+      "options": [
+        "They limit current so a short cannot burn the wires",
+        "They lower the voltage for slower, older modules",
+        "They absorb pulses so digital echoes do not distort",
+        "They mark each end so scanners find the network"
+      ],
+      "answer": 2,
+      "explanation": "Proper termination prevents high-speed signals from reflecting back along the twisted pair and corrupting digital communication."
+    },
+    {
+      "id": "q4",
+      "question": "Which environmental issue hidden inside a car cabin frequently sparks a sudden wave of unrelated network codes?",
+      "options": [
+        "Sun heat building up on the dashboard top",
+        "Static from seat fabric on dry winter days",
+        "Strong radio signals near tall transmitter masts",
+        "Water soaking low footwell junction connectors"
+      ],
+      "answer": 3,
+      "explanation": "Blocked sunroof drains or leaking windscreen seals soak low footwell connectors, causing corrosion that corrupts shared bus pins."
+    },
+    {
+      "id": "q5",
+      "question": "What makes saving a full-vehicle topology scan essential BEFORE clearing a wall of lost-communication alerts?",
+      "options": [
+        "Modules refuse to clear codes until it is saved",
+        "It shows which single module dropped off the bus",
+        "It proves every module needs a software update",
+        "The workshop needs it to order replacement parts"
+      ],
+      "answer": 1,
+      "explanation": "Keeping the original map pinpoints which modules replied and which dropped offline—turning twenty alerts into one targeted starting point."
+    }
+  ]
+}

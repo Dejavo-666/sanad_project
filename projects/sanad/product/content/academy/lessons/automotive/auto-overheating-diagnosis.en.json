@@ -1,0 +1,263 @@
+{
+  "minutes": 20,
+  "recap": "In the cooling system health and belts-and-hoses lessons, you learned how coolant loops through the radiator, thermostat, water pump, and heater core, and how swollen hoses or crusty seepage warn of leaks early. You also saw why opening a hot pressurised cooling system causes severe scalding. Now you will separate overheating causes logically and recognise internal head-gasket coolant loss that requires prompt workshop testing.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "When a dashboard temperature gauge climbs toward the red zone, every minute counts—yet replacing the radiator blindly often misses a stuck thermostat, failed cooling-fan relay, clogged fins, or weeping plastic flange. Structured diagnosis splits overheating into five plain families—airflow, fan control, thermostat, circulation, and leaks—before checking for deeper internal head-gasket failure. Safety always comes first because boiling pressurised coolant scalds skin instantly.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Separating airflow, fan, thermostat, circulation, and external leak causes",
+      "body": "Watch when the gauge rises to isolate the fault without opening a hot cap. Overheating mainly in slow traffic that cools down on open roads points strongly to airflow or electric cooling-fan faults: clogged radiator fins packed with bugs or leaves, a missing undertray duct, a blown fan fuse or relay, or a seized fan motor. Overheating on highway climbs or under sustained load points more often to low coolant, a blocked radiator core, a slipping water-pump drive belt, or a thermostat stuck closed.\n\nExternal coolant leaks leave crusty white, pink, green, or blue deposits around radiator end tanks, plastic T-connectors, hose clamps, or the water-pump weep hole underneath the front cover. Keep an eye on the cabin heater too: blowing stone-cold air while the engine gauge climbs warns of a large air pocket or failed coolant circulation—stop safely immediately."
+    },
+    {
+      "type": "text",
+      "heading": "Recognising internal head-gasket coolant loss requiring workshop testing",
+      "body": "Sometimes coolant vanishes with zero puddles underneath the parked car. That quiet disappearance raises suspicion of an internal leak across the cylinder-head gasket, oil cooler, or EGR cooler. Look for four classic warning signs: persistent thick sweet-smelling white exhaust smoke once the engine is fully warm, milky coffee-coloured sludge beneath the oil filler cap or along the dipstick (distinct from tiny harmless condensation in cold short trips), bubbling or surging coolant inside a sealed cold-filled expansion tank during steady running, and radiator hoses that swell rock-hard almost immediately after a cold start.\n\nIf you see any of those clues, stop guessing and arrange professional workshop testing—such as a combustion-gas block test, cooling-system pressure test, or cylinder leak-down test—before spending money on radiators or thermostats."
+    },
+    {
+      "type": "diagram",
+      "heading": "Five-path triage for an overheating engine",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          {
+            "id": "hot",
+            "label": "High temp gauge: stop safely",
+            "kind": "sensor"
+          },
+          {
+            "id": "traffic",
+            "label": "Hot only in slow traffic",
+            "kind": "part"
+          },
+          {
+            "id": "highway",
+            "label": "Hot at highway speed or load",
+            "kind": "part"
+          },
+          {
+            "id": "leak",
+            "label": "Crusty residue or low tank",
+            "kind": "part"
+          },
+          {
+            "id": "internal",
+            "label": "Milky oil or sweet white smoke",
+            "kind": "control"
+          },
+          {
+            "id": "test",
+            "label": "Workshop pressure/block test",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "hot",
+            "to": "traffic",
+            "label": "Airflow/fan",
+            "kind": "air"
+          },
+          {
+            "from": "hot",
+            "to": "highway",
+            "label": "Core/thermostat",
+            "kind": "water"
+          },
+          {
+            "from": "hot",
+            "to": "leak",
+            "label": "External loss",
+            "kind": "water"
+          },
+          {
+            "from": "hot",
+            "to": "internal",
+            "label": "Head gasket",
+            "kind": "signal"
+          },
+          {
+            "from": "internal",
+            "to": "test",
+            "label": "Confirm first",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "hot": "Never open a hot radiator or expansion cap.",
+          "traffic": "Check clogged fins, fan fuse, relay, and motor.",
+          "highway": "Check thermostat, core blockage, or pump belt.",
+          "leak": "Trace crusty coloured marks around clamps and seams.",
+          "internal": "Avoid costly radiator swaps before testing head seal.",
+          "test": "Combustion-gas and pressure tests prove internal leaks."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe cold-engine overheating investigation sequence",
+      "items": [
+        "If the gauge hits red or steam escapes while driving, pull over safely, switch off the engine, leave the bonnet closed briefly if steaming, and wait until completely cool.",
+        "Once stone-cold, check coolant level through the translucent expansion tank wall first and inspect the underside of the oil filler cap for milky emulsion.",
+        "Inspect radiator fins from the front grille for leaves, mud, or bent blades, and check the serpentine belt, hoses, and plastic junctions for crusty coloured leak marks.",
+        "Check the owner manual fuse chart for the radiator fan fuse and relay without disturbing moving fan blades—electric fans can start unexpectedly even with the engine off.",
+        "If level keeps falling without visible leaks or oil looks milky, book a workshop cooling-system pressure test and combustion-gas block test before replacing parts."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close overhead photograph of an upturned black plastic engine oil filler cap resting on a plain grey workshop rag showing creamy pale beige sludge coated thickly inside the cap rim, crisp even daylight, no hands.",
+            "alt": "Engine oil filler cap showing thick creamy beige sludge inside."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close daylight view of the front radiator grille opening inside a cool parked engine bay showing dry leaves and road debris packed between thin aluminium cooling fins beside a cleared patch, safety glasses worn, no hands near fan.",
+            "alt": "Debris and leaves clogging aluminium radiator cooling fins."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Spotting dried crusty coolant seepage",
+      "picture": {
+        "brief": "Close view under a cool parked car bonnet showing a plastic coolant flange junction with pale crusty pink dried seepage crystals around the seam beneath a clean rubber hose, torchlight, no tools touching.",
+        "alt": "Dried crusty coolant seepage residue around a plastic hose flange."
+      },
+      "caption": "External coolant leaks often evaporate on warm metal, leaving pale crusty coloured crystals around hose clamps, plastic flanges, and seams."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Pulling over safely and waiting until the cooling system is stone-cold before inspecting anything.",
+        "Comparing slow-traffic overheating (fan/airflow) against highway overheating (thermostat/core).",
+        "Using cold-engine pressure and combustion-gas tests to prove head-gasket health before spending.",
+        "Keeping hands, tools, and clothing clear of electric cooling fans that can start automatically."
+      ],
+      "bad": [
+        "Twisting open a hot radiator or expansion cap with a rag while steam hisses beneath it.",
+        "Pouring cold tap water straight into an overheated dry engine block, risking cracked metal.",
+        "Swapping a radiator before checking a cheap blown cooling-fan fuse or blocked front fins.",
+        "Pouring stop-leak powder blindly into the reservoir, clogging heater cores and tiny passages."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "NEVER unscrew a radiator or coolant expansion cap while the engine is hot or steaming—pressurised boiling coolant erupts instantly and causes severe burns. Electric cooling fans can switch on automatically even when the engine is off. If a vehicle overheats repeatedly, blows sweet white smoke, or shows milky oil, stop driving and call a qualified workshop."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Thermostat",
+          "original": "Engine coolant thermostat",
+          "meaning": "A temperature-sensitive valve that stays closed during warm-up and opens to send hot coolant through the radiator at operating temperature."
+        },
+        {
+          "term": "Combustion-gas block test",
+          "original": "Block / Head-gasket chemical test",
+          "meaning": "A workshop fluid test over the coolant neck that changes colour if exhaust combustion gases are leaking into the cooling circuit."
+        },
+        {
+          "term": "Milky emulsion",
+          "original": "Oil-coolant mayonnaise sludge",
+          "meaning": "A thick pale creamy paste formed when leaking engine coolant mixes vigorously with circulating engine oil."
+        },
+        {
+          "term": "Weep hole",
+          "original": "Water-pump bearing weep hole",
+          "meaning": "A tiny drainage port on a water pump body that shows coolant trails or crust when its internal shaft seal begins failing."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Slow-traffic overheating usually points to airflow or electric-fan faults, while highway overheating points more to circulation, low coolant, blocked cores, or a stuck thermostat.",
+    "Always hunt external leaks via crusty coloured residue once the engine is completely cold.",
+    "Persistent sweet white smoke, vanishing coolant without puddles, and heavy milky oil sludge warn of possible internal head-gasket failure requiring workshop tests.",
+    "Never open a hot coolant cap, pour cold water into a boiling block, or add stop-leak blindly."
+  ],
+  "exercise": {
+    "title": "Plan a cold-engine cooling inspection and fault table",
+    "steps": [
+      "Sit at a desk with your vehicle manual and locate the exact coolant specification, expansion-tank position, and cooling-fan fuse/relay slot numbers.",
+      "Once your car is completely cold on level ground, view the expansion-tank level through its plastic wall and check the visible front radiator grille area for leaves or bugs without touching the fan.",
+      "Write a five-row fault table matching Slow Traffic, Highway Climb, Cold Heater, External Crust, and Vanishing Coolant to the likeliest fault and next workshop test.",
+      "Explain in three sentences why adding stop-leak pellets or twisting a hot cap both risk severe harm."
+    ],
+    "doneWhen": "You have mapped coolant specs and fan fuses, checked level and grille airflow safely cold, and completed the five-row triage table.",
+    "safety": [
+      "Check the radiator and expansion tank only when completely cold; never loosen or remove a cap on a warm engine.",
+      "Keep fingers, scarves, and tools clear of electric radiator fans at all times because they can spin without warning."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A car maintains normal temperature at steady highway speed yet climbs toward hot whenever stuck in slow city traffic. Which fault group fits best?",
+      "options": [
+        "Faulty cooling-fan control, relay, fuse, or blocked fins",
+        "A thermostat sticking closed during steady highway load",
+        "A water-pump belt slipping only at high engine speed",
+        "An internal head-gasket leak pushing gas into coolant"
+      ],
+      "answer": 0,
+      "explanation": "At highway speed natural ram air cools the radiator; in slow traffic the fan and clean fins must carry the entire cooling load."
+    },
+    {
+      "id": "q2",
+      "question": "While the temperature gauge rises rapidly toward hot, the cabin heater suddenly blows stone-cold air. What does that clue warn of?",
+      "options": [
+        "The heater is switched to recirculate cabin air",
+        "The A/C has switched on automatically to protect it",
+        "The heater fan fuse has blown at the same moment",
+        "An air pocket or lost coolant flow in the engine"
+      ],
+      "answer": 3,
+      "explanation": "Heater cores depend on circulating liquid coolant; cold vents alongside an overheating engine signal empty jackets or stopped circulation—pull over right away."
+    },
+    {
+      "id": "q3",
+      "question": "Coolant vanishes gradually with zero puddles on the driveway, and the oil cap shows thick beige sludge while warm exhaust smells sweet. What test confirms the root cause?",
+      "options": [
+        "Fitting a new radiator, since radiators fail most",
+        "Replacing the thermostat and then watching the gauge",
+        "A cooling pressure test and a block gas test",
+        "Adding sealant to the coolant and waiting a week"
+      ],
+      "answer": 2,
+      "explanation": "Internal leaks into combustion chambers or oil passages require objective workshop testing before condemning the head gasket or buying radiators."
+    },
+    {
+      "id": "q4",
+      "question": "Why should you never pour cold tap water straight into an engine block that has just boiled dry on the roadside?",
+      "options": [
+        "Tap water dilutes the antifreeze far too much",
+        "Cold water makes the radiator cap seal leak",
+        "Tap-water minerals block the heater core at once",
+        "Thermal shock can crack hot castings or warp heads"
+      ],
+      "answer": 3,
+      "explanation": "Dumping cold water onto scorched aluminium or cast-iron surfaces creates extreme uneven contraction that cracks or warps engine castings."
+    },
+    {
+      "id": "q5",
+      "question": "Why must hands stay well away from electric radiator fan blades even after switching the engine off?",
+      "options": [
+        "Blades stay hot enough to burn skin for an hour",
+        "Some fans stay live and can start on their own",
+        "Blades keep freewheeling for minutes after shutoff",
+        "Leftover belt tension can flick the blades round"
+      ],
+      "answer": 1,
+      "explanation": "On many cars the electric cooling fan circuit remains live after key-off and can spin up suddenly without warning if temperature stays high."
+    }
+  ]
+}

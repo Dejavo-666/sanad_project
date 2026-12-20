@@ -1,0 +1,245 @@
+{
+  "minutes": 20,
+  "recap": "In the chassis ground and starting-charging lessons, you learned how the vehicle's metal body forms the negative return path and how poor cable lugs mimic weak batteries or failed starters. You also saw why external belts, fuses, and earth straps must be proved healthy before swapping major assemblies. Now you will learn how to choose safe digital multimeter settings and why voltage-drop testing under load beats simple resistance checks.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A simple continuity beep can lie to you in automotive work. Imagine a thick battery cable corroded down to a single unbroken copper strand: a tiny resistance-meter current passes right through that one strand and reports a good wire, yet the starter motor dies the instant heavy cranking current tries to cross it. Understanding safe meter setup and voltage drop turns a multimeter into a reliable truth detector.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Safe multimeter setup for low-voltage vehicle circuits and control modules",
+      "body": "Modern digital multimeters have high internal impedance, which protects delicate engine and body control units—unlike old incandescent test lamps that draw heavy current and can burn sensitive driver circuits. Still, choosing the wrong dial setting or jack socket can blow the meter's internal fuse or damage a car circuit.\n\nAlways plug the black probe into the common (COM) jack first. For battery, feed, and voltage-drop checks, place the red probe into the voltage/resistance jack (marked V and omega) and turn the dial to direct-current volts (DC V). Only switch to resistance (ohms) or continuity beep on a completely DE-ENERGISED circuit—battery disconnected or fuse pulled and capacitors settled—because applying voltage into resistance mode ruins readings and risks tripping the meter.\n\nLeave the current (amps) jack alone for routine checks: connecting a meter set to amps directly across a live supply creates a dead short circuit and blows the meter fuse violently. Keep probe tips clean, insulated, and away from moving belts or cooling fans. Never probe yellow SRS airbag connectors, orange hybrid high-voltage cables, or live ignition primary/secondary coils with an ordinary automotive meter."
+    },
+    {
+      "type": "text",
+      "heading": "Why voltage-drop testing under load finds faults that resistance checks miss",
+      "body": "Think of voltage as pushing pressure along a hose, and electrical resistance as a kink or rust pinch inside it. With zero flow (circuit switched off), pressure looks identical on both sides of the kink. The instant heavy current tries to flow under load, pressure drops sharply across the pinch—leaving the motor or lamp starved at the far end.\n\nVoltage-drop testing measures that exact wasted pressure across a working wire, switch, fuse, relay contact, or earth strap. Set the meter to DC volts, turn the circuit ON so real load current flows, and touch both probes along the SAME side of the circuit: for instance, negative battery post to the clean bare metal of the engine block while briefly cranking (or lights/fan on for smaller circuits). A healthy strap or cable passes nearly all voltage straight through, showing an almost-zero reading within the factory manual's drop limit.\n\nIf a significant voltage reading appears on the display across one cable, switch, or earth bolt, you have caught the exact resistive bottleneck in real time—without cutting insulation or guessing. Always consult the vehicle manual for maximum allowable drop values on starter, charging, and sensor circuits, and keep test leads well clear of belts and fans during loaded checks."
+    },
+    {
+      "type": "diagram",
+      "heading": "How a loaded voltage-drop test reveals a hidden kink",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "bat",
+            "label": "Battery post (start of side)",
+            "kind": "source"
+          },
+          {
+            "id": "kink",
+            "label": "Corroded lug or strap",
+            "kind": "part"
+          },
+          {
+            "id": "load",
+            "label": "Working starter or lamp",
+            "kind": "outlet"
+          },
+          {
+            "id": "meter",
+            "label": "DC volts across same side",
+            "kind": "sensor"
+          }
+        ],
+        "edges": [
+          {
+            "from": "bat",
+            "to": "kink",
+            "label": "Load current",
+            "kind": "power"
+          },
+          {
+            "from": "kink",
+            "to": "load",
+            "label": "Starved flow",
+            "kind": "power"
+          },
+          {
+            "from": "bat",
+            "to": "meter",
+            "label": "Probe A",
+            "kind": "signal"
+          },
+          {
+            "from": "kink",
+            "to": "meter",
+            "label": "Probe B",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "bat": "Place one probe on clean metal of the battery post itself.",
+          "kink": "One healthy strand fools ohms mode but fails under load.",
+          "load": "Circuit must be switched on and drawing normal current.",
+          "meter": "A healthy wire shows near zero; higher readings expose loss."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe setup and execution sequence for a voltage-drop check",
+      "items": [
+        "Verify the target circuit is ordinary low-voltage automotive lighting, charging, or earth cabling—never yellow airbag wiring, ignition coils, or orange high-voltage hybrid circuits.",
+        "Inspect probe insulation for nicks, confirm black lead is in COM and red lead is in the V/ohms jack, and select DC volts (never amps) before approaching the vehicle.",
+        "Test the meter briefly across the battery posts first to confirm realistic low-voltage operation and polarity orientation, then route leads safely clear of belts and fans.",
+        "Switch the load circuit ON (headlights, blower, or brief controlled crank by a helper) while touching probes strictly across one segment of the SAME wire side—positive-to-positive or negative-to-negative.",
+        "Compare the measured drop against your factory manual limit; if a high drop appears, narrow the probe spacing segment by segment until you pinpoint the exact corroded lug, fuse blade, or switch."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close overhead view of a handheld digital multimeter on a clean rubber workshop mat, dial clearly turned to direct-current voltage setting, black probe plugged into common socket and red probe into voltage socket, leads neat and undamaged, plain unmarked rubber surround.",
+            "alt": "Digital multimeter configured safely for direct-current voltage checks."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium view inside a cool parked engine bay showing gloved hands holding insulated red and black multimeter probe tips—one on the negative battery post and one on a bare clean metal engine bracket—with cables draped safely clear of pulleys and safety glasses worn.",
+            "alt": "Gloved hands performing a negative-side voltage-drop test safely clear of belts."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Why one intact strand fools a continuity test",
+      "picture": {
+        "brief": "Macro side-by-side comparison on a plain grey bench showing two stripped thick copper automotive battery cables: one bright clean full bundle of strands and one mostly dark corroded green-black bundle with just one shiny copper strand left intact, crisp daylight.",
+        "alt": "Healthy copper cable bundle beside a heavily corroded single-strand cable."
+      },
+      "caption": "A continuity meter needs barely any current, so a single surviving strand passes a beep test even though the cable chokes a starter motor under load."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using a high-impedance digital multimeter in DC volts mode for live low-voltage checks.",
+        "Testing resistance and continuity strictly after switching power off and isolating the circuit.",
+        "Checking voltage drop under real working load across one same-side cable or earth strap.",
+        "Staying strictly out of yellow SRS airbag harnesses, orange HV cables, and live ignition coils."
+      ],
+      "bad": [
+        "Leaving the red lead in the amps jack and touching both battery posts directly.",
+        "Switching to ohms mode on a live powered fuse or sensor circuit to trace faults.",
+        "Piercing wire insulation carelessly with sharp probes so water rots the copper later.",
+        "Trusting an unloaded continuity beep to prove a heavy battery cable can carry cranking load."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never connect a multimeter set to ohms, continuity, or current across a powered battery or live circuit: ohms mode risks inaccurate or damaged circuitry, and amps mode creates a dangerous short circuit that can shatter fuses or burn hands. Never probe yellow airbag (SRS) harnesses or orange hybrid/EV high-voltage systems—leave them solely to certified technicians."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "High-impedance meter",
+          "original": "High-impedance digital multimeter (DMM)",
+          "meaning": "A digital test meter that draws virtually zero current during voltage checks so it will not overload delicate computer sensor lines."
+        },
+        {
+          "term": "Voltage drop",
+          "original": "Loaded voltage drop",
+          "meaning": "Electrical pressure lost across a wire, connector, switch, or earth strap while real working current flows through the circuit."
+        },
+        {
+          "term": "COM jack",
+          "original": "Common (negative) meter port",
+          "meaning": "The socket where the black reference test lead stays plugged for almost all standard voltage and resistance measurements."
+        },
+        {
+          "term": "Back-probing",
+          "original": "Non-destructive back-probing",
+          "meaning": "Sliding a slim approved probe carefully behind a weather seal to contact a terminal without piercing wire insulation or spreading pins."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Keep the black lead in COM, put the red lead in the V/ohms jack, and use DC volts for live low-voltage tests—never probe live circuits on ohms or amps.",
+    "Digital high-impedance multimeters protect sensitive vehicle control modules far better than old bulb-style test lights.",
+    "An unloaded continuity beep can be fooled by a single surviving copper strand, whereas loaded voltage-drop testing exposes real bottlenecks instantly.",
+    "Compare measured drop values with the factory manual limit and never probe SRS airbag, ignition coil, or high-voltage hybrid circuits."
+  ],
+  "exercise": {
+    "title": "Rehearse meter setup and map a voltage-drop test on paper",
+    "steps": [
+      "Sit at a table with your multimeter (switched OFF first) and practise inspecting probe tips, insulation, and confirming which jack sockets hold the black lead and red lead for DC volts versus ohms.",
+      "Sketch a simple loop on paper: battery positive -> fuse -> switch -> headlight bulb -> earth strap -> battery negative, adding one circled 'corroded lug' on the earth strap.",
+      "Draw arrows showing exactly where Probe A and Probe B would touch to measure voltage drop across the earth strap while the bulb is switched ON.",
+      "Write a short explanation (four sentences) describing why switching off the bulb and using continuity mode could still pass that corroded strap."
+    ],
+    "doneWhen": "Your meter setup habits are rehearsed safely and your paper loop shows the exact probe placement and logic for catching a high-resistance earth strap.",
+    "safety": [
+      "Keep this exercise entirely on the tabletop and on paper; if testing a real low-voltage circuit later, keep leads clear of fans, belts, and hot manifolds.",
+      "Never switch a meter to amps across a power feed, and never probe yellow SRS connectors or orange high-voltage hybrid wiring."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why can a heavily corroded battery cable still pass a continuity beep test on a switched-off car?",
+      "options": [
+        "Corrosion conducts current as well as clean copper does",
+        "The beep only checks the cable's outer insulation",
+        "One intact strand passes the meter's tiny current",
+        "Continuity mode measures voltage, not the connection"
+      ],
+      "answer": 2,
+      "explanation": "Continuity mode sends only a tiny test signal, so even a single intact strand completes the beep while still failing completely under heavy starter current."
+    },
+    {
+      "id": "q2",
+      "question": "What happens if you accidentally leave the red lead plugged into the amps socket and touch both posts of a car starter battery?",
+      "options": [
+        "It makes a direct short that blows the meter fuse",
+        "It safely shows how much current the battery can give",
+        "It reads zero amps because the car is switched off",
+        "It still shows the battery voltage, only more slowly"
+      ],
+      "answer": 0,
+      "explanation": "A meter's amps input has almost zero resistance internally, so connecting it directly across battery voltage creates a violent short circuit."
+    },
+    {
+      "id": "q3",
+      "question": "Which rule applies before switching a digital multimeter to resistance (ohms) or continuity mode?",
+      "options": [
+        "De-energise and isolate the circuit completely from battery power",
+        "Turn headlights and cooling fans on so readings hold steady",
+        "Rev the engine briefly so charging voltage stabilises the display",
+        "Move the black test lead out of COM into the high-current socket"
+      ],
+      "answer": 0,
+      "explanation": "Resistance meters send their own tiny internal test voltage; live external voltage ruins the measurement and can damage both the meter and control modules."
+    },
+    {
+      "id": "q4",
+      "question": "To measure voltage drop across a suspect negative earth strap under load, where should the two probes contact while the load is ON?",
+      "options": [
+        "One probe on each battery post with the lights on",
+        "One probe on the positive post and one on engine metal",
+        "One probe on each end of the strap with everything off",
+        "One on the negative post, one on clean engine metal"
+      ],
+      "answer": 3,
+      "explanation": "Loaded voltage drop is checked strictly along the same side of the circuit; placing both probes across the suspect strap shows only the voltage wasted inside it."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you avoid piercing wire insulation with sharp probe tips during engine-bay testing?",
+      "options": [
+        "A snapped-off tip can short against the next wire",
+        "The hole lowers the voltage the meter will show",
+        "Piercing takes longer than unplugging the connector",
+        "Holes let moisture and salt in to corrode copper"
+      ],
+      "answer": 3,
+      "explanation": "Broken insulation invites road spray and humidity directly into the copper bundle, creating invisible green rot and future intermittent faults."
+    }
+  ]
+}
