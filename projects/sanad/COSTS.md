@@ -32,7 +32,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 20-five-industries-opus-parts | 4 | 6,245,000 | 136,000 | 0.00 | 0.00 | 111 | Duet credit |
 | 21-academy-full | 7 | 195,998,514 | 904,823 | 1.35 | 2.71 | 273 | DeepSeek API, Duet credit |
 | 21-word-list-fix | 3 | 5,905,000 | 126,000 | 0.00 | 0.00 | 88 | Duet credit |
-| 23-regional | 4 | 154,893,874 | 622,287 | 1.02 | 2.04 | 156 | DeepSeek API |
+| 23-regional | 5 | 155,543,874 | 652,287 | 1.02 | 2.04 | 201 | DeepSeek API, Duet credit |
 | 29-fix-library | 11 | 169,060,532 | 878,171 | 1.26 | 2.52 | 310 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -254,6 +254,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 21-word-list-fix | 1 |  | Opus helper (fix + 2 review fixes) | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~75 | ~5500000 | ~110000 |  | Duet credit |  | word list fixed, merged |
 | 21-word-list-fix | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~4 | ~200000 | ~8000 |  | Duet credit |  | changes-required |
 | 21-word-list-fix | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~9 | ~205000 | ~8000 |  | Duet credit |  | changes-required, fixed |
+| 23-regional | 1 |  | Opus reviewer | claude-opus-5-5 |  | 45 | ~650000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
 | 23-regional | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 12:32 UTC | 71 | 94991477 | 316936 | 0.5578 | DeepSeek API | 1.1156 | finished; checks FAILED |
 | 23-regional | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 13:45 UTC | 53 | 51661704 | 240679 | 0.3568 | DeepSeek API | 0.7137 | finished; checks FAILED |
 | 23-regional | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 15:00 UTC | 29 | 6326646 | 40197 | 0.0650 | DeepSeek API | 0.1300 | finished |

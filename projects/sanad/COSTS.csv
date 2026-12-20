@@ -202,6 +202,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 21-word-list-fix,1,,Opus helper (fix + 2 review fixes),claude-opus-5-5,2026-12-18 12:55 UTC (logged),~75,~5500000,~110000,,,Duet credit,,"word list fixed, merged",CLAUDE-RUNS.csv
 21-word-list-fix,1,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~4,~200000,~8000,,,Duet credit,,changes-required,CLAUDE-RUNS.csv
 21-word-list-fix,2,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~9,~205000,~8000,,,Duet credit,,"changes-required, fixed",CLAUDE-RUNS.csv
+23-regional,1,,Opus reviewer,claude-opus-5-5,,45,~650000,~30000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md
 23-regional,1,1,worker,deepseek/deepseek-flash,2026-12-18 12:32 UTC,71,94991477,316936,94429184,0.5578,DeepSeek API,1.1156,finished; checks FAILED,RUN.log
 23-regional,1,1,tester,deepseek/deepseek-flash,2026-12-18 13:45 UTC,53,51661704,240679,51270912,0.3568,DeepSeek API,0.7137,finished; checks FAILED,RUN.log
 23-regional,1,1,worker,deepseek/deepseek-flash,2026-12-18 15:00 UTC,29,6326646,40197,6177792,0.0650,DeepSeek API,0.1300,finished,RUN.log
