@@ -103,6 +103,9 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
    effect ("an overfilled washer reservoir" for a spongy clutch). The right answer is taught in the lesson, is not
    the longest or shortest in 3 or more questions of a lesson, and sits in at least three positions per lesson;
    Arabic options match the English. [31, 33]
+   The lesson checker (`scripts/academy/check.ts`, `npm run check`) now FAILS a lesson file whose right answers use
+   fewer than 3 positions or are the longest option in 3 or more questions, and warns when they are the shortest in 3
+   or more (owner, 20 December 2026). Run it before you finish.
 
 ## Added by reviews
 - Arabic words ending in ة change it to ت before an attached pronoun (مساعدة, مساعدته, مساعدتك): matching the bare word plus a suffix misses them. Normalise with the shared `normalizeSafetyText` and list the ت-forms with every pronoun (ك ه ها هم هن كم كما كن ي نا), with tests for each. [18]
