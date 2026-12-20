@@ -33,7 +33,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 21-academy-full | 13 | 198,073,514 | 966,823 | 1.35 | 2.71 | 377 | Claude (plan not recorded), DeepSeek API, Duet credit |
 | 21-word-list-fix | 3 | 5,905,000 | 126,000 | 0.00 | 0.00 | 88 | Duet credit |
 | 22-skills+24-global-search | 1 | 4,500,000 | 25,000 | 0.00 | 0.00 | 25 | Duet credit |
-| 23-regional | 6 | 161,543,874 | 752,287 | 1.02 | 2.04 | 266 | DeepSeek API, Duet credit |
+| 23-regional | 7 | 161,663,874 | 760,287 | 1.02 | 2.04 | 272 | DeepSeek API, Duet credit |
 | 29-fix-library | 11 | 169,060,532 | 878,171 | 1.26 | 2.52 | 310 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -267,6 +267,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 23-regional | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 13:45 UTC | 53 | 51661704 | 240679 | 0.3568 | DeepSeek API | 0.7137 | finished; checks FAILED |
 | 23-regional | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 15:00 UTC | 29 | 6326646 | 40197 | 0.0650 | DeepSeek API | 0.1300 | finished |
 | 23-regional | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 15:30 UTC | 3 | 1914047 | 24475 | 0.0403 | DeepSeek API | 0.0806 | finished |
+| 23-regional | 2 |  | Opus reviewer | claude-opus-5-5 |  | 6 | ~120000 | ~8000 |  | Duet credit |  | APPROVED |
 | 23-regional | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 04:48 | 65 | ~6000000 | ~100000 |  | Duet credit |  | fix of round 1, recorded as this round |
 | 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~250000 | ~6000 |  | Duet credit |  | CHANGES REQUIRED |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
