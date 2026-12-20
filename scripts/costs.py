@@ -190,8 +190,12 @@ def parse_log(text, task, rnd, source):
             pending.clear()
         elif m := re.match(r"Work by the reviewer of round (\d+).*Recorded: (\S+ \S+)", line):
             attempt = ""
-            new("Opus fixer", "claude-opus-5-5", m.group(2))
-            cur["paid_by"], cur["result"] = "Claude (plan not recorded)", f"fix of round {m.group(1)}, recorded as this round"
+            if "the review's own fix" in line:  # the owner's rule of 20 December 2026: tokens are on the review's row
+                new("Opus reviewer's own fix", "claude-opus-5-5", m.group(2))
+                cur["paid_by"], cur["result"] = "on the review's row", f"the round {m.group(1)} review's own fix, recorded as this round"
+            else:
+                new("Opus fixer", "claude-opus-5-5", m.group(2))
+                cur["paid_by"], cur["result"] = "Claude (plan not recorded)", f"fix of round {m.group(1)}, recorded as this round"
         elif line.startswith("Run usage:") and cur is not None and cur["role"] == "Opus fixer":
             fill_claude(cur, kv(line))
     close()
@@ -424,7 +428,7 @@ def add_tests(rows, pdir, repo):
                 continue
             rnd = rdir.name.split("-")[1]
             mine = [r for r in rows if r["task"] == tdir.name and r["round"] == rnd]
-            fixer = [r for r in mine if r["role"] == "Opus fixer"]
+            fixer = [r for r in mine if r["role"] in ("Opus fixer", "Opus reviewer's own fix")]
             workers = [r for r in mine if r["role"].startswith("worker")]
             testers = [r for r in mine if r["role"] in ("tester", "fresh tester")]
             if fixer:
