@@ -41,7 +41,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 20-five-industries-opus-parts | 4 | 6,245,000 | 136,000 | 0.00 | 0.00 | 111 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | 21-academy-full | 15 | 198,073,514 | 966,823 | 1.35 | 2.71 | 416 | 39 | 2050 | 15 | 44 | 0 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 21-word-list-fix | 3 | 5,905,000 | 126,000 | 0.00 | 0.00 | 88 | 0 | 0 | 0 | 0 | 0 | Duet credit |
-| 22-skills | 12 | 217,101,103 | 983,199 | 1.50 | 3.00 | 463 | 147 | 2 | 0 | 0 | 0 | DeepSeek API, GitHub Actions (free, public repo) |
+| 22-skills | 14 | 220,545,919 | 1,003,975 | 1.54 | 3.09 | 498 | 147 | 2 | 26 | 105 | 0 | DeepSeek API, GitHub Actions (free, public repo) |
 | 22-skills+24-global-search | 2 | 5,500,000 | 31,000 | 0.00 | 0.00 | 31 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | 23-regional | 11 | 161,708,874 | 764,287 | 1.02 | 2.04 | 310 | 37 | 2116 | 21 | 74 | 3 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 2.52 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
@@ -311,6 +311,8 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 22-skills | 1 | 2 | checks |  | 2026-12-20 13:31 UTC | 29 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
 | 22-skills | 1 | 2 (fresh pass) | fresh tester | deepseek/deepseek-flash | 2026-12-20 14:04 UTC | 38 | 0.2 |  | 28743613 | 140931 | 0.2143 | DeepSeek API | 0.4286 | finished; checks FAILED |
 | 22-skills | 1 | 2 (fresh pass) | checks |  | 2026-12-20 14:42 UTC | 30 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
+| 22-skills | 1 | 3 | worker | deepseek/deepseek-flash | 2026-12-20 15:13 UTC | 33 | 0.1 | 26 | 2720686 | 12081 | 0.0272 | DeepSeek API | 0.0544 | finished |
+| 22-skills | 1 | 3 | fresh tester | deepseek/deepseek-flash | 2026-12-20 15:47 UTC | 2 | 0.1 | 105 | 724130 | 8695 | 0.0155 | DeepSeek API | 0.0311 | finished |
 | 22-skills | 1 | 3 | checks |  | 2026-12-20 15:49 UTC | 30 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
 | 22-skills+24-global-search |  |  | Opus brief sharpening | claude-opus-5-5 | 2026-12-20 04:15 UTC (logged) | ~25 |  |  | ~4500000 | ~25000 |  | Duet credit |  | builder notes added to both BRIEF.md files |
 | 22-skills+24-global-search |  |  | Opus brief recheck after 21/23 merged | claude-opus-5-5 | 2026-12-20 05:36 UTC (logged) | ~6 |  |  | ~1000000 | ~6000 |  | Duet credit |  | recheck notes added to both BRIEF.md files |
