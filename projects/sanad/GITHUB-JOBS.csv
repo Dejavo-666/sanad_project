@@ -289,5 +289,10 @@ run_id,branch,job,created,started,completed,result,variant
 50645211968,cloud/sanad/64-lesson-pictures/r1-a2/start,checks,2026-12-20T16:09:53Z,2026-12-20T16:10:00Z,2026-12-20T16:37:37Z,success,full
 50645211968,cloud/sanad/64-lesson-pictures/r1-a2/start,publish,2026-12-20T16:37:37Z,2026-12-20T16:37:42Z,2026-12-20T16:37:53Z,success,
 50645211968,cloud/sanad/64-lesson-pictures/r1-a2/start,(run),2026-12-20T15:40:15Z,2026-12-20T15:40:15Z,2026-12-20T16:37:53Z,success,
-50655819045,cloud/sanad/24-global-search/r1/start,worker,2026-12-20T17:19:17Z,2026-12-20T17:19:24Z,,in_progress,
-50655819045,cloud/sanad/24-global-search/r1/start,(run),2026-12-20T17:19:16Z,2026-12-20T17:19:16Z,,in_progress,
+50655819045,cloud/sanad/24-global-search/r1/start,worker,2026-12-20T17:19:17Z,2026-12-20T17:19:24Z,2026-12-20T18:50:22Z,success,
+50655819045,cloud/sanad/24-global-search/r1/start,publish,2026-12-20T18:50:22Z,2026-12-20T18:50:29Z,2026-12-20T18:50:42Z,success,
+50655819045,cloud/sanad/24-global-search/r1/start,checks,2026-12-20T18:50:22Z,2026-12-20T18:50:22Z,2026-12-20T18:50:22Z,skipped,full
+50655819045,cloud/sanad/24-global-search/r1/start,tester,2026-12-20T18:50:22Z,2026-12-20T18:50:22Z,2026-12-20T18:50:22Z,skipped,
+50655819045,cloud/sanad/24-global-search/r1/start,(run),2026-12-20T17:19:16Z,2026-12-20T17:19:16Z,2026-12-20T18:50:42Z,success,
+50665618829,cloud/sanad/24-global-search/r1-a1/start,worker,2026-12-20T18:50:40Z,2026-12-20T18:50:45Z,,in_progress,
+50665618829,cloud/sanad/24-global-search/r1-a1/start,(run),2026-12-20T18:50:38Z,2026-12-20T18:50:38Z,,in_progress,
