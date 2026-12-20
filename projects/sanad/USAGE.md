@@ -109,6 +109,8 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 22-skills | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 20 Dec 15:13 | 15:49 | 36 | no Gemini | no Gemini | no Gemini | no Gemini | 64 r1 | ok |
 | 64-lesson-pictures | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 20 Dec 15:40 | 16:09 | 29 | no Gemini | no Gemini | no Gemini | no Gemini | 22 r1 | ok |
 | 22-skills | 2 | cloud reviewer (Claude) | reviewer fix | 20 Dec 16:44 | 16:44 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 64-lesson-pictures | 2 | cloud reviewer (Claude) | reviewer fix | 20 Dec 17:44 | 17:44 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 24-global-search | 1 |  | worker |  |  |  | no Gemini | no Gemini | no Gemini | no Gemini | none | not finished |
 
 ## Totals per task
 
@@ -140,6 +142,7 @@ so the column adds up to more than the real total.
 | 21-academy-full | 0 | 0 | 0% | 4 |
 | 22-skills | 0 | 0 | 0% | 2 |
 | 23-regional | 0 | 0 | 0% | 3 |
+| 24-global-search | 0 | 0 | 0% | 1 |
 | 29-fix-library | 0 | 0 | 0% | 2 |
 | 30-lessons-automotive-1-2 | 3 | 72 | 31% | 1 |
 | 32-lessons-plumbing-1-2 | 4 | 79 | 30% | 1 |
@@ -148,7 +151,7 @@ so the column adds up to more than the real total.
 | 61-font-choice | 0 | 0 | 0% | 3 |
 | 62-lesson-media | 0 | 0 | 0% | 2 |
 | 63-lesson-editor | 0 | 0 | 0% | 2 |
-| 64-lesson-pictures | 0 | 0 | 0% | 1 |
+| 64-lesson-pictures | 0 | 0 | 0% | 2 |
 | 65-lesson-picture-slots | 0 | 0 | 0% | 1 |
 
 ## OpenCode tokens per task

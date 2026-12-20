@@ -1,8 +1,8 @@
-STATUS="changes"
-ROUND=1
+STATUS="conflict"
+ROUND=2
 FAILED_REVIEWS=1
 TASK_WORKER="opencode"
 TASK_MODEL="deepseek/deepseek-flash"
-COMMIT="25722e2"
+COMMIT="befa988"
 PID=""
-UPDATED="2026-12-20 17:00"
+UPDATED="2026-12-20 17:48"
