@@ -216,6 +216,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 23-regional,1,1,tester,deepseek/deepseek-flash,2026-12-18 15:30 UTC,3,1914047,24475,1778816,0.0403,DeepSeek API,0.0806,finished,RUN.log
 23-regional,2,,Opus reviewer,claude-opus-5-5,,6,~120000,~8000,,,Duet credit,,APPROVED,REVIEW.md
 23-regional,2,,Opus fixer,claude-opus-5-5,2026-12-20 04:48,65,~6000000,~100000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log
+23-regional,3,,Opus fixer,claude-opus-5-5,2026-12-20 05:21,,,,,,Claude (plan not recorded),,"fix of round 2, recorded as this round",RUN.log
 29-fix-library,1,,Opus reviewer,claude-opus-5-5,,~12,~250000,~6000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:47 UTC,90,86799898,264513,86339328,0.4868,DeepSeek API,0.9736,stopped (exit code 124),RUN.log
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 21:18 UTC,30,24014851,130899,23779456,0.1852,DeepSeek API,0.3704,finished; checks FAILED,RUN.log
