@@ -15,7 +15,7 @@
     {
       "type": "text",
       "heading": "Separating safe owner-level checks from accredited high-voltage technician work",
-      "body": "Routine owner care on a hybrid or electric vehicle stays strictly outside orange-marked hardware: reading tyre pressures and tread depth, inspecting wiper blades, checking exterior lamps, filling windscreen washer fluid, and viewing translucent coolant or brake-fluid reservoirs from outside without opening HV shields. Some hybrids even require a separate inverter-coolant reservoir check using a specific manufacturer fluid—always read the manual first and stop if caps warn against owner opening.\n\nAnything involving the traction battery, service disconnect plug, orange cables, inverter cooling loops inside the housing, electric A/C compressor, or HV isolation testing belongs solely to accredited high-voltage technicians wearing certified insulated gloves, face shields, rated insulated tools, and live-dead-live testing gear following exact factory lock-out procedures. Do not jump-start other cars from an EV or hybrid without reading its dedicated handbook page first."
+      "body": "Routine owner care on a hybrid or electric vehicle stays strictly outside orange-marked hardware: reading tyre pressures and tread depth, inspecting wiper blades, checking exterior lamps, filling windscreen washer fluid, and viewing translucent coolant or brake-fluid reservoirs from outside without opening HV shields. Some hybrids even require a separate inverter-coolant reservoir check using a specific manufacturer fluid—always read the manual first and stop if caps warn against owner opening.\n\nAnything involving the traction battery, service disconnect plug, orange cables, inverter cooling loops inside the housing, electric A/C compressor, or HV isolation testing belongs solely to accredited high-voltage technicians wearing certified insulated gloves, face shields, rated insulated tools, and live-dead-live testing gear following exact factory lock-out procedures. Do not jump-start another car from an EV or hybrid without reading its dedicated handbook page first: many makers forbid it, because the small DC converter that charges the low-voltage battery cannot take the heavy current another car's starter draws."
     },
     {
       "type": "diagram",
@@ -110,7 +110,7 @@
     },
     {
       "type": "warning",
-      "body": "High-voltage hybrid and electric systems can electrocute instantly or start severe thermal-runaway fires even when silent and turned off. NEVER touch, probe, open, or wash orange cables, inverters, electric A/C compressors, or traction battery packs. After a crash, deep water entry, hissing sound, or burning smell from beneath the floor, move everyone far away and call emergency services immediately."
+      "body": "High-voltage hybrid and electric systems can electrocute instantly or start severe thermal-runaway fires even when silent and turned off. NEVER touch, probe, open, or wash orange cables, inverters, electric A/C compressors, or traction battery packs. After a crash, deep water entry, hissing sound, or burning smell from beneath the floor, move everyone far away and call emergency services immediately. Never tow it with the drive wheels turning on the ground—moving wheels can generate dangerous voltage; follow the maker's towing instructions, which usually call for a flatbed."
     },
     {
       "type": "terms",
@@ -164,9 +164,9 @@
       "question": "Why does a hybrid or electric car remain a severe shock hazard even when silent and parked with its starter key switched off?",
       "options": [
         "Packs and inverter capacitors retain lethal charge",
-        "Regenerative brakes pulse voltage into door frames",
-        "High-voltage coolant turns conductive once cooled",
-        "Low-voltage cells step up automatically when parked"
+        "Regenerative brakes keep charging it while parked",
+        "Orange cables store static from the last drive",
+        "The small low-voltage battery steps up when off"
       ],
       "answer": 0,
       "explanation": "Orange HV packs and power-electronics capacitors remain hazardous without accredited isolation and verified discharge waits."
@@ -175,10 +175,10 @@
       "id": "q2",
       "question": "Which exterior colour universally marks hybrid and electric vehicle high-voltage cabling and connectors?",
       "options": [
-        "Bright blue corrugated sleeves along fuel lines",
+        "Bright blue corrugated sleeves along the floor",
         "Bright orange conduit and sealed orange plugs",
-        "Yellow ribbed looms beside under-seat frames",
-        "White braided jackets near radiator hoses"
+        "Yellow ribbed looms with yellow locking plugs",
+        "Red-and-black cables like a set of jump leads"
       ],
       "answer": 1,
       "explanation": "Bright safety orange identifies lethal HV traction wiring universally so owners and emergency crews recognise no-go zones instantly."
@@ -211,10 +211,10 @@
       "id": "q5",
       "question": "Why should you read the vehicle handbook before attempting to jump-start another car using a hybrid or EV?",
       "options": [
-        "DC converters dislike heavy donor jump currents",
-        "Jump cables reset high-voltage cell balancing",
-        "EVs lack ordinary low-voltage fuses completely",
-        "Donor loads trigger permanent airbag warning locks"
+        "Its small DC converter cannot take jump current",
+        "Its main pack would drain fully into the other car",
+        "Jump leads must clip onto its orange cables instead",
+        "Its battery sits under the floor, out of reach"
       ],
       "answer": 0,
       "explanation": "Hybrid DC-to-DC converters supply low-voltage systems instead of a heavy alternator and can be damaged instantly by improper jump-starting."

@@ -191,10 +191,10 @@
       "id": "q1",
       "question": "Why do manufacturers schedule brake-fluid replacement by elapsed time even when a car drives very few kilometres each year?",
       "options": [
-        "Pad dust migrates steadily up inside the master cylinder",
-        "Steel pipes contract and squeeze old fluid past seals",
-        "Unused calipers wear faster while parked in dry weather",
-        "Glycol fluid absorbs moisture, lowering its boiling point"
+        "Fluid slowly evaporates from the reservoir when parked",
+        "Fluid thickens with age and makes the pedal heavy",
+        "Its additives wear out, so pads grip less over time",
+        "The fluid absorbs moisture, lowering its boiling point"
       ],
       "answer": 3,
       "explanation": "Because brake fluid is hygroscopic, moisture enters gradually even during light use, raising both vapour-lock and internal corrosion risks."
@@ -203,10 +203,10 @@
       "id": "q2",
       "question": "What happens during an emergency stop if absorbed water boils inside a very hot brake caliper?",
       "options": [
-        "The pedal turns rock-hard and locks the wheel steering",
-        "Rear parking cables engage automatically on steep hills",
-        "Vapour compresses easily, turning the pedal soft",
-        "The ABS module cuts hydraulic supply to the rear axle"
+        "The pedal turns rock-hard and the wheels lock",
+        "The ABS light comes on but braking stays normal",
+        "Vapour compresses, so the pedal turns soft",
+        "Brakes grab harder because hot fluid expands"
       ],
       "answer": 2,
       "explanation": "Liquids cannot compress, whereas gas bubbles compress readily—causing severe pedal travel and dangerous loss of stopping force."
@@ -227,9 +227,9 @@
       "id": "q4",
       "question": "Why can air trapped inside an ABS hydraulic modulator often defeat ordinary manual pedal bleeding?",
       "options": [
-        "ABS speed sensors drain reservoir fluid automatically",
-        "Flexible hoses stiffen tightly during slow manual pushes",
-        "Thick aged fluid refuses to move through steel pipes cold",
+        "ABS units use a separate fluid that resists bleeding",
+        "Air only leaves after the car is driven a long way",
+        "Pedal pushes are too slow to move fluid in ABS units",
         "Internal valves trap air until cycled by a scanner"
       ],
       "answer": 3,
@@ -239,10 +239,10 @@
       "id": "q5",
       "question": "Looking through the closed brake-fluid reservoir wall, you notice the level dropped halfway since last year, with no wet leaks around any wheel. What should you check before topping up?",
       "options": [
-        "Whether the coolant reservoir level dropped too far down",
-        "Whether worn brake pads extended pistons further outward",
-        "Whether power-steering hoses show dampness near the rack",
-        "Whether wheel-alignment toe drifted after hitting a kerb"
+        "Whether the fluid evaporated during hot weather",
+        "Whether worn pads pushed the pistons further out",
+        "Whether the reservoir cap seal has shrunk",
+        "Whether the fluid colour has darkened with age"
       ],
       "answer": 1,
       "explanation": "As brake pads thin, caliper pistons stay further out and hold more fluid in the lines; topping up blindly hides wear and can overflow during pad service."

@@ -185,10 +185,10 @@
       "id": "q1",
       "question": "Why can a heavily corroded battery cable still pass a continuity beep test on a switched-off car?",
       "options": [
-        "Corrosion turns into an insulator only when the engine oil warms up",
-        "The beep checks for magnetic pull instead of true copper conduction",
-        "One unbroken thin strand carries enough tiny meter current to beep",
-        "Digital meters ignore negative-side faults inside braided earth lugs"
+        "Corrosion conducts current as well as clean copper does",
+        "The beep only checks the cable's outer insulation",
+        "One intact strand passes the meter's tiny current",
+        "Continuity mode measures voltage, not the connection"
       ],
       "answer": 2,
       "explanation": "Continuity mode sends only a tiny test signal, so even a single intact strand completes the beep while still failing completely under heavy starter current."
@@ -197,10 +197,10 @@
       "id": "q2",
       "question": "What happens if you accidentally leave the red lead plugged into the amps socket and touch both posts of a car starter battery?",
       "options": [
-        "It creates a direct short circuit that blows the meter fuse harshly",
-        "It displays the exact battery reserve capacity without any sparking",
-        "It safely checks alternator ripple while the engine stays switched off",
-        "It discharges static electricity harmlessly through the COM socket"
+        "It makes a direct short that blows the meter fuse",
+        "It safely shows how much current the battery can give",
+        "It reads zero amps because the car is switched off",
+        "It still shows the battery voltage, only more slowly"
       ],
       "answer": 0,
       "explanation": "A meter's amps input has almost zero resistance internally, so connecting it directly across battery voltage creates a violent short circuit."
@@ -221,10 +221,10 @@
       "id": "q4",
       "question": "To measure voltage drop across a suspect negative earth strap under load, where should the two probes contact while the load is ON?",
       "options": [
-        "One probe on the positive post and one inside the fuse-box relay",
-        "Both probes clamped together on the clean headlight glass housing",
-        "One probe on the negative fuse and one near the rear fuel cap",
-        "One probe on the negative battery post and one on bare engine metal"
+        "One probe on each battery post with the lights on",
+        "One probe on the positive post and one on engine metal",
+        "One probe on each end of the strap with everything off",
+        "One on the negative post, one on clean engine metal"
       ],
       "answer": 3,
       "explanation": "Loaded voltage drop is checked strictly along the same side of the circuit; placing both probes across the suspect strap shows only the voltage wasted inside it."
@@ -233,10 +233,10 @@
       "id": "q5",
       "question": "Why should you avoid piercing wire insulation with sharp probe tips during engine-bay testing?",
       "options": [
-        "Punctures raise the wire's resistance permanently inside fuse charts",
-        "Pierced outer jackets void headlight bulb warranties immediately",
-        "Sharp metal tips discharge engine oil seals along the cylinder block",
-        "Small holes let moisture and salt wick in and corrode copper strands"
+        "A snapped-off tip can short against the next wire",
+        "The hole lowers the voltage the meter will show",
+        "Piercing takes longer than unplugging the connector",
+        "Holes let moisture and salt in to corrode copper"
       ],
       "answer": 3,
       "explanation": "Broken insulation invites road spray and humidity directly into the copper bundle, creating invisible green rot and future intermittent faults."

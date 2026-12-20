@@ -192,9 +192,9 @@
       "question": "Why are CAN High and CAN Low wires twisted tightly together throughout a vehicle wiring harness?",
       "options": [
         "Both wires cancel stray noise equally for clean data",
-        "Double strands carry heavy starter current smoothly",
-        "Twists prevent water wicking along connector seals",
-        "Pairs allow headlights to skip fuse-box relays"
+        "Twisting makes the pair stronger against snapping",
+        "Twisting keeps the pair shorter and lighter to route",
+        "The twist shows technicians which wires carry data"
       ],
       "answer": 0,
       "explanation": "Twisting ensures electromagnetic noise hits both wires identically, letting receiver circuits reject noise cleanly by comparing the pair."
@@ -203,10 +203,10 @@
       "id": "q2",
       "question": "Engine, cluster, steering, and gearbox modules ALL report losing communication with the ABS unit, and ABS does not reply to the scanner. What should be checked first?",
       "options": [
-        "Replace the engine, cluster, and gearbox units",
+        "Replace the ABS module, since it does not reply",
         "Check ABS fuses, power feeds, earths, and plug",
-        "Reset all steering-angle sensors before scanning",
-        "Clear every U-code before reviewing any fuse map"
+        "Replace the engine module, which reported first",
+        "Clear all U-codes and watch which ones return"
       ],
       "answer": 1,
       "explanation": "When every listener misses the same silent module, that single module almost always lacks power, earth, or a clean plug connection."
@@ -215,10 +215,10 @@
       "id": "q3",
       "question": "What role do the terminating resistors placed at opposite ends of a CAN-bus backbone perform?",
       "options": [
-        "They trickle-charge the battery during sleep mode",
-        "They supply steady low voltage to sensor grounds",
+        "They limit current so a short cannot burn the wires",
+        "They lower the voltage for slower, older modules",
         "They absorb pulses so digital echoes do not distort",
-        "They act as backup fuses if looms overheat badly"
+        "They mark each end so scanners find the network"
       ],
       "answer": 2,
       "explanation": "Proper termination prevents high-speed signals from reflecting back along the twisted pair and corrupting digital communication."
@@ -227,9 +227,9 @@
       "id": "q4",
       "question": "Which environmental issue hidden inside a car cabin frequently sparks a sudden wave of unrelated network codes?",
       "options": [
-        "Slight voltage ripple from a tired wiper motor",
-        "Mild carbon soot inside the rear exhaust pipe",
-        "Old brake fluid absorbing moisture inside lines",
+        "Sun heat building up on the dashboard top",
+        "Static from seat fabric on dry winter days",
+        "Strong radio signals near tall transmitter masts",
         "Water soaking low footwell junction connectors"
       ],
       "answer": 3,
@@ -239,10 +239,10 @@
       "id": "q5",
       "question": "What makes saving a full-vehicle topology scan essential BEFORE clearing a wall of lost-communication alerts?",
       "options": [
-        "Cleared codes erase static ABS sensor tone rings",
+        "Modules refuse to clear codes until it is saved",
         "It shows which single module dropped off the bus",
-        "Deleting history alters engine idle speed targets",
-        "Unprinted codes block alternator voltage testing"
+        "It proves every module needs a software update",
+        "The workshop needs it to order replacement parts"
       ],
       "answer": 1,
       "explanation": "Keeping the original map pinpoints which modules replied and which dropped offline—turning twenty alerts into one targeted starting point."

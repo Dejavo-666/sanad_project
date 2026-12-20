@@ -192,9 +192,9 @@
       "question": "On a warmed-up engine running cleanly in live data, how should a healthy downstream oxygen sensor behave compared with a switching upstream sensor?",
       "options": [
         "Steadier and flatter than the busy upstream trace",
-        "Mirroring every upstream peak twice as rapidly",
-        "Staying completely flat at zero after warm-up",
-        "Switching high and low whenever the fan cycles"
+        "Switching just as busily as the upstream trace",
+        "Sitting flat at zero once the engine is warm",
+        "Swinging wider than upstream as trims change"
       ],
       "answer": 0,
       "explanation": "A healthy converter stores and releases oxygen as it cleans exhaust gases, smoothing out the rapid oscillations entering from the engine."
@@ -203,7 +203,7 @@
       "id": "q2",
       "question": "A car shows both an occasional cylinder misfire code and a catalytic-efficiency code. What must be repaired first?",
       "options": [
-        "Install a larger muffler to lower tailpipe heat",
+        "Fit the new converter first, then chase the misfire",
         "Fit an exhaust spacer to shift sensor readings",
         "Swap the downstream sensor to silence the lamp",
         "Fix the root misfire before fitting a converter"
@@ -215,10 +215,10 @@
       "id": "q3",
       "question": "How can a small crack or leaking gasket ahead of the upstream oxygen sensor mislead engine fueling?",
       "options": [
-        "It cools the ceramic core so exhaust stays quieter",
-        "It blocks fuel trim adjustments during idle runs",
-        "It pulls outside air in, skewing readings lean",
-        "It builds excess back-pressure ahead of valves"
+        "It lets exhaust out, so readings skew rich",
+        "It cools the sensor until it stops reading",
+        "It pulls air in, so readings skew lean",
+        "It only adds noise; the readings stay true"
       ],
       "answer": 2,
       "explanation": "Outside oxygen entering before the sensor tricks the computer into believing the mixture is lean, prompting extra fuel delivery that hurts economy and catalyst life."
@@ -227,9 +227,9 @@
       "id": "q4",
       "question": "Besides unburnt fuel from misfires, which two chronic internal leaks poison or coat a catalytic converter?",
       "options": [
-        "Washer-fluid spray and alternator belt rubber dust",
-        "Exhaust condensation and brief morning cold steam",
-        "Minor air-filter dust and wheel-rim brake debris",
+        "Rain water and road salt splashed from below",
+        "Fuel additives and cleaners from the tank",
+        "Exhaust condensation and cold-start steam",
         "Burning engine oil and internal coolant leaks"
       ],
       "answer": 3,
@@ -239,10 +239,10 @@
       "id": "q5",
       "question": "Why must nobody park a car suffering an active severe misfire over tall dry grass?",
       "options": [
-        "Tall grass fouls the rear oxygen sensor threads",
+        "Grass stems can tangle in the exhaust hangers",
         "An overheating converter can ignite dry grass",
-        "Dry stems crack cold exhaust flex-pipe seams",
-        "Moisture under the car disables fuel injectors"
+        "Dry grass can block the tailpipe and stall it",
+        "Exhaust fumes kill the grass under the car"
       ],
       "answer": 1,
       "explanation": "Raw fuel burning inside a converter can heat its metal shell to extreme glowing temperatures capable of starting fires underneath the car."

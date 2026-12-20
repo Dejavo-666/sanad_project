@@ -208,10 +208,10 @@
       "id": "q2",
       "question": "Why should you photograph or save freeze-frame data before clearing trouble codes on a customer or family car?",
       "options": [
-        "It unlocks hidden chassis coding menus inside the scan tool",
-        "It resets the oxygen-sensor heater resistance to factory zero",
+        "Workshops cannot read any codes without it",
+        "Clearing codes is blocked until it is saved",
         "It keeps the exact conditions when the fault set",
-        "It slows live-data refresh rates so older readers show numbers"
+        "It names the exact part that must be replaced"
       ],
       "answer": 2,
       "explanation": "Freeze-frame snapshots show load, coolant state, and trim values at the moment the code occurred; clearing memory wipes those clues and resets readiness monitors."
@@ -246,7 +246,7 @@
       "options": [
         "Clear the code quickly and cruise home to reset the monitors",
         "Keep driving gently until your next scheduled oil appointment",
-        "Stop driving safely to protect the catalytic converter from heat",
+        "Stop driving safely to protect the converter from heat",
         "Disconnect the negative terminal briefly so the miss resets"
       ],
       "answer": 2,

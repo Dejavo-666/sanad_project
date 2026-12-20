@@ -166,9 +166,9 @@
       "question": "What immediate physical hazard occurs if someone depresses an automotive A/C service valve with a key to see if gas remains?",
       "options": [
         "Escaping liquid flashes freezing cold, causing frostbite",
-        "Compressed compressor oil blows out as hot steam",
-        "Sudden drop shatters the aluminium evaporator core",
-        "Released air draws engine coolant into A/C hoses"
+        "Nothing happens while the engine and A/C are off",
+        "Only a harmless puff of cool air leaves the valve",
+        "Gas seeps out slowly, so the only cost is a recharge"
       ],
       "answer": 0,
       "explanation": "Liquid refrigerant under pressure boils rapidly upon release, plunging below freezing and causing severe eye or skin burns."
@@ -177,10 +177,10 @@
       "id": "q2",
       "question": "Which completely safe clue suggests a cabin cooling complaint may come from an airflow or flap fault rather than lost refrigerant?",
       "options": [
-        "Engine coolant gauge running slightly warm in traffic",
+        "Every vent blows equally mild air on all fan speeds",
         "Cold air on left vents while right vents blow warm",
-        "Soft humming heard near the front belt tensioner",
-        "Condensation dripping clean water under the car"
+        "A brief hiss under the dash right after switching off",
+        "Cooling fades only after a long motorway drive"
       ],
       "answer": 1,
       "explanation": "Split left-right temperatures on dual-zone systems often point to an interior blend-door actuator flap rather than an empty sealed gas loop."
@@ -189,10 +189,10 @@
       "id": "q3",
       "question": "Why do workshops warn owners against pouring disposable top-up cans containing stop-leak additives into an A/C loop?",
       "options": [
-        "Stop-leak eats through exterior rubber belt ribs",
-        "Sealant lowers cabin blower fan top motor speed",
+        "Cans hold too little gas to cool a cabin properly",
+        "Workshops only want to keep the recharge business",
         "Stop-leak clogs valves and harms recovery machines",
-        "Additives force condenser fans to run continuously"
+        "The additives work only with the newest gas types"
       ],
       "answer": 2,
       "explanation": "Moisture-activated stop-leak hardens inside expansion valves, condensers, and expensive professional recovery machines."
@@ -201,9 +201,9 @@
       "id": "q4",
       "question": "Which visual clue on a closed aluminium A/C pipe joint helps a licensed workshop pinpoint a slow leak cleanly?",
       "options": [
-        "Dry road dust gathered smoothly along plastic ducts",
-        "Clear water drips beneath the passenger firewall",
-        "Light surface corrosion on exterior bracket bolts",
+        "White frost forming on the pipe while parked overnight",
+        "Water dripping under the car after the A/C has run",
+        "A faint sweet smell coming out of the cabin vents",
         "Oily gritty residue collected around a pipe seam"
       ],
       "answer": 3,
@@ -214,9 +214,9 @@
       "question": "Why do electric A/C compressors on hybrid and electric cars carry an extra severe safety requirement?",
       "options": [
         "They run at lethal high voltage with special oil",
-        "They vent excess pressure beside the cabin filter",
-        "They share cooling loops with rear brake lines",
-        "They require manual bleeding with ordinary gauges"
+        "They spin faster, so their drive belts snap sooner",
+        "They hold far more refrigerant than petrol cars do",
+        "They use water instead of refrigerant to cool"
       ],
       "answer": 0,
       "explanation": "Hybrid and EV compressors use high-voltage propulsion electricity and dedicated non-conductive oils; wrong service contaminates isolation."

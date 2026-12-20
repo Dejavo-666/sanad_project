@@ -1,7 +1,10 @@
 {
   "minutes": 15,
   "recap": "In the factory manuals lesson, you learned to match procedures to exact VIN, engine variant, and build date details and obey tightening sequences and single-use fastener notices. Those disciplined steps matter twice as much when written down cleanly. Now you will record parts, measurements, and test results systematically so recurring faults are solved quickly—and prepare crisp hand-off notes for specialist workshops.",
-  "objectiveBlocks": [0, 1],
+  "objectiveBlocks": [
+    0,
+    1
+  ],
   "intro": "Ask a veteran mechanic what cuts diagnostic bills in half and the answer is rarely a magic scanner—it is an honest, structured history. When an intermittent rattle or slow coolant loss returns six months later, nobody remembers which brand of oil, which sensor brand, or what voltage drop was recorded last time. Clean records protect your wallet, your vehicle's resale value, and every technician who touches it next.",
   "blocks": [
     {
@@ -21,10 +24,26 @@
         "type": "section",
         "direction": "top_to_bottom",
         "layers": [
-          { "id": "when", "label": "Date, odometer, and driving symptom", "thickness": "thin" },
-          { "id": "data", "label": "Codes, freeze-frame & measurements", "thickness": "medium" },
-          { "id": "parts", "label": "Part codes, specs & single-use items", "thickness": "medium" },
-          { "id": "verify", "label": "Post-work check & hand-off notes", "thickness": "thick" }
+          {
+            "id": "when",
+            "label": "Date, odometer, and driving symptom",
+            "thickness": "thin"
+          },
+          {
+            "id": "data",
+            "label": "Codes, freeze-frame & measurements",
+            "thickness": "medium"
+          },
+          {
+            "id": "parts",
+            "label": "Part codes, specs & single-use items",
+            "thickness": "medium"
+          },
+          {
+            "id": "verify",
+            "label": "Post-work check & hand-off notes",
+            "thickness": "thick"
+          }
         ],
         "notes": {
           "when": "Context matters: cold start, highway climb, or wet weather.",
@@ -45,8 +64,20 @@
         "File a copy in the vehicle binder alongside the workshop's final invoice and post-repair measurements so future trends stay visible across years."
       ],
       "pictures": [
-        { "step": 1, "picture": { "brief": "Overhead daylight flat-lay on a wooden desk showing an open clean service binder with blank lined sheets, a black pen, paper receipts clipped neatly together, and a smartphone laid face down, plain unmarked pages.", "alt": "Service binder, receipts, pen, and blank sheets arranged neatly on a desk." } },
-        { "step": 4, "picture": { "brief": "Medium workshop reception scene showing a car owner handing a neat folded folder of maintenance records across a clean counter to a technician holding a clipboard, bright neutral office light, friendly handoff posture.", "alt": "Car owner handing organised maintenance records to a workshop technician." } }
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Overhead daylight flat-lay on a wooden desk showing an open clean service binder with blank lined sheets, a black pen, paper receipts clipped neatly together, and a smartphone laid face down, plain unmarked pages.",
+            "alt": "Service binder, receipts, pen, and blank sheets arranged neatly on a desk."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium workshop reception scene showing a car owner handing a neat folded folder of maintenance records across a clean counter to a technician holding a clipboard, bright neutral office light, friendly handoff posture.",
+            "alt": "Car owner handing organised maintenance records to a workshop technician."
+          }
+        }
       ]
     },
     {
@@ -128,10 +159,10 @@
       "id": "q1",
       "question": "Which service-log entry helps a future mechanic most when tracking a subtle recurring misfire?",
       "options": [
-        "Date, odometer, exact weather/load symptom, raw codes, and part specs",
-        "A brief single line stating 'engine tuned smoothly on Tuesday morning'",
-        "A receipt total without listing which plugs, oil grade, or brand ran",
-        "A note declaring 'cleared warning light until next inspection arrives'"
+        "Date, mileage, conditions, raw codes, and part specs",
+        "The full name and phone number of every mechanic involved",
+        "A detailed list of every part brand fitted since new",
+        "The mechanic's best guess at the cause, written in full"
       ],
       "answer": 0,
       "explanation": "Complete entries capture conditions, measurements, and exact specs so recurring faults or bad replacement batches stand out quickly."
@@ -140,10 +171,10 @@
       "id": "q2",
       "question": "Why should you hand over a vehicle to a specialist workshop WITHOUT erasing stored trouble codes beforehand?",
       "options": [
-        "Workshops cannot read charging voltage once fault codes disappear",
-        "Erasing wipes freeze-frame clues and resets diagnostic readiness data",
-        "Cleared codes automatically disable power steering during test drives",
-        "Deleting history locks the glovebox diagnostic socket until dealer reset"
+        "Workshops charge extra to read codes that were erased",
+        "Erasing wipes freeze-frame clues and readiness data",
+        "Cleared codes always return within a minute anyway",
+        "Erasing codes voids the vehicle's remaining warranty"
       ],
       "answer": 1,
       "explanation": "Raw codes and freeze-frame snapshots reveal exact conditions at the instant of failure—saving hours of trying to recreate intermittent faults."
@@ -164,10 +195,10 @@
       "id": "q4",
       "question": "How does trend tracking across multiple dated records catch hidden automotive faults early?",
       "options": [
-        "It raises cold battery cranking power throughout harsh winter frost",
-        "It predicts exact petrol station prices across local city districts",
-        "It eliminates the need for periodic brake-fluid renewal schedules",
-        "Small gradual drops in coolant, oil, or tread show up clearly over time"
+        "The car's computer reads the records and predicts failures",
+        "Each dated entry resets the dashboard service reminder",
+        "Workshops can only find faults already listed in records",
+        "Slow drops in coolant, oil, or tread show up over time"
       ],
       "answer": 3,
       "explanation": "Comparing baseline values across months exposes tiny leaks, alignment shifts, or ageing batteries long before sudden failure occurs."
@@ -176,10 +207,10 @@
       "id": "q5",
       "question": "Why should vehicle records containing full VIN numbers stay out of public internet forum posts?",
       "options": [
-        "Posting VINs publicly erases electronic airbag calibration settings",
-        "They reveal private ownership identity details best kept offline",
-        "Manufacturers cancel tyre warranties whenever VIN digits appear online",
-        "Forum software corrupts metric torque conversions linked to VIN text"
+        "Forums delete any post that contains VIN digits",
+        "It exposes private ownership details to strangers",
+        "Strangers can start the car remotely using its VIN",
+        "Posting a VIN cancels the car's recall coverage"
       ],
       "answer": 1,
       "explanation": "Share full VINs only privately with trusted workshops or parts counters to protect personal privacy and vehicle security."

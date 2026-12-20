@@ -160,9 +160,9 @@
       "question": "While accelerating steadily, engine revs briefly jump upwards between second and third gear before the next gear engages with a slight thump. What is this symptom called?",
       "options": [
         "Shift flare from slipping hand-off or pressure lag",
-        "Hydraulic drag from air in a clutch master unit",
-        "Driveline whine from low rear differential oil",
-        "Overrun braking caused by a sticky throttle flap"
+        "Delayed engagement from low fluid when cold",
+        "Torque-converter shudder from aged fluid",
+        "Normal kickdown as the gearbox picks a lower gear"
       ],
       "answer": 0,
       "explanation": "Shift flare means the outgoing clutch released slightly before the incoming clutch grabbed firmly—pointing toward fluid, solenoid, or pack wear."
@@ -171,10 +171,10 @@
       "id": "q2",
       "question": "Why can pouring a 'universal' automatic transmission oil into a modern CVT or dual-clutch gearbox cause immediate damage?",
       "options": [
-        "Universal oils thicken solidly inside cooler lines",
+        "Universal oil is thicker, so the pump overheats",
         "Wrong friction chemistry ruins clutches and valves",
-        "Generic fluid raises exhaust back-pressure sharply",
-        "CVT chains corrode faster when cooled properly"
+        "Mixing brands makes the fluid change colour and foam",
+        "Generic fluid lacks the red dye the sensors read"
       ],
       "answer": 1,
       "explanation": "Friction modifiers differ sharply between conventional torque-converter units, wet dual clutches, and CVT steel push-belts; wrong fluid destroys grip and valves."
@@ -183,10 +183,10 @@
       "id": "q3",
       "question": "Why do workshops read live transmission-fluid temperature with a scan tool before opening a sealed gearbox overflow plug?",
       "options": [
-        "Hot oil clears stored transmission solenoid codes",
-        "Scanners align shift-fork sensors during draining",
+        "Hot fluid drains faster, so the job finishes sooner",
+        "The gearbox computer locks the plug until it is hot",
         "Fluid expands with heat, shifting true full level",
-        "Cold fluid locks overdrive clutches permanently"
+        "Cold fluid is too thick to show any level at all"
       ],
       "answer": 2,
       "explanation": "Automatic fluid changes volume noticeably across temperature; setting level too hot leaves it low when cold, and too cold causes overfilling."
@@ -195,9 +195,9 @@
       "id": "q4",
       "question": "Which problem outside the gearbox itself can closely mimic torque-converter shudder during gentle highway cruising?",
       "options": [
-        "Worn front control-arm bushes over small ripples",
-        "Slightly low cold tyre pressure on one rear wheel",
-        "Mild suspension bounce after crossing speed bumps",
+        "Front wheel imbalance at one highway speed",
+        "Warped brake discs felt only while braking",
+        "Worn engine mounts thumping when pulling away",
         "Light engine misfire felt through locked drive"
       ],
       "answer": 3,

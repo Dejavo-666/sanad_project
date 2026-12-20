@@ -164,9 +164,9 @@
       "question": "Which everyday repair commonly requires recalibrating a forward-facing optical camera mounted behind the interior mirror?",
       "options": [
         "Replacing the windscreen holding the camera bracket",
-        "Rotating matched tyres front-to-rear at a tyre shop",
-        "Fitting fresh wiper blades along the outer sweep",
-        "Replacing the interior cabin pollen air filter"
+        "Replacing the interior rear-view mirror glass",
+        "Fitting new wiper blades across the camera area",
+        "Cleaning the inside face of the windscreen glass"
       ],
       "answer": 0,
       "explanation": "Even slight glass thickness or bracket differences tilt the optical camera axis, throwing lane and braking geometry far off downrange."
@@ -175,10 +175,10 @@
       "id": "q2",
       "question": "Why should nobody apply vinyl wraps, thick body filler, or metallic emblems over a smooth front radar grille panel?",
       "options": [
-        "Wraps trap condenser heat behind the front grille",
+        "Wraps only change the look and void paint warranty",
         "Extra layers deflect radar beams and skew distance",
-        "Dark vinyl shorts out nearby fog-light wiring looms",
-        "Thick emblems block washer jets from cleaning glass"
+        "Thick layers make the radar overheat in summer",
+        "Stuck-on emblems fall off at highway speeds"
       ],
       "answer": 1,
       "explanation": "Millimetre-wave radar signals must pass cleanly through factory-spec panels; added metal or thick paint blocks or distorts detection."
@@ -187,10 +187,10 @@
       "id": "q3",
       "question": "After a minor bump to the rear bumper corner, which hidden driver-assistance unit may need specialist checking even if paint barely scuffed?",
       "options": [
-        "The front anti-roll link bush on the same side",
-        "The lower alternator belt tensioner pulley arm",
+        "The front radar module behind the grille emblem",
+        "The forward camera behind the interior mirror",
         "The blind-spot radar pod behind rear bumper plastic",
-        "The fuel-evaporation canister beside the rear tank"
+        "The steering-angle sensor inside the steering column"
       ],
       "answer": 2,
       "explanation": "Blind-spot radar brackets hide behind flexible rear bumper corners; light parking impacts can bend the mount out of aim invisibly."
@@ -199,10 +199,10 @@
       "id": "q4",
       "question": "What happens further down a highway if a front camera or radar sits even slightly out of angular aim?",
       "options": [
-        "Steering effort grows heavier during low-speed turns",
-        "Fuel consumption rises sharply at highway cruising",
-        "Braking pads overheat rapidly on flat urban roads",
-        "Small angle errors grow huge downrange on highways"
+        "Nothing at speed; small errors matter only when parking",
+        "The system corrects itself within a few kilometres",
+        "Only the warning chime changes; braking is unaffected",
+        "The aim lands metres off target, so aids misjudge"
       ],
       "answer": 3,
       "explanation": "Small angular errors diverge rapidly over distance, causing braking or lane-keeping systems to misjudge vehicle position."
@@ -211,10 +211,10 @@
       "id": "q5",
       "question": "What distinguishes static ADAS calibration from dynamic calibration in workshop procedures?",
       "options": [
-        "Static uses floor target boards; dynamic uses a road drive",
-        "Static calibrates rear cameras; dynamic calibrates headlights",
-        "Static runs with engine off; dynamic runs on a lift",
-        "Static adjusts mechanical toe; dynamic sets tyre pressure"
+        "Static aims at target boards; dynamic needs a drive",
+        "Static is done at home; dynamic needs a workshop",
+        "Static is for radars; dynamic is only for cameras",
+        "Static is a quick check; dynamic is the full repair"
       ],
       "answer": 0,
       "explanation": "Some makers require stationary geometric target boards on a level bay floor, others a prescribed road drive, and many require both."

@@ -203,10 +203,10 @@
       "id": "q1",
       "question": "A car maintains normal temperature at steady highway speed yet climbs toward hot whenever stuck in slow city traffic. Which fault group fits best?",
       "options": [
-        "Electric cooling-fan control, relay, fuse, or blocked radiator fins",
-        "Cracked cylinder-head casting leaking exhaust straight into the oil",
-        "A thermostat welded permanently closed since the car left the factory",
-        "Wrong viscosity engine oil blocking the cold oil-filter bypass valve"
+        "Faulty cooling-fan control, relay, fuse, or blocked fins",
+        "A thermostat sticking closed during steady highway load",
+        "A water-pump belt slipping only at high engine speed",
+        "An internal head-gasket leak pushing gas into coolant"
       ],
       "answer": 0,
       "explanation": "At highway speed natural ram air cools the radiator; in slow traffic the fan and clean fins must carry the entire cooling load."
@@ -215,10 +215,10 @@
       "id": "q2",
       "question": "While the temperature gauge rises rapidly toward hot, the cabin heater suddenly blows stone-cold air. What does that clue warn of?",
       "options": [
-        "The cabin air filter became slightly damp from summer humidity",
-        "The engine oil cap gasket loosened slightly on the cam cover rim",
-        "The radiator cooling fan is spinning backwards during highway cruise",
-        "A severe air pocket or lost coolant circulation inside the engine"
+        "The heater is switched to recirculate cabin air",
+        "The A/C has switched on automatically to protect it",
+        "The heater fan fuse has blown at the same moment",
+        "An air pocket or lost coolant flow in the engine"
       ],
       "answer": 3,
       "explanation": "Heater cores depend on circulating liquid coolant; cold vents alongside an overheating engine signal empty jackets or stopped circulation—pull over right away."
@@ -227,10 +227,10 @@
       "id": "q3",
       "question": "Coolant vanishes gradually with zero puddles on the driveway, and the oil cap shows thick beige sludge while warm exhaust smells sweet. What test confirms the root cause?",
       "options": [
-        "Flushing the windscreen washer tank with warm soapy workshop water",
-        "Replacing the expansion cap with a higher-rated racing metal cap",
-        "A workshop cooling pressure test and combustion-gas block test",
-        "Pouring sealant pellets into the reservoir to coat the thermostat"
+        "Fitting a new radiator, since radiators fail most",
+        "Replacing the thermostat and then watching the gauge",
+        "A cooling pressure test and a block gas test",
+        "Adding sealant to the coolant and waiting a week"
       ],
       "answer": 2,
       "explanation": "Internal leaks into combustion chambers or oil passages require objective workshop testing before condemning the head gasket or buying radiators."
@@ -239,10 +239,10 @@
       "id": "q4",
       "question": "Why should you never pour cold tap water straight into an engine block that has just boiled dry on the roadside?",
       "options": [
-        "Tap-water minerals poison the upstream oxygen sensor immediately",
-        "Cold water reverses electric radiator-fan rotation abruptly",
-        "It erases freeze-frame overheating codes inside the engine ECU",
-        "Thermal shock can crack hot castings or warp cylinder heads"
+        "Tap water dilutes the antifreeze far too much",
+        "Cold water makes the radiator cap seal leak",
+        "Tap-water minerals block the heater core at once",
+        "Thermal shock can crack hot castings or warp heads"
       ],
       "answer": 3,
       "explanation": "Dumping cold water onto scorched aluminium or cast-iron surfaces creates extreme uneven contraction that cracks or warps engine castings."
@@ -251,10 +251,10 @@
       "id": "q5",
       "question": "Why must hands stay well away from electric radiator fan blades even after switching the engine off?",
       "options": [
-        "Stored tank pressure pushes fan blades backward while cooling",
-        "Some fans stay powered and start automatically to shed heat",
-        "Alternator surges leave fan shrouds energised after shutoff",
-        "Fan shrouds act as ground straps for nearby ignition modules"
+        "Blades stay hot enough to burn skin for an hour",
+        "Some fans stay live and can start on their own",
+        "Blades keep freewheeling for minutes after shutoff",
+        "Leftover belt tension can flick the blades round"
       ],
       "answer": 1,
       "explanation": "On many cars the electric cooling fan circuit remains live after key-off and can spin up suddenly without warning if temperature stays high."

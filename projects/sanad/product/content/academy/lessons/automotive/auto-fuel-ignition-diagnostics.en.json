@@ -166,16 +166,16 @@
       "question": "A car idles roughly and starts normally on gentle roads, yet loses power, surges, and hesitates on steep highway climbs. Which cause fits best?",
       "options": [
         "Restricted fuel delivery failing to meet sustained demand",
-        "Sticking thermostat keeping coolant slightly cool uphill",
-        "Mild intake-boot whistle lowering idle manifold vacuum",
-        "Weak battery terminals dropping charging volts during cruise"
+        "A dragging brake caliper heating up on long climbs",
+        "Low tyre pressures adding rolling drag on steep hills",
+        "The A/C compressor loading the engine on the climb"
       ],
       "answer": 0,
       "explanation": "Fuel demand peaks during sustained uphill load; a tired pump or clogged fuel filter often lets a car idle fine yet starves the engine under heavy throttle."
     },
     {
       "id": "q2",
-      "question": "Before assuming a silent fuel pump has failed on a crank-no-start car, which two simple checks belong first?",
+      "question": "Before assuming a silent fuel pump has failed on a crank-no-start car, which simple checks belong first?",
       "options": [
         "Loosening the rigid metal fuel rail and swapping the filter",
         "Replacing all spark plugs before reading stored fault codes",
@@ -189,10 +189,10 @@
       "id": "q3",
       "question": "Why must nobody crack open a rigid metal direct-injection fuel pipe to see whether fuel pressure is present?",
       "options": [
-        "It corrupts crank-sensor learning values stored in memory",
-        "It reverses alternator charging current back into the pump",
-        "Extreme pressure can pierce skin and spark a flash fire",
-        "Opening rails drains engine oil from the timing cover"
+        "Air gets in, so the rail must be bled afterwards",
+        "Opening it voids the high-pressure pump warranty",
+        "High pressure can pierce skin or spark a fire",
+        "Escaping fuel only stains paint and rubber hoses"
       ],
       "answer": 2,
       "explanation": "High-pressure petrol or diesel mist causes both instant fire risk and severe tissue injection injury requiring emergency surgical treatment."
@@ -213,10 +213,10 @@
       "id": "q5",
       "question": "You open the bonnet of a non-starting car and smell strong raw petrol while seeing glistening wetness along a fuel hose. What must you do right away?",
       "options": [
-        "Crank briefly while observing the damp seam with a torch",
+        "Crank briefly while watching the damp seam with a torch",
         "Stop cranking, keep sparks clear, ventilate, call a shop",
-        "Wrap the weeping hose tightly in tape to check idle speed",
-        "Pull a battery clamp while running to halt stray sparks"
+        "Wrap the weeping hose tightly in tape, then start it",
+        "Drive gently to a garage with the windows open"
       ],
       "answer": 1,
       "explanation": "Raw fuel plus cranking sparks creates an immediate engine-bay fire risk; stop all start attempts and call qualified help."

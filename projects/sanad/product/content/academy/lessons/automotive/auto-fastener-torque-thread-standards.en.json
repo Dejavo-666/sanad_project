@@ -10,7 +10,7 @@
     {
       "type": "text",
       "heading": "Interpreting metric and imperial bolt strength markings and torque-to-yield bolts",
-      "body": "Two bolts of identical diameter and thread pitch can have completely different strength ratings—so replacing a suspension bolt from a hardware bin risks catastrophic failure. Metric strength classes are stamped directly onto hex bolt heads as two numbers separated by a dot (such as property classes commonly stamped across chassis and engine hardware); higher digits represent higher tensile strength. Imperial grade bolts show raised radial tick marks on the head instead—more radial lines denote stronger alloy steel.\n\nAlways match or exceed the exact factory specification—never swap a weaker class into a brake caliper, wheel hub, or subframe bracket. Watch even more closely for torque-to-yield (TTY) fasteners, common on cylinder heads, crankshaft pulleys, flywheel bolts, and some suspension clamps. Unlike standard bolts that stay elastic and return when loosened, TTY bolts are intentionally tightened past their elastic limit by an angle step so they stretch permanently for ultra-even clamping. Reusing a stretched TTY bolt leaves weak clamping force or snaps it cleanly inside the block."
+      "body": "Two bolts of identical diameter and thread pitch can have completely different strength ratings—so replacing a suspension bolt from a hardware bin risks catastrophic failure. Metric strength classes are stamped directly onto hex bolt heads as two numbers separated by a dot; higher numbers mean higher tensile strength. Imperial grade bolts show raised radial tick marks on the head instead—more radial lines denote stronger alloy steel.\n\nAlways match or exceed the exact factory specification—never swap a weaker class into a brake caliper, wheel hub, or subframe bracket. Watch even more closely for torque-to-yield (TTY) fasteners, common on cylinder heads, crankshaft pulleys, flywheel bolts, and some suspension clamps. Unlike standard bolts that stay elastic and return when loosened, TTY bolts are intentionally tightened past their elastic limit by an angle step so they stretch permanently for ultra-even clamping. Reusing a stretched TTY bolt leaves weak clamping force or snaps it cleanly inside the block."
     },
     {
       "type": "text",
@@ -81,7 +81,7 @@
           "clean": "Liquid at the bottom of blind holes can crack castings.",
           "fric": "Oiling a dry-spec bolt over-stretches it dramatically.",
           "tool": "Unwind spring-type wrenches after use to protect accuracy.",
-          "clamp": "Angle turns finish TTY bolts smoothly in one pass."
+          "clamp": "Apply the manual's staged torque and angle steps in order."
         }
       }
     },
@@ -192,9 +192,9 @@
       "question": "Why does coating a dry-specified bolt or wheel stud with grease or anti-seize create a serious safety risk when tightening to the manual's torque setting?",
       "options": [
         "Lower friction over-stretches the bolt dangerously",
-        "Lubricant softens the torque-wrench spring mechanism",
-        "Grease blocks hex sockets from seating squarely",
-        "Oil expands alloy threads until castings crack"
+        "Grease lets the bolt work loose from vibration",
+        "Lubricant makes the wrench click far too early",
+        "Grease washes off and leaves the threads dry anyway"
       ],
       "answer": 0,
       "explanation": "Most torque effort overcomes friction; cutting friction with oil makes the same wrench reading dramatically over-stretch and potentially snap the bolt."
@@ -203,10 +203,10 @@
       "id": "q2",
       "question": "Why must torque-to-yield (TTY) cylinder-head or crankshaft bolts NEVER be reused after removal?",
       "options": [
-        "Their anti-corrosion coating burns off in heat",
-        "They stretch permanently past their elastic limit",
-        "Threadlocker deforms head edges permanently",
-        "Reusing them interferes with nearby knock sensors"
+        "Engine heat makes them brittle over time",
+        "They stretch for good past their elastic limit",
+        "Their heads round off once they are loosened",
+        "They shrink slightly as the engine cools down"
       ],
       "answer": 1,
       "explanation": "Once a TTY bolt yields past its elastic limit, it loses predictable spring tension and risks snapping or under-clamping on reuse."
@@ -215,10 +215,10 @@
       "id": "q3",
       "question": "What happens if oil or coolant remains pooled at the bottom of a blind threaded engine-block hole while tightening a head bolt?",
       "options": [
-        "Oil polishes bottom threads evenly during warm-up",
-        "Fluid boosts sealing pressure across nearby ports",
+        "Oil makes the bolt read tight too early",
+        "The liquid seals the threads and stops leaks",
         "Trapped liquid resists squeezing and cracks metal",
-        "It merely slows down wrench speed harmlessly"
+        "The liquid simply squeezes out past the threads"
       ],
       "answer": 2,
       "explanation": "Liquids cannot compress; forcing a bolt down onto trapped fluid creates extreme hydraulic pressure that splits cast iron or aluminium."
@@ -227,10 +227,10 @@
       "id": "q4",
       "question": "What happens if you install a soft unmarked hardware-store bolt into a suspension control arm or brake caliper bracket?",
       "options": [
-        "It reduces vibration slightly over rough roads",
-        "It keeps ABS tone rings shielded from road grit",
-        "It self-tightens evenly through braking heat cycles",
-        "Weaker steel risks bending, stretching, or shear"
+        "It works if it is the same size and thread",
+        "It only rusts faster than the original bolt",
+        "It needs less torque but holds just as well",
+        "Weaker steel can bend, stretch, or shear"
       ],
       "answer": 3,
       "explanation": "Safety-critical chassis joints depend on rated alloy steel matching exact metric property class or imperial grade markings."
@@ -239,10 +239,10 @@
       "id": "q5",
       "question": "How should an adjustable click-type torque wrench be stored after finishing work to protect its calibration accuracy?",
       "options": [
-        "Left set at top scale to hold spring tension",
+        "Left at the last setting used, ready for next time",
         "Unwound down to lowest scale inside its case",
-        "Stored damp near the floor to prevent rusting",
-        "Tightened twice over each click before storage"
+        "Set to the middle of its scale to balance it",
+        "Wound right past the lowest marked number"
       ],
       "answer": 1,
       "explanation": "Leaving an internal spring compressed under high tension weakens it over time, drifting torque readings out of calibration."

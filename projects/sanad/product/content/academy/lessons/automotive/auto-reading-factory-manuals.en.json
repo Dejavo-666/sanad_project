@@ -15,7 +15,7 @@
     {
       "type": "text",
       "heading": "Following tightening sequences, one-time-use notices, and clearance tables",
-      "body": "Every factory removal-and-installation chapter hides critical details inside small icons and footnotes. First, check tightening sequences—numbered spiral or crisscross patterns printed on cylinder heads, oil pans, cam covers, and wheel hubs. Skipping the sequence or tightening one corner all at once warps aluminium castings and pinches gaskets.\n\nSecond, watch for single-use fastener symbols (often a small circle or trash-bin icon beside a bolt). Torque-to-yield head bolts, axle stake nuts, crush washers, self-locking nuts, and rubber O-rings deform deliberately once and must NEVER be reused. Third, verify clearance tables, dry-versus-oiled thread notes, and stage tightening notes (for example, snug first, final torque second, angle turn third) alongside exact units—never confuse foot-pounds with newton-metres, because that single mix-up snaps bolts instantaneously."
+      "body": "Every factory removal-and-installation chapter hides critical details inside small icons and footnotes. First, check tightening sequences—numbered spiral or crisscross patterns printed on cylinder heads, oil pans, cam covers, and wheel hubs. Skipping the sequence or tightening one corner all at once warps aluminium castings and pinches gaskets.\n\nSecond, watch for single-use fastener symbols (often a small circle or trash-bin icon beside a bolt). Torque-to-yield head bolts, axle stake nuts, crush washers, and self-locking nuts deform deliberately once and must NEVER be reused; replace rubber O-rings whenever the manual marks them single-use or they look flattened, cracked, or swollen. Third, verify clearance tables, dry-versus-oiled thread notes, and stage tightening notes (for example, snug first, final torque second, angle turn third) alongside exact units—never confuse foot-pounds with newton-metres, because one foot-pound is about a third larger than one newton-metre, so a mix-up can snap a bolt or leave it loose."
     },
     {
       "type": "diagram",
@@ -160,9 +160,9 @@
       "question": "Why is selecting a service procedure strictly by the car's badge name and year sometimes inaccurate?",
       "options": [
         "Mid-year updates alter bolts, engines, or wiring",
-        "Dealers change torque tables after yearly audits",
-        "Model years describe only trim and paint options",
-        "One manual covers every export engine unchanged"
+        "Manuals are written only for the top trim level",
+        "Model years change only paint and trim options",
+        "Older model years use imperial units only"
       ],
       "answer": 0,
       "explanation": "Manufacturers regularly change suppliers, bolts, sensors, and wiring harnesses mid-production; matching VIN, engine code, and build date guarantees the right spec."
@@ -173,8 +173,8 @@
       "options": [
         "Standard dealership labour pricing for invoices",
         "Updated fixes and parts for known build issues",
-        "Optional aftermarket upgrade parts for racing",
-        "Insurance claim codes used after minor crashes"
+        "A legal recall notice sent to every owner",
+        "The normal service schedule for that model"
       ],
       "answer": 1,
       "explanation": "TSBs supersede older manual guidance when factories discover recurring faults or supply upgraded components for specific VIN ranges."
@@ -183,10 +183,10 @@
       "id": "q3",
       "question": "A workshop page shows a spiral numbered order beside a multi-bolt cover plus a single-use icon beside the rubber seal. Why must you follow both?",
       "options": [
-        "Spiral steps speed up installation on hot metal",
-        "New seals permanently raise engine oil pressure",
+        "The order matters only for the very first bolt",
+        "The order lets you reuse the old seal safely",
         "Staged order stops warp; fresh seals seal well",
-        "Skipping order triggers engine immobiliser faults"
+        "Both are guidance that skilled hands can skip"
       ],
       "answer": 2,
       "explanation": "Tightening in stages from the centre outward spreads clamping force evenly across castings, while compressed single-use seals rarely reseal cleanly."
@@ -195,9 +195,9 @@
       "id": "q4",
       "question": "Why does double-checking metric (newton-metres) versus imperial (foot-pounds) units matter so much on a torque specification?",
       "options": [
-        "Metric sockets fit strictly European-made steel",
-        "Imperial wrenches reverse axle rotation torque",
-        "Wrong units distort coolant boiling-point charts",
+        "The units differ only slightly, so either works",
+        "Imperial values apply only to older engines",
+        "Metric sockets fit only European-made bolts",
         "Unit mix-ups grossly under- or over-torque"
       ],
       "answer": 3,
@@ -207,10 +207,10 @@
       "id": "q5",
       "question": "Before ordering replacement gaskets or fasteners for a major repair, what critical detail inside the manual prevents unexpected mid-job halts?",
       "options": [
-        "Checking workshop paint codes for bolt heads",
+        "Checking the labour time listed for the job",
         "Noting single-use bolt, nut, and gasket notices",
-        "Confirming tyre placard loads for spare wheels",
-        "Listing standard fuse ratings inside the manual"
+        "Noting the colour codes of nearby wiring",
+        "Confirming the oil capacity for next service"
       ],
       "answer": 1,
       "explanation": "Many modern jobs call for single-use stretch bolts, stake nuts, or crush washers that cannot be reused once loosened."

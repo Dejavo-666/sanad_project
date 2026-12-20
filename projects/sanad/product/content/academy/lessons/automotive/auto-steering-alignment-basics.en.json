@@ -162,7 +162,7 @@
         "Incorrect toe dragging tyres slightly sideways",
         "Too much positive caster slowing wheel return",
         "Uneven camber wearing only the inner shoulder",
-        "Weak rear shock dampers bouncing on chip-seal"
+        "Low pressure wearing both shoulders evenly"
       ],
       "answer": 0,
       "explanation": "Feathered saw-tooth tread wear happens when misaligned toe pulls tyres sideways across the tarmac instead of letting them roll cleanly forward."
@@ -171,10 +171,10 @@
       "id": "q2",
       "question": "Why does a reputable workshop inspect tie-rod ends, ball joints, and bushings before mounting alignment targets?",
       "options": [
-        "Laser heads will not clamp onto worn rubber sidewalls",
-        "Computer rigs require fresh bolts before storing angles",
+        "Worn parts confuse the rig's cameras while measuring",
+        "The law requires a parts check before every alignment",
         "Loose pivots let wheels slip straight out of spec again",
-        "Torn bushings block wheel rotation during rack sweeps"
+        "The check mainly finds extra work to add to the bill"
       ],
       "answer": 2,
       "explanation": "An alignment only stays true if every joint holds rigidly; worn steering or suspension joints ruin the measurement on the first bump or turn."
@@ -183,10 +183,10 @@
       "id": "q3",
       "question": "Both front tyres wear smoothly bald along their inner shoulders while the centre tread stays deep. Which alignment angle most closely explains this wear?",
       "options": [
-        "Uneven caster pulling the steering slightly to one side",
-        "Balanced zero toe allowing smooth straight rolling grip",
-        "Excess negative camber leaning wheel tops too far in",
-        "Tight handbrake cable dragging inside one rear drum"
+        "Uneven caster pulling the steering to one side",
+        "Incorrect toe scrubbing the tread sideways",
+        "Excess negative camber tilting tops inward",
+        "Low tyre pressure wearing both outer edges"
       ],
       "answer": 2,
       "explanation": "When wheel tops lean too far inward (excess negative camber), weight rides heavily on the inner shoulders and wears them bald prematurely."
@@ -195,10 +195,10 @@
       "id": "q4",
       "question": "A car drives straight but the steering wheel spokes sit slightly crooked after a kerb strike. Why must nobody fix it by moving the steering wheel on its spline?",
       "options": [
-        "Spline teeth align solely while the ignition stays switched on",
-        "Moving it bends the lower steering rack mount immediately",
-        "It hides worn ball-joint play during slow speed parking",
-        "It risks tearing the airbag clock-spring and skews sensors"
+        "Only the factory can refit a removed steering wheel",
+        "Moving it voids the steering rack's warranty",
+        "It makes the car pull harder toward that side",
+        "It can tear the clock-spring and upset sensors"
       ],
       "answer": 3,
       "explanation": "Crooked spokes mean steering toe geometry changed; shifting the wheel off-centre risks snapping the coiled airbag clock-spring ribbon and breaks electronic calibration."

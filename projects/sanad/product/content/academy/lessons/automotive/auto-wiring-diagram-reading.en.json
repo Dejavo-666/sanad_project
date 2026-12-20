@@ -192,9 +192,9 @@
       "question": "Two unrelated cabin accessories stop working at the exact same moment. Checking the wiring diagram, what shared feature deserves inspection first?",
       "options": [
         "A shared fuse, splice joint, or earth point",
-        "Two identical dashboard switch housings",
-        "Separate spare fuses stored in the lid",
-        "Two matching relay cubes on different buses"
+        "Two separate switches failing by coincidence",
+        "A body computer that must now be replaced",
+        "A weak battery starving only the accessories"
       ],
       "answer": 0,
       "explanation": "A single failed splice, shared power fuse, or corroded common earth point cuts off every branch drawn downstream of it simultaneously."
@@ -203,10 +203,10 @@
       "id": "q2",
       "question": "Why must you verify whether a connector pinout diagram shows the wire side or the mating terminal face before probing?",
       "options": [
-        "Wire-side views omit earth symbols entirely",
+        "Pin numbers read the same from either side",
         "Wrong view mirrors pin order to wrong wires",
-        "Mating views list older model wire colours",
-        "Flipping views alters fuse rating assignments"
+        "Wire-side views show only the earth pins",
+        "Face views apply only to the male plug half"
       ],
       "answer": 1,
       "explanation": "Flipping a connector front-to-back produces a mirror image; reading the wrong orientation directs you to probe the wrong circuit pin."
@@ -215,10 +215,10 @@
       "id": "q3",
       "question": "What damage occurs if someone shoves an oversized multimeter probe into the front of a small female socket pin?",
       "options": [
-        "It erases module fault history immediately",
-        "It fuses neighbouring copper pins together",
+        "It cleans the pin and improves its contact",
+        "It shorts the pin straight to earth at once",
         "It bends spring jaws open, causing loose contact",
-        "It triggers reverse polarity through the relay"
+        "It only gives a slightly high voltage reading"
       ],
       "answer": 2,
       "explanation": "Delicate female jaws bend open easily and never spring tight again, leaving a loose connection that fails whenever the car hits bumps."
@@ -227,9 +227,9 @@
       "id": "q4",
       "question": "On a factory wiring diagram, what do the arrows and boxed sheet codes placed at the edge of a page indicate?",
       "options": [
-        "Replacement harness part ordering reference codes",
-        "Preferred airflow path across cooling ducts",
-        "Torque tightening order for loom brackets",
+        "Replacement harness part ordering codes",
+        "Points where the wire ends with no load",
+        "Warnings that the wire carries high voltage",
         "Cross-sheet pointers tracking the same wire"
       ],
       "answer": 3,

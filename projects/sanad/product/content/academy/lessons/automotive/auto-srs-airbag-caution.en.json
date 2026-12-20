@@ -164,9 +164,9 @@
       "question": "Why must an ordinary continuity meter or test lamp NEVER be used on a bright yellow SRS airbag connector?",
       "options": [
         "Tiny meter test currents can trigger the inflator",
-        "Yellow housings melt under ordinary battery voltage",
-        "Probing weakens seat-rail crash sensor brackets",
-        "Continuity checks drain backup capacitors slowly"
+        "Readings come out wrong on gold-plated SRS pins",
+        "Probing would wipe the module's stored crash record",
+        "SRS circuits carry more voltage than meters can read"
       ],
       "answer": 0,
       "explanation": "Pyrotechnic squibs are sensitive electrical initiators; continuity and test-lamp currents can deploy an airbag violently in your face."
@@ -175,10 +175,10 @@
       "id": "q2",
       "question": "Why does briefly taking off a battery lead NOT make an airbag module instantly safe for an amateur?",
       "options": [
-        "Belt retractors keep pyrotechnic pins live indefinitely",
-        "Backup capacitors hold firing power briefly after off",
-        "Crash sensors run from separate engine-bay batteries",
-        "Ignition coils feed reserve current into steering pads"
+        "Each airbag has its own battery inside the trim",
+        "Backup capacitors keep firing power for a while",
+        "Crash sensors keep feeding it from the alternator",
+        "Only the positive lead feeds the airbag system"
       ],
       "answer": 1,
       "explanation": "SRS units store backup energy to fire even if a collision destroys the starter battery—requiring factory-specified discharge wait times."
@@ -187,10 +187,10 @@
       "id": "q3",
       "question": "Why do vehicle makers warn against fitting thick generic covers over front seat backs?",
       "options": [
-        "Thick fabric overheats seat-heater wiring underneath",
-        "Heavy material twists steering-angle sensor zero points",
+        "Thick fabric overheats the seat-heater wiring",
+        "Thick covers hide the passenger from belt sensors",
         "Covers can block or deflect side-airbag deployment",
-        "Non-factory seams trap moisture inside seat sliders"
+        "Covers void the seat upholstery warranty"
       ],
       "answer": 2,
       "explanation": "Side-impact airbags tear through calibrated seat-bolster seams in milliseconds; uncertified covers impede safe cushion inflation."
@@ -199,9 +199,9 @@
       "id": "q4",
       "question": "What does an illuminated SRS airbag warning lamp tell you about the vehicle right now?",
       "options": [
-        "System self-test passed and awaits annual service",
-        "Only one seatbelt buckle switch needs oiling",
-        "Passenger weight calibration requires a short drive",
+        "The self-test passed and it awaits annual service",
+        "It only reminds everyone to fasten their belts",
+        "Passenger weight sensing needs a short drive",
         "Restraint protection may fail and needs a specialist"
       ],
       "answer": 3,
@@ -211,10 +211,10 @@
       "id": "q5",
       "question": "Why are aftermarket resistor 'bypass plugs' fitted to yellow airbag connectors so dangerous?",
       "options": [
-        "Resistors pull excess current from starter relays",
-        "They hide the alert while leaving occupants unprotected",
-        "Bypass plugs trigger continuous alternator overcharging",
-        "They stop steering-wheel horns working in wet weather"
+        "They drain the battery slowly while it is parked",
+        "They hide the warning but leave you unprotected",
+        "They make the airbags fire harder in a crash",
+        "They are legal but void the car's warranty"
       ],
       "answer": 1,
       "explanation": "Simulators trick the control module into extinguishing the warning while leaving the real fault unfixed and occupants unprotected."

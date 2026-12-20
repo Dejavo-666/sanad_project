@@ -159,10 +159,10 @@
       "id": "q1",
       "question": "Why does pulling fuses one by one frequently ruin parasitic-draw testing on a modern networked car?",
       "options": [
-        "Pulling fuses wakes sleeping modules and skews readings",
-        "Pulled fuses blow the main starter solenoid link",
-        "Open slots trigger permanent immobiliser lock-outs",
-        "Refitting fuses raises alternator charging output"
+        "It wakes sleeping modules and skews readings",
+        "Each fuse can blow when it is pushed back in",
+        "It works, but modern cars just have more fuses",
+        "Modern fuses are fixed in and cannot be pulled"
       ],
       "answer": 0,
       "explanation": "Reinserting a fuse powers up its computer briefly, triggering network messages across multiple modules and hiding true asleep draw."
@@ -171,10 +171,10 @@
       "id": "q2",
       "question": "How does measuring DC millivolts across the two top test tabs of a seated fuse reveal a wakeful circuit?",
       "options": [
-        "It senses magnetic fields around live relay coils",
+        "The meter senses the rating stamped on the fuse",
         "Current through fuse resistance makes a voltage drop",
-        "It measures starter-battery electrolyte density live",
-        "Meter current pushes backward through chassis earth"
+        "Millivolts show how much charge the battery holds",
+        "Any reading shows the fuse itself is failing"
       ],
       "answer": 1,
       "explanation": "Zero flow gives zero drop; any sleeping-period current creates a small measurable millivolt reading without pulling the fuse out."
@@ -183,10 +183,10 @@
       "id": "q3",
       "question": "Before running the sleep wait period, why must smart keys be moved well away from the parked vehicle?",
       "options": [
-        "Key fobs drain their own coin cells near hot engines",
-        "Nearby transmitters unlock the steering lock motor",
+        "The key's own battery drains faster near the car",
+        "The car might lock itself with the key inside",
         "Proximity signals keep keyless modules wide awake",
-        "Wireless signals distort multimeter DC readings"
+        "Key signals can interfere with the meter display"
       ],
       "answer": 2,
       "explanation": "Passive-entry receivers sense nearby fobs repeatedly and keep body-control modules from entering deep sleep mode."
@@ -195,8 +195,8 @@
       "id": "q4",
       "question": "After finding one fuse showing live millivolts during sleep, what smart step comes BEFORE replacing a costly factory control module?",
       "options": [
-        "Install a slightly larger fuse to stop repeat drain",
-        "Remove the alternator fuse overnight after driving",
+        "Install a slightly larger fuse to stop the drain",
+        "Replace the battery, since drains ruin batteries",
         "Clear all fault codes before scanning live modules",
         "Trace lamps, relays, and add-ons on the schematic"
       ],
@@ -207,7 +207,7 @@
       "id": "q5",
       "question": "Which step belongs FIRST when someone complains their starter battery dies after two parked days?",
       "options": [
-        "Test every chassis earth strap on ohms mode first",
+        "Pull fuses one at a time to find the drain first",
         "Confirm battery health and charging output first",
         "Replace the starter motor solenoid contacts first",
         "Pull the infotainment main fuse overnight first"

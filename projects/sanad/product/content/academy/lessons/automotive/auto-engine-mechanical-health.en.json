@@ -194,7 +194,7 @@
         "Coolant entering cylinders through a leak",
         "Harmless condensation clearing out of cold exhaust",
         "Rich petrol mixture from a clogged air filter",
-        "Burning automatic transmission fluid in rear pipes"
+        "Oil burning past worn piston rings"
       ],
       "answer": 0,
       "explanation": "Brief morning steam clears rapidly; persistent sweet white smoke on a hot engine signals internal coolant burning."
@@ -203,22 +203,22 @@
       "id": "q2",
       "question": "Which workshop test injects controlled air into a cylinder at top dead centre to show WHETHER a leak escapes past valves, rings, or the head gasket?",
       "options": [
-        "A cooling-fan relay cycle test on cold start",
+        "A compression gauge test at cranking speed",
         "A cylinder leak-down test at a qualified shop",
-        "A resting battery-voltage check with no load",
-        "A four-wheel laser alignment sweep on level bays"
+        "A cooling-system pressure test on a cold engine",
+        "A combustion-gas block test at the coolant neck"
       ],
       "answer": 1,
       "explanation": "Listening at the oil cap, intake, exhaust, and coolant neck during a leak-down test pinpoints exactly which seal failed."
     },
     {
       "id": "q3",
-      "question": "While starting the engine, you hear the starter speed surge briefly on every rotation instead of turning with a smooth even beat. What might cause that uneven cadence?",
+      "question": "While starting the engine, you hear the starter speed surge briefly once every engine cycle instead of turning with a smooth even beat. What might cause that uneven cadence?",
       "options": [
-        "Low fuel-rail pressure stalling at idle stops",
-        "Slightly thick oil grade during summer mornings",
+        "Worn brushes inside the starter motor",
+        "A weak battery sagging under cranking",
         "One weak cylinder offers less drag",
-        "A slipping alternator belt chirping on start-up"
+        "Cold thick oil slowing every stroke"
       ],
       "answer": 2,
       "explanation": "Low compression reduces resistance on one stroke, letting the starter spin faster momentarily past that cylinder."
@@ -229,7 +229,7 @@
       "options": [
         "Coolant boiling internally through head passages",
         "Engine oil slipping past worn valve stem seals",
-        "Low gearbox fluid slipping between middle gears",
+        "Normal soot from a cold engine warming up",
         "Rich fuel mixture, sticky injector, or low airflow"
       ],
       "answer": 3,
@@ -239,10 +239,10 @@
       "id": "q5",
       "question": "Why must exhaust smoke colour be assessed STRICTLY outdoors rather than inside a closed home garage?",
       "options": [
-        "Garages block engine cooling fans from spinning",
+        "Garage lighting changes how smoke colour looks",
         "Lethal odourless carbon monoxide builds up fast",
-        "Exhaust heat damages indoor concrete floor paint",
-        "Closed walls distort upstream oxygen readings"
+        "Smoke stains the garage walls and ceiling",
+        "Still indoor air hides the smoke trail"
       ],
       "answer": 1,
       "explanation": "Carbon monoxide gas gives no warning smell and can incapacitate or kill within minutes in poorly ventilated spaces."

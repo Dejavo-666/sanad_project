@@ -163,10 +163,10 @@
       "id": "q1",
       "question": "An engine idles roughly with a lean-mixture alert, yet smooths out somewhat as road speed rises. Why does an unmetered air leak fit that pattern?",
       "options": [
-        "Extra stray air forms a larger share of the small airflow at idle",
-        "Air leaks grow physically wider whenever the radiator fan turns off",
-        "The fuel injectors shut down completely during steady highway cruise",
-        "Intake rubber hardens only after engine speed rises past idle range"
+        "Stray air is a bigger share of small idle airflow",
+        "The leak seals itself as vacuum changes at higher speed",
+        "Faster airflow cools the oxygen sensor so it reads rich",
+        "The engine computer stops checking the mixture above idle"
       ],
       "answer": 0,
       "explanation": "At idle the throttle plate is nearly closed, so a small crack admits a large fraction of total cylinder air; at higher throttle openings that fraction becomes much smaller."
@@ -175,10 +175,10 @@
       "id": "q2",
       "question": "A car idles fairly evenly when parked but stumbles sharply during firm uphill acceleration. Which fault deserves early attention?",
       "options": [
-        "A weak coil or widened spark-plug gap failing under dense load",
-        "A clogged cabin pollen filter restricting windscreen airflow speed",
-        "A slightly overfilled windscreen washer reservoir beneath the wing",
-        "A loose rubber boot covering the rear hatchback wiring harness"
+        "A weak coil or wide plug gap failing under load",
+        "A split intake boot letting extra air in at idle",
+        "A small vacuum hose leak close to the throttle body",
+        "A clogged cabin filter starving the engine of air"
       ],
       "answer": 0,
       "explanation": "Higher cylinder pressure during firm acceleration makes it harder for a spark to jump the gap, quickly exposing weak coils, worn gaps, or carbon-tracked boots."
@@ -187,10 +187,10 @@
       "id": "q3",
       "question": "Why should a DIY learner never spray flammable brake cleaner around a running engine to hunt for a vacuum leak?",
       "options": [
-        "Brake cleaner turns coolant acidic inside the metal radiator core",
-        "It erases freeze-frame history stored inside the dashboard module",
-        "Vapours can ignite on hot exhaust parts or a stray ignition spark",
-        "It permanently melts plastic throttle plates during idle operation"
+        "The spray strips paint from the intake manifold",
+        "It gives false readings that hide the real leak",
+        "Its vapour can ignite on hot parts or a stray spark",
+        "Brake cleaner is meant only for brake components"
       ],
       "answer": 2,
       "explanation": "Flammable aerosol sprays carry severe flash-fire and burn risks around hot engine bays and ignition sparks; workshops use safe smoke machines or visual checks instead."
@@ -199,10 +199,10 @@
       "id": "q4",
       "question": "While checking above the engine you discover engine oil pooled inside a spark-plug well around a rubber coil boot. What must be repaired alongside any fouled ignition parts?",
       "options": [
-        "The brake master cylinder seal mounted on the opposite bulkhead",
-        "The radiator expansion cap controlling coolant overflow venting",
-        "The serpentine belt tensioner arm driving the charging unit",
-        "The weeping cam-cover or plug-well gasket causing the oil leak"
+        "The oil filler cap seal on top of the cam cover",
+        "The engine oil level, which is simply too high",
+        "The coil itself, which leaks oil from inside",
+        "The leaking cam-cover or plug-well gasket itself"
       ],
       "answer": 3,
       "explanation": "Oil softens rubber coil boots and creates a conductive path that causes fresh coils to misfire again unless the leaking gasket is fixed at the same time."
@@ -211,10 +211,10 @@
       "id": "q5",
       "question": "Why is inspecting only the top of a corrugated rubber intake boot insufficient during a misfire check?",
       "options": [
-        "Airflow sensors always sit sealed underneath the metal battery tray",
-        "Intake air bypasses the upper wall of corrugated hoses at idle",
-        "Plastic clamps only secure the upper half of the throttle ducting",
-        "Hidden splits commonly open inside lower underside pleats when flexed"
+        "Leaks only appear while the engine is hot and running",
+        "The bonnet insulation always shields the top surface",
+        "Cracks on top never let air in while idling",
+        "Hidden splits open in the lower pleats when flexed"
       ],
       "answer": 3,
       "explanation": "Engine torque rock stretches the underside folds repeatedly, opening splits underneath that remain completely invisible from a quick glance overhead."

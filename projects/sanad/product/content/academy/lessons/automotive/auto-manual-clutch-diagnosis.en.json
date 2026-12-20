@@ -203,10 +203,10 @@
       "id": "q1",
       "question": "Driving uphill in fourth gear, engine speed flares upward briefly while vehicle speed hardly rises, and you catch a sharp burnt smell. What is happening?",
       "options": [
-        "The clutch friction disc is slipping under load instead of holding drive",
-        "Air trapped inside the slave cylinder is keeping the pedal stuck down",
-        "The release bearing has locked solidly against the front wheel hub",
-        "The dual-mass flywheel has seized the radiator cooling fan pulley"
+        "The friction disc is slipping under load instead of gripping",
+        "Air in the clutch hydraulics is stopping the plate from freeing",
+        "The release bearing is worn and spinning under the pedal load",
+        "A brake caliper is dragging and overheating on the long climb"
       ],
       "answer": 0,
       "explanation": "When engine revs climb faster than wheel speed under load, the clamped clutch lining is losing grip—typically from wear or oil contamination."
@@ -215,10 +215,10 @@
       "id": "q2",
       "question": "A clutch pedal feels spongy and low, and reverse gear crunches even with the pedal pushed fully to the carpet. Which cause belongs first on your check list?",
       "options": [
-        "A dry outer CV joint clicking softly during tight parking manoeuvres",
-        "A slightly glazed engine serpentine belt slipping on the alternator",
-        "Air or a fluid leak in the hydraulic master or slave clutch cylinder",
-        "An overfilled windscreen washer reservoir beneath the front wing"
+        "A worn friction disc that no longer grips the flywheel",
+        "A failing dual-mass flywheel rattling at idle",
+        "Air or a leak in the clutch master or slave cylinder",
+        "Low gearbox oil leaving the synchro rings too dry"
       ],
       "answer": 2,
       "explanation": "Hydraulic loss prevents full travel at the clutch fork, leaving the disc partly engaged (dragging) so synchronisers and reverse teeth grind."
@@ -227,10 +227,10 @@
       "id": "q3",
       "question": "A dry whirring sound appears immediately whenever you push the clutch pedal down and disappears completely when you release it in neutral. What part is the classic suspect?",
       "options": [
-        "A bent rear alloy wheel rim vibrating at steady highway speed",
-        "A clogged petrol filter restricting flow during idle warm-up",
-        "A worn clutch release (throw-out) bearing loaded on pedal press",
-        "A leaking brake-fluid reservoir cap sealing the master cylinder"
+        "A gearbox input-shaft bearing spinning in neutral",
+        "A slipping friction disc glazing under load",
+        "A worn release bearing loaded by the pedal",
+        "Air trapped inside the clutch slave cylinder"
       ],
       "answer": 2,
       "explanation": "Depressing the pedal puts axial pressure directly onto the release bearing; a dry or pitted bearing whirs or chirps specifically while loaded."
@@ -239,10 +239,10 @@
       "id": "q4",
       "question": "Why should a technician inspect the engine rear main oil seal whenever a manual gearbox is removed for a slipped clutch?",
       "options": [
-        "A leaking seal ruins brake fluid flow along the steering rack",
-        "Rear seals set cold tyre pressure inside rear wheel bearings",
-        "Fresh seals stop dual-mass flywheels from triggering airbag lamps",
-        "Engine oil soaking the new lining causes rapid repeat clutch slip"
+        "The seal comes free inside every new clutch kit",
+        "A fresh seal makes the new clutch bite more smoothly",
+        "Warranty rules demand it whenever a gearbox comes out",
+        "Oil on the new lining makes the clutch slip again"
       ],
       "answer": 3,
       "explanation": "Even a tiny rear seal weep slings oil onto a brand-new friction plate, destroying grip and forcing the entire gearbox job to be repeated."
@@ -254,7 +254,7 @@
         "Shifting cleanly into neutral when stopped at long red lights",
         "Resting your foot on the clutch pedal while cruising or waiting uphill",
         "Releasing the handbrake smoothly right as the engine picks up load",
-        "Checking the clutch hydraulic fluid level at each scheduled service"
+        "Pressing the pedal fully to the floor for every single gear change"
       ],
       "answer": 1,
       "explanation": "Riding the pedal loads the release bearing continuously and partially unloads the pressure plate, causing heat and rapid wear."

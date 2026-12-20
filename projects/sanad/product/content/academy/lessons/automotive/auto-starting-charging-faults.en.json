@@ -227,10 +227,10 @@
       "id": "q3",
       "question": "Why must you never pull off a battery terminal while the engine is running to test whether the alternator works?",
       "options": [
-        "It lets engine coolant drain back inside the starter housing",
-        "It engages the steering column lock while the engine idles",
-        "Sudden load loss sends damaging voltage spikes to control modules",
-        "It prevents the alternator pulley from turning on the belt"
+        "The engine always stalls, so the test proves nothing",
+        "The battery would discharge back into the alternator",
+        "Losing the load sends voltage spikes into the modules",
+        "The clamp gets too hot to refit while it is running"
       ],
       "answer": 2,
       "explanation": "The starter battery acts as a voltage buffer; disconnecting it live exposes modern electronic control units to destructive voltage surges."
@@ -239,22 +239,22 @@
       "id": "q4",
       "question": "A car shows bright steady interior lights and gives one sharp single click each time you turn the key, without spinning the engine. Which area deserves closer testing?",
       "options": [
-        "The battery charge state compared with a smaller cabin fuse chart",
-        "The starter relay ground inside the rear boot wiring harness",
-        "The alternator rectifier bridge driving the headlights at idle",
-        "The starter feed cable, solenoid contacts, or worn motor brushes"
+        "A flat battery that cannot hold the starter engaged",
+        "A blown main charging fuse beside the alternator",
+        "A slipping alternator drive belt under the bonnet",
+        "The starter cable, solenoid contacts, or brushes"
       ],
       "answer": 3,
       "explanation": "Bright lights show the battery has surface power to hold the solenoid pulled in, pointing suspicion to the thick feed cable, solenoid contacts, or starter motor itself."
     },
     {
       "id": "q5",
-      "question": "Before replacing an expensive starter on a vehicle that only clicks, which simple negative-side check is essential?",
+      "question": "Before replacing an expensive starter on a vehicle that only clicks, which simple check of the circuit is essential?",
       "options": [
-        "Checking whether the battery hold-down bracket feels slightly warm",
-        "Checking whether the alternator belt tensioner squeals when cold",
-        "Verifying negative earth straps are clean, tight, and undamaged",
-        "Checking the starter pinion gear teeth through the gearbox plug"
+        "Checking the cabin fuse box for a starter fuse",
+        "Checking alternator output at a fast idle",
+        "Checking earth straps are clean and tight",
+        "Checking the spark plugs for carbon build-up"
       ],
       "answer": 2,
       "explanation": "A loose, oil-soaked, or corroded engine earth strap blocks the heavy return current the starter needs, mimicking a dead starter or dead battery."

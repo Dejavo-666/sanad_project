@@ -191,10 +191,10 @@
       "id": "q1",
       "question": "A steady shimmy shakes your steering wheel within one narrow highway speed band, staying identical whether accelerating or lifting off the throttle to coast. What fits best?",
       "options": [
-        "Front tyre imbalance or a slightly bent front wheel",
-        "Worn rear differential gears whining under engine drag",
-        "Dry driveshaft U-joint binding only in reverse gear",
-        "Low automatic fluid flaring between highway shifts"
+        "Front tyre imbalance or a bent front wheel",
+        "Worn driveshaft U-joints shuddering under load",
+        "A tired propshaft centre support bearing",
+        "Rear wheel imbalance or a flat-spotted rear tyre"
       ],
       "answer": 0,
       "explanation": "Wheel imbalance depends strictly on rotation speed rather than engine load, and steering-rim shimmy directs focus to the front wheels."
@@ -203,10 +203,10 @@
       "id": "q2",
       "question": "A heavy vibration pulses through the floor under firm acceleration yet vanishes almost instantly when coasting at the same road speed. Which source deserves closer workshop inspection?",
       "options": [
-        "Uneven tyre tread depth across the front axle",
+        "Front tyre imbalance at that road speed",
         "Worn U-joints, centre bearing, or inner CV joints",
-        "Loose front anti-roll link rattling over bumps",
-        "Slightly warped rear brake drum during stops"
+        "A bent rear wheel rim from a kerb strike",
+        "Loose exhaust hangers knocking under the floor"
       ],
       "answer": 1,
       "explanation": "Load-sensitive vibrations that disappear while coasting point squarely to torque-carrying drivetrain joints rather than ordinary wheel balance."
@@ -216,7 +216,7 @@
       "question": "On a rear-wheel-drive vehicle raised safely on a workshop lift, what does fine reddish-brown dry rust powder escaping around a U-joint cap reveal?",
       "options": [
         "Ordinary road grit settling on fresh chassis paint",
-        "Excess gear oil splashing onto the floor tunnel",
+        "Surface rust left after washing the underside",
         "Dry needle bearings grinding internally without grease",
         "Normal break-in dust seen on new factory joints"
       ],
@@ -227,9 +227,9 @@
       "id": "q4",
       "question": "Why should dark oily residue collecting around a differential pinion seal be addressed early even if the axle is still quiet?",
       "options": [
-        "Gear oil drains forward into the engine sump pan",
-        "Seals prevent water entering rear brake shoes",
-        "Dampness triggers automatic gearbox limp mode",
+        "Oil drips only stain the driveway and tyres",
+        "Dust in the oily crust blocks the axle breather",
+        "Leaks make the differential run cooler and quieter",
         "Low gear oil burns axle gears and bearings fast"
       ],
       "answer": 3,
@@ -240,8 +240,8 @@
       "question": "You feel sudden loud rhythmic banging beneath the floor tunnel while pulling away in a rear-wheel-drive car. What is the safest response?",
       "options": [
         "Accelerate smoothly past that speed to settle it",
-        "Stop safely at once and arrange workshop recovery",
-        "Reduce tyre pressures slightly to soften vibration",
+        "Stop safely at once and call for recovery",
+        "Keep driving slowly to the nearest garage",
         "Inspect the shaft underneath on a roadside jack"
       ],
       "answer": 1,

@@ -192,9 +192,9 @@
       "question": "An engine stalls right after shutting off hot for ten minutes at a shop, then restarts once cool an hour later. Which trigger category explains that clue?",
       "options": [
         "Hot-soak heat affecting a sensor or relay joint",
-        "Low battery rest voltage caused by cold oil drag",
-        "Exhaust back-pressure cooling the intake manifold",
-        "Worn engine mounts shifting during slow idling"
+        "Moisture bridging a crack in an ignition boot",
+        "A loose plug latch shaken apart by road bumps",
+        "A weak battery that recovers after an hour's rest"
       ],
       "answer": 0,
       "explanation": "Heat trapped under a parked bonnet during hot soak raises under-bonnet temperatures, classically exposing cracked solder joints or tired crank sensors."
@@ -203,10 +203,10 @@
       "id": "q2",
       "question": "A dashboard accessory flickers out strictly when hitting sharp potholes yet runs flawlessly on smooth tarmac. Where should your visual check focus first?",
       "options": [
-        "Low coolant level inside the rear heater matrix",
+        "Heat-sensitive relays failing after a hot soak",
         "Loose plug latches, chafed looms, or cracked wire",
-        "Slightly aged spark plugs running rich at idle",
-        "Minor tyre imbalance felt at steady motorway pace"
+        "Damp ignition boots tracking in morning dew",
+        "A weak alternator dropping voltage at idle"
       ],
       "answer": 1,
       "explanation": "Vibration-triggered dropouts point straight to loose pin drag, unlatched plugs, chafed insulation touching metal, or broken strands inside PVC."
@@ -215,10 +215,10 @@
       "id": "q3",
       "question": "A rough idle appears exclusively after heavy overnight rain or early morning dew and vanishes once the engine bay dries. Which clue fits best?",
       "options": [
-        "Mild toe misalignment pulling gently in crosswinds",
-        "Hardened control-arm bushes creaking over bumps",
+        "Thick cold oil dragging the engine after the night",
+        "Water from condensation sitting in the fuel tank",
         "Moisture bridging cracks in boots, plugs, or seals",
-        "Worn wheel bearing growing louder on wet bends"
+        "A heat-tired crank sensor cooling down overnight"
       ],
       "answer": 2,
       "explanation": "Dampness lowers insulation resistance across aged boots, wires, and connector seals, letting spark or sensor signals leak until warmed dry."
@@ -227,9 +227,9 @@
       "id": "q4",
       "question": "Why does declaring a bump- or heat-triggered intermittent fault 'fixed' after a smooth five-minute dry workshop idle mislead everyone?",
       "options": [
-        "Short idles never wake the main engine computer",
-        "Workshops keep fuel pressure lower than outdoors",
-        "Fault lights turn off automatically inside bays",
+        "Workshop scanners cannot see intermittent codes",
+        "New parts need a week to learn the engine first",
+        "Five minutes is too short to turn the fault light off",
         "A fix is proven only under the triggering condition"
       ],
       "answer": 3,

@@ -166,9 +166,9 @@
       "question": "A humming drone stays fairly steady in tone on smooth tarmac and rough chip-seal alike, yet grows louder when sweeping smoothly right and quieter sweeping left. What does that pattern suggest?",
       "options": [
         "Worn front-left wheel bearing loaded on right bends",
-        "Cupped front-right tyre blocks reacting to smooth roads",
-        "Dry outer CV joint clicking during straight cruising",
-        "Sticking brake caliper warming only the rear disc"
+        "Worn front-right wheel bearing loaded on right bends",
+        "Cupped front tyre tread roaring on rough roads",
+        "Dry outer CV joint clicking on tight turns"
       ],
       "answer": 0,
       "explanation": "Right-hand turns shift vehicle weight onto the outside left corner; a worn wheel bearing reacts predictably to changing corner load while staying independent of tarmac texture."
@@ -201,9 +201,9 @@
       "id": "q4",
       "question": "Why must workshops tighten a brand-new single-use drive-axle nut strictly by calibrated manual procedure instead of guessing with an impact gun?",
       "options": [
-        "Impact guns magnetise steel rotors beside wheel sensors",
-        "Excess speed strips inner steering-rack rubber gaiters",
-        "Hand wrenches keep brake fluid cool inside the caliper",
+        "Hand tightening keeps the nut easy to undo later",
+        "Impact guns chip the paint on the wheel hub",
+        "The old nut is reused, so it needs gentle handling",
         "Wrong clamping force ruins preload or snaps the axle"
       ],
       "answer": 3,
@@ -213,10 +213,10 @@
       "id": "q5",
       "question": "What extra safety hazard occurs if a technician hammers a modern sealed wheel bearing roughly or installs it facing backwards?",
       "options": [
-        "Braking rotors warp immediately across flat tarmac",
-        "The magnetic ABS encoder ring fails and disables sensing",
-        "Transmission fluid leaks straight past the dust cover",
-        "Coil springs lose tension on the front strut tower"
+        "The wheel nuts loosen after the first few drives",
+        "The ABS encoder ring fails and sensing stops",
+        "The bearing grease leaks onto the brake disc",
+        "The hub runs hot and warps the alloy wheel"
       ],
       "answer": 1,
       "explanation": "Most modern hub seals contain delicate magnetic strips read by the ABS wheel speed sensor; rough impact or backwards fitting causes immediate ABS errors."
