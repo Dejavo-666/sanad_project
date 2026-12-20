@@ -194,10 +194,11 @@ One review per pull request, in Claude Duet (Duet credit).
    pull request, and never send the batch back to the agent.
 5. Merge the pull request as the agent made it (both checks green on its own commit) together with one commit of your
    own holding the rejections of step 4 (`[sanad/pictures] review of PR #<N>: <k> rejected`; it touches only the
-   pictures folder), in ONE push to main: on an up-to-date main, `git merge --no-ff <the pull request's head commit>`,
-   then the rejection commit, then `git push origin HEAD:main` (GitHub marks the pull request merged). So a rejected
-   picture is never on main on its own. Not on the branch: "Agent change log" would then fail on your commit, because
-   a deleted picture no longer matches the agent's run log. With no rejections, merge it on GitHub. Report:
+   pictures folder), in ONE push to main: on an up-to-date main, `git merge --no-ff <the pull request's head commit>`
+   (`git fetch origin pull/<N>/head`; the very commit whose checks are green), then the rejection commit, then
+   `git push origin HEAD:main` (GitHub marks the pull request merged). So a rejected picture is never on main on its
+   own. Not on the branch: "Agent change log" would then fail on your commit, because a deleted picture no longer
+   matches the agent's run log. With no rejections, merge it on GitHub. Report:
    pictures made, approved, rejected (each with its reason), and the Run usage line with `started=<UTC>`, as for
    every Opus review. Rough cost: about 30,000-50,000 Claude tokens per 30-picture batch (3 sheets, a few full-size
    pictures, reading and merging); about 90 batches for the whole academy.
