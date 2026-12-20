@@ -412,7 +412,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 64-lesson-pictures | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-20 16:06 UTC | 3 | 0.1 | 38 | 1935611 | 36983 | 0.0479 | DeepSeek API | 0.0957 | finished |
 | 64-lesson-pictures | 1 | 2 | checks |  | 2026-12-20 16:10 UTC | 27 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
 | 64-lesson-pictures | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-20T16:43:19Z | 26 |  |  | ~380000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
-| 64-lesson-pictures | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-20T17:01:08Z | 45 |  | 1 | ~900000 | ~45000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 64-lesson-pictures | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-20T17:01:08Z | 45 | ~0 | 1 | ~900000 | ~45000 |  | Duet credit |  | fix of round 1, recorded as this round |
 | 65-lesson-picture-slots | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~30 | ~0 |  | ~2400000 | ~25000 |  | Duet credit |  | APPROVED |
 | 65-lesson-picture-slots | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 15:12 UTC | 16 | 0.0 |  | 10616448 | 79929 | 0.1287 | DeepSeek API | 0.2575 | finished; checks FAILED |
 | 65-lesson-picture-slots | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-17 15:29 UTC | 14 | 0.0 |  | 12463103 | 109198 | 0.1523 | DeepSeek API | 0.3047 | finished; checks FAILED |
