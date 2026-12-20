@@ -5,7 +5,7 @@
 ## Now
 
 - **21-academy-full**: review asked for changes; round 1; Opus fixes used 0 of 3; last change 2026-12-20 03:48. **Waiting:** Fix due (Opus 5.5, high effort, fix 1 of 3): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, th
-- **23-regional**: waiting for review; round 1; Opus fixes used 0 of 3; last change 2026-12-18 15:51
+- **23-regional**: review asked for changes; round 1; Opus fixes used 0 of 3; last change 2026-12-20 03:49
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
@@ -40,7 +40,7 @@
 | [20-five-industries](tasks/20-five-industries/BRIEF.md) Five industries, proven from start to finish | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/20-five-industries/round-3/REPORT.md) | [round 3](tasks/20-five-industries/round-3/REVIEW.md) | `823ea3f` |
 | [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | Sent back for edits | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/21-academy-full/round-1/REPORT.md) | [round 1](tasks/21-academy-full/round-1/REVIEW.md) | `98264e0` |
 | [22-skills](tasks/22-skills/BRIEF.md) Skill profile, practical assessment and certificates | Not started | - | 0 | - | - |  |
-| [23-regional](tasks/23-regional/BRIEF.md) Regional knowledge and translation | Waiting for review | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/23-regional/round-1/REPORT.md) | [round 1](tasks/23-regional/round-1/REVIEW.md) | `221796d` |
+| [23-regional](tasks/23-regional/BRIEF.md) Regional knowledge and translation | Sent back for edits | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/23-regional/round-1/REPORT.md) | [round 1](tasks/23-regional/round-1/REVIEW.md) | `221796d` |
 | [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | Not started | - | 0 | - | - |  |
 | [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | Not started | - | 0 | - | - |  |
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | Not started | - | 0 | - | - |  |
