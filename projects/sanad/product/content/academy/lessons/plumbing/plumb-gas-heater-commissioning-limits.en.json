@@ -1,0 +1,240 @@
+{
+  "minutes": 17,
+  "recap": "In earlier lessons you studied gas isolation valves, flue ventilation, carbon monoxide hazards, and why gas pipework is strictly licensed work. You now bring those rules together to review gas water heater site conditions, handover certificates, and legacy installations that need prompt licensed inspection.",
+  "objectiveBlocks": [
+    0,
+    1,
+    2
+  ],
+  "intro": "A gas water heater can be brand new and still unsafe if placed in a cramped unventilated cupboard, routed into a poor flue, or left without proper commissioning checks. Knowing how to review the manual's site criteria, verify handover records from a licensed installer, and spot risky legacy setups empowers property owners to keep homes safe without ever touching gas hardware.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reviewing clearance, ventilation, and flue-termination criteria in the manual",
+      "body": "Every certified gas water heater ships with an installation manual specifying non-negotiable site requirements—never guess distances or grille sizes from memory. Three areas matter most when reviewing a site visually alongside the manual. First is clearance: combustible walls, curtains, shelves, laundry racks, and flammable bottles must stay clear of the heater casing and hot flue pipe.\n\nSecond is combustion air and ventilation: open-flue units draw indoor air straight from the room, so permanent air grilles must stay completely unblocked (never taped shut in winter), whereas room-sealed balanced-flue units draw outdoor air directly through a sealed twin-wall duct. Third is flue termination: exhaust terminals outdoors must stay clear of opening windows, eaves, neighbouring walls, and overhangs where fumes can drift back inside, sloped and supported strictly per the manufacturer manual and local gas regulations."
+    },
+    {
+      "type": "text",
+      "heading": "Verifying commissioning records, safety certificates, and user instructions",
+      "body": "Whenever a licensed gas installer commissions a new or replacement gas water heater, paperwork proves the job was verified rather than rushed. Ask for and keep three sets of documents in your property folder: first, the installer's valid licence reference and signed commissioning record noting the gas type verified on the rating plate, safe operating checks, and flue/ventilation confirmation.\n\nSecond, any local regulatory safety certificate or compliance notice required in your area, plus completed warranty registration. Third, the manufacturer's installation and user instruction manuals (both left on site), together with a clear handover briefing showing every adult where the appliance gas valve, main outdoor gas valve, cold-water valve, and carbon monoxide alarm sit—and what to do if the alarm sounds."
+    },
+    {
+      "type": "text",
+      "heading": "Recognising non-compliant legacy installations needing prompt inspection",
+      "body": "Older buildings sometimes hold gas water heaters fitted decades ago before modern flue, ventilation, and carbon monoxide rules existed—or moved carelessly during past renovations. Visual red flags include open-flue heaters inside tiny bedrooms or windowless bathrooms, flexible corrugated exhaust ducts drooping horizontally or stained dark with soot, rusted or disconnected flue collars, sealed-over wall air vents, taped-over labels, indoor LPG cylinders tucked inside cupboards, or missing carbon monoxide alarms.\n\nNone of these legacy setups should be patched with foil tape, cardboard shields, or DIY vents. Stop relying on a suspect legacy unit showing soot, fumes, or yellow flames and book a licensed gas inspection promptly so the installation can be assessed formally against current local codes."
+    },
+    {
+      "type": "order",
+      "heading": "Non-invasive document and site review for a gas water heater",
+      "items": [
+        "Locate the appliance's exact installation manual and rating plate (observing externally only) to confirm the manufacturer's listed fuel type and required site criteria.",
+        "Stand back and scan clearances visually—checking that clothes, cupboards, cardboard, and aerosol bottles stay well away from the casing and hot flue.",
+        "Confirm visually that wall ventilation grilles (where present), outdoor flue terminals, and nearby windows appear clean, unobstructed, and undamaged—with working carbon monoxide alarms nearby.",
+        "Check your home folder for the licensed installer's signed commissioning record, local compliance certificate, and user instructions.",
+        "If any certificate is missing or legacy red flags appear—soot, sagging flue, blocked vents, or indoor LPG cylinders—schedule a licensed gas engineer promptly."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium daylight view of a tidy ventilated utility room showing a white wall-hung gas water heater mounted with generous empty clearance around its casing, unobstructed wall vent grille nearby, and a clean vertical flue pipe rising steadily above.",
+            "alt": "Properly cleared utility room around a wall-hung gas water heater."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Clean overhead desk view showing a plain white folder, an unsigned sample certificate sheet with blank lines, and a folded instruction booklet resting beside a small round white carbon monoxide detector on neutral wood.",
+            "alt": "Gas heater handover folder, certificate sheet, and CO detector."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Gas water heater siting, flue termination, ventilation sizing, combustion testing, and commissioning are strictly licensed professional work under local regulations. Never attempt to seal a leaking flue with foil tape, block a draughty air grille, relocate a heater, or run an indoor open-flue unit in a bathroom or sleeping area."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Retaining signed commissioning records, local compliance certificates, manuals, and installer licence details on file.",
+        "Checking visually that room vents, flue terminals, and surrounding clearances match the manual requirements.",
+        "Maintaining working carbon monoxide alarms and booking prompt licensed checks on older suspect installations."
+      ],
+      "bad": [
+        "Taping plastic over a permanent combustion-air wall grille during cold winters to stop outdoor draughts.",
+        "Wrapping silver foil tape around a rusted or loose metal flue collar instead of booking licensed replacement.",
+        "Accepting a newly commissioned gas heater with zero paperwork, no fuel check, and no owner briefing."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Four verification pillars for a compliant gas water heater site",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "manual",
+            "label": "Manual clearance rules",
+            "kind": "source"
+          },
+          {
+            "id": "air",
+            "label": "Unblocked combustion air",
+            "kind": "control"
+          },
+          {
+            "id": "flue",
+            "label": "Sound outdoor flue exit",
+            "kind": "control"
+          },
+          {
+            "id": "co",
+            "label": "Working CO alarm nearby",
+            "kind": "sensor"
+          },
+          {
+            "id": "docs",
+            "label": "Signed handover records",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "manual",
+            "to": "air",
+            "kind": "signal"
+          },
+          {
+            "from": "air",
+            "to": "flue",
+            "kind": "air"
+          },
+          {
+            "from": "flue",
+            "to": "co",
+            "kind": "signal"
+          },
+          {
+            "from": "co",
+            "to": "docs",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "flue": "Must terminate clear of windows and eaves.",
+          "docs": "Installer licence, certificate, and manual."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Room-sealed appliance",
+          "original": "Balanced-flue gas heater",
+          "meaning": "A gas heater drawing combustion air from outdoors and venting exhaust back outdoors through a sealed twin-duct flue."
+        },
+        {
+          "term": "Open-flue appliance",
+          "original": "Natural-draught atmospheric heater",
+          "meaning": "A gas heater pulling combustion air from the room it sits in, making permanent unblocked wall ventilation critical."
+        },
+        {
+          "term": "Flue termination",
+          "original": "Exhaust terminal clearance",
+          "meaning": "The outdoor outlet where combustion exhaust leaves a building, placed well away from opening windows, eaves, and neighbours."
+        },
+        {
+          "term": "Legacy installation",
+          "original": "Older non-compliant setup",
+          "meaning": "An ageing appliance site lacking modern flue, ventilation, alarm, or fuel-location safeguards and needing licensed review."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always verify clearance, ventilation grille, and outdoor flue-termination criteria directly from the installation manual and local gas regulations.",
+    "Never accept a gas water heater handover without a valid installer licence reference, commissioning record, compliance certificate, and manuals.",
+    "Soot marks, drooping rusted flues, blocked vents, indoor LPG cylinders, and bathroom open-flue units are legacy red flags needing prompt licensed inspection.",
+    "Never cover combustion-air grilles or patch loose flue pipes with tape."
+  ],
+  "exercise": {
+    "title": "Review gas heater handover records and site checklist visually",
+    "steps": [
+      "Without touching any casing, flue pipe, grille, or control knob, read your home folder (or imagine a sample rental flat) to check whether the gas heater's installation manual, commissioning record, and compliance certificate are present.",
+      "From a safe standing spot, look visually around the heater (if your home has one) to verify clear space around the casing, zero stored flammable bottles, and unobstructed permanent air grilles.",
+      "Check visually whether a carbon monoxide alarm is present near the heater area and write down the last check or expiry date noted on its file record.",
+      "Draft a short list of three red flags that would tell you a legacy gas heater site needs a prompt licensed gas engineer visit."
+    ],
+    "doneWhen": "You have audited your handover record list, performed a distant visual clearance check, and listed legacy red flags requiring licensed review.",
+    "safety": [
+      "This exercise is strictly visual observation and document review—keep every heater panel, flue collar, grille, gas pipe, and valve completely untouched.",
+      "If you spot soot marks, loose flue joints, scorched paint, or smell gas during observation, leave the space promptly and contact a licensed specialist or emergency gas line from outdoors.",
+      "Never place curtains, clothes, boxes, or cleaning sprays near a gas appliance casing."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "During a cold winter snap, a tenant tapes plastic sheeting over the permanent wall air grille beside an open-flue gas water heater to block draughts. Why is this hazardous?",
+      "options": [
+        "It starves the burner of combustion air and risks deadly carbon monoxide",
+        "It traps cool humid room air that slowly rusts the outer painted casing",
+        "It prevents the hot-water temperature knob from turning down smoothly",
+        "It pushes domestic hot water backward through the cold inlet check valve"
+      ],
+      "answer": 0,
+      "explanation": "Open-flue heaters require continuous room air for clean combustion; sealing vents leads to incomplete burning and toxic exhaust buildup."
+    },
+    {
+      "id": "q2",
+      "question": "Which set of records should a property owner verify and keep after a licensed gas technician commissions a water heater?",
+      "options": [
+        "Only a handwritten cash receipt showing the total labour charge",
+        "A blank warranty postcard left unsigned inside the cardboard box",
+        "Installer licence, commissioning record, certificate, and manuals",
+        "A verbal assurance that the flue looks straight during warm weather"
+      ],
+      "answer": 2,
+      "explanation": "Written commissioning proof, regulatory certificates, manuals, and licence details confirm safe compliant handover for future care and warranties."
+    },
+    {
+      "id": "q3",
+      "question": "What visual finding marks a legacy gas water heater installation as needing prompt licensed inspection?",
+      "options": [
+        "Rusted loose flue collar, soot streaks, or open-flue unit in a bathroom",
+        "Clear empty space around the outer cover and intact nearby CO detector",
+        "A crisp steady blue flame viewed calmly through a clean glass window",
+        "An outdoor flue terminal ending neatly clear of windows and roof eaves"
+      ],
+      "answer": 0,
+      "explanation": "Damaged flues, soot deposits, and unsuitable room locations carry severe carbon monoxide and fire risks requiring urgent licensed evaluation."
+    },
+    {
+      "id": "q4",
+      "question": "Where should the exact safe clearance distances and outdoor flue-terminal rules for a specific gas heater come from?",
+      "options": [
+        "A casual estimate copied from a neighbouring electric storage cylinder",
+        "Whichever gap happens to fit between existing laundry cupboard shelves",
+        "The manufacturer installation manual and local gas regulations",
+        "A generic distance remembered from a completely different stove model"
+      ],
+      "answer": 2,
+      "explanation": "Required clearances and termination zones vary by appliance design, input, and national code; never guess them."
+    },
+    {
+      "id": "q5",
+      "question": "What distinguishes a room-sealed balanced-flue gas heater from an open-flue heater?",
+      "options": [
+        "It draws combustion air and vents exhaust outdoors via a sealed twin duct",
+        "It requires zero outdoor exhaust termination and vents into the cupboard",
+        "It burns bottled LPG safely indoors inside unventilated small cellars",
+        "It allows untrained owners to adjust internal burner jets themselves"
+      ],
+      "answer": 0,
+      "explanation": "Room-sealed balanced flues isolate combustion from indoor air, though they still require licensed installation, clearance checks, and inspection."
+    }
+  ]
+}

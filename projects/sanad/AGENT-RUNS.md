@@ -6,3 +6,4 @@ it changed. Each run log lists every file with what changed and why. How it work
 
 | Date | Task | Lane | Branch | Run log | Files |
 |---|---|---|---|---|---|
+| 2026-12-20 | 33-lessons-plumbing-3-4 | lessons | agent/33-lessons-plumbing-3-4 | [2026-12-20-33-lessons-plumbing-3-4-1.md](agent-runs/2026-12-20-33-lessons-plumbing-3-4-1.md) | 50 |

@@ -1,0 +1,240 @@
+{
+  "minutes": 16,
+  "recap": "In earlier lessons you cleared a P-trap cleanly using a bucket and learned why horizontal drain pipes rely on gentle slope and venting to carry waste away without clogging. Now you learn what to do when a sink remains slow even after its trap is completely clean.",
+  "objectiveBlocks": [
+    0,
+    1,
+    2
+  ],
+  "intro": "When you pull apart a sink trap, rinse it spotless, and reassemble it—only to watch water still creep downward slowly—the blockage sits deeper inside the wall branch pipe. A hand drum auger (drain snake) clears soft hair, soap, and grease clogs in those branch runs safely when fed patiently, yet pushing too hard can kink the cable or puncture thin plastic bends.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Deciding when a clog sits beyond the P-trap in the wall branch",
+      "body": "Always confirm two clues before reaching for a hand auger. First, check whether only one sink drains slowly while nearby drains and toilets flow normally: if a toilet, floor drain, and shower back up together, the blockage is in the main line and a hand sink auger will only waste time or risk messy overflow. Second, remove and check the P-trap and tailpiece directly—never try pushing a steel cable backward through the tight curves of a thin plastic trap, where the corkscrew tip can punch straight through or snag irreversibly.\n\nIf the trap is empty and clean, yet water backs up steadily after running for a short moment—leaving the cabinet drain stub holding standing waste—the clog sits inside the horizontal branch line between the wall stub and the vertical stack. Also stop and think if caustic chemical drain cleaners were poured down earlier: trapped chemicals sitting in the wall pipe burn skin and eyes when splashed back by an auger cable."
+    },
+    {
+      "type": "text",
+      "heading": "Feeding, locking, and rotating a hand drum auger gently",
+      "body": "A hand drum auger keeps a coiled flexible steel cable neatly inside a compact drum with a thumbscrew lock and hand crank. The safe technique uses short controlled feeds rather than stuffing metres of slack cable blindly into the wall.\n\nWearing heavy waterproof nitrile or work gloves and safety glasses, pull out a short length of cable, feed the tip calmly into the open wall stub pipe until it meets gentle resistance, tighten the thumbscrew lock, and turn the crank slowly clockwise while pushing lightly. Clockwise rotation helps the spiral head wind through bends and hook hair or break up soap paste. Once resistance eases or softens, unlock the screw, feed another short section, lock again, and continue patiently. Keep one gloved hand steadying the cable close to the wall stub so it never whips sideways or loops into a springy coil."
+    },
+    {
+      "type": "text",
+      "heading": "Recognising rigid fittings, tree roots, or main-line faults",
+      "body": "Knowing when to stop spinning separates skilled care from broken pipework. Soft hair clogs and soap paste feel spongy and give way slightly as the auger turns, often returning fibres wrapped around the corkscrew tip when pulled out. By contrast, a sharp metallic clunk or hard unyielding stop right after a straight section usually means the head has hit a tight rigid tee or elbow rather than soft debris—forcing the crank bends the cable into a sharp kink or splits thin PVC joints inside the wall.\n\nHard, gritty scraping, thick woody fibres, or repeated clogs weeks apart point toward grease solidification, pipe belly sag, collapsed sections, or root intrusion deeper in the building sewer. At that point, stop hand augering, wipe the cable clean as you retract it, and arrange professional camera inspection or powered mechanical clearing."
+    },
+    {
+      "type": "order",
+      "heading": "Controlled hand-auger clearing at an open wall stub",
+      "items": [
+        "Confirm no caustic drain chemicals were poured recently, place a bucket and old towels beneath the wall stub, and put on safety glasses and protective gloves.",
+        "Remove the clean P-trap entirely to access the straight open wall branch pipe directly rather than forcing a snake through trap bends.",
+        "Pull out a short section of auger cable, feed it into the stub pipe until it touches resistance, tighten the thumbscrew lock, and rotate clockwise slowly.",
+        "Repeat in short locked advances—never leaving long loose loops waving outside the drum—and stop immediately against hard unyielding knocks.",
+        "Retract the cable slowly while wiping it clean into disposable rags, refit the P-trap squarely, and flush with steady warm water to verify clear drainage and zero leaks."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view under a bathroom basin showing a bucket and folded dark towel positioned directly beneath an open white plastic wall drain stub with the trap removed, heavy rubber work gloves and safety glasses resting neatly beside the bucket.",
+            "alt": "Bucket, towels, gloves, and glasses ready below an open wall stub."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Side close view of two gloved hands holding a compact hand drum auger near an open white plastic wall drain stub, one hand steadying the coiled steel cable right at the pipe mouth while the other turns the crank handle slowly, safety glasses worn.",
+            "alt": "Feeding and turning a hand drum auger into an open wall drain stub."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never run a hand auger into a drain that contains lingering caustic chemical cleaners—splashed liquid causes severe eye and skin burns. Always wear safety glasses and sturdy gloves, avoid drilling powered attachments onto light hand cables that can whip or break fingers, and stop immediately if a blockage feels solid, woody, or affects multiple fixtures."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Removing the P-trap first so the auger feeds straight into the wall branch line without stressing thin curves.",
+        "Advancing short locked sections while rotating clockwise patiently to catch hair or break soft soap buildup.",
+        "Stopping promptly when you feel a rigid fitting stop, hard woody resistance, or multi-fixture backup."
+      ],
+      "bad": [
+        "Feeding metres of loose slack cable furiously with no thumbscrew lock until it kinks and whips around the room.",
+        "Using a hand auger immediately after pouring harsh liquid drain openers down a blocked sink.",
+        "Pushing harder and leaning body weight onto a drum auger that hits a solid unyielding wall tee."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Where a hand drum auger belongs versus main-line faults",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "basin",
+            "label": "Single slow sink",
+            "kind": "source"
+          },
+          {
+            "id": "trap",
+            "label": "Remove clean P-trap",
+            "kind": "control"
+          },
+          {
+            "id": "branch",
+            "label": "Wall branch soft clog",
+            "kind": "part"
+          },
+          {
+            "id": "stop",
+            "label": "Hard tee or main backup",
+            "kind": "sensor"
+          },
+          {
+            "id": "pro",
+            "label": "Stop and call specialist",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "basin",
+            "to": "trap",
+            "kind": "water"
+          },
+          {
+            "from": "trap",
+            "to": "branch",
+            "kind": "mechanical"
+          },
+          {
+            "from": "branch",
+            "to": "stop",
+            "kind": "mechanical"
+          },
+          {
+            "from": "stop",
+            "to": "pro",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "branch": "Hand auger clears soft hair and soap here.",
+          "pro": "Needs camera check or pro clearing."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Wall stub",
+          "original": "Branch stub-out pipe",
+          "meaning": "The short horizontal drain pipe extending straight out of the wall behind a sink trap toward the branch line."
+        },
+        {
+          "term": "Hand drum auger",
+          "original": "Manual drain snake / closet drum",
+          "meaning": "A handheld canister storing a coiled flexible spring cable with a thumbscrew lock and hand crank for clearing soft branch clogs."
+        },
+        {
+          "term": "Thumbscrew lock",
+          "original": "Cable chuck / lock screw",
+          "meaning": "The clamping knob at the front nose of an auger drum that locks the cable firmly before turning the crank."
+        },
+        {
+          "term": "Root intrusion",
+          "original": "Sewer root ingress",
+          "meaning": "Tree or shrub roots entering cracked outdoor or underground drain joints and forming dense obstructions beyond hand tools."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Only use a hand auger for a single fixture drain after confirming the P-trap is clean and no caustic chemical cleaner remains inside.",
+    "Feed short locked lengths slowly while turning clockwise, steadying the cable right at the wall stub.",
+    "Spongy yielding resistance means hair or soap; hard knocks or multi-fixture backups warn of rigid tees, roots, or main-line faults.",
+    "Clean and dry the cable carefully after retracting to prevent rust, and wear gloves and eye protection throughout."
+  ],
+  "exercise": {
+    "title": "Inspect drain access and plan safe auger positioning",
+    "steps": [
+      "Look under one bathroom or kitchen sink with a torch without disconnecting anything, and identify the exact wall stub where the P-trap joins the wall branch.",
+      "Measure visually how much cabinet clearance sits straight in front of that stub to judge where a bucket, towel, and hand drum auger would sit safely.",
+      "Check household drain habits by noting whether anyone pours grease or used caustic drain openers into that sink.",
+      "Write down the three stop signs that would tell you to stop hand augering immediately and hire a drain specialist."
+    ],
+    "doneWhen": "You have located the wall stub access, verified workspace clearance and chemical history, and listed clear stop signs for professional escalation.",
+    "safety": [
+      "Do not push tools into drains that may hold caustic chemical cleaners or back up shared sewage.",
+      "Never operate a powered electric drain snake without proper training, thick leather mitts over nitrile gloves, and dedicated safety instructions.",
+      "If multiple fixtures back up together or foul sewage floods low drains, stop running water and call a licensed plumber immediately."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you remove the P-trap and feed a hand drum auger directly into the open wall stub instead of pushing it through the sink strainer and trap?",
+      "options": [
+        "So the auger thumbscrew can remain loose throughout the whole clearing run",
+        "So the curved P-trap stays dry and fills with air from the roof vent",
+        "So soapy water stays inside the basin bowl while the crank turns backward",
+        "So the cable skips tight trap bends that snag or crack"
+      ],
+      "answer": 3,
+      "explanation": "Direct entry through the wall stub protects delicate trap bends and gives much better control and feel right inside the branch pipe."
+    },
+    {
+      "id": "q2",
+      "question": "A tenant poured liquid caustic drain opener down a slow kitchen sink yesterday and it is still standing full. What MUST you do regarding a hand auger?",
+      "options": [
+        "Run the auger faster so spinning flushes chemical liquid down into the sewer",
+        "Do not insert an auger; warn any plumber because splashes burn skin and eyes",
+        "Pour hot vinegar over the standing cleaner to turn it into safe clear water",
+        "Push the cable downward blindly without removing the plastic P-trap nuts"
+      ],
+      "answer": 1,
+      "explanation": "Lingering caustic chemicals inside a standing drain splash aggressively when agitated by a rotating cable, causing severe chemical burns."
+    },
+    {
+      "id": "q3",
+      "question": "While feeding a hand auger patiently into a bathroom branch pipe, you suddenly hit a sharp, hard, unyielding stop with no spongy give at all. What is the safest response?",
+      "options": [
+        "Attach a cordless power drill to push steadily through the solid obstruction",
+        "Lean harder on the drum crank until you hear a sharp snap ahead",
+        "Release three metres of loose slack cable and whip it rapidly back and forth",
+        "Stop forcing, retract gently, and assess whether it is a rigid tee or sewer issue"
+      ],
+      "answer": 3,
+      "explanation": "Hard unyielding knocks often mark a rigid tee, tight bend, collapsed joint, or root mass; forcing risks breaking concealed pipes or kinking the cable."
+    },
+    {
+      "id": "q4",
+      "question": "When using a manual drum auger correctly, why do you pull out only a short section of cable and tighten the thumbscrew lock before cranking?",
+      "options": [
+        "To keep the steel coil spinning backward inside the PVC horizontal pipe",
+        "To transmit turning force smoothly and stop loose cable kinking or whipping",
+        "To let the flexible cable reach down into the street sewer in one single push",
+        "To seal sewer odours completely behind the rubber knob of the auger body"
+      ],
+      "answer": 1,
+      "explanation": "Short locked advances maintain steady control and prevent long unsupported lengths from twisting violently or damaging hands and cabinets."
+    },
+    {
+      "id": "q5",
+      "question": "You find that a slow sink, shower floor drain, and downstairs toilet all back up together whenever laundry drains. Should you reach for a small hand sink auger?",
+      "options": [
+        "No—unscrew every toilet pan bolt indoors to inspect beneath the porcelain",
+        "Yes—feed the sink auger farther down until the upstairs basin drains clear",
+        "Yes—block the floor drain grate with tape so pressure forces the clog open",
+        "No—multiple fixtures backing up indicate a main-line fault needing a specialist"
+      ],
+      "answer": 3,
+      "explanation": "Simultaneous backup across multiple fixtures points past any individual branch line into the main drain, requiring professional inspection and clearing."
+    }
+  ]
+}

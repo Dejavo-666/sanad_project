@@ -1,0 +1,212 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you mapped how a check valve, pressure switch, and expansion vessel work together around a booster pump and practised safe monthly external checks. You now apply those concepts to pinpoint why pumps rapidly cycle on and off or fail to prime.",
+  "objectiveBlocks": [
+    0,
+    1,
+    2
+  ],
+  "intro": "A booster pump that clicks on and off every few seconds wears out its motor windings, relay contacts, and mechanical shaft seal long before its time. Similarly, a pump that spins loudly without building pressure—losing prime—rapidly overheats dry inside the casing. Learning to separate vessel, check-valve, leak, and suction-air faults from outside saves both motors and costly service callouts.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Tracing rapid pump cycling to three main causes",
+      "body": "When a booster pump short-cycles (turns on briefly, hits shut-off, drops immediately, and clicks back on again), three distinct faults cover most real cases. First is a silent indoor leak—such as a trickling toilet cistern or weeping yard tap—that bleeds pressure away while taps appear shut. Closing the house discharge valve separates this instantly: if cycling stops, the leak sits inside the home.\n\nSecond is a weeping non-return check valve on the suction or discharge side: even with the house valve shut, pressure drains quietly backward into the tank and forces the switch to restart the motor. Third is a waterlogged pressure (expansion) vessel whose internal rubber bladder has lost its air cushion or split. Without compressible air pushing back, a spoonful of water drawn at a tap causes pressure to plunge instantaneously and makes the motor hammer on and off."
+    },
+    {
+      "type": "text",
+      "heading": "Why suction-side air leaks prevent priming and ruin shaft seals",
+      "body": "Most domestic centrifugal booster pumps are designed to move dense water, not compressible air. Priming means filling the suction pipe and pump volute completely with water before start-up so the spinning impeller can build discharge pressure. If the suction pipe sits above the water tank level and develops even a pinhole air leak at a dry union, O-ring, or loosely threaded strainer cap, vacuum draws outside air inside while water drains back.\n\nTrapped air pockets stop the impeller from grabbing water (loss of prime), producing a hollow surging sound with little or no pressure. Worse still, water moving inside the casing normally cools and lubricates the precision mechanical shaft seal separating wet pump head from motor. Running dry or churning foam heats those ceramic/carbon seal faces rapidly until they score, crack, and start weeping out the underside gap."
+    },
+    {
+      "type": "text",
+      "heading": "When to consult the manual or call a qualified technician",
+      "body": "Calm external observation solves most initial triage, yet pressure vessels and live electrical pump controls carry strict limits. Checking tank water level, verifying suction valves are wide open, inspecting visible union tightness from dry ground, and noticing whether water oozes from the vessel's Schrader air valve (a classic sign of a torn bladder!) are safe external checks.\n\nBy contrast, recharging a pressure vessel pre-charge requires isolating power, shutting water, draining the vessel completely to zero pressure, and consulting the manufacturer manual for the exact setting matching the pressure switch—never topping up blindly while pressurised. Call a qualified pump technician or electrician whenever the breaker trips, the motor smells hot or hums stalled, shaft-seal weeping appears, the pressure switch contacts chatter burnt, or internal wiring requires inspection."
+    },
+    {
+      "type": "order",
+      "heading": "Structured triage for short-cycling or loss of prime",
+      "items": [
+        "Verify first that the storage tank actually holds water above its outlet and both upstream and downstream isolation valves stand fully open.",
+        "If the pump cycles rapidly with all taps shut, close the house discharge valve briefly: stopping proves an indoor leak; continuing points to a check valve or vessel fault.",
+        "Watch the gauge needle during a steady small flow: instant plunging between shut-off and start-up hints at a waterlogged expansion vessel.",
+        "If the pump roars with weak output, switch power off promptly so it does not spin dry, then check suction unions and transparent strainer bowls externally for loose O-rings or air bubbles.",
+        "Record symptoms, gauge swings, and rating-plate photos, consulting the manual or calling a qualified technician for vessel pre-charging, priming plugs, or electrical checks."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a dry domestic booster pump setup showing a pressure dial gauge beside a small upright red expansion vessel tank mounted cleanly on a wall, clear uncluttered floor below.",
+            "alt": "Booster pump dial gauge and upright expansion vessel."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a clean transparent suction pre-filter bowl attached ahead of a disconnected domestic pump, showing trapped air pocket above water inside the clear cylinder next to a dry gloved hand pointing safely.",
+            "alt": "Air pocket visible inside a suction pre-filter bowl."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never run a pump dry repeatedly while hunting for air leaks—heat damages the shaft seal and melts internal impellers within minutes. Never press a live air-valve pin blindly on a pressurised vessel, open electrical terminal boxes, or bypass dry-run protection; leave electrical faults and vessel service to qualified technicians."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Isolating the house discharge valve briefly to separate silent indoor leaks from check-valve or vessel faults.",
+        "Switching power off immediately when a pump sounds hollow or fails to build flow, protecting the shaft seal.",
+        "Draining pressure fully and matching the pump manual before checking expansion-vessel pre-charge."
+      ],
+      "bad": [
+        "Leaving a humming, airlocked pump running hoping it will eventually push air out by itself.",
+        "Pumping random air into a fully pressurised expansion vessel with no manual specification.",
+        "Ignoring water spurting slightly from the vessel air valve stem—a sure sign of a failed bladder."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Decision flow for diagnosing rapid booster pump cycling",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "cycle",
+            "label": "Pump clicks on and off rapidly"
+          },
+          {
+            "id": "shut_house",
+            "label": "Close house discharge valve"
+          },
+          {
+            "id": "stops",
+            "label": "Stops: find silent indoor leak"
+          },
+          {
+            "id": "keeps",
+            "label": "Continues: check valve or vessel"
+          },
+          {
+            "id": "tech",
+            "label": "Call technician for repairs"
+          }
+        ],
+        "notes": {
+          "shut_house": "Isolates home pipes from the pump set.",
+          "keeps": "Also watch for waterlogged air bladder."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Waterlogged vessel",
+          "original": "Lost pre-charge / torn bladder",
+          "meaning": "An expansion vessel that has lost its trapped air cushion and filled with water, triggering rapid pump cycling."
+        },
+        {
+          "term": "Loss of prime",
+          "original": "Air-bound / unprimed pump",
+          "meaning": "Failure of a pump to move water because trapped air fills the suction pipe or impeller casing."
+        },
+        {
+          "term": "Suction air leak",
+          "original": "Vacuum-side air ingress",
+          "meaning": "A small gap at a union, gasket, or strainer lid that lets air get sucked into the pump's inlet line instead of water."
+        },
+        {
+          "term": "Dry-run damage",
+          "original": "Overheated shaft seal failure",
+          "meaning": "Rapid scoring and leakage of internal pump seals and impellers caused by spinning without cooling water."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Close the house discharge valve briefly during rapid cycling: stopping reveals an indoor leak; continuing points to a weeping check valve or waterlogged vessel.",
+    "Instant gauge plunges during tiny draws point to lost air cushion or a torn bladder inside the expansion vessel.",
+    "Suction-side air leaks prevent priming and overheat mechanical shaft seals quickly—shut power off rather than running airlocked.",
+    "Always isolate power, relieve water pressure, and consult the pump manual or a qualified technician before vessel recharging or electrical work."
+  ],
+  "exercise": {
+    "title": "Observe pump cycling pattern and suction integrity safely",
+    "steps": [
+      "If your home uses a booster pump, stand on dry flooring with all indoor taps closed and observe the dial gauge and motor sound for two minutes.",
+      "Note whether the pump stays silent, runs steadily without stops, or clicks on and off briefly—and write down the needle position at rest.",
+      "Have a helper open one cold tap barely to a trickle while you watch how quickly the needle moves before start-up, listening for smooth water sound versus hollow rattling.",
+      "Inspect visible suction unions and clear pre-filters from outside for wet drips or visible air pockets without loosening fittings or electrical covers."
+    ],
+    "doneWhen": "You have logged rest stability, trickle-draw gauge behaviour, sound observations, and external suction condition safely without opening live parts.",
+    "safety": [
+      "Never touch wet cords, plugs, or pump motor casings while mains power is connected.",
+      "Do not open the pump terminal box, unscrew priming plugs under power, or depress the vessel air-valve pin blindly.",
+      "If the pump rattles loudly with zero pressure, smells hot, or trips a breaker, turn off power at the breaker and call a qualified technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A booster pump turns on and off every second while a single bathroom tap runs softly, and the gauge needle plunges immediately between start and stop. What is the likeliest fault?",
+      "options": [
+        "A partly scaled spout aerator restricting water leaving the kitchen basin",
+        "A clean stainless Y-strainer installed correctly ahead of the tank valve",
+        "A waterlogged vessel that lost its air cushion",
+        "An extra pipe support clip fastened tightly along the indoor discharge line"
+      ],
+      "answer": 2,
+      "explanation": "Without a compressible air cushion inside the expansion vessel, even a tiny flow drops pressure instantly and makes the switch chatter on and off."
+    },
+    {
+      "id": "q2",
+      "question": "Why can even a tiny pinhole leak at a suction-side union keep a pump above a tank from priming even though no water sprays outward?",
+      "options": [
+        "Because negative suction pressure pulls outside air inward and breaks prime",
+        "Because suction lines carry boiling steam that seals rubber rings open",
+        "Because municipal mains water flows backward through the roof vent stack",
+        "Because the pressure switch shuts off whenever a dry union feels cool"
+      ],
+      "answer": 0,
+      "explanation": "On the suction side below atmospheric pressure, a gap sucks air in rather than spraying water out, airlocking the impeller."
+    },
+    {
+      "id": "q3",
+      "question": "What happens to a pump's mechanical shaft seal if the motor spins continuously while airlocked and unprimed?",
+      "options": [
+        "It cleans mineral scale away automatically and doubles the pump lifespan",
+        "It seals tighter against the spinning shaft to restore lost line pressure",
+        "It loses cooling water, overheats, and starts leaking",
+        "It shifts the expansion vessel air cushion forward into the cold taps"
+      ],
+      "answer": 2,
+      "explanation": "Pumped water cools and lubricates the precision seal faces; running dry scores or cracks them within minutes, causing shaft leaks."
+    },
+    {
+      "id": "q4",
+      "question": "A pump clicks on every few minutes with all taps shut. You close the discharge valve into the house, and the pump KEEPS clicking on every few minutes. Where is the leak?",
+      "options": [
+        "Back across a weeping check valve or inside the pump assembly itself",
+        "Inside the bathroom shower thermostatic cartridge and aerator screen",
+        "Inside the cold-water branch pipe running behind the laundry sink tiles",
+        "Inside an upstairs toilet cistern or weeping kitchen flexible hose"
+      ],
+      "answer": 0,
+      "explanation": "Isolating the house clears indoor plumbing; continued pressure loss points to the pump set itself, most commonly a weeping check valve."
+    },
+    {
+      "id": "q5",
+      "question": "When is it appropriate for a qualified technician to check and adjust the air pre-charge inside an expansion vessel?",
+      "options": [
+        "By adding short bursts of air with taps closed until cycling sounds quieter",
+        "While the booster pump is running steadily at full discharge line pressure",
+        "With power off, water isolated, and the vessel fully drained per the manual",
+        "Right after removing the check valve permanently from the suction pipe"
+      ],
+      "answer": 2,
+      "explanation": "An accurate pre-charge reading requires zero water pressure on the bladder side; always isolate power/water, drain down, and follow the manual."
+    }
+  ]
+}

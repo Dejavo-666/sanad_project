@@ -1,0 +1,235 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you studied water heater T&P relief valves, check valves, and safe boundaries around electric and gas units, as well as how roof tanks sit above living spaces. You now bring those principles together to understand domestic solar water heating circuits.",
+  "objectiveBlocks": [
+    0,
+    1,
+    2
+  ],
+  "intro": "Solar water heaters turn free sunlight into household hot water with very few moving parts, yet their rooftop location introduces scalding water, pressurised collectors, summer overheating, winter frost, and fall hazards. Knowing how open-loop and closed-loop solar circuits differ—and what safety devices protect them—helps you spot trouble safely from the ground or utility room without taking rooftop risks.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Open-loop thermosyphon versus closed-loop heat-exchanger solar heaters",
+      "body": "Two main solar water heating layouts serve homes. In an open-loop thermosyphon system, the exact potable water you bathe in circulates directly through the roof collector panels and up into an elevated insulated tank mounted right above them. As sunlight warms water inside the panels, it becomes slightly lighter and rises naturally into the tank while cooler dense water drops to take its place—requiring no electric pump. Open-loop systems are simple and economical, though they suit milder climates and soft water best because minerals and freezing weather directly affect the narrow collector tubes.\n\nIn a closed-loop (indirect) system, a separate heat-transfer fluid—commonly clean water blended with a solar-grade glycol antifreeze—circulates inside a sealed collector loop and passes through an internal coil or jacket heat exchanger inside the tank without ever mixing with drinking water. That design protects collectors against freezing and hard-water scale, and is often paired with a circulation pump, differential temperature controller, and expansion vessel."
+    },
+    {
+      "type": "text",
+      "heading": "Mixing valves, air vents, and freeze or overheat protection",
+      "body": "Bright summer sunlight can heat solar storage tanks far above safe bathing temperatures. Because scalding can happen almost instantly, codes commonly require a thermostatic mixing valve (anti-scald valve) on the tank hot outlet. It blends cold water with very hot solar water automatically so taps deliver a steadier, safer maximum temperature.\n\nThree more protections guard the collector loop itself. Automatic air vents sit at the highest point to purge trapped air bubbles that would otherwise block circulation (airlocks). An expansion vessel absorbs fluid expansion on closed-loop systems, alongside a dedicated pressure-relief valve rated for high solar temperatures. In cold climates, freeze protection relies either on approved glycol fluid inside closed loops, drain-back tanks that empty collectors into indoor warmth when idle, or freeze-protection valves on certain open designs—check the exact installation manual rather than assuming."
+    },
+    {
+      "type": "order",
+      "heading": "Ground-level and indoor routine inspection of a solar heater",
+      "items": [
+        "View the rooftop collector glass, insulated tank jacket, and mounting frame from safe ground level with binoculars if needed—looking for cracked glass, shifted brackets, or steam plumes.",
+        "Scan roof eaves and downpipes beneath the solar unit for wet streaks or greenish/sweet-smelling fluid trails that indicate a leaking heat-transfer loop.",
+        "Inside the building, check your indoor control display (if fitted) for normal sensor status, warning icons, or pump running clues without opening the controller cover.",
+        "Confirm clear access to the indoor cold shut-off valve, electric backup isolator, and anti-scald mixing valve location, watching for weeping joints.",
+        "Call a trained solar-heating installer promptly if glass cracks, relief pipes drip steadily, hot water turns scalding, or controller alerts appear."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Daylight exterior view taken from safe ground level looking toward a pitched residential roof showing a clean angled solar collector panel with its insulated horizontal cylinder tank mounted neatly just above it, intact mounts and clear sky.",
+            "alt": "Roof-mounted thermosyphon solar water heater seen from ground level."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close indoor view of a clean utility wall pipe cluster showing a brass thermostatic mixing valve connecting a red-banded hot solar supply line and a blue-banded cold feed into a blended domestic hot pipe.",
+            "alt": "Brass thermostatic mixing valve blending hot solar and cold lines."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Rooftop solar water heaters combine severe fall hazards, very hot glass, and scalding steam or water that can burn skin immediately—even on cool sunny days. Do not climb onto a roof, loosen collector unions, drain pressurised glycol, or bypass a thermostatic mixing valve. Repairs, roof mounting, fluid charging, and backup electric wiring require trained solar installers and licensed electricians."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keeping a properly functioning thermostatic mixing valve on the solar hot outlet to protect against scalding.",
+        "Inspecting collector glass, frame stability, and relief discharges visually from safe ground level.",
+        "Using only solar-approved heat-transfer fluid serviced by a trained installer on closed-loop systems."
+      ],
+      "bad": [
+        "Climbing onto a steep or wet roof without fall protection to brush dust off hot collector panels.",
+        "Topping up a leaking closed-loop glycol circuit with plain untreated tap water, inviting winter freeze bursts.",
+        "Removing or bypassing a mixing valve because morning showers feel slightly cooler on cloudy days."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Closed-loop indirect solar water heating circuit",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "collector",
+            "label": "Roof solar collector",
+            "kind": "source"
+          },
+          {
+            "id": "air_vent",
+            "label": "High-point air vent",
+            "kind": "control"
+          },
+          {
+            "id": "coil",
+            "label": "Tank heat exchanger coil",
+            "kind": "part"
+          },
+          {
+            "id": "tmv",
+            "label": "Anti-scald mixing valve",
+            "kind": "control"
+          },
+          {
+            "id": "taps",
+            "label": "Protected home hot taps",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "collector",
+            "to": "air_vent",
+            "kind": "water"
+          },
+          {
+            "from": "air_vent",
+            "to": "coil",
+            "kind": "water"
+          },
+          {
+            "from": "coil",
+            "to": "tmv",
+            "kind": "water"
+          },
+          {
+            "from": "tmv",
+            "to": "taps",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "coil": "Transfers heat without mixing glycol and drinking water.",
+          "tmv": "Blends cold water to prevent scalding taps."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Thermosyphon",
+          "original": "Natural thermosyphon flow",
+          "meaning": "Pump-free circulation where sunlit warm water rises into an elevated tank while cooler heavier water drops back down into the collector."
+        },
+        {
+          "term": "Closed-loop indirect heater",
+          "original": "Indirect heat-exchanger solar",
+          "meaning": "A solar system whose collector carries a sealed heat-transfer fluid separated from potable water by a tank coil or jacket."
+        },
+        {
+          "term": "Thermostatic mixing valve",
+          "original": "Anti-scald TMV",
+          "meaning": "An outlet valve that mixes cold water into overly hot solar tank water to keep household tap temperatures safer."
+        },
+        {
+          "term": "Airlock",
+          "original": "Trapped circulation air",
+          "meaning": "Air bubbles trapped at a loop high point that stop solar heat-transfer fluid from circulating cleanly."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Open-loop thermosyphon heaters circulate drinking water directly via natural buoyancy; closed-loop indirect units isolate drinking water behind a heat exchanger to resist frost and scale.",
+    "Anti-scald thermostatic mixing valves protect users from superheated summer solar water, while air vents and expansion vessels protect the collector loop.",
+    "Never top up a glycol loop with plain water or bypass safety mixing valves.",
+    "Limit homeowner checks to ground-level observation and indoor displays; roof work, glycol charging, and backup electrical wiring require trained installers."
+  ],
+  "exercise": {
+    "title": "Ground-level and indoor solar circuit identification",
+    "steps": [
+      "Standing safely on the ground outside your home (or viewing a photo/diagram of a residential solar unit if you do not have one), identify whether the tank sits right above the panels (thermosyphon) or separately indoors.",
+      "Look up visually for clean glass, intact outer tank cladding, and any visible vent pipe or support brackets without stepping onto ladders or roofs.",
+      "Locate the indoor shut-off valve, electric backup switch (if present), and thermostatic mixing valve along the hot-water feed entering the bathroom or manifold.",
+      "Write down in your home log who holds the system manual and which trained installer should be called for glass cracks, steam, or scalding tap water."
+    ],
+    "doneWhen": "You have identified the solar circuit type, logged indoor shut-off and mixing-valve locations, and recorded a safe ground-level visual note without climbing onto the roof.",
+    "safety": [
+      "This exercise is strictly ground-level observation and indoor note-taking; never climb onto a roof or ladder.",
+      "Do not touch exposed rooftop pipes or solar relief discharge lines, which may vent scalding water or steam.",
+      "If tap water ever turns unexpectedly scalding or steam appears at a roof pipe, avoid contact and call a trained solar technician promptly."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What distinguishes a closed-loop indirect solar water heater from an open-loop thermosyphon system?",
+      "options": [
+        "The open-loop system always requires an electric mains pump on the roof",
+        "The closed-loop system sends drinking water straight through glass tubes outdoors",
+        "The closed-loop collector fluid heats drinking water through an internal exchanger",
+        "The closed-loop system works only at night using stored room-air heat"
+      ],
+      "answer": 2,
+      "explanation": "Indirect closed loops keep solar fluid (often glycol blend) separate from potable water via a heat-exchanger coil or jacket, guarding against frost and scale."
+    },
+    {
+      "id": "q2",
+      "question": "Why is an anti-scald thermostatic mixing valve fitted on the hot outlet of many domestic solar water heaters?",
+      "options": [
+        "To blend cold water automatically when bright sun overheats tank water",
+        "To push warm water down into the roof collector overnight for cooling",
+        "To filter dissolved calcium crystals out before water enters showerheads",
+        "To vent trapped nitrogen bubbles out of the sealed collector coil"
+      ],
+      "answer": 0,
+      "explanation": "Solar tanks can reach dangerously hot temperatures in summer; a mixing valve blends cold supply to maintain a safer maximum outlet temperature."
+    },
+    {
+      "id": "q3",
+      "question": "In a natural thermosyphon solar heater with the tank mounted directly above the panel, what drives water circulation during sunny hours?",
+      "options": [
+        "Static mains pressure pulsing upward every time a cold tap opens",
+        "Electric current generated inside the copper backing behind the glass",
+        "Warm collector water rising naturally while cooler tank water sinks",
+        "Evaporating steam pushing down against a spring-loaded roof check valve"
+      ],
+      "answer": 2,
+      "explanation": "Heated water becomes less dense and rises upward into the elevated tank, drawing denser cooler water down into the panel without a pump."
+    },
+    {
+      "id": "q4",
+      "question": "Why is topping up a leaking closed-loop solar circuit with plain tap water a poor shortcut in freezing climates?",
+      "options": [
+        "Diluting the antifreeze blend risks frozen burst collector pipes and scale",
+        "Plain water stops the indoor electric backup breaker from resetting",
+        "Plain water causes the anti-scald valve to pump water back to the street",
+        "Plain water turns roof glass opaque immediately during morning sunshine"
+      ],
+      "answer": 0,
+      "explanation": "Weakening the glycol antifreeze mix removes freeze protection and introduces scale-forming minerals into narrow collector channels."
+    },
+    {
+      "id": "q5",
+      "question": "What is the role of an automatic air vent placed at the highest point of a solar collector loop?",
+      "options": [
+        "It balances pressure inside the bathroom sink trap underneath the basin",
+        "It admits cool outdoor rain into the sealed glycol loop during summer",
+        "It releases trapped air bubbles that could block fluid circulation",
+        "It replaces the electric isolator switch beside the indoor storage tank"
+      ],
+      "answer": 2,
+      "explanation": "Airlocks halt thermosyphon or pumped heat transfer; high-point air vents bleed trapped air so the loop stays completely filled."
+    }
+  ]
+}

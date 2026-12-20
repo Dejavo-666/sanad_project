@@ -1,0 +1,257 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you planned accessible isolation zones and mapped how supply pressure moves from tanks or mains through pumps and PRVs to household taps. You now compare the two main ways plumbing distributes water across rooms—trunk-and-branch versus manifolds—and understand why sizing matters on upper floors.",
+  "objectiveBlocks": [
+    0,
+    1,
+    2
+  ],
+  "intro": "Why does someone's shower turn freezing the instant a kitchen tap opens downstairs, or why do you wait far too long for hot water to arrive at a bathroom? Distribution layout and pipe sizing control both comfort and hidden leak risk. Comparing trunk-and-branch against manifold systems helps homeowners read plans intelligently and recognise when engineering design tables are essential.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Comparing trunk-and-branch versus manifold distribution",
+      "body": "Traditional trunk-and-branch layouts run one larger main pipe (the trunk) across a ceiling or wall corridor, splitting off shorter smaller branches via tees to feed each sink, shower, and toilet. It uses less total pipe length and suits rigid PPR or copper runs cleanly, yet it hides numerous tees behind plaster or tiles—and when two fixtures open together along the same shared branch, both experience noticeable pressure swings.\n\nA manifold (home-run) layout places one central accessible header box fed by a generous supply line, then sends a continuous dedicated small flexible tube (often PEX) straight to every individual fixture with zero buried joints in between. Pressure balance improves because each fixture has its own lane back to the header, hot water reaches distant taps faster through slimmer dedicated tubes holding less stale cooled water, and shutting one valve isolates one fixture cleanly—though it requires more total tubing and space for the manifold box."
+    },
+    {
+      "type": "text",
+      "heading": "How pipe diameter, bends, and simultaneous demand affect flow",
+      "body": "Water moving through pipework loses usable pressure through friction against walls, elbows, tees, and valves. Narrower pipes carry higher water velocity and far greater friction loss; overly long detours lined with sharp right-angle elbows multiply that drop further. Meanwhile, gravity works against elevation: every floor climbed above the street main or booster pump costs static height pressure.\n\nSimultaneous demand makes weak sizing obvious. A single tap running alone may feel crisp even on a narrow line, because flow speed stays modest. The moment a shower, toilet cistern refill, and washing machine open together, total flow jumps sharply—friction losses rise rapidly across shared undersized trunks, starving the highest or farthest shower first while lower taps stay strong."
+    },
+    {
+      "type": "text",
+      "heading": "When engineering design tables or licensed plumbers are essential",
+      "body": "Small bathroom swaps rarely demand complex hydraulics, yet sizing full homes or multi-storey buildings must never rely on rule-of-thumb guesses. Too small a pipe starves upper showers and creates noisy high-velocity hiss that erodes bends; too large a hot-water pipe wastes fuel and drinking water every morning because gallons of cooled standing water sit waiting to be purged.\n\nPlumbers and mechanical engineers use local plumbing-code design tables based on fixture demand units, pipe material roughness, fitting equivalent lengths, elevation height, and minimum supply pressure—always keeping water velocity within manufacturer limits. Engage a licensed plumber or engineer whenever planning new multi-storey risers, adding extra bathrooms, replacing a main service line, or feeding high-demand fixtures like rain showers or hydronic boilers."
+    },
+    {
+      "type": "order",
+      "heading": "Evaluating distribution layout options before renovation",
+      "items": [
+        "List every fixture on each floor and identify which combinations realistically run together during busy morning and evening peaks.",
+        "Measure the vertical rise and route distance conceptually from the water entry, tank, or heater toward the farthest upper-floor bathroom.",
+        "Decide whether local access favours a central manifold box with continuous home-run tubes or a tidy rigid trunk-and-branch layout with room zone valves.",
+        "Minimise unnecessary right-angle elbows in sketches and keep hot-water heaters positioned reasonably close to high-use kitchens and showers to cut wait time.",
+        "Submit the floor sketch, fixture count, and supply type to a licensed plumber to size exact diameters against local plumbing-code tables."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Clean technical wall photo of a manifold cabinet distributing multiple continuous red-jacketed hot and blue-jacketed cold flexible PEX tubes downward with smooth gentle curves and zero buried tees, tiled alcove behind.",
+            "alt": "Manifold home-run distribution with continuous curved tubes."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close side-by-side comparison photo on an unfinished concrete wall showing a rigid green straight trunk pipe splitting off with neat swept bends on the left versus an overly crowded zigzag of sharp elbows on the right.",
+            "alt": "Clean straight trunk pipe compared against excessive sharp elbows."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never guess pipe diameters for a multi-storey building, underground main service line, or fire-protection system—and never install oversized pipes blindly assuming bigger always works better. Undersized lines cause scalding swings and noisy erosion, while oversized hot lines waste energy, water, and can encourage stagnant warm-water hygiene risks."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using dedicated home-run manifold lines to eliminate buried tees and isolate single fixtures neatly.",
+        "Keeping pipe routes direct with gentle bends and locating heaters reasonably near heavy hot-water rooms.",
+        "Confirming final pipe diameters from local code design tables through a licensed plumber or engineer."
+      ],
+      "bad": [
+        "Daisy-chaining four bathrooms off one slim branch tube and expecting steady showers together.",
+        "Oversizing hot-water mains carelessly so users wait endlessly purging cooled water down the sink.",
+        "Adding extra sharp elbows around obstacles instead of planning a clean straight riser corridor."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Trunk-and-branch versus home-run manifold layout",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "m_hdr",
+              "label": "Central manifold box",
+              "kind": "source"
+            },
+            {
+              "id": "m_a",
+              "label": "Dedicated tube to basin",
+              "kind": "outlet"
+            },
+            {
+              "id": "m_b",
+              "label": "Dedicated tube to shower",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "m_hdr",
+              "to": "m_a",
+              "kind": "water"
+            },
+            {
+              "from": "m_hdr",
+              "to": "m_b",
+              "kind": "water"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "t_src",
+              "label": "Undersized shared trunk",
+              "kind": "source"
+            },
+            {
+              "id": "t_a",
+              "label": "Lower tap steals flow",
+              "kind": "outlet"
+            },
+            {
+              "id": "t_b",
+              "label": "Upper shower starves",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "t_src",
+              "to": "t_a",
+              "kind": "water"
+            },
+            {
+              "from": "t_a",
+              "to": "t_b",
+              "kind": "water"
+            }
+          ]
+        },
+        "reason": "Dedicated manifold branches cut buried joints and buffer fixtures against one another, whereas an undersized shared trunk starves distant or upper outlets during simultaneous demand.",
+        "notes": {
+          "m_hdr": "Zero tees hidden inside plastered walls.",
+          "t_b": "Drops sharply when lower taps open."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Trunk-and-branch",
+          "original": "Branched tee distribution",
+          "meaning": "A classic pipe network using one larger shared main line that splits through tees into shorter branches serving fixtures."
+        },
+        {
+          "term": "Home-run manifold",
+          "original": "Parallel manifold distribution",
+          "meaning": "A layout running one unbroken tube from an accessible central header straight to each fixture with no hidden wall tees."
+        },
+        {
+          "term": "Friction loss",
+          "original": "Dynamic pressure drop",
+          "meaning": "Loss of usable pressure caused by water rubbing along pipe walls, bends, tees, and valves—worsening sharply at higher flow."
+        },
+        {
+          "term": "Simultaneous demand",
+          "original": "Peak fixture loading",
+          "meaning": "The combined flow needed when several showers, taps, and appliances run at the exact same moment."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Manifold systems cut hidden wall joints, improve pressure balance, and speed hot-water delivery; trunk-and-branch uses less tubing and suits rigid risers.",
+    "Friction losses from narrow pipes, extra elbows, and elevation rise rapidly whenever several fixtures run simultaneously.",
+    "Oversized hot pipes are wasteful too—longer wait times purge excess cooled water and increase stagnation risk.",
+    "Multi-storey sizing, added bathrooms, and high-demand systems require local plumbing-code design tables and a licensed plumber or engineer."
+  ],
+  "exercise": {
+    "title": "Compare peak demand and distribution routes in your home",
+    "steps": [
+      "Identify whether your home appears to use a central wall manifold cabinet or rigid trunk-and-branch pipes (looking only inside accessible utility cupboards).",
+      "Walk through a peak-demand thought experiment: note which two or three fixtures run together most mornings (such as a shower, basin, and kitchen tap) and notice in real life whether shower flow shifts when someone opens a lower tap.",
+      "Trace roughly how far your furthest hot-water outlet sits from the water heater and record how patiently you wait for warm water to arrive.",
+      "Summarise those observations on one planning sheet showing the questions you would hand to a licensed plumber before adding a new bathroom."
+    ],
+    "doneWhen": "You have identified your likely layout style, recorded real peak-demand observations, estimated relative heater distance, and listed design questions for a plumber.",
+    "safety": [
+      "Do not open walls or remove manifold cover screws to inspect live risers for this observation exercise.",
+      "If sudden scalding swings occur during ordinary toilet flushes, avoid standing under the jet and consult a licensed plumber promptly.",
+      "Final sizing of multi-storey lines and supply services must always follow local codes and professional engineering review."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Compared with a traditional trunk-and-branch layout, what is a major maintenance advantage of a home-run PEX manifold system?",
+      "options": [
+        "Dedicated tubes cut hidden tees and isolate fixtures",
+        "Manifold layouts eliminate any need for pressure-reducing valves on mains",
+        "Home-run systems allow cold supply tubes to pass through sewer stacks",
+        "Dedicated tubes boost street gravity pressure automatically above the roof"
+      ],
+      "answer": 0,
+      "explanation": "Each fixture runs directly from an accessible header with no concealed tees between, reducing leak points and easing single-fixture shut-off."
+    },
+    {
+      "id": "q2",
+      "question": "An upper-floor shower runs strongly when nobody else uses water, yet drops to a trickle whenever a downstairs tap and washing machine run together. What design factor explains this?",
+      "options": [
+        "A missing roof vent stack cap siphoning air out of the hot storage cylinder",
+        "An over-lubricated rubber O-ring inside the under-sink carbon filter bowl",
+        "Friction losses across shared narrow lines combined with peak elevation demand",
+        "Static pressure creep holding the outdoor garden vacuum breaker sealed"
+      ],
+      "answer": 2,
+      "explanation": "Higher combined flow multiplies friction loss through shared undersized trunks, robbing pressure from the highest, farthest outlet first."
+    },
+    {
+      "id": "q3",
+      "question": "Why is carelessly installing an oversized hot-water pipe just as undesirable as installing one that is too narrow?",
+      "options": [
+        "They hold extra cooled standing water, increasing wait time and waste",
+        "Wide tubes prevent water-heater T&P relief valves from opening on heat",
+        "Oversized hot pipes increase pump cycling rapidly during mild summer weeks",
+        "Larger diameters reverse flow direction back into municipal street mains"
+      ],
+      "answer": 0,
+      "explanation": "Larger pipe volumes take longer to clear cooled standing water before fresh hot water arrives, wasting both energy and water."
+    },
+    {
+      "id": "q4",
+      "question": "How do unnecessary sharp right-angle elbows scattered along a supply corridor affect performance?",
+      "options": [
+        "They polish dissolved calcium away before hard water reaches shower valves",
+        "They act like sealed hammer arrestors that silence solenoid valve bangs",
+        "They add extra flow resistance and pressure drop along the pipe route",
+        "They turn gravity tank supply into higher pressure without any pump"
+      ],
+      "answer": 2,
+      "explanation": "Every sharp bend disturbs flow and adds equivalent friction loss, shrinking available pressure at downstream fixtures."
+    },
+    {
+      "id": "q5",
+      "question": "When adding an extra upper-floor bathroom or repiping a multi-storey home, how should final pipe diameters be selected?",
+      "options": [
+        "Local code tables via a licensed plumber or engineer",
+        "Copying the narrowest pipe size visible under a single ground-floor basin",
+        "Picking whichever diameter costs least at the hardware shop that morning",
+        "Matching the outdoor flexible garden hose diameter across every floor"
+      ],
+      "answer": 0,
+      "explanation": "Real multi-storey sizing balances fixture units, velocity limits, friction loss, and static elevation using approved code tables."
+    }
+  ]
+}
