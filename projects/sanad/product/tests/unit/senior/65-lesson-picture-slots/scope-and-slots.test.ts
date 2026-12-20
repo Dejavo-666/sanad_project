@@ -62,6 +62,7 @@ function scopedSlugs(field: Field): string[] {
     );
 }
 
+/** Every lesson slug of the field's syllabus, at any level. */
 function allSyllabusSlugs(field: Field): string[] {
   const raw = JSON.parse(
     fs.readFileSync(path.join(syllabusRoot, `${field}.json`), 'utf8'),
@@ -150,33 +151,23 @@ function picturePlaces(content: LessonContent): string[] {
 }
 
 describe('senior task 65 scope and picture slot structure', () => {
-  it('covers every level 1-2 automotive and plumbing lesson in both languages and no files outside the syllabus', () => {
+  it('covers every level 1-2 automotive and plumbing lesson in both languages and no extra files', () => {
     expect(scopedSlugs('automotive')).toHaveLength(30);
     expect(scopedSlugs('plumbing')).toHaveLength(28);
 
-    const expectedFiles = fields.flatMap((field) =>
-      scopedSlugs(field).flatMap((slug) =>
-        (['en', 'ar'] as const).map((locale) => `${slug}.${locale}.json`),
-      ),
-    ).sort();
-
-    const actualFiles = fields.flatMap((field) =>
-      fs
-        .readdirSync(path.join(lessonsRoot, field))
-        .filter((name) => name.endsWith('.json')),
-    ).sort();
-
-    // Later lesson tasks add level 3-4 files to the same folders, so every
-    // level 1-2 file must be present and every file must be a syllabus lesson.
-    const syllabusFiles = new Set(
-      fields.flatMap((field) =>
+    // Lessons of later levels (tasks 31 and 33) live in the same folders, so "no extra files" means no file
+    // outside the field's syllabus; every level 1-2 file must still be there.
+    for (const field of fields) {
+      const allowed = new Set(
         allSyllabusSlugs(field).flatMap((slug) =>
           (['en', 'ar'] as const).map((locale) => `${slug}.${locale}.json`),
         ),
-      ),
-    );
-    expect(actualFiles).toEqual(expect.arrayContaining(expectedFiles));
-    expect(actualFiles.filter((name) => !syllabusFiles.has(name))).toEqual([]);
+      );
+      const actualFiles = fs
+        .readdirSync(path.join(lessonsRoot, field))
+        .filter((name) => name.endsWith('.json'));
+      expect(actualFiles.filter((name) => !allowed.has(name)), field).toEqual([]);
+    }
     for (const field of fields) {
       for (const slug of scopedSlugs(field)) {
         for (const locale of ['en', 'ar'] as const) {
