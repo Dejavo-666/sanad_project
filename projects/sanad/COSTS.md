@@ -39,12 +39,14 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 20-five-industries-opus-parts | 4 | 6,245,000 | 136,000 | 0.00 | 0.00 | 111 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | 21-academy-full | 15 | 198,073,514 | 966,823 | 1.35 | 2.71 | 416 | 39 | 2050 | 15 | 44 | 0 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 21-word-list-fix | 3 | 5,905,000 | 126,000 | 0.00 | 0.00 | 88 | 0 | 0 | 0 | 0 | 0 | Duet credit |
-| 22-skills | 5 | 168,895,210 | 723,090 | 1.09 | 2.17 | 274 | 58 | 1 | 0 | 0 | 0 | DeepSeek API, GitHub Actions (free, public repo) |
+| 22-skills | 6 | 181,769,989 | 787,601 | 1.20 | 2.39 | 309 | 58 | 1 | 0 | 0 | 0 | DeepSeek API, GitHub Actions (free, public repo) |
 | 22-skills+24-global-search | 2 | 5,500,000 | 31,000 | 0.00 | 0.00 | 31 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | 23-regional | 11 | 161,708,874 | 764,287 | 1.02 | 2.04 | 310 | 37 | 2116 | 21 | 74 | 3 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 2.52 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
+| 31-lessons-automotive-3-4 | 1 | 9,042,436 | 73,389 | 0.13 | 0.25 | 6 | 0 | 0 | 0 | 0 | 0 | DeepSeek API |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
+| 33-lessons-plumbing-3-4 | 1 | 6,458,231 | 110,181 | 0.13 | 0.26 | 7 | 0 | 0 | 0 | 0 | 0 | DeepSeek API |
 | 59-lesson-kit | 8 | 0 | 0 | 0.00 | 0.00 | 41 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 60-arabic-font | 2 | 0 | 0 | 0.00 | 0.00 | 1 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 61-font-choice | 5 | 0 | 0 | 0.00 | 0.00 | 49 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
@@ -300,6 +302,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 22-skills | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-20 09:03 UTC | 51 | 0.2 |  | 40561358 | 245112 | 0.3129 | DeepSeek API | 0.6258 | finished; checks FAILED |
 | 22-skills | 1 | 1 | checks |  | 2026-12-20 09:55 UTC | 58 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success |
 | 22-skills | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-20 10:54 UTC | 91 | 0.2 |  | 31149950 | 110682 | 0.1983 | DeepSeek API | 0.3966 | stopped (exit code 124) |
+| 22-skills | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-20 12:25 UTC | 35 | 0.1 |  | 12874779 | 64511 | 0.1105 | DeepSeek API | 0.2211 | finished |
 | 22-skills+24-global-search |  |  | Opus brief sharpening | claude-opus-5-5 | 2026-12-20 04:15 UTC (logged) | ~25 |  |  | ~4500000 | ~25000 |  | Duet credit |  | builder notes added to both BRIEF.md files |
 | 22-skills+24-global-search |  |  | Opus brief recheck after 21/23 merged | claude-opus-5-5 | 2026-12-20 05:36 UTC (logged) | ~6 |  |  | ~1000000 | ~6000 |  | Duet credit |  | recheck notes added to both BRIEF.md files |
 | 23-regional | 1 |  | Opus reviewer | claude-opus-5-5 |  | 45 | ~2113 |  | ~650000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
@@ -336,6 +339,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 30-lessons-automotive-1-2 | 3 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 14:13 PC time | 18 |  |  |  |  |  | Gemini plan |  | finished |
 | 30-lessons-automotive-1-2 | 4 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
 | 30-lessons-automotive-1-2 | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-16 14:13 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 3, recorded as this round |
+| 31-lessons-automotive-3-4 |  | PR 3 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-20 12:36 UTC | 6 | 0 |  | 9042436 | 73389 | 0.1267 | DeepSeek API | 0.2534 | verdict FAIL (exit code 1) |
 | 32-lessons-plumbing-1-2 | 1 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 08:50 PC time | 31 |  |  |  |  |  | Gemini plan |  | finished |
 | 32-lessons-plumbing-1-2 | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
 | 32-lessons-plumbing-1-2 | 2 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 09:32 PC time | 2 |  |  |  |  |  | Gemini plan |  | finished |
@@ -346,6 +350,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 32-lessons-plumbing-1-2 | 4 | 1 | worker | agy gemini-4-neon-high | 2026-12-15 14:14 PC time | 17 |  |  |  |  |  | Gemini plan |  | finished |
 | 32-lessons-plumbing-1-2 | 5 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | APPROVED |
 | 32-lessons-plumbing-1-2 | 5 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 19:35 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 4, recorded as this round |
+| 33-lessons-plumbing-3-4 |  | PR 2 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-20 12:37 UTC | 7 | 0 |  | 6458231 | 110181 | 0.1299 | DeepSeek API | 0.2598 | verdict FAIL (exit code 1) |
 | 59-lesson-kit | 1 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:19 UTC | 19 |  |  |  |  |  | OpenCode Go plan |  | finished |
 | 59-lesson-kit | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
 | 59-lesson-kit | 2 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:44 UTC | 1 |  |  |  |  |  | OpenCode Go plan |  | finished |
