@@ -244,6 +244,11 @@ export function SearchWorkspace({
           <h2 className="text-lg font-semibold text-ink" dir="auto">
             {t('noResults.title', { text: queryForLinks })}
           </h2>
+          {result?.meaningUnavailable && !result.meaningDisabled ? (
+            <p className="text-xs text-muted" data-testid="search-ai-off-note">
+              {t('aiOffNote')}
+            </p>
+          ) : null}
           <div className="flex flex-wrap gap-2">
             <LinkButton
               href={`/expert?text=${encodeURIComponent(queryForLinks)}`}

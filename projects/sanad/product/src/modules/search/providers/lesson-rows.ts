@@ -32,7 +32,7 @@ export async function findExactCodeLessonRows(
 ) {
   const codeConditions = codes.map((code) => {
     const pattern = `%${code.toLowerCase()}%`;
-    return sql`regexp_replace(lower(${lessonSearch.text}), '[^a-z0-9]', '', 'g') LIKE ${pattern}`;
+    return sql`regexp_replace(sanad_search_normalize(${lessonSearch.text}), '[^a-z0-9]', '', 'g') LIKE ${pattern}`;
   });
   return db
     .select(lessonSearchBaseSelect)

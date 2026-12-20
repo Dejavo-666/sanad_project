@@ -227,8 +227,8 @@ async function searchDocuments(
     const codeConditions = q.codes.flatMap((code) => {
       const pattern = `%${code.toLowerCase()}%`;
       return [
-        sql`regexp_replace(lower(${documentChunks.text}), '[^a-z0-9]', '', 'g') LIKE ${pattern}`,
-        sql`regexp_replace(lower(${documents.title}), '[^a-z0-9]', '', 'g') LIKE ${pattern}`,
+        sql`regexp_replace(sanad_search_normalize(${documentChunks.text}), '[^a-z0-9]', '', 'g') LIKE ${pattern}`,
+        sql`regexp_replace(sanad_search_normalize(${documents.title}), '[^a-z0-9]', '', 'g') LIKE ${pattern}`,
       ];
     });
     const codeRows = await db

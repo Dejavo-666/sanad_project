@@ -81,7 +81,12 @@ export function PhotoSearchPanel({ locale }: PhotoSearchPanelProps) {
     const timer = window.setTimeout(() => {
       if (cancelled) return;
       if (jobState.status === 'failed') {
-        setUploadError(t('photo.jobFailed'));
+        setUploadError(
+          jobState.error === 'ai_unavailable' ||
+            jobState.error === 'budget_reached'
+            ? t('photo.aiOff')
+            : t('photo.jobFailed'),
+        );
         return;
       }
       const parsed = parsePhotoJobResult(jobState.result);
@@ -96,7 +101,14 @@ export function PhotoSearchPanel({ locale }: PhotoSearchPanelProps) {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [jobId, jobState.result, jobState.status, setUploadedResult, t]);
+  }, [
+    jobId,
+    jobState.error,
+    jobState.result,
+    jobState.status,
+    setUploadedResult,
+    t,
+  ]);
 
   const handleUploaded = async (upload: Upload) => {
     setUploadError(null);
@@ -245,20 +257,21 @@ export function PhotoSearchPanel({ locale }: PhotoSearchPanelProps) {
 
         {understood ? (
           <div className="flex flex-col gap-4" data-testid="photo-understood">
-            <p className="text-base font-medium text-ink" dir="auto">
-              <span>
-                {t('photo.understood', {
-                  what:
-                    understood.what[locale] ||
-                    understood.what.en ||
-                    understood.what.ar,
-                })}
-              </span>
-              <span>{t('photo.codesPrefix')}</span>
-              <bdi dir="ltr">
-                {understood.codes.filter((code) => code.trim()).join(', ') ||
-                  '—'}
-              </bdi>
+            <p
+              className="text-base font-medium text-ink"
+              dir="auto"
+              data-testid="photo-understood-line"
+            >
+              {t.rich('photo.understoodLine', {
+                what:
+                  understood.what[locale] ||
+                  understood.what.en ||
+                  understood.what.ar,
+                codes:
+                  understood.codes.filter((code) => code.trim()).join(', ') ||
+                  '—',
+                code: (chunks) => <bdi dir="ltr">{chunks}</bdi>,
+              })}
             </p>
             <p className="text-xs text-muted">{t('photo.editHint')}</p>
             <PhotoChips

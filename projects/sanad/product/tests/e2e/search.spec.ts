@@ -11,6 +11,7 @@ type SearchTexts = {
   projectGoal: string;
   noResultsQuery: string;
   nothingMatched: RegExp;
+  understoodPrefix: string;
   askExpert: string;
   startProject: string;
 };
@@ -22,6 +23,7 @@ const EN_TEXTS: SearchTexts = {
     'My Bosch WAN28281GB shows E18 and stops with water still in the drum. The drain pump filter is blocked.',
   noResultsQuery: 'WAN99999ZZ',
   nothingMatched: /Nothing matched/,
+  understoodPrefix: 'We understood:',
   askExpert: 'Ask the AI expert',
   startProject: 'Start a project',
 };
@@ -33,6 +35,7 @@ const AR_TEXTS: SearchTexts = {
     'غسالتي بوش WAN28281GB تعطي خطأ E18 وتتوقف والماء ما زال في الحوض. فلتر مضخة التصريف مسدود.',
   noResultsQuery: 'WAN99999ZZ',
   nothingMatched: /لم نجد نتائج/,
+  understoodPrefix: 'فهمنا:',
   askExpert: 'اسأل الخبير الذكي',
   startProject: 'ابدأ مشروعاً',
 };
@@ -133,11 +136,12 @@ async function runSearchFlow(page: Page, texts: SearchTexts) {
   await expect(page.getByTestId('search-history')).toBeVisible();
   await expectAccessibleAndNoOverflow(page);
   await page.getByTestId('search-history-clear').click();
-  await expect
-    .poll(async () =>
-      page.evaluate(() => window.localStorage.getItem('sanad.search.history')),
-    )
-    .toBeNull();
+  await expect(page.getByTestId('search-history')).toHaveCount(0);
+  expect(
+    await page.evaluate(() =>
+      window.localStorage.getItem('sanad.search.history'),
+    ),
+  ).toBeNull();
 
   const photo = await createSmallJpeg(180, 120, { r: 30, g: 90, b: 120 });
   await page.getByTestId('upload-file-input').setInputFiles([
@@ -149,6 +153,12 @@ async function runSearchFlow(page: Page, texts: SearchTexts) {
   await expect(page.getByTestId('photo-code-chip-0')).toHaveValue(
     'WAN28281GB',
   );
+  await expect(page.getByTestId('photo-understood-line')).toContainText(
+    texts.understoodPrefix,
+  );
+  await expect(
+    page.getByTestId('photo-understood-line').locator('bdi'),
+  ).toHaveText('WAN28281GB');
   const photoResults = page.getByTestId('photo-search-results');
   await expect(photoResults).toContainText(texts.projectTitle, {
     timeout: 30_000,

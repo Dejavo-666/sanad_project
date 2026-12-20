@@ -69,9 +69,7 @@
     "jobFailed": "The photo search could not be completed. Please try again.",
     "reading": "Reading the photo…",
     "searching": "Searching with what we read…",
-    "understood": "We understood: {what}",
-    "codesPrefix": ", codes: ",
-    "understoodLine": "We understood: {what}, codes: {codes}",
+    "understoodLine": "We understood: {what}, codes: <code>{codes}</code>",
     "codesLabel": "Codes",
     "wordsLabel": "Search words",
     "codeChipLabel": "Code {index}",
@@ -82,7 +80,8 @@
     "addCode": "Add a code",
     "editHint": "Edit or remove any chip to search again with your words. This does not use AI again.",
     "rerunning": "Updating results…",
-    "rerunFailed": "Could not update the word search. Please try again."
+    "rerunFailed": "Could not update the word search. Please try again.",
+    "aiOff": "Search by photo needs the AI, which is off right now. Type the model number or a few words from the label instead."
   },
   "checkValue": "check this value in the manual"
 }

@@ -62,7 +62,8 @@ export default async function SearchPage({
     listTopCategories(),
     q
       ? search(
-          user,
+          // Result links follow the language of the page being shown.
+          { ...user, locale: pageLocale },
           q,
           {
             type: type || undefined,
