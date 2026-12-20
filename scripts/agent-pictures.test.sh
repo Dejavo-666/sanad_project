@@ -6,7 +6,7 @@
 #   - scripts/agent-quick-check.sh pictures refuses a branch that is not agent/pictures-<YYYYMMDD>-<n>.
 # Pictures are made with sharp at test time (no picture files in git). Needs the product's libraries:
 # SANAD_PRODUCT_DIR (default projects/sanad/product next to these scripts) with node_modules; without them the
-# product-dependent tests are reported as SKIPPED, never as passed. Uses no AI and no network.
+# product-dependent tests are SKIPPED and the run fails (a quiet skip proves nothing). Uses no AI and no network.
 set -uo pipefail
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
 PRODUCT="$(cd "${SANAD_PRODUCT_DIR:-$SRC/projects/sanad/product}" 2>/dev/null && pwd)"
@@ -66,7 +66,7 @@ M
   ok "convert: wrong use prints the usage and exits 2" 'node "$C" "$T/plain.png"; [ $? -eq 2 ]'
   ok "change log: the same slots and brief hashes as pictures.ts on every real lesson" '(cd "$PRODUCT" && npx tsx .agent-pictures-test.ts slots "$PRODUCT/content/academy/lessons" "$SRC/scripts/change-log-pictures.mjs")'
 else
-  skip=$((skip+8)); echo "SKIPPED 8 picture tests: the product's libraries are missing (${SANAD_PRODUCT_DIR:-$SRC/projects/sanad/product}/node_modules)."
+  skip=$((skip+8)); echo "SKIPPED 8 picture tests: the product's libraries are missing (${SANAD_PRODUCT_DIR:-$SRC/projects/sanad/product}/node_modules). Run npm ci there first."
 fi
 
 ok "opener: pictures branches, their run logs and titles" 'REPO=o/r python3 -I -c "
@@ -85,4 +85,4 @@ q="$T/qc"; mkdir -p "$q/scripts"; cp "$SRC/scripts/agent-quick-check.sh" "$q/scr
 ok "quick check: the pictures lane refuses another branch" 'bash "$q/scripts/agent-quick-check.sh" pictures > "$T/qc.txt"; [ $? -eq 2 ] && grep -q "not \"agent/31-lessons-auto\"" "$T/qc.txt"'
 
 echo; echo "agent pictures: $pass passed, $fail failed, $skip skipped"
-[ "$fail" -eq 0 ]
+[ "$fail" -eq 0 ] && [ "$skip" -eq 0 ]

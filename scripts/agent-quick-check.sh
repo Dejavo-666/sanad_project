@@ -22,7 +22,12 @@ step() { # name, command...
   local name="$1"; shift
   echo "== $name"
   if ( cd "$product" && "$@" ) > "$root/.quick-check.log" 2>&1; then echo "- $name: passed"
-  else failed=1; echo "- $name: FAILED. The last lines:"; tail -n 40 "$root/.quick-check.log"; fi
+  else
+    failed=1
+    # The checker prints its FAIL lines before a long review list, so show them first.
+    if grep -q '^FAIL' "$root/.quick-check.log"; then echo "- $name: FAILED. Its FAIL lines:"; grep '^FAIL' "$root/.quick-check.log" | head -n 40; fi
+    echo "- $name: FAILED. The last lines:"; tail -n 40 "$root/.quick-check.log"
+  fi
 }
 if [ "$lane" = lessons ]; then
   step "lesson checker" npx tsx scripts/academy/check.ts "$@"
