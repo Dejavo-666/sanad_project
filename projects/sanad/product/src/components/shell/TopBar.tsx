@@ -9,7 +9,7 @@ export type TopBarProps = {
 
 export function TopBar({ brandName, user }: TopBarProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur-sm lg:hidden">
+    <header className="sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur-sm print:hidden lg:hidden">
       <div className="mx-auto flex min-h-14 w-full max-w-[1120px] items-center justify-between gap-3 px-4 py-1.5">
         <Link
           href="/"

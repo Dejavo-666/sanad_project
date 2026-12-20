@@ -7,6 +7,7 @@ import arUploads from '../../../messages/ar/uploads.json';
 import enUploads from '../../../messages/en/uploads.json';
 import { getDb, type Db } from '@/db/client';
 import { isLessonMediaUpload } from '@/modules/academy/media';
+import { practicalEvidenceUploadAccessRule } from '@/modules/skills/upload-access';
 import {
   documents,
   lessonContents,
@@ -93,6 +94,7 @@ export const uploadAccessRules: UploadAccessRule[] = [
   ownerUploadAccessRule,
   lessonMediaUploadAccessRule,
   sharedToolPictureUploadAccessRule,
+  practicalEvidenceUploadAccessRule,
 ];
 
 export async function canReadUpload(

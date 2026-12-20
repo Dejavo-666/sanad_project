@@ -32,7 +32,7 @@ export function BottomNav({ items, activeKey }: BottomNavProps) {
     <>
       <nav
         aria-label={t('primaryNavigation')}
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] print:hidden lg:hidden"
       >
         <div className="mx-auto grid max-w-[1120px] auto-cols-fr grid-flow-col">
           {primaryItems.map((item) => {
