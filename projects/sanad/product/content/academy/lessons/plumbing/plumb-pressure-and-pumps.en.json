@@ -1,0 +1,245 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you learned how to restore low flow at a single spout by cleaning an aerator and how roof storage tanks rely on gravity and float valves to keep household pipes supplied. You also practised spotting external signs around booster pumps without opening live electrical enclosures.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Weak water flow is one of the most frequent plumbing complaints, yet blaming the booster pump or utility right away often wastes money on the wrong part. A calm five-minute check tells you whether the restriction sits inside one tap or spans the whole home, and understanding the three core components around a booster pump explains how steady water pressure is maintained automatically.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Separating local low flow from whole-home pressure problems",
+      "body": "Start every pressure diagnosis by comparing outlets across the home instead of looking at only one room. Open a cold tap on the ground floor, another on an upper floor, a shower, and a garden tap one at a time. When only a single tap or only its hot side runs weakly, the fault is local: a scaled aerator, a kinked flexible hose, a partly closed angle valve, grit stuck inside a cartridge, or a choked joint on that branch.\n\nWhen every cold and hot outlet drops together across the whole building, look upstream toward shared equipment. On gravity-fed homes, check whether the roof tank is partly empty, its outlet valve is half closed, or the roof elevation offers limited head to top-floor showers. On mains-fed homes, ask neighbours if street supply has dipped, check whether the main isolation valve or meter valve is partly closed, and inspect any whole-house sediment pre-filter or pressure-reducing valve feeding the building."
+    },
+    {
+      "type": "text",
+      "heading": "How a check valve, pressure switch, and expansion vessel work together",
+      "body": "When natural gravity or street supply cannot provide steady flow, domestic booster pumps rely on three coordinated parts. First, a check valve (non-return valve) lets water travel only forward toward the house; when the pump stops, it closes so pressurised water does not drain backward into the tank or drop the line immediately.\n\nSecond, a pressure switch senses water pressure in the discharge pipe and switches the pump motor on when pressure drops (a tap opens) and off once pressure climbs back up (taps close). Third, an expansion vessel (pressure tank) stores a small cushion of pressurised water separated from trapped air by a flexible rubber diaphragm or bladder. That cushion absorbs small drips, supplies brief draws like rinsing hands without starting the motor instantly, and smooths surges so the pump does not click on and off rapidly. Any air-charge adjustment or pump switch setting must follow the manufacturer manual—never guesswork."
+    },
+    {
+      "type": "order",
+      "heading": "Logical flow-diagnosis sequence before calling a technician",
+      "items": [
+        "Compare one outlet that runs weak against at least two other cold and hot taps in different rooms to tell local blockage from a whole-home drop.",
+        "If only one outlet is weak, inspect its angle valve position, flexible hose for kinks, and spout aerator or showerhead for grit and scale.",
+        "If the entire home is weak, check main isolation valve position, storage tank level, and whether a whole-house pre-filter bowl is choked with silt.",
+        "With every tap closed, watch the booster pump gauge and listen for silent toilet leaks or rapid clicking that points to a check valve or vessel fault.",
+        "Record your findings, normal pump sounds, and rating-plate photo so a qualified pump technician or plumber can pinpoint the exact component."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium view of a homeowner turning on a bathroom basin tap briefly while visually observing a strong clear water stream, clean tiled wall behind, bright natural lighting.",
+            "alt": "Checking water flow strength at a basin tap."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a dry domestic booster pump manifold showing a brass check valve, an upright pressure vessel tank, and a round dial gauge on a tidy wall, no live wires exposed.",
+            "alt": "Booster pump check valve, gauge, and expansion vessel."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Pressure switches and pump motors carry mains electricity directly beside water. Never open a pump terminal cover, adjust internal spring screws while powered, or recharge an expansion vessel without isolating power and water and reading the manufacturer instructions. Call a qualified technician for electrical trips, overheating motors, or tank diaphragm replacement."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Comparing cold and hot outlets across floors before assuming the pump or street supply has failed.",
+        "Keeping a clean pre-filter ahead of the pump and checking that upstream tank valves sit fully open.",
+        "Letting the expansion vessel bladder cushion small draws so the pump runs longer, cooler, and less often."
+      ],
+      "bad": [
+        "Replacing a healthy booster pump when a blocked whole-house sediment filter was causing the entire flow drop.",
+        "Ignoring a check valve that lets pressure fall backward slowly after every tap shuts off.",
+        "Turning pressure-switch adjusters blindly to force stronger shower flow past pipe and fixture ratings."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Core control components of a domestic booster pump set",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "tank",
+            "label": "Storage tank supply",
+            "kind": "source"
+          },
+          {
+            "id": "check",
+            "label": "Check valve",
+            "kind": "control"
+          },
+          {
+            "id": "pump",
+            "label": "Booster pump head",
+            "kind": "part"
+          },
+          {
+            "id": "switch",
+            "label": "Pressure switch",
+            "kind": "sensor"
+          },
+          {
+            "id": "vessel",
+            "label": "Expansion vessel",
+            "kind": "part"
+          },
+          {
+            "id": "taps",
+            "label": "Household taps",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "tank",
+            "to": "check",
+            "kind": "water"
+          },
+          {
+            "from": "check",
+            "to": "pump",
+            "kind": "water"
+          },
+          {
+            "from": "pump",
+            "to": "switch",
+            "kind": "water"
+          },
+          {
+            "from": "switch",
+            "to": "vessel",
+            "kind": "water"
+          },
+          {
+            "from": "vessel",
+            "to": "taps",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "check": "Stops pressurised water draining backward.",
+          "switch": "Starts and stops the motor on demand.",
+          "vessel": "Stores water cushion against trapped air."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Check valve",
+          "original": "Non-return valve",
+          "meaning": "A one-way valve that lets water move forward while blocking reverse flow back into the pump or storage tank."
+        },
+        {
+          "term": "Pressure switch",
+          "original": "Pump pressure switch",
+          "meaning": "A sensing switch that turns the booster motor on when line pressure falls and cuts power when taps close."
+        },
+        {
+          "term": "Expansion vessel",
+          "original": "Hydro-pneumatic pressure tank",
+          "meaning": "A sealed tank containing water on one side of a rubber membrane and air on the other to stabilise pressure and cut rapid starts."
+        },
+        {
+          "term": "Gravity head",
+          "original": "Static elevation head",
+          "meaning": "Natural water pressure created purely by the vertical height difference between a storage tank waterline and an open tap below."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always test multiple taps across floors first: one weak outlet means a local blockage; every weak outlet points to shared supply, valves, filters, or pumps.",
+    "A check valve prevents reverse flow, a pressure switch controls motor start and stop, and an expansion vessel cushions pressure swings.",
+    "Hot-only low flow points to the hot feed side (water heater valve, scale, or mixer inlet), not the cold main.",
+    "Never adjust live pressure-switch springs or over-pressurise a vessel beyond the manufacturer's written specifications."
+  ],
+  "exercise": {
+    "title": "Map outlet flow strength across your home",
+    "steps": [
+      "Draw a quick floor list naming four cold taps and two hot taps located on different sides or levels of the home.",
+      "Open each tap fully for a few seconds and note subjectively whether flow is strong, fair, or weak—plus whether it sputters or surges.",
+      "If one outlet feels weaker than the others, inspect its visible angle valve handle and flexible hose externally without disconnecting anything.",
+      "If your home has a visible tank, sediment pre-filter, or booster pump, mark where the check valve arrow, pressure dial, and expansion vessel sit relative to the main line."
+    ],
+    "doneWhen": "You have recorded a simple flow-strength map comparing outlets across the home and identified any shared booster components from outside.",
+    "safety": [
+      "Keep dry hands and dry footing near any booster pump or plug while observing gauges and flow.",
+      "Do not open electrical enclosures, unscrew live filter bowls, or alter pump switch screws during this check.",
+      "If water leaks onto electrical cords or a pump hums hot without pumping, isolate the breaker safely and call a qualified technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Every cold tap in the house gives strong flow, including the kitchen and upstairs bath, yet every hot tap runs weakly. Where does the restriction most likely lie?",
+      "options": [
+        "Inside the whole-home water meter or street isolation valve",
+        "Inside the spout aerator screen mounted on the kitchen basin tap",
+        "Somewhere on the hot side, such as a part-closed heater valve or outlet",
+        "Inside the rubber diaphragm of the main cold booster expansion vessel"
+      ],
+      "answer": 2,
+      "explanation": "Strong flow at all cold taps clears the shared cold supply and pump; weak flow across every hot tap points to the shared hot circuit or heater."
+    },
+    {
+      "id": "q2",
+      "question": "What happens to a domestic booster system when its one-way check valve wears out and stops sealing cleanly?",
+      "options": [
+        "Pressurised water leaks backward toward the tank, making the pump restart repeatedly",
+        "The pump runs non-stop because it can no longer sense the pressure it was set to reach",
+        "Pressure at the taps rises sharply because nothing holds it back",
+        "The pump stops completely and will not start until it is reset by hand"
+      ],
+      "answer": 0,
+      "explanation": "A weeping check valve lets line pressure bleed backward when taps are shut, forcing the pressure switch to trigger repeated short pump runs."
+    },
+    {
+      "id": "q3",
+      "question": "Why does a booster pump setup include an expansion vessel alongside the pressure switch?",
+      "options": [
+        "It filters dissolved calcium out of hard water before it enters bathroom mixers",
+        "It cools the pump motor by keeping water moving around its casing",
+        "It catches sediment so grit does not reach the pressure switch",
+        "It stores a cushioned reserve of water so small draws do not start the motor constantly"
+      ],
+      "answer": 3,
+      "explanation": "The compressed air cushion behind the vessel diaphragm absorbs brief draws and minor pressure changes, preventing excessive rapid motor cycling."
+    },
+    {
+      "id": "q4",
+      "question": "Which observation points most clearly to a shared sediment pre-filter or half-closed main valve rather than a single clogged aerator?",
+      "options": [
+        "One bathroom basin sputters while the tub next to it delivers strong flow",
+        "Every tap, shower, and garden hose drops together across the whole home",
+        "Only the upstairs cold tap drops slightly when a second shower opens",
+        "The kitchen spray head dribbles while its side tap pours a steady jet"
+      ],
+      "answer": 1,
+      "explanation": "A home-wide simultaneous flow drop directs attention to upstream shared items such as main valves, tank level, pre-filters, or the pump itself."
+    },
+    {
+      "id": "q5",
+      "question": "Where should a technician look to find the required pre-charge and cut-in or cut-out limits for a specific booster pump set?",
+      "options": [
+        "In the manufacturer manual and rating plate for that pump and vessel model",
+        "By guessing a tight spring turn until the highest shower feels firm enough",
+        "By copying the dial reading seen on a neighbour's completely different pump",
+        "From a general figure printed in any plumbing store catalogue"
+      ],
+      "answer": 0,
+      "explanation": "Cut-in, cut-out, and vessel pre-charge settings vary by pump model, pipe rating, and building height; always follow manufacturer documentation."
+    }
+  ]
+}

@@ -84,7 +84,7 @@
     {
       "id": "q1",
       "question": "What is the best first approach to a visible water route?",
-      "options": ["Guess the concealed layout", "Observe the whole area before the detail", "Loosen a joint to see inside"],
+      "options": ["Guess the concealed layout", "Observe the whole area before the detail", "Loosen a joint to see how the hidden pipe runs inside"],
       "answer": 1,
       "explanation": "A broad observation establishes context without changing the system."
     },
@@ -98,7 +98,7 @@
     {
       "id": "q3",
       "question": "What belongs in an honest observation record?",
-      "options": ["Only a definite cause", "A random technical value", "Visible facts, conditions, and remaining questions"],
+      "options": ["Only the one cause you feel sure about, written as a fact", "A random technical value", "Visible facts, conditions, and remaining questions"],
       "answer": 2,
       "explanation": "Separating evidence from uncertainty helps the next person make a sound decision."
     },
@@ -112,7 +112,7 @@
     {
       "id": "q5",
       "question": "What should you do with a stiff, corroded isolation control during the sketch?",
-      "options": ["Force it to confirm operation", "Strike it until it moves", "Record the concern and seek suitable help"],
+      "options": ["Run it again a few times to confirm that it really works", "Strike it until it moves", "Record the concern and seek suitable help"],
       "answer": 2,
       "explanation": "A damaged control should not be forced merely to complete an observation exercise."
     }

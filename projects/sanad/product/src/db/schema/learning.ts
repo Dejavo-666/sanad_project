@@ -1,4 +1,5 @@
 // Shared by server runtime and CLI scripts under scripts/, so this file intentionally omits 'server-only'.
+import { sql } from 'drizzle-orm';
 import {
   boolean,
   index,
@@ -10,6 +11,7 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
 import { user } from './accounts';
+import { projects } from './projects';
 import { categories, uploads } from './shared';
 import type { LocaleCode, LocalizedText, TrustLevel } from './types';
 
@@ -214,8 +216,8 @@ export const practicalTasks = pgTable(
       .notNull()
       .references(() => courses.id, { onDelete: 'cascade' }),
     title: jsonb('title').$type<LocalizedText>().notNull(),
-    instructions: jsonb('instructions').$type<LocalizedText>().notNull(),
-    rubric: jsonb('rubric').$type<unknown[]>().notNull().default([]),
+    instructions: jsonb('instructions').$type<unknown>().notNull(),
+    rubric: jsonb('rubric').$type<unknown>().notNull().default([]),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -226,7 +228,11 @@ export const practicalTasks = pgTable(
   (t) => [index('practical_tasks_course_id_idx').on(t.courseId)],
 );
 
-export type PracticalSubmissionStatus = 'submitted' | 'approved' | 'returned';
+export type PracticalSubmissionStatus =
+  | 'submitted'
+  | 'approved'
+  | 'returned'
+  | 'withdrawn';
 
 export const practicalSubmissions = pgTable(
   'practical_submissions',
@@ -248,6 +254,17 @@ export const practicalSubmissions = pgTable(
       onDelete: 'set null',
     }),
     feedback: text('feedback'),
+    projectId: text('project_id').references(() => projects.id, {
+      onDelete: 'set null',
+    }),
+    ownWorkConfirmedAt: timestamp('own_work_confirmed_at', {
+      withTimezone: true,
+    })
+      .notNull()
+      .defaultNow(),
+    precheck: jsonb('precheck').$type<Record<string, unknown>>(),
+    locale: text('locale').$type<LocaleCode>().notNull().default('en'),
+    decidedAt: timestamp('decided_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -259,6 +276,38 @@ export const practicalSubmissions = pgTable(
     index('practical_submissions_task_id_idx').on(t.taskId),
     index('practical_submissions_user_id_idx').on(t.userId),
     index('practical_submissions_reviewer_id_idx').on(t.reviewerId),
+    index('practical_submissions_project_id_idx').on(t.projectId),
+    uniqueIndex('practical_submissions_one_submitted_uidx')
+      .on(t.taskId, t.userId)
+      .where(sql`status = 'submitted'`),
+  ],
+);
+
+export type PracticalReviewDecision = 'approved' | 'returned' | 'withdrawn';
+
+export const practicalReviews = pgTable(
+  'practical_reviews',
+  {
+    id: text('id').primaryKey(),
+    submissionId: text('submission_id')
+      .notNull()
+      .references(() => practicalSubmissions.id, { onDelete: 'cascade' }),
+    reviewerId: text('reviewer_id').references(() => user.id, {
+      onDelete: 'set null',
+    }),
+    decision: text('decision').$type<PracticalReviewDecision>().notNull(),
+    marking: jsonb('marking')
+      .$type<Array<{ index: number; result: string }>>()
+      .notNull()
+      .default([]),
+    feedback: text('feedback'),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    index('practical_reviews_submission_id_idx').on(t.submissionId),
+    index('practical_reviews_reviewer_id_idx').on(t.reviewerId),
   ],
 );
 
@@ -283,117 +332,20 @@ export const achievements = pgTable(
       .$type<Record<string, unknown>>()
       .notNull()
       .default({}),
-    createdAt: timestamp('created_at', { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-  },
-  (t) => [index('achievements_user_id_idx').on(t.userId)],
-);
-
-export type SupplierStatus = 'pending' | 'approved' | 'rejected';
-
-export const suppliers = pgTable(
-  'suppliers',
-  {
-    id: text('id').primaryKey(),
-    country: text('country').notNull(),
-    city: text('city'),
-    name: text('name').notNull(),
-    categories: jsonb('categories').$type<string[]>().notNull().default([]),
-    url: text('url'),
-    phone: text('phone'),
-    addedBy: text('added_by').references(() => user.id, {
-      onDelete: 'set null',
-    }),
-    status: text('status')
-      .$type<SupplierStatus>()
-      .notNull()
-      .default('pending'),
-    createdAt: timestamp('created_at', { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-    updatedAt: timestamp('updated_at', { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-  },
-  (t) => [
-    index('suppliers_added_by_idx').on(t.addedBy),
-    index('suppliers_country_idx').on(t.country),
-  ],
-);
-
-export type PriceNoteStatus = 'pending' | 'approved' | 'rejected';
-
-export const priceNotes = pgTable(
-  'price_notes',
-  {
-    id: text('id').primaryKey(),
-    userId: text('user_id')
-      .notNull()
-      .references(() => user.id, { onDelete: 'cascade' }),
-    country: text('country').notNull(),
-    item: text('item').notNull(),
-    // Money is stored as an integer in the currency's smallest unit.
-    amount: integer('amount').notNull(),
-    currency: text('currency').notNull(),
-    // The shop name is kept in the existing source column.
-    source: text('source'),
-    status: text('status')
-      .$type<PriceNoteStatus>()
-      .notNull()
-      .default('pending'),
-    notedOn: timestamp('noted_on', { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-    createdAt: timestamp('created_at', { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-    updatedAt: timestamp('updated_at', { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-  },
-  (t) => [
-    index('price_notes_user_id_idx').on(t.userId),
-    index('price_notes_country_idx').on(t.country),
-  ],
-);
-
-export const supplierSearches = pgTable(
-  'supplier_searches',
-  {
-    id: text('id').primaryKey(),
-    userId: text('user_id')
-      .notNull()
-      .references(() => user.id, { onDelete: 'cascade' }),
-    country: text('country').notNull(),
-    city: text('city'),
-    item: text('item').notNull(),
-    query: text('query').notNull(),
-    answer: jsonb('answer').$type<Record<string, unknown>>().notNull(),
-    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    public: boolean('public').notNull().default(true),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
   },
   (t) => [
-    index('supplier_searches_user_id_idx').on(t.userId),
-    index('supplier_searches_expires_at_idx').on(t.expiresAt),
+    index('achievements_user_id_idx').on(t.userId),
+    uniqueIndex('achievements_user_kind_ref_uidx').on(
+      t.userId,
+      t.kind,
+      t.refId,
+    ),
   ],
 );
 
-export const regionReports = pgTable(
-  'region_reports',
-  {
-    id: text('id').primaryKey(),
-    userId: text('user_id')
-      .notNull()
-      .references(() => user.id, { onDelete: 'cascade' }),
-    country: text('country').notNull(),
-    statementKey: text('statement_key').notNull(),
-    message: text('message').notNull(),
-    createdAt: timestamp('created_at', { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-  },
-  (t) => [index('region_reports_user_id_idx').on(t.userId)],
-);
+

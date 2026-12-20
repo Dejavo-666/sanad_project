@@ -1,0 +1,239 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you studied water heater safety valves, check valves, expansion vessels, and booster pump pressure behaviour. You now apply those exact hydraulic ideas to closed hydronic central heating loops—while clearly separating safe homeowner observation from licensed sealed-boiler work.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Hydronic central heating circulates warm water—not steam—around a closed pipe loop connecting a boiler to room radiators or underfloor loops. Because the same sealed water moves round and round under controlled pressure and heat, small problems show clear external clues: a cold radiator top, rising boiler gauge swings, or whistling pipes. Understanding each component helps you describe faults clearly while leaving sealed boiler interiors to licensed specialists.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How the boiler, circulator pump, expansion tank, and valves cooperate",
+      "body": "Four main parts keep a hydronic heating loop working quietly. First, the boiler heats the closed loop water using gas, oil, electricity, or a heat pump—transferring energy through a sealed heat exchanger. Second, the circulator pump pushes that warmed water gently outward along the flow pipe, through each radiator or manifold zone, and back to the boiler via the cooler return pipe.\n\nThird, the closed-loop expansion vessel holds a rubber diaphragm and pre-charged air cushion (just like a domestic booster tank, scaled for heating loops) that absorbs water expansion as the loop warms up so pressure does not spike dangerously. Fourth, radiator valves sit at each end: typically a control valve or thermostatic radiator valve (TRV) at one end to regulate room warmth, and a balancing lockshield valve at the opposite end set during commissioning so close radiators do not steal all flow from distant rooms."
+    },
+    {
+      "type": "text",
+      "heading": "Safe radiator observation versus sealed boiler servicing",
+      "body": "Calm external observation lets homeowners log helpful clues before calling a heating engineer. Notice how a radiator feels cautiously along its exterior surface (careful of hot metal): warm at the bottom yet stone-cold across the top commonly signals trapped air inside the radiator; hot near the top yet sluggish and cool across the bottom suggests settled dark sludge (magnetite) needing professional flushing; and one cold distant radiator while others roast points toward balancing or a stuck TRV pin.\n\nSealed boiler casings, combustion chambers, gas valves, electrical boards, flue terminals, internal safety relief valves, and pressurised filling loops strictly belong to licensed heating engineers. Never remove a boiler cover, attempt to adjust internal gas or flame controls, bypass an overheat safety sensor, or top up a loop that keeps losing pressure blindly—repeated top-ups dilute corrosion inhibitor and drive fresh oxygen and rust straight into steel radiators."
+    },
+    {
+      "type": "order",
+      "heading": "External symptom logging sequence for a hydronic heating loop",
+      "items": [
+        "Glance at the boiler's external front pressure dial when cold and when warmed—noting any steady upward climb or repeated drop without touching internal covers.",
+        "Note which specific rooms feel warm, lukewarm, or cool, marking whether individual radiators feel cold along their top edge or bottom edge.",
+        "Listen calmly for rushing air bubbles, rattling pump bearings, or tapping expansion noises as the heating cycle begins.",
+        "Inspect visible exterior radiator valves, floors, and outdoor boiler relief run-off points visually for damp spots, rust trails, or green weeping marks.",
+        "Hand those written room notes, cold-versus-hot gauge readings, and any error display codes to a licensed heating engineer before winter peak."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Clean utility wall view of a modern sealed white domestic wall boiler casing fully closed with an external round dial gauge and neat insulated copper flow and return pipes beneath, bright tidy room.",
+            "alt": "Closed wall-hung boiler showing external gauge and pipes below."
+          }
+        },
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Side close view of a white painted household steel panel radiator showing a clean white thermostatic control head on its left valve and a plain covered balancing cap on its opposite right valve above a dry wooden floor.",
+            "alt": "Radiator valves on opposite ends of a panel radiator."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Sealed gas, oil, and electric boilers combine flammable fuel, high-voltage electronics, combustion exhaust, and hot pressurised water. Keep every boiler casing completely closed and call a licensed heating engineer for pressure loss, error codes, soot, gas smells, relief valve drips, or internal boiler noise."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Comparing external radiator warmth top-to-bottom across rooms and noting boiler gauge readings cold versus warm.",
+        "Calling a licensed engineer promptly when pressure drops repeatedly instead of hiding a leak with frequent top-ups.",
+        "Maintaining proper corrosion inhibitor levels via specialist servicing so steel radiators resist internal sludge."
+      ],
+      "bad": [
+        "Leaving a boiler's outer metal casing off to watch internal pipes or gas burner flames while running.",
+        "Refilling a leaking closed heating loop constantly with fresh oxygenated tap water every week.",
+        "Cranking every balancing lockshield valve wide open blindly, starving the farthest rooms of warm flow."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Closed hydronic central heating circulation loop",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "boiler",
+            "label": "Sealed boiler exchanger",
+            "kind": "source"
+          },
+          {
+            "id": "pump",
+            "label": "Circulator pump",
+            "kind": "part"
+          },
+          {
+            "id": "vessel",
+            "label": "Heating expansion tank",
+            "kind": "control"
+          },
+          {
+            "id": "trv",
+            "label": "Radiator control valve",
+            "kind": "control"
+          },
+          {
+            "id": "rad",
+            "label": "Room radiator loop",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "boiler",
+            "to": "pump",
+            "kind": "water"
+          },
+          {
+            "from": "vessel",
+            "to": "pump",
+            "kind": "water"
+          },
+          {
+            "from": "pump",
+            "to": "trv",
+            "kind": "water"
+          },
+          {
+            "from": "trv",
+            "to": "rad",
+            "kind": "water"
+          },
+          {
+            "from": "rad",
+            "to": "boiler",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "vessel": "Absorbs warm water expansion in closed loop.",
+          "rad": "Cooled water returns to reheat continuously."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Circulator pump",
+          "original": "Heating loop circulator",
+          "meaning": "A quiet sealed pump that pushes closed-loop heating water continuously around radiators and back to the boiler."
+        },
+        {
+          "term": "Thermostatic radiator valve (TRV)",
+          "original": "TRV control valve",
+          "meaning": "A self-regulating valve on one side of a radiator that throttles warm water automatically as room air reaches comfort."
+        },
+        {
+          "term": "Lockshield valve",
+          "original": "Balancing return valve",
+          "meaning": "The capped balancing valve on the opposite radiator end used by engineers to share flow evenly across rooms."
+        },
+        {
+          "term": "Magnetite sludge",
+          "original": "Black iron-oxide sludge",
+          "meaning": "Dark metallic sediment produced by internal steel radiator corrosion that gathers along cool bottoms and blocks valves."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Hydronic loops circulate sealed warm water using a boiler, circulator pump, expansion tank, and paired radiator valves (control plus balancing).",
+    "Radiators cool at the top signal trapped air; cool bottoms with hot tops signal sludge; distant cool rooms point to balancing or stuck valves.",
+    "Frequent pressure drops require finding the leak rather than constant fresh-water top-ups that dilute inhibitor and worsen rust.",
+    "Keep sealed boiler casings closed—combustion, gas, flues, electrical boards, and pressure faults require licensed heating engineers."
+  ],
+  "exercise": {
+    "title": "Log heating loop layout and radiator warmth symptoms",
+    "steps": [
+      "If your home has radiators (or viewing a heating loop diagram), sketch the room-by-room layout showing where the boiler box sits relative to the nearest and farthest rooms.",
+      "Observe the closed boiler front panel visually to note whether a visible pressure gauge or status screen exists, writing down any normal resting note without touching covers.",
+      "When heating is running comfortably, hold the back of your hand cautiously near the top and bottom outer face of two radiators (avoiding scalding hot metal) and record whether each feels evenly warm.",
+      "Write a short summary explaining clearly which observations belong to owner logging and which heating faults require a licensed specialist."
+    ],
+    "doneWhen": "You have sketched the loop layout, noted external gauge visibility and radiator warmth patterns, and separated owner observation from licensed boiler tasks.",
+    "safety": [
+      "This exercise is strictly visual observation and careful external warmth notes—keep every boiler cover, pipe nut, and gas knob completely untouched.",
+      "Watch cautiously for hot pipes or metal panels that can burn skin quickly during heating cycles.",
+      "If you spot soot, unusual noises, persistent leaks, or any gas odour near a boiler, evacuate as required and contact a licensed heating specialist."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "During a winter heating cycle, one steel radiator feels piping hot along its lower half yet completely cold along its upper edge. What symptom pattern does that describe?",
+      "options": [
+        "A stuck thermostatic radiator valve letting far too little hot water into it",
+        "A boiler set too low to heat the whole radiator",
+        "Black corrosion sludge packed densely along the very lowest panel seam",
+        "Air trapped at the top of the radiator preventing warm water reaching there"
+      ],
+      "answer": 3,
+      "explanation": "Air is lighter than water and collects along the top rail of a radiator, keeping the upper edge cold while warm water runs underneath."
+    },
+    {
+      "id": "q2",
+      "question": "Why should homeowners avoid repeatedly topping up a closed heating loop that loses pressure every week?",
+      "options": [
+        "Topping up is harmless, though it wastes a little water every single week of the year",
+        "Fresh oxygenated water dilutes inhibitor and accelerates internal rust sludge",
+        "Fresh water makes the boiler pressure gauge read wrongly",
+        "Topping up is the right fix, as long as it is done every week"
+      ],
+      "answer": 1,
+      "explanation": "Each refill adds dissolved oxygen and minerals while diluting corrosion inhibitor; engineers must locate the underlying leak or faulty expansion vessel."
+    },
+    {
+      "id": "q3",
+      "question": "What role does the balancing lockshield valve on the opposite end of a radiator serve?",
+      "options": [
+        "It adds fresh municipal drinking water automatically when pressure dips",
+        "It lets the owner set each room's temperature by hand",
+        "It limits flow so near radiators do not take water from far rooms",
+        "It releases trapped air from the top of the radiator"
+      ],
+      "answer": 2,
+      "explanation": "Balancing ensures flow distributes evenly across the entire loop so rooms closest to the pump do not steal all warm circulation."
+    },
+    {
+      "id": "q4",
+      "question": "Why does a sealed hydronic heating loop include an expansion tank alongside the boiler and circulator pump?",
+      "options": [
+        "To absorb growing water volume as the sealed loop heats up safely",
+        "To store extra hot water for the radiators on very cold days",
+        "To remove air bubbles before they can reach the pump",
+        "To keep the loop topped up from the mains automatically"
+      ],
+      "answer": 0,
+      "explanation": "Water expands when warmed; without the air-cushioned expansion tank, pressure would spike dangerously and trip the boiler relief valve."
+    },
+    {
+      "id": "q5",
+      "question": "Which heating fault task belongs strictly to a licensed heating engineer rather than homeowner logging?",
+      "options": [
+        "Recording the external dial needle position cold versus warm on paper",
+        "Diagnosing inside a sealed gas boiler casing or changing gas controls",
+        "Noting which bedroom radiator feels cooler across its upper metal edge",
+        "Writing down a digital status message shown on the front closed screen"
+      ],
+      "answer": 1,
+      "explanation": "Sealed combustion chambers, gas valves, flues, safety sensors, and boiler electronics carry serious explosion, shock, and carbon monoxide hazards."
+    }
+  ]
+}

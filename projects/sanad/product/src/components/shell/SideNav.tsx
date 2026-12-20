@@ -87,7 +87,7 @@ export function SideNav({ brandName, items, activeKey, user }: SideNavProps) {
   const resolvedActiveKey = resolveActiveNavKey(pathname, items, activeKey);
 
   return (
-    <div className="hidden lg:block lg:w-64 lg:shrink-0 lg:border-e lg:border-line lg:bg-card">
+    <div className="hidden lg:block lg:w-64 lg:shrink-0 lg:border-e lg:border-line lg:bg-card print:hidden">
       <div className="sticky top-0 flex max-h-dvh flex-col">
         <div className="flex min-h-16 shrink-0 items-center border-b border-line px-4">
           <Link

@@ -103,7 +103,8 @@ write_status() ( # writes the summary page for project $P; a subshell, so it can
   } > "$PDIR/STATUS.md"
 )
 
-# Opus fixer rounds of the current task so far (BY-REVIEWER rounds); capped by MAX_FIXES.
+# Opus fix rounds of the current task so far (BY-REVIEWER rounds: a reviewer's own larger fix, the owner's rule of
+# 20 December 2026, counts as fix 1; then the Opus fixer's); capped by MAX_FIXES.
 fixes_used() { local n; n="$(ls -d "$TDIR"/round-*/BY-REVIEWER 2>/dev/null | wc -l)"; echo "${n// /}"; }
 
 # Dependencies of a task, from the "Depends on:" line of its brief.
@@ -1010,7 +1011,7 @@ gh_step() { # task; returns 0 when it moved the task on
       fi
       bash "$ROOT/scripts/cloud-review.sh" send "$P" "$T" > "$rd/REVIEW-REQUEST.md" || { rm -f "$rd/REVIEW-REQUEST.md"; return 1; }
       lock; commit_records "[$P/$T] round $ROUND: sent for the cloud review"; unlock
-      ring "Review due: $P/$T round $ROUND. Instructions: $PDIR/tasks/$T/round-$ROUND/REVIEW-REQUEST.md"
+      ring "Review due: $P/$T round $ROUND. Instructions: $PDIR/tasks/$T/round-$ROUND/REVIEW-REQUEST.md$(grep -qs '^   LEAN RE-REVIEW' "$rd/REVIEW-REQUEST.md" && echo " Lean re-review of one fix: it reads only the earlier review, the fix's diff and its test summary (the owner's rule, 20 December 2026).")$(grep -qs '^5\. REVIEWER FIXES ITS OWN FINDINGS' "$rd/REVIEW-REQUEST.md" && echo " The reviewer fixes what it finds itself, runs the full checks once, and a lean re-review checks a larger fix (the owner's rule, 20 December 2026).")$(grep -qs '^QUICK CHECK AFTER THE FRESH PASS' "$rd/PRECHECK.md" && echo " GitHub ran only a quick check after the fresh tester pass (it added only tests), so the review runs the full checks once, browser tests included, before it approves (the owner's rule, 20 December 2026).")"
       return 0 ;;
     changes|conflict)
       # The fixer's commit is back: it becomes the next round, for a fresh review.
@@ -1021,7 +1022,7 @@ gh_step() { # task; returns 0 when it moved the task on
       if [ "$STATUS" = changes ]; then
         # shellcheck disable=SC2012
         if [ "$(fixes_used)" -lt "${MAX_FIXES:-3}" ]; then
-          stuck "Fix due (Opus 5.5, high effort, fix $(( $(fixes_used) + 1 )) of ${MAX_FIXES:-3}): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, the build and every browser test on phone, tablet and desktop; known failures in KNOWN-FAILURES.md do not count) and fix whatever else fails, and push one commit on the round's work to $b/fix. End its message with one line for the cost log: Run usage: model=<model id> tokens_in=<N> tokens_out=<N> paid_by=\"<Claude plan, Duet credit or API>\" minutes=<N> (~ before an estimate)."
+          stuck "Fix due (Opus 5.5, high effort, fix $(( $(fixes_used) + 1 )) of ${MAX_FIXES:-3}): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, the build and every browser test on phone, tablet and desktop; known failures in KNOWN-FAILURES.md do not count) and fix whatever else fails, and push one commit on the round's work to $b/fix. Its message holds a short test summary (one line per check with its result) for the lean re-review, and ends with one line for the cost log: Run usage: model=<model id> tokens_in=<N> tokens_out=<N> paid_by=\"<Claude plan, Duet credit or API>\" minutes=<N> started=\"<YYYY-MM-DD HH:MM> UTC\" (~ before an estimate)."
         else stuck "OWNER DECIDES: the review still asks for changes after ${MAX_FIXES:-3} Opus fixes (MAX_FIXES). No more fixes run until the owner says how to go on."; fi
         return 1
       fi
@@ -1053,20 +1054,30 @@ run_checks() { # product folder, output folder, path to hide in the output
   fi
   # WF_QUICK_TESTS (wf-check in a fix attempt, the owner's rule of 17 December 2026): typecheck, lint and only the
   # named test files; no build and no other tests. The full checks still run once at the end of every attempt.
-  local steps="typecheck lint test build" quick=()
+  local steps="typecheck lint test build" quick=() quick_e2e=() isquick=""
   # WF_E2E=1 (GitHub's checks job, the owner's rule of 17 December 2026): the full browser test set as well.
   [ "${WF_E2E:-}" != 1 ] || steps="$steps e2e"
-  if [ -n "${WF_QUICK_TESTS:-}" ]; then steps="typecheck lint test"; read -r -a quick <<< "$WF_QUICK_TESTS"; fi
+  if [ -n "${WF_QUICK_TESTS:-}" ]; then steps="typecheck lint test"; read -r -a quick <<< "$WF_QUICK_TESTS"; isquick=1; fi
+  # WF_QUICK_AFTER_FRESH=1 (GitHub's checks job after a fresh tester pass that added only tests, the owner's rule of
+  # 20 December 2026): typecheck, lint and only the tests it added or changed, unit (WF_QUICK_TESTS) or browser
+  # (WF_QUICK_E2E); no build and no other tests. The work under them passed the full checks in the attempt before.
+  if [ "${WF_QUICK_AFTER_FRESH:-}" = 1 ]; then
+    isquick=1; steps="typecheck lint"; quick=(); read -r -a quick <<< "${WF_QUICK_TESTS:-}"; read -r -a quick_e2e <<< "${WF_QUICK_E2E:-}"
+    [ ${#quick[@]} -eq 0 ] || steps="$steps test"
+    [ ${#quick_e2e[@]} -eq 0 ] || steps="$steps e2e"
+  fi
   {
     echo "# Automatic checks, round $ROUND"; echo
     echo "Run by the workflow before the review${ON_GITHUB:+, on a GitHub Linux machine}. Passing here is not an approval."; echo
-    [ ${#quick[@]} -eq 0 ] || { echo "QUICK CHECK: typecheck, lint and only these test files: ${quick[*]}. No build and no other tests; the full checks run again at the end."; echo; }
+    if [ "${WF_QUICK_AFTER_FRESH:-}" = 1 ]; then
+      echo "QUICK CHECK AFTER THE FRESH PASS (the owner's rule, 20 December 2026): the fresh tester pass changed only test files, so this run is the typecheck, the lint and only the tests it added or changed (unit: ${quick[*]:-none}; browser: ${quick_e2e[*]:-none}). No build and no other tests here: the work under these tests passed the full checks, browser tests included, in the attempt before. The review must run the full checks once before it approves."; echo
+    elif [ ${#quick[@]} -gt 0 ]; then echo "QUICK CHECK: typecheck, lint and only these test files: ${quick[*]}. No build and no other tests; the full checks run again at the end."; echo; fi
   } > "$out/PRECHECK.md"
   # The habit checks (the owner's rule, 18 December 2026; scripts/habit-checks.mjs): file size, empty error handlers,
   # reloads and fixed waits in browser tests and, in a full run, outside links. What the product already had is listed
   # in HABITS-BASELINE.txt next to the product folder and does not count.
   say "Running: habit checks"
-  if node "$ROOT/scripts/habit-checks.mjs" check "$dir" $([ ${#quick[@]} -gt 0 ] || echo --links) > "$out/habits.log" 2>&1; then
+  if node "$ROOT/scripts/habit-checks.mjs" check "$dir" $([ -n "$isquick" ] || echo --links) > "$out/habits.log" 2>&1; then
     echo "- habit checks (file size, empty error handlers, browser-test reloads and waits, outside links): passed" >> "$out/PRECHECK.md"
   else
     failed=1
@@ -1086,7 +1097,7 @@ run_checks() { # product folder, output folder, path to hide in the output
       continue
     fi
     say "Running: npm run $step"
-    if [ "$step" = e2e ]; then run_e2e "$dir" "$out"; code=$?
+    if [ "$step" = e2e ]; then run_e2e "$dir" "$out" ${quick_e2e[@]+"${quick_e2e[@]}"}; code=$?
     else run_step "$step" npm run "$step" ${extra[@]+"${extra[@]}"}; code=$?; fi
     # Failed only in tests listed in the project's KNOWN-FAILURES.md (failures outside this task, the owner's decision):
     # those do not count. Any other failure, or a failure that names no test, still counts.
@@ -1126,8 +1137,8 @@ known_failures() { # product folder
 }
 # The browser tests (Playwright) with up to 2 retries, as the reviews run them, through a small config file next to the
 # product's own: it keeps everything but the browser when Microsoft Edge is not installed (Chrome, else Playwright's own).
-run_e2e() { # product folder, output folder
-  local dir="$1" out="$2" ch="" code
+run_e2e() { # product folder, output folder, [only these browser test files]
+  local dir="$1" out="$2" ch="" code; shift 2
   [ -f "$dir/playwright.config.ts" ] || { echo "No playwright.config.ts." > "$out/e2e.log"; return 1; }
   if [ -x /opt/microsoft/msedge/msedge ] || command -v msedge >/dev/null || [ -d "/c/Program Files (x86)/Microsoft/Edge" ]; then ch=""
   elif command -v google-chrome >/dev/null; then ch=chrome; else ch=bundled; fi
@@ -1140,7 +1151,7 @@ export default defineConfig({ ...b, retries: 2, reporter: [['list']],
   use: { ...b.use, ...(ch === 'bundled' ? { channel: undefined } : ch ? { channel: ch } : {}) } });
 CFG
   ( cd "$dir" && env -u GEMINI_API_KEY -u GOOGLE_API_KEY -u OPENCODE_API_KEY -u DEEPSEEK_API_KEY CI=1 NO_COLOR=1 FORCE_COLOR=0 NEXT_TELEMETRY_DISABLED=1 \
-      WF_E2E_CHANNEL="$ch" timeout 2400 npx playwright test -c .wf-e2e.config.ts ) > "$out/e2e.log" 2>&1 < /dev/null
+      WF_E2E_CHANNEL="$ch" timeout 2400 npx playwright test -c .wf-e2e.config.ts "$@" ) > "$out/e2e.log" 2>&1 < /dev/null
   code=$?; rm -f "$dir/.wf-e2e.config.ts"; return $code
 }
 # The browser tests that failed after their retries, from a Playwright list-reporter log (stdin), one per line as
@@ -1334,7 +1345,7 @@ take_reviewer_fix() { # review file
   why="$(small_fix_problem "$fix")"
   if [ -n "$why" ] && reviewer_finishes; then
     [ -z "$(git diff --no-renames --name-only "$BRANCH" "$fix" -- . ":(exclude)$PRODUCT")" ] || die "The reviewer's fix changes files outside the product."
-    reviewer_round "$fix"; unlock; exit 0
+    reviewer_round "$fix" own; unlock; exit 0
   fi
   [ -z "$why" ] || die "$why Send it back to the worker instead."
   lines="$(git diff --no-renames --numstat "$BRANCH" "$fix" | awk '$1=="-"{n+=9999} {n+=$1+$2} END{print n+0}')"
@@ -1343,20 +1354,25 @@ take_reviewer_fix() { # review file
   say "Added the reviewer's own fix $COMMIT ($lines changed lines)."
 }
 
-# Records a reviewer's larger fix as a new round, waiting for a second, fresh review.
-reviewer_round() { # fix commit
-  local old="$TDIR/round-$ROUND" base before leftovers="" outside lines
+# Records a reviewer's larger fix as a new round, waiting for a second, fresh (lean) review. "own": the review fixed
+# its own findings and approved (the owner's rule of 20 December 2026); its cost is on the review's row, not here.
+reviewer_round() { # fix commit, [own]
+  local old="$TDIR/round-$ROUND" base before leftovers="" outside lines own="${2:-}" how
   before="$(git rev-parse "$BRANCH")"
   git -C "$WT" merge -q --ff-only "$1" || die "Could not add the reviewer's fix to the task's work."
   base="$(git merge-base main "$BRANCH")" # after the fix, which may have merged main in
   ROUND=$((ROUND + 1)); RDIR="$TDIR/round-$ROUND"; mkdir -p "$RDIR"
   echo "The cloud reviewer of round $((ROUND - 1)) wrote this round's changes. A different, fresh review must approve them." > "$RDIR/BY-REVIEWER"
   { echo "# Report: $T, round $ROUND (by the reviewer of round $((ROUND - 1)))"; echo
-    echo "The user allowed the reviewer to finish this task. What was changed and why is in its review below."; echo; cat "$old/REVIEW.md"; } > "$RDIR/REPORT.md"
+    if [ -n "$own" ]; then echo "The reviewer of round $((ROUND - 1)) fixed what it found itself (the owner's rule of 20 December 2026). Every fix and its test summary are in its review below."
+    else echo "The Opus fixer (or the reviewer) made this fix from the review below."; fi
+    echo; cat "$old/REVIEW.md"; echo; echo "## Fix commit message"; echo; git log -1 --format=%B "$1"; } > "$RDIR/REPORT.md"
   { echo "# Log book: round $ROUND (made by git)"; echo; git diff --no-renames --name-status "$before" "$1"; } > "$RDIR/LOGBOOK.md"
-  echo "Work by the reviewer of round $((ROUND - 1)), commit $1. Recorded: $(now)" > "$RDIR/RUN.log"
-  # The fixer's own "Run usage:" line (model, tokens, plan, minutes), for the cost log.
-  git log -1 --format=%B "$1" | grep -m1 '^Run usage:' >> "$RDIR/RUN.log" || true
+  how=""; [ -n "$own" ] && how=" (the review's own fix; its cost is on the review's row)"
+  echo "Work by the reviewer of round $((ROUND - 1)), commit $1$how. Recorded: $(now)" > "$RDIR/RUN.log"
+  # The fixer's own "Run usage:" line (model, tokens, plan, minutes), for the cost log. Not for a review's own fix,
+  # which REVIEW.md already logs.
+  [ -n "$own" ] || git log -1 --format=%B "$1" | grep -m1 '^Run usage:' >> "$RDIR/RUN.log" || true
   unlock; finish_round; lock
   say "The reviewer's changes need a second review: bash scripts/cloud-review.sh send $P $T"
 }

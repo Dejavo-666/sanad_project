@@ -1,0 +1,235 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you compared quarter-turn ball valves with washer-style stop valves and learned to recognise electric, solar, and gas water heaters along with their cold inlet valves, energy shut-offs, and rating plates. Those basics prepare you to understand the built-in safety devices that protect pressurised water heaters.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Heating water inside a sealed tank raises both temperature and pressure. Without dedicated safety valves working alongside proper check valves, overheating or thermal expansion can damage pipework or even rupture a cylinder violently. Knowing what each safety device does—and knowing exactly where owner observation ends and licensed gas or electrical work begins—keeps hot-water systems safe.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What the T&P relief valve and check valve protect against",
+      "body": "Two safety fittings sit on a properly equipped storage water heater. The temperature and pressure relief valve (T&P valve) sits near the top or upper side of the cylinder and acts as the final mechanical safeguard. If water inside gets dangerously hot (for instance because a thermostat fails) or internal pressure climbs past the tank's rated limit, the valve opens automatically and vents water and steam out through a dedicated discharge pipe to a safe visible location.\n\nThe inlet check valve (non-return valve) sits on the cold supply line entering the heater. It stops hot water from flowing backward into cold taps and keeps the tank from draining back out through the street main if cold supply suddenly shuts off, which would leave an electric element exposed dry and overheating. Because a check valve creates a closed system as heated water expands, manufacturers specify an approved pressure-relief arrangement or thermal expansion vessel—never capping or blocking the relief discharge pipe to stop a drip."
+    },
+    {
+      "type": "text",
+      "heading": "Where gas heaters and electrical elements require licensed specialists",
+      "body": "Water heaters combine pressure, scalding water, and high-energy fuel or mains electricity. Safe owner responsibilities stay strictly external: keeping the area around the unit clear, noting the cold-water and energy shut-off positions, glancing at the relief discharge pipe to spot unexpected drips or wetness, and recording the model details from the rating plate before calling for service.\n\nInternal and energy-carrying components strictly require licensed professionals. On electric storage or instantaneous heaters, opening terminal covers, replacing heating elements, testing or swapping thermostats, or repairing fixed mains wiring belongs to a licensed electrician or qualified plumber. On gas water heaters, every burner, ignition sensor, gas valve, pressure regulator, flue pipe, combustion-air grille, and fuel connection belongs legally to a licensed gas technician. Even replacing a leaking T&P valve requires matching the exact temperature, pressure, and capacity ratings on the tank's rating plate."
+    },
+    {
+      "type": "order",
+      "heading": "Calm external safety check around a storage water heater",
+      "items": [
+        "Confirm clear access to the cold-water shut-off valve and the dedicated electrical breaker/isolator switch or outdoor gas shut-off valve without touching live wiring or covers.",
+        "Follow the T&P relief valve discharge pipe visually from the brass valve downward to its open termination point, verifying it is unobstructed, uncapped, and directed away from walkways and electrical sockets.",
+        "Look beneath the discharge outlet and around the outer tank casing for unexpected puddles, rust trails, mineral streaks, or scorch marks.",
+        "Listen briefly for abnormal hissing, popping, or rumbling sounds during heating, and check that the thermostat setting matches the household manual guidance without exceeding safe limits.",
+        "If the relief valve drips continuously, discharges steam, or the heater trips a breaker or shows soot/gas odour, isolate safely where accessible and contact a licensed specialist."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Side close view of an upright electric storage water heater mounted on a clean utility wall showing the brass relief valve near the upper side with an uncapped metal discharge pipe pointing straight downward toward a visible open drain below.",
+            "alt": "Storage water heater relief valve and open downward discharge pipe."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Eye-level view of a clean utility cupboard floor beneath a water heater showing a dry white catch pan and intact cold-water shut-off valve handle, clear of stored clutter.",
+            "alt": "Dry floor and clear shut-off access below a water heater."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never plug, cap, narrow, or connect a garden hose to a T&P relief valve discharge pipe—blocking relief flow turns a water heater into a dangerous pressure vessel. Do not open electrical heater covers or gas casings; gas water heater faults, flue issues, fixed wiring, and relief-valve replacements belong to licensed specialists."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keeping the relief discharge pipe open, sloped downward, and terminating where any drip is spotted immediately.",
+        "Matching replacement valves strictly to the rating plate and manufacturer installation manual via a qualified plumber.",
+        "Teaching household adults where both the cold inlet valve and energy isolator sit before any fault happens."
+      ],
+      "bad": [
+        "Screwing a threaded brass cap onto a weeping relief valve outlet to stop water dripping onto the floor.",
+        "Removing a check valve permanently without checking local code, risking dry-firing an electric element.",
+        "Opening a gas heater cover or electric element flange to diagnose tripped switches or yellow flames yourself."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Safety path around a pressurised storage water heater",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "cold",
+            "label": "Cold supply shut-off",
+            "kind": "control"
+          },
+          {
+            "id": "check",
+            "label": "Inlet check valve",
+            "kind": "control"
+          },
+          {
+            "id": "tank",
+            "label": "Storage heater cylinder",
+            "kind": "part"
+          },
+          {
+            "id": "tp",
+            "label": "T&P relief valve",
+            "kind": "sensor"
+          },
+          {
+            "id": "drain",
+            "label": "Open safe discharge",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "cold",
+            "to": "check",
+            "kind": "water"
+          },
+          {
+            "from": "check",
+            "to": "tank",
+            "kind": "water"
+          },
+          {
+            "from": "tank",
+            "to": "tp",
+            "kind": "water"
+          },
+          {
+            "from": "tp",
+            "to": "drain",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "check": "Stops backflow and protects against dry-firing.",
+          "tp": "Opens automatically on excess heat or pressure.",
+          "drain": "Must stay uncapped and visibly open."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "T&P relief valve",
+          "original": "Temperature and pressure relief valve",
+          "meaning": "An automatic spring-and-sensor safety valve that vents water if tank temperature or pressure exceeds its rated ceiling."
+        },
+        {
+          "term": "Thermal expansion",
+          "original": "Water thermal expansion",
+          "meaning": "The natural increase in water volume when heated inside a tank, raising pressure in closed systems that have a check valve."
+        },
+        {
+          "term": "Dry-firing",
+          "original": "Dry-fire element failure",
+          "meaning": "Severe overheating when an electric heating element runs with no water covering it, destroying the element rapidly."
+        },
+        {
+          "term": "Discharge pipe",
+          "original": "Relief drain / termination line",
+          "meaning": "The dedicated, uncapped downward pipe carrying vented hot water or steam from a relief valve to a safe drain point."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "The T&P relief valve protects against excess heat and pressure; its downward discharge pipe must never be capped, plugged, or restricted.",
+    "The inlet check valve stops hot water backing into cold supply and prevents draining the cylinder if cold supply drops.",
+    "Closed systems with check valves need proper thermal expansion provision or relief design matching the tank manual and local code.",
+    "Keep owner checks external; gas burners, flues, electric elements, thermostats, and fixed wiring require licensed specialists."
+  ],
+  "exercise": {
+    "title": "Observe and document water heater safety landmarks",
+    "steps": [
+      "From a dry standing position without touching any electrical panel, gas cover, or valve lever, look at the outside of your household water heater and identify its cold inlet pipe, hot outlet pipe, energy shut-off location, and rating plate.",
+      "Follow any visible relief valve run-off line with your eyes to check that it slopes downward, has no plug or cap present, and points to a safe visible floor gully or outdoor spot away from people.",
+      "Write down the heater type (electric, solar, or gas) and copy the general model family from the rating plate into your home log for future service calls.",
+      "Explain aloud or write in your notes which two safety situations around this exact unit would require calling a licensed specialist rather than handling it yourself."
+    ],
+    "doneWhen": "You have documented the heater type, shut-off landmarks, visible relief run-off path, and licensed-specialist boundaries without altering any valve or cover.",
+    "safety": [
+      "This task is strictly visual observation and written notes only; leave every relief lever, casing screw, and gas or electrical switch untouched.",
+      "Never place hands beneath a relief discharge outlet, as sudden scalding water or steam can vent without warning.",
+      "If you smell gas, see soot, hear hissing steam, or notice continuous relief discharge, move away and contact a licensed specialist or emergency gas line."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A homeowner notices the water heater T&P relief valve discharge pipe occasionally drips into the utility tray and considers threading a brass cap onto the end to keep the floor dry. Why is that extremely dangerous?",
+      "options": [
+        "It blocks the cylinder's emergency pressure release and risks a tank rupture",
+        "It traps normal air bubbles inside the tank and turns tap water milky white",
+        "It prevents cold water from entering through the main isolation valve below",
+        "It voids the warranty but puts the tank itself in no real danger"
+      ],
+      "answer": 0,
+      "explanation": "A relief valve opens to protect the tank from dangerous overheating or pressure; capping the outlet disables that safety barrier and risks catastrophic failure."
+    },
+    {
+      "id": "q2",
+      "question": "Why is a one-way check valve installed on the cold-water inlet pipe entering a storage water heater?",
+      "options": [
+        "To lower the incoming mains pressure before it reaches the tank",
+        "To filter rust flakes out before water reaches the electric heating element",
+        "To eliminate any need for a temperature and pressure relief valve on top",
+        "To block hot backflow and stop the tank draining dry during supply outages"
+      ],
+      "answer": 3,
+      "explanation": "Without a check valve, hot water can push back into cold lines and an outage could siphon water off the cylinder, exposing electric elements to dry-firing."
+    },
+    {
+      "id": "q3",
+      "question": "When water heats inside a closed cylinder fitted with a cold-inlet check valve, why can pressure rise noticeably even with every tap shut?",
+      "options": [
+        "The heating element adds air to the water as it warms it up",
+        "More cold water keeps flowing in from the mains the whole time the tank heats",
+        "Expanding heated water has nowhere to push back past the closed check valve",
+        "The tank walls shrink slightly as the metal warms up"
+      ],
+      "answer": 2,
+      "explanation": "Thermal expansion increases water volume; with a check valve blocking reverse flow toward the main, pressure builds unless an expansion vessel or relief path absorbs it."
+    },
+    {
+      "id": "q4",
+      "question": "Which task around a water heater belongs strictly to a licensed specialist rather than an adult homeowner?",
+      "options": [
+        "Writing down the heater type and model details seen on the outer rating plate",
+        "Replacing a failed thermostat, heating element, gas valve, or flue collar",
+        "Checking visually that no clutter blocks access to the shut-off valve handle",
+        "Glancing at the open end of the relief discharge line to spot unexpected drips"
+      ],
+      "answer": 1,
+      "explanation": "Energy-carrying components, gas assemblies, flues, and fixed electrical wiring carry shock, fire, gas, and carbon monoxide hazards requiring licensed professionals."
+    },
+    {
+      "id": "q5",
+      "question": "If a storage heater's T&P relief valve begins discharging water continuously rather than stopping cleanly, what does that indicate?",
+      "options": [
+        "Normal morning warm-up that requires only removing the discharge pipe",
+        "A real fault—excess pressure, overheating, or a failing valve needing a pro",
+        "Normal behaviour after a power cut that stops by itself within a day",
+        "A sign the valve is working well and needs no attention at all"
+      ],
+      "answer": 1,
+      "explanation": "Persistent weeping or steady discharge signals a pressure, thermal-expansion, thermostat, or valve-seat fault that a qualified specialist must diagnose promptly."
+    }
+  ]
+}

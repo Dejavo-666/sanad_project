@@ -1,0 +1,226 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you identified PPR, PEX, copper, and galvanised steel pipes, learned how threads and compression olives work, and examined why square clean cuts matter for plastic joints. Those foundations carry directly into flexible PEX systems, copper compression joints, and transitions between different pipe metals.",
+  "objectiveBlocks": [
+    0,
+    1,
+    2
+  ],
+  "intro": "Many modern homes blend pipe materials during renovations—connecting flexible PEX branches to existing copper risers or meeting older galvanised steel inlets. Each mechanical joint seals in a distinct way, and joining two incompatible metals straight together quietly eats a pipe from the inside out. Understanding how crimp, clamp, push-fit, compression, and dielectric fittings work prevents hidden leaks and premature corrosion.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Comparing PEX crimp, clamp, push-fit, and copper compression joints",
+      "body": "Flexible PEX (cross-linked polyethylene) supply pipes never take solvent glue or open heat fusion; they seal mechanically over an internal barbed insert. Crimp rings use a full copper ring compressed evenly with a calibrated crimping tool, while stainless pinch clamps use a single ear squeezed tight with a ratcheting clamp tool. Push-fit fittings contain an internal grip ring of stainless teeth and an O-ring seal that lock onto PEX or copper once pushed squarely past the stop—useful in tight spots, though manufacturers specify where concealed burial is allowed.\n\nRigid copper pipes often use brass compression fittings containing a nut and a soft brass ring (olive). As the nut tightens on the body, the olive bites gently around the clean copper wall and wedges firmly against the chamfered socket seat. Compression nuts rely on metal-to-metal sealing of the olive, so wrapping thread tape around the outside nut threads accomplishes nothing and can stop the nut seating squarely."
+    },
+    {
+      "type": "text",
+      "heading": "Galvanic corrosion and why dielectric unions protect metal transitions",
+      "body": "When two dissimilar metals—most famously copper or brass connected straight to bare iron or galvanised steel—touch directly inside flowing water, they form a tiny electrical cell (galvanic corrosion). Water acts as the electrolyte, driving ions away from the less noble metal (steel or galvanised iron) so rust flakes, pinholes, and choked deposits form rapidly right beside the joint.\n\nA dielectric union prevents that electrical circuit by placing a non-conducting plastic washer and insulating gasket between the steel side and the copper or brass side so water passes freely while metal-to-metal contact stays broken. Some local codes also accept listed brass or bronze transition fittings in place of a dielectric union; use only what your code and the fitting maker name for that joint. Always follow local code and manufacturer rules for transitions on water heaters and main risers."
+    },
+    {
+      "type": "order",
+      "heading": "Pre-pressurising checks for mechanical and transition joints",
+      "items": [
+        "Cut PEX with sharp ratcheting shears and copper with a rotary wheel cutter so edges sit squarely—never crushing the pipe out of round.",
+        "Deburr copper inside and out cleanly with a reamer and wipe away swarf; inspect PEX ends for scratches that could cut the O-ring of a push-fit fitting.",
+        "Mark full insertion depth directly on PEX or copper before sliding into a push-fit fitting or compression body so partial seating is obvious immediately.",
+        "Squeeze PEX crimp rings or pinch clamps with the proper matching tool checked by its go/no-go gauge, or tighten compression nuts snugly without over-crushing the olive.",
+        "Add nearby wall support clips so pipe weight never hangs off the joint, then pressurise slowly and dry-wipe every fitting with tissue to catch faint weeping."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of gloved hands using a cylindrical deburring tool cleanly inside a cut copper pipe end above a wooden workbench, safety glasses worn, gleaming metal edges and clean rag nearby.",
+            "alt": "Deburring a freshly cut copper pipe end."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a gloved hand sliding a calibrated go-no-go check gauge squarely over a crimped copper ring on a white flexible PEX pipe attached to a brass barb fitting.",
+            "alt": "Checking a PEX crimp ring with a go/no-go gauge."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Dielectric union separating steel and copper pipes",
+      "picture": {
+        "brief": "Cutaway technical close view of a metal dielectric union joining a dark grey galvanised steel pipe on the left to a warm copper pipe on the right, highlighting the white insulating plastic sleeve and black rubber gasket between the two metal halves.",
+        "alt": "Dielectric union separating steel and copper pipe ends."
+      },
+      "caption": "An insulating washer and gasket break electrical contact between dissimilar metals so galvanic corrosion cannot start at the joint."
+    },
+    {
+      "type": "warning",
+      "body": "Never use push-fit or crimp fittings outside the pipe material, temperature, or pressure ratings stamped in the manufacturer instructions, and verify whether local code permits burying mechanical fittings inside masonry or behind tiles. Always wear safety glasses when cutting metal pipes and confirm water supply is isolated before opening any joint."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Deburring cut copper edges smoothly so internal O-rings in push-fit connectors stay unscratched.",
+        "Checking insertion depth marks on push-fit joints and verifying PEX crimp rings with the matching gauge.",
+        "Installing an approved dielectric union or code-permitted transition whenever connecting steel to copper."
+      ],
+      "bad": [
+        "Wrapping thick thread tape over compression nut threads instead of relying on a clean, squarely seated olive.",
+        "Threading a copper female adapter straight onto an ageing bare galvanised steel nipple with zero isolation.",
+        "Hanging a long run of unsupported water-filled pipe from a single fitting without nearby wall clips."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Layer order inside a dielectric transition union",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          {
+            "id": "steel",
+            "label": "Galvanised steel pipe",
+            "shape": "pipe",
+            "note": "Less noble metal side."
+          },
+          {
+            "id": "washer",
+            "label": "Insulating plastic sleeve",
+            "shape": "ring",
+            "note": "Breaks direct metal touch."
+          },
+          {
+            "id": "gasket",
+            "label": "Elastomer sealing gasket",
+            "shape": "seal",
+            "note": "Blocks water leaks cleanly."
+          },
+          {
+            "id": "union_nut",
+            "label": "Outer threaded union nut",
+            "shape": "bolt",
+            "note": "Holds insulated halves tight."
+          },
+          {
+            "id": "copper",
+            "label": "Copper or brass side",
+            "shape": "pipe",
+            "note": "More noble metal side."
+          }
+        ],
+        "notes": {
+          "washer": "Prevents galvanic circuit across the joint."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Compression olive",
+          "original": "Compression ferrule / olive",
+          "meaning": "A soft brass ring compressed around a copper pipe by a tightening nut to create a watertight metal-to-metal seal."
+        },
+        {
+          "term": "Dielectric union",
+          "original": "Insulating transition union",
+          "meaning": "A special coupling with an insulating plastic washer and gasket that joins steel and copper pipes without direct metal contact."
+        },
+        {
+          "term": "Galvanic corrosion",
+          "original": "Dissimilar-metal corrosion",
+          "meaning": "Rapid rusting or pitting caused when two different metals touch inside water and form a weak electrical corrosion cell."
+        },
+        {
+          "term": "Deburring",
+          "original": "Pipe reaming / deburring",
+          "meaning": "Shaving away sharp metal rims left by cutting so seals stay undamaged and internal water flow remains smooth."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "PEX uses crimp, pinch-clamp, or push-fit mechanical seals over smooth ends; copper compression relies on the olive—not thread tape on the nut.",
+    "Direct contact between bare steel or galvanised pipe and copper inside water drives galvanic corrosion; separate them with dielectric unions or approved transition fittings.",
+    "Always square-cut, deburr, mark insertion depth, check crimps with a go/no-go gauge, and support pipe weight with clips before pressurising.",
+    "Check local plumbing code and manufacturer specs before concealing any mechanical fitting behind walls or floors."
+  ],
+  "exercise": {
+    "title": "Audit exposed pipe transitions and joint types",
+    "steps": [
+      "Look underneath a basin, behind a laundry space, or around an accessible water heater, keeping every joint closed and untouched.",
+      "Identify which joint style appears on visible pipes (crimp ring, pinch clamp, tool-free push collar, brass compression nut, or threaded metal adapter) and record where wall clips carry the pipe weight.",
+      "Check carefully for any spot where copper meets galvanised steel directly, noting rusty crust, greenish staining, or white mineral weeping around the transition.",
+      "Using unpressurised scrap offcuts only (if available), practise marking insertion depth with a pencil and testing straight seating."
+    ],
+    "doneWhen": "You have logged every visible mechanical joint type, checked for direct steel-to-copper contact and corrosion clues, and verified where clips support the pipes.",
+    "safety": [
+      "Do not loosen compression nuts, pry push-fit release collars, or cut any live pipe during this visual inspection.",
+      "Wear eye protection if inspecting sharp metal offcuts or deburring scrap tubing.",
+      "If you spot heavy rust flaking, green crust, or damp weeping at a metal transition, plan a replacement with a qualified plumber before the pipe bursts."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A plumber finds heavy rust flaking and a pinhole leak right where a bare copper adapter was screwed straight into a galvanised steel nipple. What caused this rapid damage?",
+      "options": [
+        "Excessive pipe support clips squeezing the copper wall out of round",
+        "Hard-water scale building up where the thread meets the copper",
+        "Overtightening the threads until the galvanised nipple cracked",
+        "Galvanic corrosion between dissimilar metals joined in flowing water"
+      ],
+      "answer": 3,
+      "explanation": "Direct contact between copper and steel inside water creates a galvanic cell that rapidly corrodes the less noble steel pipe."
+    },
+    {
+      "id": "q2",
+      "question": "Why does wrapping thread tape onto the male threads of a standard brass compression fitting fail to improve its seal?",
+      "options": [
+        "Thread tape only ever seals plastic fittings and never works on brass compression threads",
+        "The plastic tape blocks water flow inside the copper pipe bore downstream",
+        "The watertight seal forms at the brass olive wedge, not on those outer threads",
+        "Compression nuts require solvent weld cement rather than dry wrapping"
+      ],
+      "answer": 2,
+      "explanation": "In a compression joint, the nut simply pulls the brass olive tightly against the pipe and body seat; tape on the nut threads can impede seating."
+    },
+    {
+      "id": "q3",
+      "question": "When preparing a freshly cut copper pipe for a push-fit connector, why is deburring the outer edge critical?",
+      "options": [
+        "So the pipe slides past the grab ring without needing a firm push by hand",
+        "To prevent sharp metal burrs from slicing the internal rubber O-ring",
+        "So water flows faster through the smoother pipe end",
+        "So the push-fit can be removed and reused later without a tool"
+      ],
+      "answer": 1,
+      "explanation": "Push-fit fittings seal against an internal O-ring; any sharp burr left by cutting can nick that ring and cause an immediate or delayed leak."
+    },
+    {
+      "id": "q4",
+      "question": "How do you confirm that a PEX crimp ring or pinch clamp was squeezed cleanly before turning water pressure back on?",
+      "options": [
+        "Check the ring with its matching go/no-go gauge and verify depth marks",
+        "Squeeze the ring twice with ordinary slip-joint pliers until flat edges show",
+        "Turn the water on and wait a day to see whether a drip appears",
+        "Twist the plastic pipe forcefully in a circle until the fitting stops moving"
+      ],
+      "answer": 0,
+      "explanation": "A calibrated go/no-go gauge verifies proper crimp compression accurately, and insertion marks confirm the pipe fully covered the barb."
+    },
+    {
+      "id": "q5",
+      "question": "How does a dielectric union stop corrosion between a galvanised steel riser and a copper hot-water branch?",
+      "options": [
+        "It coats both metals with zinc so that neither of them can rust",
+        "It clamps the joint more tightly than an ordinary union can",
+        "It separates the metals with an insulating plastic washer and rubber gasket",
+        "It narrows the copper bore to block rusty flakes from entering the house"
+      ],
+      "answer": 2,
+      "explanation": "Breaking direct metal-to-metal electrical contact with insulating parts prevents the galvanic cell from driving rapid corrosion."
+    }
+  ]
+}

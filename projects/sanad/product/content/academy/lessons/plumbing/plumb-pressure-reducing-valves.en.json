@@ -1,0 +1,250 @@
+{
+  "minutes": 17,
+  "recap": "In earlier lessons you examined how main isolation valves and booster pump components maintain steady supply across the home. You now turn to the opposite pressure problem: street supply that arrives too strongly and fast-closing taps that send sharp banging shock waves through the pipes.",
+  "objectiveBlocks": [
+    0,
+    1,
+    2
+  ],
+  "intro": "Most homeowners notice weak water pressure right away, yet excessive water pressure damages plumbing just as surely while remaining invisible until a braided hose bursts, a toilet cistern begins running, or a relief valve weeps overnight. Understanding how pressure-reducing valves (PRVs) protect household fixtures—and how water hammer arrestors tame banging pipes—helps catch rising pressure faults early.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How excessive street pressure stresses hoses, valves, and appliances",
+      "body": "Public water mains often deliver high pressure in low-lying neighbourhoods or late at night when few residents run taps. Without reduction, high static pressure places continuous strain on every weak link inside the home: braided flexible supply hoses swell and fail early, toilet fill valves leak past their rubber diaphragms, water-heater T&P relief valves weep from pressure surges, and washing-machine or dishwasher solenoid inlet valves hammer or stick.\n\nChecking pressure with an external pressure gauge screwed onto an accessible utility tap (or reading a permanent gauge mounted right after the main valve) shows both steady resting pressure and whether pressure creeps higher overnight—always compared against local plumbing code and the fixture manufacturer's rating limits rather than guesswork."
+    },
+    {
+      "type": "text",
+      "heading": "How a pressure-reducing valve stabilises supply and creeps when worn",
+      "body": "A pressure-reducing valve (PRV) sits directly on the main cold-water entry line immediately downstream of the main shut-off valve. Inside its bell-shaped brass housing sits a spring-loaded diaphragm and valve seat. As downstream taps close, pressure rises underneath the diaphragm and gently presses the seat closed, locking household pressure below the street spike even when outdoor demand drops at midnight.\n\nLike any valve carrying fine grit and hard-water minerals, a PRV wears over time. If a speck of scale lodges on its seat or the internal diaphragm stiffens, the valve loses its clean seal and allows street pressure to creep upward slowly whenever taps stay closed (static pressure creep). You may notice a brief violent blast when first opening a tap in the morning, loud humming pipes, or a water-heater relief valve weeping overnight."
+    },
+    {
+      "type": "text",
+      "heading": "Connecting banging pipes to water hammer and arrestor placement",
+      "body": "Water is dense and practically incompressible. When a fast-closing quarter-turn tap, single-lever mixer, or appliance solenoid valve slams shut suddenly, a moving column of water stops instantaneously—converting its forward momentum into a hydraulic shock wave called water hammer. Loose pipe runs jump sideways and bang loudly against joists, brick walls, or cabinet panels.\n\nControlling water hammer starts with three checks: lowering excessive incoming pressure through a healthy PRV, fastening loose supply pipes securely with cushioned clips, and installing dedicated sealed water hammer arrestors right beside fast-closing valves (such as washing-machine feeds) where permitted by code. Sealed piston or diaphragm arrestors hold a permanent air cushion that absorbs shock without becoming waterlogged like old dead-end capped air chambers."
+    },
+    {
+      "type": "order",
+      "heading": "Diagnosing noisy banging pipes and suspected high pressure",
+      "items": [
+        "Note when banging occurs: immediately after a washing machine or fast lever tap closes points to water hammer, whereas steady vibrating hums may signal a worn valve washer or failing PRV.",
+        "Inspect accessible supply pipes under sinks and in utility spaces visually for missing or loose wall clips that allow pipe recoil when taps shut.",
+        "Compare the permanent dial gauge right after your PRV (if fitted) while taps run versus after taps stay closed quietly to spot slow static pressure creep.",
+        "Check hoses, toilet cisterns, and water-heater relief discharge outlets for weeping clues that often accompany excessive resting pressure.",
+        "Call a qualified plumber to test pressure formally, replace a creeping PRV, or install code-approved arrestors—following the manufacturer's written pressure limits."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a clean indoor cold-water main line showing a bell-shaped brass pressure-reducing valve fitted with a round dial gauge just downstream of a quarter-turn main shut-off valve on a tidy painted wall.",
+            "alt": "Brass pressure-reducing valve with dial gauge on a main line."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view behind a tidy washing-machine alcove showing a compact cylindrical brass water hammer arrestor tee-mounted right beside the cold appliance supply valve and braided hose, neatly clipped pipework.",
+            "alt": "Water hammer arrestor fitted beside a washing machine valve."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never turn the adjustment screw on a pressure-reducing valve blindly without a working pressure gauge and the local code or manufacturer maximum ratings. Keep in mind that a PRV blocks reverse flow, turning the home into a closed system—requiring approved thermal expansion control on storage water heaters per local rules."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Mounting a reliable dial gauge downstream of a PRV so pressure creep shows up before hoses or valves fail.",
+        "Securing rigid supply pipes with cushioned clips and placing sealed arrestors right beside fast-closing appliance valves.",
+        "Addressing thermal expansion protection properly whenever a PRV creates a closed domestic supply."
+      ],
+      "bad": [
+        "Twisting a PRV adjuster screw blindly in search of stronger shower pressure beyond fixture ratings.",
+        "Using homemade dead-end vertical capped pipe stubs as air chambers that soon fill with water and fail.",
+        "Blaming noisy banging pipes only on the water heater while ignoring loose clips and slamming solenoid valves."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Main-line protection with a PRV and water hammer arrestor",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "main",
+            "label": "High-pressure street main",
+            "kind": "source"
+          },
+          {
+            "id": "shutoff",
+            "label": "Main isolation valve",
+            "kind": "control"
+          },
+          {
+            "id": "prv",
+            "label": "Pressure-reducing valve",
+            "kind": "control"
+          },
+          {
+            "id": "gauge",
+            "label": "Downstream dial gauge",
+            "kind": "sensor"
+          },
+          {
+            "id": "arrestor",
+            "label": "Sealed hammer arrestor",
+            "kind": "part"
+          },
+          {
+            "id": "appliance",
+            "label": "Fast-closing solenoid valve",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "main",
+            "to": "shutoff",
+            "kind": "water"
+          },
+          {
+            "from": "shutoff",
+            "to": "prv",
+            "kind": "water"
+          },
+          {
+            "from": "prv",
+            "to": "gauge",
+            "kind": "water"
+          },
+          {
+            "from": "gauge",
+            "to": "arrestor",
+            "kind": "water"
+          },
+          {
+            "from": "arrestor",
+            "to": "appliance",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "prv": "Protects hoses and seals from mains spikes.",
+          "arrestor": "Absorbs shock when fast valves shut."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Pressure-reducing valve (PRV)",
+          "original": "PRV / pressure regulator",
+          "meaning": "A spring-and-diaphragm valve on the main cold entry line that steps down excessive street pressure to a safer domestic level."
+        },
+        {
+          "term": "Static pressure creep",
+          "original": "PRV seat bypass / creep",
+          "meaning": "Slowly rising indoor pressure while all taps stay closed, caused by grit or wear preventing a PRV from sealing tightly."
+        },
+        {
+          "term": "Water hammer",
+          "original": "Hydraulic shock wave",
+          "meaning": "A sharp pressure surge and banging noise created when moving water stops abruptly inside a pipe behind a fast-closing valve."
+        },
+        {
+          "term": "Water hammer arrestor",
+          "original": "Sealed shock arrestor",
+          "meaning": "A compact piston or diaphragm device holding a sealed air cushion that absorbs shock waves next to fast-closing valves."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Excessive street pressure quietly shortens the life of braided hoses, toilet fill valves, appliance solenoids, and heater relief valves.",
+    "A worn or gritty PRV lets pressure creep upward while taps stay closed—spot it with a dial gauge rather than adjusting blindly.",
+    "Water hammer happens when fast-closing taps or solenoids halt flowing water abruptly; fix pressure, clip loose pipes, and fit sealed arrestors near the valve.",
+    "Because a PRV closes the system against backflow, confirm proper thermal-expansion protection for storage water heaters per local code."
+  ],
+  "exercise": {
+    "title": "Observe pipe clips, fast valves, and main-entry PRV landmarks",
+    "steps": [
+      "Locate the main cold entry valve in your home and look just downstream for a bell-shaped brass PRV or permanent pressure dial gauge without touching any adjuster screw.",
+      "Listen during normal household use when a washing machine shuts off or a single-lever kitchen tap closes briskly, noting any pipe thump or vibration.",
+      "Inspect accessible cold supply runs under sinks and behind a laundry area visually to spot unsupported lengths or missing wall clips.",
+      "Log whether you notice any early morning first-tap blast or dampness beneath a water-heater relief pipe that warrants a plumber's pressure test."
+    ],
+    "doneWhen": "You have mapped whether a PRV and gauge are present, listened for hammer triggers, inspected accessible pipe clips, and recorded any high-pressure clues.",
+    "safety": [
+      "Do not turn the adjustment bolt on a pressure-reducing valve without a gauge, isolation plan, and local code limits.",
+      "Avoid standing in wet spaces or touching electrical cords behind washing machines while checking supply pipes.",
+      "If hoses bulge, pipes hammer violently, or a water-heater relief valve discharges steadily, call a licensed plumber promptly."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A homeowner notices loud banging inside the laundry wall every time the washing machine suddenly stops filling. What hydraulic event is causing this sound?",
+      "options": [
+        "Induced trap siphonage pulling water out of the standpipe behind the dryer",
+        "Water hammer from a fast valve stopping moving water",
+        "A loose drain hose knocking against the wall as the machine empties",
+        "Air trapped in the pipes escaping each time the valve shuts"
+      ],
+      "answer": 1,
+      "explanation": "Fast-closing solenoid valves stop water momentum instantaneously, sending a hydraulic shock wave that shakes poorly secured pipes."
+    },
+    {
+      "id": "q2",
+      "question": "What indicates that a brass pressure-reducing valve (PRV) on the main entry line is suffering from static pressure creep?",
+      "options": [
+        "Pressure stays low whenever one downstairs garden tap opens wide",
+        "Pressure drops sharply whenever two taps are opened together",
+        "The gauge needle shakes for a moment each time a tap closes",
+        "The gauge reading creeps upward slowly while every tap stays shut"
+      ],
+      "answer": 3,
+      "explanation": "A worn seat or speck of grit keeps a PRV from closing cleanly, allowing high street pressure to seep slowly downstream during idle periods."
+    },
+    {
+      "id": "q3",
+      "question": "Why are sealed piston or diaphragm water hammer arrestors preferred over simple dead-end capped vertical pipe stubs?",
+      "options": [
+        "Dead-end air stubs eventually fill with water, whereas sealed units keep air",
+        "Sealed arrestors work only on hot pipes, while stubs work on both",
+        "Capped stubs are avoided only because they look untidy in a wall",
+        "Sealed arrestors boost street pressure up to upper-floor shower heads"
+      ],
+      "answer": 0,
+      "explanation": "Water gradually absorbs air from open capped pipe stubs until they become waterlogged and ineffective; sealed arrestors isolate their air cushion."
+    },
+    {
+      "id": "q4",
+      "question": "Once a PRV turns the household supply into a closed system, what must be in place for the water heater?",
+      "options": [
+        "The main cold shut-off valve must be kept half closed right through the summer",
+        "The heater's relief valve must be capped to hold the extra pressure",
+        "Approved thermal expansion control must handle expanding heated water",
+        "Nothing extra, because the PRV already protects the heater"
+      ],
+      "answer": 2,
+      "explanation": "Because most PRVs act as a one-way barrier stopping expansion back toward the street, closed systems need expansion vessels or code-approved relief."
+    },
+    {
+      "id": "q5",
+      "question": "Which combination of symptoms across a home hints most strongly at excessive resting water pressure rather than a single worn washer?",
+      "options": [
+        "One bathroom aerator sputtering gently while every other tap runs quiet",
+        "A slow kitchen sink drain that gurgles whenever the upstairs toilet flushes",
+        "Faint rust staining strictly inside a spare bathroom's ceramic floor trap",
+        "Repeated weeping cisterns, heater relief drips, and harsh first-tap blasts"
+      ],
+      "answer": 3,
+      "explanation": "Multiple unrelated valves weeping and relief discharges together point to a shared whole-home pressure problem rather than one fixture defect."
+    }
+  ]
+}

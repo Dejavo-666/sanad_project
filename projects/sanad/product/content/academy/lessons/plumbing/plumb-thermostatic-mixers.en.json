@@ -1,0 +1,235 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you distinguished single-lever ceramic mixers from thermostatic shower valves and practised isolating both feeds before replacing cartridges safely. You now build on that foundation to diagnose why thermostatic showers lose comfort or let hot and cold water mix backward.",
+  "objectiveBlocks": [
+    0,
+    1,
+    2
+  ],
+  "intro": "A thermostatic shower valve holds bathing temperature steady even when someone opens a kitchen tap or flushes a toilet elsewhere in the house. When a shower suddenly turns lukewarm, hunts from hot to cold, or sends warm water into a cold basin tap, the cause usually lies inside three small serviceable zones: inlet mesh filters, one-way non-return cartridges, or the scaled thermostatic wax element itself.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Diagnosing lukewarm showers, temperature swings, and cross-flow",
+      "body": "Symptom patterns separate simple upstream faults from mixer-valve failures. First, feel whether hot supply pipes reaching the water heater and nearby basin hot tap stay properly hot: if the entire home runs lukewarm, investigate the water heater first rather than the shower valve.\n\nIf nearby hot taps scald normally yet the thermostatic shower stays lukewarm—even at its highest safe stop—either the hot inlet mesh screen is blocked with grit, the hot and cold supply pipes were reversed during renovation, or the thermostatic wax element has lost responsiveness from scale. Rhythmic swings from warm to cool typically point to unstable supply pressures or a sticking shuttle piston inside the cartridge. Finally, cross-flow happens when a faulty non-return check valve lets higher-pressure cold water push backward into the hot line (or vice versa), leaving odd lukewarm taps elsewhere in the bathroom."
+    },
+    {
+      "type": "text",
+      "heading": "Locating inlet mesh filters, non-return valves, and wax elements",
+      "body": "External bar-style thermostatic mixers mount onto two wall unions (hot conventionally on the left, cold on the right—verify your exact unit). Uncoupling the bar cleanly after shutting both feeds reveals fine mesh debris screens inside the inlet nuts and cartridge-style non-return check valves seated right behind them inside the mixer ports. On concealed wall valves, those same parts sit behind the decorative trim plate inside service stops.\n\nAt the heart of the valve sits the thermostatic cartridge containing a sealed wax-filled element and spring-balanced shuttle piston. When a pressure or temperature change in one supply alters the mixed water's temperature, the wax capsule expands or contracts slightly, sliding the piston to rebalance both streams almost immediately. Mineral limescale coats that sliding sleeve over time until the valve sticks stubbornly at one temperature."
+    },
+    {
+      "type": "order",
+      "heading": "Calm inspection and calibration sequence for a thermostatic mixer",
+      "items": [
+        "Verify water-heater outlet heat at an adjacent hot tap first so you do not open a healthy shower valve unnecessarily.",
+        "Isolate both hot and cold supply valves, confirm flow stops completely at the shower outlet, and remove any exposed trim cap or bar mixer using padded jaws to guard chrome.",
+        "Inspect and rinse the tiny inlet mesh filters under clean running water and verify both non-return check cartridges move freely without sticking or grit wedged open.",
+        "Clean a lightly scaled thermostatic cartridge only as permitted in the maker's manual (never soaking in harsh acid or scratching polished O-ring seats), or replace the matched cartridge if worn.",
+        "Reinstall using the manufacturer's alignment index marks, restore both feeds slowly to check for leaks, and calibrate the temperature-stop knob with a handheld thermometer per the manual."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close overhead view on a clean towel of a disassembled brass bar-shower inlet nut showing a tiny stainless steel mesh filter screen and small white plastic non-return check valve laid beside soft-jawed pliers.",
+            "alt": "Thermostatic mixer inlet mesh screen and non-return valve."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view of a clean gloved hand aligning the notched brass spindle of a thermostatic shower mixer cartridge while holding an unmarked round control knob ready for refitting on a bright tiled shower wall.",
+            "alt": "Aligning a thermostatic shower cartridge for calibration."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Always test water temperature carefully by hand before stepping under a shower after any cartridge cleaning or calibration, and verify that the physical scald-protection safety stop engages properly per the manufacturer instructions. Concealed in-wall valve bodies behind tiles should be diagnosed by a qualified plumber before opening walls. Before opening a mixer, isolate both feeds and let any trapped hot water cool, and wear eye protection when handling scaled parts."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirming hot water reaches adjacent bathroom taps strongly before disassembling a thermostatic shower mixer.",
+        "Checking inlet mesh screens and non-return valves whenever flow drops or cross-flow warms a cold tap.",
+        "Re-indexing the safety-stop temperature knob accurately according to the manufacturer's calibration steps."
+      ],
+      "bad": [
+        "Bypassing or removing the anti-scald stop button on the handle to force hotter shower water temporarily.",
+        "Using harsh steel brushes or strong descaling acid on a cartridge's precision brass sleeve and rubber seals.",
+        "Reassembling a bar mixer without checking whether both non-return check valves seal cleanly against reverse flow."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Internal balancing path inside a thermostatic shower mixer",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "hot_in",
+            "label": "Hot inlet screen and check",
+            "kind": "source"
+          },
+          {
+            "id": "cold_in",
+            "label": "Cold inlet screen and check",
+            "kind": "source"
+          },
+          {
+            "id": "wax",
+            "label": "Thermostatic wax cartridge",
+            "kind": "control"
+          },
+          {
+            "id": "stop",
+            "label": "Safety-stop control knob",
+            "kind": "control"
+          },
+          {
+            "id": "shower",
+            "label": "Mixed shower outlet",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "hot_in",
+            "to": "wax",
+            "kind": "water"
+          },
+          {
+            "from": "cold_in",
+            "to": "wax",
+            "kind": "water"
+          },
+          {
+            "from": "wax",
+            "to": "stop",
+            "kind": "mechanical"
+          },
+          {
+            "from": "wax",
+            "to": "shower",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "hot_in": "Mesh blocks grit; check stops cross-flow.",
+          "wax": "Expands and contracts to balance feeds."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Wax thermostatic element",
+          "original": "Thermal wax capsule",
+          "meaning": "A sealed capsule whose internal wax expands with warmth and shrinks when cooler, sliding a balancing piston automatically."
+        },
+        {
+          "term": "Cross-flow",
+          "original": "Hot-cold cross-connection",
+          "meaning": "Unwanted migration of water between hot and cold pipes through a worn mixer or stuck non-return check valve."
+        },
+        {
+          "term": "Inlet mesh filter",
+          "original": "Debris strainer screen",
+          "meaning": "A small stainless screen inside each mixer inlet nut that stops sand and rust flakes jamming the cartridge piston."
+        },
+        {
+          "term": "Calibration stop",
+          "original": "Anti-scald temperature limit stop",
+          "meaning": "The mechanical button or spline index on the shower knob preventing accidental rotation into scalding settings."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always verify nearby hot taps first before blaming a thermostatic shower valve for lukewarm water.",
+    "Clogged inlet screens starve one feed; jammed non-return valves allow cross-flow; scaled wax cartridges lose smooth balancing.",
+    "Never scratch precision pistons with metal abrasives or discard the handle's anti-scald safety stop.",
+    "Always recalibrate the temperature knob strictly per the manufacturer manual after cleaning or swapping a cartridge."
+  ],
+  "exercise": {
+    "title": "Observe and log thermostatic mixer behaviour safely",
+    "steps": [
+      "If you have a thermostatic shower (or a single-lever mixer), run a nearby basin hot tap briefly to verify normal hot-water supply before observing the shower.",
+      "Feel the exterior left and right union bodies gently from the outside once warm water runs, noting which side feeds hot and which feeds cold (careful not to touch overly hot metal).",
+      "Watch whether the shower temperature steadies cleanly, shifts slowly, or drops lukewarm when a cold tap in another room is briefly opened and closed.",
+      "Record the mixer style (exposed bar or concealed wall trim), brand name, and location of its nearest upstream shut-off valves in your maintenance log."
+    ],
+    "doneWhen": "You have noted hot-versus-cold orientation, checked stability during a nearby tap test, and documented valve style and upstream isolation locations.",
+    "safety": [
+      "Test running shower water cautiously with the back of a hand or thermometer before letting water strike bare skin or stepping inside.",
+      "Do not dismantle a concealed wall valve or unbolt a pressurised bar mixer without isolating both hot and cold lines first.",
+      "If sudden scalding spikes occur consistently, stop using the shower and call a qualified plumber to inspect or replace the cartridge."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A bathroom basin hot tap runs piping hot, yet the thermostatic shower next to it stays stubbornly lukewarm even at its normal warm stop. Which component check makes sense first?",
+      "options": [
+        "Lower the water-heater thermostat setting to match the shower knob stop",
+        "Replace the shower hose and head, since they set the temperature",
+        "Turn the temperature stop past its limit to get hotter water",
+        "Inspect the hot inlet mesh screen and non-return valve for blockage or grit"
+      ],
+      "answer": 3,
+      "explanation": "A strong hot basin tap confirms heater supply; a grit-clogged hot inlet screen or stuck valve inside the shower starves hot water into the mix."
+    },
+    {
+      "id": "q2",
+      "question": "What symptom specifically warns that a thermostatic mixer's internal non-return check valve is stuck open and allowing cross-flow?",
+      "options": [
+        "Only the shower hose whistles softly when the diverter lever closes",
+        "The shower takes longer than usual to reach its full temperature",
+        "Warm water appears at a cold tap elsewhere while the shower is in use",
+        "The shower flow drops slowly and steadily over several weeks"
+      ],
+      "answer": 2,
+      "explanation": "Non-return valves isolate the hot and cold ports from one another; if one fails, the higher-pressure line pushes backward into the opposite pipe."
+    },
+    {
+      "id": "q3",
+      "question": "How does a healthy thermostatic shower cartridge keep water temperature steady when someone flushes a nearby toilet?",
+      "options": [
+        "The cold inlet screen filters out the sudden change in pressure",
+        "Its wax element moves a piston that rebalances the hot and cold flow",
+        "It doesn't; the shower simply turns cold until the cistern refills",
+        "The non-return check valve blocks hot flow completely for several seconds"
+      ],
+      "answer": 1,
+      "explanation": "When cold pressure drops momentarily, the rapid thermal response of the wax capsule slides the internal piston to rebalance hot and cold ratios."
+    },
+    {
+      "id": "q4",
+      "question": "After fitting a replacement thermostatic cartridge, what essential step must happen before handing the shower back for household use?",
+      "options": [
+        "Follow the maker's calibration procedure to verify the safety-stop position",
+        "Remove the physical scald-stop button so the handle turns freely all round",
+        "Coat the internal brass shuttle piston with thick automotive chassis grease",
+        "Tighten the chrome handle cap with heavy steel pipe-wrench teeth"
+      ],
+      "answer": 0,
+      "explanation": "A newly seated cartridge can index off-position; calibrating it per the manual ensures the handle stop aligns safely and prevents accidental scalding."
+    },
+    {
+      "id": "q5",
+      "question": "Why should a homeowner avoid scouring a sticky thermostatic cartridge piston with sandpaper or steel wool?",
+      "options": [
+        "Coarse grit traps inside the shower hose until the diverter button locks shut",
+        "Sanding is fine; it only changes how the cartridge looks",
+        "Abrasive marks ruin precision sliding clearances and damage sealing O-rings",
+        "The cartridge then needs a stronger spring to move freely again"
+      ],
+      "answer": 2,
+      "explanation": "Thermostatic cartridges rely on smooth machined surfaces and intact O-rings; abrasives scar the piston and create permanent jamming or internal leaks."
+    }
+  ]
+}

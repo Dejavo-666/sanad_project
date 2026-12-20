@@ -1,14 +1,14 @@
 # sanad: status
 
-**31 of 65 tasks approved.** Updated 2026-12-20 13:16.
+**34 of 65 tasks approved.** Updated 2026-12-20 17:48.
 
 ## Now
 
-- **22-skills**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-20 07:47
-- **64-lesson-pictures**: worker busy on the computer; round 1; Opus fixes used 0 of 3; last change 2026-12-20 13:16
-- **Can start on GitHub** (dependencies approved, not started): 24-global-search
+- **24-global-search**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-20 17:19
+- **64-lesson-pictures**: overlaps main; merge fix due; round 2; Opus fixes used 1 of 3; last change 2026-12-20 17:48. **Waiting:** Fix due (Opus 5.5, high effort): the approved work overlaps main. Merge main into the task branch, resolve the conflicts, run the checks, and push the merge commit to cloud/sanad/64-lesson-pictures/r2
+- **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
-- **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
+- **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them): 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
 - **GitHub loop:** up to 2 attempts by the task's worker model, then the Opus review (no stronger-model try)
 - **Orchestrator session:** Owner's main chat (until Sun 20 Dec 02:00 Amman) since 2026-12-17 15:28 UTC
 
@@ -39,18 +39,18 @@
 | [19-irrigation](tasks/19-irrigation/BRIEF.md) Farm planner and irrigation design | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/19-irrigation/round-3/REPORT.md) | [round 3](tasks/19-irrigation/round-3/REVIEW.md) | `15b46b8` |
 | [20-five-industries](tasks/20-five-industries/BRIEF.md) Five industries, proven from start to finish | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/20-five-industries/round-3/REPORT.md) | [round 3](tasks/20-five-industries/round-3/REVIEW.md) | `823ea3f` |
 | [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | **Approved** | opencode (deepseek/deepseek-flash) | 4 | [round 4](tasks/21-academy-full/round-4/REPORT.md) | [round 4](tasks/21-academy-full/round-4/REVIEW.md) | `26402d8` |
-| [22-skills](tasks/22-skills/BRIEF.md) Skill profile, practical assessment and certificates | Worker busy on GitHub | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
+| [22-skills](tasks/22-skills/BRIEF.md) Skill profile, practical assessment and certificates | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/22-skills/round-2/REPORT.md) | [round 2](tasks/22-skills/round-2/REVIEW.md) | `b01b2ae` |
 | [23-regional](tasks/23-regional/BRIEF.md) Regional knowledge and translation | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/23-regional/round-3/REPORT.md) | [round 3](tasks/23-regional/round-3/REVIEW.md) | `9622ffe` |
-| [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | Not started | - | 0 | - | - |  |
+| [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | Worker busy on GitHub | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
 | [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | Not started | - | 0 | - | - |  |
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | Not started | - | 0 | - | - |  |
 | [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | Not started | - | 0 | - | - |  |
 | [28-hardening](tasks/28-hardening/BRIEF.md) Security, accessibility, backup and easy start | Not started | - | 0 | - | - |  |
 | [29-fix-library](tasks/29-fix-library/BRIEF.md) Shared fix library: save fixes, use them first next time | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/29-fix-library/round-2/REPORT.md) | [round 2](tasks/29-fix-library/round-2/REVIEW.md) | `8830b83` |
 | [30-lessons-automotive-1-2](tasks/30-lessons-automotive-1-2/BRIEF.md) Academy lessons: Automotive, level 1 and 2 | **Approved** | agy | 4 | [round 4](tasks/30-lessons-automotive-1-2/round-4/REPORT.md) | [round 4](tasks/30-lessons-automotive-1-2/round-4/REVIEW.md) | `5547b03` |
-| [31-lessons-automotive-3-4](tasks/31-lessons-automotive-3-4/BRIEF.md) Academy lessons: Automotive, level 3 and 4 | Not started | - | 0 | - | - |  |
+| [31-lessons-automotive-3-4](tasks/31-lessons-automotive-3-4/BRIEF.md) Academy lessons: Automotive, level 3 and 4 | **Approved** | agent (Gemini 4 Neon (Antigravity)) | 1 | - | [round 1](tasks/31-lessons-automotive-3-4/round-1/REVIEW.md) | `1ab2ab3` |
 | [32-lessons-plumbing-1-2](tasks/32-lessons-plumbing-1-2/BRIEF.md) Academy lessons: Plumbing, level 1 and 2 | **Approved** | agy | 5 | [round 5](tasks/32-lessons-plumbing-1-2/round-5/REPORT.md) | [round 5](tasks/32-lessons-plumbing-1-2/round-5/REVIEW.md) | `0002d1d` |
-| [33-lessons-plumbing-3-4](tasks/33-lessons-plumbing-3-4/BRIEF.md) Academy lessons: Plumbing, level 3 and 4 | Not started | - | 0 | - | - |  |
+| [33-lessons-plumbing-3-4](tasks/33-lessons-plumbing-3-4/BRIEF.md) Academy lessons: Plumbing, level 3 and 4 | **Approved** | agent (Gemini 4 Neon (Antigravity)) | 1 | [round 1](tasks/33-lessons-plumbing-3-4/round-1/REPORT.md) | [round 1](tasks/33-lessons-plumbing-3-4/round-1/REVIEW.md) | `67523aa` |
 | [34-lessons-appliances-1-2](tasks/34-lessons-appliances-1-2/BRIEF.md) Academy lessons: Home Appliances, level 1 and 2 | Not started | - | 0 | - | - |  |
 | [35-lessons-appliances-3-4](tasks/35-lessons-appliances-3-4/BRIEF.md) Academy lessons: Home Appliances, level 3 and 4 | Not started | - | 0 | - | - |  |
 | [36-lessons-electrical-1-2](tasks/36-lessons-electrical-1-2/BRIEF.md) Academy lessons: Electrical, level 1 and 2 | Not started | - | 0 | - | - |  |
@@ -81,5 +81,5 @@
 | [61-font-choice](tasks/61-font-choice/BRIEF.md) Arabic font choice for each user | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/61-font-choice/round-3/REPORT.md) | [round 3](tasks/61-font-choice/round-3/REVIEW.md) | `2181d8a` |
 | [62-lesson-media](tasks/62-lesson-media/BRIEF.md) Lesson pictures and videos: format, checks and display | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/62-lesson-media/round-2/REPORT.md) | [round 2](tasks/62-lesson-media/round-2/REVIEW.md) | `34353cb` |
 | [63-lesson-editor](tasks/63-lesson-editor/BRIEF.md) Lesson editor for the administrator | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/63-lesson-editor/round-2/REPORT.md) | [round 2](tasks/63-lesson-editor/round-2/REVIEW.md) | `9eaf177` |
-| [64-lesson-pictures](tasks/64-lesson-pictures/BRIEF.md) Lesson pictures made by Gemini: picture files in the repository, imported into the app | Worker busy | opencode (deepseek/deepseek-flash) | 1 | - | - |  |
+| [64-lesson-pictures](tasks/64-lesson-pictures/BRIEF.md) Lesson pictures made by Gemini: picture files in the repository, imported into the app | Overlaps another task; sent back | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/64-lesson-pictures/round-2/REPORT.md) | [round 2](tasks/64-lesson-pictures/round-2/REVIEW.md) | `befa988` |
 | [65-lesson-picture-slots](tasks/65-lesson-picture-slots/BRIEF.md) Picture slots for the automotive and plumbing lessons of level 1 and 2 | **Approved** | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/65-lesson-picture-slots/round-1/REPORT.md) | [round 1](tasks/65-lesson-picture-slots/round-1/REVIEW.md) | `06e844c` |

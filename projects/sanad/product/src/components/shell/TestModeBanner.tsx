@@ -23,7 +23,7 @@ export async function TestModeBanner({
     <div
       role="status"
       className={cn(
-        'w-full border-b border-warning/30 bg-warning-soft px-4 py-1.5 text-center text-xs font-medium text-warning',
+        'w-full border-b border-warning/30 bg-warning-soft px-4 py-1.5 text-center text-xs font-medium text-warning print:hidden',
         className,
       )}
     >

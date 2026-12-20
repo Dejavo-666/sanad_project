@@ -1,0 +1,221 @@
+{
+  "minutes": 16,
+  "recap": "In the previous lesson you learned how the T&P relief valve and inlet check valve keep storage water heaters safe and why internal electrical or gas parts belong to licensed specialists. That foundation makes it easier to recognise how ageing, scale, and corrosion gradually shorten a storage tank's life.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Storage water heaters fail far earlier in hard-water regions than in soft-water homes, yet the damage usually builds silently inside the steel cylinder for years. Dissolved minerals settle as insulating scale while aggressive water slowly tests the glass-lined tank wall. Recognising how sacrificial anode rods slow corrosion—and spotting rumbling noises, rust-tinted hot water, and weeping seams—helps you act before a sudden tank flood.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How hard-water scale builds up and how sacrificial anodes protect tanks",
+      "body": "Hard water carries dissolved calcium and magnesium minerals. When water heats inside a storage tank, those minerals drop out of solution and bake onto heating elements, heat-exchanger surfaces, and the bottom of the cylinder as chalky limescale and gritty sediment. That layer acts like a blanket: it insulates the heat source from the water, forcing elements or burners to run hotter and longer while reducing available hot-water volume.\n\nBecause hot water also attacks bare steel inside microscopic pinholes in a tank's porcelain or glass enamel lining, manufacturers fit a sacrificial anode rod—usually magnesium, aluminium, or a zinc alloy (sometimes a powered electronic anode on newer cylinders). Made from a more chemically reactive metal than steel, the anode corrodes on purpose first so the steel tank wall stays protected. Once the rod wears down to its thin wire core, corrosion shifts straight to the tank shell and leads to permanent leaks."
+    },
+    {
+      "type": "text",
+      "heading": "Recognising rumbling noises, rust-tinted water, and weeping seams",
+      "body": "Three external clues warn that scale or corrosion has grown serious inside a storage tank. First is popping, crackling, or low rumbling noises during heating cycles: water trapped beneath a thick sediment blanket boils locally into tiny steam bubbles that collapse loudly against the tank wall—often compared to popcorn popping.\n\nSecond is rust-tinted or metallic-smelling water coming strictly from hot taps while cold taps run crystal clear. If rusty hot water clears after a minute, ageing steel supply nipples may be shedding flakes; if it stays discoloured, internal tank corrosion or a depleted anode is a prime suspect. Third—and most urgent—is dampness, rusty crust, or water weeping straight from the outer steel seams, bottom rim, or insulation jacket of the tank itself (not a loose threaded top pipe fitting). A leaking cylinder shell cannot be patched reliably and needs safe shut-off and replacement."
+    },
+    {
+      "type": "order",
+      "heading": "Periodic visual and listening health check on a storage tank",
+      "items": [
+        "Open a cold tap first and compare water clarity and odour against a hot tap into two clean glass tumblers to isolate hot-tank discolouration from whole-home supply rust.",
+        "Stand on dry flooring beside the water heater during a normal heating cycle and listen calmly for popping, banging, or boiling-like rumble sounds.",
+        "Inspect the top pipe connections, bottom rim, outer jacket seams, and catch pan visually with a torch for rusty trails, white mineral halos, or fresh damp spots.",
+        "Check the heater's service log and installation date against the manufacturer manual for recommended anode-inspection and tank-flushing intervals.",
+        "Book a qualified plumber or technician when rumbling grows loud, rust persists on the hot side, or any moisture appears directly from the tank shell."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of two clear drinking glasses side by side on a neutral bathroom counter, one holding crystal-clear cold water and the other holding slightly brownish rust-tinted hot water, bright clean daylight.",
+            "alt": "Comparing clear cold water and rust-tinted hot water."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of the lower rim and welded outer jacket seam of an upright metal storage water heater showing dry rusty streaks and pale chalky mineral crust above a dry concrete floor, beam of a handheld torch illuminating the seam.",
+            "alt": "Inspecting a water heater lower seam for rust and crust."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Healthy versus depleted sacrificial anode rod",
+      "picture": {
+        "brief": "Side-by-side overhead studio view on a clean workshop mat showing a new thick grey magnesium sacrificial anode rod on the left and a heavily pitted corroded anode rod eaten down to its thin central steel wire core on the right.",
+        "alt": "New and heavily corroded sacrificial anode rods side by side."
+      },
+      "caption": "Replacing a worn anode rod before it reaches its bare steel core keeps corrosion away from the water heater cylinder itself."
+    },
+    {
+      "type": "warning",
+      "body": "Draining or flushing a hot storage tank exposes scalding water, and removing an anode rod requires isolating electricity or gas, shutting cold supply, and relieving pressure fully—plus a licensed technician on gas or fixed electric units. Never attempt to weld, glue, or smear sealant over a weeping water heater cylinder seam."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Recording tank installation date and booking periodic anode and sediment checks as outlined in the manual.",
+        "Testing cold versus hot water in clear glasses first to spot hot-side rust early.",
+        "Shutting off energy and water promptly and scheduling replacement when the inner tank shell itself weeps."
+      ],
+      "bad": [
+        "Ignoring loud popping or rumbling noises for months until heating elements burn out under packed scale.",
+        "Smearing epoxy putty or tape over rusty moisture oozing out of the lower jacket seam.",
+        "Assuming a glass-lined tank never corrodes internally once installed, skipping anode checks completely."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Internal zones inside a scaled storage water heater",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "enamel",
+            "label": "Glass-lined steel shell",
+            "thickness": "thin"
+          },
+          {
+            "id": "anode",
+            "label": "Sacrificial anode rod",
+            "thickness": "medium"
+          },
+          {
+            "id": "hot_zone",
+            "label": "Heated potable water",
+            "thickness": "thick"
+          },
+          {
+            "id": "element",
+            "label": "Scaled heating element",
+            "thickness": "thin"
+          },
+          {
+            "id": "sediment",
+            "label": "Bottom lime sediment layer",
+            "thickness": "medium"
+          }
+        ],
+        "notes": {
+          "anode": "Corrodes first to shield exposed steel.",
+          "sediment": "Traps water underneath and causes rumbling."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Sacrificial anode rod",
+          "original": "Magnesium / aluminium anode",
+          "meaning": "A replaceable metal rod hung inside a steel water heater that corrodes preferentially so the tank walls do not rust through."
+        },
+        {
+          "term": "Limescale",
+          "original": "Mineral scale buildup",
+          "meaning": "Hard chalky calcium and magnesium deposits precipitated from heated hard water onto elements and tank bottoms."
+        },
+        {
+          "term": "Rumbling / kettling",
+          "original": "Sediment boiling rumble",
+          "meaning": "Popping or crackling noises caused by water flashing into tiny steam bubbles underneath a thick layer of tank sediment."
+        },
+        {
+          "term": "Weeping seam",
+          "original": "Shell leak / tank seepage",
+          "meaning": "Slow dampness or rust-stained droplets emerging from a tank wall or weld seam, signalling internal cylinder failure."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Hard-water minerals bake into insulating sediment and scale that lower efficiency and cause noisy rumbling under heating surfaces.",
+    "A sacrificial anode rod corrodes deliberately to protect tiny exposed spots in the tank's inner lining; once exhausted, the tank itself begins rusting.",
+    "Compare cold and hot water clarity in glass tumblers: hot-only rust points to the tank or hot fittings rather than the cold street supply.",
+    "Moisture emerging from the tank shell or weld seams cannot be patched safely—isolate and plan replacement with a qualified specialist."
+  ],
+  "exercise": {
+    "title": "Compare water clarity and inspect a tank externally",
+    "steps": [
+      "Run a cold tap briefly and fill a clear glass; then let a hot tap warm slightly and fill a second glass safely (watching for hot water).",
+      "Set both glasses side by side in bright daylight and note any difference in tint, cloudiness, grit flecks, or metallic smell.",
+      "Inspect the outside base, lower seam, and pipe entry points of an accessible storage tank visually with a torch while staying clear of electrical covers.",
+      "Write down the heater's approximate age (from your records or rating plate) and note whether any rumbling or popping sounds occur during heating."
+    ],
+    "doneWhen": "You have compared cold and hot water samples visually, checked the outer tank seams for rust or dampness, and noted tank age and sounds in your log.",
+    "safety": [
+      "Handle hot tap water carefully to avoid scalding when filling a comparison glass.",
+      "Do not open drain valves, electrical covers, or top anode plugs during this external observation exercise.",
+      "If you see water dripping directly from the tank shell, switch off power or fuel safely if accessible and call a licensed plumber promptly."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why do manufacturers place a sacrificial magnesium or aluminium anode rod inside a steel storage water heater?",
+      "options": [
+        "It softens dissolved calcium so limescale never settles onto the bottom",
+        "It spreads heat evenly so the tank warms without hot spots",
+        "It corrodes in place of the steel so the tank lining lasts longer",
+        "It holds the dip tube in place so cold water enters low down"
+      ],
+      "answer": 2,
+      "explanation": "Being more reactive than steel, the anode sacrifices itself through corrosion to protect exposed steel spots in the tank wall."
+    },
+    {
+      "id": "q2",
+      "question": "A storage water heater begins making popping and crackling sounds like boiling popcorn whenever it heats up. What is happening inside?",
+      "options": [
+        "Water trapped beneath thick bottom sediment flashes into tiny steam bubbles",
+        "The thermostat clicking on and off rapidly as the water heats",
+        "Cold supply pressure has dropped suddenly below the check valve rating",
+        "The steel tank expanding and creaking as it warms up"
+      ],
+      "answer": 0,
+      "explanation": "Sediment insulates the heating zone; pockets of water trapped underneath overheat and pop as small steam bubbles collapse."
+    },
+    {
+      "id": "q3",
+      "question": "Cold water from every tap runs crystal clear, yet hot water consistently comes out rust-tinted with fine metallic specks. Where should investigation focus?",
+      "options": [
+        "Inside the shared whole-house sediment cartridge before the pump",
+        "Inside the municipal street main or the property roof storage tank",
+        "Inside the plastic P-trap drain elbow located under the kitchen basin",
+        "Inside the storage water heater cylinder, anode rod, or hot steel nipples"
+      ],
+      "answer": 3,
+      "explanation": "Clear cold water clears the upstream cold supply; persistent rust confined to hot taps points to internal heater or hot-line corrosion."
+    },
+    {
+      "id": "q4",
+      "question": "You discover rusty water droplets weeping straight out of the welded lower seam of a storage tank jacket while all top pipe fittings are dry. What is the right action?",
+      "options": [
+        "Smear waterproof epoxy putty across the damp seam after wiping it dry",
+        "Isolate energy and water safely and arrange replacement with a specialist",
+        "Tighten the cold-inlet check valve nut until the outer seam stops dripping",
+        "Place a tray under the seam and keep using the heater as normal"
+      ],
+      "answer": 1,
+      "explanation": "Moisture weeping from the cylinder shell signals internal steel failure that cannot be patched safely; replacement prevents sudden flooding."
+    },
+    {
+      "id": "q5",
+      "question": "Where should a homeowner look to find recommended inspection intervals for a tank's sacrificial anode rod and sediment flushing?",
+      "options": [
+        "In the manufacturer manual matching the tank model and water hardness",
+        "Using a single fixed yearly date that ignores water hardness and usage",
+        "By waiting until water turns rust-brown at every hot tap before checking",
+        "From general flushing advice printed on an unrelated filter cartridge box"
+      ],
+      "answer": 0,
+      "explanation": "Anode life varies widely with water chemistry and temperature; follow the tank manufacturer's guidance alongside local hard-water conditions."
+    }
+  ]
+}

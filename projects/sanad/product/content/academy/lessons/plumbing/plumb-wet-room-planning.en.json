@@ -1,0 +1,238 @@
+{
+  "minutes": 18,
+  "recap": "In Level 3 you studied plastic pipe joining quality and learned why drain pipes require steady gentle fall and proper air venting to avoid clogs and gurgling. You now step back to plan wet-room pipe routes, isolation zones, and hidden-pipe documentation before tiles ever go on.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A well-planned bathroom or kitchen saves homeowners days of disruption years later. When one single shut-off valve controls an entire house—or when buried pipes zigzag unpredictably behind expensive ceramic tiles—even a minor cartridge swap turns into guesswork and guesswork drilling. Grouping isolation zones cleanly and recording every concealed run before closing walls makes future maintenance calm and predictable.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Grouping isolation valves and manifolds into serviceable zones",
+      "body": "Good layout starts by thinking ahead to the next repair, not just the first installation day. Instead of hiding scattered tees across walls, a zoned layout brings hot and cold supplies together at an accessible wall manifold cabinet—or groups dedicated quarter-turn isolation valves at the entry of each wet room (bathroom, kitchen, laundry) alongside local angle valves beneath every fixture.\n\nWhen a basin hose weeps or a toilet cistern runs in a zoned home, closing one room valve or single manifold port isolates only that fixture while the rest of the household keeps running normally. Leave generous clearance around every manifold box, access hatch, and valve lever so a hand can swing each handle a full quarter-turn without scraping cabinet shelves or door frames, and keep durable tags identifying which room or fixture each valve controls."
+    },
+    {
+      "type": "text",
+      "heading": "Routing clean runs and documenting buried pipes before tiling",
+      "body": "Before masonry plaster or ceramic tiles conceal newly laid pipework, plan straight vertical and horizontal paths rather than diagonal shortcuts across walls. Straight orthogonal runs make future wall-anchor drilling far safer because owners and tradespeople know where hidden supply lines travel. Place supply pipes cleanly above waste pipes where lines run alongside each other, keep hot and cold runs spaced apart (with insulation on hot lines and cold lines prone to sweating), and route waste pipes along direct short paths maintaining steady code-required fall.\n\nThen record every single concealed wall and floor zone while pipes stand open and pressure-tested: capture wide square-on photos of each wall from floor to ceiling with a measuring tape resting clearly along the wall edges (no reliance on memory), sketch a simple floor plan noting which fixture each pipe serves, and store those photos permanently in the property handover folder."
+    },
+    {
+      "type": "order",
+      "heading": "Pre-tiling layout and documentation sequence for a wet room",
+      "items": [
+        "Sketch fixture positions, manifold cabinet access, room shut-off valves, and waste-stack locations before cutting chases into walls or slabs.",
+        "Lay hot and cold supply pipes along neat horizontal and vertical axes spaced for insulation sleeves, avoiding diagonal cuts across open wall zones.",
+        "Group valve handles cleanly inside an accessible, ventilated hatch or utility cupboard with clear durable room-by-room identification tags.",
+        "Check drain slopes and vent connections visibly before covering any trench, and perform a formal pressure or leak test per local plumbing code.",
+        "Photograph every open wall and floor run squarely beside a tape measure, save digital copies alongside your valve map, and only then close walls or lay tiles."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Eye-level open view of a neat recessed wall manifold cabinet showing rows of brass hot and cold isolation valves on red-sleeved and blue-sleeved supply pipes inside a clean tiled bathroom alcove.",
+            "alt": "Accessible hot and cold distribution manifold cabinet."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Wide front view of an unfinished bathroom wall before tiling showing straight vertical and horizontal insulated supply pipes and a grey waste line fixed cleanly with wall clips, a yellow tape measure held vertically near the corner edge.",
+            "alt": "Documenting straight concealed pipe runs before tiling."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Cutting deep horizontal chases through structural masonry or reinforced concrete walls can weaken a building dangerously—always consult a structural engineer or licensed builder before chasing load-bearing walls. Never cover pressurised pipes with cement or tiles until qualified leak testing passes, and keep electrical zones separated per local wiring rules."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Placing room-level shut-off valves or a central manifold inside an accessible hatch so repairs affect one zone only.",
+        "Running pipes vertically and horizontally along predictable walls and photographing them beside a tape measure before tiling.",
+        "Sleeving plastic and metal pipes where they cross masonry walls to absorb movement and protect against abrasion."
+      ],
+      "bad": [
+        "Hiding valve bodies permanently behind glued tiles or fixed kitchen carcasses with zero access door.",
+        "Snaking supply pipes diagonally across shower walls to save a short length of pipe and two elbows.",
+        "Tiling straight over untested new joints with zero photos or written records for future owners."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Zoned isolation architecture for a multi-room home",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "main",
+            "label": "Main house shut-off",
+            "kind": "source"
+          },
+          {
+            "id": "manifold",
+            "label": "Accessible manifold box",
+            "kind": "control"
+          },
+          {
+            "id": "bath",
+            "label": "Bathroom zone valve",
+            "kind": "control"
+          },
+          {
+            "id": "kitchen",
+            "label": "Kitchen zone valve",
+            "kind": "control"
+          },
+          {
+            "id": "fixtures",
+            "label": "Local fixture angle valves",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "main",
+            "to": "manifold",
+            "kind": "water"
+          },
+          {
+            "from": "manifold",
+            "to": "bath",
+            "kind": "water"
+          },
+          {
+            "from": "manifold",
+            "to": "kitchen",
+            "kind": "water"
+          },
+          {
+            "from": "bath",
+            "to": "fixtures",
+            "kind": "water"
+          },
+          {
+            "from": "kitchen",
+            "to": "fixtures",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "manifold": "Allows closing one area without stopping the home."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Isolation zone",
+          "original": "Plumbing shut-off zone",
+          "meaning": "A single room or fixture group controlled by its own accessible shut-off valve so repairs leave the rest of the home supplied."
+        },
+        {
+          "term": "Wall manifold",
+          "original": "Distribution manifold box",
+          "meaning": "A central enclosed header feeding individual hot or cold branches from one accessible panel, each with its own shut-off."
+        },
+        {
+          "term": "As-built photo log",
+          "original": "Pre-cover pipe documentation",
+          "meaning": "Clear measured photos taken before plastering or tiling showing exact positions of hidden pipes, elbows, and waste branches."
+        },
+        {
+          "term": "Pipe sleeve",
+          "original": "Wall penetration sleeve",
+          "meaning": "A protective outer tube around a pipe passing through concrete or masonry allowing thermal expansion without abrasion."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Group isolation valves in accessible room zones or wall manifolds so repairs shut down only one room or fixture.",
+    "Plan straight vertical and horizontal pipe runs—never diagonal shortcuts—and leave clearance for valve handles to swing freely.",
+    "Photograph every open wall and floor run squarely beside a tape measure before plastering or tiling closes the view.",
+    "Never chase structural or load-bearing walls without engineering advice, and never cover joints before passing a proper leak test."
+  ],
+  "exercise": {
+    "title": "Sketch your existing isolation zones and wet-room access",
+    "steps": [
+      "Draw a simple top-down floor plan of one bathroom and your kitchen, marking where every tap, toilet, shower, and washing appliance sits.",
+      "Walk around those rooms noting every visible shut-off valve or manifold door, marking which single valve stops each area and whether any fixture lacks local isolation.",
+      "Note any wall zone where you can already see pipe entry points or renovation photos, shading likely hidden vertical or horizontal pipe paths.",
+      "Write down one upgrade note showing where an extra access hatch or durable valve tag would make future emergencies much easier to handle."
+    ],
+    "doneWhen": "You have produced a clean room-level valve map and noted both accessible isolation gaps and likely hidden pipe corridors.",
+    "safety": [
+      "This is strictly a planning and sketching activity; do not drill into walls or cut plaster to hunt for buried pipes.",
+      "Always assume an undocumented wall may conceal water lines or live electrical cables before hanging shelves or heavy mirrors.",
+      "When planning real renovations involving wall chasing or structural framing, consult a licensed plumber and qualified builder or engineer."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is grouping bathroom and kitchen supply shut-offs into an accessible manifold box better than hiding a single valve under the whole house?",
+      "options": [
+        "A manifold box lowers the risk of leaks by using thicker pipes",
+        "Manifold boxes double municipal mains pressure automatically on top floors",
+        "Repairs in one room leave water running normally to the rest of the home",
+        "A manifold box lets each room have its own water meter reading"
+      ],
+      "answer": 2,
+      "explanation": "Dedicated zone isolation stops only the affected fixture or wet room, letting households keep using other bathrooms and kitchens during repairs."
+    },
+    {
+      "id": "q2",
+      "question": "Why should installers run concealed supply pipes strictly vertically and horizontally rather than taking diagonal shortcuts across a wall?",
+      "options": [
+        "Predictable straight paths reduce the risk of future screws hitting pipes",
+        "Straight runs use noticeably less pipe than any diagonal shortcut would need",
+        "Water slows dramatically inside slanted tubes under municipal pressure",
+        "Pipes laid diagonally cannot be pressure tested properly"
+      ],
+      "answer": 0,
+      "explanation": "Orthogonal runs make hidden pipe routes predictable when owners or tradespeople later drill walls to mount shelves, rails, or cabinets."
+    },
+    {
+      "id": "q3",
+      "question": "What makes a pre-tiling photograph of open wall pipes truly useful five years later when checking where it is safe to drill?",
+      "options": [
+        "A dark close-up focusing tightly on one single plastic elbow fitting",
+        "A blurry angled shot taken after cement plaster covered half the pipes",
+        "A photo showing only empty tiles after cleaning the finished bathroom",
+        "A square-on wide photo capturing room corners alongside a tape measure"
+      ],
+      "answer": 3,
+      "explanation": "Reference corners and a visible tape measure let future readers relocate hidden vertical and horizontal runs accurately without breaking tiles."
+    },
+    {
+      "id": "q4",
+      "question": "Why are pipes passing directly through concrete or masonry walls placed inside a protective outer sleeve?",
+      "options": [
+        "To hold the pipe rigidly so it can never move inside the wall",
+        "To cushion thermal movement and shield pipe walls from harsh abrasion",
+        "To make the wall waterproof around the pipe without any sealant",
+        "To hide loose threaded joints so they never require pressure testing"
+      ],
+      "answer": 1,
+      "explanation": "Sleeves allow pipes to expand and contract slightly without rubbing against abrasive masonry or reacting chemically with fresh mortar."
+    },
+    {
+      "id": "q5",
+      "question": "Before allowing builders to cut deep horizontal channels into a masonry wall for new wet-room plumbing, what check must happen first?",
+      "options": [
+        "Confirming with a qualified builder or engineer that structure stays safe",
+        "Checking that the new pipes will fit inside the planned channel",
+        "Asking the tiler which wall will be easiest to cut",
+        "Marking the channel with a spirit level so that it runs perfectly straight along the wall"
+      ],
+      "answer": 0,
+      "explanation": "Unplanned deep chasing weakens load-bearing walls and structural columns; always verify structural limits before cutting masonry."
+    }
+  ]
+}

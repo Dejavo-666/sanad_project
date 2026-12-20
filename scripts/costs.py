@@ -20,7 +20,9 @@ Where the numbers come from:
 - Running time and queue wait of each step (the owner's request of 20 December 2026), column queue_min:
   GitHub jobs (worker, tester, checks) come from the Actions API (created_at = queued once the jobs it needs ended,
   started_at, completed_at), kept in <project>/GITHUB-JOBS.csv so a rebuild without --fetch (or without gh) keeps them.
-  The checks job (whole suite plus all browser tests) gets a row of its own, role "checks". Opus reviewer and fixer
+  The checks job gets a row of its own, role "checks", whose result names the checks it ran: "full" (whole suite
+  plus all browser tests), "quick" (after a fresh tester pass that added only tests: typecheck, lint and those tests,
+  the owner's rule of 20 December 2026) or "quick, then full" (the quick checks failed). Opus reviewer and fixer
   waits come from git history on main: from the round's REVIEW-REQUEST.md (reviewer) or the earlier round's REVIEW.md
   (fixer) to the run's start. The start is started= on the Run usage line when given, else its end (the commit that
   added REVIEW.md, or the fix round's RUN.log) minus its minutes, an estimate shown with ~. In a shallow clone, or
@@ -47,7 +49,17 @@ from pathlib import Path
 
 COLS = ["task", "round", "attempt", "role", "model", "started", "minutes", "tokens_in", "tokens_out",
         "cache_read", "cost_usd", "paid_by", "list_price_usd", "result", "source", "queue_min", "tests_added"]
-JOB_COLS = ["run_id", "branch", "job", "created", "started", "completed", "result"]
+JOB_COLS = ["run_id", "branch", "job", "created", "started", "completed", "result", "variant"]
+QUICK_STEP = "Quick checks (the fresh pass added only tests)"
+FULL_STEP = "Run the product's checks"
+
+
+def checks_variant(steps):
+    """Which checks a checks job ran (the owner's rule of 20 December 2026), from its steps in the Actions API:
+    "quick" (typecheck, lint and the fresh pass's new tests), "quick, then full" (the quick checks failed), or "full"."""
+    ran = {st.get("name"): st.get("conclusion") not in (None, "skipped") for st in steps or []}
+    quick, full = ran.get(QUICK_STEP, False), ran.get(FULL_STEP, True)
+    return "quick, then full" if quick and full else "quick" if quick else "full"
 
 # DeepSeek list prices per 1M tokens (api-docs.deepseek.com pricing, checked 17 Dec 2026): input cache miss, cache hit, output.
 PRICES = {"flash": (0.30, 0.006, 1.20), "pro": (1.32, 0.044, 3.96)}
@@ -178,8 +190,12 @@ def parse_log(text, task, rnd, source):
             pending.clear()
         elif m := re.match(r"Work by the reviewer of round (\d+).*Recorded: (\S+ \S+)", line):
             attempt = ""
-            new("Opus fixer", "claude-opus-5-5", m.group(2))
-            cur["paid_by"], cur["result"] = "Claude (plan not recorded)", f"fix of round {m.group(1)}, recorded as this round"
+            if "the review's own fix" in line:  # the owner's rule of 20 December 2026: tokens are on the review's row
+                new("Opus reviewer's own fix", "claude-opus-5-5", m.group(2))
+                cur["paid_by"], cur["result"] = "on the review's row", f"the round {m.group(1)} review's own fix, recorded as this round"
+            else:
+                new("Opus fixer", "claude-opus-5-5", m.group(2))
+                cur["paid_by"], cur["result"] = "Claude (plan not recorded)", f"fix of round {m.group(1)}, recorded as this round"
         elif line.startswith("Run usage:") and cur is not None and cur["role"] == "Opus fixer":
             fill_claude(cur, kv(line))
     close()
@@ -278,11 +294,13 @@ def github_jobs(pdir, repo, fetch):
                 jobs = gh_json(f"repos/{slug}/actions/runs/{rid}/jobs?per_page=100").get("jobs", [])
                 rows = [dict(run_id=rid, branch=run["head_branch"], job=j["name"], created=j.get("created_at") or "",
                              started=j.get("started_at") or "", completed=j.get("completed_at") or "",
-                             result=j.get("conclusion") or j.get("status") or "") for j in jobs]
+                             result=j.get("conclusion") or j.get("status") or "",
+                             variant=checks_variant(j.get("steps")) if j["name"] == "checks" and j.get("completed_at") else "")
+                        for j in jobs]
                 done = run.get("status") == "completed"
                 rows.append(dict(run_id=rid, branch=run["head_branch"], job="(run)", created=run.get("created_at") or "",
                                  started=run.get("run_started_at") or "", completed=(run.get("updated_at") or "") if done else "",
-                                 result=run.get("conclusion") or run.get("status") or ""))
+                                 result=run.get("conclusion") or run.get("status") or "", variant=""))
                 runs[rid] = rows
             buf = io.StringIO()
             w = csv.DictWriter(buf, JOB_COLS, lineterminator="\n")
@@ -332,7 +350,7 @@ def add_job_times(rows, jobs, tasks):
         row.update(task=j["task"], round=j["round"], attempt=j["attempt"], role="checks",
                    started=j["t_started"].strftime("%Y-%m-%d %H:%M UTC"), queue_min=j["queue_min"],
                    paid_by="GitHub Actions (free, public repo)", source="GitHub Actions API",
-                   result=f'checks {j["result"]}' if j["t_completed"] else "running",
+                   result=f'checks {j["result"]} ({j.get("variant") or "full"})' if j["t_completed"] else "running",
                    minutes=str(int((j["t_completed"] - j["t_started"]).total_seconds() // 60)) if j["t_completed"] else "")
         rows.append(row)
 
@@ -410,7 +428,7 @@ def add_tests(rows, pdir, repo):
                 continue
             rnd = rdir.name.split("-")[1]
             mine = [r for r in rows if r["task"] == tdir.name and r["round"] == rnd]
-            fixer = [r for r in mine if r["role"] == "Opus fixer"]
+            fixer = [r for r in mine if r["role"] in ("Opus fixer", "Opus reviewer's own fix")]
             workers = [r for r in mine if r["role"].startswith("worker")]
             testers = [r for r in mine if r["role"] in ("tester", "fresh tester")]
             if fixer:
@@ -490,7 +508,9 @@ def main():
            "queued (once the jobs it needs ended) to starting; for Opus reviews and fixes, from the round being ready (review",
            "request, or the review asking for changes) to the start, ~ when the start is worked out from the end and minutes.",
            "Empty where it cannot be measured (rounds on the owner's computer, Opus runs with no minutes). The \"checks\" rows",
-           "are the full checks job on GitHub (whole suite plus all browser tests). \"Tests\" counts new it()/test() cases",
+           "are the checks job on GitHub; its result says which ran: full (whole suite plus all browser tests), quick (after",
+           "a fresh tester pass that added only tests: typecheck, lint and those tests) or quick, then full (the quick failed).",
+           "\"Tests\" counts new it()/test() cases",
            "in the round's own commit: the senior tester's (tests/unit/senior/<task>/), the worker's (the rest), or the Opus",
            "fixer's in a round made by the reviewer. Empty for rounds still running or older than this repository.",
            "", "## Totals per task", "",

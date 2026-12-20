@@ -71,14 +71,17 @@ export {
   lessonPictureFiles,
   lessonProgress,
   lessons,
+  practicalReviews,
   practicalSubmissions,
   practicalTasks,
-  priceNotes,
   quizAttempts,
+} from './learning';
+export {
+  priceNotes,
   regionReports,
   supplierSearches,
   suppliers,
-} from './learning';
+} from './regions';
 export {
   fixLibrary,
   fixLibraryUses,
@@ -91,10 +94,10 @@ export type {
   LessonContentSource,
   LessonContentStatus,
   LessonProgressStatus,
+  PracticalReviewDecision,
   PracticalSubmissionStatus,
-  PriceNoteStatus,
-  SupplierStatus,
 } from './learning';
+export type { PriceNoteStatus, SupplierStatus } from './regions';
 
 export {
   bookmarks,

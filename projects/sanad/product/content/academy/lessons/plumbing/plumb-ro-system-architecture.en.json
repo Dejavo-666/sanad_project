@@ -1,0 +1,250 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you mapped sediment, carbon, and membrane filter stages along with hygienic O-ring care, and studied why vertical air gaps protect drinking water against back-siphonage. You now combine both ideas to trace how a domestic reverse osmosis (RO) unit operates and troubleshoot its common symptoms.",
+  "objectiveBlocks": [
+    0,
+    1,
+    2
+  ],
+  "intro": "An under-sink reverse osmosis system looks intimidating at first glance—a cluster of canisters, thin coloured tubes, a sealed white tank, and a drain clamp under the basin. Yet water follows one clear, logical path through every part. Once you trace how the automatic shut-off valve, RO membrane, flow restrictor, and air-gap drain line cooperate, common faults like slow tank refill or nonstop drain trickling make immediate sense.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Tracing water flow from pre-filters to storage tank and drain saddle",
+      "body": "Incoming cold water feeds first through sediment and activated carbon pre-filters to catch sand, rust, and chlorine that would otherwise damage the delicate membrane. From there, water passes through the four-port automatic shut-off valve (ASOV) into the pressure housing containing the spiral-wound RO membrane. Inside the membrane housing, water splits into two separate streams: purified drinking water (permeate) pushes through a one-way check valve toward the small pressurised storage tank (and onward through a final post-carbon polishing filter to the dedicated tap), while rejected mineral-rich concentrate (brine) passes through a small flow restrictor to maintain membrane pressure before exiting to the drain saddle.\n\nThe plastic drain saddle clamps cleanly around the vertical sink tailpiece ABOVE the P-trap water seal—never below the trap where sewer gas sits—and stays above standing basin waste."
+    },
+    {
+      "type": "text",
+      "heading": "Why an air gap on the RO drain line prevents backflow contamination",
+      "body": "Because the reject tubing physically links an under-sink drinking-water purifier to the kitchen sink's waste pipe, a clog below the sink could force greasy dirty sink water straight backward along the reject tube toward the RO membrane housing if left unprotected.\n\nThat is why many plumbing codes require an approved air-gap drinking faucet (or separate certified air-gap fitting) along the RO reject line. Reject water leaves the membrane, rises up into a visible open air break inside the faucet base or wall fitting, and then drops cleanly by gravity into the drain saddle below. If the sink ever backs up, dirty waste overflows harmlessly out the air-gap vent slot instead of siphoning back into the purified side of the system."
+    },
+    {
+      "type": "text",
+      "heading": "Diagnosing slow tank refill, nonstop reject flow, and taste shifts",
+      "body": "Three common RO faults correspond cleanly to specific parts. First, slow tank refill or low glass volume usually stems from clogged sediment/carbon pre-filters starving membrane pressure, low incoming street pressure, a fouling membrane overdue for replacement, or a waterlogged RO storage tank whose air bladder needs checking per the manual (never inflating blindly above manufacturer limits).\n\nSecond, continuous trickling water heard down the sink drain even long after the storage tank has filled points to a stuck automatic shut-off valve (ASOV) failing to close supply, a weeping permeate check valve letting tank pressure drop, or a tank bladder/incoming-pressure mismatch below the ASOV's shut-off ratio. Third, returning unpleasant taste or chlorine odour usually signals exhausted carbon pre/post filters or a worn membrane—confirmed cleanly using the manufacturer's recommended water-quality check rather than guessing."
+    },
+    {
+      "type": "order",
+      "heading": "Safe external diagnosis sequence for an under-sink RO system",
+      "items": [
+        "Confirm the cold feed valve and tank top shut-off valve sit fully open while listening calmly under the sink for continuous drain trickling long after anyone drew water.",
+        "Check your filter maintenance log first—overdue sediment or carbon cartridges are the single commonest cause of sluggish flow and returning taste.",
+        "Inspect the drain saddle location visually to confirm it sits above the P-trap water seal and verify the air-gap opening stays clean, dry, and unobstructed.",
+        "Test whether closing the storage tank valve stops reject flow after a brief delay; nonstop drain running when the tank valve stays shut points straight to the ASOV or inlet side.",
+        "Before opening any cartridge bowl or membrane housing, isolate cold feed, close the tank valve, open the drinking tap to release pressure, and consult the system manual."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view underneath a clean kitchen sink showing a neat under-sink reverse osmosis filter rack, small white storage tank, thin tubing clipped cleanly, and a black plastic drain saddle clamped firmly onto the straight vertical pipe above the white P-trap.",
+            "alt": "RO drain saddle mounted cleanly above a sink P-trap."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a clean brushed-metal under-sink drinking-water faucet mounted beside a kitchen basin showing the small open air-gap vent slot on its neck above a bright stainless countertop.",
+            "alt": "Dedicated drinking-water faucet with built-in air-gap slot."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Always isolate the cold feed and the storage tank valve before disconnecting any push-in tube or unscrewing an RO housing—stored tank pressure sprays water inside cabinets. Never bypass the air-gap drain protection or route reject tubing directly into a sewer pipe below the P-trap, and follow the manual's exact tank pre-charge and sanitising rules."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Mounting the RO drain saddle cleanly on the vertical tailpiece above the P-trap with an approved air gap.",
+        "Replacing sediment and carbon pre-filters on schedule so chlorine never reaches and ruins the RO membrane.",
+        "Investigating nonstop drain trickling promptly to save large volumes of wasted supply water."
+      ],
+      "bad": [
+        "Clamping the RO reject drain line below the P-trap where sewer odours and waste sit directly.",
+        "Running an exhausted carbon pre-filter until chlorine splits the RO membrane permanently.",
+        "Pumping random extra air into the RO storage tank valve stem while the tank remains full and pressurised."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Water paths through a domestic reverse osmosis unit",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "pre",
+            "label": "Sediment and carbon stages",
+            "kind": "source"
+          },
+          {
+            "id": "asov",
+            "label": "Auto shut-off valve",
+            "kind": "control"
+          },
+          {
+            "id": "ro",
+            "label": "RO membrane housing",
+            "kind": "part"
+          },
+          {
+            "id": "tank",
+            "label": "Check valve and tank",
+            "kind": "part"
+          },
+          {
+            "id": "tap",
+            "label": "Post-carbon drinking tap",
+            "kind": "outlet"
+          },
+          {
+            "id": "drain",
+            "label": "Restrictor, air gap, drain",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "pre",
+            "to": "asov",
+            "kind": "water"
+          },
+          {
+            "from": "asov",
+            "to": "ro",
+            "kind": "water"
+          },
+          {
+            "from": "ro",
+            "to": "tank",
+            "kind": "water"
+          },
+          {
+            "from": "tank",
+            "to": "tap",
+            "kind": "water"
+          },
+          {
+            "from": "ro",
+            "to": "drain",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "asov": "Closes feed once tank pressure balances.",
+          "drain": "Saddle sits above the P-trap water seal."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Automatic shut-off valve (ASOV)",
+          "original": "Four-way RO shut-off valve",
+          "meaning": "A pressure-balanced diaphragm valve that closes feed water to the membrane once the RO storage tank finishes filling."
+        },
+        {
+          "term": "Permeate",
+          "original": "Purified product water",
+          "meaning": "The clean filtered drinking water that passes through the RO membrane into the storage tank and drinking faucet."
+        },
+        {
+          "term": "Reject / brine line",
+          "original": "Concentrate waste tube",
+          "meaning": "The separate discharge tube carrying rejected dissolved minerals safely away to the drain saddle through a flow restrictor."
+        },
+        {
+          "term": "Drain saddle",
+          "original": "Tailpiece clamp fitting",
+          "meaning": "A clamped connector linking the RO reject tube onto the sink's vertical drain tailpiece strictly above the P-trap."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "RO systems split water at the membrane into purified permeate (via check valve to tank and post-carbon tap) and reject brine (via flow restrictor and air gap to drain).",
+    "An air gap on the reject line and placing the drain saddle above the P-trap prevent sewer gas and dirty sink backup contaminating the membrane.",
+    "Slow refill usually points to clogged pre-filters, worn membrane, low supply pressure, or tank bladder loss; nonstop drain running points to ASOV or check-valve faults.",
+    "Always close both the cold feed and storage tank valve before servicing tubing or housings."
+  ],
+  "exercise": {
+    "title": "Trace an under-sink RO system layout without opening housings",
+    "steps": [
+      "If your home has an RO unit (or using a clean diagram), look under the sink with a torch without touching any valve or tubing clip.",
+      "Follow the incoming cold feed tube through sediment and carbon stages into the membrane housing, then trace both outgoing paths: one toward the storage tank and drinking tap, and one toward the drain clamp.",
+      "Verify visually whether the drain saddle sits ABOVE the P-trap curve and whether an air-gap faucet slot or separate air-gap piece is present.",
+      "Record the replacement dates noted on your filter log and listen quietly for five minutes after idle periods to confirm no nonstop reject trickle runs to the sink drain."
+    ],
+    "doneWhen": "You have traced all RO water paths, verified drain-saddle position above the trap, noted air-gap protection, and checked for idle drain trickling.",
+    "safety": [
+      "Do not disconnect tubing or unscrew housings while cold feed or tank pressure remains live.",
+      "Keep electrical sockets or appliances raised and dry away from under-sink RO tubing.",
+      "If water pools under the unit or an air-gap slot overflows during dishwashing, shut the feed and tank valves and call a plumber to clear the sink waste line."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Where MUST the RO reject-water drain saddle clamp onto the pipe beneath a kitchen sink?",
+      "options": [
+        "On the vertical tailpiece, above the P-trap's water seal",
+        "Anywhere on the drain pipe, as long as it is easy to reach",
+        "Directly below the P-trap curve facing the main horizontal sewer pipe",
+        "Straight onto the cold-water supply braided hose feeding the mixer"
+      ],
+      "answer": 0,
+      "explanation": "Placing the saddle above the trap seal blocks sewer gases and bacteria from rising into the RO reject tube."
+    },
+    {
+      "id": "q2",
+      "question": "Why do many plumbing codes mandate an air-gap faucet or fitting along an under-sink RO reject line?",
+      "options": [
+        "To let the RO tank refill faster after heavy use",
+        "To stop the faucet dripping after the tap is closed",
+        "To prevent backed-up sink waste siphoning backward to the RO membrane",
+        "To cool the reject water before it reaches the drain"
+      ],
+      "answer": 2,
+      "explanation": "An open air break ensures dirty water from a clogged sink escapes harmlessly rather than entering the purified-water unit."
+    },
+    {
+      "id": "q3",
+      "question": "Hours after anyone used the RO drinking tap, you still hear steady water trickling down the sink drain from the reject tube. Which fault fits best?",
+      "options": [
+        "A reject flow restrictor that is working normally",
+        "A stuck automatic shut-off valve or weeping permeate check valve",
+        "A carbon post-filter that is now due for its routine scheduled change",
+        "A storage tank whose air charge is slightly low"
+      ],
+      "answer": 1,
+      "explanation": "Normally the ASOV shuts feed off once the tank fills; nonstop drain flow wastes water because the valve fails to close or pressure leaks backward."
+    },
+    {
+      "id": "q4",
+      "question": "Which two valves should you close BEFORE releasing tubing or unscrewing an RO cartridge bowl during scheduled servicing?",
+      "options": [
+        "The drinking tap and the kitchen mixer's hot valve",
+        "Only the drain saddle clamp beneath the kitchen sink tailpiece",
+        "The main house valve and the dishwasher's valve",
+        "The cold feed valve to the unit and the valve on the RO tank"
+      ],
+      "answer": 3,
+      "explanation": "Even with street feed shut, the pressurised RO storage tank will spray water backward unless its top valve is closed too."
+    },
+    {
+      "id": "q5",
+      "question": "Why does an RO system place a small flow restrictor along the reject brine tube leaving the membrane housing?",
+      "options": [
+        "To prevent the automatic shut-off valve closing when the tank fills",
+        "To halt all wastewater completely so zero water ever leaves the unit",
+        "To keep pressure on the membrane while letting brine flush away",
+        "To filter dissolved chlorine out before incoming water hits carbon"
+      ],
+      "answer": 2,
+      "explanation": "Without the flow restrictor, incoming water would dump straight down the drain without building the pressure required to drive water across the membrane."
+    }
+  ]
+}

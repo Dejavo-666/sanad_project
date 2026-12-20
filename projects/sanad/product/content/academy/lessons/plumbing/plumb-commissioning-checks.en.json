@@ -1,0 +1,206 @@
+{
+  "minutes": 16,
+  "recap": "In the previous lesson you learned how to plan accessible isolation zones, lay straight vertical and horizontal pipe runs, and photograph every concealed wall before tiling. Now you follow a calm pre-handover checklist to verify the completed installation and leave clear owner records.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Once tiles are laid and mixers are polished, skipping a structured final inspection lets small mistakes hide until moving day—a reversed hot-and-cold hose, a slow weep under a basin trap, a forgotten valve left half-shut, or missing spare-part records. A methodical handover walkthrough catches every issue while the installer is still on site and leaves the owner ready for years of easy care.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Checking pressure stability, hot-cold orientation, and drain flow",
+      "body": "Run commissioning checks in a consistent order from upstream supply to final drains. Start with pressure stability: close every fixture tap and cistern, read the main or manifold pressure gauge (plus check the water-meter leak triangle), and watch whether pressure holds rock-steady for the observation window set in local plumbing rules without drifting downward or creeping upward.\n\nNext, test every mixer one by one for hot-cold orientation (conventionally hot on the left, cold on the right—confirming the local project standard) and verify smooth temperature blending and clean shut-off without drips. Finally, test drain flow under realistic peak use: fill a basin or tub partially, pull the plug to dump a fast volume of water, and simultaneously watch the trap seals underneath for weeping slip nuts, sluggish draining, or gurgling in neighbouring floor gullies and showers."
+    },
+    {
+      "type": "text",
+      "heading": "Recording valve maps and fixture part numbers for the owner",
+      "body": "Even the neatest plumbing work loses half its value if the next owner has no map. Before final handover, compile a concise binder or digital folder containing four practical items: durable numbered or named labels attached to every manifold and shut-off valve matching a one-page valve map; the pre-tiling wall photographs taken beside a tape measure; manufacturer manuals, warranty cards, and installer safety certificates; and exact part references for consumable wear items.\n\nRecording fixture brand names, concealed cistern frame series, ceramic cartridge sizes, filter cartridge stages, and water-heater model codes makes ordering the right replacement years later effortless—avoiding emergency dismantling just to identify one seal or cartridge."
+    },
+    {
+      "type": "order",
+      "heading": "Pre-handover commissioning and sign-off sequence",
+      "items": [
+        "Flush aerators and showerheads after opening newly commissioned lines so solder beads, pipe dust, or grit clear out before delicate cartridges jam.",
+        "Close all taps and confirm the pressure gauge and water-meter leak indicator remain steady over the required code observation interval.",
+        "Open every hot and cold outlet individually to confirm correct left-right orientation, smooth flow, proper anti-scald stops, and drip-free shut-off.",
+        "Fill and release sinks, baths, and washing standpipes while inspecting dry tissue under every P-trap, hose nut, and appliance drain spigot for faint weeping or gurgling.",
+        "Hand over the tagged valve map, pre-tiling photos, appliance manuals, spare-part reference list, and signed commissioning/pressure-test note."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a clean finished bathroom basin mixer with a gloved hand holding a small dry white paper tissue right beneath the braided supply hose nut and trap collar to detect faint moisture drips under natural light.",
+            "alt": "Checking beneath a newly fitted basin for moisture with dry tissue."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Overhead neat view on a bright clean desk showing an open handover binder alongside a simple hand-drawn bathroom valve layout sheet, printed wall photos, and neatly arranged plain blank equipment instruction booklets.",
+            "alt": "Organised plumbing handover binder with valve map and booklets."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Formal hydrostatic pressure testing of new concealed supply lines and commissioning certificates for gas heaters, boilers, or RPZ backflow preventers must be carried out by licensed specialists under local plumbing codes. Never sign off a concealed wet room with damp plaster, unexplained gauge drop, or missing hot-cold orientation verification."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Running a dry paper tissue around every accessible slip nut, hose, and trap after full-flow drain dumping.",
+        "Verifying hot-cold orientation and anti-scald stops at every single mixer before occupancy begins.",
+        "Delivering a tagged valve map, pre-tiling photos, and exact cartridge/cistern reference codes to the owner."
+      ],
+      "bad": [
+        "Glancing quickly at a running tap for two seconds and assuming every hidden valve and drain passed.",
+        "Skipping aerator flushing on new lines, letting plastic shavings jam ceramic discs and check valves immediately.",
+        "Leaving unmarked brass manifold valves and zero manuals or model codes behind after handover."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Four-gate pre-handover plumbing verification workflow",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "flush",
+            "label": "Flush debris from new lines"
+          },
+          {
+            "id": "pressure",
+            "label": "Verify steady shut-off pressure"
+          },
+          {
+            "id": "orient",
+            "label": "Check hot-cold and anti-scald"
+          },
+          {
+            "id": "drain",
+            "label": "Dump sinks and wipe joints dry"
+          },
+          {
+            "id": "records",
+            "label": "Deliver valve map and part codes"
+          }
+        ],
+        "notes": {
+          "pressure": "Watch gauge and meter indicator stay still.",
+          "records": "Include pre-tiling wall photographs."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Commissioning",
+          "original": "Final system commissioning",
+          "meaning": "The structured sequence of flushing, pressure checking, functional testing, and documentation performed before handing a system over."
+        },
+        {
+          "term": "Hot-cold orientation",
+          "original": "Mixer side convention",
+          "meaning": "Verifying that hot supply connects to the expected side (commonly left) on every mixer to prevent accidental scalding."
+        },
+        {
+          "term": "Dry-tissue check",
+          "original": "Weep detection wipe",
+          "meaning": "Brushing clean dry paper tissue around newly pressurised joints to reveal faint weeping droplets invisible to a quick glance."
+        },
+        {
+          "term": "Handover pack",
+          "original": "Owner O&M plumbing dossier",
+          "meaning": "The organised collection of valve maps, pre-tiling photos, manuals, certificates, and spare-part codes kept by the property owner."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always flush construction grit out of new supply lines before running delicate ceramic cartridges, thermostatic valves, or aerators.",
+    "Verify three core behaviours in order: steady resting pressure, consistent hot-cold orientation, and leak-free fast draining without gurgling.",
+    "Wiping every accessible nut and trap with dry tissue exposes subtle weeping leaks far sooner than visual glancing alone.",
+    "Never close out a plumbing job without delivering a tagged valve map, pre-tiling photos, warranties, and consumable part codes."
+  ],
+  "exercise": {
+    "title": "Run a non-invasive handover check on one bathroom",
+    "steps": [
+      "Prepare a short checklist sheet listing your basin, shower, and toilet with columns for hot-cold orientation, drip-free shut-off, quiet refill, and smooth outflow.",
+      "Test each fixture calmly one by one, checking that hot arrives on the expected side and holding a dry paper tissue gently underneath accessible hose nuts and trap collars while water leaves the basin.",
+      "Verify that every angle valve or manifold handle in the room carries a clear readable tag—or write temporary note labels on paper to create a room valve map.",
+      "Collect the model names of your mixer, toilet cistern, and water heater (from visible plates or saved booklets) into one page of your home log."
+    ],
+    "doneWhen": "You have completed the fixture checklist, wiped accessible joints dry with tissue, mapped valve tags, and compiled visible fixture references.",
+    "safety": [
+      "Test running hot taps carefully with the back of a hand first to avoid accidental scalding if a mixer runs hotter than expected.",
+      "Keep dry footing and avoid placing electrical testers or phones on wet bathroom counters.",
+      "If you discover active weeping, reversed hot-cold feeds on a thermostatic shower, or unlabelled gas/heating valves, contact a licensed plumber."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should installers flush brand-new supply lines BEFORE running water through fine aerators and thermostatic shower cartridges?",
+      "options": [
+        "To clear pipe shavings and grit before they jam precision discs and screens",
+        "To check the water meter turns before any fixture is used",
+        "To drain out the permanent air cushion inside sealed hammer arrestors",
+        "To fill the pipes slowly so the pressure gauge settles"
+      ],
+      "answer": 0,
+      "explanation": "Construction debris left inside new pipes scratches ceramic discs and clogs mesh screens immediately if lines are not flushed first."
+    },
+    {
+      "id": "q2",
+      "question": "Why is testing drain flow by dumping a full basin at once more informative than running a gentle trickle for ten seconds?",
+      "options": [
+        "A slow trickle dries out the P-trap water seal faster than a full basin",
+        "A trickle shows the same thing, only more slowly and safely",
+        "A full surge tests real pipe capacity, joint sealing, and vent gurgling",
+        "A full basin is needed only to test that the overflow works"
+      ],
+      "answer": 2,
+      "explanation": "A realistic surge reveals sluggish slope, weeping slip-joint nuts under load, and venting siphonage that a weak trickle hides."
+    },
+    {
+      "id": "q3",
+      "question": "What is the main safety reason for verifying hot-cold orientation consistently at every single mixer during final handover?",
+      "options": [
+        "Reversed feeds make mixers wear out faster and start dripping",
+        "Users expect hot on the left, so a reversed tap can scald them",
+        "It matters only for looks, so handles match across the house",
+        "Reversed feeds lower the hot-water temperature at that tap"
+      ],
+      "answer": 1,
+      "explanation": "Unexpected scalding water from the cold side injures users and also confuses thermostatic shower cartridges designed for specific inlet ports."
+    },
+    {
+      "id": "q4",
+      "question": "Why do careful plumbers brush dry paper tissue right around newly pressurised nuts and traps during final checks?",
+      "options": [
+        "To wipe away dust so the fittings look finished at handover",
+        "To dry the nuts so they can be tightened further without slipping",
+        "To check the nuts are warm, showing hot water has reached them",
+        "To spot faint clear drips that quickly darken the dry paper"
+      ],
+      "answer": 3,
+      "explanation": "Clear water on bright metal or white plastic is hard to see; even a pinpoint weep instantly darkens dry tissue."
+    },
+    {
+      "id": "q5",
+      "question": "Which set of handover records saves a future property owner the most time during repairs years later?",
+      "options": [
+        "The final invoice listing the total price of the whole job",
+        "One simple floor plan naming room titles without valves or part references",
+        "Tagged valve map, measured pre-tiling photos, manuals, and part references",
+        "A note of the plumber's phone number and the date of the job"
+      ],
+      "answer": 2,
+      "explanation": "Valves, pre-tiling photos, certificates, and part codes let anyone isolate quickly, drill safely, and order exact seals or cartridges."
+    }
+  ]
+}

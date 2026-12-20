@@ -1,0 +1,219 @@
+{
+  "minutes": 20,
+  "recap": "In the trouble-code context lesson, you learned why a code points to a circuit or symptom and why the factory troubleshooting chart proves the root fault before buying parts. Now you are stepping up to level four workshop standards. You will verify vehicle identification codes, engine variants, and build dates before selecting a procedure, and follow tightening sequences, one-time-use fastener notices, and clearance tables accurately.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Two cars of the same badge and model year can conceal different engines, brake calipers, bolt lengths, or wiring layouts depending on build month and export market. Reading a generic online forum guide instead of the exact factory service manual for that VIN routinely causes stripped threads, wrong clearances, or mismatched parts. Professional-grade work starts by confirming which exact machine sits in front of you.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Verifying VIN, engine variant, and build date before choosing a procedure",
+      "body": "Factory service information—whether published by the carmaker or licensed into workshop portals—organises repair procedures by vehicle identification number (VIN), chassis code, engine family code, transmission code, and exact production date. A mid-year running change can switch a tensioner bolt size, oil filter style, or sensor pinout overnight without renaming the car.\n\nAlways read the metal build plate or windscreen VIN alongside the engine-code sticker first, then filter the manual to the exact variant and market region (left- or right-hand drive matters for wiring and steering clearances). Notice technical service bulletins (TSBs) linked to your build range too: manufacturers issue TSBs when a recurring production quirk has an updated part or revised procedure replacing the original manual step."
+    },
+    {
+      "type": "text",
+      "heading": "Following tightening sequences, one-time-use notices, and clearance tables",
+      "body": "Every factory removal-and-installation chapter hides critical details inside small icons and footnotes. First, check tightening sequences—numbered spiral or crisscross patterns printed on cylinder heads, oil pans, cam covers, and wheel hubs. Skipping the sequence or tightening one corner all at once warps aluminium castings and pinches gaskets.\n\nSecond, watch for single-use fastener symbols (often a small circle or trash-bin icon beside a bolt). Torque-to-yield head bolts, axle stake nuts, crush washers, and self-locking nuts deform deliberately once and must NEVER be reused; replace rubber O-rings whenever the manual marks them single-use or they look flattened, cracked, or swollen. Third, verify clearance tables, dry-versus-oiled thread notes, and stage tightening notes (for example, snug first, final torque second, angle turn third) alongside exact units—never confuse foot-pounds with newton-metres, because one foot-pound is about a third larger than one newton-metre, so a mix-up can snap a bolt or leave it loose."
+    },
+    {
+      "type": "diagram",
+      "heading": "Factory manual lookup sequence before picking up a wrench",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "vin",
+            "label": "1. Read VIN & engine code"
+          },
+          {
+            "id": "var",
+            "label": "2. Match build date & market"
+          },
+          {
+            "id": "tsb",
+            "label": "3. Check linked bulletins"
+          },
+          {
+            "id": "seq",
+            "label": "4. Note sequence & reuse rules"
+          },
+          {
+            "id": "unit",
+            "label": "5. Confirm torque & units"
+          }
+        ],
+        "notes": {
+          "vin": "Confirm chassis, engine, and gearbox identification plates.",
+          "var": "Account for mid-year updates and steering side.",
+          "tsb": "Bulletins supersede older steps or flawed early parts.",
+          "seq": "Star/spiral patterns and single-use bolt icons matter.",
+          "unit": "Check metric vs imperial and dry vs oiled thread notes."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe procedure-selection routine using workshop documentation",
+      "items": [
+        "Copy the full VIN, engine code, transmission code, and build date from the car's door-pillar plate or documentation before opening any repair guide.",
+        "Open the exact factory procedure matching that variant and confirm prerequisite safety steps (battery isolation, depressurisation, lifting points, or specialist tools required).",
+        "Check every warning box, single-use fastener icon, and linked technical service bulletin before ordering parts so seals, nuts, and gaskets arrive complete.",
+        "Copy the tightening sequence diagram, stage steps, and exact metric or imperial units clearly onto a bench sheet—double-checking conversion symbols twice.",
+        "Stop and escalate whenever a procedure calls for specialist presses, calibration rigs, SRS disabling, or high-voltage isolation beyond your equipment."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close daylight view through the lower corner of a parked car windscreen showing a clean metal vehicle identification plate recessed along the dashboard cowl with indistinct etched marks blurred for privacy, dry glass, no hands.",
+            "alt": "Lower windscreen cowl showing the location of the vehicle build plate."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Overhead workshop bench view of an open printed technical manual beside a clean blank notepad, pencil, calibrated torque wrench, and neat tray of new fasteners and copper crush washers, crisp even light, no readable print.",
+            "alt": "Open manual, notepad, torque wrench, and fresh fasteners on a bench."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Why reading footnotes prevents warped castings",
+      "picture": {
+        "brief": "Clean overhead workshop photo of a flat aluminium valve cover gasket laid neatly beside its clean metal flange with soft blue alignment circles sketched cleanly on paper beside it showing an outward spiral order, crisp light, no hands.",
+        "alt": "Valve cover gasket and metal flange beside a sketched spiral tightening order."
+      },
+      "caption": "Tightening bolts from the centre outward in stages keeps thin aluminium castings flat and lets rubber gaskets compress evenly without leaking."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Selecting procedures strictly by VIN, engine code, build date, and regional variant.",
+        "Checking footnotes for single-use fasteners, crush washers, and dry-versus-oiled thread specs.",
+        "Copying exact tightening sequences and unit labels (N·m vs lb-ft) before starting assembly.",
+        "Checking technical service bulletins for updated parts or revised workshop steps."
+      ],
+      "bad": [
+        "Following an anonymous online video for a similar-looking model built in a different year.",
+        "Reusing single-use stretch bolts or stake nuts marked with a replacement symbol.",
+        "Reading a newton-metre spec as foot-pounds (or vice versa) without checking units carefully.",
+        "Tightening multi-bolt covers fully one side at a time instead of following the crisscross pattern."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Mixing metric and imperial torque units, skipping single-use fastener notices, or following the wrong model-year procedure can snap suspension, brake, or engine fasteners with catastrophic consequences. If a factory manual requires accredited training, high-voltage lockout, SRS isolation, or specialist calibration rigs, hand the procedure to a certified workshop."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Technical service bulletin",
+          "original": "TSB (manufacturer service bulletin)",
+          "meaning": "An official update issued by the maker detailing known faults, revised repair steps, or improved replacement parts for specific build ranges."
+        },
+        {
+          "term": "One-time-use fastener",
+          "original": "Single-use / Non-reusable fastener",
+          "meaning": "A bolt, nut, clip, or washer designed to yield, lock, or crush once during installation and required to be discarded after removal."
+        },
+        {
+          "term": "Tightening sequence",
+          "original": "Spiral / Star bolt torque sequence",
+          "meaning": "The numbered order in which fasteners are snuggled and torqued in stages so gaskets seal flat without warping castings."
+        },
+        {
+          "term": "Clearance specification",
+          "original": "Factory mechanical tolerance / clearance",
+          "meaning": "The exact permitted gap or wear limit between mating components listed inside a factory inspection table."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always verify VIN, engine family, build date, and market variant before opening a repair procedure—mid-year updates change critical specs.",
+    "Check linked technical service bulletins so you do not fit superseded parts or miss revised safety instructions.",
+    "Respect tightening sequences, single-use fastener symbols, dry-versus-oiled notes, and exact metric vs imperial torque units.",
+    "Treat specialist tooling or safety-lockout notes in the manual as clear stop signs requiring a qualified workshop."
+  ],
+  "exercise": {
+    "title": "Assemble a VIN-verified procedure summary sheet",
+    "steps": [
+      "Locate your vehicle's build plate details in your handbook or registration papers (keep personal VIN digits private in your own offline notebook).",
+      "Pick one routine owner task (for example, engine oil service or air-filter housing check) and list the exact variant facts you need before looking up any part code.",
+      "Write down four critical footnotes you would check inside any factory manual page before tightening a single fastener (sequence, one-time-use symbol, thread condition, unit symbol).",
+      "Explain in three sentences why confusing foot-pounds with newton-metres ruins fasteners immediately."
+    ],
+    "doneWhen": "You have logged your offline variant details, selected one routine example, listed all four manual footnotes, and written the unit-safety explanation.",
+    "safety": [
+      "Perform this documentation exercise strictly at your desk with paper and handbooks—never publish your real VIN publicly online.",
+      "Do not undertake any repair calling for specialist isolation, presses, or calibration tools beyond your training."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is selecting a service procedure strictly by the car's badge name and year sometimes inaccurate?",
+      "options": [
+        "Mid-year updates alter bolts, engines, or wiring",
+        "Manuals are written only for the top trim level",
+        "Model years change only paint and trim options",
+        "Older model years use imperial units only"
+      ],
+      "answer": 0,
+      "explanation": "Manufacturers regularly change suppliers, bolts, sensors, and wiring harnesses mid-production; matching VIN, engine code, and build date guarantees the right spec."
+    },
+    {
+      "id": "q2",
+      "question": "What does a manufacturer technical service bulletin (TSB) tell a technician?",
+      "options": [
+        "Standard dealership labour pricing for invoices",
+        "Updated fixes and parts for known build issues",
+        "A legal recall notice sent to every owner",
+        "The normal service schedule for that model"
+      ],
+      "answer": 1,
+      "explanation": "TSBs supersede older manual guidance when factories discover recurring faults or supply upgraded components for specific VIN ranges."
+    },
+    {
+      "id": "q3",
+      "question": "A workshop page shows a spiral numbered order beside a multi-bolt cover plus a single-use icon beside the rubber seal. Why must you follow both?",
+      "options": [
+        "The order matters only for the very first bolt",
+        "The order lets you reuse the old seal safely",
+        "Staged order stops warp; fresh seals seal well",
+        "Both are guidance that skilled hands can skip"
+      ],
+      "answer": 2,
+      "explanation": "Tightening in stages from the centre outward spreads clamping force evenly across castings, while compressed single-use seals rarely reseal cleanly."
+    },
+    {
+      "id": "q4",
+      "question": "Why does double-checking metric (newton-metres) versus imperial (foot-pounds) units matter so much on a torque specification?",
+      "options": [
+        "The units differ only slightly, so either works",
+        "Imperial values apply only to older engines",
+        "Metric sockets fit only European-made bolts",
+        "Unit mix-ups grossly under- or over-torque"
+      ],
+      "answer": 3,
+      "explanation": "One foot-pound equals roughly one-and-a-third newton-metres; reading a newton-metre value as foot-pounds can easily snap bolts or strip soft aluminium threads."
+    },
+    {
+      "id": "q5",
+      "question": "Before ordering replacement gaskets or fasteners for a major repair, what critical detail inside the manual prevents unexpected mid-job halts?",
+      "options": [
+        "Checking the labour time listed for the job",
+        "Noting single-use bolt, nut, and gasket notices",
+        "Noting the colour codes of nearby wiring",
+        "Confirming the oil capacity for next service"
+      ],
+      "answer": 1,
+      "explanation": "Many modern jobs call for single-use stretch bolts, stake nuts, or crush washers that cannot be reused once loosened."
+    }
+  ]
+}

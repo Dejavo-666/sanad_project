@@ -20,6 +20,7 @@ import {
   pictureTextLength,
 } from './content-check-pictures';
 import { containsPhrase, error, warning } from './content-check-utils';
+import { checkQuizBalance } from './content-check-quiz';
 
 export function checkLessonContent(
   content: LessonContent,
@@ -60,6 +61,7 @@ export function checkLessonContent(
     if (new Set(normalized).size !== normalized.length) error(issues, file, `Quiz question "${question.id}" has duplicate options.`, extra);
   }
   if (content.quiz.length > 0 && new Set(content.quiz.map((question) => question.answer)).size === 1) error(issues, file, 'Quiz answer positions must not all be the same.', extra);
+  checkQuizBalance(content.quiz, file, issues, extra);
 
   const pictureEntries = collectLessonPictureEntries(content);
   if (pictureEntries.length < 2 || pictureEntries.length > 6) {

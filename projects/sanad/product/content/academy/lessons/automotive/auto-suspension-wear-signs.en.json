@@ -1,0 +1,230 @@
+{
+  "minutes": 18,
+  "recap": "In the wheel-change safety and suspension visual check lessons, you learned to spot leaking shock absorbers, torn rubber boots, and sagging corners safely from outside the wheel arch. You also saw why compressed coil springs store severe energy and why nobody should crawl under an unsupported vehicle. Now you will match common road noises to specific chassis components and reinforce why suspension spring work belongs strictly in an equipped workshop.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A clunk over a speed bump, a rhythmic knock on uneven tarmac, or a car that keeps bobbing twice after a dip all tell specific stories. Beginners often swap shock absorbers or control arms by trial and error, yet worn stabilizer drop links, rubber bushings, top mounts, and ball joints make very different sounds under different manoeuvres. Listening methodically helps you brief a workshop accurately and catch safety-critical wear early.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Matching road noises to shocks, drop links, bushings, and ball joints",
+      "body": "Each suspension part reacts differently to bumps, braking, and cornering. First, if a car bounces repeatedly after a dip or feels floaty and dives sharply during firm braking, suspect tired shock absorbers (dampers) that no longer control spring rebound; confirm by looking for oily streaks on the damper tube from outside the arch.\n\nSecond, a light rapid rattle or hollow knock over small choppy ripples often points to worn anti-roll bar drop links or sway-bar D-bushes, because the left and right wheels twist that bar constantly on uneven pavement. Third, a heavier muted thud felt through the floor during braking, accelerating, or shifting from reverse to drive commonly indicates torn rubber control-arm bushings letting the arm shift slightly inside its bracket.\n\nFourth, a dull clunk or popping sound heard while turning the steering wheel slowly at parking speed often comes from a worn top strut bearing or lower ball joint. Ball joints are safety-critical pivots that carry corner weight and locate the wheel hub; any sudden looseness, steering wandering, or heavy creaking requires prompt workshop lifting inspection—never continued spirited driving."
+    },
+    {
+      "type": "text",
+      "heading": "Why compressed coil springs require specialist workshop presses",
+      "body": "A suspension coil spring supports a quarter of the entire vehicle's weight, and inside a MacPherson strut assembly it stays heavily squeezed between the lower perch and upper mount even when the car sits parked with the wheel removed. That compressed steel stores lethal mechanical energy capable of smashing bone or launching the top plate through a garage ceiling if released suddenly.\n\nOrdinary hand clamps, wire ties, improvised straps, or loosening the big central piston nut at the top of the strut tower with a wrench can trigger an explosive release in a fraction of a second. Workshops remove struts as complete units and mount them inside rated, cage-guarded hydraulic or screw-type spring compressors bolted securely to the floor or heavy frame.\n\nLikewise, replacing pressed-in control-arm bushings, ball joints, or rusted suspension bolts requires secure lifting equipment, rated presses, torque verification, and a post-repair wheel alignment. Recognising noise patterns and inspecting visible rubber from outside the arch keeps you informed—while keeping disassembly strictly in professional hands."
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching suspension symptoms to the likeliest worn part",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          {
+            "id": "mount",
+            "label": "Top strut bearing mount",
+            "shape": "ring",
+            "note": "Pop or twang while turning slowly at parking speed"
+          },
+          {
+            "id": "spring",
+            "label": "Compressed coil spring",
+            "shape": "cylinder",
+            "note": "Sagging corner or snapped end; specialist press only"
+          },
+          {
+            "id": "damper",
+            "label": "Shock absorber damper",
+            "shape": "cylinder",
+            "note": "Extra bounce after dips, nose-dive, oily tube"
+          },
+          {
+            "id": "droplink",
+            "label": "Anti-roll bar drop link",
+            "shape": "pipe",
+            "note": "Light rapid rattle over small choppy bumps"
+          },
+          {
+            "id": "bush",
+            "label": "Control-arm bush & ball joint",
+            "shape": "seal",
+            "note": "Heavy thud on braking or safety-critical clunk"
+          }
+        ],
+        "notes": {
+          "mount": "Often felt through the spring perch during low-speed steering.",
+          "spring": "Stores lethal force even when unloaded off the car.",
+          "damper": "Workshops replace worn dampers in matched axle pairs.",
+          "droplink": "Frequent inexpensive noise source on rough urban roads.",
+          "bush": "Have loose ball joints inspected immediately at a workshop."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe driver-level logging sequence for suspension noises",
+      "items": [
+        "Note exactly when the sound appears—small ripples, speed bumps, braking, pulling away, or slow parking turns—plus whether it comes from front or rear, left or right.",
+        "Park on flat solid ground, apply the parking brake, and compare all four corner heights from a few steps back for obvious sag or leaning.",
+        "Switch off the engine, inspect visible shock bodies, spring ends, and rubber boots from outside the wheel arch using a bright torch without lifting or crawling under the car.",
+        "Look under the bonnet at the top strut mounts for cracked or separated rubber, leaving the central retaining nut completely untouched.",
+        "Hand your symptom log to a qualified workshop for lifted pry-bar checks of ball joints, drop links, and bushings, stopping immediately if steering feels vague or a spring looks broken."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Side-view daylight photo outside a parked car's front wheel arch with wheels turned fully outward, a person wearing safety glasses shining a torch onto a dry coil spring and shock absorber body from a safe kneeling distance, hands empty.",
+            "alt": "Person inspecting a front shock absorber and coil spring with a torch."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close overhead view inside a cool open engine bay of a rubber-and-metal upper suspension strut mount tower with visible cracks in the surrounding rubber collar, no tools near the central nut, clear even light.",
+            "alt": "Upper suspension strut mount showing cracked rubber around the collar."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Spotting torn rubber inside a suspension joint",
+      "picture": {
+        "brief": "Close-up daylight view of a detached clean lower suspension arm lying on a wooden workbench showing a rubber bushing with deep radial splits beside an intact smooth black bushing for comparison, no hands or tools touching.",
+        "alt": "Split torn suspension bushing beside an intact rubber bushing."
+      },
+      "caption": "Heat, grit, and road motion tear rubber bushings over time, allowing metal arms to shift with a dull thud under braking and acceleration."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Recording road surface, speed, and steering manoeuvre so a workshop reproduces the exact clunk.",
+        "Inspecting spring ends, damper tubes, and upper rubber mounts strictly from outside the parked car.",
+        "Treating suspected ball-joint play or snapped coil springs as urgent safety defects.",
+        "Leaving strut spring disassembly solely to workshops using caged commercial spring presses."
+      ],
+      "bad": [
+        "Loosening a strut tower's large central nut while the coil spring remains under compression.",
+        "Using makeshift rope, wire, or light hobby clamps to hold down a passenger-car coil spring.",
+        "Ignoring steering clunks or loud pops on parking turns until a ball joint separates.",
+        "Replacing a noisy control arm blindly without having a technician check drop links and bushes."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Compressed suspension coil springs carry lethal stored energy—NEVER undo a central strut piston nut or attempt spring removal with improvised clamps. Worn ball joints and snapped springs can cause sudden loss of steering or tyre puncture while driving; stop and arrange workshop recovery immediately whenever steering pulls sharply, pops loudly, or a corner sits noticeably low."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Drop link",
+          "original": "Anti-roll / Sway-bar end link",
+          "meaning": "A short jointed connecting rod attaching the anti-roll bar to a strut or control arm; worn joints rattle over small choppy bumps."
+        },
+        {
+          "term": "Ball joint",
+          "original": "Lower / Upper suspension ball joint",
+          "meaning": "A sealed steel ball-and-socket pivot linking the wheel hub carrier to the suspension arm while allowing steering and vertical motion."
+        },
+        {
+          "term": "Control-arm bushing",
+          "original": "Suspension pivot bush",
+          "meaning": "A bonded rubber-and-metal sleeve cushioning suspension arm pivots to absorb road harshness and maintain wheel geometry."
+        },
+        {
+          "term": "MacPherson strut",
+          "original": "Coil-over strut assembly",
+          "meaning": "A combined damper and compressed coil spring unit bolted between the wheel hub and upper body tower."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Extra bounce signals tired dampers, light rapid rattles over ripples point to drop links, heavy braking thuds hint at bushings, and slow-turn pops suggest top mounts or ball joints.",
+    "Always match symptoms by surface and manoeuvre before guessing replacement parts.",
+    "Compressed coil springs retain lethal force even when parked; never touch central strut nuts without rated workshop presses.",
+    "Treat snapped springs, leaking dampers, and suspected ball-joint play as urgent workshop safety items."
+  ],
+  "exercise": {
+    "title": "Build a suspension symptom-to-component reference card",
+    "steps": [
+      "Take a quiet passenger ride (or recall a recent drive) on ordinary urban roads without testing dangerously, noting whether the car settles smoothly over bumps or gives extra bounces.",
+      "Listen mentally across four situations: small choppy ripples, speed bumps, braking or accelerating from rest, and gentle slow parking turns.",
+      "Write a one-page table mapping each of those four situations to the likeliest suspension part and the safe visual sign you can check from outside the wheel arch.",
+      "Explain aloud in three sentences why a coil spring on a parked car still carries lethal stored energy even with its wheel resting off the ground."
+    ],
+    "doneWhen": "You have a neat symptom-matching card and a clear spoken safety explanation ready before any future workshop inspection.",
+    "safety": [
+      "This exercise uses observation, riding notes, and explanation only; do not lift the car, crawl underneath, or touch suspension nuts or springs.",
+      "Park clear of traffic and keep the engine off whenever looking into a wheel arch with a torch."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A car produces a light, rapid rattling knock over small uneven city ripples, yet stays composed over smooth highway curves. Which part commonly causes that noise?",
+      "options": [
+        "Worn anti-roll bar drop links knocking on ripples",
+        "A snapped rear coil spring tilted on its lower seat",
+        "Tired shock absorbers letting the car bounce",
+        "A worn wheel bearing humming at steady speed"
+      ],
+      "answer": 0,
+      "explanation": "Drop links move constantly as left and right wheels rise independently over small ripples, making them a classic source of light choppy rattles."
+    },
+    {
+      "id": "q2",
+      "question": "Which symptom points most strongly toward torn rubber control-arm bushings rather than worn shock absorbers?",
+      "options": [
+        "Wet oil streaks coating the lower painted shock absorber tube",
+        "Sharp humming that rises smoothly alongside road speed",
+        "Repeated vertical bouncing over a single smooth speed bump",
+        "A muted thud through the floor during braking or launch"
+      ],
+      "answer": 3,
+      "explanation": "Torn pivot bushings allow the suspension arm to shift fore-and-aft inside its bracket under braking and drive loads, creating a dull thud."
+    },
+    {
+      "id": "q3",
+      "question": "Why is undoing the large central nut on a front MacPherson strut extremely dangerous outside a properly equipped workshop?",
+      "options": [
+        "The damper loses its oil as soon as it is undone",
+        "The alignment angles are lost the moment it loosens",
+        "A squeezed spring stores force that launches parts",
+        "The top mount bearing falls apart inside the tower"
+      ],
+      "answer": 2,
+      "explanation": "Even on a stationary car, a coil spring stays heavily squeezed inside the strut; only a rated, properly guarded spring press can safely contain its energy."
+    },
+    {
+      "id": "q4",
+      "question": "While turning the steering wheel slowly in a car park, you hear a popping clunk from one front corner. What safe next step should you take?",
+      "options": [
+        "Apply thin oil to the brake disc lip to quiet turning sounds",
+        "Continue normal highway trips until warmer weather returns",
+        "Raise that corner on a jack and pry against the lower spring",
+        "Book a lifted workshop inspection of mounts and ball joints"
+      ],
+      "answer": 3,
+      "explanation": "Low-speed turning clunks often come from binding top strut bearings or safety-critical ball joints that need professional lifted inspection right away."
+    },
+    {
+      "id": "q5",
+      "question": "Why does a workshop typically replace a front shock absorber in a matched pair after one corner fails its leak inspection?",
+      "options": [
+        "Shops earn more by selling dampers in pairs",
+        "The other damper always fails within a week",
+        "Uneven damping upsets braking and grip",
+        "A single new damper will not bolt on by itself"
+      ],
+      "answer": 2,
+      "explanation": "Mixing one strong new damper with one weak worn damper produces unbalanced weight transfer and longer, less predictable emergency stops."
+    }
+  ]
+}

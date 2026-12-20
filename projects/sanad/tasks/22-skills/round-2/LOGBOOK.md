@@ -1,0 +1,29 @@
+# Log book: round 2 (made by git)
+
+M	projects/sanad/product/db/migrations/0022_skills.sql
+M	projects/sanad/product/messages/ar/skills.json
+M	projects/sanad/product/messages/en/skills.json
+M	projects/sanad/product/src/app/[locale]/(app)/review/page.tsx
+M	projects/sanad/product/src/app/[locale]/(app)/skills/certificate/[code]/page.tsx
+M	projects/sanad/product/src/app/[locale]/(public)/verify/[code]/page.tsx
+M	projects/sanad/product/src/modules/skills/components/PracticalSubmissionForm.tsx
+M	projects/sanad/product/src/modules/skills/components/ReviewDecisionForm.tsx
+M	projects/sanad/product/src/modules/skills/components/WithdrawForm.tsx
+A	projects/sanad/product/src/modules/skills/error-messages.ts
+M	projects/sanad/product/src/modules/skills/http.ts
+M	projects/sanad/product/src/modules/skills/profile-builders.ts
+M	projects/sanad/product/src/modules/skills/service-profile.ts
+M	projects/sanad/product/src/modules/skills/service-review-view.ts
+M	projects/sanad/product/src/modules/skills/service.ts
+M	projects/sanad/product/src/modules/skills/types.ts
+A	projects/sanad/product/tests/unit/senior/22-skills/certificate-review-row.edge.test.ts
+A	projects/sanad/product/tests/unit/senior/22-skills/error-messages.edge.test.ts
+M	projects/sanad/product/tests/unit/senior/22-skills/fresh-review-page.test.ts
+A	projects/sanad/product/tests/unit/senior/22-skills/own-submission.edge.test.ts
+M	projects/sanad/product/tests/unit/senior/22-skills/precheck.edge.test.ts
+M	projects/sanad/product/tests/unit/senior/22-skills/privacy-lifecycle.edge.test.ts
+A	projects/sanad/product/tests/unit/senior/22-skills/public-skills.edge.test.ts
+M	projects/sanad/product/tests/unit/senior/22-skills/review-access-queue.edge.test.ts
+A	projects/sanad/product/tests/unit/senior/22-skills/review-page-own.edge.test.ts
+A	projects/sanad/product/tests/unit/senior/22-skills/schema-indexes.edge.test.ts
+M	projects/sanad/product/tests/unit/senior/22-skills/ui-and-messages.edge.test.ts

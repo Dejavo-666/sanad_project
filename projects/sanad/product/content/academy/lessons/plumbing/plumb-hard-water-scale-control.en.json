@@ -1,0 +1,250 @@
+{
+  "minutes": 16,
+  "recap": "In Level 3 you examined how mineral scale and depleted anode rods shorten storage water-heater life and how multi-stage filters protect drinking water at the kitchen sink. You now widen that view to managing hard-water scale across the entire home network.",
+  "objectiveBlocks": [
+    0,
+    1,
+    2
+  ],
+  "intro": "Hard water is completely safe to drink, yet its dissolved calcium and magnesium quietly leave white crusts on showerheads, stiffen ceramic mixer cartridges, coat water-heater elements, and choke hot-water risers. Comparing gentle point-of-use descaling with whole-home softening or conditioning—and checking real water-quality reports first—saves money on hardware that does not fit your supply.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How calcium and magnesium affect heaters, cartridges, and outlets",
+      "body": "Hard water picks up naturally dissolved calcium and magnesium as groundwater moves through limestone and rock. Cold standing pipes stay relatively clear for years, yet every spot where water heats, evaporates, or drops pressure triggers crystal precipitation called limescale.\n\nInside storage or instantaneous water heaters, scale insulates heating elements and heat exchangers, driving up energy use, noise, and premature burnout. At bathroom mixers, microscopic calcium grit wears ceramic discs and jams thermostatic wax-element pistons. Along aerators, showerhead nozzles, kettle bases, and toilet fill-valve seals, evaporating droplets leave gritty white collars that deflect spray jets and cause weeping cisterns."
+    },
+    {
+      "type": "text",
+      "heading": "Point-of-use descaling versus whole-home softening or conditioning",
+      "body": "Not every home with chalky kettle flakes needs expensive basement treatment hardware. Point-of-use care suits mild-to-moderate hardness: soaking removable aerators and showerheads gently in diluted household vinegar, wiping wet taps dry, and booking scheduled heater sediment flushing keeps fixtures smooth at minimal cost.\n\nWhole-home treatment enters consideration when severe hardness ruins heaters, dishwashers, and valves repeatedly. Traditional ion-exchange water softeners physically swap calcium and magnesium ions for sodium or potassium ions inside a resin tank regenerated with salt, producing truly soft water—though local drainage rules, added salt maintenance, and whether softened water feeds a dedicated hard-water drinking/garden tap must be considered. Salt-free scale conditioners (such as template-assisted crystallisation) do not soften water chemically or lower dissolved solids; instead, they alter crystals to cling less tightly inside warm pipes—verify independent certification and manufacturer limits before buying."
+    },
+    {
+      "type": "text",
+      "heading": "Checking water-quality reports and manuals before selecting hardware",
+      "body": "Avoid buying magnetic strap-on gadgets or oversized conditioning tanks purely from glossy ads. Always start with facts: request your local water authority's annual water-quality report or test a fresh tap sample through an accredited laboratory to learn actual hardness, iron, silt, pH, and chlorine levels.\n\nThen check three things before choosing equipment: appliance manuals (some boilers or heat exchangers restrict softened or treated water chemistry), existing pipe materials and space/drain availability (most automatic ion-exchange units need bypass valves, power, and an air-gapped drain line), and manufacturer sizing tables matched to household peak flow rather than guesswork."
+    },
+    {
+      "type": "order",
+      "heading": "Evidence-based sequence for managing whole-home hard-water scale",
+      "items": [
+        "Document where scale actually disrupts daily life—aerators, showerheads, kettle, heater noise, sticking thermostatic valves, or white spots on glass.",
+        "Obtain your local utility water-quality report or an accredited lab test covering hardness, iron, sediment, and chlorine before shopping for hardware.",
+        "Check warranty conditions inside water-heater, boiler, and espresso/appliance manuals for any warnings against softened or conditioned supply.",
+        "Decide proportionally between routine mild point-of-use descaling (aerators, showerheads) and a professionally sized whole-home softener or conditioner.",
+        "If choosing whole-home hardware, ensure a bypass valve, air-gapped drain (where regeneration runs), and dedicated unsoftened cold drinking or garden tap where appropriate."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of a chrome bathroom showerhead rim and tap aerator showing white chalky limescale crust blocking several small rubber nozzles alongside a clear bowl of water on a clean neutral counter.",
+            "alt": "Chalky white limescale buildup on showerhead nozzles and aerator."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium tidy utility room view of a domestic salt-based ion-exchange water softener cabinet next to an upright brine tank, neatly clipped bypass loop valves on the wall above, dry clean floor.",
+            "alt": "Whole-home water softener unit with wall bypass valves."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never pour strong industrial hydrochloric or muriatic acids down household mixers, heaters, or plastic drains to chase stubborn scale—acids destroy chrome plating, brass seats, rubber seals, and skin. Check local plumbing codes before connecting any softener regeneration drain line (an air gap is required), and verify drinking-water sodium guidance if anyone follows a restricted diet."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking official water-quality reports and equipment manuals before investing in whole-home treatment hardware.",
+        "Using mild household vinegar solely on removable scaled aerators and rubber showerhead tips, rinsing thoroughly afterwards.",
+        "Including a three-valve bypass loop and proper drain air gap on professionally installed water softeners."
+      ],
+      "bad": [
+        "Buying uncertified clamp-on electronic or magnetic boxes promising to dissolve years of solid pipe scale overnight.",
+        "Soaking delicate plated faucets or internal thermostatic cartridges inside harsh industrial acid cleaners.",
+        "Routing a water softener drain hose straight down an unvented floor sewer pipe without an air gap."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Whole-home water softener placement with bypass protection",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "main",
+            "label": "Hard cold main supply",
+            "kind": "source"
+          },
+          {
+            "id": "sed",
+            "label": "Sediment pre-filter",
+            "kind": "part"
+          },
+          {
+            "id": "bypass",
+            "label": "Three-valve bypass loop",
+            "kind": "control"
+          },
+          {
+            "id": "soft",
+            "label": "Softener resin unit",
+            "kind": "part"
+          },
+          {
+            "id": "house",
+            "label": "Heater and home mixers",
+            "kind": "outlet"
+          },
+          {
+            "id": "garden",
+            "label": "Unsoftened garden/drink tap",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "main",
+            "to": "sed",
+            "kind": "water"
+          },
+          {
+            "from": "sed",
+            "to": "bypass",
+            "kind": "water"
+          },
+          {
+            "from": "bypass",
+            "to": "soft",
+            "kind": "water"
+          },
+          {
+            "from": "soft",
+            "to": "house",
+            "kind": "water"
+          },
+          {
+            "from": "bypass",
+            "to": "garden",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "bypass": "Allows isolating treatment during servicing.",
+          "garden": "Skips salt softening where not desired."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Ion-exchange softener",
+          "original": "Salt-regenerated water softener",
+          "meaning": "A resin tank system that exchanges dissolved calcium and magnesium for sodium or potassium ions to create genuinely soft water."
+        },
+        {
+          "term": "Scale conditioner",
+          "original": "Salt-free TAC conditioner",
+          "meaning": "A treatment medium altering mineral crystal shape so scale clings less inside pipes without removing total dissolved minerals."
+        },
+        {
+          "term": "Bypass loop",
+          "original": "Three-valve softener bypass",
+          "meaning": "An arrangement of shut-off valves letting water feed the house straight past a softener or filter during repairs."
+        },
+        {
+          "term": "Hardness report",
+          "original": "Water-quality analysis",
+          "meaning": "Utility or accredited lab data showing actual hardness, iron, sediment, and pH so equipment matches real water chemistry."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Calcium and magnesium scale forms fastest where hard water heats, drops pressure, or evaporates—insulating heaters and jamming cartridges.",
+    "Mild hardness is served well by gentle point-of-use descaling; severe whole-home scaling warrants checking utility reports before choosing softeners or conditioners.",
+    "Salt-based ion-exchange softeners truly soften water and need salt, bypass valves, and an air-gapped drain; salt-free conditioners alter crystal behaviour without lowering dissolved solids.",
+    "Never use industrial acids on plated taps or buy uncertified miracle gadgets without lab data and manual checks."
+  ],
+  "exercise": {
+    "title": "Build a household hard-water profile before choosing treatment",
+    "steps": [
+      "Walk through kitchen and bathrooms inspecting kettle base, showerhead nozzles, tap aerators, and glass doors visually for chalky white scale spots.",
+      "Check your local water utility website or latest bill notes to locate its public annual water-quality report (or list which lab parameters to ask for).",
+      "Look at your water-heater manual or saved booklets to confirm whether the maker mentions water hardness limits or treatment restrictions.",
+      "Write a concise recommendation note comparing whether routine point-of-use care suits your home or whether a professional treatment quote makes sense."
+    ],
+    "doneWhen": "You have logged visible scale hotspots, identified official water-quality data sources, checked appliance manual notes, and drafted a proportional care plan.",
+    "safety": [
+      "Do not handle strong chemical descalers or acid cleaners during this visual assessment exercise.",
+      "Verify dietary advice with a doctor if anyone in the household requires a low-sodium diet before considering a sodium-exchange softener.",
+      "Confirm local drainage rules and air-gap requirements with a licensed plumber before installing any whole-home treatment unit."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does hard-water limescale build up far faster inside water heaters and showerheads than inside cool untouched supply pipes?",
+      "options": [
+        "Heating, pressure drops, and evaporation push dissolved minerals out as crust",
+        "Hot water picks up extra calcium from the heater's own tank",
+        "Cold pipes are smoother inside, so scale cannot stick to them",
+        "Showerheads are made from special metals that attract the dissolved minerals in water"
+      ],
+      "answer": 0,
+      "explanation": "Calcium and magnesium stay dissolved easily in cool pressurised water, but precipitate rapidly when warmed or evaporated."
+    },
+    {
+      "id": "q2",
+      "question": "How does a salt-free scale conditioner differ from a traditional salt-regenerated ion-exchange water softener?",
+      "options": [
+        "Conditioners completely sterilise bacteria without changing mineral shape",
+        "Softeners work solely on cold taps and leave hot-water tanks untreated",
+        "Softeners swap hardness ions chemically; conditioners leave solids dissolved",
+        "Conditioners require weekly bags of industrial rock salt and sewer drains"
+      ],
+      "answer": 2,
+      "explanation": "Ion-exchange removes hardness ions and replaces them with sodium/potassium; salt-free conditioners alter crystal behaviour without lowering dissolved solids."
+    },
+    {
+      "id": "q3",
+      "question": "What should a homeowner obtain FIRST before spending money on whole-home water-treatment equipment?",
+      "options": [
+        "A quote for the largest softener the supplier sells",
+        "An official utility water-quality report or accredited lab water analysis",
+        "Advice from a neighbour whose softener works well",
+        "Extra magnetic clamps copied from a glossy online advertisement brochure"
+      ],
+      "answer": 1,
+      "explanation": "Accurate hardness, iron, silt, and pH data match equipment to real supply problems and prevent paying for unsuitable hardware."
+    },
+    {
+      "id": "q4",
+      "question": "Why does a whole-home water softener include a three-valve bypass loop on its wall piping?",
+      "options": [
+        "To let the softener regenerate faster by doubling the flow through its resin",
+        "To send softened water only to the hot side of the house",
+        "To drain the brine tank straight into the garden",
+        "To keep household water supplied while isolating the softener for service"
+      ],
+      "answer": 3,
+      "explanation": "A bypass loop sends mains water cleanly past the softener whenever the unit needs maintenance, replacement, or emergency shutdown."
+    },
+    {
+      "id": "q5",
+      "question": "Why should homeowners avoid pouring strong industrial acids onto scaled chrome mixers and brass valve seats?",
+      "options": [
+        "Nothing; strong acid works fastest and rinses off completely with plain water",
+        "Acids are fine on chrome but must be kept off plastic parts",
+        "Strong acids strip plating, etch brass, ruin seals, and cause severe burns",
+        "Acids only fail because the scale comes back within days"
+      ],
+      "answer": 2,
+      "explanation": "Aggressive acids corrode delicate finishes, rubber O-rings, and valve seats quickly and pose serious skin and eye hazards."
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "minutes": 18,
+  "recap": "In the hand tools lesson, you learned to match socket and Torx profiles to avoid rounding bolts. In the factory manuals lesson, you saw why single-use fastener notices and exact torque units protect aluminium castings and safety-critical joints. Now you will interpret metric and imperial bolt strength markings, recognise torque-to-yield fasteners, and understand how clean threads, lubricants, and calibrated wrenches control clamping force.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A bolt does not hold two parts together like a glued dowel—it acts like an immensely stiff microscopic spring stretched tightly inside its threads. Stretch it too little and vibration works the joint loose; stretch it too far and the steel weakens permanently or snaps in half. Understanding strength grades, single-use stretch bolts, and thread friction keeps critical joints reliable without snapping fasteners.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Interpreting metric and imperial bolt strength markings and torque-to-yield bolts",
+      "body": "Two bolts of identical diameter and thread pitch can have completely different strength ratings—so replacing a suspension bolt from a hardware bin risks catastrophic failure. Metric strength classes are stamped directly onto hex bolt heads as two numbers separated by a dot; higher numbers mean higher tensile strength. Imperial grade bolts show raised radial tick marks on the head instead—more radial lines denote stronger alloy steel.\n\nAlways match or exceed the exact factory specification—never swap a weaker class into a brake caliper, wheel hub, or subframe bracket. Watch even more closely for torque-to-yield (TTY) fasteners, common on cylinder heads, crankshaft pulleys, flywheel bolts, and some suspension clamps. Unlike standard bolts that stay elastic and return when loosened, TTY bolts are intentionally tightened past their elastic limit by an angle step so they stretch permanently for ultra-even clamping. Reusing a stretched TTY bolt leaves weak clamping force or snaps it cleanly inside the block."
+    },
+    {
+      "type": "text",
+      "heading": "How thread cleanliness, lubricants, and calibrated wrenches affect clamping force",
+      "body": "Tightening torque does NOT measure clamping force directly—most of your turning effort goes into overcoming friction under the bolt head and between mating threads. That is why thread condition changes real clamping force dramatically. Gritty rust, chipped paint, or dried threadlocker raises friction so a torque wrench clicks early—leaving the joint dangerously under-clamped.\n\nConversely, slathering oil or anti-seize onto threads specified as DRY removes friction so deeply that reaching the factory click-wrench number over-stretches and snaps the bolt or strips soft aluminium threads. Follow the manual strictly: clean blind bolt holes free of trapped oil or coolant (liquid locked underneath a bolt can crack an engine block hydraulically!), apply lubricant ONLY when instructed, pull torque wrenches smoothly with one hand from the marked grip handle, and unwind adjustable spring-type wrenches back down toward their minimum scale after use to preserve calibration."
+    },
+    {
+      "type": "diagram",
+      "heading": "How friction and stretch govern true fastener clamping force",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "grade",
+            "label": "Match bolt grade & TTY rule",
+            "kind": "source"
+          },
+          {
+            "id": "clean",
+            "label": "Clean dry hole (no trapped oil)",
+            "kind": "part"
+          },
+          {
+            "id": "fric",
+            "label": "Verify dry vs oiled spec",
+            "kind": "control"
+          },
+          {
+            "id": "tool",
+            "label": "Calibrated wrench, smooth pull",
+            "kind": "part"
+          },
+          {
+            "id": "clamp",
+            "label": "Accurate clamping force",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "grade",
+            "to": "clean",
+            "label": "Correct steel",
+            "kind": "mechanical"
+          },
+          {
+            "from": "clean",
+            "to": "fric",
+            "label": "Predictable",
+            "kind": "signal"
+          },
+          {
+            "from": "fric",
+            "to": "tool",
+            "label": "Right torque",
+            "kind": "mechanical"
+          },
+          {
+            "from": "tool",
+            "to": "clamp",
+            "label": "No snap",
+            "kind": "mechanical"
+          }
+        ],
+        "notes": {
+          "grade": "Never fit soft hardware-bin bolts into safety joints.",
+          "clean": "Liquid at the bottom of blind holes can crack castings.",
+          "fric": "Oiling a dry-spec bolt over-stretches it dramatically.",
+          "tool": "Unwind spring-type wrenches after use to protect accuracy.",
+          "clamp": "Apply the manual's staged torque and angle steps in order."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Disciplined fastener preparation and tightening check",
+      "items": [
+        "Confirm bolt head grade markings (metric dotted class or imperial radial lines) and replace any torque-to-yield or self-locking fastener marked single-use in the manual.",
+        "Clean dirt, old threadlocker flakes, and corrosion from both male threads and female blind holes—confirming zero trapped oil or coolant sits at the bottom.",
+        "Check whether the factory specification states dry threads, lightly oiled threads, or specific fresh threadlocker, never adding anti-seize blindly.",
+        "Start every bolt cleanly by fingers first to prevent cross-threading, then snug fasteners gradually in the manual's crisscross or spiral sequence.",
+        "Complete final torque with a calibrated wrench pulled smoothly from its handle grip (plus an angle gauge if specified), and reset adjustable wrenches back to minimum afterwards."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close macro daylight photo on a plain grey cloth showing three clean steel automotive hex bolt heads side by side: two with differing raised embossed patterns and one slender waisted torque-to-yield bolt lying flat beside them, crisp light, markings blurred out.",
+            "alt": "Assorted steel automotive bolts showing a slender-waisted stretch bolt."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium workshop view of a gloved hand pulling a calibrated click-type torque wrench steadily by its marked grip handle on a clean bench test fixture beside a dial angle gauge, safety glasses worn, plain unmarked dial.",
+            "alt": "Technician pulling a calibrated torque wrench properly by its grip handle."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Avoiding hydraulic crack damage inside blind holes",
+      "picture": {
+        "brief": "Close side-view cutaway illustration on a neutral light backdrop showing a clean threaded hole in aluminium metal with a small dark puddle of liquid trapped at the very bottom beneath an advancing steel bolt tip, neat minimal visual, no hands.",
+        "alt": "Cutaway showing liquid trapped inside a blind threaded bolt hole."
+      },
+      "caption": "Trapped oil or coolant inside a blind hole cannot compress; tightening a bolt on top creates intense hydraulic pressure that can split engine castings."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Matching exact metric strength class or imperial radial grade markings on safety-critical bolts.",
+        "Replacing single-use torque-to-yield fasteners every single time they are loosened.",
+        "Cleaning threads and blind holes thoroughly and checking dry-versus-oiled manual notes.",
+        "Pulling a calibrated wrench smoothly from the handle grip and unwinding it after use."
+      ],
+      "bad": [
+        "Grabbing an unmarked soft hardware-store bolt for a brake caliper or suspension arm.",
+        "Slathering anti-seize or grease onto wheel studs or bolts specified to be installed dry.",
+        "Using a long cheater pipe over a torque wrench or double-clicking it hard to be extra sure.",
+        "Storing an adjustable spring torque wrench wound up tightly at a high setting."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Substituting lower-grade fasteners on wheels, brakes, steering, or suspension—or reusing stretched torque-to-yield bolts—can cause sudden catastrophic mechanical failure on the road. If a critical thread strips inside an aluminium casting, stop and seek professional thread-insert repair rather than forcing a larger bolt blindly."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Torque-to-yield bolt",
+          "original": "TTY / Stretch bolt",
+          "meaning": "A single-use bolt engineered to be tightened slightly beyond its elastic limit into permanent stretch for uniform clamping force."
+        },
+        {
+          "term": "Bolt strength class",
+          "original": "Metric property class / Imperial grade",
+          "meaning": "Raised markings on a bolt head identifying its steel alloy strength; safety joints demand the exact factory rating or approved equivalent."
+        },
+        {
+          "term": "Clamping force",
+          "original": "Bolt preload / tension",
+          "meaning": "The true squeezing force created by stretching a bolt slightly inside its threads, strongly influenced by friction."
+        },
+        {
+          "term": "Hydrolocking a blind hole",
+          "original": "Fluid-locked threaded hole",
+          "meaning": "Severe casting fracture risk caused by tightening a bolt into a closed-bottom hole containing trapped oil or coolant."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always match bolt strength grades on automotive joints and never substitute unmarked hardware-bin bolts into safety-critical parts.",
+    "Torque-to-yield bolts stretch permanently on installation and must be replaced every time they are loosened.",
+    "Oiling a dry-spec bolt dramatically increases clamping force and risks snapping it, while dirty rusty threads cause false early clicks.",
+    "Clean liquid out of blind holes before assembly, pull calibrated torque wrenches smoothly from the grip, and store spring wrenches unwound."
+  ],
+  "exercise": {
+    "title": "Rehearse fastener-grade sorting and torque-wrench habits",
+    "steps": [
+      "Sit at a clean workbench or table and write a concise reference card comparing how metric property classes and imperial radial-line grades are marked on hex heads (without quoting torque values).",
+      "Write down three automotive locations where single-use torque-to-yield bolts are commonly used (for example, cylinder heads, harmonic balancers, and some axle/subframe joints).",
+      "If you own a torque wrench, practise checking its grip handle position and storage reset habit on the table (unwound toward minimum) without tightening vehicle bolts.",
+      "Explain in three sentences why putting anti-seize on dry-spec bolts and ignoring coolant inside a blind bolt hole both ruin expensive castings."
+    ],
+    "doneWhen": "Your marking card, TTY location list, wrench habit note, and friction/hydrolock explanation are complete.",
+    "safety": [
+      "Keep this exercise entirely on the tabletop and notebook—do not loosen suspension, wheel, brake, or engine-head bolts for practice.",
+      "Have stripped aluminium threads repaired properly by an equipped machine shop or qualified mechanic."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does coating a dry-specified bolt or wheel stud with grease or anti-seize create a serious safety risk when tightening to the manual's torque setting?",
+      "options": [
+        "Lower friction over-stretches the bolt dangerously",
+        "Grease lets the bolt work loose from vibration",
+        "Lubricant makes the wrench click far too early",
+        "Grease washes off and leaves the threads dry anyway"
+      ],
+      "answer": 0,
+      "explanation": "Most torque effort overcomes friction; cutting friction with oil makes the same wrench reading dramatically over-stretch and potentially snap the bolt."
+    },
+    {
+      "id": "q2",
+      "question": "Why must torque-to-yield (TTY) cylinder-head or crankshaft bolts NEVER be reused after removal?",
+      "options": [
+        "Engine heat makes them brittle over time",
+        "They stretch for good past their elastic limit",
+        "Their heads round off once they are loosened",
+        "They shrink slightly as the engine cools down"
+      ],
+      "answer": 1,
+      "explanation": "Once a TTY bolt yields past its elastic limit, it loses predictable spring tension and risks snapping or under-clamping on reuse."
+    },
+    {
+      "id": "q3",
+      "question": "What happens if oil or coolant remains pooled at the bottom of a blind threaded engine-block hole while tightening a head bolt?",
+      "options": [
+        "Oil makes the bolt read tight too early",
+        "The liquid seals the threads and stops leaks",
+        "Trapped liquid resists squeezing and cracks metal",
+        "The liquid simply squeezes out past the threads"
+      ],
+      "answer": 2,
+      "explanation": "Liquids cannot compress; forcing a bolt down onto trapped fluid creates extreme hydraulic pressure that splits cast iron or aluminium."
+    },
+    {
+      "id": "q4",
+      "question": "What happens if you install a soft unmarked hardware-store bolt into a suspension control arm or brake caliper bracket?",
+      "options": [
+        "It works if it is the same size and thread",
+        "It only rusts faster than the original bolt",
+        "It needs less torque but holds just as well",
+        "Weaker steel can bend, stretch, or shear"
+      ],
+      "answer": 3,
+      "explanation": "Safety-critical chassis joints depend on rated alloy steel matching exact metric property class or imperial grade markings."
+    },
+    {
+      "id": "q5",
+      "question": "How should an adjustable click-type torque wrench be stored after finishing work to protect its calibration accuracy?",
+      "options": [
+        "Left at the last setting used, ready for next time",
+        "Unwound down to lowest scale inside its case",
+        "Set to the middle of its scale to balance it",
+        "Wound right past the lowest marked number"
+      ],
+      "answer": 1,
+      "explanation": "Leaving an internal spring compressed under high tension weakens it over time, drifting torque readings out of calibration."
+    }
+  ]
+}

@@ -111,6 +111,21 @@ ok "report-only: GitHub worker job runs nothing and passes the work on" 'grep -q
 ok "report-only: collect brings back findings, ready for review" '$W collect demo 11-k && grep -q "STATUS=\"review\"" projects/demo/tasks/11-k/state && [ -s projects/demo/tasks/11-k/round-1/FINDINGS.md ] && grep -q "^RESULT: PASSED" projects/demo/tasks/11-k/round-1/PRECHECK.md'
 echo '{}' > .claude/settings.json; git add .claude/settings.json; git commit -qm settings
 ok "report-only: the cloud reviewer gets the lesson tester's findings" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "LESSON TESTER" <<< "$out" && ! grep -q "SENIOR TESTER" <<< "$out"'
+# The owner's rule of 20 December 2026: after a fresh tester pass that added only tests, GitHub ran only a quick check,
+# so the review request tells the review to run the full checks once before it approves.
+cp projects/demo/tasks/11-k/SENIOR-TESTER "$T/st.bak"; cp projects/demo/tasks/11-k/round-1/PRECHECK.md "$T/pc.bak"
+echo opencode-go/deepseek-v4.1-flash > projects/demo/tasks/11-k/SENIOR-TESTER
+printf '# Automatic checks, round 1\n\nQUICK CHECK AFTER THE FRESH PASS (the owner'"'"'s rule, 20 December 2026): x\n\nRESULT: PASSED\n' > projects/demo/tasks/11-k/round-1/PRECHECK.md
+ok "fresh pass quick check: the review is told to run the full checks once" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "FULL CHECKS BEFORE YOU APPROVE" <<< "$out" && grep -q "after the full checks named above" <<< "$out" && ! grep -q "Do not run the checks again" <<< "$out"'
+cp "$T/pc.bak" projects/demo/tasks/11-k/round-1/PRECHECK.md
+ok "a full GitHub run keeps the review's old wording" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "Do not run the checks again unless you change code" <<< "$out" && grep -q "without re-running the checks" <<< "$out" && ! grep -q "FULL CHECKS BEFORE YOU APPROVE" <<< "$out"'
+# The owner's rule of 20 December 2026: the review of an app task fixes its own findings; OLD-REVIEW-FLOW keeps the old flow.
+ok "app task: the reviewer is told to fix its own findings and run the full checks once" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "^5\. REVIEWER FIXES ITS OWN FINDINGS" <<< "$out" && grep -q "fix what you find yourself" <<< "$out" && grep -q "run the FULL checks once" <<< "$out" && ! grep -q "use VERDICT: CHANGES REQUIRED and turn each" <<< "$out"'
+touch projects/demo/tasks/11-k/OLD-REVIEW-FLOW
+ok "app task with OLD-REVIEW-FLOW: the review still hands larger problems to the fixer" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "use VERDICT: CHANGES REQUIRED and turn each" <<< "$out" && ! grep -q "REVIEWER FIXES ITS OWN" <<< "$out"'
+rm projects/demo/tasks/11-k/OLD-REVIEW-FLOW
+cp "$T/st.bak" projects/demo/tasks/11-k/SENIOR-TESTER
+ok "report-only lesson: no self-fix wording (lessons keep their own flow)" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; ! grep -q "REVIEWER FIXES ITS OWN" <<< "$out" && ! grep -q "LEAN RE-REVIEW" <<< "$out"'
 # Records on GitHub: a fresh copy of main (as on GitHub's machine) receives the review and approves, with no computer.
 rv="$T/.wt/rv"; git clone -q --branch cloud/demo/11-k/r1/records "$T/.wt/remote.git" "$rv" 2>/dev/null
 ( cd "$rv" && printf 'ok\n\nVERDICT: APPROVED\n' > projects/demo/tasks/11-k/round-1/REVIEW.md && git add -A && git commit -qm review && git push -q origin HEAD:refs/heads/cloud/demo/11-k/r1/review ) >/dev/null 2>&1
@@ -203,12 +218,75 @@ printf '{"url": "https://emergency-source.invalid/page"}\n' > "$sl/p/content/saf
 no "habits: safety-links fails on a safety link that does not open" 'node scripts/habit-checks.mjs safety-links "$sl/p" > "$sl/out" 2>&1'
 ok "habits: the dead safety link is named" 'grep -q "^habit: content/safety/e.json:1: https://emergency-source.invalid/page does not open" "$sl/out"'
 
+# Checks after a fresh tester pass (the owner's rule, 20 December 2026): quick when the diff holds test files only.
+ck="$T/.wt/ck"; pp=projects/demo/product; tf="$pp/tests/unit/senior/09-i"; mkdir -p "$ck"
+( cd "$ck" && git init -q && mkdir -p $pp/src $tf $pp/tests/unit/stubs && echo a > $pp/src/a.ts && echo 'it("a",()=>{})' > $tf/a.test.ts &&
+  git add -A && git commit -qm base && git tag base &&
+  mkdir .handoff && printf 'P=demo\nT=09-i\nROUND=1\nPRODUCT=projects/demo/product\nWORKER=done\nPHASE=fresh\n' > .handoff/job.env &&
+  git add -A && git commit -qm start && git tag fresh && sed -i '/^PHASE=/d' .handoff/job.env && git commit -qam plain && git tag plain
+  mk() { git checkout -q base && eval "$2" && git add -A && git commit -q --allow-empty -m "$1" && git tag "$1"; }
+  mk tests "echo 'it(\"b\",()=>{})' > $tf/fresh-b.test.ts && echo 'it(\"a2\",()=>{})' >> $tf/a.test.ts"
+  mk src "echo 'it(\"b\",()=>{})' > $tf/fresh-b.test.ts && echo b >> $pp/src/a.ts"
+  mk e2e "mkdir -p $pp/tests/e2e && echo x > $pp/tests/e2e/fresh-c.spec.ts"
+  mk helper "echo x > $tf/helpers.ts && echo 'it(\"d\",()=>{})' > $tf/fresh-d.test.ts"
+  mk shared "echo x > $pp/tests/unit/stubs/shared.ts && echo 'it(\"d\",()=>{})' > $tf/fresh-d.test.ts"
+  mk deleted "git rm -q $tf/a.test.ts"
+  mk none "true" ) >/dev/null 2>&1
+kind() { bash scripts/github-round.sh checks-kind "$ck" "$(git -C "$ck" rev-parse "$1")" "$(git -C "$ck" rev-parse "$2")" "${3:-success}"; }
+ok "fresh checks: tests only means quick, with every added or changed test" 'o="$(kind fresh tests)"; grep -qx kind=quick <<< "$o" && grep -qx "unit=tests/unit/senior/09-i/a.test.ts tests/unit/senior/09-i/fresh-b.test.ts" <<< "$o" && grep -qx e2e= <<< "$o"'
+ok "fresh checks: a changed app file means the full checks" 'o="$(kind fresh src)"; grep -qx kind=full <<< "$o" && grep -q "not a test file: projects/demo/product/src/a.ts" <<< "$o"'
+ok "fresh checks: browser tests go to the browser list" 'o="$(kind fresh e2e)"; grep -qx kind=quick <<< "$o" && grep -qx "e2e=tests/e2e/fresh-c.spec.ts" <<< "$o" && grep -qx unit= <<< "$o"'
+ok "fresh checks: a helper in the tester folder runs all its tests" 'o="$(kind fresh helper)"; grep -qx kind=quick <<< "$o" && grep -qx "unit=tests/unit/senior/09-i/" <<< "$o"'
+ok "fresh checks: a shared test helper outside its folder means the full checks" 'grep -qx kind=full <<< "$(kind fresh shared)"'
+ok "fresh checks: a deleted test means the full checks" 'grep -qx kind=full <<< "$(kind fresh deleted)"'
+ok "fresh checks: no new tests is a quick typecheck and lint" 'o="$(kind fresh none)"; grep -qx kind=quick <<< "$o" && grep -qx unit= <<< "$o" && grep -qx e2e= <<< "$o"'
+ok "fresh checks: not a fresh pass means the full checks" 'grep -qx "reason=not a fresh tester pass" <<< "$(kind plain tests)"'
+ok "fresh checks: a tester that did not finish means the full checks" 'grep -qx kind=full <<< "$(kind fresh tests failure)"'
+# The quick run itself: typecheck, lint and only the named tests; no build, no other tests.
+qc="$T/.wt/qc"; mkdir -p "$qc/projects/demo/product/node_modules" "$qc/bin"; qp="$qc/projects/demo/product"
+printf 'echo "$*" >> "$(dirname "$0")/ran.log"\n' > "$qp/log.sh"; echo 'export default {}' > "$qp/playwright.config.ts"
+echo '{"scripts":{"typecheck":"sh log.sh typecheck","lint":"sh log.sh lint","test":"sh log.sh test","build":"sh log.sh build","e2e":"sh log.sh e2e"}}' > "$qp/package.json"
+printf '#!/bin/sh\necho "npx $*" >> ran.log\n' > "$qc/bin/npx"; chmod +x "$qc/bin/npx"
+qrun() { rm -f "$qp/ran.log"; rm -rf "$qc/out"; PATH="$qc/bin:$PATH" WF_SKIP_INSTALL=1 WF_E2E=1 "$@" bash scripts/wf.sh ci-checks "$qp" "$qc/out" 1 >/dev/null 2>&1; }
+ok "fresh checks: the quick run is typecheck, lint and only the named tests" 'qrun env WF_QUICK_AFTER_FRESH=1 WF_QUICK_TESTS="tests/unit/x.test.ts" WF_QUICK_E2E="tests/e2e/y.spec.ts"; [ "$(cat "$qp/ran.log")" = "typecheck
+lint
+test tests/unit/x.test.ts
+npx playwright test -c .wf-e2e.config.ts tests/e2e/y.spec.ts" ] && grep -q "^QUICK CHECK AFTER THE FRESH PASS" "$qc/out/PRECHECK.md" && grep -qx "RESULT: PASSED" "$qc/out/PRECHECK.md"'
+ok "fresh checks: with no new tests the quick run is typecheck and lint" 'qrun env WF_QUICK_AFTER_FRESH=1; [ "$(cat "$qp/ran.log")" = "typecheck
+lint" ]'
+ok "fresh checks: otherwise the full checks with every browser test, as before" 'qrun env; [ "$(cat "$qp/ran.log")" = "typecheck
+lint
+test
+build
+npx playwright test -c .wf-e2e.config.ts" ] && ! grep -q "^QUICK CHECK" "$qc/out/PRECHECK.md"'
+ok "fresh checks: the workflow runs the quick checks only when chosen, and the full ones otherwise or after a failure" 'w=.github/workflows/opencode-round.yml; grep -q "if: steps.kind.outputs.kind == '"'"'quick'"'"'" $w && grep -q "if: steps.kind.outputs.kind != '"'"'quick'"'"' || steps.quick.outputs.passed != '"'"'yes'"'"'" $w && grep -q "checks-kind" $w'
+ok "fresh checks: the cost log names which checks ran" 'python3 -c "import sys; sys.path.insert(0, \"scripts\"); import costs as c; q=\"Quick checks (the fresh pass added only tests)\"; f=\"Run the product'"'"'s checks\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"success\"}, {\"name\": f, \"conclusion\": \"skipped\"}]) == \"quick\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"failure\"}, {\"name\": f, \"conclusion\": \"success\"}]) == \"quick, then full\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"skipped\"}, {\"name\": f, \"conclusion\": \"success\"}]) == \"full\"; assert c.checks_variant([]) == \"full\"" && grep -q "name: Quick checks (the fresh pass added only tests)" .github/workflows/opencode-round.yml && grep -q "name: Run the product'"'"'s checks" .github/workflows/opencode-round.yml'
+
+# A review that fixed its own findings with a larger fix: the fix becomes a BY-REVIEWER round (Opus fix 1) for a lean
+# re-review, and its cost stays on the review's row (the owner's rule of 20 December 2026).
+task 12-l MODE-PLAIN; $W work demo 12-l >/dev/null 2>&1
+wt=.wt/demo-12-l; echo new > $wt/projects/demo/product/new-file.txt; git -C $wt add -A
+git -C $wt commit -qm "reviewer fix
+- npm run check: passed
+Run usage: model=x tokens_in=1 tokens_out=1"; fx="$(git -C $wt rev-parse HEAD)"; git -C $wt reset -q --hard HEAD^
+git update-ref refs/reviewer-fixes/demo/12-l "$fx"
+printf 'Reviewer fix commit: %s\n\nRun usage: model=claude-opus-5-5 tokens_in=9 tokens_out=9 minutes=3\n\nVERDICT: APPROVED\n' "$fx" > projects/demo/tasks/12-l/round-1/REVIEW.md
+ok "own larger fix: becomes round 2 by the reviewer, waiting for a review" '$W verdict demo 12-l; grep -q "STATUS=\"review\"" projects/demo/tasks/12-l/state && grep -q "^ROUND=2" projects/demo/tasks/12-l/state && test -f projects/demo/tasks/12-l/round-2/BY-REVIEWER'
+ok "own larger fix: logged as the review's own fix, with its commit message for the lean re-review" 'r=projects/demo/tasks/12-l/round-2; grep -q "the review'"'"'s own fix" $r/RUN.log && ! grep -q "^Run usage" $r/RUN.log && grep -q "^## Fix commit message" $r/REPORT.md && grep -q "npm run check: passed" $r/REPORT.md'
+git init -q --bare "$T/.wt/remote2.git" && git remote add origin "$T/.wt/remote2.git"   # send uploads; main's remote is gone by now
+ok "own larger fix: the next review is a lean re-review of the fix" 'out="$(bash scripts/cloud-review.sh send demo 12-l)"; grep -q "LEAN RE-REVIEW" <<< "$out" && grep -q "git diff $(git rev-parse --short "$fx^") HEAD" <<< "$out" && ! grep -q "REVIEWER FIXES ITS OWN" <<< "$out"'
+git remote remove origin
+ok "own larger fix: the cost log shows it with no tokens of its own" 'python3 scripts/costs.py projects/demo >/dev/null && grep "^12-l,2," projects/demo/COSTS.csv | grep -q "Opus reviewer'"'"'s own fix"'
+
 # The change-log check of the remote Gemini agent's pull requests (its own throwaway repository).
 ok "change log: scripts/change-log-check.test.sh passes" 'bash scripts/change-log-check.test.sh > "$T/clc.out" 2>&1 || { cat "$T/clc.out" >&2; false; }'
 # The DeepSeek lesson tester on the agent's lesson pull requests: fork code never runs where the key is.
 ok "agent lesson tester: its OpenCode settings deny by default, with no formatters or language servers" 'c=scripts/workers/opencode-agent-tester.json; grep -q "\"formatter\": false" $c && grep -q "\"lsp\": false" $c && grep -q "^    \"\*\": \"deny\"" $c && grep -q "\"external_directory\": \"deny\"" $c && ! grep -q "\"bash\": \"allow\"" $c'
 ok "agent lesson tester: scripts/agent-lesson-tester.test.sh passes" 'bash scripts/agent-lesson-tester.test.sh > "$T/alt.out" 2>&1 || { cat "$T/alt.out" >&2; false; }'
-ok "agent lesson tester: never checks out or runs the pull request's code" 'w=.github/workflows/agent-lesson-tester.yml; grep -q "pull_request_target:" $w && ! grep -qE "head\.(sha|ref) }}|github\.head_ref|npm (ci|run)" $w && [ "$(grep -c "ref: main" $w)" = 3 ] && [ "$(grep -c "secrets\." $w)" = 3 ]'
+ok "agent lesson tester: never checks out or runs the pull request's code" 'w=.github/workflows/agent-lesson-tester.yml; grep -q "workflow_dispatch:" $w && ! grep -qE "head\.(sha|ref) }}|github\.head_ref|npm (ci|run)" $w && [ "$(grep -c "ref: main" $w)" = 3 ] && [ "$(grep -c "secrets\." $w)" = 3 ]'
+ok "agent lesson tester: a commit tested with a verdict is not tested again, whatever OpenCode's exit code" 'grep -qF "exit=[0-9]* verdict=\\(PASS\\|FAIL\\)\$" .github/workflows/agent-lesson-tester.yml'
+# Every bash step of every workflow parses (a stray quote once stopped a step halfway on GitHub, 20 December 2026).
+ok "workflows: every bash step has valid shell syntax" 'python3 -I scripts/check-workflow-scripts.py . > "$T/wfs.out" 2>&1 || { cat "$T/wfs.out" >&2; false; }'
 
 echo; echo "$pass passed, $fail failed"; [ "$fail" -gt 0 ] && { cat projects/demo/STATUS.md; git log --oneline | head -40; git status --short; }
 [ "$fail" -eq 0 ]

@@ -1,0 +1,223 @@
+{
+  "minutes": 16,
+  "recap": "In the factory manuals lesson, you learned to match procedures strictly to VIN and build-date variants and obey every warning icon before starting work. Modern cabin interiors conceal explosive safety components right behind ordinary plastic trim. Now you will recognise yellow SRS airbag wiring and pyrotechnic inflator hazards—and explain why every SRS fault belongs solely to trained technicians following factory procedures.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Behind steering-wheel pads, passenger dashes, seat bolsters, roof pillars, and seatbelt retractors sit compact pyrotechnic gas generators designed to fire with explosive speed in a collision. That lifesaving power turns dangerous during careless interior cleaning, stereo fitting, or seat-wiring checks: a static spark or wrong multimeter probe can trigger an airbag instantaneously. Recognising yellow SRS markings protects anyone working inside a cabin.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Recognising yellow SRS wiring and pyrotechnic inflator hazards inside the cabin",
+      "body": "Supplemental Restraint System (SRS) components are identified universally by bright yellow wire looms, yellow locking connectors, and embossed 'SRS' or 'AIRBAG' lettering on steering hubs, dashboard panels, door pillars, roof headliners, and front seat sides. Beneath carpets or seat rails, yellow harnesses link impact sensors, seatbelt pyrotechnic pretensioners, and the central airbag control module.\n\nEach inflator unit holds a small solid-propellant explosive charge engineered to inflate an airbag cushion or snap a seatbelt tight in milliseconds. Always keep sharp trim tools, heavy vacuum nozzles, water sprays, and metallic seat accessories clear of side-airbag stitching and yellow plugs. Do not fit thick unapproved seat covers over side-airbag seams or bolt aftermarket screens across passenger airbag deployment zones on the dash."
+    },
+    {
+      "type": "text",
+      "heading": "Why SRS faults require manufacturer procedures and trained technicians",
+      "body": "Because an airbag control module contains backup capacitors engineered to keep firing power alive briefly even if a crash snaps the battery lead, simply unplugging a car battery casually does NOT guarantee safety. Certified technicians follow strict factory isolation sequences, mandatory discharge wait periods, anti-static handling rules, and approved diagnostic scan tools—never probing yellow terminals with continuity meters or test lamps whose tiny current can detonate a squib.\n\nAn illuminated SRS or airbag warning lamp means the entire restraint network—or a specific sensor/clock-spring—may fail to protect occupants in a crash, OR behave unpredictably. Never try clearing an SRS alert casually, pulling under-seat yellow plugs, or installing resistor bypass plugs. Refer every SRS warning, seat-frame repair, steering clock-spring fault, or crash-history check directly to a certified workshop."
+    },
+    {
+      "type": "diagram",
+      "heading": "Common SRS airbag and pretensioner hazard zones in a cabin",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          {
+            "id": "wheel",
+            "label": "Steering wheel & clock-spring",
+            "shape": "ring",
+            "note": "Keep face clear; never shift wheel spline"
+          },
+          {
+            "id": "dash",
+            "label": "Passenger dash & knee pads",
+            "shape": "box",
+            "note": "Keep mounts and loose objects off zone"
+          },
+          {
+            "id": "seat",
+            "label": "Seat sides & yellow floor plugs",
+            "shape": "box",
+            "note": "Do not probe yellow looms or cover seams"
+          },
+          {
+            "id": "pillar",
+            "label": "Roof pillars & pretensioners",
+            "shape": "cylinder",
+            "note": "Explosive gas charges behind trim panels"
+          }
+        ],
+        "notes": {
+          "wheel": "Clock-spring ribbon links steering airbag to column.",
+          "dash": "Unsecured items become projectiles on deployment.",
+          "seat": "Avoid soaking under-seat wiring while shampooing.",
+          "pillar": "Trained technicians follow strict factory wait rules."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe owner response when noticing SRS markings or warnings",
+      "items": [
+        "Note embossed airbag markings along steering hubs, dash panels, roof pillars, and seat bolsters whenever fitting mats, covers, or dashboard phone holders.",
+        "Keep under-seat yellow connectors dry and completely undisturbed during routine vacuuming or cabin cleaning.",
+        "Stop immediately if you spot a frayed yellow cable, loose connector latch, or illuminated amber/red SRS warning lamp on the instrument cluster.",
+        "Record when the SRS lamp appeared (for example, after sliding a seat forward or hitting a bump) without probing or unplugging anything.",
+        "Book a certified automotive technician to diagnose the restraint system using manufacturer-approved isolation, discharge waits, and scan-tool procedures."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close daylight interior photo beneath a parked front passenger car seat showing a bright yellow corrugated loom and locked yellow electrical plug clipped cleanly along the dark metal seat frame, dry clean carpet, empty hands kept well back.",
+            "alt": "Bright yellow SRS electrical plug clipped beneath a front passenger seat."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium daylight workshop view beside an open passenger car door showing a qualified technician wearing safety glasses holding a diagnostic tablet well outside the cabin steering-wheel zone while reading notes calmly.",
+            "alt": "Certified technician preparing SRS diagnostic review safely clear of the wheel."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Keeping seat covers and dash mounts off deployment zones",
+      "picture": {
+        "brief": "Side-angle daylight view of a modern front car seat outer bolster showing smooth factory upholstery stitching along the side panel free of aftermarket covers or thick straps, clean tidy cabin interior, no hands.",
+        "alt": "Clean factory front seat side bolster kept clear of thick aftermarket covers."
+      },
+      "caption": "Aftermarket seat covers or heavy straps draped across side-airbag seams can block or redirect deployment away from the occupant during a crash."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keeping dashboard accessories and phone mounts well clear of passenger airbag door lines.",
+        "Leaving bright yellow under-seat connectors dry and undisturbed during cabin cleaning.",
+        "Reporting any persistent SRS warning lamp straight to a certified automotive technician.",
+        "Choosing only airbag-certified seat covers matching the vehicle's exact side-bolster seams."
+      ],
+      "bad": [
+        "Probing a yellow SRS connector with a continuity meter or test lamp to chase a fault light.",
+        "Fitting thick generic seat covers tightly over side-airbag seams on front seat backs.",
+        "Sticking resistor bypass plugs into yellow looms to hide an airbag dashboard warning.",
+        "Assuming unplugging the battery briefly makes an airbag module instantly safe to handle."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Airbag modules and seatbelt pretensioners contain explosive pyrotechnic charges capable of causing fatal head, neck, or eye injury if triggered accidentally—and backup capacitors keep circuits armed briefly after battery shutoff. NEVER probe, open, unplug, cover, or bypass yellow SRS wiring or inflator modules. Leave all SRS diagnosis and repair strictly to trained technicians."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Pyrotechnic pretensioner",
+          "original": "Explosive seatbelt pretensioner",
+          "meaning": "A small explosive unit inside a seatbelt retractor or buckle that tightens webbing instantly during a collision."
+        },
+        {
+          "term": "Backup capacitor",
+          "original": "SRS deployment reserve capacitor",
+          "meaning": "Internal energy storage keeping airbag deployment power alive briefly if crash impact cuts off battery cables."
+        },
+        {
+          "term": "Clock-spring",
+          "original": "Steering rotary spiral cable",
+          "meaning": "A coiled ribbon cable inside the steering column carrying airbag, horn, and button signals safely as the wheel turns."
+        },
+        {
+          "term": "SRS bypass resistor",
+          "original": "Illegal airbag simulator plug",
+          "meaning": "An unsafe dummy resistor fitted to fool the warning lamp while leaving occupants completely unprotected in a crash."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Bright yellow looms, plugs, and SRS/AIRBAG stamps mark explosive pyrotechnic airbags and seatbelt pretensioners.",
+    "Never probe yellow wiring with continuity meters or test lamps—meter current or static sparks can trigger accidental firing.",
+    "Keep dashboard mounts, thick seat covers, and soaking water well clear of airbag deployment seams and under-seat yellow harnesses.",
+    "Backup capacitors require trained technicians using strict factory isolation and discharge waits for every SRS warning."
+  ],
+  "exercise": {
+    "title": "Map SRS restraint zones strictly from the owner handbook",
+    "steps": [
+      "Read the Safety / Airbags chapter of your vehicle's owner handbook on a desk and list every airbag and seatbelt pretensioner listed inside the cabin.",
+      "Sketch a simple top-down cabin outline shading the passenger dash zone, steering wheel centre, roof pillars, and seat bolsters where deployment paths must stay unobstructed.",
+      "Write down three everyday cabin items (heavy dash holders, non-certified seat trim, and damp carpet cleaning) that interfere with SRS safety.",
+      "Explain aloud in three sentences why checking a yellow harness with a continuity meter or hiding an SRS warning lamp risks severe harm."
+    ],
+    "doneWhen": "Your handbook SRS inventory, clear-zone cabin sketch, and spoken safety explanation are complete.",
+    "safety": [
+      "Perform this mapping exercise strictly with the owner handbook and paper at a desk; stay clear of yellow SRS harnesses and cabin trim panels.",
+      "Always refer any SRS warning lamp or restraint defect solely to a certified automotive technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must an ordinary continuity meter or test lamp NEVER be used on a bright yellow SRS airbag connector?",
+      "options": [
+        "Tiny meter test currents can trigger the inflator",
+        "Readings come out wrong on gold-plated SRS pins",
+        "Probing would wipe the module's stored crash record",
+        "SRS circuits carry more voltage than meters can read"
+      ],
+      "answer": 0,
+      "explanation": "Pyrotechnic squibs are sensitive electrical initiators; continuity and test-lamp currents can deploy an airbag violently in your face."
+    },
+    {
+      "id": "q2",
+      "question": "Why does briefly taking off a battery lead NOT make an airbag module instantly safe for an amateur?",
+      "options": [
+        "Each airbag has its own battery inside the trim",
+        "Backup capacitors keep firing power for a while",
+        "Crash sensors keep feeding it from the alternator",
+        "Only the positive lead feeds the airbag system"
+      ],
+      "answer": 1,
+      "explanation": "SRS units store backup energy to fire even if a collision destroys the starter battery—requiring factory-specified discharge wait times."
+    },
+    {
+      "id": "q3",
+      "question": "Why do vehicle makers warn against fitting thick generic covers over front seat backs?",
+      "options": [
+        "Thick fabric overheats the seat-heater wiring",
+        "Thick covers hide the passenger from belt sensors",
+        "Covers can block or deflect side-airbag deployment",
+        "Covers void the seat upholstery warranty"
+      ],
+      "answer": 2,
+      "explanation": "Side-impact airbags tear through calibrated seat-bolster seams in milliseconds; uncertified covers impede safe cushion inflation."
+    },
+    {
+      "id": "q4",
+      "question": "What does an illuminated SRS airbag warning lamp tell you about the vehicle right now?",
+      "options": [
+        "The self-test passed and it awaits annual service",
+        "It only reminds everyone to fasten their belts",
+        "Passenger weight sensing needs a short drive",
+        "Restraint protection may fail and needs a specialist"
+      ],
+      "answer": 3,
+      "explanation": "An active SRS lamp warns of a restraint-system fault that compromises lifesaving crash deployment and demands certified diagnosis."
+    },
+    {
+      "id": "q5",
+      "question": "Why are aftermarket resistor 'bypass plugs' fitted to yellow airbag connectors so dangerous?",
+      "options": [
+        "They drain the battery slowly while it is parked",
+        "They hide the warning but leave you unprotected",
+        "They make the airbags fire harder in a crash",
+        "They are legal but void the car's warranty"
+      ],
+      "answer": 1,
+      "explanation": "Simulators trick the control module into extinguishing the warning while leaving the real fault unfixed and occupants unprotected."
+    }
+  ]
+}

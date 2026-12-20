@@ -62,6 +62,20 @@ function scopedSlugs(field: Field): string[] {
     );
 }
 
+/** Every lesson slug of the field's syllabus, at any level. */
+function allSyllabusSlugs(field: Field): string[] {
+  const raw = JSON.parse(
+    fs.readFileSync(path.join(syllabusRoot, `${field}.json`), 'utf8'),
+  ) as SyllabusFile;
+  return raw.categories.flatMap((category) =>
+    category.levels.flatMap((level) =>
+      level.modules.flatMap((courseModule) =>
+        courseModule.lessons.map((lesson) => lesson.slug),
+      ),
+    ),
+  );
+}
+
 function lessonFilePath(field: Field, slug: string, locale: Locale): string {
   return path.join(lessonsRoot, field, `${slug}.${locale}.json`);
 }
@@ -141,19 +155,19 @@ describe('senior task 65 scope and picture slot structure', () => {
     expect(scopedSlugs('automotive')).toHaveLength(30);
     expect(scopedSlugs('plumbing')).toHaveLength(28);
 
-    const expectedFiles = fields.flatMap((field) =>
-      scopedSlugs(field).flatMap((slug) =>
-        (['en', 'ar'] as const).map((locale) => `${slug}.${locale}.json`),
-      ),
-    ).sort();
-
-    const actualFiles = fields.flatMap((field) =>
-      fs
+    // Lessons of later levels (tasks 31 and 33) live in the same folders, so "no extra files" means no file
+    // outside the field's syllabus; every level 1-2 file must still be there.
+    for (const field of fields) {
+      const allowed = new Set(
+        allSyllabusSlugs(field).flatMap((slug) =>
+          (['en', 'ar'] as const).map((locale) => `${slug}.${locale}.json`),
+        ),
+      );
+      const actualFiles = fs
         .readdirSync(path.join(lessonsRoot, field))
-        .filter((name) => name.endsWith('.json')),
-    ).sort();
-
-    expect(actualFiles).toEqual(expectedFiles);
+        .filter((name) => name.endsWith('.json'));
+      expect(actualFiles.filter((name) => !allowed.has(name)), field).toEqual([]);
+    }
     for (const field of fields) {
       for (const slug of scopedSlugs(field)) {
         for (const locale of ['en', 'ar'] as const) {

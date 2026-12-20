@@ -1,0 +1,251 @@
+{
+  "minutes": 18,
+  "recap": "In the brake wear inspection lesson, you learned to spot worn brake pads, scored discs, and cracked flexible brake hoses visually, and why a spongy pedal means stop immediately. You also saw that hydraulic brake circuits are critical safety systems with zero margin for error. Now you will understand why brake fluid degrades from moisture over time, how ABS wheel speed sensors prevent lock-up, and when specialist bleeding procedures are mandatory.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Brakes stop a heavy moving vehicle by turning pedal effort into immense hydraulic pressure—yet many owners treat brake fluid as a lifetime liquid that never needs changing. Even more modern drivers feel rapid pulsing under the pedal during an emergency stop and release pressure in surprise, mistaking the anti-lock braking system (ABS) for a fault. Knowing how fluid, sensors, and ABS valves work together keeps every stop predictable and safe.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why brake fluid absorbs moisture over time and needs periodic renewal",
+      "body": "Most passenger cars use glycol-based hydraulic brake fluid matching the exact rating printed on the master-cylinder cap and owner manual (never mix incompatible fluid types). That fluid is hygroscopic: even inside a sealed system, microscopic moisture creeps slowly through flexible rubber hoses and cap breathers over months and years.\n\nWater creates two hidden dangers. First, under repeated hard braking or long mountain descents, caliper heat can boil absorbed moisture into vapour bubbles. Unlike liquid, vapour compresses easily—turning the brake pedal suddenly spongy or sending it to the floor with frightening loss of stopping power. Second, trapped water corrodes expensive steel brake lines, caliper pistons, and ABS modulator valves from the inside out.\n\nThat is why vehicle schedules call for periodic brake-fluid flushing based on time as much as distance, using fresh sealed fluid from an unopened container. Because fluid also dissolves paint and irritates skin and eyes, keep the reservoir cap tightly closed and check your service history rather than opening or guessing inside the master cylinder."
+    },
+    {
+      "type": "text",
+      "heading": "How ABS wheel speed sensors work and when specialist bleeding is required",
+      "body": "During a panic stop on wet or gravelly roads, locked tyres skid and lose steering control. Anti-lock braking monitors each corner with a wheel speed sensor aimed at a toothed ring or magnetic encoder on the hub. When one wheel slows abruptly toward lock-up, the ABS control module pulses hydraulic valves inside its modulator block rapidly—keeping that tyre turning right on the grip limit so you can still steer around hazards.\n\nBecause those internal ABS valves contain tiny fluid passages and chambers, air trapped inside an ABS block cannot always escape through ordinary manual pedal bleeding. Replacing a modulator, master cylinder, or running the reservoir dry requires a factory-level diagnostic scan tool to cycle the internal valves and pump electronically—plus road-safe verification afterwards.\n\nBrake hydraulics are safety-critical professional territory. Any spongy pedal, sudden fluid drop, red brake warning lamp, amber ABS/stability lamp, or weeping caliper hose requires stopping safely and calling a qualified workshop."
+    },
+    {
+      "type": "diagram",
+      "heading": "How hydraulic brake force and ABS sensing work together",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "pedal",
+            "label": "Brake pedal & booster",
+            "kind": "source"
+          },
+          {
+            "id": "master",
+            "label": "Master cylinder & fluid",
+            "kind": "part"
+          },
+          {
+            "id": "abs",
+            "label": "ABS valve modulator",
+            "kind": "control"
+          },
+          {
+            "id": "caliper",
+            "label": "Calipers, pads, and discs",
+            "kind": "outlet"
+          },
+          {
+            "id": "wss",
+            "label": "Hub wheel speed sensor",
+            "kind": "sensor"
+          }
+        ],
+        "edges": [
+          {
+            "from": "pedal",
+            "to": "master",
+            "label": "Force",
+            "kind": "mechanical"
+          },
+          {
+            "from": "master",
+            "to": "abs",
+            "label": "Fluid pressure",
+            "kind": "water"
+          },
+          {
+            "from": "abs",
+            "to": "caliper",
+            "label": "Pulsed pressure",
+            "kind": "water"
+          },
+          {
+            "from": "wss",
+            "to": "abs",
+            "label": "Lock-up signal",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "pedal": "Spongy or sinking pedal means stop driving immediately.",
+          "master": "Translucent reservoir shows level; never top blindly.",
+          "abs": "May need diagnostic scan-tool cycling if air enters.",
+          "caliper": "Boiled moisture vapour kills stopping force on descents.",
+          "wss": "Damaged tone rings or dirty wiring trigger amber ABS lamp."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe owner-level brake-fluid and warning-light check routine",
+      "items": [
+        "Park a cool car on flat ground, open the bonnet, and locate the translucent brake-fluid reservoir above the driver-side bulkhead without unscrewing the cap.",
+        "Read the minimum and maximum level marks through the plastic wall and note the fluid specification stamped on the cap alongside the last flush date in your service log.",
+        "Remember that a gradual drop in fluid level often tracks normal brake-pad wear—whereas a sudden drop signals a dangerous leak needing immediate workshop recovery.",
+        "Check the dashboard on start-up: red brake or low-fluid warnings demand stopping immediately; an amber ABS lamp means normal braking works without anti-lock aid and needs prompt diagnosis.",
+        "Leave every brake-line opening, fluid flush, sensor replacement, and ABS scan-tool bleed strictly to a qualified brake technician."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close daylight view inside a cool engine bay showing a clean translucent brake-fluid reservoir mounted on the bulkhead with its closed black cap and faint liquid meniscus visible between level lines, no hands touching the cap.",
+            "alt": "Closed translucent brake-fluid reservoir showing level through its wall."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium workshop view behind a passenger car's front brake assembly on a lift showing a technician wearing safety glasses pointing without tools at a wheel speed sensor cable routed cleanly clear of the brake disc and hose.",
+            "alt": "Technician pointing at a wheel speed sensor cable routed behind a brake hub."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Where moisture weakens internal brake lines",
+      "picture": {
+        "brief": "Side-by-side macro comparison on a neutral grey workshop tray showing a clean dry metallic brake piston and rubber seal beside a pitted rust-stained piston coated in brownish residue, crisp even studio lighting, no hands.",
+        "alt": "Clean brake piston beside a corroded rust-pitted piston."
+      },
+      "caption": "Moisture absorbed by ageing brake fluid corrodes steel lines, caliper pistons, and tiny ABS valves invisibly from the inside."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Scheduling brake-fluid renewal by time and manual interval using sealed, matched-spec fluid.",
+        "Checking fluid level strictly through the translucent reservoir wall before topping up.",
+        "Keeping firm steady pedal pressure if ABS pulses during an emergency stop while steering.",
+        "Calling a qualified workshop for any spongy pedal, fluid leak, ABS fault, or scan-tool bleed."
+      ],
+      "bad": [
+        "Topping up a low reservoir repeatedly without checking whether pads are worn thin or leaking.",
+        "Storing opened glycol brake-fluid bottles on a damp shelf for years to reuse later.",
+        "Pumping the brake pedal rapidly when ABS pulses, losing steady anti-lock control.",
+        "Opening hydraulic brake bleed screws yourself on ABS systems without training or proper tools."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Hydraulic brake failure can cause fatal crashes—never drive a car with a spongy or sinking pedal, red brake warning light, or wet fluid leak around a wheel or line; stop safely and arrange towing. Do not loosen brake hoses or attempt ABS bleeding yourself; leave all hydraulic braking repairs, flushing, and electronic valve bleeding to a qualified professional."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Hygroscopic fluid",
+          "original": "Hygroscopic glycol brake fluid",
+          "meaning": "A fluid that naturally attracts and absorbs water vapour from the air over time, gradually lowering its boiling point and promoting rust."
+        },
+        {
+          "term": "Vapour lock",
+          "original": "Brake fluid boiling / Vapour lock",
+          "meaning": "Loss of firm pedal pressure when absorbed water boils into compressible gas bubbles inside hot brake calipers during heavy braking."
+        },
+        {
+          "term": "ABS modulator",
+          "original": "Anti-lock braking hydraulic unit",
+          "meaning": "An electronically controlled block of tiny solenoid valves and pump channels that rapidly modulates brake pressure to prevent wheel lock-up."
+        },
+        {
+          "term": "Tone ring",
+          "original": "ABS reluctor / Magnetic encoder ring",
+          "meaning": "A toothed steel ring or magnetic seal spinning with the wheel hub that a speed sensor reads to detect sudden wheel deceleration."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Glycol brake fluid absorbs moisture over time, risking compressible vapour bubbles under heat and hidden rust inside calipers and ABS valves.",
+    "Always match the exact fluid specification printed on the cap and follow the manual's time-based renewal schedule with fresh sealed bottles.",
+    "ABS wheel speed sensors detect locking tyres and pulse valves automatically; trapped air inside ABS blocks often requires diagnostic scan-tool bleeding.",
+    "Never drive with a red brake warning, fluid drop, or spongy pedal—stop safely and hand hydraulic brake work to a qualified workshop."
+  ],
+  "exercise": {
+    "title": "Audit your brake-fluid history and explain ABS behaviour",
+    "steps": [
+      "Sit with your vehicle's service log and owner manual, finding the exact brake-fluid rating listed and the time-based renewal interval recommended by the manufacturer.",
+      "Record the date when brake fluid was last renewed—or note 'unknown / due for workshop inspection' if no receipt exists.",
+      "Look through the engine bay from a safe standing distance to find the translucent reservoir and confirm visually whether the fluid sits between its marks without touching or removing the cap.",
+      "Explain in four sentences to a family member why brake fluid degrades even on a low-mileage parked car and why a pulsing ABS pedal means keep pressing firmly while steering."
+    ],
+    "doneWhen": "You have verified your fluid rating and last renewal date in the log and explained both moisture degradation and ABS pulsing clearly.",
+    "safety": [
+      "This exercise involves reading, observing from outside, and explaining only; never unscrew the reservoir cap, loosen bleed screws, or work on brake lines.",
+      "Keep clear of hot engine parts, and call a qualified workshop or towing service immediately if a pedal ever feels spongy or a red brake light stays lit."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why do manufacturers schedule brake-fluid replacement by elapsed time even when a car drives very few kilometres each year?",
+      "options": [
+        "Fluid slowly evaporates from the reservoir when parked",
+        "Fluid thickens with age and makes the pedal heavy",
+        "Its additives wear out, so pads grip less over time",
+        "The fluid absorbs moisture, lowering its boiling point"
+      ],
+      "answer": 3,
+      "explanation": "Because brake fluid is hygroscopic, moisture enters gradually even during light use, raising both vapour-lock and internal corrosion risks."
+    },
+    {
+      "id": "q2",
+      "question": "What happens during an emergency stop if absorbed water boils inside a very hot brake caliper?",
+      "options": [
+        "The pedal turns rock-hard and the wheels lock",
+        "The ABS light comes on but braking stays normal",
+        "Vapour compresses, so the pedal turns soft",
+        "Brakes grab harder because hot fluid expands"
+      ],
+      "answer": 2,
+      "explanation": "Liquids cannot compress, whereas gas bubbles compress readily—causing severe pedal travel and dangerous loss of stopping force."
+    },
+    {
+      "id": "q3",
+      "question": "During a sudden wet-road stop, you feel rapid pulsing and buzzing through the brake pedal. How should a trained driver respond?",
+      "options": [
+        "Hold firm steady pressure while steering around hazards",
+        "Pump the pedal rapidly to help hydraulic valves recover",
+        "Lift completely off the brake and pull the handbrake",
+        "Shift into neutral to let engine drag stop the wheels"
+      ],
+      "answer": 0,
+      "explanation": "Pulsing signals ABS preventing tyre lock-up; maintaining steady firm pressure lets the module keep braking near maximum grip while preserving steering."
+    },
+    {
+      "id": "q4",
+      "question": "Why can air trapped inside an ABS hydraulic modulator often defeat ordinary manual pedal bleeding?",
+      "options": [
+        "ABS units use a separate fluid that resists bleeding",
+        "Air only leaves after the car is driven a long way",
+        "Pedal pushes are too slow to move fluid in ABS units",
+        "Internal valves trap air until cycled by a scanner"
+      ],
+      "answer": 3,
+      "explanation": "Modern ABS blocks hold closed internal channels and chambers; factory diagnostic routines pulse the solenoids and pump to push trapped air out."
+    },
+    {
+      "id": "q5",
+      "question": "Looking through the closed brake-fluid reservoir wall, you notice the level dropped halfway since last year, with no wet leaks around any wheel. What should you check before topping up?",
+      "options": [
+        "Whether the fluid evaporated during hot weather",
+        "Whether worn pads pushed the pistons further out",
+        "Whether the reservoir cap seal has shrunk",
+        "Whether the fluid colour has darkened with age"
+      ],
+      "answer": 1,
+      "explanation": "As brake pads thin, caliper pistons stay further out and hold more fluid in the lines; topping up blindly hides wear and can overflow during pad service."
+    }
+  ]
+}

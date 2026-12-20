@@ -1,0 +1,230 @@
+{
+  "minutes": 16,
+  "recap": "In earlier lessons you mapped isolation zones, photographed concealed pipework before tiling, and ran pre-handover checks covering pressure stability, hot-cold orientation, and valve tags. You now turn those habits into a lasting property plumbing log and clear service briefing routine.",
+  "objectiveBlocks": [
+    0,
+    1,
+    2
+  ],
+  "intro": "During a sudden midnight leak or recurring heater shutdown, panic wastes minutes hunting for shut-off valves, guessing model names, or repeating the same diagnostic visit twice. An organised one-binder property plumbing log—paired with crisp fault notes and clear warranty tracking—saves money, speeds emergency shut-offs, and helps licensed plumbers diagnose problems accurately on the first visit.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Compiling a property plumbing log of valves, materials, and spare parts",
+      "body": "A great home plumbing log stays brief, readable, and easy to find near the kitchen or utility room—with a backup digital copy in cloud storage. Organise it into four concise tabs. First, a one-page shut-off map showing the street water meter, main house valve, room zone valves, manifold doors, roof tank valves, dedicated pump breakers, and main outdoor gas emergency control valve (if fitted).\n\nSecond, a material and layout note naming which pipe types serve supply and drainage (PPR, PEX, PVC, copper, or older galvanised steel) alongside your measured pre-tiling wall photographs and outdoor sewer cleanout map. Third, a spare-parts register listing mixer cartridge types, concealed cistern brand and part codes, filter stage codes, flexible hose lengths, and toilet seat hinge styles. Fourth, a dated service ledger tracking every flush, seal swap, camera inspection, and licensed repair."
+    },
+    {
+      "type": "text",
+      "heading": "Recording symptom timelines, isolation steps, and photos for a plumber",
+      "body": "When calling a licensed plumber or gas specialist, vague messages such as 'something leaks in the bathroom' force longer visits and extra parts trips. Instead, send a concise four-part briefing before arrival: timeline (when the fault started, whether constant or only when hot runs or appliances empty), observations (sounds, smells, damp spots, gauge swings, error codes), isolation already taken (which valves or breakers sit closed safely), and clear well-lit photos.\n\nPhotograph twice: one wide shot showing surrounding room context (so the technician spots cabinet clearance and nearby valves), plus one crisp close-up showing the exact weeping joint, brand mark, or appliance rating plate—never touching live electrical parts or gas covers to take a photo."
+    },
+    {
+      "type": "text",
+      "heading": "Tracking warranty conditions and maintenance schedules",
+      "body": "Equipment warranties on storage water heaters, booster pumps, boilers, solar circuits, and filtration units frequently require proof of periodic care. Missing an anode check, failing to keep a receipt, running without an approved PRV or pre-filter, or hiring an unlicensed fitter for gas or fixed electrical work can void warranty coverage quietly.\n\nPlace each appliance's purchase invoice, commissioning certificate, warranty sheet, and annual service reminder onto one front summary calendar page. Reviewing those dates twice a year turns emergency breakdowns into calm scheduled visits before busy winter or summer peaks."
+    },
+    {
+      "type": "order",
+      "heading": "Building your permanent home plumbing logbook",
+      "items": [
+        "Draw or print a single front-page shut-off map marking water, tank, pump breaker, and outdoor gas emergency valve locations clearly for every household adult.",
+        "Record visible pipe materials, outdoor cleanout locations, and attach any measured pre-tiling wall photos or sewer CCTV clips.",
+        "Copy model families and spare-part codes from visible fixture plates, filter labels, cistern buttons, and appliance manuals into a quick-reference table.",
+        "File warranty sheets, signed commissioning certificates, and local licensed plumber/gas emergency phone numbers behind one calendar divider.",
+        "Start a dated fault-and-service log capturing symptom timelines, isolation steps, wide-plus-close photos, and invoices after every visit."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Overhead neat view on a wooden table of an open spiral-bound home maintenance binder with blank colour-coded section dividers, a clean pen, and plain printed pipework reference sketches, daylight lighting.",
+            "alt": "Open home plumbing logbook with blank section dividers."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view of gloved hands holding a smartphone cleanly away from a dry metal utility valve cluster to capture a wide contextual photo followed by a steady frame of a blank silver wall plate, crisp natural lighting.",
+            "alt": "Capturing clear wide contextual plumbing photos for a plumber."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Keep your emergency shut-off map readable outside locked cupboards so guests or family members can act fast—yet store copies of personal IDs and account numbers securely. Never open live electrical boxes, remove gas heater casings, or lean into sewer pits just to snap a diagnostic photo."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Sending wide contextual photos, sharp rating-plate close-ups, symptom timelines, and shut-off status before a plumber arrives.",
+        "Reviewing heater, pump, and filter warranty conditions twice a year so scheduled care keeps coverage valid.",
+        "Keeping a dated service ledger recording what changed, which exact part code went in, and who performed the work."
+      ],
+      "bad": [
+        "Throwing away commissioning certificates and appliance manuals immediately after renovation workers leave.",
+        "Sending one blurry dark close-up of a wet brass elbow with zero room context or valve information.",
+        "Assuming warranties still apply when overdue filter changes, missing PRVs, or unlicensed gas work occur."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Four-section architecture of a property plumbing log",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "map",
+            "label": "Emergency shut-off map",
+            "kind": "control"
+          },
+          {
+            "id": "assets",
+            "label": "Pipes and spare-part codes",
+            "kind": "part"
+          },
+          {
+            "id": "fault",
+            "label": "Symptom notes and photos",
+            "kind": "sensor"
+          },
+          {
+            "id": "warranty",
+            "label": "Warranties and schedules",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "map",
+            "to": "assets",
+            "kind": "signal"
+          },
+          {
+            "from": "assets",
+            "to": "fault",
+            "kind": "signal"
+          },
+          {
+            "from": "fault",
+            "to": "warranty",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "map": "Keep copy easy for every adult to reach.",
+          "fault": "Wide plus close photos speed diagnosis."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Service ledger",
+          "original": "Maintenance history log",
+          "meaning": "A dated chronological table noting inspections, replacements, exact part codes, faults, and licensed contractor visits."
+        },
+        {
+          "term": "Contextual photo",
+          "original": "Wide framing diagnostic photo",
+          "meaning": "A photograph stepped back far enough to show surrounding walls, cabinets, valves, and access alongside the fault zone."
+        },
+        {
+          "term": "Warranty condition",
+          "original": "Manufacturer coverage requirement",
+          "meaning": "Specific installation, pressure-limit, maintenance, and licensed-service duties required to keep an appliance warranty valid."
+        },
+        {
+          "term": "Briefing note",
+          "original": "Pre-visit fault summary",
+          "meaning": "A concise message listing start time, triggers, sounds/smells, isolation completed, and photos sent before a plumber visits."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Keep a concise property plumbing log covering shut-off maps, pipe materials, pre-tiling photos, spare-part codes, and dated service history.",
+    "Brief licensed plumbers with four specifics: symptom timeline, observed clues, isolation steps already taken, and wide-plus-close clear photos.",
+    "Never risk safety opening live electrical covers, gas casings, or manholes just to take photographs.",
+    "Check warranty rules twice a year so scheduled anode, filter, PRV, and licensed-commissioning records stay valid."
+  ],
+  "exercise": {
+    "title": "Prepare the first two pages of your property plumbing log",
+    "steps": [
+      "Create a simple front sheet titled Emergency Shut-Off Map listing where your water meter, main house valve, nearest fixture valves, pump breaker (if present), and outdoor gas emergency handle sit.",
+      "Build a second page listing three key items (for example your kitchen mixer, water heater, and toilet cistern or filter) with visible material types, brand names, and any saved manual location.",
+      "Practise writing a short four-line mock plumber briefing for a harmless scenario—such as a slow weeping under-sink hose—covering timeline, observed clue, isolation taken, and which two photos you would send.",
+      "Add one annual calendar reminder date to review appliance warranty terms, filter change logs, and valve accessibility."
+    ],
+    "doneWhen": "You have started a real two-page home plumbing log with shut-off map, asset notes, sample plumber briefing, and annual review reminder.",
+    "safety": [
+      "Keep personal documents secure and never post private utility account details or home door-code photos publicly online.",
+      "Do not open electrical panels, gas heater casings, or heavy sewer inspection covers to take logbook photos.",
+      "If a real emergency leak or gas odour occurs while building your log, stop note-taking immediately, isolate safely where accessible, and call emergency services."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a homeowner send BOTH a wide contextual photo AND a sharp close-up when briefing a plumber about a weeping pipe?",
+      "options": [
+        "The close-up replaces any need for a licensed technician to visit on site",
+        "The wide shot shows access and valves while the close-up pinpoints the joint",
+        "The wide shot proves to the insurer that the room was kept clean",
+        "Two photos are needed only when the leak is on a hot pipe"
+      ],
+      "answer": 1,
+      "explanation": "A wide view lets the plumber judge workspace, shut-offs, and pipe layout, while the close-up shows the exact fitting and damage."
+    },
+    {
+      "id": "q2",
+      "question": "Which omission commonly voids a storage water heater or boiler warranty even while the appliance looks almost brand new?",
+      "options": [
+        "Skipping periodic checks, PRVs, or licensed commissioning proof",
+        "Replacing a dripping tap aerator screen using gentle hand tightening",
+        "Closing the main cold valve cleanly during a week-long family holiday",
+        "Recording the water heater model family inside a paper handover binder"
+      ],
+      "answer": 0,
+      "explanation": "Manufacturers regularly tie warranties to proof of proper installation, pressure limits, scheduled anode/service checks, and licensed commissioning."
+    },
+    {
+      "id": "q3",
+      "question": "What four details turn a vague plumber message ('my bathroom leaks') into a genuinely useful pre-visit briefing?",
+      "options": [
+        "The age of the house, the tile colour, and the shower brand",
+        "Monthly utility totals, total room floor area, and number of bathroom taps",
+        "Only a single rushed voice note stating water appeared near the doorway",
+        "Symptom timeline, exact clues, isolation steps taken, and clear photos"
+      ],
+      "answer": 3,
+      "explanation": "Timeline, specific observations, completed shut-offs, and good photos let the plumber arrive prepared with the right tools and spare parts."
+    },
+    {
+      "id": "q4",
+      "question": "Why is keeping a spare-parts register inside your home plumbing log valuable years after a renovation ends?",
+      "options": [
+        "It lets you claim replacement parts under the warranty without keeping any receipts",
+        "It shows the plumber which jobs to charge less for",
+        "It identifies exact cartridges, cistern seals, and filters without tearing apart",
+        "It replaces the need to photograph pipes before tiling"
+      ],
+      "answer": 2,
+      "explanation": "Knowing the exact brand and series saves emergency disassembly solely to identify a worn cartridge or concealed cistern seal."
+    },
+    {
+      "id": "q5",
+      "question": "What safety rule applies whenever photographing a plumbing or heater fault to send to a technician?",
+      "options": [
+        "Keep covers, gas casings, and manholes closed while you photograph",
+        "Remove the heater cover so the photo shows the real fault",
+        "Lift the manhole cover to show the technician how high the water has risen",
+        "Turn the gas knob on and off to film what happens"
+      ],
+      "answer": 0,
+      "explanation": "Photos must be taken from dry, safe external viewpoints; internal electrical, gas, and sewer areas belong strictly to qualified professionals."
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "minutes": 14,
+  "recap": "In Level 3 you learned how gravity drain slopes and open vent stacks prevent slow drainage, gurgling, and sewer odours, and when a soft branch clog stops beyond a sink trap. You now recognise when a blockage belongs to the main building sewer line and requires specialist diagnostic equipment.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Trying to clear a blocked main building sewer with household plungers, harsh chemicals, or small hand cables rarely succeeds—and often triggers raw sewage backups into the lowest shower or floor gully. Recognising multi-fixture main-line symptoms immediately helps you stop water use in time and call specialists equipped with sewer cameras, powered machines, or high-pressure water jets.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Recognising main-line blockage signs affecting multiple fixtures",
+      "body": "Individual fixture clogs stay local: one slow basin leaves the bath, toilet, and kitchen sink running freely. Main-line sewer blockages act differently because every branch empties into one shared lower pipe leaving the building. Four unmistakable clues reveal a main-line fault: running the washing machine or kitchen sink causes murky water to bubble up inside a ground-floor shower or floor gully; flushing a toilet makes nearby sinks glug loudly and rise slowly; multiple low-level drains slow down together at the exact same hour; or standing dirty water appears outside at an inspection chamber or yard gully.\n\nThe moment two or more separate fixtures interact abnormally, stop running dishwashers, washing machines, baths, and upstairs toilets immediately so waste water does not keep filling the lowest floor room inside the building."
+    },
+    {
+      "type": "text",
+      "heading": "When camera inspection or specialist mechanical clearing is right",
+      "body": "Repeated clogs, foul yard pooling, or soggy lawn strips above a buried sewer run hint at structural faults rather than one accidental wad of tissue—such as tree-root intrusion through old pipe joints, a collapsed or cracked section, a sagging pipe belly holding grease, or heavy scale inside cast-iron lines. Caustic chemical drain openers cannot cut roots or straighten collapsed clay pipes; they simply sit trapped as a corrosive hazard for the technician who arrives later.\n\nDrain specialists solve deep faults systematically. First, a waterproof CCTV drain camera pushed from an accessible cleanout or chamber pinpoints exact location, depth, and cause on screen. Depending on what appears, they choose powered sectional mechanical augers for roots and solid masses, hydro-jetting nozzles to scour thick grease cleanly off pipe walls, or planned excavation and pipe relining for broken or sunken sections."
+    },
+    {
+      "type": "order",
+      "heading": "Calm response steps when a main-line backup is suspected",
+      "items": [
+        "Stop all indoor water use at once—pausing washing machines, dishwashers, showers, and upstairs toilets so sewage cannot overflow low floor drains.",
+        "Notify household members clearly and keep children and pets well away from any damp bathroom floor, yard gully, or overflowing outdoor chamber.",
+        "Write down exact symptoms: which fixtures interacted, when backups started, whether trees sit near the sewer path, and whether any chemical cleaner was poured earlier.",
+        "Open windows to air affected rooms, and leave manhole and inspection chamber covers closed for the specialist to lift.",
+        "Book a licensed drain specialist able to carry out cleanout access, CCTV camera diagnosis, and appropriate clearing—keeping the report and video clip in your property log."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Exterior daylight view of a tidy tiled patio showing a closed square cast-iron sewer inspection chamber cover sitting flush beside garden edging and mature tree roots visible farther back along the fence.",
+            "alt": "Outdoor sewer inspection chamber near garden trees."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium daylight view of a trained drain technician wearing heavy rubber gloves and safety glasses feeding a flexible black camera push-cable cleanly into an outdoor open cleanout beside a portable monitor screen showing a plain pipe interior.",
+            "alt": "Specialist performing CCTV sewer camera inspection at a cleanout."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Raw sewage carries harmful bacteria and dangerous gases—never wade barefoot through backed-up floor water, never enter a sewer manhole or underground pit, and never mix or pour caustic drain chemicals before a specialist arrives. If sewage reaches living spaces or floor sockets, keep out of the water; switch off power at the breaker only if you can reach it from a dry spot, and call licensed professionals immediately."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Stopping water use across the house right away as soon as two separate fixtures back up together.",
+        "Requesting a CCTV camera inspection when clogs repeat so roots, bellies, or cracks are diagnosed accurately.",
+        "Telling the arriving drain specialist honestly if any chemical opener was poured into a slow fixture."
+      ],
+      "bad": [
+        "Pouring bottle after bottle of caustic drain cleaner down a backed-up shower while toilets keep running.",
+        "Climbing down into a garden manhole or attempting powered hydro-jetting with no training or protective gear.",
+        "Ignoring recurring wet smells in the yard above the main line because plunging cleared one sink last month."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Separating local branch clogs from main-sewer faults",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "one",
+            "label": "Single slow fixture",
+            "kind": "source"
+          },
+          {
+            "id": "multi",
+            "label": "Multiple fixtures interact",
+            "kind": "sensor"
+          },
+          {
+            "id": "stop",
+            "label": "Halt household water use",
+            "kind": "control"
+          },
+          {
+            "id": "cctv",
+            "label": "CCTV camera diagnosis",
+            "kind": "part"
+          },
+          {
+            "id": "clear",
+            "label": "Pro clearing or relining",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "one",
+            "to": "multi",
+            "kind": "water"
+          },
+          {
+            "from": "multi",
+            "to": "stop",
+            "kind": "signal"
+          },
+          {
+            "from": "stop",
+            "to": "cctv",
+            "kind": "mechanical"
+          },
+          {
+            "from": "cctv",
+            "to": "clear",
+            "kind": "mechanical"
+          }
+        ],
+        "notes": {
+          "multi": "Bubbling in low shower when washer runs.",
+          "cctv": "Pinpoints roots, sag, grease, or cracks."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Main-line blockage",
+          "original": "Building sewer obstruction",
+          "meaning": "A restriction inside the shared lowest sewer pipe carrying waste from all household fixtures to the street sewer or septic tank."
+        },
+        {
+          "term": "CCTV drain camera",
+          "original": "Sewer video inspection",
+          "meaning": "A waterproof illuminated push-camera threaded into cleanouts to inspect buried pipes visually without digging up floors."
+        },
+        {
+          "term": "Hydro-jetting",
+          "original": "High-pressure water jetting",
+          "meaning": "Specialist cleaning using controlled high-pressure water jets to scour heavy grease and debris off interior pipe walls."
+        },
+        {
+          "term": "Cleanout",
+          "original": "Inspection access / rodding eye",
+          "meaning": "A capped access point positioned along a main drain line or chamber so specialists can insert cameras and clearing tools."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "When running one fixture makes water bubble or rise in a different low drain, suspect a shared main-line blockage and stop water use immediately.",
+    "Repeated clogs, foul yard pooling, or trees near sewer runs call for CCTV camera inspection—never caustic chemicals.",
+    "Specialists match equipment to the fault seen on camera: powered augers for roots, hydro-jetting for grease, and repair or relining for collapsed pipes.",
+    "Never enter underground pits or handle backed-up sewage barefoot; keep video reports in your permanent property maintenance file."
+  ],
+  "exercise": {
+    "title": "Locate external sewer access points and prepare an escalation plan",
+    "steps": [
+      "From safe ground level around your property exterior (or sketching a typical house yard), locate visually where any closed sewer inspection chamber cover, yard gully, or cleanout cap sits.",
+      "Note nearby large trees or dense garden shrubs whose roots might seek moisture near buried sewer lines over time.",
+      "Write a short household decision table contrasting signs of a single-fixture clog against signs of a main-line blockage needing immediate water shut-down and specialist help.",
+      "Explain aloud or write down why pouring caustic chemicals before calling a specialist creates danger and delays CCTV or mechanical clearing."
+    ],
+    "doneWhen": "You have mapped visible external access covers and tree zones, drafted a single-versus-main blockage guide, and recorded why caustic chemicals should be avoided.",
+    "safety": [
+      "This exercise is strictly visual mapping and written notes from dry ground—keep all manhole covers, cleanout caps, and gullies closed and untouched.",
+      "Never lift heavy inspection covers alone or lean over uncovered sewer pits where hazardous gases can accumulate.",
+      "If raw sewage ever rises indoors, keep people and pets away, avoid standing in water near electrical items, and call a licensed drain specialist promptly."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Every time the washing machine empties, soapy water bubbles up out of a downstairs shower floor gully even though the shower itself stays unused. What does this indicate?",
+      "options": [
+        "A blocked trap inside the shower itself that needs plunging",
+        "The washing machine pump pushing its water out too hard",
+        "A main-line blockage shared downstream by both the laundry and shower",
+        "A blocked roof vent pulling water up through the low shower gully each time"
+      ],
+      "answer": 2,
+      "explanation": "Interaction between separate fixtures means waste cannot escape past a shared downstream pipe—classic evidence of a main-line obstruction."
+    },
+    {
+      "id": "q2",
+      "question": "What should a household do FIRST the moment multiple low-level drains begin gurgling and backing up together?",
+      "options": [
+        "Run every hot tap indoors simultaneously to flush the line warmer",
+        "Plunge the lowest drain hard to push the blockage through",
+        "Pour two bottles of liquid caustic opener into the downstairs toilet",
+        "Stop all water use across the home so sewage stops rising indoors"
+      ],
+      "answer": 3,
+      "explanation": "Every extra gallon poured down upstairs sinks or appliances adds directly to raw sewage flooding the lowest indoor floor room."
+    },
+    {
+      "id": "q3",
+      "question": "When a drain blocks repeatedly every few weeks near mature garden trees, what diagnostic step avoids pointless guesswork digging?",
+      "options": [
+        "Arranging a CCTV camera inspection to locate roots, cracks, or sag",
+        "Pouring a stronger drain cleaner down the line each time the drain blocks",
+        "Digging beside the tree where the roots look thickest",
+        "Replacing the indoor sink traps with larger ones"
+      ],
+      "answer": 0,
+      "explanation": "A waterproof sewer camera reveals exactly whether roots, grease, pipe belly sag, or collapsed joints sit underground before excavation or clearing."
+    },
+    {
+      "id": "q4",
+      "question": "Why must you avoid pouring caustic chemical openers down a suspected main-line blockage before hiring a specialist?",
+      "options": [
+        "Chemicals work well but take several days to reach the main line",
+        "They rarely clear roots or breaks and leave a burn risk for the crew",
+        "Chemicals are fine, since they only harm plastic pipes",
+        "Nothing; specialists use chemicals as their first step anyway"
+      ],
+      "answer": 1,
+      "explanation": "Caustic liquids stay pooled behind solid obstructions, posing severe eye and skin burn hazards when technicians introduce cameras or jetters."
+    },
+    {
+      "id": "q5",
+      "question": "Why do homeowners save the camera inspection clip and written notes in their property plumbing file?",
+      "options": [
+        "So the drain company cannot charge for a second visit",
+        "Because insurers require a video before any repair at all",
+        "To prove to neighbours whose tree caused the damage",
+        "To document exact pipe path, depth, and condition for future repairs"
+      ],
+      "answer": 3,
+      "explanation": "Saved camera reports preserve exact pipe layouts, repair spots, and tree-root monitoring history for future owners or tradespeople."
+    }
+  ]
+}

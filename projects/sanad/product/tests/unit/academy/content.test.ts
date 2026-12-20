@@ -65,6 +65,8 @@ describe('academy content checks', () => {
     expect(
       result.issues
         .filter((issue) => !/Exercise at risk level/.test(issue.reason))
+        // Quiz balance warnings are allowed here and checked in quiz-balance.test.ts.
+        .filter((issue) => !(issue.severity === 'warning' && /^Quiz balance:/.test(issue.reason)))
         .map((issue) => `${issue.file}: ${issue.reason}`),
     ).toEqual([]);
     expect(result.ok).toBe(true);

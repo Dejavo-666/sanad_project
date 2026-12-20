@@ -1,0 +1,232 @@
+{
+  "minutes": 16,
+  "recap": "In earlier lessons you studied how booster pumps, check valves, and pressure changes move water through household supply pipes, and why washing-machine hoses and filter drains must stay separated from waste water. You now focus specifically on protecting clean drinking water from cross-connections and backflow.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "We trust water from the kitchen tap because clean supply pipes and dirty waste pipes normally stay completely separate. Yet a sudden drop in street pressure—or a submerged garden hose, handheld sprayer, or poorly routed filter drain—can quietly pull contaminated water straight backward into potable pipes. Understanding siphonage, air gaps, and backflow preventers protects an entire household's health.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How back-siphonage and back-pressure contaminate clean water",
+      "body": "Two physical forces drive unwanted backflow into potable supply lines. Back-siphonage happens when pressure inside a clean pipe suddenly falls below atmospheric pressure—for example during a municipal water shut-off, a burst street main, or heavy firefighting draw outside. The resulting vacuum sucks like a straw: if a garden hose sits submerged in a muddy puddle, a soap bucket, or a swimming pool, or a hand-held bidet sprayer dips into a dirty toilet bowl, liquid gets pulled straight backward into the house pipes.\n\nBack-pressure works in reverse when a connected secondary source—such as a boiler, booster pump, or chemical tank—develops higher pressure than the clean supply main, forcing non-potable water forward through an unprotected cross-connection into the drinking network. Any physical link between clean drinking water and a possible contaminant source is a cross-connection."
+    },
+    {
+      "type": "text",
+      "heading": "How air gaps and non-return valves protect drinking water",
+      "body": "Plumbing codes rely on a clear hierarchy of protection matched to hazard level. The simplest, most reliable barrier in all of plumbing is the air gap: an unobstructed vertical open-air space between the lowest point of a clean water spout (or reverse-osmosis drain outlet) and the highest possible flood rim of the basin, tank, or sink below. Because dirty liquid cannot jump upward through open air under suction, a true air gap cannot fail mechanically.\n\nWhere a continuous open gap is impractical—such as garden bib taps, boiler filling loops, irrigation manifolds, or commercial equipment—codes mandate dedicated mechanical backflow preventers matched to the exact risk: vacuum breakers, double check valves, or reduced-pressure-zone (RPZ) assemblies, always installed and periodically tested by qualified professionals where required by local water regulations."
+    },
+    {
+      "type": "order",
+      "heading": "Spotting everyday cross-connection risks around the home",
+      "items": [
+        "Walk through bathrooms and check every tap spout and handheld shower or bidet hose to confirm its resting outlet cannot reach down below the fixture's flood-level rim.",
+        "Inspect garden hose bib taps outdoors to verify a hose-bib vacuum breaker is present and hoses are never left dangling inside buckets, puddles, or chemical sprayers.",
+        "Look beneath the kitchen sink at dishwashers, washing machines, and drinking-water filters to confirm high drain loops or air-gap fittings prevent dirty sink water backing up.",
+        "Check rooftop or yard storage tank inlets visually from safe access to confirm the float-valve spout sits cleanly above the overflow rim, preserving an air gap.",
+        "Where boilers, solar loops, or irrigation systems link to drinking mains, ask a licensed plumber to verify code-approved backflow preventers and any required annual testing."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Side close view of a clean modern bathroom basin showing a clear vertical open-air space between the bottom tip of the chrome tap spout and the top rim of the ceramic basin below, bright daylight illustrating the protective air gap.",
+            "alt": "Protective vertical air gap between a tap spout and basin rim."
+          }
+        },
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close exterior view of a brass garden wall tap fitted with a compact brass vacuum breaker device right between the tap outlet and a coiled green garden hose, resting cleanly above a dry stone patio away from any bucket.",
+            "alt": "Garden wall tap with a vacuum breaker attached."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never attach a hose for fertiliser spraying, bucket filling, or drain flushing straight onto a drinking-water tap without approved backflow protection, and never bypass a boiler or irrigation backflow assembly. If street pressure drops and water tastes, smells, or looks cloudy afterwards, stop drinking it until flushed and checked by your local water authority or a licensed plumber."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Preserving a clear vertical air gap above basin rims, laundry tubs, and roof-tank overflow waterlines.",
+        "Keeping handheld shower hoses hung high on brackets and garden hoses out of puddles, pools, and chemical buckets.",
+        "Using code-specified vacuum breakers, double check valves, or RPZ assemblies on irrigation and heating links."
+      ],
+      "bad": [
+        "Dropping a running garden hose into a dirty mop bucket or lawn-chemical jug during a mains outage.",
+        "Fitting an extra-long flexible hose on a bidet sprayer that hangs freely inside the toilet bowl rim.",
+        "Relying on a single ordinary hardware check valve to isolate high-hazard chemical or boiler loops."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Air gap stopping back-siphonage during pressure loss",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            {
+              "id": "r_spout",
+              "label": "Clean water spout outlet",
+              "thickness": "thin"
+            },
+            {
+              "id": "r_gap",
+              "label": "Unobstructed open air gap",
+              "thickness": "medium"
+            },
+            {
+              "id": "r_rim",
+              "label": "Basin flood level rim",
+              "thickness": "thin"
+            },
+            {
+              "id": "r_dirty",
+              "label": "Soapy basin water below",
+              "thickness": "thick"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            {
+              "id": "w_rim",
+              "label": "Basin flood level rim",
+              "thickness": "thin"
+            },
+            {
+              "id": "w_hose",
+              "label": "Submerged hose end below rim",
+              "thickness": "medium"
+            },
+            {
+              "id": "w_dirty",
+              "label": "Soapy water pulled upward",
+              "thickness": "thick"
+            }
+          ]
+        },
+        "reason": "Open air cannot transmit suction upward from dirty water into the clean spout, whereas a submerged hose creates a direct siphon path during pressure drops.",
+        "notes": {
+          "r_gap": "Failsafe passive physical separation.",
+          "w_hose": "Contaminates home supply instantly."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Cross-connection",
+          "original": "Potable-to-waste link",
+          "meaning": "Any actual or potential physical link allowing dirty water, chemicals, or non-potable fluid to touch clean drinking-water pipes."
+        },
+        {
+          "term": "Back-siphonage",
+          "original": "Vacuum backflow",
+          "meaning": "Reverse flow pulled into potable lines when street or indoor supply pressure drops below atmospheric pressure."
+        },
+        {
+          "term": "Air gap",
+          "original": "Vertical air break",
+          "meaning": "An unobstructed open-air vertical gap between a clean water outlet and the highest possible flood rim of a receptor below."
+        },
+        {
+          "term": "Vacuum breaker",
+          "original": "Anti-siphon hose valve",
+          "meaning": "A backflow preventer that admits air automatically to break suction whenever upstream supply pressure collapses."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Back-siphonage happens when supply pressure drops and pulls liquid backward through submerged hoses or low outlets; back-pressure pushes contaminants in from higher-pressure loops.",
+    "An unobstructed vertical air gap is the simplest, most reliable backflow barrier in plumbing.",
+    "High-hazard connections (irrigation, boilers, hose chemical sprayers) require dedicated approved backflow preventers matched to local code.",
+    "Never submerge hoses connected to potable taps or leave handheld sprayers dangling inside sinks or toilet bowls."
+  ],
+  "exercise": {
+    "title": "Walk through your home checking air gaps and hose risks",
+    "steps": [
+      "Visit your kitchen sink, one bathroom basin, and one outdoor tap, observing the vertical gap between each clean outlet tip and the fixture's highest possible water rim.",
+      "Check whether any handheld shower hose or bidet sprayer hangs low enough to dip into dirty bath or toilet water if dropped off its wall hook.",
+      "Check outdoors to make sure no garden hose sits resting inside a bucket, drainage gully, puddle, or pool edge.",
+      "Record any spot that lacks a clear air gap or vacuum breaker in your home notes so a licensed plumber can advise code-compliant protection."
+    ],
+    "doneWhen": "You have checked every basin, handheld sprayer, and outdoor hose outlet for air gaps and listed any cross-connection risk to discuss with a plumber.",
+    "safety": [
+      "Do not intentionally create suction events, tamper with street valves, or test chemical hoses on drinking taps.",
+      "Do not drink water that looks discoloured or tastes chemical after a water outage; notify your local utility and follow flushing advice.",
+      "Mechanical backflow assemblies on boilers or irrigation lines must be selected, maintained, and certified by licensed professionals."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "During a sudden street main break, pressure drops inside a home's cold pipes while a garden hose sits submerged in a soapy bucket. What pulls dirty water into the house lines?",
+      "options": [
+        "Thermal expansion inside the electric storage water heater cylinder",
+        "Back-siphonage caused by negative suction pressure in the clean pipe",
+        "Gravity head lifting soapy liquid upward out of the bucket rim naturally",
+        "Induced siphonage generated by a blocked bathroom roof vent stack"
+      ],
+      "answer": 1,
+      "explanation": "A pressure drop below atmospheric turns submerged outlets into straws, pulling liquid backward into potable lines."
+    },
+    {
+      "id": "q2",
+      "question": "Which backflow barrier is considered the simplest and most fail-safe because it relies on no moving springs or seals?",
+      "options": [
+        "A single spring check valve fitted on the cold supply pipe",
+        "A single quarter-turn ball valve mounted inside an accessible wall box",
+        "A double check valve with two springs in one body",
+        "An unobstructed vertical air gap above a fixture's flood-level rim"
+      ],
+      "answer": 3,
+      "explanation": "An open vertical air gap has no mechanical parts to wear, jam, or scale shut; suction cannot lift water across open air."
+    },
+    {
+      "id": "q3",
+      "question": "Why does a long handheld bidet or shower hose resting loosely inside a dirty toilet bowl or bathtub create a health hazard?",
+      "options": [
+        "It creates a submerged cross-connection that can siphon waste backward",
+        "It only wears out the hose faster, with no risk to drinking water",
+        "It lets dirty water drip onto the floor and spread germs",
+        "It wastes water by keeping the hose under slight pressure"
+      ],
+      "answer": 0,
+      "explanation": "Allowing an outlet below the flood rim eliminates the air gap, risking back-siphonage straight into clean household water."
+    },
+    {
+      "id": "q4",
+      "question": "How does back-pressure contamination differ from back-siphonage?",
+      "options": [
+        "Back-pressure is simply another name for back-siphonage",
+        "Back-pressure happens only when the street main loses pressure during a burst",
+        "A connected secondary source exceeds supply pressure and forces water in",
+        "Back-pressure can occur on hot-water pipes only, never on cold"
+      ],
+      "answer": 2,
+      "explanation": "Back-pressure pushes contaminants into potable water because the downstream source (boiler, pump, or tank) has higher pressure than the main."
+    },
+    {
+      "id": "q5",
+      "question": "What should protect an outdoor garden tap whenever a hose is attached for watering or washing near buckets and lawns?",
+      "options": [
+        "A standard quarter-turn ball valve fitted just before the tap",
+        "An extra roll of PTFE thread tape wrapped tightly over the brass spout",
+        "A hose with a spray nozzle that shuts when you let go",
+        "An approved hose-bib vacuum breaker plus keeping the hose end out of water"
+      ],
+      "answer": 3,
+      "explanation": "Code-approved vacuum breakers break vacuum suction automatically, and keeping hose ends clear of liquids provides essential extra safety."
+    }
+  ]
+}

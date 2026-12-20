@@ -61,5 +61,24 @@ ok "record: the comment names the verdict" 'grep -q "verdict \*\*FAIL\*\*" "$T/o
 no "record: model text in the comment mentions nobody" 'grep -q "@someone" "$T/o/COMMENT.md"'
 ok "costs: the tester run becomes a cost row with its wait" 'python3 -I "$SRC/scripts/costs.py" "$T/proj" && grep -q "^31-lessons-auto,,PR 5,lesson tester (agent PR),deepseek/deepseek-flash,.*,4," "$T/proj/COSTS.csv"'
 ok "costs: the model's text cannot set its own cost" 'grep "lesson tester" "$T/proj/COSTS.csv" | grep -q ",1000,100," && ! grep -q 999999999 "$T/proj/COSTS.csv"'
+# The workflow's publish step itself (its shell taken from the workflow), with a real git remote and a stand-in gh:
+# it must save the findings on main, comment, tell the review queue and start the cost log (a stray quote once stopped
+# it halfway, 20 December 2026).
+P="$T/pub"; mkdir -p "$P/bin" "$P/tmp/lessons" "$P/tmp/tout"
+python3 -I -c 'import sys, yaml
+wf = yaml.safe_load(open(sys.argv[1], encoding="utf-8"))
+print([s["run"] for s in wf["jobs"]["publish"]["steps"] if s.get("name", "").startswith("Save the findings")][0])' \
+  "$SRC/.github/workflows/agent-lesson-tester.yml" > "$P/publish.sh"
+git init -q --bare "$P/origin.git" && git clone -q "$P/origin.git" "$P/ws" 2>/dev/null && git -C "$P/ws" checkout -q -b main
+cp -r "$SRC/scripts" "$SRC/workflow.conf" "$P/ws/" && mkdir -p "$P/ws/projects/sanad/tasks"
+git -C "$P/ws" add -A && git -C "$P/ws" commit -qm main && git -C "$P/ws" push -q origin main 2>/dev/null
+cp -r "$G/." "$P/tmp/lessons/" && cp "$T/o/FINDINGS.md" "$T/o/TESTER.log" "$T/o/run.env" "$P/tmp/tout/"
+printf '#!/bin/bash\necho "gh $*" >> "$GH_LOG"\ncase "$*" in *"/jobs"*) echo "{\\"jobs\\":[]}" ;; esac\nexit 0\n' > "$P/bin/gh"; chmod +x "$P/bin/gh"
+Q="$(sed -n 's/^REVIEW_QUEUE_PR="\{0,1\}\([0-9]*\).*/\1/p' "$SRC/workflow.conf" | head -n 1)"
+ok "publish: the workflow's step runs to the end" '[ -s "$P/publish.sh" ] && (cd "$P/ws" && PATH="$P/bin:$PATH" GH_LOG="$P/gh.log" GH_TOKEN=x PR=5 RUNNER_TEMP="$P/tmp" GITHUB_REPOSITORY=o/r GITHUB_RUN_ID=1 bash -e "$P/publish.sh")'
+ok "publish: the findings are saved on main" 'git -C "$P/origin.git" show main:projects/sanad/agent-tester/pr-5-31-lessons-auto.md | grep -q "^Tester run: pr=5 "'
+ok "publish: the pull request gets its comment" 'grep -q "issues/5/comments --input" "$P/gh.log"'
+ok "publish: the review queue is told, with the verdict" '[ -n "$Q" ] && grep -q "issues/$Q/comments -f body=Agent lesson pull request #5: the lesson tester finished (verdict=FAIL)" "$P/gh.log"'
+ok "publish: the cost log rebuild is started" 'grep -q "workflow run costs.yml --ref main -f project=sanad" "$P/gh.log"'
 echo; echo "agent lesson tester: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]
