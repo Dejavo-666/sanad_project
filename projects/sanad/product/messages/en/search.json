@@ -1,0 +1,88 @@
+{
+  "eyebrow": "Search",
+  "title": "One search for everything",
+  "description": "Find your projects, records, documents, guides, shared fixes, lessons and fields by question, model number, symptom or photo.",
+  "inputLabel": "Search everything",
+  "placeholder": "Ask a question, a model number or a symptom…",
+  "submit": "Search",
+  "suggestionsLabel": "Search suggestions",
+  "suggestionCount": "{count, plural, =0 {No suggestions} one {1 suggestion} other {# suggestions}}",
+  "suggestionTypes": {
+    "project": "Project",
+    "document": "Document",
+    "model": "Model",
+    "lesson": "Lesson",
+    "category": "Field"
+  },
+  "resultCount": "{count, plural, =0 {No results} one {1 result} other {# results}}",
+  "aiOffNote": "Search by meaning is off right now; results match your words only.",
+  "groups": {
+    "projects": "Your projects",
+    "documents": "Your documents",
+    "guides": "Your guides",
+    "fixes": "Shared fixes",
+    "lessons": "Lessons",
+    "categories": "Categories",
+    "community": "Community"
+  },
+  "showAll": "Show all",
+  "loadAllFailed": "Could not load all results. Please try again.",
+  "trust": {
+    "own": "Your own",
+    "shared": "Shared by users",
+    "catalog": "Catalogue"
+  },
+  "pageLabel": "Page {page}",
+  "languageTag": {
+    "en": "English",
+    "ar": "Arabic"
+  },
+  "filters": {
+    "heading": "Filter results",
+    "type": "Type",
+    "allTypes": "All types",
+    "category": "Field",
+    "allCategories": "All fields",
+    "manufacturer": "Manufacturer",
+    "manufacturerPlaceholder": "For example Bosch",
+    "onlyMine": "Only mine",
+    "sort": "Sort",
+    "sortBest": "Best match",
+    "sortNewest": "Newest",
+    "apply": "Apply filters",
+    "clear": "Clear filters"
+  },
+  "noResults": {
+    "title": "Nothing matched “{text}”.",
+    "askExpert": "Ask the AI expert",
+    "startProject": "Start a project"
+  },
+  "history": {
+    "title": "Recent searches",
+    "clear": "Clear history",
+    "itemLabel": "Search again for {term}"
+  },
+  "photo": {
+    "title": "Search by photo",
+    "description": "Upload a photo of a label, rating plate or part. We read it, search with the codes and words we find, and delete the photo after 24 hours unless it is used in a project.",
+    "uploadError": "We could not read that photo right now. Please try again.",
+    "jobFailed": "The photo search could not be completed. Please try again.",
+    "reading": "Reading the photo…",
+    "searching": "Searching with what we read…",
+    "understood": "We understood: {what}",
+    "codesPrefix": ", codes: ",
+    "understoodLine": "We understood: {what}, codes: {codes}",
+    "codesLabel": "Codes",
+    "wordsLabel": "Search words",
+    "codeChipLabel": "Code {index}",
+    "wordChipLabel": "Search word {index}",
+    "removeCode": "Remove code {value}",
+    "removeWord": "Remove search word {value}",
+    "addWord": "Add a word",
+    "addCode": "Add a code",
+    "editHint": "Edit or remove any chip to search again with your words. This does not use AI again.",
+    "rerunning": "Updating results…",
+    "rerunFailed": "Could not update the word search. Please try again."
+  },
+  "checkValue": "check this value in the manual"
+}

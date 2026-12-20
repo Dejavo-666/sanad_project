@@ -20,6 +20,7 @@ export default async function AppLayout({ children }: AppLayoutProps) {
         role: user.role,
       }}
       items={user.profile.onboardedAt ? undefined : []}
+      showSearch={user.profile.onboardedAt !== null}
     >
       {children}
     </AppShell>

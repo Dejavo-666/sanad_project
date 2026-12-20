@@ -61,6 +61,7 @@ export const projects = pgTable(
       { onDelete: 'set null' },
     ),
     completedAt: timestamp('completed_at', { withTimezone: true }),
+    search: tsvector('search'),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -75,6 +76,7 @@ export const projects = pgTable(
       t.confirmedIdentificationId,
     ),
     index('projects_active_guide_id_idx').on(t.activeGuideId),
+    index('projects_search_gin_idx').using('gin', t.search),
   ],
 );
 

@@ -44,6 +44,7 @@ import {
   SKILLS_SUBMIT_WINDOW_SECONDS,
   getSkillsSubmitRateLimitKey,
 } from '@/modules/skills/service';
+import { getSearchPhotoRateLimitKey } from '@/modules/search/rate-limit';
 import { audit } from '@/server/audit';
 import { createAuthInstance } from '@/server/auth-instance';
 import {
@@ -331,6 +332,9 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
         SKILLS_SUBMIT_WINDOW_SECONDS,
         { db },
       );
+      await rateLimit(getSearchPhotoRateLimitKey(userId), 20, 24 * 60 * 60, {
+        db,
+      });
       // Seed one row of each kind of regional data and the regional rate-limit rows.
       const hashedRegionalKeys = await seedRegionalUserData(db, userId);
 
@@ -563,6 +567,7 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
       const hashedSkillsSubmitKey = getSkillsSubmitRateLimitKey(
         userId,
       ).toLowerCase();
+      const hashedSearchPhotoKey = getSearchPhotoRateLimitKey(userId).toLowerCase();
       const hashedExpertKey = getExpertMessageRateLimitKey(userId).toLowerCase();
       const hashedTranscribeKey =
         getVoiceTranscribeRateLimitKey(userId).toLowerCase();
@@ -603,6 +608,10 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
             expect(
               serialized.includes(hashedSkillsSubmitKey),
               `Deleted user skills-submit rate-limit key leaked in ${tableName}.${columnName}`,
+            ).toBe(false);
+            expect(
+              serialized.includes(hashedSearchPhotoKey),
+              `Deleted user search-photo rate-limit key leaked in ${tableName}.${columnName}`,
             ).toBe(false);
             expect(
               serialized.includes(hashedExpertKey),

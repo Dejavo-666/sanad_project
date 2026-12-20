@@ -16,6 +16,7 @@ import { useTranslations } from 'next-intl';
 import type { NavIconName, NavItem, NavItemKey } from '@/config/nav';
 import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
+import { SearchBox } from '@/modules/search/components/SearchBox';
 import { LanguageSwitch } from './LanguageSwitch';
 
 export type ShellUser = {
@@ -79,9 +80,16 @@ export type SideNavProps = {
   items: readonly NavItem[];
   activeKey?: NavItemKey;
   user?: ShellUser | null;
+  showSearch?: boolean;
 };
 
-export function SideNav({ brandName, items, activeKey, user }: SideNavProps) {
+export function SideNav({
+  brandName,
+  items,
+  activeKey,
+  user,
+  showSearch = false,
+}: SideNavProps) {
   const pathname = usePathname();
   const t = useTranslations('nav');
   const resolvedActiveKey = resolveActiveNavKey(pathname, items, activeKey);
@@ -103,6 +111,12 @@ export function SideNav({ brandName, items, activeKey, user }: SideNavProps) {
             <span>{brandName}</span>
           </Link>
         </div>
+
+        {showSearch ? (
+          <div className="flex shrink-0 border-b border-line p-3">
+            <SearchBox variant="compact" testId="sidenav-search-input" />
+          </div>
+        ) : null}
 
         {items.length > 0 ? (
           <nav

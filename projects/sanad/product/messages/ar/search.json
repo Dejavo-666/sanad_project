@@ -1,0 +1,88 @@
+{
+  "eyebrow": "البحث",
+  "title": "بحث واحد لكل شيء",
+  "description": "ابحث في مشاريعك وسجلاتك ومستنداتك وأدلتك وحلول المستخدمين والدروس والمجالات بالسؤال أو رقم الطراز أو العَرَض أو الصورة.",
+  "inputLabel": "ابحث في كل شيء",
+  "placeholder": "اسأل سؤالاً أو اكتب رقم طراز أو عَرَضاً…",
+  "submit": "ابحث",
+  "suggestionsLabel": "اقتراحات البحث",
+  "suggestionCount": "{count, plural, =0 {لا توجد اقتراحات} one {اقتراح واحد} two {اقتراحان} few {# اقتراحات} many {# اقتراحاً} other {# اقتراح}}",
+  "suggestionTypes": {
+    "project": "مشروع",
+    "document": "مستند",
+    "model": "طراز",
+    "lesson": "درس",
+    "category": "مجال"
+  },
+  "resultCount": "{count, plural, =0 {لا توجد نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}",
+  "aiOffNote": "البحث بالمعنى متوقف الآن، والنتائج تطابق كلماتك فقط.",
+  "groups": {
+    "projects": "مشاريعك",
+    "documents": "مستنداتك",
+    "guides": "أدلّتك",
+    "fixes": "حلول مشتركة",
+    "lessons": "الدروس",
+    "categories": "الفئات",
+    "community": "المجتمع"
+  },
+  "showAll": "عرض الكل",
+  "loadAllFailed": "لم نتمكن من عرض كل النتائج. حاول مرة أخرى.",
+  "trust": {
+    "own": "خاص بك",
+    "shared": "مشاركة من المستخدمين",
+    "catalog": "من الفهرس"
+  },
+  "pageLabel": "صفحة {page}",
+  "languageTag": {
+    "en": "الإنجليزية",
+    "ar": "العربية"
+  },
+  "filters": {
+    "heading": "تصفية النتائج",
+    "type": "النوع",
+    "allTypes": "كل الأنواع",
+    "category": "المجال",
+    "allCategories": "كل المجالات",
+    "manufacturer": "الشركة المصنّعة",
+    "manufacturerPlaceholder": "مثل Bosch",
+    "onlyMine": "خاصتي فقط",
+    "sort": "الترتيب",
+    "sortBest": "الأفضل تطابقاً",
+    "sortNewest": "الأحدث",
+    "apply": "تطبيق التصفية",
+    "clear": "مسح التصفية"
+  },
+  "noResults": {
+    "title": "لم نجد نتائج لـ «{text}».",
+    "askExpert": "اسأل الخبير الذكي",
+    "startProject": "ابدأ مشروعاً"
+  },
+  "history": {
+    "title": "عمليات البحث الأخيرة",
+    "clear": "مسح السجل",
+    "itemLabel": "ابحث مرة أخرى عن {term}"
+  },
+  "photo": {
+    "title": "البحث بالصورة",
+    "description": "ارفع صورة لملصق أو لوحة بيانات أو قطعة. نقرؤها ونبحث بالأكواد والكلمات التي نجدها، ثم نحذف الصورة بعد 24 ساعة إلا إذا استُخدمت في مشروع.",
+    "uploadError": "لم نتمكن من قراءة الصورة الآن. حاول مرة أخرى.",
+    "jobFailed": "لم يكتمل البحث بالصورة. حاول مرة أخرى.",
+    "reading": "نقرأ الصورة…",
+    "searching": "نبحث بما فهمناه…",
+    "understood": "فهمنا: {what}",
+    "codesPrefix": "، الأكواد: ",
+    "understoodLine": "فهمنا: {what}، الأكواد: {codes}",
+    "codesLabel": "الأكواد",
+    "wordsLabel": "كلمات البحث",
+    "codeChipLabel": "الكود {index}",
+    "wordChipLabel": "كلمة البحث {index}",
+    "removeCode": "إزالة الكود {value}",
+    "removeWord": "إزالة كلمة البحث {value}",
+    "addWord": "أضف كلمة",
+    "addCode": "أضف كوداً",
+    "editHint": "عدّل أي كلمة أو احذفها لتبحث مرة أخرى بكلماتك. هذا لا يستخدم الذكاء الاصطناعي مرة أخرى.",
+    "rerunning": "نحدّث النتائج…",
+    "rerunFailed": "لم نتمكن من تحديث البحث بالكلمات. حاول مرة أخرى."
+  },
+  "checkValue": "راجع هذه القيمة في الدليل"
+}

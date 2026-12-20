@@ -87,6 +87,8 @@ export {
 } from './fixes';
 export type { FixStatus, FixUseOutcome } from './fixes';
 
+export { lessonSearch, searchPhotos } from './search';
+
 export type {
   AchievementKind,
   CourseTestRow,

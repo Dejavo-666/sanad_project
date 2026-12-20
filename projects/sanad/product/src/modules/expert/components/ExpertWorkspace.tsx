@@ -35,6 +35,7 @@ export type ExpertWorkspaceProps = {
   aiStatus: AiStatus;
   initialConversations: readonly ConversationListItemView[];
   initialConversation: ConversationDetailView | null;
+  initialText?: string;
 };
 
 const KNOWN_STAGES = new Set([
@@ -50,6 +51,7 @@ export function ExpertWorkspace({
   aiStatus,
   initialConversations,
   initialConversation,
+  initialText = '',
 }: ExpertWorkspaceProps) {
   const t = useTranslations('expert');
   const router = useRouter();
@@ -92,7 +94,7 @@ export function ExpertWorkspace({
   const [sending, setSending] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const [makingProject, setMakingProject] = useState(false);
-  const [draftText, setDraftText] = useState('');
+  const [draftText, setDraftText] = useState(initialText);
   const [measurementPrompt, setMeasurementPrompt] =
     useState<ExpertAskFor | null>(null);
   const [photoPrompt, setPhotoPrompt] = useState<ExpertAskFor | null>(null);
