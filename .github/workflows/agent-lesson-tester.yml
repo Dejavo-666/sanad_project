@@ -90,8 +90,9 @@ jobs:
           cat "$RUNNER_TEMP/pr.env" >> "$GITHUB_ENV"
           echo "pr=$IN_PR" >> "$GITHUB_OUTPUT"
           # Once per commit: a commit already tested with a verdict (findings on main name it) is not tested again, unless asked.
+          # Any exit code counts: OpenCode can end with 1 after the report is written (e.g. a web search it could not use).
           h="$(sed -n 's/^HEAD=//p' "$RUNNER_TEMP/pr.env")"
-          if [ "$AGAIN" != true ] && grep -qs "^Tester run: pr=$IN_PR .*head=$h .* exit=0 verdict=\(PASS\|FAIL\)$" projects/sanad/agent-tester/pr-"$IN_PR"-*.md; then
+          if [ "$AGAIN" != true ] && grep -qs "^Tester run: pr=$IN_PR .*head=$h .* exit=[0-9]* verdict=\(PASS\|FAIL\)$" projects/sanad/agent-tester/pr-"$IN_PR"-*.md; then
             echo "Commit $h of pull request #$IN_PR was already tested; nothing to do (start it by hand with \"again\" to test it again)."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
@@ -211,6 +212,6 @@ jobs:
           if [[ "$q" =~ ^[0-9]+$ ]]; then
             v="$(grep -o 'verdict=[A-Za-z]*' "${saved:-/dev/null}" 2>/dev/null | head -n 1)"
             gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$q/comments" \
-              -f body="Agent lesson pull request #$PR: the lesson tester finished (${v:-no verdict}); findings in ${saved:-the pull request's comment}. The Opus review is due once \"Agent change log\" and \"Agent PR checks\" are green; it fixes or approves and merges, with no second round." > /dev/null || true
+              -f body="Agent lesson pull request #$PR: the lesson tester finished (${v:-no verdict}); findings in ${saved:-the comment on the pull request}. The Opus review is due once \"Agent change log\" and \"Agent PR checks\" are green; it fixes or approves and merges, with no second round." > /dev/null || true
           fi
           gh workflow run costs.yml --ref main -f project=sanad || echo "Could not start the cost log rebuild."
