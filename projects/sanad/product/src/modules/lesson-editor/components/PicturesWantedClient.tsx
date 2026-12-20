@@ -21,6 +21,10 @@ import type {
   MissingPicturesResult,
 } from '../types';
 import { uploadPictureFile } from './media-upload';
+import {
+  PicturesImportPanel,
+  type PicturesImportState,
+} from './PicturesImportPanel';
 
 export type PicturesWantedData = {
   items: LessonMissingPictureItem[];
@@ -40,10 +44,15 @@ export type PicturesWantedData = {
 
 type PicturesWantedClientProps = {
   initial: PicturesWantedData;
+  importState: PicturesImportState;
   locale: LessonEditorLocale;
 };
 
-export function PicturesWantedClient({ initial, locale }: PicturesWantedClientProps) {
+export function PicturesWantedClient({
+  initial,
+  importState,
+  locale,
+}: PicturesWantedClientProps) {
   const t = useTranslations('lessonEditor');
   const router = useRouter();
   const [attachedNotice, setAttachedNotice] = useState<string | null>(null);
@@ -78,16 +87,8 @@ export function PicturesWantedClient({ initial, locale }: PicturesWantedClientPr
       const uploadId = await uploadPictureFile(file, locale);
       const response = await fetch('/api/admin/lesson-pictures', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-locale': locale,
-        },
-        body: JSON.stringify({
-          slug: item.lesson.slug,
-          slot: item.slot,
-          uploadId,
-          credit,
-        }),
+        headers: { 'Content-Type': 'application/json', 'x-locale': locale },
+        body: JSON.stringify({ slug: item.lesson.slug, slot: item.slot, uploadId, credit }),
       });
       if (!response.ok) {
         setErrorBySlot((previous) => ({ ...previous, [key]: t('picturesWanted.uploadFailed') }));
@@ -95,7 +96,8 @@ export function PicturesWantedClient({ initial, locale }: PicturesWantedClientPr
       }
       setAttachedNotice(t('picturesWanted.attached'));
       router.refresh();
-    } catch {
+    } catch (error) {
+      console.error('picture upload failed', error);
       setErrorBySlot((previous) => ({ ...previous, [key]: t('picturesWanted.uploadFailed') }));
     } finally {
       setUploadingKey(null);
@@ -110,6 +112,11 @@ export function PicturesWantedClient({ initial, locale }: PicturesWantedClientPr
 
   return (
     <div className="flex flex-col gap-5">
+      <PicturesImportPanel
+        ready={importState.ready}
+        initialJob={importState.job}
+        locale={locale}
+      />
       <Card padding="md" className="flex flex-col gap-2">
         <p className="text-lg font-semibold text-ink" data-testid="pictures-wanted-counts">
           <Tech>
@@ -129,11 +136,7 @@ export function PicturesWantedClient({ initial, locale }: PicturesWantedClientPr
         </p>
       </Card>
 
-      {attachedNotice ? (
-        <Notice tone="success" live>
-          {attachedNotice}
-        </Notice>
-      ) : null}
+      {attachedNotice ? <Notice tone="success" live>{attachedNotice}</Notice> : null}
 
       {initial.items.length === 0 ? (
         <Notice tone="info">

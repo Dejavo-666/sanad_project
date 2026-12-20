@@ -285,7 +285,7 @@ describe('senior skill profile facts', () => {
     expect(singleAutomotive.competency.requiredReviewers).toBe(1);
     expect(singleAutomotive.competency.distinctReviewers).toBe(1);
     expect(singleAutomotive.competency.demonstrated).toBe(true);
-  });
+  }, 20_000); // builds two fresh databases (every migration twice); ~4 s alone, over 5 s under a full parallel run
 
   it('creates unique unambiguous codes and no duplicate rows under concurrent sync', async () => {
     const user = await seedSkillsUser(db);

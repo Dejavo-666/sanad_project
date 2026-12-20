@@ -9,9 +9,12 @@ import { resolveProductPath } from '../../db/migrate';
 import {
   courses,
   lessonContents,
+  lessonPictureFiles,
   lessons,
   type LocaleCode,
 } from '../../db/schema';
+import { applyLessonPictures, loadPictureEntriesByLesson } from './picture-merge';
+import { picturesRoot } from './pictures';
 import {
   coursesFileSchema,
   lessonContentSchema,
@@ -413,6 +416,10 @@ export async function loadAcademyContent(
     });
   }
 
+  const enContentBySlug = new Map(parsedLessonFiles.filter((entry) => entry.locale === 'en').map((entry) => [entry.slug, entry.content]));
+  const pictureEntriesByLesson = loadPictureEntriesByLesson(picturesRoot());
+  const importedPictures = new Map((await db.select({ fileSha256: lessonPictureFiles.fileSha256, uploadId: lessonPictureFiles.uploadId }).from(lessonPictureFiles)).map((row) => [row.fileSha256, row.uploadId]));
+
   const now = new Date();
   let coursesLoaded = 0;
   let lessonsLoaded = 0;
@@ -585,7 +592,8 @@ export async function loadAcademyContent(
         continue;
       }
 
-      const contentRecord: Record<string, unknown> = { ...fileEntry.content };
+      const merged = applyLessonPictures(enContentBySlug.get(fileEntry.slug) ?? fileEntry.content, fileEntry.content, pictureEntriesByLesson.get(fileEntry.slug) ?? [], importedPictures);
+      const contentRecord: Record<string, unknown> = { ...merged.content };
       const [existingRow] = await tx
         .select({
           content: lessonContents.content,

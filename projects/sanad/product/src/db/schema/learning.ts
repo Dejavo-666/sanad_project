@@ -12,7 +12,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { user } from './accounts';
 import { projects } from './projects';
-import { categories } from './shared';
+import { categories, uploads } from './shared';
 import type { LocaleCode, LocalizedText, TrustLevel } from './types';
 
 export const courses = pgTable(
@@ -103,6 +103,20 @@ export const lessonContents = pgTable(
       t.version,
     ),
   ],
+);
+
+export const lessonPictureFiles = pgTable(
+  'lesson_picture_files',
+  {
+    fileSha256: text('file_sha256').primaryKey(),
+    uploadId: text('upload_id').notNull().references(() => uploads.id, { onDelete: 'cascade' }),
+    lessonSlug: text('lesson_slug').notNull(),
+    slot: text('slot').notNull(),
+    briefHash: text('brief_hash').notNull(),
+    importedBy: text('imported_by').references(() => user.id, { onDelete: 'set null' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('lesson_picture_files_lesson_brief_idx').on(t.lessonSlug, t.briefHash)],
 );
 
 export type CourseTestRow = typeof courseTests.$inferSelect;
