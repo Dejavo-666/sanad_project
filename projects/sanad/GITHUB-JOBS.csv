@@ -259,4 +259,7 @@ run_id,branch,job,created,started,completed,result
 50624862156,cloud/sanad/22-skills/r1-a2/start,tester,2026-12-20T13:01:02Z,2026-12-20T13:01:02Z,2026-12-20T13:01:01Z,skipped
 50624862156,cloud/sanad/22-skills/r1-a2/start,checks,2026-12-20T13:01:02Z,2026-12-20T13:01:02Z,2026-12-20T13:01:01Z,skipped
 50624862156,cloud/sanad/22-skills/r1-a2/start,(run),2026-12-20T12:25:28Z,2026-12-20T12:25:28Z,2026-12-20T13:01:18Z,success
-50628484947,cloud/sanad/22-skills/r1-a2/start,(run),2026-12-20T13:01:14Z,2026-12-20T13:01:14Z,,queued
+50628484947,cloud/sanad/22-skills/r1-a2/start,worker,2026-12-20T13:02:25Z,2026-12-20T13:02:30Z,,in_progress
+50628484947,cloud/sanad/22-skills/r1-a2/start,(run),2026-12-20T13:01:14Z,2026-12-20T13:01:14Z,,in_progress
+50628751202,cloud/sanad/64-lesson-pictures/r1/start,worker,2026-12-20T13:03:50Z,2026-12-20T13:03:57Z,,in_progress
+50628751202,cloud/sanad/64-lesson-pictures/r1/start,(run),2026-12-20T13:03:48Z,2026-12-20T13:03:48Z,,in_progress
