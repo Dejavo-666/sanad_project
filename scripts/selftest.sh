@@ -119,7 +119,13 @@ printf '# Automatic checks, round 1\n\nQUICK CHECK AFTER THE FRESH PASS (the own
 ok "fresh pass quick check: the review is told to run the full checks once" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "FULL CHECKS BEFORE YOU APPROVE" <<< "$out" && grep -q "after the full checks named above" <<< "$out" && ! grep -q "Do not run the checks again" <<< "$out"'
 cp "$T/pc.bak" projects/demo/tasks/11-k/round-1/PRECHECK.md
 ok "a full GitHub run keeps the review's old wording" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "Do not run the checks again unless you change code" <<< "$out" && grep -q "without re-running the checks" <<< "$out" && ! grep -q "FULL CHECKS BEFORE YOU APPROVE" <<< "$out"'
+# The owner's rule of 20 December 2026: the review of an app task fixes its own findings; OLD-REVIEW-FLOW keeps the old flow.
+ok "app task: the reviewer is told to fix its own findings and run the full checks once" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "^5\. REVIEWER FIXES ITS OWN FINDINGS" <<< "$out" && grep -q "fix what you find yourself" <<< "$out" && grep -q "run the FULL checks once" <<< "$out" && ! grep -q "use VERDICT: CHANGES REQUIRED and turn each" <<< "$out"'
+touch projects/demo/tasks/11-k/OLD-REVIEW-FLOW
+ok "app task with OLD-REVIEW-FLOW: the review still hands larger problems to the fixer" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "use VERDICT: CHANGES REQUIRED and turn each" <<< "$out" && ! grep -q "REVIEWER FIXES ITS OWN" <<< "$out"'
+rm projects/demo/tasks/11-k/OLD-REVIEW-FLOW
 cp "$T/st.bak" projects/demo/tasks/11-k/SENIOR-TESTER
+ok "report-only lesson: no self-fix wording (lessons keep their own flow)" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; ! grep -q "REVIEWER FIXES ITS OWN" <<< "$out" && ! grep -q "LEAN RE-REVIEW" <<< "$out"'
 # Records on GitHub: a fresh copy of main (as on GitHub's machine) receives the review and approves, with no computer.
 rv="$T/.wt/rv"; git clone -q --branch cloud/demo/11-k/r1/records "$T/.wt/remote.git" "$rv" 2>/dev/null
 ( cd "$rv" && printf 'ok\n\nVERDICT: APPROVED\n' > projects/demo/tasks/11-k/round-1/REVIEW.md && git add -A && git commit -qm review && git push -q origin HEAD:refs/heads/cloud/demo/11-k/r1/review ) >/dev/null 2>&1
@@ -255,6 +261,22 @@ build
 npx playwright test -c .wf-e2e.config.ts" ] && ! grep -q "^QUICK CHECK" "$qc/out/PRECHECK.md"'
 ok "fresh checks: the workflow runs the quick checks only when chosen, and the full ones otherwise or after a failure" 'w=.github/workflows/opencode-round.yml; grep -q "if: steps.kind.outputs.kind == '"'"'quick'"'"'" $w && grep -q "if: steps.kind.outputs.kind != '"'"'quick'"'"' || steps.quick.outputs.passed != '"'"'yes'"'"'" $w && grep -q "checks-kind" $w'
 ok "fresh checks: the cost log names which checks ran" 'python3 -c "import sys; sys.path.insert(0, \"scripts\"); import costs as c; q=\"Quick checks (the fresh pass added only tests)\"; f=\"Run the product'"'"'s checks\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"success\"}, {\"name\": f, \"conclusion\": \"skipped\"}]) == \"quick\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"failure\"}, {\"name\": f, \"conclusion\": \"success\"}]) == \"quick, then full\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"skipped\"}, {\"name\": f, \"conclusion\": \"success\"}]) == \"full\"; assert c.checks_variant([]) == \"full\"" && grep -q "name: Quick checks (the fresh pass added only tests)" .github/workflows/opencode-round.yml && grep -q "name: Run the product'"'"'s checks" .github/workflows/opencode-round.yml'
+
+# A review that fixed its own findings with a larger fix: the fix becomes a BY-REVIEWER round (Opus fix 1) for a lean
+# re-review, and its cost stays on the review's row (the owner's rule of 20 December 2026).
+task 12-l MODE-PLAIN; $W work demo 12-l >/dev/null 2>&1
+wt=.wt/demo-12-l; echo new > $wt/projects/demo/product/new-file.txt; git -C $wt add -A
+git -C $wt commit -qm "reviewer fix
+- npm run check: passed
+Run usage: model=x tokens_in=1 tokens_out=1"; fx="$(git -C $wt rev-parse HEAD)"; git -C $wt reset -q --hard HEAD^
+git update-ref refs/reviewer-fixes/demo/12-l "$fx"
+printf 'Reviewer fix commit: %s\n\nRun usage: model=claude-opus-5-5 tokens_in=9 tokens_out=9 minutes=3\n\nVERDICT: APPROVED\n' "$fx" > projects/demo/tasks/12-l/round-1/REVIEW.md
+ok "own larger fix: becomes round 2 by the reviewer, waiting for a review" '$W verdict demo 12-l; grep -q "STATUS=\"review\"" projects/demo/tasks/12-l/state && grep -q "^ROUND=2" projects/demo/tasks/12-l/state && test -f projects/demo/tasks/12-l/round-2/BY-REVIEWER'
+ok "own larger fix: logged as the review's own fix, with its commit message for the lean re-review" 'r=projects/demo/tasks/12-l/round-2; grep -q "the review'"'"'s own fix" $r/RUN.log && ! grep -q "^Run usage" $r/RUN.log && grep -q "^## Fix commit message" $r/REPORT.md && grep -q "npm run check: passed" $r/REPORT.md'
+git init -q --bare "$T/.wt/remote2.git" && git remote add origin "$T/.wt/remote2.git"   # send uploads; main's remote is gone by now
+ok "own larger fix: the next review is a lean re-review of the fix" 'out="$(bash scripts/cloud-review.sh send demo 12-l)"; grep -q "LEAN RE-REVIEW" <<< "$out" && grep -q "git diff $(git rev-parse --short "$fx^") HEAD" <<< "$out" && ! grep -q "REVIEWER FIXES ITS OWN" <<< "$out"'
+git remote remove origin
+ok "own larger fix: the cost log shows it with no tokens of its own" 'python3 scripts/costs.py projects/demo >/dev/null && grep "^12-l,2," projects/demo/COSTS.csv | grep -q "Opus reviewer'"'"'s own fix"'
 
 # The change-log check of the remote Gemini agent's pull requests (its own throwaway repository).
 ok "change log: scripts/change-log-check.test.sh passes" 'bash scripts/change-log-check.test.sh > "$T/clc.out" 2>&1 || { cat "$T/clc.out" >&2; false; }'

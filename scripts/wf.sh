@@ -103,7 +103,8 @@ write_status() ( # writes the summary page for project $P; a subshell, so it can
   } > "$PDIR/STATUS.md"
 )
 
-# Opus fixer rounds of the current task so far (BY-REVIEWER rounds); capped by MAX_FIXES.
+# Opus fix rounds of the current task so far (BY-REVIEWER rounds: a reviewer's own larger fix, the owner's rule of
+# 20 December 2026, counts as fix 1; then the Opus fixer's); capped by MAX_FIXES.
 fixes_used() { local n; n="$(ls -d "$TDIR"/round-*/BY-REVIEWER 2>/dev/null | wc -l)"; echo "${n// /}"; }
 
 # Dependencies of a task, from the "Depends on:" line of its brief.
@@ -1010,7 +1011,7 @@ gh_step() { # task; returns 0 when it moved the task on
       fi
       bash "$ROOT/scripts/cloud-review.sh" send "$P" "$T" > "$rd/REVIEW-REQUEST.md" || { rm -f "$rd/REVIEW-REQUEST.md"; return 1; }
       lock; commit_records "[$P/$T] round $ROUND: sent for the cloud review"; unlock
-      ring "Review due: $P/$T round $ROUND. Instructions: $PDIR/tasks/$T/round-$ROUND/REVIEW-REQUEST.md$(grep -qs '^QUICK CHECK AFTER THE FRESH PASS' "$rd/PRECHECK.md" && echo " GitHub ran only a quick check after the fresh tester pass (it added only tests), so the review runs the full checks once, browser tests included, before it approves (the owner's rule, 20 December 2026).")"
+      ring "Review due: $P/$T round $ROUND. Instructions: $PDIR/tasks/$T/round-$ROUND/REVIEW-REQUEST.md$(grep -qs '^   LEAN RE-REVIEW' "$rd/REVIEW-REQUEST.md" && echo " Lean re-review of one fix: it reads only the earlier review, the fix's diff and its test summary (the owner's rule, 20 December 2026).")$(grep -qs '^5\. REVIEWER FIXES ITS OWN FINDINGS' "$rd/REVIEW-REQUEST.md" && echo " The reviewer fixes what it finds itself, runs the full checks once, and a lean re-review checks a larger fix (the owner's rule, 20 December 2026).")$(grep -qs '^QUICK CHECK AFTER THE FRESH PASS' "$rd/PRECHECK.md" && echo " GitHub ran only a quick check after the fresh tester pass (it added only tests), so the review runs the full checks once, browser tests included, before it approves (the owner's rule, 20 December 2026).")"
       return 0 ;;
     changes|conflict)
       # The fixer's commit is back: it becomes the next round, for a fresh review.
@@ -1021,7 +1022,7 @@ gh_step() { # task; returns 0 when it moved the task on
       if [ "$STATUS" = changes ]; then
         # shellcheck disable=SC2012
         if [ "$(fixes_used)" -lt "${MAX_FIXES:-3}" ]; then
-          stuck "Fix due (Opus 5.5, high effort, fix $(( $(fixes_used) + 1 )) of ${MAX_FIXES:-3}): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, the build and every browser test on phone, tablet and desktop; known failures in KNOWN-FAILURES.md do not count) and fix whatever else fails, and push one commit on the round's work to $b/fix. End its message with one line for the cost log: Run usage: model=<model id> tokens_in=<N> tokens_out=<N> paid_by=\"<Claude plan, Duet credit or API>\" minutes=<N> (~ before an estimate)."
+          stuck "Fix due (Opus 5.5, high effort, fix $(( $(fixes_used) + 1 )) of ${MAX_FIXES:-3}): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, the build and every browser test on phone, tablet and desktop; known failures in KNOWN-FAILURES.md do not count) and fix whatever else fails, and push one commit on the round's work to $b/fix. Its message holds a short test summary (one line per check with its result) for the lean re-review, and ends with one line for the cost log: Run usage: model=<model id> tokens_in=<N> tokens_out=<N> paid_by=\"<Claude plan, Duet credit or API>\" minutes=<N> started=\"<YYYY-MM-DD HH:MM> UTC\" (~ before an estimate)."
         else stuck "OWNER DECIDES: the review still asks for changes after ${MAX_FIXES:-3} Opus fixes (MAX_FIXES). No more fixes run until the owner says how to go on."; fi
         return 1
       fi
@@ -1344,7 +1345,7 @@ take_reviewer_fix() { # review file
   why="$(small_fix_problem "$fix")"
   if [ -n "$why" ] && reviewer_finishes; then
     [ -z "$(git diff --no-renames --name-only "$BRANCH" "$fix" -- . ":(exclude)$PRODUCT")" ] || die "The reviewer's fix changes files outside the product."
-    reviewer_round "$fix"; unlock; exit 0
+    reviewer_round "$fix" own; unlock; exit 0
   fi
   [ -z "$why" ] || die "$why Send it back to the worker instead."
   lines="$(git diff --no-renames --numstat "$BRANCH" "$fix" | awk '$1=="-"{n+=9999} {n+=$1+$2} END{print n+0}')"
@@ -1353,20 +1354,25 @@ take_reviewer_fix() { # review file
   say "Added the reviewer's own fix $COMMIT ($lines changed lines)."
 }
 
-# Records a reviewer's larger fix as a new round, waiting for a second, fresh review.
-reviewer_round() { # fix commit
-  local old="$TDIR/round-$ROUND" base before leftovers="" outside lines
+# Records a reviewer's larger fix as a new round, waiting for a second, fresh (lean) review. "own": the review fixed
+# its own findings and approved (the owner's rule of 20 December 2026); its cost is on the review's row, not here.
+reviewer_round() { # fix commit, [own]
+  local old="$TDIR/round-$ROUND" base before leftovers="" outside lines own="${2:-}" how
   before="$(git rev-parse "$BRANCH")"
   git -C "$WT" merge -q --ff-only "$1" || die "Could not add the reviewer's fix to the task's work."
   base="$(git merge-base main "$BRANCH")" # after the fix, which may have merged main in
   ROUND=$((ROUND + 1)); RDIR="$TDIR/round-$ROUND"; mkdir -p "$RDIR"
   echo "The cloud reviewer of round $((ROUND - 1)) wrote this round's changes. A different, fresh review must approve them." > "$RDIR/BY-REVIEWER"
   { echo "# Report: $T, round $ROUND (by the reviewer of round $((ROUND - 1)))"; echo
-    echo "The user allowed the reviewer to finish this task. What was changed and why is in its review below."; echo; cat "$old/REVIEW.md"; } > "$RDIR/REPORT.md"
+    if [ -n "$own" ]; then echo "The reviewer of round $((ROUND - 1)) fixed what it found itself (the owner's rule of 20 December 2026). Every fix and its test summary are in its review below."
+    else echo "The Opus fixer (or the reviewer) made this fix from the review below."; fi
+    echo; cat "$old/REVIEW.md"; echo; echo "## Fix commit message"; echo; git log -1 --format=%B "$1"; } > "$RDIR/REPORT.md"
   { echo "# Log book: round $ROUND (made by git)"; echo; git diff --no-renames --name-status "$before" "$1"; } > "$RDIR/LOGBOOK.md"
-  echo "Work by the reviewer of round $((ROUND - 1)), commit $1. Recorded: $(now)" > "$RDIR/RUN.log"
-  # The fixer's own "Run usage:" line (model, tokens, plan, minutes), for the cost log.
-  git log -1 --format=%B "$1" | grep -m1 '^Run usage:' >> "$RDIR/RUN.log" || true
+  how=""; [ -n "$own" ] && how=" (the review's own fix; its cost is on the review's row)"
+  echo "Work by the reviewer of round $((ROUND - 1)), commit $1$how. Recorded: $(now)" > "$RDIR/RUN.log"
+  # The fixer's own "Run usage:" line (model, tokens, plan, minutes), for the cost log. Not for a review's own fix,
+  # which REVIEW.md already logs.
+  [ -n "$own" ] || git log -1 --format=%B "$1" | grep -m1 '^Run usage:' >> "$RDIR/RUN.log" || true
   unlock; finish_round; lock
   say "The reviewer's changes need a second review: bash scripts/cloud-review.sh send $P $T"
 }

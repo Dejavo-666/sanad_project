@@ -45,6 +45,10 @@ Only when your instructions name a branch for your fix: if every problem you fou
 
 When your instructions say that you finish the task (it must not go back to its worker), the size and "not small" limits above do not apply: fix every problem yourself, add tests for it, run every check again, and approve. Never weaken a test or a safety rule to do it. Use CHANGES REQUIRED only for a problem nobody can fix in the code, such as a missing decision by the owner, and say exactly what is needed.
 
+Reviewer fixes its own findings (app tasks, the owner's rule of 20 December 2026): when your instructions say so, the same applies, and no separate fixer session runs. After your fixes run the full checks once, browser tests on phone, tablet and desktop included, fix what fails, and put their result lines in the review as a short test summary. List every fix under "Reviewer fixes" so that a lean re-review can check each one. A fix larger than a small fix becomes a new round, and a separate reviewer checks it.
+
+Lean re-review (the owner's rule of 20 December 2026): when your instructions say that a round is one fix to re-review lean, read only the earlier review, the fix's diff and its test summary, as your instructions name them; skip steps 1 to 3 and 6 and the full code read of step 2, and judge steps 4, 5 and 8 only in the changed lines. Step 7 is the heart of it: every fix or instruction of the earlier review is done, right and complete. A summary of the full checks on this exact commit counts as running the "Done when" checks; run them yourself only when it is missing, does not cover this commit or shows failures, or after you change code.
+
 ## The review
 
 Write the review in plain language, in this form:
