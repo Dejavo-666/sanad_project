@@ -51,6 +51,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 31-lessons-automotive-3-4 | 2 | 18,042,436 | 143,389 | 0.13 | 0.25 | 56 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 33-lessons-plumbing-3-4 | 2 | 14,458,231 | 180,181 | 0.13 | 0.26 | 72 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit |
+| 34-lessons-appliances-1-2 | 1 | 7,361,601 | 145,322 | 0.16 | 0.32 | 7 | 0 | 0 | 0 | 0 | 0 | DeepSeek API |
 | 59-lesson-kit | 8 | 0 | 0 | 0.00 | 0.00 | 41 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 60-arabic-font | 2 | 0 | 0 | 0.00 | 0.00 | 1 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 61-font-choice | 5 | 0 | 0 | 0.00 | 0.00 | 49 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
@@ -379,6 +380,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 32-lessons-plumbing-1-2 | 5 |  | Opus fixer | claude-opus-5-5 | 2026-12-15 19:35 |  |  |  |  |  |  | Claude (plan not recorded) |  | fix of round 4, recorded as this round |
 | 33-lessons-plumbing-3-4 |  | PR 2 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-20 12:37 UTC | 7 | 0 |  | 6458231 | 110181 | 0.1299 | DeepSeek API | 0.2598 | verdict FAIL (exit code 1) |
 | 33-lessons-plumbing-3-4 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-20T14:26Z | ~65 |  |  | ~8000000 | ~70000 |  | Duet credit |  | APPROVED |
+| 34-lessons-appliances-1-2 |  | PR 4 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-20 22:44 UTC | 7 | 0 |  | 7361601 | 145322 | 0.1585 | DeepSeek API | 0.3171 | verdict FAIL (exit code 1) |
 | 59-lesson-kit | 1 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:19 UTC | 19 |  |  |  |  |  | OpenCode Go plan |  | finished |
 | 59-lesson-kit | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
 | 59-lesson-kit | 2 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:44 UTC | 1 |  |  |  |  |  | OpenCode Go plan |  | finished |
