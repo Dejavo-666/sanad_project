@@ -12,6 +12,8 @@
 #       tests: up to ESCALATE_AFTER attempts (2 from 18 Dec 2026; 3 in older rounds), plus one by the stronger model only
 #       if the round has ESCALATE; a worker that stopped or never reported: restarted up to 3 times). Prints "continued"
 #       after pushing and dispatching the next start, or "final" when the result should be published.
+#   github-round.sh checks-kind <repository> <start commit> <commit to check> <tester job result>
+#       which checks the checks job runs: quick after a fresh tester pass that changed only test files, else full.
 #   github-round.sh job <worker copy> <name>
 #       prints one value from the round's job.env (P, T, ROUND, PRODUCT, MODEL, VARIANT, TIMEOUT, TESTER, TESTER_DIR, CHECKS, TESTER_CHECKS).
 set -uo pipefail
@@ -361,12 +363,47 @@ run_next() { # worker copy, artifacts folder
   echo continued
 }
 
+# Which checks the checks job runs (the owner's rule, 20 December 2026). After a fresh tester pass whose changes are test
+# files only (read from the diff, never from the tester's report), only the typecheck, the lint and the tests it added
+# or changed: the work under them passed the full checks, browser tests included, in the attempt before. Anything else
+# gets the full checks, as before. Prints lines for $GITHUB_OUTPUT: kind=quick|full, reason=, unit=, e2e= (unit and
+# browser test files, relative to the product folder, separated by spaces).
+checks_kind() { # repository, start commit (holds .handoff/job.env), commit to check, tester job result
+  local repo="$1" start="$2" work="$3" tres="$4" tmp PRODUCT T TDIR base st f rel unit=() e2e=() helper="" ok='^[A-Za-z0-9._@+/-]+$'
+  full() { echo "kind=full"; echo "reason=$*"; echo "unit="; echo "e2e="; }
+  tmp="$(mktemp -d)"; mkdir -p "$tmp/.handoff"
+  git -C "$repo" show "$start:.handoff/job.env" > "$tmp/.handoff/job.env" 2>/dev/null || { rm -rf "$tmp"; full "no job.env"; return; }
+  [ "$(job_value "$tmp" PHASE 2>/dev/null)" = fresh ] || { rm -rf "$tmp"; full "not a fresh tester pass"; return; }
+  PRODUCT="$(job_value "$tmp" PRODUCT 2>/dev/null)" && T="$(job_value "$tmp" T 2>/dev/null)" && TDIR="$(job_value "$tmp" TESTER_DIR 2>/dev/null)" ||
+    { rm -rf "$tmp"; full "job.env is not valid"; return; }
+  rm -rf "$tmp"
+  [ "$tres" = success ] || { full "the fresh tester pass did not finish (job result: ${tres:-none})"; return; }
+  TDIR="$PRODUCT/${TDIR:-tests/unit/senior}/$T"
+  base="$(git -C "$repo" rev-parse -q --verify "$start^" 2>/dev/null)" && git -C "$repo" cat-file -e "$work^{commit}" 2>/dev/null ||
+    { full "the commits to compare are missing"; return; }
+  while IFS=$'\t' read -r st f; do
+    [ -n "$f" ] || continue
+    [[ "$f" =~ $ok && "$f" != *..* ]] || { full "unusual file name: $f"; return; }
+    [ "$st" = A ] || [ "$st" = M ] || { full "a file was deleted or renamed: $f"; return; }
+    [[ "$f" == "$PRODUCT"/* ]] || { full "changed outside the product: $f"; return; }
+    rel="${f#"$PRODUCT"/}"
+    if [[ "$rel" =~ \.(test|spec)\.(ts|tsx|js|jsx|mjs|cjs|mts|cts)$ ]]; then
+      if [[ "$rel" == tests/e2e/* || "$rel" =~ \.spec\.[a-z]+$ ]]; then e2e+=("$rel"); else unit+=("$rel"); fi
+    elif [[ "$f" == "$TDIR"/* ]]; then helper=1   # a helper in the tester's own folder: all its tests run
+    else full "not a test file: $f"; return; fi
+  done < <(git -C "$repo" -c core.quotePath=false diff --no-renames --name-status "$base" "$work")
+  [ -z "$helper" ] || unit=("${TDIR#"$PRODUCT"/}/")
+  echo "kind=quick"; echo "reason=the fresh tester pass changed only test files (${#unit[@]} unit, ${#e2e[@]} browser)"
+  echo "unit=${unit[*]}"; echo "e2e=${e2e[*]}"
+}
+
 case "${1:-}" in
   job) job_value "$2" "$3"; exit ;;
+  checks-kind) checks_kind "${@:2}"; exit ;;
   worker) ;;
   tester) run_tester "${@:2}"; exit ;;
   next) run_next "${@:2}"; exit ;;
-  *) sed -n '2,11p' "$0"; exit 1 ;;
+  *) sed -n '2,13p' "$0"; exit 1 ;;
 esac
 
 tools="$2"; wt="$3"; out="$4"
