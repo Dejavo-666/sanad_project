@@ -86,6 +86,17 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 25. **Use the app's own path.** Buttons and actions go through the existing route and service, not a shortcut. [20]
 26. **Don't hide app bugs in tests.** Fix the bug or report it; no reload, extra wait or retry to get past it. [20]
 
+## Quality rules from the loop-versus-Opus comparison (the owner's rule, 20 December 2026)
+27. **Links from the brief, never a home page.** Use the exact, already-checked links the brief lists for its facts. A
+   company home page, a general portal or a search page is never a source (a "PP-R technical info" link that was only
+   the maker's home page). Open any other link you add and read that it states the fact. [20, 21, 23]
+28. **First-person, realistic examples.** Examples and test data are a real person's problem in their own words, with a
+   real symptom and the model, size or marking where it matters ("My Bosch WAN28281GB shows E18 and stops with water
+   in the drum"), not a one-line title. [20, 21]
+29. **The learner is an adult.** Keep safety strict for genuinely dangerous work and keep every safety rule and word
+   list, but never write "ask an adult" or treat an ordinary owner's task (resetting a tripped breaker, closing a stop
+   valve, checking tyre pressure) as off-limits. Too much caution is a mistake too. [21]
+
 ## Added by reviews
 - Arabic words ending in ة change it to ت before an attached pronoun (مساعدة, مساعدته, مساعدتك): matching the bare word plus a suffix misses them. Normalise with the shared `normalizeSafetyText` and list the ت-forms with every pronoun (ك ه ها هم هن كم كما كن ي نا), with tests for each. [18]
 - An Arabic phrase check that starts at a word (لا, لم) misses it when ف or و is attached in front (فلا، ولا): allow the attached conjunction before the first word, with a test. [18]

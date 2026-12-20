@@ -106,3 +106,20 @@ Added after reading main, task 21's round-1 code (`cloud/sanad/21-academy-full/r
 - `src/modules/search/jobs.ts` is still an empty stub; no `src/modules/search/user-data.ts` exists, so create it and add it to `USER_DATA_LOADERS` (and the `search` area) in `src/modules/accounts/export-registry.ts`.
 - The expert page still does not read `?text=`, so the change in section 10 is still needed.
 - Migrations on main: `0021_academy_full.sql`, `0023_regional.sql`, `0064_academy_full_reports.sql`; `0024_search.sql` is free (task 22 will use `0022_skills.sql`; if 22 and 24 run side by side they touch `db/schema/learning.ts` and the migration tests, so run 22 first or merge carefully).
+
+### 12. Sources, examples and the adult learner (the owner's rule, 20 Dec; M27-M29)
+- **Sources (each opened 20 Dec 2026; what the page states):**
+  - W3C APG "Combobox Pattern", https://w3.org/WAI/ARIA/apg/patterns/combobox: the input has role `combobox`; `aria-expanded` is true while the popup shows; `aria-controls` points at the popup; DOM focus stays in the input and `aria-activedescendant` names the focused option; the popup is a `listbox` of `option`s with `aria-selected`; Down Arrow moves into the popup, Escape dismisses it. Section 7 follows it.
+  - PostgreSQL "Controlling Text Search", https://www.postgresql.org/docs/current/interactive/textsearch-controls.html: `plainto_tsquery` does not recognise operators and discards punctuation ("The Fat & Rats:C" gives 'fat' & 'rat' & 'c'); `websearch_to_tsquery` never raises syntax errors. Section 4's "never a 500" rule rests on this.
+  - Cormack, Clarke and Büttcher, "Reciprocal Rank Fusion..." (SIGIR 2009), https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf: score = sum of 1/(k + rank), with k = 60. Section 5's formula.
+  - Unicode Standard Annex #15, revision 56, https://www.unicode.org/reports/tr15/tr15-56.html: NFKC folds compatibility-equivalent characters (checked in Node: full-width "ＷＡＮ２８２８１ＧＢ" becomes "WAN28281GB").
+  - Bosch UK spec sheet, https://media3.bosch-home.com/Documents/specsheet/en-GB/WAN28281GB.pdf: WAN28281GB is a real Series 4 front-loader washing machine, 8 kg, 1400 rpm.
+  - Bosch UK "Washing machine E18 error", https://www.bosch-home.co.uk/customer-service/get-support/washing-machine-e18-error: E18 points to a blocked filter or a blocked or kinked hose, and the machine stops its wash; its steps are cleaning the drain pump and checking the drain hose.
+  These back the brief and the test data. The search screens show no outside links (web search is out of scope): add none, and never a home page.
+- **Test data reads like real people (M28).** Seed the privacy, ranking and browser tests with first-person problems, for example:
+  - Project: "My Bosch WAN28281GB shows E18 and stops with water still in the drum." / "غسالتي بوش WAN28281GB تعطي خطأ E18 وتتوقف والماء ما زال في الحوض."
+  - Record: "Opened the flap at the bottom left, drained the water into a tray and cleaned the drain pump filter. Found a coin and a hair grip. E18 gone after the Drain programme."
+  - Queries the tests type: "my washer says E18 and won't drain", "wan 28281 gb not draining", "غسالتي ما بتصرّف المي E18", "الحنفية بتنقّط" (local word for the tap, through task 23's local terms).
+  - Photo fixture (`search.photo.json`): what = washing machine rating plate, codes = ["WAN28281GB"], words that a plate shows.
+  Keep the exact-code, size and privacy examples of sections 2 and 4 as they are.
+- **Adult learner (M29).** The person searching is an adult fixing their own home, car or garden. The no-results text, the AI-off note and any hint never say "ask an adult" and never hide or label an ordinary owner's task (cleaning a pump filter, resetting a tripped breaker, closing a stop valve) as off-limits. Show lessons' and guides' own safety labels exactly as they are; add or remove no safety filtering.

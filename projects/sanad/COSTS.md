@@ -47,6 +47,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | codespaces-setup | 2 | 2,810,000 | 40,000 | 0.00 | 0.00 | 46 | Duet credit |
 | emergency-links-fix | 2 | 2,160,000 | 35,000 | 0.00 | 0.00 | 42 | Duet credit |
 | mistakes-gate-habits-audit | 2 | 9,595,000 | 205,000 | 0.00 | 0.00 | 58 | Duet credit |
+| quality-rules-briefs-22-24 | 1 | 1,100,000 | 15,000 | 0.00 | 0.00 | 12 | Duet credit |
 
 ## Every run
 
@@ -351,3 +352,4 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | emergency-links-fix | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:27 UTC (logged) | ~2 | ~160000 | ~5000 |  | Duet credit |  | approved |
 | mistakes-gate-habits-audit | 1 |  | Opus helper (build + audit + 2 review fixes) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~50 | ~9000000 | ~180000 |  | Duet credit |  | gate, habit checks and audit merged |
 | mistakes-gate-habits-audit | 1 |  | Opus reviewer (3 fresh reviews) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~8 | ~595000 | ~25000 |  | Duet credit |  | 2 rounds of changes, then approved |
+| quality-rules-briefs-22-24 | 1 |  | Opus helper (3 quality rules: checklist, mistakes list, briefs 22 and 24) | claude-opus-5-5 | 2026-12-20 07:40 UTC (logged) | ~12 | ~1100000 | ~15000 |  | Duet credit |  | rules and 7 checked links added to main |
