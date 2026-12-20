@@ -99,6 +99,12 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 20-five-industries | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 18 Dec 08:06 | 08:41 | 35 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 20-five-industries | 2 | cloud reviewer (Claude) | reviewer fix | 18 Dec 09:52 | 09:52 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 20-five-industries | 3 | cloud reviewer (Claude) | reviewer fix | 18 Dec 10:30 | 10:30 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 23-regional | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 18 Dec 15:00 | 15:33 | 33 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 21-academy-full | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 18 Dec 15:50 | 16:32 | 42 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 21-academy-full | 2 | cloud reviewer (Claude) | reviewer fix | 20 Dec 04:16 | 04:16 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 21-academy-full | 3 | cloud reviewer (Claude) | reviewer fix | 20 Dec 04:21 | 04:21 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 21-academy-full | 4 | cloud reviewer (Claude) | reviewer fix | 20 Dec 04:41 | 04:41 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 23-regional | 2 | cloud reviewer (Claude) | reviewer fix | 20 Dec 04:48 | 04:48 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 
 ## Totals per task
 
@@ -127,6 +133,8 @@ so the column adds up to more than the real total.
 | 18-records-memory | 0 | 0 | 0% | 2 |
 | 19-irrigation | 0 | 0 | 0% | 3 |
 | 20-five-industries | 0 | 0 | 0% | 3 |
+| 21-academy-full | 0 | 0 | 0% | 4 |
+| 23-regional | 0 | 0 | 0% | 2 |
 | 29-fix-library | 0 | 0 | 0% | 2 |
 | 30-lessons-automotive-1-2 | 3 | 72 | 31% | 1 |
 | 32-lessons-plumbing-1-2 | 4 | 79 | 30% | 1 |
@@ -152,5 +160,7 @@ because use is counted against the plan's allowance instead.
 | 18-records-memory | 8 | 96,145,539 | 1,745,283 | 0.8589 |
 | 19-irrigation | 9 | 106,110,570 | 2,377,194 | 1.1962 |
 | 20-five-industries | 4 | 107,154,574 | 1,798,158 | 0.7954 |
+| 21-academy-full | 5 | 191,761,337 | 2,653,497 | 1.3536 |
+| 23-regional | 4 | 155,516,161 | 1,859,457 | 1.0199 |
 | 29-fix-library | 8 | 168,835,703 | 2,546,423 | 1.2612 |
 | 65-lesson-picture-slots | 5 | 37,055,029 | 1,428,277 | 0.4578 |

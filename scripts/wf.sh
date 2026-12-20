@@ -313,7 +313,23 @@ cmd_task() {
   say "Fill in $PDIR/tasks/$2/BRIEF.md"
 }
 
+# Every item of MISTAKES-TO-AVOID.md with a fixed id (M1..., R1...), for app tasks (not lesson writing). Empty when
+# there is none or Node is missing. The owner's rule of 18 December 2026: the worker sees every item at the top and at
+# the end of its prompt and answers each one in MISTAKES-CHECK.md; on GitHub a gate fails the round before the tester
+# when that file is missing, skips an item or answers vaguely (scripts/mistakes-gate.mjs).
+mistakes_list() {
+  tester_report_only && return 0
+  [ -s "$PDIR/MISTAKES-TO-AVOID.md" ] && command -v node >/dev/null || return 0
+  node "$ROOT/scripts/mistakes-gate.mjs" list "$PDIR/MISTAKES-TO-AVOID.md" 2>/dev/null || true
+}
+
 build_prompt() { # round, conflicted files
+  local mlist; mlist="$(mistakes_list)"
+  if [ -n "$mlist" ]; then
+    echo "# MISTAKES EARLIER TASKS MADE: AVOID EVERY ONE (read this first)"
+    echo "Reviews caught each mistake below in an earlier task of this project. Every item applies to you, not only the ones that look related: read all $(grep -c '^[MR][0-9]*\. ' <<< "$mlist") now, keep them in mind while you work, and check your work against each one before you finish. The same list is repeated at the end of this prompt, with the file you must fill in (MISTAKES-CHECK.md). Without it, or with an item skipped or answered vaguely, your round fails before the tester sees it."
+    echo; echo "$mlist"; echo; echo "---"; echo
+  fi
   cat templates/WORKER-RULES.md
   # Gemini in edits mode and OpenCode cannot run commands: any attempt ends the run (seen 15 December 2026).
   # The one exception: on GitHub, a model named in GITHUB_WORKER_CHECKS may type wf-check (the owner's rule, 15 December 2026).
@@ -332,6 +348,7 @@ build_prompt() { # round, conflicted files
   echo; echo "Save the two hand-off files at exactly these full paths. Copy them as written; do not build them with \"..\":"
   echo "- $here/.handoff/REPORT.md"
   echo "- $here/.handoff/LOGBOOK.md"
+  [ -z "$mlist" ] || echo "- $here/.handoff/MISTAKES-CHECK.md (a third file, required: see the end of this prompt)"
   echo "Only if a file must be deleted or renamed, also save its old path, one per line and starting with $PRODUCT/, in $here/.handoff/DELETE.txt"
   if [ -n "$resume" ]; then
     echo; echo "---"; echo "# CONTINUE UNFINISHED WORK"
@@ -345,8 +362,9 @@ build_prompt() { # round, conflicted files
     echo; echo "# TESTS BY THE SENIOR TESTER"
     echo "After your round, a senior tester writes extra tests in $PRODUCT/${TESTER_DIR:-tests/unit/senior}/$T/. Do not change or delete them unless a review tells you to; make the product pass them. Build carefully for unusual input (units written in different ways, Arabic and Persian digits, decimal commas, empty or very long text, other users' data, AI answers that are wrong or missing)."
   fi
-  # Mistakes earlier tasks made (the owner's rule, 17 December 2026); not for lesson writing.
-  if ! tester_report_only && [ -s "$PDIR/MISTAKES-TO-AVOID.md" ]; then
+  # Mistakes earlier tasks made (the owner's rule, 17 December 2026); not for lesson writing. Without Node (no ids),
+  # the plain list as before.
+  if [ -z "$mlist" ] && ! tester_report_only && [ -s "$PDIR/MISTAKES-TO-AVOID.md" ]; then
     echo; echo "---"; echo "# MISTAKES EARLIER TASKS MADE: AVOID THEM"; echo; sed '1,/^$/d' "$PDIR/MISTAKES-TO-AVOID.md"
   fi
   echo; echo "---"; echo "# YOUR TASK"; echo; cat "$TDIR/BRIEF.md"
@@ -384,6 +402,26 @@ build_prompt() { # round, conflicted files
     echo "Another approved task changed the same files. Keep both tasks' behaviour and remove all conflict markers in:"; echo "$2"
   fi
   echo; echo "---"; echo "# PROJECT PLAN (for context only; do only your own task)"; echo; cat "$PDIR/PLAN.md"
+  [ -z "$mlist" ] || mistakes_end "$mlist"
+}
+
+# The end of an app task's prompt: the whole list again and how to fill in MISTAKES-CHECK.md (the owner's rule, 18 December 2026).
+mistakes_end() { # the numbered list
+  local here="$WT"; command -v cygpath >/dev/null && here="$(cygpath -m "$WT")"
+  echo; echo "---"; echo "# MISTAKES EARLIER TASKS MADE, AGAIN: CHECK YOUR WORK AGAINST EVERY ONE BEFORE YOU FINISH"; echo
+  echo "$1"
+  echo; echo "# MISTAKES-CHECK.md: REQUIRED, CHECKED BEFORE THE TESTER (ON GITHUB) OR BY THE REVIEWER"
+  echo "Before you finish, save $here/.handoff/MISTAKES-CHECK.md next to REPORT.md and LOGBOOK.md. On GitHub a gate reads it as soon as you stop: if it is missing, skips an item, or an answer is vague, the round fails and goes back to you before the tester or the checks run. Elsewhere the reviewer checks it the same way."
+  echo "One table row for EVERY item above, by its id, in this form:"
+  echo; echo "| Item | Status | Proof or reason |"; echo "|---|---|---|"
+  echo "| M1 | avoided | tests/e2e/expert.spec.ts: every locator uses getByRole or a test id scoped to its form; no fixed waits; wf-check run 4 passed the browser tests |"
+  echo "| M2 | n/a | This task writes no data: it only adds a read-only help page, so two writers cannot meet |"
+  echo; echo "Rules for each row:"
+  echo "- Status is exactly \`avoided\` or \`n/a\`."
+  echo "- \`avoided\`: say what you did for this item, and name the product file or test that shows it (its path from the product folder, for example src/modules/guides/prompts.ts), or a wf-check run that passed when the item is about the checks. The file must exist."
+  echo "- \`n/a\`: say in a sentence why this task cannot make this mistake (what the task does not touch). \"Not relevant\" alone is not a reason."
+  echo "- Answer each item for itself: the same text copied to several items, \"see above\" or \"same as M3\" fails."
+  echo "- If checking an item shows you did make the mistake, fix the work first, then answer."
 }
 
 # True when this round runs on GitHub and its OpenCode model is named in GITHUB_WORKER_CHECKS: the worker may then run
@@ -525,6 +563,8 @@ cmd_work() {
   rm -rf "$WT/.handoff"; mkdir -p "$WT/.handoff"
   build_prompt "$ROUND" "$conflicts" > "$WT/.handoff/PROMPT.md"
   cp "$WT/.handoff/PROMPT.md" "$RDIR/PROMPT.md"
+  # The ids the gate checks MISTAKES-CHECK.md against (same list as in the prompt).
+  local ml; ml="$(mistakes_list)"; [ -z "$ml" ] || echo "$ml" > "$WT/.handoff/MISTAKES-LIST.md"
   # OpenCode sends what it reads to outside models, so it never gets the keys.
   if [ "$TASK_WORKER" = opencode ]; then rm -f "$WT/$PRODUCT/.env"
   elif [ -f "$PRODUCT/.env" ]; then cp "$PRODUCT/.env" "$WT/$PRODUCT/.env"; fi
@@ -642,6 +682,7 @@ start_on_github() { # optional: "done" when the worker already ran on this compu
     blob="$(git rev-parse HEAD:workflow.conf)" &&
       GIT_INDEX_FILE="$idx" git -C "$WT" update-index --add --cacheinfo "100644,$blob,workflow.conf" || "$oops" "Could not prepare the upload."
   fi
+  [ -n "$fromhere" ] || [ ! -s "$WT/.handoff/MISTAKES-LIST.md" ] || files="$files MISTAKES-LIST.md"
   for f in $files; do
     blob="$(git -C "$WT" hash-object -w ".handoff/$f")" &&
       GIT_INDEX_FILE="$idx" git -C "$WT" update-index --add --cacheinfo "100644,$blob,.handoff/$f" || "$oops" "Could not prepare the upload."
@@ -815,7 +856,7 @@ cmd_collect() {
     { [ "$(git rev-parse "$work^")" = "$(git -C "$WT" rev-parse HEAD)" ] && [ "$(git rev-parse "$work^^")" = "$before" ]; } ||
     die "The result on GitHub does not belong to this round."
   rm -f "$(notes_file)" # the round is back: its notes go with the next commit of records
-  for f in RUN.log REPORT.md LOGBOOK.md PRECHECK.md FINDINGS.md SUGGESTED-CHANGES.md EXIT; do
+  for f in RUN.log REPORT.md LOGBOOK.md MISTAKES-CHECK.md GATE.md PRECHECK.md FINDINGS.md SUGGESTED-CHANGES.md EXIT; do
     git cat-file -e "$res:.github-round/$f" 2>/dev/null || continue
     case "$f" in
       RUN.log) { echo "--- run on GitHub ---"; git show "$res:.github-round/$f"; } >> "$RDIR/RUN.log" ;;
@@ -825,7 +866,7 @@ cmd_collect() {
   done
   [[ "${code:-}" =~ ^[0-9]+$ ]] || code=1
   echo "Collected: $(now)" >> "$RDIR/RUN.log"
-  for f in REPORT.md LOGBOOK.md FINDINGS.md SUGGESTED-CHANGES.md; do [ -s "$WT_ROOT/github/$P-$T.$f" ] && mv "$WT_ROOT/github/$P-$T.$f" "$RDIR/$f"; done
+  for f in REPORT.md LOGBOOK.md MISTAKES-CHECK.md GATE.md FINDINGS.md SUGGESTED-CHANGES.md; do [ -s "$WT_ROOT/github/$P-$T.$f" ] && mv "$WT_ROOT/github/$P-$T.$f" "$RDIR/$f"; done
   git -C "$WT" merge --abort 2>/dev/null
   if [ "$code" -ne 0 ] || [ ! -f "$RDIR/REPORT.md" ] || [ ! -f "$RDIR/LOGBOOK.md" ]; then
     # Leave the unfinished files as uncommitted changes, so fail_round keeps a copy for --resume.
@@ -1016,6 +1057,19 @@ run_checks() { # product folder, output folder, path to hide in the output
     echo "Run by the workflow before the review${ON_GITHUB:+, on a GitHub Linux machine}. Passing here is not an approval."; echo
     [ ${#quick[@]} -eq 0 ] || { echo "QUICK CHECK: typecheck, lint and only these test files: ${quick[*]}. No build and no other tests; the full checks run again at the end."; echo; }
   } > "$out/PRECHECK.md"
+  # The habit checks (the owner's rule, 18 December 2026; scripts/habit-checks.mjs): file size, empty error handlers,
+  # reloads and fixed waits in browser tests and, in a full run, outside links. What the product already had is listed
+  # in HABITS-BASELINE.txt next to the product folder and does not count.
+  say "Running: habit checks"
+  if node "$ROOT/scripts/habit-checks.mjs" check "$dir" $([ ${#quick[@]} -gt 0 ] || echo --links) > "$out/habits.log" 2>&1; then
+    echo "- habit checks (file size, empty error handlers, browser-test reloads and waits, outside links): passed" >> "$out/PRECHECK.md"
+  else
+    failed=1
+    { echo "- habit checks (file size, empty error handlers, browser-test reloads and waits, outside links): FAILED:"; echo
+      grep '^habit: ' "$out/habits.log" | head -n 60 | sed 's/^habit: /  - /'
+      grep -q '^habit: ' "$out/habits.log" || { echo '````'; tail -n 20 "$out/habits.log"; echo '````'; }; echo; } >> "$out/PRECHECK.md"
+  fi
+  grep '^note: ' "$out/habits.log" 2>/dev/null | sed 's/^note: /  - note: /' >> "$out/PRECHECK.md"
   # Vitest gets more time and fewer parallel files: slower computers miss its default limits.
   for step in $steps; do
     extra=()
@@ -1103,6 +1157,7 @@ failure_list() { # output folder of run_checks, path to hide
   known_failures "${3:-/nonexistent}" > "$out/known.txt"
   clean() { sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' "$1" 2>/dev/null | tr '\\' '/' | { if [ -n "$here" ]; then sed "s|$here/||g"; else cat; fi; }; }
   local lines; lines="$({
+    [ ! -f "$out/habits.log" ] || grep '^habit: ' "$out/habits.log" | head -n 40
     [ ! -f "$out/typecheck.log" ] || clean "$out/typecheck.log" | grep -E 'error TS[0-9]+' | head -n 40 | sed -E 's/^ +//; s/^/typecheck: /'
     [ ! -f "$out/lint.log" ] || clean "$out/lint.log" | awk '/^[^ ]/{f=$0} /^ +[0-9]+:[0-9]+ +error/{l=$1; sub(/^ +[0-9]+:[0-9]+ +error +/,""); print "lint: " f ":" l ": " $0}' | head -n 40
     [ ! -f "$out/test.log" ] || clean "$out/test.log" | awk -v known="$out/known.txt" '
@@ -1143,10 +1198,10 @@ guard_flags() { # repo, base commit, new commit, product path (projects/<p>/prod
     [ -n "$f" ] && flags+=("- Guard: a test file was deleted (or moved): $f")
   done < <(git -C "$repo" -c core.quotePath=false diff --no-renames --diff-filter=D --name-only "$base" "$new" -- "$pr" | grep -E "$TEST_FILE_RE")
   while IFS=$'\t' read -r n f; do
-    [ -n "$f" ] && flags+=("- Guard: $n new line(s) that skip a test or silence a check (.only, .skip, eslint-disable, @ts-ignore, @ts-nocheck, @ts-expect-error) in $f")
+    [ -n "$f" ] && flags+=("- Guard: $n new line(s) that skip a test or silence a check (.only, .skip, eslint-disable, @ts-ignore, @ts-nocheck, @ts-expect-error, wf-ok: an error handler left empty on purpose) in $f")
   done < <(git -C "$repo" -c core.quotePath=false diff --no-renames -U0 "$base" "$new" -- "$pr" | awk '
       /^\+\+\+ / { f = substr($0, 7); next }
-      /^\+/ && /(\.(only|skip)[ \t]*[(.]|eslint-disable|@ts-ignore|@ts-nocheck|@ts-expect-error)/ { c[f]++ }
+      /^\+/ && /(\.(only|skip)[ \t]*[(.]|eslint-disable|@ts-ignore|@ts-nocheck|@ts-expect-error|wf-ok:)/ { c[f]++ }
       END { for (k in c) print c[k] "\t" k }' | sort -k2)
   echo "## Guard: changes that can make the checks prove less"; echo
   if [ ${#flags[@]} -eq 0 ]; then echo "Nothing flagged."
@@ -1154,6 +1209,21 @@ guard_flags() { # repo, base commit, new commit, product path (projects/<p>/prod
     echo "Flagged for the review, not errors by themselves. For each one, the review must say why it is right or require it undone:"; echo
     printf '%s\n' "${flags[@]}"
   fi
+}
+
+# Used on GitHub (the checks job and wf-check's setup): writes the habit checks' list of what main's product already
+# has (scripts/habit-checks.mjs), so only what a task adds counts, also after other tasks merged. Fails quietly: the
+# checks then use projects/<p>/HABITS-BASELINE.txt.
+cmd_habits-baseline() { # repo, product path (projects/<p>/product), output file
+  [ $# -eq 3 ] || die "Usage: habits-baseline <repo> <product path> <output file>"
+  local tmp; tmp="$(mktemp -d)"
+  # A shallow fetch only in a shallow copy (GitHub's), so the computer's full copy never becomes shallow.
+  local depth=""; [ "$(git -C "$1" rev-parse --is-shallow-repository 2>/dev/null)" = true ] && depth=--depth=1
+  git -C "$1" fetch -q $depth origin main 2>/dev/null && git -C "$1" archive FETCH_HEAD -- "$2" 2>/dev/null | tar -x -C "$tmp" 2>/dev/null &&
+    [ -d "$tmp/$2" ] && node "$ROOT/scripts/habit-checks.mjs" baseline "$tmp/$2" > "$3" 2>/dev/null
+  local code=$?; rm -rf "$tmp"
+  [ "$code" -eq 0 ] && say "Habit checks: compared with main's product." || { rm -f "$3"; say "Habit checks: main could not be read; using the project's HABITS-BASELINE.txt."; }
+  return 0
 }
 
 # Used by the GitHub workflow: adds the guard section to a PRECHECK.md.
@@ -1201,6 +1271,9 @@ cmd_precheck() {
   here="$WT"; command -v cygpath >/dev/null && here="$(cygpath -m "$WT")"
   out="$WT_ROOT/precheck-$$"; mkdir -p "$out"
   say "$P/$T round $ROUND: checking the worker's copy"
+  # The habit checks count only what this task adds to main's product, as on GitHub.
+  cmd_habits-baseline "$ROOT" "$PRODUCT" "$out/habits-baseline.txt" >/dev/null 2>&1 || true
+  [ ! -s "$out/habits-baseline.txt" ] || export WF_HABITS_BASELINE="$out/habits-baseline.txt"
   run_checks "$dir" "$out" "$here"; code=$?
   [ "$code" -eq 2 ] && die "Nothing was checked."
   [ "$code" -eq 0 ] || failed=1
@@ -1491,6 +1564,6 @@ EOF
 
 cmd="${1:-help}"; [ $# -gt 0 ] && shift
 case "$cmd" in
-  apply|check|quota|new|task|work|auto|precheck|collect|test-github|adopt-github|gh-records|ci-checks|guard|reviewer-fix|retry|verdict|status|orchestrator|cost|save|help) "cmd_$cmd" "$@" ;;
+  apply|check|quota|new|task|work|auto|precheck|collect|test-github|adopt-github|gh-records|ci-checks|habits-baseline|guard|reviewer-fix|retry|verdict|status|orchestrator|cost|save|help) "cmd_$cmd" "$@" ;;
   *) cmd_help; exit 1 ;;
 esac

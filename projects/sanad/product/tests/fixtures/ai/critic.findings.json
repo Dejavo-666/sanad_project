@@ -1,0 +1,16 @@
+{
+  "findings": [
+    {
+      "category": "unsupported_claim",
+      "severity": "medium",
+      "quote": "When you lift a car's bonnet for the first time, it can look like a maze of hoses, metal covers, and plastic caps.",
+      "explanation": "Check that the lesson reminds learners that every car layout differs and to use the owner's handbook."
+    },
+    {
+      "category": "factual_error",
+      "severity": "high",
+      "quote": "This quote is not present in the lesson and must be dropped.",
+      "explanation": "A quote that cannot be found in the lesson should never appear in the report."
+    }
+  ]
+}

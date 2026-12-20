@@ -409,6 +409,30 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
           passed: true,
           answers: { seed: 'delete-test-seed', displayAnswers: { q1: 0 } },
         });
+        await db.insert(schema.reports).values({
+          id: crypto.randomUUID(),
+          reporterId: userId,
+          targetType: 'lesson',
+          targetId: sampleLesson.id,
+          reason: 'other',
+          status: 'open',
+        });
+      }
+      const [sampleCourse] = await db
+        .select({ id: schema.courses.id })
+        .from(schema.courses)
+        .limit(1);
+      if (sampleCourse) {
+        await db.insert(schema.courseTests).values({
+          id: crypto.randomUUID(),
+          userId,
+          courseId: sampleCourse.id,
+          locale: 'en',
+          questionRefs: { seed: 'delete-test-seed', questions: [] },
+          score: 75,
+          passed: true,
+          submittedAt: new Date(),
+        });
       }
 
       // Seed sign-in and account-delete rate-limit rows for this user.

@@ -41,6 +41,9 @@ setup() { # tools folder, worker copy, product path, round [, e2e]
     sudo -n tee "$TOOLS/job" >/dev/null || die "Could not save the round's settings."
   printf '#!/usr/bin/env bash\nexec bash %s/scripts/worker-checks.sh run "$@"\n' "$TOOLS" |
     sudo -n tee /usr/local/bin/wf-check >/dev/null && sudo -n chmod 755 /usr/local/bin/wf-check || die "Could not install wf-check."
+  # What main's product already has does not count in the habit checks (wf.sh habits-baseline).
+  bash "$tools/scripts/wf.sh" habits-baseline "$wt" "$product" "${RUNNER_TEMP:-/tmp}/habits-baseline.txt" >/dev/null 2>&1
+  [ ! -s "${RUNNER_TEMP:-/tmp}/habits-baseline.txt" ] || sudo -n cp "${RUNNER_TEMP:-/tmp}/habits-baseline.txt" "$TOOLS/habits-baseline.txt"
   sudo -n rm -rf "$RUNS" && as_user mkdir -p "$RUNS" || die "Could not prepare the check folder."
   echo "wf-check is ready: the product's checks run as the user $U (Node $("$node" --version))."
 }
@@ -93,12 +96,15 @@ run() {
     # The project's known failures (they do not count) sit next to the product folder.
     ! sudo -n test -f "$(dirname "$SRC")/KNOWN-FAILURES.md" ||
       sudo -n cat "$(dirname "$SRC")/KNOWN-FAILURES.md" | as_user tee "$(dirname "$dest")/KNOWN-FAILURES.md" >/dev/null
+    # So are the habit checks' list of what the product already had (scripts/habit-checks.mjs).
+    ! sudo -n test -f "$(dirname "$SRC")/HABITS-BASELINE.txt" ||
+      sudo -n cat "$(dirname "$SRC")/HABITS-BASELINE.txt" | as_user tee "$(dirname "$dest")/HABITS-BASELINE.txt" >/dev/null
     [ -z "$skip" ] || as_user mv "$HOMEDIR/nm" "$dest/node_modules" || skip=""
     [ -n "$skip" ] || as_user rm -f "$HOMEDIR/lock.sha"
     date -u '+%Y-%m-%d %H:%M:%S' | as_user tee "$RUNS/$r/STARTED" >/dev/null
     # The output folder is two levels below the copy's root, so ci-checks hides "$HOMEDIR/w/" in its output.
     sudo -n -b -u "$U" -H /usr/bin/env -i PATH="$NODE_BIN:/usr/local/bin:/usr/bin:/bin" HOME="$HOMEDIR" LANG=C.UTF-8 \
-      WF_SKIP_INSTALL="$skip" WF_QUICK_TESTS="${quick[*]}" WF_E2E="$([ ${#quick[@]} -eq 0 ] && [ "${E2E:-}" = 1 ] && echo 1)" \
+      WF_HABITS_BASELINE="$([ -f "$TOOLS/habits-baseline.txt" ] && echo "$TOOLS/habits-baseline.txt")" WF_SKIP_INSTALL="$skip" WF_QUICK_TESTS="${quick[*]}" WF_E2E="$([ ${#quick[@]} -eq 0 ] && [ "${E2E:-}" = 1 ] && echo 1)" \
       /usr/bin/setsid /bin/bash -c 'bash "$1/scripts/wf.sh" ci-checks "$2" "$3" "$4" > "$3/run.log" 2>&1; c=$?; echo $c > "$3/EXIT"; [ "$c" = 2 ] || [ -z "$5" ] || echo "$5" > "$HOME/lock.sha"' \
       _ "$TOOLS" "$dest" "$RUNS/$r" "$ROUND" "$lock" || die "Could not start the checks."
     if [ ${#quick[@]} -gt 0 ]; then echo "Started a quick check (run $r): typecheck, lint and ${#quick[@]} test file(s)."

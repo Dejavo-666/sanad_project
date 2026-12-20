@@ -180,7 +180,7 @@ export function createAi(options: CreateAiOptions = {}): Ai {
     if (!provider.isZeroCost) {
       reservation = await reserveBudget(params.estimatedMicros, {
         db,
-        budgetUsd: env.AI_DAILY_BUDGET_USD,
+        budgetUsd: params.ctx.budgetUsd ?? env.AI_DAILY_BUDGET_USD,
       });
     }
 

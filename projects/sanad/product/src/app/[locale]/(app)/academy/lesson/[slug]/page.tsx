@@ -76,15 +76,6 @@ export default async function AcademyLessonPage({ params }: LessonPageProps) {
           icon={<BookOpen className="h-6 w-6" />}
           title={t('unwrittenTitle')}
           text={t('unwrittenText')}
-          action={
-            <LinkButton
-              href={`/academy/course/${lesson.course.slug}`}
-              variant="primary"
-              size="md"
-            >
-              {t('returnToModule')}
-            </LinkButton>
-          }
         />
       )}
     </div>

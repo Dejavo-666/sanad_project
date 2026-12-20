@@ -8,6 +8,7 @@ A worker has just finished one task of this project. Your job is to find where i
 - Tests use the product's own test tools and style (look at two existing tests first). Import the code under test the way existing tests do.
 - Check every import path, every exported name and every function signature against the real files before you use them. A test that fails because you got a name or path wrong wastes a whole round.
 - You run no command, except `wf-check` when the line after these rules says you may (see "Running the checks").
+- Keep each test file under 600 lines (split by job). Automatic habit checks fail a test that has an empty catch, or `page.reload`, `waitForTimeout`, `setTimeout` or `goto(page.url())` in browser tests, unless a comment `wf-ok: <a reason of four words or more>` explains it.
 
 ## How to work
 1. Read the task's brief (in `.handoff/PROMPT.md` below), then the worker's report and the list of files it changed.

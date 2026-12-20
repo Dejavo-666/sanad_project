@@ -1,0 +1,21 @@
+{
+  // Try Sanad in GitHub Codespaces with no typing: creating a codespace installs the app,
+  // and every start builds it if needed and runs it on port 3000.
+  "name": "Sanad",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "postAttachCommand": "bash .devcontainer/show.sh",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Sanad app",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "secrets": {
+    "GEMINI_API_KEY": {
+      "description": "Optional. Without it Sanad runs and its AI features explain what is missing."
+    }
+  }
+}

@@ -30,6 +30,9 @@ export function CourseCard({ course, locale }: CourseCardProps) {
       padding="md"
       className="flex h-full flex-col justify-between gap-4"
       data-course-slug={course.slug}
+      data-module-status={
+        course.finished ? 'finished' : course.testedOut ? 'tested_out' : 'open'
+      }
     >
       <div className="flex flex-col gap-3">
         <CardHeader>
@@ -42,14 +45,31 @@ export function CourseCard({ course, locale }: CourseCardProps) {
                 {course.title[locale]}
               </Link>
             </h3>
-            {course.totalMinutes > 0 ? (
-              <Badge
-                tone="neutral"
-                icon={<Clock className="h-3.5 w-3.5" />}
-              >
-                <Tech>{t('minutesShort', { minutes: course.totalMinutes })}</Tech>
-              </Badge>
-            ) : null}
+            <div className="flex flex-wrap items-center gap-2">
+              {course.finished ? (
+                <Badge
+                  tone="success"
+                  icon={<CircleCheck className="h-3.5 w-3.5" />}
+                >
+                  {t('moduleFinished')}
+                </Badge>
+              ) : course.testedOut ? (
+                <Badge
+                  tone="info"
+                  icon={<CircleCheck className="h-3.5 w-3.5" />}
+                >
+                  {t('testedOut')}
+                </Badge>
+              ) : null}
+              {course.totalMinutes > 0 ? (
+                <Badge
+                  tone="neutral"
+                  icon={<Clock className="h-3.5 w-3.5" />}
+                >
+                  <Tech>{t('minutesShort', { minutes: course.totalMinutes })}</Tech>
+                </Badge>
+              ) : null}
+            </div>
           </div>
           <p className="text-sm text-muted">{course.summary[locale]}</p>
         </CardHeader>

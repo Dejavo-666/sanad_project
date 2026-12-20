@@ -7,6 +7,8 @@ import type {
 } from '@/db/schema';
 import { diagramSpecSchema } from '@/lib/diagram-spec';
 import type { DiagramSpec } from '@/lib/diagram-spec';
+// Type-only import (erased at runtime), so types-practicals.ts may import values from this file.
+import type { PracticalTask } from './types-practicals';
 
 export type { DiagramSpec } from '@/lib/diagram-spec';
 
@@ -136,7 +138,7 @@ export type LessonContentPublic = Omit<LessonContent, 'quiz'> & {
   quiz: QuizQuestionPublic[];
 };
 
-const nonEmptyString = z.string().trim().min(1);
+export const nonEmptyString = z.string().trim().min(1);
 
 export const localizedTextSchema = z
   .object({
@@ -323,7 +325,7 @@ export const lessonContentSchema: z.ZodType<LessonContent> = z
   })
   .strict();
 
-const slugSchema = z
+export const slugSchema = z
   .string()
   .trim()
   .min(1)
@@ -444,6 +446,13 @@ export type CourseModuleCardData = {
   finishedLessons: number;
   totalMinutes: number;
   lessons: CourseLessonListItem[];
+  finished: boolean;
+  testedOut: boolean;
+  testPassed: boolean;
+  bestTestScore: number | null;
+  testAttempts: number;
+  testQuestionCount: number;
+  testAvailable: boolean;
 };
 
 export type FieldMapLevel = {
@@ -477,6 +486,9 @@ export type CourseDetailData = {
     name: LocalizedText;
     description: LocalizedText;
   };
+  assumedSummary: LocalizedText | null;
+  objectives: LocalizedText[];
+  practicals: PracticalTask[];
 };
 
 export type PrerequisiteLessonItem = {
@@ -552,6 +564,10 @@ export type RecommendedLessonItem = {
   categorySlug: string;
   categoryName: LocalizedText;
   inUserInterests: boolean;
+  recommendationReason: 'project' | 'interest' | 'next';
+  projectId: string | null;
+  projectTitle: string | null;
+  projectCategorySlug: string | null;
 };
 
 export type QuizQuestionResult = {
@@ -561,6 +577,21 @@ export type QuizQuestionResult = {
   correctAnswerText: string;
   correct: boolean;
   explanation: string;
+};
+
+export const moduleTestSubmitSchema = z
+  .object({
+    testId: z.string().trim().min(1).max(128),
+    answers: z.record(nonEmptyString, z.number().int().min(0).max(10)),
+  })
+  .strict();
+
+export type ModuleTestSubmitInput = z.infer<typeof moduleTestSubmitSchema>;
+
+export type LessonReportInput = {
+  reason?: string;
+  details?: string;
+  note?: string;
 };
 
 export type QuizSubmissionResult = {
@@ -605,4 +636,46 @@ export type AcademyProgressSummary = {
     seed: string | null;
     createdAt: string;
   }>;
+  modules: CourseProgressModule[];
+  finishedModules: string[];
+  testedOutModules: string[];
+  courseTests: Array<{
+    id: string;
+    courseId: string;
+    courseSlug: string;
+    score: number | null;
+    passed: boolean | null;
+    submittedAt: string | null;
+    createdAt: string;
+  }>;
+};
+
+export type CourseProgressModule = {
+  courseId: string;
+  id: string;
+  courseSlug: string;
+  slug: string;
+  categorySlug: string;
+  level: AcademyLevelNumber;
+  title: LocalizedText;
+  totalLessons: number;
+  writtenLessons: number;
+  finishedLessons: number;
+  allLessonsFinished: boolean;
+  finished: boolean;
+  testedOut: boolean;
+  testPassed: boolean;
+  bestTestScore: number | null;
+  testAttempts: number;
+  testQuestionCount: number;
+  testAvailable: boolean;
+};
+
+export type CourseProgressResult = {
+  modules: CourseProgressModule[];
+  courses: CourseProgressModule[];
+  byCourseId: Record<string, CourseProgressModule>;
+  bySlug: Record<string, CourseProgressModule>;
+  finishedModules: string[];
+  testedOutModules: string[];
 };

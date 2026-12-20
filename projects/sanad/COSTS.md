@@ -30,7 +30,10 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 19-irrigation | 14 | 108,062,654 | 958,916 | 1.20 | 2.39 | 401 | DeepSeek API, Duet credit |
 | 20-five-industries | 9 | 109,088,693 | 534,881 | 0.80 | 1.59 | 232 | DeepSeek API, Duet credit |
 | 20-five-industries-opus-parts | 4 | 6,245,000 | 136,000 | 0.00 | 0.00 | 111 | Duet credit |
-| 21-academy-full | 1 | 3,500,000 | 12,000 | 0.00 | 0.00 | 7 | Duet credit |
+| 21-academy-full | 13 | 198,073,514 | 966,823 | 1.35 | 2.71 | 377 | Claude (plan not recorded), DeepSeek API, Duet credit |
+| 21-word-list-fix | 3 | 5,905,000 | 126,000 | 0.00 | 0.00 | 88 | Duet credit |
+| 22-skills+24-global-search | 1 | 4,500,000 | 25,000 | 0.00 | 0.00 | 25 | Duet credit |
+| 23-regional | 7 | 161,663,874 | 760,287 | 1.02 | 2.04 | 272 | DeepSeek API, Duet credit |
 | 29-fix-library | 11 | 169,060,532 | 878,171 | 1.26 | 2.52 | 310 | DeepSeek API, Duet credit |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -40,6 +43,10 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 62-lesson-media | 9 | 0 | 0 | 0.00 | 0.00 | 196 | Claude (plan not recorded), OpenCode Go plan |
 | 63-lesson-editor | 12 | 0 | 0 | 0.00 | 0.00 | 302 | Claude (plan not recorded), OpenCode Go plan |
 | 65-lesson-picture-slots | 6 | 39,151,158 | 328,871 | 0.46 | 0.92 | 97 | DeepSeek API, Duet credit |
+| canada-911-note | 2 | 1,650,000 | 28,000 | 0.00 | 0.00 | 46 | Duet credit |
+| codespaces-setup | 2 | 2,810,000 | 40,000 | 0.00 | 0.00 | 46 | Duet credit |
+| emergency-links-fix | 2 | 2,160,000 | 35,000 | 0.00 | 0.00 | 42 | Duet credit |
+| mistakes-gate-habits-audit | 2 | 9,595,000 | 205,000 | 0.00 | 0.00 | 58 | Duet credit |
 
 ## Every run
 
@@ -239,6 +246,29 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 20-five-industries-opus-parts | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~12 | ~60000 | ~5000 |  | Duet credit |  | changes-required |
 | 20-five-industries-opus-parts | 3 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 11:35 UTC (logged) | ~12 | ~95000 | ~5000 |  | Duet credit |  | approved |
 | 21-academy-full |  |  | Opus brief sharpening | claude-opus-5-5 | 2026-12-18 11:33 UTC (logged) | ~7 | ~3500000 | ~12000 |  | Duet credit |  | builder notes added to BRIEF.md |
+| 21-academy-full | 1 |  | Opus reviewer | claude-opus-5-5 |  | 45 | ~1600000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
+| 21-academy-full | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 12:26 UTC | 90 | 87605313 | 302500 | 0.5284 | DeepSeek API | 1.0568 | stopped (exit code 124) |
+| 21-academy-full | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 13:57 UTC | 52 | 39647819 | 176520 | 0.2875 | DeepSeek API | 0.5749 | finished; checks FAILED |
+| 21-academy-full | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 14:51 UTC | 39 | 43673990 | 239129 | 0.3404 | DeepSeek API | 0.6808 | finished; checks FAILED |
+| 21-academy-full | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 15:50 UTC | 36 | 16440719 | 100416 | 0.1381 | DeepSeek API | 0.2763 | finished |
+| 21-academy-full | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 16:28 UTC | 4 | 3530673 | 44258 | 0.0592 | DeepSeek API | 0.1185 | finished |
+| 21-academy-full | 2 |  | Opus reviewer | claude-opus-5-5 |  | 15 | ~180000 | ~12000 |  | Duet credit |  | CHANGES REQUIRED |
+| 21-academy-full | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 04:16 | 50 | ~1300000 | ~35000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 21-academy-full | 3 |  | Opus reviewer | claude-opus-5-5 |  | 5 | ~150000 | ~4000 |  | Duet credit |  | CHANGES REQUIRED |
+| 21-academy-full | 3 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 04:21 |  |  |  |  | Claude (plan not recorded) |  | fix of round 2, recorded as this round |
+| 21-academy-full | 4 |  | Opus reviewer | claude-opus-5-5 |  | 4 | ~45000 | ~3000 |  | Duet credit |  | APPROVED |
+| 21-academy-full | 4 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 04:41 | 30 | ~400000 | ~8000 |  | Duet credit |  | fix of round 3, recorded as this round |
+| 21-word-list-fix | 1 |  | Opus helper (fix + 2 review fixes) | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~75 | ~5500000 | ~110000 |  | Duet credit |  | word list fixed, merged |
+| 21-word-list-fix | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~4 | ~200000 | ~8000 |  | Duet credit |  | changes-required |
+| 21-word-list-fix | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~9 | ~205000 | ~8000 |  | Duet credit |  | changes-required, fixed |
+| 22-skills+24-global-search |  |  | Opus brief sharpening | claude-opus-5-5 | 2026-12-20 04:15 UTC (logged) | ~25 | ~4500000 | ~25000 |  | Duet credit |  | builder notes added to both BRIEF.md files |
+| 23-regional | 1 |  | Opus reviewer | claude-opus-5-5 |  | 45 | ~650000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
+| 23-regional | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 12:32 UTC | 71 | 94991477 | 316936 | 0.5578 | DeepSeek API | 1.1156 | finished; checks FAILED |
+| 23-regional | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 13:45 UTC | 53 | 51661704 | 240679 | 0.3568 | DeepSeek API | 0.7137 | finished; checks FAILED |
+| 23-regional | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-18 15:00 UTC | 29 | 6326646 | 40197 | 0.0650 | DeepSeek API | 0.1300 | finished |
+| 23-regional | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-18 15:30 UTC | 3 | 1914047 | 24475 | 0.0403 | DeepSeek API | 0.0806 | finished |
+| 23-regional | 2 |  | Opus reviewer | claude-opus-5-5 |  | 6 | ~120000 | ~8000 |  | Duet credit |  | APPROVED |
+| 23-regional | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-20 04:48 | 65 | ~6000000 | ~100000 |  | Duet credit |  | fix of round 1, recorded as this round |
 | 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~250000 | ~6000 |  | Duet credit |  | CHANGES REQUIRED |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 21:18 UTC | 30 | 24014851 | 130899 | 0.1852 | DeepSeek API | 0.3704 | finished; checks FAILED |
@@ -310,3 +340,11 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 65-lesson-picture-slots | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-17 15:56 UTC | 23 | 5562061 | 32008 | 0.0586 | DeepSeek API | 0.1172 | finished; checks PASSED |
 | 65-lesson-picture-slots | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 16:21 UTC | 1 | 694918 | 7928 | 0.0175 | DeepSeek API | 0.0351 | finished; checks PASSED |
 | 65-lesson-picture-slots | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-17 16:41 UTC | 13 | 7414628 | 74808 | 0.1007 | DeepSeek API | 0.2013 | finished |
+| canada-911-note | 1 |  | Opus helper (Canada note, checks, merge) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~45 | ~1500000 | ~25000 |  | Duet credit |  | Canada 9-1-1 note merged; Jordan 199 held (no source that opens from GitHub) |
+| canada-911-note | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~1 | ~150000 | ~3000 |  | Duet credit |  | approved, 2 wording fixes |
+| codespaces-setup | 1 |  | Opus helper (setup, tests, merge) | claude-opus-5-5 | 2026-12-18 16:50 UTC (logged) | ~40 | ~2500000 | ~30000 |  | Duet credit |  | Codespaces auto setup merged; real dev container ready in ~70 s; full checks incl. all browser tests passed |
+| codespaces-setup | 1 |  | Opus reviewer (2 fresh reviews) | claude-opus-5-5 | 2026-12-18 16:50 UTC (logged) | ~6 | ~310000 | ~10000 |  | Duet credit |  | 5 fixes asked, then approved |
+| emergency-links-fix | 1 |  | Opus helper (fix, checks, merge) | claude-opus-5-5 | 2026-12-18 14:27 UTC (logged) | ~40 | ~2000000 | ~30000 |  | Duet credit |  | 4 emergency links replaced, merged |
+| emergency-links-fix | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:27 UTC (logged) | ~2 | ~160000 | ~5000 |  | Duet credit |  | approved |
+| mistakes-gate-habits-audit | 1 |  | Opus helper (build + audit + 2 review fixes) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~50 | ~9000000 | ~180000 |  | Duet credit |  | gate, habit checks and audit merged |
+| mistakes-gate-habits-audit | 1 |  | Opus reviewer (3 fresh reviews) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~8 | ~595000 | ~25000 |  | Duet credit |  | 2 rounds of changes, then approved |

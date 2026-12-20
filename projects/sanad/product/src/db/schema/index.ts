@@ -65,6 +65,7 @@ export type {
 
 export {
   achievements,
+  courseTests,
   courses,
   lessonContents,
   lessonProgress,
@@ -85,6 +86,7 @@ export type { FixStatus, FixUseOutcome } from './fixes';
 
 export type {
   AchievementKind,
+  CourseTestRow,
   LessonContentSource,
   LessonContentStatus,
   LessonProgressStatus,

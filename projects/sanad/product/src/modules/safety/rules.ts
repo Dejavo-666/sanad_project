@@ -14,6 +14,7 @@ import type {
   SafetyRulesFile,
 } from './types';
 import { maxRiskLevel, riskLevelRank } from './types';
+import { hasWordStartBoundary, textHasTrigger } from './word-match';
 
 export { maxRiskLevel, riskLevelRank } from './types';
 
@@ -82,51 +83,6 @@ function normalizeRuleText(raw: string): string {
     RULE_TEXT_CACHE.set(raw, normalized);
   }
   return normalized;
-}
-
-function isArabicLetter(ch: string): boolean {
-  return /[\u0600-\u06ff]/u.test(ch);
-}
-
-const ARABIC_ATTACHED_PREFIXES = new Set([
-  'و',
-  'ف',
-  'ب',
-  'ك',
-  'ل',
-  'ال',
-  'وال',
-  'فال',
-  'بال',
-  'كال',
-  'لل',
-  'ولل',
-  'وبال',
-  'فبال',
-  'وب',
-  'ول',
-  'فل',
-  'ولل',
-]);
-
-function hasWordStartBoundary(text: string, index: number): boolean {
-  if (index <= 0) {
-    return true;
-  }
-  const prev = text[index - 1] ?? '';
-  if (!/[\p{L}\p{N}]/u.test(prev)) {
-    return true;
-  }
-  const current = text[index] ?? '';
-  if (!isArabicLetter(current)) {
-    return false;
-  }
-  let wordStart = index;
-  while (wordStart > 0 && /[\p{L}\p{N}]/u.test(text[wordStart - 1] ?? '')) {
-    wordStart -= 1;
-  }
-  const prefix = text.slice(wordStart, index);
-  return ARABIC_ATTACHED_PREFIXES.has(prefix);
 }
 
 type ParsedException = {
@@ -212,90 +168,15 @@ function findTriggerMatches(
   const seen = new Set<string>();
   for (const rawTrigger of triggers) {
     const trigger = normalizeRuleText(rawTrigger);
-    if (!trigger) {
+    if (!trigger || seen.has(trigger)) {
       continue;
     }
-    let from = 0;
-    while (from <= text.length - trigger.length) {
-      const found = text.indexOf(trigger, from);
-      if (found < 0) {
-        break;
-      }
-      if (hasWordStartBoundary(text, found)) {
-        const key = trigger;
-        if (!seen.has(key)) {
-          seen.add(key);
-          matched.push(rawTrigger);
-        }
-        break;
-      }
-      from = found + 1;
+    if (textHasTrigger(text, trigger)) {
+      seen.add(trigger);
+      matched.push(rawTrigger);
     }
   }
   return matched;
-}
-
-// Short words (three letters or fewer, such as "ev", "hv", "car") match only as
-// whole words, so "ev" never matches "every". A short Latin word may still take
-// an English plural ending, so "car" matches "cars" and "ev" matches "evs".
-const SHORT_WORD_PLURAL_ENDINGS = new Set(['', 's', 'es']);
-
-function tokenContainsWord(token: string, word: string): boolean {
-  if (!token || !word) {
-    return false;
-  }
-  const wholeWord = Array.from(word).length <= 3;
-  const latinWord = /^[a-z0-9]+$/.test(word);
-  let from = 0;
-  while (from <= token.length - word.length) {
-    const found = token.indexOf(word, from);
-    if (found < 0) {
-      return false;
-    }
-    if (hasWordStartBoundary(token, found)) {
-      if (!wholeWord) {
-        return true;
-      }
-      const rest =
-        /^[\p{L}\p{N}]*/u.exec(token.slice(found + word.length))?.[0] ?? '';
-      if (rest === '' || (latinWord && SHORT_WORD_PLURAL_ENDINGS.has(rest))) {
-        return true;
-      }
-    }
-    from = found + 1;
-  }
-  return false;
-}
-
-function hasArabicLetters(value: string): boolean {
-  return /[\u0600-\u06ff]/u.test(value);
-}
-
-function matchesTriggerInTokens(
-  tokens: readonly string[],
-  rawTrigger: string,
-): boolean {
-  const trigger = normalizeRuleText(rawTrigger);
-  if (!trigger) {
-    return false;
-  }
-  const words = trigger.split(' ').filter(Boolean);
-  if (words.length === 0) {
-    return false;
-  }
-  for (let i = 0; i + words.length <= tokens.length; i += 1) {
-    let matches = true;
-    for (let j = 0; j < words.length; j += 1) {
-      if (!tokenContainsWord(tokens[i + j] ?? '', words[j] ?? '')) {
-        matches = false;
-        break;
-      }
-    }
-    if (matches) {
-      return true;
-    }
-  }
-  return false;
 }
 
 function depthMeters(value: number, unitRaw: string): number {
@@ -464,27 +345,13 @@ export function evaluateRules(
     const allExceptions = [...(rule.exceptions?.en ?? []), ...(rule.exceptions?.ar ?? [])];
     const masked = maskExceptions(normalized, allExceptions);
     const matched = findTriggerMatches(masked, allTriggers);
-    const tokens = masked.split(/\s+/).filter(Boolean);
-    // Arabic attaches the article and other prefixes to every word, so a
-    // multi-word Arabic trigger such as "منشار جنزيري" must also match
-    // "بالمنشار الجنزيري". This only adds matches; it never removes one.
-    for (const trigger of rule.triggers.ar) {
-      if (
-        !matched.includes(trigger) &&
-        hasArabicLetters(trigger) &&
-        normalizeRuleText(trigger).includes(' ') &&
-        matchesTriggerInTokens(tokens, trigger)
-      ) {
-        matched.push(trigger);
-      }
-    }
     if (rule.allOf && rule.allOf.length > 0) {
       const allOfMatched: string[] = [];
       let allGroupsMatch = true;
       for (const group of rule.allOf) {
         const groupEntries = [...group.en, ...group.ar];
         const groupHits = groupEntries.filter((entry) =>
-          matchesTriggerInTokens(tokens, entry),
+          textHasTrigger(masked, normalizeRuleText(entry)),
         );
         if (groupHits.length === 0) {
           allGroupsMatch = false;
@@ -578,6 +445,7 @@ export function getEmergencyInfo(
       countryName: null,
       source: null,
       checkedAt: EMERGENCY_FILE.reviewedAt,
+      note: null,
       actions,
     };
   }
@@ -592,6 +460,15 @@ export function getEmergencyInfo(
     countryName: entry.name,
     source,
     checkedAt: entry.checkedAt,
+    note: entry.note
+      ? {
+          text: entry.note.text,
+          source:
+            EMERGENCY_FILE.sources.find(
+              (item) => item.id === entry.note?.sourceId,
+            ) ?? null,
+        }
+      : null,
     actions,
   };
 }
