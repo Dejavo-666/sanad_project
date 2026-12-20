@@ -120,18 +120,18 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 15-workspace,1,2,tester,opencode-go/deepseek-v4.1-flash,2026-12-17 06:28 UTC,25,14682942,93445,14323840,,OpenCode Go plan,0.3058,finished; checks FAILED,RUN.log,0.1,
 15-workspace,1,2,checks,,2026-12-17 06:53 UTC,8,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.0,
 15-workspace,1,3,worker,opencode-go/deepseek-v4.1-flash,2026-12-17 07:02 UTC,26,8201768,47582,7850880,,OpenCode Go plan,0.2095,finished; checks FAILED,RUN.log,0.0,
-15-workspace,1,3,tester,opencode-go/deepseek-v4.1-flash,2026-12-17 07:29 UTC,29,10357905,66309,10067968,,OpenCode Go plan,0.2270,finished; checks FAILED,RUN.log,0.0,
+15-workspace,1,3,tester,opencode-go/deepseek-v4.1-flash,2026-12-17 07:29 UTC,29,10357905,66309,10067968,,OpenCode Go plan,0.2270,finished; checks FAILED,RUN.log,0.0,81
 15-workspace,1,3,checks,,2026-12-17 07:58 UTC,7,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.0,
 15-workspace,1,4,worker (stronger model),opencode-go/grok-4.7,2026-12-17 08:05 UTC,9,7628348,51550,7397760,,OpenCode Go plan,,stopped (exit code 1),RUN.log,0.0,
 15-workspace,1,4,worker (stronger model),opencode-go/grok-4.7,2026-12-17 08:15 UTC,0,0,0,0,,OpenCode Go plan,,stopped (exit code 1),RUN.log,0.0,
 15-workspace,1,4,worker (stronger model),opencode-go/grok-4.7,2026-12-17 08:16 UTC,1,0,0,0,,OpenCode Go plan,,stopped (exit code 1),RUN.log,0.0,
-15-workspace,1,4,worker (stronger model),opencode-go/grok-4.7,2026-12-17 08:18 UTC,0,0,0,0,,OpenCode Go plan,,stopped (exit code 1),RUN.log,0.0,
+15-workspace,1,4,worker (stronger model),opencode-go/grok-4.7,2026-12-17 08:18 UTC,0,0,0,0,,OpenCode Go plan,,stopped (exit code 1),RUN.log,0.0,10
 15-workspace,1,,Opus reviewer,claude-opus-5-5,2026-12-17 15:09 UTC (logged),,,,,,Duet credit (owner's main chat; tokens not recorded),,CHANGES REQUIRED,REVIEW.md + CLAUDE-RUNS.csv,,
-15-workspace,2,,Opus fixer,claude-opus-5-5,2026-12-17 15:09 UTC (logged),,,,,,Duet credit (owner's main chat; tokens not recorded),,"fix of round 1, recorded as this round",RUN.log + CLAUDE-RUNS.csv,,
+15-workspace,2,,Opus fixer,claude-opus-5-5,2026-12-17 15:09 UTC (logged),,,,,,Duet credit (owner's main chat; tokens not recorded),,"fix of round 1, recorded as this round",RUN.log + CLAUDE-RUNS.csv,,5
 15-workspace,2,,Opus reviewer,claude-opus-5-5,2026-12-17 15:09 UTC (logged),,,,,,Duet credit (owner's main chat; tokens not recorded),,CHANGES REQUIRED,REVIEW.md + CLAUDE-RUNS.csv,,
-15-workspace,3,,Opus fixer,claude-opus-5-5,2026-12-17 15:09 UTC (logged),,,,,,Duet credit (owner's main chat; tokens not recorded),,"fix of round 2, recorded as this round",RUN.log + CLAUDE-RUNS.csv,,
+15-workspace,3,,Opus fixer,claude-opus-5-5,2026-12-17 15:09 UTC (logged),,,,,,Duet credit (owner's main chat; tokens not recorded),,"fix of round 2, recorded as this round",RUN.log + CLAUDE-RUNS.csv,,7
 15-workspace,3,,Opus reviewer,claude-opus-5-5,2026-12-17 15:09 UTC (logged),,,,,,Duet credit (owner's main chat; tokens not recorded),,APPROVED,REVIEW.md + CLAUDE-RUNS.csv,,
-16-visuals,1,,Opus reviewer,claude-opus-5-5,,~32,~3600000,~30000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
+16-visuals,1,,Opus reviewer,claude-opus-5-5,,~32,~3600000,~30000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,~0,
 16-visuals,1,1,worker,deepseek/deepseek-flash,2026-12-17 13:15 UTC,44,53298955,275533,52903424,0.3834,DeepSeek API,0.7667,finished; checks FAILED,RUN.log,0.0,
 16-visuals,1,1,tester,deepseek/deepseek-flash,2026-12-17 14:01 UTC,41,23007851,139761,22742912,0.1918,DeepSeek API,0.3837,finished; checks FAILED,RUN.log,0.0,
 16-visuals,1,1,checks,,2026-12-17 14:42 UTC,10,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
@@ -143,14 +143,14 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 16-visuals,1,3,checks,,2026-12-17 15:36 UTC,8,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.0,
 16-visuals,1,3 (fresh pass),fresh tester,deepseek/deepseek-flash,2026-12-17 15:46 UTC,42,27824972,167702,27510016,0.2304,DeepSeek API,0.4608,finished; checks FAILED,RUN.log,0.1,
 16-visuals,1,3 (fresh pass),checks,,2026-12-17 16:28 UTC,7,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.0,
-16-visuals,1,4,worker,deepseek/deepseek-flash,2026-12-17 16:37 UTC,3,1247285,12346,1149696,0.0255,DeepSeek API,0.0510,finished,RUN.log,0.0,
-16-visuals,1,4,fresh tester,deepseek/deepseek-flash,2026-12-17 16:41 UTC,3,874648,19987,774400,0.0294,DeepSeek API,0.0587,finished,RUN.log,0.0,
+16-visuals,1,4,worker,deepseek/deepseek-flash,2026-12-17 16:37 UTC,3,1247285,12346,1149696,0.0255,DeepSeek API,0.0510,finished,RUN.log,0.0,27
+16-visuals,1,4,fresh tester,deepseek/deepseek-flash,2026-12-17 16:41 UTC,3,874648,19987,774400,0.0294,DeepSeek API,0.0587,finished,RUN.log,0.0,114
 16-visuals,1,4,checks,,2026-12-17 16:44 UTC,8,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
-16-visuals,2,,Opus reviewer,claude-opus-5-5,,~35,~1300000,~18000,,,Duet credit,,APPROVED,REVIEW.md,,
-16-visuals,2,,Opus fixer,claude-opus-5-5,2026-12-17 17:46,~25,~1500000,~20000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,,
-16-visuals,3,,Opus reviewer,claude-opus-5-5,,~15,~150000,~6000,,,Duet credit,,APPROVED,REVIEW.md,,
-16-visuals,3,,Opus fixer,claude-opus-5-5,2026-12-17 18:30,~20,~700000,~10000,,,Duet credit,,"fix of round 2, recorded as this round",RUN.log,,
-17-live-assistant,1,,Opus reviewer,claude-opus-5-5,,~12,~180000,~9000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
+16-visuals,2,,Opus reviewer,claude-opus-5-5,,~35,~1300000,~18000,,,Duet credit,,APPROVED,REVIEW.md,~0,
+16-visuals,2,,Opus fixer,claude-opus-5-5,2026-12-17 17:46,~25,~1500000,~20000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,~0,2
+16-visuals,3,,Opus reviewer,claude-opus-5-5,,~15,~150000,~6000,,,Duet credit,,APPROVED,REVIEW.md,~0,
+16-visuals,3,,Opus fixer,claude-opus-5-5,2026-12-17 18:30,~20,~700000,~10000,,,Duet credit,,"fix of round 2, recorded as this round",RUN.log,~0,0
+17-live-assistant,1,,Opus reviewer,claude-opus-5-5,,~12,~180000,~9000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,~255,
 17-live-assistant,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:46 UTC,53,59518895,289897,59052672,0.4210,DeepSeek API,0.8421,finished; checks FAILED,RUN.log,0.1,
 17-live-assistant,1,1,tester,deepseek/deepseek-flash,2026-12-17 20:40 UTC,31,15933180,129676,15697280,0.1603,DeepSeek API,0.3206,finished; checks FAILED,RUN.log,0.0,
 17-live-assistant,1,1,checks,,2026-12-17 21:11 UTC,25,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.4,
@@ -160,13 +160,13 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 17-live-assistant,1,3,worker,deepseek/deepseek-flash,2026-12-17 22:30 UTC,30,9859541,89308,9700992,0.1065,DeepSeek API,0.2129,finished; checks FAILED,RUN.log,0.0,
 17-live-assistant,1,3,tester,deepseek/deepseek-flash,2026-12-17 23:02 UTC,4,1991034,44221,1888768,0.0475,DeepSeek API,0.0951,finished; checks FAILED,RUN.log,0.3,
 17-live-assistant,1,3,checks,,2026-12-17 23:06 UTC,14,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.0,
-17-live-assistant,1,4,worker (stronger model),deepseek/deepseek-v4-pro,2026-12-17 23:21 UTC,25,10114823,61895,9972736,0.4357,DeepSeek API,0.8715,finished,RUN.log,0.3,
-17-live-assistant,1,4,tester,deepseek/deepseek-flash,2026-12-17 23:47 UTC,3,1354886,37520,1244928,0.0427,DeepSeek API,0.0855,finished,RUN.log,0.1,
+17-live-assistant,1,4,worker (stronger model),deepseek/deepseek-v4-pro,2026-12-17 23:21 UTC,25,10114823,61895,9972736,0.4357,DeepSeek API,0.8715,finished,RUN.log,0.3,18
+17-live-assistant,1,4,tester,deepseek/deepseek-flash,2026-12-17 23:47 UTC,3,1354886,37520,1244928,0.0427,DeepSeek API,0.0855,finished,RUN.log,0.1,76
 17-live-assistant,1,4,checks,,2026-12-17 23:51 UTC,28,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
-17-live-assistant,2,,Opus reviewer,claude-opus-5-5,,~40,~400000,~25000,,,Duet credit,,APPROVED,REVIEW.md,,
-17-live-assistant,2,,Opus fixer,claude-opus-5-5,2026-12-18 05:25 UTC (logged),,,,,,Duet credit (tokens counted in round 2 review line),,fix 1 of 3,RUN.log + CLAUDE-RUNS.csv,,
+17-live-assistant,2,,Opus reviewer,claude-opus-5-5,,~40,~400000,~25000,,,Duet credit,,APPROVED,REVIEW.md,~0,
+17-live-assistant,2,,Opus fixer,claude-opus-5-5,2026-12-18 05:25 UTC (logged),,,,,,Duet credit (tokens counted in round 2 review line),,fix 1 of 3,RUN.log + CLAUDE-RUNS.csv,,4
 17-live-assistant,2,,Opus reviewer (second reader),claude-opus-5-5,2026-12-18 05:25 UTC (logged),~4,~240000,~10000,,,Duet credit,,found 3 gaps in the fix before hand-back,CLAUDE-RUNS.csv,,
-18-records-memory,1,,Opus reviewer,claude-opus-5-5,,~25,~420000,~14000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
+18-records-memory,1,,Opus reviewer,claude-opus-5-5,,~25,~420000,~14000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,~0,
 18-records-memory,1,1,worker,deepseek/deepseek-flash,2026-12-17 13:16 UTC,63,74105570,305491,73689088,0.4668,DeepSeek API,0.9337,finished; checks FAILED,RUN.log,0.0,
 18-records-memory,1,1,tester,deepseek/deepseek-flash,2026-12-17 14:20 UTC,33,15085863,127654,14810624,0.1623,DeepSeek API,0.3246,finished; checks FAILED,RUN.log,0.1,
 18-records-memory,1,1,checks,,2026-12-17 14:53 UTC,8,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.0,
@@ -176,12 +176,12 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 18-records-memory,1,3,worker,deepseek/deepseek-flash,2026-12-17 15:24 UTC,2,769977,10279,708992,0.0174,DeepSeek API,0.0349,finished; checks FAILED,RUN.log,0.0,
 18-records-memory,1,3,tester,deepseek/deepseek-flash,2026-12-17 15:27 UTC,2,532107,23285,455808,0.0268,DeepSeek API,0.0536,finished; checks FAILED,RUN.log,0.0,
 18-records-memory,1,3,checks,,2026-12-17 15:29 UTC,11,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.0,
-18-records-memory,1,4,worker (stronger model),deepseek/deepseek-v4-pro,2026-12-17 15:42 UTC,5,842705,15673,791296,0.0824,DeepSeek API,0.1647,finished,RUN.log,0.1,
-18-records-memory,1,4,tester,deepseek/deepseek-flash,2026-12-17 15:48 UTC,2,335682,9274,281216,0.0146,DeepSeek API,0.0292,finished,RUN.log,0.0,
+18-records-memory,1,4,worker (stronger model),deepseek/deepseek-v4-pro,2026-12-17 15:42 UTC,5,842705,15673,791296,0.0824,DeepSeek API,0.1647,finished,RUN.log,0.1,13
+18-records-memory,1,4,tester,deepseek/deepseek-flash,2026-12-17 15:48 UTC,2,335682,9274,281216,0.0146,DeepSeek API,0.0292,finished,RUN.log,0.0,71
 18-records-memory,1,4,checks,,2026-12-17 15:50 UTC,8,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
-18-records-memory,2,,Opus reviewer,claude-opus-5-5,,~25,~300000,~12000,,,Duet credit,,APPROVED,REVIEW.md,,
-18-records-memory,2,,Opus fixer,claude-opus-5-5,2026-12-17 16:41,~35,~600000,~12000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,,
-19-irrigation,1,,Opus reviewer,claude-opus-5-5,,~30,~450000,~30000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
+18-records-memory,2,,Opus reviewer,claude-opus-5-5,,~25,~300000,~12000,,,Duet credit,,APPROVED,REVIEW.md,~0,
+18-records-memory,2,,Opus fixer,claude-opus-5-5,2026-12-17 16:41,~35,~600000,~12000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,~0,0
+19-irrigation,1,,Opus reviewer,claude-opus-5-5,,~30,~450000,~30000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,~168,
 19-irrigation,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:46 UTC,62,50257978,318084,49923584,0.3908,DeepSeek API,0.7816,finished; checks FAILED,RUN.log,0.0,
 19-irrigation,1,1,tester,deepseek/deepseek-flash,2026-12-17 20:50 UTC,27,14446401,166308,14162944,0.1848,DeepSeek API,0.3696,finished; checks FAILED,RUN.log,0.2,
 19-irrigation,1,1,checks,,2026-12-17 21:17 UTC,20,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
@@ -191,32 +191,32 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 19-irrigation,1,3,worker,deepseek/deepseek-flash,2026-12-17 22:54 UTC,38,8499608,63954,8355584,0.0850,DeepSeek API,0.1701,finished; checks FAILED,RUN.log,0.1,
 19-irrigation,1,3,tester,deepseek/deepseek-flash,2026-12-17 23:34 UTC,4,931816,31470,842752,0.0348,DeepSeek API,0.0695,finished; checks FAILED,RUN.log,0.1,
 19-irrigation,1,3,checks,,2026-12-17 23:38 UTC,16,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.0,
-19-irrigation,1,4,worker (stronger model),deepseek/deepseek-v4-pro,2026-12-17 23:55 UTC,29,3625635,37090,3571328,0.1879,DeepSeek API,0.3757,finished; checks PASSED,RUN.log,0.0,
+19-irrigation,1,4,worker (stronger model),deepseek/deepseek-v4-pro,2026-12-17 23:55 UTC,29,3625635,37090,3571328,0.1879,DeepSeek API,0.3757,finished; checks PASSED,RUN.log,0.0,25
 19-irrigation,1,4,tester,deepseek/deepseek-flash,2026-12-18 00:25 UTC,2,610142,19490,549248,0.0225,DeepSeek API,0.0450,finished; checks PASSED,RUN.log,0.1,
 19-irrigation,1,4,checks,,2026-12-18 00:27 UTC,27,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.0,
-19-irrigation,1,4 (fresh pass),tester,deepseek/deepseek-flash,2026-12-18 00:56 UTC,8,10031765,86743,9765632,0.1213,DeepSeek API,0.2425,stopped (exit code 1),RUN.log,0.0,
+19-irrigation,1,4 (fresh pass),tester,deepseek/deepseek-flash,2026-12-18 00:56 UTC,8,10031765,86743,9765632,0.1213,DeepSeek API,0.2425,stopped (exit code 1),RUN.log,0.0,61
 19-irrigation,1,4 (fresh pass),checks,,2026-12-18 01:04 UTC,25,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
-19-irrigation,2,,Opus reviewer,claude-opus-5-5,,~40,~400000,~20000,,,Duet credit,,APPROVED,REVIEW.md,,
-19-irrigation,2,,Opus fixer,claude-opus-5-5,2026-12-18 05:17,~55,~1500000,~45000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,,
-19-irrigation,3,,Opus reviewer,claude-opus-5-5,,~25,~150000,~8000,,,Duet credit,,APPROVED,REVIEW.md,,
-19-irrigation,3,,Opus fixer,claude-opus-5-5,2026-12-18 06:05,~20,~300000,~8000,,,Duet credit,,"fix of round 2, recorded as this round",RUN.log,,
-20-five-industries,1,,Opus reviewer,claude-opus-5-5,,14,~420000,~9000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
+19-irrigation,2,,Opus reviewer,claude-opus-5-5,,~40,~400000,~20000,,,Duet credit,,APPROVED,REVIEW.md,~0,
+19-irrigation,2,,Opus fixer,claude-opus-5-5,2026-12-18 05:17,~55,~1500000,~45000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,~0,7
+19-irrigation,3,,Opus reviewer,claude-opus-5-5,,~25,~150000,~8000,,,Duet credit,,APPROVED,REVIEW.md,~0,
+19-irrigation,3,,Opus fixer,claude-opus-5-5,2026-12-18 06:05,~20,~300000,~8000,,,Duet credit,,"fix of round 2, recorded as this round",RUN.log,~14,0
+20-five-industries,1,,Opus reviewer,claude-opus-5-5,,14,~420000,~9000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,~4,
 20-five-industries,1,1,worker,deepseek/deepseek-flash,2026-12-18 06:23 UTC,50,64195109,189009,63588736,0.3951,DeepSeek API,0.7903,finished; checks FAILED,RUN.log,0.1,
 20-five-industries,1,1,tester,deepseek/deepseek-flash,2026-12-18 07:14 UTC,31,23124721,156987,22808832,0.2100,DeepSeek API,0.4200,finished; checks FAILED,RUN.log,0.1,
 20-five-industries,1,1,checks,,2026-12-18 07:46 UTC,19,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
-20-five-industries,1,2,worker,deepseek/deepseek-flash,2026-12-18 08:06 UTC,29,15563368,73410,15329024,0.1252,DeepSeek API,0.2504,finished,RUN.log,0.3,
-20-five-industries,1,2,tester,deepseek/deepseek-flash,2026-12-18 08:37 UTC,4,3805495,46475,3629824,0.0651,DeepSeek API,0.1303,finished,RUN.log,0.1,
+20-five-industries,1,2,worker,deepseek/deepseek-flash,2026-12-18 08:06 UTC,29,15563368,73410,15329024,0.1252,DeepSeek API,0.2504,finished,RUN.log,0.3,24
+20-five-industries,1,2,tester,deepseek/deepseek-flash,2026-12-18 08:37 UTC,4,3805495,46475,3629824,0.0651,DeepSeek API,0.1303,finished,RUN.log,0.1,57
 20-five-industries,1,2,checks,,2026-12-18 08:41 UTC,19,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.3,
-20-five-industries,2,,Opus reviewer,claude-opus-5-5,,30,~450000,~18000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
-20-five-industries,2,,Opus fixer,claude-opus-5-5,2026-12-18 09:52,45,~900000,~25000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,,2
-20-five-industries,3,,Opus reviewer,claude-opus-5-5,,14,~280000,~9000,,,Duet credit,,APPROVED,REVIEW.md,,
-20-five-industries,3,,Opus fixer,claude-opus-5-5,2026-12-18 10:30,15,~350000,~8000,,,Duet credit,,"fix of round 2, recorded as this round",RUN.log,,0
+20-five-industries,2,,Opus reviewer,claude-opus-5-5,,30,~450000,~18000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,~0,
+20-five-industries,2,,Opus fixer,claude-opus-5-5,2026-12-18 09:52,45,~900000,~25000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,~0,2
+20-five-industries,3,,Opus reviewer,claude-opus-5-5,,14,~280000,~9000,,,Duet credit,,APPROVED,REVIEW.md,~0,
+20-five-industries,3,,Opus fixer,claude-opus-5-5,2026-12-18 10:30,15,~350000,~8000,,,Duet credit,,"fix of round 2, recorded as this round",RUN.log,~17,0
 20-five-industries-opus-parts,1,,Opus reviewer,claude-opus-5-5,2026-12-18 11:35 UTC (logged),~12,~90000,~6000,,,Duet credit,,changes-required,CLAUDE-RUNS.csv,,
 20-five-industries-opus-parts,1,,Opus helper (build + 2 fixes),claude-opus-5-5,2026-12-18 11:35 UTC (logged),~75,~6000000,~120000,,,Duet credit,,Opus parts brought into main,CLAUDE-RUNS.csv,,
 20-five-industries-opus-parts,2,,Opus reviewer,claude-opus-5-5,2026-12-18 11:35 UTC (logged),~12,~60000,~5000,,,Duet credit,,changes-required,CLAUDE-RUNS.csv,,
 20-five-industries-opus-parts,3,,Opus reviewer,claude-opus-5-5,2026-12-18 11:35 UTC (logged),~12,~95000,~5000,,,Duet credit,,approved,CLAUDE-RUNS.csv,,
 21-academy-full,,,Opus brief sharpening,claude-opus-5-5,2026-12-18 11:33 UTC (logged),~7,~3500000,~12000,,,Duet credit,,builder notes added to BRIEF.md,CLAUDE-RUNS.csv,,
-21-academy-full,1,,Opus reviewer,claude-opus-5-5,,45,~1600000,~30000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
+21-academy-full,1,,Opus reviewer,claude-opus-5-5,,45,~1600000,~30000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,~2049,
 21-academy-full,1,1,worker,deepseek/deepseek-flash,2026-12-18 12:26 UTC,90,87605313,302500,87033472,0.5284,DeepSeek API,1.0568,stopped (exit code 124),RUN.log,0.1,
 21-academy-full,1,1,worker,deepseek/deepseek-flash,2026-12-18 13:57 UTC,52,39647819,176520,39221888,0.2875,DeepSeek API,0.5749,finished; checks FAILED,RUN.log,0.1,
 21-academy-full,1,1,tester,deepseek/deepseek-flash,2026-12-18 14:51 UTC,39,43673990,239129,43225600,0.3404,DeepSeek API,0.6808,finished; checks FAILED,RUN.log,0.3,
@@ -224,12 +224,12 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 21-academy-full,1,2,worker,deepseek/deepseek-flash,2026-12-18 15:50 UTC,36,16440719,100416,16246400,0.1381,DeepSeek API,0.2763,finished,RUN.log,0.1,15
 21-academy-full,1,2,tester,deepseek/deepseek-flash,2026-12-18 16:28 UTC,4,3530673,44258,3380480,0.0592,DeepSeek API,0.1185,finished,RUN.log,0.1,44
 21-academy-full,1,2,checks,,2026-12-18 16:33 UTC,20,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
-21-academy-full,2,,Opus reviewer,claude-opus-5-5,,15,~180000,~12000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
-21-academy-full,2,,Opus fixer,claude-opus-5-5,2026-12-20 04:16,50,~1300000,~35000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,,0
-21-academy-full,3,,Opus reviewer,claude-opus-5-5,,5,~150000,~4000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
+21-academy-full,2,,Opus reviewer,claude-opus-5-5,,15,~180000,~12000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,~0,
+21-academy-full,2,,Opus fixer,claude-opus-5-5,2026-12-20 04:16,50,~1300000,~35000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,~0,0
+21-academy-full,3,,Opus reviewer,claude-opus-5-5,,5,~150000,~4000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,~0,
 21-academy-full,3,,Opus fixer,claude-opus-5-5,2026-12-20 04:21,,,,,,Claude (plan not recorded),,"fix of round 2, recorded as this round",RUN.log,,0
-21-academy-full,4,,Opus reviewer,claude-opus-5-5,,4,~45000,~3000,,,Duet credit,,APPROVED,REVIEW.md,,
-21-academy-full,4,,Opus fixer,claude-opus-5-5,2026-12-20 04:41,30,~400000,~8000,,,Duet credit,,"fix of round 3, recorded as this round",RUN.log,,0
+21-academy-full,4,,Opus reviewer,claude-opus-5-5,,4,~45000,~3000,,,Duet credit,,APPROVED,REVIEW.md,~0,
+21-academy-full,4,,Opus fixer,claude-opus-5-5,2026-12-20 04:41,30,~400000,~8000,,,Duet credit,,"fix of round 3, recorded as this round",RUN.log,~0,0
 21-word-list-fix,1,,Opus helper (fix + 2 review fixes),claude-opus-5-5,2026-12-18 12:55 UTC (logged),~75,~5500000,~110000,,,Duet credit,,"word list fixed, merged",CLAUDE-RUNS.csv,,
 21-word-list-fix,1,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~4,~200000,~8000,,,Duet credit,,changes-required,CLAUDE-RUNS.csv,,
 21-word-list-fix,2,,Opus reviewer,claude-opus-5-5,2026-12-18 12:55 UTC (logged),~9,~205000,~8000,,,Duet credit,,"changes-required, fixed",CLAUDE-RUNS.csv,,
@@ -244,24 +244,24 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 22-skills,1,2,checks,,2026-12-20 13:31 UTC,29,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
 22-skills,1,2 (fresh pass),fresh tester,deepseek/deepseek-flash,2026-12-20 14:04 UTC,38,28743613,140931,28447744,0.2143,DeepSeek API,0.4286,finished; checks FAILED,RUN.log,0.2,
 22-skills,1,2 (fresh pass),checks,,2026-12-20 14:42 UTC,30,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
-22-skills,1,3,worker,deepseek/deepseek-flash,2026-12-20 15:13 UTC,33,2720686,12081,2640640,0.0272,DeepSeek API,0.0544,finished,RUN.log,0.1,
-22-skills,1,3,fresh tester,deepseek/deepseek-flash,2026-12-20 15:47 UTC,2,724130,8695,668672,0.0155,DeepSeek API,0.0311,finished,RUN.log,0.1,
+22-skills,1,3,worker,deepseek/deepseek-flash,2026-12-20 15:13 UTC,33,2720686,12081,2640640,0.0272,DeepSeek API,0.0544,finished,RUN.log,0.1,26
+22-skills,1,3,fresh tester,deepseek/deepseek-flash,2026-12-20 15:47 UTC,2,724130,8695,668672,0.0155,DeepSeek API,0.0311,finished,RUN.log,0.1,105
 22-skills,1,3,checks,,2026-12-20 15:49 UTC,30,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
 22-skills,1,,Opus reviewer,claude-opus-5-5,2026-12-20T15:16:20Z,22,~230000,~14000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
 22-skills+24-global-search,,,Opus brief sharpening,claude-opus-5-5,2026-12-20 04:15 UTC (logged),~25,~4500000,~25000,,,Duet credit,,builder notes added to both BRIEF.md files,CLAUDE-RUNS.csv,,
 22-skills+24-global-search,,,Opus brief recheck after 21/23 merged,claude-opus-5-5,2026-12-20 05:36 UTC (logged),~6,~1000000,~6000,,,Duet credit,,recheck notes added to both BRIEF.md files,CLAUDE-RUNS.csv,,
-23-regional,1,,Opus reviewer,claude-opus-5-5,,45,~650000,~30000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
+23-regional,1,,Opus reviewer,claude-opus-5-5,,45,~650000,~30000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,~2113,
 23-regional,1,1,worker,deepseek/deepseek-flash,2026-12-18 12:32 UTC,71,94991477,316936,94429184,0.5578,DeepSeek API,1.1156,finished; checks FAILED,RUN.log,0.1,
 23-regional,1,1,tester,deepseek/deepseek-flash,2026-12-18 13:45 UTC,53,51661704,240679,51270912,0.3568,DeepSeek API,0.7137,finished; checks FAILED,RUN.log,0.1,
 23-regional,1,1,checks,,2026-12-18 14:38 UTC,20,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
 23-regional,1,2,worker,deepseek/deepseek-flash,2026-12-18 15:00 UTC,29,6326646,40197,6177792,0.0650,DeepSeek API,0.1300,finished,RUN.log,0.1,21
 23-regional,1,2,tester,deepseek/deepseek-flash,2026-12-18 15:30 UTC,3,1914047,24475,1778816,0.0403,DeepSeek API,0.0806,finished,RUN.log,0.2,74
 23-regional,1,2,checks,,2026-12-18 15:34 UTC,17,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
-23-regional,2,,Opus reviewer,claude-opus-5-5,,6,~120000,~8000,,,Duet credit,,APPROVED,REVIEW.md,,
-23-regional,2,,Opus fixer,claude-opus-5-5,2026-12-20 04:48,65,~6000000,~100000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,,3
-23-regional,3,,Opus reviewer,claude-opus-5-5,,1,~45000,~4000,,,Duet credit,,APPROVED,REVIEW.md,,
+23-regional,2,,Opus reviewer,claude-opus-5-5,,6,~120000,~8000,,,Duet credit,,APPROVED,REVIEW.md,~0,
+23-regional,2,,Opus fixer,claude-opus-5-5,2026-12-20 04:48,65,~6000000,~100000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,~0,3
+23-regional,3,,Opus reviewer,claude-opus-5-5,,1,~45000,~4000,,,Duet credit,,APPROVED,REVIEW.md,~2,
 23-regional,3,,Opus fixer,claude-opus-5-5,2026-12-20 05:21,,,,,,Claude (plan not recorded),,"fix of round 2, recorded as this round",RUN.log,,0
-29-fix-library,1,,Opus reviewer,claude-opus-5-5,,~12,~250000,~6000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,,
+29-fix-library,1,,Opus reviewer,claude-opus-5-5,,~12,~250000,~6000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,~194,
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:47 UTC,90,86799898,264513,86339328,0.4868,DeepSeek API,0.9736,stopped (exit code 124),RUN.log,0.1,
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 21:18 UTC,30,24014851,130899,23779456,0.1852,DeepSeek API,0.3704,finished; checks FAILED,RUN.log,0.1,
 29-fix-library,1,1,tester,deepseek/deepseek-flash,2026-12-17 21:50 UTC,28,20714662,163519,20431872,0.2018,DeepSeek API,0.4037,finished; checks FAILED,RUN.log,0.4,
@@ -271,11 +271,11 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 29-fix-library,1,2,checks,,2026-12-17 23:06 UTC,19,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.3,
 29-fix-library,1,2 (fresh pass),fresh tester,deepseek/deepseek-flash,2026-12-17 23:28 UTC,35,24723569,134927,24424320,0.1991,DeepSeek API,0.3982,finished; checks FAILED,RUN.log,0.0,
 29-fix-library,1,2 (fresh pass),checks,,2026-12-18 00:03 UTC,21,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
-29-fix-library,1,3,worker,deepseek/deepseek-flash,2026-12-18 00:25 UTC,27,6347887,54402,6203136,0.0730,DeepSeek API,0.1459,finished,RUN.log,0.3,
-29-fix-library,1,3,fresh tester,deepseek/deepseek-flash,2026-12-18 00:54 UTC,4,974529,27293,876672,0.0337,DeepSeek API,0.0674,finished,RUN.log,0.1,
+29-fix-library,1,3,worker,deepseek/deepseek-flash,2026-12-18 00:25 UTC,27,6347887,54402,6203136,0.0730,DeepSeek API,0.1459,finished,RUN.log,0.3,6
+29-fix-library,1,3,fresh tester,deepseek/deepseek-flash,2026-12-18 00:54 UTC,4,974529,27293,876672,0.0337,DeepSeek API,0.0674,finished,RUN.log,0.1,93
 29-fix-library,1,3,checks,,2026-12-18 00:58 UTC,19,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
-29-fix-library,2,,Opus reviewer,claude-opus-5-5,,~35,~420000,~12000,,,Duet credit,,APPROVED,REVIEW.md,,
-29-fix-library,2,,Opus fixer,claude-opus-5-5,2026-12-18 05:13,~25,~400000,~15000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,,
+29-fix-library,2,,Opus reviewer,claude-opus-5-5,,~35,~420000,~12000,,,Duet credit,,APPROVED,REVIEW.md,~0,
+29-fix-library,2,,Opus fixer,claude-opus-5-5,2026-12-18 05:13,~25,~400000,~15000,,,Duet credit,,"fix of round 1, recorded as this round",RUN.log,~4,11
 30-lessons-automotive-1-2,1,1,worker,agy gemini-4-neon-high,2026-12-15 08:49 PC time,36,,,,,Gemini plan,,finished,RUN.log,,
 30-lessons-automotive-1-2,2,1,worker,agy gemini-4-neon-high,2026-12-15 10:28 PC time,15,,,,,Gemini plan,,stopped (exit code 3),RUN.log,,
 30-lessons-automotive-1-2,3,,Opus reviewer,claude-opus-5-5,,,,,,,Claude (plan not recorded),,CHANGES REQUIRED,REVIEW.md,,
@@ -335,16 +335,18 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 63-lesson-editor,2,,Opus reviewer,claude-opus-5-5,,,,,,,Claude (plan not recorded),,APPROVED,REVIEW.md,,
 63-lesson-editor,2,,Opus fixer,claude-opus-5-5,2026-12-16 06:02,,,,,,Claude (plan not recorded),,"fix of round 1, recorded as this round",RUN.log,,
 64-lesson-pictures,1,1,checks,,2026-12-20 13:15 UTC,0,,,,,"GitHub Actions (free, public repo)",,checks cancelled (full),GitHub Actions API,0.0,
+64-lesson-pictures,1,1,worker,deepseek/deepseek-flash,2026-12-20 13:16 UTC,69,70161170,306708,69741824,0.4562,DeepSeek API,0.9123,finished; checks FAILED,running on GitHub,0.1,
+64-lesson-pictures,1,1,tester,deepseek/deepseek-flash,2026-12-20 14:28 UTC,60,23455645,137541,23212032,0.1887,DeepSeek API,0.3774,finished; checks FAILED,running on GitHub,0.1,
 64-lesson-pictures,1,1,checks,,2026-12-20 15:28 UTC,11,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
-64-lesson-pictures,1,2,checks,,2026-12-20 16:10 UTC,,,,,,"GitHub Actions (free, public repo)",,running,GitHub Actions API,0.1,
-65-lesson-picture-slots,1,,Opus reviewer,claude-opus-5-5,,~30,~2400000,~25000,,,Duet credit,,APPROVED,REVIEW.md,,
+64-lesson-pictures,1,2,checks,,2026-12-20 16:10 UTC,27,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
+65-lesson-picture-slots,1,,Opus reviewer,claude-opus-5-5,,~30,~2400000,~25000,,,Duet credit,,APPROVED,REVIEW.md,~0,
 65-lesson-picture-slots,1,1,worker,deepseek/deepseek-flash,2026-12-17 15:12 UTC,16,10616448,79929,10283520,0.1287,DeepSeek API,0.2575,finished; checks FAILED,RUN.log,0.0,
 65-lesson-picture-slots,1,1,tester,deepseek/deepseek-flash,2026-12-17 15:29 UTC,14,12463103,109198,12126848,0.1523,DeepSeek API,0.3047,finished; checks FAILED,RUN.log,0.0,
 65-lesson-picture-slots,1,1,checks,,2026-12-17 15:43 UTC,12,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.0,
-65-lesson-picture-slots,1,2,worker,deepseek/deepseek-flash,2026-12-17 15:56 UTC,23,5562061,32008,5407744,0.0586,DeepSeek API,0.1172,finished; checks PASSED,RUN.log,0.0,
+65-lesson-picture-slots,1,2,worker,deepseek/deepseek-flash,2026-12-17 15:56 UTC,23,5562061,32008,5407744,0.0586,DeepSeek API,0.1172,finished; checks PASSED,RUN.log,0.0,0
 65-lesson-picture-slots,1,2,tester,deepseek/deepseek-flash,2026-12-17 16:21 UTC,1,694918,7928,622080,0.0175,DeepSeek API,0.0351,finished; checks PASSED,RUN.log,0.1,
 65-lesson-picture-slots,1,2,checks,,2026-12-17 16:23 UTC,16,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
-65-lesson-picture-slots,1,2 (fresh pass),tester,deepseek/deepseek-flash,2026-12-17 16:41 UTC,13,7414628,74808,7186560,0.1007,DeepSeek API,0.2013,finished,RUN.log,0.1,
+65-lesson-picture-slots,1,2 (fresh pass),tester,deepseek/deepseek-flash,2026-12-17 16:41 UTC,13,7414628,74808,7186560,0.1007,DeepSeek API,0.2013,finished,RUN.log,0.1,51
 65-lesson-picture-slots,1,2 (fresh pass),checks,,2026-12-17 16:54 UTC,13,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.0,
 canada-911-note,1,,"Opus helper (Canada note, checks, merge)",claude-opus-5-5,2026-12-18 14:59 UTC (logged),~45,~1500000,~25000,,,Duet credit,,Canada 9-1-1 note merged; Jordan 199 held (no source that opens from GitHub),CLAUDE-RUNS.csv,,
 canada-911-note,1,,Opus reviewer (fresh review),claude-opus-5-5,2026-12-18 14:59 UTC (logged),~1,~150000,~3000,,,Duet credit,,"approved, 2 wording fixes",CLAUDE-RUNS.csv,,
