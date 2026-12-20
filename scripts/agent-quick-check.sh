@@ -11,6 +11,7 @@ cd "$(dirname "$0")/.." || exit 1
 root="$PWD"; product="projects/sanad/product"; lane="${1:-}"; shift || true
 case "$lane" in lessons|content) ;; *) echo "Usage: bash scripts/agent-quick-check.sh lessons [field] [--levels 1-2] | content"; exit 2 ;; esac
 failed=""
+[ -d "$product/node_modules" ] || { echo "The product's libraries are missing. Run: bash scripts/antigravity-setup.sh --force"; exit 1; }
 step() { # name, command...
   local name="$1"; shift
   echo "== $name"

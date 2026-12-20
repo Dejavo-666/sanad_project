@@ -69,7 +69,7 @@ export function checkAnswers(listText, checkText, productDir) {
     }
     if (words.length < 4) { problems.push(`${id}: "avoided" needs a short sentence of proof. Got: "${why.slice(0, 60)}".`); continue; }
     const paths = citedPaths(why);
-    const real = paths.filter((p) => existsSync(join(productDir, p.replace(/^(?:\/|[A-Za-z]:[\\/]).*?\/product\//, '').replace(/^projects\/[^/]+\/product\//, ''))));
+    const real = paths.filter((p) => !p.split(/[\\/]/).includes('..') && existsSync(join(productDir, p.replace(/^(?:\/|[A-Za-z]:[\\/]).*?\/product\//, '').replace(/^projects\/[^/]+\/product\//, ''))));
     const ranChecks = /\bwf-check\b/i.test(why) && /\bpass(ed|es)?\b/i.test(why);
     if (!real.length && !ranChecks) {
       problems.push(paths.length

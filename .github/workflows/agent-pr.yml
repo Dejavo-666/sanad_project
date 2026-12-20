@@ -48,7 +48,7 @@ jobs:
           product=projects/sanad/product
           # The task, from agent/<task> or agent/<task>-content, so that its own KNOWN-FAILURES lines apply.
           t="${HEAD_REF#agent/}"; t="${t%-content}"
-          [[ "$t" =~ ^[0-9]{2}-[a-z0-9-]+$ ]] && export WF_TASK="$t"
+          [[ "$t" =~ ^[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$ ]] && export WF_TASK="$t"
           bash "$RUNNER_TEMP/tools/scripts/wf.sh" habits-baseline "$GITHUB_WORKSPACE/wt" "$product" "$RUNNER_TEMP/habits-baseline.txt" || true
           [ ! -s "$RUNNER_TEMP/habits-baseline.txt" ] || export WF_HABITS_BASELINE="$RUNNER_TEMP/habits-baseline.txt"
           bash "$RUNNER_TEMP/tools/scripts/wf.sh" ci-checks "$GITHUB_WORKSPACE/wt/$product" "$GITHUB_WORKSPACE/checks" 1 || true

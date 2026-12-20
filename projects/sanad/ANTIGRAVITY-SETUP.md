@@ -43,6 +43,12 @@ check; the long browser tests run on GitHub.
 
 ## Not done yet
 
+- Merge an agent pull request only when both "Agent change log" and "Agent PR checks" are green: the second runs the
+  pull request's own copy of its workflow file, and only the first (which always uses main's copy) proves the
+  branch did not change it. The Opus review checks both.
+- "Agent change log" reads the pull request without signing in, which works while the repository is public.
+- Never name a task so that it ends in `-content`: the branch name `agent/<task>-content` means the content lane.
+
 - A lesson pull request does not yet go through the report-only lesson tester; the Opus review covers it for now.
 - A merged agent pull request is recorded in the task's records by the orchestrator, not by `wf.sh` itself.
 - Before turning the automation on, tell Claude which lesson tasks go to Antigravity, so the PC does not start the same ones.
