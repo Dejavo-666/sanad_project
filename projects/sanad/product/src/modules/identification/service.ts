@@ -6,6 +6,7 @@ import {
   identifications,
   measurements,
   projects,
+  userProfiles,
   type LocaleCode,
 } from '@/db/schema';
 import { AppError, isAppError } from '@/lib/errors';
@@ -596,6 +597,15 @@ async function executeIdentification(
   const read: IdentificationRead = sanitizeRead(readRaw, inputs.photoCount);
 
   await args.setProgress(50, 'matchingItem');
+  const [profileRow] = await db
+    .select({ country: userProfiles.country })
+    .from(userProfiles)
+    .where(eq(userProfiles.userId, args.userId))
+    .limit(1);
+  const country =
+    profileRow?.country && profileRow.country.trim().length > 0
+      ? profileRow.country.trim().toUpperCase()
+      : null;
 
   const matchParts = buildIdentifyMatchUserParts(
     {
@@ -604,6 +614,7 @@ async function executeIdentification(
       measurements: inputs.measurements,
       locale: inputs.locale,
       photoCount: inputs.photoCount,
+      country,
     },
     fileParts,
   );

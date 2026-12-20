@@ -20,6 +20,7 @@ import {
   type ProviderSpeakInput,
   type SearchAnswer,
 } from './types';
+import { readTranslateFixtureForInput } from './scripted-regions';
 
 export type ScriptInput = {
   kind: 'generate' | 'search' | 'embed' | 'image' | 'speak';
@@ -583,6 +584,14 @@ async function resolveScriptValue(
   const guideFixture = readGuideFixtureForInput(input, purpose);
   if (guideFixture.found) {
     return guideFixture;
+  }
+  const translateFixture = readTranslateFixtureForInput(
+    input,
+    purpose,
+    getFixturesDir(),
+  );
+  if (translateFixture.found) {
+    return translateFixture;
   }
   const fromFixture = readFixtureForPurpose(purpose);
   if (fromFixture.found) {

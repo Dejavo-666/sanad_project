@@ -20,6 +20,7 @@ import { routing } from '@/i18n/routing';
 import { listFacts } from '@/modules/claims/facts';
 import {
   collectManualCheckValues,
+  getGuideUntranslatedPaths,
   selectGuideFromState,
 } from '@/modules/guides/display';
 import {
@@ -28,7 +29,14 @@ import {
   getProgress,
 } from '@/modules/guides/service';
 import { GuideMaterialsPanel } from '@/modules/guides/components/GuideMaterialsPanel';
-import { GuideField, GuideText } from '@/modules/guides/components/GuideText';
+import {
+  GuideField,
+  GuideLocaleProvider,
+  GuideText,
+} from '@/modules/guides/components/GuideText';
+import { GuideLanguageSwitch } from '@/modules/regions/components/GuideLanguageSwitch';
+import { listPriceNotes } from '@/modules/regions/data';
+import { logEvent } from '@/server/log';
 import { GuideToolsPanel } from '@/modules/guides/components/GuideToolsPanel';
 import { FinishPanel } from '@/modules/guides/components/slots/FinishPanel';
 import { GuideNotice } from '@/modules/guides/components/slots/GuideNotice';
@@ -73,6 +81,7 @@ export default async function GuidePage({
   const user = await requirePageUser({ locale: pageLocale });
   const query = await searchParams;
   const t = await getTranslations('workspace');
+  const tRegions = await getTranslations('regions');
 
   let project;
   let state;
@@ -130,6 +139,37 @@ export default async function GuidePage({
     ? `?guideId=${encodeURIComponent(guide.id)}`
     : '';
   const valuesToCheck = collectManualCheckValues(guide);
+  const untranslatedPaths = getGuideUntranslatedPaths(guide);
+  const twinGuide =
+    state.guides.find(
+      (item) =>
+        item.id !== guide.id &&
+        item.version === guide.version &&
+        item.locale !== guide.locale &&
+        item.status === 'ready',
+    ) ?? null;
+  const twinMaterialNames: Record<string, string> = {};
+  if (twinGuide) {
+    for (const material of twinGuide.content.materials) {
+      twinMaterialNames[material.key] = material.name;
+    }
+  }
+  let priceNotes: Awaited<ReturnType<typeof listPriceNotes>> = [];
+  const profileCurrency =
+    user.profile?.currency ?? (guide.locale === 'ar' ? 'JOD' : 'USD');
+  if (user.profile?.country) {
+    try {
+      priceNotes = await listPriceNotes(user.id, {
+        country: user.profile.country,
+      });
+    } catch (error) {
+      logEvent('warn', 'guide.price_notes_failed', {
+        projectId: project.id,
+        reason: error instanceof Error ? error.name : 'unknown',
+      });
+      priceNotes = [];
+    }
+  }
   const continueStepKey =
     progress.continueStepKey ?? content.steps[0]?.key ?? null;
   const continueStepNumber =
@@ -153,6 +193,7 @@ export default async function GuidePage({
   ];
 
   return (
+    <GuideLocaleProvider locale={guide.locale} units={user.profile?.units}>
     <div className="flex flex-col gap-6" data-testid="guide-page">
       <PageHeader
         eyebrow={t('guideLabel')}
@@ -161,6 +202,12 @@ export default async function GuidePage({
         backLabel={t('backToProject')}
         action={
           <div className="flex flex-wrap items-center gap-2">
+            {!readOnly ? (
+              <GuideLanguageSwitch
+                projectId={project.id}
+                currentLocale={guide.locale}
+              />
+            ) : null}
             {!readOnly && continueStepKey ? (
               <LinkButton
                 href={`/projects/${project.id}/guide/step/${encodeURIComponent(continueStepKey)}`}
@@ -201,6 +248,21 @@ export default async function GuidePage({
         {readOnly ? (
           <div data-testid="guide-read-only-notice">
             <Notice tone="info">{t('readOnlyNotice')}</Notice>
+          </div>
+        ) : null}
+
+        {untranslatedPaths.length > 0 ? (
+          <div data-testid="guide-untranslated-notice">
+            <Notice
+              tone="warning"
+              title={tRegions('languageSwitch.untranslatedTitle')}
+            >
+              <p>
+                {tRegions('languageSwitch.untranslatedCount', {
+                  count: untranslatedPaths.length,
+                })}
+              </p>
+            </Notice>
           </div>
         ) : null}
 
@@ -249,7 +311,10 @@ export default async function GuidePage({
                     className="inline-flex min-h-11 items-center gap-2 rounded-control border border-line bg-page px-3 text-sm font-medium text-ink hover:border-primary hover:bg-primary-soft"
                   >
                     <span>
-                      {t('versionLabel', { version: version.version })}
+                      {t('versionLabel', { version: version.version })} ·{' '}
+                      <span lang={version.locale}>
+                        {tRegions(`languageSwitch.languageNames.${version.locale}`)}
+                      </span>
                     </span>
                     {state.activeGuide?.id === version.id ? (
                       <Badge tone="success">{t('activeVersion')}</Badge>
@@ -419,6 +484,8 @@ export default async function GuidePage({
               readOnly={readOnly}
               facts={facts}
               locale={pageLocale}
+              guideLocale={guide.locale}
+              units={user.profile?.units}
             />
           </Section>
 
@@ -435,6 +502,13 @@ export default async function GuidePage({
               readOnly={readOnly}
               facts={facts}
               locale={pageLocale}
+              guideLocale={guide.locale}
+              units={user.profile?.units}
+              priceNotes={priceNotes}
+              currentUserId={user.id}
+              userCurrency={profileCurrency}
+              userCountry={user.profile?.country ?? null}
+              twinMaterialNames={twinMaterialNames}
             />
           </Section>
 
@@ -499,6 +573,7 @@ export default async function GuidePage({
                         href={`/projects/${project.id}/guide/step/${encodeURIComponent(step.key)}${guideQuery}`}
                         prefetch={false}
                         data-testid={`step-link-${step.key}`}
+                        data-step-status={status}
                         className="flex min-h-11 flex-col gap-2 rounded-card border border-line bg-card p-4 text-start transition-colors duration-150 hover:border-primary"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
@@ -898,5 +973,6 @@ export default async function GuidePage({
         </div>
       </div>
     </div>
+    </GuideLocaleProvider>
   );
 }

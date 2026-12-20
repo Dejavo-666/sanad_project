@@ -16,13 +16,20 @@ import {
   TableRow,
   Tech,
 } from '@/components/ui';
-import type { LocaleCode } from '@/db/schema';
+import type { LocaleCode, UnitsSystem } from '@/db/schema';
 import type { FactView } from '@/modules/claims/types';
+import { MaterialPriceCell } from '@/modules/regions/components/MaterialPriceCell';
+import { MaterialPriceTotal } from '@/modules/regions/components/MaterialPriceTotal';
+import { summarizeMaterialPrices } from '@/modules/regions/material-prices';
+import type { PriceNoteView } from '@/modules/regions/types';
 import type { ChecklistItemView } from '../progress';
 import { flattenTokens } from '../tokens';
 import type { GuideMaterial } from '../types';
 import { GuideField } from './GuideText';
 import { subscribeQueueEvents, usePendingQueue } from './pending-queue';
+import { buildShoppingList, copyText } from './shopping-list';
+
+export { findMaterialPriceNote } from '@/modules/regions/material-prices';
 
 export type GuideMaterialsPanelProps = {
   projectId: string;
@@ -32,27 +39,14 @@ export type GuideMaterialsPanelProps = {
   readOnly?: boolean;
   facts?: readonly FactView[];
   locale?: LocaleCode;
+  guideLocale?: LocaleCode | null;
+  units?: UnitsSystem;
+  priceNotes?: readonly PriceNoteView[];
+  currentUserId?: string;
+  userCurrency?: string;
+  userCountry?: string | null;
+  twinMaterialNames?: Record<string, string>;
 };
-
-function fallbackCopy(text: string): boolean {
-  try {
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', 'true');
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    const copied =
-      typeof document.execCommand === 'function'
-        ? document.execCommand('copy')
-        : false;
-    document.body.removeChild(textarea);
-    return copied;
-  } catch {
-    return false;
-  }
-}
 
 export function GuideMaterialsPanel({
   projectId,
@@ -62,9 +56,17 @@ export function GuideMaterialsPanel({
   readOnly = false,
   facts = [],
   locale,
+  guideLocale,
+  units,
+  priceNotes = [],
+  currentUserId,
+  userCurrency,
+  userCountry,
+  twinMaterialNames = {},
 }: GuideMaterialsPanelProps) {
   const t = useTranslations('workspace');
   const tClaims = useTranslations('claims');
+  const tRegions = useTranslations('regions');
   const [checked, setChecked] = useState<Record<string, boolean>>(() => {
     const map: Record<string, boolean> = {};
     for (const item of initialChecklist) {
@@ -155,65 +157,36 @@ export function GuideMaterialsPanel({
     });
   };
 
-  const buildShoppingList = (): string => {
-    const unticked = materials.filter(
-      (material) => effectiveChecked[material.key] !== true,
-    );
-    if (unticked.length === 0) {
-      return t('materials.shoppingListEmpty');
-    }
-    const checkLabel = tClaims('checkManual');
-    const plain = (value: string) => flattenTokens(value, facts, checkLabel);
-    const lines = unticked.map((material) => {
-      const quantity = [String(material.quantity ?? ''), material.unit]
-        .map((value) => plain(value).trim())
-        .filter((value) => value.length > 0)
-        .join(' ');
-      const parts = [plain(material.name)];
-      if (quantity) {
-        parts.push(quantity);
-      }
-      if (material.spec) {
-        parts.push(`${t('materials.spec')}: ${plain(material.spec)}`);
-      }
-      if (material.compatibility) {
-        parts.push(
-          `${t('materials.compatibility')}: ${plain(material.compatibility)}`,
-        );
-      }
-      if (material.note) {
-        parts.push(`${t('materials.note')}: ${plain(material.note)}`);
-      }
-      return `- ${parts.join(' | ')}`;
-    });
-    return `${t('materials.shoppingListTitle')}:\n${lines.join('\n')}`;
-  };
-
   const copyShoppingList = async () => {
     setCopyFailed(false);
-    const text = buildShoppingList();
-    try {
-      if (
-        typeof navigator !== 'undefined' &&
-        navigator.clipboard &&
-        typeof navigator.clipboard.writeText === 'function'
-      ) {
-        await navigator.clipboard.writeText(text);
-      } else if (!fallbackCopy(text)) {
-        setCopyFailed(true);
-        return;
-      }
+    const text = buildShoppingList(materials, effectiveChecked, facts, {
+      empty: t('materials.shoppingListEmpty'),
+      title: t('materials.shoppingListTitle'),
+      spec: t('materials.spec'),
+      compatibility: t('materials.compatibility'),
+      note: t('materials.note'),
+      checkManual: tClaims('checkManual'),
+    });
+    if (await copyText(text)) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      if (fallbackCopy(text)) {
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 2000);
-      } else {
-        setCopyFailed(true);
-      }
+    } else {
+      setCopyFailed(true);
     }
   };
+
+  const {
+    matchedPrices,
+    totalMinor,
+    totalCurrency,
+    missingPriceCount,
+    otherCurrencyCount,
+  } = summarizeMaterialPrices(materials, priceNotes, {
+    currentUserId,
+    twinMaterialNames,
+    userCountry,
+    userCurrency,
+  });
 
   return (
     <div className="flex flex-col gap-4" data-testid="guide-materials">
@@ -274,11 +247,16 @@ export function GuideMaterialsPanel({
               <TableHeaderCell>{t('materials.unit')}</TableHeaderCell>
               <TableHeaderCell>{t('materials.spec')}</TableHeaderCell>
               <TableHeaderCell>{t('materials.compatibility')}</TableHeaderCell>
+              <TableHeaderCell>{tRegions('prices.priceColumn')}</TableHeaderCell>
               <TableHeaderCell>{t('materials.haveIt')}</TableHeaderCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {materials.map((material) => {
+              const matched = matchedPrices.find(
+                (entry) => entry.material.key === material.key,
+              );
+              const priceNote = matched?.note ?? null;
               const checkedValue = effectiveChecked[material.key] === true;
               const pendingItem = pendingKeys.has(material.key);
               const checkboxId =
@@ -298,6 +276,8 @@ export function GuideMaterialsPanel({
                           text={material.name}
                           facts={facts}
                           locale={locale}
+                          guideLocale={guideLocale}
+                          units={units}
                           as="span"
                         />
                       </span>
@@ -306,6 +286,8 @@ export function GuideMaterialsPanel({
                           text={material.note}
                           facts={facts}
                           locale={locale}
+                          guideLocale={guideLocale}
+                          units={units}
                           as="span"
                           className="text-xs text-muted"
                         />
@@ -323,6 +305,8 @@ export function GuideMaterialsPanel({
                         text={String(material.quantity ?? '')}
                         facts={facts}
                         locale={locale}
+                        guideLocale={guideLocale}
+                        units={units}
                         as="span"
                       />
                     </Tech>
@@ -334,6 +318,8 @@ export function GuideMaterialsPanel({
                           text={material.unit}
                           facts={facts}
                           locale={locale}
+                          guideLocale={guideLocale}
+                          units={units}
                           as="span"
                         />
                       ) : (
@@ -347,6 +333,8 @@ export function GuideMaterialsPanel({
                         text={material.spec}
                         facts={facts}
                         locale={locale}
+                        guideLocale={guideLocale}
+                        units={units}
                         as="span"
                       />
                     ) : (
@@ -359,11 +347,21 @@ export function GuideMaterialsPanel({
                         text={material.compatibility}
                         facts={facts}
                         locale={locale}
+                        guideLocale={guideLocale}
+                        units={units}
                         as="span"
                       />
                     ) : (
                       '—'
                     )}
+                  </TableCell>
+                  <TableCell>
+                    <MaterialPriceCell
+                      materialKey={material.key}
+                      priceNote={priceNote}
+                      currentUserId={currentUserId}
+                      locale={locale}
+                    />
                   </TableCell>
                   <TableCell>
                     <Checkbox
@@ -384,6 +382,16 @@ export function GuideMaterialsPanel({
           </TableBody>
         </Table>
       )}
+
+      {materials.length > 0 ? (
+        <MaterialPriceTotal
+          totalMinor={totalMinor}
+          totalCurrency={totalCurrency}
+          missingPriceCount={missingPriceCount}
+          otherCurrencyCount={otherCurrencyCount}
+          locale={locale}
+        />
+      ) : null}
     </div>
   );
 }

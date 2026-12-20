@@ -74,6 +74,8 @@ export {
   practicalTasks,
   priceNotes,
   quizAttempts,
+  regionReports,
+  supplierSearches,
   suppliers,
 } from './learning';
 export {
@@ -89,6 +91,7 @@ export type {
   LessonContentStatus,
   LessonProgressStatus,
   PracticalSubmissionStatus,
+  PriceNoteStatus,
   SupplierStatus,
 } from './learning';
 

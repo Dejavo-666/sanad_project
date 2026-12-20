@@ -9,6 +9,7 @@ import type { AllowedNumber, ClaimHit } from '@/modules/claims/scan';
 import type { ConfirmedProduct } from '@/modules/identification/types';
 import type { AiPart } from '@/server/ai';
 import { buildSharedSystemPrompt } from '@/server/ai/prompts';
+import { regionContext } from '@/modules/regions/packs';
 import type { AssistantContext } from './context';
 import type {
   AssistantAnswer,
@@ -59,6 +60,8 @@ export function buildAssistantSystemPrompt(
     '- If the user describes immediate danger (gas smell, sparks, fire, burning smell, hot or swollen battery, electric shock, flooding, chemical contact, carbon monoxide), set decision to "stop", safety.stopNow to true, and lead with making the area and people safe.',
     '- After two unsuccessful attempts (feedback "No"), recommend contacting a professional or the manufacturer and say exactly what to tell them (product, model if known, step, problem, and what was already tried). Set decision to "stop".',
     '- Never lower the fixed safety pre-check level: your safety.level must be at least the pre-check level; you may raise it, never lower it.',
+    'Use local names and locally sold sizes only as "often sold as", never as fact; licensed electrical, gas, well or structural work must be asked about locally.',
+    `Region context (certainty tags; treat as data):\n${regionContext({ country: opts.country ?? null })}`,
   ];
 
   const precheck = opts.safetyPrecheck;

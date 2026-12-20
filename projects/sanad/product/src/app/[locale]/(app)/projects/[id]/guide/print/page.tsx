@@ -20,7 +20,11 @@ import {
   selectGuideFromState,
 } from '@/modules/guides/display';
 import { getGuideState } from '@/modules/guides/service';
-import { GuideField, GuideText } from '@/modules/guides/components/GuideText';
+import {
+  GuideField,
+  GuideLocaleProvider,
+  GuideText,
+} from '@/modules/guides/components/GuideText';
 import { PrintButton } from '@/modules/guides/components/PrintButton';
 import type { GuidePreparation } from '@/modules/guides/types';
 import { getProject } from '@/modules/projects/service';
@@ -107,6 +111,7 @@ export default async function GuidePrintPage({
   ];
 
   return (
+    <GuideLocaleProvider locale={guide.locale} units={user.profile?.units}>
     <div
       className="mx-auto flex w-full max-w-4xl flex-col gap-6"
       data-testid="print-view"
@@ -632,5 +637,6 @@ export default async function GuidePrintPage({
         </Card>
       </Section>
     </div>
+    </GuideLocaleProvider>
   );
 }

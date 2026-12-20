@@ -18,7 +18,8 @@ import type { LocaleCode, RiskLevel, TrustLevel } from '@/db/schema';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useJob } from '@/lib/use-job';
 import type { FactView } from '@/modules/claims/types';
-import { GuideField } from './GuideText';
+import { GuideLanguageLabel } from '@/modules/regions/components/GuideLanguageLabel';
+import { GuideField, GuideLocaleProvider } from './GuideText';
 
 export type GuideSectionMissingKey =
   | 'product'
@@ -31,6 +32,7 @@ export type GuideSectionGuideItem = {
   version: number;
   status: 'draft' | 'ready' | 'failed';
   riskLevel: RiskLevel;
+  locale?: LocaleCode;
   createdAt: string;
   isActive: boolean;
 };
@@ -38,6 +40,7 @@ export type GuideSectionGuideItem = {
 export type GuideSectionActiveSummary = {
   id: string;
   version: number;
+  locale?: LocaleCode;
   riskLevel: RiskLevel;
   trust: TrustLevel;
   goal: string;
@@ -182,6 +185,7 @@ export function GuideSectionClient({
   const createDisabled = !canCreate || !aiAvailable || busy;
 
   return (
+    <GuideLocaleProvider locale={activeGuide?.locale ?? locale}>
     <div className="flex flex-col gap-4" data-testid="guide-section">
       {!activeGuide && missing.length > 0 ? (
         <Notice tone="warning" title={t('missingTitle')}>
@@ -355,7 +359,8 @@ export function GuideSectionClient({
                   className="inline-flex min-h-11 items-center rounded-control px-2 text-sm font-medium text-primary hover:bg-primary-soft"
                   data-testid={`guide-version-link-${guide.version}`}
                 >
-                  {t('openVersion', { version: guide.version })}
+                  {t('versionLabel', { version: guide.version })}
+                  <GuideLanguageLabel locale={guide.locale} />
                 </Link>
                 {guide.isActive ? (
                   <Badge tone="primary">{t('activeVersion')}</Badge>
@@ -388,5 +393,6 @@ export function GuideSectionClient({
         variant="action"
       />
     </div>
+    </GuideLocaleProvider>
   );
 }

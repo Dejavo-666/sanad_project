@@ -26,8 +26,15 @@ export function selectGuideFromState(
   const versionText = options.version?.trim();
   if (versionText && /^\d+$/.test(versionText)) {
     const version = Number(versionText);
+    const versionGuides = state.guides.filter(
+      (guide) => guide.version === version,
+    );
     const found =
-      state.guides.find((guide) => guide.version === version) ?? null;
+      versionGuides.find(
+        (guide) => guide.locale === state.activeGuide?.locale,
+      ) ??
+      versionGuides[0] ??
+      null;
     if (!found) {
       return { guide: null, isActive: false, notFound: true };
     }
@@ -73,6 +80,42 @@ function collectStrings(value: unknown, path: string, out: FieldWithPath[]): voi
       collectStrings(child, path ? `${path}.${key}` : key, out);
     }
   }
+}
+
+export function getGuideUntranslatedPaths(
+  guide: Pick<GuideView, 'checks'>,
+): string[] {
+  const checks = guide.checks;
+  if (typeof checks !== 'object' || checks === null || Array.isArray(checks)) {
+    return [];
+  }
+  const translation = (checks as Record<string, unknown>).translation;
+  if (
+    typeof translation !== 'object' ||
+    translation === null ||
+    Array.isArray(translation)
+  ) {
+    return [];
+  }
+  const rawPaths = (translation as Record<string, unknown>).untranslatedPaths;
+  if (!Array.isArray(rawPaths)) {
+    return [];
+  }
+  return rawPaths.filter((item): item is string => typeof item === 'string');
+}
+
+export function stepHasUntranslatedParts(
+  guide: Pick<GuideView, 'checks' | 'content'>,
+  stepKey: string,
+): boolean {
+  const stepIndex = guide.content.steps.findIndex((step) => step.key === stepKey);
+  if (stepIndex < 0) {
+    return false;
+  }
+  const prefix = `steps[${stepIndex}].`;
+  return getGuideUntranslatedPaths(guide).some((path) =>
+    path.startsWith(prefix),
+  );
 }
 
 export function collectManualCheckValues(guide: GuideView): string[] {

@@ -1,0 +1,79 @@
+{
+  "country": "generic",
+  "name": {
+    "en": "your country",
+    "ar": "بلدك"
+  },
+  "currency": "USD",
+  "languages": ["en", "ar"],
+  "units": "metric",
+  "electricity": {
+    "voltage": null,
+    "frequency": null,
+    "plugTypes": [],
+    "notes": "Mains voltage, frequency and plug types differ by country. Check the actual socket and ask a local electrician.",
+    "notesAr": "يختلف جهد الكهرباء وترددها وأنواع القوابس من بلد إلى آخر. افحص المقبس الفعلي واسأل كهربائياً محلياً.",
+    "source": null,
+    "checkedOn": "2026-12-18",
+    "certainty": "general"
+  },
+  "emergency": null,
+  "climateNotes": [
+    {
+      "text": "Local climate varies by country and region; check the season and local conditions before outdoor work.",
+      "textAr": "يختلف المناخ المحلي بين البلدان والمناطق؛ تحقق من الموسم والظروف المحلية قبل العمل في الخارج.",
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    }
+  ],
+  "waterNotes": [
+    {
+      "text": "Water supply and rules vary by country; check the local supply before planning work that uses a lot of water.",
+      "textAr": "تختلف إمدادات المياه والقواعد بين البلدان؛ تحقق من التغذية المحلية قبل تخطيط الأعمال التي تستهلك ماءً كثيراً.",
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    }
+  ],
+  "buildingPractices": [
+    {
+      "text": "Pipe sizes and building practices differ by country; ask the local supplier or authority before buying or starting work.",
+      "textAr": "تختلف مقاسات الأنابيب وممارسات البناء بين البلدان؛ اسأل المورد أو الجهة المحلية قبل الشراء أو بدء العمل.",
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    }
+  ],
+  "agricultureNotes": [
+    {
+      "text": "Irrigation and farming practices depend on local water, soil and climate; ask a local adviser before planning.",
+      "textAr": "تعتمد ممارسات الري والزراعة على المياه والتربة والمناخ المحلي؛ اسأل مستشاراً محلياً قبل التخطيط.",
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    }
+  ],
+  "authorities": [],
+  "licensedWork": [
+    {
+      "work": "Electrical, gas, well and structural work",
+      "workAr": "أعمال الكهرباء والغاز والآبار والأعمال الإنشائية",
+      "rule": "Ask the local authority or a licensed professional before electrical, gas, well or structural work",
+      "ruleAr": "اسأل الجهة المحلية المختصة أو مختصاً مرخّصاً قبل البدء بأعمال الكهرباء أو الغاز أو الآبار أو الأعمال الإنشائية",
+      "ruleIds": [
+        "gas_systems",
+        "electrical_panel_meter_supply",
+        "new_circuits_fixed_wiring",
+        "grid_connection",
+        "high_voltage_battery_solar_dc",
+        "structural_work",
+        "confined_spaces_wells_tanks"
+      ],
+      "source": null,
+      "checkedOn": "2026-12-18",
+      "certainty": "general"
+    }
+  ],
+  "localTerms": []
+}

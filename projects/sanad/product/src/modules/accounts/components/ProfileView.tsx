@@ -27,6 +27,7 @@ import type {
   LocaleCode,
   UnitsSystem,
 } from '@/db/schema';
+import { Link } from '@/i18n/navigation';
 import { authClient } from '@/lib/auth-client';
 import { ShareFixesSetting } from '@/modules/fixes/components/ShareFixesSetting';
 import { ArabicFontPicker } from '@/modules/preferences/components/ArabicFontPicker';
@@ -54,6 +55,7 @@ export function ProfileView({ initialProfile, categories }: ProfileViewProps) {
   const tUi = useTranslations('ui');
   const tPreferences = useTranslations('preferences');
   const tFixes = useTranslations('fixes');
+  const tRegions = useTranslations('regions');
   const { toast } = useToast();
 
   // Profile form state
@@ -479,6 +481,22 @@ export function ProfileView({ initialProfile, categories }: ProfileViewProps) {
               </Button>
             </CardFooter>
           </form>
+        </Card>
+      </Section>
+
+      <Section
+        id="profile-region"
+        title={tRegions('page.title')}
+        description={tRegions('page.description')}
+      >
+        <Card padding="lg">
+          <Link
+            href="/region"
+            className={getButtonClasses({ variant: 'secondary' })}
+            data-testid="profile-region-link"
+          >
+            {tRegions('profileLink')}
+          </Link>
         </Card>
       </Section>
 
