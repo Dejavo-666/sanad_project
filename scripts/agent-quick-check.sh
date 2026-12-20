@@ -25,6 +25,6 @@ fi
 rm -f "$root/.quick-check.log"
 git fetch -q origin main 2>/dev/null || echo "(Could not fetch main; comparing with the main this copy already has.)"
 echo "== change log"
-if node scripts/change-log-check.mjs --base origin/main; then echo "- change log: passed"; else failed=1; echo "- change log: FAILED (see the numbered problems above)"; fi
+if node scripts/change-log-check.mjs --base "${AGENT_BASE:-origin/main}"; then echo "- change log: passed"; else failed=1; echo "- change log: FAILED (see the numbered problems above)"; fi
 echo "RESULT: $([ -n "$failed" ] && echo FAILED || echo PASSED)"
 [ -z "$failed" ]
