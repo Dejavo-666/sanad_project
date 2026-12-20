@@ -39,6 +39,11 @@ import {
   UPLOAD_RATE_LIMIT,
   UPLOAD_RATE_WINDOW_SECONDS,
 } from '@/modules/uploads/types';
+import {
+  SKILLS_SUBMIT_RATE_LIMIT,
+  SKILLS_SUBMIT_WINDOW_SECONDS,
+  getSkillsSubmitRateLimitKey,
+} from '@/modules/skills/service';
 import { audit } from '@/server/audit';
 import { createAuthInstance } from '@/server/auth-instance';
 import {
@@ -320,6 +325,12 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
         UPLOAD_RATE_WINDOW_SECONDS,
         { db },
       );
+      await rateLimit(
+        getSkillsSubmitRateLimitKey(userId),
+        SKILLS_SUBMIT_RATE_LIMIT,
+        SKILLS_SUBMIT_WINDOW_SECONDS,
+        { db },
+      );
       // Seed one row of each kind of regional data and the regional rate-limit rows.
       const hashedRegionalKeys = await seedRegionalUserData(db, userId);
 
@@ -549,6 +560,9 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
       const hashedEmailKey = getSignInEmailRateLimitKey(userEmail).toLowerCase();
       const hashedDeleteKey = getAccountDeleteRateLimitKey(userId).toLowerCase();
       const hashedUploadKey = getUploadRateLimitKey(userId).toLowerCase();
+      const hashedSkillsSubmitKey = getSkillsSubmitRateLimitKey(
+        userId,
+      ).toLowerCase();
       const hashedExpertKey = getExpertMessageRateLimitKey(userId).toLowerCase();
       const hashedTranscribeKey =
         getVoiceTranscribeRateLimitKey(userId).toLowerCase();
@@ -585,6 +599,10 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
             expect(
               serialized.includes(hashedUploadKey),
               `Deleted user upload rate-limit key leaked in ${tableName}.${columnName}`,
+            ).toBe(false);
+            expect(
+              serialized.includes(hashedSkillsSubmitKey),
+              `Deleted user skills-submit rate-limit key leaked in ${tableName}.${columnName}`,
             ).toBe(false);
             expect(
               serialized.includes(hashedExpertKey),

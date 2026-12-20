@@ -43,9 +43,10 @@ export default async function AcademyCoursePage({ params }: CoursePageProps) {
   setRequestLocale(locale);
 
   const user = await requirePageUser({ locale });
-  const [t, tLevels, detail] = await Promise.all([
+  const [t, tLevels, tSkillsPractical, detail] = await Promise.all([
     getTranslations('academy.course'),
     getTranslations('academy.levels'),
+    getTranslations('skills.practical'),
     getCourseBySlug(slug, user.id),
   ]);
 
@@ -327,7 +328,19 @@ export default async function AcademyCoursePage({ params }: CoursePageProps) {
                     </div>
                   </div>
 
-                  <CardFooter className="mt-0">
+                  <CardFooter className="mt-0 flex flex-wrap gap-3">
+                    <LinkButton
+                      href={`/skills/record?task=${encodeURIComponent(practical.id)}`}
+                      variant="primary"
+                      size="md"
+                      data-testid="practical-do-task"
+                    >
+                      <span>{tSkillsPractical('doTask')}</span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="h-4 w-4 rtl:-scale-x-100"
+                      />
+                    </LinkButton>
                     <LinkButton
                       href={projectHref}
                       variant="action"

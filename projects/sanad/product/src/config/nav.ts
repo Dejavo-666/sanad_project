@@ -81,7 +81,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     key: 'skills',
     href: '/skills',
     icon: 'award',
-    enabled: false,
+    enabled: true,
     phonePrimary: false,
   },
 

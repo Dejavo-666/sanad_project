@@ -11,6 +11,7 @@ import '../modules/identification/jobs';
 import '../modules/records/jobs';
 import '../modules/regions/jobs';
 import '../modules/search/jobs';
+import '../modules/skills/jobs';
 import '../modules/studio/jobs';
 import '../modules/visuals/jobs';
 import { getSpentTodayMicros } from './ai/budget';
