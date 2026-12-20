@@ -1,11 +1,11 @@
 # sanad: status
 
-**31 of 65 tasks approved.** Updated 2026-12-20 11:00.
+**31 of 65 tasks approved.** Updated 2026-12-20 12:55.
 
 ## Now
 
 - **22-skills**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-20 07:47
-- **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
+- **64-lesson-pictures**: not started; **waits for the owner:** the owner's OK on the Gemini picture plan (choices at the end of tasks/64-lesson-pictures/LANE-SETUP.md); nothing paid. Then build Part A (DeepSeek GitHub loop), then Part B (Opus helper).
 - **Can start on GitHub** (dependencies approved, not started): 24-global-search
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
 - **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
@@ -81,5 +81,5 @@
 | [61-font-choice](tasks/61-font-choice/BRIEF.md) Arabic font choice for each user | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/61-font-choice/round-3/REPORT.md) | [round 3](tasks/61-font-choice/round-3/REVIEW.md) | `2181d8a` |
 | [62-lesson-media](tasks/62-lesson-media/BRIEF.md) Lesson pictures and videos: format, checks and display | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/62-lesson-media/round-2/REPORT.md) | [round 2](tasks/62-lesson-media/round-2/REVIEW.md) | `34353cb` |
 | [63-lesson-editor](tasks/63-lesson-editor/BRIEF.md) Lesson editor for the administrator | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/63-lesson-editor/round-2/REPORT.md) | [round 2](tasks/63-lesson-editor/round-2/REVIEW.md) | `9eaf177` |
-| [64-lesson-pictures](tasks/64-lesson-pictures/BRIEF.md) AI pictures for lesson picture slots | Not started | - | 0 | - | - |  |
+| [64-lesson-pictures](tasks/64-lesson-pictures/BRIEF.md) Lesson pictures made by Gemini: picture files in the repository, imported into the app | Not started | - | 0 | - | - |  |
 | [65-lesson-picture-slots](tasks/65-lesson-picture-slots/BRIEF.md) Picture slots for the automotive and plumbing lessons of level 1 and 2 | **Approved** | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/65-lesson-picture-slots/round-1/REPORT.md) | [round 1](tasks/65-lesson-picture-slots/round-1/REVIEW.md) | `06e844c` |

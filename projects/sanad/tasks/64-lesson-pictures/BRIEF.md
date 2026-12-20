@@ -1,28 +1,106 @@
-# AI pictures for lesson picture slots
+# Lesson pictures made by Gemini: picture files in the repository, imported into the app
 
-Depends on: 16-visuals, 63-lesson-editor
+Depends on: 62-lesson-media, 63-lesson-editor
+
+## Rules for this task (read first, and again before you hand back)
+- Every item of MISTAKES-TO-AVOID.md is shown at the top and end of your prompt; answer each id in MISTAKES-CHECK.md with a file or test as proof, or why it does not apply. A missing or vague answer fails the round before the tester. The items that bite here most: M1 and M26 (the import button and its progress invite fixed waits: wait for the job's state), M2 (two imports at once must not make two uploads for one picture), M4, M7 and M18 (Arabic text and numbers), M12 (no edits to other tasks' files beyond those named here), M19 (Arabic, phone and tablet), M24 (small files, no silent catch), M25 (use the app's own upload service and job runner, not new ones).
+- While fixing, rerun only the failing tests; run the FULL checks once at the end (typecheck, lint with no new warnings, every unit test, every browser test on phone, tablet and desktop).
+- Before writing a browser test, read the code of every screen and gate the journey passes (sign-in as admin, the "Pictures wanted" page of task 63, the lesson page of task 62) so the test follows the real flow.
 
 ## Goal
-Every lesson has 2-6 picture slots, each with a brief (task 62). This task adds a script and an admin button that make an AI illustration for slots that still have no picture, with the same prompt rules and quality check as task 16, so the owner does not have to make about 2,700 pictures by hand. It spends money on the app's Gemini API key, so **the full run happens only after the owner has agreed to the cost shown by the dry run**. Pictures the owner uploaded are never replaced.
+Lessons hold picture slots (task 62): a brief and alt text, never the picture itself. The owner decided (20 December 2026) that the pictures are made by Gemini in Google Antigravity on the owner's Google AI plan, with no charge per picture, instead of the paid image API this task first planned (that design is kept in `PAID-FALLBACK.md`, not built).
+
+The Antigravity agent works in a fork with no access to Sanad's secrets, database or storage, and the app has no hosted storage yet (a local folder, PLAN.md "Files"). So the pictures travel the way lessons do: **as files in the repository**. The agent commits each picture as a small WebP file with a manifest that names its slot; GitHub checks it; an Opus review approves it; then, wherever the app runs, an administrator presses one button (or runs one script) that imports the pictures through the app's own upload service and shows them in the lessons. This task builds the app side: the file format and its checks, the import, the loader change that shows imported pictures, and a contact-sheet tool for the review. The agent's picture lane and the review steps are **Part B** in `LANE-SETUP.md`, done by an Opus helper after this task merges: **not yours; change nothing outside "Files"**.
+
+Three promises the design keeps:
+1. A picture the owner uploaded, replaced or removed in task 63's editor is never overwritten: the loader already keeps any lesson version whose source is not `file`, and the import never touches such a lesson.
+2. A picture only shows in the slot it was made for: each manifest entry carries a hash of the slot's English brief. If a later lesson edit changes that brief, the picture stops matching, the checks fail, and the stale picture must be deleted in the same change.
+3. Lesson files keep flowing: imported pictures are merged into each file version when the loader writes it, so a later fix to a lesson file still reaches the app with its pictures (no frozen `admin` or `ai_pictures` version is created).
 
 ## Files
-`scripts/academy/illustrate.ts`, `src/modules/lesson-editor/illustrate.ts`, the "Make AI picture" button on the pictures-wanted page and in the editor's picture slot (only that button), `messages/{en,ar}/lessonEditor.json` (new keys only), `tests/unit/lesson-editor/illustrate.test.ts`.
+New: `src/modules/academy/pictures.ts`, `src/modules/academy/picture-import.ts`, `src/app/api/admin/lesson-pictures/import/route.ts`, `scripts/academy/import-pictures.ts`, `scripts/academy/picture-sheets.ts`, `db/migrations/0065_lesson_pictures.sql`, `content/academy/pictures/README.md`, `content/academy/pictures/REDO.json` (content: `[]`), `tests/unit/academy/pictures.test.ts`, `tests/unit/academy/picture-import.test.ts`, `tests/e2e/lesson-pictures-import.spec.ts`.
+Changed (only the parts named): `src/modules/academy/loader.ts` (step 4), `playwright.config.ts` (one environment variable for the browser test, step 5), `.gitignore` (the browser test's picture folder), `src/db/schema/learning.ts` (the new table), `scripts/academy/check.ts` (one picture line per field), `src/modules/lesson-editor/components/PicturesWantedClient.tsx` and `src/app/[locale]/(app)/admin/lesson-pictures/page.tsx` (the import panel only), `messages/{en,ar}/lessonEditor.json` (new keys only).
+No other file. No lesson file, no picture file.
 
 ## Approach
-1. `src/modules/lesson-editor/illustrate.ts`: `illustrateSlot(slug, slot)` makes one 4:3 picture from the English brief with task 16's illustration prompt and model (`AI_MODEL_IMAGE`), runs task 16's check (`visuals.check`: matches the brief, nothing unsafe or wrong, no text), one more try if it fails, then gives up and leaves the slot empty (reported). Saved with `saveGeneratedImage` under the administrator who started it, attached with `attachLessonPicture(..., credit 'ai_illustration')` as a version with source `ai_pictures`. Uses the AI interface of task 06, so every call counts against the daily budget and is in `ai_calls` with purpose `lesson.picture`.
-2. `npx tsx scripts/academy/illustrate.ts --dry-run [--field <slug>]`: counts slots without a picture and prints the estimated cost from the price per picture (average of `ai_calls` for `visuals.illustrate` when there are 10 or more, else the setting `AI_PICTURE_USD_ESTIMATE`, default 0.05) times 1.3 for retries and checks. Spends nothing.
-3. `npx tsx scripts/academy/illustrate.ts --max-usd <n> [--field <slug>] [--limit <k>]`: fills slots in field order (launch fields first, as in the plan), stops before the next picture would pass `--max-usd` or the daily budget, can be stopped and run again (continues where it stopped), and prints made, failed and money spent. Raises the daily budget for this run only if `--max-usd` is higher, never above `--max-usd`.
-4. Admin button "Make AI picture" on one slot: one picture, cost shown before, same check.
-5. Without a key, the script and button explain what is missing and stop.
+
+### 1. The picture files and the manifest (`content/academy/pictures/`)
+Layout, one folder per lesson: `content/academy/pictures/<field>/<lesson-slug>/pictures.json` plus its picture files in the same folder. `<field>` is the lesson file's folder under `content/academy/lessons/`.
+
+```json
+{
+  "lesson": "<lesson-slug>",
+  "pictures": [
+    {
+      "slot": "steps:2:1",
+      "file": "steps-2-1.webp",
+      "brief": "3f9a0c1d2e4b5a67",
+      "credit": "ai_illustration",
+      "made": "2026-12-21",
+      "maker": "gemini-antigravity"
+    }
+  ]
+}
+```
+- `slot` is task 63's canonical slot id (`image:<blockIndex>` or `steps:<blockIndex>:<step>`, `pictureSlotForImage` / `pictureSlotForStep` in `src/modules/lesson-editor/types.ts`; `steps:` is used for steps and order blocks alike, as there). `file` is the slot id with `:` replaced by `-`, plus `.webp`.
+- `brief` = the first 16 hex characters of SHA-256 of the slot's English brief after trimming and collapsing runs of whitespace to one space (`briefHash(text)` in `pictures.ts`; export it, Part B's agent instructions quote its exact rule).
+- `credit` is always `ai_illustration` in this folder. `maker` is free text up to 40 characters. `made` is a date `YYYY-MM-DD`.
+- `REDO.json`: a list of `{ "lesson", "slot", "brief", "reason", "rejected": "YYYY-MM-DD", "tries": 1 | 2 }` that the review writes when it rejects a picture (Part B). Its schema is checked here; nothing in the app reads it.
+- **File rules** (checked in step 2): WebP; exactly 1024 x 768 pixels (4:3, the frame task 62 shows); at most 220 KB (the agent aims at about 120 KB: WebP quality about 75); no EXIF, XMP or ICC metadata (read with `sharp(...).metadata()`); no alpha channel.
+- `README.md`: the format above in plain words, the file rules, and one line pointing to `.agents/REMOTE-AGENT.md` for how pictures are made. Keep it short; Part B adds the making rules there, not here.
+
+### 2. Checks (`pictures.ts` and `tests/unit/academy/pictures.test.ts`)
+`readPictureManifests(root)` reads every manifest with Zod (same style as `types.ts`) and `checkPictureManifests(root, lessonsRoot)` returns errors in plain words, each naming the file. Errors:
+- a manifest that does not parse, a duplicate slot in one manifest, `lesson` not equal to its folder name, or a folder whose field or lesson does not exist in `content/academy/lessons/`;
+- a `slot` that does not exist in the lesson's English file, or whose English brief's `briefHash` differs from `brief`: message "Picture <file> no longer matches its slot: the slot's brief changed or the slot moved. Delete the picture and its entry; the slot gets a new picture later.";
+- a picture file that breaks the file rules, a manifest entry whose file is missing, and any file in the folder that no manifest names (only `pictures.json`, `README.md`, `REDO.json` and listed `.webp` files may exist);
+- `REDO.json` entries that do not parse.
+The unit test runs `checkPictureManifests` over the real folder (it passes while the folder is empty) and over fixtures it builds in a temporary folder with sharp at test time (no binary fixtures in git): one valid picture, and one case for every error above.
+`scripts/academy/check.ts` prints one line per field: `pictures: <made> of <slots> slots, <stale> stale` (stale is always 0 on a passing run).
+
+### 3. Where imported pictures are recorded (`0065_lesson_pictures.sql`, `learning.ts`)
+New table `lesson_picture_files`: `file_sha256 text primary key` (SHA-256 of the committed file's bytes), `upload_id text not null references uploads(id) on delete cascade`, `lesson_slug text not null`, `slot text not null`, `brief_hash text not null`, `imported_by text null references "user"(id) on delete set null`, `created_at timestamptz not null default now()`. Index on `(lesson_slug, brief_hash)`. Drizzle schema next to the other learning tables. No other table or column.
+
+### 4. Showing imported pictures (`applyLessonPictures` in `pictures.ts`, one change in `loader.ts`)
+- `applyLessonPictures(enContent, content, entries, imported)`, pure: for each picture slot of `content` (image block or step picture, at the same places in English and Arabic, as task 62 guarantees), take the English brief at that place, find the manifest entry with the same slot id and brief hash, or else the one entry of that lesson with the same brief hash (a block that moved); if that entry's file is in `imported` (a map from file SHA-256 to upload id), set `uploadId` and `credit: 'ai_illustration'` on the picture. Never change a picture that already has an `uploadId`. Return the new content and the count applied.
+- `loader.ts`, in the loop that writes file versions (after the `source !== 'file'` skip, before `contentRecord` is compared and written): load the manifests and the `lesson_picture_files` rows once per run, then `contentRecord = applyLessonPictures(...)` for that lesson and locale. Nothing else in the loader changes. The content checks stay as they are for lesson files; the merged content holds `uploadId`, which task 62's `allowUploads: true` rules accept for database content.
+- A lesson whose latest published version is the owner's (`source` not `file`) is skipped by the loader as today, so the owner's pictures always win. A lesson the owner edits later keeps its imported pictures in that version (the editor starts from the latest published content).
+
+### 5. The import (`picture-import.ts`, the job, the route, the script)
+`importLessonPictures(db, { actorUserId, limit? })`:
+- The actor must have role `admin`; uploads belong to them (as with task 63's uploads, task 62's access rule lets every signed-in user read an upload used by a published lesson).
+- For every manifest entry, in field order (`automotive`, `plumbing`, `appliances`, `electrical`, `agriculture`, then the rest alphabetically), lesson order, slot order: skip it if its file SHA-256 is already in `lesson_picture_files`; skip and count `ownerEdited` if the lesson's latest published row in either language has a source other than `file`; skip and count `stale` if its brief no longer matches (step 2's rule, against the database content's English brief); otherwise read the file, check the file rules again (a file can change between check and import), save it with task 05's `saveGeneratedImage(actorUserId, data, 'image/webp', '<lesson-slug>-<file>')` (it cleans and resizes the picture and makes the thumbnail), and insert the row. If the insert hits the primary key (another import got there first), delete the upload you just made through task 05's delete and go on (M2).
+- After the last picture, call `loadAcademyContent(db)` once so the merged versions are written.
+- Returns `{ imported, alreadyImported, ownerEdited, stale, failed: [{ file, reason }] }`. A failed file never stops the others. `limit` caps the pictures imported in one call (the job uses 200 per run and enqueues itself again while some are left).
+- `countReadyPictures(db)`: manifest entries not yet imported and not skipped, for the page.
+- The pictures folder is `content/academy/pictures` (resolved like the loader's other content paths), unless the environment variable `ACADEMY_PICTURES_DIR` names another folder; the loader, the import and the check script all use the same `picturesRoot()` from `pictures.ts`. The browser test sets it in `playwright.config.ts`'s web server environment to `.e2e-pictures/` (ignored by git), so tests never write into the real content folder.
+- Job `academy.import-pictures` through task 06's `registerJob` / `enqueueJob`, with `dedupeKey: 'academy.import-pictures'` so only one runs at a time; it reports progress (imported so far of the total ready).
+- `POST /api/admin/lesson-pictures/import` (`apiRoute` with `auth: 'admin'`): enqueues the job and returns its id; `GET` returns the ready count and the latest job's state. Audit with `audit()`, action `lesson.pictures_import`, with the counts.
+- `scripts/academy/import-pictures.ts --admin <email> [--limit <n>]`: runs `importLessonPictures` directly for a local or hosted database (same database setup as the other scripts in `scripts/academy/`), prints the counts, and refuses with a plain message if the email is not an admin.
+
+### 6. The import panel on "Pictures wanted" (`PicturesWantedClient.tsx`, `page.tsx`)
+Above the list, only when the ready count is above 0 or a job is running: "<n> AI pictures are ready to add from the lesson files." and a button "Add them to the lessons". While the job runs: a progress bar with "<done> of <total> added" (poll the GET route every 2 seconds while it runs, stop when it ends; tests wait for the state, M26). When it ends: "Added <imported>. Kept your own pictures in <ownerEdited> lessons. <stale> no longer matched their slot and were left out." (zero parts left out), and the list and counts at the top refresh. Errors in plain words, with the file names. Arabic in natural words (for example "<n> صورة جاهزة من ملفات الدروس لإضافتها." / "أضفها إلى الدروس" / "أُضيفت <n>. احتفظنا بصورك في <n> درس."), numbers formatted for the locale as the rest of the page does. No other change to the page.
+
+### 7. Contact sheets for the review (`scripts/academy/picture-sheets.ts`)
+`npx tsx scripts/academy/picture-sheets.ts --out <folder> [--files <list of pictures.json paths> | --all]`: makes WebP sheets of 12 pictures (4 x 3 tiles of 384 x 288, each with a caption strip under it: lesson slug, slot id, and the English brief wrapped to at most 3 lines, drawn as SVG text with sharp), sheet size at most 1568 pixels wide, plus `index.md` listing each sheet with its pictures and briefs, and `safety.md` listing the pictures to see at full size: every slot inside a `warning` block, every slot whose English brief mentions protective equipment, electricity, gas, fire, chemicals, lifting, jacks, ladders, roofs or blades (a fixed word list in the script), and every slot in a lesson whose topic is listed in `content/academy/dangerous-topics.json`. The captions are a review aid only; they never go into the app.
+
+### 8. What learners see
+Nothing new to build: task 62 already shows a picture with its "AI illustration" label ("رسم توضيحي بالذكاء الاصطناعي") from `credit`, and hides empty slots. Check in the browser test that an imported picture shows with that label.
 
 ## Interfaces
-Uses task 16's illustration prompt, model and check, task 63's `listMissingPictures` and `attachLessonPicture`, task 06's AI interface and budget.
+Provides `briefHash`, `readPictureManifests`, `checkPictureManifests`, `applyLessonPictures`, `importLessonPictures`, `countReadyPictures`, job `academy.import-pictures`. Uses task 05's `saveGeneratedImage` and delete, task 06's jobs, task 62's slot types and checks, task 63's slot ids, `listMissingPictures` (its counts drop by themselves once pictures are merged), and the loader.
 
 ## Done when
-- The standard check passes. Unit tests with the scripted AI provider prove: the dry run spends nothing and counts correctly; the run stops at `--max-usd`; a slot with an uploaded photo is never replaced; a picture failing the check twice leaves the slot empty; a second run continues without repeating.
-- Live check only with the owner's agreement and a key: 3 pictures, at most $0.50; the supervisor looks at them for match, safety and no text.
+- The full checks pass (typecheck, lint with no new warnings, every unit test, every browser test on phone, tablet and desktop).
+- Unit tests prove: a valid fixture passes; each error in step 2 is reported with its file name; `briefHash` ignores leading, trailing and repeated spaces and changes when a word changes; `applyLessonPictures` fills the same place in English and Arabic, finds a moved block by its brief hash, and never replaces an existing `uploadId`; importing twice makes no second upload; two imports at once make one upload per file; a lesson the owner edited in task 63's editor is not changed and is counted as `ownerEdited`; a stale entry is counted and not imported; after an import, loading the lesson files again keeps the pictures, and a later change to the lesson's text (same briefs) still reaches the database with its pictures; a non-admin gets 403 from the route.
+- Browser test (`tests/e2e/lesson-pictures-import.spec.ts`): before it signs in, the test writes into `.e2e-pictures/` a manifest and two pictures (made with sharp) for two real slots of one starter lesson that no other browser test edits (compute `brief` with `briefHash` from the lesson's English file; name the lesson in REPORT.md). Writing them is idempotent (same bytes every time, written only if missing), so the device projects running side by side never break each other; the folder is ignored by git and never cleaned mid-run. Then the admin opens "Pictures wanted", sees the ready count, presses "Add them to the lessons", waits for the job to finish, sees the counts fall; a normal user opens the lesson and sees the picture with "AI illustration", in English and in Arabic, on phone, tablet and desktop. The device projects share one database, so the button journey runs once (desktop project; `test.skip` in the others), and the learner check in every project first makes sure the pictures are imported through the API (idempotent, waits for the job's state) before it looks.
+- The supervisor runs `picture-sheets.ts` on the fixtures and looks at one sheet: tiles, captions in order, readable.
 
 ## Out of scope
-Running the full paid run (the owner starts it after agreeing to the cost), videos, diagrams.
+Making pictures (the agent, Part B), the agent's lane, quick check, change-log check, PR opener and review steps (Part B, `LANE-SETUP.md`), the paid API (`PAID-FALLBACK.md`), videos, diagrams, any lesson or picture file, hosting and cloud storage.
 
-You cannot run any command, not even `git status`, `npm` or a test. Trying one ends your run at once. The supervisor runs the checks.
+## Rules again (before you hand back)
+- Every item of MISTAKES-TO-AVOID.md is answered in MISTAKES-CHECK.md with proof; M1, M2, M12, M19, M24, M25 and M26 above all.
+- Rerun only failing tests while fixing; the FULL checks once at the end, all browser tests included.
+- Change nothing outside "Files"; any file you had to touch beyond them is listed in REPORT.md with the reason.
+- User-facing text: the reviewer checks it for accuracy, clarity and faithful, natural Arabic, so write it that way.
