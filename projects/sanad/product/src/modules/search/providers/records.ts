@@ -10,6 +10,7 @@ import {
   sql,
 } from 'drizzle-orm';
 import { projectRecords } from '@/db/schema';
+import { normalizeSearch } from '@/lib/search-normalize';
 import {
   buildSnippet,
   finalizeProviderHits,
@@ -21,6 +22,7 @@ import {
 } from '../ranking';
 import { containsExactCode } from '../query';
 import { buildWordTsQuery } from '../word-query';
+import { countWordsInText, hasNumberSearchWord } from '../word-variants';
 import { resolveDisplayText } from '../display';
 import type {
   Hit,
@@ -158,7 +160,14 @@ async function searchRecords(
       )
       .orderBy(desc(rankExpr), desc(projectRecords.updatedAt))
       .limit(CANDIDATE_LIMIT);
-    wordRows.forEach((row, index) => {
+    const guardedRows = hasNumberSearchWord(q.words)
+      ? wordRows.filter(
+          (row) =>
+            countWordsInText(normalizeSearch(recordText(row.summary)), q.words) >
+            0,
+        )
+      : wordRows;
+    guardedRows.forEach((row, index) => {
       candidates.push(toCandidate(row, { wordRank: index + 1 }));
     });
   }

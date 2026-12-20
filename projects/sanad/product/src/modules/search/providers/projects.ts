@@ -1,6 +1,7 @@
 import 'server-only';
 import { eq, sql } from 'drizzle-orm';
 import { identifications, projects } from '@/db/schema';
+import { normalizeSearch } from '@/lib/search-normalize';
 import {
   buildSnippet,
   finalizeProviderHits,
@@ -10,7 +11,10 @@ import {
   normalizedText,
   type CandidateHit,
 } from '../ranking';
-import { countWordsInText } from '../word-variants';
+import {
+  countWordsInText,
+  hasNumberSearchWord,
+} from '../word-variants';
 import { extractProductFromResult } from '../product-context';
 import { containsExactCode } from '../query';
 import { resolveDisplayText } from '../display';
@@ -70,8 +74,15 @@ async function searchProjects(
           .join(' '),
       );
       const productWords = countWordsInText(productText, q.words);
+      const textWords = countWordsInText(
+        normalizeSearch([row.title, row.goal ?? ''].join(' ')),
+        q.words,
+      );
       const sqlScore = Number(row.wordScore) || 0;
-      const relevance = sqlScore + productWords;
+      const sqlMatchAllowed =
+        !hasNumberSearchWord(q.words) || textWords > 0 || productWords > 0;
+      const relevance =
+        (sqlMatchAllowed ? sqlScore : 0) + productWords;
       const exact = containsExactCode(
         [
           row.title,

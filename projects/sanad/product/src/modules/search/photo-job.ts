@@ -72,6 +72,18 @@ export async function runSearchPhotoJob(
     storage: deps.storage,
   });
 
+  // Record the upload as a photo-search item before any AI call, so cleanup
+  // can still remove it after 24 hours if the job fails before understanding.
+  await db
+    .insert(searchPhotos)
+    .values({
+      uploadId: parsedPayload.uploadId,
+      userId: handle.userId,
+      understood: { pending: true },
+      createdAt: now,
+    })
+    .onConflictDoNothing();
+
   const [profile] = await db
     .select({ locale: userProfiles.locale })
     .from(userProfiles)

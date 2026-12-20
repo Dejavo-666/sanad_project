@@ -23,7 +23,7 @@ export function buildWordTsQuery(parsed: ParsedQuery): SQL | null {
     return null;
   }
   const expression = Array.from(terms)
-    .map((term) => `${term}:*`)
+    .map((term) => (/\d/.test(term) ? term : `${term}:*`))
     .join(' | ');
   return sql`to_tsquery('simple', ${expression})`;
 }

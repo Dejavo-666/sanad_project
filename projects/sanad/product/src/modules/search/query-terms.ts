@@ -1,5 +1,5 @@
 // Pure search vocabulary and text helpers usable in browser and server; intentionally omits 'server-only'.
-import { normalizeSearch } from '@/db/text';
+import { normalizeSearch } from '@/lib/search-normalize';
 
 export const INVISIBLE_QUERY_CHAR_RE =
   /[\u061C\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF\u00AD]/g;
@@ -30,6 +30,20 @@ const RAW_FILLER_WORDS = [
 export const FILLER_WORDS: ReadonlySet<string> = new Set(
   RAW_FILLER_WORDS.map((word) => normalizeSearch(word)),
 );
+
+const FILLER_CONJUNCTION_PREFIXES = [
+  'وبال', 'فبال', 'وال', 'فال', 'وب', 'فب', 'ول', 'فل', 'و', 'ف',
+] as const;
+
+export function isFillerWord(token: string): boolean {
+  if (FILLER_WORDS.has(token)) return true;
+  for (const prefix of FILLER_CONJUNCTION_PREFIXES) {
+    if (token.length > prefix.length && token.startsWith(prefix)) {
+      if (FILLER_WORDS.has(token.slice(prefix.length))) return true;
+    }
+  }
+  return false;
+}
 
 export const CODE_COUNTING_WORDS: ReadonlySet<string> = new Set(
   [
@@ -86,6 +100,7 @@ export const SIZE_UNIT_WORDS = [
   'milliwatts', 'milliwatt', 'watts', 'watt', 'milliamps', 'milliamperes',
   'amperes', 'ampere', 'amps', 'amp', 'kilopascals', 'kilopascal',
   'megapascals', 'megapascal', 'pascals', 'pascal', 'ohms', 'ohm',
+  'kv', 'ω', 'μf', 'µf', 'uf', 'o c', 'oc',
   'درجة مئوية', 'درجه مئويه', 'درجة فهرنهايت', 'درجه فهرنهايت', 'فهرنهايت',
   'مئوية', 'بوصة', 'بوصه', 'متر', 'غرام', 'كجم', 'كغ', 'فولت', 'امبير',
   'واط', 'لتر', 'بار', 'باسكال', 'مم', 'سم', 'مل', 'غم', 'كم', '°c', '°f',

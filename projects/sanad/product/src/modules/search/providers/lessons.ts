@@ -16,6 +16,7 @@ import {
   lessonSearch,
 } from '@/db/schema';
 import type { LocaleCode, LocalizedText, TrustLevel } from '@/db/schema';
+import { normalizeSearch } from '@/lib/search-normalize';
 import {
   buildSnippet,
   finalizeProviderHits,
@@ -26,10 +27,17 @@ import {
   SEARCH_WEIGHTS,
   type CandidateHit,
 } from '../ranking';
-import { countWordsInText } from '../word-variants';
+import {
+  countWordsInText,
+  hasNumberSearchWord,
+} from '../word-variants';
 import { resolveDisplayText } from '../display';
 import { containsExactCode } from '../query';
 import { buildWordTsQuery } from '../word-query';
+import {
+  findExactCodeLessonRows,
+  lessonSearchBaseSelect,
+} from './lesson-rows';
 import type {
   Hit,
   ParsedQuery,
@@ -140,22 +148,7 @@ async function searchLessons(
     else if (set.has('ar')) chosenLocale.set(lessonId, 'ar');
   }
 
-  const baseSelect = {
-    lessonId: lessonSearch.lessonId,
-    locale: lessonSearch.locale,
-    text: lessonSearch.text,
-    lessonSlug: lessons.slug,
-    lessonTitle: lessons.title,
-    lessonObjectives: lessons.objectives,
-    lessonContent: lessonContents.content,
-    trust: lessonContents.trust,
-    lessonCreatedAt: lessons.createdAt,
-    lessonUpdatedAt: lessons.updatedAt,
-    courseSlug: courses.slug,
-    courseTitle: courses.title,
-    courseSummary: courses.summary,
-    courseCategorySlug: courses.categorySlug,
-  } as const;
+  const baseSelect = lessonSearchBaseSelect;
 
   const toLessonCandidate = (
     row: LessonRow,
@@ -217,8 +210,36 @@ async function searchLessons(
     for (const row of wordRows) {
       const locale = chosenLocale.get(row.lessonId);
       if (!locale || locale !== row.locale) continue;
+      if (
+        hasNumberSearchWord(q.words) &&
+        countWordsInText(normalizeSearch(row.text), q.words) === 0
+      ) {
+        continue;
+      }
       rank += 1;
       candidates.push(toLessonCandidate(row, locale, { wordRank: rank }));
+    }
+  }
+
+  if (q.codes.length > 0) {
+    const exactRows = await findExactCodeLessonRows(
+      db,
+      q.codes,
+      CANDIDATE_LIMIT,
+    );
+    for (const row of exactRows) {
+      const locale = chosenLocale.get(row.lessonId);
+      if (!locale || locale !== row.locale) continue;
+      const title = pickLocalized(row.lessonTitle, locale) || row.lessonSlug;
+      if (!containsExactCode([row.text, title], q.codes)) continue;
+      const existing = candidates.find(
+        (candidate) => candidate.key === `lesson:${row.lessonId}`,
+      );
+      if (existing) {
+        existing.exact = true;
+      } else {
+        candidates.push(toLessonCandidate(row, locale, { exact: true }));
+      }
     }
   }
 

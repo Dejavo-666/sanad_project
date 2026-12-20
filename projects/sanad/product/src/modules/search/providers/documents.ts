@@ -8,9 +8,11 @@ import {
   inArray,
   isNotNull,
   lte,
+  or,
   sql,
 } from 'drizzle-orm';
 import { documentChunks, documents, type LocaleCode } from '@/db/schema';
+import { normalizeSearch } from '@/lib/search-normalize';
 import {
   documentSourceToTrustLevel,
   getDocumentFileUrl,
@@ -27,6 +29,7 @@ import {
 import { resolveDisplayText } from '../display';
 import { compactCodeKey, extractModelCodes } from '../query';
 import { buildWordTsQuery } from '../word-query';
+import { countWordsInText, hasNumberSearchWord } from '../word-variants';
 import type {
   Hit,
   ParsedQuery,
@@ -157,7 +160,12 @@ async function searchDocuments(
       )
       .limit(CANDIDATE_LIMIT);
 
-    wordRows.forEach((row, index) => {
+    const guardedRows = hasNumberSearchWord(q.words)
+      ? wordRows.filter(
+          (row) => countWordsInText(normalizeSearch(row.text), q.words) > 0,
+        )
+      : wordRows;
+    guardedRows.forEach((row, index) => {
       const candidate = toCandidate(row, caller.locale, q);
       candidate.wordRank = index + 1;
       candidates.push(candidate);
@@ -216,6 +224,39 @@ async function searchDocuments(
         ),
       ),
     );
+    const codeConditions = q.codes.flatMap((code) => {
+      const pattern = `%${code.toLowerCase()}%`;
+      return [
+        sql`regexp_replace(lower(${documentChunks.text}), '[^a-z0-9]', '', 'g') LIKE ${pattern}`,
+        sql`regexp_replace(lower(${documents.title}), '[^a-z0-9]', '', 'g') LIKE ${pattern}`,
+      ];
+    });
+    const codeRows = await db
+      .select({
+        ...baseSelect,
+        docTitle: documents.title,
+      })
+      .from(documentChunks)
+      .innerJoin(documents, eq(documentChunks.documentId, documents.id))
+      .where(
+        and(
+          eq(documents.ownerId, caller.id),
+          eq(documents.status, 'ready'),
+          or(...codeConditions),
+        ),
+      )
+      .orderBy(
+        asc(documentChunks.documentId),
+        asc(documentChunks.pageFrom),
+        asc(documentChunks.id),
+      )
+      .limit(CANDIDATE_LIMIT);
+    for (const row of codeRows) {
+      if (!hasCodeInChunk(row, q.codes)) continue;
+      const candidate = toCandidate(row, caller.locale, q);
+      candidate.exact = true;
+      candidates.push(candidate);
+    }
     if (matchingDocs.length > 0) {
       const docIds = matchingDocs.map((doc) => doc.id);
       const chunkRows = await db

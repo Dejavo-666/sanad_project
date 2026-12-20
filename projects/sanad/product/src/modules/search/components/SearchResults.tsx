@@ -11,6 +11,7 @@ import type {
   SearchResult,
   SearchTrust,
 } from '../types';
+import { SearchText } from './SearchText';
 
 function isTrustLevel(value: SearchTrust): boolean {
   return (TRUST_LEVELS as readonly string[]).includes(value);
@@ -137,7 +138,9 @@ export function SearchResults({
                       data-testid="search-result-link"
                       className="min-w-0 break-words text-base font-semibold text-primary underline-offset-2 hover:underline"
                     >
-                      <span dir="auto">{hit.title}</span>
+                      <span dir="auto">
+                        <SearchText text={hit.title} />
+                      </span>
                     </a>
                     {hit.snippet ? (
                       <p
@@ -145,7 +148,7 @@ export function SearchResults({
                         data-testid="search-result-snippet"
                         className="break-words text-sm text-muted"
                       >
-                        {hit.snippet}
+                        <SearchText text={hit.snippet} />
                       </p>
                     ) : null}
                   </li>

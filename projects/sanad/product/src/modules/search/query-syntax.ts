@@ -1,8 +1,8 @@
 // Pure query syntax helpers (normalisation, sizes, model codes); omits 'server-only'.
-import { normalizeSearch } from '@/db/text';
+import { normalizeSearch } from '@/lib/search-normalize';
 import {
   CODE_COUNTING_WORDS,
-  FILLER_WORDS,
+  isFillerWord,
   INVISIBLE_QUERY_CHAR_RE,
   SIZE_UNIT_PATTERN,
 } from './query-terms';
@@ -23,8 +23,62 @@ export function cleanQueryText(raw: unknown): string {
     .slice(0, SEARCH_MAX_QUERY_CHARS);
 }
 
+const CONTRACTION_REPLACEMENTS: ReadonlyArray<[RegExp, string]> = [
+  [/\bwon't\b/gi, 'will not'],
+  [/\bwont\b/gi, 'will not'],
+  [/\bwouldn't\b/gi, 'would not'],
+  [/\bwouldnt\b/gi, 'would not'],
+  [/\bcan't\b/gi, 'can not'],
+  [/\bcant\b/gi, 'can not'],
+  [/\bcannot\b/gi, 'can not'],
+  [/\bshan't\b/gi, 'shall not'],
+  [/\bmustn't\b/gi, 'must not'],
+  [/\bshouldn't\b/gi, 'should not'],
+  [/\bshouldnt\b/gi, 'should not'],
+  [/\bcouldn't\b/gi, 'could not'],
+  [/\bcouldnt\b/gi, 'could not'],
+  [/\bdoesn't\b/gi, 'does not'],
+  [/\bdoesnt\b/gi, 'does not'],
+  [/\bdidn't\b/gi, 'did not'],
+  [/\bdidnt\b/gi, 'did not'],
+  [/\bdon't\b/gi, 'do not'],
+  [/\bdont\b/gi, 'do not'],
+  [/\bisn't\b/gi, 'is not'],
+  [/\bisnt\b/gi, 'is not'],
+  [/\baren't\b/gi, 'are not'],
+  [/\bwasn't\b/gi, 'was not'],
+  [/\bweren't\b/gi, 'were not'],
+  [/\bhasn't\b/gi, 'has not'],
+  [/\bhaven't\b/gi, 'have not'],
+  [/\bhadn't\b/gi, 'had not'],
+  [/\bain't\b/gi, 'is not'],
+  [/\bneedn't\b/gi, 'need not'],
+  [/\blet's\b/gi, 'let us'],
+];
+
+function expandContractions(value: string): string {
+  let text = value.replace(/[\u2018\u2019\u02BC]/g, "'");
+  for (const [pattern, replacement] of CONTRACTION_REPLACEMENTS) {
+    text = text.replace(pattern, replacement);
+  }
+  return text
+    .replace(/\b([a-z]+)'re\b/gi, '$1 are')
+    .replace(/\b([a-z]+)'ve\b/gi, '$1 have')
+    .replace(/\b([a-z]+)'ll\b/gi, '$1 will')
+    .replace(/\bi'm\b/gi, 'i am')
+    .replace(/\b([a-z]+)'d\b/gi, '$1 would')
+    .replace(
+      /\b(it|that|what|there|here|who|how|where|when|why|he|she)'s\b/gi,
+      '$1 is',
+    )
+    .replace(/\b([a-z]+)'s\b/gi, '$1');
+}
+
 export function normalizeQueryText(raw: unknown): string {
-  return normalizeSearch(cleanQueryText(raw)).replace(/\s+/g, ' ').trim();
+  const cleaned = cleanQueryText(raw);
+  return normalizeSearch(expandContractions(cleaned))
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 export function compactCodeKey(value: string): string {
@@ -86,19 +140,19 @@ export function detectSizesInNormalized(
   const spans: TextSpan[] = [];
   const sizes: QuerySize[] = [];
   const unit = `(?:${SIZE_UNIT_PATTERN})`;
-  const number = String.raw`\d+(?:[.,]\d+)?`;
+  const number = String.raw`\d+(?:[.,\u066B]\d+)?`;
   const unitEnd = String.raw`(?![a-z0-9\u0600-\u06FF])`;
 
   addPatternMatches(
     normalized,
-    /\b(?:pn|dn)\s*\d+(?:[.,]\d+)?\b/gu,
+    /\b(?:pn|dn)\s*\d+(?:[.,\u066B]\d+)?\b/gu,
     'pipe_class',
     spans,
     sizes,
   );
   addPatternMatches(
     normalized,
-    /\bm\s?\d+(?:[.,]\d+)?(?:\s*[x×]\s*\d+(?:[.,]\d+)?)?\b/gu,
+    /\bm\s?\d+(?:[.,\u066B]\d+)?(?:\s*[x×]\s*\d+(?:[.,\u066B]\d+)?)?\b/gu,
     'thread',
     spans,
     sizes,
@@ -106,7 +160,17 @@ export function detectSizesInNormalized(
   addPatternMatches(
     normalized,
     new RegExp(
-      String.raw`(?<![\p{L}\p{N}])${number}\s*(?:[–—]|--|-|\bto\b)\s*${number}(?:\s*${unit}${unitEnd})?`,
+      String.raw`(?<![\p{L}\p{N}])${number}\s*(?:±|\+/-|\+-)\s*${number}(?:\s*${unit}${unitEnd})?`,
+      'gu',
+    ),
+    'range',
+    spans,
+    sizes,
+  );
+  addPatternMatches(
+    normalized,
+    new RegExp(
+      String.raw`(?<![\p{L}\p{N}])${number}(?:\s+[-–—]\s+|(?<!\s)[-–—]\s*|\s+to\s+|\s*to\s*)${number}(?:\s*${unit}${unitEnd})?`,
       'gu',
     ),
     'range',
@@ -126,7 +190,7 @@ export function detectSizesInNormalized(
   addPatternMatches(
     normalized,
     new RegExp(
-      String.raw`(?<![\p{L}\p{N}])[-+]?${number}\s*${unit}${unitEnd}`,
+      String.raw`(?<![\p{L}\p{N}])[-+\u2212\u2013\u2014]?${number}\s*${unit}${unitEnd}`,
       'gu',
     ),
     'dimension',
@@ -189,7 +253,7 @@ export function extractCodesFromNormalized(
     isLatinWord(candidate) &&
     candidate.length >= 1 &&
     candidate.length <= 4 &&
-    !FILLER_WORDS.has(candidate) &&
+    !isFillerWord(candidate) &&
     !CODE_COUNTING_WORDS.has(candidate);
 
   let index = 0;

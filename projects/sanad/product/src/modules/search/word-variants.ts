@@ -1,5 +1,5 @@
 // Pure word-variant helpers shared by SQL queries and in-memory matching; omits 'server-only'.
-import { normalizeSearch } from '@/db/text';
+import { normalizeSearch } from '@/lib/search-normalize';
 import {
   ARABIC_PREFIXES,
   ARABIC_PREFIX_FORMS,
@@ -35,8 +35,22 @@ function stripArabicSuffix(word: string): string {
   return word;
 }
 
+function decimalSearchToken(rawWord: string): string | null {
+  const value = rawWord
+    .normalize('NFKC')
+    .replace(INVISIBLE_QUERY_CHAR_RE, '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\u066B,]/g, '.');
+  return /^\d+(?:\.\d+)?$/.test(value) ? value : null;
+}
+
 /** Prefix bases used with PostgreSQL `:*` and for in-memory word matching. */
 export function buildWordVariants(rawWord: string): string[] {
+  const decimal = decimalSearchToken(rawWord);
+  if (decimal) {
+    return [decimal];
+  }
   const word = normalizeWordToken(rawWord);
   if (!word) {
     return [];
@@ -88,7 +102,14 @@ export function buildWordVariants(rawWord: string): string[] {
 }
 
 export function tokenStartsWordVariant(token: string, variant: string): boolean {
+  if (/\d/.test(variant)) {
+    return token === variant;
+  }
   return token === variant || token.startsWith(variant);
+}
+
+export function hasNumberSearchWord(words: readonly string[]): boolean {
+  return words.some((word) => /^\d/.test(word));
 }
 
 export function textMatchesWord(
@@ -123,12 +144,16 @@ export function countWordMatches(
 }
 
 export function tokenizeNormalizedText(text: string): string[] {
-  return (
+  const tokens =
     text
       .normalize('NFKC')
       .replace(INVISIBLE_QUERY_CHAR_RE, '')
       .toLowerCase()
-      .match(/[\p{L}\p{N}]+/gu) ?? []
+      .match(/\d+(?:[.,\u066B]\d+)+|[\p{L}\p{N}]+/gu) ?? [];
+  return tokens.map((token) =>
+    /^\d+(?:[.,\u066B]\d+)+$/.test(token)
+      ? token.replace(/[\u066B,]/g, '.')
+      : token,
   );
 }
 

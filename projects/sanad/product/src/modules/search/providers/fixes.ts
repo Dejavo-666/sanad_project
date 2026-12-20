@@ -12,6 +12,7 @@ import {
 } from 'drizzle-orm';
 import { fixLibrary } from '@/db/schema';
 import type { LocaleCode, RiskLevel } from '@/db/schema';
+import { normalizeSearch } from '@/lib/search-normalize';
 import {
   buildSnippet,
   finalizeProviderHits,
@@ -25,6 +26,7 @@ import { sanitizeFixDisplayText } from '../display';
 import { containsExactCode } from '../query';
 import { logEvent } from '@/server/log';
 import { buildWordTsQuery } from '../word-query';
+import { countWordsInText, hasNumberSearchWord } from '../word-variants';
 import type {
   Hit,
   ParsedQuery,
@@ -127,6 +129,12 @@ async function searchFixes(
   const candidates: CandidateHit[] = [];
 
   const overviewColumn = sql<unknown>`${fixLibrary.content}->'overview'`;
+  const overviewText = sql<string>`concat_ws(' ',
+    coalesce(${fixLibrary.content}->'overview'->>'goal', ''),
+    coalesce(${fixLibrary.content}->'overview'->>'finalResult', ''),
+    coalesce(${fixLibrary.content}->'overview'->>'howItWorks', '')
+  )`;
+  const summarySearch = sql`to_tsvector('simple', sanad_search_normalize(${overviewText}))`;
   const baseSelect = {
     id: fixLibrary.id,
     categorySlug: fixLibrary.categorySlug,
@@ -175,19 +183,31 @@ async function searchFixes(
   };
 
   if (wordQuery) {
-    const rankExpr = sql<number>`ts_rank_cd(${fixLibrary.search}, ${wordQuery})`;
+    const rankExpr = sql<number>`coalesce(ts_rank_cd(${fixLibrary.search}, ${wordQuery}), 0) + coalesce(ts_rank_cd(${summarySearch}, ${wordQuery}), 0)`;
     const wordRows = await db
       .select({ ...baseSelect, rank: rankExpr })
       .from(fixLibrary)
       .where(
         and(
           eq(fixLibrary.status, 'active'),
-          sql`${fixLibrary.search} @@ ${wordQuery}`,
+          or(
+            sql`${fixLibrary.search} @@ ${wordQuery}`,
+            sql`${summarySearch} @@ ${wordQuery}`,
+          ),
         ),
       )
       .orderBy(desc(rankExpr), desc(fixLibrary.updatedAt))
       .limit(CANDIDATE_LIMIT);
-    wordRows.forEach((row, index) => {
+    const guardedRows = hasNumberSearchWord(q.words)
+      ? wordRows.filter(
+          (row) =>
+            countWordsInText(
+              normalizeSearch(fixFields(row).searchText),
+              q.words,
+            ) > 0,
+        )
+      : wordRows;
+    guardedRows.forEach((row, index) => {
       candidates.push(toCandidate(row, { wordRank: index + 1 }));
     });
   }

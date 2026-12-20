@@ -17,7 +17,7 @@ import {
   resolveDefaultDb,
 } from './ranking';
 import { cleanQueryText, normalizeQueryText } from './query';
-import { FILLER_WORDS } from './query-terms';
+import { isFillerWord } from './query-terms';
 import { resolveDisplayText } from './display';
 import {
   textMatchesWord,
@@ -49,7 +49,7 @@ function pickLocalized(value: unknown, locale: LocaleCode): string {
 function makeMatcher(rawQuery: string) {
   const normalized = normalizeQueryText(rawQuery);
   const tokens = tokenizeNormalizedText(normalized).filter(
-    (token) => !FILLER_WORDS.has(token),
+    (token) => !isFillerWord(token),
   );
   const compactQuery = normalized.replace(/[^\p{L}\p{N}]+/gu, '');
   return (candidate: string): boolean => {

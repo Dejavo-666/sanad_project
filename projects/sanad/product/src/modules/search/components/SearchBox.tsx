@@ -233,6 +233,16 @@ export function SearchBox({
         </Button>
       </form>
 
+      <span
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        data-testid={`${testId}-suggestions-status`}
+        className="sr-only"
+      >
+        {t('suggestionCount', { count: suggestions.length })}
+      </span>
+
       <ul
         id={listboxId}
         role="listbox"

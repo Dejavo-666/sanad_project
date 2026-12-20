@@ -1,5 +1,5 @@
 // Pure query parsing without AI; intentionally omits 'server-only'.
-import { FILLER_WORDS, TOOL_TERMS } from './query-terms';
+import { isFillerWord, TOOL_TERMS } from './query-terms';
 import {
   cleanQueryText,
   detectSizesInNormalized,
@@ -50,8 +50,9 @@ function phraseTokens(phrase: string): string[] {
 
 function tokenMatchesTerm(token: string, termToken: string): boolean {
   if (token === termToken) return true;
-  return buildWordVariants(termToken).some(
-    (variant) => token === variant || token.startsWith(variant),
+  const tokenVariants = new Set(buildWordVariants(token));
+  return buildWordVariants(termToken).some((variant) =>
+    tokenVariants.has(variant),
   );
 }
 
@@ -102,12 +103,10 @@ export function parseQuery(
     sizeSpans,
   );
 
-  const tokenMatches = Array.from(
-    normalized.matchAll(/[\p{L}\p{N}]+/gu),
-  ).map((item) => item[0]);
+  const queryTokens = tokenizeNormalizedText(normalized);
   const words: string[] = [];
-  for (const token of tokenMatches) {
-    if (FILLER_WORDS.has(token)) continue;
+  for (const token of queryTokens) {
+    if (isFillerWord(token)) continue;
     if (!words.includes(token)) words.push(token);
   }
 
@@ -123,16 +122,17 @@ export function parseQuery(
   }
   const meaningWords: string[] = [];
   for (const token of tokenizeNormalizedText(maskedChars.join(''))) {
-    if (FILLER_WORDS.has(token)) continue;
+    if (isFillerWord(token)) continue;
     if (!meaningWords.includes(token)) meaningWords.push(token);
   }
 
-  const queryTokens = tokenizeNormalizedText(normalized);
-  const queryTokenSet = new Set(queryTokens);
   const manufacturers = context.manufacturers.filter((manufacturer) => {
     const nameTokens = phraseTokens(manufacturer);
     if (nameTokens.length === 0) return false;
-    if (queryTokenSet.has(nameTokens[0] ?? '')) return true;
+    const firstToken = nameTokens[0] ?? '';
+    if (queryTokens.some((token) => tokenMatchesTerm(token, firstToken))) {
+      return true;
+    }
     return phraseInTokens(queryTokens, nameTokens);
   });
 
@@ -164,7 +164,7 @@ export function parseQuery(
     if (!localTerms.includes(term.key)) localTerms.push(term.key);
     for (const translated of [term.en, term.ar]) {
       for (const token of phraseTokens(translated)) {
-        if (!FILLER_WORDS.has(token) && !words.includes(token)) {
+        if (!isFillerWord(token) && !words.includes(token)) {
           words.push(token);
         }
       }
