@@ -1,6 +1,6 @@
-STATUS="review"
+STATUS="changes"
 ROUND=1
-FAILED_REVIEWS=0
+FAILED_REVIEWS=1
 TASK_WORKER="opencode"
 TASK_MODEL="deepseek/deepseek-flash"
 COMMIT="ba0ec28"
