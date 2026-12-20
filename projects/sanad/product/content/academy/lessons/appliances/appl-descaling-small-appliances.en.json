@@ -1,0 +1,203 @@
+{
+  "minutes": 10,
+  "recap": "In the safe-isolation lesson you practised unplugging small plug-in appliances by gripping the solid plug body and keeping it visible while working. You also learned to let heating elements and hot water cool down completely before cleaning or inspection.",
+  "objectiveBlocks": [0, 1],
+  "intro": "In hard-water areas, kettles and drip or pod coffee makers gradually build a chalky pale crust known as limescale. Left unchecked, that mineral coat slows boiling, raises noise, and trips thermal shut-offs early. Following the manufacturer's descaling method—while keeping every electrical base and connector completely dry—restores clean, reliable heating safely.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How hard-water limescale hurts heating and causes early shut-off",
+      "body": "Tap water carries dissolved calcium and magnesium minerals. Every time a kettle boils or a coffee maker heats water through a narrow tube, those minerals drop out of solution and bake onto hot metal elements and thermostat sensors as chalky crust.\n\nLimescale acts like a blanket of insulation. Instead of passing heat quickly into the water, the heating plate traps heat underneath the crust and runs much hotter inside. In a kettle, that trapped heat causes loud popping sounds, longer boil times, and sudden cut-outs before the water really reaches a rolling boil. In a coffee maker, flaking scale clogs internal narrow water paths and one-way valves, leaving weak lukewarm brews, slow dripping, or spitting steam."
+    },
+    {
+      "type": "order",
+      "heading": "Safe descaling sequence for kettles and coffee makers",
+      "items": [
+        "Switch the appliance off, let all remaining hot water cool down fully, unplug the power cord into clear view, and read the handbook to confirm which descaling solution is approved for that model.",
+        "Empty stale water, wipe loose exterior splashes dry, and remove any washable spout mesh filter to rinse separately at the sink.",
+        "Lift the kettle jug off its electrical power base (or place a protective cloth beneath a coffee maker water tank) and mix the exact mild descaling solution recommended by the manual without overfilling past the maximum mark.",
+        "Run the model's normal soak or descale cycle while keeping the base, plug, and exterior buttons completely dry, and stay nearby to watch for foaming or overflow.",
+        "Pour the used solution out into the sink, rinse thoroughly, and run at least two plain cold-water boil or flush cycles—discarding each rinse—so no sour residue or loose flakes remain."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a clean unplugged electric kettle lifted off its round dry power base beside a sink, small removable spout mesh filter held in a dry hand under natural daylight.",
+            "alt": "Kettle lifted from its dry base while removing the spout mesh filter."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium view of a dry kitchen counter showing a kettle jug on a dry cloth away from splashes beside a neat measuring cup of clear liquid and the kettle's unplugged power cord lying in plain sight.",
+            "alt": "Dry counter setup for descaling a kettle with its plug visible."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close angled view inside a clean stainless steel kettle interior after descaling and rinsing, shiny bare metal base free of chalky mineral crust, dry outer body.",
+            "alt": "Clean descaled interior base of a stainless steel kettle."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Choosing approved solutions and protecting electrical bases",
+      "body": "Always check what your machine's maker allows before pouring anything inside. Many manufacturers recommend citric-acid descaling sachets or commercial appliance descalers diluted strictly to the packet directions; some advise against strong white vinegar in espresso or coffee machines because acetic acid can wear rubber pump seals or leave lingering taste.\n\nNever scrub a flat kettle base or probe sensor with steel wool, knives, or harsh scouring powder—scratches invite faster scale buildup and can expose protective plating. Keep water completely away from the round cord-base connector beneath a cordless kettle and the underside vents of a coffee maker. If water ever splashes onto the base or control buttons, leave the appliance unplugged in a warm dry spot until thoroughly dry before testing—or refer it to a qualified service shop if moisture entered the housing."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using the mild descaler type and dilution recommended in the handbook, followed by thorough plain-water rinse cycles.",
+        "Lifting removable jugs and water tanks to the sink so cordless electrical bases stay completely dry.",
+        "Descaling lightly at the first sign of chalky spots instead of chipping thick hard crust mechanically."
+      ],
+      "bad": [
+        "Submerging a kettle body, cordless base, or drip coffee maker in soapy dishwater to wash the bottom.",
+        "Scraping thick chalk off the bottom heating element with a kitchen knife or metal spoon edge.",
+        "Mixing two household chemicals together inside a hot kettle or leaving the machine unattended during descaling."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never mix vinegar, citric acid, bleach, or commercial descalers together—mixing cleaning chemicals can release harmful fumes or damage internal metals and seals. Never immerse any electrical base or appliance housing in water, and stop using a kettle or coffee maker immediately if the base sparks, trips the breaker, smells burnt, or leaks from underneath."
+    },
+    {
+      "type": "diagram",
+      "heading": "How limescale affects heat transfer and triggers early shut-off",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            { "id": "r_water", "label": "Water heats evenly", "thickness": "thick" },
+            { "id": "r_plate", "label": "Clean metal heating plate", "thickness": "thin" },
+            { "id": "r_sensor", "label": "Accurate heat sensor", "thickness": "thin" }
+          ]
+        },
+        "wrong": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            { "id": "w_water", "label": "Slow lukewarm water", "thickness": "medium" },
+            { "id": "w_scale", "label": "Thick chalky scale blanket", "thickness": "medium" },
+            { "id": "w_plate", "label": "Overheated plate trips early", "thickness": "thin" }
+          ]
+        },
+        "reason": "Hard-water scale traps heat beneath it, overheating the element and tripping the safety cut-out prematurely."
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Limescale",
+          "original": "Limescale / Mineral scale",
+          "meaning": "Hard chalky deposits of calcium and magnesium left behind when hard tap water is heated repeatedly."
+        },
+        {
+          "term": "Descaling",
+          "original": "Descaling / Decalcifying",
+          "meaning": "Dissolving baked-on mineral crust safely with a manufacturer-approved mild acid solution followed by full rinsing."
+        },
+        {
+          "term": "Cordless base",
+          "original": "Swivel power base",
+          "meaning": "The separate plug-in electrical dock beneath a kettle that contains exposed contact rings and must stay dry."
+        },
+        {
+          "term": "Spout mesh filter",
+          "original": "Anti-scale spout filter",
+          "meaning": "A small clip-out screen inside a kettle spout that catches loose chalk flakes before they pour into a cup."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Limescale insulates the heating plate, making kettles noisy, slow to boil, and prone to premature safety shut-offs.",
+    "Always read the manual to choose an approved descaling agent, because strong acids can harm some coffee machine seals.",
+    "Keep power bases, underside vents, and exterior switches completely dry during filling, descaling, and rinsing.",
+    "Flush with at least two full plain cold-water cycles afterward and never mix different cleaning chemicals together."
+  ],
+  "exercise": {
+    "title": "Inspect kettle scale and plan a manufacturer-safe descale",
+    "steps": [
+      "Wait until a household kettle or coffee maker is completely cool, switch it off, and unplug its power base so the plug rests in clear view.",
+      "Lift the empty kettle off its base (or inspect the coffee reservoir externally), look inside with a small torch, and note whether the base shows light chalky spots, thick white crust, or clean bare metal.",
+      "Check the outer power base, cord, and spout mesh filter for moisture, dark scorch spots, or flaking scale debris.",
+      "Look up and note from the appliance handbook which descaling agent, dilution ratio, and number of plain-water rinses the maker advises before the next descaling session."
+    ],
+    "doneWhen": "You have visually inspected the heating surface, confirmed the power base is completely dry and undamaged, and recorded the handbook's approved descaling method.",
+    "safety": [
+      "Keep the power base unplugged and completely dry; never wipe live contacts or submerge a kettle housing.",
+      "Never scrape baked-on scale from the bottom heating plate with metal spoons, knives, or steel wool.",
+      "Keep descaling packets and vinegar out of reach of children and never mix different household chemicals."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a heavily scaled electric kettle often click off before the water inside reaches a full rolling boil?",
+      "options": [
+        "Loose chalk flakes float upward and wedge the plastic lid switch slightly open",
+        "The spout mesh screen seals tight with minerals and traps cold steam pressure",
+        "Scale traps heat against the bottom plate and trips the thermal sensor early",
+        "Mineral buildup raises water resistance so the power cord heats up first"
+      ],
+      "answer": 2,
+      "explanation": "Limescale insulates the heating plate so heat builds up beneath the crust, making the underside thermostat trip before the water boils."
+    },
+    {
+      "id": "q2",
+      "question": "Why do some coffee maker manuals recommend specific citric descalers instead of household white vinegar?",
+      "options": [
+        "Strong vinegar leaves water minerals bonded more firmly onto narrow metal tubes",
+        "Vinegar can degrade sensitive rubber seals and leave lingering odours inside pumps",
+        "Commercial citric packets prevent the power cord base from overheating at standby",
+        "Vinegar freezes internal non-return valves when left sitting in cold rinse water"
+      ],
+      "answer": 1,
+      "explanation": "Acetic acid in vinegar can soften or wear certain internal seals over time and can be harder to flush completely from coffee machine lines."
+    },
+    {
+      "id": "q3",
+      "question": "What should you do right after pouring out used descaling liquid from a kettle or coffee maker?",
+      "options": [
+        "Refill immediately with milk or coffee grounds to mask any faint sour taste left",
+        "Wipe the internal round electrical base plate gently with a damp soapy sponge",
+        "Scrub remaining faint spots briskly using a steel scouring pad and warm water",
+        "Rinse and run at least two plain cold-water flush cycles, discarding each batch"
+      ],
+      "answer": 3,
+      "explanation": "Flushing thoroughly with plain cold water clears dissolved minerals and sour descaling residue before drinking from the appliance again."
+    },
+    {
+      "id": "q4",
+      "question": "While refilling a cordless kettle at the kitchen tap, water splashes heavily into the swivel power base. What is the safest response?",
+      "options": [
+        "Unplug it into sight and let it dry completely before testing or calling service",
+        "Shake the base firmly over the sink and plug it straight back in to dry warmly",
+        "Hold the kettle handle gently downward and blot the wet ring with kitchen paper",
+        "Wipe the visible water with a damp dishcloth then switch the kettle on briefly"
+      ],
+      "answer": 0,
+      "explanation": "Energising a damp electrical dock risks shorting or shock; isolate immediately and allow complete drying or have a technician inspect it."
+    },
+    {
+      "id": "q5",
+      "question": "Which step is unsafe while attempting to remove stubborn white scale crust from a kettle base?",
+      "options": [
+        "Soaking the cool interior longer with a freshly diluted approved descaling mix",
+        "Repeating a second gentle descale cycle followed by fresh plain-water rinses",
+        "Scraping the crust off the metal heating floor using a sharp knife edge",
+        "Rinsing the removable plastic spout mesh separately under running tap water"
+      ],
+      "answer": 2,
+      "explanation": "Scraping with a metal knife gouges the smooth protective surface, accelerating future scale buildup and risking permanent heating-plate damage."
+    }
+  ]
+}

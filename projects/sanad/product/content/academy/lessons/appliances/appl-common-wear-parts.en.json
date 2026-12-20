@@ -1,0 +1,197 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you practised unplugging an appliance completely, keeping the plug in plain sight, and checking that heat and motion have stopped before inspecting anything. You also learned to locate the rating plate and copy the model, factory revision code, and serial number so every manual or part matches the exact machine.",
+  "objectiveBlocks": [0, 2],
+  "intro": "Most household appliance breakdowns do not begin with a failed circuit board or a burnt-out motor. They start with ordinary parts that rub, flex, trap debris, or absorb heat every time the machine runs. Learning to recognise these everyday wear items—and documenting symptoms clearly before loosening anything—helps you fix simple care problems safely and explain deeper faults accurately to a technician.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why filters, seals, and belts wear out before major components",
+      "body": "Inside almost every home appliance, some parts are designed to take the brunt of daily use so more expensive assemblies stay protected. Mesh filters, coin traps, and foam pads stop lint, hair, food scraps, and mineral flakes from reaching pumps, impellers, and fans. Over time, trapped residue restricts water or air flow, forces the motor to work harder, and causes poor performance or noisy running.\n\nRubber seals, door gaskets, and hose washers flex, compress, and face hot soapy water, steam, grease, or dry heat on every cycle. Gradually they flatten, harden, crack, or collect sticky film, which lets water drip onto the floor or warm humid air sneak into a cold cabinet. Drive belts and small rubber rollers sit between motors and moving drums or brushes. Constant tension and starting torque stretch them, glaze their gripping faces, or fray their edges long before a motor fails.\n\nTreat wear items in two clear groups: user-serviceable care parts and technician-level mechanical parts. Removable lint screens, washer coin traps, dishwasher floor strainers, vacuum dust filters, and easily wiped door gaskets are built to be inspected and cleaned regularly by an adult owner. Internal drive belts, drum bearings, heater elements, and sealed-door switches sit behind guards or beside live wiring and belong strictly to approved procedures or a qualified repair specialist."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Washable lint screens, coin traps, dishwasher strainers, and bin seals named as owner care items in the handbook.",
+        "Visual checks of external door gaskets, power cords, and visible hoses while the plug sits in plain sight.",
+        "Replacing a removable filter cartridge or gasket strictly with the exact part matched to the rating plate revision."
+      ],
+      "bad": [
+        "Forcing open a crimped outer panel or removing internal guards to reach a hidden belt without proper training.",
+        "Ignoring a flattened or torn rubber seal because the appliance still switches on and makes a normal sound.",
+        "Ordering a generic replacement seal or belt by approximate appearance instead of checking the revision code."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Documenting symptoms and wear parts before any disassembly",
+      "items": [
+        "Isolate the appliance completely—unplug the cord into clear view, shut off any water valve if involved, and wait for hot or moving parts to settle.",
+        "Write down what happens in plain words: when in the cycle the fault starts, what sounds or smells appear, and whether water, frost, or dust collects nearby.",
+        "Photograph the overall area from a comfortable step back, including hose paths, cabinet gaps, and the rating plate inside the door frame.",
+        "Take clear close-up photos of the exact wear item before removing or opening it, showing how tabs, clips, hoses, or sealing rings sit in place.",
+        "Place each removed cap, filter, or fastener on a dry cloth in order and keep a short note of any worn edge, crack, or missing washer."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view from slightly behind of an adult taking a clear phone photograph of a front-loading washing machine positioned on a dry tiled floor, door closed, disconnected plug resting visibly beside the cabinet.",
+            "alt": "Adult photographing an unplugged washing machine before inspection."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a clean hand holding a phone to photograph the rubber gasket seal inside an open refrigerator door frame, even daylight, soft corner shadows, no glare.",
+            "alt": "Close photo of a refrigerator door gasket before cleaning."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Top-down view of removed washable appliance filters and a small round rubber sealing ring neatly arranged on a dry light-coloured towel beside a dry tray.",
+            "alt": "Removed appliance filters and rubber seal laid out on a dry towel."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "What wear signs look and feel like up close",
+      "body": "Good inspection relies on calm observation with your eyes and dry fingertips rather than force. A healthy rubber gasket feels supple and rebounds evenly after gentle pressing, with no sticky paste, split corners, or black mould creeping deep under the lip. A worn or neglected seal often looks flattened in one corner, feels stiff or brittle like dry plastic, or leaves a thin wet streak on the floor after a cycle.\n\nFilters and screens tell a clear story as well. Fine grey fluff mattes together across dryer lint screens and air-purifier mesh, turning an open grid into a solid felt sheet. In dishwashers and washing machines, mineral scale feels gritty like coarse sand, while grease and detergent buildup feels slippery or waxy. Never poke a sharp knife or wire needle through fine mesh to hurry cleaning; torn mesh passes hard debris straight into the pump.\n\nWhen you spot a frayed, glazed, or cracked drive belt on a vacuum brush roller or read in the manual about drum belts, note the condition and photograph the route around the pulleys before touching anything. Even a simple photo showing which side of a clip locks upward prevents guesswork during reassembly. If you uncover scorched plastic, oil weeping beneath a tub, or heavy metallic dust near a motor, stop immediately—those are signs of a deeper mechanical or electrical fault rather than routine wear."
+    },
+    {
+      "type": "warning",
+      "body": "A blocked filter, leaking gasket, or slipping belt can mask a serious fault such as a failing pump motor, overheating heater, or bearing seizure. Stop and call a qualified technician if you see scorch marks, smell burning insulation, feel unusual cabinet heat, or find oil or dark rusty water trailing from the back of the drum or underside of the appliance."
+    },
+    {
+      "type": "diagram",
+      "heading": "Common wear layers protecting major appliance parts",
+      "spec": {
+        "type": "section",
+        "direction": "left_to_right",
+        "layers": [
+          { "id": "screens", "label": "Outer filters and screens", "thickness": "thin" },
+          { "id": "seals", "label": "Gaskets and rubber seals", "thickness": "medium" },
+          { "id": "drives", "label": "Belts and rolling brushes", "thickness": "medium" },
+          { "id": "core", "label": "Motors, pumps and heaters", "thickness": "thick" }
+        ],
+        "notes": {
+          "screens": "Catch lint, hair and grit first; owner-maintained.",
+          "seals": "Keep water, heat and humid air contained.",
+          "drives": "Transfer motion and absorb daily start-stop wear.",
+          "core": "Protected expensive assemblies; specialist territory."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "User-serviceable part",
+          "original": "User-serviceable part",
+          "meaning": "A filter, strainer, tray, bag, or seal designed by the manufacturer for safe routine removal and cleaning by the owner."
+        },
+        {
+          "term": "Gasket",
+          "original": "Door gasket / Bellows seal",
+          "meaning": "A shaped rubber ring or strip fitted around a door or cap to block water, heat, or warm air leaks."
+        },
+        {
+          "term": "Glazing",
+          "original": "Belt glazing",
+          "meaning": "A shiny, hardened rubber surface on a drive belt that loses grip and slips against a pulley."
+        },
+        {
+          "term": "Coin trap",
+          "original": "Drain pump filter / Coin trap",
+          "meaning": "The removable lower filter basket on a front-loading washer that stops buttons, coins, and hair reaching the pump."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Filters, seals, and belts wear out first because they protect motors, pumps, and heaters from grit, moisture, and daily friction.",
+    "Clean user-serviceable care items gently; never poke fine mesh with sharp metal tools that tear the screen.",
+    "Photograph the setup, hose routing, and exact part orientation before lifting or unscrewing any removable piece.",
+    "Scorch marks, burning odours, cabinet overheating, or oily rusty trails beneath a machine require a qualified technician."
+  ],
+  "exercise": {
+    "title": "Audit wear items and make a photo record on one appliance",
+    "steps": [
+      "Pick one unplugged, cool, dry household appliance such as a vacuum cleaner or a cold empty washing machine with its door open.",
+      "Without removing any panel held by screws, locate at least two user-serviceable wear items mentioned in the manual or visible outside—for example a dust filter, door gasket, lint screen, or lower service flap.",
+      "Take one wide photo showing the whole area and one clear close-up of each wear item, keeping the light even and avoiding flash glare.",
+      "Write a short three-line condition note stating whether each item looks clean and supple, dusty or coated, or flattened, cracked, or torn."
+    ],
+    "doneWhen": "You have clear before-photos and a brief written condition note for two visible wear items without forcing open any guarded casing.",
+    "safety": [
+      "Keep the appliance unplugged and in plain sight before touching doors, hoses, or dust containers.",
+      "Do not open rear metal panels, remove sealed covers, or pull heavy machines out from the wall alone.",
+      "Stop and keep the unit off if you notice cracked cord insulation, scorched plastic, or leaking oil."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why do filters, rubber seals, and belts usually need attention earlier than motors or pumps?",
+      "options": [
+        "They are made to be replaced after almost every wash because rubber breaks down fast",
+        "They sit right against the outer metal cabinet where damp room air corrodes them fast",
+        "They take daily grit, heat, flexing, and friction that would damage larger assemblies",
+        "They are thinner parts built to act mainly as spare trim around the heavier metal pump"
+      ],
+      "answer": 2,
+      "explanation": "Wear items absorb dirt, moisture, flexing, and mechanical friction every cycle specifically so motors, pumps, and heaters remain protected."
+    },
+    {
+      "id": "q2",
+      "question": "What is the most helpful thing to photograph before removing a worn washable filter or seal?",
+      "options": [
+        "Its seated position, clip orientation, and surrounding hose or gasket layout",
+        "Only the detached part sitting loose inside the sink after the water rinse",
+        "The room wall and tiled floor behind the appliance showing its mounting space",
+        "The front control panel indicators while a quick cold rinse cycle is running"
+      ],
+      "answer": 0,
+      "explanation": "Photographing the part while still seated captures tab orientation, clip placement, and hose routing so reassembly requires no guesswork."
+    },
+    {
+      "id": "q3",
+      "question": "While cleaning a fine mesh filter, why should you avoid poking stuck lint out with a needle or knife tip?",
+      "options": [
+        "Metal tips push stubborn soap residue deeper into the plastic frame moulding",
+        "Sharp needles scratch the glossy rim so the outer service cap stops clicking",
+        "Poking dry lint bends the plastic fins that separate coarse grit from hair",
+        "Small punctures tear the mesh and let hard debris reach the pump impeller"
+      ],
+      "answer": 3,
+      "explanation": "Even a tiny tear in a mesh screen allows coins, hairpins, or grit to bypass the filter and jam or damage the pump impeller behind it."
+    },
+    {
+      "id": "q4",
+      "question": "Which observation around a household appliance points beyond routine wear and calls for a qualified technician?",
+      "options": [
+        "Fine grey lint collecting evenly across the removable door screen after drying",
+        "Dark oily or rusty water streaks trailing beneath the back edge of the drum",
+        "A damp paper towel picking up soapy film from the lower fold of a rubber door seal",
+        "Light white dust gathering gently around the outside plastic intake grille"
+      ],
+      "answer": 1,
+      "explanation": "Oily or rusty water streaks beneath the drum indicate failing shaft seals or bearings—a deeper fault beyond ordinary filter and gasket care."
+    },
+    {
+      "id": "q5",
+      "question": "What does a healthy refrigerator or washer door gasket typically feel like during a gentle press check?",
+      "options": [
+        "Firm and stiff like rigid plastic so it never flattens under door pressure",
+        "Soft and slightly tacky along every corner so it sticks tightly to the steel",
+        "Supple and springy, rebounding smoothly with no cracks or flattened corners",
+        "Flat and compressed across the corners so the door latch needs less force"
+      ],
+      "answer": 2,
+      "explanation": "A sound rubber gasket stays flexible and springs back evenly around the whole perimeter to hold a reliable seal against water or warm air."
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "minutes": 11,
+  "recap": "In earlier lessons you practised keeping appliance plugs visibly disconnected before opening access flaps and saw how outer filters protect internal fans and motors. Gentle brushes and dry workspace habits keep fragile pleats and sensors undamaged.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A room air purifier quietly pulls household dust, pet hair, pollen, and cooking odours through stacked filter stages for hours every day. Knowing which outer screen is washable, which inner cartridges must be replaced dry, and how to clean the tiny dust-sensor vent keeps airflow strong without ruining expensive media.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Telling washable prefilters apart from disposable HEPA and carbon stages",
+      "body": "Most home air purifiers stack up to three distinct filter stages inside a clip-on front or side door. First sits the **prefilter**: a coarse plastic or nylon mesh designed to catch big hair clumps, lint, and visible fluff before they blind the finer stages behind it. Most mesh prefilters can be vacuumed gently or rinsed with plain cool water and completely air-dried before refitting.\n\nBehind the prefilter sit the **true/fine HEPA pleated filter** (white accordion-folded fibre sheet that traps microscopic dust and pollen) and the **activated carbon filter** (dark honeycomb or cloth layer that absorbs smoke and cooking odours). Never wash disposable HEPA or carbon cartridges unless the rating plate or manual explicitly stamps them washable—water swells delicate electrostatic fibres, turns packed carbon soggy and sour, and drops cleaning efficiency permanently."
+    },
+    {
+      "type": "order",
+      "heading": "Cleaning prefilters, dusting the sensor, and reseating filter seals",
+      "items": [
+        "Switch the purifier off and pull its plug completely out of the wall socket into plain sight before unlatching the intake cover.",
+        "Lift the mesh prefilter carefully over a bin or outdoor spot so dust clouds do not scatter, vacuum gently with a soft brush, or rinse cool and leave to air-dry completely.",
+        "Check disposable HEPA and carbon cartridges visually: if caked grey or saturated with cooking odour, replace using the exact model-matched filter from the manual (keep plastic shipping wrap completely removed).",
+        "Locate the tiny side door or slotted vent covering the optical dust sensor (shown in the manual) and swipe gently with a dry cotton swab followed by a light vacuum puff—never spray cleaner or liquid inside.",
+        "Check foam gasket strips around each filter frame and orient airflow arrows pointing inward toward the fan before snapping the cover firmly shut and resetting the reminder indicator per the handbook."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of dry hands sliding a dusty dark nylon mesh prefilter out from the front of an open unplugged white room air purifier on a dry wooden floor.",
+            "alt": "Hands removing a dusty washable mesh prefilter from an air purifier."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Side-by-side close view on a dry table comparing a dusty grey pleated white filter cartridge beside a clean new replacement cartridge, foam edge gaskets clearly intact.",
+            "alt": "Used dusty pleated HEPA filter next to a clean new replacement cartridge."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a dry hand holding a clean cotton swab gently dusting the narrow side optical sensor opening on the outer cabinet of an unplugged air purifier.",
+            "alt": "Dry cotton swab gently dusting an air purifier side sensor vent."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why filter orientation and foam edge seals matter",
+      "body": "Air always takes the easiest path. Every pleated HEPA and carbon frame carries a thin foam perimeter gasket and a directional arrow printed on the cardboard or plastic edge. If a cartridge goes in backward, upside down, or slightly skewed so one corner pinches, unfiltered room air slips around the gap straight into the fan—defeating the filter while leaving dust streaks inside the blower blades.\n\nWatch also for the classic brand-new purifier mistake: forgetting to peel off the thin clear plastic bag protecting fresh replacement cartridges. A bagged filter chokes airflow completely, makes the motor hum loudly, and achieves zero cleaning. Resetting the filter-timer light only clears the reminder clock; always inspect filter colour and room odour alongside the timer."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Vacuuming or rinsing only washable mesh prefilters and letting them dry completely before reassembly.",
+        "Checking plastic wrap is removed, airflow arrows point toward the fan, and foam gaskets sit flat.",
+        "Wiping the tiny side dust-sensor opening gently with a dry cotton swab during routine filter care."
+      ],
+      "bad": [
+        "Washing disposable pleated HEPA or carbon filters under the tap to stretch their replacement life.",
+        "Spraying scented disinfectant or aerosol cleaner into the intake grille or optical dust sensor bay.",
+        "Installing a brand-new replacement cartridge without removing its clear factory shipping sleeve."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Always unplug an air purifier before lifting the filter door—some models carry safety interlocks, yet never rely on a door switch alone while hands are near moving fan blades. If the purifier smells sharply of hot wiring, blows ozone-like odours unexpectedly, or shows frayed cord insulation, stop use immediately and consult a qualified technician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Layered filtration sequence inside a room air purifier",
+      "spec": {
+        "type": "section",
+        "direction": "left_to_right",
+        "layers": [
+          { "id": "pre", "label": "Washable mesh prefilter", "thickness": "thin" },
+          { "id": "carbon", "label": "Carbon odour cartridge", "thickness": "medium" },
+          { "id": "hepa", "label": "Pleated HEPA fine stage", "thickness": "thick" },
+          { "id": "fan", "label": "Fan and clean outlet", "thickness": "medium" }
+        ],
+        "notes": {
+          "pre": "Catches hair and large fluff; clean often and dry fully.",
+          "carbon": "Disposable odour stage; never soak in water.",
+          "hepa": "Disposable fine-particle pleats; match airflow arrow.",
+          "fan": "Draws filtered air cleanly with intact edge gaskets."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Prefilter",
+          "original": "Mesh prefilter",
+          "meaning": "The coarse outer screen trapping hair and large lint before air reaches finer disposable filter cartridges."
+        },
+        {
+          "term": "HEPA filter",
+          "original": "High-efficiency particulate air filter",
+          "meaning": "A densely pleated disposable fibre cartridge capturing tiny airborne dust, smoke, and pollen particles."
+        },
+        {
+          "term": "Activated carbon",
+          "original": "Activated carbon stage",
+          "meaning": "A dark porous media layer that absorbs household odours and volatile vapours; replace rather than wash."
+        },
+        {
+          "term": "Optical dust sensor",
+          "original": "PM optical sensor",
+          "meaning": "A small side light-beam window that reads airborne dust levels for auto mode; keep dry and gently dusted."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Wash only approved mesh prefilters and dry them fully; keep disposable HEPA and carbon stages strictly dry.",
+    "Always remove clear shipping bags from new filters and align airflow arrows and foam seals flat toward the fan.",
+    "Dust the small side optical sensor vent using a dry cotton swab—never spray liquid cleaners inside.",
+    "Resetting the filter timer light never cleans the filter; inspect real condition alongside room odours."
+  ],
+  "exercise": {
+    "title": "Identify filter stages and sensor access on an air purifier",
+    "steps": [
+      "Switch off a household air purifier (or examine one's handbook online/at home) and unplug the cord into plain sight.",
+      "Open the outer filter access cover gently and note the exact order of layers inside: outer mesh prefilter, carbon layer, and pleated fine cartridge.",
+      "Confirm whether each stage is marked washable or disposable, and check that foam edge gaskets and airflow arrows face the fan smoothly.",
+      "Locate the side dust-sensor opening, wipe only the outer dry vent rim lightly with a dry cotton swab, and close the cover cleanly until it clicks."
+    ],
+    "doneWhen": "You have identified every filter layer, verified gasket orientation and dry condition, and dusted the exterior sensor opening cleanly.",
+    "safety": [
+      "Keep the plug pulled out of the wall and visible before lifting any filter cover near a fan.",
+      "Wear a simple dust mask if heavy fine dust clouds loosen while opening neglected filters.",
+      "Do not spray water, perfume, or cleaning aerosols into the optical sensor window or fan grille."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which filter stage inside a typical household air purifier is meant to be washed under cool water and dried completely?",
+      "options": [
+        "The dark porous activated carbon tray designed for absorbing cooking odours",
+        "The white densely pleated fine HEPA cartridge holding static dust fibres",
+        "The small optical sensor glass lens behind the side ventilation opening",
+        "The coarse outer nylon mesh prefilter that catches hair and heavy lint"
+      ],
+      "answer": 3,
+      "explanation": "Only the outer coarse prefilter is typically washable; soaking HEPA or carbon cartridges damages their media and ruins airflow."
+    },
+    {
+      "id": "q2",
+      "question": "After replacing an old purifier cartridge with a brand-new one, the fan sounds strained and barely moves air. What common slip happens most?",
+      "options": [
+        "The outer plastic door latch stopped clicking against the safety switch arm",
+        "The new cartridge was fitted while still sealed inside its clear shipping bag",
+        "The side optical sensor vent needs wiping with a damp soapy cotton swab",
+        "The reminder clock light was not reset by holding the front power button"
+      ],
+      "answer": 1,
+      "explanation": "Forgetting to peel off the protective plastic bag blocks airflow entirely and makes the motor strain loudly."
+    },
+    {
+      "id": "q3",
+      "question": "Why must the thin foam perimeter gasket around a pleated HEPA cartridge sit flat and tight against the frame?",
+      "options": [
+        "It stops unfiltered dusty room air slipping past the edge into the fan",
+        "It softens vibration noise coming from the optical sensor side cover",
+        "It absorbs cooking moisture so the activated carbon layer stays fresh",
+        "It holds the removable front grille locked shut without side snap clips"
+      ],
+      "answer": 0,
+      "explanation": "Without an intact edge seal, room air bypasses the dense pleats and blows straight back out unfiltered."
+    },
+    {
+      "id": "q4",
+      "question": "How should you safely clean the tiny optical dust-sensor vent along the side of an air purifier?",
+      "options": [
+        "Mist gentle glass cleaner straight inside the slot then blow it dry quickly",
+        "Rinse the side window directly under a slow cold tap stream once unplugged",
+        "Swipe gently with a dry cotton swab and apply a light puff from a vacuum",
+        "Push a flat metal pin inside to clear packed dust from the dark lens rim"
+      ],
+      "answer": 2,
+      "explanation": "Dry cotton swabs and gentle vacuum suction clear dust films safely without clouding or shorting the optical sensor."
+    },
+    {
+      "id": "q5",
+      "question": "What does washing a disposable white pleated HEPA filter under warm tap water usually cause?",
+      "options": [
+        "It cleans the pleats slightly brighter and doubles future fan airflow speed",
+        "It turns the frame foam softer so it seals gaps much tighter than new",
+        "It neutralises trapped odours inside the pleats without needing air drying",
+        "It damages delicate fibres and drops particle-capture efficiency sharply"
+      ],
+      "answer": 3,
+      "explanation": "Water mats disposable pleated media and degrades its fine capture performance, creating sour damp odours and poor air flow."
+    }
+  ]
+}

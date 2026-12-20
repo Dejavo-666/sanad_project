@@ -1,0 +1,201 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned how to drain residual water safely, clean a washing machine coin trap, and seat its rubber O-ring flat without pliers. You also learned to read the rating plate's model and revision code so every manual and chart matches your exact machine.",
+  "objectiveBlocks": [1, 3],
+  "intro": "Opening a washing machine door to find grey soapy water still sitting inside the drum is one of the most common laundry problems. Before calling a technician or buying a pump, work through the drain path in order from the standpipe outside to the impeller blades inside—and cross-check the exact error code in your model's manual.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why drainage problems often start outside the machine",
+      "body": "When a washing machine stops with water inside, it rarely jumps straight to a dead control board. Gravity, hose kinks, lint jams, and household plumbing blockages account for most no-drain stops. A washer pump is designed only to lift water gently up to the maximum standpipe height given in the manual—never to overcome a crushed hose pressed flat behind the cabinet or a choked sink spigot.\n\nWork from the simplest visible point inward. Start outside at the corrugated drain hose curving up into the wall standpipe or under-sink spigot. A hose pushed too far down into a closed standpipe creates syphoning or traps water against silt; one pushed flat against the wall pinches off flow completely. Only after checking the outside route should you move inward to the lower coin trap and visible impeller blades."
+    },
+    {
+      "type": "order",
+      "heading": "Checking the hose route, standpipe, coin trap, and impeller in order",
+      "items": [
+        "Note any flashing light pattern or error code on the display before switching the machine off, then pull the wall plug into plain sight and close the water tap.",
+        "Look behind the machine (with help before moving heavy cabinets) to verify the corrugated drain hose runs in a smooth U-bend without kinks, twists, or flattening against the wall.",
+        "Check where the hose enters the wall standpipe or under-sink drain spigot—confirm the entry is not blocked by greasy lint paste and that the height matches the installation manual.",
+        "Slide a shallow tray and towel beneath the lower front flap, drain residual water gently via the emergency tube, unscrew the coin trap, and clear trapped coins, hairpins, or fabric tags.",
+        "Shine a small torch straight into the empty filter cavity to inspect the small pump impeller blades—spin them gently once with a fingertip or plastic rod to confirm smooth movement free of wrapped threads."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Rear side view of a washing machine showing a grey corrugated drain hose curving smoothly upward into a wall standpipe bracket without kinks or pinching, dry clean utility room wall.",
+            "alt": "Smooth un-kinked washing machine drain hose curving into a standpipe."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of an under-sink drain spigot connector with a washing machine grey drain hose firmly clamped on a dry white pipe fitting, clean cupboard interior.",
+            "alt": "Washing machine drain hose attached to an under-sink spigot."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view shining a small handheld torch into the clean open lower drain pump housing of an unplugged washing machine to show the small white plastic impeller blades.",
+            "alt": "Torch lighting the pump impeller blades inside a washer filter housing."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Testing the impeller feel and separating jams from failed pumps",
+      "body": "When you reach inside an unplugged, cooled filter cavity to spin the small impeller wheel, expect a slightly magnetic notched feel—many modern drain pumps use a permanent-magnet rotor that catches gently at each turn, then snaps slightly forward. What you must **never** feel is solid jamming against a rigid hairpin, gritty grinding, heavy sideways wobble, or wound threads locking the shaft.\n\nIf you remove a stuck coin or tangled bra wire and the impeller turns freely afterward, run an attended short drain-only or rinse-and-spin cycle while watching for leaks at the filter cap. If the machine still hums softly without moving water—and the standpipe, hose, and coin trap are all clear—the pump motor or its pressure-sensing air chamber may need a qualified technician rather than repeat resets."
+    },
+    {
+      "type": "text",
+      "heading": "Reading model error codes from the manual instead of guessing",
+      "body": "Washing machine fault codes are not universal across brands or even across revisions of the same brand. One maker's drainage alert may appear as a short letter-and-digit code while another blinks the rinse LED repeatedly. Search online or inside your saved PDF manual using the exact **model and factory revision code** from the rating plate.\n\nRead the manual's description carefully alongside what actually happened: did water fill normally and stall right before spinning, or did it refuse to pump out mid-rinse? Write down the code, the cycle stage, whether the hose and trap were clear, and whether the impeller felt notched-but-free or seized. Even when a technician visit is needed, that orderly note saves time and rules out repeat misdiagnosis."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Tracing from outside standpipe and hose curve inward to the coin trap and impeller with the plug visible.",
+        "Looking up fault codes strictly in the handbook matching the rating plate's model and revision code.",
+        "Checking the small impeller moves cleanly with a torch before assuming the pump motor burned out."
+      ],
+      "bad": [
+        "Tilting a full heavy washer backward on your own or opening rear panels while water sits inside.",
+        "Copying an error-code fix from a different brand forum post because the flashing letters look similar.",
+        "Re-running repeated spin cycles hoping a jammed humming drain pump will shake itself loose."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Standing water inside a failed washing machine adds substantial weight and shock risk. Keep the plug pulled out of the wall whenever reaching into the filter cavity or checking the drain hose, let hot wash water cool fully first, and stop if you smell hot electrical winding odour or trip the household breaker."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four-step order for diagnosing a washing machine that will not drain",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "code", "label": "Note exact fault code" },
+          { "id": "hose", "label": "Check hose and standpipe" },
+          { "id": "trap", "label": "Clear lower coin trap" },
+          { "id": "imp", "label": "Check impeller spins free" }
+        ],
+        "notes": {
+          "code": "Match against the exact rating-plate manual.",
+          "hose": "Eliminate kinks, pinching and clogged spigots.",
+          "trap": "Drain slowly over a tray before removing basket.",
+          "imp": "Remove wound threads; magnetic notch feel is normal."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Standpipe",
+          "original": "Drain standpipe",
+          "meaning": "The vertical household waste pipe behind a washing machine that holds the hooked end of the drain hose."
+        },
+        {
+          "term": "Drain spigot",
+          "original": "Under-sink hose spigot",
+          "meaning": "The tapered side branch on a sink trap where a washer drain hose clamps; grease and lint clog its narrow mouth."
+        },
+        {
+          "term": "Syphoning",
+          "original": "Back-syphoning / Self-syphoning",
+          "meaning": "Unwanted gravity draining when a hose sits pushed too low or tightly sealed inside a waste pipe."
+        },
+        {
+          "term": "Error code",
+          "original": "Fault / Error code",
+          "meaning": "A model-specific combination of letters, digits, or blinking lights pointing to the failing cycle stage."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Record any fault code first, unplug visibly, and work from the outside hose and standpipe inward to the coin trap and impeller.",
+    "Check that the drain hose forms a smooth un-kinked curve and sits at the height shown in the installation handbook.",
+    "A notched magnetic feel when turning a clean pump impeller by hand is normal; wound thread or grit jams are not.",
+    "Match flashing lights and codes only to the manual for your exact rating-plate model and revision."
+  ],
+  "exercise": {
+    "title": "Trace a washer drain path and check your model code reference",
+    "steps": [
+      "Wait until a household washing machine is cold, empty, and switched off, with its plug visibly disconnected.",
+      "Trace the grey corrugated drain hose externally from the rear cabinet corner to its standpipe or under-sink spigot (without dragging the heavy machine out alone) and note any sharp bends or crushed spots.",
+      "Confirm where the installation manual sits and look up one drainage-related error code for that exact model family—writing down what the handbook checks first.",
+      "Explain aloud in two sentences why you check the hose route and coin trap before ordering a replacement drain pump."
+    ],
+    "doneWhen": "You have visually checked the accessible drain hose path, found one model-matched drainage error code, and explained the check order.",
+    "safety": [
+      "Keep the washer visibly unplugged and cooled down before leaning near hoses or the lower filter door.",
+      "Never pull a full heavy machine away from the wall on your own or reach behind open live socket areas.",
+      "Stop immediately and call a qualified technician if burning odours or repeated breaker trips occur."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A washing machine finishes mid-rinse with soapy water trapped inside. Which check comes first after noting the code and unplugging?",
+      "options": [
+        "Inspect the outside drain hose route, kinks, and standpipe or spigot mouth",
+        "Lift the top lid panel and measure resistance across the main control board",
+        "Order a replacement drain pump motor matching the cabinet colour and age",
+        "Pour concentrated drain gel straight down into the empty soap dispenser drawer"
+      ],
+      "answer": 0,
+      "explanation": "Checking visible external blockages such as kinked hoses or clogged sink spigots is quickest, safest, and rules out most drainage stops first."
+    },
+    {
+      "id": "q2",
+      "question": "While turning a clean unplugged washer's pump impeller gently by hand, you feel slight rhythmic magnetic catches. What does this usually mean?",
+      "options": [
+        "Small sand grains remain wedged deep behind the rubber O-ring groove",
+        "The plastic blades are warped out of round and scraping the outer lip",
+        "That gentle notched pull is normal behaviour for a permanent-magnet pump",
+        "The rear drive belt slipped off its pulley during the last fast spin"
+      ],
+      "answer": 2,
+      "explanation": "Most washer drain pumps use magnetic rotors that naturally cog or notch slightly when rotated slowly by hand—provided nothing jams or grinds."
+    },
+    {
+      "id": "q3",
+      "question": "Why must you look up a flashing error code strictly in the manual matching your rating plate instead of a general online chart?",
+      "options": [
+        "Generic charts omit the warranty claim phone lines needed to buy parts",
+        "Different brands and revisions assign the same code to different faults",
+        "Online charts always list high-voltage test steps banned for homeowners",
+        "Flashing LED lights change colour randomly after the first wash year"
+      ],
+      "answer": 1,
+      "explanation": "Error codes are manufacturer- and revision-specific, so copying a fix from another brand or model frequently misdiagnoses the true fault."
+    },
+    {
+      "id": "q4",
+      "question": "What problem happens when a washer drain hose is pushed too deeply and sealed tightly inside a vertical waste pipe?",
+      "options": [
+        "Clean cold fill water backs straight through the soap tray onto the lid",
+        "The lower front door lock engages early before washing even commences",
+        "Hot drum steam softens the rear corrugated plastic tubing into creases",
+        "Unwanted syphoning pulls wash water out too early or disrupts draining"
+      ],
+      "answer": 3,
+      "explanation": "Drain hoses need the proper standpipe depth and an air gap to prevent self-syphoning during fill cycles and smooth pumping afterward."
+    },
+    {
+      "id": "q5",
+      "question": "The hose, spigot, coin trap, and impeller are all spotless and turn freely, yet the pump still hums without moving water. What is next?",
+      "options": [
+        "Repeat the fast spin programme three times to shake internal bubbles free",
+        "Wedge a plastic rod behind the impeller blades to boost starting torque",
+        "Record your checks and call a qualified technician for pump or sensor service",
+        "Raise the drain hose end sharply higher up along the rear tiled wall"
+      ],
+      "answer": 2,
+      "explanation": "Once external hose blocks, coin jams, and impeller binding are cleared, a humming non-pumping washer needs professional testing."
+    }
+  ]
+}

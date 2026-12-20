@@ -1,0 +1,201 @@
+{
+  "minutes": 14,
+  "recap": "Earlier you practised inspecting small appliance power cords, strain reliefs, and plug pins visually while keeping motor bases completely dry. You also learned how hard-water limescale slows heating and trips thermal shut-offs inside kettles and coffee makers.",
+  "objectiveBlocks": [0, 2],
+  "intro": "When a blender refuses to spin, a toaster pops back up early, or a coffee maker stops dripping mid-brew, the cause is often a simple external interlock, jammed coupler, scale plug, or tripped thermal reset—rather than a ruined motor. Calm external checks sort easy fixes from units that should be retired or serviced.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Safe external checks for interlocks, couplers, scale, and resets",
+      "body": "Start every small-appliance check with the plug lying visibly disconnected on a dry counter and the body completely cool. Check **four common culprits** before deciding a unit is dead:\n\n1. **Lid and jar interlocks**: Blenders, food processors, and drip coffee makers hide tiny plastic pins inside the rim that must click completely home to close a safety switch. Even a tilted lid or dried smoothie crust inside the tab slot stops the motor from responding.\n2. **Jammed drive couplers**: Thick frozen ingredients or dropped nuts can jam a blender blade hub. Remove the jar first to confirm the blade spins gently when nudged from safe outer surfaces—never touch sharp blades directly with bare fingers—and inspect the rubber coupler teeth for rounding or fine black dust.\n3. **Scale plugs in coffee makers**: Slow spitting steam and weak drips almost always trace back to chalky limescale narrowing the tiny boiler tube or one-way valve.\n4. **Manual thermal resets**: Heavy blenders and some countertop warmers carry a small recessed underside reset button that trips on overload. Let the motor cool down fully, reduce load size, and consult the manual before pressing it once—never tape or force a repeat trip."
+    },
+    {
+      "type": "order",
+      "heading": "Step-by-step triage for a silent or struggling small appliance",
+      "items": [
+        "Switch off, wait for heat and motion to settle, and pull the power plug into plain sight right beside the appliance.",
+        "Confirm the wall socket itself works normally using a simple known-good lamp, then inspect the appliance cord, flexible strain relief, and plug pins for damage.",
+        "Check external mechanical parts cleanly: reseat a blender jug until the lid interlock clicks, empty stuck toaster crumbs safely once cold, or inspect a coffee tank valve for scale flakes.",
+        "Look underneath the dry base for any documented overload reset button—never poke screwdrivers into cooling slots—and clear any crusted residue off external mounting tabs.",
+        "If the unit trips twice, leaks underneath, smells sharply of burnt varnish, or has a cracked jar or frayed lead, stop immediately and retire or refer it to a qualified service shop."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of the rubber toothed drive coupler on top of an unplugged dry blender base beside an empty glass jar, bright even kitchen light.",
+            "alt": "Visual check of a blender rubber drive coupler on an unplugged base."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of dry hands aligning the plastic lid lock tab and handle interlock on an empty unplugged kitchen blender jug resting on a dry counter.",
+            "alt": "Aligning a blender lid interlock tab cleanly with the plug visible."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close angled view of the flat dry underside of an unplugged heavy blender base showing a small clean recessed thermal reset button beside rubber feet.",
+            "alt": "Underside recessed overload reset button on an unplugged blender base."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Knowing when to retire or professionally service a small unit",
+      "body": "Small kitchen appliances are rarely forgiving once liquid reaches live bases or housings crack. Decide **stop and retire (or refer to a professional)** immediately whenever you notice:\n\n- **Leaking carafes or base drips**: Water trickling underneath a coffee maker or kettle base risks shock and corrodes internal switches rapidly.\n- **Cracked blade jars or loose blade assemblies**: High-speed spinning blades inside a hairline-cracked plastic or glass jug can shatter forcefully.\n- **Sharp burnt insulation or fishy electrical smell**: Dark smoke, repeated breaker trips, or warm scorched plugs point to failing windings or switch contacts.\n- **Toaster lever refusing to stay down or glowing uneven wires**: Internal toaster latches sit directly beside bare mains heating elements and must never be pried open at home."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking wall-outlet power, cord condition, lid interlock seating, and removable scale traps while unplugged.",
+        "Letting an overloaded blender motor cool down fully before trying a single documented reset press.",
+        "Retiring or servicing any unit with a leaking base, cracked jar, frayed cord, or repeated burning odour."
+      ],
+      "bad": [
+        "Holding down a stuck safety interlock pin with a toothpick so a blender runs with its lid off.",
+        "Pressing a recessed overload reset button repeatedly every minute to finish blending thick ice.",
+        "Opening the bottom screws of a leaking coffee maker or toaster to solder loose internal wires."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never bypass a blender lid interlock switch, never reach into blade clearances while plugged in, and never open toaster, kettle, or coffee maker electrical bases at home. Sharp high-speed blades, scalding water, and bare mains wires make internal DIY repairs unsafe—stop and recycle or use a qualified repair shop."
+    },
+    {
+      "type": "diagram",
+      "heading": "External fault-finding path for small kitchen appliances",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "sock", "label": "Socket, cord and plug", "kind": "source" },
+          { "id": "lock", "label": "Lid interlock and tray", "kind": "control" },
+          { "id": "load", "label": "Jam, scale or reset", "kind": "part" },
+          { "id": "stop", "label": "Retire or tech shop", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "sock", "to": "lock", "kind": "signal" },
+          { "from": "lock", "to": "load", "kind": "signal" },
+          { "from": "load", "to": "stop", "kind": "signal" }
+        ],
+        "notes": {
+          "lock": "Never bypass or jam safety interlock pins.",
+          "load": "Descale or let overload cool before one reset.",
+          "stop": "Leaks, cracks or burnt smell end home use."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Lid interlock",
+          "original": "Safety lid interlock switch",
+          "meaning": "A small moulded tab and hidden switch stopping blenders or processors from spinning unless closed properly."
+        },
+        {
+          "term": "Overload reset",
+          "original": "Manual thermal reset button",
+          "meaning": "A recessed base button that pops out when a motor overheats; press once only after cooling completely."
+        },
+        {
+          "term": "Carafe leak",
+          "original": "Water reservoir / Carafe drip",
+          "meaning": "Seepage beneath a coffee maker or kettle base posing shock and switch-corrosion hazards."
+        },
+        {
+          "term": "Hairline crack",
+          "original": "Stress fracture in blade jar",
+          "meaning": "A thin split in a blender jug wall that can burst outward under spinning blade load and must be retired."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Check socket power, cord condition, lid interlock seating, crumb trays, and scale plugs before calling a small appliance dead.",
+    "Never jam or bypass lid interlock tabs, and let overloaded motors cool fully before trying one manual reset.",
+    "Black rubber dust or smooth rounded coupler teeth show mechanical jamming rather than a dead motor.",
+    "Leaking bases, hairline-cracked blade jars, sharp burning smells, or toaster latch faults mean retiring or professional service."
+  ],
+  "exercise": {
+    "title": "Walk through a dry external triage check on a small appliance",
+    "steps": [
+      "Choose one cool, dry small kitchen appliance (such as a blender or drip coffee maker) with its plug sitting visibly outside the socket.",
+      "Examine the cord, flexible handle boot, and plug pins visually, then check whether any lid tab, jar latch, or water tank seats squarely into its safety slot.",
+      "Look along the base rim and underside (without removing screws) to note whether any removable tray, drain slot, or documented reset button exists.",
+      "Write down two clear conditions (such as a leaking base or hairline-cracked jar) that tell you to stop using the appliance immediately instead of attempting a fix."
+    ],
+    "doneWhen": "You have traced external power, cord, interlock, and base checkpoints safely and listed two immediate stop-and-retire conditions.",
+    "safety": [
+      "Observation and seating check only: keep plugs completely disconnected and never remove base casing screws.",
+      "Keep fingers away from sharp blender blades inside jars, and do not insert cutlery into toaster openings.",
+      "Never bypass safety interlocks or restart a unit that smells burnt or drips underneath."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A blender shows zero response even though the wall socket works and the cord looks spotless. Which simple check comes next?",
+      "options": [
+        "Hold the lid interlock pin down with a wooden toothpick",
+        "Check the jug and lid tab click firmly in the safety slot",
+        "Remove underside base screws to tighten internal switches",
+        "Press the recessed reset button five times while plugged in"
+      ],
+      "answer": 1,
+      "explanation": "A slightly tilted lid, crusted smoothie film, or unseated jar prevents the safety interlock closing so the motor stays dead."
+    },
+    {
+      "id": "q2",
+      "question": "Fine black rubber dust appears around the top hub of a blender base after grinding frozen fruit. What does this clue suggest?",
+      "options": [
+        "Frozen fruit jammed the blade and wore out the coupler teeth",
+        "Motor bearings melted out oil that travelled straight upward",
+        "A damp sponge weakened the glossy plastic seal by the switch",
+        "Room static pulled dark counter grit into the cooling vents"
+      ],
+      "answer": 0,
+      "explanation": "Black rubber shavings around the hub usually mean a jammed blade stripped teeth off the protective rubber drive coupler."
+    },
+    {
+      "id": "q3",
+      "question": "When a heavy blender trips its underside manual overload reset button, what should happen before pressing it back in?",
+      "options": [
+        "Unplug visibly, let the motor cool fully, and lighten the jar contents",
+        "Spritz cold tap water across the underside base vents to chill faster",
+        "Tape the reset button flat downward so it stops tripping mid-smoothie",
+        "Run the pulse button briefly on maximum speed to shake trapped ice free"
+      ],
+      "answer": 0,
+      "explanation": "Resetting a hot overloaded motor immediately causes repeat tripping or winding damage; cool and reduce load first."
+    },
+    {
+      "id": "q4",
+      "question": "Which small kitchen appliance problem is unsafe to keep using even if the motor still spins normally?",
+      "options": [
+        "Mild chalky mineral spots sitting along the rim of a stainless lid",
+        "Light coffee stains inside a removable reusable mesh basket holder",
+        "A thin hairline crack spreading across the clear blender blade jar wall",
+        "A few dry crumbs resting inside the pull-out metal toaster bottom tray"
+      ],
+      "answer": 2,
+      "explanation": "A cracked blade jar faces vibration and liquid impact stress and can shatter during blending, creating sharp flying debris."
+    },
+    {
+      "id": "q5",
+      "question": "Why should a homeowner never pry open a toaster casing when the toast latch stops staying down?",
+      "options": [
+        "Removing the crumb tray screws voids the kettle base matching warranty",
+        "Spring hinges drop straight out and seal the top slot permanently shut",
+        "Opening releases pressurised heating gas sealed inside the metal walls",
+        "Internal latches sit beside bare live heating ribbons and sharp edges"
+      ],
+      "answer": 3,
+      "explanation": "Toasters carry exposed bare mains heating wires and sensitive springs right inside the shell, making home teardown dangerous."
+    }
+  ]
+}

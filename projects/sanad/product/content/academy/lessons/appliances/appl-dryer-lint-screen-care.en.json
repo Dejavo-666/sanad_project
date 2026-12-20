@@ -1,0 +1,202 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you practised unplugging appliances so the cord stays in plain sight and waiting for hot elements to cool fully before opening service flaps. You also learned why outer filters and screens clog first and why gentle tools protect fine mesh.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Every load of laundry sheds fine fabric fibres that quickly weave into a thick felt mat inside a tumble dryer. When lint blocks the door screen or coats a slide-out condenser box, drying stretches far longer, energy waste climbs, and internal temperatures rise dangerously. Consistent, calm cleaning keeps airflow open and lowers fire risk.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Where lint collects across vented and condenser dryers",
+      "body": "Tumble dryers come in two common styles for routine owner care: vented dryers (which push moist warm air outdoors through a flexible duct) and condenser or heat-pump dryers (which cool damp air internally through a removable heat-exchanger box and collect water in a drawer). Both styles rely on a removable door lint screen positioned right inside the drum opening or door glass rim.\n\nLint does not stay politely on top of the screen mesh. Fine dust slips around the edges into the narrow filter slot channel, collects along the rubber door gasket, and packs tightly onto the front fins of a slide-out condenser drawer (located behind a lower front kickplate door). Notice also that fabric softener sheets and heavy liquid softeners leave an invisible waxy coating on fine nylon screens. Even a screen that looks clean can hold back air if water beads up on the mesh instead of passing straight through."
+    },
+    {
+      "type": "order",
+      "heading": "Cleaning the door lint screen, rim slot, and condenser drawer",
+      "items": [
+        "Wait until the cycle finishes and the drum cools down, then unplug the dryer into plain sight; empty any removable water tank into the sink.",
+        "Slide the door lint screen straight upward, peel off the matted fluff gently with dry fingers or a soft brush, and hold it under cool running water only if waxy softener film blocks airflow—air-drying completely afterward.",
+        "Reach gently into the narrow rim slot with a vacuum crevice nozzle or soft bottle brush to pull out compacted fibres sitting beneath the screen seat.",
+        "On condenser models, unclip the lower front access door, release the locking levers shown in the manual, slide the condenser box slowly straight out onto a towel, and rinse the fins gently at the sink with lukewarm water (never a stiff jet or sharp tool).",
+        "Shake excess water off outside the housing, check the lower seal rim is lint-free, let every rinsed part dry fully where specified, and click each cover home cleanly before reconnecting power."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a dry hand lifting a rectangular plastic tumble dryer lint screen from the open door frame, soft grey felt lint mat visible on the fine mesh, bright calm laundry room light.",
+            "alt": "Hand lifting a lint-coated mesh screen from a dryer door slot."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close angled view of a narrow vacuum crevice nozzle gently vacuuming loose grey lint from the slot inside a cool unplugged tumble dryer door opening.",
+            "alt": "Vacuum crevice nozzle clearing lint from a dryer screen slot."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a removable metal-fin condenser drawer pulled out from the lower front bay of an unplugged dryer onto a light folded towel on a dry tiled floor.",
+            "alt": "Slide-out dryer condenser box resting on a towel during cleaning."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Signs that airflow restriction needs professional vent service",
+      "body": "Routine owner care handles screens, water drawers, door seals, and removable condenser boxes—plus checking externally that a flexible outdoor exhaust hose behind a vented dryer is not crushed, kinked, or plugged by a bird guard full of fluff. On heat-pump models whose condenser fins stay permanently fixed inside, follow the manual strictly: brush gently using only the soft attachment supplied, because bent aluminium fins stop airflow permanently.\n\nWatch for clear warning signs that lint has moved deeper into internal housings or long building ducts where owners should not open panels: clothes still damp after a normal timed cycle, unusually hot metal top or side panels, a muggy damp smell lingering in the laundry room, or visible scorch discoloration. Deep duct runs, internal blower housings, rear lint cavities, and over-temperature thermal switches belong to qualified technicians or professional duct cleaners."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Clearing the door lint screen after every drying load and checking the narrow slot underneath periodically.",
+        "Testing the rinsed screen with a light water drop occasionally to spot invisible fabric-softener film.",
+        "Stopping immediately and calling a technician if the cabinet feels unusually hot or smells lightly burnt."
+      ],
+      "bad": [
+        "Skipping lint cleaning until clothes stop drying or running the dryer with the screen removed temporarily.",
+        "Poking metal coat hangers, screwdrivers, or knives down the filter chute or between fragile condenser fins.",
+        "Ignoring crushed foil exhaust ducts behind a vented dryer or continuing to run cycles after damp odour starts."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Accumulated lint inside a tumble dryer is a real household fire hazard. Never operate a dryer without its lint screen seated properly, never dry items stained with cooking oils, solvents, or waxes, and stop at once if you smell burning, see dark discolouration, or feel abnormal heat on the outside cabinet. Unplug and call a qualified appliance technician before running it again."
+    },
+    {
+      "type": "diagram",
+      "heading": "Dryer airflow path where lint accumulates first",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "drum", "label": "Warm wet drum air", "kind": "source" },
+          { "id": "screen", "label": "Door lint screen", "kind": "part" },
+          { "id": "slot", "label": "Rim filter chute", "kind": "part" },
+          { "id": "cond", "label": "Condenser or duct", "kind": "part" },
+          { "id": "exit", "label": "Safe air or water out", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "drum", "to": "screen", "kind": "air" },
+          { "from": "screen", "to": "slot", "kind": "air" },
+          { "from": "slot", "to": "cond", "kind": "air" },
+          { "from": "cond", "to": "exit", "kind": "air" }
+        ],
+        "notes": {
+          "screen": "Clean gently after every single drying load.",
+          "cond": "Rinse removable box; never bend thin fixed fins."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Lint screen",
+          "original": "Lint filter / Lint screen",
+          "meaning": "The removable fine-mesh cassette inside a dryer door opening that traps shed fabric fibres before they reach fans or ducts."
+        },
+        {
+          "term": "Condenser drawer",
+          "original": "Condenser heat-exchanger box",
+          "meaning": "A slide-out finned block inside a condenser dryer that cools damp air so moisture drains into the tank."
+        },
+        {
+          "term": "Softener film",
+          "original": "Waxy fabric-softener coating",
+          "meaning": "An invisible residue from dryer sheets or liquid softeners that seals mesh pores and restricts airflow."
+        },
+        {
+          "term": "Exhaust duct",
+          "original": "Vented exhaust hose",
+          "meaning": "The rear tube on a vented dryer carrying hot humid air outdoors; crushes and kinks trap lint dangerously."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Clean the door lint screen gently after every load and clear the hidden chute beneath it periodically.",
+    "Check occasionally whether water beads on the mesh—waxy fabric-softener residue restricts airflow even on a tidy screen.",
+    "Rinse removable condenser drawers gently with lukewarm water and never scrape fixed aluminium fins with hard tools.",
+    "Damp laundry after normal runs, hot cabinets, muggy smells, or burning odours call for professional duct or dryer inspection."
+  ],
+  "exercise": {
+    "title": "Inspect a dryer lint path and identify its type",
+    "steps": [
+      "Wait until a household tumble dryer is cold and idle, switch it off, and unplug the cord into plain sight (or inspect the manual if built in).",
+      "Check the rating plate or lower front flap to note whether the unit is vented, removable-condenser, or fixed heat-pump style.",
+      "Lift out the door lint screen, peel off visible fluff into a bin, and shine a torch down the empty rim slot to spot any compacted lint along the sides.",
+      "On a condenser unit, observe where the lower access latch sits; then explain in two written lines which two signs would mean stopping use and calling a technician for deeper duct cleaning."
+    ],
+    "doneWhen": "You have identified the dryer type, cleared the door lint screen cleanly, checked the chute with a torch, and listed warning signs needing specialist service.",
+    "safety": [
+      "Always keep the dryer cool and visibly unplugged before reaching into the screen slot or lower access bay.",
+      "Never reach past fixed guards or scrape thin metal condenser fins with knives, forks, or wire brushes.",
+      "Do not restart any dryer whose screen is torn, missing, or wet, or if burning odours or abnormal cabinet heat occurred."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A tumble dryer door screen looks tidy after brushing off loose fluff, yet water droplets bead on top instead of running through. What causes this?",
+      "options": [
+        "Cool laundry air briefly condenses water bubbles across the open mesh holes",
+        "Waxy residue from fabric softener has glazed over the fine nylon mesh pores",
+        "Static electricity builds inside the plastic rim and pushes tap water upward",
+        "Heat-pump pressure permanently fuses narrow screen gaps during fast cycles"
+      ],
+      "answer": 1,
+      "explanation": "Dryer sheets and softeners leave an invisible waxy coating that clogs mesh pores and chokes airflow even when no fluff is visible."
+    },
+    {
+      "id": "q2",
+      "question": "Why should you never run a tumble dryer briefly while its removable lint screen is drying on the counter?",
+      "options": [
+        "Wet clothes tumble faster and pull the rubber door gasket slightly off its lip",
+        "The empty slot stops the front door switch registering that the latch is shut",
+        "Loose lint enters the fan housing and heater path, raising fire risk sharply",
+        "Cold room air pours backward down the empty slot and floods the water tank"
+      ],
+      "answer": 2,
+      "explanation": "Without the lint screen in place, flammable fibres blow directly past the fan and heating elements or pack inside exhaust ducts."
+    },
+    {
+      "id": "q3",
+      "question": "What is the safest way to clear compacted fluff from the delicate fins of a removable condenser box?",
+      "options": [
+        "Push a narrow flat screwdriver gently between rows to slide damp fibres free",
+        "Slide a stiff wire brush diagonally across the metal strips to strip grey mats",
+        "Soak the box in hot bleach solution overnight before tapping it on the floor",
+        "Rinse gently with lukewarm tap water at the sink and let excess water drain off"
+      ],
+      "answer": 3,
+      "explanation": "Gentle lukewarm rinsing lifts lint cleanly from delicate aluminium fins without bending them or damaging the seals."
+    },
+    {
+      "id": "q4",
+      "question": "Which symptom after routine screen and drawer cleaning indicates a deeper duct or internal fault needing a specialist?",
+      "options": [
+        "Laundry stays damp and the metal outer cabinet feels unusually hot after a cycle",
+        "A thin layer of soft grey fluff collects across the clean screen after drying towels",
+        "The removable water drawer fills partly with clear condensation after heavy loads",
+        "The warm exhaust air outside feels slightly humid during the first drying minutes"
+      ],
+      "answer": 0,
+      "explanation": "Persistent damp laundry paired with an abnormally hot cabinet points to restricted internal airflow or blocked building ducts."
+    },
+    {
+      "id": "q5",
+      "question": "Where does fine lint most commonly hide right beside the main door screen during ordinary use?",
+      "options": [
+        "Inside the sealed motor windings buried behind the rear steel bearing plate",
+        "Along the narrow rim chute below the screen seat and rubber door gasket lip",
+        "Sealed directly inside the removable clean water tank behind the top panel",
+        "Baked onto the smooth glass window high above the rotating metal drum blades"
+      ],
+      "answer": 1,
+      "explanation": "Lint slips past the screen edge into the recessed chute and gathers in the door gasket fold, restricting airflow even when the screen is wiped."
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "In the safe-isolation lesson you learned that switching off a front control leaves mains circuits live until power is truly isolated, and that sealed refrigeration systems hold pressurised refrigerant that beginners must never open. You also learned to wait for fans and blades to stop fully before cleaning.",
+  "objectiveBlocks": [1, 2],
+  "intro": "A wall-mounted split air conditioner pulls dusty warm room air through an indoor head unit, cools it across metal fins, and sends condensate water silently out through a narrow drain hose. Cleaning the removable indoor mesh filters and spotting early condensate drain blocks keeps cooling fresh—while leaving sealed refrigerant, electrical wiring, and outdoor high-work strictly to certified technicians.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why indoor mesh filters and dry reinstallation keep AC airflow strong",
+      "body": "Lift the smooth front plastic panel of a split AC indoor unit and you will immediately see one or two curved mesh screens sitting right over the cooling fins. Every hour the unit cools, household dust, pet hair, and kitchen mist coat those fine grids.\n\nA matted filter chokes room airflow. The indoor unit blows weakly, electricity consumption climbs, moisture freezes onto the cold indoor coil behind the mesh, and later melts into sudden drips down the bedroom wall. Keeping those washable mesh screens clean—and letting them dry completely away from strong direct sun or heat guns so plastic frames do not warp—protects airflow and coil cleanliness all summer."
+    },
+    {
+      "type": "order",
+      "heading": "Removing, rinsing, drying, and refitting indoor AC mesh filters",
+      "items": [
+        "Switch the air conditioner off using the remote, wait for louvres to close and the fan to stop completely, then switch off the dedicated wall isolator switch within safe floor reach.",
+        "Stand firmly on a stable low step stool only if comfortable and steady—never lean from furniture—and lift the front plastic cover cleanly by its side finger notches until it rests open.",
+        "Slide each curved mesh filter gently upward slightly to unhook its lower tabs, draw it straight down, and carry both screens to the sink without shaking dust clouds across the room.",
+        "Vacuum heavy dry fluff lightly first, then rinse from the clean inner side outward using cool or lukewarm tap water and a soft brush if greasy—never hot water or harsh solvents.",
+        "Shake droplets clear gently and lay the screens flat in a breezy shaded spot until completely dry before sliding each filter squarely into its guide rails and snapping the front panel shut."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of a clean wall-mounted white split air conditioner indoor unit with its front cover hinged gently open, revealing two curved grey dust-coated mesh filters inside.",
+            "alt": "Open front cover of a split AC indoor unit showing removable mesh filters."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of gloved hands rinsing a curved plastic AC mesh filter under gentle cool running water from the back side over a clean kitchen sink.",
+            "alt": "Rinsing a removable split AC mesh filter gently under cool tap water."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view of two clean freshly washed curved split AC mesh filters resting flat on a folded light towel in gentle indoor shade to air-dry completely.",
+            "alt": "Clean AC mesh filters laid flat in the shade to air-dry fully."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Spotting blocked condensate drains versus sealed-system technician faults",
+      "body": "Inside the indoor head, cool fins pull humid moisture straight out of room air—much like droplets beading on a cold glass. That water collects inside a thin hidden drip pan beneath the fins and drains gently downhill through a corrugated white hose to an outdoor discharge or floor drain.\n\nWatch for three clear owner-visible signs of a **condensate drain blockage**: water trickling steadily down the indoor wall underneath the casing, gurgling sounds inside the unit right after cooling starts, or the outdoor open drip-hose tip remaining bone dry during humid weather despite running cool. You can check gently from ground level that the outdoor hose tip is not squashed flat, kinked upward, or plugged at its mouth by mud or insect nests.\n\nKnow where owner responsibility stops cleanly. Never remove the indoor electrical terminal cover, never spray foaming cleaner directly over electronics or fan motors, never climb ladders or lean out windows to reach an outdoor condenser box, and never touch copper refrigerant pipes or valves. Frosted copper lines outside, warm air blowing despite spotless filters, buzzing relays, or tripped breakers belong strictly to a certified air conditioning technician."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Isolating at the reachable wall switch before lifting the front flap and rinsing mesh screens gently.",
+        "Air-drying AC mesh filters completely in the shade so frames stay flat and damp dust cannot pack the coil.",
+        "Observing the outdoor drain-hose exit safely from ground level and calling technicians for icing or warm air."
+      ],
+      "bad": [
+        "Reinstalling wet dripping mesh filters straight back in front of the live evaporator fan and coils.",
+        "Spraying heavy bleach or bathroom foam into the indoor cooling fins or electrical side compartment.",
+        "Leaning out a balcony railing or climbing high ladders to inspect refrigerant pipes on the outdoor unit."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Split air conditioners combine fixed mains electricity, pressurised refrigerant lines, and often dangerous outdoor mounting heights. Never open the electrical wiring bay, never touch copper service valves or flare nuts, and never climb ladders or reach outside windows toward an outdoor unit. Call a licensed HVAC technician for refrigerant, wiring, fan-motor, or persistent drain-pan faults."
+    },
+    {
+      "type": "diagram",
+      "heading": "Airflow and condensate water boundaries in a split AC indoor unit",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "mesh", "label": "Washable mesh filters", "kind": "part" },
+          { "id": "fin", "label": "Cold finned coil", "kind": "part" },
+          { "id": "pan", "label": "Drain pan and hose", "kind": "part" },
+          { "id": "tech", "label": "Sealed pipes and wiring", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "mesh", "to": "fin", "kind": "air" },
+          { "from": "fin", "to": "pan", "kind": "water" },
+          { "from": "pan", "to": "tech", "kind": "signal" }
+        ],
+        "notes": {
+          "mesh": "Owner removes, rinses cool, and dries in shade.",
+          "pan": "Check open hose tip from ground level only.",
+          "tech": "Refrigerant and electrical bay: specialist only."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Evaporator coil",
+          "original": "Indoor evaporator coil",
+          "meaning": "The bank of cold metal fins behind the indoor AC mesh filters that cools room air and condenses humidity."
+        },
+        {
+          "term": "Condensate hose",
+          "original": "Condensate drain hose",
+          "meaning": "The downhill flexible drain tube carrying harmless collected room humidity out from the indoor drip pan."
+        },
+        {
+          "term": "Isolator switch",
+          "original": "Dedicated AC wall isolator",
+          "meaning": "The heavy-duty fixed wall switch near the unit used to shut power off before routine filter access."
+        },
+        {
+          "term": "Flare valves",
+          "original": "Refrigerant service valves",
+          "meaning": "Sealed brass pipe valves on the outdoor unit carrying pressurised refrigerant; specialist-only equipment."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Switch off via the remote and reachable wall isolator before opening the indoor flap to remove mesh filters.",
+    "Rinse curved mesh screens from the clean side outward with cool water and air-dry fully in the shade—no heat guns.",
+    "Indoor wall drips, gurgling, or a dry outdoor drain tip on humid days point to a blocked condensate hose.",
+    "Never touch refrigerant pipes, wiring bays, or outdoor high-mounted units—hand those faults to licensed technicians."
+  ],
+  "exercise": {
+    "title": "Observe indoor AC filter access and ground-level drain boundaries",
+    "steps": [
+      "From safe floor level without climbing onto furniture or touching electrical covers, locate a split AC indoor unit's front flap release and its nearby wall isolator switch.",
+      "Explain aloud in two sentences why rinsed mesh filters must dry completely in the shade rather than in direct hot sun or while still dripping wet.",
+      "Look from safe ground level or window view (without leaning out) to see where the white condensate drain hose exits and confirm whether its path slopes downhill smoothly.",
+      "Write down two clear symptoms (such as indoor wall dripping or frosted copper pipework outside) that belong to a licensed HVAC technician."
+    ],
+    "doneWhen": "You have identified the isolator switch and filter access safely from ground level, checked visible drain slope, and listed specialist warning signs.",
+    "safety": [
+      "Observation and explanation only: do not climb ladders, reach past window rails, or unscrew electrical side panels.",
+      "Leave all outdoor condenser units, copper tubes, and brass service valves completely untouched.",
+      "If you notice buzzing electrical smells, indoor water near a socket, or breaker trips, switch off at the isolator and call a licensed technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should washed split AC mesh filters dry flat in the shade instead of in harsh hot midday sun or beside a heater?",
+      "options": [
+        "Direct heat can warp thin plastic frames so they stop sliding flat",
+        "Strong sunlight removes the electrostatic layer built into nylon mesh",
+        "Heat hardens leftover dust into sticky rings along the hinge corner",
+        "Warm plastic softens the delicate rubber condensate drain hose inside"
+      ],
+      "answer": 0,
+      "explanation": "Plastic AC filter frames bend out of shape easily under intense heat, preventing them from sliding back neatly into their guide rails."
+    },
+    {
+      "id": "q2",
+      "question": "On a humid summer afternoon, a running split AC cools poorly and water begins trickling down the indoor plaster wall beneath it. What is the likeliest first cause?",
+      "options": [
+        "A loose wall isolator switch cover vibrated slightly out of position",
+        "A clogged condensate drain hose makes the hidden drip pan overflow",
+        "An over-tightened brass flare nut mounted beside the outdoor fan box",
+        "A bent remote control spring sending the wrong room cooling mode code"
+      ],
+      "answer": 1,
+      "explanation": "When lint, dust slime, or a kink blocks the condensate line, moisture overflows the shallow indoor pan straight down the wall."
+    },
+    {
+      "id": "q3",
+      "question": "Which split AC check or task belongs strictly to a licensed technician rather than a homeowner?",
+      "options": [
+        "Rinsing the removable curved indoor mesh screens gently with cool water",
+        "Checking from safe ground level whether the outdoor hose tip is bent",
+        "Inspecting frosted copper pipes or opening the wiring bay cover inside",
+        "Using a soft dry cloth to wipe dust across the shut plastic front flap"
+      ],
+      "answer": 2,
+      "explanation": "Pressurised refrigerant circuits, copper lines, high-mounted outdoor boxes, and mains wiring bays require certified HVAC technicians."
+    },
+    {
+      "id": "q4",
+      "question": "From which direction should you rinse dust off a removable indoor split AC mesh screen under the tap?",
+      "options": [
+        "Straight down into the dirty front face to push fluff through the grid",
+        "Under boiling kettle water first so kitchen grease softens immediately",
+        "By scrubbing firmly back and forth using a stiff steel brush pad",
+        "Backward from the clean inner side outward using gentle cool water"
+      ],
+      "answer": 3,
+      "explanation": "Back-rinsing with cool gentle water lifts fluff straight out the way it landed instead of jamming debris tighter into the fine screen."
+    },
+    {
+      "id": "q5",
+      "question": "What happens when a split AC runs for weeks with heavily dust-choked indoor mesh filters?",
+      "options": [
+        "Outdoor copper lines shrink inward and lower the room wall mounting height",
+        "The unit pulls less electrical power because the indoor fan spins slower",
+        "Restricted airflow drops cooling, freezes the indoor coil, and raises leaks",
+        "Indoor air becomes dry enough to stop condensate water forming inside"
+      ],
+      "answer": 2,
+      "explanation": "Choked filters starve the cold coil of warm room air, causing ice buildup that melts into wall drips and wastes electricity."
+    }
+  ]
+}

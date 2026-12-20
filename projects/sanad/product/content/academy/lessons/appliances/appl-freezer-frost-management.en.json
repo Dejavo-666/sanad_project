@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "Earlier you learned how to test door gaskets around all four sides using a plain strip of paper and keep external vents clear of dust. You also learned how blocked rear defrost drains create indoor ice sheets and why hidden cooling lines must never be punctured.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A thick snowbank creeping across freezer shelves steals storage space, cracks plastic drawer rails, and forces the compressor to work nonstop. Understanding why excess frost forms—and defrosting a manual-defrost freezer patiently with towels and warm water bowls instead of knives or heat guns—protects delicate hidden refrigerant walls.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why heavy freezer frost forms faster than normal",
+      "body": "Frost inside a freezer is simply frozen room humidity. Every time warm humid air slips into the freezing cabinet, moisture freezes instantly onto the coldest surfaces. Occasional light dusting is normal in manual-defrost units; thick bumpy sheets building in just weeks point to one of four everyday causes:\n\n- **Door gasket air leaks**: Flattened lower corners, sticky spills, or a heavy door bin twisting the hinges slightly let steady room vapour sneak in around the seal.\n- **Over-packed air vents** (on frost-free models): Boxes pushed tight against rear air slits choke cold air circulation and build localised ice walls.\n- **Frequent or propped door openings**: Warm food placed uncovered straight inside, or a drawer rim catching the door just slightly ajar, floods the cabinet with steam.\n- **Tilted floor levelling**: Front feet set slightly too low stop self-closing doors from swinging neatly home against the magnetic frame."
+    },
+    {
+      "type": "order",
+      "heading": "Defrosting a manual-defrost freezer patiently and safely",
+      "items": [
+        "Move frozen food into insulated cool bags or chill chests, turn the freezer control off, and pull the wall plug completely out into clear view.",
+        "Remove loose baskets and shelves safely, then spread folded thick absorbent towels and a shallow tray along the cabinet floor and outer front threshold to protect flooring and nearby sockets.",
+        "Place bowls of ordinary warm (never boiling) tap water on folded towels inside the cabinet, prop the door wide open, and let natural warmth soften ice walls steadily—swapping cooled bowls as needed.",
+        "Lift loosened snow slabs gently outward using **only your gloved hands or a soft flat plastic spatula**; never chisel stuck chunks with knives, forks, metal ice picks, or electric hairdryers.",
+        "Mop all meltwater completely dry, wipe and inspect the door gasket, confirm doors align and self-close gently, plug back in, and wait for the cabinet to chill fully before loading food again."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of an open empty unplugged upright freezer lined with folded light cotton towels and a shallow catch tray across the floor to absorb defrost meltwater.",
+            "alt": "Empty unplugged freezer prepared with towels and tray for defrosting."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view inside an open frosty unplugged freezer showing a plain ceramic bowl of warm water resting on a folded towel atop a plastic shelf while frost softens gently.",
+            "alt": "Bowl of warm water softening frost calmly inside an unplugged freezer."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a gloved hand gently lifting softened loose frost slabs off a freezer shelf edge using a flat plastic spatula, dry wooden floor below.",
+            "alt": "Gloved hand clearing softened freezer frost with a flat plastic spatula."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Checking door alignment and knowing when frost signals a deeper fault",
+      "body": "After drying out the cabinet, close the empty door gently and test the **four-side paper check** all around the gasket. Check also that the cabinet leans just slightly backward—most manufacturers recommend a gentle rear tilt so doors swing shut naturally on their own weight. Verify hinge screws look snug externally and door baskets are not jammed against inner shelf lips.\n\nIf you own a **frost-free** freezer and notice heavy ice sheets burying the lower floor or whistling behind the rear plastic baffle, resist chipping it off. Blocked internal drains or failed automatic defrost heaters and sensors sit behind that rear panel and belong strictly to a certified refrigeration technician."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Defrosting patiently with an unplugged cabinet, folded towels, warm bowls, and soft plastic spatulas.",
+        "Keeping front levelling feet slightly raised so freezer doors glide smoothly shut against the magnetic gasket.",
+        "Storing leftovers cooled and covered tightly so rising steam does not turn into thick wall frost."
+      ],
+      "bad": [
+        "Chipping solid freezer ice away with butter knives, chisels, screwdrivers, or metal ice picks.",
+        "Aiming a hairdryer or electric heat gun into a wet melting freezer compartment.",
+        "Packing tall plastic bags tight across internal frost-free circulation vents along the back wall."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "One slip with a metal knife or chisel inside a freezer can puncture the hidden aluminium refrigerant evaporator wall—destroying the unit instantly and releasing flammable hydrocarbon gas. Never use hairdryers, heat guns, or open flames near melting frost due to severe electric shock and warping hazards. Call a certified technician for frost-free ice walls or sealed-system issues."
+    },
+    {
+      "type": "diagram",
+      "heading": "Common causes of excess frost and safe defrost steps",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "sequence",
+          "boxes": [
+            { "id": "r1", "label": "Unplug visibly and pad floor" },
+            { "id": "r2", "label": "Soften with warm bowls" },
+            { "id": "r3", "label": "Lift loose slabs in plastic" }
+          ]
+        },
+        "wrong": {
+          "type": "sequence",
+          "boxes": [
+            { "id": "w1", "label": "Leave unit plugged in cold" },
+            { "id": "w2", "label": "Blast wet wall with hairdryer" },
+            { "id": "w3", "label": "Chip thick ice using knives" }
+          ]
+        },
+        "reason": "Gentle warm air protects hidden refrigerant channels and keeps water safely away from live electrical appliances."
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Manual defrost",
+          "original": "Manual-defrost freezer",
+          "meaning": "A freezer design without internal auto-melt heaters that must be periodically unplugged and thawed by hand."
+        },
+        {
+          "term": "Frost-free freezer",
+          "original": "Auto-defrost / No-frost freezer",
+          "meaning": "A model circulating dry cold air behind inner panels with automatic melt cycles to prevent thick wall frost."
+        },
+        {
+          "term": "Evaporator plate",
+          "original": "Hidden evaporator wall",
+          "meaning": "Thin metal cooling channels buried inside freezer shelves or liners; easily pierced by sharp knives or chisels."
+        },
+        {
+          "term": "Self-closing tilt",
+          "original": "Slight backward cabinet pitch",
+          "meaning": "Gentle rear tilt set by front levelling feet so hinged freezer doors naturally settle shut without bouncing open."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Thick rapid frost buildup stems mainly from gasket air leaks, hot uncovered food, ajar doors, or blocked air vents.",
+    "Always unplug visibly, pad the floor with towels, and soften manual-defrost ice patiently with bowls of warm tap water.",
+    "Lift loose slabs only by hand or flat plastic spatula—never use knives, chisels, ice picks, hairdryers, or heat guns.",
+    "Check slight rear tilt and four-side gasket fit afterward; recurring frost-free rear-panel icing needs a certified technician."
+  ],
+  "exercise": {
+    "title": "Check freezer frost patterns, vent clearance, and door tilt",
+    "steps": [
+      "Open a household freezer briefly to inspect whether light dusting, heavy frost around the seal edge, or ice slabs near rear vents appear, closing the door promptly afterward.",
+      "Observe whether food boxes press tightly against interior air slits or stick forward far enough to keep the door slightly propped open.",
+      "Run the plain paper-slip test on two spots along the door seal edge and gently test whether the unlatched door swings softly shut on its own.",
+      "Explain aloud in two sentences why metal knives and hairdryers must never be used when defrosting a freezer."
+    ],
+    "doneWhen": "You have inspected frost pattern, vent space, seal contact, and natural door closure and explained defrost safety clearly.",
+    "safety": [
+      "Observation and gentle paper-check only: keep metal tools, knives, and hairdryers completely away from the freezer.",
+      "Close freezer doors promptly so food stays safely chilled throughout inspection.",
+      "If heavy ice builds behind a frost-free panel or warm temperatures persist, consult a certified refrigeration technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is aiming a handheld electric hairdryer into an open melting freezer compartment unsafe?",
+      "options": [
+        "Warm hairdryer air melts magnetic door gaskets instantly at first breeze",
+        "Combining mains electrical tools with dripping meltwater risks shock",
+        "High wind bends thin plastic drawer runners outward from the side walls",
+        "Fast warming triggers rear oil relays to lock the door latch closed"
+      ],
+      "answer": 1,
+      "explanation": "Operating a live mains hairdryer near standing puddles and dripping ice creates a serious electric shock hazard and warps liners."
+    },
+    {
+      "id": "q2",
+      "question": "What damage can one slip of a metal butter knife or ice pick cause while chipping stubborn frost off freezer shelves?",
+      "options": [
+        "It dulls the printed temperature dial numbers mounted along the front door",
+        "It widens internal condensate holes behind the bottom vegetable basket",
+        "It can puncture hidden cooling walls and release flammable refrigerant",
+        "It lifts rear levelling feet upward so the door swings open on its own"
+      ],
+      "answer": 2,
+      "explanation": "Cooling channels sit directly beneath thin metal shelf skins; piercing one destroys the freezer and can release flammable gas."
+    },
+    {
+      "id": "q3",
+      "question": "Heavy frost collects rapidly along just one corner edge of a freezer door despite normal use. Which cause fits best?",
+      "options": [
+        "A flattened gasket corner or ajar hinge letting humid room air sneak in",
+        "Dust clinging softly across the external floor grille beside the fridge",
+        "Placing cold ice-cube trays slightly too close to the front plastic handle",
+        "Setting the freezer feet slightly lower at the back than along the front"
+      ],
+      "answer": 0,
+      "explanation": "Localised snow-like frost right at one door corner points straight to a warm air leak across that edge of the gasket."
+    },
+    {
+      "id": "q4",
+      "question": "How should you adjust the levelling feet on an upright freezer so the hinged door naturally closes itself securely?",
+      "options": [
+        "Raise the rear feet noticeably higher so the cabinet pitches forward",
+        "Lower one side corner foot slightly so gravity pulls toward the hinge",
+        "Extend all four feet evenly out to their maximum bottom thread limit",
+        "Set the front feet slightly higher for a gentle tilt toward the rear"
+      ],
+      "answer": 3,
+      "explanation": "A slight backward tilt helps heavy doors swing smoothly shut against the magnetic gasket instead of resting slightly ajar."
+    },
+    {
+      "id": "q5",
+      "question": "What is the safest way to speed up manual defrosting gently once the freezer is empty and visibly unplugged?",
+      "options": [
+        "Place bowls of warm tap water on folded towels with the door propped open",
+        "Pour kettles of boiling water directly down the lower freezer corner wall",
+        "Score deep crisscross grooves through ice slabs with a flat metal chisel",
+        "Run a portable electric fan heater propped directly on the open door edge"
+      ],
+      "answer": 0,
+      "explanation": "Bowls of warm (not boiling) tap water release steady safe warmth without shock hazards, thermal cracking, or puncture risk."
+    }
+  ]
+}

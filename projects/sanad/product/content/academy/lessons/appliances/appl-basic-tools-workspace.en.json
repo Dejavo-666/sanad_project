@@ -1,0 +1,199 @@
+{
+  "minutes": 12,
+  "recap": "In the first lesson you learned why switching off a front button leaves standby power live inside an appliance and how visible unplugging protects you. You also checked water shut-offs, cooling wait times, and which appliances must stay closed for safety.",
+  "objectiveBlocks": [0, 1],
+  "intro": "You do not need a workshop full of power tools to take good care of household appliances. Most owner maintenance goes better and safer with gentle brushes, lint-free cloths, sturdy gloves, and a tidy dry surface. Using harsh scrapers or makeshift metal tools is one of the fastest ways to crack plastic tabs, puncture seals, or leave stray screws behind.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Choosing gentle tools suited to owner appliance care",
+      "body": "Appliance interiors that owners are meant to touch are usually made from smooth moulded plastic, painted sheet steel, fine nylon mesh, coated glass, and soft rubber seals. Those surfaces respond poorly to heavy force, steel wool, and aggressive solvents. A small dedicated maintenance kit keeps you from reaching for kitchen knives, butter knives, or gritty scouring pads when something gets stuck.\n\nStart with soft cleaning tools: microfibre cloths for wiping dry or slightly damp, a soft-bristle brush or clean unused paintbrush for dust around vents and grilles, a wooden toothpick or plastic scraper for crevices around door gaskets, and a cotton swab for tight seams such as optical sensor windows. Keep a narrow crevice nozzle from a vacuum nearby to pull loose lint and dust out of channels instead of pushing it deeper.\n\nFor personal protection and basic handling, keep a pair of snug cut-resistant gloves for reaching near sharp stamped cabinet flanges, household dishwashing gloves if handling grimy sump trays or mild descaling solutions, and plain safety glasses whenever rinsing spray arms or brushing overhead dust. A bright small torch helps you see into dark filter housings without tilting heavy machines. If a handbook calls for basic removal of a simple filter bracket or feet adjustment, use the correctly sized spanner or screwdriver—never oversized pliers that chew soft plastic or brass nuts."
+    },
+    {
+      "type": "order",
+      "heading": "Setting up a safe, dry work area before starting",
+      "items": [
+        "Clear the floor or counter around the appliance and confirm the surface is completely dry before unplugging into plain sight.",
+        "Arrange steady lighting—overhead room light plus a small handheld torch—so you can read tabs, arrows, and hidden debris clearly.",
+        "Lay down an old absorbent towel and a shallow tray directly beneath any filter, hose, or door pocket that could drip residual water.",
+        "Set out two small clean bowls or labelled masking-tape spots on a dry table: one for removed parts and another for clips or screws in order.",
+        "Move pets, young children, loose sleeves, and dangling jewellery away, and keep food or drinks off the workspace."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of a clean home utility table holding a neatly grouped basic appliance care kit: soft microfibre cloths, a small soft brush, a plastic scraper, snug gloves, safety glasses, and a small handheld torch on a dry mat.",
+            "alt": "Basic gentle cleaning tools and protective gear on a dry mat."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Low angle view of a dry tiled kitchen floor directly in front of an unplugged washing machine with a folded light towel and a shallow plastic tray placed neatly under the lower access door.",
+            "alt": "Shallow tray and folded towel positioned under a washer service flap."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close top-down view of a clean dry tabletop with two small plain bowls holding detached plastic clips and a rubber washer neatly separated beside a notebook page.",
+            "alt": "Small bowls keeping clips and washers organised on a dry tabletop."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using plastic pry edges, soft brushes, or wooden picks so nylon mesh, glass, and rubber seals stay unmarked.",
+        "Placing a shallow tray and towel under water-bearing openings so spills stay clear of nearby sockets and floorboards.",
+        "Returning every clip, tray, and tool to the dry mat and counting parts before plugging the machine back in."
+      ],
+      "bad": [
+        "Scraping frost, limescale, or lint off coils and screens using knives, wire brushes, or flat metal screwdrivers.",
+        "Balancing removed filter caps and wet parts on top of a running appliance or near an open wall socket.",
+        "Prying a stubborn plastic clip harder when it resists instead of checking the photo and manual for a hidden release tab."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why proper tool fit and organisation protect the machine",
+      "body": "Two small habits prevent almost all accidental damage during home maintenance: matching the tool to the material, and respecting resistance. Plastic filter handles, hinge covers, and dishwasher basket clips snap easily if forced cold or pried at the wrong angle. Checking which way an arrow points—or warming a stiff clip to normal room temperature—saves costly replacement parts.\n\nKeep wet tasks and electrical checks strictly separated. Carry washable parts such as strainer baskets, soap drawers, and lint filters straight to the sink to rinse, leaving the unplugged appliance dry. Wait until every washable piece is completely air-dried before bringing it back near the housing, unless the manual specifically permits damp reassembly such as a rubber drain seal wiped dry at its seat.\n\nFinally, build a simple cleanup habit at the end of every job. Wipe spilled dust or water promptly, check that your tray holds no forgotten washer or spacer, verify that safety guards and filter caps lock smoothly with an even feel, and test the workspace for dry footing before reconnecting the plug. When a task calls for insulated electrical testers, specialist pullers, gas leak detectors, or refrigerant gauges, treat that tool list as your cue to stop and hand the job to a qualified technician."
+    },
+    {
+      "type": "warning",
+      "body": "Never use conductive metal tools near electrical plugs, terminals, or control slots, and never improvise around missing protective covers or damaged tools. Power tools, heat guns, knives, and harsh acidic or flammable solvents belong away from appliance gaskets, plastic liners, and cooling fins."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three zones of a safe home maintenance workspace",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "plug", "label": "Dry visible plug zone", "kind": "control" },
+          { "id": "work", "label": "Appliance drip-tray zone", "kind": "part" },
+          { "id": "bench", "label": "Clean dry parts tray", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "plug", "to": "work", "kind": "signal" },
+          { "from": "work", "to": "bench", "kind": "signal" }
+        ],
+        "notes": {
+          "plug": "Kept completely dry and in clear sight at all times.",
+          "work": "Protected by folded towels and a shallow drip tray.",
+          "bench": "Holds manuals, dry tools and sorted parts in order."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Soft-bristle brush",
+          "original": "Soft-bristle brush",
+          "meaning": "A gentle brush with flexible non-metal bristles used to lift dry lint and dust without bending thin fins or scratching plastic."
+        },
+        {
+          "term": "Shallow drip tray",
+          "original": "Drip tray / Catch pan",
+          "meaning": "A low-walled waterproof dish slid under low service caps or hoses to collect residual water cleanly."
+        },
+        {
+          "term": "Release tab",
+          "original": "Release tab / Snap clip",
+          "meaning": "A small moulded plastic catch that unlocks a filter door or trim cover when pressed in the intended direction."
+        },
+        {
+          "term": "Cut-resistant gloves",
+          "original": "Cut-resistant gloves",
+          "meaning": "Snug protective gloves worn around stamped metal cabinet edges or tight access openings to prevent slices."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Keep a simple gentle kit—microfibre cloths, soft brush, plastic scraper, torch, gloves, and safety glasses—for owner appliance care.",
+    "Separate the dry visible plug zone, the drip-tray appliance zone, and the organised parts tray before starting.",
+    "Carry removable washable items to the sink and dry them thoroughly before bringing them back to the appliance.",
+    "Needing gas gauges, refrigerant tools, heat guns, or live electrical testers is a clear sign to call a professional."
+  ],
+  "exercise": {
+    "title": "Assemble and test-lay a home appliance care kit",
+    "steps": [
+      "Gather five safe household care items from around your home: a dry microfibre cloth, a soft unused paintbrush or clean brush, a small torch, a shallow plastic dish or tray, and snug protective gloves.",
+      "Choose a firm dry tabletop near a bright window or lamp and lay out three clear spaces: one spot to keep a disconnected plug visible, one towel-lined tray zone for damp checks, and one dry dish for small removable caps or seals.",
+      "Check each tool briefly to confirm it is clean, free of sharp burrs, and has no metal scraper blades or frayed tape.",
+      "Store the basic care kit together in a dry labelled box or bag away from children so it is ready before your next routine filter clean."
+    ],
+    "doneWhen": "Your gentle care kit is assembled cleanly in one dry container and you have practised setting up the three workspace zones.",
+    "safety": [
+      "Keep sharp knives, steel wool, wire brushes, and flammable spray solvents out of your appliance care kit.",
+      "Always place drip trays and water bowls away from wall sockets and extension cords.",
+      "Keep cleaning tools and small detached parts out of reach of children and pets."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which tool is safest for brushing loose dust from refrigerator vents or delicate plastic louvres?",
+      "options": [
+        "A damp cloth dipped in warm soapy water wiped firmly across the rear electrical louvres",
+        "A stiff nylon scrubbing brush pushed hard into the slits to knock stuck grease loose",
+        "A thin metal blade wrapped in kitchen paper to scrape tightly packed lint from fins",
+        "A clean soft-bristle brush paired with a vacuum crevice nozzle held close beside it"
+      ],
+      "answer": 3,
+      "explanation": "A soft non-metal brush lifts dry dust gently without bending thin cooling fins, while a vacuum nozzle captures it instead of pushing it inside."
+    },
+    {
+      "id": "q2",
+      "question": "What is the main reason for arranging removed filter caps and small clips in two separate bowls on a dry tabletop?",
+      "options": [
+        "To keep any dripping wash water away from the floor and socket",
+        "To stop small washers, clips, or spacers getting lost or refitted out of order",
+        "To let plastic filter housings finish drying before you rinse them",
+        "To separate dirty wet seals from dry parts until soapy water helps"
+      ],
+      "answer": 1,
+      "explanation": "Sorting detached parts and small fasteners on a clean dry tray prevents missing washers and makes reassembly calm and repeatable."
+    },
+    {
+      "id": "q3",
+      "question": "You press a plastic filter cover gently and it refuses to slide free. What should you do next?",
+      "options": [
+        "Stop pushing and check your photo and manual for a hidden release tab",
+        "Slide a flat plastic spatula under the edge and lever outward",
+        "Apply a few drops of warm soapy water along the seam to loosen grit",
+        "Wiggle the outer corner gently side to side until the plastic relaxes"
+      ],
+      "answer": 0,
+      "explanation": "Plastic clips snap quickly when pried in the wrong direction; checking the manual and arrows reveals the release tab cleanly without breakage."
+    },
+    {
+      "id": "q4",
+      "question": "Why should washable parts such as strainers and detergent drawers be rinsed at a sink rather than wiped wet inside the machine?",
+      "options": [
+        "Warm kitchen tap water dissolves detergent sludge better than wiping with a cloth",
+        "Removing them lets rubber seals warm slightly so they slip back in much easier",
+        "It keeps dripping water away from the appliance housing and nearby sockets",
+        "Washing parts at the sink prevents soap film drying onto the inner glass panel"
+      ],
+      "answer": 2,
+      "explanation": "Carrying removable washable pieces to the sink keeps electrical housings, dry floor areas, and nearby wall outlets safely away from splashing water."
+    },
+    {
+      "id": "q5",
+      "question": "Which tool requirement during a repair task tells a beginner to stop and call a qualified technician?",
+      "options": [
+        "A small handheld torch for checking dark dust channels inside a floor brush",
+        "Live electrical testers, refrigerant gauges, or gas leak detection meters",
+        "A shallow plastic catch tray and folded cotton towel under a drain filter",
+        "Snug cut-resistant gloves for reaching beside a thin stamped metal door rim"
+      ],
+      "answer": 1,
+      "explanation": "Tasks that call for live electrical testing instruments, refrigerant gauges, or gas detectors cross well past owner care into specialist licensed work."
+    }
+  ]
+}

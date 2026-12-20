@@ -1,0 +1,196 @@
+{
+  "minutes": 12,
+  "recap": "In earlier lessons you practised unplugging small plug-in appliances by gripping the solid plug body and keeping it in clear view. You also learned to locate rating plates underneath small kitchen bases and record model details safely without overturning hot units.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Blenders, toasters, and steam irons are used almost every day and sit close to wet counters, crumbs, and high heat. Caring for their removable jars, crumb trays, and soleplates—while inspecting flexible power cords, strain reliefs, and plug pins regularly—keeps everyday appliances safe from shock, scorching, and frayed wires.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Cleaning removable parts while keeping motor bases dry",
+      "body": "Small kitchen appliances split cleanly into washable food-contact pieces and dry electrical bodies. On a blender, only the removable jug, lid, and rubber gasket ring (when removable per the handbook) belong in soapy water; the heavy motor base holds open cooling slots and a spinning drive coupler that must stay completely dry and only ever be wiped with a well-wrung cloth.\n\nOn a toaster, crumbs pile onto the slide-out metal crumb tray at the bottom edge. Empty that tray regularly while cool and unplugged, and never shake a toaster violently upside down over a sink—falling metal utensils or forks pushed into live heating slots are a severe shock hazard. On a steam iron, empty leftover tap water after ironing so mineral scale does not stain fabrics, and wipe the cooled soleplate lightly with a soft damp cloth rather than metal scouring pads that scratch non-stick or ceramic glide plates."
+    },
+    {
+      "type": "order",
+      "heading": "Routine cord, strain-relief, and plug-pin inspection",
+      "items": [
+        "Switch the small appliance off, let the soleplate, toaster slots, or jar cool down completely, and unplug by holding the solid plug body so the cord lies loose on a dry counter.",
+        "Run clean dry eyes and gentle fingertips down the full length of the flexible cord, watching for kinks, flattened crush marks, chewed spots, stiff cracked outer jacket, or copper strands peeking out.",
+        "Check the flexible strain-relief collar right where the cord enters the appliance handle or base—look for splits, pulled-back inner wires, or excessive sideways looseness.",
+        "Examine the plug body and metal pins for discolouration, brown scorch shading, wobble, cracks, or melted plastic around the pin collars.",
+        "Coil the cord loosely after use without sharp bends around the base handle, and retire any appliance immediately if the cord, strain relief, or plug shows real wear or heat damage."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of dry hands inspecting the flexible dark power cord of an unplugged small kitchen blender resting on a dry counter beside its removed empty glass jug.",
+            "alt": "Dry hands visually inspecting a blender power cord on a dry counter."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close-up of the rubber strain-relief collar where a flexible cord enters the heel of a cool unplugged clothes iron on a light dry wooden tabletop, good natural light.",
+            "alt": "Close view of an iron cord strain-relief collar."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of an unplugged solid electrical plug resting pin-side visible beside a cool unplugged toaster on a dry kitchen surface, no scorch marks or cracks.",
+            "alt": "Visual check of an unplugged small appliance plug and pins."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why tight cord wrapping and heat shorten appliance life",
+      "body": "Two everyday habits wear small appliance cords out prematurely: winding cords tightly around hot irons or blender corners, and resting leads across hot stove rings or wet sink rims. Tight wrapping pinches the copper strands directly behind the rubber strain relief, causing hidden breaks that spark intermittently, warm the cord locally, or make the appliance flicker off when moved.\n\nNotice warning signs early: a plug that feels noticeably warm or smells faintly fishy or burnt, dark soot streaks on the wall socket face, or a blender coupler emitting black rubber dust. Never tape over exposed inner wires with household adhesive or electrical tape as a permanent repair—damaged cords on small appliances must be replaced by a qualified technician using the right rated lead, or the whole appliance should be safely retired."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Wiping blender motor bases and toaster housings with dry or well-wrung cloths while unplugged in plain sight.",
+        "Emptying toaster crumb trays calmly once cool and storing cords loosely coiled away from sharp edges.",
+        "Retiring or referring any appliance with cracked plug plastic, scorched pins, or frayed inner cord insulation."
+      ],
+      "bad": [
+        "Rinsing a blender motor base under the running tap or soaking the underside of a toaster in soapy water.",
+        "Wrapping a power cord tightly around a still-warm iron soleplate or pulling the cord to unplug from across the room.",
+        "Prying stuck bread out of a toaster with a metal fork or wrapping tape over damaged inner copper wires."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "A frayed power cord, cracked plug casing, loose strain relief, or brown scorch mark around socket pins creates serious electric shock and fire danger. Never wrap adhesive tape over exposed wires as a fix, never insert metal utensils into toaster slots, and never continue using a small appliance that trips a breaker or smells burnt."
+    },
+    {
+      "type": "diagram",
+      "heading": "Key cord and housing checkpoints on small kitchen appliances",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "plug", "label": "Solid plug body and pins" },
+          { "id": "lead", "label": "Full flexible cord jacket" },
+          { "id": "relief", "label": "Handle strain-relief collar" },
+          { "id": "base", "label": "Dry base vents and tray" }
+        ],
+        "notes": {
+          "plug": "Check for cracks, wobble or brown scorch marks.",
+          "lead": "Feel gently for stiff flats, cuts or exposed copper.",
+          "relief": "Watch for split rubber or pulled-back outer sheath.",
+          "base": "Keep motor slots dry; empty removable trays cool."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Strain relief",
+          "original": "Cord strain relief / Boot",
+          "meaning": "The flexible rubber collar where a power cord enters an appliance, preventing sharp bending and wire pull-out."
+        },
+        {
+          "term": "Drive coupler",
+          "original": "Blender drive coupler",
+          "meaning": "The toothed rubber or plastic hub on top of a blender base that spins the blade assembly inside the removable jar."
+        },
+        {
+          "term": "Crumb tray",
+          "original": "Toaster crumb tray",
+          "meaning": "The slide-out bottom metal tray inside a toaster that catches dry bread crumbs to stop scorching and smoke."
+        },
+        {
+          "term": "Soleplate",
+          "original": "Iron soleplate",
+          "meaning": "The flat heated metal base of a clothes iron that glides over fabric; clean gently once cool to avoid scratches."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Wash only removable food-contact parts like blender jars and crumb trays; keep motor bases and toaster internals strictly dry.",
+    "Check the full cord, flexible strain-relief collar, and plug pins visually for cracks, heat marks, or inner wires before use.",
+    "Coil cords loosely once appliances cool—tight wrapping and yanking break internal copper strands near the handle.",
+    "Never fix frayed cords with tape or poke metal utensils into toaster slots; retire or professionally repair damaged units."
+  ],
+  "exercise": {
+    "title": "Observe cord, strain-relief, and plug condition on two small items",
+    "steps": [
+      "Choose two completely cool, dry household small appliances (such as a blender, toaster, or clothes iron) whose plugs sit clearly visible outside wall sockets.",
+      "Without touching any internal screws, look slowly along each cord jacket, flexible handle collar, and plug pin surface under bright room light.",
+      "Locate the removable care part on each item—such as a toaster crumb tray, blender jug, or water-tank cap—and note from the handbook how it is meant to be kept clean and dry.",
+      "Write down one clear sentence stating whether each cord and plug appears completely sound or shows a warning sign that calls for stopping use."
+    ],
+    "doneWhen": "You have visually recorded cord, strain-relief, and plug condition on two small appliances and identified each unit's removable care part.",
+    "safety": [
+      "Observation only: keep every casing shut and keep plugs clearly separated from wall sockets throughout.",
+      "Never insert cutlery or metal fingers inside toaster heating slots or blender blade clearances.",
+      "If any plug feels cracked, scorched, or shows exposed inner copper, stop using the appliance immediately."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does winding a power cord tightly around a clothes iron handle shorten the cord's safe life?",
+      "options": [
+        "Sharp tight bends stress copper strands behind the strain-relief collar",
+        "Wrapping gently pulls the brass plug pins slightly deeper into the mould",
+        "Stored tension heats the outer rubber sheath even while the plug rests",
+        "Flat wrapping blocks cooling slots located along the lower soleplate edge"
+      ],
+      "answer": 0,
+      "explanation": "Repeated sharp kinking directly behind the handle boot fractures hidden inner conductors, leading to intermittent sparks or overheating."
+    },
+    {
+      "id": "q2",
+      "question": "Which observation on a small kitchen appliance calls for stopping use immediately until repaired or retired?",
+      "options": [
+        "Dry loose crumbs collected inside the slide-out metal toaster bottom tray",
+        "Light white scale spots sitting inside the spout tip of a steam iron cap",
+        "Brown scorch marks around plug pins or pulled-back outer cord insulation",
+        "Fine dust settled across the glossy smooth side of an unplugged blender"
+      ],
+      "answer": 2,
+      "explanation": "Heat discolouration on pins and exposed inner insulation indicate electrical overheating or shock hazards that cannot be ignored."
+    },
+    {
+      "id": "q3",
+      "question": "What is the safest way to deal with a blender cord whose outer jacket split open showing inner wires?",
+      "options": [
+        "Wrap two firm layers of clear household tape neatly over the open gap",
+        "Press the split jacket back together and secure it with a soft cable tie",
+        "Slide a narrow rubber band over the handle collar to hold wires straight",
+        "Retire the appliance or have a qualified technician fit a proper cord"
+      ],
+      "answer": 3,
+      "explanation": "Adhesive tape slips, softens with heat, and offers no strain relief; damaged mains cords require proper replacement or retirement."
+    },
+    {
+      "id": "q4",
+      "question": "Why should you wipe a blender motor base with a well-wrung cloth instead of rinsing it directly in the sink?",
+      "options": [
+        "Running tap water dissolves the thin rubber pads underneath the feet fast",
+        "Open vents allow water straight onto electrical windings and drive bearings",
+        "Soapy rinse water dulls the glossy printed buttons across the front face",
+        "Cold water stiffens the external cord jacket immediately around the heel"
+      ],
+      "answer": 1,
+      "explanation": "Motor bases contain open cooling vents and unsealed switches; moisture entering the housing risks electric shock and motor failure."
+    },
+    {
+      "id": "q5",
+      "question": "Why is emptying a cooled toaster's removable crumb tray regularly safer than flipping the toaster over a sink?",
+      "options": [
+        "Flipping loosens the external tension knob controlling toast browning time",
+        "Shaking forces fine crumbs out along the rubber cord strain-relief collar",
+        "Using the tray avoids shaking crumbs into switches or splashing water inside",
+        "Opening the tray cools the thin metal wire elements faster after breakfast"
+      ],
+      "answer": 2,
+      "explanation": "Sliding out the tray removes dry flammable crumbs calmly while keeping toaster heaters clear of sink splashes and bent parts."
+    }
+  ]
+}

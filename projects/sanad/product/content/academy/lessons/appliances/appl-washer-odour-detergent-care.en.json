@@ -1,0 +1,201 @@
+{
+  "minutes": 14,
+  "recap": "In the washer filter-care lesson you practised cooling the machine down, isolating power and water, and draining and cleaning the lower coin trap neatly. That routine clears trapped lint from below while this lesson addresses biofilm, mould, and detergent habits inside the drum and door.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A musty sour odour greeting you whenever you open a front-loading washer door—or grey slime lurking under the rubber bellows—comes mainly from cool washes, heavy liquid detergent dosing, and closed wet doors. Cleaning three neglected spots and matching detergent dose to water hardness stops both mould smell and oversudsing faults.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why front-loading washers trap biofilm, mould, and sour smells",
+      "body": "Three quiet corners hold damp soapy film after every cycle. First sits the **dispenser drawer housing** (both the slide-out plastic tray and the dark ceiling jets directly above it), where sticky softener paste moulds fast. Second sits the **deep inner fold of the rubber door bellows**, where trapped grey lint, bobby pins, and tiny pools of stale water sit behind the lip because tiny drain slots clog easily.\n\nThird sits out of sight behind the shiny steel drum: the outer plastic tub wall coats slowly in slimy **biofilm** whenever households rely solely on cool quick washes loaded with extra liquid detergent or fabric softener. Running an occasional hot empty maintenance wash with machine cleaner or approved powder breaks down that hidden grease layer cleanly."
+    },
+    {
+      "type": "order",
+      "heading": "Cleaning the detergent drawer, bellows folds, and drainage slots",
+      "items": [
+        "Switch off the empty cool washer and pull its power plug out into plain sight; leave the door resting open for fresh air.",
+        "Slide the detergent drawer open, press the central release tab shown in the manual to pull the tray free, scrub sticky softener compartments at the sink in warm soapy water, and brush black spots gently off the dark drawer cavity ceiling.",
+        "Pull the soft grey rubber door bellows fold gently open with gloved fingers—scoop out hair, lint mats, and trapped coins, and wipe every recessed groove with a soft cloth and warm mild soapy water.",
+        "Shine a small torch along the bottom six o'clock rim inside the rubber bellows to confirm the tiny moulded drain holes are clear of lint so rinse water drains back into the drum.",
+        "Wipe the whole rubber lip and glass door completely dry, slide the clean dry drawer back in, and finish with the manufacturer's recommended hot empty drum-clean cycle before leaving the door slightly ajar after daily washes."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of dry hands pressing the plastic release latch to slide a soapy residue-stained washing machine detergent drawer out of its open front slot.",
+            "alt": "Removing a washing machine detergent drawer for sink cleaning."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of gloved fingers gently pulling back the grey rubber front door gasket fold of an unplugged washer while wiping dark soapy residue away with a soft cloth.",
+            "alt": "Wiping trapped residue inside the rubber washer door bellows fold."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view inside the bottom rubber fold of an open clean washing machine door showing a small torch beam illuminating the tiny clean drainage holes in the seal.",
+            "alt": "Checking the bottom drain holes inside a clean washer door gasket."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Matching detergent dose to water hardness and stopping excess suds",
+      "body": "More soap does not make laundry cleaner—it creates **oversudsing**. High-efficiency front-loading machines tumble clothes through a surprisingly small pool of water. Adding generous extra detergent—especially in soft-water homes or with small loads—whips thick foam high up inside the drum. That foam cushions clothes instead of letting them drop and scrub, triggers false drain or suds-error pauses, and seeps greasy residue behind the drum onto bearings.\n\nAlways measure using the detergent pack's guide matched to **load size, soil level, and local water hardness**, choosing **HE (low-sudsing)** detergent where required by your handbook. Wipe the door dry and prop both the main door and soap drawer slightly open between washes so trapped humidity escapes instead of feeding mould."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Leaving the washer door and detergent drawer slightly ajar after each wash so inside folds dry out.",
+        "Measuring low-sudsing detergent neatly for actual load weight and local water hardness.",
+        "Running periodic hot empty maintenance cycles and wiping the tiny six o'clock bellows drain holes clear."
+      ],
+      "bad": [
+        "Shutting a damp washing machine door tight immediately after unloading every cool quick cycle.",
+        "Pouring extra liquid detergent or ordinary hand-wash soap on small loads for extra fragrance.",
+        "Mixing chlorine bleach and acid vinegar cleaners together inside the drum during a clean cycle."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never mix chlorine bleach with vinegar, ammonia, or acid descalers inside a washing machine—combining cleaning products releases dangerous toxic gas. Wear household gloves around mouldy rubber seals, keep the plug pulled out while reaching deep inside the drawer cavity, and call a technician if sour foam ever leaks underneath onto the floor."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three hidden mould pockets and daily prevention habits",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "drawer", "label": "Soap drawer and jets", "kind": "source" },
+          { "id": "fold", "label": "Rubber bellows fold", "kind": "part" },
+          { "id": "tub", "label": "Hidden outer tub film", "kind": "part" },
+          { "id": "air", "label": "Dry ajar door habit", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "drawer", "to": "fold", "kind": "water" },
+          { "from": "fold", "to": "tub", "kind": "water" },
+          { "from": "tub", "to": "air", "kind": "air" }
+        ],
+        "notes": {
+          "drawer": "Wash tray at sink; brush ceiling spray jets.",
+          "fold": "Clear bottom six o'clock drainage slots.",
+          "tub": "Hot empty wash clears soapy biofilm buildup."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Door bellows",
+          "original": "Rubber door gasket / Bellows",
+          "meaning": "The wide folded flexible rubber boot joining the front door rim to the moving wash drum."
+        },
+        {
+          "term": "Biofilm",
+          "original": "Detergent biofilm / Slime",
+          "meaning": "A slimy mix of liquid detergent, softener wax, skin oils, and moisture bacteria coating hidden tub walls."
+        },
+        {
+          "term": "Oversudsing",
+          "original": "Excess suds fault",
+          "meaning": "Thick foam buildup from too much or wrong detergent that stops normal rinsing, triggers pauses, and leaves odour."
+        },
+        {
+          "term": "HE detergent",
+          "original": "High-efficiency low-suds detergent",
+          "meaning": "Detergent formulated to clean in low water volumes with minimal foam for front-loading washers."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Clean the detergent drawer and its ceiling jets, the rubber bellows fold, and the tiny bottom seal drain holes regularly.",
+    "Match low-sudsing HE detergent dose to actual load size, soil level, and local water hardness to stop oversudsing faults.",
+    "Leave both the washer door and soap drawer slightly open after washing so damp folds air-dry between runs.",
+    "Never mix chlorine bleach with vinegar or acid cleaners inside a washing machine during maintenance washes."
+  ],
+  "exercise": {
+    "title": "Observe mould pockets and dosing marks on a front-loading washer",
+    "steps": [
+      "Wait until the empty washing machine is cool and off, with its cord clearly out of the wall socket.",
+      "Look at the detergent drawer tray and the recessed ceiling jets above it with a small torch for black spots or waxy softener buildup.",
+      "Look along the lower front fold of the rubber door bellows for pooled rinse water, lint, or plugged drain holes along the bottom rim.",
+      "Read your current laundry detergent bottle for load-size and water-hardness dosing marks, then write down one habit change that prevents excess suds and musty smells."
+    ],
+    "doneWhen": "You have visually observed the drawer, bellows fold, and tiny drain holes, reviewed detergent dosing marks, and noted one preventive habit.",
+    "safety": [
+      "Wear gloves if touching slimy or mouldy bellows folds, and keep the plug pulled out while inspecting the drawer cavity.",
+      "Never mix bleach with vinegar, ammonia, or descaling acid during drum-cleaning washes.",
+      "Avoid pulling the soft rubber bellows violently off its wire retaining clamp."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does closing the door of a damp front-loading washer tight after every wash quickly cause musty odours?",
+      "options": [
+        "Trapped warmth lets mould grow inside wet gasket folds",
+        "Closed glass blocks daylight from sterilising rinse water",
+        "Shutting the latch bends bottom drain holes flat shut",
+        "Dark humidity activates softener left in the floor pump"
+      ],
+      "answer": 0,
+      "explanation": "Trapped moisture inside rubber bellows folds and the outer tub creates ideal conditions for sour biofilm and mould growth."
+    },
+    {
+      "id": "q2",
+      "question": "A front-loading washer pauses mid-rinse displaying a suds warning and leaves foam clinging to the door glass. What is the likeliest cause?",
+      "options": [
+        "The cold inlet mesh screen behind the tap clogged up",
+        "Extra detergent or non-HE soap whipped up thick foam",
+        "The door bellows lip slipped partly off the glass rim",
+        "The drain standpipe sits below the recommended height"
+      ],
+      "answer": 1,
+      "explanation": "Front-loaders use little water; dosing extra detergent or high-foaming soap triggers suds faults and poor rinsing."
+    },
+    {
+      "id": "q3",
+      "question": "Where are the small hidden drain holes inside a front-loading washer's rubber door bellows usually located?",
+      "options": [
+        "Along the upper twelve o'clock rim by the latch pin",
+        "Along inner stainless steel ribs that tumble laundry",
+        "At the bottom six o'clock recess of the gasket fold",
+        "Hidden behind the outer front coin-trap door hinge"
+      ],
+      "answer": 2,
+      "explanation": "Drain holes sit at the lowest point of the rubber fold so trapped rinse water falls back toward the drum instead of pooling."
+    },
+    {
+      "id": "q4",
+      "question": "Why should you brush the dark ceiling of the detergent-drawer cavity as well as rinsing the removable tray itself?",
+      "options": [
+        "Mould and waxy soap paste gather around the overhead spray jets too",
+        "Wet lint collects inside the electrical control board hidden above it",
+        "Water hardness salt coats the ceiling plate and slows spin cycles",
+        "Loose buttons travel upward into the drawer slot during rapid draining"
+      ],
+      "answer": 0,
+      "explanation": "Water spray jets and damp plastic above the drawer collect thick black mould and softener residue that drop right back into clean loads."
+    },
+    {
+      "id": "q5",
+      "question": "Which action during a hot empty drum-cleaning cycle is strictly unsafe?",
+      "options": [
+        "Leaving the main door ajar once finished so interior seals dry well",
+        "Using a commercial washing-machine cleaner per the packet directions",
+        "Wiping loose lint from the rubber fold before starting the hot cycle",
+        "Mixing chlorine bleach and vinegar together inside the wash drawer"
+      ],
+      "answer": 3,
+      "explanation": "Combining bleach with vinegar or acidic descalers releases dangerous toxic chlorine gas inside the laundry space."
+    }
+  ]
+}
