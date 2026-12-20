@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you practised placing portable electric heaters on firm open floors away from curtains and removing dust externally when cool. You also learned to clean split AC indoor mesh filters, dry them in the shade, and leave sealed refrigerant and electrical bays to licensed specialists.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Weak breeze from a split AC vent, rattling plastic panels, dusty puff odours when a heater wakes up, or a sudden drop in warmth all start with simple external clues. Observing airflow, sounds, and smells calmly lets you spot owner-level dust or placement causes—and tells you right away when ice, electrical buzzing, or breaker trips demand a licensed technician.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Owner-visible causes of weak airflow, rattles, and odour bursts",
+      "body": "When a space heater or split AC indoor unit moves less air than last season, start with what you can see safely from floor level:\n\n- **Choked intake grilles or filters**: Dust felt over a heater's rear grille or matted split AC mesh screens cuts air delivery sharply while raising noise pitch.\n- **Blocked outlet paths**: Curtains fluttering across a heater mouth, bookshelves overhanging an indoor AC unit, or louvre vanes manually nudged off track trap conditioned air close to the unit so thermostats shut off early.\n- **Rattling panels and louvres**: A loose snap-on AC front flap not clicked completely flat—or a portable heater resting slightly uneven on tile—buzzes loudly once the fan reaches higher speed.\n- **Brief dust or stale odours**: Mild burning-dust smell during the very first winter heater startup fades quickly as surface lint clears. A persistent sour damp smell inside a split AC indoor head points to a damp coil, mouldy filter, or stale standing condensate pan needing gentle care or professional coil cleaning."
+    },
+    {
+      "type": "order",
+      "heading": "Safe listening and airflow observation sequence",
+      "items": [
+        "Stand back at safe floor level with dry footing; verify curtains, laundry, and furniture sit well clear of intake and outlet grilles.",
+        "Look closely from outside—never removing screwed covers—to confirm any split AC front panel clicks flush on both sides and louvre blades hang straight.",
+        "Hold the back of your hand a safe hand-span away from the outlet grille (never pressing near hot heater elements) to compare left-to-right airflow evenness.",
+        "Listen calmly for one minute: gentle steady wind hum is normal; rhythmic clacking, grinding bearing squeals, electrical buzzing, or gurgling drain pipes point to distinct issues.",
+        "Stop immediately via the wall isolator or by unplugging if you notice acrid burning plastic, ice sheets across fins, breaker trips, or outdoor unit fault sounds—and record notes for a licensed technician."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium eye-level view of a white wall-mounted split AC indoor unit completely clear of curtains and high shelves, front panel sitting flush and closed cleanly.",
+            "alt": "Clear wall clearance around a closed split AC indoor unit."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Side eye-level view of an adult standing a safe distance in front of an electric wall split AC holding one palm lightly outward feeling gentle airflow direction without touching louvres.",
+            "alt": "Adult checking airflow evenness safely in front of a split AC."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view of a clean wall-mounted white split AC indoor unit showing fine frost visibly coating inner metal cooling fins behind lifted grey louvres, room dry and still.",
+            "alt": "Icing on indoor AC fins as a warning sign requiring technician service."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Icing, buzzing, breaker trips, and outdoor faults need specialists",
+      "body": "Know the exact line where observation ends and **licensed HVAC or electrical work** begins:\n\n- **Ice forming on indoor fins or outside copper pipes**: Heavy white frost signals choked coils, faulty fan speeds, or low refrigerant inside a sealed circuit—turn off cool mode and arrange a certified HVAC check.\n- **Sharp electrical buzzing, humming relays, or flickering lights**: Signals strained motors, failing capacitors, or loose mains wiring connections that carry shock and fire risk.\n- **Breaker trips**: Never keep flipping a tripped circuit breaker back up to finish cooling or heating a room; repeated trips prove an earth fault, short, or overloaded circuit.\n- **Outdoor fan stalls or loud metal clanging**: High-mounted exterior condenser boxes hold heavy fans, high-pressure refrigerant, and exposed weather wiring—never climb ladders or poke sticks into outdoor fan grilles."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking external filter cleanliness, curtain clearance, flush panel latches, and floor stability first.",
+        "Noting sound patterns (rattle vs hum vs squeal) and timing clearly before calling a licensed technician.",
+        "Shutting down promptly at the wall switch or plug if icing, acrid smells, or breaker trips appear."
+      ],
+      "bad": [
+        "Pushing sticks or brushes through moving heater guards or open split AC blower louvres to quiet rattles.",
+        "Resetting a repeatedly tripping circuit breaker so an AC or space heater keeps running overnight.",
+        "Leaning out windows or climbing ladders to spray garden hoses into an energised outdoor fan box."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Split AC systems and electric space heaters combine mains power, moving fans, hot elements, and pressurised refrigerant. Never open electrical panels, never touch copper service lines, never reset a tripping breaker repeatedly, and never work on outdoor units at height. Switch off at the isolator and call a licensed HVAC technician or electrician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Sorting airflow, noise, and odour signs into owner check or specialist call",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "air", "label": "Blocked vent or dirty mesh", "kind": "source" },
+          { "id": "rat", "label": "Loose flap or tilted floor", "kind": "part" },
+          { "id": "ice", "label": "Frost, buzz or breaker trip", "kind": "sensor" },
+          { "id": "pro", "label": "Licensed technician call", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "air", "to": "rat", "kind": "air" },
+          { "from": "rat", "to": "ice", "kind": "signal" },
+          { "from": "ice", "to": "pro", "kind": "signal" }
+        ],
+        "notes": {
+          "air": "Clear curtains and clean washable filters safely.",
+          "rat": "Seat front snap cover or level portable base.",
+          "pro": "Icing, electrical buzz and outdoor fans: stop now."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Coil icing",
+          "original": "Evaporator fin icing",
+          "meaning": "White frost freezing over indoor cooling fins caused by restricted airflow or sealed refrigerant faults."
+        },
+        {
+          "term": "Louvre rattle",
+          "original": "Vane / Front-panel vibration",
+          "meaning": "Harmless buzzing caused by an unlatched filter door or loose movable air-direction vane."
+        },
+        {
+          "term": "Electrical buzzing",
+          "original": "Relay / Contactor hum or arc buzz",
+          "meaning": "A sharp humming or crackling electrical sound signalling failing contacts or wiring; immediate stop sign."
+        },
+        {
+          "term": "Circuit breaker",
+          "original": "Protective circuit breaker",
+          "meaning": "The wall panel safety switch that trips on overload or fault; never keep resetting it repeatedly."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Weak airflow and rattling often come from dusty filters, blocked curtains, unlatched AC flaps, or uneven heater footing.",
+    "Brief light dust odour on a heater's first seasonal start fades fast; persistent acrid plastic or damp smells need attention.",
+    "White frost across indoor AC fins or outside copper pipes calls for turning cool mode off and booking a certified HVAC check.",
+    "Electrical buzzing, tripping breakers, or noisy outdoor fans always belong to licensed specialists—never poke or climb to check."
+  ],
+  "exercise": {
+    "title": "Observe airflow, clearance, and noise clues safely from floor level",
+    "steps": [
+      "Stand at safe dry floor level near either a household split AC indoor unit or a cool portable heater without climbing furniture or moving panels.",
+      "Observe clearances around intake grilles and front outlets, noting curtains, shelves, or visible dust across outer mesh edges.",
+      "Write down how you would tell a harmless front-flap rattle apart from electrical buzzing, coil icing, or a bearing squeal.",
+      "Explain aloud in two sentences why you must never flip a tripping breaker back up repeatedly or climb outside toward an outdoor fan box."
+    ],
+    "doneWhen": "You have documented safe floor-level airflow clearances and written clear rules distinguishing owner observations from specialist emergencies.",
+    "safety": [
+      "Strictly floor-level observation and explanation only; leave covers, wiring bays, louvres, and outdoor fan boxes untouched.",
+      "Never place hands close to operating heater outlet elements or inside moving fan openings.",
+      "If frost, acrid odour, buzzing, or breaker trips appear, turn off the reachable switch and call a licensed technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A split AC indoor unit buzzes loudly from its smooth front plastic casing after a filter clean, yet cools normally. What is the likeliest benign cause?",
+      "options": [
+        "One side snap latch of the front cover did not click completely flush",
+        "High-pressure refrigerant surged past the brass outdoor service valve",
+        "The main wall circuit breaker contact loosened inside the room box",
+        "Ice sheets cracked apart suddenly beneath the hidden evaporator pan"
+      ],
+      "answer": 0,
+      "explanation": "An unlatched front panel or tilted movable vane vibrates against the frame once fan speed picks up."
+    },
+    {
+      "id": "q2",
+      "question": "Which smell from a portable electric space heater calls for stopping use immediately and calling a specialist?",
+      "options": [
+        "A faint dusty scent during the first two minutes after summer storage",
+        "A sharp acrid burning-plastic odour lingering during steady operation",
+        "Fresh dry warm room air blowing cleanly across bare ceramic floor tile",
+        "Mild outdoor evening breeze entering through an open side window"
+      ],
+      "answer": 1,
+      "explanation": "A brief mild dust burn-off clears quickly, whereas acrid plastic odours signal overheating wires, switches, or melted insulation."
+    },
+    {
+      "id": "q3",
+      "question": "You look up from floor level and spot white frost coating the metal fins behind a split AC's louvres. What should happen next?",
+      "options": [
+        "Pry frozen slabs free gently using a flat metal knife through the vents",
+        "Switch straight up to maximum cooling speed to blast cold ice loose",
+        "Turn off cool mode and arrange inspection by a licensed HVAC technician",
+        "Climb outdoors beside the fan unit to pour warm tap water over pipes"
+      ],
+      "answer": 2,
+      "explanation": "Indoor coil icing stems from choked airflow, faulty fan controls, or refrigerant loss—shut cool mode off and call a certified specialist."
+    },
+    {
+      "id": "q4",
+      "question": "Why should you never reset a wall circuit breaker repeatedly after a heater or air conditioner trips it off?",
+      "options": [
+        "Flipping switches often drains backup batteries inside digital remotes",
+        "Frequent resets slowly stretch internal copper pipes on outdoor units",
+        "Resetting locks the indoor front filter flap tightly shut with suction",
+        "Each forced reset risks arcing, melted wiring, and serious fire hazard"
+      ],
+      "answer": 3,
+      "explanation": "A tripping breaker signals an active electrical fault or overload; forcing power back repeatedly risks insulation fire."
+    },
+    {
+      "id": "q5",
+      "question": "A bookshelf mounted very close beneath an indoor split AC unit causes short cycling and weak room cooling. Why?",
+      "options": [
+        "Dust from books travels instantly outward through the white drain hose",
+        "Trapped cold outlet air bounces straight back onto the unit sensor",
+        "Heavy shelves weigh down wall drywall and kink outdoor copper lines",
+        "Closed books dampen the remote signal reaching the front indicator LED"
+      ],
+      "answer": 1,
+      "explanation": "Deflected cold air fools the unit's intake temperature sensor into thinking the entire room is already cool, shutting cooling off early."
+    }
+  ]
+}

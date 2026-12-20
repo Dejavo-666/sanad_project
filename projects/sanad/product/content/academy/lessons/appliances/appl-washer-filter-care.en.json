@@ -1,0 +1,202 @@
+{
+  "minutes": 14,
+  "recap": "In the safe-isolation lesson you practised unplugging an appliance so the cord stays in plain sight and closing water feeds before opening any filter or hose. You also saw why a shallow tray, towel, and dry hands keep water away from wall sockets and floors.",
+  "objectiveBlocks": [1, 2],
+  "intro": "Hairpins, coins, buttons, thread tangles, and grit from pockets quietly collect inside a washing machine long before the pump breaks. Cleaning two accessible points—the lower coin trap (drain pump filter) and the fine mesh screen inside the water inlet hose—prevents most slow-drain and slow-fill complaints without calling out a repair visit.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Where both filters sit and what each one protects",
+      "body": "Most front-loading washers place the drain pump filter behind a small hinged flap at the bottom front corner of the cabinet. Inside sits a twist-out basket called the coin trap, often paired with a thin black emergency drain hose clipped beside it. Everything leaving the drum passes through this basket on its way to the drain pump impeller, so trapped coins, hair clips, or sock lint can stall the spin cycle or stop water draining.\n\nThe second screen hides on the cold water supply side, right where the flexible inlet hose screws onto the back of the machine (and sometimes a matching screen sits inside the tap end too). That small plastic mesh catches rust flakes, sand, and mineral grit from household plumbing before they enter the delicate inlet solenoid valve. A clogged inlet screen makes the washer take noticeably longer to fill or stop mid-wash."
+    },
+    {
+      "type": "order",
+      "heading": "Draining residual water and cleaning the lower coin trap",
+      "items": [
+        "Wait until the cycle finishes and water inside cools completely, then unplug the power cord into clear view and close the water supply tap.",
+        "Open the bottom front service flap using the gentle release tab, and slide a shallow tray and folded towel directly underneath.",
+        "If your machine has a thin emergency drain hose, unclip it gently over the tray, pull its plug out, and let all trapped water drain slowly into the dish—emptying the dish as needed before refitting the plug.",
+        "Turn the round filter cap slowly anticlockwise only a partial turn first to catch remaining drips, then unscrew it completely and pull the basket straight out.",
+        "Remove coins, hair, and fluff by hand, rinse the basket under warm running water at the sink, and shine a torch inside the empty cavity to check the small pump blades are clear."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Low close view of the open lower front flap of a white washing machine showing a small black emergency drain tube held over a shallow white dish on a folded towel, dry tiled floor around it.",
+            "alt": "Emergency drain tube draining trapped water into a shallow tray."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a dry hand wearing a household glove slowly unscrewing the round plastic drain filter cap at the bottom front of a washing machine, folded towel and tray directly underneath.",
+            "alt": "Gloved hand unscrewing a washer lower drain filter cap."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view of a removable plastic washer coin-trap basket held over a sink under warm tap water while a soft brush rinses lint and grit away from the mesh slots.",
+            "alt": "Rinsing a washing machine drain filter basket under running water."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Inspecting the rubber sealing ring and cleaning the inlet screen",
+      "body": "Before screwing the coin trap back in, inspect the rubber sealing ring (O-ring) wrapping its threaded neck. A single hair, sand grain, or twisted fold stops the rubber compressing smoothly against the plastic lip and leaves a slow puddle beneath the front corner. Wipe the ring and the smooth housing rim inside the cabinet with a damp cloth, feel gently for nicks, flatness, or cracking, and seat the ring flat in its groove. Reinsert the basket straight, turn clockwise until the stop feels snug, and avoid forcing it with pliers.\n\nIf filling has been slow and you can reach the inlet tap safely without dragging a heavy washer alone, verify the tap is closed and press a towel beneath the hose coupling. Unscrew the cold hose nut by hand (turn gently if snug), then carefully pull the small recessed mesh screen out of the valve port using flat plastic tweezers or gentle fingertips without piercing the screen. Rinse away grit backward under tap water so flakes wash off instead of lodging deeper, re-seat the screen flush, and hand-tighten the hose nut snugly without cross-threading."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Draining the small emergency tube or loosening the cap slightly over a shallow tray so water never floods across the floor.",
+        "Checking the rubber sealing ring and plastic seating rim are clean, smooth, and twist-free before closing the cap.",
+        "Hand-tightening the filter cap and water hose nut firmly, then watching the first rinse cycle for drips."
+      ],
+      "bad": [
+        "Spinning the filter cap all the way off in one rush while standing water sits inside the drum.",
+        "Forcing a leaking filter cap tighter with big pliers instead of re-seating the rubber ring and clearing grit.",
+        "Leaving the inlet mesh screen out completely after cleaning so sand passes straight into the water valve."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never open the lower drain filter right after a hot wash—trapped water can scald your hands badly. If the filter cap is jammed by a metal object or broken inside, stop forcing it; forcing a brittle plastic housing cracks the pump body and causes major leaks. Keep the machine unplugged until every damp area around the base is dry."
+    },
+    {
+      "type": "diagram",
+      "heading": "Where inlet and drain filters sit in a washing machine",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "tap", "label": "Water tap", "kind": "source" },
+          { "id": "inlet", "label": "Inlet mesh screen", "kind": "part" },
+          { "id": "drum", "label": "Wash drum", "kind": "part" },
+          { "id": "coin", "label": "Coin-trap filter", "kind": "part" },
+          { "id": "pump", "label": "Drain pump", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "tap", "to": "inlet", "kind": "water" },
+          { "from": "inlet", "to": "drum", "kind": "water" },
+          { "from": "drum", "to": "coin", "kind": "water" },
+          { "from": "coin", "to": "pump", "kind": "water" }
+        ],
+        "notes": {
+          "inlet": "Catches sand and rust flakes before the inlet valve.",
+          "coin": "Catches coins, hair and lint before the drain pump."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "O-ring",
+          "original": "Rubber O-ring / Sealing ring",
+          "meaning": "The circular rubber seal sitting in a groove around the drain filter neck to prevent drips when closed."
+        },
+        {
+          "term": "Emergency drain hose",
+          "original": "Emergency drain tube",
+          "meaning": "A narrow pull-out rubber hose beside the lower filter used to empty standing water gently before opening the main cap."
+        },
+        {
+          "term": "Cross-threading",
+          "original": "Cross-threading",
+          "meaning": "Starting a threaded cap or hose nut crooked so the threads chew across each other and fail to seal."
+        },
+        {
+          "term": "Impeller",
+          "original": "Pump impeller",
+          "meaning": "The small vaned spinning wheel visible deep inside the clean filter housing that pushes drain water out."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always wait for wash water to cool, unplug the washer into clear view, and shut off the supply tap before opening filters.",
+    "Use the small drain hose first and open the round coin-trap cap slowly over a shallow tray and folded towel.",
+    "Wipe and inspect the rubber O-ring and housing lip before refitting so the cap seals smoothly without pliers.",
+    "Rinse the recessed inlet mesh screen backward under tap water and hand-tighten the hose straight to avoid cross-threading."
+  ],
+  "exercise": {
+    "title": "Clean and inspect a washing machine lower filter",
+    "steps": [
+      "Wait until the washing machine is cold, empty, and finished, then unplug it into sight and shut off the water supply tap.",
+      "Place a folded towel and shallow tray beneath the lower front flap, open the flap gently, and empty residual water using the emergency drain hose (or a slow partial turn of the cap).",
+      "Remove the coin trap, rinse away trapped lint and grit at the sink, and check the empty cavity visually with a small torch for loose coins or hair.",
+      "Wipe the rubber sealing ring and smooth inner seat with a damp cloth, refit straight by hand until snug, restore water and power, and observe one brief rinse-and-drain check for drips."
+    ],
+    "doneWhen": "The lower filter is clean, its rubber seal sits flat and smooth, and the cap remains completely dry through a supervised short drain check.",
+    "safety": [
+      "Never open the filter after a hot wash cycle; always let trapped water cool fully first.",
+      "If the washer sits recessed tightly in a cabinet, skip moving it to inspect the rear inlet hose until you have help.",
+      "If water continues dripping after re-seating the clean O-ring, turn off the water and unplug until a replacement seal or technician resolves it."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you wait before opening the washing machine lower drain filter right after a hot cycle finishes?",
+      "options": [
+        "The plastic basket softens briefly in warm water and bends if pulled right away",
+        "Residual water in the bottom sump can stay scalding hot after the cycle ends",
+        "The pump impeller keeps spinning quietly for several minutes after draining ends",
+        "The rubber O-ring swells with heat and cannot compress flat when refitted early"
+      ],
+      "answer": 1,
+      "explanation": "Residual water left behind in the lower pump sump stays hot after the cycle ends and can scald hands as soon as the cap loosens."
+    },
+    {
+      "id": "q2",
+      "question": "After cleaning and refitting the coin-trap cap, a slow drip starts underneath it. What should you inspect first?",
+      "options": [
+        "Whether a small coin remained trapped inside the cold-water inlet hose coupling",
+        "Whether the outer front door rubber bellows still holds rinse water in its fold",
+        "Whether grit, hair, or a twist stops the rubber O-ring seating flat on the lip",
+        "Whether too much detergent remained inside the drawer dispenser during the test"
+      ],
+      "answer": 2,
+      "explanation": "Even one grain of sand, a strand of hair, or a twisted O-ring breaks the watertight seal around the filter cap threads."
+    },
+    {
+      "id": "q3",
+      "question": "What is the best way to tighten a leaking plastic filter cap that just refuses to stop weeping?",
+      "options": [
+        "Grip the handle with adjustable pliers and turn past the stop until weeping ceases",
+        "Open over a tray, clean and re-seat the rubber ring, then tighten smoothly by hand",
+        "Wrap thin plumber thread tape tightly over the outside of the plastic service flap",
+        "Run a brief spin cycle so drum water pressure presses the rubber seal flat inside"
+      ],
+      "answer": 1,
+      "explanation": "Over-tightening with pliers cracks the plastic housing without fixing trapped grit or a pinched seal; cleaning and re-seating fixes the leak properly."
+    },
+    {
+      "id": "q4",
+      "question": "Why must you never throw away the small mesh screen inside the cold water inlet hose after pulling it out to clean?",
+      "options": [
+        "It regulates water heat inside the hose before filling",
+        "It stops sand and rust flakes entering and jamming the inlet valve",
+        "It slows cold water so powder mixes in the soap drawer",
+        "It softens mains water to stop scale coating the heater"
+      ],
+      "answer": 1,
+      "explanation": "Without the inlet mesh screen, plumbing grit and rust pass straight into the small solenoid valve, causing jamming or continuous trickling."
+    },
+    {
+      "id": "q5",
+      "question": "In what direction should you rinse trapped sand off the removed water-inlet mesh screen?",
+      "options": [
+        "Backward from the clean inside face out toward the dirty inlet face",
+        "Across the mesh surface with a toothpick to scrape holes",
+        "Forward from the dirty outer side straight through weave",
+        "Inside neat bleach until mineral flakes dissolve away"
+      ],
+      "answer": 0,
+      "explanation": "Back-flushing pushes grit straight back out the way it entered instead of wedging flakes deeper into the fine nylon weave."
+    }
+  ]
+}

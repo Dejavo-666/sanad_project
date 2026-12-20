@@ -1,0 +1,202 @@
+{
+  "minutes": 14,
+  "recap": "In the safe-isolation lesson you practised unplugging an appliance completely and placing the cord in plain sight before inspecting it. You also learned that sealed refrigeration circuits contain pressurised refrigerant and must never be opened by a beginner.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A refrigerator or freezer does not create cold—it pumps heat from inside the food cabinet out into the room through warm condenser coils and airflow grilles. When sticky door gaskets let humid room air leak inside, or thick dust blankets the external vents, the compressor runs far longer than intended, spoiling food and wasting energy.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Testing the whole door gasket with a simple slip of paper",
+      "body": "Modern refrigerator gaskets rely on a flexible magnet strip sealed inside soft ribbed rubber to hug the steel cabinet frame evenly. Spilled juices, crumbs, and cooking grease slowly stiffen the rubber lip or leave gaps along the hinge edge and lower corners—spots you often overlook from standing height.\n\nThe paper check turns guesswork into a quick tactile test. Close the door gently on a plain strip of printer paper (about the width of two fingers), keeping the door closed normally without leaning on it. Slide the paper straight outward. You should feel a firm, steady drag holding it in place. Repeat the test along the top edge, down the handle side, across the bottom, and especially along the hinge side. Anywhere the paper slips out easily marks a spot where sticky residue, a bowed corner, misaligned hinges, or a flattened seal lets warm moist air creep inside."
+    },
+    {
+      "type": "order",
+      "heading": "Cleaning gaskets and clearing external condenser airflow safely",
+      "items": [
+        "Wipe the whole door gasket fold by fold with a cloth dampened in mild warm soapy water, dry every groove completely, and repeat the paper check.",
+        "Switch the fridge off at its dial if needed and pull the wall plug completely out into plain sight; leave the door closed during a quick external dust clean so food stays cold.",
+        "Check where external airflow grilles sit according to your manual—typically behind a clip-off lower front kickplate or along the rear black grid coils.",
+        "Use a clean soft-bristle brush alongside a vacuum crevice nozzle to lift fluff, lint, and pet hair straight away from external slats and accessible coils without bending fins.",
+        "Make sure the cleared fridge sits back with breathing space around its rear and side vents matching the manual, then plug back in and listen for smooth normal running."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close side view of an adult hand holding a narrow strip of plain blank paper pinched neatly in a closed white refrigerator door gasket at mid-height, dry clean kitchen background.",
+            "alt": "Hand sliding a paper strip to test refrigerator door gasket grip."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Low close view of the bottom front of an unplugged refrigerator with its plastic kickplate grille removed, showing dusty lower vent slats on a dry tiled floor.",
+            "alt": "Open lower kickplate vent on an unplugged refrigerator."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a dry hand brushing dust off external lower refrigerator vents with a soft-bristle paintbrush while holding a plastic vacuum crevice nozzle close beside it.",
+            "alt": "Soft brush and vacuum nozzle clearing dust from fridge vents."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "What normal condenser airflow looks and feels like",
+      "body": "Depending on your model, the condenser sits either as an exposed black wire-and-tube grid on the rear wall or tucked behind the bottom front grille beside a small cooling fan. Either way, room air must enter freely, pick up heat, and escape without hitting walls, stacked boxes, or grease-caked lint mats. Household kitchens collect a mix of cooking vapour and floor dust that binds into felt-like sheets remarkably fast—especially when pets share the home.\n\nKeep moving and bending strictly gentle. Never drag a heavy tall refrigerator away from the wall on your own without checking cord length, water dispenser tubing, and floor protection; ask a second adult to help tilt or roll straight out slowly. When vacuuming rear coils, keep plastic nozzles light against the bars and never yank thin copper capillaries, push against the black compressor dome, or remove sealed electrical terminal covers."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Wiping soft gasket folds with mild warm soapy water and drying completely so grease cannot harden the rubber.",
+        "Unplugging into plain sight before vacuuming bottom kickplate vents or visible rear condenser grilles gently.",
+        "Keeping side and rear ventilation gaps open and clear of shopping bags, trays, or cardboard boxes."
+      ],
+      "bad": [
+        "Using strong bleach, solvent sprays, or abrasive pads that crack and dry out magnetic door seals.",
+        "Sticking wire hooks, knives, or damp cloths deeply into rear mechanical bays while the fridge stays plugged in.",
+        "Pushing the back grille tight against the wall or covering the top rear vent with folded kitchen linens."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Many modern refrigerators use flammable hydrocarbon refrigerant inside sealed metal pipes. Never scrape ice or dust with sharp tools near cooling lines, never bend copper tubing, and never open the rear compressor relay box or sealed circuit. If the fridge stays warm despite clean vents and snug seals, stop and call a certified refrigeration technician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Heat removal path from food space to room air",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "food", "label": "Cool food cabinet", "kind": "source" },
+          { "id": "gasket", "label": "Sealed door gasket", "kind": "control" },
+          { "id": "pump", "label": "Sealed heat pump", "kind": "part" },
+          { "id": "coil", "label": "External condenser", "kind": "part" },
+          { "id": "room", "label": "Clear room airflow", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "food", "to": "gasket", "kind": "air" },
+          { "from": "gasket", "to": "pump", "kind": "mechanical" },
+          { "from": "pump", "to": "coil", "kind": "mechanical" },
+          { "from": "coil", "to": "room", "kind": "air" }
+        ],
+        "notes": {
+          "gasket": "Blocks warm humid kitchen air from slipping inside.",
+          "coil": "Dust-free fins let heat escape into the room easily."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Door gasket",
+          "original": "Magnetic door gasket",
+          "meaning": "The flexible ribbed rubber seal enclosing a magnetic strip around the fridge door to lock cool air inside."
+        },
+        {
+          "term": "Condenser coils",
+          "original": "Condenser coils",
+          "meaning": "External tubes and fins on the back or bottom of a fridge that shed removed food-cabinet heat into the room."
+        },
+        {
+          "term": "Kickplate grille",
+          "original": "Toe-kick grille",
+          "meaning": "The vented removable trim panel along the lower front floor edge covering bottom airflow channels."
+        },
+        {
+          "term": "Compressor",
+          "original": "Sealed compressor",
+          "meaning": "The dark domed pump at the rear base driving refrigerant through the sealed circuit; specialist-only work."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Run the plain paper slip check around all four edges of the door gasket—especially hinge edges and lower corners.",
+    "Clean gasket folds with mild warm soapy water and a dry cloth; harsh solvents harden rubber quickly.",
+    "Unplug the fridge visibly before lifting dust from kickplate vents or external condenser grids with a soft brush and vacuum.",
+    "Leave ventilation space clear and call a certified refrigeration technician for sealed-circuit, cooling, or relay faults."
+  ],
+  "exercise": {
+    "title": "Run a four-side paper seal check and observe vent clearance",
+    "steps": [
+      "Cut or tear one narrow plain strip of printer paper and test the refrigerator door gasket at two points on every side: top, handle edge, bottom, and hinge edge.",
+      "Note in writing any corner where the paper pulls straight out without firm steady drag, and shine a small torch along that fold to check for crumbs, sticky spills, or twisted rubber.",
+      "Wipe the accessible outer gasket folds gently using warm mild soapy water and dry them completely with a clean microfibre cloth.",
+      "From outside without dragging the heavy cabinet alone, check whether top, side, and front lower vents are free of boxes or thick dust blankets and explain aloud why clear airflow eases compressor strain."
+    ],
+    "doneWhen": "You have tested all four door-seal edges, cleaned accessible gasket folds dry, and noted any vent clearance or weak seal spots.",
+    "safety": [
+      "Never pull a heavy refrigerator away from the wall alone or strain a rear ice-maker water line.",
+      "Keep all hands and brushes outside rear electrical covers and away from sealed copper lines.",
+      "Unplug visibly before removing any front kickplate grille or brushing accessible external dust."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "During a paper strip test around a closed fridge door, what shows a gasket is sealing properly at that spot?",
+      "options": [
+        "The strip slides smoothly straight out with zero drag so air can vent gently",
+        "The strip stays gripped firmly enough to give steady drag when pulled outward",
+        "The paper turns damp along its edge immediately from cold interior condensation",
+        "The door pops slightly open the moment your fingers pull the strip sideways"
+      ],
+      "answer": 1,
+      "explanation": "Firm, steady resistance shows the magnetic gasket presses evenly against the steel cabinet frame without leaving air gaps."
+    },
+    {
+      "id": "q2",
+      "question": "Why does thick dust blanketing a refrigerator's external condenser coils make the appliance work harder?",
+      "options": [
+        "Dust drifts straight through the rear pipes into the chilled water dispenser tray",
+        "Dust pushes the flexible magnetic door gasket slightly open along the bottom corner",
+        "Dust insulates the coils so heat removed from food struggles to escape to the room",
+        "Dust absorbs electricity directly from the wall socket and trips the lighting circuit"
+      ],
+      "answer": 2,
+      "explanation": "Dust traps heat against the condenser tubes, forcing the compressor to run longer and hotter to dump the same amount of heat."
+    },
+    {
+      "id": "q3",
+      "question": "Which edge of a fridge door gasket is easiest to miss during cleaning yet commonly collects leaks first?",
+      "options": [
+        "The lower hinge side and bottom corners tucked out of direct standing view",
+        "The smooth metal middle section running across the front door handle bar",
+        "The bright inner ceiling lens covering the internal LED light compartment",
+        "The outer glossy side panel facing the open middle of the kitchen floor"
+      ],
+      "answer": 0,
+      "explanation": "Spilled drips collect at lower corners and hinge-side folds, flattening and hardening the rubber where owners rarely look."
+    },
+    {
+      "id": "q4",
+      "question": "Which cleaning product is best suited to wiping sticky residue off a magnetic rubber fridge gasket?",
+      "options": [
+        "Strong solvent cleaner to strip away oil and soften hard dried creases fast",
+        "A stiff metal scouring sponge used dry to rough up the rubber surface again",
+        "Concentrated bleach left wet inside the ribs so mould spots bleach invisible",
+        "Mild warm soapy water on a soft cloth followed by wiping completely dry"
+      ],
+      "answer": 3,
+      "explanation": "Mild warm soapy water lifts grease safely without cracking or drying out the soft rubber, and drying prevents mildew."
+    },
+    {
+      "id": "q5",
+      "question": "After confirming the gasket seals evenly and external vents are spotless, the fridge still fails to cool food. What should happen next?",
+      "options": [
+        "Remove the rear relay box cover and adjust the copper lines gently inward",
+        "Stop and call a certified refrigeration technician to inspect the sealed system",
+        "Scrape away the dust cover around the black compressor dome with a flat knife",
+        "Push the rear coils flush against the plaster wall to concentrate the airflow"
+      ],
+      "answer": 1,
+      "explanation": "When airflow and door seals are ruled out, cooling failure points to sealed-circuit, defrost, or compressor faults requiring certified service."
+    }
+  ]
+}

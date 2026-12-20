@@ -1,0 +1,191 @@
+{
+  "minutes": 13,
+  "recap": "In the safe-isolation lesson you learned why switching off a front knob leaves standby circuits active and why heat must settle completely before inspecting any appliance. You also learned that gas cookers and hard-wired ovens keep strict limits against internal beginner repair.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Baked-on grease, boiled-over sauces, and damp crumbs turn cooking appliances smoky, smelly, and uneven if left behind. Routine cleaning of cool oven interiors, removable racks, door glass, and ceramic or enamel hobs protects protective coatings and keeps control switches dry—while leaving electrical heating elements and gas burner valves untouched.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Matching gentle cleaning to each oven and hob surface",
+      "body": "Different cooking surfaces scar easily if treated with the wrong pad. Enamel oven cavities tolerate warm soapy water and a mild non-abrasive cream paste, whereas harsh caustic oven sprays can burn skin, damage aluminium trim, etch glass coatings, and creep inside door-hinge seals or thermostat bulbs.\n\nGlass-ceramic and induction hobs need smooth non-scratch sponge pads (plus a proper flat razor-holder scraper designed specifically for ceramic glass held low and gently on cooled burnt sugar). Enamel gas hobs wipe cleanly with warm soapy cloths once iron pan supports cool completely. Always avoid wire wool, gritty scouring powders, and heavy steam cleaners near rotary knobs, digital touch panels, or door gasket frames—moisture sneaking behind switches causes tripping breakers or erratic control boards."
+    },
+    {
+      "type": "order",
+      "heading": "Cleaning a cool oven cavity, glass door, and stovetop safely",
+      "items": [
+        "Confirm every burner, hotplate, and oven zone is off and completely cool to the touch; unplug portable units or turn off the accessible wall isolator switch if recommended for cleaning.",
+        "Lift off loose wire racks, side shelf guides (only if the manual permits unclipping), and cooled stove pan grates to wash at the kitchen sink in warm soapy water.",
+        "Sweep dry crumbs from the cool oven floor first, then wipe the enamel walls and inner door glass with a barely damp soapy microfibre cloth—avoiding bare heating elements, fan blades, and the soft rope door gasket.",
+        "Clean ceramic or enamel hob tops lightly with a damp soft cloth and mild cleaner, taking care not to push liquid around knob shafts or burner wells.",
+        "Dry every surface thoroughly with a clean towel, verify no cleaning film remains inside the cavity or under gas burner caps, and restore racks cleanly before testing."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a pair of gloved hands lifting a cool metal oven wire rack out of an open home oven cavity beside a kitchen counter ready for rinsing at the sink.",
+            "alt": "Gloved hands removing a cool wire rack from an open oven."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a gloved hand wiping the inner flat glass of a completely cool open oven door using a soft microfibre cloth and mild soapy water, avoiding the dark gasket rim.",
+            "alt": "Wiping cool oven inner door glass with a soft microfibre cloth."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Top angled view of a clean cool ceramic glass stovetop being dried gently with a folded dry microfibre cloth, smooth surface free of puddles around the control panel.",
+            "alt": "Drying a cool ceramic glass stovetop gently with a microfibre cloth."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Respecting gas burner parts and electric heating elements",
+      "body": "Inside an electric oven, the top grill element and any exposed bottom or rear fan element should be left alone apart from gentle dry dusting when cold. Spraying foam cleaner onto terminals, temperature sensor probes, or the woven door gasket damages protective insulation and causes foul fumes or tripping circuits the next time the oven heats.\n\nOn gas hobs, the loose black burner caps and removable spreader rings may be lifted off once cold, washed gently, and **dried thoroughly** before sitting flat back on their locating pins. Never poke pins, toothpicks, or wire into the brass gas jet hole deep inside the burner cup—enlarging or blocking that tiny calibrated opening alters the flame dangerously. Leave all gas valves, spark igniters, flame-failure thermocouples, and supply pipes strictly to a licensed gas technician."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Waiting until grates, glass, and cavities are completely cool before lifting racks or wiping surfaces.",
+        "Drying washed gas burner caps thoroughly and seating them completely flat before lighting any burner.",
+        "Using lightly wrung microfibre cloths around knobs, bezels, and touch displays so switches stay dry."
+      ],
+      "bad": [
+        "Spraying heavy foam oven cleaner directly onto ceiling heating elements, fan vents, or thermostat bulbs.",
+        "Wiping hot ceramic glass immediately with a cold wet sponge, risking thermal shock cracking.",
+        "Poking needles into gas jets or scrubbing ceramic ignition electrodes with wet scouring pads."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Gas stoves, gas ovens, and hard-wired electric cookers carry fire, explosion, shock, and carbon monoxide risks. Never unscrew oven heating elements, inner door glazing brackets, or gas valve panels unless qualified. If you smell gas, hear hissing, see yellow smoky flames, or notice an oven tripping its breaker after cleaning, stop immediately, isolate safely, ventilate, and call a licensed technician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Owner cleaning zones versus undisturbed oven and hob parts",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          { "id": "safe", "label": "Cool racks, grates and glass", "shape": "plate", "note": "Remove and wash gently at the sink." },
+          { "id": "wipe", "label": "Enamel walls and hob surface", "shape": "plate", "note": "Wipe lightly with wrung soft cloth." },
+          { "id": "dry", "label": "Knobs, seals and burner caps", "shape": "ring", "note": "Keep dry; seat caps completely flat." },
+          { "id": "stop", "label": "Elements, probes and gas jets", "shape": "pipe", "note": "Never spray, poke or dismantle." }
+        ]
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Burner cap",
+          "original": "Gas burner cap",
+          "meaning": "The removable metal disc resting on top of a gas hob burner head; it must be dry and seated flat for an even blue flame."
+        },
+        {
+          "term": "Gas jet",
+          "original": "Injector / Orifice jet",
+          "meaning": "The tiny calibrated brass nozzle beneath the burner head that meters gas flow; never poke or enlarge it."
+        },
+        {
+          "term": "Thermal shock",
+          "original": "Thermal shock",
+          "meaning": "Sudden cracking caused when cold liquid hits very hot oven glass or ceramic hob panels."
+        },
+        {
+          "term": "Door gasket",
+          "original": "Braided oven door seal",
+          "meaning": "The heat-resistant woven seal wrapping the oven mouth; harsh sprays and heavy scrubbing fray it quickly."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always clean ovens and stoves completely cool using gentle, well-wrung cloths suited to enamel or ceramic glass.",
+    "Keep moisture and sprays off rotary knobs, touch controls, heating elements, sensor probes, and braided door seals.",
+    "Dry removable gas burner caps thoroughly and align them flat; never poke or probe inside the brass gas jet below.",
+    "If you smell gas, spot yellow smoky flames, or trip a breaker, stop use and call a licensed specialist."
+  ],
+  "exercise": {
+    "title": "Map safe cleaning zones on a cool kitchen oven and hob",
+    "steps": [
+      "Ensure the oven and every stovetop zone are switched off and completely cool to the touch before standing near them.",
+      "Observe the outside and open door without spraying cleaners, turning knobs, or lifting internal fasteners.",
+      "List three loose oven items meant for gentle sink care (such as metal oven racks or pan grates) and three items that stay dry and untouched (such as elements, temperature sensors, or knobs).",
+      "Explain aloud in two sentences why gas burner jets must never be poked with a needle and why cold wet cloths must never touch hot oven door glass."
+    ],
+    "doneWhen": "You have mapped safe-wash parts against undisturbed safety parts on your own cool cooker and explained the gas-jet and thermal-shock risks.",
+    "safety": [
+      "This is a visual observation and explanation exercise only; do not loosen screws, dismantle door glass, or disturb gas burner cups.",
+      "Never touch hot surfaces or apply cleaning spray while any zone or pilot stays warm.",
+      "If you detect gas odour, soot, yellow flames, or damaged seals, leave the appliance off and contact a licensed technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you wait until a glass-ceramic hob or oven door glass is completely cool before wiping it with a damp sponge?",
+      "options": [
+        "Warm enamel softens temporarily and peels off onto gentle cotton cloths",
+        "Heat activates mild dish soap so it bleaches printed dial markings white",
+        "Cold liquid on hot glass can cause thermal shock and crack the panel",
+        "Steam released from wiping dampens the rubber suction seals under racks"
+      ],
+      "answer": 2,
+      "explanation": "Sudden temperature change from a cool wet sponge against hot oven or ceramic glass creates stress cracks known as thermal shock."
+    },
+    {
+      "id": "q2",
+      "question": "Which mistake inside an electric oven commonly leaves fumes or causes a breaker trip on the next heat-up?",
+      "options": [
+        "Washing loose chrome wire racks separately in a warm soapy kitchen sink",
+        "Sweeping dry loose crumbs gently off the cool lower enamel floor panel",
+        "Wiping the smooth outer stainless steel handle with a lightly damp cloth",
+        "Spraying heavy foam cleaner directly onto heating elements and sensor bulbs"
+      ],
+      "answer": 3,
+      "explanation": "Foam cleaner soaking into element terminals, probes, or braided seals causes burning residue fumes and electrical leakage faults."
+    },
+    {
+      "id": "q3",
+      "question": "After washing removable gas hob burner caps in warm soapy water, what must happen before placing them back on the stove?",
+      "options": [
+        "Dry them completely and seat each cap flat on its locating pins below",
+        "Brush thin cooking oil around the rim so grease wipes off easier later",
+        "Poke a thin sewing needle softly down the brass jet hole to clear moisture",
+        "Set them wet back onto the head so the first blue flame steams them dry"
+      ],
+      "answer": 0,
+      "explanation": "Damp or tilted burner caps produce uneven fluttering or yellow flames and can delay safe ignition."
+    },
+    {
+      "id": "q4",
+      "question": "Why must you never poke a toothpick, pin, or metal wire into the tiny brass jet deep beneath a gas stove burner?",
+      "options": [
+        "It bends the outer removable pan grate out of flat level alignment",
+        "It can snap off or widen the calibrated nozzle, altering the gas flame",
+        "It wipes away the lubricant ring that allows the dial knob to turn",
+        "It pushes loose crumbs straight upward into the overhead extractor hood"
+      ],
+      "answer": 1,
+      "explanation": "Gas injector jets are precision-sized to match the fuel supply; altering or plugging the orifice makes combustion unsafe."
+    },
+    {
+      "id": "q5",
+      "question": "Which care habit protects rotary knobs and digital touch controls on a cooker front panel?",
+      "options": [
+        "Holding a handheld steam wand near seams to loosen sticky cooking oil",
+        "Pouring diluted soapy water across the bezel to flush grime out below",
+        "Wiping with a lightly wrung microfibre cloth so liquids never enter seams",
+        "Spraying harsh foaming cleaner across switches then leaving them to soak"
+      ],
+      "answer": 2,
+      "explanation": "Lightly wrung cloths clean grease effectively without letting liquid run down knob shafts into live control switches."
+    }
+  ]
+}

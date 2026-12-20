@@ -1,0 +1,211 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you practised unplugging appliances safely before inspecting them, rinsing a dishwasher's twist-out floor strainer, hand-spinning spray arms, and refilling regeneration salt and rinse aid. Those daily habits form the foundation for fixing stubborn poor-cleaning complaints.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Plates coming out gritty, glasses speckled white, or greasy film lingering on mugs rarely means a dishwasher needs replacing. Usually a small chain of simple causes—greasy sump filters, choked spray-arm pinholes, dirty door seals, low salt or rinse aid, or weak water fill—breaks wash pressure and rinsing efficiency.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why clogged spray-arm nozzles ruin wash quality silently",
+      "body": "Inside each hollow plastic spray arm sits a row of narrow angled jets. Water shooting backward out of the end nozzles actually supplies the pushing force that spins the arm like a lawn sprinkler. If rice grains, lemon pips, foil flakes, or baked egg crumbs bypass an unseated floor strainer, they wedge straight inside those tip holes.\n\nEven one blocked outer jet can slow or stall rotation altogether—leaving dishes in one corner untouched while the machine still sounds completely normal from outside. Similarly, grease and fine grit coating the sump filter force the circulation pump to struggle, starving both upper and lower arms of wash pressure."
+    },
+    {
+      "type": "order",
+      "heading": "Systematic clean-up for poor dishwasher cleaning results",
+      "items": [
+        "Switch the machine off, wait until steam and metal racks cool fully, and unplug visibly (or shut off the dedicated accessible isolator if built in).",
+        "Remove the lower rack, twist out the central floor strainer and flat sieve plate, and scrub away greasy film under warm running water with a soft brush and mild soap.",
+        "Unclip the lower spray arm straight up (and unscrew or unlatch the upper arm under the middle rack per the manual), flush jets backward under the sink tap, and gently clear stubborn pips from holes using a plain wooden toothpick—never pushing grit deeper.",
+        "Wipe the perimeter rubber door gasket and the hidden lower inner door edge fold with a damp soapy cloth, where dark waxy grease traps odour and tiny flakes.",
+        "Confirm all strainer parts lock back flat, hand-spin both spray arms clear of racks, and check salt, rinse-aid settings, and cold-water inlet tap flow before running an attended hot wash test."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of dry hands holding a detached plastic dishwasher spray arm horizontally under a running kitchen tap while gently clearing a tiny clogged jet hole with a plain wooden toothpick.",
+            "alt": "Flushing a detached dishwasher spray arm and clearing a jet with a toothpick."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close angled view of a gloved hand wiping the dark rubber door gasket and recessed bottom inner door fold of an open cool dishwasher with a soft microfibre cloth.",
+            "alt": "Wiping the inner door gasket fold of an open dishwasher."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view of a cool clean dishwasher inner tub door showing the small rinse-aid and detergent compartments clearly open and spotless beside a neatly filled salt funnel.",
+            "alt": "Open clean detergent and rinse-aid compartments on a dishwasher door."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Reading residue clues: salt, rinse aid, water flow, and heating",
+      "body": "Look closely at what remains on the dishes to pinpoint which system needs attention:\n\n- **Sandy grit stuck on top-rack glasses**: Almost always a clogged or unseated floor strainer combined with blocked spray-arm holes.\n- **Chalky white dust film across everything** (often wiping off with mild vinegar): Low regeneration salt, an unsealed salt cap, or a hardness dial set too low for local tap water.\n- **Cloudy etched swirl marks** that never wipe off: Soft water paired with too much detergent or extreme rinse heat damaging delicate glass surfaces.\n- **Wet plastic items and drying droplets**: Empty rinse aid or a cool eco cycle ended immediately with the door left closed.\n- **Still greasy overall**: Cold-water supply tap partially closed (weak fill level), blocked inlet screen, detergent stored damp and clumped, or a failed heating element needing professional service."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Flushing spray arms backward from the centre hub and lifting stubborn seeds out gently with a wooden pick.",
+        "Matching the internal water-hardness setting to local tap water and tightening the floor salt cap squarely.",
+        "Checking the cold supply tap opens fully and confirming the detergent is fresh, dry, and sized properly."
+      ],
+      "bad": [
+        "Reaming plastic spray-arm holes larger with metal drill bits or wire coat hangers.",
+        "Leaving the lower inner door gutter greasy because high wash sprays do not reach underneath the lip.",
+        "Pouring extra detergent tablets on top of an already clogged strainer hoping stronger chemistry fixes low pressure."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never reach into a warm sump floor right after a wash or without checking visually for splintered glass. Keep fingers clear of rear heating elements and sharp rack prongs, and call a qualified technician if water stays cold throughout a hot wash, pools endlessly in the bottom, or leaks underneath onto the floor."
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching dishwasher wash problems to their likely cause",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "r_in", "label": "Full inlet flow", "kind": "source" },
+            { "id": "r_flt", "label": "Locked clean filter", "kind": "part" },
+            { "id": "r_arm", "label": "Open angled jets", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "r_in", "to": "r_flt", "kind": "water" },
+            { "from": "r_flt", "to": "r_arm", "kind": "water" }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "w_in", "label": "Weak fill or grit", "kind": "source" },
+            { "id": "w_flt", "label": "Slimy loose filter", "kind": "part" },
+            { "id": "w_arm", "label": "Plugged spinning jets", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "w_in", "to": "w_flt", "kind": "water" },
+            { "from": "w_flt", "to": "w_arm", "kind": "water" }
+          ]
+        },
+        "reason": "Clean locked filters and open spray-arm tip jets keep pressure high enough to spin arms and rinse dishes completely."
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Spray-arm nozzle",
+          "original": "Spray-arm jet hole",
+          "meaning": "An angled opening on a dishwasher spray arm that directs cleaning jets and pushes the arm around."
+        },
+        {
+          "term": "Hardness setting",
+          "original": "Water-hardness level setting",
+          "meaning": "The control menu setting telling the built-in softener how often to refresh its resin using regeneration salt."
+        },
+        {
+          "term": "Lower door fold",
+          "original": "Lower door trough / seal fold",
+          "meaning": "The un-sprayed strip along the bottom edge inside a dishwasher door where greasy sludge and crumbs gather."
+        },
+        {
+          "term": "Glass etching",
+          "original": "Permanent glass etching",
+          "meaning": "Cloudy microscopic wear caused by excess detergent, high heat, and overly soft water that cannot wipe off."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Sandy grit on top-rack glasses almost always points to an unseated or dirty floor strainer plus plugged spray-arm holes.",
+    "Clear spray-arm jets gently with warm sink water and wooden picks—never enlarge plastic holes with metal wire or bits.",
+    "Wipe the rubber door gasket and hidden lower door fold where wash sprays never reach.",
+    "Match salt and hardness settings to local water, verify full cold-tap flow, and call a technician if the water stays cold."
+  ],
+  "exercise": {
+    "title": "Inspect dishwasher spray arms, door fold, and residue clues",
+    "steps": [
+      "Wait until a household dishwasher is cool, empty, and switched off; slide out the lower rack.",
+      "Examine the floor strainer lock alignment and shine a small torch along the upper and lower spray-arm nozzle rows to spot any lodged pips, seeds, or white mineral scale.",
+      "Wipe a clean damp paper towel along the hidden lower inner door edge fold to see whether greasy film builds there.",
+      "Check the indicator lights or handbook settings for salt and rinse aid, then write down which specific symptom points to clogged jets versus low regeneration salt."
+    ],
+    "doneWhen": "You have visually inspected strainer seating, spray-arm holes, the lower door fold, and salt/rinse-aid settings and recorded the diagnostic clues.",
+    "safety": [
+      "Watch closely for broken glass chips inside the cool floor sump before touching or wiping.",
+      "Never start or lean over a dishwasher running hot cycles, and stop if leaks appear beneath the kickplate.",
+      "Do not open rear water supply hoses or internal bottom electrical trays yourself."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What usually supplies the turning force that spins a dishwasher's plastic spray arms during washing?",
+      "options": [
+        "Water jets shooting backward out of angled end nozzles",
+        "A thin hidden rubber drive belt behind the stainless wall",
+        "Small battery servo gears tucked under the salt tank cap",
+        "Magnetic coils built around the lower door hinge frame"
+      ],
+      "answer": 0,
+      "explanation": "Dishwasher spray arms rotate purely from the reactive push of water exiting their angled end nozzles, so even one plug slows them down."
+    },
+    {
+      "id": "q2",
+      "question": "Glasses on the top rack come out coated in fine sandy food grit after every wash. Which check comes first?",
+      "options": [
+        "Replace the upper drying heater element with a higher-rated version",
+        "Switch from low-foaming tablets to ordinary liquid hand dishwashing soap",
+        "Check that the floor strainer sits locked flat and spray jets are clear",
+        "Lower the rear supply tap slightly so water enters more softly at start"
+      ],
+      "answer": 2,
+      "explanation": "Food grit recirculates straight onto top-rack glassware whenever a loose strainer lets scraps pass or spray-arm holes block up."
+    },
+    {
+      "id": "q3",
+      "question": "A chalky white dusty coating sits across mugs and plates after washing, yet wipes away easily with a mild vinegar cloth. What is the likeliest cause?",
+      "options": [
+        "Permanent glass etching from too much detergent inside soft tap water",
+        "Low dishwasher regeneration salt or a hardness setting set too low",
+        "A blocked under-sink drain hose slowing final dirty water evacuation",
+        "Grease trapped silently along the un-sprayed lower inner door trough"
+      ],
+      "answer": 1,
+      "explanation": "Wipe-off white chalk is mineral limescale from hard water, pointing to empty salt, a loose salt cap, or too low a hardness setting."
+    },
+    {
+      "id": "q4",
+      "question": "Why should you gently pick lemon pips out of spray-arm jets with a wooden toothpick instead of a metal drill bit or wire?",
+      "options": [
+        "Metal tools leave magnetic shavings in the rinse sensor",
+        "Steel needles cool plastic rims and crack them under steam",
+        "Hard metal widens or scars angled jets and drops spin pressure",
+        "Wire hooks push the door safety interlock switch off track"
+      ],
+      "answer": 2,
+      "explanation": "Enlarged or scarred angled spray jets drop water pressure and kill the spinning force needed to reach every corner of the racks."
+    },
+    {
+      "id": "q5",
+      "question": "Which dishwasher fault requires stopping home care checks and calling a qualified appliance technician?",
+      "options": [
+        "Dry crumbs settling in the hidden inner trough along the lower door edge",
+        "A single plastic spray arm stalling against a tall wooden cutting board",
+        "A loose salt cap left slightly tilted after topping up coarse crystals",
+        "Wash water staying cold across hot cycles or leaking underneath the floor"
+      ],
+      "answer": 3,
+      "explanation": "Failed heating circuits and internal under-cabinet leaks involve mains electricity and sealed hydraulic assemblies beyond routine cleaning."
+    }
+  ]
+}

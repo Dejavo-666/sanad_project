@@ -1,0 +1,202 @@
+{
+  "minutes": 13,
+  "recap": "In the air-purifier filter-care lesson you learned to wash only approved mesh prefilters, keep pleated HEPA and carbon stages dry, remove shipping wrap, align foam edge gaskets, and dust the optical sensor vent gently with a dry cotton swab. Those basics explain most purifier complaints.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A well-maintained room air purifier fades quietly into the background. When it begins humming louder, rattling against its filter door, blowing stale musty odours, or cycling aggressively on auto mode, simple external clues let you fix seated doors, choked grilles, and saturated carbon media—while spotting true bearing or motor faults right away.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Tracing humming, rattling, airflow drops, and stale odours",
+      "body": "Work calmly from the outside inward while the purifier sits unplugged in plain sight:\n\n- **Rattling or buzzing vibration**: Check that all four rubber floor feet press flat against a hard level floor (soft rugs tilt slim towers slightly), verify the clip-on filter door sits clicked squarely on every tab, and make sure the inner filter frame rests flat with no tilted corner knocking against the fan intake guard.\n- **Loud straining hum and weak airflow**: Almost always a thick grey prefilter lint mat, a choked overdue HEPA cartridge, or clear plastic packaging accidentally left around a brand-new replacement.\n- **Sour, smoky, or musty exhaust smells**: Activated carbon cartridges eventually fill up completely—especially near kitchens, tobacco smoke, or humid rooms—and begin releasing stale smells back into the air. Washing a damp filter or leaving wet prefilters inside creates sour mildew odours fast."
+    },
+    {
+      "type": "order",
+      "heading": "Troubleshooting purifier noise, odour, and weak airflow in order",
+      "items": [
+        "Switch the purifier off, pull the wall plug completely out into plain sight, and place the unit on a firm flat table or floor clear of walls and curtains.",
+        "Unlatch the outer filter cover, check visually that no loose screw, clipped label, or hairball sits in the intake opening, and verify the clear shipping bag is completely gone from every cartridge.",
+        "Clean the washable mesh prefilter gently (drying completely if rinsed) and brush exterior intake and top outlet grilles with a soft brush and vacuum nozzle.",
+        "Check carbon odour media by nose gently from a short distance—if sour, smoky, or stale even after airing out briefly in dry shade, replace the cartridge with the exact model-matched part.",
+        "Re-seat every filter frame flat with foam edge gaskets flush and airflow arrows pointing inward, latch the door squarely, plug back in, and listen across low and medium speeds for smooth steady sound."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium eye-level view of a clean cylindrical white room air purifier standing flat on a bare wooden floor well away from walls and curtains, unplugged cord visible beside it.",
+            "alt": "Air purifier placed flat and clear of walls during troubleshooting."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a dry hand using a soft brush vacuum attachment gently across the dusty slotted outer top outlet grille of an unplugged air purifier.",
+            "alt": "Vacuum soft brush cleaning dust off an air purifier outlet grille."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view of dry hands firmly clicking the outer rear filter cover straight back onto an unplugged white air purifier so both side seams sit completely flush.",
+            "alt": "Reseating the filter cover flush onto an air purifier housing."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "When sensor drift, burning smells, or bearing squeal end home checks",
+      "body": "If your purifier stays stuck on high speed forever even in a clean quiet room—or never responds to cooking steam—the tiny side **optical dust sensor** may hold a greasy film or simply drift out of calibration after years of dust. Gentle dry cotton-swab cleaning cures dirty vents; persistent wild readings after gentle dusting indicate a failing sensor module.\n\nWatch strictly for three **stop signs**: a sharp hot-wiring or plastic burning smell from the top outlet, rhythmic metallic **bearing squealing or grinding** coming deep from the motor hub even with empty filter doors safely closed, or ozone-like acrid odour on models fitted with ionisers (switch off any ioniser feature immediately if unexpected smells arise). Never disassemble the sealed fan motor or electrical control board inside an air purifier."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Setting purifiers flat on firm open floors and confirming outer filter doors latch squarely all around.",
+        "Replacing saturated activated carbon cartridges rather than soaking them in tap water or perfume.",
+        "Stopping use promptly on bearing squeals, burning smells, frayed cords, or persistent hot motor casings."
+      ],
+      "bad": [
+        "Dropping scented essential oils onto dry pleated HEPA filters to cover stale saturated carbon odours.",
+        "Running an air purifier tilted tightly into a curtain corner where intake grilles draw heavy fluff.",
+        "Removing the sealed motor grill screws to oil a squealing internal fan bearing yourself."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never spray perfumes, disinfectants, or essential oils onto air purifier filters or into intake grilles—volatile liquids degrade filter media, stain motors, and circulate concentrated irritants. Always unplug before opening doors near fan blades, and stop using the unit immediately if sharp burning smells, sparks, or loud bearing grinding appear."
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching purifier symptoms to their likely cause",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "door", "label": "Rattle: door or feet", "kind": "source" },
+          { "id": "hum", "label": "Loud hum: choked intake", "kind": "part" },
+          { "id": "smell", "label": "Odour: full carbon stage", "kind": "part" },
+          { "id": "stop", "label": "Squeal or burn: retire", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "door", "to": "hum", "kind": "signal" },
+          { "from": "hum", "to": "smell", "kind": "air" },
+          { "from": "smell", "to": "stop", "kind": "signal" }
+        ],
+        "notes": {
+          "door": "Verify level floor and latched filter cover.",
+          "hum": "Clean prefilter; check new bag wrap removed.",
+          "smell": "Swap saturated carbon; never mask with oils.",
+          "stop": "Bearing noise or burnt smell needs service."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Carbon saturation",
+          "original": "Saturated activated carbon",
+          "meaning": "The point when porous carbon pellets fill completely with absorbed odours and begin releasing stale smells back out."
+        },
+        {
+          "term": "Bearing squeal",
+          "original": "Fan motor bearing wear",
+          "meaning": "A high-pitched whistling or metallic chirping sound from worn internal motor hub bearings; requires service or replacement."
+        },
+        {
+          "term": "Sensor drift",
+          "original": "Optical dust sensor drift",
+          "meaning": "Erratic or stuck high auto-mode air-quality readings caused by dusty optical lenses or ageing sensor hardware."
+        },
+        {
+          "term": "Ioniser odour",
+          "original": "Sharp ozone-like odour",
+          "meaning": "A metallic swimming-pool-like smell from malfunctioning or unwanted ionising features; switch off and ventilate."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Rattles usually trace to uneven floor footing, unlatched filter covers, or tilted filter frames pressing intake guards.",
+    "Loud straining hums with weak airflow point to matted prefilters, choked HEPA pleats, or forgotten plastic shipping wrap.",
+    "Stale or sour odours signal saturated carbon cartridges or damp prefilters—never mask them with scented oils or sprays.",
+    "High-pitched bearing squeals, sharp burning odours, or hot casings require stopping use for service or replacement."
+  ],
+  "exercise": {
+    "title": "Run a sound, airflow, and odour check on an air purifier",
+    "steps": [
+      "Switch off a household air purifier, pull the plug visibly clear, and check that all floor feet sit steady on a firm flat surface clear of curtains and walls.",
+      "Unlatch the outer door gently and verify that the mesh prefilter is clean and dry, the inner cartridge is unwrapped, and foam perimeter seals rest flat.",
+      "Close the door squarely until every tab clicks, plug in briefly, and listen from a comfortable step back on low and medium speeds for rattles versus smooth hum.",
+      "Write down one clear distinction between a harmless filter-door rattle and a motor-bearing squeal or burning odour that requires stopping use."
+    ],
+    "doneWhen": "You have checked footing, cover latching, filter cleanliness, and fan sound across low and medium speeds and noted stop-use signs.",
+    "safety": [
+      "Keep the plug pulled out of the wall whenever unlatching the door or checking near grilles and fan guards.",
+      "Never drip essential oils or spray household cleaners into the intake opening or dry filter media.",
+      "Stop immediately and unplug if acrid electrical smells, sparks, or loud grinding sounds occur."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "An air purifier starts vibrating with a steady rattling sound on medium speed right after a filter swap. What is the likeliest quick cause?",
+      "options": [
+        "The filter door latch or inner cartridge frame sits slightly unseated",
+        "The wall outlet voltage climbed higher during evening household use",
+        "The optical dust sensor lens lost calibration during brief unplugging",
+        "Activated carbon granules shifted down inside the sealed steel motor"
+      ],
+      "answer": 0,
+      "explanation": "A tilted cartridge edge or partially latched cover vibrates directly against the casing once fan airflow rises."
+    },
+    {
+      "id": "q2",
+      "question": "A purifier begins blowing a sour, musty, or stale cooking smell whenever it runs, even though the room itself smells fresh. What explains this best?",
+      "options": [
+        "The outer plastic outlet slats faded slightly from bright window light",
+        "Carbon odour media is saturated or a damp prefilter grew musty mildew",
+        "Auto-mode fan speed runs slightly too slow to push air across the ceiling",
+        "The optical sensor side cover vibrated loose by half a millimetre"
+      ],
+      "answer": 1,
+      "explanation": "Saturated carbon cartridges eventually release trapped odours back out, and refitting a damp prefilter quickly creates sour smells."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you avoid dropping essential oils onto a purifier's dry HEPA filter to hide stale smells?",
+      "options": [
+        "Scented oils turn clear optical sensor glass permanently blue in seconds",
+        "Oils harden the outer rubber power cord insulation beside the rear plug",
+        "Oils coat fine filter media, strain motors, and spread concentrated fumes",
+        "Droplets reverse fan rotation direction inside brushless purifier motors"
+      ],
+      "answer": 2,
+      "explanation": "Oils clog delicate filter fibres, attract sticky dust, harm plastics and motors, and disperse irritating oil mist indoors."
+    },
+    {
+      "id": "q4",
+      "question": "Auto mode stays locked permanently at maximum fan speed in a clean calm room even after a gentle dry swab of the sensor vent. What does this suggest?",
+      "options": [
+        "The prefilter mesh screen was accidentally reinstalled facing upward",
+        "The power cord should be coiled tightly twice around the rear wheel",
+        "Fresh household humidity swelled the rubber floor feet taller overnight",
+        "Persistent optical sensor contamination or drift needing service or manual mode"
+      ],
+      "answer": 3,
+      "explanation": "Once external dust is wiped away safely, erratic permanent high readings point to an ageing or internally fouled dust sensor."
+    },
+    {
+      "id": "q5",
+      "question": "Which symptom signals you should stop using an air purifier rather than cleaning its filters again?",
+      "options": [
+        "Light grey fluff settling across the outer washable nylon mesh screen",
+        "A steady soft hum when manually selecting the highest turbo speed setting",
+        "High-pitched metallic bearing squealing or sharp burning electrical odour",
+        "The filter replacement indicator lamp turning amber after months of use"
+      ],
+      "answer": 2,
+      "explanation": "Metallic bearing squeals and sharp burning odours point to internal mechanical or electrical failure beyond routine care."
+    }
+  ]
+}

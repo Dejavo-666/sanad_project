@@ -1,0 +1,201 @@
+{
+  "minutes": 12,
+  "recap": "In earlier lessons you practised unplugging appliances visibly before opening service latches and learned how outer filters protect motors from dust and grit. Gentle dry tools and thorough drying protect electrical housings whenever washable parts are cleaned.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A vacuum cleaner relies entirely on unrestricted air moving through a clean bin or bag and open filters to pull dust off floors and cool its spinning motor at the same time. Emptying bins before they pack solid, replacing bags before they clog, and drying washed foam filters completely keeps suction strong and stops motors overheating.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why full bins and choked bags kill suction and strain the motor",
+      "body": "Inside a vacuum cleaner, the same air that lifts crumbs off the carpet also cools the high-speed motor on its way out. When a bagless cyclone bin fills past its maximum line—or a paper/fleece dust bag balloons tightly full—air struggles to pass through the fine pores. Suction fades, the pitch of the motor whine climbs higher, and the body grows uncomfortably warm.\n\nWatch the difference between bags and bagless canisters. On bagged models, never reuse single-use paper bags by scooping them out; microscopic pores stay packed with chalky drywall or fine house dust even after shaking. On bagless units, fine dust builds a solid felt sleeve around the central cyclone shroud and seals the foam pre-motor filter sitting just below or behind the dust cup."
+    },
+    {
+      "type": "order",
+      "heading": "Emptying dust bins, swapping bags, and washing approved filters",
+      "items": [
+        "Switch the vacuum off, let any warm casing cool slightly, and pull the plug completely out into clear view (or detach the removable battery pack on cordless units).",
+        "Hold a bagless dust bin low inside a bin bag before pressing the release latch so fine clouds stay contained; wipe the inner rubber sealing lip clean with a dry cloth.",
+        "On bagged models, slide the cardboard collar straight out, flip the hygienic flap shut if fitted, and seat the new model-matched bag squarely into its retaining guide.",
+        "Remove the pre-motor foam or mesh filter and check for a printed tap/water symbol or manual approval before rinsing—shake non-washable pleated exhaust filters gently outdoors instead.",
+        "Rinse approved foam filters under cool plain running water until the run-off runs clear, squeeze lightly without wringing hard, and leave to air-dry completely in a breezy spot before reinstalling."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of dry hands holding an unplugged bagless vacuum dust bin low inside an open dark bin liner, lid popped open calmly over a dry floor.",
+            "alt": "Emptying a bagless vacuum dust bin cleanly inside a bin liner."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a dusty cylindrical foam vacuum pre-motor filter beside a clean rinsed foam filter resting on a light folded kitchen towel beside a sink.",
+            "alt": "Dirty and freshly rinsed foam vacuum filters laid on a towel."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view of a damp clean foam vacuum filter resting uncovered on a dry drying rack in gentle natural daylight beside a dry clean plastic frame.",
+            "alt": "Clean foam vacuum filter air-drying completely on a rack."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Never put damp filters back—and check the rubber bin seals",
+      "body": "The single most damaging mistake owners make with vacuum cleaners is sliding a slightly damp foam filter back in to finish vacuuming sooner. The moment suction pulls damp air into the spinning motor, fine dust turns into thick concrete-like mud across the fan blades and moisture risks rusting bearings or damaging the electrical motor housing.\n\nWhile the filter dries, wipe the plastic dust cup and inspect its soft rubber seal rings. Hair and gritty crumbs wedged beneath the flip lid or cyclone collar let suction leak straight into the room instead of reaching the floor head. Confirm also that the exhaust post-motor filter (often tucked behind a side grille) looks intact and dry; if it smells sour, mouldy, or visibly blackened, replace it strictly with the exact matching part."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Emptying bagless bins low inside a bag before reaching the maximum line and wiping lid gaskets dry.",
+        "Washing only manual-approved foam or mesh filters and drying them fully before fitting back in.",
+        "Swapping full disposable dust bags cleanly with the exact matching collar shape from the handbook."
+      ],
+      "bad": [
+        "Installing a slightly damp washed filter so you can finish vacuuming the living room straight away.",
+        "Washing dry pleated exhaust filters or scooping and reusing clogged single-use paper dust bags.",
+        "Sucking up wet spills, hot fireplace ash, fine plaster dust, or sharp glass with a dry home vacuum."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never use an ordinary dry household vacuum for wet liquids, glowing fireplace ash, petrol/solvent spills, or thick fine construction plaster. Liquids cause immediate shock hazards inside dry motors, ash ignites inside the dust bag, and fine plaster passes straight through filters to seize the motor. Always unplug before opening bin flaps or filter frames."
+    },
+    {
+      "type": "diagram",
+      "heading": "Airflow and filter sequence inside a bagless vacuum",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "bin", "label": "Dust bin and shroud", "kind": "part" },
+          { "id": "pre", "label": "Pre-motor foam filter", "kind": "part" },
+          { "id": "motor", "label": "Air-cooled motor", "kind": "part" },
+          { "id": "post", "label": "Post-motor exhaust", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "bin", "to": "pre", "kind": "air" },
+          { "from": "pre", "to": "motor", "kind": "air" },
+          { "from": "motor", "to": "post", "kind": "air" }
+        ],
+        "notes": {
+          "bin": "Empty before max line; keep rubber lid seal clean.",
+          "pre": "Wash only if approved; must be completely dry.",
+          "motor": "Relies on steady cool filtered air to prevent overheating."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Pre-motor filter",
+          "original": "Pre-motor filter",
+          "meaning": "The foam, felt, or mesh pad positioned between the dust bin and motor to stop fine grit entering the fan."
+        },
+        {
+          "term": "Post-motor filter",
+          "original": "Exhaust / Post-motor filter",
+          "meaning": "The exit filter behind a vacuum's outlet grille that traps tiny dust particles leaving the motor exhaust."
+        },
+        {
+          "term": "Cyclone shroud",
+          "original": "Cyclone separator mesh",
+          "meaning": "The perforated cone inside a bagless bin that spins heavy fluff away from the finer foam filter."
+        },
+        {
+          "term": "Bag collar",
+          "original": "Dust bag cardboard collar",
+          "meaning": "The rigid fitted mount sealing a disposable vacuum bag onto the suction hose port inside the canister."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Empty bagless dust bins before the maximum mark and swap clogged disposable bags cleanly—never scoop and reuse paper bags.",
+    "Check for the tap-wash approval symbol before wetting any filter; shake non-washable pleated exhaust pads gently outdoors.",
+    "Air-dry every washed foam filter completely before refitting, because moisture ruins motor windings and turns dust into mud.",
+    "Never vacuum wet spills, warm fireplace ash, or heavy construction plaster with a standard dry household unit."
+  ],
+  "exercise": {
+    "title": "Inspect bin seals, filter markings, and drying readiness",
+    "steps": [
+      "Switch off a household vacuum cleaner and pull the plug visibly clear of the socket (or lift off the cordless battery pack).",
+      "Open the bag or bin compartment, check the fill level and rubber lip seal around the lid, and note any trapped hair or grit along the rim.",
+      "Locate both the pre-motor filter and the exhaust outlet grille; inspect for a wash symbol or manual label showing whether each part is washable or dry-only.",
+      "Wipe the dry exterior bin rim and gasket cleanly with a dry cloth, then write a brief two-line note explaining why filters must be completely dry before refitting."
+    ],
+    "doneWhen": "You have checked bin seal cleanliness, identified washable versus dry-only vacuum filters, and recorded why dry reassembly protects the motor.",
+    "safety": [
+      "Always disconnect the wall plug visibly or remove the battery pack before opening bin latches or filter frames.",
+      "Empty fine dust carefully inside a closed bin liner to avoid breathing clouds, and wear a mask if dust-sensitive.",
+      "Do not rinse pleated paper bags or non-washable exhaust cartridges, and stop use if the motor smells burnt."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does suction fall and motor noise pitch rise sharply when a vacuum dust bag packs full?",
+      "options": [
+        "Clogged pores block air flow needed for both floor pickup and motor cooling",
+        "Extra dust weight pushes the cardboard collar slightly off the side latch",
+        "Heavy packed lint presses outward against the retractable cord reel spring",
+        "Full bags bend the soft outer bumper strip away from the floor roller head"
+      ],
+      "answer": 0,
+      "explanation": "Household vacuums rely on steady airflow through the bag to pick up debris and cool the motor; blocked bags choke both."
+    },
+    {
+      "id": "q2",
+      "question": "Why is refitting a slightly damp freshly washed foam vacuum filter back into the cleaner so harmful?",
+      "options": [
+        "Damp foam softens the plastic release latch so the lid swings open mid-run",
+        "Moisture mixes with dust into mud and risks rust or motor electrical faults",
+        "Cool wet pads stop the cardboard bag collar clicking into the outer frame",
+        "Wet foam slows down the spinning floor brush bar through the lower wand"
+      ],
+      "answer": 1,
+      "explanation": "Pulled-through moisture corrodes bearings, damages electrical parts, and bakes fine dust into thick clogged paste on fan blades."
+    },
+    {
+      "id": "q3",
+      "question": "Why does shaking crumbs out of a disposable paper vacuum bag usually fail to restore good suction?",
+      "options": [
+        "Shaking tears the rubber lip seal wrapping around the plastic lid hinge",
+        "Paper softens instantly against indoor humidity and swells permanently shut",
+        "Fine invisible dust stays packed tightly inside the paper fibre pores",
+        "Emptying knocks loose the internal exhaust grille behind the motor housing"
+      ],
+      "answer": 2,
+      "explanation": "Fine dust embeds deep inside single-use paper fibres where shaking cannot clear it, leaving airflow restricted."
+    },
+    {
+      "id": "q4",
+      "question": "Which household mess must NEVER be picked up using a standard dry household vacuum cleaner?",
+      "options": [
+        "Dry fallen houseplant leaves scattered gently across a living room rug",
+        "Loose pet hair collected beside a sunny armchair and wooden baseboard",
+        "Scattered dry cereal crumbs spilled on a tiled kitchen floor at breakfast",
+        "Wet spilled liquids, warm fireplace ash, or heavy fine drywall plaster"
+      ],
+      "answer": 3,
+      "explanation": "Liquids create shock risks in dry motors, embers can ignite inside bags, and fine plaster rapidly clogs filters and seizes bearings."
+    },
+    {
+      "id": "q5",
+      "question": "Before rinsing a vacuum filter under cool running water, what should you always check first?",
+      "options": [
+        "Whether the outer carrying handle folds flat inside the upright cabinet",
+        "Whether the manual or filter rim clearly marks that stage as washable",
+        "Whether the exhaust grille behind the rear wheel is painted light grey",
+        "Whether the rubber cord clip snaps neatly around the lower hose bend"
+      ],
+      "answer": 1,
+      "explanation": "Some foam/mesh filters tolerate plain water rinsing, whereas pleated paper and certain exhaust filters are ruined by moisture."
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "minutes": 14,
+  "recap": "Earlier you learned how filters, rubber seals, and mechanical wear parts absorb daily stress before motors or pumps fail, and how recording symptoms and photos first prevents guesswork. Those habits help you separate simple installation checks from deeper suspension wear.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A washing machine, dryer, or dishwasher that thumps, walks across the tiles, or rocks when you push its corner suffers faster wear on hoses, bearings, and door seals. Adjusting the four threaded levelling feet properly—and distinguishing unbalanced loads, leftover transit bolts, and tired drum suspension—solves most noise complaints calmly.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why rock-solid four-corner footing matters more than pure spirit-level flatness",
+      "body": "Front-loading washers spin heavy wet laundry rapidly. If even one corner foot hovers just slightly above the tile floor, the entire steel cabinet rocks diagonally on every spin burst, amplifying noise and walking forward until supply hoses strain against the wall.\n\nStart with the **diagonal corner rock test** on an unplugged, empty machine: press down lightly on opposite top corners (front-left with back-right, then front-right with back-left). Solid appliances sit dead firm with zero wobble. Use a short spirit level across the front-to-back and side-to-side edges too, keeping feet extended no farther than the manual permits—over-extended legs act like wobbly stilts. Soft squishy rubber mats often let heavy washers bounce worse; firm level tile or concrete works best."
+    },
+    {
+      "type": "order",
+      "heading": "Adjusting levelling feet and lock nuts safely",
+      "items": [
+        "Switch the appliance off, unplug into plain sight, empty the drum or racks, and confirm you have enough space and a second helper if tipping gently to reach rear feet.",
+        "Run the diagonal corner rock test to spot which foot sits slightly too high or low, and place a short spirit level across the top cabinet rim.",
+        "Loosen the thin upper lock nut (jam nut) seated above the threaded rubber foot using the correct flat spanner—holding the foot steady so the rubber grip does not tear.",
+        "Turn the threaded foot clockwise or anticlockwise until all four feet press solidly into the floor and the bubble sits centred side-to-side and front-to-back.",
+        "Tighten each lock nut firmly back upward **against the bottom cabinet frame** so vibration cannot rattle the foot loose again, then re-test every diagonal corner by hand."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Eye-level view of a clean short spirit level resting flat across the top front edge of an empty unplugged white washing machine on a dry tiled floor.",
+            "alt": "Spirit level resting across the top edge of an unplugged washing machine."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Low close view of a flat correctly sized spanner loosening the thin lock nut directly above the threaded rubber levelling foot on the bottom corner of a washing machine.",
+            "alt": "Spanner loosening the lock nut on a washing machine levelling foot."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Low close view of a dry hand turning a metal jam nut snugly upward against the underside frame of a washing machine cabinet above its rubber foot seated flat on tile.",
+            "alt": "Tightening the levelling foot lock nut snug against the washer frame."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Telling apart unbalanced loads, transit bolts, and worn suspension",
+      "body": "Heavy vibration is not always the feet. Use three simple clues before guessing at parts:\n\n**Unbalanced loads**: One heavy bath rug, soaked duvet, or tangled pair of jeans clumps on one side of the drum. The washer hesitates, tumbles back and forth trying to redistribute, and thumps only on that specific load. Mixing smaller towels keeps loads balanced.\n\n**Transit bolts still installed** (on a brand-new or recently moved washer): Factories lock the suspended inner drum rigidly to the outer rear steel panel with long shipping bolts and plastic spacers. If left in place, the whole machine leaps violently across the room immediately on the very first spin. Always check the rear panel against the manual (with help) before blaming the machine.\n\n**Worn drum shock absorbers or springs**: If a properly levelled, bolt-free washer still bangs loudly with an ordinary mixed load—and pressing firmly down inside the empty drum makes it bounce repeatedly like a loose trampoline instead of settling smoothly after one firm push—its dampers, springs, or drum bearings are worn and call for a qualified repair."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Locking each jam nut firmly upward against the cabinet base once all four corners sit completely steady.",
+        "Checking for leftover rear transit bolts immediately on any newly delivered or relocated washing machine.",
+        "Washing heavy blankets alongside several smaller towels so spinning weight spreads evenly around the drum."
+      ],
+      "bad": [
+        "Slipping folded cardboard, loose magazines, or soft squishy foam pads underneath one short corner foot.",
+        "Leaving lock nuts dangling loosely along the threaded foot shafts after finishing height adjustments.",
+        "Ignoring violent banging on a first spin after moving day or continuing heavy spins with a loose banging drum."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never crawl beneath a tipped washing machine held up by one person or propped on bricks. Heavy concrete counterweights sit inside washer cabinets and shift suddenly. Ask a second adult to steady the frame while adjusting feet, keep fingers away from sharp lower base flanges, and stop using a washer that bangs metal-on-metal or walks close to tearing water hoses."
+    },
+    {
+      "type": "diagram",
+      "heading": "Diagnosing heavy washing machine vibration by symptom clue",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "rock", "label": "Corner rock or unlevel", "kind": "control" },
+          { "id": "load", "label": "Single heavy load only", "kind": "part" },
+          { "id": "bolt", "label": "New unit bangs hard", "kind": "part" },
+          { "id": "susp", "label": "Loose bounce on push", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "rock", "to": "load", "kind": "signal" },
+          { "from": "load", "to": "bolt", "kind": "signal" },
+          { "from": "bolt", "to": "susp", "kind": "signal" }
+        ],
+        "notes": {
+          "rock": "Adjust feet and tighten lock nuts upward.",
+          "load": "Redistribute load with smaller balancing items.",
+          "bolt": "Verify rear shipping transit bolts are removed.",
+          "susp": "Worn dampers or springs; refer to a technician."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Lock nut",
+          "original": "Jam nut / Lock nut",
+          "meaning": "The thin nut above an adjustable foot that tightens upward against the cabinet base to keep vibration from turning the foot."
+        },
+        {
+          "term": "Transit bolts",
+          "original": "Shipping / Transit bolts",
+          "meaning": "Temporary rear factory bolts clamping the inner washer drum rigid during delivery; must be removed before first use."
+        },
+        {
+          "term": "Drum dampers",
+          "original": "Suspension shock absorbers",
+          "meaning": "Friction struts supporting the inner drum from below to absorb spin vibration and stop wild bouncing."
+        },
+        {
+          "term": "Diagonal rock test",
+          "original": "Corner-to-corner wobble check",
+          "meaning": "Pressing opposite top corners by hand to expose a single floating or uneven corner foot immediately."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "All four feet must grip a firm hard floor with zero diagonal corner wobble—do not stuff cardboard under a short foot.",
+    "Always tighten the thin lock nut firmly upward against the cabinet underside once levelled so feet stay put.",
+    "Single-load thumping points to load imbalance; violent first-run jumping points to forgotten rear transit bolts.",
+    "If an empty drum bounces freely like a trampoline on a firm push, worn dampers or suspension need a technician."
+  ],
+  "exercise": {
+    "title": "Run a diagonal corner rock test and check foot lock-nut status",
+    "steps": [
+      "Ensure an empty washing machine or dishwasher is cold, switched off, and clearly unplugged before testing stability.",
+      "Press gently on opposite top diagonal corners—front-left with back-right, then front-right with back-left—and note whether any corner taps or lifts off the tile.",
+      "Lay a short spirit level (or smartphone level app held flat on the dry rim) side-to-side and front-to-back to record tilt direction.",
+      "Look low near the front two rubber feet with a torch and note whether their thin lock nuts sit tight upward against the cabinet bottom or loose on the threads."
+    ],
+    "doneWhen": "You have checked diagonal stability, read cabinet tilt across both axes, and noted front lock-nut tightness safely.",
+    "safety": [
+      "Do not tip a heavy appliance on your own or reach beneath an unsupported raised cabinet.",
+      "Never leave a washing machine operating unattended while investigating heavy walking or banging noises.",
+      "Stop use and call a qualified technician if grinding bearing noise, smoke, or metal-on-metal banging appears."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "After adjusting a washer's front foot so it stops wobbling, where must the thin threaded lock nut be tightened?",
+      "options": [
+        "Downward gently against the flat top surface of the rubber foot pad",
+        "Upward firmly against the underside steel frame of the washer cabinet",
+        "Halfway along the middle threads so the foot can self-adjust smoothly",
+        "Removed completely into the spares bag after marking the foot with ink"
+      ],
+      "answer": 1,
+      "explanation": "Jamming the lock nut snugly upward against the cabinet base locks the threads so spin vibration cannot unscrew the foot."
+    },
+    {
+      "id": "q2",
+      "question": "A brand-new front-loading washer jumps aggressively across the laundry floor on its very first spin cycle. What should you inspect right away?",
+      "options": [
+        "Whether the cold inlet mesh screen arrived partly plugged with grease",
+        "Whether the lower coin-trap filter basket was left unlocked slightly",
+        "Whether the rear shipping transit bolts are still locking the drum",
+        "Whether the front soap drawer needs extra salt to soften hard water"
+      ],
+      "answer": 2,
+      "explanation": "Forgetting to remove factory transit bolts locks the inner drum solid against the outer frame, causing violent leaping during spinning."
+    },
+    {
+      "id": "q3",
+      "question": "A levelled, bolt-free washer runs quietly with mixed laundry yet thumps loudly during one spin holding a single heavy wet bath mat. What explains this?",
+      "options": [
+        "Internal drum suspension springs snapped suddenly midway through washing",
+        "An unbalanced single heavy item pulls all weight to one side of the drum",
+        "Hard-water scale built across the heating plate shifted the machine base",
+        "The thin rubber door bellows stretched flat around the lower hinge pins"
+      ],
+      "answer": 1,
+      "explanation": "One dense heavy mat clumps on a single side of the spinning drum; adding balancing towels helps distribute weight evenly."
+    },
+    {
+      "id": "q4",
+      "question": "Why is sliding folded cardboard under a short washer corner foot a poor substitute for adjusting the foot itself?",
+      "options": [
+        "Cardboard compresses, gets damp, slips out, and leaves the frame rocking",
+        "Paper dust floats upward into the rear electrical board cooling slots",
+        "Cardboard raises the rear drain hose far above its manual standpipe limit",
+        "Dry cardboard stops the door interlock switch sensing the latched rim"
+      ],
+      "answer": 0,
+      "explanation": "Moisture and heavy spin forces quickly crush or kick cardboard free, recreating violent corner wobble and risking hose damage."
+    },
+    {
+      "id": "q5",
+      "question": "Which observation when pushing straight down inside an empty, levelled, unplugged washer drum hints at worn shock absorbers?",
+      "options": [
+        "The inner drum refuses to spin cleanly with one fingertip after pushing",
+        "The rubber door bellows squeaks softly along its dry upper fold crease",
+        "The outer floor feet slide backward slightly across dusty ceramic tiles",
+        "The drum rebounds upward and keeps bouncing loosely several extra times"
+      ],
+      "answer": 3,
+      "explanation": "Sound dampers absorb motion so the drum settles firmly after one push; repeated loose bouncing indicates tired shock absorbers."
+    }
+  ]
+}

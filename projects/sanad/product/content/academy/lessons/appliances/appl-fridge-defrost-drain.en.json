@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "Earlier you learned how to test a refrigerator door gasket around all four sides using a plain strip of paper and keep external condenser vents free of dust. You also learned that sealed refrigerant lines behind the rear wall belong strictly to certified refrigeration technicians.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Finding a quiet puddle underneath the bottom salad crisper drawers—or a sheet of ice forming on the fridge floor—is rarely a leak in the cooling pipes. Almost always, a tiny defrost drain hole tucked low on the inner back wall has plugged with food crumbs, vegetable leaves, or slimy mould biofilm, forcing meltwater forward onto the cabinet floor.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How the automatic defrost drain works inside a refrigerator",
+      "body": "Modern fridge compartments run regular cooling pauses that let light frost on the cold rear wall melt into fine water droplets. Those droplets roll straight down into a shallow moulded gutter across the lower back wall, funnel into a **small central drain hole**, and pass out through a narrow internal tube into an evaporation tray perched above the warm compressor at the rear.\n\nIf a stray lettuce leaf, pea, packaging bit, or slimy biofilm plugs that central mouth, meltwater cannot exit. Instead, it backs up over the gutter rim, drips gently behind the crisper drawers, and collects as standing water—or freezes into a solid ice slab—along the bottom floor of the fridge. Frost-free models rely on hidden drain channels behind the freezer rear panel, which follow the same logic."
+    },
+    {
+      "type": "order",
+      "heading": "Clearing a blocked defrost drain hole gently without puncturing liners",
+      "items": [
+        "Switch the fridge off or turn down to its off position, pull the wall plug into plain sight, and place chilled food briefly into an insulated bag if working more than a few minutes.",
+        "Slide the lower crisper drawers and bottom glass shelf out gently to uncover the horizontal gutter trough and tiny central drain hole on the inner rear wall.",
+        "Soak up standing puddles on the cabinet floor with a clean cotton towel, and lift away visible leaves, food scraps, or jelly-like slime from the gutter rim by hand.",
+        "Use a soft flexible plastic drain-cleaning pick, cotton swab, or flexible drinking-straw-sized brush supplied with many fridges—push gently straight in without sharp metal wire or heavy downward force.",
+        "Flush slowly with a tiny splash of warm mild soapy water (or plain warm water using a clean bulb syringe or spoon) until droplets disappear cleanly, then dry the gutter and plug the fridge back in."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close angled view inside an open cool refrigerator with lower vegetable drawers removed, revealing the rear horizontal condensation channel and small central drain opening.",
+            "alt": "Rear defrost drain channel and central hole inside a refrigerator."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a dry hand gently guiding a thin flexible plastic cleaning wand straight into the small central defrost drain hole along the clean white rear fridge wall.",
+            "alt": "Gentle flexible plastic tool clearing a fridge defrost drain hole."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view of a clean hand pouring a small spoonful of warm water calmly into the cleared horizontal defrost gutter along an open refrigerator back wall, clean dry floor below.",
+            "alt": "Testing a cleared fridge defrost drain with a spoonful of warm water."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Preventing repeat icing with smart packing and temperature settings",
+      "body": "Once the hole drains freely, check the three everyday habits that cause excessive frost and repeat clogs:\n\n- **Food touching the cold back wall**: Plastic food bags or salad bowls pushed flat against the rear wall trap dripping droplets, freeze onto the evaporator plate, and steer meltwater past the gutter straight onto the floor.\n- **Warm moist air sneaking in**: Repeat the paper-strip check on the door gasket and make sure tall jars do not prop the door slightly ajar.\n- **Overly cold dial setting**: Setting the thermostat unnecessarily cold keeps the rear wall iced up thick so normal defrost pauses cannot melt it cleanly; follow your manual's normal recommended midpoint setting."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using flexible plastic picks, soft swabs, or a gentle warm-water bulb flush to dissolve slimy plugs.",
+        "Leaving a small finger-space gap between food packages and the cold rear inner wall.",
+        "Checking gasket contact and keeping the temperature dial near the handbook's recommended setting."
+      ],
+      "bad": [
+        "Jabbing sharp metal skewers, knives, or stiff coat hangers down the plastic drain tube.",
+        "Pressing bagged vegetables or flat trays tightly against the cold rear evaporator wall.",
+        "Ignoring recurring ice sheets on a frost-free freezer floor that point to blocked internal drains."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never stab knives, metal needles, or stiff wire down a refrigerator defrost drain—you can puncture the thin plastic liner or hidden cooling pipe behind it and destroy the appliance or release flammable refrigerant. If ice returns rapidly behind a frost-free rear panel, or the drain stays solidly blocked after gentle warm flushing, call a qualified refrigeration technician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Normal defrost meltwater path inside a refrigerator",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "wall", "label": "Cold rear inner wall", "kind": "source" },
+          { "id": "gutter", "label": "Horizontal gutter trough", "kind": "part" },
+          { "id": "hole", "label": "Small central drain hole", "kind": "control" },
+          { "id": "tray", "label": "Rear evaporation tray", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "wall", "to": "gutter", "kind": "water" },
+          { "from": "gutter", "to": "hole", "kind": "water" },
+          { "from": "hole", "to": "tray", "kind": "water" }
+        ],
+        "notes": {
+          "gutter": "Keep clear of leaves, crumbs and plastic wrappers.",
+          "hole": "Clear gently with flexible plastic only; no metal.",
+          "tray": "Warm compressor heat evaporates meltwater safely."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Defrost gutter",
+          "original": "Condensate trough / Defrost channel",
+          "meaning": "The shallow angled groove along the lower rear fridge wall collecting meltwater droplets during pauses."
+        },
+        {
+          "term": "Drain hole",
+          "original": "Defrost drain port",
+          "meaning": "The small central opening carrying meltwater out to the rear evaporation tray above the compressor."
+        },
+        {
+          "term": "Evaporation tray",
+          "original": "Drip evaporation pan",
+          "meaning": "The shallow dish seated atop the rear compressor where harmless defrost water quietly evaporates into room air."
+        },
+        {
+          "term": "Biofilm",
+          "original": "Drain biofilm / Slime plug",
+          "meaning": "A soft jelly-like buildup of moisture bacteria and food residue that quietly seals narrow defrost holes."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Water pooling under crisper drawers usually points to a plugged rear defrost drain hole—not a broken cooling pipe.",
+    "Clear the central hole gently with flexible plastic tools and a small warm-water flush; never poke metal skewers inside.",
+    "Leave a small air gap between food bags and the cold back wall so droplets run into the gutter properly.",
+    "Verify snug door sealing and sensible dial settings; recurring internal frost-free ice needs a certified technician."
+  ],
+  "exercise": {
+    "title": "Locate the defrost gutter and check back-wall food spacing",
+    "steps": [
+      "Open a household refrigerator briefly, slide out one lower vegetable drawer, and shine a small torch along the bottom of the inner rear wall to locate the horizontal gutter and central drain opening.",
+      "Observe whether any lettuce scraps, packaging film, jelly-like slime, or standing droplets sit inside the trough—without poking any sharp metal tool into the opening.",
+      "Check how close bagged food and containers rest against the rear cooling wall and adjust shelves slightly if packages press directly against it.",
+      "Explain aloud in two sentences why metal skewers must never be pushed down the defrost hole and where the meltwater normally travels."
+    ],
+    "doneWhen": "You have visually found the defrost gutter and hole, checked food spacing off the rear wall, and explained the drain path and plastic-only safety rule.",
+    "safety": [
+      "Keep all metal skewers, knives, and rigid wire completely away from the rear liner and drain opening.",
+      "Unplug visibly before reaching deeper to wipe or flush the gutter with warm water.",
+      "Do not remove rear plastic freezer panels or inspect behind sealed compressor housings yourself."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Water gathers under the vegetable crisper drawers inside a refrigerator that still cools food normally. What is the likeliest first cause?",
+      "options": [
+        "Pressurised refrigerant began leaking out through the interior shelf clips",
+        "The central rear defrost drain hole is plugged with scraps or soft biofilm",
+        "The external floor kickplate vent behind the front door is partly dusty",
+        "The compressor evaporation tray behind the back wall cracked dry overnight"
+      ],
+      "answer": 1,
+      "explanation": "A clogged defrost drain forces harmless meltwater to spill over the gutter rim directly beneath the crisper drawers."
+    },
+    {
+      "id": "q2",
+      "question": "Where does harmless meltwater normally go after dropping through the small defrost drain hole at the back of a fridge?",
+      "options": [
+        "Out through the kitchen floor trap behind the nearby washing machine pipe",
+        "Back up into the upper freezer ice maker trough through a tiny siphon",
+        "Into a shallow evaporation tray perched above the warm rear compressor",
+        "Directly down the magnetic rubber door gasket seal toward the floor mat"
+      ],
+      "answer": 2,
+      "explanation": "Meltwater drains into a small rear pan where normal compressor warmth evaporates it quietly back into the room."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you never jab a sharp metal skewer or stiff wire down a blocked refrigerator defrost drain?",
+      "options": [
+        "Metal chills the tiny tube instantly and re-freezes the biofilm solid",
+        "Sharp points can pierce the liner or hidden sealed cooling lines behind",
+        "Wire pushes the magnetic door gasket loose along its lower hinge edge",
+        "Metal scratches the rear evaporation tray so water stops warming cleanly"
+      ],
+      "answer": 1,
+      "explanation": "Hidden insulated tubing and plastic liners sit right behind the rear wall; puncturing them risks permanent appliance failure."
+    },
+    {
+      "id": "q4",
+      "question": "Why does pushing plastic vegetable bags tightly against the cold rear fridge wall lead to puddles underneath drawers?",
+      "options": [
+        "Tightly packed bags redirect meltwater off the wall past the drain gutter",
+        "Wrapped plastic blocks the upper ceiling light switch from sensing closure",
+        "Cold food against the back warms the external condenser grille too quickly",
+        "Heavy bags flex the bottom door frame and break the magnetic rubber seal"
+      ],
+      "answer": 0,
+      "explanation": "Packages pressing against the rear wall intercept melting droplets and wick water straight forward onto shelves and drawers."
+    },
+    {
+      "id": "q5",
+      "question": "Which tool is safest for gently clearing soft slime from the central defrost drain opening once unplugged?",
+      "options": [
+        "A stiff thin metal coat hanger bent straight along its long flat arm",
+        "A sharp ceramic paring knife twisted slowly across the white drain lip",
+        "A concentrated bleach gel poured straight down without any water flush",
+        "A flexible plastic drain pick followed by a gentle warm-water flush"
+      ],
+      "answer": 3,
+      "explanation": "Flexible plastic picks and small warm-water flushes loosen biofilm smoothly without tearing liners or damaging hidden tubing."
+    }
+  ]
+}

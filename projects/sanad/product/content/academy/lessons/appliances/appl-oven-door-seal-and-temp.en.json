@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you learned to clean oven interiors and glass completely cool without spraying heating elements or braided door seals, and to record the exact rating plate revision code. Those safe habits guide every check of uneven baking and door fit.",
+  "objectiveBlocks": [0, 1],
+  "intro": "When cakes burn along the back wall yet stay pale near the front—or heat pours straight over the control knobs—many people immediately blame a failed element or control board. Calm, cool external checks of the oven door gasket, hinge alignment, inner glass seating, and rack habits separate simple heat-loss problems from true thermostat or heating faults.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Inspecting oven door gaskets, hinges, and glass panes safely when cool",
+      "body": "Most built-in and freestanding ovens seal heat inside using a braided fibreglass or silicone rubber **door gasket** running around three or four edges of the cavity mouth, held in place by tiny corner hooks or a snap-in slot. When grease bakes hard along the cord, corners tear loose, or one hook pops out, hot vapour escapes straight up past the control panel—warming knobs excessively and starving the oven front of steady heat.\n\nWait until the oven is completely cold. Inspect the gasket visually all the way around with a small torch: look for flattened squashed spots, frayed fibres, gaps along the upper corners, and stiff brittle patches. Check that the **door hinges** close smoothly with a steady even pull—a door hanging slightly crooked on one bent hinge pin leaves a wedge-shaped air gap along the top corner. Also confirm all **door glass panes** look clean, crack-free, and seated solidly inside their rails; never dismantle multi-pane glass doors unless following the manufacturer's approved clip procedure on a cool isolated unit."
+    },
+    {
+      "type": "order",
+      "heading": "Diagnosing uneven baking from heat loss versus oven faults",
+      "items": [
+        "Verify the oven is switched off and completely cool, then run a gentle visual and paper-slip check along the left, top, and right door gasket edges (mirroring a fridge check—never tug hard on fibreglass rope).",
+        "Check whether the door closes flush with the cabinet face on both left and right sides, noticing any sag, scrape, or heavy wobble in the hinges.",
+        "Confirm rack placement and pan sizing: wide dark roasting trays tucked tight against the side walls block hot air circulation inside fan-assisted and conventional ovens alike.",
+        "Place a simple plain standalone oven thermometer centered on the middle rack during a normal supervised preheat (without opening the door repeatedly) to compare actual shelf warmth against the dial setting.",
+        "If the gasket seals evenly, hinges close straight, and pans have airflow space yet food still stays cold, burns wildly, or trips the breaker, stop and call a licensed appliance technician."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of a gloved hand holding a small plain strip of paper gently against the woven perimeter door seal of a completely cool open kitchen oven frame.",
+            "alt": "Testing oven door seal contact with a paper strip on a cool oven."
+          }
+        },
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Side close view of the lower metal hinge mechanism of a completely cool open home oven door showing clean level alignment with no sagging gap.",
+            "alt": "Visual alignment check of a cool oven door hinge."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view inside a cool open oven showing a clean standalone dial-free analog rack oven thermometer clip sitting neatly in the centre of a bare wire rack.",
+            "alt": "Checking oven shelf temperature balance with a rack thermometer."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Separating normal bake quirks from thermostat or element failures",
+      "body": "Even healthy ovens have slight warm spots near the back wall or top grill shield. Placing dark pans edge-to-edge on one shelf deflects airflow sharply, causing burnt bottoms and raw tops. Fan-assisted (convection) ovens rely on the rear spinning baffle fan to blend hot air evenly—if that fan stays silent during fan mode, stops spinning smoothly, or grates loudly against its rear cover, heat stays trapped near one spot and needs professional inspection.\n\nWatch for clear **service-call boundaries**: a knob that feels noticeably hot or discoloured from escaping steam, an oven taking far longer than usual to preheat, a bottom or rear heating element that never warms up in its mode, or erratic swinging well past normal cycling. Gas ovens carry extra safety limits: yellow flames, soot, ignition delay, or gas smell always mean stopping immediately and calling a licensed gas technician."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Inspecting gaskets, hinges, and door glass only when cold and leaving airflow gaps around baking trays.",
+        "Using a standalone middle-rack oven thermometer during a calm supervised preheat to spot dial drift.",
+        "Calling a qualified technician whenever heating elements fail, fans stall, or gas flames turn yellow."
+      ],
+      "bad": [
+        "Yanking hot fibreglass door gaskets taut or spraying caustic foam onto braided oven seals.",
+        "Propping an oven door slightly ajar with a folded tea towel or slamming a sagging hinge closed harder.",
+        "Opening the rear oven panel or adjusting internal gas or thermostat calibration screws yourself."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Hard-wired electric ovens and gas ovens combine high heat, lethal mains wiring, or combustible fuel. Never bypass door switches, never remove rear element covers, and never attempt thermostat or gas valve adjustments yourself. If the oven trips a breaker, cracks a glass pane, smells of gas, or shows scorching near control knobs, switch off safely and call a licensed technician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Checking oven heat-loss signs before blaming internal parts",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "seal", "label": "Cool gasket and gap check", "kind": "source" },
+          { "id": "hinge", "label": "Door hinge flush fit", "kind": "part" },
+          { "id": "pan", "label": "Tray spacing and airflow", "kind": "part" },
+          { "id": "therm", "label": "Rack check or tech call", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "seal", "to": "hinge", "kind": "signal" },
+          { "from": "hinge", "to": "pan", "kind": "air" },
+          { "from": "pan", "to": "therm", "kind": "signal" }
+        ],
+        "notes": {
+          "seal": "Watch for popped corner hooks or flattened rope.",
+          "hinge": "Crooked doors leak heat upward past front knobs.",
+          "therm": "Persistent cold/burn faults belong to technicians."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Oven gasket",
+          "original": "Silicone or fibreglass door seal",
+          "meaning": "The heat-resistant perimeter rope around the oven mouth trapping hot air and steam inside the cavity."
+        },
+        {
+          "term": "Convection fan",
+          "original": "Rear circulation fan",
+          "meaning": "The spinning fan behind the rear oven baffle spreading heated air evenly across racks."
+        },
+        {
+          "term": "Calibration drift",
+          "original": "Thermostat calibration drift",
+          "meaning": "A mismatch over time between the oven dial marking and actual steady middle-rack air temperature."
+        },
+        {
+          "term": "Door hinge",
+          "original": "Balanced oven door hinge",
+          "meaning": "The spring-loaded bottom pivot arm pulling the heavy glass door flush against the front gasket."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Inspect oven gaskets, corner hooks, hinges, and glass panes only once the entire cavity and frame are cold.",
+    "Hot control knobs and browned upper trim commonly signal a sagging hinge or leaking upper door seal.",
+    "Give baking trays breathing space around side walls so hot air circulates evenly before suspecting dial drift.",
+    "Dead elements, silent convection fans, cracked door glass, or gas flame faults require a licensed specialist."
+  ],
+  "exercise": {
+    "title": "Observe door gasket condition, hinge line, and tray spacing on a cool oven",
+    "steps": [
+      "Confirm the oven is turned off and completely cool to the touch before opening the door.",
+      "With a small torch, observe the woven door gasket all the way around, checking whether every corner hook sits flat with no flattened, torn, or frayed patch.",
+      "Look from the side while the door rests closed to confirm both edges meet the frame evenly with no corner gap.",
+      "Explain aloud in two sentences which signs mean a simple tray-spacing or gasket issue versus an element, thermostat, or gas fault needing a licensed technician."
+    ],
+    "doneWhen": "You have looked at gasket hooks, side alignment, and glass condition on a cool oven and explained specialist boundaries.",
+    "safety": [
+      "Observation and explanation only: never loosen hinge brackets, unscrew door glass, or touch oven heating elements or gas controls.",
+      "Never place hands on door glass or seals until the entire oven has cooled completely after prior use.",
+      "If you smell gas, hear unusual sparking, or see cracked glass or tripped breakers, keep the appliance off and contact a licensed technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "During baking, the oven's front control knobs grow unusually hot while cakes stay pale near the door. What should you inspect first once cool?",
+      "options": [
+        "Whether a torn upper door gasket or sagging hinge lets hot steam escape",
+        "Whether the outer metal wire rack sits one shelf lower than usual",
+        "Whether the rear internal fan baffle plate gathered light dry crumbs",
+        "Whether the front enamel handle needs polishing with mild dish soap"
+      ],
+      "answer": 0,
+      "explanation": "Escaping hot air along a damaged top gasket or crooked door hinge blows directly onto control knobs and drops front cavity heat."
+    },
+    {
+      "id": "q2",
+      "question": "Why can sliding one very wide baking tray tightly edge-to-edge on an oven shelf cause burnt bottoms and pale tops?",
+      "options": [
+        "Dark metal cools the upper door hinges so the latch opens slightly",
+        "Blocked side clearances stop warm air circulating around the tray",
+        "Wide pans trap cool room moisture inside the woven rubber seal",
+        "Heavy trays press the lower rear fan blade tightly against its wall"
+      ],
+      "answer": 1,
+      "explanation": "Ovens rely on open gaps around trays so hot air sweeps naturally from bottom to top and circulates evenly."
+    },
+    {
+      "id": "q3",
+      "question": "What safe home check helps reveal whether an oven dial reads significantly hotter or cooler than actual cavity warmth?",
+      "options": [
+        "Removing the rear cover plate to adjust the calibration screw inward",
+        "Holding a wet cotton towel against the outer door glass while preheating",
+        "Reading a standalone oven thermometer set neatly on the middle rack",
+        "Switching the front selector back and forth quickly during warm-up"
+      ],
+      "answer": 2,
+      "explanation": "A plain rack thermometer checked calmly after full preheat reveals real temperature offset without opening panels."
+    },
+    {
+      "id": "q4",
+      "question": "Which oven fault belongs strictly to a licensed technician rather than home checks?",
+      "options": [
+        "Moving dark baking trays slightly inward to free side airflow gaps",
+        "Wiping greasy splashes lightly off the cool inner enamel side walls",
+        "Checking the woven perimeter seal with a torch once completely cool",
+        "Replacing a silent rear fan motor or diagnosing yellow gas flames"
+      ],
+      "answer": 3,
+      "explanation": "Internal motors, heating elements, live wiring, thermostats, and gas combustion issues require qualified licensed repair."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you avoid tugging firmly along a braided fibreglass oven door gasket while checking it?",
+      "options": [
+        "Pulling hard unhooks or stretches the seal, creating fresh heat leaks",
+        "Light pulling trips the internal high-limit safety breaker switch",
+        "Touching woven rope strips away the reflective door glass tint layer",
+        "Tension shifts the rear gas burner jet out of straight alignment"
+      ],
+      "answer": 0,
+      "explanation": "Oven rope gaskets attach with small delicate spring clips; stretching or pulling hard leaves permanent gaps around the frame."
+    }
+  ]
+}

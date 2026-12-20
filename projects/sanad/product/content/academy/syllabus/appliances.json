@@ -1,0 +1,1094 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "slug": "appliances",
+      "levels": [
+        {
+          "level": 1,
+          "modules": [
+            {
+              "slug": "appl-l1-foundations",
+              "title": {
+                "en": "Safe Preparation and Appliance Identification",
+                "ar": "التجهيز الآمن وتحديد بيانات الجهاز"
+              },
+              "summary": {
+                "en": "Isolate appliances safely before inspection, read rating plates accurately, spot common wear items, and prepare simple household tools.",
+                "ar": "عزل الأجهزة بأمان قبل الفحص، وقراءة لوحة البيانات بدقة، وتمييز القطع الاستهلاكية الشائعة، وتجهيز الأدوات المنزلية البسيطة."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-safe-isolation",
+                  "title": {
+                    "en": "Unplugging and Checking Safely Before Opening an Appliance",
+                    "ar": "فصل الكهرباء والتحقق الآمن قبل فتح أي جهاز منزلي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Disconnect power, water, and gas feeds properly before any inspection",
+                      "ar": "فصل الكهرباء والمياه وتأمين الغاز بشكل صحيح قبل أي فحص"
+                    },
+                    {
+                      "en": "Allow stored heat, water, and internal energy to dissipate safely",
+                      "ar": "إتاحة الوقت الكافي لتبدد الحرارة والمياه والطاقة المخزنة بأمان"
+                    },
+                    {
+                      "en": "Identify appliances such as microwaves and gas units that should never be opened by beginners",
+                      "ar": "تمييز الأجهزة كالميكروويف وأجهزة الغاز التي يُمنع فتحها من غير المختصين"
+                    }
+                  ],
+                  "requires": [],
+                  "minutes": 12
+                },
+                {
+                  "slug": "appl-rating-plate",
+                  "title": {
+                    "en": "Reading an Appliance Rating Plate",
+                    "ar": "قراءة لوحة بيانات الجهاز المنزلي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Find the rating plate on washers, fridges, ovens, and small kitchen appliances",
+                      "ar": "إيجاد لوحة البيانات في الغسالات والثلاجات والأفران وأجهزة المطبخ الصغيرة"
+                    },
+                    {
+                      "en": "Tell apart model number, product revision code, and serial number when ordering manuals or parts",
+                      "ar": "التمييز بين رقم الطراز ورمز الإصدار والرقم التسلسلي عند البحث عن الكتيّب أو قطع الغيار"
+                    },
+                    {
+                      "en": "Recognise key safety and electrical compliance symbols on the plate",
+                      "ar": "التعرف على رموز السلامة والمطابقة الكهربائية الأساسية على اللوحة"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation"],
+                  "minutes": 12
+                },
+                {
+                  "slug": "appl-common-wear-parts",
+                  "title": {
+                    "en": "Filters, Seals, and Belts: What Wears Out First",
+                    "ar": "الفلاتر والجلد والسيور: أكثر القطع تعرضًا للاستهلاك"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise user-serviceable maintenance parts across common household appliances",
+                      "ar": "التعرف على قطع الصيانة القابلة للتبديل في الأجهزة المنزلية الشائعة"
+                    },
+                    {
+                      "en": "Record symptoms and photos before taking anything apart",
+                      "ar": "توثيق الأعراض والتقاط صور واضحة قبل فك أي جزء"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation", "appl-rating-plate"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "appl-basic-tools-workspace",
+                  "title": {
+                    "en": "Safe Basic Tools and Household Prep for Appliance Care",
+                    "ar": "الأدوات الأساسية وتجهيز مكان العمل للعناية بالأجهزة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Choose gentle cleaning tools, protective gloves, and basic hand tools suited to owner maintenance",
+                      "ar": "اختيار أدوات التنظيف اللطيفة والقفازات الواقية والأدوات اليدوية البسيطة المناسبة لصيانة المالك"
+                    },
+                    {
+                      "en": "Set up a dry, well-lit work area with trays and labels to prevent lost parts and water damage",
+                      "ar": "تجهيز مساحة عمل جافة ومضاءة جيدًا مع صوانٍ وملصقات لتفادي ضياع القطع أو تلفها بالمياه"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation"],
+                  "minutes": 12
+                }
+              ]
+            },
+            {
+              "slug": "appl-l1-preventive-care",
+              "title": {
+                "en": "Routine Cleaning That Prevents Breakdowns",
+                "ar": "التنظيف الدوري لمنع الأعطال"
+              },
+              "summary": {
+                "en": "Keep laundry filters, dryer lint traps, fridge seals and coils, and small kitchen appliances clean and efficient.",
+                "ar": "الحفاظ على نظافة فلاتر الغسالات ومصافي وبر النشافات وجلد وملفات الثلاجات وأجهزة المطبخ الصغيرة لعملها بكفاءة."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-washer-filter-care",
+                  "title": {
+                    "en": "Cleaning Washing Machine Coin Traps and Inlet Screens",
+                    "ar": "تنظيف مصفاة الغسالة وشبكة مدخل المياه"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Drain residual water neatly before opening the lower service filter",
+                      "ar": "تفريغ المياه المتبقية بنظافة قبل فتح غطاء المصفاة السفلي"
+                    },
+                    {
+                      "en": "Check the rubber sealing ring before refitting so the cap does not drip",
+                      "ar": "فحص الحلقة المطاطية قبل إعادة التركيب لمنع التسرب"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "appl-fridge-airflow-seals",
+                  "title": {
+                    "en": "Checking Fridge Door Gaskets and Condenser Airflow",
+                    "ar": "فحص جلدة باب الثلاجة وتهوية ملف المكثف"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Test door seal contact around the whole frame with a simple paper check",
+                      "ar": "اختبار إحكام جلدة الباب حول الإطار بالكامل باختبار الورقة البسيط"
+                    },
+                    {
+                      "en": "Clear dust from external vents after unplugging to reduce compressor strain",
+                      "ar": "تنظيف الغبار عن فتحات التهوية الخارجية بعد فصل الكهرباء لتخفيف الحمل على الضاغط"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "appl-descaling-small-appliances",
+                  "title": {
+                    "en": "Safe Descaling for Kettles and Coffee Makers",
+                    "ar": "إزالة التكلسات بأمان من الغلايات وصانعات القهوة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise how hard-water scale slows heating and triggers premature shut-off",
+                      "ar": "فهم كيف تبطئ التكلسات التسخين وتسبب فصل الجهاز مبكرًا"
+                    },
+                    {
+                      "en": "Follow manufacturer descaling guidance and keep electrical bases completely dry",
+                      "ar": "اتباع إرشادات الشركة المصنّعة لإزالة التكلس مع إبقاء القواعد الكهربائية جافة تمامًا"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation"],
+                  "minutes": 10
+                },
+                {
+                  "slug": "appl-dryer-lint-screen-care",
+                  "title": {
+                    "en": "Cleaning Tumble Dryer Lint Screens and Condenser Drawers",
+                    "ar": "تنظيف مصفاة وبر النشافة ودرج المكثف"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Remove built-up lint safely from door screens, rim channels, and slide-out condenser boxes",
+                      "ar": "إزالة الوبر المتراكم بأمان من مصفاة الباب ومجراها وصندوق المكثف القابل للسحب"
+                    },
+                    {
+                      "en": "Tell when restricted airflow or damp smells mean a professional vent inspection is needed",
+                      "ar": "تمييز علامات ضعف التهوية أو الروائح الرطبة التي تستدعي فحص المجرى من فني مختص"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation", "appl-common-wear-parts"],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "appl-l1-kitchen-basics",
+              "title": {
+                "en": "Ovens, Stoves, Dishwashers, and Small Kitchen Care",
+                "ar": "العناية الأساسية بالأفران والمواقد وغسالات الصحون وأجهزة المطبخ"
+              },
+              "summary": {
+                "en": "Clean everyday cooking surfaces safely, care for dishwasher strainers, and inspect small kitchen cords and housings.",
+                "ar": "تنظيف أسطح الطهي اليومية بأمان، والعناية بمصافي غسالات الصحون، وفحص أسلاك وهياكل أجهزة المطبخ الصغيرة."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-oven-stove-daily-care",
+                  "title": {
+                    "en": "Cleaning Oven Interiors, Door Glass, and Stove Surfaces",
+                    "ar": "تنظيف داخل الفرن وزجاج الباب وأسطح المواقد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Clean cool oven interiors, racks, and ceramic or enamel hobs without scratching coatings or soaking switches",
+                      "ar": "تنظيف داخل الفرن البارد والرفوف وأسطح المواقد دون خدش الطلاء أو تبليل المفاتيح"
+                    },
+                    {
+                      "en": "Recognise gas burner parts and electrical heating elements that must stay dry and undisturbed",
+                      "ar": "تمييز أجزاء شعلات الغاز وعناصر التسخين الكهربائية التي يجب إبقاؤها جافة ودون عبث"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation"],
+                  "minutes": 13
+                },
+                {
+                  "slug": "appl-dishwasher-daily-care",
+                  "title": {
+                    "en": "Dishwasher Loading, Daily Strainer Cleaning, and Salt Basics",
+                    "ar": "ترتيب غسالة الصحون وتنظيف المصفاة وأساسيات الملح"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Load racks so spray arms spin freely and detergent compartments open cleanly",
+                      "ar": "ترتيب الرفوف بحيث تدور أذرع الرش بحرية وتفتح حجرة المنظف دون عائق"
+                    },
+                    {
+                      "en": "Rinse the removable floor strainer and explain the role of regeneration salt and rinse aid",
+                      "ar": "شطف المصفاة القابلة للفك وتوضيح دور ملح تجديد منعم المياه ومساعد الشطف"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation", "appl-common-wear-parts"],
+                  "minutes": 12
+                },
+                {
+                  "slug": "appl-small-appliance-cord-care",
+                  "title": {
+                    "en": "Blenders, Toasters, and Irons: Safe Care and Cord Inspection",
+                    "ar": "الخلاطات والمحامص والمكاوي: العناية الآمنة وفحص الأسلاك"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Clean removable jars, crumb trays, and iron soleplates while keeping motor bases dry",
+                      "ar": "تنظيف الأوعية القابلة للفصل وصواني الفتات وقاعدة المكواة مع إبقاء قواعد المحركات جافة"
+                    },
+                    {
+                      "en": "Inspect flexible cords, strain reliefs, and plug pins for damage before each use",
+                      "ar": "فحص الأسلاك المرنة ومخففات الشد وأطراف القابس بحثًا عن التلف قبل كل استخدام"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation", "appl-rating-plate"],
+                  "minutes": 12
+                }
+              ]
+            },
+            {
+              "slug": "appl-l1-air-home-care",
+              "title": {
+                "en": "Room Heaters, Vacuums, and Air Purifiers",
+                "ar": "المدافئ والمكانس ومنقيات الهواء"
+              },
+              "summary": {
+                "en": "Keep portable heaters clear of hazards and maintain dust bins, bags, and replaceable air filters across floor and air appliances.",
+                "ar": "الحفاظ على سلامة مواقع المدافئ المتنقلة وصيانة أوعية الغبار والأكياس والفلاتر القابلة للتبديل في أجهزة الأرضيات والهواء."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-portable-heater-safety",
+                  "title": {
+                    "en": "Safe Placement, Dust Care, and Cord Checks for Space Heaters",
+                    "ar": "الموضع الآمن وتنظيف الغبار وفحص الأسلاك للمدافئ المنزلية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Position portable electric heaters on flat, firm floors away from curtains, bedding, and wall sockets",
+                      "ar": "وضع المدافئ الكهربائية المتنقلة على أرضيات مستوية وثابتة بعيدًا عن الستائر والأغطية والمقابس"
+                    },
+                    {
+                      "en": "Inspect intake grilles, cords, and tip-over switches externally and stop immediately on warm plugs or odours",
+                      "ar": "فحص شبكات الهواء والأسلاك ومفاتيح منع السقوط خارجيًا والتوقف فورًا عند سخونة القابس أو صدور رائحة"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation", "appl-rating-plate"],
+                  "minutes": 12
+                },
+                {
+                  "slug": "appl-air-purifier-filter-care",
+                  "title": {
+                    "en": "Air Purifier Prefilters, HEPA Cartridges, and Sensor Dusting",
+                    "ar": "فلاتر منقي الهواء الأولية ومرشحات HEPA وتنظيف الحساس"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish washable mesh prefilters from disposable pleated HEPA and carbon cartridges",
+                      "ar": "التمييز بين الفلتر الشبكي القابل للغسل ومرشحات HEPA والكربون المخصصة للاستبدال"
+                    },
+                    {
+                      "en": "Clean optical dust sensor vents gently and reinstall filter seals facing the right direction",
+                      "ar": "تنظيف فتحات حساس الغبار البصري بلطف وإعادة تركيب حشوات الفلاتر بالاتجاه الصحيح"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation", "appl-common-wear-parts"],
+                  "minutes": 11
+                },
+                {
+                  "slug": "appl-vacuum-bin-filter-basics",
+                  "title": {
+                    "en": "Emptying Vacuum Bins, Replacing Bags, and Washing Filters",
+                    "ar": "تفريغ وعاء المكنسة واستبدال الأكياس وغسل الفلاتر"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Empty bagless dust bins or swap full bags neatly before airflow drops",
+                      "ar": "تفريغ أوعية المكانس بلا أكياس أو استبدال الأكياس الممتلئة بنظافة قبل هبوط الشفط"
+                    },
+                    {
+                      "en": "Wash only manufacturer-approved foam or mesh filters and dry them fully before refitting",
+                      "ar": "غسل الفلاتر الإسفنجية أو الشبكية المعتمدة فقط وتجفيفها بالكامل قبل إعادتها"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation", "appl-common-wear-parts"],
+                  "minutes": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "modules": [
+            {
+              "slug": "appl-l2-laundry-dishwashers",
+              "title": {
+                "en": "Washers, Dryers, and Dishwashers",
+                "ar": "الغسالات والنشافات وغسالات الصحون"
+              },
+              "summary": {
+                "en": "Diagnose drain, fill, levelling, and spray-arm faults on water-using appliances.",
+                "ar": "تشخيص أعطال التصريف والتعبئة والاتزان وأذرع الرش في الأجهزة المعتمدة على المياه."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-washer-drain-troubleshooting",
+                  "title": {
+                    "en": "Why a Washing Machine Stops With Water Inside",
+                    "ar": "لماذا تتوقف الغسالة والمياه ما زالت بداخلها"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Check the hose route, standpipe height, coin trap, and impeller movement in order",
+                      "ar": "فحص مسار الخرطوم وارتفاع الصرف والمصفاة وحركة ريشة المضخة بالترتيب"
+                    },
+                    {
+                      "en": "Use the model error-code chart from the manual instead of guessing",
+                      "ar": "استخدام جدول رموز الأعطال الخاص بالطراز من الكتيّب بدلاً من التخمين"
+                    }
+                  ],
+                  "requires": ["appl-washer-filter-care", "appl-rating-plate"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "appl-levelling-vibration",
+                  "title": {
+                    "en": "Levelling Appliances and Diagnosing Heavy Vibration",
+                    "ar": "موازنة الأجهزة وتشخيص الاهتزاز الشديد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Adjust feet and lock nuts so the appliance sits solidly on all four corners",
+                      "ar": "ضبط الأرجل وصواميل التثبيت حتى يستقر الجهاز بثبات على الزوايا الأربع"
+                    },
+                    {
+                      "en": "Tell apart unbalanced loads, transit bolts, and worn drum suspension",
+                      "ar": "التمييز بين عدم توازن الحمولة وبراغي النقل وتآكل مساعدات الحوض"
+                    }
+                  ],
+                  "requires": ["appl-common-wear-parts"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "appl-dishwasher-wash-quality",
+                  "title": {
+                    "en": "Fixing Poor Cleaning in a Dishwasher",
+                    "ar": "حل مشاكل ضعف التنظيف في غسالة الصحون"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Clean sump filters, blocked spray arm nozzles, and door seals systematically",
+                      "ar": "تنظيف فلاتر القاع وفتحات أذرع الرش وجلد الباب بشكل منظم"
+                    },
+                    {
+                      "en": "Check water hardness salt, rinse aid, and inlet supply flow",
+                      "ar": "التحقق من ملح تليين المياه ومساعد الشطف وتدفق مياه التغذية"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation", "appl-dishwasher-daily-care"],
+                  "minutes": 15
+                }
+              ]
+            },
+            {
+              "slug": "appl-l2-cooling-air",
+              "title": {
+                "en": "Refrigerators, Vacuums, and Air Conditioners",
+                "ar": "الثلاجات والمكانس والمكيفات"
+              },
+              "summary": {
+                "en": "Clear condensate drains, restore airflow in vacuums and split AC indoor units, and recognise sealed-system faults.",
+                "ar": "تسليك مصارف التكثيف، واستعادة تدفق الهواء في المكانس ووحدات التكييف الداخلية، وتمييز أعطال الدائرة المغلقة."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-fridge-defrost-drain",
+                  "title": {
+                    "en": "Clearing Water Pooling Under Fridge Drawers",
+                    "ar": "معالجة تجمع المياه أسفل أدراج الثلاجة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Locate the defrost drain channel and clear gentle blockages without puncturing liners",
+                      "ar": "تحديد مجرى تصريف إذابة الثلج وتسليكه بلطف دون ثقب البطانة"
+                    },
+                    {
+                      "en": "Check temperature settings and door closure to prevent excess frost",
+                      "ar": "مراجعة ضبط الحرارة وإغلاق الباب لمنع تكون الصقيع الزائد"
+                    }
+                  ],
+                  "requires": ["appl-fridge-airflow-seals"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "appl-ac-filter-drain-care",
+                  "title": {
+                    "en": "Cleaning Split AC Filters and Checking Condensate Drip",
+                    "ar": "تنظيف فلاتر المكيف المنفصل وفحص تصريف التكثيف"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Remove, rinse, and dry indoor mesh filters completely before reinstalling",
+                      "ar": "فك الفلاتر الشبكية الداخلية وغسلها وتجفيفها تمامًا قبل إعادتها"
+                    },
+                    {
+                      "en": "Spot blocked condensate drain hoses while leaving refrigerant and outdoor high-work to technicians",
+                      "ar": "اكتشاف انسداد خرطوم التكثيف مع ترك غاز التبريد والعمل المرتفع للفنيين"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "appl-vacuum-suction-care",
+                  "title": {
+                    "en": "Restoring Suction and Clearing Vacuum Blockages",
+                    "ar": "استعادة قوة الشفط وإزالة انسدادات المكنسة الكهربائية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Trace airflow from floor head through hose, wand, bin seals, and pre-motor filter",
+                      "ar": "تتبع مسار الهواء من الفرشاة عبر الخرطوم والأختام وفلتر ما قبل المحرك"
+                    },
+                    {
+                      "en": "Clear tangled brush rollers safely with the plug visibly disconnected",
+                      "ar": "تنظيف فرشاة الدوران العالقة بأمان بعد التأكد البصري من فصل القابس"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation", "appl-common-wear-parts", "appl-vacuum-bin-filter-basics"],
+                  "minutes": 12
+                }
+              ]
+            },
+            {
+              "slug": "appl-l2-laundry-kitchen-faults",
+              "title": {
+                "en": "Laundry Odours, Oven Seals, and Small Kitchen Faults",
+                "ar": "روائح الغسالات وحشيات الأفران وأعطال أجهزة المطبخ الصغيرة"
+              },
+              "summary": {
+                "en": "Resolve washer odours and oversudsing, spot oven door seal leaks, and check common small kitchen appliance failures safely.",
+                "ar": "معالجة روائح الغسالات والرغوة الزائدة، وكشف تسرب حشوات أبواب الأفران، وفحص أعطال أجهزة المطبخ الصغيرة بأمان."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-washer-odour-detergent-care",
+                  "title": {
+                    "en": "Stopping Washer Odours, Mouldy Door Bellows, and Excess Suds",
+                    "ar": "إزالة روائح الغسالة وعفن الجلدة المطاطية والرغوة الزائدة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Clean detergent drawers, door bellows folds, and drainage pockets to prevent biofilm odour",
+                      "ar": "تنظيف درج المسحوق وطيات جلدة الباب وتجاويف التصريف لمنع تكون الروائح والعفن"
+                    },
+                    {
+                      "en": "Match detergent type and dose to water hardness and load size so excess suds stop triggering faults",
+                      "ar": "ملاءمة نوع وكمية المنظف لعسر المياه وحجم الغسيل لمنع أخطاء الرغوة الزائدة"
+                    }
+                  ],
+                  "requires": ["appl-washer-filter-care"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "appl-oven-door-seal-and-temp",
+                  "title": {
+                    "en": "Checking Oven Door Hinges, Gaskets, and Uneven Baking",
+                    "ar": "فحص مفصلات باب الفرن وجلدته وعدم انتظام الخبز"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Inspect oven door gaskets, latch alignment, and glass panes safely when completely cool",
+                      "ar": "فحص جلدة باب الفرن ومحاذاة الإغلاق وألواح الزجاج بأمان بعد البرودة الكاملة"
+                    },
+                    {
+                      "en": "Distinguish heat-loss symptoms, rack placement, and calibration drift from element or thermostat faults needing a technician",
+                      "ar": "التمييز بين فقدان الحرارة وموضع الرف واختلاف المعايرة وبين أعطال السخان أو الثرموستات التي تتطلب فنيًا"
+                    }
+                  ],
+                  "requires": ["appl-oven-stove-daily-care", "appl-rating-plate"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "appl-small-kitchen-troubleshooting",
+                  "title": {
+                    "en": "Diagnosing Common Blender, Toaster, and Coffee Maker Faults",
+                    "ar": "تشخيص الأعطال الشائعة في الخلاطات والمحامص وصانعات القهوة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Use safe external checks for lid interlocks, jammed couplers, scale build-up, and tripped thermal resets",
+                      "ar": "إجراء فحوصات خارجية آمنة لأقفال الأغطية والقارنات العالقة والتكلسات وفصل الحماية الحرارية"
+                    },
+                    {
+                      "en": "Decide when a leaking carafe, cracked blade jar, or burnt smell means retiring or professionally servicing the unit",
+                      "ar": "تحديد متى يستدعي تسرب الإبريق أو تشقق الوعاء أو رائحة الاحتراق إيقاف الجهاز أو عرضه على فني"
+                    }
+                  ],
+                  "requires": ["appl-small-appliance-cord-care", "appl-descaling-small-appliances"],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "appl-l2-climate-and-purifiers",
+              "title": {
+                "en": "Freezers, Room Heaters, and Indoor Air Troubleshooting",
+                "ar": "تشخيص المجمدات والمدافئ ومنقيات الهواء"
+              },
+              "summary": {
+                "en": "Manage freezer frost build-up, spot weak airflow in room climate units, and troubleshoot purifier noise or odour issues.",
+                "ar": "إدارة تراكم صقيع المجمدات، ورصد ضعف تدفق الهواء في أجهزة التدفئة والتبريد، وتشخيص ضجيج وروائح منقيات الهواء."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-freezer-frost-management",
+                  "title": {
+                    "en": "Freezer Frost Build-Up, Defrosting Safely, and Door Alignment",
+                    "ar": "تراكم الصقيع في المجمد وإذابة الثلج بأمان ومحاذاة الباب"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Trace why heavy frost forms from warm air leaks, blocked vents, or frequent door openings",
+                      "ar": "تحديد سبب تراكم الصقيع الكثيف من تسرب الهواء الدافئ أو انسداد الفتحات أو تكرار فتح الباب"
+                    },
+                    {
+                      "en": "Defrost manual-defrost freezers patiently using cloths and warm bowls without sharp tools or heat guns",
+                      "ar": "إذابة ثلج المجمد اليدوي بصبر باستخدام مناشف وأوانٍ دافئة دون أدوات حادة أو مجففات حرارية"
+                    }
+                  ],
+                  "requires": ["appl-fridge-airflow-seals", "appl-fridge-defrost-drain"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "appl-heater-ac-airflow-checks",
+                  "title": {
+                    "en": "Diagnosing Weak Airflow and Strange Noises in Heaters and AC Units",
+                    "ar": "تشخيص ضعف تدفق الهواء والأصوات الغريبة في المدافئ والمكيفات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain common owner-visible causes of weak airflow, rattling panels, and odour bursts in heaters and split indoor units",
+                      "ar": "شرح الأسباب الظاهرة الشائعة لضعف تدفق الهواء واهتزاز الأغطية والروائح في المدافئ والوحدات الداخلية للمكيف"
+                    },
+                    {
+                      "en": "Recognise icing, electrical buzzing, breaker trips, and outdoor fan faults that require a licensed technician",
+                      "ar": "تمييز تكون الجليد والأزيز الكهربائي وفصل القاطع وأعطال الوحدة الخارجية التي تستدعي فنيًا مرخّصًا"
+                    }
+                  ],
+                  "requires": ["appl-portable-heater-safety", "appl-ac-filter-drain-care"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "appl-purifier-noise-odour-checks",
+                  "title": {
+                    "en": "Troubleshooting Air Purifier Noise, Odours, and Airflow Drops",
+                    "ar": "تشخيص ضجيج وروائح وانخفاض تدفق الهواء في منقيات الهواء"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Trace humming, rattling, or stale odours to seated filter doors, saturated carbon media, or blocked grilles",
+                      "ar": "ربط الطنين أو الاهتزاز أو الروائح العفنة بعدم إحكام باب الفلتر أو تشبع فلتر الكربون أو انسداد الشبكات"
+                    },
+                    {
+                      "en": "Know when sensor drift, burning smells, or bearing squeal point to replacement or service",
+                      "ar": "معرفة متى يشير اضطراب الحساس أو رائحة الاحتراق أو صرير المحور إلى الحاجة للاستبدال أو الصيانة"
+                    }
+                  ],
+                  "requires": ["appl-air-purifier-filter-care"],
+                  "minutes": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "modules": [
+            {
+              "slug": "appl-l3-systematic-diagnostics",
+              "title": {
+                "en": "Systematic Appliance Fault Analysis",
+                "ar": "التحليل المنهجي لأعطال الأجهزة المنزلية"
+              },
+              "summary": {
+                "en": "Use symptom trees, error-code manuals, mechanical checks, and safety interlock knowledge to narrow faults accurately.",
+                "ar": "استخدام شجرة الأعراض وكتيّبات رموز الأعطال والفحوصات الميكانيكية وأقفال الأمان لحصر الأعطال بدقة."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-symptom-to-subsystem",
+                  "title": {
+                    "en": "Mapping Symptoms to Subsystems Before Opening Panels",
+                    "ar": "ربط الأعراض بالأنظمة الفرعية قبل فك الأغطية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Break any appliance into power, control, water or airflow, mechanical drive, and heating or cooling",
+                      "ar": "تقسيم أي جهاز إلى طاقة وتحكم ومياه أو هواء وحركة ميكانيكية وتسخين أو تبريد"
+                    },
+                    {
+                      "en": "Use non-invasive observations such as cycle stage, sounds, and error codes to narrow the cause",
+                      "ar": "استخدام الملاحظات غير التدخلية كمرحلة الدورة والأصوات ورموز الخطأ لحصر السبب"
+                    }
+                  ],
+                  "requires": ["appl-washer-drain-troubleshooting", "appl-rating-plate"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "appl-door-locks-switches",
+                  "title": {
+                    "en": "How Safety Interlocks and Door Switches Work",
+                    "ar": "كيف تعمل أقفال الأمان ومفاتيح الأبواب"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why washers, dryers, and dishwashers refuse to start when an interlock fails",
+                      "ar": "توضيح سبب امتناع الغسالات والنشافات عن البدء عند تعطل قفل الأمان"
+                    },
+                    {
+                      "en": "Never bypass a safety switch and always replace faulty latches with exact manufacturer parts",
+                      "ar": "عدم تجاوز أي مفتاح أمان واستبدال الأقفال التالفة بقطع مطابقة من الشركة المصنّعة"
+                    }
+                  ],
+                  "requires": ["appl-symptom-to-subsystem"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "appl-drive-belts-bearings",
+                  "title": {
+                    "en": "Diagnosing Belts, Pulleys, and Noisy Bearings",
+                    "ar": "تشخيص السيور والبكرات وأصوات الرولمان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish a slipped or worn drive belt from worn drum bearings",
+                      "ar": "التمييز بين انزلاق أو تآكل سير الحركة وبين تلف رولمان الحوض"
+                    },
+                    {
+                      "en": "Weigh repair effort, parts cost, and appliance age before starting major teardown",
+                      "ar": "تقييم جهد الإصلاح وتكلفة القطع وعمر الجهاز قبل بدء الفك الكبير"
+                    }
+                  ],
+                  "requires": ["appl-levelling-vibration"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "appl-error-codes-service-modes",
+                  "title": {
+                    "en": "Interpreting Appliance Error Codes and Indicator Patterns",
+                    "ar": "تفسير رموز أعطال الأجهزة وأنماط المؤشرات الضوئية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Match flashing lights or alphanumeric codes to the exact model revision manual instead of generic lists",
+                      "ar": "مطابقة وميض المؤشرات أو الرموز الحرفية والرقمية مع كتيّب الإصدار الدقيق للطراز بدل القوائم العامة"
+                    },
+                    {
+                      "en": "Record cycle timing, load conditions, and repeatability alongside a code to narrow root causes",
+                      "ar": "توثيق توقيت الدورة وحالة الحمولة وتكرار العطل مع الرمز لحصر السبب الجذري"
+                    }
+                  ],
+                  "requires": ["appl-symptom-to-subsystem", "appl-rating-plate"],
+                  "minutes": 16
+                }
+              ]
+            },
+            {
+              "slug": "appl-l3-heating-cooling-limits",
+              "title": {
+                "en": "Heating Elements, Sensors, and Safety Cut-Outs",
+                "ar": "عناصر التسخين والحساسات وقواطع الأمان الحرارية"
+              },
+              "summary": {
+                "en": "Understand how thermostats and thermal fuses protect appliances and why root causes matter.",
+                "ar": "فهم كيفية حماية الثرموستات والفيوز الحراري للأجهزة وأهمية معالجة السبب الجذري للعطل."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-thermal-safety-devices",
+                  "title": {
+                    "en": "Thermostats, NTC Sensors, and Thermal Fuses Explained",
+                    "ar": "شرح الثرموستات وحساسات الحرارة والفيوز الحراري"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain the difference between a regulating thermostat and a one-time thermal cut-out",
+                      "ar": "توضيح الفرق بين منظم الحرارة والفيوز الحراري القاطع لمرة واحدة"
+                    },
+                    {
+                      "en": "Understand why replacing a blown thermal fuse without clearing lint or airflow faults is unsafe",
+                      "ar": "فهم سبب خطورة تبديل الفيوز الحراري دون معالجة انسداد الوبر أو ضعف التهوية"
+                    }
+                  ],
+                  "requires": ["appl-symptom-to-subsystem"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "appl-dryer-lint-fire-prevention",
+                  "title": {
+                    "en": "Preventing Tumble Dryer Overheating and Lint Fires",
+                    "ar": "الوقاية من ارتفاع حرارة النشافات وحرائق الوبر"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Inspect lint screens, condenser boxes, and exhaust duct routes thoroughly",
+                      "ar": "فحص مصافي الوبر ووحدات المكثف ومسارات التهوية بدقة"
+                    },
+                    {
+                      "en": "Recognise burning smells or unusually hot cabinets as immediate stop signs",
+                      "ar": "تمييز رائحة الاحتراق أو سخونة الهيكل غير المعتادة كعلامات توقف فوري"
+                    }
+                  ],
+                  "requires": ["appl-thermal-safety-devices", "appl-dryer-lint-screen-care"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "appl-sealed-cooling-diagnosis",
+                  "title": {
+                    "en": "Recognising Sealed Refrigeration Faults Early",
+                    "ar": "تمييز أعطال دائرة التبريد المغلقة مبكرًا"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate airflow, gasket, and defrost issues from compressor or refrigerant loss",
+                      "ar": "الفصل بين مشاكل التهوية والجلدة وإذابة الثلج وبين أعطال الضاغط أو تسرب الغاز"
+                    },
+                    {
+                      "en": "Know when a certified refrigeration technician is required",
+                      "ar": "معرفة متى يلزم الاستعانة بفني تبريد وتكييف معتمد"
+                    }
+                  ],
+                  "requires": ["appl-fridge-defrost-drain", "appl-ac-filter-drain-care", "appl-freezer-frost-management"],
+                  "minutes": 16
+                }
+              ]
+            },
+            {
+              "slug": "appl-l3-water-air-small-diagnostics",
+              "title": {
+                "en": "Valves, Pumps, Small Motors, and Climate Controls",
+                "ar": "الصمامات والمضخات والمحركات الصغيرة وضوابط التكييف والتدفئة"
+              },
+              "summary": {
+                "en": "Understand how solenoid inlet valves, drain pumps, brush motors, and room climate safety controls behave when they wear out.",
+                "ar": "فهم سلوك صمامات دخول المياه ومضخات التصريف والمحركات ذات الفحمات وضوابط سلامة التكييف والتدفئة عند التآكل."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-inlet-valves-drain-pumps",
+                  "title": {
+                    "en": "How Inlet Solenoid Valves and Drain Pumps Fail in Washers and Dishwashers",
+                    "ar": "كيف تتعطل صمامات الدخول ومضخات التصريف في الغسالات وغسالات الصحون"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain the symptoms of a stuck-closed or weeping inlet solenoid valve versus a jammed drain pump",
+                      "ar": "توضيح أعراض صمام الدخول العالق أو المتسرب مقارنة بمضخة التصريف المحشورة"
+                    },
+                    {
+                      "en": "Separate supply-screen clogs and hose kinks from internal valve or pump failure requiring specialist service",
+                      "ar": "الفصل بين انسداد الشبكة والتواء الخرطوم وبين تعطل الصمام أو المضخة الداخلي الذي يتطلب فنيًا"
+                    }
+                  ],
+                  "requires": ["appl-washer-drain-troubleshooting", "appl-dishwasher-wash-quality", "appl-symptom-to-subsystem"],
+                  "minutes": 17
+                },
+                {
+                  "slug": "appl-small-motor-brush-awareness",
+                  "title": {
+                    "en": "Recognising Carbon Brush Wear and Motor Overheating in Vacuums and Mixers",
+                    "ar": "تمييز تآكل فحمات المحرك وارتفاع حرارته في المكانس والخلاطات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Spot intermittent starting, ozone-like smells, heavy sparking visible through vents, and rapid heat-up",
+                      "ar": "رصد التشغيل المتقطع ورائحة الأوزون والشرر الظاهر عبر الفتحات والسخونة السريعة"
+                    },
+                    {
+                      "en": "Understand why worn universal motors belong to qualified repair shops rather than improvised fixes",
+                      "ar": "فهم سبب إحالة المحركات المتآكلة إلى ورش الصيانة المؤهلة بدل الإصلاحات المرتجلة"
+                    }
+                  ],
+                  "requires": ["appl-vacuum-suction-care", "appl-small-kitchen-troubleshooting"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "appl-ac-heater-controls-limits",
+                  "title": {
+                    "en": "Operating Modes, Defrost Cycles, and Safety Cut-Outs in Room Climate Units",
+                    "ar": "أوضاع التشغيل ودورات إذابة الصقيع وقواطع الأمان في أجهزة التدفئة والتبريد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell apart normal split-unit defrost pauses and dry-mode cycles from genuine cooling faults",
+                      "ar": "التمييز بين التوقف الطبيعي لإذابة الصقيع أو وضع إزالة الرطوبة وبين أعطال التبريد الفعلية"
+                    },
+                    {
+                      "en": "Explain how tip-over switches and overheat limiters protect space heaters without ever bypassing them",
+                      "ar": "شرح كيف تحمي مفاتيح منع السقوط وقواطع الحرارة المدافئ دون التفكير في تجاوزها أبدًا"
+                    }
+                  ],
+                  "requires": ["appl-heater-ac-airflow-checks", "appl-thermal-safety-devices"],
+                  "minutes": 16
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "modules": [
+            {
+              "slug": "appl-l4-service-parts-manuals",
+              "title": {
+                "en": "Exploded Parts Diagrams and Repair Economics",
+                "ar": "مخططات القطع التفصيلية واقتصاديات الإصلاح"
+              },
+              "summary": {
+                "en": "Read exploded parts drawings, verify genuine replacements, evaluate repair value, and document post-repair safety checks.",
+                "ar": "قراءة الرسومات التفصيلية للقطع، والتحقق من مطابقة البدائل، وتقييم جدوى الإصلاح، وتوثيق فحوصات السلامة بعد الإصلاح."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-exploded-diagrams",
+                  "title": {
+                    "en": "Reading Exploded Parts Diagrams and Part Numbers",
+                    "ar": "قراءة المخططات التفصيلية وأرقام قطع الغيار"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Use the exact revision code from the rating plate to open the matching exploded view",
+                      "ar": "استخدام رمز الإصدار الدقيق من لوحة البيانات لفتح المخطط التفصيلي المطابق"
+                    },
+                    {
+                      "en": "Confirm sub-assembly compatibility and required single-use seals before ordering",
+                      "ar": "التأكد من توافق التجميعات الفرعية والحشيات اللازمة قبل طلب القطع"
+                    }
+                  ],
+                  "requires": ["appl-rating-plate", "appl-symptom-to-subsystem"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "appl-repair-vs-replace",
+                  "title": {
+                    "en": "Making Sound Repair-or-Replace Decisions",
+                    "ar": "اتخاذ قرار سليم بين الإصلاح والاستبدال"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare parts availability, expected remaining life, safety, and energy efficiency",
+                      "ar": "مقارنة توفر القطع والعمر المتبقي والسلامة وكفاءة استهلاك الطاقة"
+                    },
+                    {
+                      "en": "Plan responsible recycling when an appliance reaches end of life",
+                      "ar": "التخطيط للتخلص الآمن وإعادة التدوير عند انتهاء عمر الجهاز"
+                    }
+                  ],
+                  "requires": ["appl-exploded-diagrams"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "appl-post-repair-verification",
+                  "title": {
+                    "en": "Post-Repair Leak, Stability, and Functional Checks",
+                    "ar": "فحوصات ما بعد الإصلاح للتسرب والثبات والأداء"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Run an attended first test cycle while checking hoses, seals, and cabinet stability",
+                      "ar": "تشغيل دورة اختبار أولى تحت المراقبة مع فحص الخراطيم والأختام وثبات الهيكل"
+                    },
+                    {
+                      "en": "Keep a repair log with part numbers and dates for future reference",
+                      "ar": "حفظ سجل إصلاح بأرقام القطع والتواريخ للرجوع إليه لاحقًا"
+                    }
+                  ],
+                  "requires": ["appl-exploded-diagrams"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "appl-sourcing-verified-parts",
+                  "title": {
+                    "en": "Comparing Genuine, OEM, and Aftermarket Appliance Parts Safely",
+                    "ar": "مقارنة القطع الأصلية والمصنّعة والمقلدة بأمان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish manufacturer-genuine, original-equipment supplier, and unverified aftermarket components",
+                      "ar": "التمييز بين القطع الأصلية وقطع المورّد المعتمد والبدائل غير الموثقة"
+                    },
+                    {
+                      "en": "Explain why safety-critical seals, thermal cut-outs, and door locks require certified matching parts",
+                      "ar": "شرح سبب اشتراط قطع معتمدة مطابقة للأختام الحرجة والقواطع الحرارية وأقفال الأبواب"
+                    }
+                  ],
+                  "requires": ["appl-exploded-diagrams", "appl-rating-plate"],
+                  "minutes": 15
+                }
+              ]
+            },
+            {
+              "slug": "appl-l4-high-risk-appliances",
+              "title": {
+                "en": "High-Risk Appliances and Specialist Hand-Off",
+                "ar": "الأجهزة عالية الخطورة والإحالة للمختصين"
+              },
+              "summary": {
+                "en": "Understand why microwaves, gas cookers, and inverter power boards belong to qualified technicians.",
+                "ar": "فهم سبب قصر صيانة الميكروويف وأفران الغاز ولوحات القدرة العاكسة على الفنيين المؤهلين."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-microwave-hazards",
+                  "title": {
+                    "en": "Why Microwave Ovens Are Specialist-Only Inside",
+                    "ar": "لماذا تقتصر الصيانة الداخلية للميكروويف على المختصين"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain stored-charge hazards inside microwave cabinets even after unplugging",
+                      "ar": "توضيح خطر الشحنة الكهربائية المخزنة داخل الميكروويف حتى بعد فصله من المقبس"
+                    },
+                    {
+                      "en": "Know safe external checks such as turntable couplers, door mesh cleanliness, and cord condition",
+                      "ar": "معرفة الفحوصات الخارجية الآمنة كالصحن الدوار ونظافة الباب وسلامة السلك"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "appl-gas-cooker-boundaries",
+                  "title": {
+                    "en": "Gas Ovens and Cooktops: Care Versus Licensed Repair",
+                    "ar": "أفران ومواقد الغاز: العناية اليومية مقابل الصيانة المرخّصة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Keep burner caps dry and aligned without tampering with gas jets or valves",
+                      "ar": "الحفاظ على جفاف وانتظام أغطية الشعلات دون العبث بفوهات أو صمامات الغاز"
+                    },
+                    {
+                      "en": "Recognise yellow smoky flames, ignition delays, or gas odours as reasons to call a licensed technician",
+                      "ar": "تمييز اللهب الأصفر المدخن أو تأخر الاشتعال أو رائحة الغاز كأسباب فورية للاستعانة بفني مرخّص"
+                    }
+                  ],
+                  "requires": ["appl-safe-isolation", "appl-oven-stove-daily-care"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "appl-electronic-boards-hand-off",
+                  "title": {
+                    "en": "Control Boards and Preparing a Specialist Service Call",
+                    "ar": "لوحات التحكم الإلكترونية وتجهيز طلب الصيانة المختصة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand why live board probing and inverter testing require specialist training and instruments",
+                      "ar": "فهم سبب تطلب فحص اللوحات الحية ووحدات الإنفرتر تدريبًا وأجهزة متخصصة"
+                    },
+                    {
+                      "en": "Gather the rating plate, error code, and symptom timeline so a technician can diagnose efficiently",
+                      "ar": "تجهيز بيانات اللوحة ورمز العطل وتسلسل الأعراض لتمكين الفني من التشخيص السريع"
+                    }
+                  ],
+                  "requires": ["appl-rating-plate", "appl-symptom-to-subsystem"],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "appl-l4-lifecycle-efficiency-planning",
+              "title": {
+                "en": "Efficiency Audits, Maintenance Plans, and Safe Disposal",
+                "ar": "تدقيق الكفاءة وخطط الصيانة والتخلص الآمن"
+              },
+              "summary": {
+                "en": "Plan preventive household care schedules, spot efficiency waste across major appliances, and decommission retired units safely.",
+                "ar": "إعداد جداول الصيانة الوقائية للمنزل، ورصد هدر الكفاءة في الأجهزة الرئيسية، وإخراج الأجهزة المتقاعدة من الخدمة بأمان."
+              },
+              "lessons": [
+                {
+                  "slug": "appl-energy-water-efficiency-audits",
+                  "title": {
+                    "en": "Auditing Household Appliance Energy and Water Waste",
+                    "ar": "مراجعة هدر الطاقة والمياه في الأجهزة المنزلية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Spot habits, worn seals, dusty coils, and poor cycle choices that raise electricity and water bills",
+                      "ar": "رصد العادات والأختام التالفة والملفات المغبرة واختيار الدورات الخاطئة التي ترفع فواتير الكهرباء والمياه"
+                    },
+                    {
+                      "en": "Compare simple maintenance improvements against appliance age and efficiency labels",
+                      "ar": "مقارنة أثر الصيانة البسيطة مع عمر الجهاز وبطاقات كفاءة الطاقة"
+                    }
+                  ],
+                  "requires": ["appl-fridge-airflow-seals", "appl-dishwasher-wash-quality", "appl-repair-vs-replace"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "appl-preventive-maintenance-schedules",
+                  "title": {
+                    "en": "Building an Annual Preventive Care Schedule for Every Appliance",
+                    "ar": "إعداد جدول صيانة وقائية سنوي لكل جهاز منزلي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Group weekly, monthly, seasonal, and annual tasks across laundry, kitchen, cooling, and air appliances",
+                      "ar": "تنظيم المهام الأسبوعية والشهرية والموسمية والسنوية عبر أجهزة الغسيل والمطبخ والتبريد والهواء"
+                    },
+                    {
+                      "en": "Maintain a shared household log tracking filter replacements, descaling, and specialist inspections",
+                      "ar": "حفظ سجل منزلي مشترك يوثق تبديل الفلاتر وإزالة التكلس وفحوصات الفنيين المختصين"
+                    }
+                  ],
+                  "requires": ["appl-washer-filter-care", "appl-dryer-lint-screen-care", "appl-air-purifier-filter-care"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "appl-safe-disposal-recycling",
+                  "title": {
+                    "en": "Safe Decommissioning, Refrigerant Recovery, and E-Waste Recycling",
+                    "ar": "إيقاف التشغيل الآمن واسترجاع غاز التبريد وتدوير النفايات الإلكترونية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why fridges, freezers, and air conditioners require authorised refrigerant recovery before scrapping",
+                      "ar": "شرح سبب اشتراط استرجاع غاز التبريد عبر جهة مرخّصة قبل التخلص من الثلاجات والمجمدات والمكيفات"
+                    },
+                    {
+                      "en": "Prepare retired appliances safely for collection without cutting pipes, disabling latches unsafely, or dumping electronics",
+                      "ar": "تجهيز الأجهزة الخارجة من الخدمة للنقل بأمان دون قطع الأنابيب أو رمي الإلكترونيات عشوائيًا"
+                    }
+                  ],
+                  "requires": ["appl-repair-vs-replace", "appl-sealed-cooling-diagnosis"],
+                  "minutes": 14
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "minutes": 12,
+  "recap": "In earlier lessons you practised shutting off power and water safely before touching any service cover and letting heated surfaces cool fully. You also saw why removable strainers and gaskets wear out first and protect hidden pumps inside water-using appliances.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A dishwasher cleans by pumping hot filtered water repeatedly through spinning spray arms—not by running a fresh stream straight over every dish. How you load the racks, keep the floor strainer clear, and supply regeneration salt and rinse aid directly decides whether glasses come out sparkling or gritty and cloudy.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Loading racks so spray arms spin and detergent releases cleanly",
+      "body": "Inside a dishwasher, water pressure spins two or three hollow spray arms beneath and between the baskets. If a tall chopping board, protruding pan handle, or deep ladle slips through the lower basket slats, it blocks the arm completely and leaves half the load unwashed.\n\nArrange heavily soiled pots and plates facing inward and slightly downward toward the spray source so wash jets rinse dirt off instead of collecting puddles in upturned bowls. Keep tall flat trays along the outer side rails—away from the front detergent dispenser flap. If a wide baking tray pins the dispenser door shut, the tablet drops out too late or stays half dissolved in a sticky lump after the wash cycle ends."
+    },
+    {
+      "type": "order",
+      "heading": "Daily strainer care and refilling salt and rinse aid",
+      "items": [
+        "Wait until the wash ends and internal metal surfaces cool down; scrape large bones, foil scraps, and labels off plates into the bin beforehand so the strainer does not choke quickly.",
+        "Slide the bottom rack out gently, grasp the cylindrical central floor strainer by its arrows, twist slightly anticlockwise to unlock, and lift both the cylinder and flat outer mesh plate free.",
+        "Rinse trapped food film under warm running water at the sink using a soft brush—never poking sharp tips through fine mesh—then seat the flat plate and lock the cylinder firmly back into place.",
+        "Before loading the next run, spin both lower and upper spray arms lightly by hand to prove tall utensils or dishes do not touch them.",
+        "When the control indicators call for refills in hard-water areas, unscrew the floor salt cap using a funnel to add only dishwasher regeneration salt (wiping spilled crystals clean immediately) and top up the door rinse-aid compartment without overflowing."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close angled view inside an open cool dishwasher with lower rack removed, a gloved hand twisting the round cylindrical floor strainer loose from the flat mesh plate.",
+            "alt": "Gloved hand unlocking the round dishwasher floor strainer."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a cylindrical dishwasher mesh strainer and flat sieve plate being brushed gently under warm running tap water at a kitchen sink with a soft brush.",
+            "alt": "Rinsing a dishwasher floor strainer under tap water with a soft brush."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Side close view inside a loaded cool dishwasher showing a dry finger lightly spinning a plastic spray arm horizontally clear of the tall plates resting in the basket above.",
+            "alt": "Hand checking that a dishwasher spray arm spins clear of dishes."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why regeneration salt and rinse aid matter in hard water",
+      "body": "Two small compartments work quietly alongside ordinary detergent. The built-in floor salt cap feeds a hidden water-softener resin chamber—the salt never mixes directly onto your dishes to flavour food. Instead, it refreshes the resin beads so calcium and magnesium from hard tap water stay trapped rather than leaving white dusty scale over glassware and the heating chamber.\n\nOnly ever pour dedicated coarse dishwasher salt into that floor tank; ordinary table salt contains fine additives that clump and clog the softener unit. Wipe spilled salt grains off the stainless tub floor promptly or run a quick rinse, because salty puddles pit steel over time. Rinse aid, stored in the small cap beside the detergent flap on the inner door, lowers water tension so droplets sheet evenly off mugs and plastic containers instead of drying into cloudy spots."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Scraping heavy scraps into the bin first and rinsing the removable floor strainer regularly.",
+        "Leaving space around the front detergent flap and hand-spinning spray arms before pressing Start.",
+        "Pouring only dedicated dishwasher salt with a funnel and wiping stray crystals off the steel floor."
+      ],
+      "bad": [
+        "Pouring regular fine kitchen table salt or dishwashing hand-soap liquid into dishwasher compartments.",
+        "Running cycles while the removable mesh strainer sits on the counter or rests unlocked and crooked.",
+        "Packing plates tightly back-to-back or wedging tall boards directly across the soap-flap hinge."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never pour hand dishwashing liquid into a dishwasher—its thick foaming suds spill rapidly out the front door seal and can trip internal leak-protection float switches. Keep dishwasher tablets, powder, salt, and rinse aid locked away from children, and watch carefully for broken glass shards inside the cool floor sump while handling the strainer."
+    },
+    {
+      "type": "diagram",
+      "heading": "How dishwasher filtration, softening and rinsing work together",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "salt", "label": "Softener resin + salt", "kind": "source" },
+          { "id": "sump", "label": "Sump and mesh strainer", "kind": "part" },
+          { "id": "arms", "label": "Spinning spray arms", "kind": "part" },
+          { "id": "rinse", "label": "Rinse aid sheeting", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "salt", "to": "sump", "kind": "water" },
+          { "from": "sump", "to": "arms", "kind": "water" },
+          { "from": "arms", "to": "rinse", "kind": "water" }
+        ],
+        "notes": {
+          "salt": "Refreshes softener beads; does not touch dishes.",
+          "sump": "Keeps food scraps out of the wash pump and nozzles.",
+          "arms": "Must spin freely without hitting handles or pans."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Floor strainer",
+          "original": "Coarse and fine sump filter",
+          "meaning": "The two-part removable sieve assembly seated in the dishwasher floor that protects the wash pump and spray nozzles."
+        },
+        {
+          "term": "Regeneration salt",
+          "original": "Dishwasher salt",
+          "meaning": "Pure coarse salt used to recharge the internal resin water softener so limescale stays off dishes and heaters."
+        },
+        {
+          "term": "Rinse aid",
+          "original": "Rinse aid",
+          "meaning": "A clear surfactant dispensed in the final rinse so water sheets off surfaces cleanly without spot marks."
+        },
+        {
+          "term": "Spray arm",
+          "original": "Rotating spray arm",
+          "meaning": "A spinning perforated bar that directs pressurised wash jets upward and downward across dish racks."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always hand-spin spray arms and keep tall boards clear of the front detergent door before starting a wash.",
+    "Rinse the twist-out floor strainer and flat mesh regularly with a soft brush and seat both parts back locked flat.",
+    "Use only dedicated dishwasher regeneration salt and wipe spilled crystals promptly to prevent steel pitting.",
+    "Never put hand dishwashing liquid inside a dishwasher, because excess foam overflows door seals and trips leak sensors."
+  ],
+  "exercise": {
+    "title": "Check strainer seating and spray-arm clearance on a dishwasher",
+    "steps": [
+      "Wait until a household dishwasher is cool, finished, and switched off; slide out the lower rack carefully.",
+      "Twist the central floor strainer loose, lift it out alongside the flat sieve plate, and rinse away any trapped film or food grains under warm running water using a soft brush.",
+      "Check the rim gently for stray glass chips or fruit pips, re-seat both parts firmly so the lock arrows align, and replace the lower rack.",
+      "Hand-spin the lower and upper spray arms lightly to confirm smooth rotation, then explain in two short lines what regeneration salt and rinse aid each accomplish."
+    ],
+    "doneWhen": "The floor strainer is rinsed and properly locked back flat, both spray arms spin cleanly, and you have summarised salt and rinse-aid roles.",
+    "safety": [
+      "Always inspect the sump floor carefully for sharp broken glass slivers before sliding fingers inside.",
+      "Never reach into the dishwasher right after a hot drying cycle while steam and metal racks remain hot.",
+      "Keep tablets, salt, and rinse-aid bottles tightly sealed and stored away from children."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A dishwasher finishes a cycle with the detergent tablet sitting half-dissolved inside a jammed tray. What is the likeliest everyday cause?",
+      "options": [
+        "Too much rinse aid was put in the door cap before starting the run",
+        "A tall tray or pan handle blocked the front dispenser flap from opening fully",
+        "The floor salt tank ran slightly low during the cool pre-rinse step",
+        "Cool tap water bypassed the strainer and pushed the lid back shut"
+      ],
+      "answer": 1,
+      "explanation": "Wide chopping boards or pans leaning against the front inner door stop the spring flap swinging open at the right point in the cycle."
+    },
+    {
+      "id": "q2",
+      "question": "What is the real job of dedicated dishwasher regeneration salt poured into the floor cap?",
+      "options": [
+        "It recharges internal softener resin so minerals do not coat your dishes",
+        "It scrubs stubborn grease off glass mugs during the hot spray cycle",
+        "It breaks thick excess foam whenever someone adds hand dishwashing soap",
+        "It keeps damp food scraps fresh inside the filter between wash runs"
+      ],
+      "answer": 0,
+      "explanation": "Regeneration salt refreshes the hidden resin chamber that removes calcium and magnesium; it never sprays directly onto the dishes."
+    },
+    {
+      "id": "q3",
+      "question": "Why should ordinary fine kitchen table salt never replace coarse dishwasher regeneration salt?",
+      "options": [
+        "Fine table salt raises wash water heat high enough to warp delicate glasses",
+        "Table salt dissolves too slowly to reach the rotating spray arm nozzles",
+        "Additives in table salt can clump and clog the internal water-softener unit",
+        "Table salt turns rubber door gaskets brittle after a single cold rinse run"
+      ],
+      "answer": 2,
+      "explanation": "Table salt commonly contains anti-caking additives and fine crystals that clump or foul the softener resin chamber."
+    },
+    {
+      "id": "q4",
+      "question": "Why should you wipe away stray salt grains spilled across the stainless steel tub floor right after refilling?",
+      "options": [
+        "Loose salt grains jam the spring hinge along the upper detergent dispenser",
+        "Wet salty deposits slowly corrode and pit the stainless steel floor surface",
+        "Stray crystals block the optical beam inside the front rinse-aid cap window",
+        "Salt turns soapy spray jets into heavy foam that trips the bottom leak tray"
+      ],
+      "answer": 1,
+      "explanation": "Concentrated salt sitting wet on stainless steel causes rust spots and pitting unless wiped clean or rinsed away promptly."
+    },
+    {
+      "id": "q5",
+      "question": "What happens if someone puts ordinary hand dishwashing liquid into a dishwasher dispenser instead of machine detergent?",
+      "options": [
+        "The softener resin freezes solid and stops the bottom spray arm rotating around",
+        "The heating element trips immediately before water even fills the bottom sump base",
+        "Glass dishes stay clean but lose their clear shine during final warm air drying",
+        "Thick overflowing foam leaks from the door seal and trips leak-guard sensors"
+      ],
+      "answer": 3,
+      "explanation": "Dishwashers require low-foaming machine detergent; hand soap whips into excessive suds that escape the seal and trigger flood protection."
+    }
+  ]
+}

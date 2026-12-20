@@ -1,0 +1,203 @@
+{
+  "minutes": 12,
+  "recap": "Earlier you learned how to unplug a vacuum visibly (or detach a cordless battery), empty bins cleanly before the maximum line, and dry washed foam filters completely. You also saw how outer wear parts protect the spinning motor from dust and grit.",
+  "objectiveBlocks": [0, 1],
+  "intro": "When a clean, empty vacuum cleaner still refuses to pick up crumbs off the rug, a blockage or hair tangle is almost always hiding somewhere along the airflow tube. Checking each section in order from the floor brush backward—and clearing wrapped hair off the brush roller safely with the plug out—restores full suction quickly.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Tracing suction drop systematically from floor head to motor",
+      "body": "Resist the urge to pull the whole vacuum apart at once. Suction loss narrows down in under two minutes with the **hand-feel segmentation check**: switch off first to detach one joint safely, then test briefly where airflow stops only if manual-approved—or better yet, shine a bright torch straight through every detached hollow section while completely unplugged!\n\nOn an unplugged vacuum, start at the **floor head** and neck elbow (where socks, bottle caps, and hair balls wedge sharply around the tight right-angle curve), then check the **extension wand**, the **flexible hose** (try dropping a smooth coin or small marble through gently—if it stalls inside, push carefully back out from the opposite direction with a blunt broom handle), then the **bin inlet seal**, and finally the **pre-motor filter**. Checking in sequence locates even a hidden folded paper receipt blocking a curve."
+    },
+    {
+      "type": "order",
+      "heading": "Clearing tangled hair and fibres from a vacuum brush roller safely",
+      "items": [
+        "Switch the vacuum off and physically pull the power plug out into clear sight right beside you (or pull the battery pack completely out on cordless stick vacuums).",
+        "Flip the detached floor head upside down over a flat dry towel or newspaper so tangled debris falls neatly away from carpet.",
+        "Check whether your model lets the roller bar unclip out via a small side coin-turn latch; if fixed inside, work cleanly through the open guard window without forcing plastic pins.",
+        "Slide small blunt-tip scissors or a seam ripper carefully along the recessed cutting groove along the roller bar—cutting wrapped hair parallel to the barrel so nylon bristle tufts stay intact.",
+        "Pull freed hair rings gently off the metal axle ends (where tight hair binds bearings hot), hand-spin the roller to confirm quiet free turning, and confirm any tiny rubber drive belt sits flat and unfrayed."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Eye-level view of an unplugged vacuum floor head resting detached beside its visible disconnected electrical plug on a dry light work surface.",
+            "alt": "Detached vacuum floor head next to the visibly unplugged power plug."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a dry hand using blunt-tip small scissors carefully along the moulded slot of an upside-down vacuum brush roller to snip tangled hair while sparing the bristles.",
+            "alt": "Trimming tangled hair neatly off an unplugged vacuum brush roller."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view of a clean unplugged vacuum floor head showing free tidy bristle strips and a smooth end cap axle cleared of hair wrap on a folded towel.",
+            "alt": "Clean vacuum brush roller free of tangled hair and fibres."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Checking leaks, crushed hoses, and bearing heat signs",
+      "body": "Weak suction at the floor does not always mean a jam—sometimes suction escapes midway through a split flexible hose, a missing rubber lip gasket inside the wand clip, or a dust bin lid snapped crooked by one grain of grit. Shine a torch gently around hose cuffs and flex bends to spot hairline tears.\n\nWatch the brush roller's end bearings closely too. Hair wrapping around the steel axle ends quietly squeezes them tight, slows spinning, warms the floor head plastic, and burns or snaps a thin rubber roller drive belt. If you smell sharp burning rubber from the head, see melted plastic around an axle cap, or hear high-pitched bearing squealing even after clearing every hair strand, stop and replace the worn head assembly or ask a repair shop to check it."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Detaching wands and hoses while unplugged and pushing blockages gently back out with a blunt rounded stick.",
+        "Snipping wrapped hair neatly along the roller groove with the plug visibly sitting beside you.",
+        "Clearing tight hair loops off both steel end caps so the roller spins quietly with zero rubbing."
+      ],
+      "bad": [
+        "Reaching near a motorised floor brush while the vacuum stays plugged into a live wall socket.",
+        "Ramming sharp knives, coat hangers, or screwdrivers blindly down a thin corrugated hose bend.",
+        "Ignoring burning rubber smells from a stalled brush roller belt while continuing to vacuum."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "A motorised vacuum brush bar spins fast enough to catch fingers, loose clothing, or jewellery instantly. Always disconnect the wall plug—or pull out the battery pack on cordless units—before touching the underside. Never operate a vacuum with a cracked hose exposing live internal floor-head wires, and stop if the motor smells burnt or sparks."
+    },
+    {
+      "type": "diagram",
+      "heading": "Step-by-step airflow path to check for vacuum suction loss",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "head", "label": "Floor brush and elbow", "kind": "source" },
+          { "id": "wand", "label": "Rigid extension wand", "kind": "part" },
+          { "id": "hose", "label": "Flexible curved hose", "kind": "part" },
+          { "id": "seal", "label": "Bin lid and gaskets", "kind": "part" },
+          { "id": "flt", "label": "Clean dry pre-filter", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "head", "to": "wand", "kind": "air" },
+          { "from": "wand", "to": "hose", "kind": "air" },
+          { "from": "hose", "to": "seal", "kind": "air" },
+          { "from": "seal", "to": "flt", "kind": "air" }
+        ],
+        "notes": {
+          "head": "Clear hair off axle ends and tight neck bend.",
+          "hose": "Push jams gently backward with blunt stick only.",
+          "seal": "Check crooked bin lids or hairline hose splits."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Brush roller",
+          "original": "Agitator / Brush bar",
+          "meaning": "The rotating bristle cylinder inside the floor head that sweeps carpet fibres while suction lifts loose dirt."
+        },
+        {
+          "term": "Neck elbow",
+          "original": "Swivel floor-head elbow",
+          "meaning": "The sharp pivoting tube curve right behind the floor head where socks, coins, and receipts jam most often."
+        },
+        {
+          "term": "Axle end caps",
+          "original": "Roller bearing end caps",
+          "meaning": "The small spinning mounts holding each end of the brush roller; tangled hair here overheats bearings and belts."
+        },
+        {
+          "term": "Cutting groove",
+          "original": "Hair-cutting channel",
+          "meaning": "A shallow lengthwise slot moulded along many rollers so blunt scissors snip hair free without cutting bristles."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Trace weak suction section by section from floor head elbow through wand, hose, bin seals, and dry pre-motor filter.",
+    "Always unplug visibly (or remove cordless battery packs) before touching a motorised underside brush roller.",
+    "Use blunt scissors along the cutting groove and pull wrapped loops clean off both axle ends so bearings run cool.",
+    "Sharp burning rubber smells from the floor head or cracked hoses containing internal wires call for stopping use."
+  ],
+  "exercise": {
+    "title": "Trace airflow segments and safely inspect a vacuum brush bar",
+    "steps": [
+      "Switch off a household vacuum cleaner and pull the plug out beside you (or lift off the cordless battery pack).",
+      "Detach the floor head from the wand and inspect through the hollow wand and swivel neck elbow with a small torch to confirm clear light passes straight through.",
+      "Turn the detached floor head over on a dry towel, check whether wrapped hair sits across the bristle bar or axle ends, and inspect the visible guard and wheels.",
+      "Snap the dry head firmly back onto the wand checking every clip seats cleanly, and write down the first two checkpoints you would inspect if suction suddenly dropped."
+    ],
+    "doneWhen": "You have visually traced clear light through the wand and elbow, inspected the unplugged brush roller, and recorded your suction-check order.",
+    "safety": [
+      "Keep the plug pulled out of the wall (or cordless battery removed) during every brush-bar check.",
+      "Never insert sharp knives or wire hooks inside flexible ribbed hoses that may hide thin electrical wiring.",
+      "Stop using a vacuum immediately if you smell burning rubber, see sparks, or notice cracked live wire insulation."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A bagless vacuum has an empty bin and clean dry filter, yet barely lifts crumbs. Which hidden spot jams most frequently?",
+      "options": [
+        "The curved swivel neck elbow right behind the detachable floor brush head",
+        "The smooth plastic cord reel drum buried deep behind the rear carry wheel",
+        "The flat exhaust louver panel behind the rear wheel carrying cool warm air",
+        "The solid rubber handle grip button used to adjust suction power level"
+      ],
+      "answer": 0,
+      "explanation": "Sock corners, receipts, coins, and lint balls catch first in the narrow right-angle bend behind the floor head."
+    },
+    {
+      "id": "q2",
+      "question": "Why must you unplug a corded vacuum (or remove a cordless battery) before clearing hair off the underside brush roller?",
+      "options": [
+        "So static electricity discharges cleanly out through the plastic bristle bar",
+        "So a jammed motorised bar cannot restart unexpectedly near your fingers",
+        "So the rear rubber drive belt relaxes completely to slip off effortlessly",
+        "So the cyclone bin lid springs open automatically while upside down"
+      ],
+      "answer": 1,
+      "explanation": "Once a tight tangle releases, an energised brush bar can spin suddenly and injure fingers, hair, or clothing."
+    },
+    {
+      "id": "q3",
+      "question": "While snipping wrapped threads off a vacuum brush bar, why is pulling hair loops off the steel axle ends so important?",
+      "options": [
+        "Axle hair pushes extra dust straight backward into the wall power socket",
+        "Tight hair stops the cardboard dust bag sealing against the inner guide",
+        "Bound hair overheats end bearings and stalls or snaps the rubber drive belt",
+        "Hair on the ends blocks the exhaust grille from releasing clean room air"
+      ],
+      "answer": 2,
+      "explanation": "Friction from hair wrapped tightly around the roller bearings drags the bar, melts plastic caps, and burns through the belt."
+    },
+    {
+      "id": "q4",
+      "question": "What is the safest tool to clear a wedged sock or paper wad inside a detached corrugated vacuum hose?",
+      "options": [
+        "A stiff thin metal coat hanger bent flat with a sharp hooked front tip",
+        "A narrow kitchen carving knife slid gently along the inner hose ribs",
+        "A long blunt rounded broom handle pushed carefully from the opposite end",
+        "Hot kettle water poured straight through the hose over the laundry sink"
+      ],
+      "answer": 2,
+      "explanation": "Blunt rounded dowels push jams gently back out without piercing ribbed walls or damaging internal floor-head wires."
+    },
+    {
+      "id": "q5",
+      "question": "A vacuum cleaner head suddenly smells strongly of burnt rubber while the suction fan sounds normal. What is the safest response?",
+      "options": [
+        "Run the unit faster on bare hard floor to burn away any surface dust",
+        "Spray cooling water gently across the bottom brush bar through the slots",
+        "Keep vacuuming gently until the tangled hair snaps itself loose inside",
+        "Stop, unplug visibly, and inspect for a jammed roller or rubbing belt"
+      ],
+      "answer": 3,
+      "explanation": "A stalled brush bar makes the motor pulley spin against a stationary rubber belt, creating heat and sharp burning rubber odour fast."
+    }
+  ]
+}
