@@ -271,8 +271,9 @@ run_id,branch,job,created,started,completed,result,variant
 50628751202,cloud/sanad/64-lesson-pictures/r1/start,(run),2026-12-20T13:03:48Z,2026-12-20T13:03:48Z,2026-12-20T13:15:19Z,cancelled,
 50630051993,cloud/sanad/64-lesson-pictures/r1/start,worker,2026-12-20T13:16:23Z,2026-12-20T13:16:29Z,2026-12-20T14:25:59Z,success,
 50630051993,cloud/sanad/64-lesson-pictures/r1/start,tester,2026-12-20T14:25:59Z,2026-12-20T14:26:06Z,2026-12-20T15:28:18Z,success,
-50630051993,cloud/sanad/64-lesson-pictures/r1/start,checks,2026-12-20T15:28:18Z,2026-12-20T15:28:23Z,,in_progress,
-50630051993,cloud/sanad/64-lesson-pictures/r1/start,(run),2026-12-20T13:16:21Z,2026-12-20T13:16:21Z,,in_progress,
+50630051993,cloud/sanad/64-lesson-pictures/r1/start,checks,2026-12-20T15:28:18Z,2026-12-20T15:28:23Z,2026-12-20T15:39:50Z,success,full
+50630051993,cloud/sanad/64-lesson-pictures/r1/start,publish,2026-12-20T15:39:50Z,2026-12-20T15:40:04Z,2026-12-20T15:40:20Z,success,
+50630051993,cloud/sanad/64-lesson-pictures/r1/start,(run),2026-12-20T13:16:21Z,2026-12-20T13:16:21Z,2026-12-20T15:40:20Z,success,
 50634740220,cloud/sanad/22-skills/r1-a2f/start,worker,2026-12-20T14:02:13Z,2026-12-20T14:02:18Z,2026-12-20T14:02:43Z,success,
 50634740220,cloud/sanad/22-skills/r1-a2f/start,tester,2026-12-20T14:02:43Z,2026-12-20T14:02:55Z,2026-12-20T14:42:11Z,success,
 50634740220,cloud/sanad/22-skills/r1-a2f/start,checks,2026-12-20T14:42:11Z,2026-12-20T14:42:18Z,2026-12-20T15:13:07Z,success,full
@@ -280,3 +281,5 @@ run_id,branch,job,created,started,completed,result,variant
 50634740220,cloud/sanad/22-skills/r1-a2f/start,(run),2026-12-20T14:02:11Z,2026-12-20T14:02:11Z,2026-12-20T15:13:36Z,success,
 50642319932,cloud/sanad/22-skills/r1-a3/start,worker,2026-12-20T15:13:33Z,2026-12-20T15:13:40Z,,in_progress,
 50642319932,cloud/sanad/22-skills/r1-a3/start,(run),2026-12-20T15:13:32Z,2026-12-20T15:13:32Z,,in_progress,
+50645211968,cloud/sanad/64-lesson-pictures/r1-a2/start,worker,2026-12-20T15:40:17Z,2026-12-20T15:40:17Z,,queued,
+50645211968,cloud/sanad/64-lesson-pictures/r1-a2/start,(run),2026-12-20T15:40:15Z,2026-12-20T15:40:15Z,,queued,
