@@ -5,7 +5,7 @@
 #       makes the user "wfcheck" and the command "wf-check" the worker may type. Needs sudo (GitHub machines have it).
 #   worker-checks.sh run [test file...]
 #       what "wf-check" does: copies the product folder as it is now and runs the same checks as the checks job
-#       (install, typecheck, lint, test, build) as the user "wfcheck", then prints the result. With test files, named
+#       (install, typecheck, lint, lint warnings compared with main, test, build) as the user "wfcheck", then prints the result. With test files, named
 #       after it or listed in .handoff/QUICK-TESTS.txt (a fix attempt, the owner's rule of 17 December 2026; the model
 #       may type only "wf-check", so it lists them in that file): typecheck, lint and only those tests, no build.
 #       The libraries are installed again only when package-lock.json changed since the last run.
@@ -42,8 +42,11 @@ setup() { # tools folder, worker copy, product path, round [, e2e]
   printf '#!/usr/bin/env bash\nexec bash %s/scripts/worker-checks.sh run "$@"\n' "$TOOLS" |
     sudo -n tee /usr/local/bin/wf-check >/dev/null && sudo -n chmod 755 /usr/local/bin/wf-check || die "Could not install wf-check."
   # What main's product already has does not count in the habit checks (wf.sh habits-baseline).
-  bash "$tools/scripts/wf.sh" habits-baseline "$wt" "$product" "${RUNNER_TEMP:-/tmp}/habits-baseline.txt" >/dev/null 2>&1
+  # So do lint warnings main's product already has (scripts/lint-warnings.mjs, the owner's rule of 20 December 2026).
+  bash "$tools/scripts/wf.sh" habits-baseline "$wt" "$product" "${RUNNER_TEMP:-/tmp}/habits-baseline.txt" "${RUNNER_TEMP:-/tmp}/wf-main-product" >/dev/null 2>&1
   [ ! -s "${RUNNER_TEMP:-/tmp}/habits-baseline.txt" ] || sudo -n cp "${RUNNER_TEMP:-/tmp}/habits-baseline.txt" "$TOOLS/habits-baseline.txt"
+  [ ! -d "${RUNNER_TEMP:-/tmp}/wf-main-product" ] || { sudo -n cp -r "${RUNNER_TEMP:-/tmp}/wf-main-product" "$TOOLS/main-product" && sudo -n chmod -R a+rX,go-w "$TOOLS/main-product"; }
+  rm -rf "${RUNNER_TEMP:-/tmp}/wf-main-product"
   sudo -n rm -rf "$RUNS" && as_user mkdir -p "$RUNS" || die "Could not prepare the check folder."
   echo "wf-check is ready: the product's checks run as the user $U (Node $("$node" --version))."
 }
@@ -104,7 +107,7 @@ run() {
     date -u '+%Y-%m-%d %H:%M:%S' | as_user tee "$RUNS/$r/STARTED" >/dev/null
     # The output folder is two levels below the copy's root, so ci-checks hides "$HOMEDIR/w/" in its output.
     sudo -n -b -u "$U" -H /usr/bin/env -i PATH="$NODE_BIN:/usr/local/bin:/usr/bin:/bin" HOME="$HOMEDIR" LANG=C.UTF-8 \
-      WF_HABITS_BASELINE="$([ -f "$TOOLS/habits-baseline.txt" ] && echo "$TOOLS/habits-baseline.txt")" WF_SKIP_INSTALL="$skip" WF_QUICK_TESTS="${quick[*]}" WF_E2E="$([ ${#quick[@]} -eq 0 ] && [ "${E2E:-}" = 1 ] && echo 1)" \
+      WF_HABITS_BASELINE="$([ -f "$TOOLS/habits-baseline.txt" ] && echo "$TOOLS/habits-baseline.txt")" WF_MAIN_PRODUCT="$([ -d "$TOOLS/main-product" ] && echo "$TOOLS/main-product")" WF_SKIP_INSTALL="$skip" WF_QUICK_TESTS="${quick[*]}" WF_E2E="$([ ${#quick[@]} -eq 0 ] && [ "${E2E:-}" = 1 ] && echo 1)" \
       /usr/bin/setsid /bin/bash -c 'bash "$1/scripts/wf.sh" ci-checks "$2" "$3" "$4" > "$3/run.log" 2>&1; c=$?; echo $c > "$3/EXIT"; [ "$c" = 2 ] || [ -z "$5" ] || echo "$5" > "$HOME/lock.sha"' \
       _ "$TOOLS" "$dest" "$RUNS/$r" "$ROUND" "$lock" || die "Could not start the checks."
     if [ ${#quick[@]} -gt 0 ]; then echo "Started a quick check (run $r): typecheck, lint and ${#quick[@]} test file(s)."

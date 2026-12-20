@@ -233,6 +233,36 @@ printf '{"url": "https://emergency-source.invalid/page"}\n' > "$sl/p/content/saf
 no "habits: safety-links fails on a safety link that does not open" 'node scripts/habit-checks.mjs safety-links "$sl/p" > "$sl/out" 2>&1'
 ok "habits: the dead safety link is named" 'grep -q "^habit: content/safety/e.json:1: https://emergency-source.invalid/page does not open" "$sl/out"'
 
+# Lint warnings compared with main (the owner's rule, 20 December 2026): a stand-in ESLint that reads "WARN <rule> <text>"
+# lines. Per file and rule; a fixed warning elsewhere does not hide a new one; only the new one is named.
+lw="$T/.wt/lintwarn"; mkdir -p "$lw/main/src" "$lw/p/src/ignored" "$lw/p/node_modules/eslint"
+echo '{"name":"eslint","version":"0.0.0","main":"index.mjs"}' > "$lw/p/node_modules/eslint/package.json"
+cat > "$lw/p/node_modules/eslint/index.mjs" <<'M'
+export class ESLint {
+  constructor(o) { this.cwd = o.cwd; }
+  async isPathIgnored(p) { return p.includes('/ignored/'); }
+  async lintText(t, { filePath }) {
+    const messages = [];
+    t.split('\n').forEach((l, i) => { const m = l.match(/WARN (\S+) (.*)/); if (m) messages.push({ severity: 1, ruleId: m[1], message: m[2], line: i + 1 }); });
+    return [{ filePath, messages }];
+  }
+}
+M
+echo '{}' > "$lw/p/package.json"; cp "$lw/p/package.json" "$lw/main/"
+printf 'WARN r1 old one\n' > "$lw/main/src/a.ts"; printf 'WARN r2 fixed later\n' > "$lw/main/src/b.ts"; printf 'WARN r1 kept\n' > "$lw/main/src/same.ts"
+printf 'WARN r1 old one\nconst x = 1;\n' > "$lw/p/src/a.ts"; printf 'ok\n' > "$lw/p/src/b.ts"; cp "$lw/main/src/same.ts" "$lw/p/src/"
+printf 'WARN r9 not linted\n' > "$lw/p/src/ignored/i.ts"; printf 'WARN r3 note\n' > "$lw/p/src/readme.md"
+lwrun() { node scripts/lint-warnings.mjs check "$lw/p" "$lw/main" > "$lw/out" 2>&1; }
+ok "lint warnings: old, ignored, fixed and non-code warnings do not count" 'lwrun && grep -q "no new warnings" "$lw/out"'
+printf 'WARN r1 old one\nWARN r1 brand new\n' > "$lw/p/src/a.ts"
+no "lint warnings: a new warning of a rule the file already had fails, though another file fixed one" 'lwrun'
+ok "lint warnings: only the new warning is named, with its file, line and rule" 'lwrun; [ "$(grep -c "^lint-warning: " "$lw/out")" = 1 ] && grep -q "^lint-warning: src/a.ts:2: brand new (r1)$" "$lw/out"'
+printf 'ok\n' > "$lw/p/src/a.ts"; printf 'WARN r4 in a new file\n' > "$lw/p/src/new.ts"
+no "lint warnings: a warning in a new file fails" 'lwrun'
+rm "$lw/p/src/new.ts"; mv "$lw/p/node_modules" "$lw/nm"
+ok "lint warnings: no ESLint installed is a note, not a pass (exit 2)" 'lwrun; [ $? = 2 ] && grep -q "^note: ESLint is not installed" "$lw/out"'
+mv "$lw/nm" "$lw/p/node_modules"
+
 # The checks run: the full suite with every browser test.
 qc="$T/.wt/qc"; mkdir -p "$qc/projects/demo/product/node_modules" "$qc/bin"; qp="$qc/projects/demo/product"
 printf 'echo "$*" >> "$(dirname "$0")/ran.log"\n' > "$qp/log.sh"; echo 'export default {}' > "$qp/playwright.config.ts"
@@ -244,6 +274,11 @@ lint
 test
 build
 npx playwright test -c .wf-e2e.config.ts" ] && ! grep -q "^QUICK CHECK" "$qc/out/PRECHECK.md"'
+ok "checks: with no copy of main, lint warnings are reported as not compared" 'grep -qx -- "- lint warnings compared with main: not compared (main'"'"'s product could not be read here)" "$qc/out/PRECHECK.md"'
+mkdir -p "$qc/main" "$qp/node_modules/eslint" && cp -r "$lw/p/node_modules/eslint/." "$qp/node_modules/eslint/" && cp "$qp/package.json" "$qc/main/" && printf 'WARN r5 new in this change\n' > "$qp/w.ts"
+ok "checks: a new lint warning fails the checks, is listed and is in the failure list" 'qrun env WF_MAIN_PRODUCT="$qc/main"; grep -q "^- lint warnings compared with main: FAILED" "$qc/out/PRECHECK.md" && grep -q "^  - w.ts:1: new in this change (r5)" "$qc/out/PRECHECK.md" && grep -q "^F[0-9]*\. lint warning (new compared with main): w.ts:1:" "$qc/out/PRECHECK.md" && grep -q "^RESULT: FAILED" "$qc/out/PRECHECK.md"'
+rm -f "$qp/w.ts"; rm -rf "$qp/node_modules/eslint"
+ok "checks: the GitHub checks and wf-check pass main's product for the lint warnings" 'grep -q "WF_MAIN_PRODUCT=" .github/workflows/opencode-round.yml && grep -q "WF_MAIN_PRODUCT=" .github/workflows/agent-pr.yml && grep -q "WF_MAIN_PRODUCT=" scripts/worker-checks.sh && grep -q "lint-warnings.mjs" scripts/agent-quick-check.sh'
 ok "checks: the workflow always runs the full checks (the fresh pass and its quick check are gone)" 'w=.github/workflows/opencode-round.yml; ! grep -qiE "quick|checks-kind" $w && grep -q "name: Run the product'"'"'s checks" $w && ! grep -q "WF_QUICK_AFTER_FRESH" scripts/wf.sh'
 ok "cost log: older rounds still show which checks ran" 'python3 -c "import sys; sys.path.insert(0, \"scripts\"); import costs as c; q=\"Quick checks (the fresh pass added only tests)\"; f=\"Run the product'"'"'s checks\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"success\"}, {\"name\": f, \"conclusion\": \"skipped\"}]) == \"quick\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"failure\"}, {\"name\": f, \"conclusion\": \"success\"}]) == \"quick, then full\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"skipped\"}, {\"name\": f, \"conclusion\": \"success\"}]) == \"full\"; assert c.checks_variant([]) == \"full\"" && grep -q "name: Run the product'"'"'s checks" .github/workflows/opencode-round.yml'
 

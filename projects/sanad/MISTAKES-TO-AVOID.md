@@ -64,8 +64,10 @@ Testers passed work that reviews then sent back. Test for these in every task th
    form, test the whole set at once in one table test: prefixes, every pronoun, ة/ت, harakat, tatweel, hidden marks,
    other common wordings, and look-alikes that must not match. [18]
 17. **New lint warnings counted as a pass.** An unused variable or constant left by the change passes lint with 0
-   errors (`problemsFromInput`, `ELECTRICAL_CONTEXT_RE`). Compare the warning count with main; remove new unused code.
-   [16, 18]
+   errors (`problemsFromInput`, `ELECTRICAL_CONTEXT_RE`). Remove new unused code. From 20 December 2026 the checks
+   enforce this: "lint warnings compared with main" fails when a changed file has more warnings of a rule than on main,
+   and names each new one (in wf-check, GitHub's checks and the agent's quick check). Fix them; never switch a rule off.
+   [16, 18, 22]
 18. **Numbers and units in Arabic text not checked as shown.** A Latin unit or list number in right-to-left text shows
    as "cm 40" or "العرض .1". Test the Arabic string as shown: Arabic unit words, or bidi marks around the number. [16]
 19. **New screens tested in English on desktop only.** Run each new browser flow in Arabic and on phone and tablet

@@ -1148,6 +1148,23 @@ run_checks() { # product folder, output folder, path to hide in the output
       } >> "$out/PRECHECK.md"
     fi
   done
+  # Lint warnings compared with main (the owner's rule, 20 December 2026: "Add the lint check"; MISTAKES-TO-AVOID item
+  # 17; scripts/lint-warnings.mjs): a change may not add ESLint warnings. Only the files it changed are linted, now and
+  # as on main, per file and rule. Main's product comes from wf.sh habits-baseline (WF_MAIN_PRODUCT).
+  if [ -n "${WF_MAIN_PRODUCT:-}" ] && [ -d "$WF_MAIN_PRODUCT" ]; then
+    say "Running: lint warnings compared with main"
+    ( cd "$dir" && env -u GEMINI_API_KEY -u GOOGLE_API_KEY -u OPENCODE_API_KEY -u DEEPSEEK_API_KEY timeout 600 node "$ROOT/scripts/lint-warnings.mjs" check "$dir" "$WF_MAIN_PRODUCT" ) > "$out/lintwarn.log" 2>&1 < /dev/null; code=$?
+    case "$code" in
+      0) echo "- lint warnings compared with main: no new warnings" ;;
+      1) failed=1
+         echo "- lint warnings compared with main: FAILED. This change adds ESLint warnings (mistake 17). Fix each one in the code; do not switch the rule off:"; echo
+         grep '^lint-warning: ' "$out/lintwarn.log" | head -n 40 | sed 's/^lint-warning: /  - /'; echo ;;
+      *) echo "- lint warnings compared with main: not compared ($(grep -m1 '^note: ' "$out/lintwarn.log" | sed 's/^note: //' | cut -c1-200))" ;;
+    esac >> "$out/PRECHECK.md"
+    [ "$code" -eq 2 ] || grep '^note: ' "$out/lintwarn.log" | sed 's/^note: /  - note: /' >> "$out/PRECHECK.md"
+  else
+    echo "- lint warnings compared with main: not compared (main's product could not be read here)" >> "$out/PRECHECK.md"
+  fi
   [ -z "$failed" ] || failure_list "$out" "$here" "$dir" >> "$out/PRECHECK.md"
   echo >> "$out/PRECHECK.md"; echo "RESULT: $([ -n "$failed" ] && echo FAILED || echo PASSED)" >> "$out/PRECHECK.md"
   [ -z "$failed" ]
@@ -1203,6 +1220,7 @@ failure_list() { # output folder of run_checks, path to hide
   local lines; lines="$({
     [ ! -f "$out/habits.log" ] || grep '^habit: ' "$out/habits.log" | head -n 40
     [ ! -f "$out/typecheck.log" ] || clean "$out/typecheck.log" | grep -E 'error TS[0-9]+' | head -n 40 | sed -E 's/^ +//; s/^/typecheck: /'
+    [ ! -f "$out/lintwarn.log" ] || grep '^lint-warning: ' "$out/lintwarn.log" | head -n 40 | sed 's/^lint-warning: /lint warning (new compared with main): /'
     [ ! -f "$out/lint.log" ] || clean "$out/lint.log" | awk '/^[^ ]/{f=$0} /^ +[0-9]+:[0-9]+ +error/{l=$1; sub(/^ +[0-9]+:[0-9]+ +error +/,""); print "lint: " f ":" l ": " $0}' | head -n 40
     [ ! -f "$out/test.log" ] || clean "$out/test.log" | awk -v known="$out/known.txt" '
       function emit() { if (name != "" && !(name in seen)) { seen[name] = 1; printf "test: %s%s: %s\n", name, (loc != "" ? " (at " loc ")" : ""), substr(err, 1, 300) } name = "" }
@@ -1257,15 +1275,28 @@ guard_flags() { # repo, base commit, new commit, product path (projects/<p>/prod
 
 # Used on GitHub (the checks job and wf-check's setup): writes the habit checks' list of what main's product already
 # has (scripts/habit-checks.mjs), so only what a task adds counts, also after other tasks merged. Fails quietly: the
-# checks then use projects/<p>/HABITS-BASELINE.txt.
-cmd_habits-baseline() { # repo, product path (projects/<p>/product), output file
-  [ $# -eq 3 ] || die "Usage: habits-baseline <repo> <product path> <output file>"
-  local tmp; tmp="$(mktemp -d)"
+# checks then use projects/<p>/HABITS-BASELINE.txt. With a fourth argument, it also keeps a copy of main's product
+# there (without libraries), for the lint warnings compared with main (export it as WF_MAIN_PRODUCT).
+cmd_habits-baseline() { # repo, product path (projects/<p>/product), output file [, folder for main's product]
+  [ $# -eq 3 ] || [ $# -eq 4 ] || die "Usage: habits-baseline <repo> <product path> <output file> [main copy folder]"
+  local tmp keep="${4:-}"; tmp="$(mktemp -d)"
+  [ -z "$keep" ] || rm -rf "$keep"
   # A shallow fetch only in a shallow copy (GitHub's), so the computer's full copy never becomes shallow.
   local depth=""; [ "$(git -C "$1" rev-parse --is-shallow-repository 2>/dev/null)" = true ] && depth=--depth=1
   git -C "$1" fetch -q $depth origin main 2>/dev/null && git -C "$1" archive FETCH_HEAD -- "$2" 2>/dev/null | tar -x -C "$tmp" 2>/dev/null &&
     [ -d "$tmp/$2" ] && node "$ROOT/scripts/habit-checks.mjs" baseline "$tmp/$2" > "$3" 2>/dev/null
-  local code=$?; rm -rf "$tmp"
+  local code=$?
+  if [ -n "$keep" ] && [ -d "$tmp/$2" ]; then
+    # Where the history allows it, main as it was when this work branched off, so files main changed since then
+    # (and this work did not) are not compared; a shallow copy (GitHub's rounds) uses main as it is now.
+    local base; base="$(git -C "$1" merge-base HEAD FETCH_HEAD 2>/dev/null)"
+    if [ -n "$base" ] && [ "$base" != "$(git -C "$1" rev-parse FETCH_HEAD 2>/dev/null)" ]; then
+      rm -rf "$tmp/base" && mkdir -p "$tmp/base" && git -C "$1" archive "$base" -- "$2" 2>/dev/null | tar -x -C "$tmp/base" 2>/dev/null &&
+        [ -d "$tmp/base/$2" ] && rm -rf "$tmp/$2" && mv "$tmp/base/$2" "$tmp/$2"
+    fi
+    mkdir -p "$(dirname "$keep")" && mv "$tmp/$2" "$keep" 2>/dev/null || rm -rf "$keep"
+  fi
+  rm -rf "$tmp"
   [ "$code" -eq 0 ] && say "Habit checks: compared with main's product." || { rm -f "$3"; say "Habit checks: main could not be read; using the project's HABITS-BASELINE.txt."; }
   return 0
 }
@@ -1316,9 +1347,11 @@ cmd_precheck() {
   out="$WT_ROOT/precheck-$$"; mkdir -p "$out"
   say "$P/$T round $ROUND: checking the worker's copy"
   # The habit checks count only what this task adds to main's product, as on GitHub.
-  cmd_habits-baseline "$ROOT" "$PRODUCT" "$out/habits-baseline.txt" >/dev/null 2>&1 || true
+  cmd_habits-baseline "$WT" "$PRODUCT" "$out/habits-baseline.txt" "$out/main-product" >/dev/null 2>&1 || true
   [ ! -s "$out/habits-baseline.txt" ] || export WF_HABITS_BASELINE="$out/habits-baseline.txt"
+  [ ! -d "$out/main-product" ] || export WF_MAIN_PRODUCT="$out/main-product"
   run_checks "$dir" "$out" "$here"; code=$?
+  rm -rf "$out/main-product"
   [ "$code" -eq 2 ] && die "Nothing was checked."
   [ "$code" -eq 0 ] || failed=1
   { echo; guard_flags "$ROOT" "$(git merge-base main "$BRANCH")" "$BRANCH" "$PRODUCT"; } >> "$out/PRECHECK.md"
