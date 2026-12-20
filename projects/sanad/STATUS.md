@@ -1,13 +1,12 @@
 # sanad: status
 
-**29 of 65 tasks approved.** Updated 2026-12-20 04:44.
+**30 of 65 tasks approved.** Updated 2026-12-20 04:44.
 
 ## Now
 
-- **21-academy-full**: waiting for review; round 4; Opus fixes used 3 of 3; last change 2026-12-20 04:41
 - **23-regional**: review asked for changes; round 1; Opus fixes used 0 of 3; last change 2026-12-20 03:49. **Waiting:** Fix due (Opus 5.5, high effort, fix 1 of 3): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, th
 - **64-lesson-pictures**: not started; **waits for the owner:** the paid AI picture run (about 2,700 pictures, rough $60-150) needs the owner's OK; it also depends on task 16.
-- **Can start on GitHub** (dependencies approved, not started): none
+- **Can start on GitHub** (dependencies approved, not started): 22-skills
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 31-lessons-automotive-3-4 33-lessons-plumbing-3-4 34-lessons-appliances-1-2 36-lessons-electrical-1-2 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
 - **GitHub loop:** up to 2 attempts by the task's worker model, then the Opus review (no stronger-model try)
 - **Orchestrator session:** Owner's main chat (until Sun 20 Dec 02:00 Amman) since 2026-12-17 15:28 UTC
@@ -38,7 +37,7 @@
 | [18-records-memory](tasks/18-records-memory/BRIEF.md) Finishing a project and remembering it | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/18-records-memory/round-2/REPORT.md) | [round 2](tasks/18-records-memory/round-2/REVIEW.md) | `7e17f02` |
 | [19-irrigation](tasks/19-irrigation/BRIEF.md) Farm planner and irrigation design | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/19-irrigation/round-3/REPORT.md) | [round 3](tasks/19-irrigation/round-3/REVIEW.md) | `15b46b8` |
 | [20-five-industries](tasks/20-five-industries/BRIEF.md) Five industries, proven from start to finish | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/20-five-industries/round-3/REPORT.md) | [round 3](tasks/20-five-industries/round-3/REVIEW.md) | `823ea3f` |
-| [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | Waiting for review | opencode (deepseek/deepseek-flash) | 4 | [round 4](tasks/21-academy-full/round-4/REPORT.md) | [round 4](tasks/21-academy-full/round-4/REVIEW.md) | `26402d8` |
+| [21-academy-full](tasks/21-academy-full/BRIEF.md) Full academy: interactive parts, module tests, final checks | **Approved** | opencode (deepseek/deepseek-flash) | 4 | [round 4](tasks/21-academy-full/round-4/REPORT.md) | [round 4](tasks/21-academy-full/round-4/REVIEW.md) | `26402d8` |
 | [22-skills](tasks/22-skills/BRIEF.md) Skill profile, practical assessment and certificates | Not started | - | 0 | - | - |  |
 | [23-regional](tasks/23-regional/BRIEF.md) Regional knowledge and translation | Sent back for edits | opencode (deepseek/deepseek-flash) | 1 | [round 1](tasks/23-regional/round-1/REPORT.md) | [round 1](tasks/23-regional/round-1/REVIEW.md) | `221796d` |
 | [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | Not started | - | 0 | - | - |  |
