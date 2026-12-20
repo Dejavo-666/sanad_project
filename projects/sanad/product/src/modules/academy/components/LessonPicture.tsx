@@ -3,12 +3,13 @@
 /* eslint-disable @next/next/no-img-element */
 // Lesson pictures are served from the authenticated /api/uploads routes.
 
-import { useEffect, useId, useState } from 'react';
-import { X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ZoomIn } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { IconButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import { getUploadThumbUrl, getUploadUrl } from '@/modules/uploads/types';
+import { PhotoViewer } from '@/modules/uploads/components/PhotoViewer';
+import { getUploadThumbUrl } from '@/modules/uploads/types';
+import { lessonPictureViewerImage } from '../lesson-picture-viewer';
 import type { Picture, PictureCredit } from '../types';
 
 export type LessonPictureProps = {
@@ -27,6 +28,15 @@ const CREDIT_KEYS: Record<
   drawing: 'pictureCreditDrawing',
 };
 
+const HISTORY_MARKER_KEY = '__sanadLessonPictureViewer';
+
+function nextMarker(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
 export function LessonPicture({
   picture,
   caption,
@@ -35,25 +45,74 @@ export function LessonPicture({
 }: LessonPictureProps) {
   const t = useTranslations('academy.lesson');
   const [open, setOpen] = useState(false);
-  const titleId = useId();
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const markerRef = useRef<string | null>(null);
+  const wasOpenRef = useRef(false);
+
+  const uploadId = typeof picture.uploadId === 'string' ? picture.uploadId.trim() : '';
+  const creditLabel = picture.credit ? t(CREDIT_KEYS[picture.credit]) : null;
+  const viewerImage = lessonPictureViewerImage(picture, caption, creditLabel);
+
+  const handleOpen = useCallback(() => {
+    if (!uploadId) return;
+    const marker = nextMarker();
+    markerRef.current = marker;
+    if (typeof window !== 'undefined') {
+      const current = window.history.state;
+      const base =
+        current && typeof current === 'object'
+          ? (current as Record<string, unknown>)
+          : {};
+      window.history.pushState({ ...base, [HISTORY_MARKER_KEY]: marker }, '');
+    }
+    setOpen(true);
+  }, [uploadId]);
+
+  const handleClose = useCallback(() => {
+    const marker = markerRef.current;
+    markerRef.current = null;
+    setOpen(false);
+    if (marker && typeof window !== 'undefined') {
+      const state = window.history.state as Record<string, unknown> | null;
+      if (state && state[HISTORY_MARKER_KEY] === marker) {
+        window.history.back();
+      }
+    }
+  }, []);
 
   useEffect(() => {
-    if (!open) {
-      return;
-    }
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
+    if (!open) return;
+    const handlePopState = (event: PopStateEvent) => {
+      const marker = markerRef.current;
+      if (!marker) return;
+      const state =
+        event.state && typeof event.state === 'object'
+          ? (event.state as Record<string, unknown>)
+          : null;
+      if (!state || state[HISTORY_MARKER_KEY] !== marker) {
+        markerRef.current = null;
         setOpen(false);
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, [open]);
 
-  if (!picture.uploadId) {
+  useEffect(() => {
+    if (open) {
+      wasOpenRef.current = true;
+      return;
+    }
+    if (!wasOpenRef.current) return;
+    wasOpenRef.current = false;
+    const focusButton = () => buttonRef.current?.focus();
+    focusButton();
+    if (typeof window === 'undefined') return;
+    const frame = window.requestAnimationFrame(focusButton);
+    return () => window.cancelAnimationFrame(frame);
+  }, [open]);
+
+  if (!uploadId) {
     if (!isAdmin) {
       return null;
     }
@@ -71,10 +130,7 @@ export function LessonPicture({
     );
   }
 
-  const uploadId = picture.uploadId;
   const thumbUrl = getUploadThumbUrl(uploadId);
-  const fullUrl = getUploadUrl(uploadId);
-  const creditLabel = picture.credit ? t(CREDIT_KEYS[picture.credit]) : null;
   const hasCaption = Boolean(caption && caption.trim().length > 0);
 
   return (
@@ -83,10 +139,11 @@ export function LessonPicture({
       className={cn('flex flex-col gap-2', className)}
     >
       <button
+        ref={buttonRef}
         type="button"
         aria-label={t('pictureOpen')}
-        onClick={() => setOpen(true)}
-        className="group block w-full overflow-hidden rounded-card border border-line bg-page text-start focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary"
+        onClick={handleOpen}
+        className="group relative block w-full overflow-hidden rounded-card border border-line bg-page text-start focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary"
       >
         <span className="block aspect-[4/3] w-full overflow-hidden">
           <img
@@ -95,6 +152,12 @@ export function LessonPicture({
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-150 group-hover:scale-[1.01]"
           />
+        </span>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute end-2 bottom-2 inline-flex h-8 w-8 items-center justify-center rounded-full border border-line bg-card/95 text-ink shadow-[var(--shadow-float)]"
+        >
+          <ZoomIn aria-hidden="true" className="h-4 w-4" />
         </span>
       </button>
 
@@ -110,45 +173,36 @@ export function LessonPicture({
         </span>
       ) : null}
 
-      {open ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
-          onClick={(event) => {
-            if (event.target === event.currentTarget) {
-              setOpen(false);
-            }
-          }}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            className="flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-card border border-line bg-card p-0 text-start text-ink shadow-[var(--shadow-float)]"
-          >
-            <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-              <h2
-                id={titleId}
-                className="min-w-0 flex-1 truncate text-base font-semibold text-ink"
-              >
-                {hasCaption ? caption : t('pictureDialogLabel')}
-              </h2>
-              <IconButton
-                label={t('pictureClose')}
-                variant="quiet"
-                onClick={() => setOpen(false)}
-              >
-                <X className="h-5 w-5" />
-              </IconButton>
-            </div>
-            <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-page p-3">
-              <img
-                src={fullUrl}
-                alt={picture.alt}
-                className="block max-h-[75dvh] max-w-full object-contain"
-              />
-            </div>
-          </div>
-        </div>
+      {open && viewerImage ? (
+        <PhotoViewer
+          open
+          onClose={handleClose}
+          images={[viewerImage]}
+          overlay={
+            hasCaption || creditLabel ? (
+              <div className="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 bg-card/90 px-3 py-2 text-start">
+                {hasCaption ? (
+                  <p
+                    data-testid="lesson-picture-viewer-caption"
+                    className="text-sm text-ink"
+                    dir="auto"
+                  >
+                    {caption}
+                  </p>
+                ) : null}
+                {creditLabel ? (
+                  <p
+                    data-testid="lesson-picture-viewer-credit"
+                    className="text-xs font-medium text-muted"
+                    dir="auto"
+                  >
+                    {creditLabel}
+                  </p>
+                ) : null}
+              </div>
+            ) : undefined
+          }
+        />
       ) : null}
     </figure>
   );

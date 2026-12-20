@@ -242,6 +242,34 @@
     "loadError": "Pictures could not be loaded. Please try again.",
     "noPermission": "You do not have permission to view this page."
   },
+  "picturesImport": {
+    "ready": "{count, plural, =0 {No AI pictures are ready to add from the lesson files.} one {# AI picture is ready to add from the lesson files.} other {# AI pictures are ready to add from the lesson files.}}",
+    "addButton": "Add them to the lessons",
+    "adding": "Adding pictures...",
+    "progressLabel": "Adding pictures to the lessons",
+    "progress": "{done} of {total} added",
+    "summaryAdded": "Added {count}.",
+    "summaryKept": "{count, plural, one {Kept your own pictures in # lesson.} other {Kept your own pictures in # lessons.}}",
+    "summaryStale": "{count} no longer matched their slot and were left out.",
+    "errorsTitle": "Some pictures could not be added",
+    "fileFailed": "{file}: could not be added",
+    "startFailed": "The pictures could not be started. Please try again.",
+    "jobFailed": "Adding the pictures failed. Please try again.",
+    "loadFailed": "The import status could not be read. Please try again.",
+    "reasonSeparator": "; ",
+    "reasons": {
+      "tooLarge": "The file is larger than 220 KB (it is {size} KB).",
+      "wrongSize": "The picture must be exactly 1024 x 768 pixels (it is {width} x {height}).",
+      "alpha": "The picture must not have a transparent background.",
+      "metadata": "The picture must not contain EXIF, XMP or ICC information.",
+      "notWebp": "The picture must be a WebP file.",
+      "notWebpFound": "The picture must be a WebP file (it is {format}).",
+      "unreadable": "The picture file could not be read as an image.",
+      "missing": "The picture file is missing.",
+      "readFailed": "The picture file could not be read.",
+      "generic": "The picture could not be added because the file or its entry is not valid."
+    }
+  },
   "issueCodes": {
     "required": "{field} is required.",
     "objectives_required": "{field} must have at least one objective.",
