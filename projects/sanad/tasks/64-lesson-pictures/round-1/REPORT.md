@@ -69,3 +69,8 @@ RESULT: PASSED
 - `src/modules/lesson-editor/components/PicturesImportPanel.tsx` remains an extra split component beyond the brief's explicit new-file list (introduced in the earlier attempt and kept to avoid making `PicturesWantedClient.tsx` too large); this round only changed its error-reason rendering.
 - `PhotoViewer.tsx` was not modified (as required by M25); the separate caption/credit line visible fix lives in `LessonPicture.tsx` as an overlay.
 - No other product files, lesson files, or picture files were changed.
+
+
+## Note added by the orchestrator after Opus fix 1 (befa988)
+
+The viewer's own caption overlay was removed (review item 4): it covered the bottom of every picture and zoomed with it. `PhotoViewer`'s title is one truncated line, so the caption and the credit now show there on one line; `PhotoViewer` itself was not changed.
