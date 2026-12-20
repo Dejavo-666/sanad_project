@@ -1,6 +1,7 @@
 # worker copies and hand-off files
 .wt/
 .handoff/
+.quick-check.log
 # secrets
 .env
 .env.*

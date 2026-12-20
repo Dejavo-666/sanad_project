@@ -1,0 +1,94 @@
+# Checks every pull request from the remote Gemini agent in Antigravity (branches agent/*), the owner's choice of
+# 20 December 2026. Two jobs, both with main's own scripts (never the pull request's copy, so a branch cannot weaken
+# its own checks):
+#   change-log: the run log must list every file the branch changed, with the right action and a reason, and the
+#               branch may change only the agent's area (scripts/change-log-check.mjs);
+#   checks:     every product check, the full browser test set on phone, tablet and desktop included (WF_E2E=1),
+#               as for every other round. Free here, because the repository is public.
+# Neither job can merge anything: the Opus review and the owner decide.
+name: Agent PR checks
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: agent-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  change-log:
+    if: startsWith(github.head_ref, 'agent/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Take the checker from main
+        run: |
+          git fetch -q origin main
+          mkdir -p "$RUNNER_TEMP/tools"
+          git archive origin/main scripts | tar -x -C "$RUNNER_TEMP/tools"
+      - name: Compare the run log with the branch's changes
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          node "$RUNNER_TEMP/tools/scripts/change-log-check.mjs" --base origin/main --branch "$HEAD_REF" --repo "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/change-log.txt"
+          code=${PIPESTATUS[0]}
+          { echo '## Change log'; echo; echo '```'; cat "$RUNNER_TEMP/change-log.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+  checks:
+    needs: change-log
+    runs-on: ubuntu-latest
+    timeout-minutes: 90  # the full browser test set takes about 12 minutes on top of the other checks
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: wt
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Take the workflow's scripts from main
+        run: |
+          git -C wt fetch -q origin main
+          mkdir -p "$RUNNER_TEMP/tools"
+          git -C wt archive origin/main scripts templates workflow.conf | tar -x -C "$RUNNER_TEMP/tools"
+          v="$(node -p "(require('./wt/projects/sanad/product/package.json').engines||{}).node||''" 2>/dev/null | grep -oE '[0-9]+' | head -n 1)"
+          echo "NODE_MAJOR=${v:-24}" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_MAJOR }}
+      - name: Run the product's checks
+        env:
+          WF_E2E: "1"
+        run: |
+          product=projects/sanad/product
+          bash "$RUNNER_TEMP/tools/scripts/wf.sh" habits-baseline "$GITHUB_WORKSPACE/wt" "$product" "$RUNNER_TEMP/habits-baseline.txt" || true
+          [ ! -s "$RUNNER_TEMP/habits-baseline.txt" ] || export WF_HABITS_BASELINE="$RUNNER_TEMP/habits-baseline.txt"
+          bash "$RUNNER_TEMP/tools/scripts/wf.sh" ci-checks "$GITHUB_WORKSPACE/wt/$product" "$GITHUB_WORKSPACE/checks" 1 || true
+          bash "$RUNNER_TEMP/tools/scripts/wf.sh" guard "$GITHUB_WORKSPACE/wt" "$(git -C wt merge-base origin/main HEAD)" "$(git -C wt rev-parse HEAD)" "$product" "$GITHUB_WORKSPACE/checks/PRECHECK.md" || true
+          [ -f checks/PRECHECK.md ] || { echo "The checks wrote no PRECHECK.md."; exit 1; }
+          cat checks/PRECHECK.md >> "$GITHUB_STEP_SUMMARY"
+          cat checks/PRECHECK.md
+          ! grep -q '^RESULT: FAILED' checks/PRECHECK.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checks
+          path: checks/PRECHECK.md
+          if-no-files-found: ignore
+          retention-days: 7

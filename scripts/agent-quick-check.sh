@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# The remote Gemini agent's quick check (the owner's choice, 20 December 2026): only fast checks run in Antigravity,
+# because every step there uses the owner's Google AI quota; GitHub runs every check, browser tests included, for free
+# on the pull request ("Agent PR checks").
+#   bash scripts/agent-quick-check.sh lessons [field] [--levels 1-2]   lesson checker and academy unit tests
+#   bash scripts/agent-quick-check.sh content                         typecheck, lint and unit tests
+# Both end with the change-log check, which compares the committed branch with its run log, so commit first.
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 1
+root="$PWD"; product="projects/sanad/product"; lane="${1:-}"; shift || true
+case "$lane" in lessons|content) ;; *) echo "Usage: bash scripts/agent-quick-check.sh lessons [field] [--levels 1-2] | content"; exit 2 ;; esac
+failed=""
+step() { # name, command...
+  local name="$1"; shift
+  echo "== $name"
+  if ( cd "$product" && "$@" ) > "$root/.quick-check.log" 2>&1; then echo "- $name: passed"
+  else failed=1; echo "- $name: FAILED. The last lines:"; tail -n 40 "$root/.quick-check.log"; fi
+}
+if [ "$lane" = lessons ]; then
+  step "lesson checker" npx tsx scripts/academy/check.ts "$@"
+  step "academy unit tests" npx vitest run tests/unit/academy
+else
+  step "typecheck, lint and unit tests" npm run check
+fi
+rm -f "$root/.quick-check.log"
+git fetch -q origin main 2>/dev/null || echo "(Could not fetch main; comparing with the main this copy already has.)"
+echo "== change log"
+if node scripts/change-log-check.mjs --base origin/main; then echo "- change log: passed"; else failed=1; echo "- change log: FAILED (see the numbered problems above)"; fi
+echo "RESULT: $([ -n "$failed" ] && echo FAILED || echo PASSED)"
+[ -z "$failed" ]
