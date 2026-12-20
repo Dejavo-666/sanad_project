@@ -4,7 +4,7 @@
 
 ## Now
 
-- **22-skills**: review asked for changes; round 1; Opus fixes used 0 of 3; last change 2026-12-20 16:27
+- **22-skills**: review asked for changes; round 1; Opus fixes used 0 of 3; last change 2026-12-20 16:27. **Waiting:** Fix due (Opus 5.5, high effort, fix 1 of 3): fix only what REVIEW.md lists (it names where each problem is and its error), then run the FULL checks before pushing (typecheck, lint, every unit test, th
 - **64-lesson-pictures**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-20 13:16
 - **Can start on GitHub** (dependencies approved, not started): 24-global-search
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
