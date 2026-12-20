@@ -4,7 +4,7 @@ Not for the task 64 worker. An Opus helper in Claude Duet does this after Part A
 the Antigravity lessons lane was set up: it changes `.agents/REMOTE-AGENT.md`, `scripts/agent-quick-check.sh`, the
 "Agent change log" and "Agent PR opener" workflows and their scripts, the lesson tester's branch filter,
 `projects/sanad/ANTIGRAVITY-SETUP.md`, and the "Now" part that `wf.sh status` writes. Written 20 December 2026; the
-choices marked "owner" wait for the owner's word (see the end).
+owner chose the four picks at the end the same day ("Go with those picks").
 
 ## Why pictures are a lane of their own (the owner asked: why not make them in the lesson run?)
 
@@ -38,11 +38,17 @@ Making pictures in the same run that writes a lesson looks faster, and it was we
    The change-log check fails the pull request on any lesson file, on any change to an existing manifest entry, and
    on deleting a picture, except: deleting a stale picture (the check of Part A names it) and an entry listed in
    `REDO.json` being replaced.
-4. **Which slots.** From `upstream/main` only (merged lessons): first `REDO.json` entries with `tries: 1`, then slots
-   with no manifest entry, in field order automotive, plumbing, appliances, electrical, agriculture, then the PLAN's
-   table order; level 1 before 2, 3, 4; lessons in syllabus order; whole lessons only. Entries with `tries: 2` are
-   left for the owner's editor (task 63).
-5. **Cap per run.** 30 pictures (owner), and 12 in the very first run, so the owner can read the plan's quota
+4. **Which slots, and what the agent reads (lean on the owner's Gemini quota; owner, 20 December 2026).** On a fresh
+   copy of `upstream/main` (merged lessons only), the agent runs
+   `npx tsx scripts/academy/picture-queue.ts --limit <cap> --out .picture-queue.json` (Part A, step 9) and works from
+   that list alone: slot, lesson, file name, English brief and its hash, alt text, safety flag and the 300 characters
+   of text the picture sits on. The list already holds redos first, the order (field, level, lesson), whole lessons
+   only, and leaves `tries: 2` redos to the owner's editor. Each run the agent reads only the lane rules in
+   `.agents/REMOTE-AGENT.md` (a short "Pictures lane" section of its own) and that list: never whole lessons,
+   `PLAN.md`, task briefs, other `.md` files or the rest of the repository. It opens a lesson file only when a slot's
+   brief and context leave the picture unclear, and then only that one lesson. `.picture-queue.json` is never
+   committed.
+5. **Cap per run.** 30 pictures (owner's pick), and 12 in the very first run, so the owner can read the plan's quota
    (Antigravity Settings > Models) before and after and see what a picture costs. Stop before a lesson that would
    pass the cap. The run log records start and end times and the number made.
 6. **Making one picture.** Prompt built from the slot's English brief (the Arabic brief describes the same picture):
@@ -53,7 +59,7 @@ Making pictures in the same run that writes a lesson looks faster, and it was we
    the centre, then resize), quality about 75, no metadata (do not pass `exif`, `icc_profile` or `xmp`), at most
    220 KB (lower the quality in steps of 5 until it fits).
 7. **The agent checks each picture before keeping it**, by looking at it against the brief, the alt text and the
-   lesson text around the slot:
+   `context` from the list (the lesson itself only if the list left it unclear, step 4):
    - it shows everything the brief names, from its angle, and the parts look right for the trade (shapes, colours,
      wire colours and fittings as the lesson describes them);
    - no text, numbers, letters, logos, brand shapes or watermarks anywhere, even blurred;
@@ -95,7 +101,7 @@ Making pictures in the same run that writes a lesson looks faster, and it was we
 6. After merging, nothing reaches the app until an admin presses "Add them to the lessons" on "Pictures wanted" (or
    runs `scripts/academy/import-pictures.ts`) wherever the app runs. Say so in the first few batch reports.
 
-## Owner's choices (picks in bold)
+## Owner's choices (decided 20 December 2026: the picks in bold)
 1. Pictures in the lesson run, or **a separate picture lane in otherwise idle runs, from merged lessons only**.
 2. Cap per run: **30 pictures, 12 in the first run**; or another number.
 3. A night automation with `Lane: pictures`: **not yet**; add one only if pictures fall far behind the lessons.
