@@ -392,6 +392,12 @@ Gemini finishes tasks 05 and 09, then writes only the lesson tasks (30-58). The 
 | 10-identification | minimax-m4 | | | | | | |
 | 13-safety-claims | qwen4-max | | | | | | |
 
+## Checks in the build loop on GitHub
+
+Each app task round runs on GitHub: the worker builds, the senior tester adds tests, and the checks job runs the full checks (typecheck, lint, every unit test, the build and every browser test on phone, tablet and desktop). When a fix attempt passes, the senior tester takes one fresh look at the whole task and adds tests for what nothing covers yet (the owner's rule, 17 December 2026).
+
+**Lighter checks after the fresh look** (the owner's decision, 20 December 2026). The fresh look stays. If its changes are test files only, read from the diff and not from the tester's report, the checks job runs only the typecheck, the lint and the tests it added or changed (unit or browser), and the round goes to the Opus review if they pass. The work under those tests already passed the full checks in the attempt before. If the fresh look changed anything else, or one of its new tests fails, the full checks run as before. The Opus review then runs the full checks once, every browser test included, before it approves, and the cost log says which checks ran.
+
 ## Academy lesson tasks
 
 All academy lessons are written by the Gemini worker, as normal worker tasks reviewed by the supervisor, using the owner's subscriptions. There is no paid content run. They can start as soon as task 59 is approved (wave 5): it fixes the final lesson format (including diagrams), the content checks and the loader. Build tasks always go first; whenever a worker slot is free (a wave with one build task, or a build task waiting for its review), the orchestrator starts the next lesson task, launch fields first (automotive, plumbing, appliances, electrical, agriculture), then the others in table order. Lesson tasks stop at the checkpoints like everything else. Task 21 later switches the checks to the real claim scanner and safety rules and fixes any lesson that then fails. Until task 16, lesson diagrams show as a list of labels.
