@@ -1,0 +1,232 @@
+{
+  "minutes": 18,
+  "recap": "In Level 1 you learned how to identify PPR, PVC, PEX, copper, and galvanised steel pipes by appearance and typical duty. You also learned that supply pipes and drainage pipes rely on different joining methods suited to their pressure and temperature.",
+  "objectiveBlocks": [
+    0,
+    6
+  ],
+  "intro": "A plumbing system is only as reliable as its weakest joint. Even the best pipe fails when a hasty cut leaves an angled lip, trapped dust stops two plastic surfaces from bonding, or excess molten plastic squeezes inward and chokes water flow. Understanding the principles behind PPR heat fusion and PVC solvent welding helps you recognise quality work and catch hidden defects before a wall is closed.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why square cuts, clean surfaces, and alignment matter",
+      "body": "Both PPR (polypropylene random copolymer) supply joints and PVC (polyvinyl chloride) drainage joints create a permanent bond between pipe and fitting rather than relying on a rubber washer or threads. For that bond to form evenly all the way around the circle, three conditions come first: a square cut, spotless dry surfaces, and straight alignment.\n\nIf a pipe is cut at an angle with a blunt saw instead of a sharp pipe cutter, one side bottoms out in the fitting socket while the opposite side stops short, leaving a shallow pocket where pressure or waste can attack the bond. Dust, oil from hands, standing moisture, or plastic burrs sit between the mating walls and prevent complete fusion or chemical welding. Finally, twisting or forcing a misaligned pipe while the joint sets tears the softened layer and locks bending stress into the fitting—stress that often turns into a slow crack months later."
+    },
+    {
+      "type": "text",
+      "heading": "Comparing PPR heat fusion and PVC solvent welding",
+      "body": "PPR pipes carry pressurised hot and cold drinking water and are joined by socket heat fusion. A dedicated fusion iron fitted with matching heated dies warms both the outside of the pipe and the inside of the fitting socket simultaneously. Once softened, both parts slide straight together without twisting and cool into one continuous piece of plastic. Heating times, insertion depth, and cooling times come strictly from the pipe manufacturer chart for the pipe size and room conditions—never guesswork.\n\nRigid PVC drainage pipes carry gravity-flow waste water and use solvent cement rather than ordinary glue. Solvent cement chemically softens the thin outer skin of the pipe and inner skin of the socket so the two surfaces fuse as the solvent evaporates. Cleaning and priming prepare the surface first, and the pipe must enter the socket smoothly, receive a slight quarter-turn to spread the cement evenly, and be held steady until the initial grab sets."
+    },
+    {
+      "type": "order",
+      "heading": "Sequence of checks that make a plastic joint reliable",
+      "items": [
+        "Cut the pipe square using a sharp plastic pipe cutter for PPR or a fine saw and mitre guide for larger PVC, then remove inner and outer burrs cleanly.",
+        "Dry-fit PVC parts to confirm angle, depth, and line alignment, and mark the insertion depth lightly with a pencil before opening any solvent tin.",
+        "Wipe both mating surfaces completely dry and clean with a lint-free cloth (and approved cleaner or primer for PVC) so grease, dust, and water are absent.",
+        "Join smoothly to the marked depth—straight without twisting for heated PPR, or with a gentle quarter-turn while sliding home for PVC solvent cement—and hold motionless until the joint sets.",
+        "Wait the full curing or cooling time stated in the manufacturer instructions before moving the pipe or applying water pressure."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of a gloved hand holding a green plastic supply pipe squarely inside ratcheting pipe shears on a workbench, showing a clean flat cut edge with no rough shards.",
+            "alt": "Cutting a PPR pipe squarely with pipe shears."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Side view of two hands pushing a heated green plastic pipe straight into a matching elbow fitting without twisting, forming two even raised rings around the collar, safety gloves worn.",
+            "alt": "Joining a heated PPR pipe straight into an elbow."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "PPR fusion irons stay hot enough to cause severe burns and can ignite rags or vapours, while PVC primers and solvent cements release flammable, irritating fumes. Work in well-ventilated spaces, wear heat-resistant or chemical-resistant gloves and eye protection, keep open flames away, and consult a trained plumber for concealed or pressurised potable-water lines."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using a square cut and chamfered edge so the pipe slides smoothly into the socket to the full marked depth.",
+        "Seeing an even, double-bead collar around a finished PPR joint with zero gaps or darkened scorch marks.",
+        "Wiping PVC joints once to remove squeezed excess cement and letting them cure undisturbed per the tin instructions."
+      ],
+      "bad": [
+        "Twisting a softened PPR pipe inside a heated socket, creating internal shear rings and weak seams.",
+        "Over-inserting or overheating PPR so a thick molten ridge narrows or blocks the inside water bore.",
+        "Applying solvent cement onto wet, dusty, or oily PVC surfaces and immediately shaking or pressurising the run."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Cross-section comparison of sound vs choked PPR fusion",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            {
+              "id": "r_wall",
+              "label": "Socket wall fully bonded",
+              "thickness": "medium"
+            },
+            {
+              "id": "r_bead",
+              "label": "Even outer double bead",
+              "thickness": "thin"
+            },
+            {
+              "id": "r_bore",
+              "label": "Open full internal bore",
+              "thickness": "thick"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            {
+              "id": "w_wall",
+              "label": "Angled gap in socket wall",
+              "thickness": "medium"
+            },
+            {
+              "id": "w_ridge",
+              "label": "Overheated thick inner ridge",
+              "thickness": "thick"
+            },
+            {
+              "id": "w_bore",
+              "label": "Narrowed blocked water bore",
+              "thickness": "thin"
+            }
+          ]
+        },
+        "reason": "Correct heat and depth preserve the full bore and continuous wall bond; overheating or forcing pushes molten plastic inward and leaves weak edges.",
+        "notes": {
+          "r_bead": "Uniform rounded collar confirms even seating.",
+          "w_ridge": "Chokes flow and causes noisy whistling at taps."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Recognising poor joints that narrow the bore or weep",
+      "body": "Many defective plastic joints look acceptable at a quick glance from across the room, yet telltale signs appear up close. On PPR supply runs, inspect every collar evenly around its circumference: a flat gap on one side points to an angled cut or crooked alignment, brown or bubbled plastic indicates overheating, and a pinched lopsided bead suggests the joint was pushed sideways while soft. If a brand-new bathroom has unexpectedly weak flow at one fixture while nearby taps run strong, a partially blocked PPR fusion bead inside an elbow or coupling is a common hidden culprit.\n\nOn PVC drainage joints, check for bare dry patches at the mouth of the socket, cracked hubs from hammering a dry fitting home, or heavy solvent pools sitting inside the pipe that soften and warp thin walls. Always inspect accessible joints visually and run a calm pressure or water-flow test according to local plumbing rules before enclosing pipes inside masonry or tiles."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Socket heat fusion",
+          "original": "PPR socket fusion",
+          "meaning": "A welding method that heats the outside of a PPR pipe and inside of a matching fitting so both melt together as one piece."
+        },
+        {
+          "term": "Solvent cement",
+          "original": "PVC solvent weld cement",
+          "meaning": "A liquid chemical blend that softens PVC mating surfaces so they fuse molecularly rather than simply sticking like surface glue."
+        },
+        {
+          "term": "Internal bead",
+          "original": "Fusion roll / internal ridge",
+          "meaning": "Molten plastic pushed into the inside of a PPR joint; excessive squeezing creates a ridge that restricts water flow."
+        },
+        {
+          "term": "Chamfer",
+          "original": "Pipe bevel / chamfer",
+          "meaning": "A slight angled shave around the cut outer edge of a pipe that prevents it from scraping cement or molten material away."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Square cuts, clean dry surfaces, and straight alignment are mandatory before both PPR fusion and PVC solvent welding.",
+    "PPR joints join straight without twisting; PVC solvent joints take a gentle quarter-turn while sliding home and stay still while grabbing.",
+    "Uneven collars, scorched plastic, dry gaps, or narrowed bores signal weak or choked joints that should be cut out and remade properly.",
+    "Always consult the manufacturer's heating, depth, and curing chart rather than guessing times or testing a joint early."
+  ],
+  "exercise": {
+    "title": "Inspect accessible plastic joints and compare offcut quality",
+    "steps": [
+      "Without touching hot tools or live pressurised pipes, look around exposed PVC sink drains and visible PPR pipework in a utility area using a torch.",
+      "Examine two accessible joints all the way around and note whether the pipe enters each socket squarely, whether collars or cement rings look even, and whether any dampness, brown tint, or gaps are visible.",
+      "Sketch one healthy joint and one flawed joint in your notebook, marking where dust, an angled cut, or an oversized inner ridge would cause trouble.",
+      "If you have unpressurised scrap PVC offcuts from a hardware shop, dry-fit a pipe straight versus at a slight angle (using no chemicals or heat) to feel how misalignment leaves a gap on one side."
+    ],
+    "doneWhen": "You have logged visual notes on two accessible joints and sketched how alignment and bore shape separate sound bonds from weak or choked joints.",
+    "safety": [
+      "Do not heat a PPR fusion iron or open PVC solvent cement tins for this visual inspection exercise.",
+      "Never press, twist, or pull on pressurised supply pipes or joints that show weeping droplets.",
+      "If you notice active drips, bulges, or cracked fittings on live lines, close the nearest shut-off valve safely and contact a plumber."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A newly renovated bathroom shows strong water flow at the basin, yet the shower fed from the same PPR manifold delivers only a weak trickle. Assuming the showerhead and cartridge are clean, what joint defect fits best?",
+      "options": [
+        "A PVC primer smudge left along the outside of the hot supply pipe",
+        "An overheated PPR joint whose inner bead narrowed the pipe bore",
+        "A missing pencil mark on the cold pipe outside the shower wall",
+        "A slightly dusty outer collar wiped clean after the pipe cooled down"
+      ],
+      "answer": 1,
+      "explanation": "When a PPR pipe is overheated or pushed too far into a socket, molten plastic bunches inside and restricts the waterway, cutting flow downstream."
+    },
+    {
+      "id": "q2",
+      "question": "How does joining motion differ between a heated PPR socket fusion joint and a freshly cemented PVC drainage joint?",
+      "options": [
+        "PPR requires a full rotation while sliding, whereas PVC pushes straight only",
+        "Both PPR and PVC must be tapped home gently with a rubber mallet",
+        "Both PPR and PVC require spinning rapidly until the fitting cools solid",
+        "PPR pushes straight in; PVC takes a slight quarter-turn"
+      ],
+      "answer": 3,
+      "explanation": "Twisting molten PPR shears the forming bond and leaves weak internal layers; a quarter-turn spreads solvent cement evenly around a PVC socket."
+    },
+    {
+      "id": "q3",
+      "question": "Why must the cut end of a rigid PVC pipe be square and free of burrs before solvent welding?",
+      "options": [
+        "So the coloured rim blends neatly with chrome cover plates later on",
+        "So the pipe seats evenly in the socket without scraping off wet cement",
+        "So gravity waste water spins faster through the bend without gurgling",
+        "So the solvent stays permanently liquid inside the joint for easy removal"
+      ],
+      "answer": 1,
+      "explanation": "An angled or burred edge leaves one side poorly seated and scrapes solvent away, creating weak spots that can leak or crack."
+    },
+    {
+      "id": "q4",
+      "question": "You inspect a visible PPR tee after installation and notice a brownish, blistered collar on one branch. What does that appearance usually indicate?",
+      "options": [
+        "Normal hardening caused by adding pipe insulation sleeves too early",
+        "Mineral scale deposited by hard water on the outside of the collar",
+        "The pipe was cut slightly too short to reach the fitting socket stop",
+        "Overheating during fusion that degraded the plastic strength at the seam"
+      ],
+      "answer": 3,
+      "explanation": "Discoloured, scorched, or bubbled PPR plastic signals excessive heat or dwell time, which weakens the fused joint and warrants replacement."
+    },
+    {
+      "id": "q5",
+      "question": "Where should a plumber obtain the exact heating, insertion, and cooling or curing times for a specific plastic pipe joint?",
+      "options": [
+        "From a standard fixed rule shared equally by every plastic pipe brand",
+        "From the pipe or solvent manufacturer instructions",
+        "By touching the outside collar until it feels cool enough to squeeze",
+        "By timing how long water takes to run clear through an adjacent tap"
+      ],
+      "answer": 1,
+      "explanation": "Pipe materials, wall thicknesses, room temperatures, and solvent blends vary; always follow the manufacturer's written tables and tin directions."
+    }
+  ]
+}

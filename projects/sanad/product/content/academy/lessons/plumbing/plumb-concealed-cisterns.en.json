@@ -1,0 +1,222 @@
+{
+  "minutes": 18,
+  "recap": "In Level 2 you learned how to diagnose a running exposed toilet cistern by separating fill-valve overflow from a leaking flush seal, and how to check toilet pan seals without cracking porcelain. Wall-hung and concealed cisterns use those exact same valve functions packed tightly behind a removable wall plate.",
+  "objectiveBlocks": [
+    0,
+    1,
+    6
+  ],
+  "intro": "Concealed cisterns create calm, easy-to-clean bathrooms by hiding the tank inside a tiled wall behind a wall-hung or back-to-wall pan. Homeowners often worry that any trickle means breaking bathroom tiles, yet nearly every routine wear item—the isolation valve, fill valve, flush basket, and seal—is engineered to come out cleanly through the rectangular flush actuator opening.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Accessing a concealed cistern cleanly through the flush plate",
+      "body": "The flush actuator plate doubles as the service hatch. Depending on the maker, most plates slide gently upward a short distance before swinging forward off bottom spring hooks, while some release sideways or pivot—check the brand pattern or manual instead of prying hard with a screwdriver that can chip tiles or snap plastic lugs.\n\nBehind the outer plate sits a mounting frame held by slotted plastic screws or clips, followed by an inner splash guard/protection cover. Lifting those pieces out calmly exposes the narrow tank throat. Right inside sits an internal shut-off valve (often linked to a braided flexi hose feeding the fill valve), the compact fill valve assembly, and the flush valve basket clipped into its base cradle at the bottom of the tank. Everything removable is designed to lift out through this single opening without opening the wall."
+    },
+    {
+      "type": "text",
+      "heading": "Identifying manufacturer-specific codes before ordering seals",
+      "body": "Unlike exposed ceramic cisterns where universal float valves often fit, concealed frames are tightly engineered around one maker's exact geometry and mounting clips. A seal washer or flush basket from a different brand—or even a different generation from the same maker—will not latch or seal properly inside the cradle.\n\nBefore visiting a plumbing merchant, photograph the embossed part code moulded on the back of the flush plate, the inner splash guard, the inside wall of the tank shell, or the flush valve basket itself. Also record the frame depth style and dual-flush push-rod layout. Taking clear photos plus the old silicone seal ring avoids buying mismatched parts that force repeat disassembly."
+    },
+    {
+      "type": "order",
+      "heading": "Safe step-by-step access for inspecting a concealed cistern",
+      "items": [
+        "Lift or slide the flush actuator plate gently according to its mounting pattern (never forcing brittle clips), and unhook any push rods or pneumatic air tubes carefully.",
+        "Undo the inner mounting frame screws with a screwdriver held squarely, remove the inner splash guard, and lay every plastic piece aside safely in removal order.",
+        "Photograph the internal layout and any moulded spare-part reference codes inside the cistern throat before touching hoses or valves.",
+        "Close the internal shut-off valve fully and flush once to drop tank water level before unclipping the braided hose or rotating the fill or flush mechanism free.",
+        "Rinse sediment off seals with clean water (no harsh descalers), refit parts until each bayonet clip clicks home, reopen the valve slowly, and verify clean shut-off before replacing the plate."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of two clean hands sliding a minimalist rectangular white flush actuator plate gently upward off a tiled bathroom wall, showing the recessed rectangular service frame underneath without chipping any tile.",
+            "alt": "Removing a concealed cistern flush actuator plate."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close angled view looking into an open rectangular wall-cistern service opening showing a hand closing a small internal quarter-turn shut-off valve beside a flexible braided hose and compact white flush basket.",
+            "alt": "Closing the internal isolation valve inside a concealed cistern."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never force a stuck flush plate with a metal pry bar, drop tools down the narrow cistern tank, or apply strong acidic descalers inside plastic concealed cisterns—acids harden silicone seals and crack retaining lugs. If water leaks behind the wall or beneath the tiled pan frame, stop flushing and contact a qualified plumber."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Photographing the internal assembly and moulded brand codes before disconnecting push rods or buying spare seals.",
+        "Closing the internal isolation valve right inside the service opening before pulling the fill valve out.",
+        "Keeping hands gentle on plastic bayonet latches and cleaning rubber flush seals with mild soap and water."
+      ],
+      "bad": [
+        "Prying a flush actuator plate off at the tile edge with a sharp chisel, snapping clips and cracking glaze.",
+        "Buying a generic exposed-tank flapper or seal ring hoping it will fit a proprietary concealed flush basket.",
+        "Ignoring damp grout lines, swollen skirting, or ceiling stains below the toilet frame as mere condensation."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Layer order behind a concealed cistern flush plate",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          {
+            "id": "plate",
+            "label": "Flush actuator plate",
+            "shape": "plate",
+            "note": "Slides off spring hooks cleanly."
+          },
+          {
+            "id": "frame",
+            "label": "Mounting frame and rods",
+            "shape": "plate",
+            "note": "Holds plate and transfers push."
+          },
+          {
+            "id": "guard",
+            "label": "Inner splash protection cover",
+            "shape": "plate",
+            "note": "Often carries moulded codes."
+          },
+          {
+            "id": "valve",
+            "label": "Internal shut-off and fill valve",
+            "shape": "box",
+            "note": "Isolates water during service."
+          },
+          {
+            "id": "basket",
+            "label": "Flush valve and base seal",
+            "shape": "seal",
+            "note": "Lifts out of tank cradle."
+          }
+        ],
+        "notes": {
+          "basket": "Accessible through the front wall opening."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Accessible valve leaks versus concealed frame leaks",
+      "body": "When water trickles endlessly down the inside ceramic wall of the toilet bowl, the fault is almost always inside the accessible tank—either a fill valve failing to shut off (overflowing down the central tube) or a blistered, grit-coated flush seal sitting crooked in the base basket. Both are serviceable right through the flush plate opening.\n\nBy contrast, water escaping outside the tank onto the bathroom floor, seeping through tiled grout near the pan, or staining the ceiling in the room below signals a concealed leak: a cracked frame flush pipe, a displaced rubber inlet/outlet pan connector seal behind the wall-hung ceramic pan, or a weeping supply joint behind the tilework. Because hidden moisture rots floors and weakens carrier frames, isolate water immediately and call a qualified plumber to inspect the pan connector or frame before tiles are opened."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Flush actuator plate",
+          "original": "Concealed flush plate",
+          "meaning": "The decorative wall button panel that also serves as the removable service access hatch to the hidden cistern tank."
+        },
+        {
+          "term": "Bayonet cradle",
+          "original": "Flush basket seat / cage",
+          "meaning": "The locked lower ring inside the cistern that holds the removable flush valve and silicone seal squarely over the flush outlet."
+        },
+        {
+          "term": "Carrier frame",
+          "original": "Wall-hung WC steel frame",
+          "meaning": "The structural metal frame bolted inside the wall cavity that carries the tank and the weight of a wall-hung toilet pan."
+        },
+        {
+          "term": "Pan connector seal",
+          "original": "Rear waste / flush-pipe sleeve",
+          "meaning": "The rubber gasket sleeves joining the wall-hung toilet ceramic ports to the concealed tank flush pipe and waste outlet."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Almost all concealed cistern wear parts—internal shut-off, fill valve, flush basket, and seal—are serviced straight through the flush actuator plate opening.",
+    "Always record moulded manufacturer codes inside the tank or splash guard before ordering replacement seals or valves.",
+    "Trickling inside the bowl points to accessible fill or flush valves; wet grout, floor pools, or ceiling stains point to concealed frame or pan-connector leaks.",
+    "Never pry flush plates aggressively, use harsh acid tablets in hidden tanks, or disturb structural carrier-frame bolts without professional help."
+  ],
+  "exercise": {
+    "title": "Observe a concealed or exposed cistern service layout",
+    "steps": [
+      "If your home has a concealed cistern, inspect the exterior flush plate, tiled surround, bottom pan edge, and silicone joint using a torch—looking for damp grout, movement, or hairline stains.",
+      "Do not pry off a plate whose release pattern you have not checked; instead, listen calmly after a flush to verify whether water refills cleanly and stops silently inside the wall.",
+      "Look up or note the manufacturer name visible on the flush plate button (or on an exposed tank inside the lid if you have a standard toilet) and record where the matching spare-part code lives.",
+      "Write down the difference in symptoms between an internal flush-seal trickle (inside the bowl) and an external concealed-frame leak (outside the pan or wall)."
+    ],
+    "doneWhen": "You have inspected the exterior around the toilet frame, verified quiet shut-off after a flush, identified the brand/access method, and contrasted internal versus concealed leak signs.",
+    "safety": [
+      "Do not pry fragile plastic plates with metal tools or loosen structural mounting nuts on a wall-hung toilet pan.",
+      "Keep dry footing and avoid placing any electrical device near damp bathroom floors.",
+      "If water appears at tiled grout lines, behind a pan, or on the ceiling below, isolate supply where accessible and contact a licensed plumber promptly."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A wall-hung toilet with a concealed cistern trickles clear water continuously down the back inside the ceramic bowl, while the bathroom tiles and floor stay bone dry. What does this usually mean?",
+      "options": [
+        "The structural steel carrier frame behind the wall has snapped loose",
+        "An accessible internal fill valve or flush seal needs cleaning or replacement",
+        "The rear rubber waste pipe behind the tiles has cracked right through",
+        "Bathroom tiles must be removed immediately to reach the hidden tank"
+      ],
+      "answer": 1,
+      "explanation": "Continuous trickling confined inside the bowl points to the fill valve or flush-basket seal, both removable directly through the flush plate opening."
+    },
+    {
+      "id": "q2",
+      "question": "Why should you photograph moulded reference codes inside a concealed cistern before visiting a plumbing supplier for spare seals?",
+      "options": [
+        "Because concealed flush plates never contain plastic clips or push rods",
+        "Because merchants require a tile photo to calculate main sewer pipe slope",
+        "Because exposed ceramic tanks always share the exact same flush basket ring",
+        "Because spare valves and seals are specific to each maker and model generation"
+      ],
+      "answer": 3,
+      "explanation": "Concealed tanks pack custom geometry tightly inside the wall, so parts from another brand or older series rarely latch or seal cleanly."
+    },
+    {
+      "id": "q3",
+      "question": "After removing the flush plate, mounting frame, and splash guard, what MUST you do before unclipping the braided hose or lifting out the fill valve?",
+      "options": [
+        "Pour acidic descaler into the tank to dissolve mineral dust overnight",
+        "Close the internal shut-off valve and flush once to lower water level",
+        "Loosen the rear steel wall-hung pan bolts to relieve tank pressure",
+        "Slide the decorative flush actuator plate half back onto its hooks"
+      ],
+      "answer": 1,
+      "explanation": "Closing the internal isolation valve stops mains water flooding out through the wall opening once the flexible supply hose or fill valve is released."
+    },
+    {
+      "id": "q4",
+      "question": "Which symptom points to a concealed frame or rear pan-connector leak rather than a simple worn flush-basket seal?",
+      "options": [
+        "A soft hiss inside the hidden tank that stops once refill reaches full level",
+        "A dual-flush button that sticks down slightly until nudged upward",
+        "Faint mineral scale forming strictly along the ceramic rim under the seat",
+        "Damp darkened tile grout below the pan or staining on the ceiling downstairs"
+      ],
+      "answer": 3,
+      "explanation": "Water emerging outside the ceramic bowl along grout lines, walls, or downstairs ceilings signals a leak outside the tank waterway."
+    },
+    {
+      "id": "q5",
+      "question": "Why are harsh acidic tank-cleaning tablets strongly discouraged inside concealed plastic cisterns?",
+      "options": [
+        "They force the roof vent stack to siphon neighbouring kitchen traps dry",
+        "They degrade rubber seals and weaken plastic latches",
+        "They cool cold incoming water enough to crack porcelain cistern lids",
+        "They dissolve the outer chrome finish on the bathroom shower hose"
+      ],
+      "answer": 1,
+      "explanation": "Strong acids and chlorine blocks attack elastomers and concealed plastic parts, causing early blisters, weeping seals, and brittle clips."
+    }
+  ]
+}

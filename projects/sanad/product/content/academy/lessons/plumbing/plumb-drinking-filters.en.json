@@ -1,0 +1,235 @@
+{
+  "minutes": 15,
+  "recap": "In Level 2 you practised shutting off angle valves, relieving pressure, and swapping basic under-sink sediment and carbon filter cartridges cleanly. You also learned why filter change schedules and food-grade hygiene practices protect drinking water.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Multi-stage drinking-water filters protect taste, clarity, and downstream appliances by combining several specialised stages in strict order. Each stage traps a different kind of impurity—and fails in a distinct way when overdue. Knowing how sediment, carbon, and membrane stages work together, and how to sanitise housings and lubricate O-rings safely, keeps drinking water clean and leak-free.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Sediment, carbon, and membrane stages and replacement signs",
+      "body": "A typical multi-stage under-sink unit feeds water sequentially from coarse filtration to fine purification. Stage one is a sediment cartridge (often spun polypropylene) that catches sand, rust flakes, and silt so downstream stages do not foul early. When overdue, its white body turns rusty brown and flow rate drops sharply.\n\nNext come activated carbon stages (granular or carbon block), which adsorb chlorine, organic odours, and unpleasant tastes while protecting delicate membranes from chlorine attack. An exhausted carbon stage does not always look dirty from outside—instead, stale odour or chlorine taste returns first. Where fitted, a fine membrane stage (ultrafiltration or reverse osmosis) removes far smaller dissolved solids or micro-particulates; declining output, rising dissolved-solids readings checked with a suitable meter, or overdue calendar intervals per the manual signal membrane replacement."
+    },
+    {
+      "type": "text",
+      "heading": "Sanitising housings, lubricating O-rings, and flushing new cartridges",
+      "body": "Fresh cartridges placed inside a slimy or unwashed housing become contaminated immediately. Whenever changing filters, wash hands cleanly, scrub the empty sump bowl gently with warm clean water and a dedicated soft sponge, and sanitise only using the product and procedure specified in the filter manufacturer manual (never guessing bleach quantities by eye, and rinsing thoroughly until no odour remains).\n\nBefore closing each housing, lift its black rubber O-ring carefully from the groove, inspect it for flat spots, cracks, or grit, and wipe it clean with a lint-free cloth. Apply a thin film of food-grade silicone grease—never petroleum jelly, cooking oil, or automotive grease, which swell rubber seals and taint drinking water. Once reassembled and reopened slowly, flush every new carbon or membrane cartridge to the sink drain for the duration stated in the manufacturer instructions to purge harmless loose carbon fines and preservatives before anyone drinks from the tap."
+    },
+    {
+      "type": "order",
+      "heading": "Hygienic routine for servicing a multi-stage filter",
+      "items": [
+        "Close the dedicated feed valve, open the drinking-water tap to release internal pressure, place a clean bowl and towel beneath the housings, and wash your hands.",
+        "Unscrew each sump bowl carefully with its matching housing wrench, keeping the housing upright so dirty water does not spill across the cabinet.",
+        "Discard spent cartridges in order, wash and sanitise the empty bowls strictly per manufacturer instructions, and rinse away every trace of cleaning solution.",
+        "Inspect each O-ring and coat it lightly with food-grade silicone grease, insert the matching new cartridges straight onto their centre bosses, and tighten bowls snugly without forcing.",
+        "Reopen the feed valve slowly while watching for drips, flush the new cartridges through the tap per the manual, and log the change date and stage names."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view under a clean kitchen sink showing gloved hands holding a matching plastic filter wrench around a clear under-sink filter bowl above a shallow basin catching drips, clean dry cabinet floor.",
+            "alt": "Loosening an under-sink filter bowl with a matching wrench."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close overhead view of clean hands applying a thin clear smear of silicone grease onto a black rubber filter housing O-ring resting on a white lint-free cloth next to an open empty blue filter sump.",
+            "alt": "Lubricating a filter housing O-ring with food-grade silicone grease."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Always isolate the feed valve and relieve pressure before unscrewing any housing. Never guess household bleach or chemical sanitiser doses—follow only the filter manual's instructions and rinse completely. Only use food-grade silicone lubricant on potable-water O-rings, and replace cracked or aged plastic sumps immediately instead of overtightening them."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Replacing carbon stages on schedule even when flow still looks strong, because taste adsorption wears out silently.",
+        "Using a thin film of food-grade silicone grease on clean O-rings so bowls seal squarely with moderate effort.",
+        "Flushing new carbon and membrane elements thoroughly to the drain before drinking or filling a storage tank."
+      ],
+      "bad": [
+        "Coating potable-water O-rings with petroleum jelly or cooking oil, which degrades rubber and flavours water.",
+        "Cranking filter housings extra tight with metal pipe wrenches, cracking the plastic threaded rim.",
+        "Reusing spent sediment cartridges by rinsing them under tap water while skipping carbon hygiene checks."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Stage order in a multi-stage drinking-water filter",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "inlet",
+            "label": "Isolated cold feed",
+            "kind": "source"
+          },
+          {
+            "id": "sediment",
+            "label": "Sediment stage",
+            "kind": "part"
+          },
+          {
+            "id": "carbon",
+            "label": "Activated carbon stage",
+            "kind": "part"
+          },
+          {
+            "id": "membrane",
+            "label": "Fine membrane stage",
+            "kind": "control"
+          },
+          {
+            "id": "tap",
+            "label": "Dedicated drinking tap",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "inlet",
+            "to": "sediment",
+            "kind": "water"
+          },
+          {
+            "from": "sediment",
+            "to": "carbon",
+            "kind": "water"
+          },
+          {
+            "from": "carbon",
+            "to": "membrane",
+            "kind": "water"
+          },
+          {
+            "from": "membrane",
+            "to": "tap",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "sediment": "Traps sand and rust before carbon.",
+          "carbon": "Protects membranes from chlorine.",
+          "membrane": "Removes fine dissolved impurities."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Carbon fines",
+          "original": "Loose carbon dust",
+          "meaning": "Harmless grey-black powder shed by brand-new activated carbon cartridges during initial flushing before water turns clear."
+        },
+        {
+          "term": "Food-grade silicone grease",
+          "original": "Potable-water silicone lubricant",
+          "meaning": "A safe, non-toxic, rubber-compatible lubricant approved for sealing O-rings in drinking-water housings."
+        },
+        {
+          "term": "Adsorption",
+          "original": "Carbon adsorption",
+          "meaning": "The process where chlorine, odours, and organic molecules cling onto microscopic pores inside activated carbon."
+        },
+        {
+          "term": "Sump housing",
+          "original": "Filter bowl / canister",
+          "meaning": "The removable lower cup of a water filter that holds the replaceable cartridge and seals against the head O-ring."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Multi-stage filters protect finer downstream stages: sediment removes grit, carbon adsorbs chlorine and odour, and membranes handle fine particles or dissolved salts.",
+    "Carbon exhaustion shows up first through returning taste or odour, not necessarily weak water flow.",
+    "Clean and sanitise empty bowls strictly per manufacturer guidance, grease O-rings only with food-grade silicone grease, and never overtighten plastic sumps.",
+    "Flush newly installed cartridges per manual instructions before drinking to clear carbon fines and preservatives."
+  ],
+  "exercise": {
+    "title": "Audit your household filter stages and service log",
+    "steps": [
+      "Look under your kitchen sink or near a visible whole-house filter without opening any bowl, and trace the water-flow arrows across each stage in order.",
+      "Note the cartridge type on each housing (sediment, carbon block, granular carbon, or membrane) and check whether any clear sump shows heavy brown rust or trapped sediment.",
+      "Read your filter's printed label or saved manual to find the approved cartridge replacement interval and flushing instruction.",
+      "Start a simple sticker or notebook service log recording today's visual condition, valve location, and the next planned replacement date."
+    ],
+    "doneWhen": "You have mapped the stage sequence, identified the feed shut-off valve, reviewed the manual's flushing and change rules, and created a service log entry.",
+    "safety": [
+      "Do not unscrew a pressurised filter bowl or handle chemical sanitisers during this visual audit.",
+      "Never place electrical appliances or extension cords on the wet floor beneath an under-sink filter.",
+      "If you notice hairline cracks, clouded brittle plastic bowls, or persistent drips at a housing head, close the feed valve and replace the damaged housing before use."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A household drinking-water filter still pours strongly, yet the water has developed a noticeable chlorine odour and stale taste again. What is the likeliest reason?",
+      "options": [
+        "The cold feed angle valve under the kitchen sink is partly closed",
+        "The sediment pre-filter has split completely and let coarse sand flow past",
+        "The O-ring inside the sump bowl has dried out from lacking silicone grease",
+        "The activated carbon stage is exhausted and needs scheduled replacement"
+      ],
+      "answer": 3,
+      "explanation": "Activated carbon loses its adsorptive capacity silently without necessarily blocking flow, so chlorine taste and odour return before pressure drops."
+    },
+    {
+      "id": "q2",
+      "question": "Why must you avoid putting petroleum jelly or cooking oil on a drinking-water filter housing O-ring?",
+      "options": [
+        "Both lubricants seal too loosely and wash straight out during the first flush",
+        "They can degrade rubber seals over time and taint potable drinking water",
+        "They push loose carbon dust backward into the building's main cold riser",
+        "They trigger the pressure-relief valve inside the kitchen water heater"
+      ],
+      "answer": 1,
+      "explanation": "Petroleum and food oils swell or weaken standard elastomer O-rings and leave residues; use only approved food-grade silicone grease."
+    },
+    {
+      "id": "q3",
+      "question": "In a three-stage sediment, carbon, and membrane filter, why does the activated carbon stage sit ahead of the delicate membrane?",
+      "options": [
+        "To warm the incoming water gently so the membrane flows faster in winter",
+        "To boost water pressure automatically using porous carbon grains",
+        "To add trace minerals back after the membrane strips drinking water clean",
+        "To remove chlorine and organics that can damage or foul the membrane"
+      ],
+      "answer": 3,
+      "explanation": "Many fine membranes are sensitive to chlorine oxidation and organic fouling, so upstream sediment and carbon stages shield them."
+    },
+    {
+      "id": "q4",
+      "question": "Right after installing a brand-new activated carbon cartridge, grey-black water pours out briefly from the drinking tap. What should you do?",
+      "options": [
+        "Shut off the main house valve immediately because the housing has cracked",
+        "Flush the tap steadily to the drain per the manual until water runs clear",
+        "Unscrew the filter bowl under pressure and scrub the cartridge with soap",
+        "Drink the water straight away because carbon powder improves tap pressure"
+      ],
+      "answer": 1,
+      "explanation": "Harmless loose carbon fines routinely rinse out of new cartridges; flushing to the drain per manual directions prepares the unit for drinking."
+    },
+    {
+      "id": "q5",
+      "question": "How should empty filter sump bowls be sanitised when changing cartridges?",
+      "options": [
+        "By wiping bowls exclusively with oily workshop rags to repel sediment",
+        "By pouring undiluted household bleach by eye and refitting without rinsing",
+        "By soaking every rubber O-ring overnight inside caustic drain cleaner",
+        "With warm clean water and the exact approved procedure in the filter manual"
+      ],
+      "answer": 3,
+      "explanation": "Never guess chemical doses for drinking-water parts; follow the manufacturer's instructions and rinse completely before restoring drinking supply."
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "minutes": 18,
+  "recap": "In Level 1 you traced waste water from household fixtures through water traps out to the sewer line and learned that trapped water blocks drain odours. You also practiced clearing a P-trap cleanly without damaging slip joints or using harsh chemicals.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Gravity drainage works silently only when two invisible design rules stay balanced: steady downward slope along every horizontal run, and open air venting behind every trap. When either rule fails, waste slows down, sinks gurgle loudly after flushing a nearby toilet, and sewer smells creep into clean rooms even though nothing is broken at the fixture itself.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why drain pipes need a gentle, steady slope",
+      "body": "Unlike pressurised supply lines, household drains depend on gravity to move both liquid water and suspended solids together. A horizontal branch drain therefore requires a gentle, uniform fall toward the main stack or sewer line, always sized according to the local plumbing code and pipe diameter.\n\nTwo opposite mistakes both cause frequent clogs. If a pipe sits dead flat—or sags slightly downward in the middle (a belly)—water pools in the low spot, loses velocity, and drops food scraps, hair, and soap scum until the pipe blocks. Yet an overly steep run fails in a subtler way: fast-moving water races ahead down the slope and leaves heavier solids stranded dry along the pipe wall, where layer after layer hardens into a stubborn ridge. Steep, unvented runs can also create suction as a full slug of water drops quickly, threatening the water seal sitting inside the trap above."
+    },
+    {
+      "type": "text",
+      "heading": "How vent stacks protect water traps from siphoning dry",
+      "body": "Every fixture drain ends in a curved water seal called a trap. Think of drinking through a straw with your finger over the top: without air behind a falling plug of water, suction builds behind it. When a bath drains or a toilet flushes, a fast slug of water rushing through the drain pipe acts like a piston—pushing air ahead of it and pulling a partial vacuum behind it.\n\nA vent stack extends upward through the building to open outdoor air (typically above the roof, with a mesh cap keeping birds and leaves out). That vent admits outside air right behind the falling slug so air pressure stays balanced across both sides of every trap. Without venting—or when a roof vent clogs with leaves—suction pulls the water right out of nearby P-traps (induced siphonage) and causes hollow glugging or gurgling noises, leaving an open path for foul sewer gas. Positive pressure ahead of a plug can also bubble back through a floor drain. Air admittance valves (one-way indoor vents) exist in some jurisdictions where permitted by code, though they cannot release positive pressure surges."
+    },
+    {
+      "type": "order",
+      "heading": "Diagnosing gurgling drains and recurring sewer odours",
+      "items": [
+        "Note which fixtures gurgle or smell—one isolated drain points toward a local trap or branch issue, while several fixtures reacting together point toward a shared vent or main line.",
+        "Run a cup of clean water into any rarely used floor drain or spare basin to confirm its water seal has not simply evaporated during dry weather.",
+        "Inspect accessible under-sink trap arms visually for sagging plastic sections, kinked flexible waste tubes, or long flat horizontal extensions.",
+        "Check whether gurgling starts when an upstairs toilet flushes or a washing machine drains rapidly—a classic clue to suction from restricted venting or a partly blocked branch.",
+        "If smells or gurgling continue across multiple rooms, arrange a plumber to inspect roof vent openings safely from proper access and check branch slope or main-line blockages."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Side view under a clean kitchen sink showing a rigid white plastic trap and straight gently sloping wall drain pipe held by a wall clamp, dry floor and wooden cabinet interior.",
+            "alt": "Clean sink trap leading into a sloping rigid wall drain."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Exterior daylight view of a residential tiled roof edge showing a vertical grey plastic vent pipe rising above the roofline with a ventilated dome screen cap on top, clear sky behind.",
+            "alt": "Roof vent stack pipe with a protective screen cap."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Sewer gas contains unpleasant and potentially hazardous gases, including hydrogen sulphide and methane, and never belongs inside living spaces. Do not climb onto a pitched roof or ladder yourself to inspect or clear a vent stack without proper fall protection and training, and call a licensed plumber when venting faults affect shared stacks or concealed walls."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Supporting rigid horizontal drain pipes closely with clips so they keep an even downward fall without sagging.",
+        "Keeping roof vent stack caps intact and free of nests or windblown leaves so air flows freely.",
+        "Running water periodically into spare floor drains and guest basins to maintain protective water seals."
+      ],
+      "bad": [
+        "Making a horizontal branch drain as steep as possible in the belief that solids always flush cleaner.",
+        "Using long, looping corrugated flexible drain hoses under sinks where grease collects inside low bellies.",
+        "Sealing off or capping an open plumbing vent pipe inside a wall or loft space to stop outdoor draughts."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How an open vent stack balances pressure behind a trap",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          {
+            "id": "roof_vent",
+            "label": "Open roof vent cap",
+            "kind": "source"
+          },
+          {
+            "id": "branch",
+            "label": "Fixture vent branch",
+            "kind": "part"
+          },
+          {
+            "id": "trap",
+            "label": "Water-filled P-trap",
+            "kind": "control"
+          },
+          {
+            "id": "stack",
+            "label": "Main vertical soil stack",
+            "kind": "part"
+          },
+          {
+            "id": "sewer",
+            "label": "Outflow to main sewer",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "roof_vent",
+            "to": "branch",
+            "kind": "air"
+          },
+          {
+            "from": "branch",
+            "to": "stack",
+            "kind": "air"
+          },
+          {
+            "from": "trap",
+            "to": "stack",
+            "kind": "water"
+          },
+          {
+            "from": "stack",
+            "to": "sewer",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "roof_vent": "Admits outside air and lets gases escape.",
+          "trap": "Keeps its water seal intact when vented.",
+          "stack": "Carries falling waste without pulling suction."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Trap siphonage",
+          "original": "Induced / self siphonage",
+          "meaning": "Pulling the protective water seal out of a drain trap by negative air pressure when a vent is missing, blocked, or too far away."
+        },
+        {
+          "term": "Drain belly",
+          "original": "Pipe sag / belly",
+          "meaning": "An unintended downward dip in a horizontal drain pipe where water stands still and drops solids that gradually block the bore."
+        },
+        {
+          "term": "Vent stack",
+          "original": "Plumbing vent pipe",
+          "meaning": "A vertical air pipe extending above the roof to equalise drain air pressure and release sewer gases safely outdoors."
+        },
+        {
+          "term": "Air admittance valve",
+          "original": "AAV (mechanical vent)",
+          "meaning": "A one-way valve that opens inward to relieve negative suction when allowed by local code, without venting positive pressure surges."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Horizontal drains need gentle, steady fall per local code: flat pipes or bellies trap solids, while overly steep runs let water rush past stranded solids.",
+    "Open vent stacks balance air pressure on both sides of water traps so falling waste water does not siphon traps dry.",
+    "Gurgling at one sink when a nearby appliance or toilet drains usually signals suction from restricted venting or a partially blocked shared drain.",
+    "Never cap an indoor plumbing vent or climb unsafe roofs to clear vent stacks; arrange qualified plumbing help."
+  ],
+  "exercise": {
+    "title": "Check trap seals and waste-pipe alignment inside the home",
+    "steps": [
+      "Look under two accessible sinks with a torch and note whether the waste pipes are rigid smooth plastic running gently downhill toward the wall or sagging downward inside the cabinet.",
+      "List every fixture outlet in the home—including rarely used floor gullies or guest showers—and pour a glass of clean water into any dry floor trap to confirm its water seal stays filled.",
+      "While another household member runs a toilet cycle once, stand calmly near an adjacent basin or shower and listen for any hollow gurgling or bubbling sounds.",
+      "From safe ground level outside the house, spot where the vertical vent stack rises above the roofline and note whether it appears straight with a screen cap intact."
+    ],
+    "doneWhen": "You have logged visible under-sink slope observations, checked rarely used traps, listened for cross-fixture gurgling, and spotted the roof vent stack safely from ground level.",
+    "safety": [
+      "Never climb onto roofs or high ladders to inspect or poke vent pipes.",
+      "Do not pour caustic drain cleaners down gurgling or slow drains during observation.",
+      "If persistent sewer odours enter living spaces or sewage backs up into low drains, ventilate the room and call a licensed plumber promptly."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why can making a horizontal waste pipe much steeper than local code allows still lead to recurring blockages?",
+      "options": [
+        "Excess slope dissolves plastic pipe walls rapidly where hot soapy water enters",
+        "Gravity pulls fresh water back toward the sink trap before waste leaves the room",
+        "Steep pipes trap large air pockets that block flow inside narrow elbows",
+        "Fast water rushes ahead down the steep wall and leaves heavy solids stranded dry"
+      ],
+      "answer": 3,
+      "explanation": "Liquid needs to carry solids along together; overly steep slopes separate water from heavier waste, leaving solids to dry and build up."
+    },
+    {
+      "id": "q2",
+      "question": "Every time the upstairs toilet flushes, the shower drain down the hall makes a loud glugging sound and faint odours appear later. What is the most likely mechanism?",
+      "options": [
+        "High mains water pressure is forcing clean water sideways through the shower valve",
+        "A missing or clogged vent allows suction to pull water out of the shower trap",
+        "Cold outdoor air blowing under the bathroom door is vibrating the chrome grate",
+        "The hot-water expansion vessel is overflowing directly into the hall vent branch"
+      ],
+      "answer": 1,
+      "explanation": "Without free air flow from the vent, the falling flush acts like a piston and siphons nearby traps dry, producing glugging and allowing sewer smells indoors."
+    },
+    {
+      "id": "q3",
+      "question": "What is the key limitation of a one-way air admittance valve (AAV) compared with an open roof vent stack?",
+      "options": [
+        "It blocks downward liquid flow and cannot sit anywhere near a kitchen cabinet",
+        "It requires constant electric power from a wall switch to stay sealed shut",
+        "It traps sewer moisture inside until manually emptied into a bucket every week",
+        "It only admits air inward against suction and cannot release positive pressure surges"
+      ],
+      "answer": 3,
+      "explanation": "Mechanical AAVs open only under negative pressure to protect traps from siphonage; they stay closed under positive pressure and cannot replace main roof venting everywhere."
+    },
+    {
+      "id": "q4",
+      "question": "Under a kitchen basin, you find a long flexible corrugated drain hose looping downward well below the wall outlet before curving back up. What fault will this create?",
+      "options": [
+        "It speeds up water drainage so strongly that nearby toilet bowls overflow regularly",
+        "It forms an unintended low belly where grease and food particles collect and clog",
+        "It creates a high loop that blocks dishwashers from emptying dirty rinse water",
+        "It acts as a natural roof vent that eliminates any need for a main soil stack"
+      ],
+      "answer": 1,
+      "explanation": "Standing water inside a sagging corrugated loop loses speed and catches grease and debris along its ridges, causing frequent blockages and smells."
+    },
+    {
+      "id": "q5",
+      "question": "Before assuming a dry smell in a seldom-used bathroom means a broken sewer pipe, what simple check should you try first?",
+      "options": [
+        "Turn off the main water isolation valve overnight and sniff the shower grate",
+        "Seal the roof vent cap with plastic wrap to stop wind pulling scents upward",
+        "Pour caustic lye crystals down every drain simultaneously to clear dry crusts",
+        "Pour clean water into floor drains to refill dry traps"
+      ],
+      "answer": 3,
+      "explanation": "Water seals in rarely used traps slowly evaporate, especially in warm or dry weather; refilling them with clean water immediately restores the odour barrier."
+    }
+  ]
+}

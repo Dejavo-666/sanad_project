@@ -1,0 +1,223 @@
+{
+  "minutes": 16,
+  "recap": "In earlier lessons you mapped the inlets, float valves, vents, overflows, and drain ports on roof and ground storage tanks and practised checking lids and supports safely. Now you put those details into a calm plan for draining, cleaning, and protecting drinking-water storage tanks.",
+  "objectiveBlocks": [
+    0,
+    1,
+    2
+  ],
+  "intro": "Even clean municipal water slowly deposits fine silt inside domestic storage tanks, and warm sunlit lids let algae and slippery biofilm grow rapidly. Poorly planned cleaning, however, can flood rooms below, damage a booster pump by running it dry, or leave unsafe chemical residues behind. Good sequence planning and proper hygiene rules keep stored water safe without guesswork.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Sequencing tank isolation, draining, cleaning, and rinsing safely",
+      "body": "Always plan a tank clean on a mild day with enough stored water set aside for household needs and a clear drainage path outdoors—never dumping tank wash-water onto ceilings or electrical gear. Step one is isolating the incoming supply valve (and switching off any transfer or booster pump serving the tank at its breaker) so nothing refills unexpectedly or spins dry.\n\nNext, drain the tank slowly through its dedicated bottom drain port via a hose routed safely to a roof drain or yard gully—stopping any pump before water drops near the outlet. Remove loose sludge and settled silt with clean soft plastic scoops and non-scratch brushes dedicated purely to potable-water tanks (never steel wool or household floor mops). Rinse walls and floor thoroughly down the drain port until wash water runs clear before any approved disinfection and final rinse."
+    },
+    {
+      "type": "text",
+      "heading": "Why bleach doses must never be guessed and hygiene guidelines apply",
+      "body": "Disinfecting a drinking-water tank is never a splash-by-eye chore. Household bleach strengths vary widely by brand and age, and many scented, thickened, or splashless bleaches contain additives completely unsafe for potable water. Adding too little leaves biofilm alive; adding too much irritates skin and eyes, corrodes tank fittings and rubber float seals, and leaves harsh residues inside home pipes.\n\nAlways consult your local water authority's drinking-water tank disinfection guidance, the tank manufacturer's care sheet, or a licensed water-hygiene specialist for approved potable-grade disinfectants, exact dilution instructions, contact time, and final rinsing rules. Never mix bleach with vinegar, ammonia, or other cleaners—doing so releases dangerous toxic gas."
+    },
+    {
+      "type": "text",
+      "heading": "Preventing future sediment, algae, and contamination",
+      "body": "Longer intervals between tank cleanings depend on four simple defences. First, fit and maintain a tight-fitting, opaque lid with locking clasps so sunlight, dust, insects, and bird droppings stay out; algae cannot grow without light. Second, keep fine insect screens intact over every vent and overflow pipe end, repairing torn mesh promptly.\n\nThird, shade exposed dark or translucent plastic roof tanks where possible to reduce summer warming that encourages biofilm growth, and confirm the tank sits on a flat, rigid base supporting its full wet weight evenly. Fourth, consider a cleanable whole-house sediment pre-filter ahead of the tank inlet or pump (per supplier guidance) if incoming mains water carries frequent grit after outages."
+    },
+    {
+      "type": "order",
+      "heading": "Safe high-level sequence for planning a storage tank clean",
+      "items": [
+        "Set aside drinking water, confirm safe roof/ground access, warn household members not to use taps, and arrange a hose discharging wash water safely to a proper drain.",
+        "Switch off booster or transfer pumps at their dedicated breakers, close the tank inlet valve (or tie back the float carefully), and close the outlet valve to home pipes so sludge stays out of taps.",
+        "Drain tank contents steadily through the bottom drain port, stopping if a drain pipe backs up so water never pools over ceilings.",
+        "Brush walls gently from outside or via trained personnel with dedicated potable-water tools, flush silt out, and follow local water-authority disinfection and full rinsing steps.",
+        "Refit a tight opaque lid, inspect vent/overflow screens, slowly reopen inlet and outlet valves, bleed air at a tap, and log the date before restarting pumps."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Exterior daylight view of a clean shaded elevated water storage tank sitting level on a solid concrete pad, showing a flexible drain hose connected to its lower drain port directing water straight into an open roof drainage gully.",
+            "alt": "Storage tank draining cleanly through a hose into a roof gully."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view of a clean hands-free inspection at the top of a modern opaque water storage tank showing a tight fitted latch lid and intact fine stainless insect mesh screen wrapped cleanly over the curved vent pipe end.",
+            "alt": "Tight latched tank lid and intact insect screen on vent pipe."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never climb alone onto an unsafe roof or enter an enclosed ground tank or cistern yourself—confined spaces carry drowning, slip, and fume hazards and belong to trained specialists. Never guess bleach strength, use scented bleach, or mix chemical cleaners, and always lock off pumps electrically before lowering tank water level."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Closing the home outlet valve during cleaning so settled tank silt does not flush into mixer cartridges.",
+        "Keeping an opaque, tight-fitting lid and fine vent/overflow insect screens intact to block light and pests.",
+        "Following local water-authority instructions for any drinking-water disinfectant and final rinse procedure."
+      ],
+      "bad": [
+        "Pouring scented household bleach into a tank by eye and letting the family drink immediately after one rinse.",
+        "Draining a huge roof tank straight onto an unsealed flat terrace where water seeps through ceiling slabs.",
+        "Using steel scourers or general floor mops inside a potable tank, scratching plastic walls where biofilm hides."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Defences keeping a domestic water storage tank clean",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          {
+            "id": "lid",
+            "label": "Opaque locked top lid",
+            "shape": "plate",
+            "note": "Blocks sunlight, dust, and pests."
+          },
+          {
+            "id": "screen",
+            "label": "Fine vent and overflow mesh",
+            "shape": "seal",
+            "note": "Stops insects entering pipes."
+          },
+          {
+            "id": "shade",
+            "label": "UV-shaded tank wall",
+            "shape": "box",
+            "note": "Slows warming and algae growth."
+          },
+          {
+            "id": "outlet",
+            "label": "House outlet above bottom",
+            "shape": "pipe",
+            "note": "Leaves silt settled below."
+          },
+          {
+            "id": "drain",
+            "label": "Lowest bottom drain port",
+            "shape": "pipe",
+            "note": "Flushes sludge during cleans."
+          }
+        ],
+        "notes": {
+          "lid": "Essential to prevent green algae growth.",
+          "outlet": "Keep closed while scrubbing sediment."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Biofilm",
+          "original": "Slimy tank wall film",
+          "meaning": "A thin slippery layer of microorganisms that forms on warm, wet, sunlit tank surfaces when lids or cleaning lapse."
+        },
+        {
+          "term": "Confined space",
+          "original": "Enclosed tank entry hazard",
+          "meaning": "An enclosed tank or underground cistern with limited exit and ventilation where special safety gear and training are required."
+        },
+        {
+          "term": "Overflow mesh screen",
+          "original": "Insect / vermin screen",
+          "meaning": "Fine corrosion-resistant netting covering vent and overflow openings so mosquitoes, lizards, and debris stay out."
+        },
+        {
+          "term": "Sediment draw-down",
+          "original": "Bottom sludge flushing",
+          "meaning": "Draining settled silt via the dedicated lowest port while keeping the house supply valve shut to protect indoor fixtures."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always isolate power to pumps, shut the tank inlet and house outlet valves, and route drain water safely before cleaning a tank.",
+    "Never guess bleach doses by eye, use scented cleaners, or mix chemicals—follow local water-hygiene guidelines and manufacturer guidance.",
+    "Opaque latched lids, intact vent/overflow insect screens, and sun shading prevent algae, insects, and rapid biofilm growth.",
+    "Never enter enclosed tanks or unsafe roofs alone; hire trained water-hygiene specialists when access is restricted."
+  ],
+  "exercise": {
+    "title": "Create a safe tank hygiene and inspection checklist",
+    "steps": [
+      "From safe ground or authorised balcony access (never climbing unsafe roofs or entering any tank), observe your building's storage tank exterior, lid seating, shade protection, and base support.",
+      "Check visually whether the vent and overflow pipe ends look intact and covered with fine insect screens.",
+      "Locate the dedicated pump breaker, tank inlet valve, house outlet valve, and bottom emptying port on a simple sketch map for future maintenance.",
+      "Look up your local municipal water authority's official drinking-water tank cleaning flyer or record the phone number of a licensed tank-hygiene service in your log."
+    ],
+    "doneWhen": "You have sketched the tank valves and emptying path, logged lid and screen condition safely, and recorded official hygiene guidance or a licensed service contact.",
+    "safety": [
+      "Do not enter any storage tank, underground cistern, or unsafe roof area during this planning exercise.",
+      "Never open or pour household bleach or chemicals into drinking water without following official local guidelines.",
+      "If tank supports crack, lids blow missing, or dead pests or strong odours are suspected in stored water, stop drinking from the tank and call a specialist."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you close the tank's outlet valve leading into the house BEFORE brushing sediment and draining wash water?",
+      "options": [
+        "To stop disturbed sludge flowing into household pipes, cartridges, and aerators",
+        "To let air bubbles float the heavy plastic lid safely upward out of the way",
+        "To increase booster pump pressure during draining so the tank empties fast",
+        "To keep household bleach fumes trapped permanently inside the bathroom traps"
+      ],
+      "answer": 0,
+      "explanation": "Isolating the house outlet keeps loosened silt out of supply lines, mixer cartridges, and filter housings while draining through the bottom port."
+    },
+    {
+      "id": "q2",
+      "question": "Why must you NEVER guess a household bleach dose by eye when disinfecting a drinking-water storage tank?",
+      "options": [
+        "A household capful gives identical disinfection across every tank volume",
+        "Extra bleach automatically dissolves hardened tank silt into clean water",
+        "Strength varies; too little fails, too much harms",
+        "Disinfectant strength changes only for concrete tanks, not plastic ones"
+      ],
+      "answer": 2,
+      "explanation": "Safe disinfection requires approved potable-grade products, exact strength-based dilution, contact time, and thorough rinsing per official guidelines."
+    },
+    {
+      "id": "q3",
+      "question": "Which tank feature plays the BIGGEST role in stopping green algae from growing inside an outdoor plastic water tank?",
+      "options": [
+        "Keeping a tight opaque lid latched to block sunlight",
+        "Replacing the brass float ball with a larger stainless-steel drain hose",
+        "Painting the bottom concrete support pad a glossy dark grey colour",
+        "Installing an extra check valve directly on the bottom sludge drain port"
+      ],
+      "answer": 0,
+      "explanation": "Algae require sunlight to grow; an opaque, light-blocking, tightly latched lid cuts off both light and dust/insect contamination."
+    },
+    {
+      "id": "q4",
+      "question": "What hazard makes climbing inside an empty underground cistern or deep enclosed water tank strictly professional work?",
+      "options": [
+        "Warm trapped air making stainless ladder rungs too slick for bare hands",
+        "Residual mains pressure building rapidly inside an empty drained chamber",
+        "Confined-space risks including poor ventilation, slips, and chemical fumes",
+        "Cool water weakening copper pipe compression nuts along the exterior wall"
+      ],
+      "answer": 2,
+      "explanation": "Enclosed tanks pose serious confined-space hazards (limited air, toxic fumes, slips, rescue difficulty) that demand trained, equipped specialists."
+    },
+    {
+      "id": "q5",
+      "question": "Which cleaning tool choice protects a plastic drinking-water tank's inner surface during scrubbing?",
+      "options": [
+        "Soft non-scratch brushes kept for potable tanks",
+        "A general bathroom scrub brush rinsed once quickly with hot tap water",
+        "Coarse steel-wool pads that scour stubborn biofilm grooves aggressively",
+        "Stiff abrasive scouring sponges soaked in scented dishwashing liquid"
+      ],
+      "answer": 0,
+      "explanation": "Rough abrasives scratch soft plastic walls, creating tiny grooves that trap future biofilm; dirty household tools introduce contamination."
+    }
+  ]
+}

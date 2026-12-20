@@ -1,0 +1,206 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you located the gas isolation valve and cold-water shut-off around a gas water heater, learned how warning signs such as soot and yellow flames signal incomplete combustion, and examined why safety valves never get capped. You now widen that picture to household gas lines, connected appliances, and legal boundaries.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Gas piping runs quietly alongside water plumbing inside many homes, yet the two trades follow completely different risk rules. A tiny water drip stains plaster; a tiny gas leak can fill an enclosed room with an explosive mixture or feed deadly carbon monoxide invisibly. Knowing how to recognise gas lines, why gas work stays strictly licensed, and the exact emergency steps when you smell gas protects every life in the building.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Identifying gas isolation valves and why gas pipework is licensed work",
+      "body": "Domestic fuel gas reaches buildings either as piped natural gas through an outdoor meter box or as liquefied petroleum gas (LPG) stored in outdoor cylinders with a pressure regulator. Gas supply pipes are frequently marked with yellow bands, yellow-sleeved coatings, or dedicated quarter-turn yellow lever valves—though older buildings may hold unpainted steel or copper lines, so always trace pipes back toward the outdoor meter or cylinder rather than relying on colour alone.\n\nJust like water valves, a quarter-turn gas lever aligned parallel to the pipe is open, while a lever crosswise across the pipe is closed. Every building has a main emergency control valve beside the meter or cylinder manifold, plus local appliance isolation valves beside boilers, hobs, and water heaters. Unlike basic household tap washers, ALL gas pipework, joint sealing, pressure testing, regulator changes, burner adjustments, flue routing, and appliance commissioning require legal licensing, calibrated manometers, and approved leak-detection methods—DIY repairs risk explosion, fire, and carbon monoxide poisoning."
+    },
+    {
+      "type": "text",
+      "heading": "Immediate ventilation, ignition-avoidance, and evacuation steps",
+      "body": "Suppliers add a pungent sulphur or rotten-egg odourant to fuel gas so even tiny leaks announce themselves sharply. Smelling gas anywhere indoors—or beside a cylinder bay, boiler cupboard, or basement wall—is an immediate emergency stop sign, never an invitation to inspect joints yourself with soapy water or flames.\n\nFirst, eliminate ignition risk: avoid touching any electrical light switch, wall plug, extractor fan, doorbell, appliance switch, lift button, or mobile phone near the odour, because even a microscopic switch spark can ignite gas vapour. Extinguish nearby naked cooking flames if safe while moving straight toward the exit, turn off the main outdoor emergency gas valve only if safe along your way out, calmly leave exterior doors and windows ajar without delaying departure, evacuate everyone well outdoors into open air, and call the local gas emergency number from a safe outdoor distance."
+    },
+    {
+      "type": "order",
+      "heading": "Emergency action sequence if fuel gas is smelled",
+      "items": [
+        "Stop immediately and extinguish nearby open flames if safe—leaving every electrical switch, fan, plug, and doorbell completely untouched.",
+        "Move straight out of the building, pushing exterior doors and windows open as you exit only when it does not delay leaving.",
+        "Shut off the main outdoor gas emergency valve beside the meter or cylinder regulator only if reachable safely from outside or on your direct exit path.",
+        "Keep everyone well away from the building, basement vents, and LPG cylinder bays in fresh open outdoor air.",
+        "Call your local gas emergency service from outdoors at a safe distance and wait until a licensed specialist declares the premises safe before re-entering."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close exterior view of a dry hand turning a yellow quarter-turn main gas isolation lever crosswise across the pipe beside an outdoor gas meter box in open daylight, uncluttered ventilated wall.",
+            "alt": "Closing the main outdoor gas isolation valve."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium outdoor daylight view of two adults standing calmly well across a garden path away from a house with open front door and windows behind them, one person speaking into a mobile phone outdoors.",
+            "alt": "Adults calling gas emergency services from a safe outdoor distance."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Gas pipework, regulators, valves, burners, pilot assemblies, and flues are strictly licensed professional work—never DIY. Never hunt for gas leaks with matches, lighters, or improvised tools, and never assume a weak odour is harmless or caused by outdoor traffic."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Teaching every adult in the household where the outdoor main gas valve sits and keeping access clear.",
+        "Evacuating outdoors first, avoiding electrical sparks, and calling gas emergency services from outside.",
+        "Hiring only licensed gas technicians for any new appliance, flue change, leak suspicion, or periodic check."
+      ],
+      "bad": [
+        "Turning on a kitchen extractor fan or bathroom light switch to clear away a faint smell of gas.",
+        "Wrapping standard white water-pipe thread tape onto a leaking gas union to save calling a specialist.",
+        "Storing LPG cylinders indoors, in basements, or beside floor gullies where heavier gas pools silently."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Gas emergency response sequence from odour to clearance",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "detect",
+            "label": "Smell gas odour indoors"
+          },
+          {
+            "id": "nospark",
+            "label": "Avoid all switches and sparks"
+          },
+          {
+            "id": "shut",
+            "label": "Close main gas if safe"
+          },
+          {
+            "id": "evac",
+            "label": "Evacuate everyone outdoors"
+          },
+          {
+            "id": "call",
+            "label": "Call gas emergency outside"
+          }
+        ],
+        "notes": {
+          "nospark": "Even unplugging a kettle can create a spark.",
+          "call": "Stay outside until cleared by a specialist."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Emergency control valve (ECV)",
+          "original": "Main gas shut-off valve",
+          "meaning": "The primary quarter-turn gas valve beside the meter or LPG cylinder manifold that shuts off fuel supply to the entire building."
+        },
+        {
+          "term": "Carbon monoxide",
+          "original": "CO (toxic exhaust gas)",
+          "meaning": "A colourless, odourless, poisonous gas formed when gas burns with insufficient air or blocked exhaust venting."
+        },
+        {
+          "term": "Licensed gas technician",
+          "original": "Registered gas fitter",
+          "meaning": "A legally certified specialist trained and equipped to test, commission, and maintain gas piping, appliances, and flues."
+        },
+        {
+          "term": "LPG cylinder bay",
+          "original": "Outdoor bottled-gas enclosure",
+          "meaning": "A shaded, ventilated outdoor spot keeping heavier-than-air propane or butane cylinders upright away from drains and basements."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Trace gas pipes to the outdoor meter or cylinder rather than trusting pipe colour alone; parallel lever means on, crosswise means off.",
+    "All gas pipework, fittings, regulators, burners, and flues are strictly licensed work—never DIY repairs.",
+    "If you smell gas, avoid all switches and sparks, close the outdoor gas valve only if safe, evacuate outdoors, and call emergency services from outside.",
+    "Never re-enter a building or restore gas supply until a qualified gas specialist declares it safe."
+  ],
+  "exercise": {
+    "title": "Gas safety landmarks and written evacuation plan",
+    "steps": [
+      "From a safe standing spot without touching any casing, union, or knob, note visually where your building's main gas meter or outdoor LPG cylinder enclosure and emergency control handle sit.",
+      "Observe visually that the path to that outdoor control handle stays dry, unobstructed, and free of stored clutter or flammable containers.",
+      "Write a short one-page household gas safety card recording the exact valve location, the safest exit path outdoors, and your local gas emergency phone number.",
+      "Explain aloud to another adult in the home the exact order of ventilation, spark avoidance, evacuation, and outdoor phone notification."
+    ],
+    "doneWhen": "You have written a clear household gas-emergency card and verbally reviewed the evacuation sequence with zero hands-on contact.",
+    "safety": [
+      "This exercise is strictly visual observation and written planning only—keep every gas pipe, regulator, switch, and valve completely untouched.",
+      "If you smell gas odour or suspect a leak during observation, leave straight away into fresh air and call your local gas emergency number from outdoors.",
+      "Never place LPG cylinders inside basements, enclosed cupboards, or beside floor gullies."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must you avoid flipping on a kitchen extractor fan when you walk in and smell a sharp rotten-egg gas odour?",
+      "options": [
+        "Exhaust blades pull outdoor water into the indoor gas boiler heat exchanger",
+        "The fan motor cools LPG vapour down into pools inside floor drains",
+        "Running the fan blocks the outdoor emergency control valve permanently",
+        "The internal switch contacts can spark and ignite accumulated fuel gas"
+      ],
+      "answer": 3,
+      "explanation": "Electrical switches, relays, and fan motors routinely generate tiny sparks that can ignite an explosive gas-air mixture indoors."
+    },
+    {
+      "id": "q2",
+      "question": "Why should residents trace an unknown metal pipe back to the meter or cylinder instead of assuming only yellow pipes carry gas?",
+      "options": [
+        "Because municipal cold-water mains are always painted bright yellow indoors",
+        "Older sites may hold unpainted copper or steel gas",
+        "Because hot solar pipes turn permanently yellow after one summer season",
+        "Because plastic PVC drain pipes are legally required to carry yellow bands"
+      ],
+      "answer": 1,
+      "explanation": "Colour marking varies by age and country; older properties frequently contain bare steel or copper gas runs with faded markings."
+    },
+    {
+      "id": "q3",
+      "question": "After evacuating everyone outdoors because of a gas odour, where should you place the emergency phone call?",
+      "options": [
+        "Beside the gas water heater so you can describe any faint hissing noise",
+        "Inside the utility cupboard right next to the indoor appliance valve",
+        "Directly inside the unventilated basement beside the main gas meter",
+        "Outdoors at a safe distance away from the building and cylinder area"
+      ],
+      "answer": 3,
+      "explanation": "Phones belong well away from any suspected leak zone; never linger indoors searching for sounds or using devices near gas vapour."
+    },
+    {
+      "id": "q4",
+      "question": "Why are household water plumbing tools and ordinary white water-pipe thread tape unsuitable for tightening a suspect gas union?",
+      "options": [
+        "Water thread tape makes gas burners burn with a crisp steady blue flame",
+        "Gas work demands approved sealants, calibrated gauges, and legal licensing",
+        "Gas leaks stop automatically whenever hot taps remain closed overnight",
+        "Gas unions carry only cold rainwater under low roof-tank gravity pressure"
+      ],
+      "answer": 1,
+      "explanation": "Fuel gas poses explosive and toxic risks; only licensed technicians using gas-rated materials and calibrated test gear may alter gas joints."
+    },
+    {
+      "id": "q5",
+      "question": "On a quarter-turn emergency control valve beside an outdoor gas meter, which lever angle stops fuel flow?",
+      "options": [
+        "Unwound several full turns outward away from the valve",
+        "Pointing straight along the gas pipe in line with flow",
+        "Resting diagonally halfway across the yellow metal body",
+        "Positioned crosswise at a right angle across the gas pipe"
+      ],
+      "answer": 3,
+      "explanation": "Quarter-turn valves indicate closed when the lever sits perpendicular across the pipe and open when parallel to the pipe."
+    }
+  ]
+}
