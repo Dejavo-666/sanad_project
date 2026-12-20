@@ -10,7 +10,7 @@ import { cn } from '@/lib/cn';
 import type {
   ModuleTestQuestionPublic,
   ModuleTestResult,
-} from '../types';
+} from '../types-practicals';
 
 export type ModuleTestProps = {
   courseId: string;
@@ -124,7 +124,7 @@ export function ModuleTest({
           };
           if (payload.error?.message) message = payload.error.message;
         } catch {
-          // Use the localized fallback message.
+          // wf-ok: the error response had no JSON body; the localized fallback message set above is shown.
         }
         setError(message);
         setSubmitting(false);

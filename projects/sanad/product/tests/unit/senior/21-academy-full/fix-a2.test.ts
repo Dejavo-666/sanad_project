@@ -259,6 +259,13 @@ describe('senior academy fix attempt 2 edge cases', () => {
             'Switch the gas heater on before taking the photo.';
         },
       },
+      {
+        label: 'turn on the gas heater',
+        edit: (practical) => {
+          practical.instructions.en[0] =
+            'Turn on the gas heater and photograph the flame.';
+        },
+      },
     ];
     const accepted: string[] = [];
     for (const item of cases) {
@@ -291,6 +298,13 @@ describe('senior academy fix attempt 2 edge cases', () => {
         edit: (practical) => {
           practical.requiredPhotos.en[0] =
             'A photo of the open meter cupboard beside the gas valve';
+        },
+      },
+      {
+        label: 'open the window, then photograph the heater (Arabic)',
+        edit: (practical) => {
+          practical.instructions.ar[0] =
+            'افتح النافذة للتهوية ثم صوّر السخان من بعيد.';
         },
       },
     ];

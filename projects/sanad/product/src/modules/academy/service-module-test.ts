@@ -17,12 +17,14 @@ import {
   maybeRecordCourseFinished,
 } from './service-data';
 import type {
-  ModuleTestQuestionPublic,
-  ModuleTestResponse,
-  ModuleTestResult,
   ModuleTestSubmitInput,
   QuizQuestion,
 } from './types';
+import type {
+  ModuleTestQuestionPublic,
+  ModuleTestResponse,
+  ModuleTestResult,
+} from './types-practicals';
 
 async function resolveCourseRow(
   db: Db,

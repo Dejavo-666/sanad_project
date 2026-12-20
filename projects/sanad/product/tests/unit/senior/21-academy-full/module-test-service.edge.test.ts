@@ -21,11 +21,8 @@ import {
   submitLessonQuiz,
   submitModuleTest,
 } from '@/modules/academy/service';
-import type {
-  LessonContent,
-  ModuleTestResponse,
-  QuizQuestion,
-} from '@/modules/academy/types';
+import type { LessonContent, QuizQuestion } from '@/modules/academy/types';
+import type { ModuleTestResponse } from '@/modules/academy/types-practicals';
 
 async function createUser(
   db: Db,

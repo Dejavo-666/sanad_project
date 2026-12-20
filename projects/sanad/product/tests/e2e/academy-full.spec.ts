@@ -268,7 +268,7 @@ for (const locale of ['en', 'ar'] as const) {
       'true',
     );
     await expect(page.getByTestId('module-test-passed-badge')).toContainText(
-      isAr ? 'متجاوز بالاختبار' : 'Tested out',
+      isAr ? 'اجتيزت بالاختبار' : 'Tested out',
     );
     await expect(page.getByTestId('module-status-badge')).toHaveAttribute(
       'data-module-status',

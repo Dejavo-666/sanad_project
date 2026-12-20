@@ -3,7 +3,7 @@ import { eq, or } from 'drizzle-orm';
 import practicalsJson from '../../../content/academy/practicals.json';
 import { getDb, type Db } from '@/db/client';
 import { courses } from '@/db/schema';
-import { practicalsFileSchema, type PracticalTask } from './types';
+import { practicalsFileSchema, type PracticalTask } from './types-practicals';
 
 let cachedPracticals: PracticalTask[] | null = null;
 

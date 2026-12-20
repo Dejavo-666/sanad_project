@@ -4,7 +4,8 @@ import { claimsLite } from '@/lib/claims-lite';
 import { scanClaims } from '@/modules/claims/scan';
 import { textHasProfessionalOnlyHandsOn } from '@/modules/guides/checks';
 import { normalizeSafetyText } from '@/modules/safety/rules';
-import { practicalsFileSchema, type CoursesFile } from './types';
+import type { CoursesFile } from './types';
+import { practicalsFileSchema } from './types-practicals';
 import type {
   AcademyCheckOptions,
   AcademyContentIssue,
@@ -17,8 +18,16 @@ const AR_UNCLEAR_NORMALIZED_RE = /(?<![\p{L}])غير\s+الواضحه(?![\p{L}])
 
 const GAS_OBJECT_EN =
   '(?:gas|lpg|propane|butane|valve|pilot|burner|flame|regulator|heater)';
+// A gas verb counts only when its object follows within two words ("open the
+// gas valve", "light the pilot burner"), not anywhere later in the sentence:
+// "Start your observation at the gas meter" and "the open meter cupboard
+// beside the gas valve" are observe-only. "Turn/switch ... on" is caught in both
+// word orders ("turn on the heater", "turn the gas valve on").
+const EN_WORD = "[a-z'-]+";
 const GAS_ACTION_EN_RE = new RegExp(
-  `\\b(?:open(?:s|ed|ing)?|turn(?:s|ed|ing)?\\s+on|switch(?:es|ed|ing)?\\s+on|light(?:s|ed|ing)?|ignit(?:e|es|ed|ing)|relight(?:s|ed|ing)?|operat(?:e|es|ed|ing)|start(?:s|ed|ing)?|repair(?:s|ed|ing)?|replac(?:e|es|ed|ing)|install(?:s|ed|ing)?|connect(?:s|ed|ing)?|disconnect(?:s|ed|ing)?|adjust(?:s|ed|ing)?|test(?:s|ed|ing)?|bleed(?:s|ing)?|bled)\\b(?=[^.!?;,\\n]*${GAS_OBJECT_EN})`,
+  `\\b(?:open(?:s|ed|ing)?|light(?:s|ed|ing)?|ignit(?:e|es|ed|ing)|relight(?:s|ed|ing)?|operat(?:e|es|ed|ing)|start(?:s|ed|ing)?|repair(?:s|ed|ing)?|replac(?:e|es|ed|ing)|install(?:s|ed|ing)?|connect(?:s|ed|ing)?|disconnect(?:s|ed|ing)?|adjust(?:s|ed|ing)?|test(?:s|ed|ing)?|bleed(?:s|ing)?|bled)\\b(?=\\s+(?:${EN_WORD}\\s+){0,2}${GAS_OBJECT_EN}\\b)` +
+    `|\\b(?:turn(?:s|ed|ing)?|switch(?:es|ed|ing)?)\\s+on\\b(?=\\s+(?:${EN_WORD}\\s+){0,2}${GAS_OBJECT_EN}\\b)` +
+    `|\\b(?:turn(?:s|ed|ing)?|switch(?:es|ed|ing)?)\\b(?=\\s+(?:${EN_WORD}\\s+){0,2}${GAS_OBJECT_EN}(?:\\s+${EN_WORD})?\\s+on\\b)`,
   'g',
 );
 
@@ -26,8 +35,9 @@ const GAS_OBJECT_AR =
   '(?:ال)?(?:غاز|صمام|محبس|موقد|سخان|شعله|لهب|مدخنه|منظم|خرطوم|انبوب|وقود)';
 const GAS_ACTION_AR =
   '(?:[وفبلك]?)(?:افتح|فتح|يفتح|تفتح|نفتح|افتحي|افتحوا|اشعل|شعل|يشعل|تشعل|نشعل|اشعلي|اشعلوا|اشعال|اشتعال|اوقد|يوقد|توقد|ايقاد|ولع|يولع|تولع|توليع|شغل|يشغل|تشغل|شغلي|شغلوا|تشغيل|اشتغل|يشتغل|اصلح|يصلح|تصليح|استبدل|يستبدل|استبدال|بدل|يبدل|تبديل|ركب|يركب|تركيب|فك|يفك|تفك|فكي|فكوا|فكك|افصل|يفصل|فصل|وصل|يوصل|توصيل|اوصل|اختبر|يختبر|اختبار|اضبط|يضبط|ضبط|عدل|يعدل|تعديل|ادير|يدير|تدير|تنفس|ينفس|تنفيس|اسحب|يسحب|سحب|نظف|ينظف|تنظيف|غسل|يغسل|غسيل)';
+// Same distance rule in Arabic: the gas object within two words of the verb.
 const GAS_ACTION_AR_RE = new RegExp(
-  `(?<![\\p{L}])${GAS_ACTION_AR}(?![\\p{L}])(?=[^.!?؟،؛\\n]*${GAS_OBJECT_AR})`,
+  `(?<![\\p{L}])${GAS_ACTION_AR}(?![\\p{L}])(?=\\s+(?:[^\\s.!?؟،؛]+\\s+){0,2}[وفبلك]?${GAS_OBJECT_AR})`,
   'gu',
 );
 

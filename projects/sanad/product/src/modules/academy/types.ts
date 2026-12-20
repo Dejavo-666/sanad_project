@@ -7,6 +7,8 @@ import type {
 } from '@/db/schema';
 import { diagramSpecSchema } from '@/lib/diagram-spec';
 import type { DiagramSpec } from '@/lib/diagram-spec';
+// Type-only import (erased at runtime), so types-practicals.ts may import values from this file.
+import type { PracticalTask } from './types-practicals';
 
 export type { DiagramSpec } from '@/lib/diagram-spec';
 
@@ -136,7 +138,7 @@ export type LessonContentPublic = Omit<LessonContent, 'quiz'> & {
   quiz: QuizQuestionPublic[];
 };
 
-const nonEmptyString = z.string().trim().min(1);
+export const nonEmptyString = z.string().trim().min(1);
 
 export const localizedTextSchema = z
   .object({
@@ -323,7 +325,7 @@ export const lessonContentSchema: z.ZodType<LessonContent> = z
   })
   .strict();
 
-const slugSchema = z
+export const slugSchema = z
   .string()
   .trim()
   .min(1)
@@ -676,85 +678,4 @@ export type CourseProgressResult = {
   bySlug: Record<string, CourseProgressModule>;
   finishedModules: string[];
   testedOutModules: string[];
-};
-
-export type PracticalLocalizedList = {
-  en: string[];
-  ar: string[];
-};
-
-export type PracticalTask = {
-  id: string;
-  field: string;
-  level: AcademyLevelNumber;
-  moduleSlug: string;
-  title: LocalizedText;
-  description: LocalizedText;
-  instructions: PracticalLocalizedList;
-  requiredPhotos: PracticalLocalizedList;
-  markingList: PracticalLocalizedList;
-};
-
-export const PRACTICAL_FIELDS = [
-  'automotive',
-  'plumbing',
-  'appliances',
-  'electrical',
-  'agriculture',
-] as const;
-
-export const practicalListSchema = z
-  .object({
-    en: z.array(nonEmptyString).min(1),
-    ar: z.array(nonEmptyString).min(1),
-  })
-  .strict();
-
-export const practicalTaskSchema = z
-  .object({
-    id: slugSchema,
-    field: z.enum(PRACTICAL_FIELDS),
-    level: z.union([z.literal(1), z.literal(2)]),
-    moduleSlug: slugSchema,
-    title: localizedTextSchema,
-    description: localizedTextSchema,
-    instructions: practicalListSchema,
-    requiredPhotos: practicalListSchema,
-    markingList: practicalListSchema,
-  })
-  .strict();
-
-export const practicalsFileSchema = z
-  .object({
-    version: z.number().int().min(1),
-    practicals: z.array(practicalTaskSchema).min(1),
-  })
-  .strict();
-
-export type PracticalsFile = z.infer<typeof practicalsFileSchema>;
-
-export type ModuleTestQuestionPublic = QuizQuestionPublic & {
-  lessonId: string;
-};
-
-export type ModuleTestResponse = {
-  testId: string;
-  questions: ModuleTestQuestionPublic[];
-};
-
-export type ModuleTestResult = {
-  testId: string;
-  score: number;
-  passed: boolean;
-  correctCount: number;
-  totalCount: number;
-  results: Array<{
-    questionId: string;
-    lessonId: string;
-    selectedDisplayIndex: number;
-    correctDisplayIndex: number;
-    correctAnswerText: string;
-    correct: boolean;
-    explanation: string;
-  }>;
 };
