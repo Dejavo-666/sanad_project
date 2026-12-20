@@ -111,7 +111,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 22-skills | 2 | cloud reviewer (Claude) | reviewer fix | 20 Dec 16:44 | 16:44 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 64-lesson-pictures | 2 | cloud reviewer (Claude) | reviewer fix | 20 Dec 17:44 | 17:44 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 64-lesson-pictures | 3 | cloud reviewer (Claude) | reviewer fix | 20 Dec 18:54 | 18:54 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
-| 24-global-search | 1 |  | worker |  |  |  | no Gemini | no Gemini | no Gemini | no Gemini | none | not finished |
+| 24-global-search | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 20 Dec 21:53 | 22:23 | 30 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 
 ## Totals per task
 
@@ -173,6 +173,7 @@ because use is counted against the plan's allowance instead.
 | 21-academy-full | 5 | 191,761,337 | 2,653,497 | 1.3536 |
 | 22-skills | 10 | 221,549,894 | 2,899,910 | 1.5427 |
 | 23-regional | 4 | 155,516,161 | 1,859,457 | 1.0199 |
+| 24-global-search | 7 | 191,881,432 | 2,329,304 | 1.3076 |
 | 29-fix-library | 8 | 168,835,703 | 2,546,423 | 1.2612 |
 | 64-lesson-pictures | 4 | 106,364,865 | 1,531,969 | 0.7880 |
 | 65-lesson-picture-slots | 5 | 37,055,029 | 1,428,277 | 0.4578 |

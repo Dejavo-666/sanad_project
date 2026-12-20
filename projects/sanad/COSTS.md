@@ -45,7 +45,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 22-skills | 17 | 221,270,919 | 1,060,975 | 1.54 | 3.09 | 568 | 147 | 26 | 26 | 105 | 18 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 22-skills+24-global-search | 2 | 5,500,000 | 31,000 | 0.00 | 0.00 | 31 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | 23-regional | 11 | 161,708,874 | 764,287 | 1.02 | 2.04 | 310 | 37 | 2116 | 21 | 74 | 3 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
-| 24-global-search | 7 | 186,554,986 | 793,616 | 1.21 | 2.43 | 293 | 45 | 1 | 0 | 0 | 0 | DeepSeek API, GitHub Actions (free, public repo) |
+| 24-global-search | 9 | 191,016,038 | 865,394 | 1.31 | 2.61 | 322 | 45 | 1 | 32 | 43 | 0 | DeepSeek API, GitHub Actions (free, public repo) |
 | 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 2.52 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 31-lessons-automotive-3-4 | 2 | 18,042,436 | 143,389 | 0.13 | 0.25 | 56 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit |
@@ -342,6 +342,8 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 24-global-search | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-20 20:00 UTC | 31 | 0.1 |  | 17635642 | 146401 | 0.1752 | DeepSeek API | 0.3503 | finished; checks FAILED |
 | 24-global-search | 1 | 1 | checks |  | 2026-12-20 20:31 UTC | 22 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
 | 24-global-search | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-20 20:54 UTC | 58 | 0.2 |  | 23069396 | 114661 | 0.1689 | DeepSeek API | 0.3378 | finished |
+| 24-global-search | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-20 21:53 UTC | 25 | 0.2 | 32 | 2638410 | 17595 | 0.0336 | DeepSeek API | 0.0673 | finished |
+| 24-global-search | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-20 22:19 UTC | 4 | 0.2 | 43 | 1822642 | 54183 | 0.0592 | DeepSeek API | 0.1184 | finished |
 | 24-global-search | 1 | 2 | checks |  | 2026-12-20 22:24 UTC | 23 | 0.3 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
 | 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~194 |  | ~250000 | ~6000 |  | Duet credit |  | CHANGES REQUIRED |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 0.1 |  | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
