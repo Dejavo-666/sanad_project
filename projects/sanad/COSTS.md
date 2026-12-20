@@ -32,6 +32,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 20-five-industries-opus-parts | 4 | 6,245,000 | 136,000 | 0.00 | 0.00 | 111 | Duet credit |
 | 21-academy-full | 13 | 198,073,514 | 966,823 | 1.35 | 2.71 | 377 | Claude (plan not recorded), DeepSeek API, Duet credit |
 | 21-word-list-fix | 3 | 5,905,000 | 126,000 | 0.00 | 0.00 | 88 | Duet credit |
+| 22-skills | 1 | 95,675,601 | 349,930 | 0.55 | 1.10 | 61 | DeepSeek API |
 | 22-skills+24-global-search | 2 | 5,500,000 | 31,000 | 0.00 | 0.00 | 31 | Duet credit |
 | 23-regional | 9 | 161,708,874 | 764,287 | 1.02 | 2.04 | 273 | Claude (plan not recorded), DeepSeek API, Duet credit |
 | 29-fix-library | 11 | 169,060,532 | 878,171 | 1.26 | 2.52 | 310 | DeepSeek API, Duet credit |
@@ -262,6 +263,7 @@ same tokens at the peak price, for comparison (DeepSeek charges half off-peak). 
 | 21-word-list-fix | 1 |  | Opus helper (fix + 2 review fixes) | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~75 | ~5500000 | ~110000 |  | Duet credit |  | word list fixed, merged |
 | 21-word-list-fix | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~4 | ~200000 | ~8000 |  | Duet credit |  | changes-required |
 | 21-word-list-fix | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-18 12:55 UTC (logged) | ~9 | ~205000 | ~8000 |  | Duet credit |  | changes-required, fixed |
+| 22-skills | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-20 07:47 UTC | 61 | 95675601 | 349930 | 0.5502 | DeepSeek API | 1.1004 | finished |
 | 22-skills+24-global-search |  |  | Opus brief sharpening | claude-opus-5-5 | 2026-12-20 04:15 UTC (logged) | ~25 | ~4500000 | ~25000 |  | Duet credit |  | builder notes added to both BRIEF.md files |
 | 22-skills+24-global-search |  |  | Opus brief recheck after 21/23 merged | claude-opus-5-5 | 2026-12-20 05:36 UTC (logged) | ~6 | ~1000000 | ~6000 |  | Duet credit |  | recheck notes added to both BRIEF.md files |
 | 23-regional | 1 |  | Opus reviewer | claude-opus-5-5 |  | 45 | ~650000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
