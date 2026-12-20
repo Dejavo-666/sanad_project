@@ -72,10 +72,15 @@ If no task is free, stop and write nothing.
    stop and call a professional. The Arabic is a faithful, natural translation of the English, not a summary.
 3. Every outside link must open the right page: open it and check. If you cannot check a link, leave it out and
    say so in the report. Never link a home page or a search page.
-4. After your round, other lanes check your work: the lesson tester on GitHub answers the quizzes blind and checks
+4. **Quizzes** (the owner's rule, 20 December 2026): follow the brief's "Quiz rule" exactly. The reviews of lessons
+   31 and 33 rewrote most wrong options because they were jokes or unrelated parts. Every wrong option is a mistake a
+   real beginner might make about the same part or symptom, as long and serious as the right answer; the right
+   answer is taught in the lesson and uses at least three positions per lesson. Before you push, read each question
+   with only its options: if you can pick the answer without the lesson, rewrite the options.
+5. After your round, other lanes check your work: the lesson tester on GitHub answers the quizzes blind and checks
    facts, safety wording, the Arabic and every link online, and then one Opus review fixes or approves. Write so
    that a careful reader finds nothing to report.
-5. Quick check: `bash scripts/agent-quick-check.sh lessons <field> --levels <levels>` (the field and levels of your
+6. Quick check: `bash scripts/agent-quick-check.sh lessons <field> --levels <levels>` (the field and levels of your
    task, for example `automotive --levels 3-4`).
 
 ## Content lane (from task 25 on)

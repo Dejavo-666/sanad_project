@@ -5,6 +5,25 @@ Depends on: 59-lesson-kit, 62-lesson-media
 ## Goal
 Every lesson of Sewing & Textiles at level 1 and 2 is written in English and Arabic as data files, passes the content checks, and is ready for review. This task also writes the whole syllabus of the field.
 
+## Quiz rule (the owner's decision, 20 December 2026; read it first, check it last)
+
+The Opus reviews of lessons 31 and 33 had to rewrite most wrong quiz options (212 in task 33 alone): they were jokes,
+unrelated parts or impossible effects, so anyone could pass without reading. For every question:
+- each wrong option is a mistake or belief a real beginner could plausibly hold about the same part, symptom or step
+  the question asks about, written as seriously as the right answer; never a joke, an unrelated part or an absurd effect;
+- the right answer is taught in the lesson text, and cannot be picked from the wording of the options alone;
+- all options have about the same length, detail and style; in no lesson is the right answer the longest, or the
+  shortest, in 3 or more of its questions;
+- the right answers use at least three different positions in each lesson, with no fixed pattern (not 1,3,1,3,1);
+- the Arabic options say the same as the English, in the same order, with the answer at the same position.
+
+Bad (clutch spongy and low, reverse crunches; which cause first?): "An overfilled windscreen washer reservoir beneath
+the front wing", "A dry outer CV joint clicking softly during tight parking manoeuvres".
+Good (same question, after the review): "A worn friction disc that no longer grips the flywheel", "Low gearbox oil
+leaving the synchro rings too dry", right answer "Air or a leak in the clutch master or slave cylinder".
+Bad: "the fan cools LPG into pools", "two photos double the warranty". Good wrong options name the same system and a
+belief people really hold.
+
 ## Files
 `content/academy/syllabus/sewing.json`, `content/academy/lessons/sewing/<slug>.en.json` and `.ar.json` for every lesson of level 1 and 2 in that syllabus. Nothing else: no code, no other field, no other level.
 
@@ -16,15 +35,6 @@ Every lesson of Sewing & Textiles at level 1 and 2 is written in English and Ara
 5. Arabic: modern standard Arabic written naturally, not word for word, with the same structure, answers and `objectiveBlocks`; original terms in `terms`.
 6. Before finishing, read every file against the checks in task 59's `content-checks.ts`, which the supervisor runs. List in your report any lesson you are unsure of and why.
 
-## Quiz rule (added after the first lesson review)
-
-The first lesson review found quizzes that could be passed without reading the lesson: the right answer was almost always the longest option, and the wrong options were jokes. For every question:
-- each wrong option is a mistake a real beginner could make or a belief they could hold, written as seriously as the right one;
-- all options have about the same length and detail; the right answer must not be the longest in most questions of a lesson;
-- nothing absurd or funny ("glass gas pipes", "turns water hot");
-- the English and Arabic options mean the same and the right answer has the same position in both.
-Before finishing, check each lesson's quiz: someone who has not read the lesson must not be able to pick the right answers from the wording alone.
-
 ## Interfaces
 Uses the lesson format, folders and checks from task 59. Later tasks rely only on the files existing and passing the checks.
 
@@ -32,6 +42,7 @@ Uses the lesson format, folders and checks from task 59. Later tasks rely only o
 - The standard check passes, including the content test, with no failure in this field.
 - `npx tsx scripts/academy/check.ts sewing` shows every lesson of level 1 and 2 present in both languages and no failures.
 - The supervisor reviews by the plan's rule: the whole syllabus; every flagged lesson; 1 in 3 lessons in dangerous modules and 1 in 6 elsewhere (the sample printed by the script); 2 Arabic lessons against the English; answering each quiz read without the key first.
+- Every quiz meets the quiz rule above: read each question with only its options and confirm you cannot pick the answer without the lesson; count the right answer's positions and how often it is the longest or shortest option.
 
 ## Pictures (the picture rule, owner's decision 15 December 2026)
 Every lesson has 2 to 6 picture slots in all, in the format of task 62: `image` blocks and `pictures` on `steps` and `order` blocks, each with a `brief` (20-300 characters) and `alt` text (5-150 characters), in English and Arabic at exactly the same places. Every `steps` or `order` block with 3 or more items gets at least one step picture. Never write `uploadId` or `credit`: the pictures themselves are added later by the administrator or by the AI picture task, and the content checks reject a lesson file that has them. A picture is planned where seeing it helps more than words: how a part looks and where it is, a hand position or tool in use, the right and wrong way side by side, what "done" looks like. The brief says exactly what is visible, from which angle, and what to point out (for example "close view of a sink trap under a basin, the slip nut being loosened by hand, a bucket placed underneath"). It never asks for text, numbers, measurements, brands or logos inside the picture, always shows correct protective equipment when the step needs it, and never shows a dangerous action as if it were correct. Briefs are written in each language naturally; both describe the same picture.

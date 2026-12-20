@@ -97,6 +97,13 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
    list, but never write "ask an adult" or treat an ordinary owner's task (resetting a tripped breaker, closing a stop
    valve, checking tyre pressure) as off-limits. Too much caution is a mistake too. [21]
 
+## Lesson quizzes (the owner's rule, 20 December 2026)
+30. **Quizzes you can pass without reading.** Every wrong option is a mistake a real beginner might make about the same
+   part, symptom or step, as long and serious as the right answer: never a joke, an unrelated part or an impossible
+   effect ("an overfilled washer reservoir" for a spongy clutch). The right answer is taught in the lesson, is not
+   the longest or shortest in 3 or more questions of a lesson, and sits in at least three positions per lesson;
+   Arabic options match the English. [31, 33]
+
 ## Added by reviews
 - Arabic words ending in ة change it to ت before an attached pronoun (مساعدة, مساعدته, مساعدتك): matching the bare word plus a suffix misses them. Normalise with the shared `normalizeSafetyText` and list the ت-forms with every pronoun (ك ه ها هم هن كم كما كن ي نا), with tests for each. [18]
 - An Arabic phrase check that starts at a word (لا, لم) misses it when ف or و is attached in front (فلا، ولا): allow the attached conjunction before the first word, with a test. [18]
