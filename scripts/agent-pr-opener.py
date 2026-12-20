@@ -2,7 +2,8 @@
 """Agent PR opener (the owner's request of 20 December 2026: "Find a way to automate").
 
 The remote Gemini agent (Antigravity) works in its own fork and cannot open pull requests on Sanad (GitHub answers
-403). This script runs on Sanad's GitHub (agent-pr-opener.yml, every 30 minutes) and:
+403). This script runs on Sanad's GitHub (agent-pr-opener.yml, every 10 minutes, and keeps watching a branch that is
+still being written, see WATCH_MINUTES) and:
 
 1. opens the missing pull request for every finished agent/<task> branch in the agent's fork, and every finished
    agent/pictures-<YYYYMMDD>-<n> branch (the pictures lane, task 64 Part B). Finished means: the branch is ahead of
@@ -36,11 +37,36 @@ READ_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 PR_TOKEN = os.environ.get("AGENT_PR_TOKEN", "")
 QUIET = int(os.environ.get("QUIET_MINUTES") or 15)
 DRY = os.environ.get("DRY_RUN") == "1"
+# Watching (owner's ask of 20 Dec 2026, "Check the opener"): GitHub skipped most timed runs (2 of about 20 since
+# noon), so lesson 34 waited 2 hours for its pull request. While a branch is claimed or still being written, the run
+# keeps watching it (a look every WATCH_EVERY minutes, up to WATCH_MINUTES), then starts itself again, at most
+# WATCH_ROUNDS times in a row; after that the timed runs carry on.
+WATCH_MINUTES = int(os.environ.get("WATCH_MINUTES") or 0)
+WATCH_EVERY = int(os.environ.get("WATCH_EVERY") or 5)
+WATCH_ROUND = int(os.environ.get("WATCH_ROUND") or 0) if (os.environ.get("WATCH_ROUND") or "0").isdigit() else 0
+WATCH_ROUNDS = int(os.environ.get("WATCH_ROUNDS") or 6)
+WATCH_STALE_HOURS = 6   # a branch whose newest commit is older than this is not being written: no watching for it
 PROJECT = "projects/sanad"
 BRANCH_RE = re.compile(r"agent/([0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*)")
 PICTURES_RE = re.compile(r"agent/pictures-([0-9]{4})([0-9]{2})([0-9]{2})-([1-9][0-9]{0,2})")
 NOW = datetime.now(timezone.utc)
+START = NOW
 notes = []
+pending = []                                               # branches still being written: worth watching
+
+
+def minutes_since(commit):
+    """Minutes since a commit object of the compare API was committed (0 when unknown)."""
+    last = (((commit or {}).get("commit") or {}).get("committer") or {}).get("date")
+    try:
+        return (NOW - datetime.fromisoformat(last.replace("Z", "+00:00"))).total_seconds() / 60
+    except (AttributeError, ValueError):
+        return 0
+
+
+def watch(name, age):
+    if age < WATCH_STALE_HOURS * 60:
+        pending.append(name)
 
 
 def say(line):
@@ -151,14 +177,12 @@ def open_missing(all_prs):
             continue
         if not cmp.get("ahead_by"):
             say(f"- {name}: claimed, no work pushed yet.")
+            watch(name, minutes_since(cmp.get("merge_base_commit")))
             continue
-        last = (((cmp.get("commits") or [{}])[-1].get("commit") or {}).get("committer") or {}).get("date")
-        try:
-            age = (NOW - datetime.fromisoformat(last.replace("Z", "+00:00"))).total_seconds() / 60
-        except (AttributeError, ValueError):
-            age = 0
+        age = minutes_since((cmp.get("commits") or [{}])[-1])
         if age < QUIET:
             say(f"- {name}: last push {int(age)} minutes ago; waiting until it has been quiet for {QUIET} minutes.")
+            watch(name, age)
             continue
         q = urllib.parse.quote(name, safe="")
         code, listing = call("GET", f"repos/{FORK}/contents/{PROJECT}/agent-runs?ref={q}")
@@ -173,6 +197,7 @@ def open_missing(all_prs):
                 logs.append((int(lm.group(1)), f["name"]))
         if not logs:
             say(f"- {name}: no new run log for {task} yet; not finished.")
+            watch(name, age)
             continue
         n, logname = max(logs)
         code, text = call("GET", f"repos/{FORK}/contents/{PROJECT}/agent-runs/{logname}?ref={q}", raw=True)
@@ -238,17 +263,43 @@ def start_checks():
             dispatch("agent-lesson-tester.yml", num)
 
 
+def restart_self():
+    """Start this workflow again (workflow_dispatch works with GITHUB_TOKEN), one watch round further."""
+    if DRY:
+        say(f"Would start the opener again to keep watching (round {WATCH_ROUND + 1}, dry run).")
+        return
+    code, d = call("POST", f"repos/{REPO}/actions/workflows/agent-pr-opener.yml/dispatches",
+                   body={"ref": "main", "inputs": {"watch_round": str(WATCH_ROUND + 1)}})
+    say(f"Started the opener again to keep watching (round {WATCH_ROUND + 1} of {WATCH_ROUNDS})." if code == 204 else
+        f"Could not start the opener again ({code}: {d.get('message')}); the timed runs carry on.")
+
+
 def main():
-    say(f"Agent PR opener, {NOW:%Y-%m-%d %H:%M} UTC, fork {FORK}{' (dry run)' if DRY else ''}.")
-    say("Branches in the fork:")
-    open_missing(pages(f"repos/{REPO}/pulls?state=all", limit=10))
-    say("Open agent pull requests:")
-    start_checks()
+    global NOW
+    say(f"Agent PR opener, {NOW:%Y-%m-%d %H:%M} UTC, fork {FORK}{' (dry run)' if DRY else ''}"
+        f"{f', watch round {WATCH_ROUND}' if WATCH_ROUND else ''}.")
+    while True:
+        pending.clear()
+        say("Branches in the fork:")
+        open_missing(pages(f"repos/{REPO}/pulls?state=all", limit=10))
+        say("Open agent pull requests:")
+        start_checks()
+        used = (datetime.now(timezone.utc) - START).total_seconds() / 60
+        if not pending or DRY or used + WATCH_EVERY > WATCH_MINUTES:
+            break
+        say(f"Still being written: {', '.join(pending)}. Looking again in {WATCH_EVERY} minutes.")
+        time.sleep(WATCH_EVERY * 60)
+        NOW = datetime.now(timezone.utc)
+        say(f"Look at {NOW:%H:%M} UTC:")
+    if pending and WATCH_MINUTES and not DRY:
+        if WATCH_ROUND < WATCH_ROUNDS:
+            restart_self()
+        else:
+            say(f"Watched {WATCH_ROUNDS} rounds in a row; the timed runs carry on.")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a") as f:
             f.write("\n".join(notes) + "\n")
-
 
 if __name__ == "__main__":
     sys.exit(main())

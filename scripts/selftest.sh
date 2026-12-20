@@ -333,6 +333,8 @@ ok "OLD-LOOP: the task keeps 2 worker attempts and no tester fix" 'grep -qx ESCA
 # The change-log check of the remote Gemini agent's pull requests (its own throwaway repository).
 ok "change log: scripts/change-log-check.test.sh passes" 'bash scripts/change-log-check.test.sh > "$T/clc.out" 2>&1 || { cat "$T/clc.out" >&2; false; }'
 # The agent's pictures lane (task 64 Part B): the converter, slot hashes like pictures.ts, the opener, the quick check.
+# The Agent PR opener keeps watching a branch that is still being written (GitHub skips many timed runs).
+ok "agent PR opener: scripts/agent-pr-opener.test.sh passes" 'bash scripts/agent-pr-opener.test.sh > "$T/apo.out" 2>&1 || { cat "$T/apo.out" >&2; false; }'
 ok "pictures lane: scripts/agent-pictures.test.sh passes" 'SANAD_PRODUCT_DIR="$SRC/projects/sanad/product" bash scripts/agent-pictures.test.sh > "$T/apt.out" 2>&1 || { cat "$T/apt.out" >&2; false; }'
 no "pictures lane: no task may be named pictures-..." '$W task demo pictures-20261221-1'
 ok "pictures lane: the change log and the lesson tester know the lane, the tester refuses it" 'grep -q "agent/pictures-\[0-9\]{8}" .github/workflows/agent-pr-log.yml && grep -q "not ref.startswith(\"agent/pictures-\")" .github/workflows/agent-lesson-tester.yml'

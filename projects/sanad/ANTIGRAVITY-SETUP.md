@@ -15,7 +15,7 @@ pictures (task 64), in the runs that would otherwise find no lesson work: see "L
 3. It works on a branch named `agent/<task>` (or `agent/<task>-content`), runs only the quick check
    (`scripts/agent-quick-check.sh`), writes a run log, and pushes the branch to its fork. It cannot open a pull
    request on Sanad (GitHub answers 403), so Sanad's GitHub opens it: "Agent PR opener"
-   (`.github/workflows/agent-pr-opener.yml`, every 30 minutes) opens the pull request for each finished branch (new
+   (`.github/workflows/agent-pr-opener.yml`, every 10 minutes) opens the pull request for each finished branch (new
    work, a new run log, no push for 15 minutes, never had a pull request) with the owner's token, then starts the
    checks below. It never checks out or runs anything from the fork; it reads it through GitHub's API as data.
 4. Every run log lists each file it added, changed or deleted, with what changed and why:
@@ -69,8 +69,12 @@ check; the long browser tests run on GitHub.
   pull request's own copy of its workflow file, and only the first (which always uses main's copy) proves the
   branch did not change it. The Opus review checks both.
 - "Agent change log" reads the pull request without signing in, which works while the repository is public.
-- The opener runs on a schedule; GitHub can start scheduled runs some minutes late, and pauses scheduled workflows of
-  a public repository after 60 days with no commits (not a risk while the project is active).
+- The opener runs on a schedule; GitHub starts scheduled runs late or skips them (on 20 Dec 2026 only 2 of about 20
+  ran, so lesson 34 waited 2 hours), and pauses scheduled workflows of a public repository after 60 days with no
+  commits (not a risk while the project is active). So it runs every 10 minutes, and while a fork branch is claimed
+  or still being written (newest commit under 6 hours old) one run keeps watching it, a look every 5 minutes for up
+  to 45 minutes, then starts itself again, at most 6 times in a row. A finished branch then gets its pull request
+  within minutes of its 15 quiet minutes. To start it at once: Actions > Agent PR opener > Run workflow.
 - Never name a task so that it ends in `-content`: the branch name `agent/<task>-content` means the content lane.
   Never name one so that it starts with `pictures-` either (`agent/pictures-...` is the pictures lane; `wf.sh task`
   refuses such a name).
@@ -86,7 +90,7 @@ The flow for an agent lesson: Gemini writes it, the DeepSeek lesson tester check
   lessons the pull request changed (main's other lessons are there for context), answers the quizzes blind, checks
   facts and links online (does the link open the right page, not a home page), and writes `FINDINGS.md` and draft
   edits. It runs no command and writes no lesson.
-- When: once per pull request, started by "Agent PR opener" (within about 30 minutes of the pull request opening,
+- When: once per pull request, started by "Agent PR opener" (within minutes of the pull request opening,
   also for one opened by hand). GitHub blocks `pull_request_target` in public repositories by default since 2
   December 2026, so nothing starts it on the pull request's own events. A later push to the branch, such as the
   Opus fix, does not start it again. By hand, for a pull request that was open
