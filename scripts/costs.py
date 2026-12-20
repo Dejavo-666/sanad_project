@@ -15,6 +15,14 @@ Where the numbers come from:
   at the end of REVIEW.md (reviewer) or in the fix commit's message (fixer, copied into the round's RUN.log), and
   any line added by hand to <project>/CLAUDE-RUNS.csv (same columns as COSTS.csv; `wf.sh cost` adds one).
 - Gemini rounds on the owner's computer: time only; Gemini shows % of the plan, not tokens (see USAGE.md).
+- Running time and queue wait of each step (the owner's request of 20 December 2026), column queue_min:
+  GitHub jobs (worker, tester, checks) come from the Actions API (created_at = queued once the jobs it needs ended,
+  started_at, completed_at), kept in <project>/GITHUB-JOBS.csv so a rebuild without --fetch (or without gh) keeps them.
+  The checks job (whole suite plus all browser tests) gets a row of its own, role "checks". Opus reviewer and fixer
+  waits come from git history on main: from the round's REVIEW-REQUEST.md (reviewer) or the earlier round's REVIEW.md
+  (fixer) to the run's start. The start is started= on the Run usage line when given, else its end (the commit that
+  added REVIEW.md, or the fix round's RUN.log) minus its minutes, an estimate shown with ~. In a shallow clone, or
+  with no minutes and no started=, an Opus wait is left empty.
 
 tokens_in = fresh input + cached input; tokens_out = output + reasoning. cost_usd is what the provider charged;
 a plan that reports no price (OpenCode Go, Gemini, Claude plan, Duet credit) leaves it empty and names the plan in
@@ -22,14 +30,17 @@ paid_by. list_price_usd is what a DeepSeek run would cost at DeepSeek's own list
 """
 import csv
 import io
+import json
+import os
 import re
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 COLS = ["task", "round", "attempt", "role", "model", "started", "minutes", "tokens_in", "tokens_out",
-        "cache_read", "cost_usd", "paid_by", "list_price_usd", "result", "source"]
+        "cache_read", "cost_usd", "paid_by", "list_price_usd", "result", "source", "queue_min"]
+JOB_COLS = ["run_id", "branch", "job", "created", "started", "completed", "result"]
 
 # DeepSeek list prices per 1M tokens (api-docs.deepseek.com pricing, checked 17 Dec 2026): input cache miss, cache hit, output.
 PRICES = {"flash": (0.30, 0.006, 1.20), "pro": (1.32, 0.044, 3.96)}
@@ -140,7 +151,7 @@ def parse_log(text, task, rnd, source):
 
 def fill_claude(row, u):
     row["model"] = u.get("model", row["model"])
-    for k in ("tokens_in", "tokens_out", "minutes", "paid_by", "cost_usd", "result"):
+    for k in ("tokens_in", "tokens_out", "minutes", "paid_by", "cost_usd", "result", "started"):
         if u.get(k):
             row[k] = u[k]
 
@@ -175,6 +186,150 @@ def running_history(repo, project, task, rnd):
     ref = best[1].replace("refs/heads/", "")
     subprocess.run(["git", "fetch", "-q", "origin", ref], cwd=repo, capture_output=True)
     return git("show", "FETCH_HEAD:.handoff/HISTORY.md", cwd=repo)
+
+
+def iso(t):
+    try:
+        return datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def utc_minute(text):
+    """A row's "YYYY-MM-DD HH:MM UTC" start, or None (PC time, "(logged)" and estimates are not starts)."""
+    m = re.fullmatch(r"(\d{4}-\d\d-\d\d \d\d:\d\d) UTC", (text or "").strip())
+    return datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc) if m else None
+
+
+def gh_json(path):
+    r = subprocess.run(["gh", "api", path], capture_output=True, text=True, errors="replace")
+    if r.returncode:
+        raise RuntimeError(r.stderr.strip()[:200])
+    return json.loads(r.stdout)
+
+
+def repo_slug(repo):
+    if os.environ.get("GITHUB_REPOSITORY"):
+        return os.environ["GITHUB_REPOSITORY"]
+    m = re.search(r"github\.com[:/]([^/]+/[^/]+?)(?:\.git)?/?$", git("remote", "get-url", "origin", cwd=repo).strip())
+    return m.group(1) if m else ""
+
+
+def github_jobs(pdir, repo, fetch):
+    """Times of every job of the OpenCode round workflow, from GITHUB-JOBS.csv, refreshed from the API with --fetch."""
+    path = pdir / "GITHUB-JOBS.csv"
+    runs = {}
+    if path.exists():
+        with path.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                runs.setdefault(r["run_id"], []).append({c: r.get(c) or "" for c in JOB_COLS})
+    if fetch:
+        try:
+            slug, page, listed = repo_slug(repo), 1, []
+            while slug:
+                d = gh_json(f"repos/{slug}/actions/workflows/opencode-round.yml/runs?per_page=100&page={page}")
+                listed += d.get("workflow_runs", [])
+                if len(d.get("workflow_runs", [])) < 100:
+                    break
+                page += 1
+            for run in listed:
+                rid = str(run["id"])
+                if f"cloud/{pdir.name}/" not in (run.get("head_branch") or ""):
+                    continue
+                if any(j["job"] == "(run)" and j["completed"] for j in runs.get(rid, [])):
+                    continue  # finished and already read
+                jobs = gh_json(f"repos/{slug}/actions/runs/{rid}/jobs?per_page=100").get("jobs", [])
+                rows = [dict(run_id=rid, branch=run["head_branch"], job=j["name"], created=j.get("created_at") or "",
+                             started=j.get("started_at") or "", completed=j.get("completed_at") or "",
+                             result=j.get("conclusion") or j.get("status") or "") for j in jobs]
+                done = run.get("status") == "completed"
+                rows.append(dict(run_id=rid, branch=run["head_branch"], job="(run)", created=run.get("created_at") or "",
+                                 started=run.get("run_started_at") or "", completed=(run.get("updated_at") or "") if done else "",
+                                 result=run.get("conclusion") or run.get("status") or ""))
+                runs[rid] = rows
+            buf = io.StringIO()
+            w = csv.DictWriter(buf, JOB_COLS, lineterminator="\n")
+            w.writeheader()
+            for rid in sorted(runs, key=int):
+                w.writerows(runs[rid])
+            path.write_text(buf.getvalue(), encoding="utf-8")
+        except (RuntimeError, OSError, ValueError, KeyError) as e:
+            print(f"GitHub job times not refreshed ({e}); using {path.name} as it is.", file=sys.stderr)
+    jobs = []
+    for rows in runs.values():
+        for j in rows:
+            m = re.fullmatch(rf"cloud/{re.escape(pdir.name)}/([^/]+)/r(\d+)(?:-a(\d+)(f?))?/start", j["branch"])
+            if not m or j["job"] == "(run)" or j["result"] == "skipped":
+                continue
+            att = m.group(3) or "1"
+            j = dict(j, task=m.group(1), round=m.group(2), attempt=att + (" (fresh pass)" if m.group(4) else ""),
+                     t_created=iso(j["created"]), t_started=iso(j["started"]), t_completed=iso(j["completed"]))
+            if j["t_started"] and j["t_created"]:
+                j["queue_min"] = f'{max(0.0, (j["t_started"] - j["t_created"]).total_seconds()) / 60:.1f}'
+                jobs.append(j)
+    return jobs
+
+
+def add_job_times(rows, jobs, tasks):
+    """Queue wait for worker and tester rows; a row for every checks job.
+
+    A run is matched to the job of its task and round that started last before it (setup takes a few minutes). The
+    attempt is not compared: the last attempt's lines in a RUN.log follow the earlier attempt's heading, so they carry
+    its number; a matched row takes the attempt of its GitHub branch, which is the right one."""
+    used = set()
+    for r in rows:
+        name = "worker" if r["role"].startswith("worker") else "tester" if r["role"] in ("tester", "fresh tester") else ""
+        start = utc_minute(r["started"])
+        if not name or not start:
+            continue
+        cands = [j for j in jobs if j["job"] == name and id(j) not in used and (j["task"], j["round"])
+                 == (r["task"], r["round"]) and start - timedelta(minutes=30) <= j["t_started"] <= start + timedelta(minutes=2)]
+        if cands:
+            j = max(cands, key=lambda j: j["t_started"])
+            used.add(id(j))
+            r["queue_min"], r["attempt"] = j["queue_min"], j["attempt"]
+    for j in jobs:
+        if j["job"] != "checks" or j["task"] not in tasks:
+            continue
+        row = dict.fromkeys(COLS, "")
+        row.update(task=j["task"], round=j["round"], attempt=j["attempt"], role="checks",
+                   started=j["t_started"].strftime("%Y-%m-%d %H:%M UTC"), queue_min=j["queue_min"],
+                   paid_by="GitHub Actions (free, public repo)", source="GitHub Actions API",
+                   result=f'checks {j["result"]}' if j["t_completed"] else "running",
+                   minutes=str(int((j["t_completed"] - j["t_started"]).total_seconds() // 60)) if j["t_completed"] else "")
+        rows.append(row)
+
+
+def added_at(repo, path):
+    """When the newest commit that added this file was made (None in a shallow clone or for a missing file)."""
+    out = git("log", "-1", "--diff-filter=A", "--format=%ct", "--", str(path), cwd=repo).strip()
+    return datetime.fromtimestamp(int(out), timezone.utc) if out.isdigit() else None
+
+
+def add_claude_waits(rows, pdir, repo):
+    """Queue wait of Opus reviews and fixes, from git history on main."""
+    if git("rev-parse", "--is-shallow-repository", cwd=repo).strip() != "false":
+        return
+    for r in rows:
+        if r["role"] not in ("Opus reviewer", "Opus fixer") or not r["round"].isdigit():
+            continue
+        rdir = pdir / "tasks" / r["task"] / f'round-{r["round"]}'
+        if r["role"] == "Opus reviewer":
+            ready, end = added_at(repo, rdir / "REVIEW-REQUEST.md"), added_at(repo, rdir / "REVIEW.md")
+        else:
+            m = re.search(r"fix of round (\d+)", r["result"])
+            prev = m.group(1) if m else str(int(r["round"]) - 1)
+            ready, end = added_at(repo, rdir.parent / f"round-{prev}" / "REVIEW.md"), added_at(repo, rdir / "RUN.log")
+        start, est = utc_minute(r["started"]), ""
+        if not start and end:
+            try:
+                mins = float(str(r["minutes"]).replace("~", ""))
+            except ValueError:
+                continue
+            start, est = end - timedelta(minutes=mins), "~"
+        # An estimated start before the round was ready means the reported minutes ran long: it began at once (~0).
+        if ready and start and (est or start >= ready - timedelta(minutes=1)):
+            r["queue_min"] = f"{est}{max(0.0, (start - ready).total_seconds()) / 60:.0f}"
 
 
 def main():
@@ -214,6 +369,8 @@ def main():
                     same[0]["source"] += " + CLAUDE-RUNS.csv"
                 else:
                     rows.append(r | {"source": r["source"] or "CLAUDE-RUNS.csv"})
+    add_job_times(rows, github_jobs(pdir, repo, fetch), {p.name for p in (pdir / "tasks").iterdir() if p.is_dir()})
+    add_claude_waits(rows, pdir, repo)
     # Empty restarts (a run that stopped at once, 0 tokens) add nothing but noise: keep them, they show stalls.
     rows.sort(key=lambda r: (r["task"], int(r["round"] or 0), r["started"]))
 
@@ -233,24 +390,34 @@ def main():
            "Made by `scripts/costs.py` (see its top for where each number comes from); the data is in `COSTS.csv`.",
            "Tokens in = fresh + cached input; tokens out = output + reasoning. \"Cost\" is what the provider charged;",
            "plans that show no price leave it empty and name the plan. \"List price\" is the DeepSeek list price of the",
-           "same tokens at the peak price, for comparison (DeepSeek charges half off-peak). Times: GitHub runs in UTC.", "", "## Totals per task", "",
-           "| Task | Runs | Tokens in | Tokens out | Cost charged ($) | DeepSeek list price ($) | Minutes | Paid by |",
-           "|---|---|---|---|---|---|---|---|"]
+           "same tokens at the peak price, for comparison (DeepSeek charges half off-peak). Times: GitHub runs in UTC.",
+           "\"Min\" is a step's running time; \"Wait\" is how long it waited before it started: for GitHub jobs, from being",
+           "queued (once the jobs it needs ended) to starting; for Opus reviews and fixes, from the round being ready (review",
+           "request, or the review asking for changes) to the start, ~ when the start is worked out from the end and minutes.",
+           "Empty where it cannot be measured (rounds on the owner's computer, Opus runs with no minutes). The \"checks\" rows",
+           "are the full checks job on GitHub (whole suite plus all browser tests).", "", "## Totals per task", "",
+           "| Task | Runs | Tokens in | Tokens out | Cost charged ($) | DeepSeek list price ($) | Minutes | Checks minutes "
+           "| Queue wait (min) | Paid by |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
     tasks = {}
     for r in rows:
-        t = tasks.setdefault(r["task"], [0, 0, 0, 0.0, 0.0, 0, set()])
+        t = tasks.setdefault(r["task"], [0, 0, 0, 0.0, 0.0, 0, set(), 0, 0.0])
         t[0] += 1; t[1] += int(num(r["tokens_in"])); t[2] += int(num(r["tokens_out"]))
         t[3] += num(r["cost_usd"]); t[4] += num(r["list_price_usd"]); t[5] += int(num(r["minutes"]))
+        if r["role"] == "checks":
+            t[7] += int(num(r["minutes"]))
+        t[8] += num(r["queue_min"])
         if r["paid_by"]:
             t[6].add(r["paid_by"])
     for task, t in tasks.items():
-        out.append(f"| {task} | {t[0]} | {t[1]:,} | {t[2]:,} | {t[3]:.2f} | {t[4]:.2f} | {t[5]} | {', '.join(sorted(t[6]))} |")
+        out.append(f"| {task} | {t[0]} | {t[1]:,} | {t[2]:,} | {t[3]:.2f} | {t[4]:.2f} | {t[5]} | {t[7]} | {t[8]:.0f} "
+                   f"| {', '.join(sorted(t[6]))} |")
     out += ["", "## Every run", "",
-            "| Task | Round | Attempt | Role | Model | Started | Min | Tokens in | Tokens out | Cost ($) | Paid by "
-            "| List price ($) | Result |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            "| Task | Round | Attempt | Role | Model | Started | Min | Wait (min) | Tokens in | Tokens out | Cost ($) | Paid by "
+            "| List price ($) | Result |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         out.append(f'| {r["task"]} | {r["round"]} | {r["attempt"]} | {r["role"]} | {r["model"]} | {r["started"]} | '
-                   f'{r["minutes"]} | {r["tokens_in"]} | {r["tokens_out"]} | {r["cost_usd"]} | {r["paid_by"]} | '
+                   f'{r["minutes"]} | {r["queue_min"]} | {r["tokens_in"]} | {r["tokens_out"]} | {r["cost_usd"]} | {r["paid_by"]} | '
                    f'{r["list_price_usd"]} | {r["result"]} |')
     (pdir / "COSTS.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Costs: {len(rows)} runs written to {pdir.name}/COSTS.csv and COSTS.md")

@@ -1,5 +1,5 @@
 # Rebuilds the cost log (projects/<p>/COSTS.csv and COSTS.md: model, tokens, cost, time and result of every run,
-# the owner's request of 17 December 2026) after every attempt of the GitHub loop, so a running task's costs show up
+# the owner's request of 17 December 2026; running time and queue wait of every step, 20 December 2026) after every attempt of the GitHub loop, so a running task's costs show up
 # before its round ends. Started by the OpenCode round workflow (its own pushes start no workflow), or by hand.
 name: Costs
 run-name: Costs ${{ inputs.project || 'sanad' }}
@@ -24,13 +24,15 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      actions: read  # job times and queue waits of the OpenCode rounds (the owner's request of 20 December 2026)
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 1
+          fetch-depth: 0  # history on main gives the Opus reviews' and fixes' waits
       - name: Rebuild and push
         env:
+          GH_TOKEN: ${{ github.token }}
           IN_PROJECT: ${{ inputs.project }}
         run: |
           p="${IN_PROJECT:-sanad}"
@@ -39,7 +41,7 @@ jobs:
           for i in 1 2 3 4 5; do
             git pull -q --no-rebase origin main
             python3 -I scripts/costs.py "projects/$p" --fetch
-            git add -- "projects/$p/COSTS.csv" "projects/$p/COSTS.md"
+            git add -- "projects/$p/COSTS.csv" "projects/$p/COSTS.md" "projects/$p/GITHUB-JOBS.csv"
             git diff --cached --quiet && { echo "No change."; exit 0; }
             git commit -q -m "[$p] cost of every run rebuilt"
             git push -q origin HEAD:main && { echo "Pushed."; exit 0; }

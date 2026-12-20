@@ -918,7 +918,7 @@ cmd_gh-records() {
     # Each step is its own run of wf.sh, so one task's error does not stop the others.
     while [ "$n" -lt 4 ] && gh_step "$t"; do n=$((n + 1)); done
   done
-  set_paths "$P"; lock; cost_note --fetch; git add -- "$PDIR/COSTS.csv" "$PDIR/COSTS.md" 2>/dev/null
+  set_paths "$P"; lock; cost_note --fetch; git add -- "$PDIR/COSTS.csv" "$PDIR/COSTS.md" "$PDIR/GITHUB-JOBS.csv" 2>/dev/null
   git diff --cached --quiet -- "$PDIR" || git commit -q -m "[$P] cost of every run rebuilt" -- "$PDIR"
   push_main; unlock
 }
