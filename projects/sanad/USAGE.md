@@ -106,9 +106,9 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 21-academy-full | 4 | cloud reviewer (Claude) | reviewer fix | 20 Dec 04:41 | 04:41 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 23-regional | 2 | cloud reviewer (Claude) | reviewer fix | 20 Dec 04:48 | 04:48 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 23-regional | 3 | cloud reviewer (Claude) | reviewer fix | 20 Dec 05:21 | 05:21 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
-| 22-skills | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 20 Dec 15:13 | 15:49 | 36 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 22-skills | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 20 Dec 15:13 | 15:49 | 36 | no Gemini | no Gemini | no Gemini | no Gemini | 64 r1 | ok |
+| 64-lesson-pictures | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 20 Dec 15:40 | 16:09 | 29 | no Gemini | no Gemini | no Gemini | no Gemini | 22 r1 | ok |
 | 22-skills | 2 | cloud reviewer (Claude) | reviewer fix | 20 Dec 16:44 | 16:44 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
-| 64-lesson-pictures | 1 |  | worker |  |  |  | no Gemini | no Gemini | no Gemini | no Gemini | none | not finished |
 
 ## Totals per task
 
@@ -170,4 +170,5 @@ because use is counted against the plan's allowance instead.
 | 22-skills | 10 | 221,549,894 | 2,899,910 | 1.5427 |
 | 23-regional | 4 | 155,516,161 | 1,859,457 | 1.0199 |
 | 29-fix-library | 8 | 168,835,703 | 2,546,423 | 1.2612 |
+| 64-lesson-pictures | 4 | 106,364,865 | 1,531,969 | 0.7880 |
 | 65-lesson-picture-slots | 5 | 37,055,029 | 1,428,277 | 0.4578 |

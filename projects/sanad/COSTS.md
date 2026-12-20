@@ -54,7 +54,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 61-font-choice | 5 | 0 | 0 | 0.00 | 0.00 | 49 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 62-lesson-media | 9 | 0 | 0 | 0.00 | 0.00 | 196 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 63-lesson-editor | 12 | 0 | 0 | 0.00 | 0.00 | 302 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
-| 64-lesson-pictures | 5 | 93,616,815 | 444,249 | 0.64 | 1.29 | 167 | 38 | 0 | 0 | 0 | 0 | DeepSeek API, GitHub Actions (free, public repo) |
+| 64-lesson-pictures | 7 | 105,823,372 | 541,493 | 0.79 | 1.58 | 194 | 38 | 1 | 24 | 38 | 0 | DeepSeek API, GitHub Actions (free, public repo) |
 | 65-lesson-picture-slots | 9 | 39,151,158 | 328,871 | 0.46 | 0.92 | 138 | 41 | 0 | 0 | 51 | 0 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | canada-911-note | 2 | 1,650,000 | 28,000 | 0.00 | 0.00 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | codespaces-setup | 2 | 2,810,000 | 40,000 | 0.00 | 0.00 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
@@ -316,7 +316,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 22-skills | 1 | 3 | fresh tester | deepseek/deepseek-flash | 2026-12-20 15:47 UTC | 2 | 0.1 | 105 | 724130 | 8695 | 0.0155 | DeepSeek API | 0.0311 | finished |
 | 22-skills | 1 | 3 | checks |  | 2026-12-20 15:49 UTC | 30 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
 | 22-skills | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-20T15:16:20Z | 22 |  |  | ~230000 | ~14000 |  | Duet credit |  | CHANGES REQUIRED |
-| 22-skills | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-20T15:46:13Z | 42 |  | 18 | ~420000 | ~38000 |  | Duet credit |  | fix of round 1, recorded as this round |
+| 22-skills | 2 |  | Opus fixer | claude-opus-5-5 | 2026-12-20T15:46:13Z | 42 | ~0 | 18 | ~420000 | ~38000 |  | Duet credit |  | fix of round 1, recorded as this round |
 | 22-skills+24-global-search |  |  | Opus brief sharpening | claude-opus-5-5 | 2026-12-20 04:15 UTC (logged) | ~25 |  |  | ~4500000 | ~25000 |  | Duet credit |  | builder notes added to both BRIEF.md files |
 | 22-skills+24-global-search |  |  | Opus brief recheck after 21/23 merged | claude-opus-5-5 | 2026-12-20 05:36 UTC (logged) | ~6 |  |  | ~1000000 | ~6000 |  | Duet credit |  | recheck notes added to both BRIEF.md files |
 | 23-regional | 1 |  | Opus reviewer | claude-opus-5-5 |  | 45 | ~2113 |  | ~650000 | ~30000 |  | Duet credit |  | CHANGES REQUIRED |
@@ -407,6 +407,8 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 64-lesson-pictures | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-20 13:16 UTC | 69 | 0.1 |  | 70161170 | 306708 | 0.4562 | DeepSeek API | 0.9123 | finished; checks FAILED |
 | 64-lesson-pictures | 1 | 1 | tester | deepseek/deepseek-flash | 2026-12-20 14:28 UTC | 60 | 0.1 |  | 23455645 | 137541 | 0.1887 | DeepSeek API | 0.3774 | finished; checks FAILED |
 | 64-lesson-pictures | 1 | 1 | checks |  | 2026-12-20 15:28 UTC | 11 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
+| 64-lesson-pictures | 1 | 2 | worker | deepseek/deepseek-flash | 2026-12-20 15:40 UTC | 24 | 0.3 | 24 | 10270946 | 60261 | 0.0952 | DeepSeek API | 0.1905 | finished |
+| 64-lesson-pictures | 1 | 2 | tester | deepseek/deepseek-flash | 2026-12-20 16:06 UTC | 3 | 0.1 | 38 | 1935611 | 36983 | 0.0479 | DeepSeek API | 0.0957 | finished |
 | 64-lesson-pictures | 1 | 2 | checks |  | 2026-12-20 16:10 UTC | 27 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
 | 65-lesson-picture-slots | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~30 | ~0 |  | ~2400000 | ~25000 |  | Duet credit |  | APPROVED |
 | 65-lesson-picture-slots | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 15:12 UTC | 16 | 0.0 |  | 10616448 | 79929 | 0.1287 | DeepSeek API | 0.2575 | finished; checks FAILED |
