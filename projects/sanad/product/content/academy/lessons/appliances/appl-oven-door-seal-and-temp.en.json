@@ -37,7 +37,7 @@
         {
           "step": 3,
           "picture": {
-            "brief": "Close view inside a cool open oven showing a clean standalone dial-free analog rack oven thermometer clip sitting neatly in the centre of a bare wire rack.",
+            "brief": "Close view inside a cool open oven showing a small clean standalone oven thermometer hung neatly in the centre of a bare wire rack.",
             "alt": "Checking oven shelf temperature balance with a rack thermometer."
           }
         }
@@ -63,7 +63,7 @@
     },
     {
       "type": "warning",
-      "body": "Hard-wired electric ovens and gas ovens combine high heat, lethal mains wiring, or combustible fuel. Never bypass door switches, never remove rear element covers, and never attempt thermostat or gas valve adjustments yourself. If the oven trips a breaker, cracks a glass pane, smells of gas, or shows scorching near control knobs, switch off safely and call a licensed technician."
+      "body": "Hard-wired electric ovens and gas ovens combine high heat, lethal mains wiring, or combustible fuel. Never bypass door switches, never remove rear element covers, and never attempt thermostat or gas valve adjustments yourself. If you smell gas, do not switch anything on or off and do not light a flame: open windows and doors, close the gas supply at the meter or cylinder only if it is easy and safe to reach, leave the room, and call the gas emergency service from outside. If the oven trips a breaker, cracks a glass pane, or shows scorching near control knobs, stop using it and call a licensed technician."
     },
     {
       "type": "diagram",
@@ -144,7 +144,7 @@
         "Whether a torn upper door gasket or sagging hinge lets hot steam escape",
         "Whether the outer metal wire rack sits one shelf lower than usual",
         "Whether the rear internal fan baffle plate gathered light dry crumbs",
-        "Whether the front enamel handle needs polishing with mild dish soap"
+        "Whether the knobs themselves are cracked, since hot knobs mean a knob fault"
       ],
       "answer": 0,
       "explanation": "Escaping hot air along a damaged top gasket or crooked door hinge blows directly onto control knobs and drops front cavity heat."
@@ -153,10 +153,10 @@
       "id": "q2",
       "question": "Why can sliding one very wide baking tray tightly edge-to-edge on an oven shelf cause burnt bottoms and pale tops?",
       "options": [
-        "Dark metal cools the upper door hinges so the latch opens slightly",
-        "Blocked side clearances stop warm air circulating around the tray",
-        "Wide pans trap cool room moisture inside the woven rubber seal",
-        "Heavy trays press the lower rear fan blade tightly against its wall"
+        "Dark metal soaks up too much heat, so the thermostat switches off too early",
+        "Blocked side gaps stop hot air from circulating freely all round the tray",
+        "A wide tray holds steam beneath it, so the top stays damp and cannot brown",
+        "The tray touches the side walls, which are the hottest part of any oven"
       ],
       "answer": 1,
       "explanation": "Ovens rely on open gaps around trays so hot air sweeps naturally from bottom to top and circulates evenly."
@@ -166,7 +166,7 @@
       "question": "What safe home check helps reveal whether an oven dial reads significantly hotter or cooler than actual cavity warmth?",
       "options": [
         "Removing the rear cover plate to adjust the calibration screw inward",
-        "Holding a wet cotton towel against the outer door glass while preheating",
+        "Touching the outer door glass to judge whether it feels as hot as the dial says",
         "Reading a standalone oven thermometer set neatly on the middle rack",
         "Switching the front selector back and forth quickly during warm-up"
       ],
@@ -190,9 +190,9 @@
       "question": "Why should you avoid tugging firmly along a braided fibreglass oven door gasket while checking it?",
       "options": [
         "Pulling hard unhooks or stretches the seal, creating fresh heat leaks",
-        "Light pulling trips the internal high-limit safety breaker switch",
-        "Touching woven rope strips away the reflective door glass tint layer",
-        "Tension shifts the rear gas burner jet out of straight alignment"
+        "The seal is glued in place, so pulling it leaves sticky marks on the frame",
+        "The seal is part of the heating circuit, so pulling it can give you a shock",
+        "Tugging tightens the rope, so the door then shuts too hard to open easily"
       ],
       "answer": 0,
       "explanation": "Oven rope gaskets attach with small delicate spring clips; stretching or pulling hard leaves permanent gaps around the frame."

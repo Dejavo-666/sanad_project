@@ -17,7 +17,7 @@
         "Look behind the machine (with help before moving heavy cabinets) to verify the corrugated drain hose runs in a smooth U-bend without kinks, twists, or flattening against the wall.",
         "Check where the hose enters the wall standpipe or under-sink drain spigot—confirm the entry is not blocked by greasy lint paste and that the height matches the installation manual.",
         "Slide a shallow tray and towel beneath the lower front flap, drain residual water gently via the emergency tube, unscrew the coin trap, and clear trapped coins, hairpins, or fabric tags.",
-        "Shine a small torch straight into the empty filter cavity to inspect the small pump impeller blades—spin them gently once with a fingertip or plastic rod to confirm smooth movement free of wrapped threads."
+        "Shine a small torch straight into the empty filter cavity to inspect the small pump impeller blades—turn them gently once with a plastic rod or blunt plastic tweezers, not a bare finger (broken glass or a sharp hairpin may be hiding there), to confirm smooth movement free of wrapped threads."
       ],
       "pictures": [
         {
@@ -46,7 +46,7 @@
     {
       "type": "text",
       "heading": "Testing the impeller feel and separating jams from failed pumps",
-      "body": "When you reach inside an unplugged, cooled filter cavity to spin the small impeller wheel, expect a slightly magnetic notched feel—many modern drain pumps use a permanent-magnet rotor that catches gently at each turn, then snaps slightly forward. What you must **never** feel is solid jamming against a rigid hairpin, gritty grinding, heavy sideways wobble, or wound threads locking the shaft.\n\nIf you remove a stuck coin or tangled bra wire and the impeller turns freely afterward, run an attended short drain-only or rinse-and-spin cycle while watching for leaks at the filter cap. If the machine still hums softly without moving water—and the standpipe, hose, and coin trap are all clear—the pump motor or its pressure-sensing air chamber may need a qualified technician rather than repeat resets."
+      "body": "When you turn the small impeller wheel with a plastic rod inside an unplugged, cooled filter cavity, expect a slightly magnetic notched feel—many modern drain pumps use a permanent-magnet rotor that catches gently at each turn, then snaps slightly forward. What you must **never** feel is solid jamming against a rigid hairpin, gritty grinding, heavy sideways wobble, or wound threads locking the shaft.\n\nIf you remove a stuck coin or tangled bra wire and the impeller turns freely afterward, run an attended short drain-only or rinse-and-spin cycle while watching for leaks at the filter cap. If the machine still hums softly without moving water—and the standpipe, hose, and coin trap are all clear—the pump motor or its pressure-sensing air chamber may need a qualified technician rather than repeat resets."
     },
     {
       "type": "text",
@@ -142,9 +142,9 @@
       "question": "A washing machine finishes mid-rinse with soapy water trapped inside. Which check comes first after noting the code and unplugging?",
       "options": [
         "Inspect the outside drain hose route, kinks, and standpipe or spigot mouth",
-        "Lift the top lid panel and measure resistance across the main control board",
-        "Order a replacement drain pump motor matching the cabinet colour and age",
-        "Pour concentrated drain gel straight down into the empty soap dispenser drawer"
+        "Unplug the machine for an hour to reset it, then rerun the same rinse cycle",
+        "Order a new drain pump, since a stop mid-rinse almost always means it failed",
+        "Pour drain cleaner into the drum so it clears the pump on the next drain"
       ],
       "answer": 0,
       "explanation": "Checking visible external blockages such as kinked hoses or clogged sink spigots is quickest, safest, and rules out most drainage stops first."
@@ -156,7 +156,7 @@
         "Small sand grains remain wedged deep behind the rubber O-ring groove",
         "The plastic blades are warped out of round and scraping the outer lip",
         "That gentle notched pull is normal behaviour for a permanent-magnet pump",
-        "The rear drive belt slipped off its pulley during the last fast spin"
+        "The pump motor's carbon brushes are worn and catch as the shaft turns"
       ],
       "answer": 2,
       "explanation": "Most washer drain pumps use magnetic rotors that naturally cog or notch slightly when rotated slowly by hand—provided nothing jams or grinds."
@@ -165,10 +165,10 @@
       "id": "q3",
       "question": "Why must you look up a flashing error code strictly in the manual matching your rating plate instead of a general online chart?",
       "options": [
-        "Generic charts omit the warranty claim phone lines needed to buy parts",
+        "Online charts are written for older models, so their codes are always out of date",
         "Different brands and revisions assign the same code to different faults",
-        "Online charts always list high-voltage test steps banned for homeowners",
-        "Flashing LED lights change colour randomly after the first wash year"
+        "General charts cover only top loaders, while front loaders use separate codes",
+        "A code only means something after the machine has been reset at the wall"
       ],
       "answer": 1,
       "explanation": "Error codes are manufacturer- and revision-specific, so copying a fix from another brand or model frequently misdiagnoses the true fault."
@@ -177,9 +177,9 @@
       "id": "q4",
       "question": "What problem happens when a washer drain hose is pushed too deeply and sealed tightly inside a vertical waste pipe?",
       "options": [
-        "Clean cold fill water backs straight through the soap tray onto the lid",
-        "The lower front door lock engages early before washing even commences",
-        "Hot drum steam softens the rear corrugated plastic tubing into creases",
+        "No air can enter the hose, so the pump runs dry and loses its prime",
+        "The pump has to push harder, so it drains too slowly and the cycle times out",
+        "Pressure builds up in the hose until it bursts at the clamp behind the machine",
         "Unwanted syphoning pulls wash water out too early or disrupts draining"
       ],
       "answer": 3,
@@ -189,10 +189,10 @@
       "id": "q5",
       "question": "The hose, spigot, coin trap, and impeller are all spotless and turn freely, yet the pump still hums without moving water. What is next?",
       "options": [
-        "Repeat the fast spin programme three times to shake internal bubbles free",
-        "Wedge a plastic rod behind the impeller blades to boost starting torque",
+        "Repeat the fast spin programme three times so any trapped air bubbles shake free",
+        "Tap firmly on the cabinet side near the pump while it hums to free the stuck motor",
         "Record your checks and call a qualified technician for pump or sensor service",
-        "Raise the drain hose end sharply higher up along the rear tiled wall"
+        "Raise the drain hose end higher up the rear wall so the water falls more easily"
       ],
       "answer": 2,
       "explanation": "Once external hose blocks, coin jams, and impeller binding are cleared, a humming non-pumping washer needs professional testing."

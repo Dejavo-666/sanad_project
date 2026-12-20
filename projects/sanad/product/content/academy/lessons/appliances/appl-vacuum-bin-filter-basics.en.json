@@ -142,9 +142,9 @@
       "question": "Why does suction fall and motor noise pitch rise sharply when a vacuum dust bag packs full?",
       "options": [
         "Clogged pores block air flow needed for both floor pickup and motor cooling",
-        "Extra dust weight pushes the cardboard collar slightly off the side latch",
-        "Heavy packed lint presses outward against the retractable cord reel spring",
-        "Full bags bend the soft outer bumper strip away from the floor roller head"
+        "The heavy packed bag weighs the canister down, so the motor has to pull harder",
+        "Dust in the bag builds static that brakes the fan as it tries to spin faster",
+        "A full bag presses a sensor that turns the motor up to force air through it"
       ],
       "answer": 0,
       "explanation": "Household vacuums rely on steady airflow through the bag to pick up debris and cool the motor; blocked bags choke both."
@@ -153,10 +153,10 @@
       "id": "q2",
       "question": "Why is refitting a slightly damp freshly washed foam vacuum filter back into the cleaner so harmful?",
       "options": [
-        "Damp foam softens the plastic release latch so the lid swings open mid-run",
+        "Damp foam shrinks as it dries inside the machine and leaves a gap at its edge",
         "Moisture mixes with dust into mud and risks rust or motor electrical faults",
-        "Cool wet pads stop the cardboard bag collar clicking into the outer frame",
-        "Wet foam slows down the spinning floor brush bar through the lower wand"
+        "Wet foam blocks the air completely, so the vacuum cuts out until it has dried",
+        "A damp filter only makes the exhaust air smell musty and does no other harm"
       ],
       "answer": 1,
       "explanation": "Pulled-through moisture corrodes bearings, damages electrical parts, and bakes fine dust into thick clogged paste on fan blades."
@@ -165,10 +165,10 @@
       "id": "q3",
       "question": "Why does shaking crumbs out of a disposable paper vacuum bag usually fail to restore good suction?",
       "options": [
-        "Shaking tears the rubber lip seal wrapping around the plastic lid hinge",
-        "Paper softens instantly against indoor humidity and swells permanently shut",
+        "Shaking packs the leftover dust into the bag's collar and blocks the opening",
+        "Once opened, the paper loses its static charge and can no longer hold dust",
         "Fine invisible dust stays packed tightly inside the paper fibre pores",
-        "Emptying knocks loose the internal exhaust grille behind the motor housing"
+        "A used paper bag goes soft from motor heat and collapses onto the air inlet"
       ],
       "answer": 2,
       "explanation": "Fine dust embeds deep inside single-use paper fibres where shaking cannot clear it, leaving airflow restricted."
@@ -189,10 +189,10 @@
       "id": "q5",
       "question": "Before rinsing a vacuum filter under cool running water, what should you always check first?",
       "options": [
-        "Whether the outer carrying handle folds flat inside the upright cabinet",
+        "Whether the water is warm enough to melt the grease trapped inside the filter",
         "Whether the manual or filter rim clearly marks that stage as washable",
-        "Whether the exhaust grille behind the rear wheel is painted light grey",
-        "Whether the rubber cord clip snaps neatly around the lower hose bend"
+        "Whether the filter has turned dark grey, since only dark filters need washing",
+        "Whether washing-up liquid is at hand, since plain water cannot clean foam"
       ],
       "answer": 1,
       "explanation": "Some foam/mesh filters tolerate plain water rinsing, whereas pleated paper and certain exhaust filters are ruined by moisture."

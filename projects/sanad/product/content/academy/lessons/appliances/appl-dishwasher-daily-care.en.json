@@ -131,7 +131,7 @@
     ],
     "doneWhen": "The floor strainer is rinsed and properly locked back flat, both spray arms spin cleanly, and you have summarised salt and rinse-aid roles.",
     "safety": [
-      "Always inspect the sump floor carefully for sharp broken glass slivers before sliding fingers inside.",
+      "Always inspect the sump floor carefully for sharp broken glass slivers before sliding fingers inside; lift out any glass with tongs or while wearing snug cut-resistant gloves.",
       "Never reach into the dishwasher right after a hot drying cycle while steam and metal racks remain hot.",
       "Keep tablets, salt, and rinse-aid bottles tightly sealed and stored away from children."
     ]
@@ -141,10 +141,10 @@
       "id": "q1",
       "question": "A dishwasher finishes a cycle with the detergent tablet sitting half-dissolved inside a jammed tray. What is the likeliest everyday cause?",
       "options": [
-        "Too much rinse aid was put in the door cap before starting the run",
+        "Too much rinse aid in the door cap made the tablet go sticky before it could drop",
         "A tall tray or pan handle blocked the front dispenser flap from opening fully",
-        "The floor salt tank ran slightly low during the cool pre-rinse step",
-        "Cool tap water bypassed the strainer and pushed the lid back shut"
+        "The floor salt tank ran low, so hard water stopped the tablet dissolving fully",
+        "The wash water never got hot enough to melt the tablet during the main cycle"
       ],
       "answer": 1,
       "explanation": "Wide chopping boards or pans leaning against the front inner door stop the spring flap swinging open at the right point in the cycle."
@@ -155,8 +155,8 @@
       "options": [
         "It recharges internal softener resin so minerals do not coat your dishes",
         "It scrubs stubborn grease off glass mugs during the hot spray cycle",
-        "It breaks thick excess foam whenever someone adds hand dishwashing soap",
-        "It keeps damp food scraps fresh inside the filter between wash runs"
+        "It is mixed into the wash water to boost the detergent's cleaning power",
+        "It dries the inside of the tub between runs so that mould cannot grow"
       ],
       "answer": 0,
       "explanation": "Regeneration salt refreshes the hidden resin chamber that removes calcium and magnesium; it never sprays directly onto the dishes."
@@ -165,10 +165,10 @@
       "id": "q3",
       "question": "Why should ordinary fine kitchen table salt never replace coarse dishwasher regeneration salt?",
       "options": [
-        "Fine table salt raises wash water heat high enough to warp delicate glasses",
+        "Fine table salt passes into the wash and leaves salty spots on glasses and plates",
         "Table salt dissolves too slowly to reach the rotating spray arm nozzles",
         "Additives in table salt can clump and clog the internal water-softener unit",
-        "Table salt turns rubber door gaskets brittle after a single cold rinse run"
+        "The iodine added to table salt stains the plastic racks and door lining yellow"
       ],
       "answer": 2,
       "explanation": "Table salt commonly contains anti-caking additives and fine crystals that clump or foul the softener resin chamber."
@@ -177,10 +177,10 @@
       "id": "q4",
       "question": "Why should you wipe away stray salt grains spilled across the stainless steel tub floor right after refilling?",
       "options": [
-        "Loose salt grains jam the spring hinge along the upper detergent dispenser",
+        "Salt left on the floor makes the softener think it is full and stop asking for refills",
         "Wet salty deposits slowly corrode and pit the stainless steel floor surface",
-        "Stray crystals block the optical beam inside the front rinse-aid cap window",
-        "Salt turns soapy spray jets into heavy foam that trips the bottom leak tray"
+        "Stray grains get washed onto the dishes and leave a salty taste on the cups",
+        "The grains block the drain holes in the floor strainer during the next wash"
       ],
       "answer": 1,
       "explanation": "Concentrated salt sitting wet on stainless steel causes rust spots and pitting unless wiped clean or rinsed away promptly."
@@ -189,9 +189,9 @@
       "id": "q5",
       "question": "What happens if someone puts ordinary hand dishwashing liquid into a dishwasher dispenser instead of machine detergent?",
       "options": [
-        "The softener resin freezes solid and stops the bottom spray arm rotating around",
-        "The heating element trips immediately before water even fills the bottom sump base",
-        "Glass dishes stay clean but lose their clear shine during final warm air drying",
+        "It works the same, but leaves a soapy taste on the dishes until the next rinse",
+        "Dishes come out cleaner, because the liquid cuts grease faster than tablets do",
+        "The dispenser flap cannot open, so the liquid simply stays unused inside it",
         "Thick overflowing foam leaks from the door seal and trips leak-guard sensors"
       ],
       "answer": 3,

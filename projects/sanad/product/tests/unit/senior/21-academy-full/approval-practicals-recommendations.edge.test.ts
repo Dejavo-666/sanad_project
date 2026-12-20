@@ -241,7 +241,9 @@ describe('senior academy reports, approval, practicals and recommendations', () 
     const launchModules = courses.filter(
       (course) => allowedFields.has(course.categorySlug) && course.level <= 2,
     );
-    expect(launchModules).toHaveLength(28);
+    // At least the 28 launch modules of task 21; each field's later syllabus file can add
+    // more level 1-2 modules, and every one of them needs its two practicals (review of PR #4).
+    expect(launchModules.length).toBeGreaterThanOrEqual(28);
     for (const course of launchModules) {
       const byId = await listPracticals(course.id, db);
       const bySlug = await listPracticals(course.slug, db);

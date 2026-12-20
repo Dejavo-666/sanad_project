@@ -63,7 +63,7 @@
     },
     {
       "type": "warning",
-      "body": "Space heaters carry serious fire, burn, and shock risks—and unvented gas or kerosene room heaters add lethal carbon monoxide danger. Never cover any heater, never use one inside wet bathrooms unless specifically rated for that zone by code, and never open a heater housing or bypass tip-over or overheat switches."
+      "body": "Space heaters carry serious fire, burn, and shock risks—and unvented gas or kerosene room heaters add lethal carbon monoxide danger: never run one in a closed room, and use only flued or room-sealed gas heaters fitted by a licensed professional, with a working carbon monoxide alarm. Never cover any heater, never use one inside wet bathrooms unless specifically rated for that zone by code, and never open a heater housing or bypass tip-over or overheat switches."
     },
     {
       "type": "diagram",
@@ -137,9 +137,9 @@
       "question": "Why should a portable electric space heater plug straight into a wall outlet instead of a shared multi-socket power strip?",
       "options": [
         "High heating current can overheat extra strip joints and loose plug contacts",
-        "Power strips reverse live and neutral wires automatically during long warming",
-        "Extension bars reduce airflow across the floor beneath the heater tip button",
-        "Heater thermostats cannot read room warmth unless attached straight to brick"
+        "A power strip lowers the voltage, so the heater warms the room more slowly",
+        "Heaters need an earth wire, and most power strips do not carry one through",
+        "The strip's switch light flickers and slowly wears out the heater thermostat"
       ],
       "answer": 0,
       "explanation": "Portable heaters draw heavy continuous current; extra plugs, thin extension cords, and power strips heat up and risk melting or fire."
@@ -148,10 +148,10 @@
       "id": "q2",
       "question": "What is the role of the small protruding button underneath the base of many portable fan heaters?",
       "options": [
-        "It latches the heater tightly onto smooth tile floors to silence fan rumble",
+        "It is a foot that lifts the heater so cool air can be drawn in from underneath",
         "It cuts power automatically whenever the heater tips over or lifts off level",
-        "It resets digital room timers each time seasonal dust collects on the vents",
-        "It boosts heating speed slightly whenever the floor feels colder than normal"
+        "It is a reset button to press after the overheat cut-out has switched it off",
+        "It senses the floor temperature so the heater warms up faster on cold floors"
       ],
       "answer": 1,
       "explanation": "The tip-over switch turns the heater off immediately if knocked over or resting on soft uneven surfaces that block airflow."
@@ -160,7 +160,7 @@
       "id": "q3",
       "question": "During a supervised check, the heater plug feels hot enough to pull your hand back and the outlet shows faint brown shading. What should you do?",
       "options": [
-        "Unplug slightly halfway out so cool room air blows across the metal pins",
+        "Wipe the pins with a dry cloth, push the plug in firmly, and keep using it",
         "Switch the heater down to low setting and monitor it across the evening",
         "Move the same plug to another extension strip located across the room",
         "Stop using that outlet and have a licensed electrician inspect the socket"
@@ -172,10 +172,10 @@
       "id": "q4",
       "question": "Which surface is safest for positioning a portable electric space heater during normal winter use?",
       "options": [
-        "On a wooden bedroom side chair tucked beside heavy hanging window curtains",
-        "On thick deep-pile bedroom carpet right under the hanging edge of a quilt",
+        "On a thick rug, so its heat is kept off the cold floor tiles beneath it",
+        "Up on a sturdy table, so the warm air spreads further across the room",
         "On a flat, hard, clear floor well away from curtains, furniture, and laundry",
-        "On a sturdy bathroom stool close beside the shower edge for quicker warming"
+        "Under the window, where it can block the cold draught coming in at night"
       ],
       "answer": 2,
       "explanation": "Hard, flat, open floors keep airflow free, allow the tip-over button to sit properly, and separate heat from combustible fabrics."
@@ -184,10 +184,10 @@
       "id": "q5",
       "question": "Why is clearing dust off the exterior rear intake grille with a vacuum brush helpful before winter starts?",
       "options": [
-        "Dust stops the outer handle grip from clicking securely onto carrying rails",
+        "Dust on the intake makes the fan spin faster and wears out its motor bearings",
         "Blocked intake airflow traps heat inside and can trip overheat cut-outs",
-        "Lint on the plastic guard makes the wall outlet switch click off loudly",
-        "Surface dust absorbs radiant warmth from the room and chills the thermostat"
+        "A dusty grille stops the tip-over switch working, since both share one sensor",
+        "Dust on the grille soaks up room heat so the thermostat reads the room as cold"
       ],
       "answer": 1,
       "explanation": "Restricted intake flow causes internal heating elements to run much hotter than designed, increasing wear, odour, and safety cut-outs."

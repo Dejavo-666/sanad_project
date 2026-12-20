@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Cleaning removable parts while keeping motor bases dry",
-      "body": "Small kitchen appliances split cleanly into washable food-contact pieces and dry electrical bodies. On a blender, only the removable jug, lid, and rubber gasket ring (when removable per the handbook) belong in soapy water; the heavy motor base holds open cooling slots and a spinning drive coupler that must stay completely dry and only ever be wiped with a well-wrung cloth.\n\nOn a toaster, crumbs pile onto the slide-out metal crumb tray at the bottom edge. Empty that tray regularly while cool and unplugged, and never shake a toaster violently upside down over a sink—falling metal utensils or forks pushed into live heating slots are a severe shock hazard. On a steam iron, empty leftover tap water after ironing so mineral scale does not stain fabrics, and wipe the cooled soleplate lightly with a soft damp cloth rather than metal scouring pads that scratch non-stick or ceramic glide plates."
+      "body": "Small kitchen appliances split cleanly into washable food-contact pieces and dry electrical bodies. On a blender, only the removable jug, lid, and rubber gasket ring (when removable per the handbook) belong in soapy water; the heavy motor base holds open cooling slots and a spinning drive coupler that must stay completely dry and only ever be wiped with a well-wrung cloth.\n\nOn a toaster, crumbs pile onto the slide-out metal crumb tray at the bottom edge. Empty that tray regularly while cool and unplugged, and never shake a toaster violently upside down over a sink. Never push a fork or knife into the heating slots either: metal touching the elements is a severe shock hazard. On a steam iron, empty leftover tap water after ironing so mineral scale does not stain fabrics, and wipe the cooled soleplate lightly with a soft damp cloth rather than metal scouring pads that scratch non-stick or ceramic glide plates."
     },
     {
       "type": "order",
@@ -127,7 +127,7 @@
     "doneWhen": "You have visually recorded cord, strain-relief, and plug condition on two small appliances and identified each unit's removable care part.",
     "safety": [
       "Observation only: keep every casing shut and keep plugs clearly separated from wall sockets throughout.",
-      "Never insert cutlery or metal fingers inside toaster heating slots or blender blade clearances.",
+      "Never put cutlery, metal tools or fingers inside toaster heating slots or near blender blades.",
       "If any plug feels cracked, scorched, or shows exposed inner copper, stop using the appliance immediately."
     ]
   },
@@ -137,9 +137,9 @@
       "question": "Why does winding a power cord tightly around a clothes iron handle shorten the cord's safe life?",
       "options": [
         "Sharp tight bends stress copper strands behind the strain-relief collar",
-        "Wrapping gently pulls the brass plug pins slightly deeper into the mould",
-        "Stored tension heats the outer rubber sheath even while the plug rests",
-        "Flat wrapping blocks cooling slots located along the lower soleplate edge"
+        "Tight coils hold moisture against the cord, which rots the rubber from inside",
+        "A tightly wound cord acts like a coil and builds up an electric charge in storage",
+        "It stretches the cord so that over time it becomes too short to reach the socket"
       ],
       "answer": 0,
       "explanation": "Repeated sharp kinking directly behind the handle boot fractures hidden inner conductors, leading to intermittent sparks or overheating."
@@ -172,10 +172,10 @@
       "id": "q4",
       "question": "Why should you wipe a blender motor base with a well-wrung cloth instead of rinsing it directly in the sink?",
       "options": [
-        "Running tap water dissolves the thin rubber pads underneath the feet fast",
+        "Tap water washes the grease off the drive coupler, so the jar then slips as it spins",
         "Open vents allow water straight onto electrical windings and drive bearings",
-        "Soapy rinse water dulls the glossy printed buttons across the front face",
-        "Cold water stiffens the external cord jacket immediately around the heel"
+        "Rinsing leaves hard-water spots on the base that block the button contacts",
+        "The rubber feet soak up water, so the base then slides around while blending"
       ],
       "answer": 1,
       "explanation": "Motor bases contain open cooling vents and unsealed switches; moisture entering the housing risks electric shock and motor failure."
@@ -184,10 +184,10 @@
       "id": "q5",
       "question": "Why is emptying a cooled toaster's removable crumb tray regularly safer than flipping the toaster over a sink?",
       "options": [
-        "Flipping loosens the external tension knob controlling toast browning time",
-        "Shaking forces fine crumbs out along the rubber cord strain-relief collar",
+        "Flipping it over bends the crumb tray so that it no longer slides back into place",
+        "The tray is the only way out for crumbs, since the slots are sealed underneath",
         "Using the tray avoids shaking crumbs into switches or splashing water inside",
-        "Opening the tray cools the thin metal wire elements faster after breakfast"
+        "Using the tray keeps toast tasting fresh, while shaking spreads old burnt crumbs"
       ],
       "answer": 2,
       "explanation": "Sliding out the tray removes dry flammable crumbs calmly while keeping toaster heaters clear of sink splashes and bent parts."

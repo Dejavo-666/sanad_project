@@ -2002,6 +2002,406 @@
       }
     },
     {
+      "id": "appl-l1-kitchen-dishwasher-strainer-clean",
+      "field": "appliances",
+      "level": 1,
+      "moduleSlug": "appl-l1-kitchen-basics",
+      "title": {
+        "en": "Clean and refit a dishwasher floor strainer, then check the spray arms",
+        "ar": "نظّف مصفاة قاع غسالة الصحون وأعد تركيبها ثم افحص أذرع الرش"
+      },
+      "description": {
+        "en": "My dishwasher leaves bits of food on the plates. I will clean the floor strainer, photograph it before and after, lock it back in place and check that both spray arms turn freely.",
+        "ar": "تترك غسالة الصحون فتات طعام على الأطباق. سأنظّف مصفاة القاع وأصوّرها قبل التنظيف وبعده وأعيد قفلها في مكانها وأتأكد من أن ذراعي الرش يدوران بحرية."
+      },
+      "instructions": {
+        "en": [
+          "With the dishwasher cool, empty and switched off, slide out the lower rack and look for broken glass before reaching into the sump.",
+          "Twist out the cylindrical strainer and lift the flat mesh plate, photograph them as found, then rinse them at the sink with a soft brush.",
+          "Seat both parts flat until the lock arrows line up, refit the rack and turn each spray arm by hand to check it clears the dishes."
+        ],
+        "ar": [
+          "والغسالة باردة وفارغة ومطفأة، اسحب السلة السفلية وابحث عن زجاج مكسور قبل مد يدك إلى القاع.",
+          "فك المصفاة الأسطوانية وارفع اللوح الشبكي المسطح، وصوّرهما كما وجدتهما ثم اشطفهما عند الحوض بفرشاة ناعمة.",
+          "ثبّت القطعتين مستويتين حتى تتطابق أسهم القفل، وأعد السلة وأدر كل ذراع رش باليد لتتأكد من أنه لا يصطدم بالأواني."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A before photo of the strainer and mesh plate with the trapped food visible",
+          "An after photo of the clean strainer locked flat in the dishwasher floor"
+        ],
+        "ar": [
+          "صورة قبل التنظيف للمصفاة واللوح الشبكي تُظهر بقايا الطعام العالقة",
+          "صورة بعد التنظيف للمصفاة النظيفة مقفولة ومستوية في قاع الغسالة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The before and after photos show the same strainer clearly.",
+          "The strainer sits flat with its lock arrows lined up.",
+          "The notes say both spray arms were turned by hand and turn freely.",
+          "The notes confirm the machine was off and cool and the sump was checked for glass first."
+        ],
+        "ar": [
+          "تُظهر صورتا قبل وبعد المصفاة نفسها بوضوح.",
+          "تستقر المصفاة مستوية وأسهم القفل متطابقة.",
+          "تذكر الملاحظات أن ذراعي الرش أُديرا باليد ويدوران بحرية.",
+          "تؤكد الملاحظات أن الغسالة كانت مطفأة وباردة وأن القاع فُحص من الزجاج أولًا."
+        ]
+      }
+    },
+    {
+      "id": "appl-l1-kitchen-cord-plug-record",
+      "field": "appliances",
+      "level": 1,
+      "moduleSlug": "appl-l1-kitchen-basics",
+      "title": {
+        "en": "Inspect and photograph the cord and plug of a small kitchen appliance",
+        "ar": "افحص سلك وقابس جهاز مطبخ صغير وصوّرهما"
+      },
+      "description": {
+        "en": "I want to know whether my kettle, toaster or blender is still safe to use. I will unplug it, look along the cord, the cord collar and the plug, photograph them and write down whether anything means it should stop being used.",
+        "ar": "أريد أن أعرف هل ما زالت الغلاية أو المحمصة أو الخلاط آمنًا للاستخدام. سأفصله عن الكهرباء وأتفقد السلك وغلاف مخفف الشد والقابس، وأصوّرها وأكتب إن كان فيها ما يوجب التوقف عن استخدامه."
+      },
+      "instructions": {
+        "en": [
+          "Switch the appliance off, let it cool, and unplug it by holding the plug body so the cord lies loose on a dry counter.",
+          "Look along the whole cord, the rubber collar where it enters the appliance and the plug pins for cuts, crushed spots, scorch marks or loose parts.",
+          "Photograph the collar and the plug, and write one sentence saying whether the appliance is sound or must stop being used."
+        ],
+        "ar": [
+          "أطفئ الجهاز واتركه يبرد، ثم افصله بالإمساك بجسم القابس بحيث يستقر السلك مرتخيًا على سطح جاف.",
+          "تفقد السلك كله والغلاف المطاطي عند دخوله إلى الجهاز وأرجل القابس بحثًا عن قطوع أو مواضع مسحوقة أو آثار احتراق أو أجزاء مرتخية.",
+          "صوّر غلاف مخفف الشد والقابس، واكتب جملة واحدة تقول إن كان الجهاز سليمًا أم يجب التوقف عن استخدامه."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A close photo of the cord collar where the cord enters the appliance",
+          "A close photo of the plug body and pins"
+        ],
+        "ar": [
+          "صورة قريبة لغلاف مخفف الشد حيث يدخل السلك إلى الجهاز",
+          "صورة قريبة لجسم القابس وأرجله"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Both photos are sharp and show the collar and plug clearly.",
+          "The note names any damage found, or says that none was found.",
+          "The decision to keep using or stop using the appliance matches what the photos show.",
+          "The notes confirm the appliance was unplugged and no casing was opened."
+        ],
+        "ar": [
+          "الصورتان واضحتان وتُظهران الغلاف والقابس بجلاء.",
+          "تذكر الملاحظة أي تلف وُجد، أو تقول إنه لم يوجد تلف.",
+          "يتوافق قرار مواصلة الاستخدام أو التوقف مع ما تُظهره الصور.",
+          "تؤكد الملاحظات أن الجهاز كان مفصولًا وأنه لم يُفتح أي غطاء."
+        ]
+      }
+    },
+    {
+      "id": "appl-l1-air-vacuum-bin-filter-check",
+      "field": "appliances",
+      "level": 1,
+      "moduleSlug": "appl-l1-air-home-care",
+      "title": {
+        "en": "Empty a vacuum bin and check which filters may be washed",
+        "ar": "أفرغ وعاء المكنسة وتحقق من الفلاتر القابلة للغسل"
+      },
+      "description": {
+        "en": "My vacuum cleaner has lost suction. I will unplug it, empty the bin or change the bag, find each filter, check whether the manual allows washing it and photograph the bin seal and filters.",
+        "ar": "ضعف شفط مكنستي الكهربائية. سأفصلها عن الكهرباء وأفرغ الوعاء أو أبدّل الكيس، وأحدّد كل فلتر وأتحقق من الدليل إن كان غسله مسموحًا، وأصوّر حشوة الوعاء والفلاتر."
+      },
+      "instructions": {
+        "en": [
+          "Unplug the vacuum or take out its battery, then empty the bin low inside a bin bag, or fit a new matching bag.",
+          "Wipe the rubber seal around the bin lid with a dry cloth and remove any trapped hair or grit.",
+          "Find the pre-motor and exhaust filters, check the wash symbol or the manual for each, and note which may be washed and which stay dry."
+        ],
+        "ar": [
+          "افصل المكنسة عن الكهرباء أو أخرج بطاريتها، ثم أفرغ الوعاء منخفضًا داخل كيس قمامة أو ركّب كيسًا جديدًا مطابقًا.",
+          "امسح الحشوة المطاطية حول غطاء الوعاء بقماش جاف وأزل أي شعر أو حصى عالق.",
+          "حدّد فلتر ما قبل المحرك وفلتر العادم، وتحقق من رمز الغسل أو الدليل لكل منهما، ودوّن أيهما يُغسل وأيهما يبقى جافًا."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of the empty bin or new bag with the lid seal visible",
+          "A photo of the filters with their wash symbol or label visible"
+        ],
+        "ar": [
+          "صورة للوعاء الفارغ أو الكيس الجديد تظهر فيها حشوة الغطاء",
+          "صورة للفلاتر يظهر فيها رمز الغسل أو الملصق"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The bin or bag photo shows a clean lid seal with no trapped hair or grit.",
+          "Each filter is named and marked as washable or dry only.",
+          "Any washed filter is noted as fully dry before it went back in.",
+          "The notes confirm the vacuum was unplugged or its battery removed first."
+        ],
+        "ar": [
+          "تُظهر صورة الوعاء أو الكيس حشوة غطاء نظيفة دون شعر أو حصى عالق.",
+          "سُمّي كل فلتر وحُدّد إن كان قابلًا للغسل أم جافًا فقط.",
+          "ذُكر أن أي فلتر مغسول جف تمامًا قبل إعادته.",
+          "تؤكد الملاحظات أن المكنسة فُصلت أو أُخرجت بطاريتها أولًا."
+        ]
+      }
+    },
+    {
+      "id": "appl-l1-air-heater-placement-record",
+      "field": "appliances",
+      "level": 1,
+      "moduleSlug": "appl-l1-air-home-care",
+      "title": {
+        "en": "Check and photograph where a portable electric heater stands",
+        "ar": "افحص موضع مدفأة كهربائية متنقلة وصوّره"
+      },
+      "description": {
+        "en": "I use a portable electric heater in the bedroom. I will check that it stands on a flat hard floor, plugs straight into a wall socket and has clear space around it, and photograph its usual spot.",
+        "ar": "أستخدم مدفأة كهربائية متنقلة في غرفة النوم. سأتحقق من أنها تقف على أرضية صلبة مستوية وتتصل بالمقبس الجداري مباشرة وحولها فراغ واسع، وأصوّر موضعها المعتاد."
+      },
+      "instructions": {
+        "en": [
+          "With the heater off, cool and unplugged, look at the floor where it usually stands and at what is around it.",
+          "Move curtains, bedding, laundry or paper well back from the heater, and confirm the cord reaches a wall socket without an extension lead or power strip.",
+          "Photograph the heater in its spot and the wall socket, and write down two signs that would mean stopping use at once."
+        ],
+        "ar": [
+          "والمدفأة مطفأة وباردة ومفصولة، انظر إلى الأرضية التي تقف عليها عادةً وإلى ما حولها.",
+          "أبعد الستائر والأغطية والغسيل والأوراق عن المدفأة مسافة واسعة، وتأكد من أن السلك يصل إلى مقبس جداري دون سلك تمديد أو مشترك.",
+          "صوّر المدفأة في موضعها والمقبس الجداري، واكتب علامتين تعنيان التوقف عن الاستخدام فورًا."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A wide photo of the heater on the floor showing the clear space around it",
+          "A photo of the wall socket the heater plugs into"
+        ],
+        "ar": [
+          "صورة واسعة للمدفأة على الأرضية تُظهر الفراغ حولها",
+          "صورة للمقبس الجداري الذي تتصل به المدفأة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The heater stands on a flat hard floor with fabrics and paper well back.",
+          "The heater plugs straight into a wall socket with no extension lead or power strip.",
+          "The two stop signs are real warning signs from the lesson, such as a hot plug or a burning smell.",
+          "The notes confirm the heater was off, cool and unplugged during the check."
+        ],
+        "ar": [
+          "تقف المدفأة على أرضية صلبة مستوية والأقمشة والأوراق بعيدة عنها.",
+          "تتصل المدفأة بالمقبس الجداري مباشرة دون سلك تمديد أو مشترك.",
+          "العلامتان المكتوبتان علامتا تحذير حقيقيتان من الدرس، مثل قابس ساخن أو رائحة احتراق.",
+          "تؤكد الملاحظات أن المدفأة كانت مطفأة وباردة ومفصولة أثناء الفحص."
+        ]
+      }
+    },
+    {
+      "id": "appl-l2-faults-washer-door-seal-clean",
+      "field": "appliances",
+      "level": 2,
+      "moduleSlug": "appl-l2-laundry-kitchen-faults",
+      "title": {
+        "en": "Clean a front-loading washer's door seal and detergent drawer",
+        "ar": "نظّف جلدة باب الغسالة الأمامية ودرج المنظف"
+      },
+      "description": {
+        "en": "My washing machine smells musty. I will unplug it, clean the detergent drawer and the fold of the rubber door seal, check the small drain holes at the bottom of the seal and photograph the seal before and after.",
+        "ar": "تفوح من غسالتي رائحة عفن. سأفصلها عن الكهرباء وأنظّف درج المنظف وطية جلدة الباب المطاطية، وأتفقد ثقوب التصريف الصغيرة أسفل الجلدة، وأصوّر الجلدة قبل التنظيف وبعده."
+      },
+      "instructions": {
+        "en": [
+          "With the washer empty, cool and unplugged, pull the drawer out and scrub it at the sink in warm soapy water.",
+          "Wearing gloves, open the fold of the door seal gently, remove lint and hair, and wipe the grooves with a soft damp cloth.",
+          "Shine a torch on the small drain holes at the bottom of the seal, clear any lint, dry the seal and leave the door and drawer slightly open."
+        ],
+        "ar": [
+          "والغسالة فارغة وباردة ومفصولة، أخرج الدرج وافركه عند الحوض بماء دافئ وصابون.",
+          "وأنت ترتدي قفازات، افتح طية جلدة الباب بلطف وأزل الوبر والشعر وامسح المجاري بقماش ناعم رطب.",
+          "سلّط مصباحًا على ثقوب التصريف الصغيرة أسفل الجلدة وأزل أي وبر، ثم جفف الجلدة واترك الباب والدرج مواربين قليلًا."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A before photo of the open seal fold with the residue visible",
+          "An after photo of the clean seal fold and its drain holes"
+        ],
+        "ar": [
+          "صورة قبل التنظيف لطية الجلدة المفتوحة تظهر فيها الرواسب",
+          "صورة بعد التنظيف لطية الجلدة النظيفة وثقوب تصريفها"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The before and after photos show the same part of the seal.",
+          "The drain holes at the bottom of the seal are clear in the after photo.",
+          "The notes say no bleach was mixed with vinegar or any other cleaner.",
+          "The notes confirm the washer was unplugged and gloves were worn."
+        ],
+        "ar": [
+          "تُظهر صورتا قبل وبعد الجزء نفسه من الجلدة.",
+          "ثقوب التصريف أسفل الجلدة مفتوحة في صورة ما بعد التنظيف.",
+          "تذكر الملاحظات أنه لم يُخلط المبيّض بالخل أو بأي منظف آخر.",
+          "تؤكد الملاحظات أن الغسالة كانت مفصولة وأن القفازات استُخدمت."
+        ]
+      }
+    },
+    {
+      "id": "appl-l2-faults-oven-seal-hinge-record",
+      "field": "appliances",
+      "level": 2,
+      "moduleSlug": "appl-l2-laundry-kitchen-faults",
+      "title": {
+        "en": "Inspect and photograph a cool oven's door seal and door fit",
+        "ar": "افحص جلدة باب فرن بارد وانطباق بابه وصوّرهما"
+      },
+      "description": {
+        "en": "My oven bakes unevenly and the knobs get hot. Once the oven is completely cold, I will look along the door seal and check how the door closes, photograph what I find and note whether it is a seal problem or one for a technician.",
+        "ar": "يخبز فرني بشكل غير متساوٍ وتسخن مفاتيحه. بعد أن يبرد الفرن تمامًا سأتفقد جلدة الباب وطريقة انغلاقه، وأصوّر ما أجده وأدوّن إن كانت مشكلة في الجلدة أم تحتاج إلى فني."
+      },
+      "instructions": {
+        "en": [
+          "Make sure the oven is off and completely cold, then look along the whole door seal with a torch without pulling on it.",
+          "Note any flattened, torn or frayed section and any corner hook that has come loose.",
+          "Close the door gently and look from the side to see whether both edges meet the frame evenly, without loosening any screws."
+        ],
+        "ar": [
+          "تأكد من أن الفرن مطفأ وبارد تمامًا، ثم تفقد جلدة الباب بالكامل بمصباح يدوي دون شدها.",
+          "دوّن أي جزء مسطح أو ممزق أو مهترئ وأي خطاف زاوية انفلت من مكانه.",
+          "أغلق الباب بلطف وانظر من الجانب لترى هل تنطبق الحافتان على الإطار باستواء، دون إرخاء أي برغي."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A close photo of the door seal at its most worn section, or at a top corner if it looks sound",
+          "A side photo of the closed door showing how it meets the frame"
+        ],
+        "ar": [
+          "صورة قريبة لجلدة الباب عند أكثر أجزائها تلفًا، أو عند زاوية علوية إن بدت سليمة",
+          "صورة جانبية للباب المغلق تُظهر انطباقه على الإطار"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The photos are sharp and show the seal and the closed door clearly.",
+          "Any worn section, loose hook or uneven gap is described in the notes.",
+          "The notes say whether a technician is needed and why.",
+          "The notes confirm the oven was off and cold and nothing was unscrewed."
+        ],
+        "ar": [
+          "الصور واضحة وتُظهر الجلدة والباب المغلق بجلاء.",
+          "وُصف في الملاحظات أي جزء متآكل أو خطاف مرتخٍ أو فجوة غير متساوية.",
+          "تذكر الملاحظات هل يلزم فني ولماذا.",
+          "تؤكد الملاحظات أن الفرن كان مطفأ وباردًا وأنه لم يُفك أي برغي."
+        ]
+      }
+    },
+    {
+      "id": "appl-l2-climate-purifier-filter-record",
+      "field": "appliances",
+      "level": 2,
+      "moduleSlug": "appl-l2-climate-and-purifiers",
+      "title": {
+        "en": "Identify and photograph the filter stages of an air purifier",
+        "ar": "حدّد مراحل الترشيح في منقي الهواء وصوّرها"
+      },
+      "description": {
+        "en": "My air purifier has become loud and smells stale. I will unplug it, open the filter door, photograph each filter stage, clean the washable prefilter and check that every filter is unwrapped and fitted the right way round.",
+        "ar": "صار منقي الهواء عالي الصوت وتفوح منه رائحة قديمة. سأفصله عن الكهرباء وأفتح باب الفلتر، وأصوّر كل مرحلة ترشيح، وأنظّف الفلتر الأولي القابل للغسل، وأتأكد من أن كل فلتر خالٍ من غلافه ومركّب بالاتجاه الصحيح."
+      },
+      "instructions": {
+        "en": [
+          "Switch the purifier off, unplug it, and open the filter door as the manual shows.",
+          "Take out each stage in order, photograph it, and note whether it is the prefilter, the carbon stage or the fine pleated stage, and whether it is washable.",
+          "Clean the washable prefilter and let it dry fully, then refit every stage with its arrow facing the fan, its seal flat and no plastic wrap left on."
+        ],
+        "ar": [
+          "أطفئ منقي الهواء وافصله عن الكهرباء وافتح باب الفلتر كما يوضح الدليل.",
+          "أخرج كل مرحلة بالترتيب وصوّرها، ودوّن إن كانت الفلتر الأولي أم مرحلة الكربون أم المرحلة المطوية الدقيقة، وهل هي قابلة للغسل.",
+          "نظّف الفلتر الأولي القابل للغسل واتركه يجف تمامًا، ثم أعد كل مرحلة وسهمها نحو المروحة وحشوتها مستوية دون أي غلاف بلاستيكي."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of all the filter stages laid out in their fitting order",
+          "A photo of the filters refitted with their airflow arrows visible"
+        ],
+        "ar": [
+          "صورة لجميع مراحل الترشيح مرتبة بترتيب تركيبها",
+          "صورة للفلاتر بعد إعادة تركيبها تظهر فيها أسهم اتجاه الهواء"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Each stage is named and marked as washable or replace only.",
+          "The arrows point toward the fan and no plastic wrap is left on any filter.",
+          "Only the washable prefilter was washed, and it was fully dry before refitting.",
+          "The notes confirm the purifier was unplugged before the door was opened."
+        ],
+        "ar": [
+          "سُمّيت كل مرحلة وحُدّد إن كانت قابلة للغسل أم للاستبدال فقط.",
+          "تتجه الأسهم نحو المروحة ولا يبقى أي غلاف بلاستيكي على أي فلتر.",
+          "لم يُغسل إلا الفلتر الأولي القابل للغسل، وجف تمامًا قبل إعادته.",
+          "تؤكد الملاحظات أن منقي الهواء فُصل قبل فتح الباب."
+        ]
+      }
+    },
+    {
+      "id": "appl-l2-climate-freezer-frost-record",
+      "field": "appliances",
+      "level": 2,
+      "moduleSlug": "appl-l2-climate-and-purifiers",
+      "title": {
+        "en": "Record a freezer's frost pattern and test its door seal",
+        "ar": "سجّل نمط الصقيع في المجمد واختبر جلدة بابه"
+      },
+      "description": {
+        "en": "My freezer builds up thick frost quickly. I will look at where the frost forms, test the door seal with a paper slip, check that the door swings shut by itself and photograph what I find.",
+        "ar": "يتراكم الصقيع الكثيف في مجمدي بسرعة. سأنظر أين يتكوّن الصقيع، وأختبر جلدة الباب بشريط ورق، وأتحقق من أن الباب ينغلق وحده، وأصوّر ما أجده."
+      },
+      "instructions": {
+        "en": [
+          "Open the freezer briefly, photograph where the frost is thickest and close the door again quickly.",
+          "Close the door on a paper slip at several points around the seal and note any spot where the slip pulls out easily.",
+          "Let the open door go gently and note whether it swings shut by itself, and whether any food or box stops it closing."
+        ],
+        "ar": [
+          "افتح المجمد للحظة، وصوّر موضع الصقيع الأكثف، ثم أغلق الباب بسرعة.",
+          "أغلق الباب على شريط ورق في عدة نقاط حول الجلدة، ودوّن أي موضع ينسحب منه الشريط بسهولة.",
+          "اترك الباب المفتوح بلطف ودوّن هل ينغلق وحده، وهل يمنعه طعام أو علبة من الانغلاق."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of the frost pattern inside the freezer",
+          "A photo of the paper slip test at the weakest point of the seal"
+        ],
+        "ar": [
+          "صورة لنمط الصقيع داخل المجمد",
+          "صورة لاختبار شريط الورق عند أضعف موضع في الجلدة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The frost photo shows clearly where the frost is thickest.",
+          "The weak seal spots, if any, are listed by side of the door.",
+          "The notes say whether the door swings shut by itself.",
+          "No knife, metal tool or heat was used on the frost."
+        ],
+        "ar": [
+          "تُظهر صورة الصقيع بوضوح أين يكون أكثف.",
+          "دُوّنت المواضع الضعيفة في الجلدة، إن وُجدت، بحسب جهة الباب.",
+          "تذكر الملاحظات هل ينغلق الباب وحده.",
+          "لم تُستخدم سكين أو أداة معدنية أو حرارة على الصقيع."
+        ]
+      }
+    },
+    {
       "id": "elec-l1-safety-hazards-photo-record",
       "field": "electrical",
       "level": 1,

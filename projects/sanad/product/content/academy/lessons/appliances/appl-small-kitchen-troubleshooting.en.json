@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Safe external checks for interlocks, couplers, scale, and resets",
-      "body": "Start every small-appliance check with the plug lying visibly disconnected on a dry counter and the body completely cool. Check **four common culprits** before deciding a unit is dead:\n\n1. **Lid and jar interlocks**: Blenders, food processors, and drip coffee makers hide tiny plastic pins inside the rim that must click completely home to close a safety switch. Even a tilted lid or dried smoothie crust inside the tab slot stops the motor from responding.\n2. **Jammed drive couplers**: Thick frozen ingredients or dropped nuts can jam a blender blade hub. Remove the jar first to confirm the blade spins gently when nudged from safe outer surfaces—never touch sharp blades directly with bare fingers—and inspect the rubber coupler teeth for rounding or fine black dust.\n3. **Scale plugs in coffee makers**: Slow spitting steam and weak drips almost always trace back to chalky limescale narrowing the tiny boiler tube or one-way valve.\n4. **Manual thermal resets**: Heavy blenders and some countertop warmers carry a small recessed underside reset button that trips on overload. Let the motor cool down fully, reduce load size, and consult the manual before pressing it once—never tape or force a repeat trip."
+      "body": "Start every small-appliance check with the plug lying visibly disconnected on a dry counter and the body completely cool. Check **four common culprits** before deciding a unit is dead:\n\n1. **Lid and jar interlocks**: Blenders and food processors hide tiny plastic pins in the jar or lid rim that must click completely home to close a safety switch, and some coffee makers will not start unless the lid or carafe is seated fully. Even a tilted lid or dried smoothie crust inside the tab slot stops the motor from responding.\n2. **Jammed drive couplers**: Thick frozen ingredients or dropped nuts can jam a blender blade hub. Lift the jar off the base, then turn the blade assembly by the drive socket on the underside of the jar to confirm it turns freely—never touch the sharp blades with bare fingers—and inspect the rubber coupler teeth for rounding or fine black dust.\n3. **Scale plugs in coffee makers**: Slow spitting steam and weak drips almost always trace back to chalky limescale narrowing the tiny boiler tube or one-way valve.\n4. **Manual thermal resets**: Heavy blenders and some countertop warmers carry a small recessed underside reset button that trips on overload. Let the motor cool down fully, reduce load size, and consult the manual before pressing it once—never tape or force a repeat trip."
     },
     {
       "type": "order",
@@ -154,9 +154,9 @@
       "question": "Fine black rubber dust appears around the top hub of a blender base after grinding frozen fruit. What does this clue suggest?",
       "options": [
         "Frozen fruit jammed the blade and wore out the coupler teeth",
-        "Motor bearings melted out oil that travelled straight upward",
-        "A damp sponge weakened the glossy plastic seal by the switch",
-        "Room static pulled dark counter grit into the cooling vents"
+        "The motor's carbon brushes are wearing out and shedding dust through the top",
+        "The rubber feet are breaking down from vibration and the dust is rising up",
+        "Fruit acid is slowly dissolving the plastic of the base around the hub"
       ],
       "answer": 0,
       "explanation": "Black rubber shavings around the hub usually mean a jammed blade stripped teeth off the protective rubber drive coupler."
@@ -189,9 +189,9 @@
       "id": "q5",
       "question": "Why should a homeowner never pry open a toaster casing when the toast latch stops staying down?",
       "options": [
-        "Removing the crumb tray screws voids the kettle base matching warranty",
-        "Spring hinges drop straight out and seal the top slot permanently shut",
-        "Opening releases pressurised heating gas sealed inside the metal walls",
+        "Opening it voids the warranty, which is the only real risk with a toaster",
+        "The latch magnet loses its strength once exposed to air and will not refit",
+        "Crumbs inside fall into the timer once the case is open and jam it for good",
         "Internal latches sit beside bare live heating ribbons and sharp edges"
       ],
       "answer": 3,

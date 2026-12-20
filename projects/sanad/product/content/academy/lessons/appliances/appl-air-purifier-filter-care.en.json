@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Telling washable prefilters apart from disposable HEPA and carbon stages",
-      "body": "Most home air purifiers stack up to three distinct filter stages inside a clip-on front or side door. First sits the **prefilter**: a coarse plastic or nylon mesh designed to catch big hair clumps, lint, and visible fluff before they blind the finer stages behind it. Most mesh prefilters can be vacuumed gently or rinsed with plain cool water and completely air-dried before refitting.\n\nBehind the prefilter sit the **true/fine HEPA pleated filter** (white accordion-folded fibre sheet that traps microscopic dust and pollen) and the **activated carbon filter** (dark honeycomb or cloth layer that absorbs smoke and cooking odours). Never wash disposable HEPA or carbon cartridges unless the rating plate or manual explicitly stamps them washable—water swells delicate electrostatic fibres, turns packed carbon soggy and sour, and drops cleaning efficiency permanently."
+      "body": "Most home air purifiers stack up to three distinct filter stages inside a clip-on front or side door. First sits the **prefilter**: a coarse plastic or nylon mesh designed to catch big hair clumps, lint, and visible fluff before they blind the finer stages behind it. Most mesh prefilters can be vacuumed gently or rinsed with plain cool water and completely air-dried before refitting.\n\nBehind the prefilter sit the **true/fine HEPA pleated filter** (white accordion-folded fibre sheet that traps microscopic dust and pollen) and the **activated carbon filter** (dark honeycomb or cloth layer that absorbs smoke and cooking odours). The order of the HEPA and carbon stages differs between models, so fit each one in the order and arrow direction your manual shows. Never wash disposable HEPA or carbon cartridges unless the manual or a label on the filter itself says they are washable—water swells delicate electrostatic fibres, turns packed carbon soggy and sour, and drops cleaning efficiency permanently."
     },
     {
       "type": "order",
@@ -121,7 +121,7 @@
     "title": "Identify filter stages and sensor access on an air purifier",
     "steps": [
       "Switch off a household air purifier (or examine one's handbook online/at home) and unplug the cord into plain sight.",
-      "Open the outer filter access cover gently and note the exact order of layers inside: outer mesh prefilter, carbon layer, and pleated fine cartridge.",
+      "Open the outer filter access cover gently and note the exact order of the layers in your model, such as the outer mesh prefilter, the carbon layer, and the pleated fine cartridge.",
       "Confirm whether each stage is marked washable or disposable, and check that foam edge gaskets and airflow arrows face the fan smoothly.",
       "Locate the side dust-sensor opening, wipe only the outer dry vent rim lightly with a dry cotton swab, and close the cover cleanly until it clicks."
     ],
@@ -139,8 +139,8 @@
       "options": [
         "The dark porous activated carbon tray designed for absorbing cooking odours",
         "The white densely pleated fine HEPA cartridge holding static dust fibres",
-        "The small optical sensor glass lens behind the side ventilation opening",
-        "The coarse outer nylon mesh prefilter that catches hair and heavy lint"
+        "The carbon and HEPA layers together, rinsed gently so their pleats stay straight",
+        "The coarse outer nylon mesh prefilter that catches hair and large lint first"
       ],
       "answer": 3,
       "explanation": "Only the outer coarse prefilter is typically washable; soaking HEPA or carbon cartridges damages their media and ruins airflow."
@@ -151,7 +151,7 @@
       "options": [
         "The outer plastic door latch stopped clicking against the safety switch arm",
         "The new cartridge was fitted while still sealed inside its clear shipping bag",
-        "The side optical sensor vent needs wiping with a damp soapy cotton swab",
+        "New filters are denser than old ones, so the fan always strains for the first week",
         "The reminder clock light was not reset by holding the front power button"
       ],
       "answer": 1,
@@ -162,8 +162,8 @@
       "question": "Why must the thin foam perimeter gasket around a pleated HEPA cartridge sit flat and tight against the frame?",
       "options": [
         "It stops unfiltered dusty room air slipping past the edge into the fan",
-        "It softens vibration noise coming from the optical sensor side cover",
-        "It absorbs cooking moisture so the activated carbon layer stays fresh",
+        "It cushions the cartridge so that fan vibration cannot crack the pleats over time",
+        "It traps the largest dust first, working as a second prefilter along the edge",
         "It holds the removable front grille locked shut without side snap clips"
       ],
       "answer": 0,
@@ -185,8 +185,8 @@
       "id": "q5",
       "question": "What does washing a disposable white pleated HEPA filter under warm tap water usually cause?",
       "options": [
-        "It cleans the pleats slightly brighter and doubles future fan airflow speed",
-        "It turns the frame foam softer so it seals gaps much tighter than new",
+        "It restores the filter almost to new, so each wash doubles its working life",
+        "Nothing much, as long as the filter then dries in direct sun for a full day",
         "It neutralises trapped odours inside the pleats without needing air drying",
         "It damages delicate fibres and drops particle-capture efficiency sharply"
       ],

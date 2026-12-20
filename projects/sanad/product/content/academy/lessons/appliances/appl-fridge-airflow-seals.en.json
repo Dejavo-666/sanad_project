@@ -142,10 +142,10 @@
       "id": "q1",
       "question": "During a paper strip test around a closed fridge door, what shows a gasket is sealing properly at that spot?",
       "options": [
-        "The strip slides smoothly straight out with zero drag so air can vent gently",
+        "The strip slides out with only light drag, which shows the seal is not too tight",
         "The strip stays gripped firmly enough to give steady drag when pulled outward",
-        "The paper turns damp along its edge immediately from cold interior condensation",
-        "The door pops slightly open the moment your fingers pull the strip sideways"
+        "The paper comes out cold and slightly damp, which shows cold air is being held in",
+        "The strip grips only near the handle, since the hinge side does not need to seal"
       ],
       "answer": 1,
       "explanation": "Firm, steady resistance shows the magnetic gasket presses evenly against the steel cabinet frame without leaving air gaps."
@@ -154,10 +154,10 @@
       "id": "q2",
       "question": "Why does thick dust blanketing a refrigerator's external condenser coils make the appliance work harder?",
       "options": [
-        "Dust drifts straight through the rear pipes into the chilled water dispenser tray",
-        "Dust pushes the flexible magnetic door gasket slightly open along the bottom corner",
+        "Dust also clogs the inside air vents, so cold air cannot reach the food shelves",
+        "Dust makes the coils run colder, so the thermostat keeps the compressor running",
         "Dust insulates the coils so heat removed from food struggles to escape to the room",
-        "Dust absorbs electricity directly from the wall socket and trips the lighting circuit"
+        "Dust slowly lets the refrigerant gas leak out, so less is left to cool the food"
       ],
       "answer": 2,
       "explanation": "Dust traps heat against the condenser tubes, forcing the compressor to run longer and hotter to dump the same amount of heat."
@@ -167,9 +167,9 @@
       "question": "Which edge of a fridge door gasket is easiest to miss during cleaning yet commonly collects leaks first?",
       "options": [
         "The lower hinge side and bottom corners tucked out of direct standing view",
-        "The smooth metal middle section running across the front door handle bar",
-        "The bright inner ceiling lens covering the internal LED light compartment",
-        "The outer glossy side panel facing the open middle of the kitchen floor"
+        "The top edge, where warm kitchen air rises and softens the rubber first",
+        "The handle side, which is pulled hardest every time the door is opened",
+        "The middle of each side, where the magnet strip inside is at its weakest"
       ],
       "answer": 0,
       "explanation": "Spilled drips collect at lower corners and hinge-side folds, flattening and hardening the rubber where owners rarely look."
@@ -179,7 +179,7 @@
       "question": "Which cleaning product is best suited to wiping sticky residue off a magnetic rubber fridge gasket?",
       "options": [
         "Strong solvent cleaner to strip away oil and soften hard dried creases fast",
-        "A stiff metal scouring sponge used dry to rough up the rubber surface again",
+        "A dry scouring pad rubbed firmly to lift the sticky film before it sets hard",
         "Concentrated bleach left wet inside the ribs so mould spots bleach invisible",
         "Mild warm soapy water on a soft cloth followed by wiping completely dry"
       ],
@@ -190,10 +190,10 @@
       "id": "q5",
       "question": "After confirming the gasket seals evenly and external vents are spotless, the fridge still fails to cool food. What should happen next?",
       "options": [
-        "Remove the rear relay box cover and adjust the copper lines gently inward",
+        "Buy a can of refrigerant gas and top up the system through a rear pipe",
         "Stop and call a certified refrigeration technician to inspect the sealed system",
-        "Scrape away the dust cover around the black compressor dome with a flat knife",
-        "Push the rear coils flush against the plaster wall to concentrate the airflow"
+        "Unplug it for a few minutes and keep restarting it until the compressor catches",
+        "Push the cabinet flat against the wall so the rear coils hold the cold in"
       ],
       "answer": 1,
       "explanation": "When airflow and door seals are ruled out, cooling failure points to sealed-circuit, defrost, or compressor faults requiring certified service."

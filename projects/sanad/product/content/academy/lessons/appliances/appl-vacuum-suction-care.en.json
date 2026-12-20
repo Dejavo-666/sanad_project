@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Tracing suction drop systematically from floor head to motor",
-      "body": "Resist the urge to pull the whole vacuum apart at once. Suction loss narrows down in under two minutes with the **hand-feel segmentation check**: switch off first to detach one joint safely, then test briefly where airflow stops only if manual-approved—or better yet, shine a bright torch straight through every detached hollow section while completely unplugged!\n\nOn an unplugged vacuum, start at the **floor head** and neck elbow (where socks, bottle caps, and hair balls wedge sharply around the tight right-angle curve), then check the **extension wand**, the **flexible hose** (try dropping a smooth coin or small marble through gently—if it stalls inside, push carefully back out from the opposite direction with a blunt broom handle), then the **bin inlet seal**, and finally the **pre-motor filter**. Checking in sequence locates even a hidden folded paper receipt blocking a curve."
+      "body": "Resist the urge to pull the whole vacuum apart at once. You can usually find where suction is lost within a few minutes by checking one section at a time: switch the vacuum off and unplug it, detach one joint at a time, and shine a bright torch straight through each hollow section to see whether light passes.\n\nOn an unplugged vacuum, start at the **floor head** and neck elbow (where socks, bottle caps, and hair balls wedge sharply around the tight right-angle curve), then check the **extension wand**, the **flexible hose** (try dropping a smooth coin or small marble through gently—if it stalls inside, push carefully back out from the opposite direction with a blunt broom handle), then the **bin inlet seal**, and finally the **pre-motor filter**. Checking in sequence locates even a hidden folded paper receipt blocking a curve."
     },
     {
       "type": "order",
@@ -144,9 +144,9 @@
       "question": "A bagless vacuum has an empty bin and clean dry filter, yet barely lifts crumbs. Which hidden spot jams most frequently?",
       "options": [
         "The curved swivel neck elbow right behind the detachable floor brush head",
-        "The smooth plastic cord reel drum buried deep behind the rear carry wheel",
-        "The flat exhaust louver panel behind the rear wheel carrying cool warm air",
-        "The solid rubber handle grip button used to adjust suction power level"
+        "The straight middle of the extension wand, where dust builds up in a thin layer",
+        "The exhaust grille at the back, where the warm air leaves the vacuum body",
+        "The cord reel, which pinches the airflow tube when the cord is wound fully in"
       ],
       "answer": 0,
       "explanation": "Sock corners, receipts, coins, and lint balls catch first in the narrow right-angle bend behind the floor head."
@@ -155,10 +155,10 @@
       "id": "q2",
       "question": "Why must you unplug a corded vacuum (or remove a cordless battery) before clearing hair off the underside brush roller?",
       "options": [
-        "So static electricity discharges cleanly out through the plastic bristle bar",
+        "So the floor head can cool down, as it gets too hot to touch while plugged in",
         "So a jammed motorised bar cannot restart unexpectedly near your fingers",
-        "So the rear rubber drive belt relaxes completely to slip off effortlessly",
-        "So the cyclone bin lid springs open automatically while upside down"
+        "So the brush bar's belt goes slack and the roller lifts out more easily",
+        "So dust in the head loses its static charge and drops out of the bristles"
       ],
       "answer": 1,
       "explanation": "Once a tight tangle releases, an energised brush bar can spin suddenly and injure fingers, hair, or clothing."
@@ -167,10 +167,10 @@
       "id": "q3",
       "question": "While snipping wrapped threads off a vacuum brush bar, why is pulling hair loops off the steel axle ends so important?",
       "options": [
-        "Axle hair pushes extra dust straight backward into the wall power socket",
-        "Tight hair stops the cardboard dust bag sealing against the inner guide",
+        "Hair on the ends makes the bar spin too fast and fling dirt back onto the floor",
+        "Loose hair from the ends is sucked into the bin and clogs the pre-motor filter",
         "Bound hair overheats end bearings and stalls or snaps the rubber drive belt",
-        "Hair on the ends blocks the exhaust grille from releasing clean room air"
+        "Hair on the axle ends rubs the floor and leaves marks on wooden boards"
       ],
       "answer": 2,
       "explanation": "Friction from hair wrapped tightly around the roller bearings drags the bar, melts plastic caps, and burns through the belt."

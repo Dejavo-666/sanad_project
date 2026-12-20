@@ -63,7 +63,7 @@
     },
     {
       "type": "warning",
-      "body": "Gas stoves, gas ovens, and hard-wired electric cookers carry fire, explosion, shock, and carbon monoxide risks. Never unscrew oven heating elements, inner door glazing brackets, or gas valve panels unless qualified. If you smell gas, hear hissing, see yellow smoky flames, or notice an oven tripping its breaker after cleaning, stop immediately, isolate safely, ventilate, and call a licensed technician."
+      "body": "Gas stoves, gas ovens, and hard-wired electric cookers carry fire, explosion, shock, and carbon monoxide risks. Never unscrew oven heating elements, inner door glazing brackets, or gas valve panels unless qualified. If you smell gas or hear hissing, do not switch any light or appliance on or off and do not light a flame: open windows and doors, close the gas supply at the meter or cylinder only if it is easy and safe to reach, leave the room, and call the gas emergency service from outside. If you see yellow smoky flames or the oven trips its breaker after cleaning, stop using it and call a licensed technician."
     },
     {
       "type": "diagram",
@@ -131,10 +131,10 @@
       "id": "q1",
       "question": "Why should you wait until a glass-ceramic hob or oven door glass is completely cool before wiping it with a damp sponge?",
       "options": [
-        "Warm enamel softens temporarily and peels off onto gentle cotton cloths",
-        "Heat activates mild dish soap so it bleaches printed dial markings white",
-        "Cold liquid on hot glass can cause thermal shock and crack the panel",
-        "Steam released from wiping dampens the rubber suction seals under racks"
+        "The heat sensor under the glass can read a cold sponge as a spill and lock the controls",
+        "A warm surface lets soap soak into the glass and leave a cloudy film",
+        "Cold liquid on hot glass can cause thermal shock and crack the whole panel",
+        "Damp heat softens the glue around the hob edge, so water can leak under the glass"
       ],
       "answer": 2,
       "explanation": "Sudden temperature change from a cool wet sponge against hot oven or ceramic glass creates stress cracks known as thermal shock."
@@ -167,10 +167,10 @@
       "id": "q4",
       "question": "Why must you never poke a toothpick, pin, or metal wire into the tiny brass jet deep beneath a gas stove burner?",
       "options": [
-        "It bends the outer removable pan grate out of flat level alignment",
+        "The jet is soft brass, so any poking leaves scratches that slowly rust over",
         "It can snap off or widen the calibrated nozzle, altering the gas flame",
-        "It wipes away the lubricant ring that allows the dial knob to turn",
-        "It pushes loose crumbs straight upward into the overhead extractor hood"
+        "It can break the spark igniter wire, which runs up through the middle of the jet",
+        "It knocks the jet loose, so gas then leaks under the hob into the cupboard"
       ],
       "answer": 1,
       "explanation": "Gas injector jets are precision-sized to match the fuel supply; altering or plugging the orifice makes combustion unsafe."

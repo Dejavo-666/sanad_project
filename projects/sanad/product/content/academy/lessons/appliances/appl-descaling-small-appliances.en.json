@@ -143,10 +143,10 @@
       "id": "q1",
       "question": "Why does a heavily scaled electric kettle often click off before the water inside reaches a full rolling boil?",
       "options": [
-        "Loose chalk flakes float upward and wedge the plastic lid switch slightly open",
-        "The spout mesh screen seals tight with minerals and traps cold steam pressure",
+        "The kettle's level sensor reads the white crust as a kettle with no water in it",
+        "The crust makes water boil at a lower point, so the switch is right to stop early",
         "Scale traps heat against the bottom plate and trips the thermal sensor early",
-        "Mineral buildup raises water resistance so the power cord heats up first"
+        "The minerals make the water conduct electricity, so a safety fuse cuts the power"
       ],
       "answer": 2,
       "explanation": "Limescale insulates the heating plate so heat builds up beneath the crust, making the underside thermostat trip before the water boils."
@@ -157,8 +157,8 @@
       "options": [
         "Strong vinegar leaves water minerals bonded more firmly onto narrow metal tubes",
         "Vinegar can degrade sensitive rubber seals and leave lingering odours inside pumps",
-        "Commercial citric packets prevent the power cord base from overheating at standby",
-        "Vinegar freezes internal non-return valves when left sitting in cold rinse water"
+        "Vinegar is too weak to dissolve real scale, so stronger citric packets are needed",
+        "Vinegar dissolves scale so fast that it can eat holes in the metal heating tube"
       ],
       "answer": 1,
       "explanation": "Acetic acid in vinegar can soften or wear certain internal seals over time and can be harder to flush completely from coffee machine lines."
@@ -167,8 +167,8 @@
       "id": "q3",
       "question": "What should you do right after pouring out used descaling liquid from a kettle or coffee maker?",
       "options": [
-        "Refill immediately with milk or coffee grounds to mask any faint sour taste left",
-        "Wipe the internal round electrical base plate gently with a damp soapy sponge",
+        "Brew a full pot of coffee straight away, since the brew itself rinses the acid out",
+        "Leave it to air-dry overnight so the leftover descaler can keep working on scale",
         "Scrub remaining faint spots briskly using a steel scouring pad and warm water",
         "Rinse and run at least two plain cold-water flush cycles, discarding each batch"
       ],
@@ -193,7 +193,7 @@
       "options": [
         "Soaking the cool interior longer with a freshly diluted approved descaling mix",
         "Repeating a second gentle descale cycle followed by fresh plain-water rinses",
-        "Scraping the crust off the metal heating floor using a sharp knife edge",
+        "Scraping the crust off the metal heating floor with the tip of a sharp knife",
         "Rinsing the removable plastic spout mesh separately under running tap water"
       ],
       "answer": 2,

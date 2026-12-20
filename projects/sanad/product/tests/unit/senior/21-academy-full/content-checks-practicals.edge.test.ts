@@ -382,11 +382,13 @@ describe('senior academy final content checks edge cases', () => {
     const expectedModules = [...modules.entries()].filter(([, info]) =>
       allowedFields.includes(info.field),
     );
-    expect(expectedModules).toHaveLength(28);
+    // At least the 28 launch modules of task 21; a later syllabus file can add level 1-2
+    // modules, each with two practicals (review of PR #4).
+    expect(expectedModules.length).toBeGreaterThanOrEqual(28);
     const practicals = readJson<{ practicals: FixturePractical[] }>(
       path.join(contentRoot, 'practicals.json'),
     ).practicals;
-    expect(practicals.length).toBe(56);
+    expect(practicals.length).toBe(expectedModules.length * 2);
     for (const [slug, info] of expectedModules) {
       const matching = practicals.filter((item) => item.moduleSlug === slug);
       expect(matching, slug).toHaveLength(2);

@@ -16,7 +16,7 @@
         "Switch the fridge off or turn down to its off position, pull the wall plug into plain sight, and place chilled food briefly into an insulated bag if working more than a few minutes.",
         "Slide the lower crisper drawers and bottom glass shelf out gently to uncover the horizontal gutter trough and tiny central drain hole on the inner rear wall.",
         "Soak up standing puddles on the cabinet floor with a clean cotton towel, and lift away visible leaves, food scraps, or jelly-like slime from the gutter rim by hand.",
-        "Use a soft flexible plastic drain-cleaning pick, cotton swab, or flexible drinking-straw-sized brush supplied with many fridges—push gently straight in without sharp metal wire or heavy downward force.",
+        "Use a soft flexible plastic drain-cleaning pick or the flexible drinking-straw-sized brush supplied with many fridges (not a cotton swab, whose tip can come off inside the narrow tube)—push gently straight in without sharp metal wire or heavy downward force.",
         "Flush slowly with a tiny splash of warm mild soapy water (or plain warm water using a clean bulb syringe or spoon) until droplets disappear cleanly, then dry the gutter and plug the fridge back in."
       ],
       "pictures": [
@@ -141,10 +141,10 @@
       "id": "q1",
       "question": "Water gathers under the vegetable crisper drawers inside a refrigerator that still cools food normally. What is the likeliest first cause?",
       "options": [
-        "Pressurised refrigerant began leaking out through the interior shelf clips",
+        "A slow refrigerant leak, which turns into water once it meets the warm air",
         "The central rear defrost drain hole is plugged with scraps or soft biofilm",
-        "The external floor kickplate vent behind the front door is partly dusty",
-        "The compressor evaporation tray behind the back wall cracked dry overnight"
+        "The fridge is set too warm, so the food inside is thawing and dripping",
+        "The evaporation tray at the back has cracked and is leaking inwards"
       ],
       "answer": 1,
       "explanation": "A clogged defrost drain forces harmless meltwater to spill over the gutter rim directly beneath the crisper drawers."
@@ -153,10 +153,10 @@
       "id": "q2",
       "question": "Where does harmless meltwater normally go after dropping through the small defrost drain hole at the back of a fridge?",
       "options": [
-        "Out through the kitchen floor trap behind the nearby washing machine pipe",
-        "Back up into the upper freezer ice maker trough through a tiny siphon",
+        "Into the household waste pipe, through a hidden hose behind the fridge",
+        "Into a sealed tank under the fridge that needs emptying every few months",
         "Into a shallow evaporation tray perched above the warm rear compressor",
-        "Directly down the magnetic rubber door gasket seal toward the floor mat"
+        "Back into the cooling system, where it is frozen again as part of the cycle"
       ],
       "answer": 2,
       "explanation": "Meltwater drains into a small rear pan where normal compressor warmth evaporates it quietly back into the room."
@@ -165,10 +165,10 @@
       "id": "q3",
       "question": "Why should you never jab a sharp metal skewer or stiff wire down a blocked refrigerator defrost drain?",
       "options": [
-        "Metal chills the tiny tube instantly and re-freezes the biofilm solid",
+        "Metal conducts the cold and freezes the drain water into a solid plug",
         "Sharp points can pierce the liner or hidden sealed cooling lines behind",
-        "Wire pushes the magnetic door gasket loose along its lower hinge edge",
-        "Metal scratches the rear evaporation tray so water stops warming cleanly"
+        "Metal reacts with defrost water and leaves rust that blocks the tray",
+        "Wire can short the fridge light circuit, which runs inside the drain tube"
       ],
       "answer": 1,
       "explanation": "Hidden insulated tubing and plastic liners sit right behind the rear wall; puncturing them risks permanent appliance failure."
@@ -178,9 +178,9 @@
       "question": "Why does pushing plastic vegetable bags tightly against the cold rear fridge wall lead to puddles underneath drawers?",
       "options": [
         "Tightly packed bags redirect meltwater off the wall past the drain gutter",
-        "Wrapped plastic blocks the upper ceiling light switch from sensing closure",
-        "Cold food against the back warms the external condenser grille too quickly",
-        "Heavy bags flex the bottom door frame and break the magnetic rubber seal"
+        "The cold bags stop the defrost heater from switching on at the right time",
+        "Tight packing squeezes moisture out of the vegetables and onto the floor",
+        "Full shelves press the drawers down until they crack and leak underneath"
       ],
       "answer": 0,
       "explanation": "Packages pressing against the rear wall intercept melting droplets and wick water straight forward onto shelves and drawers."
@@ -189,9 +189,9 @@
       "id": "q5",
       "question": "Which tool is safest for gently clearing soft slime from the central defrost drain opening once unplugged?",
       "options": [
-        "A stiff thin metal coat hanger bent straight along its long flat arm",
-        "A sharp ceramic paring knife twisted slowly across the white drain lip",
-        "A concentrated bleach gel poured straight down without any water flush",
+        "A cotton swab pushed down hard and twisted until the slime comes loose",
+        "A thin metal skewer wrapped in tape so its point cannot scratch anything",
+        "A splash of household bleach poured into the hole and left overnight",
         "A flexible plastic drain pick followed by a gentle warm-water flush"
       ],
       "answer": 3,

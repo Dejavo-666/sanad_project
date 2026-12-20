@@ -142,9 +142,9 @@
       "question": "A split AC indoor unit buzzes loudly from its smooth front plastic casing after a filter clean, yet cools normally. What is the likeliest benign cause?",
       "options": [
         "One side snap latch of the front cover did not click completely flush",
-        "High-pressure refrigerant surged past the brass outdoor service valve",
-        "The main wall circuit breaker contact loosened inside the room box",
-        "Ice sheets cracked apart suddenly beneath the hidden evaporator pan"
+        "The fan blades were knocked out of balance while the filters were out",
+        "Water left on the washed filters is boiling off inside the warm casing",
+        "The unit is still settling after the clean and will go quiet within a day"
       ],
       "answer": 0,
       "explanation": "An unlatched front panel or tilted movable vane vibrates against the frame once fan speed picks up."
@@ -155,8 +155,8 @@
       "options": [
         "A faint dusty scent during the first two minutes after summer storage",
         "A sharp acrid burning-plastic odour lingering during steady operation",
-        "Fresh dry warm room air blowing cleanly across bare ceramic floor tile",
-        "Mild outdoor evening breeze entering through an open side window"
+        "A faint warm smell for a minute each time the heater is switched on",
+        "A dry, slightly stuffy smell in a closed room after an hour of heating"
       ],
       "answer": 1,
       "explanation": "A brief mild dust burn-off clears quickly, whereas acrid plastic odours signal overheating wires, switches, or melted insulation."
@@ -177,9 +177,9 @@
       "id": "q4",
       "question": "Why should you never reset a wall circuit breaker repeatedly after a heater or air conditioner trips it off?",
       "options": [
-        "Flipping switches often drains backup batteries inside digital remotes",
-        "Frequent resets slowly stretch internal copper pipes on outdoor units",
-        "Resetting locks the indoor front filter flap tightly shut with suction",
+        "Each reset wears the breaker's spring, so it soon stops switching on at all",
+        "Repeated resets confuse the heater's thermostat so it forgets its setting",
+        "The breaker only trips because it is old, so resetting just delays replacing it",
         "Each forced reset risks arcing, melted wiring, and serious fire hazard"
       ],
       "answer": 3,
@@ -189,10 +189,10 @@
       "id": "q5",
       "question": "A bookshelf mounted very close beneath an indoor split AC unit causes short cycling and weak room cooling. Why?",
       "options": [
-        "Dust from books travels instantly outward through the white drain hose",
-        "Trapped cold outlet air bounces straight back onto the unit sensor",
-        "Heavy shelves weigh down wall drywall and kink outdoor copper lines",
-        "Closed books dampen the remote signal reaching the front indicator LED"
+        "The shelf presses on the drain hose, so water backs up and stops the cooling",
+        "Cold air from the outlet bounces straight back onto the unit's own sensor",
+        "The books soak up the cold air, so the room needs far longer to cool down",
+        "The shelf blocks the remote control's signal from reaching the unit's sensor"
       ],
       "answer": 1,
       "explanation": "Deflected cold air fools the unit's intake temperature sensor into thinking the entire room is already cool, shutting cooling off early."
