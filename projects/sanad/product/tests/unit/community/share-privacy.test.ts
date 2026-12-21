@@ -369,6 +369,16 @@ describe('community share snapshots and privacy', () => {
         },
         { db },
       );
+      const profileRow = await db
+        .select()
+        .from(schema.communityProfiles)
+        .where(eq(schema.communityProfiles.userId, rana.id))
+        .limit(1);
+      expect(profileRow[0]?.rulesAcceptedAt).toBeNull();
+      await db
+        .update(schema.communityProfiles)
+        .set({ rulesAcceptedAt: new Date(), rulesVersion: 1 })
+        .where(eq(schema.communityProfiles.userId, rana.id));
       const other = await seedUser(db, { email: 'other@example.com', name: 'Other' });
       await expect(
         createProfile(

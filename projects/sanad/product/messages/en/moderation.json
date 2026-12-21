@@ -1,0 +1,152 @@
+{
+  "status": {
+    "checking": "Checking your post",
+    "waiting": "Waiting for a reviewer",
+    "published": "Published",
+    "limited": "Shown with a warning",
+    "rejected": "Not published",
+    "removed": "Removed",
+    "held": "Hidden while a reviewer looks at reports",
+    "checkingNote": "Your post is checked automatically before others can see it. This usually takes about a minute.",
+    "waitingNote": "A reviewer will look at it before others can see it.",
+    "heldNote": "Several people reported it, so it is hidden until a reviewer looks at it."
+  },
+  "author": {
+    "reasonTitle": "Why it was not published",
+    "aiSaid": "What the automatic check found",
+    "suggestion": "How to correct it",
+    "edit": "Correct the post",
+    "editComment": "Correct the comment",
+    "editSaved": "Your correction was sent and is being checked",
+    "requestReview": "Ask a reviewer",
+    "requestReviewHelp": "You can ask once for a person to look at this decision.",
+    "reviewRequested": "A reviewer will look at it",
+    "reviewAlreadyRequested": "You already asked a reviewer to look at this",
+    "saveEdit": "Save correction"
+  },
+  "reasons": {
+    "dangerous_advice": "This advice could hurt someone or damage property. Remove or correct the unsafe step.",
+    "wrong_technical": "A technical detail looks wrong. Check it against the manual and correct it.",
+    "abuse": "This contains rude or hurtful words aimed at someone.",
+    "sexual": "Sexual content is not allowed here.",
+    "violence": "Violent content is not allowed here.",
+    "spam": "This looks like advertising or repeated posts.",
+    "private_data": "This shows private details such as faces, number plates, addresses or documents.",
+    "off_topic": "This is not about fixing, making or growing things.",
+    "illegal": "This appears to be against the law.",
+    "professional_only": "This work needs a licensed professional. It cannot be shared as instructions.",
+    "high_risk": "This is high-risk work, so a reviewer checks it before others see it.",
+    "contact_details": "This contains a phone number or e-mail address. Remove it and try again.",
+    "link": "This contains a link. Links are not allowed in posts and comments.",
+    "repeated": "The same text was sent again recently.",
+    "banned_words": "This contains insulting words.",
+    "ai_unavailable": "The automatic check could not run, so a reviewer will look at the post before others see it.",
+    "reports": "Several people reported it.",
+    "reviewer": "A reviewer decided on this."
+  },
+  "limitedWarning": {
+    "title": "This post is shown with a warning",
+    "body": "A reviewer limited this post. It may be incomplete or risky. Check it against your manual or ask a professional before doing anything."
+  },
+  "heldNotice": {
+    "post": "Hidden while a reviewer looks at reports.",
+    "lesson": "This lesson is being checked after reports and will be back soon.",
+    "lessonReviewer": "Hidden from learners after reports. Decide in the moderation queue.",
+    "fix": "This shared fix is being checked after reports and is not offered to others meanwhile."
+  },
+  "notices": {
+    "title": "Messages from reviewers",
+    "warning": "A reviewer sent you a warning: {reason}",
+    "suspension": "Your sharing is paused until {until}. Reason: {reason}",
+    "decision": "A reviewer decided on \"{title}\": {reason}",
+    "dismiss": "Got it"
+  },
+  "errors": {
+    "sharingSuspended": "You cannot share or comment until {until}",
+    "alreadyReported": "You already reported this.",
+    "ownContent": "You cannot decide on your own post.",
+    "alreadyDecided": "Another reviewer already decided on this. The list was updated.",
+    "reasonRequired": "Write the reason ({min} to {max} characters).",
+    "rulesRequired": "Accept the community rules to share or comment.",
+    "editNotAllowed": "This can no longer be edited.",
+    "verifyChecks": "Tick all four checks to mark it as reviewed.",
+    "verifyNotAllowed": "Only published project posts by others can be marked as reviewed.",
+    "generic": "Something went wrong. Try again."
+  },
+  "rules": {
+    "linkLabel": "Community rules",
+    "promptTitle": "Before you share",
+    "promptBody": "Read the community rules first. Posts are checked before others see them.",
+    "accept": "I accept",
+    "accepted": "You accepted these rules",
+    "readFull": "Read the rules"
+  },
+  "queue": {
+    "title": "Moderation",
+    "description": "Items waiting for a decision, newest first.",
+    "openQueue": "Moderation queue",
+    "typeFilterLabel": "Type",
+    "reasonFilterLabel": "Reason",
+    "loading": "Loading…",
+    "commentOn": "On: {title}",
+    "filters": {
+      "allTypes": "All",
+      "posts": "Posts",
+      "comments": "Comments",
+      "lessons": "Lessons",
+      "fixes": "Shared fixes",
+      "allReasons": "Any reason",
+      "reported": "Reported",
+      "aiFlagged": "Flagged by AI",
+      "rulesFlagged": "Flagged by rules",
+      "requested": "Review asked"
+    },
+    "empty": "Nothing waiting",
+    "loadMore": "Show more",
+    "author": "By {handle}",
+    "version": "Version {count}",
+    "evidence": "What was found",
+    "rulesHits": "Rule findings",
+    "aiHints": "AI findings",
+    "aiHintsNote": "AI findings are hints and can be wrong. Decide from the content.",
+    "severity": "Severity {count} of 3",
+    "technicalIssue": "Possible technical error",
+    "confidence": "How sure the check is",
+    "reports": "{count, plural, =0 {No reports} one {# report} other {# reports}}",
+    "reviewRequested": "The author asked for a review",
+    "reasonLabel": "Reason (the author sees it)",
+    "reasonPlaceholder": "e.g. The photo shows the car's number plate",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "done": "Done",
+    "onlyLimit": "Work for a licensed professional can only be limited, turned down or removed.",
+    "ownItem": "This is your own post. Another reviewer decides on it.",
+    "actions": {
+      "publish": "Publish",
+      "limit": "Limit",
+      "reject": "Do not publish",
+      "remove": "Remove",
+      "warn": "Warn the user",
+      "suspend": "Pause sharing",
+      "suspendDays": "{days, plural, one {# day} other {# days}}",
+      "dismiss": "Dismiss reports",
+      "release": "Show again",
+      "keepHeld": "Keep hidden"
+    }
+  },
+  "verify": {
+    "button": "Mark as reviewed",
+    "title": "Check before marking",
+    "checks": {
+      "causeFitsSymptoms": "The cause fits the symptoms",
+      "stepsSafeComplete": "The steps are safe and complete",
+      "partsFit": "The parts fit the item",
+      "valuesSourced": "Values and specifications have a source"
+    },
+    "confirm": "Mark as reviewed",
+    "remove": "Remove the mark",
+    "badge": "Reviewed by an expert",
+    "badgeHelp": "A reviewer checked this exact version. It is still community experience, not manufacturer information.",
+    "removedOnEdit": "Editing removes the reviewed mark."
+  }
+}

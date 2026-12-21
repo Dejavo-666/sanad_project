@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, inArray } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import { follows, posts } from '@/db/schema';
 import { resolveCommunityDb, visiblePostsWhere } from './feed';
@@ -12,13 +12,16 @@ export async function listProfilePosts(
   opts: { db?: Db; limit?: number } = {},
 ): Promise<CommunityPostCardView[]> {
   const db = await resolveCommunityDb(opts.db);
+  const ownView = viewerId === authorUserId;
   const rows = await db
     .select()
     .from(posts)
     .where(
       and(
         eq(posts.userId, authorUserId),
-        eq(posts.status, 'published'),
+        ...(ownView
+          ? []
+          : [inArray(posts.status, ['published', 'limited'])]),
         visiblePostsWhere(viewerId),
       ),
     )

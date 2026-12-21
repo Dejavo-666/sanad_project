@@ -6,6 +6,7 @@ import { reports } from '@/db/schema';
 import { AppError } from '@/lib/errors';
 import { reportLesson } from '@/modules/academy/service';
 import { reportContent } from '@/modules/community/service';
+import { afterReport } from '@/modules/moderation/service';
 import { apiRoute } from '@/server/http';
 
 const reportSchema = z
@@ -26,6 +27,7 @@ export const POST = apiRoute(
         reason: body.reason,
         details: body.details ?? body.note,
       });
+      await afterReport('lesson', report.targetId, user.id);
       return NextResponse.json({ report }, { status: 201 });
     }
     if (
@@ -39,6 +41,9 @@ export const POST = apiRoute(
         reason: body.reason,
         details: body.details ?? body.note,
       });
+      if (body.targetType !== 'profile') {
+        await afterReport(body.targetType, report.targetId, user.id);
+      }
       return NextResponse.json({ report }, { status: 201 });
     }
     const db = await getDb();
@@ -57,8 +62,14 @@ export const POST = apiRoute(
         createdAt: now,
         updatedAt: now,
       })
+      .onConflictDoNothing({
+        target: [reports.reporterId, reports.targetType, reports.targetId],
+      })
       .returning();
-    if (!inserted) throw new AppError('internal', 500);
+    if (!inserted) {
+      throw new AppError('conflict', 409, { detail: 'already_reported' });
+    }
+    await afterReport('fix', body.targetId, user.id);
     return NextResponse.json(
       {
         report: {

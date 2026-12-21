@@ -5,6 +5,7 @@ import { createTestDb } from '@/db/client';
 import * as schema from '@/db/schema';
 import { deleteAccount } from '@/modules/accounts/service';
 import {
+  acceptCommunityRules,
   createComment,
   createPost,
   createProfile,
@@ -64,6 +65,7 @@ describe('community account deletion and export', () => {
         },
         { db },
       );
+      await acceptCommunityRules(rana.id, { db });
       const omar = await seedUser(db, {
         email: 'other-community@example.com',
         name: 'Omar Other',
@@ -113,6 +115,7 @@ describe('community account deletion and export', () => {
       });
       await rateLimit(`community-post:${rana.id}`, 10, 86400, { db });
       await rateLimit(`community-comment:${rana.id}`, 60, 86400, { db });
+      await rateLimit(`community-edit:${rana.id}`, 20, 86400, { db });
 
       const exported = await exportCommunityUserData(rana.id, db);
       expect(exported.profile).toMatchObject({ handle: 'delete-community' });
@@ -183,6 +186,9 @@ describe('community account deletion and export', () => {
       );
       expect(limits.map((row) => row.key)).not.toContain(
         `community-comment:${rana.id}`,
+      );
+      expect(limits.map((row) => row.key)).not.toContain(
+        `community-edit:${rana.id}`,
       );
 
       const omarPost = await seedPublishedPost(db, {

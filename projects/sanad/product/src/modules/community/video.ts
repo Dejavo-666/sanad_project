@@ -6,6 +6,7 @@ import { logEvent } from '@/server/log';
 import type { Upload } from '@/modules/uploads/types';
 import type { CommunityServiceOptions } from './post-create';
 import { resolveCommunityDb } from './feed';
+import { assertNotSuspended } from '@/modules/moderation/db';
 import { getStorage } from '@/server/storage';
 import { MAX_VIDEO_BYTES, MAX_VIDEO_SECONDS } from './types';
 import { validateVideoDuration } from './video-duration';
@@ -30,6 +31,8 @@ export async function uploadCommunityVideo(
 ): Promise<CommunityVideoUploadResult> {
   const db = await resolveCommunityDb(opts.db);
   const storage = opts.storage ?? getStorage();
+  const now = opts.now ?? new Date();
+  await assertNotSuspended(db, userId, now);
 
   if (!Buffer.isBuffer(input.data) || input.data.byteLength === 0) {
     throw new AppError('bad_request', 400, { detail: 'missing_file' });

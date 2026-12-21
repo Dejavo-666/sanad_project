@@ -70,6 +70,8 @@ describe('senior academy reports, approval, practicals and recommendations', () 
   it('reports a lesson by id or slug with safe defaults and rejects missing lessons', async () => {
     const db = await createTestDb();
     const user = await createUser(db, 'senior-report@example.com');
+    const secondUser = await createUser(db, 'senior-report-2@example.com');
+    const thirdUser = await createUser(db, 'senior-report-3@example.com');
     const lesson = await getLesson('auto-workshop-safety', 'en', user.id, db);
     if (!lesson) throw new Error('Fixture lesson missing');
 
@@ -80,7 +82,7 @@ describe('senior academy reports, approval, practicals and recommendations', () 
     expect(byId.details).toBeNull();
 
     const bySlug = await reportLesson(
-      user.id,
+      secondUser.id,
       'auto-workshop-safety',
       { reason: '  typo  ', note: '  A step has a missing word.  ' },
       db,
@@ -91,7 +93,7 @@ describe('senior academy reports, approval, practicals and recommendations', () 
 
     const longDetails = 'x'.repeat(2500);
     const trimmed = await reportLesson(
-      user.id,
+      thirdUser.id,
       lesson.id,
       { details: longDetails },
       db,
@@ -107,13 +109,22 @@ describe('senior academy reports, approval, practicals and recommendations', () 
     await expect(
       reportLesson(user.id, 123 as unknown as string, {}, db),
     ).rejects.toMatchObject({ code: 'not_found', status: 404 });
+    await expect(
+      reportLesson(user.id, lesson.id, {}, db),
+    ).rejects.toMatchObject({
+      code: 'conflict',
+      status: 409,
+      details: { detail: 'already_reported' },
+    });
 
     const rows = await db
       .select()
       .from(schema.reports)
-      .where(eq(schema.reports.reporterId, user.id));
+      .where(eq(schema.reports.targetType, 'lesson'));
     expect(rows).toHaveLength(3);
-    expect(rows.every((row) => row.targetType === 'lesson')).toBe(true);
+    expect(
+      rows.map((row) => row.reporterId).sort(),
+    ).toEqual([user.id, secondUser.id, thirdUser.id].sort());
   });
 
   it('approves an exact version row for a reviewer or admin and shows expert on that version', async () => {

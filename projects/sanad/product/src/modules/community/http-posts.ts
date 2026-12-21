@@ -13,17 +13,23 @@ import {
   createPost,
   deleteComment,
   deletePost,
+  editComment,
+  editPost,
   getFeed,
   getPostDetail,
   markActivitySeen,
   previewShare,
-  publishPost,
   setReaction,
   uploadCommunityVideo,
 } from './service';
 import {
+  moderatePostDirect,
+} from '@/modules/moderation/service';
+import {
   commentBodySchema,
   createPostBodySchema,
+  editCommentBodySchema,
+  editPostBodySchema,
   feedQuerySchema,
   previewPostBodySchema,
   publishPostBodySchema,
@@ -155,18 +161,74 @@ export function createCommunityPostUnreactRoute(deps: CommunityRouteDeps = {}) {
 export function createCommunityPostPublishRoute(deps: CommunityRouteDeps = {}) {
   return apiRoute(
     {
-      auth: 'admin',
+      auth: 'reviewer',
       body: publishPostBodySchema,
       getSession: deps.getSession,
     },
     async ({ user, params, body }) => {
-      const post = await publishPost(
+      const post = await moderatePostDirect(
         { id: user.id, role: user.role },
         requireId(params),
         body.status,
-        { db: deps.db, now: deps.now },
+        { db: deps.db, now: deps.now, reason: body.reason },
       );
       return { post };
+    },
+  );
+}
+
+export function createCommunityPostPatchRoute(deps: CommunityRouteDeps = {}) {
+  return apiRoute(
+    {
+      auth: 'user',
+      body: editPostBodySchema,
+      getSession: deps.getSession,
+    },
+    async ({ user, params, body }) => {
+      const postId = requireId(params);
+      await editPost(user.id, postId, body, {
+        db: deps.db,
+        now: deps.now,
+      });
+      const post = await getPostDetail(user.id, postId, {
+        db: deps.db,
+        role: user.role,
+      });
+      return { post };
+    },
+  );
+}
+
+export function createCommunityCommentPatchRoute(deps: CommunityRouteDeps = {}) {
+  return apiRoute(
+    {
+      auth: 'user',
+      body: editCommentBodySchema,
+      getSession: deps.getSession,
+    },
+    async ({ user, params, body }) => {
+      const commentId = requireId(
+        params,
+        'commentId' in params ? 'commentId' : 'id',
+      );
+      const updated = await editComment(
+        user.id,
+        commentId,
+        { body: body.body },
+        { db: deps.db, now: deps.now },
+      );
+      return {
+        comment: {
+          id: updated.id,
+          postId: updated.postId,
+          parentCommentId: updated.parentCommentId,
+          body: updated.body,
+          status: updated.status,
+          version: updated.version,
+          createdAt: updated.createdAt.toISOString(),
+          updatedAt: updated.updatedAt.toISOString(),
+        },
+      };
     },
   );
 }

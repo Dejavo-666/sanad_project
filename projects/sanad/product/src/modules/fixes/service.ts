@@ -380,10 +380,13 @@ export async function reportFix(
       createdAt: now,
       updatedAt: now,
     })
+    .onConflictDoNothing({
+      target: [reports.reporterId, reports.targetType, reports.targetId],
+    })
     .returning();
   const row = inserted;
   if (!row) {
-    throw new AppError('internal', 500);
+    throw new AppError('conflict', 409, { detail: 'already_reported' });
   }
   return {
     id: row.id,

@@ -89,8 +89,24 @@ export type {
   ReportContentInput,
   ReportContentView,
 } from './social';
-export { onPostSubmitted } from './hooks';
-export type { PostSubmittedHook } from './hooks';
+export {
+  onPostSubmitted,
+  onCommentSubmitted,
+  runPostSubmittedHooks,
+  runCommentSubmittedHooks,
+} from './hooks';
+export type { PostSubmittedHook, CommentSubmittedHook } from './hooks';
+export {
+  editPost,
+  editComment,
+  acceptCommunityRules,
+  requestReview,
+  listUserNotices,
+  markNoticeSeen,
+  afterReport,
+  isLessonHeld,
+} from '@/modules/moderation/service';
+export type { EditPostInput, EditCommentInput } from '@/modules/moderation/types';
 export { uploadCommunityVideo } from './video';
 export type { CommunityVideoUploadResult } from './video';
 export {

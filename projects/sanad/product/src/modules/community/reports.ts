@@ -121,8 +121,13 @@ export async function reportContent(
       createdAt: now,
       updatedAt: now,
     })
+    .onConflictDoNothing({
+      target: [reports.reporterId, reports.targetType, reports.targetId],
+    })
     .returning();
-  if (!inserted) throw new AppError('internal', 500);
+  if (!inserted) {
+    throw new AppError('conflict', 409, { detail: 'already_reported' });
+  }
   return {
     id: inserted.id,
     targetType: inserted.targetType as 'post' | 'comment' | 'profile',

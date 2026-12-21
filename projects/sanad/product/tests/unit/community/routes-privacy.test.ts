@@ -22,6 +22,7 @@ import {
   createUploadByIdGetRoute,
   createUploadThumbGetRoute,
 } from '@/modules/uploads/http';
+import { acceptCommunityRules } from '@/modules/moderation/service';
 import { resetStorageForTests, setStorageForTests } from '@/server/storage';
 import {
   makeTempStorage,
@@ -193,6 +194,7 @@ describe('community API routes and privacy', () => {
       expect(profilePayload.profile.visibility).toBe('everyone');
       expect(JSON.stringify(profilePayload)).not.toContain(rana.email);
       expect(JSON.stringify(profilePayload)).not.toContain(rana.name);
+      await acceptCommunityRules(rana.id, { db });
       const ownProfileHandler = createCommunityProfileGetRoute(ranaDeps);
       const ownProfileResponse = await ownProfileHandler(
         jsonRequest('/api/community/profile', 'GET'),

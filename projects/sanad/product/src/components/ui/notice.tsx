@@ -51,6 +51,7 @@ export type NoticeProps = {
   action?: ReactNode;
   live?: boolean;
   className?: string;
+  'data-testid'?: string;
 };
 
 export function Notice({
@@ -60,12 +61,14 @@ export function Notice({
   action,
   live = false,
   className,
+  'data-testid': dataTestId,
 }: NoticeProps) {
   const style = NOTICE_STYLES[tone];
 
   return (
     <div
       role={live ? (tone === 'danger' ? 'alert' : 'status') : undefined}
+      data-testid={dataTestId}
       className={cn(
         'flex items-start gap-3 rounded-card border border-s-4 p-4 text-start',
         style.container,

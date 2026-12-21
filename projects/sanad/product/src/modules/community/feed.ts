@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, eq, or, sql, type SQL } from 'drizzle-orm';
+import { and, eq, inArray, isNull, or, sql, type SQL } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import {
   blocks,
@@ -24,6 +24,7 @@ export async function resolveCommunityDb(db?: Db): Promise<Db> {
 export type ViewablePost = {
   userId: string;
   status: PostStatus;
+  heldAt?: Date | string | null;
   audience?: PostAudience | null;
   authorVisibility?: ProfileVisibility | null;
   visibility?: ProfileVisibility | null;
@@ -48,7 +49,8 @@ export function visiblePostsWhere(viewerId: string): SQL | undefined {
     eq(posts.userId, viewerId),
     sql`exists (select 1 from user_profiles _viewer where _viewer.user_id = ${viewerId} and _viewer.role = 'admin')`,
     and(
-      eq(posts.status, 'published'),
+      inArray(posts.status, ['published', 'limited']),
+      isNull(posts.heldAt),
       sql`not exists (
         select 1 from blocks _viewer_block
         where (_viewer_block.blocker_id = ${viewerId} and _viewer_block.blocked_id = ${posts.userId})
@@ -79,13 +81,16 @@ export function visiblePostsWhere(viewerId: string): SQL | undefined {
 }
 
 export function visibleCommentsWhere(viewerId: string): SQL | undefined {
-  return and(
-    eq(comments.status, 'published'),
-    sql`not exists (
-      select 1 from blocks _comment_block
-      where (_comment_block.blocker_id = ${viewerId} and _comment_block.blocked_id = ${comments.userId})
-         or (_comment_block.blocker_id = ${comments.userId} and _comment_block.blocked_id = ${viewerId})
-    )`,
+  return or(
+    and(
+      eq(comments.status, 'published'),
+      sql`not exists (
+        select 1 from blocks _comment_block
+        where (_comment_block.blocker_id = ${viewerId} and _comment_block.blocked_id = ${comments.userId})
+           or (_comment_block.blocker_id = ${comments.userId} and _comment_block.blocked_id = ${viewerId})
+      )`,
+    ),
+    eq(comments.userId, viewerId),
   );
 }
 
@@ -116,7 +121,10 @@ export async function canView(
     return true;
   }
 
-  if (post.status !== 'published') {
+  if (post.heldAt !== null && post.heldAt !== undefined) {
+    return false;
+  }
+  if (post.status !== 'published' && post.status !== 'limited') {
     return false;
   }
 

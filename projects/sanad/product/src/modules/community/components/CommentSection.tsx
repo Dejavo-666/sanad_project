@@ -2,18 +2,36 @@
 
 import { useState, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import {
-  Button,
-  Field,
-  Notice,
-  RichText,
-  Textarea,
-} from '@/components/ui';
-import { Link } from '@/i18n/navigation';
+import { Button, Field, Notice, Textarea } from '@/components/ui';
+import { RulesPrompt } from '@/modules/moderation/components/RulesPrompt';
+import { formatModerationDate } from '@/modules/moderation/format';
 import { readJsonSafe } from '../http-client';
 import type { CommunityCommentView } from '../types';
 import { MAX_COMMENT_CHARS } from '../types';
+import { CommentItem, type CommentUpdate } from './CommentItem';
 import { ProfileForm } from './ProfileForm';
+
+function applyCommentUpdate(
+  list: CommunityCommentView[],
+  update: CommentUpdate,
+): CommunityCommentView[] {
+  return list.map((comment) => {
+    const next: CommunityCommentView = {
+      ...comment,
+      ...(comment.id === update.id
+        ? {
+            ...(update.body !== undefined ? { body: update.body } : {}),
+            ...(update.status !== undefined ? { status: update.status } : {}),
+            ...(update.moderation !== undefined && update.moderation !== null
+              ? { moderation: update.moderation }
+              : {}),
+          }
+        : {}),
+      replies: applyCommentUpdate(comment.replies, update),
+    };
+    return next;
+  });
+}
 
 type PendingComment = {
   body: string;
@@ -33,7 +51,7 @@ export function CommentSection({
 }) {
   const locale = useLocale();
   const t = useTranslations('community');
-  const tUi = useTranslations('ui');
+  const tAll = useTranslations();
   const [comments, setComments] = useState(initialComments);
   const [body, setBody] = useState('');
   const [replyTo, setReplyTo] = useState<string | null>(null);
@@ -43,12 +61,24 @@ export function CommentSection({
   const [submitting, setSubmitting] = useState(false);
   const [pending, setPending] = useState<PendingComment | null>(null);
   const [profileRequired, setProfileRequired] = useState(false);
+  const [rulesRequired, setRulesRequired] = useState(false);
 
   const errorText = (payload: ErrorPayload | null): string => {
     const code = payload?.error?.code;
     const detail = payload?.error?.details?.detail;
+    const details = payload?.error?.details as
+      | { detail?: string; until?: string }
+      | undefined;
     if (detail === 'comment_daily_limit') return t('limits.commentsPerDay');
     if (detail === 'blocked') return t('errors.blocked');
+    if (detail === 'sharing_suspended') {
+      return tAll('moderation.errors.sharingSuspended', {
+        until: formatModerationDate(locale, details?.until),
+      });
+    }
+    if (detail === 'rules_required') {
+      return tAll('moderation.errors.rulesRequired');
+    }
     if (code === 'rate_limited') return t('limits.rateLimited');
     if (code === 'forbidden') return t('errors.notAllowed');
     return payload?.error?.message ?? t('errors.generic');
@@ -100,6 +130,11 @@ export function CommentSection({
         if (payload?.error?.details?.detail === 'profile_required') {
           setPending(input);
           setProfileRequired(true);
+          return;
+        }
+        if (payload?.error?.details?.detail === 'rules_required') {
+          setPending(input);
+          setRulesRequired(true);
           return;
         }
       }
@@ -175,131 +210,6 @@ export function CommentSection({
     }
   };
 
-  const renderComment = (comment: CommunityCommentView) => (
-    <li
-      key={comment.id}
-      className="rounded-card border border-line bg-card p-4 text-start"
-      data-testid={`comment-${comment.id}`}
-    >
-      <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-        <Link
-          href={`/u/${comment.author.handle}`}
-          className="font-medium text-ink hover:text-primary"
-          dir="auto"
-        >
-          {comment.author.displayName || comment.author.handle}
-        </Link>
-        <span dir="ltr">@{comment.author.handle}</span>
-      </div>
-      <div className="mt-2 text-base text-ink" dir="auto" data-testid="comment-body">
-        <RichText text={comment.body} />
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2">
-        <Button
-          type="button"
-          variant="quiet"
-          size="md"
-          onClick={() => {
-            setReplyTo(replyTo === comment.id ? null : comment.id);
-            setReplyBody('');
-          }}
-          data-testid={`comment-reply-button-${comment.id}`}
-        >
-          {t('comments.reply')}
-        </Button>
-        {comment.canDelete ? (
-          <Button
-            type="button"
-            variant="quiet"
-            size="md"
-            onClick={() => void deleteComment(comment.id, comment.parentCommentId)}
-            data-testid={`comment-delete-button-${comment.id}`}
-          >
-            {t('comments.delete')}
-          </Button>
-        ) : null}
-      </div>
-
-      {replyTo === comment.id ? (
-        <form
-          onSubmit={(event) => handleReplySubmit(event, comment.id)}
-          className="mt-3 flex flex-col gap-2"
-          data-testid={`reply-form-${comment.id}`}
-        >
-          <Field
-            label={t('comments.replyLabel', {
-              name: comment.author.displayName || comment.author.handle,
-            })}
-          >
-            <Textarea
-              name="reply"
-              dir="auto"
-              value={replyBody}
-              onChange={(event) => setReplyBody(event.target.value)}
-              data-testid={`reply-input-${comment.id}`}
-            />
-          </Field>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              type="submit"
-              variant="action"
-              loading={submitting}
-              data-testid={`reply-submit-${comment.id}`}
-            >
-              {t('comments.reply')}
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => setReplyTo(null)}
-            >
-              {tUi('actions.cancel')}
-            </Button>
-          </div>
-        </form>
-      ) : null}
-
-      {comment.replies.length > 0 ? (
-        <ul className="mt-3 flex flex-col gap-2 ps-4">
-          {comment.replies.map((reply) => (
-            <li
-              key={reply.id}
-              className="rounded-control border border-line bg-page p-3 text-start"
-              data-testid={`comment-${reply.id}`}
-            >
-              <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-                <Link
-                  href={`/u/${reply.author.handle}`}
-                  className="font-medium text-ink hover:text-primary"
-                  dir="auto"
-                >
-                  {reply.author.displayName || reply.author.handle}
-                </Link>
-                <span dir="ltr">@{reply.author.handle}</span>
-              </div>
-              <div className="mt-1 text-base text-ink" dir="auto" data-testid="comment-body">
-                <RichText text={reply.body} />
-              </div>
-              {reply.canDelete ? (
-                <div className="mt-2">
-                  <Button
-                    type="button"
-                    variant="quiet"
-                    size="md"
-                    onClick={() => void deleteComment(reply.id, comment.id)}
-                    data-testid={`comment-delete-button-${reply.id}`}
-                  >
-                    {t('comments.delete')}
-                  </Button>
-                </div>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </li>
-  );
-
   const mainCount = Array.from(body.trim()).length;
   const tooLong = mainCount > MAX_COMMENT_CHARS;
 
@@ -328,6 +238,20 @@ export function CommentSection({
           }}
           onCancel={() => {
             setProfileRequired(false);
+            setPending(null);
+          }}
+        />
+      ) : null}
+      {rulesRequired ? (
+        <RulesPrompt
+          onAccepted={() => {
+            setRulesRequired(false);
+            const action = pending;
+            setPending(null);
+            if (action) void submit(action);
+          }}
+          onCancel={() => {
+            setRulesRequired(false);
             setPending(null);
           }}
         />
@@ -365,7 +289,26 @@ export function CommentSection({
         <p className="text-sm text-muted">{t('comments.empty')}</p>
       ) : (
         <ul className="flex flex-col gap-3" data-testid="comments-list">
-          {comments.map(renderComment)}
+          {comments.map((comment) => (
+            <CommentItem
+              key={comment.id}
+              comment={comment}
+              replyTo={replyTo}
+              replyBody={replyBody}
+              submitting={submitting}
+              onReplyToggle={(id) => {
+                setReplyTo(replyTo === id ? null : id);
+                setReplyBody('');
+              }}
+              onReplyBodyChange={setReplyBody}
+              onReplySubmit={handleReplySubmit}
+              onCancelReply={() => setReplyTo(null)}
+              onDelete={(id, parentId) => void deleteComment(id, parentId)}
+              onUpdated={(update) =>
+                setComments((current) => applyCommentUpdate(current, update))
+              }
+            />
+          ))}
         </ul>
       )}
     </section>

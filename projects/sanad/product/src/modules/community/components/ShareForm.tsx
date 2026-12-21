@@ -3,6 +3,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button, Notice } from '@/components/ui';
+import { RulesPrompt } from '@/modules/moderation/components/RulesPrompt';
 import { readJsonSafe } from '../http-client';
 import type {
   CommunityMediaView,
@@ -15,6 +16,7 @@ import { ShareFields } from './ShareFields';
 import { SharePreview } from './SharePreview';
 import { useSharePreview } from './useSharePreview';
 import {
+  mapShareError,
   previewSections,
   type ShareProjectOption,
   type SharePhotoOption,
@@ -45,6 +47,7 @@ export function ShareForm({
 }: ShareFormProps) {
   const locale = useLocale();
   const t = useTranslations('community');
+  const tModeration = useTranslations('moderation');
   const [kind, setKind] = useState<'project' | 'video' | 'tip' | 'progress'>(
     initialKind,
   );
@@ -64,6 +67,7 @@ export function ShareForm({
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [profileRequired, setProfileRequired] = useState(false);
+  const [rulesRequired, setRulesRequired] = useState(false);
   const [savedProfile, setSavedProfile] = useState<CommunityProfileDto | null>(null);
   const [uploadedVideo, setUploadedVideo] = useState<{
     videoUploadId: string;
@@ -81,41 +85,13 @@ export function ShareForm({
     }
   };
 
-  const mapError = (payload: ApiError | null, fallback: string): string => {
-    const detail = payload?.error?.details?.detail;
-    switch (detail) {
-      case 'post_daily_limit':
-        return t('share.dailyLimit');
-      case 'photo_reminder_needed':
-        return t('share.photoReminderNeeded');
-      case 'audience_required':
-        return t('share.audienceNeeded');
-      case 'video_description_needed':
-        return t('share.video.descriptionNeeded');
-      case 'too_long':
-        return t('share.video.tooLong', { seconds: 60 });
-      case 'too_large':
-      case 'file_too_large':
-        return t('share.video.tooBig', { megabytes: 50 });
-      case 'wrong_type':
-        return t('share.video.wrongType');
-      case 'unknown_length':
-        return t('share.video.unknownLength');
-      case 'poster_needed':
-      case 'poster_invalid':
-        return t('share.video.posterNeeded');
-      case 'blocked':
-        return t('errors.blocked');
-      default:
-        if (payload?.error?.code === 'rate_limited') {
-          return t('limits.rateLimited');
-        }
-        if (payload?.error?.code === 'forbidden') {
-          return t('errors.notAllowed');
-        }
-        return payload?.error?.message ?? fallback;
-    }
-  };
+  const mapError = (payload: ApiError | null, fallback: string): string =>
+    mapShareError(payload, {
+      locale: locale === 'ar' ? 'ar' : 'en',
+      t: (key, values) => t(key as never, values as never),
+      tModeration: (key, values) => tModeration(key as never, values as never),
+      fallback,
+    });
 
   const uploadVideoIfNeeded = async (): Promise<{
     videoUploadId: string;
@@ -234,6 +210,13 @@ export function ShareForm({
         setProfileRequired(true);
         return;
       }
+      if (
+        response.status === 409 &&
+        payload?.error?.details?.detail === 'rules_required'
+      ) {
+        setRulesRequired(true);
+        return;
+      }
       if (!response.ok) {
         setError(mapError(payload, t('errors.generic')));
         return;
@@ -317,6 +300,15 @@ export function ShareForm({
             void submitPost();
           }}
           onCancel={() => setProfileRequired(false)}
+        />
+      ) : null}
+      {rulesRequired ? (
+        <RulesPrompt
+          onAccepted={() => {
+            setRulesRequired(false);
+            void submitPost();
+          }}
+          onCancel={() => setRulesRequired(false)}
         />
       ) : null}
       <form onSubmit={handleSubmit} className="flex flex-col gap-6" data-testid="share-form">

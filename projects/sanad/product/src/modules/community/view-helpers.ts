@@ -10,12 +10,16 @@ import {
   reactions,
   uploads,
 } from '@/db/schema';
+import type { TrustLevel } from '@/db/schema';
+import { isVerifiedHashValid } from '@/modules/moderation/verify-hash';
 import { getUploadThumbUrl, getUploadUrl } from '@/modules/uploads/types';
 import { visibleCommentsWhere } from './feed';
 import type {
+  AuthorModerationInfo,
   CommunityAuthor,
   CommunityMediaView,
   CommunityPostCardView,
+  ModerationReason,
   PostSection,
   ShareOutcome,
   ShareSnapshot,
@@ -23,6 +27,40 @@ import type {
 import { SHARE_OUTCOMES } from './types';
 
 export type PostRow = typeof posts.$inferSelect;
+
+export function derivePostAuthorStatus(
+  row: PostRow,
+): 'checking' | 'waiting' | 'published' | 'limited' | 'rejected' | 'removed' | 'held' {
+  if (row.heldAt !== null) return 'held';
+  if (row.status === 'pending') {
+    return row.moderationReason !== null ? 'waiting' : 'checking';
+  }
+  return row.status;
+}
+
+export function derivePostAuthorModeration(
+  row: PostRow,
+): AuthorModerationInfo {
+  const reason = (row.moderationReason ?? null) as ModerationReason | null;
+  return {
+    status: derivePostAuthorStatus(row),
+    reason,
+    canEdit: row.status !== 'removed',
+    canRequestReview:
+      (row.status === 'rejected' || row.status === 'limited') &&
+      row.reviewRequestedAt === null,
+    reviewRequested: row.reviewRequestedAt !== null,
+  };
+}
+
+export function effectivePostTrust(row: PostRow): TrustLevel {
+  if (isVerifiedHashValid(row)) return row.trust;
+  return row.trust === 'expert' ? 'community' : row.trust;
+}
+
+export function isPostVerifiedRow(row: PostRow): boolean {
+  return isVerifiedHashValid(row);
+}
 
 export function parseShareSnapshot(value: unknown): ShareSnapshot | null {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
@@ -259,7 +297,14 @@ export function toPostCardView(
   authorMap: Map<string, CommunityAuthor>,
   mediaMap: Map<string, CommunityMediaView[]>,
   counts: PostCounts,
+  extras?: {
+    verified?: boolean;
+    trust?: TrustLevel;
+    authorStatus?: CommunityPostCardView['authorStatus'];
+    moderation?: CommunityPostCardView['moderation'];
+  },
 ): CommunityPostCardView {
+  const verified = extras?.verified ?? isVerifiedHashValid(row);
   return {
     id: row.id,
     kind: row.kind,
@@ -269,7 +314,13 @@ export function toPostCardView(
     categorySlug: row.categorySlug,
     locale: row.locale,
     status: row.status,
-    trust: row.trust,
+    trust:
+      extras?.trust ??
+      (verified
+        ? row.trust
+        : row.trust === 'expert'
+          ? 'community'
+          : row.trust),
     createdAt: row.createdAt.toISOString(),
     publishedAt: row.publishedAt ? row.publishedAt.toISOString() : null,
     likeCount: counts.likeCount,
@@ -278,6 +329,9 @@ export function toPostCardView(
     bookmarked: counts.bookmarked,
     followingAuthor: counts.followingAuthor,
     media: mediaMap.get(row.id) ?? [],
+    verified,
+    ...(extras?.authorStatus ? { authorStatus: extras.authorStatus } : {}),
+    ...(extras?.moderation ? { moderation: extras.moderation } : {}),
   };
 }
 
@@ -299,12 +353,25 @@ export async function toCardViews(
     bookmarked: false,
     followingAuthor: false,
   };
-  return rows.map((row) =>
-    toPostCardView(
+  return rows.map((row) => {
+    const verified = isVerifiedHashValid(row);
+    return toPostCardView(
       row,
       authorMap,
       mediaMap,
       countsMap.get(row.id) ?? fallbackCounts,
-    ),
-  );
+      {
+        verified,
+        trust: verified
+          ? row.trust
+          : row.trust === 'expert'
+            ? 'community'
+            : row.trust,
+        authorStatus:
+          row.userId === viewerId ? derivePostAuthorStatus(row) : undefined,
+        moderation:
+          row.userId === viewerId ? derivePostAuthorModeration(row) : undefined,
+      },
+    );
+  });
 }

@@ -550,6 +550,7 @@ export const startFromRecordBodySchema = z
 
 export type SimilarProviderResult = {
   id?: string;
+  providerKey?: string;
   fixId?: string;
   projectId?: string | null;
   title?: string | null;

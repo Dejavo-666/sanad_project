@@ -5,6 +5,7 @@ import {
   cosineDistance,
   desc,
   eq,
+  inArray,
   isNotNull,
   lte,
   sql,
@@ -14,6 +15,7 @@ import {
   lessonContents,
   lessons,
   lessonSearch,
+  moderationCases,
 } from '@/db/schema';
 import type { LocaleCode, LocalizedText, TrustLevel } from '@/db/schema';
 import { normalizeSearch } from '@/lib/search-normalize';
@@ -183,6 +185,11 @@ async function searchLessons(
     };
   };
 
+  const notHeld = sql`not exists (
+    select 1 from moderation_cases mc
+    where mc.target_type = 'lesson' and mc.target_id = ${lessonSearch.lessonId}
+      and mc.trigger = 'reports' and mc.status = 'waiting'
+  )`;
   if (wordQuery) {
     const rankExpr = sql<number>`ts_rank_cd(${lessonSearch.search}, ${wordQuery})`;
     const wordRows = await db
@@ -199,7 +206,7 @@ async function searchLessons(
       )
       .innerJoin(lessons, eq(lessons.id, lessonSearch.lessonId))
       .innerJoin(courses, eq(courses.id, lessons.courseId))
-      .where(sql`${lessonSearch.search} @@ ${wordQuery}`)
+      .where(and(sql`${lessonSearch.search} @@ ${wordQuery}`, notHeld))
       .orderBy(
         desc(rankExpr),
         asc(lessonSearch.lessonId),
@@ -227,7 +234,27 @@ async function searchLessons(
       q.codes,
       CANDIDATE_LIMIT,
     );
+    const exactIds = Array.from(new Set(exactRows.map((row) => row.lessonId)));
+    const heldExactIds =
+      exactIds.length > 0
+        ? new Set(
+            (
+              await db
+                .select({ targetId: moderationCases.targetId })
+                .from(moderationCases)
+                .where(
+                  and(
+                    eq(moderationCases.targetType, 'lesson'),
+                    eq(moderationCases.trigger, 'reports'),
+                    eq(moderationCases.status, 'waiting'),
+                    inArray(moderationCases.targetId, exactIds),
+                  ),
+                )
+            ).map((row) => row.targetId),
+          )
+        : new Set<string>();
     for (const row of exactRows) {
+      if (heldExactIds.has(row.lessonId)) continue;
       const locale = chosenLocale.get(row.lessonId);
       if (!locale || locale !== row.locale) continue;
       const title = pickLocalized(row.lessonTitle, locale) || row.lessonSlug;
@@ -263,6 +290,7 @@ async function searchLessons(
         and(
           isNotNull(lessonSearch.embedding),
           lte(distance, MAX_MEANING_DISTANCE),
+          notHeld,
         ),
       )
       .orderBy(
