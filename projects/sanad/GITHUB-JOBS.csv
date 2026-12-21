@@ -330,5 +330,6 @@ run_id,branch,job,created,started,completed,result,variant
 50832922080,cloud/sanad/25-community/r1-a1/start,publish,2026-12-21T17:06:30Z,2026-12-21T17:06:37Z,2026-12-21T17:06:50Z,success,
 50832922080,cloud/sanad/25-community/r1-a1/start,(run),2026-12-21T15:21:49Z,2026-12-21T15:21:49Z,2026-12-21T17:06:50Z,success,
 50853897014,cloud/sanad/25-community/r1-a2t/start,worker,2026-12-21T17:06:47Z,2026-12-21T17:06:54Z,2026-12-21T17:07:13Z,success,
-50853897014,cloud/sanad/25-community/r1-a2t/start,tester,2026-12-21T17:07:13Z,2026-12-21T17:07:20Z,,in_progress,
+50853897014,cloud/sanad/25-community/r1-a2t/start,tester,2026-12-21T17:07:13Z,2026-12-21T17:07:20Z,2026-12-21T18:38:02Z,success,
+50853897014,cloud/sanad/25-community/r1-a2t/start,checks,2026-12-21T18:38:02Z,2026-12-21T18:38:10Z,,in_progress,
 50853897014,cloud/sanad/25-community/r1-a2t/start,(run),2026-12-21T17:06:45Z,2026-12-21T17:06:45Z,,in_progress,
