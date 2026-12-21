@@ -314,3 +314,5 @@ run_id,branch,job,created,started,completed,result,variant
 50684908608,cloud/sanad/24-global-search/r1-a2/start,checks,2026-12-20T22:24:03Z,2026-12-20T22:24:20Z,2026-12-20T22:47:35Z,success,full
 50684908608,cloud/sanad/24-global-search/r1-a2/start,publish,2026-12-20T22:47:35Z,2026-12-20T22:47:42Z,2026-12-20T22:47:55Z,success,
 50684908608,cloud/sanad/24-global-search/r1-a2/start,(run),2026-12-20T21:53:14Z,2026-12-20T21:53:14Z,2026-12-20T22:47:55Z,success,
+50802560467,cloud/sanad/25-community/r1/start,worker,2026-12-21T12:39:26Z,2026-12-21T12:39:33Z,,in_progress,
+50802560467,cloud/sanad/25-community/r1/start,(run),2026-12-21T12:39:25Z,2026-12-21T12:39:25Z,,queued,
