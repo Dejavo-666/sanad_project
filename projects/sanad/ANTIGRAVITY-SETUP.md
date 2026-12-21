@@ -117,6 +117,9 @@ The flow for an agent lesson: Gemini writes it, the DeepSeek lesson tester check
 
 ## The Opus review of an agent lesson pull request
 
+Read every lesson the lean way (the owner's choice of 21 December 2026): one review pack and one change list with
+`scripts/lesson-review.py`, steps in [REVIEW-HELPERS.md](REVIEW-HELPERS.md) part 2. What the review judges stays as below.
+
 1. Wait until "Agent change log", "Agent PR checks" and "Agent lesson tester" have finished.
 2. Read `agent-tester/pr-<N>-<task>.md` on main (or the tester's comment on the pull request). Judge every problem
    and draft edit: apply what is right (check the source it gives), reject what is wrong and say why, and check
