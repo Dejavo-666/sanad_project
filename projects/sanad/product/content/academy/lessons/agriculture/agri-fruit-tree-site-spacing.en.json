@@ -1,0 +1,206 @@
+{
+  "minutes": 13,
+  "recap": "From the soil texture lesson, you know how sandy, loamy, and clay soils drain water and hold moisture around plant roots. Unlike seasonal vegetables, fruit trees live in one spot for decades, so checking soil, light, and spacing first protects years of effort.",
+  "objectiveBlocks": [0, 2, 5],
+  "intro": "Moving a full-grown olive, fig, citrus, or stone-fruit tree is almost impossible once its roots anchor deeply. Taking time before digging—evaluating sunlight, drainage, wind exposure, hidden pipes or cables, mature canopy width, and nursery sapling health—saves money and prevents crowded, unhealthy orchards.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading sunlight, drainage, wind, and hidden utilities",
+      "body": "Most fruit trees need open sunlight through much of the day to flower strongly, ripen sweet fruit, and dry morning dew off leaves quickly. Low shaded corners beside tall walls produce tall weak shoots and light harvests. Avoid frost pockets at the very bottom of steep valleys where cold night air pools first.\n\nGood drainage matters just as much: standing winter puddles drown feeder roots and invite collar rot. Before digging any planting hole, check with the owner or local utility office for buried water lines, septic tanks, and underground electrical cables, and look straight upward for overhead power lines or building eaves where mature branches will eventually reach."
+    },
+    {
+      "type": "image",
+      "heading": "Checking a nursery fruit sapling before planting",
+      "picture": {
+        "brief": "Medium outdoor daylight photo of a young potted fruit sapling resting upright on firm dry dirt beside a gloved hand pointing gently toward the visible thickened graft union low on the straight smooth trunk, healthy green leaves above.",
+        "alt": "Young fruit sapling inspected on dry ground showing the clear graft union above soil."
+      },
+      "caption": "Choose saplings with straight sturdy trunks, healthy leaves, moist roots, and a clean healed graft union well above the soil surface."
+    },
+    {
+      "type": "text",
+      "heading": "Spacing for the mature tree, not the tiny sapling",
+      "body": "A small nursery tree tucked inside a pot looks skinny and lonely, tempting beginners to plant rows tightly together. Within a few seasons, crowded canopies interlock, block sunlight from lower branches, force constant heavy pruning, and trap humid still air where fungal spots thrive.\n\nAlways read the nursery tag or local orchard extension guide for mature canopy spread before marking planting holes—never guess distances by eye. Remember too that roots stretch comfortably wider than the leafy crown overhead, so keep new trees respectfully back from house foundations, cistern walls, paved drives, and boundary fences."
+    },
+    {
+      "type": "order",
+      "heading": "Evaluating a sapling and planting spot step by step",
+      "items": [
+        "Walk the proposed site noting midday shade, sloping runoff paths, cold wind exposure, overhead cables, and buried pipes or cistern walls.",
+        "Check soil drainage and depth using your earlier texture feel test, confirming roots will not sit in a shallow wet clay pan or solid rock shelf.",
+        "Measure planting spots on the ground using the mature canopy spacing printed on the nursery tag or extension orchard chart.",
+        "Inspect each sapling before accepting it: reject trees with dry shrivelled bark, deeply circled pot-bound roots, cracked graft unions, or swollen root galls."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Wide sunlit rural terrace photo showing simple plain wooden marker stakes spaced generously across prepared dry orchard land overlooking distant hills, no trees crowding walls or wires.",
+            "alt": "Wooden stakes marking generous spacing for young fruit trees on an open terrace."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close outdoor view of a young fruit sapling carefully slipped partway out of its nursery pot resting on clean cloth, showing healthy pale fibrous spreading roots rather than tight woody coils.",
+            "alt": "Healthy pale fibrous roots of a young fruit sapling inspected before planting."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking mature tree width on nursery tags and keeping generous distance from walls, pipes, and wires.",
+        "Inspecting the graft union, bark firmness, leaves, and fibrous root ball before purchasing saplings.",
+        "Choosing sunny, well-drained ground checked for underground utilities and frost-free air drainage."
+      ],
+      "bad": [
+        "Planting skinny nursery trees right beside foundations, overhead lines, or underground septic pipes.",
+        "Crowding saplings closely together simply to fit more trunks inside a small courtyard.",
+        "Buying discounted saplings with cracked bark, loose dry roots, or swollen knots along the lower stem."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Overhead electrical lines and buried cables or pipes are fatal hazards near orchards. Never plant tall-growing trees directly beneath utility wires, and confirm underground services before digging planting holes. If a mature tree branch grows near live power lines, never touch or trim it yourself—contact the electricity utility company immediately."
+    },
+    {
+      "type": "diagram",
+      "heading": "Key clearances around a young orchard tree site",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "sun", "label": "Full sun, gentle slope", "kind": "source" },
+          { "id": "drain", "label": "Drained deep root zone", "kind": "part" },
+          { "id": "space", "label": "Mature canopy spacing", "kind": "control" },
+          { "id": "clear", "label": "Clear of wires and walls", "kind": "control" },
+          { "id": "sapling", "label": "Healthy grafted sapling", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "sun", "to": "drain", "kind": "signal" },
+          { "from": "drain", "to": "space", "kind": "signal" },
+          { "from": "space", "to": "clear", "kind": "signal" },
+          { "from": "clear", "to": "sapling", "kind": "signal" }
+        ],
+        "notes": {
+          "sun": "Avoid valley frost pockets and deep shade.",
+          "drain": "Standing winter water kills fruit roots.",
+          "space": "Read nursery tags for full mature width.",
+          "clear": "Protect foundations, cisterns, and cables.",
+          "sapling": "Reject circled roots or damaged graft unions."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Graft union",
+          "original": "Orchard graft union",
+          "meaning": "The healed seam where a selected fruiting variety joins a hardy rootstock adapted to local soil."
+        },
+        {
+          "term": "Canopy spread",
+          "original": "Mature canopy width",
+          "meaning": "The full sideways reach of leafy branches a tree achieves once fully grown, used to guide spacing."
+        },
+        {
+          "term": "Frost pocket",
+          "original": "Cold air / frost pocket",
+          "meaning": "A low enclosed dip or valley floor where cold dense night air settles and damages early blossoms."
+        },
+        {
+          "term": "Pot-bound roots",
+          "original": "Circled / pot-bound roots",
+          "meaning": "Crowded woody roots twisting tightly in circles around a nursery container, weakening later anchorage."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Plant fruit trees in full sun on well-drained ground away from cold low frost pockets.",
+    "Space holes for the tree's mature canopy tag width, keeping well clear of walls, cisterns, pipes, and overhead cables.",
+    "Check every sapling for straight firm bark, clean healed graft union, healthy foliage, and uncoiled fibrous roots.",
+    "Never plant beneath power lines or dig deeply before confirming underground utility paths."
+  ],
+  "exercise": {
+    "title": "Evaluate one potential fruit tree site",
+    "steps": [
+      "Pick one outdoor courtyard corner, garden edge, or small farm spot where a fruit tree could live long term.",
+      "Sketch the site from above showing morning and afternoon sun, ground slope, nearby walls, cisterns, fences, and overhead wires.",
+      "Write down the tree species you might choose and note which mature spacing details you need to confirm from a nursery tag or extension chart.",
+      "List four quality signs you would inspect on a nursery sapling before paying for it."
+    ],
+    "doneWhen": "You have sketched a safe obstacle-checked tree site and written a four-point sapling inspection checklist.",
+    "safety": [
+      "Look straight up and confirm underground utility locations before planning any deep hole.",
+      "Never trim or approach branches near overhead electrical wires.",
+      "Wear closed boots and gloves when inspecting rough gravel sites or nursery pots."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why do beginners often end up with crowded, shaded, disease-prone orchard rows within a few years?",
+      "options": [
+        "They placed trees on sloped terraces facing morning sunlight",
+        "They checked soil drainage before digging planting holes",
+        "They spaced holes for small saplings, not mature canopies",
+        "They kept trees well back from concrete walls and wires"
+      ],
+      "answer": 2,
+      "explanation": "Saplings look sparse when planted; ignoring mature canopy spread from the nursery tag causes interlocking branches and trapped humidity."
+    },
+    {
+      "id": "q2",
+      "question": "Which site risk makes the very bottom of a low enclosed valley poor for early-blooming fruit trees?",
+      "options": [
+        "Cold heavy night air pools there and harms open blossoms",
+        "Overhead sunlight warms buds too rapidly in early autumn",
+        "Deep dry sand moves downward away from steady drip lines",
+        "Gentle breezes dry wet leaves too swiftly after winter rain"
+      ],
+      "answer": 0,
+      "explanation": "Cold air sinks into low enclosed basins, creating frost pockets that easily kill tender spring blossoms."
+    },
+    {
+      "id": "q3",
+      "question": "What should you reject right away when inspecting bare-root or potted saplings at a nursery?",
+      "options": [
+        "Clean straight smooth bark with balanced branching above",
+        "Moist light fibrous roots spreading neatly across the pot",
+        "A sturdy wooden nursery tag listing variety and rootstock",
+        "Tightly coiled pot-bound roots or a cracked graft union"
+      ],
+      "answer": 3,
+      "explanation": "Coiled roots struggle to anchor properly and damaged graft unions often fail or invite trunk disease later."
+    },
+    {
+      "id": "q4",
+      "question": "Why must you keep generous clearance between new fruit trees and underground cistern walls or pipes?",
+      "options": [
+        "Mature shade leaves cool surface pipes too much in winter",
+        "Spreading tree roots extend wide and can crack structures",
+        "Small sapling stems pull water straight from metal covers",
+        "Dry fallen blossoms clog rainwater filters on nearby roofs"
+      ],
+      "answer": 1,
+      "explanation": "Tree roots spread comfortably wider than the canopy overhead, risking damage to foundations, pipes, and cistern walls."
+    },
+    {
+      "id": "q5",
+      "question": "A tall fruit tree branch grows close to an overhead electrical power wire. What is the right action?",
+      "options": [
+        "Trim the limb back carefully using dry wooden-handled shears",
+        "Tie the branch sideways with plastic rope from a ladder",
+        "Leave it alone and contact the electricity utility company",
+        "Wait until rain dries before pruning near the upper wire"
+      ],
+      "answer": 2,
+      "explanation": "Branches touching or nearing power lines can energise tools and bodies instantly; only the utility company may clear them."
+    }
+  ]
+}

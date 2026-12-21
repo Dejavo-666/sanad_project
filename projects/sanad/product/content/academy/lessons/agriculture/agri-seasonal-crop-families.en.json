@@ -1,0 +1,209 @@
+{
+  "minutes": 13,
+  "recap": "From the seedbed preparation lesson, you know how to shape level, fertile planting beds before sowing or transplanting. Next comes deciding what goes into each bed and in what season so crops thrive naturally instead of fighting heat, frost, or recurring pests.",
+  "objectiveBlocks": [0, 2, 5],
+  "intro": "Every vegetable and field crop belongs to both a preferred temperature season and a plant family. Grouping crops in your notebook by season prevents planting frost-sensitive beans too early or cool-loving lettuce into blistering summer heat, while knowing plant families helps you stop soil pests from building up in the same bed year after year.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Cool-season crops versus warm-season crops",
+      "body": "Cool-season crops thrive in mild spring, autumn, and gentle winter temperatures and tolerate light cool snaps. Examples include spinach, lettuce, cabbage, cauliflower, broccoli, peas, broad beans, onions, garlic, wheat, and barley. When hot summer arrives, leafy greens and brassicas bolt quickly into bitter flower stalks instead of tender heads.\n\nWarm-season crops need warm soil and frost-free nights to grow vigorously and set fruit. Tomatoes, peppers, eggplants, cucumbers, squash, melons, green beans, maize, and okra all stall or suffer cold damage if planted while soil is chilly. Matching planting dates to local seasonal calendars saves both water and wasted seed."
+    },
+    {
+      "type": "image",
+      "heading": "Contrasting crop groups arranged across separate beds",
+      "picture": {
+        "brief": "Wide sunlit view of a neatly organised small farm plot showing distinct separate vegetable beds: leafy green cabbages and lettuce in one bed, climbing beans on light bamboo poles in the next, and fruiting staked tomatoes in another, firm dry dirt walkways between them.",
+        "alt": "Separate beds of leafy brassicas, trellised beans, and staked tomatoes on a sunny plot."
+      },
+      "caption": "Keeping plant families in distinct mapped beds makes seasonal tracking and next year's rotation simple."
+    },
+    {
+      "type": "text",
+      "heading": "Four major vegetable and field crop families",
+      "body": "Even though a potato looks nothing like a pepper on a kitchen table, both share the same biological family—meaning they often attract the same pests and suffer the same soil diseases. Learning four common families covers most beginner plots right away.\n\nNightshades include tomatoes, peppers, eggplants, and potatoes: hungry fruiting or tuber crops vulnerable to similar blights and wilts. Legumes include beans, peas, broad beans, lentils, and chickpeas: special helpers that partner with root bacteria to enrich soil nitrogen naturally. Brassicas include cabbage, cauliflower, broccoli, radish, and turnip: leafy or root crops that prefer cooler weather and share cabbage caterpillars and flea beetles. Cucurbits include cucumbers, squash, zucchini, pumpkins, and melons: sprawling or climbing vines sharing mildew and vine pests."
+    },
+    {
+      "type": "order",
+      "heading": "Mapping your beds by season and family",
+      "items": [
+        "Draw a quick map of your farm beds, strips, or large planter boxes and give each bed a lasting simple name or letter.",
+        "List every crop you want to grow and sort them first into cool-season or warm-season slots using your local climate calendar.",
+        "Group each crop beside its plant family—nightshade, legume, brassica, cucurbit, or grain/allium—so look-alike relatives are easy to spot.",
+        "Write the current family inside each bed on your map so next season you simply shift each family forward to a different bed."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Overhead close shot of a plain open notebook resting on a wooden bench outdoors showing simple sketched rectangular bed outlines with coloured pencils, garden gloves and seed packets sitting beside the notebook.",
+            "alt": "Notebook with sketched garden bed map and coloured pencils on a wooden bench."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a gloved hand pressing a plain wooden marker stake into the end of a tidy vegetable bed beside young green legume sprouts, sunlit farm backdrop.",
+            "alt": "Gloved hand marking a vegetable bed row with a plain wooden stake."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Planting cool-loving peas, spinach, and cabbages during mild seasons and warm crops after nights stay warm.",
+        "Keeping a bed history note so nightshades follow legumes or grains instead of repeating in the same soil.",
+        "Checking the plant family rather than only the harvest part—remembering potatoes and tomatoes are close relatives."
+      ],
+      "bad": [
+        "Replanting tomatoes right where eggplants or peppers struggled with soil wilt the previous season.",
+        "Sowing tender cucumbers or okra outdoors during chilly early spring nights hoping they catch up.",
+        "Assuming leaf crops and root crops never share pests even when radish and cabbage belong to one family."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why avoiding the same family protects soil health",
+      "body": "Soil-borne fungi, root-knot nematodes, and overwintering insects wait quietly inside crop residue and upper soil after harvest. If you grow the exact same family—such as planting peppers right after tomatoes—those specialists wake up to an unlimited feast and multiply rapidly.\n\nMoving families to a different bed breaks the pest cycle naturally because soil diseases that attack nightshades starve when legumes or onions occupy that ground next. Rotating also balances soil feeding: heavy feeders like cabbages and tomatoes benefit when placed after nitrogen-supporting legumes such as beans or peas."
+    },
+    {
+      "type": "diagram",
+      "heading": "Simple four-bed family rotation concept",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "leg", "label": "Legumes: beans and peas", "kind": "source" },
+          { "id": "brass", "label": "Brassicas: cabbage family", "kind": "part" },
+          { "id": "night", "label": "Nightshades: tomato family", "kind": "part" },
+          { "id": "cucurb", "label": "Cucurbits: squash family", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "leg", "to": "brass", "kind": "signal" },
+          { "from": "brass", "to": "night", "kind": "signal" },
+          { "from": "night", "to": "cucurb", "kind": "signal" },
+          { "from": "cucurb", "to": "leg", "kind": "signal" }
+        ],
+        "notes": {
+          "leg": "Helps leave soil nitrogen behind for heavy feeders.",
+          "brass": "Best grown during mild cool-season windows.",
+          "night": "Includes potato, pepper, tomato, and eggplant.",
+          "cucurb": "Keep vines watered at roots to curb leaf mildew."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Crop rotation reduces pressure over time, yet it cannot cure severe established soil disease on its own. If an entire bed wilts repeatedly in the same season or roots show swollen galls, consult a local agricultural extension officer before replanting food crops there, and remove infected crop debris instead of leaving it to rot in the bed."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Bolting",
+          "original": "Bolting",
+          "meaning": "When heat pushes cool-season leafy crops like lettuce or spinach to rush upward into bitter seed stalks."
+        },
+        {
+          "term": "Nightshades",
+          "original": "Solanaceae (nightshade family)",
+          "meaning": "The related crop family including tomatoes, peppers, eggplants, and potatoes."
+        },
+        {
+          "term": "Legumes",
+          "original": "Legume family",
+          "meaning": "Pod crops such as beans, peas, lentils, and broad beans that work with soil bacteria to add nitrogen."
+        },
+        {
+          "term": "Crop family rotation",
+          "original": "Family-based crop rotation",
+          "meaning": "Moving plant families to different beds each season to interrupt recurring soil pests and balance nutrients."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Separate cool-season crops from warm-season crops so planting matches your local temperature window.",
+    "Relatives share pests and soil diseases even when they look different—tomatoes, peppers, eggplants, and potatoes are all nightshades.",
+    "Legumes help support soil nitrogen, making them a smart bed partner ahead of hungry leafy or fruiting families.",
+    "Mapping each bed's plant family by season makes next year's pest-breaking rotation effortless."
+  ],
+  "exercise": {
+    "title": "Build a seasonal crop-family map",
+    "steps": [
+      "Draw four simple bed boxes on a sheet of paper, representing either a real garden or a small planned plot.",
+      "Pick at least eight crops your household eats or your farm grows and tag each as cool-season or warm-season.",
+      "Sort those eight crops into plant families: nightshades, legumes, brassicas, and cucurbits (plus grains or onions if used).",
+      "Assign each family to a separate bed for this season, then draw arrows showing how they shift forward next season."
+    ],
+    "doneWhen": "You have a four-bed diagram tagging season and plant family for eight crops, with rotation arrows for next season.",
+    "safety": [
+      "Keep notes and sketches indoors or off wet ground so paper stays dry and legible.",
+      "When removing old wilted plant debris from beds, wear gloves and wash hands thoroughly afterward.",
+      "Do not handle unfamiliar wild plants from the nightshade family without confirming identification."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A grower pulls up a diseased tomato crop and wants to plant the same bed next season. Which choice best avoids shared family diseases?",
+      "options": [
+        "Plant potatoes since underground tubers avoid upper leaf blight issues",
+        "Sow peppers right away since smaller fruits need less bed water",
+        "Plant green beans or peas from the unrelated legume family",
+        "Transplant eggplants directly down the same loosened drip row line"
+      ],
+      "answer": 2,
+      "explanation": "Tomatoes, potatoes, peppers, and eggplants are all nightshades sharing soil pests and wilts; switching to legumes interrupts those organisms."
+    },
+    {
+      "id": "q2",
+      "question": "What happens when cool-season lettuce or spinach is planted too late into hot summer weather?",
+      "options": [
+        "Its roots partner with soil bacteria to boost extra soil nitrogen",
+        "It bolts quickly into bitter flower stalks before forming full heads",
+        "Its outer leaves thicken into tough woody vines like summer squash",
+        "It waits dormant underground until autumn rain cools the bed crust"
+      ],
+      "answer": 1,
+      "explanation": "High heat triggers bolting in cool-season leafy greens, causing rapid seed-stalk growth and bitter taste."
+    },
+    {
+      "id": "q3",
+      "question": "Why is it smart to put a hungry cabbage or tomato bed after a healthy crop of beans or peas?",
+      "options": [
+        "Legume roots help enrich soil nitrogen for later heavy feeders",
+        "Bean vines leave permanent thick shade cloth above winter beds",
+        "Pea roots turn heavy sticky clay instantly into coarse loose sand",
+        "Legumes block all wind drift from nearby overhead sprinkler zones"
+      ],
+      "answer": 0,
+      "explanation": "Legumes team up with beneficial root bacteria to support nitrogen levels, benefiting demanding crops planted next."
+    },
+    {
+      "id": "q4",
+      "question": "Which pairing contains two crops that belong to the exact same brassica plant family?",
+      "options": [
+        "Green peas and sweet climbing cucumbers along a shared trellis",
+        "Red onions and fresh yellow summer squash on raised loam beds",
+        "Staked garden tomatoes and warm-season field maize rows nearby",
+        "Head cabbage and crisp quick-growing radishes in cool seasons"
+      ],
+      "answer": 3,
+      "explanation": "Cabbage and radish are both brassicas, sharing cool-season habits and similar insect pests such as flea beetles."
+    },
+    {
+      "id": "q5",
+      "question": "You find a bed where crops repeatedly wilt despite careful watering and family rotation. What is the right next step?",
+      "options": [
+        "Plant the exact same variety twice as densely to offset early losses",
+        "Consult a local agricultural extension officer and clear sick residue",
+        "Water heavily every morning to flush soil-borne fungi straight downhill",
+        "Till wet clay deeply right after rain to bury wilted lower leaves"
+      ],
+      "answer": 1,
+      "explanation": "Persistent wilt signals deeper soil disease or root damage needing specialist diagnosis rather than repeating or overwatering the bed."
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "minutes": 14,
+  "recap": "From earlier lessons, you know why clean water sources matter for plants and how airy soilless media keep container roots breathing. Non-circulating hydroponics combines those same ideas inside a light-tight tub of water without pumps or timers.",
+  "objectiveBlocks": [0, 2, 5],
+  "intro": "Many beginners assume every hydroponic setup needs noisy pumps, tangled pipes, and constant electricity. In fact, simple non-circulating tubs—such as wick setups and passive floating-raft boxes—grow leafy herbs and lettuce quietly using nothing more than an opaque container, clean balanced nutrient water, a net cup, and an air gap for roots.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How roots drink, feed, and breathe in a passive tub",
+      "body": "Plants need three things directly at their roots: water, dissolved mineral nutrients, and oxygen. In garden soil, open air spaces between crumbs let roots breathe between waterings. In a passive hydroponic tub, the bottom tips of the roots reach down into clean nutrient water while the upper root section stays suspended inside humid air beneath the lid.\n\nThat upper air zone is what keeps passive hydroponics alive without an electric air pump. As the leafy plant drinks water over the season, the water level falls gradually, pulling fresh air into the growing space above the solution. Clean white roots mean healthy breathing; slimy brown roots with a rotten smell mean oxygen ran short or water grew too hot and dirty."
+    },
+    {
+      "type": "image",
+      "heading": "Simple passive hydroponic tub layout",
+      "picture": {
+        "brief": "Side close photograph of a dark opaque plastic storage tub fitted with a solid lid holding young green lettuce plants inside small black net cups, lifted corner edge revealing clean white roots hanging through a humid air space toward calm clear water below.",
+        "alt": "Opaque hydroponic tub showing lettuce in net cups with white roots above water."
+      },
+      "caption": "An opaque lid blocks sunlight from the water while giving the upper half of the roots open breathing space."
+    },
+    {
+      "type": "text",
+      "heading": "Why opaque light-blocking containers prevent algae",
+      "body": "Any clear glass jar or thin white bucket sitting in sunlight turns bright green quickly. Algae spores float everywhere in ordinary air, and when light meets warm nutrient water they multiply rapidly into slimy mats.\n\nAlgae steals dissolved nutrients, coats delicate white roots, clogs wick cords, and drains oxygen out of the tub at night. Choosing thick dark opaque containers—or wrapping light buckets inside dark foil or sturdy sleeves—and plugging spare lid holes tightly shuts out light so water stays clear and roots stay healthy."
+    },
+    {
+      "type": "order",
+      "heading": "Checking a beginner passive hydroponic tub",
+      "items": [
+        "Set the sturdy opaque tub on a level shaded surface away from electrical outlets and blazing afternoon heat.",
+        "Check that the lid fits snugly around every net cup with zero bright gaps shining straight into the water below.",
+        "Lift one net cup gently by its plastic rim to inspect root colour (aiming for clean white or cream) and confirm an upper air gap remains above the water line.",
+        "Follow the nutrient bottle's printed chart rather than guessing strong doses, and log water clarity and leaf appearance in your notebook."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Overhead close shot of a dark solid hydroponic lid with black mesh net cups holding small green herb seedlings sitting snug in every hole, spare holes covered cleanly with dark caps, dry table surface.",
+            "alt": "Opaque hydroponic lid with snug net cups and covered spare holes."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor shaded shot of a gloved hand lifting a single black net cup gently by its upper rim to show crisp clean white lettuce roots hanging above calm dark nutrient water.",
+            "alt": "Gloved hand lifting a net cup to inspect healthy white hydroponic roots."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using solid opaque tubs, snug dark lids, and shaded spots so water stays cool and algae-free.",
+        "Keeping an upper air gap around the upper roots so passive plants breathe without submerged drowning.",
+        "Starting with fast forgiving leafy crops such as lettuce, basil, or mint in passive beginner tubs."
+      ],
+      "bad": [
+        "Growing hydroponic lettuce inside clear sunlit jars where green algae blooms rapidly.",
+        "Topping up a declining tub all the way to the lid and drowning air-adapted upper roots.",
+        "Mixing strong concentrated nutrients by eye without reading the bottle instructions or testing water."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Passive tubs versus powered circulating systems",
+      "body": "Passive non-circulating concepts—including a wick pot drawing liquid softly through a cotton rope, or a static tub holding lettuce on a floating raft—are simple, quiet, and unaffected by brief power cuts. They suit small fast leafy crops that finish smoothly before water goes stale.\n\nPowered circulating systems—such as nutrient film channels or pump-fed drip slabs—move oxygen-rich water continuously past heavy fruiting crops like tomatoes and peppers. Those setups scale commercially, yet require steady electricity, backup plans, and stricter monitoring because a stopped pump can wilt roots fast."
+    },
+    {
+      "type": "warning",
+      "body": "Keep concentrated hydroponic nutrient bottles locked away from children, pets, and food cupboards, and wear gloves and eye protection when measuring liquid concentrates. Never plug homemade pumps or bare power cords near open water tubs; any powered greenhouse system needs protected outdoor-rated sockets installed by a licensed electrician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Layers inside a passive non-circulating tub",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "lid", "label": "Opaque lid and net cups", "thickness": "thin" },
+          { "id": "air", "label": "Humid oxygen air gap", "thickness": "medium" },
+          { "id": "water", "label": "Cool nutrient water", "thickness": "thick" },
+          { "id": "base", "label": "Shaded solid tub base", "thickness": "thin" }
+        ],
+        "notes": {
+          "lid": "Blocks sunlight to prevent green algae growth.",
+          "air": "Upper roots breathe oxygen without pumps.",
+          "water": "Never refill above air-adapted upper roots.",
+          "base": "Set on level shade surface away from heat."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Hydroponics",
+          "original": "Hydroponics",
+          "meaning": "Growing plants without soil using clean water carrying dissolved mineral nutrients."
+        },
+        {
+          "term": "Wick system",
+          "original": "Passive wick hydroponics",
+          "meaning": "A simple unpowered setup where absorbent cord pulls nutrient liquid slowly into airy container media."
+        },
+        {
+          "term": "Opaque container",
+          "original": "Light-blocking opaque tub",
+          "meaning": "A solid dark vessel that blocks daylight from reaching nutrient water and feeding algae."
+        },
+        {
+          "term": "Air gap",
+          "original": "Humid root air gap",
+          "meaning": "The space kept between the tub lid and water surface so upper roots take in oxygen naturally."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Passive hydroponic tubs supply water, dissolved nutrients, and oxygen without pumps using a humid upper air gap.",
+    "Opaque light-tight containers and plugged spare lid holes block sunlight and stop algae growth.",
+    "Never refill an established passive tub all the way to the lid or you risk drowning air-adapted roots.",
+    "Store concentrated nutrients safely away from food and keep powered pumps strictly on protected circuits."
+  ],
+  "exercise": {
+    "title": "Sketch a safe passive hydroponic tub",
+    "steps": [
+      "Pick one shaded balcony, courtyard, or windowsill corner sheltered from direct midday heat and electrical outlets.",
+      "Sketch a side cutaway of a small opaque lidded tub holding one leafy herb such as basil or lettuce inside a net cup.",
+      "Label the solid light-blocking lid, upper humid air gap, lower root zone in water, and safe level stand.",
+      "Write two things you would look for during a weekly check of the water and roots."
+    ],
+    "doneWhen": "You have sketched a complete passive tub cutaway showing light blocking, air gap, crop choice, and weekly check items.",
+    "safety": [
+      "Keep all nutrient concentrates capped, labelled, and away from food shelves and children.",
+      "Never place open water tubs above or beside electrical power strips or extension cords.",
+      "Wash hands after inspecting tubs or handling growing media."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What happens if you grow plants in a clear glass jar filled with sunlit nutrient water?",
+      "options": [
+        "Algae blooms fast and takes oxygen and nutrients",
+        "Lower roots turn white faster from extra natural sunlight",
+        "Dissolved minerals drop cleanly into solid clear crystals",
+        "Evaporation slows down compared with dark covered vessels"
+      ],
+      "answer": 0,
+      "explanation": "Light meeting warm nutrient water fuels rapid algae growth, which competes with roots for nutrients and depletes oxygen."
+    },
+    {
+      "id": "q2",
+      "question": "In a passive non-circulating tub, how do plant roots get enough oxygen without an electric air pump?",
+      "options": [
+        "Solid plastic walls pull fresh oxygen directly through the rim",
+        "Tiny soil crumbs trapped inside clear cups release trapped air",
+        "Upper roots breathe inside an airy gap right above water level",
+        "Direct sunlight warms the lower water to bubble natural oxygen"
+      ],
+      "answer": 2,
+      "explanation": "Leaving an open air space between the lid and water lets upper roots breathe oxygen while lower root tips absorb water."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you avoid refilling a half-used passive tub all the way back up to the underside of the lid?",
+      "options": [
+        "Cold fresh tap water freezes net cups onto the dark cover",
+        "Submerging air-adapted upper roots can drown and rot them",
+        "Extra water height dissolves thick opaque plastic lids quickly",
+        "High liquid levels turn fast leafy basil into woody vines"
+      ],
+      "answer": 1,
+      "explanation": "As water drops, exposed roots adapt to breathing air; submerging them suddenly deprives them of oxygen and triggers rot."
+    },
+    {
+      "id": "q4",
+      "question": "Which difference best separates a simple passive wick setup from a powered circulating system?",
+      "options": [
+        "Passive tubs need bright glass walls whereas pump systems stay dark",
+        "Circulating systems work only for cool grains rather than vegetables",
+        "Wick pots demand licensed electricians before placing any leaf cup",
+        "Wick setups need no pump; circulating ones use power"
+      ],
+      "answer": 3,
+      "explanation": "Passive wick and static tubs avoid electricity entirely, while commercial circulating channels depend on steady pump flow and backups."
+    },
+    {
+      "id": "q5",
+      "question": "During a routine check, you lift a net cup and see slimy brown roots with a foul odour. What does that signal?",
+      "options": [
+        "Healthy roots ready to move into bright midday summer heat",
+        "Ideal mineral strength waiting for higher top-up liquid levels",
+        "Poor oxygen, warm stale water, or light leaking into the tub",
+        "Excess dry wind drifting smoothly across upper leaf surfaces"
+      ],
+      "answer": 2,
+      "explanation": "Clean roots stay firm and white or cream; slimy dark smelly roots point to oxygen shortage, dirty warm water, or algae contamination."
+    }
+  ]
+}

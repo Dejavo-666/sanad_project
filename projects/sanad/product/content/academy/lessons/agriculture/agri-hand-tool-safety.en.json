@@ -1,0 +1,204 @@
+{
+  "minutes": 10,
+  "recap": "",
+  "objectiveBlocks": [1, 3],
+  "intro": "Hoes, shovels, rakes, pruning shears, and harvest knives look simple, yet hand tools cause many avoidable farm injuries each season. Slipped blades, cracked handles, tools left face-up in weeds, and dirty pruners that carry plant disease between rows all share one cure: disciplined carrying, inspection, cleaning, and storage habits.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Checking a hand tool before picking it up for work",
+      "body": "Spend a brief moment inspecting every tool before using it. Look for cracked or splintered wooden handles, loose heads that wiggle on their shaft, rusty pitted cutting edges, or broken safety latches on pruning shears. A loose hoe head can fly off mid-swing, and a blunt blade forces you to push harder—the exact moment hands slip.\n\nChoose the right tool size for the job and your grip. Heavy digging with a tiny trowel strains wrists, while forcing thick woody branches through delicate bypass pruners bends blades and sends pinched steel flying. Always wear closed sturdy boots, snug work gloves when gripping rough shafts or thorny branches, and eye protection whenever cutting dry springy twigs."
+    },
+    {
+      "type": "order",
+      "heading": "Safe carrying, working distance, and tool placement",
+      "items": [
+        "Carry long-handled tools such as hoes, forks, and rakes low at your side with the sharp blade or tines angled downward and facing away from your body.",
+        "Keep a clear working circle around you so nobody walks into the swing zone of a hoe, shovel, or raised branch pull.",
+        "When pausing to tie a stem or answer a call, never lay a rake or hoe teeth-up on the ground: lean it flat against a solid wall or lay tines pressed straight down into soil out of the walkway.",
+        "Close and latch pruning shears immediately after every cut sequence before sliding them into a holster or setting them inside a visible bright bucket."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium outdoor shot of a farm worker wearing closed boots and gloves walking beside a vegetable bed carrying a wooden-handled hoe low at one side with the metal blade pointed downward away from legs.",
+            "alt": "Worker carrying a hoe low at the side with blade pointed safely downward."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor view comparing safe tool placement beside a bed: a garden rake leaning neatly against a stone wall with tines turned inward against the wall, away from a clear dirt walking path.",
+            "alt": "Garden rake placed safely tines-inward against a stone wall off the walkway."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Carrying long tools low with blades pointed downward and checking nobody stands in your swing arc.",
+        "Resting rakes and hoes with sharp edges turned down or inward against a wall off the footpath.",
+        "Wiping soil off metal, drying blades completely, and latching shears before hanging them on a dry rack."
+      ],
+      "bad": [
+        "Dropping rakes or hoes tines-up inside grass or mulch where a boot can snap the handle into your face.",
+        "Throwing open pruning shears loosely into a deep bucket or back pocket without engaging the safety catch.",
+        "Leaving wooden-handled tools lying outdoors in wet mud and baking sun where shafts crack and rot."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Cleaning and sanitising pruning blades between plants",
+      "body": "Cutting blades carry plant sap directly from one wound to the next. If a tomato row, vine, or fruit tree carries bacterial wilt, viral mosaic, or fungal canker, moving straight onto a healthy plant with uncleaned shears acts like a needle transferring illness.\n\nBrush off soil and sticky sap first using a clean stiff cloth or brush and soapy water, keeping fingers clear of the cutting edge. Next, wipe blades with an approved household sanitiser recommended by your local extension guide, allow brief contact time, and let blades dry thoroughly before pruning the next block or storing away. Lightly oiling dry steel prevents rust so edges stay sharp longer."
+    },
+    {
+      "type": "image",
+      "heading": "Clean dry hand-tool storage rack",
+      "picture": {
+        "brief": "Medium view inside a tidy shaded farm shed showing clean garden hoes, a shovel, and a rake hanging upright on wall pegs above a dry bench holding closed latched pruning shears, brush, rag, and snug leather gloves.",
+        "alt": "Clean hand tools hanging upright on a dry shed wall rack above latched pruners."
+      },
+      "caption": "Dry hanging racks protect handles, keep edges off concrete, and prevent trips or accidental cuts when reaching for tools."
+    },
+    {
+      "type": "warning",
+      "body": "Hand pruners, loppers, saws, and knives cut skin and tendons instantly. Keep blades away from your supporting hand and never cut toward your chest or thigh. Any deep puncture wound contaminated with soil or rusty metal requires prompt medical evaluation—do not ignore it or rely only on wiping with water."
+    },
+    {
+      "type": "diagram",
+      "heading": "End-of-day hand tool care routine",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "scrape", "label": "Brush off soil and sap" },
+          { "id": "sanitise", "label": "Wipe cutting blades clean" },
+          { "id": "dry", "label": "Dry steel and wood fully" },
+          { "id": "oil", "label": "Light oil film on steel" },
+          { "id": "rack", "label": "Latch and hang off floor" }
+        ],
+        "notes": {
+          "scrape": "Keep fingers behind the sharpened bevel.",
+          "sanitise": "Essential between sick and healthy plants.",
+          "dry": "Trapped dampness causes rust and handle rot.",
+          "oil": "Protects edges between busy seasons.",
+          "rack": "Keeps tools visible and out of reach of children."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Storage and knowing when to retire a damaged tool",
+      "body": "Store tools locked or well out of children's reach inside a shaded dry corner, hanging long handles upright with cutting heads secure. Keep sanitising liquids in their original capped containers away from food and drinking cups.\n\nNever patch a split wooden shaft with weak tape or force a cracked steel blade through tough roots. Replacing a worn handle or retiring a damaged blade costs far less than a hospital visit. For heavy powered chainsaws, brush cutters, or hedge trimmers, formal training and dedicated guards are essential—those sit outside beginner hand-tool care."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Bypass pruners",
+          "original": "Bypass secateurs / pruners",
+          "meaning": "Curved pruning shears whose sharp blade slides past a flat hook like scissors for clean live-stem cuts."
+        },
+        {
+          "term": "Safety latch",
+          "original": "Blade safety latch",
+          "meaning": "A small lock on pruning handles that keeps jaws shut tight when tools are carried or stored."
+        },
+        {
+          "term": "Sanitising",
+          "original": "Blade sanitisation",
+          "meaning": "Cleaning sap and wiping pruning blades between plants to limit spreading bacteria, fungi, or viruses."
+        },
+        {
+          "term": "Swing zone",
+          "original": "Tool swing zone",
+          "meaning": "The clear arm-and-tool circle around a worker that must stay empty of other people while digging or hoeing."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Check handles, loose heads, blade tightness, and shear latches before every work session.",
+    "Carry long tools low with sharp ends facing down and away, and never leave rakes or hoes teeth-up on the ground.",
+    "Clean sap and sanitise pruning blades between sick and healthy plants to stop disease transfer.",
+    "Dry, lightly oil, latch, and hang tools safely off wet floors and out of reach of children."
+  ],
+  "exercise": {
+    "title": "Five-minute tool corner safety audit",
+    "steps": [
+      "Look over the hand tools kept in your home garden shed, yard corner, or farm box without touching sharp blade edges directly.",
+      "List any loose heads, cracked handles, missing safety latches, rusted blades, or tools lying flat in damp spots.",
+      "Sketch or plan one safer layout using hooks, dry boards, and a dedicated spot for gloves and cleaning rags.",
+      "Write down the exact cleaning order you will follow after trimming plants from an unhealthy row."
+    ],
+    "doneWhen": "You have logged safety defects on existing tools, sketched a dry hanging setup, and written the blade-cleaning sequence.",
+    "safety": [
+      "Wear work gloves when moving older tools and inspect cutting edges by eye rather than running fingers along them.",
+      "Store sharp shears and knives closed and out of reach of children.",
+      "Seek prompt medical care for any deep soil-contaminated cut or puncture."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You need to pause hoeing for a moment beside a grassy vegetable bed. Where should you place the rake or hoe?",
+      "options": [
+        "Laid flat with the sharp metal tines pointing straight upward in weeds",
+        "Rested upright against a dry wall with teeth turned inward",
+        "Propped diagonally across the narrow walkway so it stays visible",
+        "Hooked loosely by its wooden handle over a brittle irrigation riser"
+      ],
+      "answer": 1,
+      "explanation": "Teeth pointing upward can flip the handle rapidly into your face if stepped on, while tools across walkways trip people; turning teeth inward against a wall prevents both."
+    },
+    {
+      "id": "q2",
+      "question": "Why must pruning blades be cleaned and sanitised between suspicious diseased stems and healthy crops?",
+      "options": [
+        "Sticky dried sap makes the return spring expand outward too quickly",
+        "Soil dust on steel blades raises soil alkalinity around fresh cuts",
+        "Wet blades carry plant sap containing bacteria or viruses directly into wounds",
+        "Sunlight heats unwashed metal faster and turns nearby green leaves yellow"
+      ],
+      "answer": 2,
+      "explanation": "Pruning opens fresh tissue; contaminated sap left on blades transfers bacterial, fungal, or viral pathogens directly to healthy plants."
+    },
+    {
+      "id": "q3",
+      "question": "What is the safest way to carry a shovel or hoe past another person along a farm track?",
+      "options": [
+        "Balanced horizontally across your shoulder so the blade stays off mud",
+        "Low at your side with the sharp blade angled downward and away",
+        "Held straight upward above head level like a tall wooden marker pole",
+        "Dragged backward behind your boots so heavy dust stays away from clothes"
+      ],
+      "answer": 1,
+      "explanation": "Carrying long tools low at your side with the edge aimed downward protects nearby faces and legs if you stumble or turn."
+    },
+    {
+      "id": "q4",
+      "question": "Which problem tells you a wooden hoe handle should be replaced instead of patched with tape?",
+      "options": [
+        "Light surface soil darkening near the lower half of the dry shaft",
+        "A pale smooth spot where gloved palms grip the handle regularly",
+        "Minor dust collected around the metal collar after dry weeding work",
+        "A deep lengthwise split or loose head that wiggles during gentle movement"
+      ],
+      "answer": 3,
+      "explanation": "A split shaft or loose head can break or fly off during work; tape hides cracks without restoring safe structural strength."
+    },
+    {
+      "id": "q5",
+      "question": "Why does keeping a blunt pruning blade increase the risk of injuring your hand?",
+      "options": [
+        "It forces extra squeezing pressure where stems crush and blades slip",
+        "It locks the small safety latch shut automatically while cutting stems",
+        "It softens nearby wet bark so sap sprays directly onto the handle",
+        "It pulls dry mulch upward across the lower part of the cutting hook"
+      ],
+      "answer": 0,
+      "explanation": "Sharp blades slice smoothly with controlled pressure; dull edges bind and force extra effort that easily slips into fingers."
+    }
+  ]
+}

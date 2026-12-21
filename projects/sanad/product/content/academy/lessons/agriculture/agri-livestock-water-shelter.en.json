@@ -1,0 +1,206 @@
+{
+  "minutes": 13,
+  "recap": "From the livestock safety lesson, you know how blind spots, flight zones, and clear escape routes keep you safe near farm animals. You also know to check pens calmly from outside sturdy fences whenever possible before calling experienced help.",
+  "objectiveBlocks": [0, 2, 5],
+  "intro": "Clean water, reliable shade, wind shelter, and dry footing keep small herds of sheep, goats, or cattle healthy far more cheaply than emergency medicine. Simple daily visual checks catch green algae, dirty troughs, mud pits, and broken fence wire before stress or illness spreads.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What shade, shelter, and dry bedding do across seasons",
+      "body": "In fierce summer sun, sheep, goats, and cattle quickly suffer heat stress when forced onto bare open dirt. Reliable overhead shade positioned to catch moving afternoon shadows—while staying open on the sides for breezes—keeps animals eating calmly and protects newborn young.\n\nIn cold wet winter weather, windbreak walls and a dry roofed shed stop driving rain and chilling drafts from soaking coats and bedding. Damp muddy floors soften hooves, invite foot infections, and chill resting bellies. Keeping resting ground slightly sloped so rainwater runs off away from troughs maintains healthier footing all year."
+    },
+    {
+      "type": "image",
+      "heading": "Shaded clean water trough in a dry farm yard",
+      "picture": {
+        "brief": "Medium outdoor farm photo showing a clean raised concrete water trough placed partly under a corrugated shade canopy beside a firm dry gravel apron, clear calm water visible inside, sturdy rounded edges and dry fence line beyond.",
+        "alt": "Clean raised water trough under shade canopy resting on firm dry gravel."
+      },
+      "caption": "Shade slows algae and keeps drinking water cool, while a dry raised apron around the trough prevents deep mud."
+    },
+    {
+      "type": "order",
+      "heading": "Daily visual inspection of troughs and drinkers",
+      "items": [
+        "Walk up cleanly along the fence side using your calm voice and look into the trough without startling animals or crowding them into a corner.",
+        "Check water clarity and smell: clean drinking water stays clear with zero green slime, floating manure, dead insects, or sour foul odour.",
+        "Confirm steady refill flow from the supply pipe or float valve and inspect the trough rim for sharp rust, cracked concrete, or exposed screws.",
+        "Note damp overflow mud puddles or stuck float valves right away so water is kept clean and footing stays dry without wasting farm supply."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor photograph looking down into a clean brushed livestock trough holding clear fresh drinking water with smooth rounded edges and dry bright gravel visible beside the outer rim.",
+            "alt": "Clean livestock trough holding clear fresh drinking water with rounded rim."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close shot of a covered metal float valve neatly mounted inside the protected end of a clean farm water trough, steady trickle refilling clear water, rounded guard keeping animals off valve.",
+            "alt": "Protected float valve mounted cleanly at the end of a livestock water trough."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Placing water troughs in shade on firm gravel aprons so animals never stand ankle-deep in wet mud.",
+        "Scrubbing green algae and manure from drinkers regularly using clean water away from feed sacks.",
+        "Keeping fence wires tight, latches secure, and walkways free of stray nails, tin scraps, and plastic bags."
+      ],
+      "bad": [
+        "Leaving drinking troughs uncovered in blazing sun where warm water grows thick green slime fast.",
+        "Ignoring leaky float valves that turn the trough entrance into deep slippery foul-smelling mud.",
+        "Throwing broken baling twine, rusted wire bits, or plastic sheets along pasture fences where animals chew."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Fences, latches, and yard housekeeping hazards",
+      "body": "Walk the outside of every fence line looking closely for sharp protruding wire ends, splintered rails, sagging mesh, or loose latches that let curious goats escape. Animals swallow shiny scrap easily: loose nails, rusted baling wire, and discarded plastic bags cause painful internal injuries that need urgent veterinary surgery.\n\nKeep yards graded gently so winter rain drains away from shaded sleeping corners and hay storage. Whenever bedding turns sodden and smells sharp, flag the area for dry mucking-out by trained helpers rather than piling fresh dry straw blindly on top of rotting sludge."
+    },
+    {
+      "type": "warning",
+      "body": "Never enter a pen with unfamiliar stock, breeding males, or protective mothers just to glance at a trough—move animals calmly into a separate section first with an experienced handler or inspect from outside the fence. Keep electric water heaters, pump cords, and outdoor sockets strictly away from wet troughs and serviced only by a licensed electrician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Core shelter and water layout for small herds",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "shade", "label": "High breezy shade roof", "kind": "source" },
+          { "id": "wind", "label": "Windbreak on storm side", "kind": "part" },
+          { "id": "drybed", "label": "Sloped dry resting floor", "kind": "part" },
+          { "id": "trough", "label": "Shaded clean drinker", "kind": "outlet" },
+          { "id": "fence", "label": "Scrap-free tight fence", "kind": "control" }
+        ],
+        "edges": [
+          { "from": "shade", "to": "drybed", "kind": "signal" },
+          { "from": "wind", "to": "drybed", "kind": "signal" },
+          { "from": "drybed", "to": "trough", "kind": "signal" },
+          { "from": "trough", "to": "fence", "kind": "signal" }
+        ],
+        "notes": {
+          "shade": "Let breezes pass openly beneath the roof.",
+          "wind": "Blocks chilling winter rain and drafts.",
+          "drybed": "Drains rainwater outward away from resting stock.",
+          "trough": "Gravel apron keeps drinking area mud-free.",
+          "fence": "Clear nails, loose wire, and plastic scraps."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Float valve",
+          "original": "Trough float valve",
+          "meaning": "A guarded buoyant valve that tops up a water trough automatically as animals drink."
+        },
+        {
+          "term": "Gravel apron",
+          "original": "Hardstanding / gravel apron",
+          "meaning": "A firm drained pad laid around troughs or gates so frequent hoof traffic does not churn deep mud."
+        },
+        {
+          "term": "Windbreak",
+          "original": "Shelter windbreak",
+          "meaning": "A solid or slatted wall placed on the stormy side of a pen to block chilling wind and driving rain."
+        },
+        {
+          "term": "Hardware disease",
+          "original": "Foreign-body ingestion",
+          "meaning": "Severe internal injury caused when livestock swallow loose wire, nails, or sharp metal scraps in yards."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Good small-herd setups combine breezy shade in summer, windbreaks in winter, and sloped dry resting floors.",
+    "Inspect drinking water daily for clarity, manure, algae, steady refill, sharp edges, and leaking float valves.",
+    "Keep firm gravel aprons around troughs so hooves stay clean instead of churning deep muddy puddles.",
+    "Remove stray wire, nails, twine, and plastic along fences, and leave electrical water gear to licensed electricians."
+  ],
+  "exercise": {
+    "title": "Outside trough and shelter inspection",
+    "steps": [
+      "Observe a small-herd pen, horse paddock, or courtyard animal shelter from outside the fence—or use a photo if none is local.",
+      "List where shade falls during midday and afternoon, and which side blocks prevailing cold wind and winter rain.",
+      "Check the visible water trough area for sun exposure, algae tint, sharp rim edges, or muddy overflow pooling.",
+      "Note any loose wire, twine, or scrap visible along the outside fence line that should be cleared safely."
+    ],
+    "doneWhen": "You have written a clear shelter, shade, trough cleanliness, and fence-scrap report from outside the yard.",
+    "safety": [
+      "Stay outside the fence when animals are present—never reach inside toward unfamiliar stock.",
+      "Wear thick gloves when spotting or removing sharp wire scraps or broken nails outside the fence.",
+      "Keep electrical water cords or pump switches strictly untouched and report wet electrical damage immediately."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is a firm gravel apron placed around livestock water troughs instead of leaving bare soft soil?",
+      "options": [
+        "Gravel keeps winter ice solid inside raised metal rims",
+        "Rough stone edges trim long animal hooves automatically",
+        "Bare stones replace the need to scrub green algae inside",
+        "It stops hooves from churning leaks into deep foul mud"
+      ],
+      "answer": 3,
+      "explanation": "Repeated visits and splashes turn bare dirt around troughs into slippery mud that softens hooves and traps filth."
+    },
+    {
+      "id": "q2",
+      "question": "What is the main advantage of placing a drinking trough under light overhead shade?",
+      "options": [
+        "Cooler water stays clearer and slows green algae growth",
+        "Shaded troughs fill faster even when float valves jam",
+        "Dark shadows stop all wind dust from crossing open yards",
+        "Roof shade eliminates the need for sturdy metal latches"
+      ],
+      "answer": 0,
+      "explanation": "Keeping sunlight off water slows algae blooms and keeps drinking water appealing during hot summer days."
+    },
+    {
+      "id": "q3",
+      "question": "Why must loose rusted nails, baling wire, and discarded twine be cleared from farm fence lines immediately?",
+      "options": [
+        "Dry baling twine blocks drainage ditches beside winter roofs",
+        "Sharp wire rust stains concrete shade pads orange quickly",
+        "Animals can swallow scraps and suffer severe internal harm",
+        "Loose scrap lowers airflow moving under summer shade roofs"
+      ],
+      "answer": 2,
+      "explanation": "Grazing livestock easily chew or swallow wire bits, nails, and plastic twine, causing dangerous internal blockages or punctures."
+    },
+    {
+      "id": "q4",
+      "question": "What happens when fresh dry straw is thrown repeatedly on top of wet, sour-smelling manure bedding?",
+      "options": [
+        "Lower mud turns quickly into cool dry sand for hooves",
+        "Moisture stays trapped underneath, softening hooves and air",
+        "Fresh straw neutralises strong ammonia odours right away",
+        "Extra layers stop winter rain from hitting windbreak walls"
+      ],
+      "answer": 1,
+      "explanation": "Covering soggy bedding hides rot underneath while trapping dampness and sharp odours that stress feet and lungs."
+    },
+    {
+      "id": "q5",
+      "question": "What is the best summer shelter design for sheep, goats, or cattle during fierce hot afternoons?",
+      "options": [
+        "An overhead roof with open sides for steady cross-breeze",
+        "A fully sealed windowless room trapping warm humid air",
+        "A low bare dirt ditch lying below shaded water troughs",
+        "A clear plastic greenhouse film stretched tightly low"
+      ],
+      "answer": 0,
+      "explanation": "Overhead shade blocks blazing sun while open sides let breezes carry away body heat instead of trapping stagnant warmth."
+    }
+  ]
+}

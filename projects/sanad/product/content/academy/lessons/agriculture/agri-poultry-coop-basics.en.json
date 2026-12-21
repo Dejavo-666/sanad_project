@@ -1,0 +1,200 @@
+{
+  "minutes": 14,
+  "recap": "From the livestock safety lesson, you know how calm movement, sturdy enclosures, and clean routines reduce stress around farm animals. Backyard poultry rely on those same basics scaled to a clean, dry, predator-safe coop.",
+  "objectiveBlocks": [0, 2, 5],
+  "intro": "Healthy hens need surprisingly little fancy gear—just a dry shelter with high draft-free airflow, strong predator-proof wire, clean roosts and nest boxes, unsoiled feed and water, and shaded outdoor space. Good layout from day one keeps droppings out of food, odours low, and egg collection pleasant.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Airflow, dry shelter, and predator-proof mesh",
+      "body": "Many beginners seal a chicken coop completely tight thinking birds hate fresh air. In fact, damp trapped air packed with droppings odour harms chicken lungs far faster than gentle cool nights. Place screened ventilation openings high above roosting height so moist warm air exits smoothly without cold drafts blowing straight across sleeping feathers.\n\nA dry sloped roof keeps litter powdery instead of soggy mud. For outdoor runs and every window gap, use sturdy welded wire mesh rather than thin twisted chicken wire—foxes, stray dogs, weasels, and rodents push straight through weak netting overnight. Secure latches with clasps that clever predators cannot flip open, and keep a shaded corner inside the run for fierce summer afternoons."
+    },
+    {
+      "type": "image",
+      "heading": "Clean ventilated backyard poultry coop and shaded run",
+      "picture": {
+        "brief": "Medium outdoor photo of a neat small wooden backyard poultry coop with sloped roof, high screened upper vents, sturdy welded wire mesh run, shaded corner, dry wood-shaving floor, and hanging clean feeder and drinker beside healthy hens.",
+        "alt": "Clean backyard poultry coop with high vents, welded mesh run, and shade."
+      },
+      "caption": "High vents let stale damp air escape above sleeping birds while sturdy welded mesh keeps predators outside."
+    },
+    {
+      "type": "order",
+      "heading": "Arranging roosts, nest boxes, feeders, and drinkers cleanly",
+      "items": [
+        "Set rounded comfortable wooden roost bars slightly higher than nest boxes so hens naturally sleep on roosts instead of inside egg nests.",
+        "Tuck calm dark nest boxes in a dry quiet corner lined with clean dry straw or shavings so eggs stay clean and unbroken.",
+        "Hang feeders and drinkers at roughly bird back height—and never place either one directly beneath sleeping roosts where droppings fall straight down.",
+        "Keep a dry absorbent floor litter layer outdoors under roof cover and plan simple raking and refresh days before dampness or sharp odour builds."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Interior sunlit view of a clean timber chicken coop showing smooth flat-topped wooden roost rails positioned higher than neat row of wooden nest boxes lined with clean golden straw, dry shavings below.",
+            "alt": "Clean chicken coop interior with roost bars positioned above straw-lined nest boxes."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close interior shot of a clean red-and-white hanging poultry feeder and drinker suspended clearly at hen back height over dry wood shavings, completely clear of overhead roost bars.",
+            "alt": "Hanging poultry feeder and drinker set cleanly away from sleeping roosts."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keeping high screened vents open above roosts for steady fresh airflow without direct drafts.",
+        "Using sturdy welded wire mesh and predator-proof latches around every door, window, and run edge.",
+        "Placing roost bars higher than nests and hanging feeders away from dropping zones beneath roosts."
+      ],
+      "bad": [
+        "Sealing every coop gap airtight in winter until walls drip with damp condensation and sharp odour.",
+        "Wrapping outdoor runs only in weak thin wire that stray dogs or foxes rip open easily.",
+        "Setting open water pans on bare litter directly beneath roost rails where birds sleep all night."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Daily clean habits around flock spaces",
+      "body": "Empty, rinse, and refill drinkers with clean cool water daily away from feed sacks, and clear wet spilled feed right away so mould and wild sparrows stay away. Keep nest boxes stocked with dry clean bedding and gather eggs steadily throughout the day.\n\nWhen clearing old soiled coop litter, dampen dusty bedding lightly outdoors, wear a simple dust mask and snug gloves, and place spent litter directly into a covered compost area downhill from wells and vegetable beds."
+    },
+    {
+      "type": "warning",
+      "body": "Poultry droppings, feathers, and coop dust can carry bacteria and lung irritants that affect people. Always wear dedicated work boots or clean shoes right after leaving the flock area, wash hands thoroughly with soap and warm water after handling birds, eggs, feeders, or litter, and never eat, drink, or bring coop gear into kitchen food areas. Wear a dust mask whenever cleaning dry litter."
+    },
+    {
+      "type": "diagram",
+      "heading": "Clean layout plan for a simple poultry coop",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          { "id": "vents", "label": "High draft-free vents", "shape": "box" },
+          { "id": "roost", "label": "Raised roost bars", "shape": "pipe" },
+          { "id": "nests", "label": "Lower quiet nest boxes", "shape": "box" },
+          { "id": "feed", "label": "Raised clean feeders", "shape": "cylinder" },
+          { "id": "mesh", "label": "Welded predator mesh", "shape": "plate" }
+        ],
+        "notes": {
+          "vents": "Remove moist air above sleeping height.",
+          "roost": "Higher than nests so beds stay unsoiled.",
+          "nests": "Keep straw dry for clean intact eggs.",
+          "feed": "Set clear of droppings under roost bars.",
+          "mesh": "Protects birds from foxes, dogs, and rodents."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Roost bar",
+          "original": "Poultry perch / roost",
+          "meaning": "A sturdy rounded or flat-topped rail where chickens naturally sleep off the floor at night."
+        },
+        {
+          "term": "Welded wire mesh",
+          "original": "Hardware cloth / welded mesh",
+          "meaning": "Stiff metal grid welded at each crossing that blocks predators far better than thin twisted netting."
+        },
+        {
+          "term": "Draft-free vent",
+          "original": "High coop ventilation",
+          "meaning": "An upper screened opening letting damp stale air exit above birds without cold wind blowing directly on them."
+        },
+        {
+          "term": "Dry litter",
+          "original": "Coop bedding / litter",
+          "meaning": "Absorbent dry wood shavings or chopped straw spread on the coop floor to stay clean and odour-low."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Provide high screened vents above roosting height for fresh dry airflow without cold drafts blowing on birds.",
+    "Use stiff welded wire mesh and predator-proof latches across runs, windows, and vents—thin netting fails easily.",
+    "Mount roosts higher than nest boxes and keep raised feeders and drinkers clear of dropping areas below roosts.",
+    "Wash hands thoroughly, wear a dust mask during litter cleaning, and keep flock boots and gear separate from kitchens."
+  ],
+  "exercise": {
+    "title": "Design a clean backyard poultry coop layout",
+    "steps": [
+      "Draw a simple top-down floor plan of a backyard coop and shaded outdoor run scaled cleanly on paper.",
+      "Place the high screened vents, roost bars, lower nest boxes, hanging feeder, hanging drinker, and predator-proof gate latch.",
+      "Draw arrows showing prevailing cold wind direction and confirm drafts pass above roost height rather than through sleeping birds.",
+      "Add three hygiene notes listing where hand-washing happens, where dedicated coop boots sit, and where spent litter is composted safely."
+    ],
+    "doneWhen": "You have sketched a clean coop plan separating roosts, nests, and feeders with high airflow and biosecurity hygiene steps.",
+    "safety": [
+      "Wash hands thoroughly with soap and water after visiting any poultry flock or touching feeders and eggs.",
+      "Wear a simple dust mask and gloves before stirring or sweeping dry dusty coop litter.",
+      "Keep children supervised and separate outdoor flock boots from indoor kitchen spaces."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should screened ventilation openings sit high above sleeping roost height in a backyard chicken coop?",
+      "options": [
+        "High vents release stale moist air without chilling birds",
+        "Lower floor slots stop all wild predators from digging in",
+        "Closed tight walls hold extra oxygen near dry wood shavings",
+        "Roof vents replace the need for clean daily drinking water"
+      ],
+      "answer": 0,
+      "explanation": "Warm damp air and dropping odours rise upward; venting above roost height refreshes air safely without cold drafts hitting sleeping hens."
+    },
+    {
+      "id": "q2",
+      "question": "Why should roost bars be mounted higher than nest boxes inside the coop?",
+      "options": [
+        "Hens lay cleaner eggs directly across smooth sleeping rails",
+        "Lower boxes keep heavy waterers safe under resting perches",
+        "Hens choose the highest spot to sleep, keeping nests clean",
+        "Low roosts trap sharp drafts below summer shade roof panels"
+      ],
+      "answer": 2,
+      "explanation": "Chickens instinctively roost high at night; putting nests lower stops birds from sleeping and leaving droppings inside egg boxes."
+    },
+    {
+      "id": "q3",
+      "question": "Where should hanging feeders and drinkers never be placed inside a poultry shelter?",
+      "options": [
+        "Along the dry shaded wall beside a clear swept walkway",
+        "Directly underneath sleeping roost bars where droppings fall",
+        "Raised slightly at bird back height above clean dry litter",
+        "Inside a covered outdoor run shaded during peak afternoon sun"
+      ],
+      "answer": 1,
+      "explanation": "Droppings falling from overnight roosts quickly contaminate open feed and water underneath."
+    },
+    {
+      "id": "q4",
+      "question": "Why is stiff welded wire mesh preferred over thin twisted chicken wire around runs and vent gaps?",
+      "options": [
+        "Thin wire rusts immediately beneath shaded dry coop roofs",
+        "Twisted netting stops morning breezes from leaving high vents",
+        "Welded metal reflects winter heat onto hanging water bowls",
+        "Predators rip thin wire; welded mesh resists them"
+      ],
+      "answer": 3,
+      "explanation": "Foxes, stray dogs, and rodents break thin netting quickly; welded wire mesh forms a much stronger barrier."
+    },
+    {
+      "id": "q5",
+      "question": "Which hygiene habit matters most immediately after tending birds, cleaning feeders, or gathering eggs?",
+      "options": [
+        "Brushing dry litter dust off your shirt inside the kitchen",
+        "Wash hands with soap and keep coop boots separate",
+        "Using the same plastic sink sponge for waterers and dishes",
+        "Leaving worn gloves inside open grain feed drums overnight"
+      ],
+      "answer": 1,
+      "explanation": "Thorough handwashing and separate boots prevent poultry bacteria from entering kitchens and spreading illness to people."
+    }
+  ]
+}
