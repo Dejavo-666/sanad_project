@@ -65,6 +65,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | canada-911-note | 2 | 1,650,000 | 28,000 | 0.00 | 0.00 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | codespaces-setup | 2 | 2,810,000 | 40,000 | 0.00 | 0.00 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | emergency-links-fix | 2 | 2,160,000 | 35,000 | 0.00 | 0.00 | 42 | 0 | 0 | 0 | 0 | 0 | Duet credit |
+| lessons-all-to-antigravity | 1 | 800,000 | 12,000 | 0.00 | 0.00 | 10 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | lint-warnings-check | 1 | 2,200,000 | 25,000 | 0.00 | 0.00 | 15 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | mistakes-gate-habits-audit | 2 | 9,595,000 | 205,000 | 0.00 | 0.00 | 58 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | opener-check | 1 | 1,500,000 | 20,000 | 0.00 | 0.00 | 10 | 0 | 0 | 0 | 0 | 0 | Duet credit |
@@ -469,6 +470,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | codespaces-setup | 1 |  | Opus reviewer (2 fresh reviews) | claude-opus-5-5 | 2026-12-18 16:50 UTC (logged) | ~6 |  |  | ~310000 | ~10000 |  | Duet credit |  | 5 fixes asked, then approved |
 | emergency-links-fix | 1 |  | Opus helper (fix, checks, merge) | claude-opus-5-5 | 2026-12-18 14:27 UTC (logged) | ~40 |  |  | ~2000000 | ~30000 |  | Duet credit |  | 4 emergency links replaced, merged |
 | emergency-links-fix | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:27 UTC (logged) | ~2 |  |  | ~160000 | ~5000 |  | Duet credit |  | approved |
+| lessons-all-to-antigravity | 1 |  | Opus helper (move the 13 lesson tasks left on the PC to the Antigravity agent, owner's ask) | claude-opus-5-5 | 2026-12-21 20:22 UTC | ~10 |  |  | ~800000 | ~12000 |  | Duet credit |  | merged to main; queue 0 min (started 13 s after the coordinator's brief, 20 s after the owner's ask); REMOTE-AGENT files for 13 tasks, 40 now depends on 39; opener test 7 passed; wf.sh work refuses the moved tasks; no product change, so no GitHub full checks |
 | lint-warnings-check | 1 |  | Opus helper (lint warnings compared with main, owner's ask) | claude-opus-5-5 | 2026-12-20 21:28 UTC | ~15 |  |  | ~2200000 | ~25000 |  | Duet credit |  | merged to main; queue 0 min (started 15 s after the owner's ask); selftest 125 passed; no product change, so no GitHub full checks |
 | mistakes-gate-habits-audit | 1 |  | Opus helper (build + audit + 2 review fixes) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~50 |  |  | ~9000000 | ~180000 |  | Duet credit |  | gate, habit checks and audit merged |
 | mistakes-gate-habits-audit | 1 |  | Opus reviewer (3 fresh reviews) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~8 |  |  | ~595000 | ~25000 |  | Duet credit |  | 2 rounds of changes, then approved |
