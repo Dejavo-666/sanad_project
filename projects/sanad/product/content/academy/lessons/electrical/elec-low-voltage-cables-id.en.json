@@ -1,0 +1,230 @@
+{
+  "minutes": 13,
+  "recap": "Earlier you learned how to inspect mains power cords, moulded plugs, and extension strips for cracks, heat, and strain damage. You also saw why mains conductors remain dangerous behind plaster walls and inside unlabelled electrical boxes.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Behind televisions, desks, utility cupboards, and hallway doors, bundles of cables look surprisingly alike at a glance. Yet thick mains cords carry dangerous household voltage, while slim Ethernet, television coax, telephone, and doorbell cables carry weak low-voltage signals. Knowing how to tell them apart visually prevents costly mistakes and keeps you far away from live conductors.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Recognising mains power, network, coax, and bell cables",
+      "body": "Start by examining both the outer jacket thickness and the connector shape at the end. Mains power cords carry heavy double-insulated jackets ending in solid two- or three-pin wall plugs or appliance couplers; inside a wall, fixed mains cables are thicker and stiffer with flat or round tough outer sheathing.\n\nNetwork (Ethernet) cables are smooth round jackets holding twisted pairs of fine wires, ending in clear rectangular clip-in plugs used for routers, computers, and smart TVs. Television coaxial (coax) cables feel rounder and stiffer due to an inner braided metal shield surrounding a single central core, ending in round screw-on or push-in cylindrical connectors. Doorbell, intercom, and older telephone leads are usually thinner and lighter, often tucked neatly along skirting boards or door frames—yet never assume thickness alone proves a cable is harmless."
+    },
+    {
+      "type": "diagram",
+      "heading": "Comparing the four everyday cable families in a home",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "id": "sig_data",
+              "label": "Ethernet data cable (clip plug)",
+              "kind": "sensor"
+            },
+            {
+              "id": "sig_coax",
+              "label": "TV coax cable (round shield)",
+              "kind": "part"
+            },
+            {
+              "id": "sig_bell",
+              "label": "Bell or intercom wire (slim)",
+              "kind": "outlet"
+            }
+          ],
+          "edges": []
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "id": "pwr_flex",
+              "label": "Mains flex cord (thick jacket)",
+              "kind": "source"
+            },
+            {
+              "id": "pwr_fix",
+              "label": "Fixed wall mains cable (hazard)",
+              "kind": "control"
+            }
+          ],
+          "edges": []
+        },
+        "reason": "Low-voltage signal cables belong in separate routes from thick mains cables to avoid shock danger and interference.",
+        "notes": {
+          "sig_data": "Separate neatly from heater and power strips.",
+          "pwr_fix": "Never cut, strip, or disturb unlabelled fixed cables."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Everyday cable connectors laid side by side",
+      "picture": {
+        "brief": "Top-down flat-lay photo on a clean pale dry table showing three unplugged connectors neatly spaced: a clear rectangular network plug, a round metal TV coax connector, and a thicker moulded wall power plug, plain unmarked jackets, bright soft daylight.",
+        "alt": "Network clip plug, round TV coax plug, and moulded mains power plug side by side."
+      },
+      "caption": "Jacket thickness and connector ends give the clearest visual clue—never cut a mystery cable to look inside."
+    },
+    {
+      "type": "text",
+      "heading": "Why signal cables stay separate from mains—and why mystery cables stay uncut",
+      "body": "Two important reasons keep signal cables apart from mains power leads. First is safety: if a crushed mains cord rubs bare against a thin data or intercom cable inside a tight conduit or behind a skirting board, deadly mains voltage can jump straight onto equipment you handle daily, such as a laptop, television, or intercom handset. Second is signal quality: mains currents radiate gentle electromagnetic hum that disrupts internet speed, causes faint bars on TV screens, and adds buzzing noise inside intercom speakers.\n\nJust as vital is the golden rule of mystery cables: NEVER cut, snip, or strip an unlabelled cable sticking out of a wall, ceiling, or garden fence. Old telephone cables can look like alarm lines, slim black wires can feed live outdoor lamps or solar sensors, and cut ends left open inside walls create shock and fire hazards. Photograph the cable from a safe distance, trace where it leads only by sight, and ask a licensed electrician to verify whether it is dead."
+    },
+    {
+      "type": "order",
+      "heading": "Sorting cables safely behind a desk or media unit",
+      "items": [
+        "Switch off and unplug power strips from the wall socket cleanly before shifting tangled bundles behind furniture.",
+        "Follow each cable visually from its device end to its plug end so you identify power leads, network cords, and coax separately.",
+        "Group low-voltage data and aerial cords softly on one side, keeping them spaced apart from power strips and mains cords.",
+        "Leave any fixed cable emerging from plaster or floor conduit completely untouched and mark it for a licensed electrician."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of a dry home desk corner showing unplugged mains cords grouped cleanly along one side while slim grey network cables hang separately with soft loops on the opposite edge, tidy pale wall behind, natural light.",
+            "alt": "Mains cords and slim network cables separated neatly behind a dry home desk."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a plain white wall showing an unlabelled thin black cable emerging from a small plaster gap, camera straight back at a safe distance, no hands, no scissors, no tools nearby, calm daylight.",
+            "alt": "Unlabelled thin cable emerging from a dry plaster wall gap left untouched."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep Ethernet, TV coax, telephone, and bell wires grouped separately from mains power cords.",
+        "Identify cables by tracing both ends visually whenever plugs and sockets are fully accessible.",
+        "Unplug power leads cleanly before untangling a dusty knot of cords behind a TV stand.",
+        "Treat every unlabelled cable emerging from plaster, stone, or soil as potentially live until proven otherwise."
+      ],
+      "bad": [
+        "Zip-tying mains power leads tightly in one bundle with Ethernet and intercom lines.",
+        "Snipping an unused-looking thin wire sticking out of a wall to tidy up before painting.",
+        "Assuming every slim black or white jacket safely carries only harmless signal voltage.",
+        "Bending stiff TV coax cable into sharp right angles tightly behind furniture corners."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Ethernet cable",
+          "original": "Ethernet / network cable (RJ45)",
+          "meaning": "A round jacketed data cable carrying network signals between routers, computers, and smart devices using clip-in plugs."
+        },
+        {
+          "term": "Coaxial cable",
+          "original": "Coax / aerial cable",
+          "meaning": "A shielded round cable with a stiff centre core used for television aerials, satellite dishes, and cable links."
+        },
+        {
+          "term": "Bell wire",
+          "original": "Low-voltage bell / intercom wire",
+          "meaning": "Thin multi-core signal cable linking doorbells or intercoms back to their transformer or central supply."
+        },
+        {
+          "term": "Electromagnetic hum",
+          "original": "Mains interference",
+          "meaning": "Electrical noise induced into nearby signal cables when routed tightly parallel to mains power cords."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Visual clues—jacket stiffness and connector shape—distinguish mains cords, Ethernet data cables, TV coax, and bell wire.",
+    "Always separate signal cables from mains power leads to prevent shock transfer and humming interference.",
+    "Never cut, pull, or strip an unlabelled cable sticking out of a wall, ceiling, or garden surface.",
+    "Ask a licensed electrician to identify and safely make safe any fixed or mystery building cable."
+  ],
+  "exercise": {
+    "title": "Visual cable-family inventory behind a TV or desk",
+    "steps": [
+      "Look behind one accessible dry TV unit or desk using a bright torch without cutting ties or disturbing wall sockets.",
+      "Count and list each cable family you can recognise by its connector: mains power, Ethernet data, TV coax, or slim bell/phone lead.",
+      "Note where signal cords currently lie bundled tightly beside extension boards or mains transformers.",
+      "Sketch a simple tidier separation plan on paper keeping power cords and data cables spaced apart."
+    ],
+    "doneWhen": "You have sorted every visible plug-in cable into its family and spotted any bundled signal-and-power crossings.",
+    "safety": [
+      "Observe with a torch only; never tug fixed cables exiting plaster or snip any unlabelled cable.",
+      "Do not assume a thin or disconnected-looking cable in a wall or yard carries zero voltage.",
+      "Ask a licensed electrician to assess any mystery cable, cracked mains jacket, or damaged wall outlet."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which cable uses a stiffer round jacket, braided metal shield, and round cylindrical plug for TV signals?",
+      "options": [
+        "Coaxial cable designed to carry television aerial or satellite signals",
+        "Flat twin lighting flex meant strictly for portable bedside lamps",
+        "Thin intercom bell wire feeding low-voltage push buttons outdoors",
+        "Clear-ended Ethernet cable connecting home routers to laptops"
+      ],
+      "answer": 0,
+      "explanation": "Coaxial cables pair a stiff central core with a braided shield and round screw or push connectors for television signals."
+    },
+    {
+      "id": "q2",
+      "question": "Why should Ethernet and intercom cables be kept spaced away from mains power leads?",
+      "options": [
+        "Parallel mains leads drain power slowly out of connected routers",
+        "Separation cuts shock transfer risk and mains hum interference",
+        "Warm mains jackets make thin network plugs brittle right away",
+        "Close data cords lower insulation strength on thick power leads"
+      ],
+      "answer": 1,
+      "explanation": "Keeping signal cables apart from mains leads protects against accidental voltage transfer and reduces humming or data noise."
+    },
+    {
+      "id": "q3",
+      "question": "While tidying a cupboard, you spot a thin unlabelled black cable poking out of plaster. What is right?",
+      "options": [
+        "Snip it flush gently with dry scissors so you can paint straight over",
+        "Twist household tape around the bare tip and tuck it behind shelving",
+        "Pull the loose end steadily outward until the wire drops free from plaster",
+        "Leave it completely untouched until a licensed pro checks if it is live"
+      ],
+      "answer": 3,
+      "explanation": "Never assume thin mystery cables are dead or harmless signals—they can feed live outdoor lamps or relays and need pro testing."
+    },
+    {
+      "id": "q4",
+      "question": "Which visual feature best separates a standard Ethernet network cord from mains power flex?",
+      "options": [
+        "Thick flat sheathing terminating inside a fused three-pin wall plug",
+        "Rigid round copper shielding ending in a threaded metal barrel plug",
+        "Clear rectangular clip-in connector over twisted internal fine pairs",
+        "Heavy braided cloth cord tied around a heated iron strain-relief collar"
+      ],
+      "answer": 2,
+      "explanation": "Ethernet leads are recognised quickly by their clear rectangular snap-in RJ45 clip plug over fine twisted data pairs."
+    },
+    {
+      "id": "q5",
+      "question": "What happens if stiff TV coaxial cable is forced into a sharp right-angle bend behind a heavy cabinet?",
+      "options": [
+        "Sharp bends raise outer jacket heat inside nearby wall conduits",
+        "Crushing the inner core and shield weakens TV signal reception",
+        "Tight corners slowly pull the metal plug loose from TV inputs",
+        "Kinked coax stops aerial dishes outside from sensing daylight"
+      ],
+      "answer": 1,
+      "explanation": "Coaxial cables depend on uniform spacing between core and shield; sharp kinks deform them and degrade picture quality."
+    }
+  ]
+}

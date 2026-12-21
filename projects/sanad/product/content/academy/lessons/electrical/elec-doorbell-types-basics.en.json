@@ -1,0 +1,241 @@
+{
+  "minutes": 12,
+  "recap": "Earlier you learned that household mains electricity is invisible and carries fatal shock and fire risks even in small wall boxes. You also saw that heat marks, damaged cords, and any fixed wiring belong strictly to licensed electricians.",
+  "objectiveBlocks": [
+    0,
+    2,
+    4
+  ],
+  "intro": "Doorbells look tiny and harmless on a front door frame, yet not every doorbell shares the same power source. Some run quietly on small replaceable batteries or plug-in chimes, while hard-wired bells connect behind walls to a hidden transformer fed by mains power. This lesson teaches you to tell each type apart safely and know what you can handle yourself.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Three common home doorbell families",
+      "body": "Most homes use one of three doorbell designs. First is the fully wireless battery bell: a small button mounted outdoors runs on a coin or miniature alkaline battery and radios a chime box mounted indoors that also takes household batteries. Second is the plug-in wireless chime: the button still uses a battery outdoors, while the indoor receiver plugs straight into an ordinary wall socket.\n\nThird is the traditional hard-wired doorbell. A small button at the entry connects via thin low-voltage twin cable straight to an indoor chime housing and a doorbell transformer. Smart video doorbells add a fourth twist—many either run on rechargeable batteries or tap into that same hard-wired transformer to stay topped up continuously."
+    },
+    {
+      "type": "diagram",
+      "heading": "How a hard-wired doorbell separates mains from the button",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "mains",
+            "label": "Mains panel circuit",
+            "kind": "source"
+          },
+          {
+            "id": "tx",
+            "label": "Doorbell transformer",
+            "kind": "control"
+          },
+          {
+            "id": "chime",
+            "label": "Indoor chime unit",
+            "kind": "part"
+          },
+          {
+            "id": "btn",
+            "label": "Outdoor bell button",
+            "kind": "sensor"
+          }
+        ],
+        "edges": [
+          {
+            "from": "mains",
+            "to": "tx",
+            "kind": "power"
+          },
+          {
+            "from": "tx",
+            "to": "chime",
+            "kind": "signal"
+          },
+          {
+            "from": "chime",
+            "to": "btn",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "mains": "High hazard side—always licensed electrician work.",
+          "tx": "Steps mains power down to bell level inside an enclosure.",
+          "btn": "Low-voltage side outdoors, still affected by rain and wear."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Where wired transformers hide—and why mains danger applies",
+      "body": "A hard-wired doorbell button feels safe outside only because a doorbell transformer reduces household mains power down to a gentle low-voltage signal before it reaches the chime and door frame. That transformer is typically mounted inside or right beside the breaker panel, above a hallway cupboard, or tucked inside the chime enclosure itself.\n\nEven though the thin wires behind the front button run at lower voltage, the supply side of the transformer connects directly to full mains power. Never remove a chime cover to probe terminals you do not understand, and never open a breaker panel box looking for a humming bell transformer. Notice too that a bell transformer humming loudly, smelling warm, or sitting noticeably hot marks an electrical fault needing prompt attention from a licensed electrician."
+    },
+    {
+      "type": "order",
+      "heading": "Identifying your doorbell type safely from outside",
+      "items": [
+        "Look closely at the outdoor button housing without unscrewing fixed cables: check whether it sits stuck flat with double-sided tape or hides wires inside the frame.",
+        "Locate the indoor chime unit and note whether it plugs into a wall socket, runs on batteries behind a simple snap-off lid, or mounts solidly onto the wall.",
+        "Check if the chime unit or outdoor bell carries a small wireless pairing or volume button typical of battery systems.",
+        "Stop and call a licensed electrician if you see thin cables entering the plaster wall, scorched plastic, or a warm humming unit."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of a plain white wireless doorbell push button mounted on a clean exterior door frame beside dry plaster, smooth unmarked plastic shell with no visible conduit or wires, bright outdoor daylight.",
+            "alt": "Wireless doorbell button mounted cleanly on an exterior door frame without wires."
+          }
+        },
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium eye-level view of a compact white plug-in doorbell chime receiver seated squarely in a dry indoor hallway wall socket, clean smooth housing with no visible trailing cables, soft daylight.",
+            "alt": "Compact plug-in doorbell chime receiver seated in a dry hallway socket."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Owner battery care versus licensed wiring work",
+      "body": "Replacing spent batteries inside a wireless push button or battery-powered chime is a straightforward homeowner task once you follow the maker's leaflet. Keep dry hands, match battery size and polarity markings carefully, avoid mixing old and fresh cells, and dispose of worn coin cells safely away from children and heat. Rechargeable smart-doorbell packs should only be charged using the approved cable or adapter listed by the manufacturer.\n\nBy contrast, hard-wired doorbell transformers, fixed cables running behind door frames, broken chimes humming continuously, and any outdoor button showing rainwater damage or melted contacts cross straight into licensed electrical territory. Remember that rainwater trapped inside an outdoor button can hold contacts closed silently, overheating a wired bell chime or transformer inside the hallway long before anyone hears a ring."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Swap batteries strictly in wireless units using fresh matched cells inserted with correct polarity.",
+        "Check whether a plug-in chime sits firmly in a dry socket with clear speaker vents.",
+        "Read the maker's pairing leaflet before resetting a quiet wireless bell or smart chime.",
+        "Call a licensed electrician for warm chime boxes, humming transformers, or concealed bell wiring."
+      ],
+      "bad": [
+        "Assuming every wall-mounted chime box runs strictly on hidden disposable batteries.",
+        "Opening the breaker panel cover to search for a buzzing doorbell transformer yourself.",
+        "Continuing to press a stuck outdoor button while the indoor chime hums or smells warm.",
+        "Taping household plastic bags over cracked outdoor buttons exposed to driving rain."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Hard-wired indoor chime mounted high on a hallway wall",
+      "picture": {
+        "brief": "Eye-level upward view of a clean rectangular wall-mounted wired doorbell chime box fixed high on a painted dry hallway wall near a doorframe, neat flush casing without cracks or scorch marks, natural indoor light.",
+        "alt": "Rectangular hard-wired doorbell chime mounted neatly high on a hallway wall."
+      },
+      "caption": "Hard-wired chimes may sit far from the breaker panel yet still receive power from a mains-fed transformer."
+    },
+    {
+      "type": "warning",
+      "body": "A buzzing, continuously vibrating, or hot hard-wired chime box indicates a stuck outdoor button or failing transformer that can overheat inside walls. Isolate the bell circuit from the outside of the closed panel if clearly labelled and safe, and call a licensed electrician."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Doorbell transformer",
+          "original": "Bell transformer",
+          "meaning": "A small mains-fed device lowering supply voltage to feed a hard-wired chime and outdoor push button."
+        },
+        {
+          "term": "Plug-in chime",
+          "original": "Plug-in wireless receiver",
+          "meaning": "An indoor radio bell receiver plugged straight into a socket, paired wirelessly to a battery button."
+        },
+        {
+          "term": "Coin cell",
+          "original": "Button / coin battery",
+          "meaning": "A small flat disc battery common in wireless buttons; keep safely stored away from children and short circuits."
+        },
+        {
+          "term": "Stuck button",
+          "original": "Stuck bell push",
+          "meaning": "An outdoor push button jammed closed by dirt or water, keeping wired chimes energised and hot."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Doorbells come as battery wireless, plug-in wireless, or hard-wired systems connected through a mains-fed transformer.",
+    "Hard-wired transformers connect directly to full mains power—never search inside a breaker panel for them.",
+    "Safe owner tasks cover matching batteries and keeping wireless chimes plugged into sound dry outlets.",
+    "A stuck button, humming chime, warm casing, or water-damaged wired bell requires a licensed electrician."
+  ],
+  "exercise": {
+    "title": "Identifying your home's doorbell system by sight",
+    "steps": [
+      "Observe your outdoor entrance bell button from outside without prying covers loose or pulling attached cords.",
+      "Locate the indoor chime or receiver and note whether it uses wall-socket pins, visible volume switches, or solid wall mounting.",
+      "Write down on paper whether your setup looks battery wireless, plug-in wireless, hard-wired, or rechargeable smart video.",
+      "Check the outdoor button visually for cracked seals, stiff sticking action, or rain exposure, noting anything to report."
+    ],
+    "doneWhen": "You have classified your doorbell family accurately and recorded whether any maintenance involves batteries or a licensed pro.",
+    "safety": [
+      "Observe visually only; never lift off fixed wall chime covers or enter the breaker panel to trace a transformer.",
+      "Keep coin batteries sealed away from children and never bridge battery contacts with metal objects.",
+      "Call a licensed electrician promptly if any wired chime hums, stays warm, or smells burnt."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a hard-wired doorbell still involve mains electrical hazards even though its outdoor button stays low-voltage?",
+      "options": [
+        "The outdoor button uses mains voltage during cold or wet weather",
+        "Its hidden transformer connects directly to full mains supply",
+        "A wired chime housing builds up stored charge after long ringing",
+        "Thin outdoor button wires feed straight from nearby wall sockets"
+      ],
+      "answer": 1,
+      "explanation": "The supply side of a doorbell transformer sits on live mains wiring, keeping transformer and fixed-supply work licensed-only."
+    },
+    {
+      "id": "q2",
+      "question": "Which clue strongly suggests an entrance doorbell belongs to a wireless plug-in chime family?",
+      "options": [
+        "Two thin insulated wires emerge straight out of brick beside the door frame",
+        "A dedicated circuit switch labelled bell sits inside the main breaker panel",
+        "A compact receiver plugs straight into a wall socket with a pairing button",
+        "An outdoor metal bell plate mounts permanently using masonry mortar screws"
+      ],
+      "answer": 2,
+      "explanation": "Plug-in wireless kits pair a battery button with a compact receiver seated directly in an ordinary hallway socket."
+    },
+    {
+      "id": "q3",
+      "question": "An outdoor wired bell button jams halfway in after heavy rain, and the indoor chime starts humming loudly. What is right?",
+      "options": [
+        "Tap the button steadily with a dry stick until the rain clears off",
+        "Spray penetrating oil around the wet button rim to free the spring",
+        "Wait until the bell coil dries naturally before pressing the button",
+        "Turn off a labelled bell circuit safely and call a licensed electrician"
+      ],
+      "answer": 3,
+      "explanation": "A stuck button keeps wired coils and transformers energised continuously, risking overheating and fire unless shut off and repaired."
+    },
+    {
+      "id": "q4",
+      "question": "Which doorbell maintenance step is normally appropriate for an ordinary homeowner?",
+      "options": [
+        "Swapping spent matched batteries inside a wireless button per the leaflet",
+        "Tracing a silent bell transformer behind the screwed breaker panel cover",
+        "Splicing thin bell cables directly inside the hallway wall junction box",
+        "Testing live mains feed screws behind a high-mounted wall chime casing"
+      ],
+      "answer": 0,
+      "explanation": "Replacing wireless unit batteries safely using the maker's instructions avoids fixed mains wiring entirely."
+    },
+    {
+      "id": "q5",
+      "question": "Where is a hard-wired home doorbell transformer most commonly fitted out of sight?",
+      "options": [
+        "Built inside the weather-sealed outdoor push button housing cap",
+        "Tucked directly behind the hallway light switch beside the door",
+        "Inside or beside the breaker panel, cupboard, or wall chime box",
+        "Mounted beneath the front door threshold floor plate out of view"
+      ],
+      "answer": 2,
+      "explanation": "Transformers typically hide near the breaker panel, in an upper utility cupboard, or inside the wired chime enclosure."
+    }
+  ]
+}

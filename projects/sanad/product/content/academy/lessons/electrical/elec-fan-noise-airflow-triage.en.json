@@ -1,0 +1,239 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you learned how ceiling fans and bathroom or kitchen exhaust fans work, and how to clean exterior blades and grilles safely from dry footing. You also learned why wobbling canopies, dripping water, and stalling blades demand immediate shutdown.",
+  "objectiveBlocks": [
+    0,
+    2
+  ],
+  "intro": "A fan rarely fails silently overnight. Usually it speaks through reduced suction, lingering bathroom steam, rhythmic tapping, rougher humming, or a strange warm odour. Learning to distinguish simple dust, blocked flaps, and normal timer behaviour from bearing wear or electrical motor trouble helps you keep fans safe and give specialists accurate facts.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Simple harmless causes: dust, flaps, and timer overrun",
+      "body": "When airflow drops gradually over months without harsh noises or burning smells, start with external checks. Dust blankets on exhaust grilles, grease mist clogging kitchen filter meshes, and heavy lint clinging to ceiling-fan edges slash airflow while making motors work harder. Equally common on exterior-vented exhaust fans is a sticky backdraft flap or bird nest blocking the outdoor wall exit—the motor still spins cleanly, yet a dry tissue refuses to cling.\n\nOther harmless quirks surprise homeowners: bathroom timer-overrun fans keep running after lights turn off until their preset interval finishes, while seasonal ceiling-fan direction settings push air gently upward instead of blasting downward during winter mode. Recognising those normal behaviours stops unnecessary repairs."
+    },
+    {
+      "type": "diagram",
+      "heading": "Sorting fan symptoms from harmless care to urgent stop",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "id": "r1",
+              "label": "Dusty grille or greasy mesh",
+              "kind": "part"
+            },
+            {
+              "id": "r2",
+              "label": "Stuck outside vent flap",
+              "kind": "sensor"
+            },
+            {
+              "id": "r3",
+              "label": "Normal timer or winter mode",
+              "kind": "control"
+            }
+          ],
+          "edges": []
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "id": "w1",
+              "label": "Grinding or metallic squeal",
+              "kind": "part"
+            },
+            {
+              "id": "w2",
+              "label": "Hum with stalled blades",
+              "kind": "source"
+            },
+            {
+              "id": "w3",
+              "label": "Burnt varnish or hot housing",
+              "kind": "outlet"
+            }
+          ],
+          "edges": []
+        },
+        "reason": "Airflow clutter calls for dry cleaning or clear vents; grinding, stalling, and burnt smells demand immediate shutdown.",
+        "notes": {
+          "r2": "Check exterior wall exit visually from ground level.",
+          "w2": "Stalled coils overheat quickly beside dust and lint."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Bearing wear, stalling, and electrical smells: immediate stop signs",
+      "body": "Listen carefully to sound changes. A rhythmic dry squeal, metallic scraping, or gravelly rattling means worn motor bearings or rubbing blades inside the housing. Left running, dry bearings drag speed down until the motor overheats and seizes. Likewise, a sudden loud electrical hum paired with very slow startup, dimming ceiling lights, or completely frozen blades indicates a failing start capacitor, shorted winding, or jammed rotor.\n\nA warm varnish, acrid plastic, or faint fishy odour near any fan or wall speed regulator—even with zero smoke—is an urgent stop sign. Do not spray penetrating oil into sealed fan motors or push blades with sticks to coax them spinning. Switch the fan completely off, turn off its labelled circuit from outside the closed panel if heat or smell persists, and call a licensed electrician."
+    },
+    {
+      "type": "order",
+      "heading": "Safe external triage when a fan grows weak or noisy",
+      "items": [
+        "Stop straight away and switch off if you smell burnt plastic, hear harsh grinding or buzzing, or see smoke, dripping water, or a wobbling canopy.",
+        "If silent and simply weak, inspect the outer grille, grease screen, or ceiling blades visually once fully stopped and dry.",
+        "Check from outdoors at ground level whether the exterior wall exhaust flap swings free of webs, leaves, or wind-stuck latches.",
+        "Note sound type (air rush, click, hum, or grind), timer/direction setting, and room location clearly before calling a licensed electrician."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a kitchen wall exhaust grille heavily coated in pale yellow dust and lint buildup across its slats, fan turned off on a dry tiled wall, bright natural light, no hands or tools.",
+            "alt": "Dust and lint clogging the outer slats of a switched-off exhaust grille."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Exterior daylight view of a dry painted wall showing a louvered exhaust vent outlet partly obstructed by a twig and dry leaves tucked against the hinged flap, clear dry ground below.",
+            "alt": "Exterior exhaust vent flap partly blocked by dry leaves and a small twig."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Brush dry dust off accessible grilles and verify outdoor vent exits visually from ground level.",
+        "Check ceiling-fan direction switch settings and timer-overrun habits before assuming a fault.",
+        "Switch off immediately if a fan rattles hard, grinds, hums without spinning, or smells warm.",
+        "Record exact noise patterns and symptoms to hand straight to a licensed electrician."
+      ],
+      "bad": [
+        "Spraying oil or lubricant directly through grille openings onto a squealing exhaust motor.",
+        "Running a humming, stalled fan continuously hoping heat loosens grease around the shaft.",
+        "Pushing a slow ceiling fan blade with a broom handle while wall power stays switched on.",
+        "Ignoring a hot wall speed regulator that buzzes louder than the fan blades themselves."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Worn canopy gap and dust signals worth reporting",
+      "picture": {
+        "brief": "Upward close view of a stationary ceiling fan canopy where a slight dark gap and faint paint flake circle appear beside the plaster ceiling mount, neutral daylight, clean dry room, no people.",
+        "alt": "Ceiling fan canopy showing a subtle gap and flaking paint beside the plaster mount."
+      },
+      "caption": "Visible canopy gaps or flaking plaster indicate mechanical looseness—leave the fan off until a licensed pro checks the support box."
+    },
+    {
+      "type": "warning",
+      "body": "A stalled motor wrapped in dusty plastic can ignite nearby lint silently if left powered. Never leave a humming, grinding, wobbling, or warm fan switched on—isolate it safely and arrange licensed electrical inspection."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Bearing grind",
+          "original": "Worn motor bearing",
+          "meaning": "Harsh scraping or squealing as internal rotating shaft supports wear dry, dragging the rotor hotter."
+        },
+        {
+          "term": "Stalled rotor",
+          "original": "Locked / stalled fan motor",
+          "meaning": "A powered fan motor buzzing while its blades stand still, causing rapid dangerous heat buildup."
+        },
+        {
+          "term": "Start capacitor",
+          "original": "Fan run / start capacitor",
+          "meaning": "A sealed internal component helping motors turn smoothly; failure often shows as hum and sluggish speed."
+        },
+        {
+          "term": "Wall regulator hum",
+          "original": "Control hum / buzz",
+          "meaning": "Buzzing noise coming from a speed control, signalling mismatched dimmer use or worn regulator parts."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Gradual weak airflow often traces to dusty grilles, greasy meshes, or blocked exterior vent flaps.",
+    "Timer overrun and winter ceiling-fan reverse mode explain odd-seeming normal behaviours without faults.",
+    "Never spray oil into sealed motors or spin stuck blades manually while power stays on.",
+    "Grinding bearings, buzzing stalled motors, wobbling canopies, and hot smells demand shutdown and a licensed electrician."
+  ],
+  "exercise": {
+    "title": "Symptom-sorting chart for home fans",
+    "steps": [
+      "Observe one exhaust fan or ceiling fan in your home while off and again during brief ordinary operation from dry ground.",
+      "Note its sound quality (soft air rush, steady click, hum, or harsh rattle) and whether its outer grille or blades show visible dust.",
+      "Classify three scenarios on paper: clogged grille, normal timer overrun, and stalled humming motor—writing the right action beside each.",
+      "Keep your chart handy in your maintenance notes for seasonal cleaning and electrician calls."
+    ],
+    "doneWhen": "You have logged one fan's sound and cleanliness and sorted common harmless versus urgent fault actions.",
+    "safety": [
+      "Observe strictly from dry floor level; never poke tools near spinning blades or spray oil into motor vents.",
+      "Shut off any fan showing harsh grinding, buzzing without rotation, canopy movement, or warm odours.",
+      "Leave motor capacitors, ceiling mounts, and wall regulators exclusively to licensed electricians."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A squealing bathroom exhaust fan grows slower and smells warm. Why is spraying oil inside the grille unsafe?",
+      "options": [
+        "Household oil attracts thick dust and coats outer vent shutters",
+        "Mist oil risks fire and short circuits inside live motor parts",
+        "Oil drops stiffen plastic grilles until blades jam inside rings",
+        "Lubricant washes away the speed-regulator marking on the cover"
+      ],
+      "answer": 1,
+      "explanation": "Flammable oil mist coating dusty electrical windings and switches creates serious fire and insulation hazards."
+    },
+    {
+      "id": "q2",
+      "question": "A clean ceiling fan suddenly hums loudly at full wall speed yet barely turns slowly. What is most likely?",
+      "options": [
+        "Freshly dusted blades lose weight needed to sustain fast momentum",
+        "Switching the seasonal reverse control cuts top speed drastically",
+        "Setting the wall regulator to low briefly mimics slow motor drag",
+        "A failing motor capacitor or worn bearing needs licensed repair"
+      ],
+      "answer": 3,
+      "explanation": "Loud hum with weak startup speed commonly points to capacitor failure, tight worn bearings, or motor winding trouble."
+    },
+    {
+      "id": "q3",
+      "question": "A kitchen fan runs noiselessly with crisp air rush yet fails to hold a dry tissue against its outer face. Why?",
+      "options": [
+        "A clean dry grille lets air escape faster than tissues can cling",
+        "Normal timer overrun spins blades at reduced power after switching",
+        "A blocked duct or stuck outside flap often stops exhaust airflow",
+        "An open kitchen window removes every suction pull across the hood"
+      ],
+      "answer": 2,
+      "explanation": "Spinning wheels cannot move steam if grease chokes the screen, lint blocks the duct, or the outer wall flap sticks closed."
+    },
+    {
+      "id": "q4",
+      "question": "Which observation belongs to normal harmless fan operation rather than an electrical fault?",
+      "options": [
+        "A bathroom fan running briefly after the light switch clicks off",
+        "A ceiling canopy rocking noticeably against cracking plaster paint",
+        "A wall regulator smelling faintly of hot plastic under low speed",
+        "An exhaust fan buzzing steadily while its front wheel sits frozen"
+      ],
+      "answer": 0,
+      "explanation": "Timer-overrun fans intentionally keep clearing humid air briefly after lighting turns off before stopping automatically."
+    },
+    {
+      "id": "q5",
+      "question": "Why is a stalled, buzzing exhaust fan particularly urgent to switch off right away?",
+      "options": [
+        "Trapped heat inside a dusty shell can ignite surrounding lint",
+        "A jammed motor forces damp steam back through the intake grille",
+        "Continuous humming slowly loosens plastic wall-fixing anchors",
+        "Blocked rotors raise running noise until nearby rooms hear hum"
+      ],
+      "answer": 0,
+      "explanation": "Without airflow to cool the coils, a locked energised fan motor overheats rapidly right beside flammable lint and dust."
+    }
+  ]
+}

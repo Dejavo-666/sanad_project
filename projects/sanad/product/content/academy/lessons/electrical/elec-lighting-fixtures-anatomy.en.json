@@ -1,0 +1,225 @@
+{
+  "minutes": 13,
+  "recap": "In the previous lesson you learned to isolate power, wait for hot bulbs to cool, and match screw or bayonet bases safely. You also saw how lumens measure brightness, colour warmth shapes mood, and enclosed fixtures trap heat around LED bulbs.",
+  "objectiveBlocks": [
+    0,
+    2,
+    4
+  ],
+  "intro": "A light fixture does much more than hold a bulb prettily. Its mounting canopy, shade, diffuser, gasket, socket rim, and internal driver each affect heat safety, moisture resistance, and long-term reliability. Learning to read these outer parts and markings helps you buy the right lamp and notice early trouble before fixed wiring overheats.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Outer parts of ceiling, wall, and table fixtures",
+      "body": "Most household fixtures share a simple outer anatomy. Ceiling pendants drop from a ceiling rose (or canopy) through a braided or insulated suspension cord down to a shade holder and lamp holder (socket). Flush ceiling domes hug the ceiling directly with a shallow metal pan and a clip-on or twist-off glass or plastic diffuser that softens glare.\n\nWall sconces attach through a decorative backplate concealing electrical joints behind plaster. Table and floor lamps remain plug-in items with a weighted base, flexible cord, inline switch, shade frame, and lamp holder. Recessed downlights sit flush inside ceiling cavities, often paired with a sealed LED module or replaceable spotlight cup plus a hidden driver box above the plasterboard. Because their back sides sit close to ceiling insulation and timber framing, heat clearance around recessed lights is especially important."
+    },
+    {
+      "type": "diagram",
+      "heading": "Main parts of a pendant light fixture from ceiling to shade",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          {
+            "id": "rose",
+            "label": "Ceiling canopy or rose",
+            "shape": "plate",
+            "note": "Covers fixed wiring joints securely."
+          },
+          {
+            "id": "cord",
+            "label": "Suspension cord",
+            "shape": "pipe",
+            "note": "Should stay free of kinks or frayed cloth."
+          },
+          {
+            "id": "holder",
+            "label": "Lamp holder and ring",
+            "shape": "cylinder",
+            "note": "Carries base type and power rating sticker."
+          },
+          {
+            "id": "shade",
+            "label": "Shade or diffuser",
+            "shape": "ring",
+            "note": "Directs glare and manages trapped heat."
+          },
+          {
+            "id": "bulb",
+            "label": "Matched bulb",
+            "shape": "box",
+            "note": "Must clear the shade without touching."
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Reading fixture markings before picking a bulb",
+      "body": "Before buying a replacement bulb, read the sticker or embossed marking placed on the fixture rim, inside the canopy edge, or on the underside of a table lamp base. Three details guide a safe choice: the base code (matching screw or bayonet geometry), the maximum rated power allowed by the heat design of that shade, and the enclosure style (open shade versus fully closed dome).\n\nLook too for moisture markings on bathroom or porch fixtures, and remember that integrated LED fixtures have no removable lamp at all. If a built-in LED ceiling disc grows dim, flickers constantly, or fails completely, the whole module or its separate driver usually needs licensed electrical replacement—never try to pry sealed metal trim plates off the ceiling yourself."
+    },
+    {
+      "type": "order",
+      "heading": "Checking a light fixture safely from outside",
+      "items": [
+        "Switch off the light and wait until shades, glass diffusers, and nearby metal rings cool completely before looking closer from stable dry footing.",
+        "Check that the ceiling rose, wall backplate, or table base sits tight against its surface without leaning, cracking, or showing dark gaps.",
+        "Inspect the outer shade and diffuser rim for yellowing, brittle flaking plastic, warped curves, or trapped insects and condensation.",
+        "Read any visible maximum-power, bulb-shape, or weather-protection markings from outside and note them down before buying lamps."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Upward medium view of a clean white ceiling rose canopy mounted flat against a smooth painted plaster ceiling with a straight hanging pendant cord leading to a simple frosted glass shade, dry room, calm natural daylight.",
+            "alt": "Flush ceiling rose and straight pendant cord holding a frosted glass shade."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a brittle yellowed plastic ceiling light shade edge showing subtle brown heat discolouration beside the collar opening, fixture switched off in natural daylight, no hands or exposed wires.",
+            "alt": "Yellowed and lightly scorched rim of a plastic light fixture shade."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Heat damage and mounting faults that need a licensed pro",
+      "body": "Heat damage often reveals itself long before smoke appears. A fabric shade turning brown along its upper wire frame, a plastic diffuser becoming brittle and snapping at the tabs, or a dark ring appearing on the painted ceiling above a downlight warns that an oversized lamp, poor ventilation, or loose holder contact is roasting nearby material.\n\nMechanical faults matter just as much. A pendant cord slipping out of its ceiling-rose strain grip, a heavy wall sconce pulling away from plaster plugs, or a recessed fixture sagging downward risks torn wiring and exposed live joints overhead. Treat sagging canopies, scorched holder rims, buzzing integrated LED drivers, and burnt insulation odours as immediate stop signs: switch the circuit off from outside the panel and book a licensed electrician."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Leave clear air space between a bulb surface and fabric, paper, or plastic lamp shades.",
+        "Replace brittle, warped, or yellowed shades that show signs of overheating promptly after inspection.",
+        "Verify whether a ceiling light uses replaceable bulbs or a sealed integrated LED module before shopping.",
+        "Call a licensed electrician whenever a ceiling rose sags, buzzes, or leaves plaster cracks exposed."
+      ],
+      "bad": [
+        "Hanging heavy decorative glass shades from flexible pendant cords rated only for lightweight frames.",
+        "Fitting a hotter bulb than the sticker allows just because the base threads happen to match.",
+        "Prying open sealed recessed LED cans above a ceiling to inspect hidden driver boxes yourself.",
+        "Taping a sagging wall sconce flush against plaster while keeping the wall switch in daily use."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Checking a recessed ceiling downlight trim from floor level",
+      "picture": {
+        "brief": "Upward view from floor level of a clean pale gypsum ceiling showing a neat circular recessed downlight seated tightly with even trim gap and clean surrounding paint free of soot or heat rings, soft daylight.",
+        "alt": "Clean recessed ceiling downlight seated flush with no heat discolouration."
+      },
+      "caption": "Surrounding plaster should remain crisp and clean—dark rings or sagging trims call for professional inspection."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Ceiling rose",
+          "original": "Ceiling rose / canopy",
+          "meaning": "The circular cover hiding fixed ceiling connections and gripping the pendant suspension cord against pulling."
+        },
+        {
+          "term": "Diffuser",
+          "original": "Light diffuser",
+          "meaning": "The translucent glass or plastic bowl softening bulb glare while helping protect the lamp from dust or splash."
+        },
+        {
+          "term": "LED driver",
+          "original": "LED driver",
+          "meaning": "The small power unit converting mains supply into the steady lower level an integrated LED panel needs."
+        },
+        {
+          "term": "Integrated LED",
+          "original": "Integrated LED fixture",
+          "meaning": "A sealed lamp unit with built-in LEDs and no screw-in bulb socket; whole-unit replacement needs a pro."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Knowing outer parts—canopy, cord, holder, shade, diffuser, and LED driver—helps spot trouble before failures spread.",
+    "Always verify base type, maximum power limit, enclosure rating, and sealed versus replaceable design before buying.",
+    "Yellowing plastic, browned fabric edges, ceiling heat rings, and sagging canopies are clear stop signs.",
+    "Fixed fixture repairs, loose ceiling roses, and hidden LED drivers belong strictly to licensed electricians."
+  ],
+  "exercise": {
+    "title": "Visual light-fixture inspection across three rooms",
+    "steps": [
+      "Stand comfortably on dry floor space in three rooms and observe each ceiling, wall, or table fixture from below without climbing.",
+      "Classify each unit as pendant, flush dome, wall sconce, recessed downlight, or plug-in lamp, and note whether it looks unenclosed or fully sealed.",
+      "Scan surrounding plaster, shade rims, and cords for yellowing, heat rings, sagging trim, or missing strain grips.",
+      "Record one fixture's readable marking (or note it as an integrated LED unit needing a pro if sealed) in your home log."
+    ],
+    "doneWhen": "You have logged fixture styles across three rooms and noted any discolouration, sagging mounts, or sealed LED units.",
+    "safety": [
+      "Inspect visually from stable floor level only; never climb chairs or tug hanging pendant cords.",
+      "Do not pry trim rings from recessed lights or disturb ceiling roses concealing fixed wiring.",
+      "Switch off the lighting circuit from outside the panel and call a licensed electrician if any fixture smells burnt or hangs loose."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What warning is usually signalled by a brown ring on painted plaster directly around a recessed downlight?",
+      "options": [
+        "Ordinary dust rising upward from warm room air around trim edges",
+        "Slight plaster shrinkage separating paint from the recessed ring",
+        "Subtle yellowing caused by sunlight bouncing off pale flooring",
+        "Heat buildup from poor clearance, oversized lamp, or loose joint"
+      ],
+      "answer": 3,
+      "explanation": "Dark heat rings warn that excess heat or arcing near the lamp or driver is scorching nearby plaster and framing."
+    },
+    {
+      "id": "q2",
+      "question": "How is an integrated LED ceiling panel different from a traditional flush dome fixture?",
+      "options": [
+        "It runs cool enough to sit buried inside loose attic insulation",
+        "It replaces wall light switches with built-in motion sensors",
+        "It has built-in LEDs and a driver with no ordinary bulb socket",
+        "It accepts halogen bulbs safely whenever lowered via a dimmer"
+      ],
+      "answer": 2,
+      "explanation": "Integrated LED fixtures seal the chips and driver together without a replaceable bulb; failure generally requires licensed unit replacement."
+    },
+    {
+      "id": "q3",
+      "question": "Which fixture part grips a pendant cord safely so the weight of the shade does not pull on hidden wire joints?",
+      "options": [
+        "The strain-relief grip seated inside the ceiling rose canopy cover",
+        "The decorative translucent diffuser bowl fitted underneath the bulb",
+        "The reflective metal liner wrapped loosely inside a fabric lamp shade",
+        "The threaded outer collar holding the plastic bulb dome in place"
+      ],
+      "answer": 0,
+      "explanation": "A proper cord grip in the ceiling rose anchors the outer cord jacket mechanically so internal terminals stay free of tension."
+    },
+    {
+      "id": "q4",
+      "question": "Why must you avoid hanging a heavy glass globe onto a slim pendant cord built for a light paper shade?",
+      "options": [
+        "Heavy glass slightly reduces the lumen spread across wide rooms",
+        "Excess weight strains the ceiling grip and risks torn conductors",
+        "Wide glass bowls trap extra dust inside the upper shade rim",
+        "Thick globes slow cooling air around low-power LED bulb bases"
+      ],
+      "answer": 1,
+      "explanation": "Extra weight pulls on cord grips, rose fixings, and fixed overhead conductors, risking drops and exposed live terminals."
+    },
+    {
+      "id": "q5",
+      "question": "Which detail is printed on a fixture sticker to help stop a shade from scorching or melting?",
+      "options": [
+        "The maximum allowed bulb power matching fixture heat limits",
+        "The recommended colour warmth rating suited to plaster ceilings",
+        "The exact cord drop distance suggested above dining room tables",
+        "The diameter of the ceiling canopy screw holes behind the trim"
+      ],
+      "answer": 0,
+      "explanation": "Fixture stickers specify the maximum safe power limit tested for that shade, socket, and mounting clearance."
+    }
+  ]
+}

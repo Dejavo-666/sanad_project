@@ -1,0 +1,249 @@
+{
+  "minutes": 15,
+  "recap": "In an earlier lesson you learned to identify the main isolator, miniature circuit breakers, and residual current devices on the outside of the closed panel. You also learned never to unscrew the inner cover or tape a tripping breaker handle upward.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "When a breaker trips, it is doing its protective job—either stopping too many loads from overheating hidden cables or cutting off a dangerous earth fault. Calm, methodical plug-in triage often pinpoints a faulty kettle or overloaded strip from the outside without opening a single enclosure. Equally important is knowing the exact moment to stop and call a licensed electrician.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Overload versus a faulty plug-in appliance",
+      "body": "Before blaming the wiring inside the walls, distinguish between two common everyday situations. An overload happens when several healthy high-heat appliances—such as a kettle, toaster, and portable heater—share one socket circuit at once, slowly tripping the MCB with no burning smell. Simply shifting one appliance to another circuit and resetting once usually solves an overload cleanly.\n\nA faulty plug-in appliance behaves differently. Its internal heater element, cord, or pump may leak tiny current to earth (tripping the RCD right as it switches on or heats up) or cause an instant hard trip even when nothing else runs on that circuit. Water spilled inside a kettle base or iron steam chamber commonly triggers instant earth-leakage trips."
+    },
+    {
+      "type": "warning",
+      "body": "Before resetting any tripped breaker, stop and scan for smoke, scorch marks, humming, water leaks, or burning plastic smells near outlets and the closed panel. If any warning sign appears—or if a breaker trips again straight away with everything unplugged—leave it off and call a licensed electrician immediately."
+    },
+    {
+      "type": "order",
+      "heading": "Safe step-by-step triage by unplugging loads",
+      "items": [
+        "Pause and confirm there is no smoke, burning odour, buzzing sound, or moisture anywhere near outlets or the panel; stand on dry flooring with dry hands.",
+        "Unplug every accessible plug-in appliance served by that quiet room or circuit—noting which heavy items or heaters were running right before the trip.",
+        "Open only the outer hinged cabinet door, move the tripped breaker handle firmly off first if halfway, then switch it back on once and watch calmly.",
+        "If it stays on, plug healthy items back in one at a time while pausing between each; if one specific appliance trips it instantly, keep that appliance unplugged and labelled faulty."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of a dry kitchen counter showing a kettle and toaster both neatly unplugged with their solid plugs lying visibly on the dry worktop beside the wall outlets, calm daylight, no hands near live pins.",
+            "alt": "Kettle and toaster unplugged with both plugs resting clearly on a dry kitchen counter."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Eye-level close view of a dry adult hand standing inside an open outer breaker panel door pressing one tripped circuit breaker toggle gently to the on position, inner cover fully intact and dry floor below.",
+            "alt": "Dry hand gently resetting one tripped breaker toggle from the outside."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "When trips with nothing plugged in point to fixed wiring",
+      "body": "If you unplug every portable load on that circuit and the breaker still trips immediately—or trips again a few minutes later with the room completely empty—you have ruled out ordinary plug-in appliances. At that point, the fault likely lives inside hard-wired appliances (such as a water heater, extractor fan, oven, or garden light), damp outdoor junction boxes, pinched ceiling cables, or the breaker itself.\n\nThis is your firm stopping boundary. Do NOT keep flipping the breaker back on repeatedly hoping it warms up and stays latched: each re-close slams fault current into a damaged joint or wire inside your wall, multiplying fire risk. Turn off any accessible local isolator switches only from a dry position if safely labelled, leave the breaker off, write down what happened and which switches moved, and call a licensed electrician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Decision flow when a household breaker trips",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "trip",
+            "label": "Breaker trips off",
+            "kind": "source"
+          },
+          {
+            "id": "signs",
+            "label": "Smoke, smell, or water?",
+            "kind": "sensor"
+          },
+          {
+            "id": "unplug",
+            "label": "Unplug loads and reset once",
+            "kind": "control"
+          },
+          {
+            "id": "one",
+            "label": "One item trips it -> retire item",
+            "kind": "part"
+          },
+          {
+            "id": "pro",
+            "label": "Trips empty -> call electrician",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "trip",
+            "to": "signs",
+            "kind": "signal"
+          },
+          {
+            "from": "signs",
+            "to": "pro",
+            "kind": "signal"
+          },
+          {
+            "from": "signs",
+            "to": "unplug",
+            "kind": "signal"
+          },
+          {
+            "from": "unplug",
+            "to": "one",
+            "kind": "signal"
+          },
+          {
+            "from": "unplug",
+            "to": "pro",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "signs": "Any fire or damp sign skips resetting completely.",
+          "pro": "Never force a tripping switch upward repeatedly."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Check for heat, burning smells, smoke, and moisture before attempting a single calm reset.",
+        "Unplug accessible loads first, then reconnect items one by one to isolate a single faulty appliance.",
+        "Leave a breaker off and call a licensed electrician if it trips with nothing plugged into that circuit.",
+        "Keep a brief trip record noting time, weather, room, and which switch dropped."
+      ],
+      "bad": [
+        "Flipping a tripped breaker back on repeatedly without unplugging anything first.",
+        "Holding a loose breaker handle up with tape or a wooden wedge to restore the TV.",
+        "Reconnecting five appliances at once immediately after resetting a quiet circuit.",
+        "Blaming a healthy kettle without remembering hard-wired outdoor lights share the RCD."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Tagging a suspected faulty plug-in appliance",
+      "picture": {
+        "brief": "Medium view of a dry utility table holding an unplugged electric steam iron with its moulded plug wrapped loosely alongside a plain yellow blank note tag so nobody plugs it back in, crisp daylight, ordinary home.",
+        "alt": "Unplugged steam iron resting on a dry table marked with a blank warning tag."
+      },
+      "caption": "Marking a suspected faulty appliance out of use prevents accidental re-connection until inspected or replaced."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Fault triage",
+          "original": "Safe load triage",
+          "meaning": "Separating a faulty plug-in appliance from fixed building wiring by unplugging loads systematically from outside."
+        },
+        {
+          "term": "Halfway trip position",
+          "original": "Tripped mid-position",
+          "meaning": "A resting middle handle angle on some breakers requiring a full push off before switching cleanly back on."
+        },
+        {
+          "term": "Shared RCD",
+          "original": "Grouped RCD circuit",
+          "meaning": "One earth-leakage breaker guarding several rooms at once, meaning a damp outdoor light can cut indoor sockets."
+        },
+        {
+          "term": "Repeated tripping",
+          "original": "Persistent fault trip",
+          "meaning": "A breaker dropping back off after one careful reset, signalling a genuine fault requiring a licensed electrician."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always scan for smoke, heat, smell, or moisture before touching a tripped breaker from the outside.",
+    "Unplug loads on the affected circuit, reset once, and plug items back in one at a time to identify a faulty appliance.",
+    "Remember that a shared RCD can trip from damp outdoor lights or hard-wired appliances far from the room you noticed.",
+    "If a breaker trips with everything unplugged—or refuses one calm reset—stop immediately and call a licensed electrician."
+  ],
+  "exercise": {
+    "title": "Writing a breaker-trip triage plan card",
+    "steps": [
+      "Stand in front of your closed breaker panel and read which circuits share each visible RCD or RCBO by sight only.",
+      "List three high-heat plug-in appliances in your kitchen or laundry that you would unplug first during a sudden trip.",
+      "Write a short five-step triage card matching this lesson: stop-sign scan, unplug loads, one reset, one-by-one check, and call-pro rule.",
+      "Tape the reference card neatly inside a utility cupboard door (away from switches and heat) so household adults can follow it calmly."
+    ],
+    "doneWhen": "You have noted which panel circuits group together and written a ready-to-use household trip triage card.",
+    "safety": [
+      "Plan and read labels visually only; leave the inner screwed panel cover untouched.",
+      "Never place paper notes over cooling slots, switches, or emergency isolator handles.",
+      "Always remind readers on the card: stop and call a licensed electrician after any repeat trip or burning smell."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A breaker trips twice with every plug-in appliance unplugged from that room's outlets. What is right?",
+      "options": [
+        "Leave it off and call a licensed pro to locate the fixed fault",
+        "Keep resetting the handle calmly until the hidden moisture dries out",
+        "Check inside the nearest wall socket plate using a dry plastic tool",
+        "Plug one light lamp into the corner socket to steady circuit load"
+      ],
+      "answer": 0,
+      "explanation": "Tripping with nothing plugged in rules out ordinary portable loads and points to fixed wiring, hard-wired items, or a faulty breaker."
+    },
+    {
+      "id": "q2",
+      "question": "Why should you reconnect unplugged appliances one by one after resetting a tripped breaker once?",
+      "options": [
+        "Simultaneous plugs wear out the spring inside the breaker door",
+        "Wall sockets hold shutters tight if two cords connect together",
+        "Slow restarts prevent light switches from dimming briefly",
+        "One-by-one checks pinpoint which exact load triggers the trip"
+      ],
+      "answer": 3,
+      "explanation": "Reconnecting loads individually pinpoints whether a single faulty appliance—or combined overload—caused the breaker to drop."
+    },
+    {
+      "id": "q3",
+      "question": "Which warning sign means you must skip resetting a tripped breaker altogether and call a licensed electrician?",
+      "options": [
+        "An analog kitchen wall clock stopping behind the dark microwave door",
+        "A faint burnt plastic smell or water puddle beneath the panel door",
+        "A breaker handle resting slightly midway between on and off stops",
+        "A fridge humming briefly after normal defrosting ends in summer"
+      ],
+      "answer": 1,
+      "explanation": "Heat marks, smoke, burning smells, or moisture mean resetting could feed a dangerous active fire or shock fault."
+    },
+    {
+      "id": "q4",
+      "question": "Why might dry bedroom sockets lose power when a single shared RCD trips after heavy garden rain?",
+      "options": [
+        "Wet weather lets wind press the outer panel switch downward",
+        "Outdoor rain raises voltage load on dry bedroom wall sockets",
+        "One grouped RCD often protects indoor and outdoor circuits",
+        "Damp soil weakens the fuse sitting inside every bedroom plug"
+      ],
+      "answer": 2,
+      "explanation": "A grouped RCD monitors multiple circuits together, so leakage inside a wet outdoor fixture cuts indoor sockets sharing that RCD."
+    },
+    {
+      "id": "q5",
+      "question": "A breaker toggle rests stuck halfway between on and off after tripping. How should a healthy one be reset once?",
+      "options": [
+        "Force it sharply straight up while tapping its plastic side softly",
+        "Hold the handle up firmly with clean cloth tape for a full minute",
+        "Leave the breaker handle midway so standby loads recover smoothly",
+        "Push firmly to full off first before switching cleanly back toward on"
+      ],
+      "answer": 3,
+      "explanation": "Many breakers latch into a tripped midpoint and need a crisp push all the way off to re-engage before switching back on."
+    }
+  ]
+}

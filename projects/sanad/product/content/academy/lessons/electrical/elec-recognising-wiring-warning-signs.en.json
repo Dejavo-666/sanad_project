@@ -1,0 +1,244 @@
+{
+  "minutes": 14,
+  "recap": "Earlier you learned how electricity injures people and starts hidden fires before smoke ever appears, and why heat marks, buzzing, and damaged cords are stop signs. You also learned to inspect portable plugs, leads, and sockets for looseness and overheating.",
+  "objectiveBlocks": [
+    0,
+    2
+  ],
+  "intro": "Electrical wiring rarely fails silently out of nowhere. Weeks or months before an outage or wall fire, loose terminals and ageing insulation usually send quiet clues: flickering lamps, warm faceplates, faint buzzing, odd smells, or brown rings around socket slots. Learning to spot and record these early signs accurately saves time, money, and lives.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Four early warning groups hidden in everyday rooms",
+      "body": "Organise what your senses notice into four simple clues. Sight spots flickering across several lights at once, lamps dimming briefly whenever a kettle or fridge starts, yellowish-brown scorch shadows on white faceplates, warped plastic, or paint flaking above switches. Touch—strictly on intact outer dry faces only, never near scorched damage—notices unexpected warmth across a switch cover or socket plate.\n\nHearing catches soft sizzling, intermittent crackling, popping inside walls, or persistent electrical buzzing behind a switch even when the connected load stays quiet. Smell detects a sharp hot-plastic aroma, acrid scorched varnish, or the classic fishy smell produced as phenolic switch plastics break down under sustained overheating. Any one of these symptoms warrants pausing use of that circuit or outlet and calling a licensed electrician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Spotting clues across sight, sound, smell, and safe warmth",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "sight",
+            "label": "Sight: flicker and scorch marks",
+            "kind": "sensor"
+          },
+          {
+            "id": "sound",
+            "label": "Sound: buzz, pop, or crackle",
+            "kind": "sensor"
+          },
+          {
+            "id": "smell",
+            "label": "Smell: fishy or burnt plastic",
+            "kind": "sensor"
+          },
+          {
+            "id": "log",
+            "label": "Log facts from a safe spot",
+            "kind": "part"
+          },
+          {
+            "id": "pro",
+            "label": "Stop use and call electrician",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "sight",
+            "to": "log",
+            "kind": "signal"
+          },
+          {
+            "from": "sound",
+            "to": "log",
+            "kind": "signal"
+          },
+          {
+            "from": "smell",
+            "to": "log",
+            "kind": "signal"
+          },
+          {
+            "from": "log",
+            "to": "pro",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "smell": "A fishy odour often signals overheating switch plastic.",
+          "pro": "Never ignore intermittent signs that fade temporarily."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "How to document intermittent faults clearly for an electrician",
+      "body": "Intermittent faults frustrate homeowners because they vanish right before the electrician walks through the front door. Keeping a brief factual symptom log turns guesswork into useful evidence. Record the exact room and wall, the date and time, whether the smell or buzz appeared continuously or only when a heavy appliance started, which breaker label feeds that area, and whether rain or humid weather preceded the symptom.\n\nTake a clear daylight photograph from a safe distance if you spot discolouration or melted edges—never move covers, wipe away soot, or poke sockets closer for a sharper angle. Describe strictly what you observed ('bathroom switch buzzed twice when the heater turned on') rather than guessing internal causes ('probably just a weak fuse'). Handing over concise notes helps the electrician test the right circuit immediately."
+    },
+    {
+      "type": "order",
+      "heading": "Recording an early wiring symptom safely",
+      "items": [
+        "Stop using the affected switch, socket, or circuit as soon as heat, buzzing, flickering, or fishy plastic odours appear.",
+        "Move household members back from the spot and turn off the circuit from the closed breaker panel if clearly labelled and safe along a dry path.",
+        "Write down room, time, weather, connected loads, and the exact sound, sight, or smell—plus any safe-distance photo if discolouration shows.",
+        "Share your written log with a licensed electrician and leave the outlet unused until formally tested and repaired."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close straight view of a white wall light switch faceplate with subtle brown heat staining creeping along the lower seam edge, dry plaster surround, natural daylight, no fingers or tools anywhere near the switch.",
+            "alt": "White wall switch faceplate showing faint brown heat staining along the bottom seam."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view of a dry desk showing an open plain paper notebook and pen beside a smartphone resting flat with a faint photo view blurred out, neat calm daylight representing recording electrical fault details.",
+            "alt": "Plain notebook, pen, and phone on a desk for recording electrical symptoms."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Report intermittent flickering, buzzing, or fishy odours even when symptoms stop on their own.",
+        "Keep a brief log recording room, time, weather, connected appliances, and exact breaker name.",
+        "Photograph visible scorch marks strictly from a safe distance without cleaning soot away.",
+        "Leave suspected sockets switched off and unused until a licensed electrician verifies them."
+      ],
+      "bad": [
+        "Ignoring a buzzing switch because turning the lamp off made the sound go quiet.",
+        "Wiping soot marks off a yellowed socket cover so the wall looks cleaner before inspection.",
+        "Tapping a warm faceplate firmly to see whether flickering lights settle down temporarily.",
+        "Painting straight over heat shadows on plaster near a loose recessed ceiling fitting."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Dimming and flicker patterns worth noting down",
+      "picture": {
+        "brief": "Medium interior view of a tidy dry living room ceiling with a single recessed lamp glowing noticeably dimmer than two neighbouring bright fixtures of matching shape, clean white ceiling, calm dusk light, no people.",
+        "alt": "One recessed ceiling light glowing noticeably dimmer than neighbouring matching lamps."
+      },
+      "caption": "Note whether flicker affects one single bulb or multiple rooms at once—that clue guides the electrician quickly."
+    },
+    {
+      "type": "warning",
+      "body": "A fishy, acrid, or burnt plastic smell coming from a switch, socket, or breaker panel—especially paired with crackling or warmth—indicates active overheating insulation. Isolate the labelled circuit from a dry spot if safe, leave it off, and call a licensed electrician immediately. Call emergency services if you see smoke or flames."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Arcing",
+          "original": "Electrical arcing",
+          "meaning": "Electricity jumping across a tiny loose or damaged gap, creating popping sounds, intense local heat, and fire danger."
+        },
+        {
+          "term": "Phenolic odour",
+          "original": "Fishy overheating smell",
+          "meaning": "A sharp fishy smell released when older moulded plastic switch and socket housings overheat internally."
+        },
+        {
+          "term": "Intermittent fault",
+          "original": "Intermittent fault",
+          "meaning": "A warning symptom that appears and fades with load, temperature, or dampness rather than staying constant."
+        },
+        {
+          "term": "Symptom log",
+          "original": "Handover fault log",
+          "meaning": "A short factual note listing time, room, loads, and observations to help a licensed electrician pinpoint trouble."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Watch for early clues across sight, sound, smell, and unusual warmth before major wiring failures happen.",
+    "A fishy odour near a switch or socket frequently signals overheating plastic housing inside the fitting.",
+    "Never clean off soot, paint over scorch marks, or tap warm plates expecting loose faults to cure themselves.",
+    "Concise logs naming room, time, weather, and active loads help licensed electricians trace intermittent faults accurately."
+  ],
+  "exercise": {
+    "title": "Creating a household electrical-warning symptom log template",
+    "steps": [
+      "Sketch a simple five-column table on paper with headings: Date/Time, Room and item, What was seen/heard/smelled, Heavy loads active, and Weather.",
+      "Walk briefly through dry living spaces and look by sight alone at visible switch plates and sockets for any cracks, shadows, or staining.",
+      "Add one sample entry describing a fictional example (such as lights dipping briefly when a kettle starts) so you practise writing factual notes without guessing causes.",
+      "Store the log template inside your home maintenance folder alongside your licensed electrician's contact details."
+    ],
+    "doneWhen": "You have built a neat factual log template and checked visible room faceplates safely by sight.",
+    "safety": [
+      "Look from outside only; never touch a scorched, sparking, or strongly heated faceplate.",
+      "Do not wipe away discolouration or paint over heat marks before a professional inspects them.",
+      "Call emergency services immediately if you ever notice smoke, flames, or glowing sparks behind a wall plate."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What does a sudden fishy odour coming from a wall switch or socket plate commonly warn about?",
+      "options": [
+        "Damp wall plaster releasing odour during humid evening shifts",
+        "Mild static discharging softly behind an LED dimmer control",
+        "Overheating switch or socket plastic breaking down from heat",
+        "Household cleaning spray evaporating inside socket shutters"
+      ],
+      "answer": 2,
+      "explanation": "Older and moulded electrical plastics emit a distinctive fishy smell when loose connections or overloads overheat them."
+    },
+    {
+      "id": "q2",
+      "question": "Which habit helps a licensed electrician most when a lighting flicker comes and goes unpredictably?",
+      "options": [
+        "Logging time, room, active heavy loads, weather, and affected lamps",
+        "Painting over faint brown edges so fresh soot stands out later",
+        "Wiping socket covers clean right before the scheduled visit arrives",
+        "Guessing the exact broken internal wire colour before calling ahead"
+      ],
+      "answer": 0,
+      "explanation": "Intermittent faults often vanish during visits; factual timelines noting load, weather, and room narrow the fault fast."
+    },
+    {
+      "id": "q3",
+      "question": "A hallway switch crackles softly for two seconds, then goes quiet again after switching off. What is right?",
+      "options": [
+        "Switch it firmly several more times to clear dust between contacts",
+        "Leave it in normal daily use unless the room breaker trips off",
+        "Press lightly against the faceplate edge to test if clicking stops",
+        "Treat crackling as active arcing and book a licensed pro right away"
+      ],
+      "answer": 3,
+      "explanation": "Crackling indicates electrical arcing across loose or worn contacts; silence after switching off does not cure the hazard."
+    },
+    {
+      "id": "q4",
+      "question": "Why should you leave faint soot marks untouched on a discoloured wall outlet before an electrician arrives?",
+      "options": [
+        "Cleaning soot can smear moisture deeper into the plaster wall",
+        "Marks preserve evidence showing where heat and arcing formed",
+        "Rubbing white plastic weakens internal spring contact tension",
+        "Soot layers reduce heat transfer across the outlet faceplate"
+      ],
+      "answer": 1,
+      "explanation": "Preserving heat staining lets the electrician spot exactly which slot or terminal overheated during inspection."
+    },
+    {
+      "id": "q5",
+      "question": "Why does noting whether lights dim in one room or across the whole house matter in a symptom log?",
+      "options": [
+        "It helps separate a local loose fitting from a wider supply fault",
+        "It reveals whether dimmable bulbs were mixed across light groups",
+        "It confirms the single room holds a separate earth-leakage device",
+        "It measures how much power each room draws on peak evenings"
+      ],
+      "answer": 0,
+      "explanation": "Single-lamp flicker points toward that fitting or switch, whereas house-wide dipping suggests larger circuit or supply issues."
+    }
+  ]
+}

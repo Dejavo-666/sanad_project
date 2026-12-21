@@ -1,0 +1,214 @@
+{
+  "minutes": 15,
+  "recap": "Earlier you learned what the main switch, circuit breakers, and residual current devices do from outside the closed panel. You also learned that live carries supply voltage, neutral returns working current, and neither conductor can ever be assumed harmless.",
+  "objectiveBlocks": [
+    0,
+    2
+  ],
+  "intro": "A dark light fixture or silent ceiling fan gives zero guarantee that the wires inside its wall switch, rose, or socket are dead. Every year people receive serious shocks after trusting a wall switch alone. This lesson explains why wall switches never prove safe isolation and introduces the professional prove-test-prove method used by licensed electricians.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why flipping a wall switch can leave live conductors behind",
+      "body": "A standard wall light switch normally interrupts only one conductor—usually the switched live wire feeding the lamp. Meanwhile, a permanent live feed from the breaker panel frequently sits right behind that switch plate or passes straight through the ceiling rose to feed the next room along the circuit. That means the switch box and ceiling dome can stay fully energised even while the bulb hangs dark.\n\nOther common realities make a switch even less reliable: two-way hallway pairs can flip state from another door, older or poorly wired homes may switch neutral instead of live (leaving the bulb socket itself live when off), shared lighting-and-fan boxes hold multiple circuits, and a burnt-out bulb looks identical to an isolated circuit. Darkness tells you only that light stopped—never that voltage is absent."
+    },
+    {
+      "type": "warning",
+      "body": "Never touch fixed conductors, open switch boxes, or probe ceiling roses trusting a flipped wall switch—or even a simple pocket voltage pen. Safe isolation and testing inside enclosures belong strictly to trained, licensed electricians using approved voltage indicators."
+    },
+    {
+      "type": "text",
+      "heading": "The prove-test-prove principle explained conceptually",
+      "body": "Licensed electricians never assume either a breaker handle or a test meter is telling the truth. Before touching any isolated fixed circuit, they follow a disciplined sequence called safe isolation combined with prove-test-prove. First they isolate the right circuit at the panel and lock or guard the switch against accidental re-energising so nobody else can flip it back on.\n\nThen they check their approved two-pole voltage tester using a known live proving unit (step one: prove). If the tester lights or reads properly on the known source, they confirm its batteries, leads, and fuses work. Next they verify every conductor combination inside the work box shows zero voltage (step two: test). Finally, they touch the tester straight back onto the known proving unit once more (step three: prove again). That final step catches a tester that died silently mid-job—proving the meter did not fail right before testing the circuit."
+    },
+    {
+      "type": "diagram",
+      "heading": "The licensed prove-test-prove verification loop",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "isolate",
+            "label": "Isolate and secure switch"
+          },
+          {
+            "id": "prove1",
+            "label": "Prove tester on known source"
+          },
+          {
+            "id": "test",
+            "label": "Verify circuit shows dead"
+          },
+          {
+            "id": "prove2",
+            "label": "Re-prove tester on source"
+          }
+        ],
+        "notes": {
+          "isolate": "Use lock-off tags so nobody restores power unexpectedly.",
+          "prove1": "Confirms the meter and probes are working right now.",
+          "test": "Checks between all conductors and earth systematically.",
+          "prove2": "Confirms the meter did not fail during the check."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "What a careful homeowner observes when a pro isolates a circuit",
+      "items": [
+        "Ask which household circuits will switch off so sensitive computers, fridges, or medical gear are planned for ahead of time.",
+        "Confirm the electrician identifies the circuit at the closed panel label and secures the breaker against surprise switching.",
+        "Expect the professional to use an approved tester checked before and after—not a screwdriver glow lamp or bare guess.",
+        "Keep children, pets, and damp household chores clear of the work area until the electrician restores power safely."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a closed white breaker panel cabinet with its outer door latched and a bright plain yellow warning tag hanging neatly on the outside door handle, dry hallway wall, no tools or exposed switches.",
+            "alt": "Closed breaker cabinet door marked with a plain yellow warning tag."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view of a dry wooden workbench holding a simple two-pole voltage tester resting neatly beside a compact proving block, clean unmarked housings, soft natural workshop daylight, no live sockets or hands.",
+            "alt": "Two-pole voltage tester beside a proving unit on a dry workbench."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Treat every darkened switch, ceiling rose, or burnt-out lamp holder as potentially live until proven otherwise.",
+        "Understand why licensed technicians lock off circuits and re-prove testers on a known live source.",
+        "Plan ahead for unplugged appliances and warn family members before anyone switches off a panel circuit.",
+        "Unplug portable appliances physically whenever simple homeowner cleaning requires zero mains power."
+      ],
+      "bad": [
+        "Assuming a ceiling pendant rose holds no live conductors because the wall switch points down.",
+        "Trusting a cheap neon test screwdriver or flat battery pen to confirm safe isolation inside a wall.",
+        "Checking a tester only once at the start of the day and skipping the second proving step.",
+        "Re-flipping a switched-off breaker immediately without checking why a label or tag sits on the door."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "A dark light does not prove a safe ceiling rose",
+      "picture": {
+        "brief": "Eye-level view of a dry hallway showing a plain wall light switch flipped downward next to a dark switched-off pendant light overhead, calm evening daylight, clean intact covers, no people or tools.",
+        "alt": "Switched-off wall switch and dark pendant fixture in a dry hallway."
+      },
+      "caption": "Permanent live loop feeds frequently stay energised inside switch boxes and roses even when lamps are dark."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Switched live",
+          "original": "Switched live conductor",
+          "meaning": "The wire leaving a wall switch toward a light; it goes dark when flipped off while permanent feeds may stay live."
+        },
+        {
+          "term": "Proving unit",
+          "original": "Proving unit",
+          "meaning": "A known live test source used by professionals to confirm a voltage tester works before and after checking a circuit."
+        },
+        {
+          "term": "Lock-off",
+          "original": "Isolation lock-off",
+          "meaning": "A physical lock and tag holding an isolated breaker switch off so nobody restores power by mistake."
+        },
+        {
+          "term": "Reversed polarity",
+          "original": "Switched neutral fault",
+          "meaning": "A dangerous wiring error where a switch interrupts neutral instead of live, keeping the lamp holder energised."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A wall switch interrupts one lamp feed; permanent live wires, multi-circuit boxes, or wiring faults can keep conductors deadly.",
+    "Never rely on a dark bulb, switch angle, or cheap pocket pen to declare fixed wiring safe.",
+    "Licensed electricians apply prove-test-prove using an approved voltage tester checked on a known source before and after.",
+    "For plug-in appliances, physically pulling the plug out into plain sight remains the homeowner's clearest safe isolation."
+  ],
+  "exercise": {
+    "title": "Mapping switched-off assumptions in your home",
+    "steps": [
+      "Pick one dry room with two-way switches or a multi-gang light plate and observe it from the doorway without disturbing any plate.",
+      "Note on paper why a dark ceiling light still cannot tell you what sits energised behind the switch cover or ceiling rose.",
+      "Write down the four steps of the prove-test-prove sequence in order from memory and explain why the last step matters.",
+      "Walk through your written explanation with another adult so everyone respects warning tags and avoids re-flipping marked breakers."
+    ],
+    "doneWhen": "You have recorded the room's switching layout and can explain both why switches fail to isolate and how prove-test-prove works.",
+    "safety": [
+      "Observe by sight only; leave every wall switch plate, ceiling rose, and breaker cover firmly closed.",
+      "Never buy or rely on improvised testers to check fixed household mains wiring.",
+      "Leave safe isolation inside enclosures and live verification exclusively to licensed electricians."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why can conductors inside a ceiling rose still shock you after you switch the wall light off?",
+      "options": [
+        "Bulbs hold brief residual charge inside frosted glass covers",
+        "Multi-way switches leave dim power sitting inside lamp shades",
+        "Permanent live feeds often loop through the rose when off",
+        "Dimmers store slight current across dry ceiling plaster rims"
+      ],
+      "answer": 2,
+      "explanation": "Many lighting circuits feed permanent live straight through ceiling roses to neighbouring rooms, leaving live parts inside even with the switch off."
+    },
+    {
+      "id": "q2",
+      "question": "Why do licensed electricians perform the second proving step on a known live source after checking a circuit?",
+      "options": [
+        "To check whether the main panel switch stayed latched off",
+        "To double-check the battery charge inside the proving block",
+        "To confirm the circuit breaker trips swiftly when power returns",
+        "To verify the tester did not fail silently during the check"
+      ],
+      "answer": 3,
+      "explanation": "Re-proving catches a broken lead, flat battery, or failed meter that could otherwise give a false dead reading."
+    },
+    {
+      "id": "q3",
+      "question": "What happens in a switched-neutral (reversed polarity) fault when a wall light switch is flipped off?",
+      "options": [
+        "The bulb goes dark yet live voltage stays in the lamp holder",
+        "The bulb keeps glowing very dimly with the wall switch down",
+        "The wall switch heats up even though the room stays dark",
+        "The breaker trips immediately every time the switch clicks off"
+      ],
+      "answer": 0,
+      "explanation": "Switching neutral breaks the return path so the bulb turns off, yet live voltage stays right inside the holder waiting to shock."
+    },
+    {
+      "id": "q4",
+      "question": "Why should a homeowner never trust a simple pocket glow-pen tester to verify a fixed circuit is dead?",
+      "options": [
+        "Glow pens only detect high-power loads such as room heaters",
+        "Weak batteries, shielding, or stray signals cause false reads",
+        "Pocket testers give wrong alerts mostly on wet outdoor bricks",
+        "Plastic switch covers stop any voltage pen reading indoors"
+      ],
+      "answer": 1,
+      "explanation": "Single-pole pocket testers can fail to light on live wires; only formal prove-test-prove with approved testers confirms isolation."
+    },
+    {
+      "id": "q5",
+      "question": "Which step comes first in a professional safe-isolation routine before checking conductors for voltage?",
+      "options": [
+        "Remove the faceplate screws quickly while keeping room curtains drawn wide",
+        "Tape the light switch downward so the ceiling bulb stays dark while working",
+        "Identify the circuit, isolate at the panel, and secure it against switching",
+        "Press the exterior RCD button repeatedly until all sockets turn quiet"
+      ],
+      "answer": 2,
+      "explanation": "Formal safe isolation always starts by identifying and isolating the right supply circuit and securing it against surprise re-energising."
+    }
+  ]
+}
