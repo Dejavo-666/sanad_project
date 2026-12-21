@@ -114,6 +114,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 24-global-search | 1 | opencode deepseek/deepseek-flash (GitHub) | worker | 20 Dec 21:53 | 22:23 | 30 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 24-global-search | 2 | cloud reviewer (Claude) | reviewer fix | 20 Dec 23:38 | 23:38 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 24-global-search | 3 | cloud reviewer (Claude) | reviewer fix | 20 Dec 23:45 | 23:45 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 25-community | 1 | opencode opencode-go/deepseek-v4.1-flash (GitHub) | worker | 21 Dec 15:22 | 18:37 | 195 | no Gemini | no Gemini | no Gemini | no Gemini | none | exit code 124 |
 
 ## Totals per task
 
@@ -146,6 +147,7 @@ so the column adds up to more than the real total.
 | 22-skills | 0 | 0 | 0% | 2 |
 | 23-regional | 0 | 0 | 0% | 3 |
 | 24-global-search | 0 | 0 | 0% | 3 |
+| 25-community | 0 | 0 | 0% | 1 |
 | 29-fix-library | 0 | 0 | 0% | 2 |
 | 30-lessons-automotive-1-2 | 3 | 72 | 31% | 1 |
 | 32-lessons-plumbing-1-2 | 4 | 79 | 30% | 1 |
@@ -176,6 +178,7 @@ because use is counted against the plan's allowance instead.
 | 22-skills | 10 | 221,549,894 | 2,899,910 | 1.5427 |
 | 23-regional | 4 | 155,516,161 | 1,859,457 | 1.0199 |
 | 24-global-search | 7 | 191,881,432 | 2,329,304 | 1.3076 |
+| 25-community | 5 | 182,688,989 | 3,024,733 | 0.0000 |
 | 29-fix-library | 8 | 168,835,703 | 2,546,423 | 1.2612 |
 | 64-lesson-pictures | 4 | 106,364,865 | 1,531,969 | 0.7880 |
 | 65-lesson-picture-slots | 5 | 37,055,029 | 1,428,277 | 0.4578 |
