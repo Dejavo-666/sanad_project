@@ -7,8 +7,10 @@ import arUploads from '../../../messages/ar/uploads.json';
 import enUploads from '../../../messages/en/uploads.json';
 import { getDb, type Db } from '@/db/client';
 import { isLessonMediaUpload } from '@/modules/academy/media';
+import { communityPostUploadAccessRule } from '@/modules/community/upload-access';
 import { practicalEvidenceUploadAccessRule } from '@/modules/skills/upload-access';
 import {
+  communityPostMedia,
   documents,
   lessonContents,
   messages,
@@ -95,6 +97,7 @@ export const uploadAccessRules: UploadAccessRule[] = [
   lessonMediaUploadAccessRule,
   sharedToolPictureUploadAccessRule,
   practicalEvidenceUploadAccessRule,
+  communityPostUploadAccessRule,
 ];
 
 export async function canReadUpload(
@@ -742,6 +745,15 @@ async function findUploadReferences(
     .limit(1);
   if (submissionRef) {
     usedBy.push('submission');
+  }
+
+  const [communityRef] = await db
+    .select({ id: communityPostMedia.id })
+    .from(communityPostMedia)
+    .where(eq(communityPostMedia.uploadId, uploadId))
+    .limit(1);
+  if (communityRef) {
+    usedBy.push('community');
   }
 
   const lessonVideoContainment = JSON.stringify({

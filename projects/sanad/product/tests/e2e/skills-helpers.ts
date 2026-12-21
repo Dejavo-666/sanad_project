@@ -66,9 +66,9 @@ export function makeTempDataDir(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'sanad-skills-e2e-'));
 }
 
-export function applyTestEnv(dataDir: string): void {
+export function applyTestEnv(dataDir: string, origin: string = SKILLS_ORIGIN): void {
   process.env.DATA_DIR = dataDir;
-  process.env.APP_URL = SKILLS_ORIGIN;
+  process.env.APP_URL = origin;
   process.env.BETTER_AUTH_SECRET = SKILLS_SECRET;
   process.env.AI_PROVIDER = 'scripted';
   process.env.ALLOW_TEST_AI = '1';
@@ -77,7 +77,11 @@ export function applyTestEnv(dataDir: string): void {
   resetEnvForTests();
 }
 
-export function startSkillsServer(dataDir: string): ChildProcess {
+export function startSkillsServer(
+  dataDir: string,
+  port: number = SKILLS_PORT,
+): ChildProcess {
+  const origin = `http://localhost:${port}`;
   const nextBin = path.join(
     process.cwd(),
     'node_modules',
@@ -86,12 +90,12 @@ export function startSkillsServer(dataDir: string): ChildProcess {
     'bin',
     'next',
   );
-  return spawn(process.execPath, [nextBin, 'start', '-p', String(SKILLS_PORT)], {
+  return spawn(process.execPath, [nextBin, 'start', '-p', String(port)], {
     cwd: process.cwd(),
     env: {
       ...process.env,
       DATA_DIR: dataDir,
-      APP_URL: SKILLS_ORIGIN,
+      APP_URL: origin,
       BETTER_AUTH_SECRET: SKILLS_SECRET,
       AI_PROVIDER: 'scripted',
       ALLOW_TEST_AI: '1',
@@ -101,10 +105,12 @@ export function startSkillsServer(dataDir: string): ChildProcess {
   });
 }
 
-export async function waitForSkillsHealth(): Promise<void> {
+export async function waitForSkillsHealth(
+  origin: string = SKILLS_ORIGIN,
+): Promise<void> {
   for (let attempt = 0; attempt < 160; attempt += 1) {
     try {
-      const response = await fetch(`${SKILLS_ORIGIN}/api/health`, {
+      const response = await fetch(`${origin}/api/health`, {
         signal: AbortSignal.timeout(5000),
       });
       if (response.ok) return;
