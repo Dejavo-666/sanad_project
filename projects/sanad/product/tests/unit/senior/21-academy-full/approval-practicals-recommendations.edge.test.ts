@@ -221,15 +221,8 @@ describe('senior academy reports, approval, practicals and recommendations', () 
     expect(lesson?.trust).toBe('general_ai');
   });
 
-  it('lists two practicals per level 1-2 launch module, isolated copies, and empty invalid results', async () => {
+  it('lists two practicals per level 1-2 module in every field, isolated copies, and empty invalid results', async () => {
     const db = await createTestDb();
-    const allowedFields = new Set([
-      'automotive',
-      'plumbing',
-      'appliances',
-      'electrical',
-      'agriculture',
-    ]);
     const courses = await db
       .select({
         id: schema.courses.id,
@@ -238,11 +231,10 @@ describe('senior academy reports, approval, practicals and recommendations', () 
         level: schema.courses.level,
       })
       .from(schema.courses);
-    const launchModules = courses.filter(
-      (course) => allowedFields.has(course.categorySlug) && course.level <= 2,
-    );
-    // At least the 28 launch modules of task 21; each field's later syllabus file can add
-    // more level 1-2 modules, and every one of them needs its two practicals (review of PR #4).
+    const launchModules = courses.filter((course) => course.level <= 2);
+    // At least the 28 launch modules of task 21; each field's syllabus file adds level 1-2
+    // modules, and every one of them, in every field, needs its two practicals (review of
+    // PR #4; all fields since the owner's decision of 21 December 2026).
     expect(launchModules.length).toBeGreaterThanOrEqual(28);
     for (const course of launchModules) {
       const byId = await listPracticals(course.id, db);

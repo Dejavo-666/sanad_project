@@ -25,7 +25,7 @@ Bad: "the fan cools LPG into pools", "two photos double the warranty". Good wron
 belief people really hold.
 
 ## Files
-`content/academy/syllabus/electronics.json`, `content/academy/lessons/electronics/<slug>.en.json` and `.ar.json` for every lesson of level 1 and 2 in that syllabus. Nothing else: no code, no other field, no other level.
+`content/academy/syllabus/electronics.json`, `content/academy/lessons/electronics/<slug>.en.json` and `.ar.json` for every lesson of level 1 and 2 in that syllabus, and this field's new entries in `content/academy/practicals.json` (see "Practice tasks"). Nothing else: no code, no other field, no other level.
 
 ## Approach
 1. **Syllabus** `content/academy/syllabus/electronics.json` for the whole field, all four levels (the shape and limits are in the plan's "Academy lesson tasks" and task 59). `courses.json` has no entries for this field yet. Cover the sub-fields: Computers & Mobile Devices, Wi-Fi & Home Networks, Soldering & Board Basics, Audio, TVs & Peripherals, Sensors & Smart Controls. Order modules so each builds on earlier ones, and set `requires` so a learner who jumps in knows what to read first. Titles, summaries and objectives in English and natural Arabic.
@@ -35,12 +35,33 @@ belief people really hold.
 5. Arabic: modern standard Arabic written naturally, not word for word, with the same structure, answers and `objectiveBlocks`; original terms in `terms`.
 6. Before finishing, read every file against the checks in task 59's `content-checks.ts`, which the supervisor runs. List in your report any lesson you are unsure of and why.
 
+## Practice tasks (the owner's decision, 21 December 2026)
+Every level 1 and level 2 module in your syllabus gets exactly two practice tasks in
+`content/academy/practicals.json`: no more, none fewer, and none for level 3 or 4. The tests count them from the
+syllabus and fail otherwise, so a review would have to add them (as the reviews of 34 and 36 did).
+- Format: copy the shape of the existing entries (the electrical ones are the newest): `id` (unique, for example
+  `<module-slug>-<what>-record`), `field` (`electronics`), `level`, `moduleSlug` exactly as in your syllabus, `title`,
+  `description` (first person: what the learner wants to find out), `instructions` (2-4 steps), `requiredPhotos`
+  (1-3) and `markingList` (3-5 points), each with `en` and `ar` holding the same number of items.
+- Look and write down: the learner looks at a real thing at home or at work, photographs it and writes notes that a
+  reviewer can mark from the photos. Household means only; nothing that cuts, grinds, heats, welds, lifts a heavy load,
+  climbs, or touches mains power, gas, pressure or chemicals. In the dangerous parts named in Approach step 4, watching
+  and recording only, written without hands-on verbs even in the negative ("nothing was cut"), because the checks read
+  them as hands-on work.
+- Every marking point is something a reviewer can see in the photos or read in the notes.
+- No numbers with units ("20 cm", "5 minutes"): the final checks reject them in practice tasks too. Point to what to
+  read instead ("the size printed on the label").
+- Arabic written naturally, with the same steps, photos and marking points in the same order.
+- Add this field's entries as one block at the end of the `practicals` array and keep every entry already on main.
+
 ## Interfaces
 Uses the lesson format, folders and checks from task 59. Later tasks rely only on the files existing and passing the checks.
 
 ## Done when
 - The standard check passes, including the content test, with no failure in this field.
 - `npx tsx scripts/academy/check.ts electronics` shows every lesson of level 1 and 2 present in both languages and no failures.
+- Every level 1 and 2 module of the syllabus has exactly two practice tasks, and
+  `npx vitest run tests/unit/senior/21-academy-full/content-checks-practicals.edge.test.ts` passes.
 - The supervisor reviews by the plan's rule: the whole syllabus; every flagged lesson; 1 in 3 lessons in dangerous modules and 1 in 6 elsewhere (the sample printed by the script); 2 Arabic lessons against the English; answering each quiz read without the key first.
 - Every quiz meets the quiz rule above: read each question with only its options and confirm you cannot pick the answer without the lesson; count the right answer's positions and how often it is the longest or shortest option.
 

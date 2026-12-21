@@ -2,7 +2,7 @@
 # The remote Gemini agent's quick check (the owner's choice, 20 December 2026): only fast checks run in Antigravity,
 # because every step there uses the owner's Google AI quota; GitHub runs every check, browser tests included, for free
 # on the pull request ("Agent PR checks").
-#   bash scripts/agent-quick-check.sh lessons [field] [--levels 1-2]   lesson checker and academy unit tests
+#   bash scripts/agent-quick-check.sh lessons [field] [--levels 1-2]   lesson checker, academy unit tests, practice task count
 #   bash scripts/agent-quick-check.sh content                         typecheck, lint, unit tests, lint warnings vs main
 #   bash scripts/agent-quick-check.sh pictures                        the picture file test and the academy checker
 #     (task 64 Part B: tests/unit/academy/pictures.test.ts needs no database; picture-import.test.ts does, so GitHub runs it)
@@ -32,6 +32,7 @@ step() { # name, command...
 if [ "$lane" = lessons ]; then
   step "lesson checker" npx tsx scripts/academy/check.ts "$@"
   step "academy unit tests" npx vitest run tests/unit/academy
+  step "practice task count" npx vitest run tests/unit/senior/21-academy-full/content-checks-practicals.edge.test.ts
 elif [ "$lane" = pictures ]; then
   step "picture file test" npx vitest run tests/unit/academy/pictures.test.ts
   step "lesson and picture checker" npx tsx scripts/academy/check.ts
