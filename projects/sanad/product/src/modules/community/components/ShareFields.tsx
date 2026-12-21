@@ -249,6 +249,18 @@ export function ShareFields(props: ShareFieldsProps) {
         <p className="text-sm text-muted">{t('share.neverShared')}</p>
       </section>
 
+      <section className="flex flex-col gap-2 rounded-card border border-line bg-card p-4">
+        <h2 className="text-base font-semibold text-ink">
+          {t('guidelines.title')}
+        </h2>
+        <ul className="flex list-disc flex-col gap-1 ps-5 text-sm text-muted">
+          <li dir="auto">{t('guidelines.items.own')}</li>
+          <li dir="auto">{t('guidelines.items.safety')}</li>
+          <li dir="auto">{t('guidelines.items.kind')}</li>
+          <li dir="auto">{t('guidelines.items.notVerified')}</li>
+        </ul>
+      </section>
+
       <div className="flex flex-col gap-2">
         <RadioCards
           name="audience"

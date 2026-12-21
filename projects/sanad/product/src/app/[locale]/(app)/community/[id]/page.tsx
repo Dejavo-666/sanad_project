@@ -2,7 +2,7 @@ import { hasLocale } from 'next-intl';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
-import { Badge } from '@/components/ui';
+import { Badge, Notice } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
@@ -68,6 +68,12 @@ export default async function CommunityPostPage({ params }: PostPageProps) {
           )}
         </span>
       </div>
+
+      {post.status === 'pending' && post.isOwner ? (
+        <Notice tone="info">
+          <span data-testid="pending-note">{t('status.pendingNote')}</span>
+        </Notice>
+      ) : null}
 
       <AdminActions
         postId={post.id}

@@ -1,6 +1,6 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { and, asc, eq, inArray, or, sql } from 'drizzle-orm';
+import { and, eq, or, sql } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import { blocks, follows } from '@/db/schema';
 import { AppError } from '@/lib/errors';
@@ -44,17 +44,13 @@ export async function followUser(
     .returning({ id: follows.id });
 
   if (inserted) {
-    const rows = await db
-      .select({ id: follows.id })
+    const [countRow] = await db
+      .select({ count: sql<number>`count(*)::int` })
       .from(follows)
-      .where(eq(follows.followerId, followerId))
-      .orderBy(asc(follows.createdAt), asc(follows.id));
-    if (rows.length > MAX_FOLLOWS) {
-      const extraIds = rows.slice(MAX_FOLLOWS).map((row) => row.id);
-      await db.delete(follows).where(inArray(follows.id, extraIds));
-      if (extraIds.includes(inserted.id)) {
-        throw new AppError('limit_reached', 429, { detail: 'follow_limit' });
-      }
+      .where(eq(follows.followerId, followerId));
+    if (Number(countRow?.count ?? 0) > MAX_FOLLOWS) {
+      await db.delete(follows).where(eq(follows.id, inserted.id));
+      throw new AppError('limit_reached', 429, { detail: 'follow_limit' });
     }
   }
 

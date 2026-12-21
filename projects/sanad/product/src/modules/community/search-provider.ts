@@ -25,6 +25,7 @@ export type CommunitySearchOptions = {
   db?: Db;
   tab?: 'newest' | 'following' | 'pending' | 'activity';
   category?: string;
+  kind?: string;
   onlyMine?: boolean;
 };
 
@@ -52,6 +53,8 @@ export async function searchCommunityPostRows(
 ): Promise<PostRow[]> {
   const cleaned = typeof query === 'string' ? query.trim() : '';
   if (!cleaned) return [];
+  const boundedLimit = Math.min(50, Math.floor(limit));
+  if (!Number.isFinite(boundedLimit) || boundedLimit <= 0) return [];
   const db = opts.db ?? (await resolveDefaultDb());
   const callerId = callerIdOf(caller);
   const plainQuery = sql`plainto_tsquery('simple', ${cleaned})`;
@@ -69,6 +72,9 @@ export async function searchCommunityPostRows(
   if (opts.category) {
     conditions.push(eq(posts.categorySlug, opts.category));
   }
+  if (opts.kind) {
+    conditions.push(sql`${posts.kind} = ${opts.kind}`);
+  }
   if (opts.tab === 'following') {
     conditions.push(
       sql`exists (select 1 from follows _search_follow where _search_follow.follower_id = ${callerId} and _search_follow.followed_id = ${posts.userId})`,
@@ -82,7 +88,7 @@ export async function searchCommunityPostRows(
     .from(posts)
     .where(and(...conditions))
     .orderBy(desc(rank), desc(posts.publishedAt), desc(posts.id))
-    .limit(Math.max(1, Math.min(50, limit)));
+    .limit(boundedLimit);
   return rows.map((row) => row.post);
 }
 

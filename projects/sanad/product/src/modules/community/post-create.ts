@@ -147,7 +147,7 @@ export async function createPost(
       });
     }
     const loaded = await loadShareSource(userId, selectedProjectId, { db });
-    snapshot = buildProjectSnapshot(loaded, choices);
+    snapshot = { ...buildProjectSnapshot(loaded, choices), title };
     projectId = loaded.projectId;
     categorySlug = categorySlug ?? loaded.categorySlug ?? null;
     body = typeof snapshot.description === 'string' ? snapshot.description : '';

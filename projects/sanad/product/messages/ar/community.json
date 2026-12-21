@@ -48,7 +48,7 @@
   "post": {
     "notVerified": "لم يتحقّق منه سند",
     "like": "أعجبني",
-    "unlike": "أعجبني",
+    "unlike": "إلغاء الإعجاب",
     "likes": "{count, plural, =0 {لا إعجابات بعد} one {إعجاب واحد} two {إعجابان} few {# إعجابات} many {# إعجاباً} other {# إعجاب}}",
     "bookmark": "احفظ",
     "unbookmark": "محفوظ",
@@ -227,7 +227,7 @@
     "newComment": "علّق {name} على {title}",
     "newReply": "ردّ {name} على تعليقك في {title}",
     "newFollower": "بدأ {name} بمتابعتك",
-    "badge": "{count, plural, one {# جديد} other {# جديد}}"
+    "badge": "{count, plural, =0 {لا جديد} one {جديد واحد} two {جديدان} few {# جديدة} many {# جديداً} other {# جديد}}"
   },
   "limits": {
     "commentsPerDay": "يمكنك كتابة حتى 60 تعليقاً يومياً. حاول مرة أخرى غداً.",

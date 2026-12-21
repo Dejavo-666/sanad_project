@@ -251,7 +251,7 @@ export async function listFeed(
       { id: viewerId, locale: 'en' },
       q,
       pageSize,
-      { db, tab },
+      { db, tab, category: filters.category, kind: filters.kind },
     );
     return { items: await toCardViews(db, viewerId, rows), nextCursor: null };
   }

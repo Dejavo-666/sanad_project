@@ -21,7 +21,7 @@ type PendingComment = {
 };
 
 type ErrorPayload = {
-  error?: { message?: string; details?: { detail?: string } };
+  error?: { code?: string; message?: string; details?: { detail?: string } };
 };
 
 export function CommentSection({
@@ -44,9 +44,19 @@ export function CommentSection({
   const [pending, setPending] = useState<PendingComment | null>(null);
   const [profileRequired, setProfileRequired] = useState(false);
 
+  const errorText = (payload: ErrorPayload | null): string => {
+    const code = payload?.error?.code;
+    const detail = payload?.error?.details?.detail;
+    if (detail === 'comment_daily_limit') return t('limits.commentsPerDay');
+    if (detail === 'blocked') return t('errors.blocked');
+    if (code === 'rate_limited') return t('limits.rateLimited');
+    if (code === 'forbidden') return t('errors.notAllowed');
+    return payload?.error?.message ?? t('errors.generic');
+  };
+
   const parseError = async (response: Response): Promise<string> => {
     const payload = await readJsonSafe<ErrorPayload>(response);
-    return payload?.error?.message ?? t('errors.generic');
+    return errorText(payload);
   };
 
   const insertComment = (
@@ -99,7 +109,7 @@ export function CommentSection({
         if (detail === 'comment_too_long') {
           setError(t('comments.tooLong', { max: MAX_COMMENT_CHARS }));
         } else {
-          setError(await parseError(response));
+          setError(errorText(payload));
         }
         return;
       }

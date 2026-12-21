@@ -146,13 +146,14 @@ describe('community visibility, follows and blocks', () => {
     expect((await getProfileByHandle(omar.id, 'rana', { db }))?.relation.visible).toBe(
       true,
     );
+    await addBookmark(omar.id, 'post', followersPost, { db });
     await updateProfile(rana.id, { visibility: 'nobody' }, { db });
     expect((await getProfileByHandle(omar.id, 'rana', { db }))?.relation.visible).toBe(
       false,
     );
     expect(await listProfilePosts(omar.id, rana.id, { db })).toEqual([]);
+    expect(await listSavedPosts(omar.id, { db })).toEqual([]);
 
-    await addBookmark(omar.id, 'post', followersPost, { db });
     await updateProfile(rana.id, { visibility: 'everyone' }, { db });
     await setReaction(omar.id, followersPost, true, { db });
     expect(await listSavedPosts(omar.id, { db })).toHaveLength(1);

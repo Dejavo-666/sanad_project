@@ -206,9 +206,12 @@ function SectionBody({
                   })
                 : t('post.factLineNoPage', { value: fact.value })}
             </p>
-            <p className="mt-1 text-xs text-muted" dir="auto">
-              {t('post.factSource', { document: fact.document })}
-            </p>
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <TrustBadge level={fact.trust} />
+              <p className="text-xs text-muted" dir="auto">
+                {t('post.factSource', { document: fact.document })}
+              </p>
+            </div>
           </li>
         ))}
       </ul>

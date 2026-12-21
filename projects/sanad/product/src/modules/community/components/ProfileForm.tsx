@@ -127,7 +127,7 @@ export function ProfileForm({
       <Field
         label={t('profileSetup.handleLabel')}
         hint={t('profileSetup.handleHelp', {
-          handle: handle.trim().toLowerCase() || 'name',
+          handle: handle.trim().toLowerCase() || '…',
         })}
         required
       >

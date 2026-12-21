@@ -8,6 +8,7 @@ import {
   ConfirmDialog,
   Notice,
 } from '@/components/ui';
+import { useRouter } from '@/i18n/navigation';
 import { readJsonSafe } from '../http-client';
 import type {
   CommunityProfileDto,
@@ -28,6 +29,7 @@ export type ProfileActionsProps = {
 export function ProfileActions({ handle, profile, relation }: ProfileActionsProps) {
   const locale = useLocale();
   const t = useTranslations('community');
+  const router = useRouter();
   const [following, setFollowing] = useState(relation.isFollowing);
   const [blocked, setBlocked] = useState(relation.isBlocked);
   const [editing, setEditing] = useState(false);
@@ -157,6 +159,7 @@ export function ProfileActions({ handle, profile, relation }: ProfileActionsProp
           onSaved={() => {
             setEditing(false);
             setMessage(t('profileSetup.saved'));
+            router.refresh();
           }}
           onCancel={() => setEditing(false)}
         />

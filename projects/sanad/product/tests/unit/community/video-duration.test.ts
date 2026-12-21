@@ -53,16 +53,22 @@ function vintSize(value: number, length = 4): Buffer {
 }
 
 function unknownSize(length = 8): Buffer {
-  return Buffer.alloc(length, 0xff);
+  const out = Buffer.alloc(length, 0xff);
+  out[0] = (1 << (9 - length)) - 1;
+  return out;
 }
 
 function uintElement(id: number[], value: number): Buffer {
-  const raw = Buffer.alloc(4);
-  raw.writeUInt32BE(value, 0);
+  const bytes: number[] = [];
+  let remaining = value;
+  do {
+    bytes.unshift(remaining & 0xff);
+    remaining = Math.floor(remaining / 256);
+  } while (remaining > 0);
   return Buffer.concat([
     Buffer.from(id),
-    vintSize(raw.length, 1),
-    raw.subarray(raw.length - 1),
+    vintSize(bytes.length, 1),
+    Buffer.from(bytes),
   ]);
 }
 

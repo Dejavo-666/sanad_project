@@ -1,11 +1,9 @@
 import { z } from 'zod';
 import {
   MAX_BIO_CHARS,
-  MAX_COMMENT_CHARS,
   MAX_DISPLAY_NAME_CHARS,
   MAX_POST_BODY_CHARS,
   MAX_POST_TITLE_CHARS,
-  MAX_VIDEO_DESCRIPTION_CHARS,
   MODERATION_OUTCOMES,
   REPORT_REASONS,
 } from './types';
@@ -45,7 +43,6 @@ export const createPostBodySchema = z
     videoDescription: z
       .string()
       .trim()
-      .max(MAX_VIDEO_DESCRIPTION_CHARS)
       .nullable()
       .optional(),
     videoUploadId: z.string().trim().min(1).max(200).nullable().optional(),
@@ -65,8 +62,8 @@ export const previewPostBodySchema = z
 
 export const commentBodySchema = z
   .object({
-    body: z.string().trim().min(1).max(MAX_COMMENT_CHARS).optional(),
-    text: z.string().trim().min(1).max(MAX_COMMENT_CHARS).optional(),
+    body: z.string().optional(),
+    text: z.string().optional(),
     parentCommentId: z.string().trim().min(1).max(200).nullable().optional(),
   })
   .passthrough();

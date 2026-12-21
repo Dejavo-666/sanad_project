@@ -104,7 +104,15 @@ export function ShareForm({
       case 'poster_needed':
       case 'poster_invalid':
         return t('share.video.posterNeeded');
+      case 'blocked':
+        return t('errors.blocked');
       default:
+        if (payload?.error?.code === 'rate_limited') {
+          return t('limits.rateLimited');
+        }
+        if (payload?.error?.code === 'forbidden') {
+          return t('errors.notAllowed');
+        }
         return payload?.error?.message ?? fallback;
     }
   };
