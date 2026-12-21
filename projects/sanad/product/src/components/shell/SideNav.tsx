@@ -81,6 +81,7 @@ export type SideNavProps = {
   activeKey?: NavItemKey;
   user?: ShellUser | null;
   showSearch?: boolean;
+  communityActivityCount?: number;
 };
 
 export function SideNav({
@@ -89,9 +90,11 @@ export function SideNav({
   activeKey,
   user,
   showSearch = false,
+  communityActivityCount = 0,
 }: SideNavProps) {
   const pathname = usePathname();
   const t = useTranslations('nav');
+  const tCommunity = useTranslations('community');
   const resolvedActiveKey = resolveActiveNavKey(pathname, items, activeKey);
 
   return (
@@ -139,9 +142,19 @@ export function SideNav({
                       )}
                     >
                       {renderNavIcon(item.icon)}
-                      <span className="truncate">
+                      <span className="min-w-0 flex-1 truncate">
                         {t(`items.${item.key}`)}
                       </span>
+                      {item.key === 'community' && communityActivityCount > 0 ? (
+                        <span
+                          className="rounded-full bg-action px-1.5 py-0.5 text-[11px] font-semibold text-on-solid"
+                          data-testid="community-activity-badge"
+                        >
+                          {tCommunity('activity.badge', {
+                            count: communityActivityCount,
+                          })}
+                        </span>
+                      ) : null}
                     </Link>
                   </li>
                 );

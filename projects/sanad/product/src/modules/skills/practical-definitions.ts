@@ -1,5 +1,5 @@
 import 'server-only';
-import practicalsJson from '../../../content/academy/practicals.json';
+import practicalsJson from '../../../content/academy/practicals.json' with { type: 'json' };
 import {
   practicalsFileSchema,
   type PracticalTask,

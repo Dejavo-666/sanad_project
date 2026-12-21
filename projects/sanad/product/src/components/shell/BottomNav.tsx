@@ -12,9 +12,14 @@ import { renderNavIcon, resolveActiveNavKey } from './SideNav';
 export type BottomNavProps = {
   items: readonly NavItem[];
   activeKey?: NavItemKey;
+  communityActivityCount?: number;
 };
 
-export function BottomNav({ items, activeKey }: BottomNavProps) {
+export function BottomNav({
+  items,
+  activeKey,
+  communityActivityCount = 0,
+}: BottomNavProps) {
   const pathname = usePathname();
   const t = useTranslations('nav');
   const [moreOpen, setMoreOpen] = useState(false);
@@ -79,11 +84,19 @@ export function BottomNav({ items, activeKey }: BottomNavProps) {
             >
               <span
                 className={cn(
-                  'inline-flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-150',
+                  'relative inline-flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-150',
                   (isMoreActive || moreOpen) && 'bg-primary-soft',
                 )}
               >
                 <Ellipsis aria-hidden="true" className="h-5 w-5" />
+                {communityActivityCount > 0 ? (
+                  <span
+                    className="absolute -top-1 end-0 rounded-full bg-action px-1 text-[10px] font-semibold leading-4 text-on-solid"
+                    data-testid="community-activity-badge-mobile"
+                  >
+                    {communityActivityCount}
+                  </span>
+                ) : null}
               </span>
               <span className="max-w-full truncate leading-tight">
                 {t('more')}
@@ -99,6 +112,7 @@ export function BottomNav({ items, activeKey }: BottomNavProps) {
           onClose={() => setMoreOpen(false)}
           items={moreItems}
           activeKey={resolvedActiveKey}
+          communityActivityCount={communityActivityCount}
         />
       ) : null}
     </>

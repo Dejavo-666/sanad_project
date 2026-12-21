@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
-import arCommon from '../../messages/ar/common.json';
-import enCommon from '../../messages/en/common.json';
+import arCommon from '../../messages/ar/common.json' with { type: 'json' };
+import enCommon from '../../messages/en/common.json' with { type: 'json' };
 import './globals.css';
 
 type GlobalErrorProps = {

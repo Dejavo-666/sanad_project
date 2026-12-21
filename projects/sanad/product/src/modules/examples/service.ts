@@ -1,7 +1,7 @@
 import 'server-only';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
-import scenariosJson from '../../../content/examples/scenarios.json';
+import scenariosJson from '../../../content/examples/scenarios.json' with { type: 'json' };
 import { getDb, type Db } from '@/db/client';
 import { userProfiles, type LocaleCode, type RiskLevel } from '@/db/schema';
 import { AppError } from '@/lib/errors';

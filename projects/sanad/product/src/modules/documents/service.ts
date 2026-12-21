@@ -2,8 +2,8 @@ import 'server-only';
 import crypto from 'node:crypto';
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import arDocuments from '../../../messages/ar/documents.json';
-import enDocuments from '../../../messages/en/documents.json';
+import arDocuments from '../../../messages/ar/documents.json' with { type: 'json' };
+import enDocuments from '../../../messages/en/documents.json' with { type: 'json' };
 import { getDb, type Db } from '@/db/client';
 import {
   documentChunks,

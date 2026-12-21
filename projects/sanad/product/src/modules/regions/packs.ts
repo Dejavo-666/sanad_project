@@ -3,10 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getEmergencyInfo } from '@/modules/safety/rules';
 import type { LocalizedText, UnitsSystem } from '@/db/schema';
-import arRegions from '../../../messages/ar/regions.json';
-import enRegions from '../../../messages/en/regions.json';
-import countriesData from '../../../content/regions/countries.json';
-import currenciesData from '../../../content/regions/currencies.json';
+import arRegions from '../../../messages/ar/regions.json' with { type: 'json' };
+import enRegions from '../../../messages/en/regions.json' with { type: 'json' };
+import countriesData from '../../../content/regions/countries.json' with { type: 'json' };
+import currenciesData from '../../../content/regions/currencies.json' with { type: 'json' };
 import {
   formatMeasure,
   formatMoney,

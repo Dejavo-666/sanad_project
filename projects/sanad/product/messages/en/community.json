@@ -1,0 +1,259 @@
+{
+  "feed": {
+    "eyebrow": "Community",
+    "title": "Learn from people fixing things",
+    "description": "Share finished and running projects, short videos and practical tips. Posts come from other users and are not checked by Sanad.",
+    "newPost": "Share something",
+    "searchLabel": "Search posts",
+    "searchPlaceholder": "Search tips and projects, like leaking mixer cartridge",
+    "tabs": {
+      "newest": "Newest",
+      "following": "Following",
+      "pending": "Waiting to publish",
+      "activity": "Activity"
+    },
+    "filterCategory": "Field",
+    "filterKind": "Kind",
+    "allCategories": "All fields",
+    "allKinds": "All kinds",
+    "empty": "No posts yet. Share the first thing you fixed or learned.",
+    "emptyFollowing": "Posts from people you follow appear here. Open a post and follow its author to see more.",
+    "emptyPending": "Nothing is waiting to be published.",
+    "emptySearch": "No post matched {query}",
+    "loadMore": "Show more",
+    "byline": "By {name}",
+    "comments": "{count, plural, =0 {No comments} one {# comment} other {# comments}}"
+  },
+  "kinds": {
+    "project": "Project",
+    "video": "Short video",
+    "tip": "Tip",
+    "progress": "Progress update"
+  },
+  "status": {
+    "pending": "Waiting to be published",
+    "published": "Published",
+    "rejected": "Not published",
+    "removed": "Removed",
+    "pendingNote": "An administrator checks posts before others can see them."
+  },
+  "audience": {
+    "everyone": "Everyone",
+    "followers": "Followers",
+    "nobody": "Nobody",
+    "everyoneHelp": "Everyone signed in to this Sanad can see it",
+    "followersHelp": "Only people who follow you can see it",
+    "nobodyHelp": "Only you can see it"
+  },
+  "post": {
+    "notVerified": "Not verified by Sanad",
+    "like": "Like",
+    "unlike": "Liked",
+    "likes": "{count, plural, =0 {No likes yet} one {# like} other {# likes}}",
+    "bookmark": "Save",
+    "unbookmark": "Saved",
+    "follow": "Follow {name}",
+    "unfollow": "Following (tap to stop)",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "linkNote": "The link opens only for people signed in to this Sanad who may see the post.",
+    "report": "Report",
+    "startSimilar": "Start a project like this",
+    "startSimilarHelp": "A new project starts with this title and description, and Sanad still identifies the item and runs its safety checks.",
+    "addProgress": "Add a progress update",
+    "timelineTitle": "From start to finish",
+    "timelineStart": "Started",
+    "delete": "Delete post",
+    "deleteConfirm": "Delete this post? Its photos and comments go too.",
+    "deleted": "Post deleted",
+    "notFound": "The post does not exist or you cannot see it.",
+    "sections": {
+      "result": "Result",
+      "description": "What I did",
+      "beforePhotos": "Before",
+      "afterPhotos": "After",
+      "steps": "Steps",
+      "tools": "Tools",
+      "materials": "Parts and materials",
+      "problems": "Problems and how I solved them",
+      "notes": "Notes",
+      "product": "Item",
+      "facts": "Values from the manual",
+      "video": "Video"
+    },
+    "factLine": "{value} from the manual, page {page} of {pages}",
+    "factLineNoPage": "{value} from the manual",
+    "factSource": "{document}",
+    "outcome": {
+      "solved": "Solved",
+      "partly": "Partly solved",
+      "not_solved": "Not solved",
+      "handed_to_professional": "Handed to a professional",
+      "running": "Still working on it"
+    },
+    "videoDescriptionLabel": "What the video shows (for people who cannot watch it)"
+  },
+  "admin": {
+    "title": "Administrator",
+    "publish": "Publish",
+    "reject": "Do not publish",
+    "remove": "Remove",
+    "published": "Published",
+    "rejected": "Not published",
+    "removed": "Removed"
+  },
+  "comments": {
+    "title": "Comments",
+    "label": "Write a comment",
+    "placeholder": "Which cartridge size did you need, 35 or 40 mm?",
+    "submit": "Comment",
+    "reply": "Reply",
+    "replyLabel": "Reply to {name}",
+    "counter": "{count} of {max} characters",
+    "tooLong": "Comments can be up to {max} characters.",
+    "empty": "No comments yet",
+    "linksNote": "Links in comments show as plain text.",
+    "delete": "Delete",
+    "deleted": "Comment deleted"
+  },
+  "share": {
+    "title": "Share with the community",
+    "intro": "Choose exactly what others can see. The preview shows what your post will look like, and an administrator publishes posts before other people can see them.",
+    "kindLabel": "What do you want to share?",
+    "kindHelp": {
+      "project": "A project you finished or are working on",
+      "video": "A short video, up to 60 seconds",
+      "tip": "A short tip from your own work",
+      "progress": "An update to a project you shared before"
+    },
+    "chooseProject": "Which project?",
+    "noProjects": "You have no projects yet. Start a project first.",
+    "chooseEarlierPost": "Which earlier post does this update?",
+    "noEarlierPosts": "You have no project posts to update yet.",
+    "titleLabel": "Title",
+    "titleHelp": "A short title others will understand",
+    "tipLabel": "Your tip",
+    "tipPlaceholder": "Wrap thread tape clockwise, the way the fitting tightens, or it unwinds when you screw it in.",
+    "updateLabel": "What changed since last time?",
+    "fieldsTitle": "Choose what to share",
+    "fieldsHelp": "Everything is off until you switch it on, except the title and the result.",
+    "fields": {
+      "result": "Result (always shared)",
+      "description": "Description",
+      "beforePhotos": "Before photos",
+      "afterPhotos": "After photos",
+      "steps": "Steps",
+      "tools": "Tools and materials",
+      "problems": "Problems and solutions",
+      "notes": "Notes",
+      "product": "Item name (make and model)",
+      "facts": "Values from the manual (value, page and document title only)"
+    },
+    "neverSharedTitle": "Never shared",
+    "neverShared": "Serial numbers, VINs (vehicle identification numbers), your location, your original files, manuals, and your conversations with the AI expert are never shared.",
+    "audienceTitle": "Who can see it?",
+    "audienceHelp": "Choose one; nothing is selected until you choose.",
+    "previewTitle": "Preview, exactly what others will see",
+    "previewEmpty": "The preview appears here with the result and any fields you choose.",
+    "photoReminder": "I checked my photos: no faces, number plates, addresses or documents can be read.",
+    "photoReminderNeeded": "Tick the photo check before sharing photos.",
+    "audienceNeeded": "Choose who can see it.",
+    "submit": "Send for publishing",
+    "submitted": "Sent. Others can see it once an administrator publishes it.",
+    "dailyLimit": "You can share up to 10 posts a day. Try again tomorrow.",
+    "video": {
+      "label": "Video file",
+      "help": "MP4 or WebM, up to {seconds} seconds and {megabytes} MB. It never plays sound by itself.",
+      "descriptionLabel": "What the video shows",
+      "descriptionHelp": "Needed so people who cannot watch it can follow.",
+      "descriptionNeeded": "Describe what the video shows.",
+      "tooLong": "Videos can be up to {seconds} seconds. Cut it shorter and try again.",
+      "tooBig": "Videos can be up to {megabytes} MB. Choose a smaller file and try again.",
+      "wrongType": "Only MP4 or WebM videos can be shared.",
+      "unknownLength": "Sanad could not read how long the video is. Save it again as MP4 and try again.",
+      "posterNeeded": "The video needs a still picture. Choose the file again."
+    }
+  },
+  "profileSetup": {
+    "title": "Your community profile",
+    "intro": "This profile appears the first time you share, comment or follow someone.",
+    "handleLabel": "Handle",
+    "handleHelp": "3 to 20 characters: small English letters, numbers and dashes; it shows as @{handle}",
+    "handleTaken": "That handle is taken. Choose another one.",
+    "handleReserved": "That handle is kept for Sanad. Choose another one.",
+    "handleInvalid": "Use 3 to 20 small English letters, numbers or single dashes, starting and ending with a letter or number.",
+    "displayNameLabel": "Display name",
+    "displayNameHelp": "Any name you like; it does not have to be your real name.",
+    "bioLabel": "About you (optional)",
+    "bioPlaceholder": "Hobby mechanic fixing old family cars and kitchen taps in my spare time.",
+    "visibilityLabel": "Who can see your profile and posts?",
+    "privacyNote": "Your account email and account name are never shown to others.",
+    "save": "Save profile",
+    "saved": "Profile saved"
+  },
+  "profile": {
+    "handle": "@{handle}",
+    "followers": "{count, plural, =0 {No followers} one {# follower} other {# followers}}",
+    "portfolioTitle": "Projects",
+    "skillsTitle": "Skills",
+    "noPosts": "No published posts yet",
+    "noSkills": "No public skills yet",
+    "hidden": "This profile is not visible to you",
+    "edit": "Edit profile",
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockConfirm": "Block {name}? You will not see each other's posts or comments, and follows end.",
+    "blocked": "{name} is blocked",
+    "unblocked": "{name} is unblocked",
+    "followLimit": "You can follow up to 200 people."
+  },
+  "report": {
+    "title": "Report this",
+    "reasonLabel": "What is wrong?",
+    "reasons": {
+      "unsafe": "Unsafe advice",
+      "wrong": "Wrong information",
+      "privacy": "Shows private details",
+      "rude": "Rude or hurtful",
+      "spam": "Advertising or spam",
+      "other": "Something else"
+    },
+    "detailsLabel": "Tell us more (optional)",
+    "submit": "Send report",
+    "sent": "Thanks. An administrator will look at it."
+  },
+  "activity": {
+    "title": "Activity",
+    "empty": "Nothing new",
+    "newComment": "{name} commented on {title}",
+    "newReply": "{name} replied to your comment on {title}",
+    "newFollower": "{name} started following you",
+    "badge": "{count, plural, one {# new} other {# new}}"
+  },
+  "limits": {
+    "commentsPerDay": "You can write up to 60 comments a day. Try again tomorrow.",
+    "rateLimited": "Too many tries. Wait a little and try again."
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again.",
+    "notAllowed": "You cannot do that.",
+    "blocked": "You cannot interact with this person."
+  },
+  "saved": {
+    "postsTitle": "Saved posts",
+    "postsEmpty": "Posts you save appear here"
+  },
+  "home": {
+    "title": "From the community",
+    "seeAll": "See all"
+  },
+  "guidelines": {
+    "title": "Before you share",
+    "items": {
+      "own": "Share your own work and your own photos.",
+      "safety": "A post about gas, mains electricity, brakes, steering or work at height must keep its safety steps: switch off, isolate, ventilate, and use the right protection. Never tell anyone to skip them.",
+      "kind": "Be kind; people are learning.",
+      "notVerified": "Posts are from users and not checked by Sanad. Check values against your manual."
+    }
+  }
+}
