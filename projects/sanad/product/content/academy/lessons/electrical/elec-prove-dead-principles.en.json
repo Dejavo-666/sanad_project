@@ -154,10 +154,10 @@
       "id": "q1",
       "question": "Why can conductors inside a ceiling rose still shock you after you switch the wall light off?",
       "options": [
-        "Bulbs hold brief residual charge inside frosted glass covers",
-        "Multi-way switches leave dim power sitting inside lamp shades",
-        "Permanent live feeds often loop through the rose when off",
-        "Dimmers store slight current across dry ceiling plaster rims"
+        "The bulb holder keeps a stored charge for a few minutes after switching off",
+        "The switch only dims the supply, leaving a lower voltage in the rose",
+        "Permanent live feeds often loop through the rose even when it is off",
+        "Old plaster around the rose soaks up current and passes it back out"
       ],
       "answer": 2,
       "explanation": "Many lighting circuits feed permanent live straight through ceiling roses to neighbouring rooms, leaving live parts inside even with the switch off."
@@ -190,10 +190,10 @@
       "id": "q4",
       "question": "Why should a homeowner never trust a simple pocket glow-pen tester to verify a fixed circuit is dead?",
       "options": [
-        "Glow pens only detect high-power loads such as room heaters",
-        "Weak batteries, shielding, or stray signals cause false reads",
-        "Pocket testers give wrong alerts mostly on wet outdoor bricks",
-        "Plastic switch covers stop any voltage pen reading indoors"
+        "Glow pens work only on sockets and never on lighting circuits",
+        "Weak batteries, shielding, or stray signals can cause false readings",
+        "They are accurate, but homeowners are simply not allowed to use them",
+        "Plastic switch covers stop any voltage pen from reading indoors"
       ],
       "answer": 1,
       "explanation": "Single-pole pocket testers can fail to light on live wires; only formal prove-test-prove with approved testers confirms isolation."
@@ -202,10 +202,10 @@
       "id": "q5",
       "question": "Which step comes first in a professional safe-isolation routine before checking conductors for voltage?",
       "options": [
-        "Remove the faceplate screws quickly while keeping room curtains drawn wide",
-        "Tape the light switch downward so the ceiling bulb stays dark while working",
-        "Identify the circuit, isolate at the panel, and secure it against switching",
-        "Press the exterior RCD button repeatedly until all sockets turn quiet"
+        "Switch the wall light off and check that the bulb has gone dark",
+        "Tape the light switch down so the ceiling bulb stays dark while working",
+        "Identify the circuit, isolate it at the panel, and secure it against switching",
+        "Press the RCD test button once so the whole house is switched off"
       ],
       "answer": 2,
       "explanation": "Formal safe isolation always starts by identifying and isolating the right supply circuit and securing it against surprise re-energising."

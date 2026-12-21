@@ -185,12 +185,12 @@
   "quiz": [
     {
       "id": "q1",
-      "question": "Why does a bathroom exhaust fan sometimes keep running for a short time after you turn the room light off?",
+      "question": "Why does a bathroom exhaust fan sometimes keep running for several minutes after you turn the room light off?",
       "options": [
-        "Its outdoor wall shutter jammed partway open against strong evening winds",
+        "Its motor stores energy and needs several minutes to wind down",
         "Its wall switch is faulty and leaking voltage across the lighting neutral",
-        "Its timer overrun stays active briefly to finish drawing lingering steam out",
-        "Its wet-area humidity sensor only switches motors off during dry daylight"
+        "Its timer overrun stays on briefly to finish drawing lingering steam out",
+        "It runs on a separate circuit that the light switch cannot control"
       ],
       "answer": 2,
       "explanation": "Many bathroom fans include a timer overrun that keeps extracting damp air briefly after the light turns off."
@@ -211,10 +211,10 @@
       "id": "q3",
       "question": "A kitchen exhaust fan buzzes softly yet its blades refuse to turn, and the outer cover feels warm. What should you do?",
       "options": [
-        "Give the blades a careful push with a dry plastic ruler while humming",
+        "Give the blades a careful push with a dry plastic ruler while it hums",
         "Switch the fan off right away and call a licensed pro to inspect it",
         "Wait until cooking steam loosens the built-up grease around the hub",
-        "Close the room door tightly so the fan builds extra starting suction"
+        "Leave it on longer, since stuck fans often free themselves once warm"
       ],
       "answer": 1,
       "explanation": "A stalled humming motor builds dangerous trapped heat in a dust-coated enclosure; switch off immediately and seek licensed repair."
@@ -223,10 +223,10 @@
       "id": "q4",
       "question": "Which exterior issue often leaves a clean indoor exhaust fan humming without holding a dry tissue flat?",
       "options": [
-        "A timer overrun circuit keeping the fan on low after shutting off",
-        "Running the fan briefly with the bathroom door left fully ajar",
-        "Cleaning dry dust off the outer grille slats using a soft brush",
-        "A stuck outdoor backdraft flap or lint-clogged exit blocking air"
+        "The motor running on the wrong voltage ever since a power cut",
+        "The bathroom door being left open, which stops the fan pulling air",
+        "A weak timer that lets the fan run at only half its normal speed",
+        "A stuck outdoor backdraft flap or a lint-clogged exit blocking the air"
       ],
       "answer": 3,
       "explanation": "Even a spinning wheel cannot exhaust air if the outside backdraft flap sticks shut or debris chokes the duct exit."
@@ -236,9 +236,9 @@
       "question": "Why must bathroom exhaust ducts vent all the way outdoors rather than emptying inside a roof cavity?",
       "options": [
         "Trapped steam breeds mould, rots framing, and corrodes wiring",
-        "Moist air pushed into roof voids warms indoor rooms excessively",
-        "Short ceiling ducts make the fan blades spin noticeably noisier",
-        "Closed roof spaces prevent timer-overrun motors from starting"
+        "It is only a building rule; damp air in a roof space does no real harm",
+        "The air would blow back down through the fan and slow its blades",
+        "Steam in the roof only causes a smell that soon fades by itself"
       ],
       "answer": 0,
       "explanation": "Dumping humid air into an unventilated ceiling void traps condensation, fostering mould, timber decay, and electrical corrosion."

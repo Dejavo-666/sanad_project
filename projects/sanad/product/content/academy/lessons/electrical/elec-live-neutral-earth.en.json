@@ -192,10 +192,10 @@
       "id": "q1",
       "question": "What is the normal role of the protective earth conductor while a healthy appliance is running?",
       "options": [
-        "It returns half of the working current back to reduce heat in neutral",
-        "It feeds extra power to heating elements whenever heavy loads start up",
-        "It steadies lighting voltage across rooms on the same breaker circuit",
-        "It stays idle during normal use and waits to guide fault current safely"
+        "It shares the return current with neutral so the neutral wire runs cooler",
+        "It drains static and stray charge from the appliance the whole time it runs",
+        "It acts as a spare live wire that takes over if the main live conductor fails",
+        "It carries no current normally and only waits to guide fault current safely"
       ],
       "answer": 3,
       "explanation": "Protective earth carries no working current in normal operation; it serves strictly as a safety path when insulation fails."
@@ -204,10 +204,10 @@
       "id": "q2",
       "question": "How does a residual current device (RCD) decide to trip during an earth-leakage fault?",
       "options": [
-        "It waits until a cable jacket turns soft enough to raise room temperature",
+        "It trips when the circuit draws more current than the cable is rated for",
         "It detects a mismatch between current leaving on live and returning on neutral",
-        "It listens for arcing noise vibrating through the metal casing of appliances",
-        "It senses whenever total power drawn exceeds the main utility meter limit"
+        "It senses the heat of sparks from a loose connection inside the wall",
+        "It trips whenever the voltage from the street rises higher than normal"
       ],
       "answer": 1,
       "explanation": "An RCD compares live and neutral currents continuously; any imbalance means current is leaking away and triggers rapid tripping."
@@ -216,10 +216,10 @@
       "id": "q3",
       "question": "Why is assuming the neutral conductor is harmless a dangerous mistake?",
       "options": [
-        "Neutral turns directly into protective earth whenever wall switches drop off",
-        "Neutral stops working entirely inside rooms fitted with two-way light switches",
-        "Neutral carries normal return current and can become live under wiring faults",
-        "Neutral is only insulated lightly because voltage never passes back along it"
+        "Neutral is really the wire that brings power in, and live only returns it",
+        "Neutral holds a stored charge for several minutes after a switch goes off",
+        "Neutral carries return current and can become live under wiring faults",
+        "Neutral carries double the voltage of live whenever heavy loads are running"
       ],
       "answer": 2,
       "explanation": "Neutral completes the live working circuit and can carry dangerous voltage if a fault, reversed polarity, or open connection exists."
@@ -240,10 +240,10 @@
       "id": "q5",
       "question": "Why should you never plug a metal-cased washing machine into an ungrounded two-pin adapter?",
       "options": [
-        "The adapter may slightly dim nearby kitchen lights during spin cycles",
-        "Two-pin adapters only handle dry items running off low-voltage bricks",
-        "Removing the earth path can leave the metal casing live during a fault",
-        "The plug pins loosen inside older sockets causing harmless mild clicks"
+        "The adapter cannot carry a washer's current, but earthing itself does not matter",
+        "Without earth the drum motor runs slower and wears out much sooner",
+        "Without the earth path, a fault can leave the metal casing live to touch",
+        "Using any adapter stops the RCD from protecting the rest of the house"
       ],
       "answer": 2,
       "explanation": "Without protective earth, an internal fault touching the metal body can energise the cabinet until a person completes the shock path."

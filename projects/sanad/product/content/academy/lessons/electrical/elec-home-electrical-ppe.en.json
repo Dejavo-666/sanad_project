@@ -165,10 +165,10 @@
       "id": "q1",
       "question": "Why should you remove metal rings and wristwatches before checking appliances or battery trays?",
       "options": [
-        "Metal jewellery weakens the plastic casing on plugs",
-        "Bare metal bridges contacts and heats fast or widens shock paths",
-        "Watches stop wall switches from latching off cleanly during normal checks",
-        "Metal straps draw static charges that routinely trip the main house breaker"
+        "Jewellery only matters near water; on a dry floor it makes no difference",
+        "Metal can bridge contacts and heat up fast, and it adds a path for a shock",
+        "Rings can catch on cords, and that snagging is the only reason to remove them",
+        "Gold and silver do not conduct electricity, so only steel watches matter"
       ],
       "answer": 1,
       "explanation": "Even low-voltage battery terminals can overheat a metal ring instantly if bridged, and jewellery worsens shock contact paths."
@@ -177,10 +177,10 @@
       "id": "q2",
       "question": "Which statement about ordinary household rubber dishwashing gloves is accurate?",
       "options": [
-        "They match tested electrician gloves while dry",
-        "They work safely on damaged power cords when wearing two pairs together",
-        "They are reliable for handling bare wall wires once room lights are off",
-        "They are not voltage-rated and offer no safe protection on live parts"
+        "They match tested electrician gloves as long as they are completely dry",
+        "They work safely on damaged power cords when you wear two pairs together",
+        "They protect well enough for a quick touch on a cord that might be live",
+        "They are not voltage-rated and give no safe protection on live parts"
       ],
       "answer": 3,
       "explanation": "Household gloves are thin, untested against electrical voltage, and prone to tiny tears that offer no protection against shock."
@@ -189,10 +189,10 @@
       "id": "q3",
       "question": "Why should beginners avoid relying on a cheap pocket non-contact voltage pen to prove a wire is dead?",
       "options": [
-        "It can miss live wires through weak batteries or shielded cables",
-        "It reads accurately only when pressed bare against copper tips",
-        "It needs two-way lighting switched on to light its indicator",
-        "It shows a glow solely inside high-load appliance wall sockets"
+        "It can miss a live wire if its battery is weak or the cable is shielded",
+        "It is made for outdoor cables and does not read indoor wiring at all",
+        "It can give you a shock itself if its tip touches a live conductor",
+        "It works only on wall sockets, never on light switches or cables"
       ],
       "answer": 0,
       "explanation": "Simple voltage pens can give false negative indications due to flat batteries, shielding, or stray conditions, so they never prove isolation."
@@ -201,10 +201,10 @@
       "id": "q4",
       "question": "How do you best prevent surprise re-energising while checking a plug-in appliance in a shared home?",
       "options": [
-        "Hide the pulled plug beneath a cabinet towel",
-        "Switch the appliance front button off while keeping its plug in the socket",
-        "Keep the pulled plug in plain sight and warn adults not to touch it",
-        "Tape the outer breaker panel door shut so nobody can see the switches inside"
+        "Tell one person and trust them to pass the message on to everyone else",
+        "Switch the appliance off at its front button while its plug stays in the socket",
+        "Keep the pulled plug in plain sight and warn the adults not to touch it",
+        "Tape the breaker panel door shut so nobody can switch anything back on"
       ],
       "answer": 2,
       "explanation": "Visible disconnection combined with a clear spoken warning stops others from plugging items back in by mistake, without blocking emergency access."
@@ -213,10 +213,10 @@
       "id": "q5",
       "question": "A hardware store sells screwdrivers with thick plastic handles. What does that mean for a beginner?",
       "options": [
-        "Fixed wall sockets become safe to adjust while the circuit breaker stays on",
-        "Thick handles replace dry closed-toe shoes",
-        "Ordinary metal hand tools gain matching protection if wrapped tightly in tape",
-        "Insulated tools still belong to licensed pros trained in isolation"
+        "Fixed wall sockets become safe to adjust while the breaker stays on",
+        "Any screwdriver with a plastic handle is rated for live electrical work",
+        "Ordinary tools give the same protection if their shafts are taped tightly",
+        "Insulated tools still belong to licensed pros trained in safe isolation"
       ],
       "answer": 3,
       "explanation": "Proper insulated tools are part of professional training and formal isolation procedures, never a shortcut for beginners to enter live enclosures."

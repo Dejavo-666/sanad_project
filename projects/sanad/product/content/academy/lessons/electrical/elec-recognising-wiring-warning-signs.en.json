@@ -10,7 +10,7 @@
     {
       "type": "text",
       "heading": "Four early warning groups hidden in everyday rooms",
-      "body": "Organise what your senses notice into four simple clues. Sight spots flickering across several lights at once, lamps dimming briefly whenever a kettle or fridge starts, yellowish-brown scorch shadows on white faceplates, warped plastic, or paint flaking above switches. Touch—strictly on intact outer dry faces only, never near scorched damage—notices unexpected warmth across a switch cover or socket plate.\n\nHearing catches soft sizzling, intermittent crackling, popping inside walls, or persistent electrical buzzing behind a switch even when the connected load stays quiet. Smell detects a sharp hot-plastic aroma, acrid scorched varnish, or the classic fishy smell produced as phenolic switch plastics break down under sustained overheating. Any one of these symptoms warrants pausing use of that circuit or outlet and calling a licensed electrician."
+      "body": "Organise what your senses notice into four simple clues. Sight spots flickering across several lights at once, lamps dimming briefly whenever a kettle or fridge starts, yellowish-brown scorch shadows on white faceplates, warped plastic, or paint flaking above switches. Touch—only a brief check with the back of your hand on an intact, dry faceplate, never near scorched damage—notices unexpected warmth; once a cover feels warm in normal use, stop touching it and stop using it.\n\nHearing catches soft sizzling, intermittent crackling, popping inside walls, or persistent electrical buzzing behind a switch even when the connected load stays quiet. Smell detects a sharp hot-plastic aroma, acrid scorched varnish, or the classic fishy smell produced as phenolic switch plastics break down under sustained overheating. Any one of these symptoms warrants pausing use of that circuit or outlet and calling a licensed electrician."
     },
     {
       "type": "diagram",
@@ -184,10 +184,10 @@
       "id": "q1",
       "question": "What does a sudden fishy odour coming from a wall switch or socket plate commonly warn about?",
       "options": [
-        "Damp wall plaster releasing odour during humid evening shifts",
-        "Mild static discharging softly behind an LED dimmer control",
+        "Damp wall plaster releasing an odour during humid evenings",
+        "A drain or dead-mouse smell that only seems to come from the socket",
         "Overheating switch or socket plastic breaking down from heat",
-        "Household cleaning spray evaporating inside socket shutters"
+        "Household cleaning spray evaporating inside the socket shutters"
       ],
       "answer": 2,
       "explanation": "Older and moulded electrical plastics emit a distinctive fishy smell when loose connections or overloads overheat them."
@@ -197,9 +197,9 @@
       "question": "Which habit helps a licensed electrician most when a lighting flicker comes and goes unpredictably?",
       "options": [
         "Logging time, room, active heavy loads, weather, and affected lamps",
-        "Painting over faint brown edges so fresh soot stands out later",
-        "Wiping socket covers clean right before the scheduled visit arrives",
-        "Guessing the exact broken internal wire colour before calling ahead"
+        "Switching the circuit on and off quickly so the flicker shows itself",
+        "Wiping the socket covers clean right before the visit so they look new",
+        "Guessing the colour of the broken inner wire before calling ahead"
       ],
       "answer": 0,
       "explanation": "Intermittent faults often vanish during visits; factual timelines noting load, weather, and room narrow the fault fast."
@@ -220,10 +220,10 @@
       "id": "q4",
       "question": "Why should you leave faint soot marks untouched on a discoloured wall outlet before an electrician arrives?",
       "options": [
-        "Cleaning soot can smear moisture deeper into the plaster wall",
-        "Marks preserve evidence showing where heat and arcing formed",
-        "Rubbing white plastic weakens internal spring contact tension",
-        "Soot layers reduce heat transfer across the outlet faceplate"
+        "Soot is harmless dust, so wiping it off only wastes your time",
+        "The marks preserve evidence showing where heat and arcing formed",
+        "Cleaning products could react with the soot and start a fire",
+        "The electrician's visit costs less if the marks are left in place"
       ],
       "answer": 1,
       "explanation": "Preserving heat staining lets the electrician spot exactly which slot or terminal overheated during inspection."
@@ -233,9 +233,9 @@
       "question": "Why does noting whether lights dim in one room or across the whole house matter in a symptom log?",
       "options": [
         "It helps separate a local loose fitting from a wider supply fault",
-        "It reveals whether dimmable bulbs were mixed across light groups",
-        "It confirms the single room holds a separate earth-leakage device",
-        "It measures how much power each room draws on peak evenings"
+        "It shows whether dimmable bulbs were mixed across light groups",
+        "It tells you which bulbs to replace before the electrician arrives",
+        "It measures how much power each room draws on busy evenings"
       ],
       "answer": 0,
       "explanation": "Single-lamp flicker points toward that fitting or switch, whereas house-wide dipping suggests larger circuit or supply issues."

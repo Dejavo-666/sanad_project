@@ -206,10 +206,10 @@
       "id": "q1",
       "question": "Why should a coiled extension drum be fully unwound before supplying a heavy appliance?",
       "options": [
-        "Wound cable draws extra starting surge like a large motor load",
-        "Coiled cable keeps the strip switch from tripping during overload",
-        "Stacked cable turns trap heat inside and melt the insulation jacket",
-        "Unwinding the drum keeps the moulded plug pins from slipping loose"
+        "Unwinding only gives the lead enough reach so the cord is not stretched tight",
+        "A wound reel collects moisture between its turns, so it must dry in the air",
+        "Stacked cable turns trap heat that can soften or melt the insulation",
+        "Only cheap reels heat up when wound; a heavy-duty reel can stay coiled"
       ],
       "answer": 2,
       "explanation": "A tightly wound cable reel traps heat between layers of insulated wire, raising the temperature enough to soften or melt insulation."
@@ -230,10 +230,10 @@
       "id": "q3",
       "question": "What happens when you plug one power strip into another strip in the same room?",
       "options": [
-        "Each strip protects the other so overload tripping drops sharply",
-        "The second strip splits the total load safely back to the wall",
-        "Heat shifts away from the first wall socket toward the far plug",
-        "Combined load and extra joints build heat up at the first strip"
+        "The second strip only adds sockets, so the load on the wall outlet stays the same",
+        "The surge protection of both strips adds up, so the devices are better protected",
+        "Only the second strip warms up, because it is the one feeding the appliances",
+        "All the load passes through the first strip, and the extra joints add heat"
       ],
       "answer": 3,
       "explanation": "Daisy-chaining passes every downstream appliance load through the first strip and wall outlet while adding loose contact points."
@@ -243,9 +243,9 @@
       "question": "A plug sags slightly inside a wall outlet and the faceplate feels noticeably warm. What does that indicate?",
       "options": [
         "Normal mild warmth expected whenever a wall outlet runs in hot weather",
-        "A loose internal contact raising heat that needs a licensed electrician",
-        "An appliance cord that simply needs stronger adhesive tape near the plug",
-        "A breaker panel switch that has moved slightly off inside the outer door"
+        "Worn socket contacts are making heat; stop using it and call a licensed electrician",
+        "The plug pins only need squeezing slightly apart so they grip the socket tighter",
+        "The appliance is faulty, so the same socket is still fine for other plugs"
       ],
       "answer": 1,
       "explanation": "Loose fit and noticeable warmth point to worn socket contacts generating dangerous heat inside the outlet, requiring professional assessment."
@@ -254,10 +254,10 @@
       "id": "q5",
       "question": "Why should flexible cords never be hidden underneath a thick rug or heavy sofa leg?",
       "options": [
-        "Hidden crushing pressure damages insulation and traps heat away",
-        "Thick rug fibres restrict cooling air around the far plug pins",
-        "Rugs build harmless static charges along the outer rubber jacket",
-        "Covered cords keep moisture locked around undamaged plug blades"
+        "Feet and furniture crush the insulation unseen, and the rug traps the heat",
+        "Only because people can trip over the bump the cord makes in the rug",
+        "A cord under a rug draws more electricity and so raises the power bill",
+        "The rug stops the breaker from sensing when the cord is overloaded"
       ],
       "answer": 0,
       "explanation": "Crushing wear and trapped heat break down cord insulation silently while hiding damage until overheating or arcing begins."

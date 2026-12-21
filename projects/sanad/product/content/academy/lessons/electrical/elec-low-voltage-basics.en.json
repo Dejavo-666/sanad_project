@@ -77,7 +77,7 @@
     {
       "type": "text",
       "heading": "Battery short-circuit heat and damaged adapter warnings",
-      "body": "Low voltage does not mean low energy. Rechargeable lithium-ion packs inside cordless tools, power banks, laptops, and scooters—as well as ordinary nine-block batteries tossed loose into a drawer—hold enough stored chemical energy to heat metal instantly if coins, keys, or foil bridge their positive and negative contacts. A shorted battery can turn blistering hot, vent toxic smoke, or ignite nearby bedding.\n\nInspect chargers and battery packs regularly from the outside. Warning signs include swollen or bulging phone or power-bank cases, a sharp sweet chemical smell, hissing sounds, adapters too hot to hold comfortably, buzzing or high-pitched whining plugs, cracked shells showing inner circuit boards, or frayed output cords near the moulded strain collar. Unplug and stop using any damaged charger immediately, keep batteries away from pillows and exits while charging, and recycle swollen or damaged packs following local hazardous-waste guidance."
+      "body": "Low voltage does not mean low energy. Rechargeable lithium-ion packs inside cordless tools, power banks, laptops, and scooters—as well as ordinary block-shaped batteries tossed loose into a drawer—hold enough stored chemical energy to heat metal instantly if coins, keys, or foil bridge their positive and negative contacts. A shorted battery can turn blistering hot, vent toxic smoke, or ignite nearby bedding.\n\nInspect chargers and battery packs regularly from the outside. Warning signs include swollen or bulging phone or power-bank cases, a sharp sweet chemical smell, hissing sounds, adapters too hot to hold comfortably, buzzing or high-pitched whining plugs, cracked shells showing inner circuit boards, or frayed output cords near the moulded strain collar. Unplug and stop using any damaged charger immediately, keep batteries away from pillows and exits while charging, and recycle swollen or damaged packs following local hazardous-waste guidance."
     },
     {
       "type": "order",
@@ -185,9 +185,9 @@
       "id": "q1",
       "question": "What separates a damaged unapproved phone charger from a legitimate approved adapter?",
       "options": [
-        "Approved adapters shut down charging whenever wall outlets feel warm",
+        "Approved adapters are bigger only because they charge the phone faster",
         "Knock-off adapters simply charge phones slower than maker originals",
-        "Approved bricks use thicker plastic shells solely to prevent scratches",
+        "Nothing important, since every charger puts out the same safe voltage",
         "Poor internal barriers in knock-offs can let mains reach the user cord"
       ],
       "answer": 3,
@@ -197,10 +197,10 @@
       "id": "q2",
       "question": "Why should loose spare batteries never sit mixed inside a pocket or drawer beside coins and keys?",
       "options": [
-        "Metal objects drain charge slowly with zero risk of external heat",
-        "Keys wear thin the outer wrapper ink without causing sparks",
+        "Metal objects drain the charge slowly, with no risk of any heat",
+        "Keys can only scratch the wrapper, which is a cosmetic problem",
         "Metal bridging both terminals causes sudden heat or fire",
-        "Coins stop fresh alkaline batteries from holding full voltage later"
+        "Coins stop fresh batteries from holding their full voltage later"
       ],
       "answer": 2,
       "explanation": "Conductive coins or keys can bridge battery terminals directly, heating the metal and battery body dangerously fast."
@@ -211,8 +211,8 @@
       "options": [
         "Drain it flat slowly under a cool towel before checking its size again",
         "Stop using it straight away and take it to a hazardous battery drop-off",
-        "Press the bulge gently flat between books so the casing closes neatly",
-        "Keep charging it outdoors only in dry afternoon shade beside a wall"
+        "Press the bulge flat under something heavy so the case closes again",
+        "Keep charging it, but only outdoors in dry shade beside a wall"
       ],
       "answer": 1,
       "explanation": "Swelling shows internal chemical failure and trapped gas inside the lithium cell; stop using it immediately and recycle safely."
@@ -222,9 +222,9 @@
       "question": "Why should laptops and cordless-tool chargers sit on hard uncovered tables rather than beds or sofa cushions?",
       "options": [
         "Soft fabrics trap heat and turn minor faults into fires",
-        "Hard wooden tables cool batteries faster than open bedside shelves",
-        "Cushions bend charging plugs gently with no effect on brick warmth",
-        "Bed sheets attract static dust around unused output charging ports"
+        "Beds are fine as long as the charger is the maker's original one",
+        "Soft surfaces only scratch the device; heat is not a concern",
+        "Charging on a bed drains the battery faster and shortens its life"
       ],
       "answer": 0,
       "explanation": "Chargers and batteries shed heat during charging; soft bedding insulates that heat and catches fire easily if a cell fails."
@@ -233,10 +233,10 @@
       "id": "q5",
       "question": "Which part of a laptop power adapter still carries full dangerous household mains voltage?",
       "options": [
-        "Only the small barrel tip sliding gently into the laptop side port",
+        "Only the small barrel tip that slides into the side of the laptop",
         "The wall plug pins and thick input cord running into the brick body",
-        "The cool slim low-voltage lead running between brick and laptop base",
-        "The outer plastic carrying strap looped neatly around the flat lead"
+        "The cool slim low-voltage lead running between brick and laptop",
+        "Every part of it, including the slim lead that goes to the laptop"
       ],
       "answer": 1,
       "explanation": "The input pins and thick mains cord connect directly to household supply voltage, even though the output side stays isolated."

@@ -190,8 +190,8 @@
       "question": "Why does a newly fitted LED bulb often buzz and pulse rapidly when controlled by an older rotary wall dimmer?",
       "options": [
         "High-brightness LEDs overload ordinary household lighting wires",
-        "Short LED lamp bases struggle to grip deep dimmer socket springs",
-        "Older warm shades trap heat enough to pulse the bulb immediately",
+        "The new bulb is faulty and should be swapped for another of the same type",
+        "LEDs always buzz a little on dimmers, so it is normal and harmless",
         "The dimmer lacks LED compatibility or the bulb is non-dimmable"
       ],
       "answer": 3,
@@ -203,7 +203,7 @@
       "options": [
         "One table lamp blinking slightly when turned low on a plug-in dial",
         "Lights across several rooms dimming alongside crackling wall switches",
-        "A boxed spare bulb lacking a faint yellow tint label on its carton",
+        "A new LED taking a second to light up after the switch is pressed",
         "One enclosed dome lamp fading slowly after years of steady evening use"
       ],
       "answer": 1,
@@ -211,7 +211,7 @@
     },
     {
       "id": "q3",
-      "question": "What usually causes LED 'ghosting'—a very faint glow remaining after a wall light switch is turned off?",
+      "question": "What usually causes LED 'ghosting', a very faint glow that stays on all night after a wall light switch is turned off?",
       "options": [
         "Small stray leakage from lit switch indicators or nearby wires",
         "Residual phosphor glow lasting inside matte bulbs after power off",
@@ -226,9 +226,9 @@
       "question": "A single bulb keeps flickering inside a non-dimmed hallway ceiling dome even after fitting a fresh matched bulb. What next?",
       "options": [
         "Try fitting a hotter filament bulb well above the shade sticker limit",
-        "Keep tapping the dome cover gently until the flicker stops for good",
+        "Try different brands of LED bulb until one finally stops flickering",
         "Switch that circuit off and ask a licensed pro to inspect the holder",
-        "Tape the light switch upward so fewer cycles wear out the LED driver"
+        "Leave it, since one flickering bulb is never a safety concern"
       ],
       "answer": 2,
       "explanation": "Persistent flicker with a fresh rated bulb in a plain fixture points to a loose holder or wiring joint needing professional repair."
@@ -237,10 +237,10 @@
       "id": "q5",
       "question": "Why does an LED bulb placed inside a tightly sealed glass bowl often start blinking before stopping permanently?",
       "options": [
-        "Closed glass shades reflect excess light back onto LED sensors",
+        "The bowl blocks some light, so the bulb pulses to make up for it",
         "Trapped heat stresses the internal driver if not enclosed-rated",
-        "Sealed bowls trap gentle moisture that dims the outer lens fast",
-        "Tight domes put pressure on screw bases as bulbs expand softly"
+        "Sealed bowls trap gentle moisture that fogs the outer lens fast",
+        "The sealed bowl stops fresh air reaching the bulb, which LEDs need"
       ],
       "answer": 1,
       "explanation": "Heat buildup inside sealed shades degrades the bulb's electronic driver early unless the lamp is rated for enclosed fixtures."

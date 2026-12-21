@@ -154,10 +154,10 @@
       "id": "q1",
       "question": "A wireless plug-in doorbell stops ringing indoors after fresh batteries go into the outdoor button. What is worth checking?",
       "options": [
-        "Flipping the main residual current device off and on three times",
-        "Opening the hallway wall plate to examine the hidden transformer",
-        "Spraying contact cleaner straight across the outdoor push button",
-        "Re-pairing per the leaflet and checking socket power or thick walls"
+        "Buy a stronger battery, since a fresh one of the same type is too weak",
+        "Move the button indoors, because wireless bells do not work outdoors",
+        "Spray contact cleaner straight across the outdoor push button",
+        "Re-pairing per the leaflet, and the chime's socket power or thick walls"
       ],
       "answer": 3,
       "explanation": "Wireless kits sometimes lose pairing after battery swaps, or lose signal behind metal doors and thick concrete walls."
@@ -167,9 +167,9 @@
       "question": "Why does checking whether neighbours also lost their intercom save time when calling a technician?",
       "options": [
         "A shared outage points to the central supply or common riser trunk",
-        "Shared building calls usually require pressing the lock button longer",
-        "Another flat mute switch can silence your hallway speaker briefly",
-        "Neighbours share the same wireless button battery inside your entry"
+        "The technician will only come out if at least two flats report it",
+        "If neighbours are fine, your handset just needs a firm knock to reset",
+        "If neighbours lost it too, the fault will clear by itself within a day"
       ],
       "answer": 0,
       "explanation": "If several flats fail together, the fault almost certainly lives in shared building equipment rather than one handset."
@@ -178,9 +178,9 @@
       "id": "q3",
       "question": "Which harmless oversight leaves an audio intercom flat silent to downstairs visitors even with power healthy?",
       "options": [
-        "Setting the intercom ring volume down by one notch during evening",
+        "Setting the intercom ring volume down by one notch during the evening",
         "The indoor handset resting slightly ajar off its wall hook cradle",
-        "Leaving the apartment front hallway light turned off at night",
+        "A neighbour leaving the building's front door propped open",
         "Wiping the blank outer plastic monitor frame with a dry cloth"
       ],
       "answer": 1,
@@ -190,10 +190,10 @@
       "id": "q4",
       "question": "What produces a loud piercing squeal inside an intercom speaker as soon as someone presses talk?",
       "options": [
-        "A low battery inside the wireless entry push button by the door",
-        "Rainwater cooling the metal front plate of the outdoor speaker",
-        "Audio feedback looping between speaker sound and open microphone",
-        "Holding the handset cord loosely while speaking from a distance"
+        "A loose wire in the building riser sending mains hum into the speaker",
+        "Rainwater inside the outdoor panel making its microphone crackle",
+        "Audio feedback looping between the speaker and the open microphone",
+        "Standing too far from the handset, so the unit boosts your voice"
       ],
       "answer": 2,
       "explanation": "Acoustic feedback occurs when volume runs too high or speaker output loops back straight into the microphone."
@@ -202,10 +202,10 @@
       "id": "q5",
       "question": "A hallway chime on a wired doorbell begins humming non-stop and feels warm though nobody stands outside. What next?",
       "options": [
-        "Press the outdoor button rapidly twenty times to cool the coil down",
+        "Press the outdoor button firmly a few times to free it, then wait",
         "Isolate a safely labelled bell circuit and call a licensed pro now",
-        "Turn the intercom handset volume dial fully down to quiet the wall",
-        "Remove the chime lid quickly to check loose copper wire splices"
+        "Unplug the nearest hallway socket to cut the chime's power",
+        "Remove the chime lid quickly to check for loose copper wire splices"
       ],
       "answer": 1,
       "explanation": "A continuously humming, warm wired chime signals a stuck button or failing transformer requiring shutdown and professional repair."

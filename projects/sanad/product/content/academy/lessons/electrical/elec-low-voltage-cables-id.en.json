@@ -168,12 +168,12 @@
   "quiz": [
     {
       "id": "q1",
-      "question": "Which cable uses a stiffer round jacket, braided metal shield, and round cylindrical plug for TV signals?",
+      "question": "Which cable has a stiff round jacket, a braided metal shield and a round screw-on or push-on connector?",
       "options": [
-        "Coaxial cable designed to carry television aerial or satellite signals",
-        "Flat twin lighting flex meant strictly for portable bedside lamps",
-        "Thin intercom bell wire feeding low-voltage push buttons outdoors",
-        "Clear-ended Ethernet cable connecting home routers to laptops"
+        "Coaxial cable, used for the television aerial or satellite dish",
+        "Mains flex for a lamp, which is shielded to stop interference",
+        "Ethernet cable, which is shielded and screws into the router",
+        "Telephone cable, which screws into the wall phone socket"
       ],
       "answer": 0,
       "explanation": "Coaxial cables pair a stiff central core with a braided shield and round screw or push connectors for television signals."
@@ -182,10 +182,10 @@
       "id": "q2",
       "question": "Why should Ethernet and intercom cables be kept spaced away from mains power leads?",
       "options": [
-        "Parallel mains leads drain power slowly out of connected routers",
-        "Separation cuts shock transfer risk and mains hum interference",
-        "Warm mains jackets make thin network plugs brittle right away",
-        "Close data cords lower insulation strength on thick power leads"
+        "Data cables carry their own voltage that can overload a power strip",
+        "Separation cuts the risk of shock transfer and mains hum interference",
+        "It only makes the different cables easier to tell apart when tidying",
+        "A power cord lying nearby makes a network cable run hot and melt"
       ],
       "answer": 1,
       "explanation": "Keeping signal cables apart from mains leads protects against accidental voltage transfer and reduces humming or data noise."
@@ -204,12 +204,12 @@
     },
     {
       "id": "q4",
-      "question": "Which visual feature best separates a standard Ethernet network cord from mains power flex?",
+      "question": "Which feature tells you that a cord is an Ethernet network cable?",
       "options": [
-        "Thick flat sheathing terminating inside a fused three-pin wall plug",
-        "Rigid round copper shielding ending in a threaded metal barrel plug",
-        "Clear rectangular clip-in connector over twisted internal fine pairs",
-        "Heavy braided cloth cord tied around a heated iron strain-relief collar"
+        "A thick jacket ending in a moulded plug with two or three pins",
+        "A stiff round cable ending in a threaded metal barrel connector",
+        "A clear rectangular clip-in plug over fine twisted wire pairs",
+        "A thin flat white cable stapled along the skirting to a small button"
       ],
       "answer": 2,
       "explanation": "Ethernet leads are recognised quickly by their clear rectangular snap-in RJ45 clip plug over fine twisted data pairs."
@@ -218,10 +218,10 @@
       "id": "q5",
       "question": "What happens if stiff TV coaxial cable is forced into a sharp right-angle bend behind a heavy cabinet?",
       "options": [
-        "Sharp bends raise outer jacket heat inside nearby wall conduits",
-        "Crushing the inner core and shield weakens TV signal reception",
-        "Tight corners slowly pull the metal plug loose from TV inputs",
-        "Kinked coax stops aerial dishes outside from sensing daylight"
+        "The cable picks up mains hum from the cabinet and shows bars on screen",
+        "The inner core and shield get crushed, weakening the TV signal",
+        "Nothing, because coax is solid enough to bend any way you like",
+        "The bend makes the cable carry a higher voltage at the TV end"
       ],
       "answer": 1,
       "explanation": "Coaxial cables depend on uniform spacing between core and shield; sharp kinks deform them and degrade picture quality."

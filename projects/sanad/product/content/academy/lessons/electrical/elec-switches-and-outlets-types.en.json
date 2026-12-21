@@ -180,10 +180,10 @@
       "id": "q1",
       "question": "Why does the lever position of a hallway two-way switch not reliably show whether a light circuit is off?",
       "options": [
-        "Two-way rockers reset softly to the centre whenever a bulb burns out",
-        "Either switch end toggles the same lamp, so up or down changes meaning",
-        "Stairwell switches leave earth conductors floating while bulbs stay dark",
-        "Both switches stay permanently live only when dimmers share the room"
+        "Two-way switches only work when both levers point the same way",
+        "Either switch toggles the same lamp, so up or down changes meaning",
+        "The upper switch is the master, so only its lever shows the true state",
+        "The lever springs back to the middle after each press, so it shows nothing"
       ],
       "answer": 1,
       "explanation": "Because either paired switch flips the circuit state, neither up nor down consistently indicates on, off, or safe isolation."
@@ -193,9 +193,9 @@
       "question": "What is the purpose of internal safety shutters sitting behind modern wall socket holes?",
       "options": [
         "They block stray objects until a matching plug presses in squarely",
-        "They absorb excess voltage surges arriving from nearby lightning strikes",
-        "They grip wet plugs tighter so steam cannot condense inside the pins",
-        "They cut power automatically whenever a plug stays warm for too long"
+        "They absorb voltage surges arriving from nearby lightning strikes",
+        "They hold the plug in so it cannot be pulled out by its cord",
+        "They cut the power by themselves whenever a plug stays warm too long"
       ],
       "answer": 0,
       "explanation": "Shutters act as a mechanical shield keeping live contacts covered unless a correctly shaped plug opens them evenly."
@@ -204,10 +204,10 @@
       "id": "q3",
       "question": "Why are compact plastic travel adapters unsuitable as permanent fittings for a kitchen kettle or heater?",
       "options": [
-        "They dim nearby room lights gently when heavy kettles start",
-        "They block neutral continuity inside modern three-pin sockets",
-        "They put extra weight stress on flexible cord jackets outside",
-        "They often lose earth contact, tight grip, and load capacity"
+        "They wear out the kettle's heating element faster than a socket would",
+        "They change the voltage to suit the kettle, which overheats it",
+        "Their weight strains the cord jacket where it leaves the plug",
+        "They often lack earth contact, a firm grip, and the needed load rating"
       ],
       "answer": 3,
       "explanation": "Many travel adapters lack full load ratings, firm spring grip, or reliable earthing continuity needed for heavy heat appliances."
@@ -216,10 +216,10 @@
       "id": "q4",
       "question": "A wall socket faceplate shifts slightly whenever you pull out a vacuum plug, though no scorch marks show. Why act?",
       "options": [
-        "A loose plate improves airflow so internal springs cool down more evenly",
-        "Shifting covers simply indicate normal plaster drying in newer houses",
+        "It does not matter while there are no scorch marks on the faceplate",
+        "A little movement is normal in newer houses while the plaster settles",
         "Movement stresses fixed connections behind the wall and risks arcing",
-        "Wobbling outlets only need household glue placed along the plastic edge"
+        "It only needs its screws tightened firmly with a kitchen knife"
       ],
       "answer": 2,
       "explanation": "Ongoing movement loosens terminal screws inside the wall box over time, raising heat and arcing risk until professionally secured."
@@ -228,13 +228,13 @@
       "id": "q5",
       "question": "How do you normally spot a local appliance isolator switch beside an oven, cooker, or water heater?",
       "options": [
-        "It uses a tiny recessed button hidden quietly inside the hinged lid",
-        "It is wider and heavier, often carrying a small red indicator window",
-        "It mounts loosely beside floor skirting boards away from wet zones",
-        "It rotates smoothly like a dimmer knob controlling water temperature"
+        "It looks exactly like a light switch, so you can only tell by trying it",
+        "It is wider and sturdier, often with a small indicator light or window",
+        "It is always fitted inside the appliance, behind its front panel",
+        "It is a round dial, like a dimmer, that sets the water temperature"
       ],
       "answer": 1,
-      "explanation": "Local isolators for fixed heavy appliances are typically built wider and sturdier, often with a visible indicator window."
+      "explanation": "Local isolators for fixed heavy appliances are typically built wider and sturdier, often with a small indicator light or window."
     }
   ]
 }

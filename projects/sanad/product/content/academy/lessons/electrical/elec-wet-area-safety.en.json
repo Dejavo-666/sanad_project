@@ -10,7 +10,7 @@
     {
       "type": "text",
       "heading": "Why wet spaces multiply electrical shock danger",
-      "body": "Dry skin adds a modest barrier against electric current, slowing how quickly current crosses the body. Water, sweat, soap film, condensation, and damp concrete strip that barrier away almost completely. Standing barefoot on a wet bathroom floor or touching a metal sink tap creates a direct low-resistance route straight toward earth.\n\nSteam also settles silently inside unsealed switches, lamp shades, and fan grilles even when water never sprays directly onto the wall. In kitchens, spilled liquids run underneath kettles, power strips, and coffee makers, bridging hidden contacts. Outdoors, morning dew, hose spray, and soil dampness turn garden sockets, pump leads, and decorative string lights into high-risk items unless they are specifically rated and protected for outdoor weather."
+      "body": "Dry skin adds a modest barrier against electric current, limiting how much current can cross the body. Water, sweat, soap film, condensation, and damp concrete strip that barrier away almost completely. Standing barefoot on a wet bathroom floor or touching a metal sink tap creates a direct low-resistance route straight toward earth.\n\nSteam also settles silently inside unsealed switches, lamp shades, and fan grilles even when water never sprays directly onto the wall. In kitchens, spilled liquids run underneath kettles, power strips, and coffee makers, bridging hidden contacts. Outdoors, morning dew, hose spray, and soil dampness turn garden sockets, pump leads, and decorative string lights into high-risk items unless they are specifically rated and protected for outdoor weather."
     },
     {
       "type": "warning",
@@ -64,7 +64,7 @@
     },
     {
       "type": "diagram",
-      "heading": "Three layers of protection in damp and outdoor areas",
+      "heading": "Four layers of protection in damp and outdoor areas",
       "spec": {
         "type": "section",
         "direction": "top_to_bottom",
@@ -159,10 +159,10 @@
       "id": "q1",
       "question": "Why are bathrooms and wet patios treated much more strictly than dry bedrooms in electrical safety rules?",
       "options": [
-        "Humid air makes ordinary wall switches stick mechanically inside boxes",
-        "Bright outdoor daylight makes warning scorch marks harder to see clearly",
+        "Steam makes the wiring carry a higher voltage in wet rooms",
+        "The rules exist mainly to stop appliances rusting in damp air",
         "Moisture lowers skin resistance and helps dangerous current cross the body",
-        "Cool tile floors raise the circuit breaker trip threshold during normal use"
+        "Bathrooms have no earth wire, so faults there cannot trip the breaker"
       ],
       "answer": 2,
       "explanation": "Wet skin and damp floors create a much easier path for electric current to travel through the body during any fault."
@@ -173,8 +173,8 @@
       "options": [
         "Normal cooling occurs whenever warm bulbs switch off after sunset outside",
         "The weather seal has failed, letting moisture reach parts needing a pro",
-        "The bulb requires a higher-watt glass dome to boil droplets away cleanly",
-        "The outdoor socket switch needs stronger pressure when turned back on"
+        "The light just needs a hotter bulb so the droplets dry off by themselves",
+        "The mist is harmless as long as the light still switches on and off normally"
       ],
       "answer": 1,
       "explanation": "Condensation inside an outdoor lens signals a failing gasket or crack allowing humid air and water near electrical parts."
@@ -195,10 +195,10 @@
       "id": "q4",
       "question": "Why should an ordinary indoor extension lead never run through a window to power a garden pump?",
       "options": [
-        "Outdoor gardens use different plug shapes that loosen indoor pins",
-        "Window frames compress cords until breaker switches click slowly",
-        "Bright sun softens white plug faces without hurting outer jackets",
-        "Indoor jackets lack weather seals and crack under sun or damp"
+        "Pumps need a higher voltage than an indoor lead is able to supply",
+        "The window pinching the cord is the only real risk of doing this",
+        "Indoor leads are too short, so the pump would run underpowered",
+        "Indoor leads have no weather seals and crack under sun or damp"
       ],
       "answer": 3,
       "explanation": "Indoor strips and cords are unsealed against rain, wet soil, and UV wear, creating severe shock and short-circuit danger outdoors."

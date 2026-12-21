@@ -71,7 +71,7 @@
     {
       "type": "text",
       "heading": "Bearing wear, stalling, and electrical smells: immediate stop signs",
-      "body": "Listen carefully to sound changes. A rhythmic dry squeal, metallic scraping, or gravelly rattling means worn motor bearings or rubbing blades inside the housing. Left running, dry bearings drag speed down until the motor overheats and seizes. Likewise, a sudden loud electrical hum paired with very slow startup, dimming ceiling lights, or completely frozen blades indicates a failing start capacitor, shorted winding, or jammed rotor.\n\nA warm varnish, acrid plastic, or faint fishy odour near any fan or wall speed regulator—even with zero smoke—is an urgent stop sign. Do not spray penetrating oil into sealed fan motors or push blades with sticks to coax them spinning. Switch the fan completely off, turn off its labelled circuit from outside the closed panel if heat or smell persists, and call a licensed electrician."
+      "body": "Listen carefully to sound changes. A rhythmic dry squeal, metallic scraping, or gravelly rattling means worn motor bearings or rubbing blades inside the housing. Left running, dry bearings drag speed down until the motor overheats and seizes. Likewise, a sudden loud electrical hum paired with very slow startup, dimming ceiling lights, or completely frozen blades indicates a failing start capacitor, shorted winding, or jammed rotor.\n\nA warm varnish, acrid plastic, or faint fishy odour near any fan or wall speed regulator—even with zero smoke—is an urgent stop sign. Do not spray penetrating oil into sealed fan motors, because the fine oil mist can catch fire on hot parts or short the live windings, and do not push blades with sticks to coax them spinning. Switch the fan completely off, turn off its labelled circuit from outside the closed panel if heat or smell persists, and call a licensed electrician."
     },
     {
       "type": "order",
@@ -179,10 +179,10 @@
       "id": "q1",
       "question": "A squealing bathroom exhaust fan grows slower and smells warm. Why is spraying oil inside the grille unsafe?",
       "options": [
-        "Household oil attracts thick dust and coats outer vent shutters",
-        "Mist oil risks fire and short circuits inside live motor parts",
-        "Oil drops stiffen plastic grilles until blades jam inside rings",
-        "Lubricant washes away the speed-regulator marking on the cover"
+        "Household oil attracts thick dust and coats the outer vent shutters",
+        "Oil mist risks fire and short circuits inside the live motor parts",
+        "Oil makes the bearings spin too fast and can throw the blades off",
+        "It is only unsafe with cooking oil, not with proper machine oil"
       ],
       "answer": 1,
       "explanation": "Flammable oil mist coating dusty electrical windings and switches creates serious fire and insulation hazards."
@@ -191,7 +191,7 @@
       "id": "q2",
       "question": "A clean ceiling fan suddenly hums loudly at full wall speed yet barely turns slowly. What is most likely?",
       "options": [
-        "Freshly dusted blades lose weight needed to sustain fast momentum",
+        "Dusting bent the blades slightly, which slows them right down",
         "Switching the seasonal reverse control cuts top speed drastically",
         "Setting the wall regulator to low briefly mimics slow motor drag",
         "A failing motor capacitor or worn bearing needs licensed repair"
@@ -203,10 +203,10 @@
       "id": "q3",
       "question": "A kitchen fan runs noiselessly with crisp air rush yet fails to hold a dry tissue against its outer face. Why?",
       "options": [
-        "A clean dry grille lets air escape faster than tissues can cling",
-        "Normal timer overrun spins blades at reduced power after switching",
-        "A blocked duct or stuck outside flap often stops exhaust airflow",
-        "An open kitchen window removes every suction pull across the hood"
+        "The fan spins backwards because its direction setting was changed",
+        "Normal timer overrun spins the blades at reduced power after switching",
+        "A blocked duct or a stuck outside flap often stops the exhaust airflow",
+        "An open kitchen window removes every bit of suction across the hood"
       ],
       "answer": 2,
       "explanation": "Spinning wheels cannot move steam if grease chokes the screen, lint blocks the duct, or the outer wall flap sticks closed."
@@ -229,8 +229,8 @@
       "options": [
         "Trapped heat inside a dusty shell can ignite surrounding lint",
         "A jammed motor forces damp steam back through the intake grille",
-        "Continuous humming slowly loosens plastic wall-fixing anchors",
-        "Blocked rotors raise running noise until nearby rooms hear hum"
+        "Continuous humming slowly loosens the plastic wall-fixing anchors",
+        "The buzzing wastes a little power, which raises the electricity bill"
       ],
       "answer": 0,
       "explanation": "Without airflow to cool the coils, a locked energised fan motor overheats rapidly right beside flammable lint and dust."

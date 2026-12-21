@@ -14,7 +14,7 @@
     },
     {
       "type": "diagram",
-      "heading": "Four zones to check along any visible cable route",
+      "heading": "Five zones to check along any visible cable route",
       "spec": {
         "type": "flow",
         "direction": "horizontal",
@@ -185,9 +185,9 @@
       "question": "Why should flexible cords never sit permanently beneath a heavy room rug or hallway carpet?",
       "options": [
         "Foot pressure crushes insulation while trapped heat builds unseen",
-        "Covered cords lose their outer ground shield through floor friction",
+        "Rugs are fine for thin cords; only thick heater cords can overheat",
         "Rug dust settles inside the plug pins and corrodes brass contacts",
-        "Hidden cords stretch longer over time and pull plugs partway free"
+        "The only problem is that the bump makes the rug wear out faster"
       ],
       "answer": 0,
       "explanation": "Hidden cords take crushing wear underfoot and trap heat with no air circulation or easy visual inspection."
@@ -198,8 +198,8 @@
       "options": [
         "The plug pins loosen inside the socket until the appliance shuts off",
         "Pressed furniture warms the cord jacket slightly with no internal harm",
-        "The plug sits more securely against dust without risking cable wear",
-        "Side pressure bends cord exits and loosens hidden wall contacts"
+        "Nothing, as long as the appliance on that plug still works normally",
+        "Side pressure bends the cord exit and loosens hidden wall contacts"
       ],
       "answer": 3,
       "explanation": "Crushing a plug sideways fractures insulation, fatigues copper strands, and slowly levers the socket faceplate loose."
@@ -209,9 +209,9 @@
       "question": "Which mounting method protects a neat low-voltage network cable running along a painted skirting board?",
       "options": [
         "Metal upholstery staples driven tightly flat across the jacket",
-        "Adhesive masking tape wound lightly along the walkway carpet",
+        "Adhesive masking tape run lightly along the walkway carpet",
         "Surface trunking or rounded clips sized loosely to the jacket",
-        "Short masonry nails angled directly between inner wire pairs"
+        "Hot glue run along the whole jacket to fix it to the skirting"
       ],
       "answer": 2,
       "explanation": "Surface trunking or rounded sized plastic clips support the jacket securely without piercing or crushing conductors."
@@ -220,10 +220,10 @@
       "id": "q4",
       "question": "Why is preserving a gentle bend radius important when routing stiff TV coax or Ethernet leads?",
       "options": [
-        "Tight folds allow outer dust to slip between the jacket seams",
-        "Sharp kinks deform inner geometry and weaken data or TV signals",
-        "Bent jackets block return power from reaching the connected screen",
-        "Tight curves warm the outer plastic until clips pop off the wall"
+        "Tight folds make the cable draw more electricity from the router",
+        "Sharp kinks deform the inner layout and weaken data or TV signals",
+        "Sharp bends only matter for mains cords, never for signal cables",
+        "Bends shorten the cable so it no longer reaches the TV socket"
       ],
       "answer": 1,
       "explanation": "Data and coax cables depend on consistent internal spacing; sharp right-angle bends deform geometry and cut performance."

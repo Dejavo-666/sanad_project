@@ -186,9 +186,9 @@
       "question": "Why should apartment residents never detach an indoor intercom station to swap in a random model bought online?",
       "options": [
         "The wall bracket screws rarely match older hallway plaster holes",
-        "The replacement chime tone sounds sharper than older flat units",
-        "A new screen usually requires its own battery backup wall plug",
-        "One wiring error can short out the shared riser for other flats"
+        "Online models are lower quality, so the picture would look worse",
+        "Only because the building owns the handset, not because of any risk",
+        "One wiring error can short out the shared riser for every other flat"
       ],
       "answer": 3,
       "explanation": "Apartment intercoms share common power and signal trunks; incompatible handsets or crossed wires can disable the whole building."
@@ -197,7 +197,7 @@
       "id": "q2",
       "question": "Which simple check should you try first if an indoor intercom handset stops ringing for visitors?",
       "options": [
-        "Confirm the handset sits on its cradle and mute is switched off",
+        "Confirm the handset sits on its cradle and that mute is switched off",
         "Unscrew the wall plate carefully to inspect the hidden terminal strip",
         "Spray contact cleaner straight through the outdoor microphone holes",
         "Flip random breakers off inside the hallway distribution panel door"
@@ -209,10 +209,10 @@
       "id": "q3",
       "question": "Which component turns mains supply power down to run the intercom handsets and door-release latch safely?",
       "options": [
-        "The curled flexible cord linking the wall cradle to the earpiece",
-        "The plastic rain hood mounted directly over the outdoor camera",
-        "The central intercom power supply tucked inside a utility cabinet",
-        "The small volume thumbwheel seated on the bottom of the monitor"
+        "The indoor handset itself, which has a small transformer inside it",
+        "The outdoor call panel, which steps power down for the whole building",
+        "The central intercom power supply tucked away inside a utility cabinet",
+        "Nothing does; intercoms run on full mains voltage all the way through"
       ],
       "answer": 2,
       "explanation": "A central mains-fed power supply converts supply power down to the low-voltage level shared by indoor units and the lock."
@@ -221,10 +221,10 @@
       "id": "q4",
       "question": "What happens if you keep holding an indoor door-release button down while the street latch sticks shut?",
       "options": [
-        "The latch simply stays open longer with no coil heating risk",
+        "The latch simply stays open longer, with no risk of the coil heating",
         "Repeated strain can overheat the electric strike coil or supply",
-        "The indoor speaker volume steps up automatically for late calls",
-        "The outdoor call panel mutes itself briefly until released"
+        "Holding it longer builds up enough power to force the latch open",
+        "Nothing at all, since low-voltage intercom parts cannot overheat"
       ],
       "answer": 1,
       "explanation": "Continuous activation keeps the door-strike coil energised and hot; report sticking doors rather than holding the button."

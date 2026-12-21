@@ -99,7 +99,7 @@
     {
       "type": "text",
       "heading": "Owner battery care versus licensed wiring work",
-      "body": "Replacing spent batteries inside a wireless push button or battery-powered chime is a straightforward homeowner task once you follow the maker's leaflet. Keep dry hands, match battery size and polarity markings carefully, avoid mixing old and fresh cells, and dispose of worn coin cells safely away from children and heat. Rechargeable smart-doorbell packs should only be charged using the approved cable or adapter listed by the manufacturer.\n\nBy contrast, hard-wired doorbell transformers, fixed cables running behind door frames, broken chimes humming continuously, and any outdoor button showing rainwater damage or melted contacts cross straight into licensed electrical territory. Remember that rainwater trapped inside an outdoor button can hold contacts closed silently, overheating a wired bell chime or transformer inside the hallway long before anyone hears a ring."
+      "body": "Replacing spent batteries inside a wireless push button or battery-powered chime is a straightforward homeowner task once you follow the maker's leaflet. Keep dry hands, match battery size and polarity markings carefully, avoid mixing old and fresh cells, and dispose of worn coin cells safely away from children and heat. A swallowed coin cell can burn a child's throat or stomach within hours, so keep spare and used cells out of reach and get urgent medical help if one may have been swallowed. A swallowed coin cell can burn a child's throat or stomach within hours, so keep spare and used cells out of reach and get urgent medical help if one may have been swallowed. Rechargeable smart-doorbell packs should only be charged using the approved cable or adapter listed by the manufacturer.\n\nBy contrast, hard-wired doorbell transformers, fixed cables running behind door frames, broken chimes humming continuously, and any outdoor button showing rainwater damage or melted contacts cross straight into licensed electrical territory. Remember that rainwater trapped inside an outdoor button can hold contacts closed silently, overheating a wired bell chime or transformer inside the hallway long before anyone hears a ring."
     },
     {
       "type": "compare",
@@ -181,10 +181,10 @@
       "id": "q1",
       "question": "Why does a hard-wired doorbell still involve mains electrical hazards even though its outdoor button stays low-voltage?",
       "options": [
-        "The outdoor button uses mains voltage during cold or wet weather",
-        "Its hidden transformer connects directly to full mains supply",
-        "A wired chime housing builds up stored charge after long ringing",
-        "Thin outdoor button wires feed straight from nearby wall sockets"
+        "The outdoor button switches over to mains voltage in cold or wet weather",
+        "Its hidden transformer connects directly to the full mains supply",
+        "The chime runs on mains, so the button wires carry mains when pressed",
+        "The thin button wires are fed straight from a nearby wall socket"
       ],
       "answer": 1,
       "explanation": "The supply side of a doorbell transformer sits on live mains wiring, keeping transformer and fixed-supply work licensed-only."
@@ -217,7 +217,7 @@
       "id": "q4",
       "question": "Which doorbell maintenance step is normally appropriate for an ordinary homeowner?",
       "options": [
-        "Swapping spent matched batteries inside a wireless button per the leaflet",
+        "Swapping spent batteries in a wireless button as the leaflet shows",
         "Tracing a silent bell transformer behind the screwed breaker panel cover",
         "Splicing thin bell cables directly inside the hallway wall junction box",
         "Testing live mains feed screws behind a high-mounted wall chime casing"
@@ -229,10 +229,10 @@
       "id": "q5",
       "question": "Where is a hard-wired home doorbell transformer most commonly fitted out of sight?",
       "options": [
-        "Built inside the weather-sealed outdoor push button housing cap",
+        "Built inside the weather-sealed outdoor push button housing",
         "Tucked directly behind the hallway light switch beside the door",
-        "Inside or beside the breaker panel, cupboard, or wall chime box",
-        "Mounted beneath the front door threshold floor plate out of view"
+        "Inside or beside the breaker panel, a cupboard, or the wall chime box",
+        "Inside the outdoor light fitting next to the front door"
       ],
       "answer": 2,
       "explanation": "Transformers typically hide near the breaker panel, in an upper utility cupboard, or inside the wired chime enclosure."
