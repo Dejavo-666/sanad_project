@@ -286,6 +286,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 25-community,1,2 (tester fix),checks,,2026-12-21 18:38 UTC,62,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,
 25-community,1,,Opus reviewer,claude-opus-5-5,2026-12-21 19:41 UTC,82,~7000000,~60000,,,Duet credit,,APPROVED,REVIEW.md,,
 25-community,2,,Opus reviewer's own fix,claude-opus-5-5,2026-12-21 21:01,,,,,,on the review's row,,"the round 1 review's own fix, recorded as this round",RUN.log,,1
+25-community,2,,Opus reviewer,claude-opus-5-5,2026-12-21 21:02 UTC,~16,~450000,~12000,,,Duet credit,,APPROVED,REVIEW.md,1,
 29-fix-library,1,,Opus reviewer,claude-opus-5-5,,~12,~250000,~6000,,,Duet credit,,CHANGES REQUIRED,REVIEW.md,~194,
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 19:47 UTC,90,86799898,264513,86339328,0.4868,DeepSeek API,0.9736,stopped (exit code 124),RUN.log,0.1,
 29-fix-library,1,1,worker,deepseek/deepseek-flash,2026-12-17 21:18 UTC,30,24014851,130899,23779456,0.1852,DeepSeek API,0.3704,finished; checks FAILED,RUN.log,0.1,
