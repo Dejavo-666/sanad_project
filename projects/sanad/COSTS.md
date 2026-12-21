@@ -53,6 +53,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 33-lessons-plumbing-3-4 | 2 | 14,458,231 | 180,181 | 0.13 | 0.26 | 72 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit |
 | 34-lessons-appliances-1-2 | 3 | 14,361,601 | 255,322 | 0.16 | 0.32 | 81 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
+| 36-lessons-electrical-1-2 | 1 | 13,663,860 | 182,572 | 0.21 | 0.41 | 11 | 0 | 0 | 0 | 0 | 0 | DeepSeek API |
 | 59-lesson-kit | 8 | 0 | 0 | 0.00 | 0.00 | 41 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 60-arabic-font | 2 | 0 | 0 | 0.00 | 0.00 | 1 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 61-font-choice | 5 | 0 | 0 | 0.00 | 0.00 | 49 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
@@ -396,6 +397,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 34-lessons-appliances-1-2 |  | 2026-12-20-34-lessons-appliances-1-2-1 | Gemini agent (lessons) | Gemini (Google Antigravity) | 2026-12-20 20:20 UTC | 24 | n/a |  |  |  |  | Google AI plan (Antigravity) |  | lessons written 48; quota not visible (read Antigravity Settings > Models) |
 | 34-lessons-appliances-1-2 |  | PR 4 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-20 22:44 UTC | 7 | 0 |  | 7361601 | 145322 | 0.1585 | DeepSeek API | 0.3171 | verdict FAIL (exit code 1) |
 | 34-lessons-appliances-1-2 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-20 23:09 UTC | ~50 |  |  | ~7000000 | ~110000 |  | Duet credit |  | APPROVED |
+| 36-lessons-electrical-1-2 |  | PR 6 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 17:17 UTC | 11 | 0 |  | 13663860 | 182572 | 0.2066 | DeepSeek API | 0.4133 | verdict FAIL (exit code 1) |
 | 59-lesson-kit | 1 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:19 UTC | 19 |  |  |  |  |  | OpenCode Go plan |  | finished |
 | 59-lesson-kit | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
 | 59-lesson-kit | 2 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:44 UTC | 1 |  |  |  |  |  | OpenCode Go plan |  | finished |
