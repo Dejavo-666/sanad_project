@@ -1,0 +1,214 @@
+{
+  "minutes": 13,
+  "recap": "In earlier lessons you learned to recognise common wall switches, socket types, safety shutters, and mounting faceplates from outside. You also learned to notice and log early warning clues like warmth, buzzing, and subtle discolouration before failures escalate.",
+  "objectiveBlocks": [
+    0,
+    2
+  ],
+  "intro": "Wall switches and sockets are among the most frequently touched mechanical devices in any building. Years of plugging in vacuums, flicking lights with loaded hands, and pulling cords sideways wear out internal springs and brackets quietly. Spotting physical wear from the outside helps you retire failing outlets cleanly before heat or arcing starts inside the wall.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Mechanical wear signs you can feel or see safely outside",
+      "body": "Healthy controls feel crisp, square, and firmly anchored. A good wall switch snaps cleanly between positions without hesitating, buzzing, or sticking midway. A healthy wall socket sits flush against plaster with intact shutters and holds a matching plug evenly so it resists slipping outward under normal cord weight.\n\nMechanical wear announces itself in four recognisable ways: spongy or mushy rockers that feel soft or hesitate before clicking lights on; loose plug grip where a kettle or vacuum plug sags, wobbles, or falls out effortlessly; stiff or jammed safety shutters that catch diagonally and make insertion awkward; and mounting movement where the entire faceplate tilts, flexes, or opens a narrow shadow gap against the painted wall whenever operated."
+    },
+    {
+      "type": "diagram",
+      "heading": "From outer wear sign to safe retirement and replacement",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "spot",
+            "label": "Notice loose, stiff, or soft feel"
+          },
+          {
+            "id": "stop",
+            "label": "Retire fitting from daily use"
+          },
+          {
+            "id": "mark",
+            "label": "Tag outlet and warn household"
+          },
+          {
+            "id": "call",
+            "label": "Book licensed electrician swap"
+          }
+        ],
+        "notes": {
+          "spot": "Check without pulling covers or forcing shutters.",
+          "stop": "Wear worsens heat and arcing inside hidden springs.",
+          "mark": "A visible note keeps guests from plugging into it.",
+          "call": "Fixed replacements always need licensed wiring checks."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Retiring worn outlets cleanly and documenting for the pro",
+      "body": "Never wait until a worn socket scorches or sparks before retiring it. Loose brass spring clips create high-resistance contact points right behind the plastic face; every time a high-heat appliance draws power through a loose grip, extra heat slowly bakes both the outlet body and fixed wire insulation behind plaster.\n\nOnce you spot a spongy switch, sagging outlet, sticking shutter, or wobbling plate, stop using it immediately. Place a clear plain reminder note beside it (never blocking switches or sticking tape directly over broken holes as a fake repair), tell household members which outlet is out of service, and add one short line to your maintenance list naming the room, wall, height, symptom, and whether nearby outlets share the same panel label. Grouping several minor wear items together saves time and money when a licensed electrician visits."
+    },
+    {
+      "type": "order",
+      "heading": "Safe external inspection of switches and outlets",
+      "items": [
+        "Look along the plaster seam around each faceplate for gaps, cracks, chipped corners, yellowing, or heat shadows before touching anything.",
+        "Operate switches normally (dry hands only) to notice whether rockers click crisply or feel spongy, sticky, or unusually warm.",
+        "Notice during ordinary dry use whether plugs slide in smoothly through aligned shutters and rest snugly without sagging sideways.",
+        "Mark worn or shifting fittings out of daily use on a simple room list and schedule a licensed electrician to replace them properly."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close side-angle view of a plain white wall socket plate tilting slightly loose away from a dry painted wall leaving a thin dark shadow gap along the top plaster edge, no hands, no tools, soft daylight.",
+            "alt": "Loose wall socket faceplate tilted slightly away from the plaster wall."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a moulded plug sagging slightly downward partway out of an ordinary dry white wall socket, plain unbranded housing, soft natural room light, no hands touching pins.",
+            "alt": "Moulded plug sagging loosely partway out of a worn wall socket."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Grip plug bodies firmly and pull straight outward instead of yanking cords sideways.",
+        "Retire loose sockets or spongy switches immediately and mark them clearly out of use.",
+        "Group non-urgent worn plates onto one room list for a licensed electrician visit.",
+        "Check plaster seams gently by sight during annual home safety walks."
+      ],
+      "bad": [
+        "Yanking vacuum plugs diagonally across rooms, bending pins and flexing wall boxes.",
+        "Bending plug pins outward slightly so they grip a worn loose wall socket tighter.",
+        "Prying jammed child-safety shutters open with a hairpin, key, or flat screwdriver.",
+        "Gluing a cracked plastic corner back onto a shifting wall switch cover."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Marking a worn outlet clearly until replaced",
+      "picture": {
+        "brief": "Medium view of a dry pale wall with a plain white socket covered outside by a simple blank yellow sticky reminder note beside it (not sealing inside slots), dry hallway floor, clear natural daylight.",
+        "alt": "Plain blank warning note placed beside a worn socket to keep it unused."
+      },
+      "caption": "Clear household reminders stop visitors or family from plugging heavy items into worn outlets awaiting replacement."
+    },
+    {
+      "type": "warning",
+      "body": "If a worn switch or socket also feels warm, sparks when flipped, smells fishy, or exposes dark gaps into the wall box, stop using that circuit immediately, isolate it from outside the closed panel if safely labelled, and book an urgent licensed electrician visit."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Spongy rocker",
+          "original": "Worn switch mechanism",
+          "meaning": "A switch lever that feels soft, sluggish, or hesitant instead of snapping sharply, risking internal arcing."
+        },
+        {
+          "term": "Plug retention",
+          "original": "Socket contact grip",
+          "meaning": "How tightly internal spring contacts hold plug pins straight without allowing sag or wobble."
+        },
+        {
+          "term": "Mounting box",
+          "original": "Wall back-box",
+          "meaning": "The recessed enclosure inside plaster anchoring a switch or socket plate and keeping joints contained."
+        },
+        {
+          "term": "Out-of-service tag",
+          "original": "Household reminder note",
+          "meaning": "A clear visual reminder warning family members not to use a worn outlet until professionally replaced."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Healthy switches snap cleanly and healthy outlets hold straight plugs tightly with flush plaster seams.",
+    "Spongy rockers, loose plug grip, sticking shutters, and shifting plates signal mechanical wear raising heat and arc risk.",
+    "Never yank cords sideways, bend plug pins to grip tighter, or force jammed safety shutters with metal objects.",
+    "Retire worn fittings promptly, alert the household, and bundle observations cleanly for a licensed electrician."
+  ],
+  "exercise": {
+    "title": "Five-minute visual switch and outlet wear audit",
+    "steps": [
+      "Walk through two frequently used dry rooms (such as a kitchen corner and bedroom) checking accessible switches and outlets by sight only.",
+      "Note any visible plaster gaps, tilted plates, hairline cracks, stiff switches you already recall, or outlets where plugs regularly sag.",
+      "Create a compact table listing Room, Wall location, Fitting type, Symptom observed, and Priority (urgent heat/damage versus routine replacement).",
+      "Keep the list ready to pass straight to a licensed electrician during the next scheduled visit."
+    ],
+    "doneWhen": "You have built a factual wear-list covering two busy rooms with clear priority notes for a licensed electrician.",
+    "safety": [
+      "Observe by sight and normal daily recall only; do not test loose sockets by wiggling covers or inserting objects.",
+      "Retire any cracked, warm, or sparking socket straight away and warn others not to plug into it.",
+      "Leave every faceplate tightening, back-box job, and socket swap strictly to licensed electricians."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a worn wall socket that grips plugs loosely pose an electrical fire hazard over time?",
+      "options": [
+        "Weak contact raises local resistance and heat behind the plate",
+        "Loose gaps let cool dust settle evenly over copper terminals",
+        "Worn springs lower voltage safely before it reaches appliances",
+        "Sagging plugs slowly shift the faceplate off level with paint"
+      ],
+      "answer": 0,
+      "explanation": "Poor contact between socket springs and plug pins builds intense resistance heat and arcing inside the wall box."
+    },
+    {
+      "id": "q2",
+      "question": "What does a spongy, hesitant wall light switch that pauses before clicking usually indicate?",
+      "options": [
+        "A brand-new energy-saving mechanism designed to soften room glare",
+        "Normal seasonal stiffness caused by dry winter indoor wall paint",
+        "Worn internal spring contacts that risk hidden arcing under load",
+        "Low mains voltage reaching the building from the main utility pole"
+      ],
+      "answer": 2,
+      "explanation": "Healthy switches snap briskly to prevent arcs; sluggish, spongy movement warns that internal contacts are wearing out."
+    },
+    {
+      "id": "q3",
+      "question": "A kitchen socket's child-safety shutters stick whenever you try to insert a sound kettle plug. What is right?",
+      "options": [
+        "Push a flat screwdriver into the earth slot to free the stuck plate",
+        "Wiggle the kettle plug sharply side to side until the pins slip in",
+        "Spray household oil carefully into the socket holes before pushing",
+        "Stop using the outlet and ask a licensed pro to replace it safely"
+      ],
+      "answer": 3,
+      "explanation": "Sticking shutters indicate damaged internal parts; forcing or lubricating them creates severe shock and fire hazards."
+    },
+    {
+      "id": "q4",
+      "question": "Which everyday habit wears out both wall socket plates and flexible appliance plugs quickest?",
+      "options": [
+        "Holding the solid plug body cleanly while pulling straight outward",
+        "Yanking appliance cords sideways from a distance across the room",
+        "Unplugging high-heat kettles gently after switching the wall off",
+        "Dusting dry closed faceplates softly with a clean microfibre cloth"
+      ],
+      "answer": 1,
+      "explanation": "Pulling cords diagonally bends pins, damages cord strain collars, and levers mounting plates loose from the wall box."
+    },
+    {
+      "id": "q5",
+      "question": "Why is bending brass plug pins outward slightly a bad fix for a loose wall socket?",
+      "options": [
+        "Bent pins risk tripping the outlet shutters shut prematurely",
+        "Widened pins drop voltage reaching high-load kitchen kettles",
+        "Tilted pins scratch the painted plaster surrounding the plate",
+        "It masks a worn outlet while increasing stress and heating"
+      ],
+      "answer": 3,
+      "explanation": "Bent pins mask failing socket springs temporarily while increasing stress, poor alignment, and internal overheating risk."
+    }
+  ]
+}

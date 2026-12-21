@@ -1,0 +1,252 @@
+{
+  "minutes": 14,
+  "recap": "In the previous lesson you learned to identify the main isolator, miniature circuit breakers, and residual current devices from the outside of the closed breaker panel. You also learned that incoming supply terminals behind the cover stay dangerous even when the main switch is off.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Every ordinary mains appliance and wall socket connects to a complete circuit built around three roles: live, neutral, and protective earth. Understanding what each path does helps you grasp why a three-pin plug exists, why a metal appliance casing can become dangerous, and why earth-leakage protection saves lives. This lesson teaches the concepts clearly without asking you to touch wiring.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Live and neutral: the working loop",
+      "body": "Electricity only does useful work—lighting a bulb, spinning a motor, or boiling water—when it can travel in a continuous loop from the supply and back again. Inside household wiring, the live conductor (also called line or phase) carries alternating supply voltage from the breaker panel toward the switch, socket, or appliance. The neutral conductor provides the normal return path back toward the supply so the loop is complete.\n\nA crucial beginner mistake is assuming the neutral conductor is harmless or that wire insulation colour tells you everything. In real buildings, neutral carries the same working current as live whenever an appliance runs, and wiring faults or older installations can swap or energise unexpected conductors. Insulation colour rules also differ between countries and decades, so only a licensed electrician using approved testing steps confirms which conductor serves each role."
+    },
+    {
+      "type": "text",
+      "heading": "Protective earth: the standby safety path",
+      "body": "Unlike live and neutral, the protective earth (or ground) conductor carries no current during normal operation. Its sole job is waiting quietly for a fault. Appliances with exposed metal bodies—such as washing machines, refrigerators, ovens, and metal kettles—normally connect their outer metal casing to this protective earth path through the earth pin of the plug or a fixed connection.\n\nSuppose internal insulation wears through inside a washing machine and a live wire touches the metal drum or cabinet. Without an earth path, that cabinet stays quietly energised, waiting for a human hand to complete the loop to the tiled floor. With a sound earth connection, fault current rushes harmlessly along the low-resistance earth conductor back toward the panel, triggering protective devices quickly instead of waiting for someone to be shocked."
+    },
+    {
+      "type": "warning",
+      "body": "Never cut off an earth pin, use a travel adapter that leaves the earth contact unconnected, or plug a metal-bodied appliance into a two-pin ungrounded extension lead. Bypassing protective earth removes a vital barrier between an internal fault and a fatal shock. Call a licensed electrician if sockets look damaged or ungrounded."
+    },
+    {
+      "type": "text",
+      "heading": "How earthing and RCD protection work as a team",
+      "body": "Protective earth and the residual current device (RCD) protect people in complementary ways. On a strong metal-to-live fault, a sound earth connection pulls enough fault current to trip an ordinary circuit breaker (MCB) or fuse quickly. Yet some faults leak only a small amount of current—through dampness, worn heating elements, or even a person—which is far too small to trip an MCB while still enough to stop a human heart.\n\nThat is where the RCD steps in. It constantly compares current leaving through live with current returning through neutral. When those two amounts match, the circuit is balanced. The moment a tiny fraction leaks away toward earth or through a person, the RCD detects the imbalance and disconnects power within a fraction of a second. Even homes with double-insulated plastic appliances (marked with a square-inside-a-square symbol) benefit greatly from RCD protection against wet leads and damaged plugs."
+    },
+    {
+      "type": "diagram",
+      "heading": "Normal return path versus earth-fault protection",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "panel",
+            "label": "Breaker panel and RCD",
+            "kind": "source"
+          },
+          {
+            "id": "live",
+            "label": "Live supply path",
+            "kind": "control"
+          },
+          {
+            "id": "load",
+            "label": "Appliance load",
+            "kind": "part"
+          },
+          {
+            "id": "neutral",
+            "label": "Neutral return path",
+            "kind": "outlet"
+          },
+          {
+            "id": "earth",
+            "label": "Protective earth path",
+            "kind": "sensor"
+          }
+        ],
+        "edges": [
+          {
+            "from": "panel",
+            "to": "live",
+            "kind": "power"
+          },
+          {
+            "from": "live",
+            "to": "load",
+            "kind": "power"
+          },
+          {
+            "from": "load",
+            "to": "neutral",
+            "kind": "power"
+          },
+          {
+            "from": "neutral",
+            "to": "panel",
+            "kind": "signal"
+          },
+          {
+            "from": "load",
+            "to": "earth",
+            "kind": "signal"
+          },
+          {
+            "from": "earth",
+            "to": "panel",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "live": "Carries supply power to the load and passes through the switch.",
+          "neutral": "Normal return path monitored alongside live by the RCD.",
+          "earth": "Carries fault current from a metal casing so protection trips fast."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Plug metal-cased appliances only into grounded outlets that match their earth contact properly.",
+        "Recognise the double-insulated symbol (two nested squares) on plastic appliances designed without an earth pin.",
+        "Remember that live and neutral work as a matched pair monitored by the RCD inside the panel.",
+        "Ask a licensed electrician to verify earthing integrity rather than assuming an old socket is grounded."
+      ],
+      "bad": [
+        "Using a two-pin adapter to force a three-pin washing machine plug into an older ungrounded socket.",
+        "Assuming a neutral wire is harmless or safe to touch because it returns power instead of supplying it.",
+        "Relying on wire insulation colours alone to identify conductors in older or unfamiliar homes.",
+        "Treating a slight tingle from a metal fridge or toaster as harmless static electricity."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Three-pin grounded plug beside a double-insulated cord",
+      "picture": {
+        "brief": "Close flat-lay view on a dry light wooden table showing a moulded three-pin earthed plug next to a slimmer moulded two-pin plug from a small plastic lamp, clean unmarked housings, clear natural side light, no sockets or exposed wires.",
+        "alt": "Moulded three-pin grounded plug beside a slimmer two-pin plug on a dry table."
+      },
+      "caption": "Plug design reflects whether an appliance relies on protective earth or double insulation."
+    },
+    {
+      "type": "image",
+      "heading": "Metal-bodied appliances rely on earthing",
+      "picture": {
+        "brief": "Medium view of a dry kitchen corner with a stainless-steel kettle resting on a dry counter, its intact three-pin plug inserted squarely into a plain wall socket well away from the sink, bright daylight.",
+        "alt": "Metal kettle on a dry counter with its grounded plug seated in a wall socket."
+      },
+      "caption": "Exposed metal casings depend on a sound protective earth connection to stay safe during internal faults."
+    },
+    {
+      "type": "image",
+      "heading": "Earth contact remains intact inside undamaged leads",
+      "picture": {
+        "brief": "Close angled view of a dry adult hand holding an unplugged solid appliance plug body up cleanly in daylight, showing straight undamaged brass pins including the longer earth pin, no scratches or soot, blurred home background.",
+        "alt": "Hand holding an unplugged solid plug showing straight intact pins."
+      },
+      "caption": "Never bend, remove, or bypass the earth pin on any plug or extension lead."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Live conductor",
+          "original": "Live / Line / Phase",
+          "meaning": "The supply conductor bringing voltage from the breaker panel toward lights, switches, and sockets."
+        },
+        {
+          "term": "Neutral conductor",
+          "original": "Neutral",
+          "meaning": "The normal working return conductor completing the loop back to the supply; still dangerous under fault or load."
+        },
+        {
+          "term": "Protective earth",
+          "original": "Protective Earth (PE) / Ground",
+          "meaning": "The safety conductor linked to metal casings so fault current flows back safely and triggers protective trips."
+        },
+        {
+          "term": "Double insulated",
+          "original": "Class II / Double insulated",
+          "meaning": "An appliance built with two layers of electrical insulation, shown by a nested-square symbol, needing no earth pin."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Live brings supply voltage and neutral returns working current; neither conductor can ever be assumed safe to touch.",
+    "Protective earth normally carries no current, waiting to channel internal metal-casing faults safely back to the panel.",
+    "RCDs compare live and neutral balance, tripping rapidly when even tiny leakage escapes toward earth or a person.",
+    "Never defeat an earth pin or rely on insulation colour alone; earthing verification belongs to licensed electricians."
+  ],
+  "exercise": {
+    "title": "Grounded versus double-insulated appliance audit",
+    "steps": [
+      "Pick four everyday household appliances by sight only: two with metal housings (such as a kettle or iron) and two with plastic housings (such as a lamp or hair dryer).",
+      "Inspect each moulded plug from the outside without taking anything apart, noting whether it carries an earth pin or side earth contacts.",
+      "Look at the maker's printed rating plate on each plastic-bodied item to spot the nested-square double-insulation symbol.",
+      "Draw a simple three-line diagram on paper explaining live, neutral, and protective earth to another household member."
+    ],
+    "doneWhen": "You have sorted four appliances correctly by earthing design and can explain why earthing and RCDs work together.",
+    "safety": [
+      "Read rating plates and plugs visually from outside only; never alter a plug pin or pry apart a housing.",
+      "Stop using any appliance that tingles when touched and have a licensed electrician check it.",
+      "Do not assume older wall outlets are properly earthed simply because they accept a three-pin plug."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What is the normal role of the protective earth conductor while a healthy appliance is running?",
+      "options": [
+        "It returns half of the working current back to reduce heat in neutral",
+        "It feeds extra power to heating elements whenever heavy loads start up",
+        "It steadies lighting voltage across rooms on the same breaker circuit",
+        "It stays idle during normal use and waits to guide fault current safely"
+      ],
+      "answer": 3,
+      "explanation": "Protective earth carries no working current in normal operation; it serves strictly as a safety path when insulation fails."
+    },
+    {
+      "id": "q2",
+      "question": "How does a residual current device (RCD) decide to trip during an earth-leakage fault?",
+      "options": [
+        "It waits until a cable jacket turns soft enough to raise room temperature",
+        "It detects a mismatch between current leaving on live and returning on neutral",
+        "It listens for arcing noise vibrating through the metal casing of appliances",
+        "It senses whenever total power drawn exceeds the main utility meter limit"
+      ],
+      "answer": 1,
+      "explanation": "An RCD compares live and neutral currents continuously; any imbalance means current is leaking away and triggers rapid tripping."
+    },
+    {
+      "id": "q3",
+      "question": "Why is assuming the neutral conductor is harmless a dangerous mistake?",
+      "options": [
+        "Neutral turns directly into protective earth whenever wall switches drop off",
+        "Neutral stops working entirely inside rooms fitted with two-way light switches",
+        "Neutral carries normal return current and can become live under wiring faults",
+        "Neutral is only insulated lightly because voltage never passes back along it"
+      ],
+      "answer": 2,
+      "explanation": "Neutral completes the live working circuit and can carry dangerous voltage if a fault, reversed polarity, or open connection exists."
+    },
+    {
+      "id": "q4",
+      "question": "What does a nested-square (square inside a square) mark on an appliance rating plate indicate?",
+      "options": [
+        "Two layers of protective insulation mean the item uses no earth pin",
+        "The appliance can safely sit beside open sinks or wet shower trays",
+        "An older home may safely omit RCD protection on that wall circuit",
+        "The item carries built-in surge protection against severe lightning strikes"
+      ],
+      "answer": 0,
+      "explanation": "The nested-square symbol marks double-insulated (Class II) design where reinforced insulation replaces the need for an earth connection."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you never plug a metal-cased washing machine into an ungrounded two-pin adapter?",
+      "options": [
+        "The adapter may slightly dim nearby kitchen lights during spin cycles",
+        "Two-pin adapters only handle dry items running off low-voltage bricks",
+        "Removing the earth path can leave the metal casing live during a fault",
+        "The plug pins loosen inside older sockets causing harmless mild clicks"
+      ],
+      "answer": 2,
+      "explanation": "Without protective earth, an internal fault touching the metal body can energise the cabinet until a person completes the shock path."
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "minutes": 10,
+  "recap": "Earlier you learned that household electricity is invisible and that flipping off a wall switch does not always guarantee a fixture is completely dead. You also saw that scorched fittings, moisture, and buzzing sounds are clear stop signs requiring a licensed electrician.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Swapping an ordinary light bulb looks simple, yet burns, broken glass, oversized lamps overheating plastic shades, and unsafe standing positions cause preventable injuries every year. Modern LED lamps also replaced old power-only shopping habits with brightness and colour-warmth labels. This lesson shows you how to choose the right bulb calmly and swap an accessible bulb safely.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Safe preparation before changing an accessible bulb",
+      "body": "Always start by turning off the wall switch—and for metal fittings, ceiling fixtures where you are unsure of switch wiring, or any lamp that flickers strangely, turn off the lighting circuit at the breaker panel from outside as well. Remember that even after power is off, halogen and older filament bulbs stay painfully hot. Wait until the bulb and shade feel completely cool to the back of your hand held close without touching.\n\nSet yourself up solidly on dry footing. If a table lamp is involved, pull its plug completely out of the socket and place it where you can see it. For ceiling lights, never balance on a rolling office chair, bed edge, or damp bathroom stool; if a bulb sits out of comfortable reach, use a sound, level stepladder with a helper holding it steady—or call a professional for high stairwell lights. Wear dry closed shoes and hold the bulb with a clean dry cloth so skin oils stay off glass and hands stay shielded from minor cracks."
+    },
+    {
+      "type": "warning",
+      "body": "If a bulb glass shatters leaving the metal base stuck inside the holder, if the socket rim looks browned or melted, or if a recessed LED unit has no removable bulb, stop immediately. Do not poke pliers or raw vegetables into the holder. Switch off the circuit at the breaker panel from outside and call a licensed electrician."
+    },
+    {
+      "type": "order",
+      "heading": "Step-by-step routine for matching and changing a bulb",
+      "items": [
+        "Turn off the wall switch (and unplug a portable lamp, or switch off the lighting circuit from the closed panel for extra margin) and let the old bulb cool fully.",
+        "Stand on dry, stable footing at comfortable reach without stretching sideways or balancing on loose furniture.",
+        "Read the fixture's maximum-power sticker and check the old bulb's base style—such as screw (Edison) or twist-lock bayonet—plus its shape and dimmer needs.",
+        "Grip the cool bulb gently with a dry cloth, remove it according to its base design, fit the matching replacement snugly without forcing, and restore power from a dry spot."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of a dry wooden bedside table with a small table lamp clearly unplugged, its moulded plug resting beside the base, shade open and bulb cooling down, soft daylight from a window.",
+            "alt": "Table lamp unplugged on a dry bedside table with plug visible beside it."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close flat-lay view on a clean neutral table showing three common household light bulb bases side by side: a large screw base, a smaller screw base, and a bayonet pin base, plain white glass, natural daylight.",
+            "alt": "Three common light bulb base styles arranged side by side on a table."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Reading LED brightness, warmth, and dimmer markings",
+      "body": "With older filament bulbs, people judged brightness by electrical power draw (watts). With modern LED bulbs, watts measure only energy used—not how bright the room will look. Instead, check lumens on the box to compare brightness, checking the package comparison chart to pick a light level suited to reading, kitchens, or bedrooms.\n\nColour temperature determines mood rather than brightness. Warm white creates a soft amber-yellow glow comfortable for living rooms and bedrooms. Neutral white suits kitchens, hallways, and bathrooms where true colours matter. Cool daylight looks crisp and bluish-white, often used in utility rooms or garages. Finally, check two crucial compatibility symbols: whether the bulb is marked dimmable (if controlled by a dimmer switch) and whether it is rated for enclosed fixtures, because trapped heat inside a sealed glass dome shortens ordinary LED life sharply."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Match the exact base shape (screw or bayonet) and stay within the fixture's marked maximum power limit.",
+        "Check lumens for brightness, colour warmth for mood, and enclosed-fixture ratings for sealed shades.",
+        "Turn off the lamp or lighting circuit and allow hot bulbs to cool completely before touching them.",
+        "Confirm dimmable markings whenever a fixture connects to a dimming knob or smart switch."
+      ],
+      "bad": [
+        "Judging an LED bulb's brightness solely by choosing the highest watt marking available.",
+        "Forcing a screw bulb into a socket that resists turning or exceeds the fixture sticker limit.",
+        "Standing on a swivel desk chair or wet bathroom rim to reach a high ceiling shade.",
+        "Trying to twist out a broken bulb base using bare fingers or uninsulated metal tools."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Three checks on every replacement bulb box",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "fit",
+            "label": "Base type and size"
+          },
+          {
+            "id": "limit",
+            "label": "Fixture heat and seal limit"
+          },
+          {
+            "id": "light",
+            "label": "Lumens and colour warmth"
+          },
+          {
+            "id": "control",
+            "label": "Dimmer compatibility"
+          }
+        ],
+        "notes": {
+          "fit": "Screw or bayonet pins must seat effortlessly.",
+          "limit": "Never exceed the sticker limit; check enclosed rating.",
+          "light": "Brightness comes from lumens, mood from colour warmth.",
+          "control": "Non-dimmable LEDs flicker or buzz on dimmer switches."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Safe bulb grip and shade clearance",
+      "picture": {
+        "brief": "Close view of a dry adult hand holding the rounded glass of a cool matte LED bulb through a clean folded cotton cloth above a plain open table lamp socket, good daylight, no switch wiring exposed.",
+        "alt": "Adult hand holding a cool matte LED bulb with a dry cloth above a lamp socket."
+      },
+      "caption": "Handle cool bulbs with a dry cloth and check that the glass clears shades and covers comfortably."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Lumens",
+          "original": "Lumen (lm)",
+          "meaning": "The measure of visible light brightness produced by a bulb, replacing watts when comparing LEDs."
+        },
+        {
+          "term": "Colour warmth",
+          "original": "Colour temperature (CCT)",
+          "meaning": "How yellow-warm or crisp-white a light looks, typically grouped as warm white, neutral white, or cool daylight."
+        },
+        {
+          "term": "Enclosed fixture",
+          "original": "Enclosed fixture rating",
+          "meaning": "A lighting cover that traps heat around the bulb, requiring LEDs specifically marked safe for enclosed use."
+        },
+        {
+          "term": "Bayonet vs screw",
+          "original": "Bayonet (B) / Edison screw (E)",
+          "meaning": "Two common bulb base designs: twist-and-push pins for bayonet, threaded collar for Edison screw."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Switch off power, unplug portable lamps, wait for heat to vanish, and stand only on dry, stable footing.",
+    "Never exceed the fixture's marked maximum limit or force a mismatched bulb base into a holder.",
+    "Compare LED bulbs by lumens (brightness) and colour warmth, and check dimmer and enclosed-fixture ratings.",
+    "Stop and call a licensed electrician for broken bases stuck in sockets, scorched holders, or flickering fixtures."
+  ],
+  "exercise": {
+    "title": "Bulb-and-fixture reading exercise (packaging and sight only)",
+    "steps": [
+      "Pick one easily reachable, switched-off table lamp or spare boxed bulb at home without climbing or reaching overhead.",
+      "Look at the maker's printed information on the bulb box or lamp shade sticker and note the base type (screw or bayonet) and maximum-power limit.",
+      "Write down whether the bulb gives lumens brightness, warm/neutral/cool tone, and whether it lists dimmer or enclosed-fixture suitability.",
+      "Explain aloud to another household member why a non-dimmable LED or high-heat bulb can fail early in the wrong shade."
+    ],
+    "doneWhen": "You have recorded every matching detail from the box and lamp sticker and can explain brightness, warmth, and heat limits clearly.",
+    "safety": [
+      "Read markings by sight only; do not climb loose furniture or touch a bulb that may still be hot.",
+      "Do not take apart a ceiling fixture, recessed downlight, or damaged socket holder.",
+      "Ask a licensed electrician to handle stuck broken bases, scorched holders, or hard-wired LED panels."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which printed detail tells you best how bright a new LED light bulb will look in a room?",
+      "options": [
+        "The lumens brightness rating listed on the front or side of the package",
+        "The electrical watt figure printed beside the base style diagram",
+        "The colour warmth word describing yellow, neutral, or daylight tone",
+        "The physical diameter of the outer glass dome compared with old bulbs"
+      ],
+      "answer": 0,
+      "explanation": "Watts measure power consumed rather than light output on LEDs; lumens describe how much visible light the bulb produces."
+    },
+    {
+      "id": "q2",
+      "question": "Why does an ordinary LED bulb often fail early inside a fully sealed glass ceiling dome?",
+      "options": [
+        "The sealed glass traps bright glare and forces the bulb to dim itself down",
+        "Closed shades keep dust out while reducing the bulb voltage slightly",
+        "Trapped heat inside the enclosed cover overheats the bulb internal driver",
+        "Screw or bayonet caps loosen naturally inside closed bowls with normal use"
+      ],
+      "answer": 2,
+      "explanation": "LED electronics run sensitive to heat; unless a bulb is rated for enclosed fixtures, trapped heat shortens driver life."
+    },
+    {
+      "id": "q3",
+      "question": "A bulb's glass snaps off, leaving the threaded metal base stuck inside a ceiling holder. What should you do?",
+      "options": [
+        "Twist the metal rim out gently using dry long-nosed pliers straight away",
+        "Turn the lighting circuit off at the panel and call a licensed electrician",
+        "Leave the wall switch flipped off and push the metal collar free by hand",
+        "Press a wooden spoon handle into the base while someone holds the switch"
+      ],
+      "answer": 1,
+      "explanation": "A broken metal base creates sharp-edge and hidden live-conductor hazards; isolate the circuit and leave removal to a professional."
+    },
+    {
+      "id": "q4",
+      "question": "Which light tone is generally best suited to a kitchen counter or bathroom mirror where accurate colour helps?",
+      "options": [
+        "Dim amber mood lighting meant primarily for bedside lamps at night",
+        "Non-dimmable decorative filament lamps with very low lumen output",
+        "Coloured accent lamps placed strictly behind sofas and bookshelves",
+        "Neutral white lighting balanced between warm yellow and crisp blue"
+      ],
+      "answer": 3,
+      "explanation": "Neutral white gives clear, balanced visibility for tasks like chopping food or grooming without harsh glare or heavy yellow cast."
+    },
+    {
+      "id": "q5",
+      "question": "When is turning off the wall light switch alone NOT the safest habit before dealing with a damaged fixture?",
+      "options": [
+        "When the lamp sits on a bedside table with a short braided cord",
+        "When a fixture shows scorched marks, flickering, or uncertain switch wiring",
+        "When checking the brightness wording printed on an unopened bulb carton",
+        "When dusting a dry exterior shade while the glass bulb stays completely cool"
+      ],
+      "answer": 1,
+      "explanation": "Damaged fittings or uncertain wiring can leave live parts energised even with the wall switch off; stop and isolate at the panel or call a pro."
+    }
+  ]
+}

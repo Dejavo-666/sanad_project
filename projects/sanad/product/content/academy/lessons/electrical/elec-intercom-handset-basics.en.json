@@ -1,0 +1,245 @@
+{
+  "minutes": 12,
+  "recap": "In the previous lesson you learned to tell wireless battery doorbells, plug-in chimes, and hard-wired bell systems apart by sight. You also saw that hard-wired bell buttons stay low-voltage outdoors only because a mains-fed transformer lowers voltage inside the building.",
+  "objectiveBlocks": [
+    0,
+    2
+  ],
+  "intro": "Many apartments, villas, and gated homes rely on an intercom to let residents speak with visitors, view who is at the entrance, and unlock a street door or gate from inside. Knowing the parts of an intercom—and why a central power supply feeds the system—helps you care for the indoor handset safely and report faults clearly to the building technician.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Main parts of an audio or video intercom system",
+      "body": "Every entry intercom links three visible points. Outside at the street door or garden gate sits the outdoor call panel, containing a weather-sealed push button (or apartment keypad), microphone, speaker, and—on video systems—a small shielded camera lens. Inside each home sits the indoor station: either a wall-mounted audio handset or a flat video monitor with talk, mute, and volume controls.\n\nNear the door frame or gate latch sits the electric door-release strike (or magnetic lock), triggered briefly when you press the key or unlock button on the indoor station. Pressing that release momentarily lets a visitor push the door open without walking downstairs. Always note whether the door closes and latches back solidly behind visitors—a buzzing strike or propped door weakens security and strains the lock coil."
+    },
+    {
+      "type": "diagram",
+      "heading": "How the outdoor panel, indoor unit, and power supply link",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "mains",
+            "label": "Mains panel supply",
+            "kind": "source"
+          },
+          {
+            "id": "psu",
+            "label": "Central power supply unit",
+            "kind": "control"
+          },
+          {
+            "id": "indoor",
+            "label": "Indoor handset or monitor",
+            "kind": "part"
+          },
+          {
+            "id": "outdoor",
+            "label": "Outdoor call panel",
+            "kind": "sensor"
+          },
+          {
+            "id": "strike",
+            "label": "Electric door release",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "mains",
+            "to": "psu",
+            "kind": "power"
+          },
+          {
+            "from": "psu",
+            "to": "indoor",
+            "kind": "signal"
+          },
+          {
+            "from": "indoor",
+            "to": "outdoor",
+            "kind": "signal"
+          },
+          {
+            "from": "psu",
+            "to": "strike",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "psu": "Often shared by every flat in an apartment building.",
+          "indoor": "User-facing buttons, screen, and mute switch only.",
+          "strike": "Unlocks the latch briefly when the release key is pressed."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Low-voltage indoors, mains-fed behind the scenes",
+      "body": "Just like a wired doorbell, the handset resting against your hallway wall runs on low-voltage power carried over thin communication cables—so touching the earpiece or pressing the unlock button stays gentle and safe. Yet those thin cables always trace back to a central intercom power supply mounted inside a utility cupboard, stair riser cabinet, or distribution panel.\n\nIn apartment buildings, that single power supply and riser trunk often serves every neighbour on your staircase. Unscrewing your wall handset, disconnecting unknown coloured cores, or swapping in an incompatible handset bought online can short out the shared building riser and knock out intercoms and door locks for everyone else—plus risk fire safety rules on entry doors. Leave wall brackets, riser boxes, and power supplies strictly to the building electrician or security technician."
+    },
+    {
+      "type": "order",
+      "heading": "Safe everyday check of an indoor intercom unit",
+      "items": [
+        "Make sure the curled handset cord sits snugly in its clip (on audio models) and that the handset hangs cleanly back on the hook cradle.",
+        "Check volume, ring-tone, and mute switches gently from the outside so silence is not caused by an accidental mute toggle.",
+        "Wipe the plastic screen or faceplate using a slightly damp microfibre cloth—never spraying liquid cleaner directly onto microphone holes or button edges.",
+        "Press the call or release check briefly with a helper downstairs and stop if you hear loud hum, smell warmth, or see a sticking unlock button."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close side view of a plain white wall-mounted audio intercom handset seated properly on its hook cradle on a dry painted hallway wall, curled cord hanging neatly underneath without twists or exposed inner wires, daylight.",
+            "alt": "White audio intercom handset hanging cleanly on its hallway cradle."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a dry adult hand wiping a blank wall-mounted intercom video monitor gently with a dry folded microfibre cloth, smooth unmarked white frame, clean dry wall behind, natural light.",
+            "alt": "Hand wiping a wall-mounted intercom monitor gently with a dry cloth."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep the handset seated firmly on its hook so the ring circuit stays ready for incoming calls.",
+        "Clean screens and keypads with a dry or barely damp cloth kept well clear of speaker grilles.",
+        "Confirm mute and volume toggles first before calling a building technician for a silent intercom.",
+        "Report sticking door-release buttons, buzzing panels, or shared riser faults to building management."
+      ],
+      "bad": [
+        "Opening your indoor station to splice spare wires or swap in an unapproved handset yourself.",
+        "Spraying glass cleaner straight onto the outdoor camera panel or indoor monitor button seams.",
+        "Holding the unlock button down repeatedly when the street door latch jams or hums weakly.",
+        "Hanging shopping bags, keys, or wet umbrellas from the hallway handset cord."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Outdoor call panel exposed to sun and rain",
+      "picture": {
+        "brief": "Eye-level exterior view of a brushed metal apartment entrance call panel mounted flush beside a clean stone doorway under a small porch overhang, neat rows of blank push buttons and pinhole speaker vents, intact outer seal, daylight.",
+        "alt": "Weather-sealed metal entrance intercom panel beside a stone doorway."
+      },
+      "caption": "Rain seals and overhang shelter protect outdoor microphones, cameras, and buttons from moisture faults."
+    },
+    {
+      "type": "warning",
+      "body": "Never pry open an intercom power supply cabinet or disconnect wires feeding an apartment riser. In multi-unit buildings, wiring mistakes can disable neighbours' entry access and affect emergency egress locks. Always contact the licensed technician or building manager."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Outdoor call panel",
+          "original": "Entry / call panel",
+          "meaning": "The weather-resistant exterior station holding visitor call buttons, speaker, microphone, and optional camera."
+        },
+        {
+          "term": "Indoor station",
+          "original": "Intercom handset / monitor",
+          "meaning": "The hallway wall unit used by residents to answer calls, adjust volume, and release the entrance door."
+        },
+        {
+          "term": "Electric strike",
+          "original": "Door-release strike",
+          "meaning": "An electrically triggered door-frame latch that frees briefly when a resident presses the unlock key."
+        },
+        {
+          "term": "Shared riser",
+          "original": "Building riser trunk",
+          "meaning": "The vertical cable route carrying intercom power and signals to multiple flats in one building."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Intercoms connect an outdoor call panel, indoor handset or monitor, electric door release, and a central power supply.",
+    "Indoor stations stay low-voltage, yet their central power supply connects directly to mains electricity.",
+    "In apartments, tampering with one wall unit can disable intercoms and locks for every flat on the shared riser.",
+    "Limit homeowner care to seating the handset, checking mute/volume switches, gentle dusting, and reporting faults clearly."
+  ],
+  "exercise": {
+    "title": "Observing your building's intercom layout",
+    "steps": [
+      "Stand in your hallway and note by sight whether your indoor unit uses a corded audio handset, hands-free speaker, or video monitor.",
+      "Locate external volume, ring, or mute switches and the door-release button symbol without prying off the wall casing.",
+      "Observe the outdoor entrance panel from outside to check whether a rain overhang protects it and whether buttons look intact.",
+      "Write down the intercom style and any visible wear—such as a cracked lens or loose cord—for your building contact if needed."
+    ],
+    "doneWhen": "You have documented every visible part of your intercom system and checked its controls and weather protection safely.",
+    "safety": [
+      "Observe externally only; never unscrew wall stations or reach into shared building utility cabinets.",
+      "Do not spray liquids directly into speaker vents, button gaps, or camera lenses.",
+      "Report continuous humming, warm power boxes, or sticking door latches promptly to a qualified technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should apartment residents never detach an indoor intercom station to swap in a random model bought online?",
+      "options": [
+        "The wall bracket screws rarely match older hallway plaster holes",
+        "The replacement chime tone sounds sharper than older flat units",
+        "A new screen usually requires its own battery backup wall plug",
+        "One wiring error can short out the shared riser for other flats"
+      ],
+      "answer": 3,
+      "explanation": "Apartment intercoms share common power and signal trunks; incompatible handsets or crossed wires can disable the whole building."
+    },
+    {
+      "id": "q2",
+      "question": "Which simple check should you try first if an indoor intercom handset stops ringing for visitors?",
+      "options": [
+        "Confirm the handset sits on its cradle and mute is switched off",
+        "Unscrew the wall plate carefully to inspect the hidden terminal strip",
+        "Spray contact cleaner straight through the outdoor microphone holes",
+        "Flip random breakers off inside the hallway distribution panel door"
+      ],
+      "answer": 0,
+      "explanation": "An unseated handset or accidental mute toggle is the most frequent harmless reason an intercom fails to ring."
+    },
+    {
+      "id": "q3",
+      "question": "Which component turns mains supply power down to run the intercom handsets and door-release latch safely?",
+      "options": [
+        "The curled flexible cord linking the wall cradle to the earpiece",
+        "The plastic rain hood mounted directly over the outdoor camera",
+        "The central intercom power supply tucked inside a utility cabinet",
+        "The small volume thumbwheel seated on the bottom of the monitor"
+      ],
+      "answer": 2,
+      "explanation": "A central mains-fed power supply converts supply power down to the low-voltage level shared by indoor units and the lock."
+    },
+    {
+      "id": "q4",
+      "question": "What happens if you keep holding an indoor door-release button down while the street latch sticks shut?",
+      "options": [
+        "The latch simply stays open longer with no coil heating risk",
+        "Repeated strain can overheat the electric strike coil or supply",
+        "The indoor speaker volume steps up automatically for late calls",
+        "The outdoor call panel mutes itself briefly until released"
+      ],
+      "answer": 1,
+      "explanation": "Continuous activation keeps the door-strike coil energised and hot; report sticking doors rather than holding the button."
+    },
+    {
+      "id": "q5",
+      "question": "Why should glass cleaner never be sprayed directly onto an indoor video intercom monitor screen?",
+      "options": [
+        "Cleaner leaves a hazy film making dark visitor silhouettes dim",
+        "Spray droplets dull the outer clear coating against scratches",
+        "Foam residue stains the white plastic button trim yellow quickly",
+        "Moisture seeps into button seams, speakers, and internal boards"
+      ],
+      "answer": 3,
+      "explanation": "Sprayed droplets run behind edges into switches and electronics; always lightly dampen a microfibre cloth instead."
+    }
+  ]
+}

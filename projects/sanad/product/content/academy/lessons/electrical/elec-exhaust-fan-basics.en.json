@@ -1,0 +1,247 @@
+{
+  "minutes": 12,
+  "recap": "In the previous lesson you learned why steam, condensation, and wet tiled floors increase electrical shock danger in bathrooms and kitchens. You also learned what weather-protection ratings do and why fixed wet-area work stays with licensed electricians.",
+  "objectiveBlocks": [
+    0,
+    2,
+    4
+  ],
+  "intro": "Bathroom and kitchen exhaust fans protect walls, mirrors, cabinets, and indoor air quality by pulling humid air, cooking steam, odours, and fine grease outward. Because these hard-wired fans sit in damp or greasy spaces—often near ceilings or showers—keeping them working safely relies on gentle outside care and spotting trouble early without opening electrical housings.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How exhaust fans clear moisture and odours",
+      "body": "When you shower or cook, warm moist air rises toward the ceiling and condenses onto cool tiles, windows, and concealed timber framing. Left trapped, dampness feeds mould, peels paint, and rusts nearby light fittings and metal hinges. An exhaust fan creates slight negative pressure inside the room, drawing moist or smoky air through its outer grille and pushing it along a duct or wall vent to the outdoors.\n\nMost household units follow one of two layouts. Wall-mounted fans vent straight through an exterior wall behind a hinged shutter or louvre flap. Ceiling-mounted fans connect to an insulated duct running through the roof space toward an outside soffit or roof vent. Some models link directly to the room light switch, others run on a dedicated switch or humidity sensor, and many feature a timer overrun that keeps the fan spinning quietly for a short while after you leave the room."
+    },
+    {
+      "type": "diagram",
+      "heading": "Airflow path through a household exhaust fan",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "room",
+            "label": "Warm moist room air",
+            "kind": "source"
+          },
+          {
+            "id": "grille",
+            "label": "Outer intake grille",
+            "kind": "part"
+          },
+          {
+            "id": "motor",
+            "label": "Fan wheel and housing",
+            "kind": "control"
+          },
+          {
+            "id": "duct",
+            "label": "Duct and backdraft flap",
+            "kind": "part"
+          },
+          {
+            "id": "outside",
+            "label": "Open outdoor exit",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "room",
+            "to": "grille",
+            "kind": "air"
+          },
+          {
+            "from": "grille",
+            "to": "motor",
+            "kind": "air"
+          },
+          {
+            "from": "motor",
+            "to": "duct",
+            "kind": "air"
+          },
+          {
+            "from": "duct",
+            "to": "outside",
+            "kind": "air"
+          }
+        ],
+        "notes": {
+          "grille": "Dust and lint build up fastest along these slats.",
+          "motor": "Hard-wired inside the housing—leave sealed.",
+          "duct": "Must exit outdoors rather than into an empty ceiling void."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Safe outside cleaning and the tissue airflow check",
+      "body": "Lint from bathroom towels and sticky oil mist from kitchens clog exhaust-fan grilles quickly, forcing the small motor to work harder while pulling less steam away. Before dusting an accessible outer grille, switch the fan completely off (remembering that timer-overrun fans may keep turning briefly) and stand on dry, level ground using a long-handled brush or vacuum soft-brush nozzle—never spray wet cleaner or water directly upward into the louvres.\n\nTo check whether a clean fan is actually moving air, switch it on from a dry spot and hold a single dry tissue near the outer grille face—never poking fingers or objects through the slats. A working fan should draw the tissue softly flat against the face and hold it lightly while running. If the fan hums yet drops the tissue immediately, the outer vent flap may be stuck shut, the duct choked with lint, or the wheel slipping inside."
+    },
+    {
+      "type": "order",
+      "heading": "Checking exhaust-fan airflow safely from outside",
+      "items": [
+        "Turn the fan switch off and wait until any timer overrun ends and the blades stop rotating completely.",
+        "Stand on dry, stable footing and sweep loose dust or lint gently across the outer grille slats with a dry soft brush.",
+        "Turn the fan back on and hold a single light dry tissue flat near the outside face without pushing anything inside.",
+        "Note whether the tissue clings gently, and look from outdoors when safe to see if the exterior wall flap swings clear."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium upward view of a clean pale bathroom wall exhaust fan grille with fine grey dust brushed softly away by a long-handled dry brush held by an adult hand outside frame, dry tile wall, bright daylight.",
+            "alt": "Long-handled dry brush sweeping lint from a bathroom exhaust fan grille."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close angled view of a dry adult hand holding a single white paper tissue lightly near the slatted front face of a running wall exhaust fan, tissue drawn softly flat against the grille, dry wall, soft daylight.",
+            "alt": "Dry paper tissue held flat against a running exhaust fan grille by gentle suction."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Moisture, rattling, and stalling signs needing a licensed pro",
+      "body": "Hard-wired exhaust fans sit permanently on mains circuits, often linked closely to bathroom lighting or kitchen hoods. Water dripping directly from a ceiling fan bezel, rust streaks running down a painted wall, loud plastic rattling, harsh grinding bearings, or a fan wheel that buzzes silently without spinning are all clear stop signs.\n\nA stalled fan motor generates trapped heat inside a plastic shell surrounded by ceiling dust and lint, creating a genuine fire risk. Likewise, discovering that steam smells stay inside the roof cavity instead of venting outdoors signals improper ducting. Switch the fan off immediately—using its local isolator switch or the lighting circuit breaker from outside the panel—and call a licensed electrician to inspect or replace the unit safely."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Clear outer grille slats gently with a dry soft brush or vacuum nozzle from stable dry ground.",
+        "Verify suction safely with a single dry tissue held outside the front grille face.",
+        "Allow timer-overrun fans to finish their normal cycle after steamy showers clear.",
+        "Switch off and book a licensed electrician if a fan drips water, stalls, grinds, or smells hot."
+      ],
+      "bad": [
+        "Spraying bathroom disinfectant or water jets straight into the grille slots above your head.",
+        "Poking chopsticks, fingers, or screwdrivers through grille openings to spin a stuck blade.",
+        "Leaving a humming, stalled exhaust fan switched on because it connects with the room light.",
+        "Opening the hard-wired fan body or loft duct junction box to adjust mains wiring yourself."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Inspecting an exterior wall exhaust flap",
+      "picture": {
+        "brief": "Eye-level exterior view of a dry stucco house wall showing a small white louvered exhaust vent flap hanging slightly open and clear of spider webs or bird nesting, clean dry wall surround, calm daylight.",
+        "alt": "Clean exterior wall exhaust flap hanging unobstructed on a dry house wall."
+      },
+      "caption": "Blocked outdoor flaps or nesting debris stop even a healthy exhaust fan from clearing damp room air."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Timer overrun",
+          "original": "Overrun timer",
+          "meaning": "A built-in control keeping a bathroom fan running briefly after the light switch turns off to finish clearing steam."
+        },
+        {
+          "term": "Backdraft flap",
+          "original": "Backdraft damper / shutter",
+          "meaning": "A light hinged gate letting exhaust air leave outdoors while closing gently against wind, pests, and cold drafts."
+        },
+        {
+          "term": "Humidity sensor",
+          "original": "Humidistat fan control",
+          "meaning": "An internal moisture sensor that starts an exhaust fan automatically whenever bathroom steam rises."
+        },
+        {
+          "term": "Intake grille",
+          "original": "Outer grille / faceplate",
+          "meaning": "The removable decorative front slats covering the fan wheel inside a room and catching lint and kitchen grease."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Exhaust fans draw humid air, steam, and cooking odours outdoors, protecting paint, seals, and concealed framing.",
+    "Clean accessible outer grilles dry from stable footing—never spray liquids upward into fan motors.",
+    "A dry tissue clinging lightly to the front slats shows suction simply without putting fingers inside.",
+    "Dripping water, rattling, grinding bearings, humming without spinning, or hot odours demand shutdown and a licensed electrician."
+  ],
+  "exercise": {
+    "title": "Exhaust-fan airflow and grille observation log",
+    "steps": [
+      "Observe one accessible bathroom or kitchen exhaust fan from a dry spot without touching electrical covers or climbing furniture.",
+      "Note whether it runs on the main light switch, a separate wall switch, a pull cord, or a timer overrun.",
+      "Look at the outer grille for lint or grease buildup, and check from outside if an exterior wall flap looks clear when visible from ground level.",
+      "Record whether a simple dry tissue test draws flat against the grille—or note any hum, drip, or stall for a licensed electrician."
+    ],
+    "doneWhen": "You have mapped how the fan switches on, assessed visible lint buildup, and logged its airflow or stop-sign findings.",
+    "safety": [
+      "Keep strictly at dry floor level and never push fingers or sticks behind exhaust-fan slats.",
+      "Switch the fan off at once if it drips water, rattles loudly, hums without spinning, or smells warm.",
+      "Leave hard-wired fan repairs and loft duct work solely to licensed electricians and ventilation fitters."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a bathroom exhaust fan sometimes keep running for a short time after you turn the room light off?",
+      "options": [
+        "Its outdoor wall shutter jammed partway open against strong evening winds",
+        "Its wall switch is faulty and leaking voltage across the lighting neutral",
+        "Its timer overrun stays active briefly to finish drawing lingering steam out",
+        "Its wet-area humidity sensor only switches motors off during dry daylight"
+      ],
+      "answer": 2,
+      "explanation": "Many bathroom fans include a timer overrun that keeps extracting damp air briefly after the light turns off."
+    },
+    {
+      "id": "q2",
+      "question": "What is the safest quick check to confirm a wall exhaust fan is genuinely moving room air outward?",
+      "options": [
+        "Hold a single dry tissue near the outer grille to see if it clings",
+        "Spray a fine mist of bathroom cleaner toward the slats to watch drift",
+        "Slide a thin wooden stick between slats to verify free blade spin",
+        "Hold a bare palm tightly across the whole grille to listen for hum"
+      ],
+      "answer": 0,
+      "explanation": "A dry paper tissue checks suction clearly from outside without risking wet electrical parts or finger contact with spinning blades."
+    },
+    {
+      "id": "q3",
+      "question": "A kitchen exhaust fan buzzes softly yet its blades refuse to turn, and the outer cover feels warm. What should you do?",
+      "options": [
+        "Give the blades a careful push with a dry plastic ruler while humming",
+        "Switch the fan off right away and call a licensed pro to inspect it",
+        "Wait until cooking steam loosens the built-up grease around the hub",
+        "Close the room door tightly so the fan builds extra starting suction"
+      ],
+      "answer": 1,
+      "explanation": "A stalled humming motor builds dangerous trapped heat in a dust-coated enclosure; switch off immediately and seek licensed repair."
+    },
+    {
+      "id": "q4",
+      "question": "Which exterior issue often leaves a clean indoor exhaust fan humming without holding a dry tissue flat?",
+      "options": [
+        "A timer overrun circuit keeping the fan on low after shutting off",
+        "Running the fan briefly with the bathroom door left fully ajar",
+        "Cleaning dry dust off the outer grille slats using a soft brush",
+        "A stuck outdoor backdraft flap or lint-clogged exit blocking air"
+      ],
+      "answer": 3,
+      "explanation": "Even a spinning wheel cannot exhaust air if the outside backdraft flap sticks shut or debris chokes the duct exit."
+    },
+    {
+      "id": "q5",
+      "question": "Why must bathroom exhaust ducts vent all the way outdoors rather than emptying inside a roof cavity?",
+      "options": [
+        "Trapped steam breeds mould, rots framing, and corrodes wiring",
+        "Moist air pushed into roof voids warms indoor rooms excessively",
+        "Short ceiling ducts make the fan blades spin noticeably noisier",
+        "Closed roof spaces prevent timer-overrun motors from starting"
+      ],
+      "answer": 0,
+      "explanation": "Dumping humid air into an unventilated ceiling void traps condensation, fostering mould, timber decay, and electrical corrosion."
+    }
+  ]
+}

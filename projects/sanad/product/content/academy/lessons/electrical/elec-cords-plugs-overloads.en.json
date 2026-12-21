@@ -1,0 +1,266 @@
+{
+  "minutes": 12,
+  "recap": "Earlier you learned that mains electricity is invisible and can cause shock, burns, or hidden fires even before smoke appears. You also saw that heat marks, damaged cords, moisture, and buzzing sounds are immediate stop signs for a licensed electrician.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Extension leads, power strips, and multi-way adapters are convenient, yet they are among the most common sources of overheating in ordinary homes. Most problems happen slowly through loose contact, coiled cables trapping heat, or too many heating appliances sharing one strip. This lesson shows you how to spot early trouble from the outside and how to place everyday loads safely.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading warning signs on plugs, leads, and sockets",
+      "body": "Start every inspection by looking closely before touching anything. A healthy plug sits flat and snug against the wall socket with no gap, no movement, and no yellowing or brown rings around the pins. The flexible cord entering the plug should stay held firmly by its strain-relief sleeve, showing only outer insulation rather than inner coloured cores or bare copper strands.\n\nWarmth is an early clue that resistance is building up inside a loose or overloaded connection. A power strip or plug that feels gently warm under a heavy load warrants attention; one that feels hot, smells slightly fishy or like warm plastic, or shows scorched slots is an urgent stop sign. Likewise, a socket that lets a plug sag loosely or crackles softly when touched should be taken out of service right away and reported to a licensed electrician."
+    },
+    {
+      "type": "text",
+      "heading": "High-heat appliances and the danger of daisy-chaining",
+      "body": "Appliances built to produce heat—such as electric kettles, portable room heaters, irons, toasters, microwave ovens, and tumble dryers—draw far more power than phone chargers or table lamps. Plugging several heating appliances into one extension lead, or plugging one power strip into another (known as daisy-chaining), multiplies load and creates extra plug-in joints where heat can concentrate.\n\nConnect high-heat appliances directly into a sound, firmly mounted wall outlet whenever possible, and check the appliance rating plate and the extension lead's printed rating before using any portable lead. Fully uncoil cable drums before powering anything heavy: a tightly wound reel traps heat inside its stacked turns and can soften or melt its own insulation without tripping the breaker immediately."
+    },
+    {
+      "type": "warning",
+      "body": "Stop immediately if a plug, adapter, or wall socket smells of burning plastic, turns dark or deformed, buzzes, sparks, or feels hot enough to make you pull your hand away. Turn off the affected wall switch or main isolator only from a dry position along a clear path, leave damaged fixed sockets unused, and call a licensed electrician."
+    },
+    {
+      "type": "order",
+      "heading": "Routine visual check of plugs and extension leads",
+      "items": [
+        "Trace the full length of each cord from plug to appliance, looking for flattened spots under furniture, pinched doors, cracked jackets, or tape repairs.",
+        "Check that extension leads are uncoiled, laid along dry edges away from walkways and rugs, and never plugged into another strip or multi-way cube.",
+        "Check plug seating and strain relief: the plug should rest square in the wall outlet without sagging, rocking, or exposing inner wires.",
+        "Move high-heat appliances onto individual sound wall outlets and retire any damaged lead from household use."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of a dry adult hand holding a coiled flexible appliance cord gently above a tiled floor, revealing a cracked outer plastic jacket with inner coloured sleeves visible, soft daylight, ordinary home corner.",
+            "alt": "Adult hand showing a cracked outer jacket on a flexible power cord."
+          }
+        },
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Wide low-angle view of an ordinary living room wall showing a fully uncoiled power strip resting straight on a dry baseboard floor beside a desk, one light plug inserted cleanly, clear walkway around it.",
+            "alt": "Uncoiled power strip resting cleanly on a dry floor beside a desk."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Plug kettles, irons, portable heaters, and similar high-heat items directly into sound wall sockets.",
+        "Uncoil reel extension leads completely before running loads so heat can escape into the open air.",
+        "Keep flexible cords visible along room edges rather than hidden beneath carpets or heavy furniture.",
+        "Use a single sound power strip strictly for light electronics such as chargers, routers, or desk lamps."
+      ],
+      "bad": [
+        "Stacking cube adapters or plugging one power strip into the outlet of another strip.",
+        "Leaving a heater running from a tightly coiled extension drum beside a sofa or curtain.",
+        "Wedging loose plugs upright with cardboard or bending the pins slightly to hold better.",
+        "Continuing to use a lead whose jacket is cracked, taped, or unusually warm during normal use."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Why daisy-chaining creates hidden overheating",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "r_wall",
+              "label": "Dedicated wall outlet",
+              "kind": "source"
+            },
+            {
+              "id": "r_heater",
+              "label": "Single heat appliance",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "r_wall",
+              "to": "r_heater",
+              "kind": "power"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "w_wall",
+              "label": "One wall outlet",
+              "kind": "source"
+            },
+            {
+              "id": "w_strip1",
+              "label": "First power strip",
+              "kind": "part"
+            },
+            {
+              "id": "w_strip2",
+              "label": "Second strip chained",
+              "kind": "part"
+            },
+            {
+              "id": "w_loads",
+              "label": "Multiple heat loads",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "w_wall",
+              "to": "w_strip1",
+              "kind": "power"
+            },
+            {
+              "from": "w_strip1",
+              "to": "w_strip2",
+              "kind": "power"
+            },
+            {
+              "from": "w_strip2",
+              "to": "w_loads",
+              "kind": "power"
+            }
+          ]
+        },
+        "reason": "Extra plug-in joints and combined loads concentrate heat at the first wall outlet and strip.",
+        "notes": {
+          "r_wall": "Firm contact with fewer joints stays cooler.",
+          "w_strip1": "Carries the combined load of everything downstream."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Safe placement versus carpet-covered leads",
+      "picture": {
+        "brief": "Medium view of a dry wooden hallway showing a plain wall outlet with a single moulded plug firmly seated and a flexible cord routed cleanly along the skirting board, clear of rugs and door edges, natural window light.",
+        "alt": "Wall outlet with a single moulded plug seated firmly and cord along the skirting."
+      },
+      "caption": "Keeping cords visible and uncovered lets heat disperse and makes wear easy to spot."
+    },
+    {
+      "type": "text",
+      "heading": "When loose fit or heating points to a wall-socket fault",
+      "body": "Not every overheating problem lives in the portable extension lead. Over years of plugging and unplugging, the spring contacts hidden inside a wall socket can weaken so plugs no longer sit tightly. Weak contact increases heat right behind the plastic faceplate even when only one appliance is running. Multi-way wall adapters make this worse because their weight levers outward against the socket slots.\n\nNever tighten, bend, or force plugs to stay inside a worn outlet, and never use household tape to mask cracked insulation. Simply mark the outlet out of use, tell everyone in the home not to plug items into it, and ask a licensed electrician to inspect both the socket and the hidden wiring behind it. Check the manufacturer's booklet or rating plate on both the appliance and any extension strip when unsure whether a portable lead is rated for the intended equipment."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Daisy-chaining",
+          "original": "Daisy-chaining",
+          "meaning": "Plugging one extension lead or power strip into another, stacking extra joints and combined load onto one outlet."
+        },
+        {
+          "term": "Overload",
+          "original": "Electrical overload",
+          "meaning": "Drawing more power through a lead, strip, or circuit than its conductors and contacts can safely carry."
+        },
+        {
+          "term": "Strain relief",
+          "original": "Strain relief",
+          "meaning": "The moulded collar where a cord enters a plug or appliance, protecting inner connections from pulling and bending."
+        },
+        {
+          "term": "Rating plate",
+          "original": "Rating plate / marking",
+          "meaning": "The maker's stamped or printed guide showing the safe limits and intended use of a lead or appliance."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Heat marks, sagging plugs, loose grip, unusual warmth, buzzing, and burnt plastic smells are stop signs requiring action.",
+    "Connect high-heat appliances directly to sound wall outlets rather than sharing extension leads or power strips.",
+    "Never daisy-chain strips or cube adapters, run cords under rugs, or power heavy loads on coiled cable drums.",
+    "If a wall socket itself feels warm, loose, or discoloured, stop using it and call a licensed electrician."
+  ],
+  "exercise": {
+    "title": "Household cord, plug, and extension-lead safety survey",
+    "steps": [
+      "Walk through each dry room and observe visible power strips, plugs, and appliance cords without pulling covers apart.",
+      "Note on paper any daisy-chained strips, coiled drums in use, cords passing under rugs, or high-heat items sharing a lead.",
+      "Record any cracked jackets, frayed collars, discoloured sockets, or visibly sagging plugs with their room location.",
+      "Explain to another adult in the home which leads or wall sockets need relocation to a direct outlet or a licensed electrician's visit."
+    ],
+    "doneWhen": "You have a written room-by-room list marking safe setups, cords to move off rugs or uncoil, and any worn sockets to report.",
+    "safety": [
+      "Observe by sight only; do not pry, tape, or probe any plug, strip, or wall socket.",
+      "Stand on a dry floor and keep away from any outlet showing scorch marks, sparks, or a burning smell.",
+      "Leave fixed wall-socket defects untouched and call a licensed electrician to assess them."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a coiled extension drum be fully unwound before supplying a heavy appliance?",
+      "options": [
+        "Wound cable draws extra starting surge like a large motor load",
+        "Coiled cable keeps the strip switch from tripping during overload",
+        "Stacked cable turns trap heat inside and melt the insulation jacket",
+        "Unwinding the drum keeps the moulded plug pins from slipping loose"
+      ],
+      "answer": 2,
+      "explanation": "A tightly wound cable reel traps heat between layers of insulated wire, raising the temperature enough to soften or melt insulation."
+    },
+    {
+      "id": "q2",
+      "question": "Which habit is safest for a portable heater, electric kettle, or clothes iron?",
+      "options": [
+        "Plugging each heating appliance straight into its own sound wall outlet",
+        "Sharing one heavy-duty power strip between two heaters at once",
+        "Using a short multi-way cube adapter so the heavy plug stays seated tighter",
+        "Routing the flexible lead neatly beneath a dry carpet to stop accidental trips"
+      ],
+      "answer": 0,
+      "explanation": "High-heat appliances draw heavy loads and belong directly in sound wall outlets without extra strip joints or trapped heat beneath rugs."
+    },
+    {
+      "id": "q3",
+      "question": "What happens when you plug one power strip into another strip in the same room?",
+      "options": [
+        "Each strip protects the other so overload tripping drops sharply",
+        "The second strip splits the total load safely back to the wall",
+        "Heat shifts away from the first wall socket toward the far plug",
+        "Combined load and extra joints build heat up at the first strip"
+      ],
+      "answer": 3,
+      "explanation": "Daisy-chaining passes every downstream appliance load through the first strip and wall outlet while adding loose contact points."
+    },
+    {
+      "id": "q4",
+      "question": "A plug sags slightly inside a wall outlet and the faceplate feels noticeably warm. What does that indicate?",
+      "options": [
+        "Normal mild warmth expected whenever a wall outlet runs in hot weather",
+        "A loose internal contact raising heat that needs a licensed electrician",
+        "An appliance cord that simply needs stronger adhesive tape near the plug",
+        "A breaker panel switch that has moved slightly off inside the outer door"
+      ],
+      "answer": 1,
+      "explanation": "Loose fit and noticeable warmth point to worn socket contacts generating dangerous heat inside the outlet, requiring professional assessment."
+    },
+    {
+      "id": "q5",
+      "question": "Why should flexible cords never be hidden underneath a thick rug or heavy sofa leg?",
+      "options": [
+        "Hidden crushing pressure damages insulation and traps heat away",
+        "Thick rug fibres restrict cooling air around the far plug pins",
+        "Rugs build harmless static charges along the outer rubber jacket",
+        "Covered cords keep moisture locked around undamaged plug blades"
+      ],
+      "answer": 0,
+      "explanation": "Crushing wear and trapped heat break down cord insulation silently while hiding damage until overheating or arcing begins."
+    }
+  ]
+}
