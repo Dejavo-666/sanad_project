@@ -1,0 +1,201 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you learned to progress gently from coarse to fine sandpaper while protecting thin decorative veneer edges. You also learned how solid timber differs from plywood, particleboard, and MDF.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Everyday wooden furniture collects knocks, nail holes, peeled veneer corners, and shallow gouges long before the piece wears out structurally. Filling a dent cleanly is an art of restraint: picking the right compound for painted versus stained wood, keeping surrounding veneer intact, and recognising the exact point where surface filler stops being safe and honest repair begins.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Matching wood filler, stainable putty, and colour wax sticks",
+      "body": "Three common patch materials solve different visual jobs. Standard water-based or solvent wood filler dries hard and sandable—great beneath opaque paint, yet most brands refuse to take wood stain evenly, leaving pale blotches under clear coats unless bought specifically as stainable. Read the tin carefully before expecting stained wood to blend invisibly.\n\nOil-based soft putty and coloured wax repair sticks never harden for heavy sanding; they belong after finishing to disguise tiny pinholes, light scratches, or finished corner scuffs without disturbing surrounding varnish. For shallow uncrushed dents in bare solid softwood where fibres are pressed down rather than severed, a gentle damp cloth warmed briefly by a clothes iron often raises fibres back up naturally—never try steam lifting on thin glued veneer or moisture-swollen MDF."
+    },
+    {
+      "type": "text",
+      "heading": "Stabilising small lifting edges of decorative veneer",
+      "body": "Thin veneer peels back along dry tabletop rims or damp cupboard bases when old contact glue loosens. Before squeezing glue randomly beneath a crisp dry flap, vacuum trapped crumbs out carefully and test whether the curled edge softens flat when pressed gently by hand.\n\nApply a sparing film of wood glue deep under the lifted strip with a thin plastic spatula or toothpick, lay a strip of waxed kitchen paper on top so squeeze-out never bonds your clamp block permanently, and hold flat under even pressure using a scrap caul pad until fully cured. Never force brittle dry bubbles flat abruptly—they snap cleanly across the grain."
+    },
+    {
+      "type": "text",
+      "heading": "When surface filler cannot hide real damage",
+      "body": "Filler is strictly cosmetic, never structural. Do not pack deep cracks in weight-bearing chair legs, splintered stair nosings, rotting exterior window sills, or crumbling wet sink cabinets with putty and hope paint makes them strong. Moving weight pops filler chunks right back out while hidden rot spreads deeper underneath.\n\nStop and consult a qualified carpenter or furniture restorer whenever cracks open under light hand pressure, soft damp timber yields to gentle fingernail probing, or a valuable antique veneer piece needs careful matching."
+    },
+    {
+      "type": "warning",
+      "body": "Read filler and solvent labels for ventilation and eye protection before sanding dust clouds—solvent-based wood fillers release strong flammable vapours requiring cross-ventilation away from open flames. Never use steam irons over blistering thin veneer or near electrical cords resting on damp worktops."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Pick stainable filler for clear-coated repairs and wax sticks for tiny post-finish scuffs.",
+        "Slip waxed paper beneath clamping pads whenever re-gluing lifted thin veneer flaps.",
+        "Clear crumbled dust out from beneath loose veneer before pressing new adhesive flat.",
+        "Replace or professionally repair structural cracks and soft rot instead of hiding them in filler."
+      ],
+      "bad": [
+        "Expecting standard unlabelled pale wood filler to match dark walnut stain seamlessly.",
+        "Clamping a bare wooden scrap block straight onto wet glue beneath lifted veneer.",
+        "Packing deep splitting cracks in a dining chair leg tightly with cosmetic putty.",
+        "Pressing a hot damp steam iron across fragile lifting antique veneer sheets."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Re-gluing a small lifted veneer edge safely",
+      "items": [
+        "Clean dust and loose flakes carefully beneath the lifted flap without snapping brittle edges.",
+        "Dry-test pressing the flap flat to choose a clean rigid pad and steady clamp reach.",
+        "Slip a thin film of wood glue under the flap, wipe stray drips, and lay waxed paper over the seam.",
+        "Clamp firmly using a flat scrap pad until fully cured by label time, then sand gently if needed."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close angled view of a wooden cabinet corner with a slim lifted veneer edge laid flat under a sheet of translucent waxed kitchen paper, a small wooden clamping block, and a tidy steel screw clamp resting cleanly on top in daylight.",
+            "alt": "Lifted veneer edge pressed flat under waxed paper, a flat wood block, and a clamp."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Choosing the right cosmetic patch",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "paint", "label": "Painted dent -> wood filler", "kind": "source" },
+          { "id": "finished", "label": "Tiny scuff -> colour wax stick", "kind": "part" },
+          { "id": "veneer", "label": "Lifted edge -> glue and wax paper", "kind": "control" },
+          { "id": "struct", "label": "Deep split or rot -> pro repair", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "paint", "to": "finished", "kind": "signal" },
+          { "from": "finished", "to": "veneer", "kind": "signal" },
+          { "from": "veneer", "to": "struct", "kind": "signal" }
+        ],
+        "notes": {
+          "veneer": "Waxed paper stops clamping blocks sticking permanently.",
+          "struct": "Filler never restores strength to load-bearing cracks."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Comparing patch choices on bare versus finished timber",
+      "picture": {
+        "brief": "Overhead flat-lay on a clean wooden bench showing a tiny steel putty knife, two plain coloured wax repair sticks, a small plain jar of pale wood filler, and a sheet of fine beige sandpaper arranged neatly in bright daylight.",
+        "alt": "Putty knife, coloured wax repair sticks, plain filler jar, and fine sandpaper on a bench."
+      },
+      "caption": "Match filler before painting, stainable filler for stained wood, and wax sticks for final touch-ups."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Stainable filler",
+          "original": "Stainable wood filler",
+          "meaning": "A sandable paste formulated specifically to accept wood stain closer to surrounding natural timber colour."
+        },
+        {
+          "term": "Wax repair stick",
+          "original": "Coloured wax filler stick",
+          "meaning": "A soft pigmented wax crayon rubbed neatly into finished nail holes and scratches without needing sanding."
+        },
+        {
+          "term": "Waxed barrier paper",
+          "original": "Non-stick release paper",
+          "meaning": "A thin sheet slipped between glue squeeze-out and clamping pads so the block peels cleanly away after drying."
+        },
+        {
+          "term": "Cosmetic repair",
+          "original": "Non-structural patch",
+          "meaning": "Surface filling that improves appearance only without restoring bending or weight-bearing strength."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Standard wood filler hides dents cleanly beneath paint yet often blotches under stain unless labelled stainable.",
+    "Use coloured wax repair sticks only after finishing to disguise tiny pinholes and surface scuffs cleanly.",
+    "Place waxed paper under clamp pads whenever re-gluing lifted veneer so blocks never glue permanently to the piece.",
+    "Cosmetic filler never restores strength to cracked chair legs, broken rails, or soft rotten outdoor sills."
+  ],
+  "exercise": {
+    "title": "Classify surface damage on one piece of furniture",
+    "steps": [
+      "Inspect one well-used wooden table, door, or cabinet at home in bright sideways daylight.",
+      "Find two small cosmetic marks (such as a dent, pinhole, light scratch, or slightly lifted veneer edge).",
+      "Record whether each mark sits on solid timber, veneer, painted trim, or clear-coated hardwood.",
+      "Write down the exact matching patch—filler, stainable filler, wax stick, glued veneer press, or specialist repair—and explain why."
+    ],
+    "doneWhen": "You have logged two real surface flaws with accurate substrate notes and justified repair choices.",
+    "safety": [
+      "Visual inspection only; do not pry lifting veneer flaps or touch damaged electrical finishes.",
+      "Keep irons, glues, and sharp scrapers away from children.",
+      "If any mark opens under light hand pressure or feels soft with rot, leave it untouched for a repairer."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you slip a sheet of waxed kitchen paper between wet glue and your clamping block when fixing lifted veneer?",
+      "options": [
+        "It stops stray glue squeeze-out from bonding the block to the face",
+        "It draws damp moisture sideways so wood dries three times faster now",
+        "It softens brittle antique veneer fibres under cool winter clamps",
+        "It tints pale raw repair wood darker to match aged walnut grain"
+      ],
+      "answer": 0,
+      "explanation": "Non-stick waxed paper peels cleanly away after curing so clamping pressure never leaves a wooden block glued to your tabletop."
+    },
+    {
+      "id": "q2",
+      "question": "When is a coloured wax repair stick the smartest choice compared with hard sandable wood filler?",
+      "options": [
+        "When repairing a wide rotten section along an outdoor windowsill edge",
+        "When rebuilding a chipped hinge pocket inside heavy particleboard",
+        "When disguising tiny pinholes or scuffs on an already finished item",
+        "When bridging a deep structural split down a loaded wooden leg"
+      ],
+      "answer": 2,
+      "explanation": "Wax sticks blend smoothly into finished pinholes and scuffs without sanding through delicate surrounding varnish."
+    },
+    {
+      "id": "q3",
+      "question": "Why does ordinary unlabelled pale wood filler often look obvious under clear wood stain?",
+      "options": [
+        "Stain dries instantly hard before filler surfaces finish curing well",
+        "Soft filler swells dramatically once tinted oil brushes overhead",
+        "Clear stain melts sandable filler straight out of deep pinholes",
+        "Most standard fillers resist pigment uptake and leave pale blotches"
+      ],
+      "answer": 3,
+      "explanation": "Check the label for stainable wood filler if finishing clear; even then, test tone on a scrap piece first."
+    },
+    {
+      "id": "q4",
+      "question": "What happens if you apply a damp steam iron over lifting thin veneer hoping to steam out a dent?",
+      "options": [
+        "Gentle steam automatically levels peeling contact glue perfectly flat",
+        "Heat and moisture can loosen glue further and curl thin veneer worse",
+        "Cold steel soleplates seal porous MDF edges tightly against spills",
+        "Steam washes old dark wax stains straight into deep solid oak cores"
+      ],
+      "answer": 1,
+      "explanation": "Heat and dampness reactivate adhesives and swell thin veneer uneven; steam-lifting suits bare unglued solid wood dents only."
+    },
+    {
+      "id": "q5",
+      "question": "Why can wood filler never be relied upon to fix a deep crack in a dining chair leg?",
+      "options": [
+        "It adds cosmetic smoothness only and restores zero structural strength",
+        "It stains clear varnish bright yellow along surrounding pale fibres",
+        "It dissolves solid brass corner bolts seated underneath the frame",
+        "It prevents seasonal humidity from entering clean dry seat cushions"
+      ],
+      "answer": 0,
+      "explanation": "Cracks carrying body weight demand proper timber repair or part replacement—filler cracks right back out under flex."
+    }
+  ]
+}

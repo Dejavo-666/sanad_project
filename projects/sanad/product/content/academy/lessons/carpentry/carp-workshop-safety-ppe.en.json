@@ -1,0 +1,211 @@
+{
+  "minutes": 12,
+  "recap": "",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Good woodworking starts before you pick up a saw, chisel, or sanding block. Most workshop injuries do not happen during heroic tasks—they happen during quick, unhurried jobs when a flying chip catches an unprotected eye, fine dust builds up in a closed room, or a loose sleeve snags on a moving tool. Learning what to wear, how to control dust, and how to arrange a calm, bright workspace makes every later carpentry lesson safer and far more accurate.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Protective gear that fits ordinary woodworking",
+      "body": "Your eyes, lungs, ears, and hands need protection matched to the job in front of you. Impact-rated safety glasses wrap around the sides of your face to stop splinters, broken drill tips, and snapped staples; ordinary reading glasses leave open gaps above and beside the lenses. When chiselling aggressively or using noisy equipment, add earmuffs or properly seated foam earplugs—woodworking noise builds permanent hearing loss gradually over months and years rather than all at once.\n\nRespiratory protection matters even when you only sand by hand. Check the rating printed on the dust respirator box before buying, and make sure the mask seals snugly over the bridge of your nose and beneath your chin without gaps caused by straps slipping or heavy facial hair. Simple paper nuisance masks keep out coarse shavings but fail to stop fine airborne dust. Avoid wearing bulky, floppy gloves near spinning shafts or blades where fabric can catch and pull a hand in; save sturdy grip gloves for carrying rough timber, handling splinters, and moving sharp sheet edges."
+    },
+    {
+      "type": "text",
+      "heading": "Why fine wood dust, loose clothing, and clutter create hazards",
+      "body": "Fine wood dust stays suspended in still air long after sanding stops, settling deep into your lungs and irritating eyes, skin, and airways. Certain timbers, manufactured boards containing adhesive resins, and old painted or coated surfaces carry extra health risks when disturbed. Always check product labels or ask a supplier about unfamiliar boards, and keep dust off surfaces by vacuuming rather than flicking a dry broom that throws the cloud straight back into breathing space.\n\nClothing and workbench habits shape safety just as strongly. Tie back long hair, tuck in shirt hems, remove rings, watches, and hanging necklaces, and wear closed-toe sturdy shoes rather than sandals or loose slippers—even a light mallet or short offcut hurts badly when dropped onto bare toes. Clear cords, shavings, and unused timber scraps from the floor around your feet so you never lose your balance mid-task. Clutter also hides sharp blades lying face-up on a bench where a reaching hand can brush them by mistake."
+    },
+    {
+      "type": "text",
+      "heading": "Setting up a bright, stable, ventilated work area",
+      "body": "A well-prepared bench prevents rushed mistakes. Position your work surface on level flooring with strong overhead or task lighting that illuminates your pencil line without casting your body's shadow across it. Cross-ventilation from an open window or doorway helps clear sanding dust and finish fumes, though strong gusts can blow fine dust back toward your face. Check that your bench or sawhorses sit solidly without rocking before resting any timber on them, and leave clear space behind and beside long boards so they do not swing into glass doors, fragile items, or people passing by.\n\nBuild a simple habit of clearing the bench down to only the tools needed for the current step. Keep blades and chisels resting flat with cutting edges turned away from your reach, and store adhesives, oils, and solvents sealed upright away from direct sunlight and heat sources. Before starting any task involving unknown old paint, suspected treated wood, structural repairs, or electrical wiring hidden behind timber walls, pause and seek qualified advice rather than guessing."
+    },
+    {
+      "type": "warning",
+      "body": "Stop immediately if you smell burning insulation, see sparks or smoke, feel sudden eye irritation, or realise you are about to disturb old flaking paint that could contain lead or dusty ceilings that might hold asbestos. Ventilate the room calmly without sweeping dry dust, leave the area undisturbed, and consult a qualified environmental or trade specialist before continuing."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Wear wrap-around impact-rated safety glasses before hammering, chiselling, scraping, or sanding.",
+        "Use a snug-fitting rated dust respirator and vacuum fine dust instead of sweeping dry clouds into the air.",
+        "Tie back long hair, remove jewellery, wear closed-toe shoes, and fit sleeves snugly near tools.",
+        "Work on a steady, brightly lit bench with cords routed away from walking paths and blades laid flat."
+      ],
+      "bad": [
+        "Relying on ordinary everyday eyeglasses or squinting slightly as protection against wood chips.",
+        "Blowing sawdust off a bench with a breath or dry brush in a closed room with windows shut.",
+        "Wearing loose unbuttoned sleeves, dangling necklaces, or open sandals while moving rough timber.",
+        "Stacking sharp chisels, loose screws, and uncoiled cords across the same crowded corner of the bench."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Five-minute pre-work safety walk",
+      "items": [
+        "Clear the floor around your bench of offcuts, dust piles, wet spots, and crossing power cords.",
+        "Check bench stability, lighting direction, and open airflow away from bystanders and pets.",
+        "Put on safety glasses, closed-toe shoes, and hearing or lung protection suited to the planned task.",
+        "Lay out only the tools needed for this step, with sharp edges pointed away from your standing spot."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Overhead flat-lay view of a clean wooden workbench holding clear wrap-around safety glasses, a snug folded dust respirator, earmuffs, and sturdy leather work gloves neatly spaced in bright natural daylight.",
+            "alt": "Wrap-around safety glasses, dust respirator, earmuffs, and work gloves laid out on a workbench."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Layers of workshop hazard control",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "space", "label": "Clear stable workspace", "kind": "source" },
+          { "id": "vent", "label": "Airflow and dust capture", "kind": "control" },
+          { "id": "ppe", "label": "Matched personal gear", "kind": "sensor" },
+          { "id": "stop", "label": "Stop on warning signs", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "space", "to": "vent", "kind": "mechanical" },
+          { "from": "vent", "to": "ppe", "kind": "air" },
+          { "from": "ppe", "to": "stop", "kind": "signal" }
+        ],
+        "notes": {
+          "space": "Level bench, bright light, tidy footing, and clear swing room.",
+          "vent": "Vacuuming and ventilation stop fine dust lingering indoors.",
+          "ppe": "Protection fills the gap that workspace setup cannot remove."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "A tidy, well-lit beginner bench",
+      "picture": {
+        "brief": "Wide angled view of a tidy home garage carpentry bench beneath soft window daylight, clear floor around the sturdy wooden legs, hand tools lined neatly along the back, no trailing cords or scattered shavings.",
+        "alt": "Tidy, well-lit wooden workbench with clear flooring and neat tools."
+      },
+      "caption": "Good lighting, a clear floor, and uncluttered bench space prevent slips and hasty errors."
+    },
+    {
+      "type": "image",
+      "heading": "Managing fine sanding dust safely",
+      "picture": {
+        "brief": "Medium view of an adult wearing clear wrap-around safety glasses and a snug dust respirator vacuuming pale sawdust off a flat wooden board on a workbench using a hose nozzle, calm natural light, face turned slightly away.",
+        "alt": "Adult wearing safety glasses and a dust respirator vacuuming sawdust from a wooden board."
+      },
+      "caption": "Vacuuming lifts fine dust out of the room instead of pushing it back into breathing space."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Personal protective equipment",
+          "original": "PPE",
+          "meaning": "Gear worn directly on the body—such as safety glasses, respirators, earmuffs, and sturdy shoes—to reduce injury risk."
+        },
+        {
+          "term": "Dust respirator",
+          "original": "Rated dust mask / respirator",
+          "meaning": "A sealed, rated breathing mask designed to filter fine airborne wood and sanding dust rather than only large chips."
+        },
+        {
+          "term": "Work zone",
+          "original": "Clear work zone",
+          "meaning": "The unobstructed area around your bench where you stand, turn boards safely, and keep tools and cords controlled."
+        },
+        {
+          "term": "Offcut",
+          "original": "Timber offcut",
+          "meaning": "A leftover piece of wood after measuring or cutting, which should be stored neatly rather than left underfoot."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Ordinary eyeglasses and thin nuisance masks do not protect eyes or lungs from splinters and fine wood dust.",
+    "Save heavy gloves for moving rough timber and sharp sheet edges; keep loose fabric and jewellery away from moving tools.",
+    "Vacuum fine dust and ventilate the room rather than sweeping dry clouds back into the air.",
+    "Stop immediately if you encounter burning smells, sparks, irritation, or suspect old lead paint or asbestos."
+  ],
+  "exercise": {
+    "title": "Audit your planned home workspace",
+    "steps": [
+      "Stand at the table, bench, or outdoor spot where you plan to do simple woodworking and inspect the floor, lighting, and ventilation around you.",
+      "List any trip hazards, fragile items within swing range of a board, dim shadows over the bench, or poor airflow paths.",
+      "Gather and inspect the personal protective gear you already own—safety glasses, closed-toe shoes, dust mask, and ear protection—and note any missing or damaged items.",
+      "Write down the single safest spot in your home for sanding or gluing, plus one rule for keeping dust and scraps away from household living spaces."
+    ],
+    "doneWhen": "You have a written workspace checklist naming lighting, airflow, floor hazards, and which protective items are ready, missing, or worn.",
+    "safety": [
+      "This is a visual inspection and planning exercise only; do not test tools or stir up old dust clouds.",
+      "Keep children and pets away from any workspace while inspecting shelves, adhesives, or sharp hand tools.",
+      "If you spot flaking old paint, damaged asbestos-like sheeting, or loose electrical cords, leave them untouched and note them for a qualified specialist."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why are ordinary prescription glasses not enough eye protection for chiselling or sanding?",
+      "options": [
+        "Their glass or plastic lenses scratch much more easily than safety shields",
+        "They darken slightly when covered with fine wood dust",
+        "They lack side shields and impact ratings against flying chips",
+        "They slip down the nose whenever you tilt your head forward"
+      ],
+      "answer": 2,
+      "explanation": "Everyday glasses leave open side and top gaps and are not impact-rated to stop splinters or snapped metal tips."
+    },
+    {
+      "id": "q2",
+      "question": "Which method removes fine sanding dust from a wooden bench most safely indoors?",
+      "options": [
+        "Vacuuming the bench slowly with windows open for airflow",
+        "Sweeping briskly across the floor with a stiff dry broom",
+        "Waving a scrap board over the surface to clear the pile",
+        "Wiping with a dry hand towel straight toward the trash bin"
+      ],
+      "answer": 0,
+      "explanation": "Vacuuming captures fine dust particles rather than launching them back into the air where they linger and enter your lungs."
+    },
+    {
+      "id": "q3",
+      "question": "When is it appropriate to wear sturdy leather work gloves during carpentry tasks?",
+      "options": [
+        "Whenever you guide narrow boards close to a spinning blade",
+        "Whenever you need tighter grip on a smooth drill chuck",
+        "Whenever you wipe thin dust off a freshly sanded cabinet face",
+        "Whenever you carry rough splintery boards or sharp sheet edges"
+      ],
+      "answer": 3,
+      "explanation": "Work gloves protect against splinters and sharp edges during handling, but bulky fabric should stay away from spinning tools."
+    },
+    {
+      "id": "q4",
+      "question": "Why do dust respirators need a snug seal over the nose and chin rather than hanging loosely?",
+      "options": [
+        "Loose straps let your glasses fog up inside the workshop",
+        "Airborne dust rushes straight through any gap along the edge",
+        "Loose masks absorb moisture from the room too quickly",
+        "Tight straps keep coarse wood shavings out of your shirt collar"
+      ],
+      "answer": 1,
+      "explanation": "Air takes the path of least resistance, so fine harmful dust bypasses the filter completely whenever gaps remain around the rim."
+    },
+    {
+      "id": "q5",
+      "question": "You plan to sand an old painted wooden windowsill and see brittle flaking layers beneath. What should you do first?",
+      "options": [
+        "Sand faster outdoors so the dust drifts away from your bench",
+        "Wet the surface lightly and scrub straight down to bare wood",
+        "Stop and check with a specialist whether old paint holds lead",
+        "Switch to a finer sandpaper sheet and keep a regular mask on"
+      ],
+      "answer": 2,
+      "explanation": "Disturbing unknown old coatings can release hazardous lead dust; stop and seek safe testing or specialist advice before sanding."
+    }
+  ]
+}

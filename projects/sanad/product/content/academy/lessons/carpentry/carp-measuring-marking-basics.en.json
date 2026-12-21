@@ -1,0 +1,205 @@
+{
+  "minutes": 13,
+  "recap": "In the previous lesson you learned to tell solid softwood, solid hardwood, plywood, particleboard, and MDF apart by checking an unfinished edge. You also learned to read wood grain direction and protect yourself from fine dust.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A surprising number of crooked shelves, gapped frames, and wobbly chairs start not with bad tools, but with sloppy measuring and marking. Small drifting errors multiply as you build, because reading a tape measure at an angle, switching between two different tapes, or forgetting which side of the pencil line holds the waste leaves parts either tight or short. Learning a few simple layout habits gives every carpentry job crisp, repeatable accuracy.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Using a tape measure hook, steel rule, and pencil accurately",
+      "body": "Look closely at the metal hook at the end of a tape measure and notice it slides slightly back and forth. That movement is intentional, not damage: it shifts by the thickness of the hook itself so both hooked outside pulls and pushed inside butt measurements stay accurate. Check the hook for bent corners or stiff rivets before trusting it, and avoid letting the blade slam wildly back into its housing.\n\nKeep the tape flat against the timber and read the graduation directly overhead rather than peeking from an angle, which shifts the perceived mark. For shorter pieces or shelf hardware, a rigid steel rule lets you read cleanly straight onto the wood surface without tape sag. Mark with a sharp carpenter's pencil or fine lead pencil held at a consistent lean so the mark lands precisely where intended. Make a neat little chevron mark pointing straight to the exact line rather than a blurry wide smudge, and always check dimensions from the same reference edge—often called the datum edge—to stop tiny errors from stacking up."
+    },
+    {
+      "type": "text",
+      "heading": "Checking right angles with a try square and diagonals",
+      "body": "A try square combines a thicker handle—called the stock—with a thin flat blade set at a right angle. Hold the stock tightly flat against a clean straight reference edge before pulling your pencil along the blade; even one shaving stuck beneath the stock throws the line visibly out of true. You can test a square's own accuracy quickly by drawing a line against a straight board edge, flipping the square over like a book page, and drawing again beside the first line—two parallel or matching lines mean it stays true, while a widening wedge tells you the square itself is knocked out.\n\nFor larger items like bookcase frames, table aprons, or cabinet doors, a small try square misses subtle corner drift across the whole span. Measure from top-left corner to bottom-right corner, then top-right corner to bottom-left corner with the same tape measure. When both opposite diagonals match closely and opposite sides match in length, the rectangle is square. Remember to write down the exact metric measurement alongside any imperial fraction noted on imported fittings so numbers are never mixed during a job."
+    },
+    {
+      "type": "text",
+      "heading": "Transferring marks consistently and marking waste sides",
+      "body": "Experienced woodworkers rely on direct transfer whenever possible instead of trusting memory or repeated ruler readings. Suppose four table rails must match one existing sample: stand them flush side by side against a flat stop block, clamp them together lightly, and strike one continuous line across all four faces with your try square. Relative alignment beats numbers every time because all four parts share the exact same length.\n\nEvery time you draw a layout line, mark a small cross or wavy line on the scrap side—the waste side—right away. Forgetting which side of a crisp pencil mark belongs to the finished piece is one of the easiest beginner errors, instantly producing a part narrower than planned by the width of the blade plus half the mark. Always use one consistent tape measure throughout a single project rather than swapping between tapes from different makers, and double-check every important layout line once more before handing parts to any tool or installer."
+    },
+    {
+      "type": "warning",
+      "body": "Metal tape edges retract fast enough to slice fingers cleanly if released carelessly. Keep fingers off the edge of the blade when rewinding, stop early to guide the hook home gently, and never lay a tape measure inside damp puddles or near live electrical outlets where metal conducts current."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Hold the try square stock firmly flat against one clean straight reference edge for every line.",
+        "Measure from a single chosen datum edge and use one tape measure across the entire project.",
+        "Mark a clear small cross on the waste side immediately after striking each layout line.",
+        "Compare both corner-to-corner diagonals to verify squareness across frames and cabinets."
+      ],
+      "bad": [
+        "Bending a thick tape measure blade tightly into an inside corner and guessing where it creases.",
+        "Swapping between two different tape measures or reading marks from an awkward sideways angle.",
+        "Measuring each step from the previous pencil line so small marking errors stack along the board.",
+        "Leaving an unlabelled pencil line and forgetting which side keeps the finished dimension."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Checking a frame or drawer box for squareness",
+      "items": [
+        "Choose a flat, debris-free surface and confirm opposite side panels match closely in overall length.",
+        "Hold a clean try square stock tight against one inside edge and check whether daylight shows along the blade.",
+        "Measure from top-left corner to bottom-right corner using the same tape measure kept straight and taut.",
+        "Measure the opposite diagonal and compare both results; if they differ noticeably, gently adjust alignment before fixing."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close angled view of a wooden try square with a dark hardwood stock pressed tightly against the clean straight edge of a pale timber board, steel blade lying flat across the surface beside a sharp yellow carpenter pencil, bright natural light.",
+            "alt": "Try square held firmly against a straight timber edge with a sharp pencil beside it."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Orderly marking and checking workflow",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "datum", "label": "Pick straight datum edge" },
+          { "id": "mark", "label": "Mark line with chevron" },
+          { "id": "waste", "label": "Cross out waste side" },
+          { "id": "square", "label": "Check square and diagonals" }
+        ],
+        "notes": {
+          "datum": "Every mark starts from one trustworthy straight edge.",
+          "waste": "Prevents trimming off the finished piece by mistake.",
+          "square": "Both diagonals match closely on a truly square frame."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Comparing opposite diagonals on a frame",
+      "picture": {
+        "brief": "High angled view of a plain four-sided wooden drawer frame resting flat on a clean workbench with a yellow coiled measuring tape stretched diagonally from one inside corner to the opposite corner, steady adult hands holding both ends gently.",
+        "alt": "Measuring tape stretched diagonally across a wooden drawer frame to check squareness."
+      },
+      "caption": "Matching diagonals confirm a rectangular frame is square far more reliably than a small corner square alone."
+    },
+    {
+      "type": "image",
+      "heading": "Keeping tape hooks straight and clean",
+      "picture": {
+        "brief": "Close-up of a metal tape measure end hook resting gently against the clean outer corner of a solid timber board, showing the slight riveted slot clearly in sharp daylight with no blurred writing or hands blocking the hook.",
+        "alt": "Tape measure metal end hook seated cleanly against the edge of a wooden board."
+      },
+      "caption": "The small rivet play in a tape hook compensates for the metal thickness on inside and outside pulls."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Datum edge",
+          "original": "Reference / datum edge",
+          "meaning": "The single straightest, truest edge on a board chosen as the starting anchor for all measurements and square lines."
+        },
+        {
+          "term": "Try square",
+          "original": "Try square",
+          "meaning": "An L-shaped layout tool combining a thick stock and flat blade used to mark and check exact right angles."
+        },
+        {
+          "term": "Waste side",
+          "original": "Waste side",
+          "meaning": "The unwanted scrap section beside a layout line, marked with a cross so you never mistake it for the keeper piece."
+        },
+        {
+          "term": "Diagonal check",
+          "original": "Diagonal squareness check",
+          "meaning": "Comparing both corner-to-corner lengths of a rectangle to detect whether the frame leans out of square."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "The slight wobble in a tape measure hook is engineered to compensate accurately for hook thickness.",
+    "Anchor all marks to one datum edge, read straight overhead, and keep the same tape measure throughout a project.",
+    "Verify a try square on a straight board edge and compare opposite diagonals to catch subtle twist in larger frames.",
+    "Mark the waste side right away and transfer identical part lengths side by side instead of re-measuring repeatedly."
+  ],
+  "exercise": {
+    "title": "Test a try square and check a home drawer for squareness",
+    "steps": [
+      "Find one clean household drawer or wooden picture frame and place it flat on a table, clearing debris from the corners.",
+      "Pick one long outer edge as your datum edge, then measure both opposite sides with one tape measure and write down whether they match closely.",
+      "Measure from corner to corner along both diagonals without bending the tape sharply, and record whether the frame leans slightly to one side.",
+      "If you own a try square, gently test it on a straight smooth table edge by drawing a light removable pencil line, flipping it over, and checking whether a second line stays parallel, then erase the mark."
+    ],
+    "doneWhen": "You have written measurements showing whether opposite sides and diagonals match, plus a note on squareness without altering the item.",
+    "safety": [
+      "Rewind the tape measure slowly with clear fingers so the sharp metal edge cannot snap against skin.",
+      "Work gently around household furniture and use a soft removable pencil only if testing an inconspicuous straight scrap board.",
+      "Keep metal tape measures well away from wall sockets and any damp worktops."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does the metal hook on a healthy tape measure slide slightly back and forth on its rivets?",
+      "options": [
+        "So it springs backward when dropped onto workshop concrete",
+        "To let users bend the blade smoothly around curved furniture",
+        "Because factory rivets loosen quickly after light wooden pulls",
+        "To offset its own thickness for inside and outside readings"
+      ],
+      "answer": 3,
+      "explanation": "That controlled slot shifts the hook precisely by its metal thickness so hooked pulls and pushed butt measurements stay accurate."
+    },
+    {
+      "id": "q2",
+      "question": "You want to test whether your try square is truly accurate using a straight board edge. How do you check it?",
+      "options": [
+        "Lay it flat against a bright windowpane and check reflection gaps closely",
+        "Draw a light line, flip the square over, and compare a second line",
+        "Stretch a loose chalk string between the handle tip and far blade corner",
+        "Hold two corner marks beside a bent tape measure edge gently"
+      ],
+      "answer": 1,
+      "explanation": "Flipping the square doubles any angular error, turning a tiny drift into an obvious wedge between the two pencil lines."
+    },
+    {
+      "id": "q3",
+      "question": "What happens if you mark four identical sections by measuring each new mark from the previous pencil mark?",
+      "options": [
+        "Every section turns out strictly equal to the first section marked",
+        "The tape hook automatically centres the final leftover waste piece",
+        "Small reading errors accumulate and push later marks off target",
+        "The pencil line widens evenly so cutting tolerances get safer"
+      ],
+      "answer": 2,
+      "explanation": "Incremental marking stacks every tiny offset; measuring continuously from one fixed datum edge stops errors from compounding."
+    },
+    {
+      "id": "q4",
+      "question": "Both opposite sides of a drawer box match in length, yet one diagonal measures noticeably longer than the other. What does that mean?",
+      "options": [
+        "The frame is racked slightly out of square like a diamond",
+        "One side panel is definitely warped into a shallow cup shape",
+        "The drawer runner sits looser along the shorter front face",
+        "The tape measure rivets slipped inside the corner wood joint"
+      ],
+      "answer": 0,
+      "explanation": "Equal opposite sides can still lean into a parallelogram; matching corner-to-corner diagonals proves true rectangular squareness."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you write a small cross on the waste side immediately after drawing a layout line?",
+      "options": [
+        "To mark which edge faces downward inside the finished cabinet",
+        "To show which side needs extra primer before final assembly",
+        "To indicate the straightest datum edge for later measurements",
+        "To prevent trimming the wrong side and leaving the piece short"
+      ],
+      "answer": 3,
+      "explanation": "Marking the scrap side immediately eliminates confusion when lining up a tool or checking which side holds the keeper dimension."
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "minutes": 13,
+  "recap": "In earlier lessons you learned how to measure straight and square from one datum edge and compare diagonals accurately. You also learned to match screws, pilot holes, and wall anchors to the real wall behind a shelf.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A wooden shelf looks simple—just a flat board and two brackets—yet walls hide completely different structures beneath smooth painted plaster. Solid concrete holds heavy loads firmly, hollow blocks crumble if drilled carelessly at edges, and thin plasterboard breaks straight out if treated like stone. Learning to identify wall type, shelf supports, and hidden services first keeps shelves safely on the wall.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Telling masonry, concrete, hollow block, and drywall apart",
+      "body": "Exterior walls and older interior partitions are often solid concrete, stone, or dense fired brick. Knock softly with a knuckle and you hear a dull, hard, unmoving thud; these surfaces resist deflection and accept rated masonry anchors well once dust is cleared cleanly from drilled holes.\n\nHollow concrete block walls—very common in modern homes and apartments—sound firm over mortar ribs yet slightly emptier inside hollow cells. Standard plastic plugs twist uselessly inside thin cavity shells, so hollow block calls for long anchors that expand across cavities or reach solid mortar safely. Interior drywall partitions sound distinctly hollow between vertical timber or metal studs; only light pictures hang on simple wall hooks, while real shelving demands direct fixing into studs or heavy cavity toggles."
+    },
+    {
+      "type": "text",
+      "heading": "Brackets, cleats, shelf pins, and sagging spans",
+      "body": "Different shelf supports distribute load differently. L-shaped metal brackets concentrate pull-out force strongly at the top screw closest to the wall—so the upper fixing works hardest and deserves the sturdiest anchor. Triangular angled-brace brackets push part of the weight sideways into the wall, lowering pull-out strain significantly. Inside bookcases and kitchen cupboards, small metal or plastic shelf pins sit in vertical rows of side holes; always confirm all four pins sit firmly at the exact same height and match the hole diameter tightly.\n\nHorizontal cleats—long wooden battens running beneath a shelf edge—spread weight smoothly across multiple studs or masonry points, making closets and pantry shelves far steadier than two tiny standalone brackets."
+    },
+    {
+      "type": "text",
+      "heading": "When hidden pipes, wiring, or heavy loads need a pro",
+      "body": "Fresh plaster hides electrical conduits running vertically from wall switches and outlets, water supply pipes heading to sinks and showers, and gas lines supplying heaters or stoves. Treat wall detectors as helpful clues rather than absolute proof, because plastic pipes often escape magnetic detection completely.\n\nPause and seek a qualified installer or engineer whenever a shelf sits directly above beds or seating, holds glass or heavy kitchen cookware, spans a wide gap without wall studs, or goes onto an unconfirmed hollow partition. Check the bracket maker's printed load chart alongside the anchor rating—the whole shelf is only as strong as its weakest component: board, bracket, anchor, or wall."
+    },
+    {
+      "type": "warning",
+      "body": "Never drill directly above or below wall sockets, switches, water heaters, gas valves, or taps, and stop immediately if a drill meets unexpected resistance or metal protection plates. Piercing a live cable or water pipe can cause lethal shock, flooding, or gas leakage—call the matching licensed trade immediately if unsure."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirm whether the wall is concrete, brick, hollow block, or drywall before buying anchors.",
+        "Check vertical and horizontal paths from outlets, switches, and plumbing fixtures before marking holes.",
+        "Seat shelf pins evenly into matching holes inside cupboards and inspect supports for tipping.",
+        "Spread heavy storage weight along continuous cleats or braced brackets anchored firmly."
+      ],
+      "bad": [
+        "Tapping gently in one random spot and assuming every painted apartment wall is solid concrete.",
+        "Mounting a heavy bookshelf above a bed or sofa using light decorative plaster hooks.",
+        "Marking screw holes directly above a bathroom socket or kitchen mixer tap line.",
+        "Mixing slightly loose shelf pins inside oversized holes so loaded shelves tip sideways."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Checking a wall before planning a shelf",
+      "items": [
+        "Look above, below, and on both sides of the planned wall—even the adjacent room behind it—for outlets, switches, and pipes.",
+        "Tap lightly along the span with your knuckle to hear solid versus hollow block or drywall zones.",
+        "Note what weight will sit on the shelf and whether people sit, sleep, or walk directly beneath it.",
+        "Record wall type, bracket style, and anchor rating needed from packaging labels before buying materials."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view of a tidy painted interior wall showing a plain solid wood shelf resting on two sturdy brushed-steel braced triangular brackets, small clear floor beneath, no power cords or heavy breakables on top, soft daylight.",
+            "alt": "Solid wood shelf mounted cleanly on two steel braced wall brackets."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Comparing common interior wall structures",
+      "spec": {
+        "type": "section",
+        "direction": "left_to_right",
+        "layers": [
+          { "id": "paint", "label": "Paint and plaster skim coat", "thickness": "thin" },
+          { "id": "masonry", "label": "Solid brick or concrete core", "thickness": "thick" },
+          { "id": "hollow", "label": "Hollow block web and cavity", "thickness": "thick" },
+          { "id": "drywall", "label": "Drywall board over studs", "thickness": "medium" }
+        ],
+        "notes": {
+          "masonry": "Holds rated expansion anchors after dust is vacuumed out.",
+          "hollow": "Needs cavity-bridging anchors rather than short plain plugs.",
+          "drywall": "Fasten into studs or rated hollow-wall toggles only."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Simple shelf supports inside a cabinet",
+      "picture": {
+        "brief": "Close angled view inside an open pale wooden cupboard showing a clean metal spoon-shaped shelf support pin seated straight inside a side-panel hole beneath the underside edge of a flat laminate shelf, bright even light.",
+        "alt": "Metal shelf support pin seated neatly inside a cupboard side panel hole."
+      },
+      "caption": "All four shelf pins must match hole size cleanly and sit at the exact same level."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Hollow block",
+          "original": "Hollow concrete block",
+          "meaning": "A masonry building block containing hollow interior cells that require cavity-locking anchors rather than short smooth plugs."
+        },
+        {
+          "term": "Wall cleat",
+          "original": "Support cleat / batten",
+          "meaning": "A horizontal timber strip fastened along a wall across multiple fixings to hold a shelf edge evenly along its length."
+        },
+        {
+          "term": "Pull-out load",
+          "original": "Top-screw pull-out force",
+          "meaning": "The outward tug concentrated on upper bracket screws as shelf weight tries to pivot downward away from the wall."
+        },
+        {
+          "term": "Hidden service",
+          "original": "Concealed pipe or conduit",
+          "meaning": "Electrical cables, water pipes, or gas lines buried inside plaster behind finished interior wall surfaces."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Identify solid masonry, hollow block, or drywall before choosing anchors—the surface plaster looks identical on all three.",
+    "Upper screws on L-brackets absorb the strongest outward pull-out force; cleats and braced brackets spread weight far better.",
+    "Always inspect both sides of a wall for switches, outlets, taps, and boiler lines because detectors miss plastic pipes.",
+    "Call a qualified installer for heavy shelves over seating or beds, glass items, or uncertain hollow walls."
+  ],
+  "exercise": {
+    "title": "Map two household walls for safe shelf planning",
+    "steps": [
+      "Pick two walls inside your home—one solid exterior wall and one interior partition wall—without moving heavy furniture.",
+      "Tap gently along each wall at chest height to listen for solid thuds versus hollow ringing spots.",
+      "Look straight up, down, left, right, and into the room behind the wall to sketch every switch, socket, tap, or heater pipe location.",
+      "Inspect one existing bookcase or wall shelf to name its support type (L-bracket, braced bracket, cleat, or shelf pins) and check whether any pin or bracket leans."
+    ],
+    "doneWhen": "You have a simple sketch naming both wall types, nearby service danger zones, and the support hardware found on one shelf.",
+    "safety": [
+      "Look and tap gently with your knuckle only; never drill, pry plaster, or open wall sockets during this mapping exercise.",
+      "Avoid reaching behind plugged-in appliances to peek at pipes or outlets.",
+      "Keep heavy books or glassware well clear when examining existing cupboard shelf pins."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "On a plain L-shaped wall bracket holding loaded books, which fastener absorbs the strongest outward pull-out tug?",
+      "options": [
+        "The tiny wood screw holding the far front corner of the shelf board",
+        "The lower masonry screw resting near the vertical wall bend corner",
+        "The upper wall screw located closest to the top of the bracket arm",
+        "The decorative cap covering the middle painted steel mounting slot"
+      ],
+      "answer": 2,
+      "explanation": "Shelf weight levers downward around the bottom heel of the bracket, pulling hardest outward on the highest wall screw."
+    },
+    {
+      "id": "q2",
+      "question": "Why must you never rely solely on a simple electronic stud finder to promise a wall is free of hidden pipes?",
+      "options": [
+        "Plastic water pipes commonly pass through walls undetected by simple sensors",
+        "Metal studs automatically mute electrical warning tones along painted plaster",
+        "Dry concrete dust completely blocks low-voltage sensor batteries every winter",
+        "Hollow ceramic blocks always trigger false alarms beside wooden window trim"
+      ],
+      "answer": 0,
+      "explanation": "Basic detectors easily miss non-metallic plastic pipes and unshielded cables, so visual checks around outlets and fixtures remain vital."
+    },
+    {
+      "id": "q3",
+      "question": "What happens if you push ordinary short solid-wall plugs into thin hollow drywall for a loaded wooden shelf?",
+      "options": [
+        "The brass screw expands tighter behind the paper face over several weeks",
+        "The plug tears straight out of the brittle sheet once books add weight",
+        "The hidden timber stud absorbs sideways bending cleanly from a distance",
+        "Plaster dust hardens solidly around the plastic sleeve like wet mortar"
+      ],
+      "answer": 1,
+      "explanation": "Gypsum plasterboard crumbles under leverage; loads need direct fixing into timber studs or rated hollow-wall toggles."
+    },
+    {
+      "id": "q4",
+      "question": "Why does adding a continuous wooden cleat along a pantry wall often outperform two small standalone brackets?",
+      "options": [
+        "It hides electrical cables running horizontally behind painted cabinet tops",
+        "It eliminates the need to check wall type or read any anchor ratings",
+        "It keeps cold dampness away from unsealed solid pine shelf undersides",
+        "It distributes shelf weight evenly across multiple wall fixing points"
+      ],
+      "answer": 3,
+      "explanation": "A long cleat supports the entire shelf edge continuously and spreads total weight cleanly across several studs or masonry anchors."
+    },
+    {
+      "id": "q5",
+      "question": "Which wall zone should you inspect carefully before planning any shelf fixing holes?",
+      "options": [
+        "Only the exact eye-level spot right behind where the wooden plank sits",
+        "Only the outer corner edge farthest from any wooden bedroom doorframe",
+        "Above, below, sideways, and the reverse side of the same wall for services",
+        "Only the ceiling cornice directly beneath a roof tile or window sill"
+      ],
+      "answer": 2,
+      "explanation": "Pipes and electrical cables commonly enter vertically, horizontally, or straight through from bathrooms and kitchens on the opposite side."
+    }
+  ]
+}

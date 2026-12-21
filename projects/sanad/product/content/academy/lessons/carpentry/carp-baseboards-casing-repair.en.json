@@ -1,0 +1,201 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you learned the names of door casing and baseboard trim, and how paints hide repairs cleanly over primer. Knowing which gaps need flexible caulk versus solid filler keeps trim crisp across changing seasons.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Baseboards and door casings take daily knocks from vacuum cleaners, chairs, and mop water, while walls subtly breathe and shrink around them. A crisp hairline crack opening along painted trim rarely needs harsh prying or thick putty blobs. Knowing when to use flexible painter's caulk, when to use solid wood filler, when to re-secure loose trim safely, and when moisture warns of a real leak makes rooms look freshly built.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Flexible caulk gaps versus solid wood filler joints",
+      "body": "Two very different products sit side by side in the repair aisle, and swapping them guarantees peeling cracks. Flexible acrylic painter's caulk stays gently elastic after drying—it belongs strictly along moving junctions where timber meets plaster walls, ceiling cornices, or corners between two perpendicular trims. Because rooms expand subtly across winter and summer, rigid filler in those wall seams snaps open immediately.\n\nHard wood filler or fine surface putty dries rigid and sandable—save it strictly for stationary nail holes, scuffed dents, or tight mitred corners directly inside the wooden moulding itself. Always apply thin smooth coats over dust-free primed wood and check paintability printed on the tube before coating."
+    },
+    {
+      "type": "text",
+      "heading": "Re-securing loose baseboards and casings safely",
+      "body": "When a section of skirting board bows gently away from a dry plaster wall, inspect behind it first for flaking dust, bent nails, or bowed stud framing. Never drive blind finishing nails near floor-level wall sockets, radiant floor-heating runs, or plumbing pipes entering behind bathroom sinks and toilets.\n\nUse matching trim screws or angled brad nails into confirmed solid framing or masonry plugs—pulling trim firmly tight without crushing painted profiles. Fill recessed nail holes lightly with wood filler, sand flush with fine paper on a small block, wipe clean, prime bare spots, and blend matching trim paint."
+    },
+    {
+      "type": "text",
+      "heading": "Water stains, crumbling plaster, and swollen trim signal leaks",
+      "body": "Stop instantly if baseboards feel soft or spongy, paint bubbles smoothly downward in vertical teardrops, white powdery salts appear along plaster edges, or dark musty stains rise upward from tile joints. MDF skirting swells permanently like cardboard when mop buckets spill repeatedly or hidden plumbing pipes drip slowly inside the wall.\n\nPainting or caulking over wet trim traps moisture deeper inside plaster and invites hidden mould growth. Identify and fix the water leak with a qualified plumber or damp specialist first, dry the wall thoroughly, and then replace damaged swollen trim."
+    },
+    {
+      "type": "warning",
+      "body": "Never nail or screw blindly into lower walls beneath electrical outlets, near water pipes, or along bathroom and kitchen baseboards where supply and waste lines commonly travel. Check for crumbling old lead paint dust before sanding older door casings, and wear safety glasses and a dust respirator."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Use flexible paintable caulk along timber-to-plaster seams that shift slightly with seasons.",
+        "Use sandable wood filler only in nail holes, dents, and fixed wooden trim faces.",
+        "Check sockets, heating lines, and nearby plumbing paths before securing loose skirting.",
+        "Investigate damp, bubbling, or swollen MDF trim for plumbing leaks before patching."
+      ],
+      "bad": [
+        "Spreading rigid wood filler down a long gap where skirting meets a painted plaster wall.",
+        "Driving long nails straight below a wall socket to pull a bowed baseboard flush.",
+        "Caulking heavily over dark bubbling damp stains to hide a slow bathroom leak.",
+        "Dry-sanding thick flaking paint on century-old door casings without checking lead risk."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Tidying a clean dry gap and scuffed baseboard",
+      "items": [
+        "Inspect closely for dampness, peeling leaks, or loose movement; resolve water sources or refasten securely first.",
+        "Vacuum dust cleanly out of seam gaps and clear loose crumbling paint flakes gently.",
+        "Press flexible paintable caulk neatly along the wall seam, and fill small surface dents with sandable wood filler.",
+        "Once cured by label times, sand filler gently flush, prime bare spots, and paint cleanly along a crisp line."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close angled view of a clean white painted wooden baseboard meeting a pale plaster wall where an adult finger gently smooths a neat slim bead of white flexible caulk into the top seam corner, clean rag beside on dry tile floor.",
+            "alt": "Smoothing a thin bead of flexible white caulk cleanly along a baseboard-to-wall seam."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching repair products to trim damage",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "seam", "label": "Wall seam -> flexible caulk", "kind": "source" },
+          { "id": "dent", "label": "Nail hole or dent -> wood filler", "kind": "part" },
+          { "id": "loose", "label": "Bowed trim -> safe refasten", "kind": "control" },
+          { "id": "wet", "label": "Swollen wet -> find leak first", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "seam", "to": "dent", "kind": "mechanical" },
+          { "from": "dent", "to": "loose", "kind": "mechanical" },
+          { "from": "loose", "to": "wet", "kind": "signal" }
+        ],
+        "notes": {
+          "seam": "Elastic caulk flexes slightly without snapping open in dry winter.",
+          "wet": "Trapping dampness behind caulk feeds hidden wall mould."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Spotting swollen moisture-damaged MDF baseboard",
+      "picture": {
+        "brief": "Low close-up beside tiled floor showing white painted MDF baseboard swollen noticeably thicker at its bottom edge with peeling paint blisters and faint pale plaster damp mark above, soft indoor daylight.",
+        "alt": "White painted MDF baseboard showing swollen bubbling bottom edge from moisture exposure."
+      },
+      "caption": "Swollen bubbling skirting near tiles warns of standing mop water or hidden plumbing leaks."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Painter's caulk",
+          "original": "Flexible acrylic caulk",
+          "meaning": "An elastic paintable sealant used along wall-to-trim seams so tiny seasonal movement does not crack paint."
+        },
+        {
+          "term": "Wood filler",
+          "original": "Sandable wood filler",
+          "meaning": "A hard-drying paste for filling nail holes, scratches, and dents directly inside wooden trim surfaces."
+        },
+        {
+          "term": "Mitred corner",
+          "original": "Mitre joint",
+          "meaning": "An angled corner cut joining two lengths of casing or baseboard neatly around door heads or room corners."
+        },
+        {
+          "term": "Efflorescence",
+          "original": "Salt staining / damp blooms",
+          "meaning": "White powdery residue left on plaster or brick as moisture moves through a wall and evaporates."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Use flexible paintable caulk along moving wall-to-trim seams, and rigid sandable wood filler inside nail holes and dents.",
+    "Check for sockets, heating lines, and pipes behind lower walls before fastening bowed baseboards back in place.",
+    "Swollen MDF skirting, bubbling paint, or white salty powder signals moisture leaks—fix the leak before repairing wood.",
+    "Check old flaking painted casings for lead risk before any dry sanding."
+  ],
+  "exercise": {
+    "title": "Audit baseboards and door casings in one room",
+    "steps": [
+      "Walk along the baseboards and one door casing in a dry bedroom or hallway, plus near one kitchen or bathroom wall.",
+      "Classify every flaw you spot: hairline wall seam, small surface dent, loose bowed strip, open mitre corner, or damp swelling.",
+      "Beside each flaw, write whether flexible caulk, wood filler, safe refastening, or leak investigation fits best.",
+      "Mark any floor sockets or plumbing fixtures sitting above those baseboard stretches as no-nail danger zones."
+    ],
+    "doneWhen": "You have a short room trim repair sheet separating cosmetic cracks from structural looseness or possible damp leaks.",
+    "safety": [
+      "Visual inspection only—do not pry loose mouldings or sand old flaking paint during this check.",
+      "Keep damp or mouldy patches untouched until a qualified person assesses the moisture source.",
+      "Record nearby sockets and pipes before ever planning nails along lower walls."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should flexible acrylic caulk—not rigid wood filler—seal the hairline gap where wooden baseboard meets painted plaster?",
+      "options": [
+        "Rigid wood filler absorbs bright floor wax until corners stain dark",
+        "Flexible caulk replaces steel framing nails cleanly along long spans",
+        "Elastic caulk stretches softly with seasonal movement without cracking",
+        "Rigid filler refuses to dry indoors beside cool brick or concrete"
+      ],
+      "answer": 2,
+      "explanation": "Wood and plaster shift slightly with humidity changes; rigid filler snaps open fast while flexible caulk absorbs slight movement."
+    },
+    {
+      "id": "q2",
+      "question": "Which product best fills a small recessed nail hole or shallow scuff dent directly on a painted door casing?",
+      "options": [
+        "Thick wet plaster mortar pressed deep beneath the top paint film",
+        "Pure clear exterior decking oil rubbed lightly inside the small hole",
+        "Elastic bathroom silicone sealant smoothed thinly with soapy water",
+        "Rigid sandable wood filler finished smooth and primed before painting"
+      ],
+      "answer": 3,
+      "explanation": "Hard sandable wood filler sands dead flush and accepts primer and paint smoothly—unlike soft caulk or unpaintable silicone."
+    },
+    {
+      "id": "q3",
+      "question": "You spot white painted MDF skirting swollen thick along the floor beside a bathroom with bubbling paint. What comes first?",
+      "options": [
+        "Sanding the puffed edge flush and coating heavily with bathroom gloss",
+        "Finding and stopping the water leak or damp source before repair",
+        "Running thick beads of painter's caulk over every wet bubbling seam",
+        "Driving extra long nails beside the pipe area to clamp it flatter"
+      ],
+      "answer": 1,
+      "explanation": "Caulking or painting over wet swollen MDF traps moisture inside the wall and allows mould and rot to spread unchecked."
+    },
+    {
+      "id": "q4",
+      "question": "What critical danger sits hidden directly behind lower baseboards in many modern bedrooms and hallways?",
+      "options": [
+        "Electrical cables, water pipes, and heating runs behind plaster",
+        "Unsealed interior white wood glue dripping beneath floor tiles",
+        "Hollow wooden corner blocks supporting upper bedroom wardrobes",
+        "Seasonal dust traps blocking fresh window airflow through hinges"
+      ],
+      "answer": 0,
+      "explanation": "Services often drop straight down from wall outlets or run along lower walls—never nail blindly into skirting boards."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you avoid dry-sanding old thick peeling paint off historic door casings without checking first?",
+      "options": [
+        "Fine gloss varnish scratches flat cork sanding blocks permanently",
+        "Older casing timber expands rapidly whenever warm sandpaper passes",
+        "Old paint layers may contain lead that turns harmful as airborne dust",
+        "Sanding historic casings melts hidden steel brass hinge screws inside"
+      ],
+      "answer": 2,
+      "explanation": "Legacy paint coatings can hold toxic lead; test or consult a specialist before disturbing flaking layers."
+    }
+  ]
+}

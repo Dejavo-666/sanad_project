@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you learned to sand progressively along the grain, vacuum fine dust away, and pick between penetrating oils, film varnishes, stains, and opaque paint. Clean preparation and safe oily-rag handling make finishing predictable.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Many neat woodworking builds get spoiled in the final hour by rushing thick coats of finish onto dusty boards in a hot, cramped room. Great finishing rewards patience: controlling dust and humidity first, laying thin even coats along the grain, respecting label recoat windows, and knowing how to calm minor drips or bubbles before they harden stubbornly.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Controlling dust, airflow, humidity, and light before opening a tin",
+      "body": "Prepare the finishing room before stirring a single drop. Close off sanding work hours ahead so floating dust settles, vacuum surrounding floors, and position gentle airflow that exchanges fumes safely without blowing loose grit directly over wet coats. Bright low-angle raking light helps you catch missed dry patches, tiny hairs, and beginning drips while finish still stays wet.\n\nExtreme cold makes oil finishes sluggish and thick, while sticky humidity traps haze—often called blushing—inside fast-drying clear coats. Always check the temperature and humidity guidance printed on the product tin, keep wood acclimating indoors, and stir finishes gently with a flat stick rather than shaking cans fiercely into foam bubbles."
+    },
+    {
+      "type": "text",
+      "heading": "Thin even coats with brushes, pads, or lint-free cloths",
+      "body": "Resist piling on one heavy coat to finish early—thick wet varnish traps trapped solvent inside, stays soft or gummy for days, wrinkles at edges, and drips straight down vertical corners. Instead, dip only the lower tips of a clean brush matched to your finish (synthetic bristles for water-based, natural or specified bristles for oil-based), wipe excess gently on the rim, and lay long smooth strokes with the grain.\n\nOn penetrating oils and wiping stains, flood lightly along the wood grain, pause only as long as the label directs, and wipe away every bit of surplus oil with clean lint-free cotton rags. Leaving glossy wet oil pools on top cures into a sticky wrinkled skin that never hardens cleanly. Lightly de-nib fully cured clear coats along the grain with fine abrasive paper before wiping dust and applying the next thin coat."
+    },
+    {
+      "type": "text",
+      "heading": "Preventing runs, brush marks, bubbles, and tacky coats",
+      "body": "Each common finishing flaw points directly to its cure. Drips and runs come from overloaded brushes or coating vertical sides too heavily—tip vertical faces gently upward with an almost dry brush while wet. Visible brush ridges mean product dried too quickly or brushed too aggressively back over half-tacky film; work in steady wet edges without backtracking.\n\nFine trapped bubbles come from shaking tins or brushing rapidly back and forth. Tacky uncured coats happen when heavy coats block air, old oil sat over incompatible wax or polish, or cold air stalled curing—let thin coats cure undisturbed for the full label window, and check compatibility before coating over mystery old finishes."
+    },
+    {
+      "type": "warning",
+      "body": "Always lay oil-soaked wiping cloths and stained rags completely flat outdoors on non-flammable stone away from walls until hard and dry—never ball them up inside bins or plastic bags where self-heating can spark fire. Open cross-ventilation, extinguish nearby flames or heaters, and follow glove and vapour-mask advice printed on the tin."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Stir finish cans slowly with a flat stick and apply thin even coats following the grain.",
+        "Use synthetic brushes for water-based finishes and check label brush matching for solvents.",
+        "Wipe away every pool of excess penetrating oil before it cures into a sticky uneven film.",
+        "Spread oily rags flat outdoors to dry safely and follow tin label recoat and cure windows."
+      ],
+      "bad": [
+        "Shaking varnish cans vigorously like spray paint right before brushing onto clear wood.",
+        "Pouring one thick syrupy coat to skip applying two or three light smooth layers.",
+        "Re-brushing back across half-dry fast water-based varnish trying to erase brush tracks.",
+        "Tossing crumpled oil-wiping cloths into a sealed trash bag beside wooden benches."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Applying a smooth clear or oil finish cleanly",
+      "items": [
+        "Clean room dust, set low angled light and gentle cross-ventilation, and check tin temperature guidance.",
+        "Stir gently with a flat stick, test on a matching offcut, and load only the brush tip or folded cloth.",
+        "Lay thin long strokes along the grain, wiping excess penetrating oil dry or watching edges for drips.",
+        "Wait the full label drying time, lightly smooth dust nibs if recoatable, vacuum, and repeat thinly."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close angled view of a clean adult hand drawing a smooth flat synthetic bristle brush lightly along the straight grain of a pale sanded timber shelf laying on padded blocks, thin wet clear coat catching soft window daylight, clean uncluttered bench.",
+            "alt": "Flat brush applying a thin even clear finish stroke along the grain of a wooden shelf."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching finish flaws to their main cause",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "run", "label": "Drips and runs: overloaded brush", "kind": "source" },
+          { "id": "bubble", "label": "Tiny bubbles: shaken tin", "kind": "part" },
+          { "id": "tacky", "label": "Sticky film: thick coat or oil pool", "kind": "control" },
+          { "id": "haze", "label": "Cloudy haze: trapped humidity", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "run", "to": "bubble", "kind": "signal" },
+          { "from": "bubble", "to": "tacky", "kind": "signal" },
+          { "from": "tacky", "to": "haze", "kind": "signal" }
+        ],
+        "notes": {
+          "run": "Multiple thin coats always beat one heavy sagging coat.",
+          "tacky": "Wipe surplus penetrating oil completely dry per label timing."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Inspecting wet finish under angled window light",
+      "picture": {
+        "brief": "Low side-angle photograph across a freshly finished smooth wooden tabletop resting beside soft daylight from a window, highlighting uniform satin sheen with one tiny glossy drip run along the front edge, clean background.",
+        "alt": "Side-angle daylight view revealing a subtle glossy finish run on a smooth tabletop edge."
+      },
+      "caption": "Low angled lighting reveals thin missed spots, dust specks, and edge runs while coats are still wet."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "De-nibbing",
+          "original": "Light between-coat smoothing",
+          "meaning": "Gently grazing a cured finish with very fine abrasive paper to knock off dried dust specks before the next coat."
+        },
+        {
+          "term": "Blushing",
+          "original": "Humidity haze / blushing",
+          "meaning": "A milky cloudy patch caused when damp air moisture gets trapped inside a fast-drying clear coating."
+        },
+        {
+          "term": "Wet edge",
+          "original": "Keeping a wet edge",
+          "meaning": "Overlapping each fresh brush stroke promptly into still-wet finish so visible lap lines never dry across the board."
+        },
+        {
+          "term": "Cure time",
+          "original": "Full curing window",
+          "meaning": "The extra time after touch-drying needed for a coating to reach full hardness before stacking heavy objects."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Stir gently—never shake—and keep the workspace clean, ventilated, and lit at a low angle before starting.",
+    "Multiple thin coats beat one heavy layer every time; wipe excess penetrating oil completely off the wood.",
+    "Stop going back over half-tacky clear coats, and match brush bristles to water-based versus solvent labels.",
+    "Dry oil-soaked rags flat outdoors far from buildings and wait full cure time before loading surfaces."
+  ],
+  "exercise": {
+    "title": "Plan a dust-free two-coat finishing workflow",
+    "steps": [
+      "Choose a small imaginary or real bare-wood shelf project and inspect one sealed finish tin label in your home or store.",
+      "Record the tin's base type, recommended brush or cloth, touch-dry window, recoat timing, and full curing guide.",
+      "List four room-prep actions to prevent dust nibs, tiny bubbles, drips, and cloudy humidity haze.",
+      "Write your exact oily-rag or brush-cleanup step matching that product's safety instructions."
+    ],
+    "doneWhen": "You have a complete finishing plan card with timing, brush match, flaw prevention, and safe cleanup.",
+    "safety": [
+      "Keep tins sealed during planning and read labels in ventilated air away from ignition sources.",
+      "Always store rags used with drying oils flat outdoors to cure safely.",
+      "Wear gloves and eye protection when actually applying products later."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a can of clear wood varnish always be stirred gently with a flat stick instead of shaken vigorously?",
+      "options": [
+        "Shaking seals thin tin lids shut so metal rims bend while opening",
+        "Flat wooden sticks absorb harmful indoor dampness straight from resin",
+        "Rapid shaking thickens clear coats until synthetic brushes turn brittle",
+        "Shaking whips fine air bubbles that dry visibly inside smooth coats"
+      ],
+      "answer": 3,
+      "explanation": "Trapped air bubbles pop unevenly across drying varnish, leaving rough pinholes and tiny shiny craters."
+    },
+    {
+      "id": "q2",
+      "question": "What happens if excess wet penetrating oil is left puddled across a tabletop instead of wiped clean?",
+      "options": [
+        "It sinks invisibly beneath grain to triple natural scratch hardness",
+        "It cures slowly into a tacky, wrinkled gummy skin on the surface",
+        "It dries faster into a crisp glossy mirror sheet with zero wiping",
+        "It prevents dust specks from landing on horizontal timber corners"
+      ],
+      "answer": 1,
+      "explanation": "Penetrating oils cure inside pores, not as thick puddles; surplus left atop the grain dries gummy and uneven."
+    },
+    {
+      "id": "q3",
+      "question": "Which step causes noticeable drag lines and rough brush marks in fast-drying water-based varnish?",
+      "options": [
+        "Re-brushing repeatedly back across a partially tacky drying edge",
+        "Maintaining one smooth wet edge straight along long grain lines",
+        "Stirring gently from the bottom corner before tipping the brush",
+        "Checking fresh sheen steadily beneath low angled window daylight"
+      ],
+      "answer": 0,
+      "explanation": "Disturbing half-set clear film tears its forming skin and leaves permanent ridges—keep strokes light and continuous."
+    },
+    {
+      "id": "q4",
+      "question": "What does 'touch-dry' versus 'full cure time' mean on a furniture varnish tin?",
+      "options": [
+        "Touch-dry means heavy ceramics can slide safely across overnight",
+        "Full cure applies strictly to outdoor cedar fences facing rainfall",
+        "Full cure takes longer until finish hardens against dents and spills",
+        "Touch-dry marks the exact moment paint thinners turn flammable"
+      ],
+      "answer": 2,
+      "explanation": "Coatings feel dry to a gentle finger long before cross-linking fully—heavy items imprint rings into soft uncured film."
+    },
+    {
+      "id": "q5",
+      "question": "Why does low-angle raking light help so much while brushing a clear coat across a cabinet shelf?",
+      "options": [
+        "Warm sideways sunlight thickens thin water-based acrylic automatically",
+        "Cool shadows keep oily staining rags from heating indoors overnight",
+        "Bright angled bulbs stop indoor humidity from creating cloudy haze",
+        "Reflections immediately expose dry skips, hairs, and starting runs"
+      ],
+      "answer": 3,
+      "explanation": "Specular glare from a low angle highlights glossy wet film alongside dull skipped spots while fixes are still easy."
+    }
+  ]
+}

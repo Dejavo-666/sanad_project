@@ -1,0 +1,201 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you learned to identify solid concrete, hollow block, and drywall partitions, spot hidden electrical and plumbing paths, and use one datum edge accurately. Careful planning before drilling prevents crooked shelves and damaged walls.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Anyone can screw one crooked bracket into plaster; mounting a long shelf that sits dead level, respects the wall's hidden structure, and safely carries real weight takes a clear plan first. By mapping bracket spacing, alignment lines, and load limits before picking up a drill, you avoid Swiss-cheese walls, tilted book rows, and collapsed storage above living spaces.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Planning bracket spacing, wall supports, and hidden services",
+      "body": "Brackets placed too far apart allow thin shelves to bow visibly in the middle, while brackets squeezed only near the centre let outer tips tip up whenever someone sets a heavy mug on one end. Read the shelf and bracket manufacturer's spacing chart alongside the material thickness—generally, closer spacing and short end overhangs keep heavy loads steady without sag.\n\nOn drywall partitions, let the actual positions of vertical timber or metal studs guide bracket spacing rather than forcing symmetrical marks into empty plasterboard. On masonry and hollow block, confirm you are drilling squarely into solid brick or well-supported cavity zones away from fragile edges, and always trace switch, socket, tap, and boiler paths vertically and horizontally on both sides of the wall first."
+    },
+    {
+      "type": "text",
+      "heading": "Transferring a true level line across multiple brackets",
+      "body": "Never trust the ceiling cornice or window frame to be perfectly level—many homes settle slightly over years, making shelves measured down from the ceiling look visibly crooked next to pictures or books. Instead, draw one light pencil level line across the wall using a long spirit level (or a calibrated self-levelling line laser).\n\nHold the first bracket strictly plumb against your level line, mark its top mounting hole lightly, and verify bracket height against the same datum line rather than jumping from mark to mark. Before drilling the final holes, check once more with the spirit level resting straight across the tops of marked bracket positions—fixing a pencil line costs seconds, while patching blown masonry holes costs an afternoon."
+    },
+    {
+      "type": "text",
+      "heading": "Respecting load ratings and when to hire an installer",
+      "body": "Load limits printed on bracket packets usually assume ideal solid masonry or direct stud framing—never hollow drywall plugs or crumbling old mortar. Factor in dynamic weight too: leaning on a desk shelf, yanking heavy cookware down, or resting dense stacked textbooks doubles instant pull-out stress on top screws.\n\nPause and call a qualified carpenter or installer for heavy floating shelves lacking visible angled braces, glass shelving, wall-hung kitchen cabinets, wide pantry spans over ovens, or mounting directly over beds, cribs, or sofas."
+    },
+    {
+      "type": "warning",
+      "body": "Stop immediately if a wall drill bit hits metal conduit, wet plaster, sudden emptiness where solid masonry was expected, or unexpected electrical resistance. Never mount unbraced heavy storage above beds, children's rooms, or seating, and always wear impact safety glasses and a dust respirator while drilling plaster or stone."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Set bracket heights off a true spirit level line rather than measuring down from ceilings.",
+        "Space brackets evenly following load charts while aligning directly into studs on drywall.",
+        "Check vertical and horizontal service paths on both faces of the wall before marking.",
+        "Use a qualified installer for floating shelves, glass loads, or storage above beds and sofas."
+      ],
+      "bad": [
+        "Measuring straight down from an older sloping ceiling cornice and trusting it as level.",
+        "Placing two tiny unbraced brackets far out toward the ends of a thin loaded plank.",
+        "Installing heavy book storage straight into hollow plaster above a sleeping bed.",
+        "Ignoring rated bracket charts by assuming heavy steel automatically strengthens weak walls."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Pre-drilling layout sequence for a level wall shelf",
+      "items": [
+        "Scan both sides of the wall for outlets, switches, plumbing, and heater lines; confirm wall structure type.",
+        "Mark one light horizontal reference line with a long spirit level at the planned comfortable height.",
+        "Position brackets according to spacing limits (and studs on drywall) and confirm plumb down each arm.",
+        "Double-check the bracket-top level line and verify fastener and anchor ratings before drilling pilot holes."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of a clean light painted interior wall where a long yellow spirit level rests horizontally beside faint light pencil layout marks for two shelf brackets, steady adult hands holding it square, bright daylight.",
+            "alt": "Spirit level held horizontally against a painted wall to mark a level shelf line."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Chain of strength in a wall-mounted shelf",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "wall", "label": "Sound wall free of services", "kind": "source" },
+          { "id": "anchor", "label": "Matched rated wall anchors", "kind": "part" },
+          { "id": "bracket", "label": "Spaced level brackets", "kind": "control" },
+          { "id": "board", "label": "Stiff shelf under rated load", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "wall", "to": "anchor", "kind": "mechanical" },
+          { "from": "anchor", "to": "bracket", "kind": "mechanical" },
+          { "from": "bracket", "to": "board", "kind": "mechanical" }
+        ],
+        "notes": {
+          "anchor": "The whole shelf is limited by its weakest fixing element.",
+          "bracket": "Check top-screw pull-out strength first on unbraced L-arms."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Checking bracket plumb before marking lower holes",
+      "picture": {
+        "brief": "Close side-angled view of a painted wall with one steel braced shelf bracket held vertically against a faint horizontal pencil line while a small spirit level confirms its vertical edge sits dead plumb in soft natural light.",
+        "alt": "Metal shelf bracket checked vertically for plumb against a faint horizontal wall line."
+      },
+      "caption": "Keeping every bracket plumb stops shelves from tilting outward or pulling anchors unevenly."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Datum level line",
+          "original": "Horizontal level line",
+          "meaning": "A faint pencil line drawn with a spirit level or laser guiding every bracket so the shelf sits level regardless of sloped ceilings."
+        },
+        {
+          "term": "Stud alignment",
+          "original": "Wall stud spacing",
+          "meaning": "Positioning shelf brackets directly over vertical timber or metal framing hidden behind hollow plasterboard walls."
+        },
+        {
+          "term": "Floating shelf",
+          "original": "Concealed-bracket shelf",
+          "meaning": "A shelf held on hidden steel wall rods requiring solid anchoring and careful leverage checks before heavy loading."
+        },
+        {
+          "term": "Dynamic load",
+          "original": "Added movement load",
+          "meaning": "Extra sudden pull caused by leaning, placing heavy pots down, or pulling items off a shelf rather than quiet resting weight."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always reference a true spirit level line—never measure down from ceilings or window frames assumed to be level.",
+    "Let stud positions guide spacing on drywall, and follow manufacturer span charts to prevent bowing or tipping.",
+    "A wall shelf is only as strong as its weakest part: wall, anchor, bracket, or board thickness.",
+    "Hire a qualified installer for heavy floating shelves, glass loads, wall cabinets, or shelving above beds and seating."
+  ],
+  "exercise": {
+    "title": "Plan a hypothetical wall shelf layout on paper",
+    "steps": [
+      "Pick one empty stretch of wall in your home where a modest shelf might sit safely away from beds and seating.",
+      "Note the wall type, nearby outlets or pipes on both sides, and where vertical framing studs or solid masonry sit.",
+      "Draw a simple front sketch showing a true level reference line, balanced bracket spacing, and short end overhangs.",
+      "Write down the weakest link in your plan—wall, anchor, bracket, or shelf board—and confirm what rating you would check on packaging before buying."
+    ],
+    "doneWhen": "You have a complete pre-drilling shelf plan with service exclusions, balanced bracket spacing, and weakest-link load notes.",
+    "safety": [
+      "This is strictly a planning and measuring exercise on paper; do not drill or hammer walls.",
+      "Use a soft removable pencil only if placing tiny light reference marks with owner permission.",
+      "Keep ladders steady or work from comfortable floor height only."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you draw a fresh spirit-level reference line instead of measuring shelf height straight down from the ceiling?",
+      "options": [
+        "Ceilings and corners often sit slightly out of true level in homes",
+        "Pencil dust adheres far cleaner near the lower waist-height plaster",
+        "Long measuring tapes stretch slightly during vertical overhead pulls",
+        "Wall brackets must always slope downward gently away from windows"
+      ],
+      "answer": 0,
+      "explanation": "Building settlement leaves ceilings, floors, and frames slightly sloped; only a spirit level or laser draws true horizontal."
+    },
+    {
+      "id": "q2",
+      "question": "On a hollow drywall partition, what should determine where you space shelf brackets?",
+      "options": [
+        "Matching the exact outside width of the framed ceiling light trim",
+        "Keeping wide equal overhangs so both outer tips flex freely downward",
+        "Locating the hidden vertical framing studs behind the plaster sheet",
+        "Setting both brackets directly beside the nearest vertical light switch"
+      ],
+      "answer": 2,
+      "explanation": "Anchoring brackets straight into solid framing studs gives far stronger pull-out hold than empty plasterboard spans."
+    },
+    {
+      "id": "q3",
+      "question": "What happens if two shelf brackets sit tightly clustered right near the centre of a long loaded wooden board?",
+      "options": [
+        "Top wall screws magically share downward weight with ceiling joists",
+        "Heavy items placed near either outer end can tip the board upward",
+        "Middle wood fibres compress harder and prevent sagging permanently",
+        "Decorative edge veneer separates cleanly away from wall paint lines"
+      ],
+      "answer": 1,
+      "explanation": "Excessive outer overhang creates a seesaw lever, causing unstable tipping whenever loads sit outside the support line."
+    },
+    {
+      "id": "q4",
+      "question": "When is it safest to hire a qualified installer rather than mounting a shelf yourself?",
+      "options": [
+        "When setting two small empty wooden picture ledges near dry hallways",
+        "When tightening a loose metal shelf pin inside an existing bookcase",
+        "When taping a faint paper mock-up outline to check visual balance",
+        "When hanging heavy floating shelves, glass loads, or units over beds"
+      ],
+      "answer": 3,
+      "explanation": "High-consequence overhead zones and concealed-bracket floating shelves demand confirmed structure and experienced anchoring."
+    },
+    {
+      "id": "q5",
+      "question": "What does the phrase 'a shelf is only as strong as its weakest link' mean in practice?",
+      "options": [
+        "Strong steel brackets cannot save weak anchors in crumbling walls",
+        "Thick solid oak planks always hold double any printed anchor rating",
+        "Painting wall brackets adds extra pull-out capacity against shear",
+        "Shorter screws hold heavier loads safely inside hollow brick blocks"
+      ],
+      "answer": 0,
+      "explanation": "Failure happens at whichever element gives out first—wall material, anchor, bracket arm, or thin bowing board."
+    }
+  ]
+}

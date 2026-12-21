@@ -1,0 +1,197 @@
+{
+  "minutes": 12,
+  "recap": "In the previous lesson you learned to check straight edges with a try square and compare opposite diagonals for squareness. You also learned to work consistently from one datum edge so errors do not multiply.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Interior doors open and close thousands of times a year, so even a slight twist in the frame or loose hinge screw quickly shows up as rubbing, scraping, or a latch that refuses to click. Before touching a single screw or trim piece, learn the exact names of every door part, how door cores differ internally, and how to read the gap all around the door like a diagnostic map.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Door leaf, frame, hardware, casing, and baseboard",
+      "body": "The swinging slab itself is the door leaf. It hangs inside a three-sided timber surround called the frame: vertical left and right sides are jambs (hinge jamb and strike jamb), and the horizontal top piece is the head. Running inside the jamb face is a narrow raised strip called the door stop, which halts the door flush when closed and blocks drafts and light.\n\nMetal hinges connect leaf to jamb; the spring-loaded bevelled tongue inside the handle edge is the latch bolt, clicking into a metal strike plate recessed in the strike jamb. Surrounding the joint between frame and painted wall sits decorative moulding called casing or architrave. Along the bottom meeting point between wall and floor runs the baseboard or skirting board."
+    },
+    {
+      "type": "text",
+      "heading": "Hollow-core, solid-core, and panel timber doors",
+      "body": "Knowing what hides inside a door prevents ruined repairs. Hollow-core doors pair thin hardboard or veneer skins over a lightweight cardboard honeycomb grid with narrow solid wood edges only—never trim large strips off their edges or drill deep locks without checking where the narrow internal frame sits. Solid-core doors fill the centre with dense composite material, feeling noticeably heavier and blocking room noise far better.\n\nTraditional solid timber panel doors frame thin floating inner panels inside thicker vertical stiles and horizontal rails. Those panels expand slightly across seasons inside their frame grooves without splitting, which is why thick paint bridges around panels sometimes crack harmlessly in dry winter weather."
+    },
+    {
+      "type": "text",
+      "heading": "Reading door margins and smooth latch engagement",
+      "body": "Stand squarely facing a closed door and follow the narrow daylight gap—called the reveal or margin—up both vertical sides and across the top head. A healthy, properly hung door displays a calm, uniform gap around all three edges, closes softly without lifting the handle, and latches with one crisp click rather than slamming.\n\nTake time to observe where the reveal narrows, widens, or vanishes before blaming anything. Notice also whether a heavy fire-rated door with a self-closer or an exterior security door sits in front of you; those specialised assemblies follow strict safety codes and belong to trained installers rather than casual trimming."
+    },
+    {
+      "type": "warning",
+      "body": "Never shave, drill, or alter a fire-rated apartment entrance door, stairwell door, or its intumescent smoke seals—removing material or changing hinges can destroy its certified fire-stopping rating. Consult a building manager or licensed fire-door specialist for any adjustment."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Trace the top and side reveal gaps calmly while the door rests completely closed.",
+        "Knock softly near the centre and edges to distinguish hollow-core from heavier solid-core leaves.",
+        "Use exact names—hinge jamb, strike plate, door stop, and casing—when ordering replacements.",
+        "Leave fire-rated doors, closers, and security frames to authorised specialists."
+      ],
+      "bad": [
+        "Planing the bottom of a sticking door right away without inspecting loose top hinge screws first.",
+        "Drilling deep accessory hooks straight through the thin paper-honeycomb centre of a hollow door.",
+        "Assuming painted trim gaps along the baseboard always require forcing nails through the plaster.",
+        "Removing black smoke-seal strips from an apartment fire door because the latch feels stiff."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Complete visual door check in four calm steps",
+      "items": [
+        "Close the door gently without forcing and trace the gap width evenly along the top, hinge side, and latch side.",
+        "Swing it slowly back and forth to listen for hinge squeaks, floor scrapes, or paint rubbing against the stop.",
+        "Check whether the latch tongue slides cleanly into the strike plate hole without lifting or shoving the handle.",
+        "Inspect casing corners and the baseboard junction for loose nails, gaps, or damp swelling near floors."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Straight-on medium view of a closed pale painted wooden interior door showing the even narrow margin gap around the top and both sides, surrounding casing trim, hinged side on the left, metal lever handle, and wooden baseboard along the floor in natural light.",
+            "alt": "Closed interior wooden door showing even frame margins, casing trim, hinges, handle, and baseboard."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Anatomy of a closed interior door opening",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          { "id": "hinge_jamb", "label": "Hinge jamb holds metal hinges", "shape": "plate" },
+          { "id": "leaf", "label": "Door leaf swings inside frame", "shape": "box" },
+          { "id": "stop", "label": "Door stop catches closed face", "shape": "ring" },
+          { "id": "strike", "label": "Strike plate receives latch bolt", "shape": "plate" },
+          { "id": "casing", "label": "Casing trims wall-frame seam", "shape": "pipe" }
+        ],
+        "notes": {
+          "leaf": "Hollow-core, solid-core, or rail-and-stile timber panels.",
+          "strike": "Check alignment here if the door bounces instead of clicking shut."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Latch bolt meeting the recessed strike plate",
+      "picture": {
+        "brief": "Close angled view of the open edge of an interior wooden door next to its timber jamb showing a brushed-metal bevelled latch bolt aligned level with a recessed metal strike plate opening, crisp bright indoor light, no hands blocking.",
+        "alt": "Metal door latch bolt lined up cleanly with the recessed strike plate on the door jamb."
+      },
+      "caption": "Even margins help the bevelled latch tongue glide smoothly into the strike opening."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Door jamb",
+          "original": "Jamb / frame upright",
+          "meaning": "The vertical timber side piece of a door frame holding either the hinges or the metal strike plate."
+        },
+        {
+          "term": "Reveal / margin",
+          "original": "Door reveal / margin",
+          "meaning": "The narrow, even clearance space visible between a closed door leaf and its surrounding frame head and jambs."
+        },
+        {
+          "term": "Strike plate",
+          "original": "Strike plate",
+          "meaning": "The recessed metal plate screwed into the strike jamb that guides and holds the latch bolt when shut."
+        },
+        {
+          "term": "Casing / architrave",
+          "original": "Door casing / architrave",
+          "meaning": "Decorative moulding fitted around a door frame to hide the seam where timber meets wall plaster."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Learn the key names—leaf, jamb, head, stop, hinge, latch, strike plate, casing, and baseboard—before troubleshooting.",
+    "Hollow-core doors have thin skins and narrow perimeter frames, so avoid trimming edges deeply or mounting heavy hooks centrally.",
+    "An even reveal around the closed door and one crisp latch click indicate healthy alignment.",
+    "Never alter fire-rated doors, closers, or perimeter smoke seals without authorised specialist service."
+  ],
+  "exercise": {
+    "title": "Inspect and map an interior bedroom door",
+    "steps": [
+      "Stand facing one interior wooden door with it gently latched, noting whether the reveal looks even along the head, hinge jamb, and strike jamb.",
+      "Tap softly near the centre and near the hinge edge with a knuckle to judge whether the door feels hollow-core or heavier solid-core.",
+      "Open and close the door slowly to observe hinge noise, smooth latch click, and any scrape marks on paint or floor.",
+      "Draw a quick rectangle sketching the leaf and labelling its hinge jamb, head, strike plate, door stop, casing, and adjacent baseboard."
+    ],
+    "doneWhen": "You have a labelled sketch of one interior door plus brief notes recording reveal evenness, core feel, and latch behaviour.",
+    "safety": [
+      "Keep fingers completely clear of the hinge gap edge while swinging doors open and shut.",
+      "This is a visual inspection only; do not unscrew hinges or adjust apartment fire doors.",
+      "Check floor clearance gently so small toes or rugs never snag underneath."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which narrow raised strip inside the frame stops a closed interior door flush and blocks hallway light?",
+      "options": [
+        "The wooden door stop fixed along the inner frame faces",
+        "The recessed strike plate fastened beside the metal handle",
+        "The outer baseboard moulding running along the lower wall",
+        "The decorative architrave casing framing the plaster edge"
+      ],
+      "answer": 0,
+      "explanation": "The door stop runs around the jambs and head, arresting the swinging leaf cleanly so it closes squarely against drafts and light."
+    },
+    {
+      "id": "q2",
+      "question": "Why should you avoid installing heavy screwed coat racks near the middle of a hollow-core interior door?",
+      "options": [
+        "Solid oak floating panels shrink rapidly against screwed brass hooks",
+        "Concealed electrical wires commonly cross behind painted door handles",
+        "Heavy hinges automatically snap open whenever top coats hang downward",
+        "Thin outer skins hide mostly hollow honeycomb with weak screw hold"
+      ],
+      "answer": 3,
+      "explanation": "Hollow-core doors rely on thin skins over cardboard honeycomb; only narrow outer rails and hinge blocks hold fasteners reliably."
+    },
+    {
+      "id": "q3",
+      "question": "What does an even narrow reveal around the top and sides of a closed interior door tell you?",
+      "options": [
+        "The wall plaster behind the frame definitely hides damp concrete rot",
+        "The door hangs squarely inside its opening with balanced clearance",
+        "The latch bolt spring has weakened and needs fresh graphite powder",
+        "The decorative casing trims were glued rather than lightly pinned"
+      ],
+      "answer": 1,
+      "explanation": "A uniform margin along both jambs and the head shows healthy alignment and makes smooth latching far more likely."
+    },
+    {
+      "id": "q4",
+      "question": "Which decorative trim covers the uneven construction seam between the door jamb and the painted interior wall?",
+      "options": [
+        "The central stile rail dividing recessed wooden panels",
+        "The metal hinge leaf pinned tightly inside the timber mortise",
+        "The door casing or architrave fastened around the frame",
+        "The angled brass latch tongue emerging from the lock case"
+      ],
+      "answer": 2,
+      "explanation": "Casing (architrave) bridges the gap neatly where the wooden door frame meets surrounding plaster or drywall."
+    },
+    {
+      "id": "q5",
+      "question": "Why must you never plane down the edge or peel dark seal strips off an apartment fire-rated entrance door?",
+      "options": [
+        "Those changes compromise its certified fire and smoke protection",
+        "Removing thin edge strips exposes delicate honeycomb paper cores",
+        "Bare unpainted edges always swell shut during dry summer heat",
+        "Planing cancels the decorative sheen across adjacent wall trim"
+      ],
+      "answer": 0,
+      "explanation": "Fire doors rely on exact engineered clearances and intumescent seals to hold back flames and smoke; specialists must adjust them."
+    }
+  ]
+}

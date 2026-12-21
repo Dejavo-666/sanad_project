@@ -1,0 +1,201 @@
+{
+  "minutes": 13,
+  "recap": "In earlier lessons you learned to identify solid timber and manufactured boards, and read which way wood grain runs. You also learned how screws, nails, dowels, and wood glues hold furniture joints together.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Every wobbly chair or drooping drawer tells a clear story once you know what each hidden part is called. Instead of blindly turning random screws underneath a table, a quick anatomical check shows whether a fastener merely loosened, a glue seam dried out and failed, or solid timber cracked under stress. Spotting structural cracks early stops dangerous seating failures before anyone gets hurt.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Parts of chairs, tables, and drawers",
+      "body": "Flip a simple dining chair gently onto a padded surface to see its skeleton clearly. Vertical legs carry weight straight to the floor; horizontal rails—often called aprons beneath tabletops or seats—tie those legs together into a stiff box. Lower rungs connecting legs close to the floor are stretchers, resisting sideways racking whenever someone leans back. Inside the corners of tables and sturdy chairs sit triangular wooden corner blocks fastened with glue or hanger bolts to stiffen the frame.\n\nPull a drawer gently all the way free to spot its parts: front face, side panels, rear board, thin bottom panel sliding inside side grooves, and the runners or metal tracks carrying weight along the cabinet sides. Knowing these names helps you describe exact faults when buying matching hardware or calling a repairer."
+    },
+    {
+      "type": "text",
+      "heading": "Distinguishing loose hardware, failed glue, and cracked timber",
+      "body": "Gently press and wiggle the piece while watching every joint closely—listen for creaks, clicks, or soft sliding. Loose metal hardware usually leaves a bolt, nut, or bracket rattling slightly against undamaged timber; once the bolt turns snugly again, stiffness returns immediately. A failed glue joint shows a narrow visible gap where dry crumbling adhesive flakes out and the bare wooden dowel or tenon shifts inside an otherwise sound hole.\n\nCracked solid timber behaves differently and demands far more respect. Look for dark hairline splits opening wider along the grain when lightly pressed, often starting around knots, old overtightened screws, or notched rail ends. Squeezing wood filler into a split leg or wrapping tape over a cracked apron never restores safe load strength."
+    },
+    {
+      "type": "text",
+      "heading": "Knowing when to retire unstable furniture",
+      "body": "Seating and elevated storage carry sudden dynamic weight when a person drops into a chair or leans across a desk. Take any chair, stool, bed rail, or heavily loaded bookcase straight out of use the moment you discover a cracked leg, split load-bearing rail, bent metal bracket, or collapsing cabinet side.\n\nLabel it gently or tuck it upright in a spare corner so nobody sits on it casually, then decide whether a simple hardware retighten fixes it, a proper glued clamp repair fits, or a skilled furniture repairer should replace the damaged timber part."
+    },
+    {
+      "type": "warning",
+      "body": "Never sit on, stand on, or leave heavy fragile items atop a wobbling chair, cracked stool, or leaning cabinet while waiting to inspect it. A sudden shear break in a cracked leg or shelf rail can throw a person straight onto sharp corners or break heavy objects overhead."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Flip chairs upside down on a soft blanket to inspect corner blocks, bolts, and glue seams closely.",
+        "Tell loose hardware apart from failing glue seams and split timber before picking any tool.",
+        "Check drawer grooves and side tracks calmly without yanking stuck boxes violently out.",
+        "Take cracked chairs or split table rails out of service until properly repaired or replaced."
+      ],
+      "bad": [
+        "Tightening random wood screws straight through the visible sides of a loose glued chair leg.",
+        "Pressing ordinary filler or adhesive tape over a hairline split in a weight-bearing leg.",
+        "Standing atop a slightly wobbly wooden dining chair to reach a high ceiling cupboard.",
+        "Forcing a tilted loaded drawer hard inward when one metal roller track hangs loose."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Inspecting a chair or table safely at home",
+      "items": [
+        "Clear tabletop items and test gentle hand pressure side-to-side on level flooring to spot wobble.",
+        "Rest the item upside down on a clean rug or cloth so finished edges stay scratch-free.",
+        "Check corner blocks, bolts, and brackets for visible movement, then scan rail ends for old crumbling glue.",
+        "Inspect every leg, apron, and knot closely in good light for dark hairline cracks opening under gentle flex."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close angled view of the underside of a solid wooden dining chair resting upside down on a folded grey blanket, showing legs, seat rails, a triangular hardwood corner block with bolts, and wood glue seams clearly in daylight.",
+            "alt": "Underside of a wooden dining chair showing legs, rails, corner block, and fastener hardware."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Load path inside a basic wooden chair",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "seat", "label": "Seat carries downward weight", "kind": "source" },
+          { "id": "blocks", "label": "Corner blocks brace frame corners", "kind": "part" },
+          { "id": "rails", "label": "Rails and stretchers stop racking", "kind": "control" },
+          { "id": "legs", "label": "Legs transfer load to floor", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "seat", "to": "blocks", "kind": "mechanical" },
+          { "from": "blocks", "to": "rails", "kind": "mechanical" },
+          { "from": "rails", "to": "legs", "kind": "mechanical" }
+        ],
+        "notes": {
+          "blocks": "Check bolts here first when a chair feels slightly loose.",
+          "rails": "Cracks along grain here mean retire the chair until repaired."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Spotting a failed glue seam versus a cracked leg",
+      "picture": {
+        "brief": "Close-up of a painted or pale wooden chair leg joint where a horizontal stretcher pulls slightly out of its socket showing a narrow dark seam gap with dried light glue crumbs, no hands or tools touching it, clear natural light.",
+        "alt": "Chair stretcher pulling slightly away from a leg joint with a visible gap and dried glue flakes."
+      },
+      "caption": "A clean sliding gap with flaky dried glue indicates joint failure rather than loose metal bolts."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Apron / rail",
+          "original": "Table apron / chair rail",
+          "meaning": "Horizontal boards connecting the tops of legs beneath a seat or tabletop to resist bending and sideways sway."
+        },
+        {
+          "term": "Stretcher",
+          "original": "Chair stretcher",
+          "meaning": "Lower horizontal rungs tying legs closer to the floor so a chair resists splaying apart under load."
+        },
+        {
+          "term": "Corner block",
+          "original": "Corner brace block",
+          "meaning": "A triangular wooden block glued and fastened inside frame corners to stiffen legs tightly against aprons."
+        },
+        {
+          "term": "Racking",
+          "original": "Frame racking",
+          "meaning": "Sideways leaning or diamond-like shifting in a frame caused by loose joints, missing backs, or broken braces."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Learn to spot aprons, stretchers, corner blocks, and drawer runners so you diagnose looseness accurately.",
+    "Distinguish loose bolts from failed flaky glue joints and hairline timber cracks before choosing a fix.",
+    "Filler, tape, and random extra screws never make a cracked weight-bearing leg safe again.",
+    "Remove wobbly seating or split structural frames from service immediately until properly repaired."
+  ],
+  "exercise": {
+    "title": "Draw a furniture anatomy and health card",
+    "steps": [
+      "Choose one wooden chair and one drawer in your home on level flooring.",
+      "Inspect the chair safely—turning it upside down over a rug only if light enough to lift comfortably—and sketch its legs, rails, stretchers, and corner blocks.",
+      "Inspect the drawer from its outside and underside by sliding it gently open to note its bottom panel support and runner style.",
+      "Mark each item as sound hardware, slightly loose bolt, open glue gap, or possible crack, and keep any suspect piece unused until fixed."
+    ],
+    "doneWhen": "You have a labelled sketch of one chair and one drawer with a clear note separating sound parts from wear or looseness.",
+    "safety": [
+      "Never lift heavy tables or cabinets alone; ask a second adult or inspect only what sits reachable.",
+      "Watch fingertips around pinching hinges and drawer track edges when opening and closing boxes.",
+      "Do not sit on or load any piece showing open structural cracks."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which triangular wooden piece hides inside table and chair corners to tie legs tightly against the apron?",
+      "options": [
+        "A recessed horizontal drawer runner glued across the underside",
+        "A corner brace block held by glue, screws, or threaded bolts",
+        "A thin decorative floor shoe placed beneath each front leg tip",
+        "A tapered hardwood dowel wedge driven through the tabletop face"
+      ],
+      "answer": 1,
+      "explanation": "Corner blocks span the angle between adjacent aprons, allowing bolts or screws to pull legs tightly inward for rigidity."
+    },
+    {
+      "id": "q2",
+      "question": "What clearly separates a failed glue joint from a loose metal corner bolt under a dining chair?",
+      "options": [
+        "A smooth steel head squeaking softly against an undamaged wooden block",
+        "A slight uneven wobble disappearing whenever you shift to a rug carpet",
+        "A freshly polished top surface showing ring marks near cup coasters",
+        "A sliding gap revealing dry flaky glue crumbs around an intact rail end"
+      ],
+      "answer": 3,
+      "explanation": "Dried crumbling adhesive and a rail shifting slightly in its socket point cleanly to a failed glue joint rather than loose hardware."
+    },
+    {
+      "id": "q3",
+      "question": "You find a dark hairline split opening along the grain of a wooden chair leg under light hand pressure. What is right?",
+      "options": [
+        "Press colour-matched wood filler into the split and wipe smooth overnight",
+        "Wrap two tight bands of black electrical tape securely around the crack",
+        "Take the chair out of use until the leg is properly repaired or replaced",
+        "Drive an extra long wood screw straight across the painted front corner"
+      ],
+      "answer": 2,
+      "explanation": "Filler and tape hide cracks cosmetically without restoring structural strength; damaged seating must be taken out of use safely."
+    },
+    {
+      "id": "q4",
+      "question": "What main job do lower horizontal stretchers perform on a tall wooden chair?",
+      "options": [
+        "They resist sideways racking and keep legs from splaying apart",
+        "They stop metal drawer runners from scraping across wooden aprons",
+        "They hide uneven floor tiles beneath the rear corner of the seat",
+        "They provide a decorative shelf for gluing loose fabric cushions"
+      ],
+      "answer": 0,
+      "explanation": "Stretchers triangulate and brace the lower leg spans, preventing legs from flexing outward under shifting seated loads."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you lay a chair upside down over a folded rug or blanket when checking underneath?",
+      "options": [
+        "To let natural gravity pull loose dry glue flakes back into joints",
+        "To protect finished surfaces from scratches while viewing all joints",
+        "To soften stiff metal bolts slightly before testing them by hand",
+        "To level uneven wooden legs automatically against floor grout lines"
+      ],
+      "answer": 1,
+      "explanation": "A soft mat protects tops and backs from dents while giving clear bright access to inspect blocks, screws, and hairline splits."
+    }
+  ]
+}

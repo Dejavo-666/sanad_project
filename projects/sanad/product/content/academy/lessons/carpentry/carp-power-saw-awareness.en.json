@@ -1,0 +1,210 @@
+{
+  "minutes": 14,
+  "recap": "In the previous lesson you learned how to protect your eyes, ears, lungs, and hands before woodworking tasks. You also learned to maintain a bright, steady, ventilated work area and stop whenever hidden hazards appear.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Power saws cut wood far faster than human reflexes can stop, which is why they cause the most severe injuries in home woodworking. This lesson is purely about understanding how common power saws work, recognising their built-in safety hardware, and knowing how to spot unsafe setups before anyone presses a trigger. Beginners do not learn to operate stationary saws from a short reading guide—they learn awareness, safe isolation concepts, and when to bring in a trained professional.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Built-in safety parts on common power saws",
+      "body": "Handheld circular saws, jigsaws, mitre saws, and stationary table saws each carry dedicated hardware designed to keep fingers away from teeth and stop timber from flying back. Look for a retractable lower blade guard on circular and mitre saws that springs closed automatically the moment the cut clears the wood, and a transparent hood over the teeth of a table saw. Never admire or accept a saw whose guard has been wedged open or removed entirely.\n\nOn table saws and some track or circular saws, a thin metal fin sits directly behind the spinning blade—this is the riving knife. It holds the freshly cut kerf slightly apart so the wood cannot pinch the back of the blade. Anti-kickback pawls, push sticks, featherboards, and a clearly reachable emergency stop button or paddle complete the safety system. Every part exists to solve a real failure mode, and missing even one part leaves the machine unsafe to energise."
+    },
+    {
+      "type": "text",
+      "heading": "Kickback, blade binding, and power isolation",
+      "body": "Kickback happens when a spinning saw blade grabs a pinched, twisted, or unsupported board and hurls it back toward the operator in a fraction of a second—or forces a handheld saw backward toward the user. It often starts when a board bridges between two uneven supports and closes around the blade, when a freehand cut twists sideways, or when warped timber squeezes the rear teeth. Keeping long stock properly supported, using a sharp matched blade, and keeping the riving knife intact are core principles taught in supervised workshops.\n\nPower isolation means physically separating the tool from its electricity supply—not merely taking a finger off the trigger. Before any trained person checks blade condition, brushes out sawdust, or changes a blade, the plug must be visibly pulled from the wall socket (or the battery pack completely removed on cordless models) so an accidental bump cannot start the motor. Inspect cords from a safe distance for cracked jackets, exposed copper, crushed plugs, or moisture on the floor; a damaged cord stops use immediately until a licensed electrician or approved service centre repairs it."
+    },
+    {
+      "type": "text",
+      "heading": "When cutting belongs to a trained carpenter or specialist",
+      "body": "Recognising your boundary is a strength, not a weakness. Heavy rip cuts on wide sheet goods, compound angles on structural rafters, cuts through reclaimed timber that may hide nails or screws, awkward overhead trimming, and narrow pieces that draw hands near spinning teeth belong with a trained carpenter using dedicated workshop support. Hardware stores and timber yards often offer panel-cutting services so home beginners receive accurately sized boards without ever risking a circular or table saw.\n\nAny saw that vibrates strangely, smells hot, throws sparks, blows a circuit breaker, or emits a harsh metallic screech needs immediate shutdown and professional inspection. Do not bypass interlock switches or force an unfamiliar rental machine to finish a project before dark. Formal in-person instruction with supervision is the proper doorway before operating stationary power saws."
+    },
+    {
+      "type": "warning",
+      "body": "Power saws can cause permanent amputation, severe eye loss, or fatal kickback faster than you can blink. Never reach near a spinning or coasting blade, never wedge a guard open, never stand directly in line with a table saw blade path, and stop immediately if a cord is damaged, a guard sticks, or timber starts to pinch."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirm blade guards spring closed smoothly, riving knives sit aligned, and cords stay dry and intact.",
+        "Ensure the power plug stays visibly disconnected—or battery removed—before any trained inspection.",
+        "Choose a timber yard cutting service or trained carpenter for wide sheets, narrow strips, or heavy beams.",
+        "Step away and tag out any machine showing hot smells, strange vibration, or sticking safety guards."
+      ],
+      "bad": [
+        "Taping or wedging a retractable blade guard open so pencil marks look easier to follow.",
+        "Trusting the wall switch or trigger release alone while reaching toward a blade area.",
+        "Standing directly behind a board path where sudden kickback travels fastest toward the body.",
+        "Running a cracked power cord across damp concrete or rushing cuts through nail-filled scrap wood."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Safe visual safety check of an unplugged saw setup",
+      "items": [
+        "Stand back and verify visually that the tool is completely disconnected from wall power or missing its battery pack before looking closer.",
+        "Observe from the side whether the blade guard closes freely without binding and whether a riving knife sits intact behind stationary blades.",
+        "Check the visible cord, plug, dust chute, and work area floor for cracks, scorch signs, dampness, or trip hazards.",
+        "Note whether proper support tables, push sticks, eye protection, hearing protection, and a dust respirator are staged for a trained user."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Clear medium view of a cordless circular saw resting still on a dry wooden workbench with its battery pack completely removed and placed separately beside it, lower blade guard fully closed, dry bright workshop daylight, no hands near the tool.",
+            "alt": "Circular saw resting on a dry bench with its battery pack detached beside it and guard fully closed."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How a riving knife prevents blade pinching",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "stock", "label": "Supported timber enters", "kind": "source" },
+          { "id": "teeth", "label": "Front teeth cut kerf", "kind": "part" },
+          { "id": "knife", "label": "Riving knife holds gap open", "kind": "control" },
+          { "id": "safe", "label": "Board clears rear teeth safely", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "stock", "to": "teeth", "kind": "mechanical" },
+          { "from": "teeth", "to": "knife", "kind": "mechanical" },
+          { "from": "knife", "to": "safe", "kind": "mechanical" }
+        ],
+        "notes": {
+          "knife": "Prevents twisted wood from pinching the spinning rear teeth.",
+          "safe": "Still requires push sticks and standing out of the kickback line."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Key safety features visible on a workshop saw",
+      "picture": {
+        "brief": "Side-angled view of a stationary workshop saw table powered down and quiet, showing a clear hinged plastic blade guard lowered completely over the blade, a sturdy yellow push stick resting safely on the side table, no person operating it.",
+        "alt": "Idle workshop saw with blade guard lowered over the blade and a yellow push stick beside it."
+      },
+      "caption": "Guards, riving knives, and push sticks belong together—never rely on one alone or remove any piece."
+    },
+    {
+      "type": "image",
+      "heading": "Spot cord damage as an immediate stop sign",
+      "picture": {
+        "brief": "Close view of a black insulated power tool cord resting on a dry wooden floor showing a split outer jacket exposing inner wires, kept safely unplugged away from any socket or dampness, crisp daylight.",
+        "alt": "Damaged power tool cord with split outer jacket lying unplugged on a dry floor."
+      },
+      "caption": "A damaged power cord ends use immediately until repaired or replaced by a qualified technician."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Kickback",
+          "original": "Kickback",
+          "meaning": "A violent sudden throw of timber back toward the user—or of a saw backward—caused when wood pinches a spinning blade."
+        },
+        {
+          "term": "Riving knife",
+          "original": "Riving knife",
+          "meaning": "A thin metal fin behind a circular or table saw blade that keeps the cut kerf open so wood cannot clamp the rear teeth."
+        },
+        {
+          "term": "Push stick",
+          "original": "Push stick",
+          "meaning": "A sacrificial wooden or plastic handle used by trained operators to feed wood safely without bringing fingers near the blade."
+        },
+        {
+          "term": "Power isolation",
+          "original": "Electrical isolation",
+          "meaning": "Physically removing the plug from the wall socket or detaching the battery pack so accidental startup becomes impossible."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Blade guards, riving knives, push sticks, and emergency stops are essential safety parts—never bypass or remove them.",
+    "Kickback happens in a fraction of a second when pinched, twisted, or unsupported timber grabs the rear of a spinning blade.",
+    "True isolation means visibly unplugging the saw or detaching the battery pack, never trusting the trigger release alone.",
+    "Use timber-yard cutting services or trained professionals for wide panels, risky cuts, or unfamiliar stationary saws."
+  ],
+  "exercise": {
+    "title": "Observe and explain power saw safety features",
+    "steps": [
+      "Look at the illustrations in this lesson or view a fully unplugged, idle saw display in a store or workshop from a respectful distance with the owner's permission.",
+      "Name every visible safety part you can spot by sight alone—blade guard, riving knife, dust port, emergency stop paddle, and push stick.",
+      "Write a short three-sentence note explaining why a trigger switch does not count as power isolation and why timber-yard panel cutting suits beginners better.",
+      "List three clear stop signs that tell an observer a power saw is unsafe to energise."
+    ],
+    "doneWhen": "You have written a safety-feature list, explained power isolation in your own words, and recorded three clear stop signs by observation only.",
+    "safety": [
+      "This exercise is strictly watching, identifying, and explaining from a safe distance only.",
+      "Keep hands completely away from blades, cords, triggers, guards, and switches; do not power on or handle any machine.",
+      "If you see a damaged cord, wedged guard, wet floor, or missing safety part in a shared space, alert the adult in charge rather than touching it."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What is the main safety job of the riving knife mounted behind a table saw blade?",
+      "options": [
+        "To keep the cut slot open so wood cannot pinch the rear teeth",
+        "To push fine sawdust downward straight into the collection bag",
+        "To support heavy overhanging sheet panels behind the worktable",
+        "To steady the fence alignment during repeated narrow strips"
+      ],
+      "answer": 0,
+      "explanation": "A riving knife stops pinched or stressed timber from squeezing the rising back edge of the spinning blade, sharply reducing kickback."
+    },
+    {
+      "id": "q2",
+      "question": "Which condition truly qualifies as safe power isolation before inspecting a cordless or corded saw?",
+      "options": [
+        "Releasing the finger trigger and resting the saw upright carefully",
+        "Flipping the workshop wall switch downward without checking the plug",
+        "Removing the battery pack or pulling the plug visibly from its outlet",
+        "Waiting calmly until the spinning blade slows to a complete stop"
+      ],
+      "answer": 2,
+      "explanation": "Only physical separation—unplugging the cord or detaching the battery—prevents an accidental bump from energising the motor."
+    },
+    {
+      "id": "q3",
+      "question": "Why does kickback happen so dangerously during unsupported cutting on a circular or table saw?",
+      "options": [
+        "A damp blade slips quietly along the surface leaving shallow marks",
+        "Excess sawdust gently slows the motor until the breaker trips off",
+        "Sharp fresh teeth drag the workpiece sideways across the saw frame",
+        "Sagging or twisted wood pinches the blade and throws it violently"
+      ],
+      "answer": 3,
+      "explanation": "When timber pinches spinning teeth or twists sideways off line, blade energy instantly launches the piece back toward the operator."
+    },
+    {
+      "id": "q4",
+      "question": "You spot a wide sheet of plywood needed for a home bookcase, yet have never used a stationary power saw. What is the safest choice?",
+      "options": [
+        "Prop the sheet across two folding chairs and cut slowly by eye",
+        "Use a timber yard panel-cutting service or hire a trained carpenter",
+        "Pin the blade guard slightly higher so you can track the line easily",
+        "Ask a helper to hold the loose sheet edge steady with bare hands"
+      ],
+      "answer": 1,
+      "explanation": "Wide sheet goods are awkward and prone to pinching; using a panel-cutting service or qualified carpenter keeps you safe and accurate."
+    },
+    {
+      "id": "q5",
+      "question": "Which observation on a workshop saw is an immediate stop sign before anyone turns it on?",
+      "options": [
+        "A split cord jacket or retractable blade guard wedged open",
+        "A clean yellow push stick stored neatly on the side bench",
+        "A dry vacuum hose connected securely behind the dust chute",
+        "A sharp matched blade resting still inside its lowered hood"
+      ],
+      "answer": 0,
+      "explanation": "Exposed cord wiring and disabled blade guards create extreme shock and amputation hazards and require immediate shutdown and service."
+    }
+  ]
+}

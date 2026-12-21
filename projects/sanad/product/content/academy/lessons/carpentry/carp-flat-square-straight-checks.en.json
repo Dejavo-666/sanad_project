@@ -1,0 +1,202 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you learned how wood fibres run along a board and how humidity alters solid timber more than plywood. You also learned to use a try square and compare opposite diagonals to verify rectangular frames.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Many frustrating cabinet and door headaches—gaps that refuse to close, drawers that bind, shelves that wobble—begin with timber that was never straight or flat to start with. Solid wood shifts as seasons swing between damp air and dry indoor heating. Learning to name bow, crook, cup, and twist accurately helps you pick straight boards at the timber yard and avoid blaming hinges for a warped panel.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Bow, crook, cup, and twist explained",
+      "body": "Each form of distortion curves a board along a different axis. Bow bends the wide face along its length, like a smiling banana when a long shelf hangs flat. Crook bends the narrow edge sideways along its length so the board no longer runs straight against a wall. Cup curls the board sideways across its width into a shallow gutter, common when one face dries faster than the other—for instance, a tabletop left unfinished underneath.\n\nTwist is the trickiest distortion of all: opposite corners lift off a flat table like a subtle propeller. You can spot all four quickly by sighting down one end of the board with one eye closed like reading down a long corridor, letting your eye magnify subtle curves across the whole edge."
+    },
+    {
+      "type": "text",
+      "heading": "Checking panel flatness and box squareness before blaming hardware",
+      "body": "When a cabinet door stands proud at one corner or a tabletop rocks stubbornly on its aprons, check flatness first before adjusting screws. Lay a known straightedge—such as a long spirit level—diagonally across panel faces and along edges, looking for slivers of daylight beneath the metal bar. Resting two identical straight wooden strips (often called winding sticks) across the near and far ends of a wide board reveals twist immediately when the top edges do not sit parallel.\n\nFor boxes and carcasses, combine a straightedge check along the walls with opposite corner-to-corner diagonal readings. No amount of hinge tweaking cures a cabinet frame that leans diagonally like a diamond or sits atop an uneven tiled corner."
+    },
+    {
+      "type": "text",
+      "heading": "When mild movement is usable versus setting timber aside",
+      "body": "Mild bow or slight crook in thin trim boards can often be pulled gently flat against solid framing or cut into shorter lengths where the curve shrinks dramatically. Similarly, a gentle cup across narrow drawer pieces sometimes cleans up lightly once dry indoor conditions settle.\n\nDeep twist, severe splitting knots, or heavily cupped wide tabletops rarely straighten reliably with clamp force alone—forced clamps trap springy internal stress that pulls hinges out of alignment and cracks glue lines later. Store boards flat on evenly spaced strips (stickers) in the room where they will live so air flows equally over both faces before any final fitting begins."
+    },
+    {
+      "type": "warning",
+      "body": "Never try to force heavily twisted or bowed timber flat with aggressive metal clamps directly onto thin walls or brittle frames—stored spring tension can snap fasteners suddenly or pull wall fixings loose. Wear sturdy gloves when sorting rough warped boards at timber yards to avoid heavy splinters."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Sight down board ends at eye level to spot bow, crook, cup, and twist before purchasing.",
+        "Stack timber flat with even spacers so indoor room air reaches top and bottom faces equally.",
+        "Verify cabinet box diagonals and panel flatness before replacing or adjusting hinges.",
+        "Cut mildly bowed long boards into shorter parts where each piece stays practically straight."
+      ],
+      "bad": [
+        "Leaning a single solid timber panel upright against a radiator overnight before assembly.",
+        "Finishing only the visible top face of a solid wooden tabletop and leaving the underside raw.",
+        "Blaming crooked doors on poor hinge quality before checking if the frame leans out of square.",
+        "Forcing a propeller-twisted door stile flat using oversized screws straight into soft framing."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Sighting and checking a board for distortion",
+      "items": [
+        "Support the board comfortably at hip height or rest it on a flat reference table clear of dust and offcuts.",
+        "Sight straight down the narrow edge and then the wide face from one end to magnify any bow or crook.",
+        "Lay a straightedge across the width to spot hollow cupping or a high crown near the centre.",
+        "Press opposite corners gently to see if the board rocks diagonally—a sure clue of twist."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Eye-level perspective along the clean long edge of a solid pine timber board held steady over a flat workshop bench by two adult hands, sighting straight toward bright daylight from a garage doorway to inspect straightness.",
+            "alt": "Sighting down the long edge of a timber board to inspect for bow or crook."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Four common timber distortion shapes",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "assembly",
+          "axis": "horizontal",
+          "parts": [
+            { "id": "flat", "label": "Flat straight reference board", "shape": "plate" },
+            { "id": "edge", "label": "Parallel even corners", "shape": "box" }
+          ]
+        },
+        "wrong": {
+          "type": "assembly",
+          "axis": "horizontal",
+          "parts": [
+            { "id": "cup", "label": "Cup: curls across board width", "shape": "ring" },
+            { "id": "twist", "label": "Twist: opposite corners lift", "shape": "seal" }
+          ]
+        },
+        "reason": "Even airflow and balanced finish coats keep both board faces exchanging moisture together."
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Spotting daylight beneath a straightedge",
+      "picture": {
+        "brief": "Low close-up view across a wide pale solid wood tabletop showing a long straight metal spirit level resting across the grain with a clear slim ribbon of daylight visible beneath its cupped middle section, bright soft room light.",
+        "alt": "Metal straightedge laid across a wide cupped wood panel revealing a centre gap."
+      },
+      "caption": "A straightedge placed across the grain instantly separates true flatness from shallow cupping."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Cup",
+          "original": "Board cupping",
+          "meaning": "A trough-like curl running sideways across a board's width when one face loses or gains moisture faster than the other."
+        },
+        {
+          "term": "Bow and crook",
+          "original": "Bow / crook warp",
+          "meaning": "Bow curves along a board's broad face length; crook bends sideways along its narrow edge like a hockey stick."
+        },
+        {
+          "term": "Twist / wind",
+          "original": "Board twist",
+          "meaning": "A propeller-like warp where diagonally opposite corners lift off a flat table and refuse to sit together."
+        },
+        {
+          "term": "Stickers",
+          "original": "Air-flow spacers (stickers)",
+          "meaning": "Evenly spaced narrow timber strips tucked between stacked boards so drying air circulates across all surfaces."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Learn bow (face curve), crook (edge curve), cup (cross-width curl), and twist (rocking diagonal corners).",
+    "Sighting straight down a board edge magnifies slight distortion far faster than staring from above.",
+    "Always finish both faces of wide solid panels equally and stack boards flat with spacers.",
+    "Check panel flatness and box diagonals before blaming hinges or forcing severely twisted timber with clamps."
+  ],
+  "exercise": {
+    "title": "Check flatness and straightness on two wooden items",
+    "steps": [
+      "Pick one solid wooden board, table leaf, or cupboard door in your home, plus one long narrow trim strip or broom handle.",
+      "Hold a straightedge or long rigid level across the wider board's grain and look for any thin gap showing cup or crown.",
+      "Sight carefully along the straight trim edge from one end under daylight to spot gentle bow or sideways crook.",
+      "Record whether each surface looks flat, mildly cupped, bowed, or twisted—and note whether sunlight or radiators sit nearby."
+    ],
+    "doneWhen": "You have clear visual notes distinguishing straight surfaces from bow, crook, cup, or twist alongside environmental clues.",
+    "safety": [
+      "Inspect furniture and boards gently in place without removing heavy hinged doors alone.",
+      "Wear gloves when sliding hands near rough splintery unfinished edges.",
+      "Avoid forcing warped items flat with heavy objects or wedges."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which type of wood warp lifts diagonally opposite corners of a board off a flat workbench like a propeller?",
+      "options": [
+        "Cup running smoothly lengthwise along the grain lines",
+        "Crook bending only the thin front lip edge outward",
+        "Twist lifting opposite corners out of the same plane",
+        "Bow curving gently upward along a single flat board face"
+      ],
+      "answer": 2,
+      "explanation": "Twist spirals a board along its length so two opposite corners rest flat while the other two float above the bench."
+    },
+    {
+      "id": "q2",
+      "question": "Why should both the top and underside of a wide solid wooden tabletop receive matching finish coats?",
+      "options": [
+        "To let moisture move evenly across both faces and reduce cupping",
+        "To prevent dry metal screws underneath from darkening pale wood",
+        "To hide deep saw blade scratches underneath the dining apron",
+        "To soften natural hardwood knots before final edge sanding begins"
+      ],
+      "answer": 0,
+      "explanation": "Sealing only one face lets the bare side absorb or release room humidity much faster, curling the wide panel into a cup."
+    },
+    {
+      "id": "q3",
+      "question": "What quick visual habit spots subtle bow or crook along a long pine board right at a timber yard?",
+      "options": [
+        "Tapping the centre face gently to hear hollow dry grain echoes",
+        "Weighing both board ends separately across two open palm holds calmly",
+        "Running bare fingertips tightly along the rough sawn face pores",
+        "Sighting straight down one end edge like looking down a corridor"
+      ],
+      "answer": 3,
+      "explanation": "Foreshortening the view down the board's length compresses gentle curves visually, making bow and crook immediately obvious."
+    },
+    {
+      "id": "q4",
+      "question": "How should spare solid wood boards be stored indoors before assembly to help them stay flat?",
+      "options": [
+        "Leaned upright vertically beside a warm kitchen heating radiator unit",
+        "Stacked flat with thin spacers letting air reach both sides evenly",
+        "Piled flush face-to-face tightly atop damp basement floor tiles",
+        "Balanced diagonally across two unevenly spaced metal sawhorses"
+      ],
+      "answer": 1,
+      "explanation": "Flat stacking on evenly spaced stickers exposes both faces equally to room humidity while preventing gravity sag."
+    },
+    {
+      "id": "q5",
+      "question": "A newly hung cabinet door sticks proud at its upper corner. What should you inspect before forcing the hinge screws?",
+      "options": [
+        "Whether extra paste wax was rubbed across the painted shelf front",
+        "Whether metal shelf pins fit loosely inside opposite lower rows",
+        "Whether the door panel itself is twisted or the box leans off square",
+        "Whether brighter interior paint made the narrow reveal look wider"
+      ],
+      "answer": 2,
+      "explanation": "Hardware adjustments cannot correct a twisted door or racked cabinet box—verify straightness and diagonals first."
+    }
+  ]
+}

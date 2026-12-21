@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you learned to confirm a cabinet box sits level, plumb, and square before adjusting doors, and to read even door reveals. Only once the carcass is true will hinge screws produce clean uniform gaps.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "European concealed cup hinges—found inside almost every modern kitchen and bedroom cupboard—look baffling when you stare at four or five shiny metal screws at once. Yet they are cleverly simple: two screws hold the mounting plate to the box, and just three tiny adjuster screws control side, height, and depth. Learning each screw's exact direction turns crooked cabinet doors into razor-even rows.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "The three adjustments on a concealed cup hinge",
+      "body": "Inside the open door, the hinge arm clips onto a wall mounting plate fixed inside the cabinet side. First distinguish the fixed mounting screws (usually at top and bottom of the plate, or inside elongated height slots) from the three tuning adjusters along the arm itself.\n\nFirst, side-to-side (overlay) screw: typically the front screw nearest the door edge shifts that corner left or right so vertical gaps between paired doors stay parallel from top to bottom. Second, height (up-and-down) adjustment: found on the mounting plate slots or a dedicated cam screw letting both hinges together lift or lower the entire door flush with neighbours. Third, depth (in-and-out) screw: usually the rear screw holding the arm onto the plate lets you pull the door tighter toward the cabinet carcass or push it slightly outward."
+    },
+    {
+      "type": "text",
+      "heading": "A calm small-turn alignment sequence",
+      "body": "Never spin hinge screws wildly by full turns—a quarter-turn moves a door edge visibly. Before adjusting, close the doors gently and write down where gaps pinch or lean: top gap wider, bottom corners touching, or one door standing farther proud of the frame than its partner. Start with height first so adjacent door tops sit level, then tune side-to-side on the top and bottom hinges independently to make the centre gap crisp and parallel, and finish with depth so doors rest flat against rubber bumpers.\n\nAlways loosen a slight clamping screw only enough to slide the height plate cleanly—never let a heavy door unclip unexpectedly off the plate into your hands. Support large tall wardrobe doors gently from underneath or ask a second adult to steady them while adjusting height slots."
+    },
+    {
+      "type": "text",
+      "heading": "Torn-out particleboard holes and when to stop",
+      "body": "Sometimes a door droops not because adjusters drifted, but because the mounting plate screws tore loose out of soft crumbling particleboard inside the cabinet side—or pulled free inside the door cup pocket itself. Simply driving thicker screws straight back into shredded chips buys only a few weeks before ripping wider.\n\nMetal hinge repair plates span over torn-out zones cleanly and anchor fresh machine screws into undamaged solid panel material around the hole. If the entire edge looks water-swollen, split, or unable to hold even a repair plate safely, call a cabinet maker to patch or replace the panel."
+    },
+    {
+      "type": "warning",
+      "body": "Support heavy overhead kitchen doors firmly whenever loosening mounting-plate screws—a sudden drop off the clip can strike your face or shatter glass inserts. Avoid over-tightening Pozidriv adjuster screws with mismatched worn screwdriver tips that strip the soft zinc recess."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Verify the cabinet carcass is level and square before tuning any concealed hinge screw.",
+        "Use a snug Pozidriv screwdriver matched to the hinge recess and make tiny quarter-turns only.",
+        "Adjust height across both hinges first, then side-to-side gaps, and finish with depth.",
+        "Install flat metal repair plates over torn-out particleboard hinge holes instead of larger screws."
+      ],
+      "bad": [
+        "Spinning the rear depth screw several full turns hoping a drooping door rises upward.",
+        "Loosening both mounting-plate height screws completely while leaving a heavy door unsupported.",
+        "Using a worn sharp pointed screwdriver that strips soft zinc hinge screw heads round.",
+        "Packing wet tissue paper or loose matchsticks into soaked crumbling kitchen chipboard."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Aligning a drooping cabinet door cleanly",
+      "items": [
+        "Close the door gently and note whether the gap error is height mismatch, tilted side gap, or depth bounce.",
+        "Check that the mounting plate and door cup screws sit tight without torn-out crumbling wood around them.",
+        "Use a snug matching screwdriver to nudge height first, then turn front side-to-side screws in small steps.",
+        "Adjust the rear depth screw last so the closed door sits evenly against its soft pads without binding."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close crisp view inside an open white kitchen cabinet showing a shiny silver European concealed cup hinge mounted to the door and cabinet side, with a matching screwdriver tip touching the front side-to-side adjustment screw cleanly in bright light.",
+            "alt": "Screwdriver tip engaging the side-to-side adjuster screw on a European concealed cup hinge."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Three independent adjustments on a cup hinge",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "height", "label": "Height plate: up and down", "kind": "source" },
+          { "id": "side", "label": "Front screw: left and right", "kind": "part" },
+          { "id": "depth", "label": "Rear screw: in and out", "kind": "control" },
+          { "id": "check", "label": "Parallel crisp closed reveal", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "height", "to": "side", "kind": "mechanical" },
+          { "from": "side", "to": "depth", "kind": "mechanical" },
+          { "from": "depth", "to": "check", "kind": "mechanical" }
+        ],
+        "notes": {
+          "side": "Turn top and bottom hinges separately to straighten tilts.",
+          "depth": "Balances the closed door face flush against rubber bumpers."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Metal repair plate fixing torn-out hinge screws",
+      "picture": {
+        "brief": "Close angled view inside a pale laminated cabinet wall showing a flat perforated stainless steel hinge repair plate screwed neatly over a damaged particleboard spot with a silver concealed hinge mounted securely on top, bright light.",
+        "alt": "Flat metal hinge repair plate screwed cleanly over a damaged particleboard hinge zone."
+      },
+      "caption": "A thin repair plate anchors the hinge into sound undamaged board around a torn-out hole."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Concealed cup hinge",
+          "original": "European cup hinge",
+          "meaning": "An internal cabinet hinge seated inside a round recessed pocket that hides completely when doors close."
+        },
+        {
+          "term": "Mounting plate",
+          "original": "Hinge base plate",
+          "meaning": "The metal bracket screwed onto the inside cabinet side wall that carries the hinge arm and height slots."
+        },
+        {
+          "term": "Overlay / side screw",
+          "original": "Lateral adjustment screw",
+          "meaning": "The front adjuster screw moving the door corner left or right to keep vertical centre gaps parallel."
+        },
+        {
+          "term": "Hinge repair plate",
+          "original": "Cabinet hinge mending plate",
+          "meaning": "A flat punched metal sheet that bridges damaged particleboard screw holes to anchor hinges solidly again."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Learn the three independent jobs on cup hinges: height on the plate, side-to-side near the front, depth at the rear.",
+    "Always verify the carcass sits true first, then make small quarter-turns in height, side, and depth order.",
+    "Support tall or overhead doors carefully before loosening mounting plate height screws.",
+    "Bridge torn-out particleboard hinge pockets with flat metal repair plates rather than cramming larger screws."
+  ],
+  "exercise": {
+    "title": "Map the three screws on a household cupboard hinge",
+    "steps": [
+      "Open one kitchen or bedroom cupboard fitted with European concealed cup hinges in bright daylight.",
+      "Identify by sight the cup mounted inside the door, the base mounting plate on the side wall, and the arm connecting them.",
+      "Locate the front side-to-side screw, the mounting-plate height screws, and the rear depth screw—checking whether the screws look snug or stripped.",
+      "Close the door gently and record which direction (up/down, left/right, or in/out) would improve its gap if slightly uneven."
+    ],
+    "doneWhen": "You have mapped all three adjuster screws on a real hinge and noted any gap shift without forcing worn screws.",
+    "safety": [
+      "Support tall cabinet doors with a helper if checking loose mounting plates.",
+      "This exercise maps and observes first; do not unclip heavy overhead doors.",
+      "Keep fingers clear of closing hinge scissors joints inside the cupboard."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A paired kitchen door hangs lower than its partner door right beside it. Which adjustment moves the entire door up cleanly?",
+      "options": [
+        "Loosening the door cup screws tucked inside the decorative door panel",
+        "Turning only the rear depth clamping screw outward by half a turn",
+        "Raising both mounting-plate height slots together while supporting it",
+        "Unscrewing the front side-to-side adjuster completely off the arm"
+      ],
+      "answer": 2,
+      "explanation": "Height adjustment sits on the mounting plates on the cabinet wall—raising both together lifts the whole door cleanly."
+    },
+    {
+      "id": "q2",
+      "question": "The top corner of a cabinet door leans inward so the centre gap forms a triangle. Which screw straightens it?",
+      "options": [
+        "The rear wall mounting screw behind the hanging back panel",
+        "The round hinge cup wood screw hidden under the soft bumper pad",
+        "The solid bottom floor levelling foot beneath the kickboard",
+        "The front side-to-side adjuster screw on the upper hinge arm"
+      ],
+      "answer": 3,
+      "explanation": "Tuning the front lateral screw on the top or bottom hinge swings that corner left or right to make vertical gaps parallel."
+    },
+    {
+      "id": "q3",
+      "question": "What does the rear depth adjustment screw control on a typical European concealed cup hinge?",
+      "options": [
+        "How tightly the closed door sits in or out against the carcass",
+        "How quickly soft-close pistons dampen a fast slamming cabinet",
+        "How high the upper edge sits relative to adjacent drawer tops",
+        "How far outward the door swings beyond the room corner wall"
+      ],
+      "answer": 0,
+      "explanation": "Moving the arm along its rear slot pulls the door tighter toward the cabinet frame or pushes it gently outward."
+    },
+    {
+      "id": "q4",
+      "question": "Which fix restores a sagging hinge solidly when particleboard screw holes have crumbled wide open?",
+      "options": [
+        "Stuffing soft wet tissue paper around the original short screw",
+        "Installing a flat metal hinge repair plate into sound board area",
+        "Coating the chipped cavity generously with clear furniture wax",
+        "Forcing the side-to-side adjuster tight until the gap pulls shut"
+      ],
+      "answer": 1,
+      "explanation": "A flat punched metal repair plate transfers hinge screws outward into undamaged board surrounding the stripped hole."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you match the exact screwdriver tip—often Pozidriv—when turning concealed hinge adjusters?",
+      "options": [
+        "Wrong tips automatically pull overhead doors off clip plates",
+        "Loose tips push rubber bumpers straight out of cabinet faces",
+        "Worn mismatched tips slip and strip soft zinc screw recesses",
+        "Exact tips let you tighten mounting screws without supporting weight"
+      ],
+      "answer": 2,
+      "explanation": "Soft zinc alloy adjusters chew out rapidly when turned with an undersized or wrong-profile driver tip."
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you learned to inspect chairs and tables for corner blocks, aprons, loose hardware, and hairline cracks. You also learned how clamps, pads, and reinforced wood joints restore stiffness without crushing finished timber.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A rocking chair or swaying table is rarely just annoying—every time a joint shifts, leverage widens the gap and stresses neighbouring corners harder until something snaps. Yet many beginners rush straight to thick glue or crooked steel brackets, making a clean later repair impossible. A calm step-by-step check separates uneven tile floors from loose bolts and failed glue seams so the fix stays rock-solid.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Uneven floor versus racked frame, loose bolts, and failed glue",
+      "body": "Always test a wobbly chair in two different floor spots first. Rotate it gently or move it onto a smooth countertop—if the wobble disappears or swaps diagonally to different legs, the tile or grout floor caused the rock, not the furniture. Only after confirming a flat test surface should you suspect loose structure.\n\nPress gently sideways on the seat or tabletop while watching corner joints underneath. If a bolt visibly turns or a corner block slides without opening any bare wood socket, retightening that matching fastener—adding a washer if the head bites softly—usually cures the sway cleanly. By contrast, a wooden rail pulling slightly in and out of its socket with flaky dry glue points to failed joinery that needs proper cleaning, fresh wood glue, and even clamping."
+    },
+    {
+      "type": "text",
+      "heading": "The clean, dry-fit, glue, clamp, and check sequence",
+      "body": "Good glue never sticks well atop dried old glue crusts—squeezing fresh adhesive into an open crack while leaving flakes inside produces a temporary bond that breaks again within weeks. Once a joint separates cleanly without prying or splintering wood, gently scrape away chalky old glue with a blunt scraper or sandpaper wrapped on a stick, keeping the wooden shoulder crisp so the fit stays snug.\n\nAlways dry-fit first without glue, set scrap protective pads over finished timber, and stage bar clamps or strap clamps cleanly. Apply even wood glue across both clean mating faces, pull the joint fully closed, verify frame squareness on a flat floor so all four feet touch evenly with zero twist, and wipe damp squeeze-out immediately before letting the full label cure time pass undisturbed."
+    },
+    {
+      "type": "text",
+      "heading": "Cracked rails and split legs that need replacement or a specialist",
+      "body": "Pause immediately whenever you spot dark splits racing along leg grain, broken dowel holes blown wide open, missing chunks inside mortises, or metal hanger bolts spinning hopelessly inside shredded wood. Adding extra glue blobs or ugly L-brackets across a split structural leg creates false confidence before a sudden collapse.\n\nValued heirlooms, bentwood dining chairs, or frames carrying split load-bearing aprons deserve a skilled furniture restorer or replacement timber rail milled to match the original joint geometry."
+    },
+    {
+      "type": "warning",
+      "body": "Take any wobbling chair or cracked table frame straight out of use before someone sits on it or places heavy boiling cookware atop it. Never pry tight stubborn joints open forcefully with steel bars—splitting the socket doubles repair cost and can send flying timber chips toward your eyes."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Test wobble on two different flat floor spots before touching any bolt or glue bottle.",
+        "Scrape brittle old glue off clean joint faces so fresh wood-to-wood adhesive bonds fully.",
+        "Seat all four legs level on a flat reference surface while clamps tighten evenly.",
+        "Retire chairs with split legs or cracked aprons for proper part replacement or restoration."
+      ],
+      "bad": [
+        "Squirting fresh glue blindly into a dirty gaping crack full of flaky old adhesive.",
+        "Driving long visible drywall screws straight through the outside face of a loose chair leg.",
+        "Removing felt glides from only one leg without checking whether corner bolts are loose.",
+        "Clamping a chair tight in mid-air so one leg dries lifted awkwardly off the floor."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Stabilising a loose wooden chair joint cleanly",
+      "items": [
+        "Confirm wobble on a flat surface, then clean dry flaky old glue carefully from mating faces of any separated joint.",
+        "Dry-fit the joint closed and check strap or bar clamp placement with scrap protective wood pads underneath.",
+        "Spread fresh wood glue evenly on bare wood, pull the joint snug, and wipe damp squeeze-out promptly.",
+        "Rest all four legs flat on a level bench or tile floor to confirm zero rocking while curing undisturbed."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view of a sturdy pale wooden dining chair resting upright on a flat workbench with a bar clamp pulling a lower horizontal stretcher joint snug across thin scrap wooden protective pads, clean damp rag nearby, natural daylight.",
+            "alt": "Dining chair stretcher joint clamped neatly with scrap protective pads on a flat workbench."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Diagnosing wobble before choosing a repair",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "floor", "label": "Test two flat floor spots", "kind": "source" },
+          { "id": "bolts", "label": "Tighten loose corner hardware", "kind": "part" },
+          { "id": "glue", "label": "Clean, re-glue, clamp level", "kind": "control" },
+          { "id": "crack", "label": "Split wood -> furniture pro", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "floor", "to": "bolts", "kind": "mechanical" },
+          { "from": "bolts", "to": "glue", "kind": "mechanical" },
+          { "from": "glue", "to": "crack", "kind": "signal" }
+        ],
+        "notes": {
+          "floor": "Wobble that disappears on a flat spot means uneven tiles.",
+          "glue": "Always verify all four feet touch level before leaving clamps."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Scraping flaky old glue before re-gluing",
+      "picture": {
+        "brief": "Close view of a clean wooden chair tenon resting on a dry bench beside a small folded sandpaper sheet and a blunt flat wooden scraper clearing crumbly light dried glue flakes off the bare wood shoulder, soft daylight.",
+        "alt": "Blunt scraper and folded sandpaper beside a chair tenon being cleared of dry old glue."
+      },
+      "caption": "Fresh wood glue only grips properly once dry crumbling adhesive crusts are cleared away."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Strap clamp",
+          "original": "Web / band clamp",
+          "meaning": "A woven adjustable belt wrapped around chair legs or frames to pull opposite joints tightly together at once."
+        },
+        {
+          "term": "Glue line failure",
+          "original": "Dried joint failure",
+          "meaning": "Separation caused when aged adhesive turns brittle and cracks, letting clean wooden dowels or tenons slide loose."
+        },
+        {
+          "term": "Level seat check",
+          "original": "Four-leg flat check",
+          "meaning": "Resting a clamped chair upright on a dead-flat floor before glue cures so opposite feet do not dry twisted."
+        },
+        {
+          "term": "Washer",
+          "original": "Load-spreading washer",
+          "meaning": "A flat metal disc fitted under a nut or bolt head to stop soft timber from compressing and loosening again."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always rotate a rocking chair onto a flat spot first to separate uneven floor tiles from real joint looseness.",
+    "Tighten loose corner-block bolts cleanly; for failed glue seams, scrape away old dried glue before applying fresh adhesive.",
+    "Clamp chairs resting flat on all four legs so joints do not cure twisted with one lifted foot.",
+    "Send split legs, cracked aprons, and heirloom antiques to a qualified furniture restorer instead of forcing screws."
+  ],
+  "exercise": {
+    "title": "Diagnose wobble on a household chair or small table",
+    "steps": [
+      "Place one slightly unsteady wooden chair or small side table on two different flat floor areas and note whether the rock changes.",
+      "Check gently underneath for loose corner-block bolts, missing rubber floor glides, dry flaky glue seams, or hairline leg splits.",
+      "Write a short diagnosis naming whether the wobble came from the floor, loose metal hardware, an open glue joint, or a structural crack.",
+      "Outline the safe clamp and protection plan—or explain why a specialist repair is needed—before taking any tool to the item."
+    ],
+    "doneWhen": "You have ruled out uneven flooring and recorded a safe repair or referral plan matching the true cause of wobble.",
+    "safety": [
+      "Inspect furniture gently without forcing tight wooden joints open or sitting on unstable seating.",
+      "Keep heavy tables supported by two adults if checking underneath.",
+      "Stop immediately and remove the item from use if you spot splits opening along load-bearing wood grain."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You rotate a rocking dining chair slightly across your kitchen tiles and the wobble vanishes completely. What caused it?",
+      "options": [
+        "One hidden hardwood dowel dried shorter inside the rear apron",
+        "The diagonal wooden corner block rusted smooth beneath the seat",
+        "Fresh indoor humidity softened both front leg glue joints overnight",
+        "Uneven floor tiles or grout lines, rather than loose chair joinery"
+      ],
+      "answer": 3,
+      "explanation": "Testing two spots separates floor flatness from furniture defects—a joint defect keeps wobbling on flat reference floors."
+    },
+    {
+      "id": "q2",
+      "question": "Why does squeezing fresh wood glue straight onto brittle flakes inside a loose joint rarely hold for long?",
+      "options": [
+        "Wet glue instantly turns glossy white over smooth brass bolt heads",
+        "New adhesive bonds only to loose old flakes rather than bare wood",
+        "Old dried glue acts like a moisture barrier preventing wood swelling",
+        "Open gaps draw fresh glue deeper into the upper chair seat cushion"
+      ],
+      "answer": 1,
+      "explanation": "Wood glue needs clean direct wood-to-wood contact; gluing onto chalky old residue simply bonds two layers that flake apart again."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you rest all four legs of a clamped chair on a flat floor before leaving glue to cure?",
+      "options": [
+        "To let gravity drag fresh glue evenly down inside the rear socket",
+        "To prevent heavy metal bar clamps from bending thin wooden rungs",
+        "To make sure the frame does not dry twisted with one lifted foot",
+        "To flatten soft felt glides tightly against glossy ceramic tiles"
+      ],
+      "answer": 2,
+      "explanation": "Clamping in mid-air can twist opposite legs slightly out of plane; checking upright on a flat surface keeps all four feet planted."
+    },
+    {
+      "id": "q4",
+      "question": "What is the right response to a dining chair whose wooden leg shows a long split opening along the grain?",
+      "options": [
+        "Take it out of use for proper part replacement or expert repair",
+        "Wrap tight vinyl tape around the split and add thick clear varnish",
+        "Squeeze bright wood filler flush into the crack and sit lightly",
+        "Tighten two small surface brackets straight across the painted edge"
+      ],
+      "answer": 0,
+      "explanation": "Structural splits in load-bearing legs compromise safety under seated body weight and require proper timber repair or replacement."
+    },
+    {
+      "id": "q5",
+      "question": "Why might a flat metal washer added beneath a loose corner-block bolt help keep a chair frame tighter longer?",
+      "options": [
+        "It prevents seasonal humidity from entering the hidden wooden dowel",
+        "It pushes dry old glue flakes outward away from clean face grain",
+        "It stops the threaded bolt head from shaking during floor sweeping",
+        "It spreads bolt force so soft timber resists crushing and loosening"
+      ],
+      "answer": 3,
+      "explanation": "A wider bearing surface under the nut or bolt head prevents fibres beneath from compressing slowly and losing clamping tension."
+    }
+  ]
+}
