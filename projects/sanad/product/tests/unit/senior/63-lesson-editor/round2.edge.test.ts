@@ -100,7 +100,7 @@ async function insertImageUpload(db: Db, userId: string): Promise<string> {
 }
 
 async function missingItemFor(db: Db) {
-  const all = await listMissingPictures({ db, locale: 'en' });
+  const all = await listMissingPictures({ db, locale: 'en', field: 'automotive', pageSize: 200 });
   const item = all.find((entry) => entry.lesson.slug === SLUG);
   if (!item) throw new Error(`No missing picture item for ${SLUG}.`);
   return item;

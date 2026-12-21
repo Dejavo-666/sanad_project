@@ -123,7 +123,7 @@ describe('senior Pictures wanted listing', () => {
 
   it('shows the Arabic brief and alt text when Arabic is requested', async () => {
     const db = await createTestDb();
-    const result = await listMissingPictures({ db, locale: 'ar', pageSize: 200 });
+    const result = await listMissingPictures({ db, locale: 'ar', field: 'automotive', pageSize: 200 });
     const item = result.find((entry) => entry.lesson.slug === SLUG);
     expect(item).toBeDefined();
     if (!item) return;
@@ -171,14 +171,14 @@ describe('senior Pictures wanted listing', () => {
   it('removes a filled slot from the list and increments the added count', async () => {
     const db = await createTestDb();
     const adminId = await seedAdmin(db);
-    const before = await listMissingPictures({ db, locale: 'en' });
+    const before = await listMissingPictures({ db, locale: 'en', field: 'automotive', pageSize: 200 });
     const item = before.find((entry) => entry.lesson.slug === SLUG);
     expect(item).toBeDefined();
     if (!item) return;
     const uploadId = await insertImageUpload(db, adminId);
 
     await attachLessonPicture(SLUG, item.slot, uploadId, 'photo', adminId, db);
-    const after = await listMissingPictures({ db, locale: 'en' });
+    const after = await listMissingPictures({ db, locale: 'en', field: 'automotive', pageSize: 200 });
 
     expect(after.totalPictures).toBe(before.totalPictures);
     expect(after.addedPictures).toBe(before.addedPictures + 1);
