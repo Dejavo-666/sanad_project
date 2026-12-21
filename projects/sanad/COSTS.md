@@ -56,6 +56,8 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 34-lessons-appliances-1-2 | 3 | 14,361,601 | 255,322 | 0.16 | 0.32 | 81 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
 | 36-lessons-electrical-1-2 | 3 | 21,663,860 | 322,572 | 0.21 | 0.41 | 93 | 0 | 37 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
 | 38-lessons-agriculture-1 | 3 | 19,606,855 | 366,899 | 0.24 | 0.48 | 144 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
+| 41-lessons-carpentry-1-2 | 1 | 10,035,590 | 137,266 | 0.17 | 0.34 | 8 | 0 | 0 | 0 | 0 | 0 | DeepSeek API |
+| 43-lessons-metalwork-1-2 | 1 | 11,165,670 | 145,442 | 0.17 | 0.35 | 9 | 0 | 0 | 0 | 0 | 0 | DeepSeek API |
 | 59-lesson-kit | 8 | 0 | 0 | 0.00 | 0.00 | 41 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 60-arabic-font | 2 | 0 | 0 | 0.00 | 0.00 | 1 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 61-font-choice | 5 | 0 | 0 | 0.00 | 0.00 | 49 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
@@ -413,6 +415,8 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 38-lessons-agriculture-1 |  | 2026-12-21-38-lessons-agriculture-1-1 | Gemini agent (lessons) | Gemini (Google Antigravity) | 2026-12-21 14:12 UTC | 22 | n/a |  |  |  |  | Google AI plan (Antigravity) |  | lessons written 46; quota not visible (read Antigravity Settings > Models) |
 | 38-lessons-agriculture-1 |  | PR 7 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 17:17 UTC | 12 | 0 |  | 15106855 | 216899 | 0.2410 | DeepSeek API | 0.4820 | verdict FAIL (exit code 1) |
 | 38-lessons-agriculture-1 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-21 18:05 UTC | ~110 |  |  | ~4500000 | ~150000 |  | Duet credit |  | APPROVED |
+| 41-lessons-carpentry-1-2 |  | PR 9 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 23:39 UTC | 8 | 0 |  | 10035590 | 137266 | 0.1690 | DeepSeek API | 0.3381 | verdict FAIL (exit code 1) |
+| 43-lessons-metalwork-1-2 |  | PR 10 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 23:38 UTC | 9 | 0 |  | 11165670 | 145442 | 0.1750 | DeepSeek API | 0.3499 | verdict FAIL (exit code 1) |
 | 59-lesson-kit | 1 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:19 UTC | 19 |  |  |  |  |  | OpenCode Go plan |  | finished |
 | 59-lesson-kit | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
 | 59-lesson-kit | 2 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:44 UTC | 1 |  |  |  |  |  | OpenCode Go plan |  | finished |

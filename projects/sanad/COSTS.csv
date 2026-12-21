@@ -334,6 +334,8 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 38-lessons-agriculture-1,,2026-12-21-38-lessons-agriculture-1-1,Gemini agent (lessons),Gemini (Google Antigravity),2026-12-21 14:12 UTC,22,,,,,Google AI plan (Antigravity),,lessons written 46; quota not visible (read Antigravity Settings > Models),agent-runs/2026-12-21-38-lessons-agriculture-1-1.md,n/a,
 38-lessons-agriculture-1,,PR 7,lesson tester (agent PR),deepseek/deepseek-flash,2026-12-21 17:17 UTC,12,15106855,216899,14661120,0.2410,DeepSeek API,0.4820,verdict FAIL (exit code 1),agent-tester/pr-7-38-lessons-agriculture-1.md,0,
 38-lessons-agriculture-1,1,,Opus reviewer,claude-opus-5-5,2026-12-21 18:05 UTC,~110,~4500000,~150000,,,Duet credit,,APPROVED,REVIEW.md,,
+41-lessons-carpentry-1-2,,PR 9,lesson tester (agent PR),deepseek/deepseek-flash,2026-12-21 23:39 UTC,8,10035590,137266,9650812,0.1690,DeepSeek API,0.3381,verdict FAIL (exit code 1),agent-tester/pr-9-41-lessons-carpentry-1-2.md,0,
+43-lessons-metalwork-1-2,,PR 10,lesson tester (agent PR),deepseek/deepseek-flash,2026-12-21 23:38 UTC,9,11165670,145442,10796928,0.1750,DeepSeek API,0.3499,verdict FAIL (exit code 1),agent-tester/pr-10-43-lessons-metalwork-1-2.md,0,
 59-lesson-kit,1,1,worker,opencode-go/kimi-k3.1-pro,2026-12-14 22:19 UTC,19,,,,,OpenCode Go plan,,finished,RUN.log,,
 59-lesson-kit,2,,Opus reviewer,claude-opus-5-5,,,,,,,Claude (plan not recorded),,CHANGES REQUIRED,REVIEW.md,,
 59-lesson-kit,2,1,worker,opencode-go/kimi-k3.1-pro,2026-12-14 22:44 UTC,1,,,,,OpenCode Go plan,,finished,RUN.log,,
