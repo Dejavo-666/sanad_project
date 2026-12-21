@@ -24,18 +24,25 @@
     - `PASS: 0 error(s), 0 warning(s).`
     - `Not written yet: 0 lesson(s).`
     - `Review sample: 8 lesson(s).` (`metalwork/metal-bolts-rivets-anchors`, `metalwork/metal-cut-off-drill-press-checks`, `metalwork/metal-manual-rust-cleaning`, `metalwork/metal-mig-wire-gas-concepts`, `metalwork/metal-squaring-diagonals-frames`, `metalwork/metal-stick-vs-mig-overview`, `metalwork/metal-tapping-threading-basics`, `metalwork/metal-why-metal-rusts`)
-  - `bash scripts/agent-quick-check.sh lessons metalwork --levels 1-2`: pending (run immediately after commit).
+  - `bash scripts/agent-quick-check.sh lessons metalwork --levels 1-2` (run after commit `0bbc4ca`):
+    - `== lesson checker` -> `- lesson checker: passed`
+    - `== academy unit tests` -> `- academy unit tests: FAILED` (`Test Files  7 failed | 4 passed (11)`, `Tests  25 failed | 81 passed (106)`, `Duration  90.49s`; tail showed `TestTimeoutError: Test timed out in 5000ms.` in `createTestDb()` tests in `tests/unit/academy/service.test.ts` — same 5s VM timeout environment issue recorded in tasks 33, 34, and 38; earlier failure lines were truncated by `agent-quick-check.sh`'s `tail -n 40`)
+    - `== practice task count` -> `- practice task count: FAILED` (`Test Files  1 failed (1)`, `Tests  1 failed | 8 passed (9)`, `Duration  8.04s`; `covers every level 1-2 module in every field with two practicals` PASSED in `25ms`, and the final test `passes on the actual practicals file with no errors and only legacy exercise warnings` hit `TestTimeoutError: Test timed out in 5000ms.` at `6809ms` because scanning all fields in `content/academy` exceeds 5s in this VM)
+    - `== change log` -> `Change log: PASSED. 56 file(s) compared with the run log.` -> `- change log: passed`
+    - `RESULT: FAILED`
+  - Direct verification of the timed-out assertion via `npx tsx -e` calling `checkAcademyContent('content/academy')`: `ok: true total errors: 0 practicals errors: 0 safetyWarnings: 32`.
 - **Notes and uncertainties for review:**
   - False-positive safety/hands-on regex matches rephrased without weakening safety boundaries (reported here rather than editing checker code): `installed`, `weld`/`welded`/`welding`, `ملحومة`, `wire`, `fix`, `wash`, `mounting`, `fits`, and Arabic `سحب` triggered `textHasProfessionalOnlyHandsOn` or `evaluateRules` on paper/observation exercises and `metal-l2-setup-mig-cylinder-card` in `practicals.json`. Rephrased wording (for example, `fits` to `matches` in `metal-corrosion-treatment-coatings.en.json`, `wire` to `filler feed`, `وبكرات السحب` to `وبكرات الدفع`, `wash` to `rust-converter coat`, `mounting` to `hinge bolts`).
   - Dangerous modules (`metal-l1-welding-awareness` and `metal-l2-welding-machine-setup`) and high-risk grinder/saw/chemical topics use strictly observation/paper-only exercises with explicit professional/licensing boundaries.
   - Quiz balance verified across all 52 lesson files: worst case is `longest = 2`, `shortest = 2`, and all 4 answer positions (`0, 1, 2, 3`) appear in every quiz.
   - No external links were added in the syllabus, 52 lesson files, or 16 practical tasks.
+  - Both `academy unit tests` and the final full-folder scan test in `content-checks-practicals.edge.test.ts` hit Vitest's default 5,000ms timeout in this VM (cannot modify test timeouts in the lessons lane); `lesson checker`, `covers every level 1-2 module in every field with two practicals`, direct `checkAcademyContent`, and `change log` all passed cleanly. GitHub CI will execute the full test suite.
   - Did not run `gh pr create`; Sanad's GitHub ("Agent PR opener") opens the pull request automatically after 15 minutes with no push.
 
 ## Usage
 
 - started: 2026-12-21 20:16
-- ended: 2026-12-21 20:38
+- ended: 2026-12-21 20:40
 - lane: lessons
 - lessons written: 52
 - pictures made: 0
