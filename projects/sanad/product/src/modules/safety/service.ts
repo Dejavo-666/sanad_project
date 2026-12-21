@@ -2,8 +2,8 @@ import 'server-only';
 import crypto from 'node:crypto';
 import { and, asc, desc, eq, isNull } from 'drizzle-orm';
 import { z } from 'zod';
-import arSafetyMessages from '../../../messages/ar/safety.json';
-import enSafetyMessages from '../../../messages/en/safety.json';
+import arSafetyMessages from '../../../messages/ar/safety.json' with { type: 'json' };
+import enSafetyMessages from '../../../messages/en/safety.json' with { type: 'json' };
 import { getDb, type Db } from '@/db/client';
 import {
   checklistItems,

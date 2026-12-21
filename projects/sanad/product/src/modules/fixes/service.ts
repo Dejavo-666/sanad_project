@@ -11,8 +11,8 @@ import {
   userProfiles,
   type LocaleCode,
 } from '@/db/schema';
-import arFixes from '../../../messages/ar/fixes.json';
-import enFixes from '../../../messages/en/fixes.json';
+import arFixes from '../../../messages/ar/fixes.json' with { type: 'json' };
+import enFixes from '../../../messages/en/fixes.json' with { type: 'json' };
 import { AppError } from '@/lib/errors';
 import {
   collectGuideTextFields,

@@ -2,7 +2,7 @@ import 'server-only';
 import crypto from 'node:crypto';
 import { and, asc, desc, eq } from 'drizzle-orm';
 import { z } from 'zod';
-import dangerousTopicsJson from '../../../content/academy/dangerous-topics.json';
+import dangerousTopicsJson from '../../../content/academy/dangerous-topics.json' with { type: 'json' };
 import { getDb, type Db } from '@/db/client';
 import {
   categories,

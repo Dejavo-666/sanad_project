@@ -1,7 +1,7 @@
 import 'server-only';
 import { and, eq } from 'drizzle-orm';
-import arFixes from '../../../messages/ar/fixes.json';
-import enFixes from '../../../messages/en/fixes.json';
+import arFixes from '../../../messages/ar/fixes.json' with { type: 'json' };
+import enFixes from '../../../messages/en/fixes.json' with { type: 'json' };
 import { fixLibrary } from '@/db/schema';
 import { extractFacts, listFacts } from '@/modules/claims/facts';
 import {

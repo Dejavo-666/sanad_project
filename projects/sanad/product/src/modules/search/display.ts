@@ -4,8 +4,8 @@ import {
   flattenTokens,
   type GuideFactLookup,
 } from '@/modules/guides/tokens';
-import arSearch from '../../../messages/ar/search.json';
-import enSearch from '../../../messages/en/search.json';
+import arSearch from '../../../messages/ar/search.json' with { type: 'json' };
+import enSearch from '../../../messages/en/search.json' with { type: 'json' };
 
 const FIX_TOKEN_RE = /\{\{\s*(?:fact\s*:[^{}]+?|need\s*:[^{}]+?|check)\s*\}\}/gi;
 

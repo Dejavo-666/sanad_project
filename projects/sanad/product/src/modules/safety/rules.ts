@@ -1,6 +1,6 @@
 // Pure safety rule engine and emergency data helper; intentionally omits 'server-only'.
-import rulesJson from '../../../content/safety/rules.json';
-import emergencyJson from '../../../content/safety/emergency.json';
+import rulesJson from '../../../content/safety/rules.json' with { type: 'json' };
+import emergencyJson from '../../../content/safety/emergency.json' with { type: 'json' };
 import type {
   EmergencyAction,
   EmergencyActionKey,

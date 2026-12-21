@@ -1,5 +1,5 @@
-import enSkills from '../../../messages/en/skills.json';
-import arSkills from '../../../messages/ar/skills.json';
+import enSkills from '../../../messages/en/skills.json' with { type: 'json' };
+import arSkills from '../../../messages/ar/skills.json' with { type: 'json' };
 import { getBrandName } from '@/config/brand';
 import type { LocaleCode } from '@/db/schema';
 
