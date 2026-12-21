@@ -1,0 +1,191 @@
+{
+  "minutes": 14,
+  "recap": "You already learned how metal twist drill bits behave, why gloves must stay off around spinning chucks, and the core guard and isolation hazards surrounding high-speed grinders and saws. Stationary workshop machines add clamping vises, emergency stops, and heavy support stands that you can inspect calmly by sight.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Stationary metal shop machines—abrasive chop saws, horizontal band saws, and bench-mounted drill presses—make repeatable square cuts and plumb holes far more easily than handheld tools. Because their motors run heavier torque and keep spinning briefly after release, visual safety checks, proper workholding, glove removal, and knowing when to tag out a faulty machine protect everyone in the shop.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Guards, vises, emergency stops, and outfeed supports",
+      "body": "Standing beside an unplugged stationary machine, locate four protective features straight away. First are the wheel, belt, and blade guards—hinged metal housings enclosing pulleys, spinning chucks, and moving saw bands so only the smallest active cutting length stays exposed.\n\nSecond is the integrated clamping vise bolted right onto the saw bed or machine table. It locks heavy steel bars dead square against the fence so hands stay far outside the blade path. Third is the clearly visible red emergency stop button or switch shroud allowing immediate shutdown without hunting behind the frame.\n\nFourth are roller stands supporting long steel lengths horizontally beside the vise—without level support, heavy offcuts droop and pinch the moving blade."
+    },
+    {
+      "type": "text",
+      "heading": "Why gloves stay off near drill presses while clamps stay mandatory",
+      "body": "One golden shop rule catches almost every newcomer off guard: on a rotating drill press, leather gloves do not protect your hands—they threaten them. A powerful spindle grabs a single protruding leather cuff or fingertip instantaneously and wraps the whole hand around the chuck before the emergency switch can be reached.\n\nInstead of holding metal in gloved hands, clamp every plate, angle iron, or bracket firmly to the slotted table (using T-bolts, step clamps, or a heavy bolted drill-press vise) so the workpiece physically cannot spin even if the bit catches at breakthrough. Tie long hair back, roll snug cotton sleeves above elbows, and wear sealed safety glasses."
+    },
+    {
+      "type": "text",
+      "heading": "Visual defects that require tagging a machine out of service",
+      "body": "Before trained staff energise any stationary machine, they walk around it looking for red flags. Tag the machine out and keep it unplugged if you notice a cracked or missing blade guard, frayed power cord, wobbly loose vise jaw, damaged chuck key left inside a chuck, missing teeth or cracked wheel, strange burning smells, or a missing/broken red stop switch.\n\nNever bypass a jammed safety guard or attempt internal motor or switch wiring repairs yourself—report defects straight to a qualified technician or licensed electrician."
+    },
+    {
+      "type": "warning",
+      "body": "Observation only: never switch on, adjust, or clear swarf from a chop saw, band saw, or drill press without direct qualified training and supervision. Remove the chuck key immediately after tightening any bit, and never wear gloves near rotating spindles or band blades."
+    },
+    {
+      "type": "diagram",
+      "heading": "Visual inspection checkpoints on stationary shop tools",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "guard", "label": "Guards closed", "kind": "source" },
+          { "id": "vise", "label": "Vise bolted tight", "kind": "control" },
+          { "id": "estop", "label": "Stop switch clear", "kind": "control" },
+          { "id": "tag", "label": "Tag out if faulty", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "guard", "to": "vise", "kind": "mechanical" },
+          { "from": "vise", "to": "estop", "kind": "signal" },
+          { "from": "estop", "to": "tag", "kind": "signal" }
+        ],
+        "notes": {
+          "guard": "Covers pulleys, belts, wheels, and unused blade.",
+          "vise": "Holds stock rigid so hands stay far clear.",
+          "estop": "Red stop stays reachable and undamaged.",
+          "tag": "Faulty cords or guards stay unplugged."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Bolting plates solidly to the drill-press table while keeping bare hands clear without gloves.",
+        "Leaving power isolated while checking belt covers, cord jackets, blade guards, and roller stands.",
+        "Attaching a clear 'out of service' tag on any faulty machine until a technician repairs it."
+      ],
+      "bad": [
+        "Steadying a flat bracket with leather-gloved fingers directly beneath a spinning press chuck.",
+        "Leaving the steel chuck key resting inside the chuck collar while reaching for the start button.",
+        "Propping an unbolted long steel bar on bricks beside a chop saw instead of a level roller stand."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Emergency stop",
+          "original": "E-stop switch",
+          "meaning": "An oversized red shutdown button placed front-facing to kill machine power instantly."
+        },
+        {
+          "term": "Chuck key",
+          "original": "Drill chuck key",
+          "meaning": "The removable metal tightening tool that must come out before starting—or else launches violently."
+        },
+        {
+          "term": "Tag-out",
+          "original": "Out-of-service tag",
+          "meaning": "A bright warning tag attached to an isolated faulty machine warning everyone not to use it."
+        },
+        {
+          "term": "Band saw",
+          "original": "Horizontal metal band saw",
+          "meaning": "A stationary machine using a continuous thin toothed loop to slice steel slowly and coolly."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Drill press safety features viewed unplugged",
+      "picture": {
+        "brief": "Medium eye-level photo of a clean stationary bench drill press switched off and unplugged on a solid shop table showing its closed top belt housing, clear spindle guard, bolted table vise, and red front stop button, bright daylight.",
+        "alt": "Stationary drill press showing closed guards, table vise, and stop button."
+      },
+      "caption": "Every guard, bolted vise, and emergency stop button works together to protect the user."
+    },
+    {
+      "type": "image",
+      "heading": "Why the chuck key comes out straight away",
+      "picture": {
+        "brief": "Close view of a bare unplugged drill press chuck with the metal chuck key removed and resting separately beside it on a clean magnetic tray on the dry table, daylight.",
+        "alt": "Drill press chuck beside its removed metal key on a tray."
+      },
+      "caption": "Always park the chuck key separately before reconnecting power so it can never fly across the shop."
+    }
+  ],
+  "keyPoints": [
+    "Stationary saws and drill presses rely on closed guards, bolted vises, level roller stands, and clear emergency stops.",
+    "Never wear gloves around rotating drill presses—clamp metal rigidly to the table and tie back hair and loose cuffs.",
+    "Always remove the chuck key from the chuck immediately before turning a machine back on.",
+    "Unplug and tag out any machine showing damaged guards, frayed cords, loose vises, or faulty stop switches."
+  ],
+  "exercise": {
+    "title": "Stationary machine safety checklist (paper only)",
+    "steps": [
+      "Without going near live machines, create a one-page visual inspection checklist for a drill press or metal chop saw.",
+      "Include six clear boxes: power isolation, guards closed, chuck key removed, vise bolted firm, cord undamaged, and red emergency stop clear.",
+      "Write two short sentences explaining why gloves create a snag risk on a rotating drill press while sturdy clamping keeps hands safe.",
+      "Describe what you would do immediately if you discovered a cracked guard or frayed cord in a shared workshop."
+    ],
+    "doneWhen": "Your inspection card covers all six safety checkpoints and clearly explains glove rules and tag-out procedure.",
+    "safety": [
+      "This is strictly a paper checklist activity; leave every shop machine unplugged and completely untouched.",
+      "Never reach near belts, blades, or swarf trays even on machines that appear quiet.",
+      "Refer internal electrical switches or motor faults straight to a licensed electrician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must gloves stay off when standing at a running bench drill press?",
+      "options": [
+        "Thick leather hides warm motor housing heat signals behind the belt box",
+        "Spinning bits and chucks can snag glove fabric and pull hands straight in",
+        "Glove stitching leaves light oily smears that block coolant flow smoothly",
+        "Bare hands grip steel brackets safer than bolted table vises can manage"
+      ],
+      "answer": 1,
+      "explanation": "A powerful drill-press spindle grabs gloves instantaneously; workholding clamps keep hands out of reach altogether."
+    },
+    {
+      "id": "q2",
+      "question": "What dangerous hazard occurs if a steel chuck key stays left inside the drill-press chuck at start-up?",
+      "options": [
+        "The top pulley belt slips quietly downward and shuts off motor power",
+        "Sharp metal chips reverse downward directly onto dry wooden floor mats",
+        "It launches violently across the room like a spinning metal projectile",
+        "The drill chuck loosens gently so flat drill bits slide safely downward"
+      ],
+      "answer": 2,
+      "explanation": "Forgetting the chuck key turns it into a flying steel hazard the moment the spindle begins spinning."
+    },
+    {
+      "id": "q3",
+      "question": "What should happen straight away when a shared chop saw shows a frayed power cord or cracked blade guard?",
+      "options": [
+        "Unplug it, tag it out of service, and report it straight away",
+        "Wrap ordinary adhesive tape around the cord and finish light cuts slowly",
+        "Keep the guard tilted upward safely out of sight beside the wall bench",
+        "Wait until the red stop button stops responding before halting shop use"
+      ],
+      "answer": 0,
+      "explanation": "Damaged guards and frayed cords risk fatal shock or shatter injury; isolating and tagging out stops anyone else using it."
+    },
+    {
+      "id": "q4",
+      "question": "Why do stationary horizontal band saws and chop saws rely on roller support stands for long steel lengths?",
+      "options": [
+        "Roller wheels polish dark factory mill scale cleanly off the underside",
+        "Stands replace the bolted built-in saw vise when holding short flat bar",
+        "Extra rollers double motor speed while keeping fine teeth evenly spaced",
+        "Level support prevents sagging offcuts from pinching the moving saw blade"
+      ],
+      "answer": 3,
+      "explanation": "Long unsupported overhangs drop as the cut completes, binding blades violently or tipping machines."
+    },
+    {
+      "id": "q5",
+      "question": "How do horizontal metal band saws compare with abrasive chop saws for cutting everyday mild steel tube?",
+      "options": [
+        "Band saws spray heavy glowing spark showers farther across dry concrete",
+        "Band saws slice slower and cooler with a continuous thin toothed loop",
+        "Chop saws require zero protective guards because discs spin very slowly",
+        "Both machines rely on hammering carbide masonry wings straight downward"
+      ],
+      "answer": 1,
+      "explanation": "Metal band saws shear steadily with teeth and coolant, creating far less spark hazard and cleaner square cuts."
+    }
+  ]
+}

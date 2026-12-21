@@ -1,0 +1,208 @@
+{
+  "minutes": 13,
+  "recap": "You already learned how hand cutters such as hacksaws, aviation snips, and bolt cutters match different metal shapes and why correct blade pitch and balanced strokes prevent snapping. Every fresh cut or drilled hole leaves sharp ridges behind, so smoothing edges safely is the immediate next habit.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Freshly cut steel and aluminium are rarely safe to hand directly to someone else. Almost every saw cut, sheared edge, and drilled hole leaves razor-thin lips and curling burrs capable of slicing skin during ordinary assembly. Hand files and deburring tools remove those sharp fins quietly, square up minor high spots, and prepare clean edges that fit flush and hold paint.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Common file profiles and matching shapes to surfaces",
+      "body": "Files are grouped by cross-section shape and tooth coarseness. A flat file smooths straight outside faces, square cut ends, and lightly chamfers sharp corners. A half-round file pairs one flat face with one gently curved face, making it versatile for both straight strips and wide curved brackets.\n\nA round file enlarges or smooths drilled holes and inside curves, while a triangular file reaches neatly into sharp inside corners and cleans damaged external thread notches. Coarse bastard-cut files take metal off quickly during rough shaping, whereas finer second-cut or smooth files leave a clean surface ready for assembly or primer.\n\nChoose a file slightly narrower than an inside slot so its teeth do not chew into the opposite wall."
+    },
+    {
+      "type": "text",
+      "heading": "Handles, forward-stroke pressure, and file care",
+      "body": "Every metal file ends in a pointed tapered metal spike called a tang. Using a file without a snug, crack-free handle fitted securely over that tang risks driving the sharp spike straight into the palm if the tip snags.\n\nLike a hacksaw, file teeth angle forward and slice only on the outward push stroke. Apply steady, even pressure moving forward and relieve weight completely on the return drag—dragging teeth heavily backward blunts sharp ridges rapidly without cutting metal. Hold the handle firmly in one hand and guide the far toe lightly with thumb and fingers.\n\nMetal chips wedged between teeth cause deep accidental scratches called pinning. Clean teeth routinely with a stiff wire file card brushed along the diagonal grooves, and store files separated in a dry wrap or rack so hard teeth never knock against each other and dull."
+    },
+    {
+      "type": "text",
+      "heading": "Finding hidden burrs and safe deburring habits",
+      "body": "Burrs hide especially inside hollow square tubes and along the far exit rim of drilled holes. Never test an edge by running a bare fingertip along it. Instead, inspect visually under bright raking light where thin rolled fins gleam sharply, or brush gently with a gloved corner or wooden dowel to feel for catching.\n\nA swivel deburring blade clears the curved rim of drilled holes cleanly with one light circular sweep, while a small chamfer angle filed along outside cut edges leaves a safe blunt bevel that lets paint cling instead of peeling off a razor-sharp corner."
+    },
+    {
+      "type": "warning",
+      "body": "Never use a file with a missing or split wooden handle, and never strike a hardened file like a pry bar or hammer—files are extremely brittle and shatter into dangerous flying shards. Clear filings with a hand brush rather than blowing them with your mouth or bare hand."
+    },
+    {
+      "type": "order",
+      "heading": "Safe edge-smoothing sequence after a cut",
+      "items": [
+        "Clamp the freshly cut piece securely close to the vise jaws with soft liners protecting finished faces if needed.",
+        "Check that the chosen file handle fits tightly with zero cracks and inspect the surface visually for sharp rolled fins.",
+        "File steadily on forward push strokes at a slight angle along outside corners, then clear inner tube walls with a half-round or round profile.",
+        "Brush swarf clean with a bench brush, inspect the bevelled edge visually under bright light, and wipe the file teeth clean with a file card."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a flat metal file fitted with a solid undamaged wooden handle resting beside a small steel brush and clean cotton cloth on a dry bench, bright daylight.",
+            "alt": "Flat metal file with intact handle beside a cleaning brush."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium close view of gloved adult hands pushing a flat file smoothly across the top end of a clamped bare steel square tube held close inside bench vise jaws, wearing safety glasses.",
+            "alt": "Gloved hands draw-filing and smoothing a clamped square steel tube."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Fit an intact handle tightly onto every file tang before touching clamped steel.",
+        "Push forward smoothly with pressure and lift slightly on every backward return stroke.",
+        "Brush metal chips off the teeth with a file card and store files separately."
+      ],
+      "bad": [
+        "Using a bare-tang file without a handle or forcing a cracked handle back on.",
+        "Scrubbing a file back and forth quickly with heavy downward force on both strokes.",
+        "Prying stuck brackets or tapping pins loose using the brittle blade of a file."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Common metal file shapes by cross-section",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "flat", "label": "Flat -> Outer edges", "kind": "part" },
+          { "id": "half", "label": "Half-round -> Curves", "kind": "part" },
+          { "id": "round", "label": "Round -> Holes", "kind": "part" },
+          { "id": "tri", "label": "Triangle -> Corners", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "flat", "to": "half", "kind": "mechanical" },
+          { "from": "half", "to": "round", "kind": "mechanical" },
+          { "from": "round", "to": "tri", "kind": "mechanical" }
+        ],
+        "notes": {
+          "flat": "Squares cut ends and adds clean bevels.",
+          "half": "Handles flat spots and wide curved rims.",
+          "round": "Clears burrs inside drilled round holes.",
+          "tri": "Reaches tight right-angle or acute joints."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Tang",
+          "original": "File tang",
+          "meaning": "The tapered pointed metal spike at the base of a file blade designed to sit inside a protective handle."
+        },
+        {
+          "term": "Pinning",
+          "original": "File pinning",
+          "meaning": "Metal chips trapped inside file grooves that scratch work smoothly until brushed clear."
+        },
+        {
+          "term": "Chamfer",
+          "original": "Chamfer / Edge bevel",
+          "meaning": "A small flat angled edge filed along a sharp corner to make handling safe and help paint stick."
+        },
+        {
+          "term": "File card",
+          "original": "File card",
+          "meaning": "A short stiff-wire brush made specifically to sweep trapped metal chips out of file grooves."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Before and after deburring a cut tube end",
+      "picture": {
+        "brief": "Close side-by-side view of two short bare steel square tube ends standing upright on a dry workbench: one ragged with tiny rough edge fins and the other smoothly bevelled and clean, daylight.",
+        "alt": "Comparison of a rough burred tube end beside a clean bevelled tube end."
+      },
+      "caption": "A light chamfer turns a cutting hazard into a safe edge that grips primer evenly."
+    }
+  ],
+  "keyPoints": [
+    "Match flat, half-round, round, and triangular files to flat faces, wide curves, holes, and tight inner corners.",
+    "Always fit a solid handle over a file tang, apply pressure only on forward push strokes, and never use files as pry bars.",
+    "Prevent pinning by clearing teeth along the groove angle with a file card and storing files separated from one another.",
+    "Check for hidden burrs visually or with a dowel—never run bare fingertips along cut metal—and lightly chamfer sharp corners."
+  ],
+  "exercise": {
+    "title": "File-shape selector and household edge check",
+    "steps": [
+      "Draw four quick sketches on paper showing flat, half-round, round, and triangular cross-sections, then label one household repair task suited to each.",
+      "Without touching sharp areas, inspect two safe household items (such as a metal shelf lip or painted gate latch) under bright angled light for rough edges or chipped sharp paint.",
+      "Write a short safety card noting three file care rules: handle check, forward stroke, and brushing swarf safely.",
+      "Explain in two sentences why adding a tiny bevel helps paint last longer along a flat metal corner."
+    ],
+    "doneWhen": "Your sheet matches all four file profiles accurately and records safe edge-inspection and care habits.",
+    "safety": [
+      "Never slide bare fingers along metal sheet lips or bracket edges to test for burrs.",
+      "Wear closed shoes and keep brushed metal dust out of eyes and off bare skin.",
+      "Do not file painted surfaces whose coating type is unknown."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is operating a hand metal file without a fitted handle on its tang dangerous?",
+      "options": [
+        "Missing handles change tooth spacing so grooves clog with dust",
+        "If it snags, the pointed tang can drive straight into your palm",
+        "Bare metal tangs pull hot shavings directly toward bare eyes",
+        "Without a wooden grip, flat blades flex and round corners"
+      ],
+      "answer": 1,
+      "explanation": "A file tang is a sharp tapered spike; if the tip catches during a push stroke, it can pierce the unprotected hand."
+    },
+    {
+      "id": "q2",
+      "question": "What happens when you press hard downward during the backward return stroke with a hand file?",
+      "options": [
+        "Grooves self-clean and push trapped chips onto the bench mat",
+        "The surface hardens so outdoor primer sticks twice as strongly",
+        "Dragging back dulls cutting teeth quickly without cutting metal",
+        "It evens out chatter marks left by a coarse hacksaw blade"
+      ],
+      "answer": 2,
+      "explanation": "Metal file teeth face forward to slice on the push stroke; heavy backward dragging only crushes and dulls the cutting edges."
+    },
+    {
+      "id": "q3",
+      "question": "Which file shape is best suited for smoothing a sharp inside ridge inside a round drilled hole?",
+      "options": [
+        "A round file narrower than the hole opening itself",
+        "A wide flat bastard file across the top outer face",
+        "A coarse triangular file wedged into the corner slot",
+        "An ordinary dull wood rasp from a light carpentry box"
+      ],
+      "answer": 0,
+      "explanation": "A slim round file matches the curved interior surface of a drilled hole without flattening opposite walls."
+    },
+    {
+      "id": "q4",
+      "question": "What does 'pinning' mean when using a metal file on mild steel or soft aluminium?",
+      "options": [
+        "Bolting soft liners tightly across serrated vise jaws",
+        "Using two clamps on a flat plate before marking lines",
+        "Breaking the hardened tip by tapping a pin sideways",
+        "Chips jammed in teeth that scratch finished surfaces"
+      ],
+      "answer": 3,
+      "explanation": "Chips lodged in the grooves act like hard gouges; sweeping teeth along the diagonal cut with a file card prevents scratches."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you never tap stuck parts loose or pry brackets open using a metal file?",
+      "options": [
+        "Tapping demagnetises teeth so steel dust stops clinging",
+        "Files are brittle steel and shatter into sharp shards",
+        "Rounded plastic handles unscrew from any sideways knock",
+        "Bending a file softens bevels and peels paint off bars"
+      ],
+      "answer": 1,
+      "explanation": "Files are heat-treated to stay extremely hard, making them brittle under impact or levering loads."
+    }
+  ]
+}

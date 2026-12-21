@@ -1,0 +1,191 @@
+{
+  "minutes": 15,
+  "recap": "You already learned how to tell mild steel, stainless steel, galvanised steel, and aluminium apart and how taps, dies, and pitch gauges match threaded fasteners reliably. Now you can compare everyday mechanical joining options—bolts, blind pop rivets, self-drilling screws, and wall anchors—for light metalwork.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Not every metal joint needs welding. Brackets, sheet-metal covers, lightweight shelving, trim strips, and removable gate hardware are often faster, cleaner, and easier to inspect when joined with mechanical fasteners. Choosing the right fastener, matching washers and metals against corrosion, and knowing what sits behind a masonry wall prevents loose joints and pulled-out anchors.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Comparing bolts, blind rivets, screws, and wall anchors",
+      "body": "Through-bolts with nuts and washers deliver the strongest removable joint whenever both sides of the steel are accessible. Self-drilling (TEK) sheet screws bore and thread thin light-gauge steel rapidly for flashing, cladding, and light panels, though they strip easily in very thin sheet if over-tightened.\n\nBlind pop rivets join two overlapping sheets neatly from one accessible side only—ideal for enclosed boxes, duct seams, and thin aluminium trim. Remember that rivets hold well against sideways shear but resist less pulling force than bolts, and removing one requires drilling out the head carefully.\n\nMasonry wall anchors attach metal brackets to brick, block, or concrete. Light nylon wall plugs suit light indoor hooks, whereas expansion wedge anchors or chemical resin studs suit heavier loads—only when matched directly to solid brick or sound concrete rather than hollow block webs or crumbling mortar joints."
+    },
+    {
+      "type": "text",
+      "heading": "Washers, locking nuts, and mixed-metal corrosion",
+      "body": "Flat washers sit under bolt heads and nuts to spread clamping load cleanly, cover slightly oversized holes, and stop soft aluminium from galling under spinning steel. Split spring washers or nylon-insert locking nuts help resist loosening on vibrating gates, compressors, and hinged brackets—note that nylon-insert nuts are intended for clean cool use and should be replaced if worn loose.\n\nBe careful when joining different metals outdoors. Placing bare steel bolts through bare aluminium sheet in rain or coastal salt creates galvanic corrosion that quietly eats the aluminium around the hole. Use stainless fasteners or isolating plastic/rubber washers where manufacturer guidance calls for separation."
+    },
+    {
+      "type": "text",
+      "heading": "Checking walls and documentation before anchoring loads",
+      "body": "Wall failures almost never happen inside the metal bracket—they happen inside weak mortar, hollow block cavities, or crumbling plaster. Always identify the wall material first (solid concrete, hollow block, fired brick, or thin board), check for hidden electrical conduits and water pipes using proper detectors and building plans, and read the anchor manufacturer's sheet for edge distance and load rating before fixing anything overhead or load-bearing."
+    },
+    {
+      "type": "warning",
+      "body": "Never hang overhead canopies, stair handrails, balcony guards, or heavy water heaters using guessed wall plugs or hollow-brick anchors. Life-safety and overhead anchor systems require verified substrate testing and manufacturer or engineer-specified hardware installed properly."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Place flat washers under nuts and bolt heads to distribute load across thin or soft stock.",
+        "Use solid concrete/brick anchor specifications matched directly to the real wall material.",
+        "Separate bare steel and aluminium in damp outdoor spots using isolating washers or compatible hardware."
+      ],
+      "bad": [
+        "Driving expansion wedge anchors straight into mortar seams or thin hollow block edges.",
+        "Reusing visibly worn nylon-insert lock nuts on high-vibration gate hinges and rollers.",
+        "Relying on small pop rivets to suspend heavy shelving racks carrying overhead loads."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Choosing a mechanical fastener by joint access and wall",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "joint", "label": "Inspect joint materials", "kind": "sensor" },
+          { "id": "both", "label": "Both sides open -> Bolt", "kind": "part" },
+          { "id": "one", "label": "One side thin -> Rivet", "kind": "part" },
+          { "id": "wall", "label": "Masonry -> Matched anchor", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "joint", "to": "both", "kind": "mechanical" },
+          { "from": "joint", "to": "one", "kind": "mechanical" },
+          { "from": "joint", "to": "wall", "kind": "mechanical" }
+        ],
+        "notes": {
+          "joint": "Check metal type, load, and weather exposure.",
+          "both": "Add flat washers and vibration locking.",
+          "one": "Strong in shear; low pull-out resistance.",
+          "wall": "Avoid mortar joints and hidden utility lines."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Blind pop rivet",
+          "original": "Blind rivet / Pop rivet",
+          "meaning": "A hollow sleeve fastener expanded from one accessible side using a rivet gun to join thin sheets."
+        },
+        {
+          "term": "Self-drilling screw",
+          "original": "TEK screw",
+          "meaning": "A sheet-metal screw with a tiny fluted drill tip that cuts its own pilot hole in thin steel."
+        },
+        {
+          "term": "Shear load",
+          "original": "Shear load",
+          "meaning": "Sideways sliding force pushing two overlapping fastened sheets across each other."
+        },
+        {
+          "term": "Substrate",
+          "original": "Masonry substrate",
+          "meaning": "The actual brick, block, or concrete wall material behind plaster that holds an anchor."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Four everyday metal fasteners arranged clearly",
+      "picture": {
+        "brief": "Overhead close photo on a clean dark workbench showing four fasteners side by side: a hex bolt with washer and nylon lock nut, two aluminium blind pop rivets, two self-drilling screws, and a steel masonry wedge anchor, daylight.",
+        "alt": "Hex bolt, pop rivets, self-drilling screws, and steel wedge anchor side by side."
+      },
+      "caption": "Each fastener suits a distinct access side, load direction, and base material."
+    },
+    {
+      "type": "image",
+      "heading": "Flat washer distributing load beneath a nut",
+      "picture": {
+        "brief": "Close side view of a neat bare steel bolted joint on angle iron showing a flat washer seated evenly under both the bolt head and locking nut, clean edges, daylight.",
+        "alt": "Close view of a steel bolt seated cleanly with flat washers."
+      },
+      "caption": "Washers prevent bolt heads and nuts from biting into soft aluminium or oversized slots."
+    }
+  ],
+  "keyPoints": [
+    "Through-bolts with washers offer strong removable joints; blind pop rivets suit thin one-sided seams; wall anchors must match true substrate.",
+    "Check for vibration loosening and use locking nuts or washers where gates or brackets move repeatedly.",
+    "Avoid bare steel-to-aluminium contact outdoors by using compatible fasteners or isolating washers against galvanic corrosion.",
+    "Verify hidden pipes/cables and anchor manufacturer limits before fixing heavy or overhead brackets to masonry walls."
+  ],
+  "exercise": {
+    "title": "Household fastener and wall-bracket survey",
+    "steps": [
+      "Look at three non-critical fastened items around home—such as a metal shelf bracket, a window frame seam, and a lightweight gate latch—without loosening any hardware.",
+      "Record for each item whether bolts, rivets, self-drilling screws, or wall anchors are visible, plus whether washers are fitted.",
+      "Note any visible white powdery crust, orange rust streaks, or loose spinning fastener signs suggesting mixed-metal corrosion or wall weakness.",
+      "List two critical details you would check before ever drilling a masonry anchor (wall substrate type and hidden utility checks)."
+    ],
+    "doneWhen": "Your survey notes fastener families, washer use, corrosion clues, and substrate safety checks cleanly.",
+    "safety": [
+      "Observe accessible fixtures only; never loosen shelf anchors, railings, or heavy wall brackets.",
+      "Flag any loose overhead bracket or pulled-out railing anchor straight away for a professional.",
+      "Never drill into masonry walls near sockets, switches, or water pipes without proper detection."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which fastener suits joining two thin overlapping aluminium trim panels when only the front side can be reached?",
+      "options": [
+        "A heavy masonry wedge expansion anchor driven into the hollow seam",
+        "A blind pop rivet pulled tightly from the accessible front side",
+        "A loose through-bolt tightened without rear wrench access behind",
+        "An uncoated coarse wood screw driven straight through thin sheet"
+      ],
+      "answer": 1,
+      "explanation": "Blind rivets lock thin overlapping plates neatly from one side, though they suit shear loads rather than heavy pull-out loads."
+    },
+    {
+      "id": "q2",
+      "question": "Why should flat washers be placed beneath bolt heads and nuts on soft aluminium or slotted brackets?",
+      "options": [
+        "They convert standard coarse bolts smoothly into fine-pitch joints",
+        "They block stray electrical currents completely inside steel frames",
+        "They spread clamping load wider and prevent metal from biting in",
+        "They seal hollow tube tops firmly against winter rainwater leaks"
+      ],
+      "answer": 2,
+      "explanation": "Washers distribute pressure over a wider ring, stopping soft aluminium galling and bridging slotted holes safely."
+    },
+    {
+      "id": "q3",
+      "question": "What risk builds up silently when bare steel bolts fasten bare aluminium panels outdoors in damp coastal air?",
+      "options": [
+        "Galvanic corrosion that eats away the aluminium around the bolt",
+        "Thermal softening that shrinks hex nuts until bolts spin loose",
+        "Rapid cracking inside the plastic collar of blind rivet tools",
+        "Magnetisation that pulls fine metal dust straight onto the bolt"
+      ],
+      "answer": 0,
+      "explanation": "Wet dissimilar metals form a galvanic cell that accelerates corrosion on the aluminium around the steel fastener."
+    },
+    {
+      "id": "q4",
+      "question": "Why is driving a heavy expansion wedge anchor into a crumbly brick mortar seam unreliable?",
+      "options": [
+        "Mortar joints repel stainless steel washers during wet winter months",
+        "Expansion sleeves bend sideways and permanently strip metric thread pitch",
+        "Wedge anchors only expand inside hollow thin-walled box tubing",
+        "Weak mortar cracks and gives way under expansion force or real load"
+      ],
+      "answer": 3,
+      "explanation": "Anchors require solid verified substrate with safe edge distance; weak mortar splits outward under expansion."
+    },
+    {
+      "id": "q5",
+      "question": "What makes a nylon-insert lock nut a smart choice on a lightweight swinging garden gate hinge?",
+      "options": [
+        "It seals the entire hollow post interior firmly against rainwater",
+        "It grips bolt threads to resist loosening from repeated movement",
+        "It doubles the shear strength of an ordinary thin blind pop rivet",
+        "It removes the need to match thread pitch before finger tightening"
+      ],
+      "answer": 1,
+      "explanation": "The nylon collar adds controlled friction resisting vibration and repeated opening cycles—replace it once worn loose."
+    }
+  ]
+}

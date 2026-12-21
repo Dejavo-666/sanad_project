@@ -1,0 +1,191 @@
+{
+  "minutes": 14,
+  "recap": "You already learned how to smooth burrs with hand files and how to verify rectangular frame squareness by measuring diagonals and checking twist. Before any metal parts are fastened permanently or handed to a fabricator, good joint geometry and clean bright edges determine strength.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Even a skilled welder or careful bolting job cannot rescue crooked gaps, thick mill scale, greasy oil films, or peeling paint trapped inside a seam. Good joint fit-up puts clean square surfaces together consistently so fasteners clamp flush and welds fuse deeply without popping porosity or pulling frames crooked.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Five basic metal joint geometries in everyday frames",
+      "body": "Almost every gate, shelf, bracket, and rack uses five standard joint shapes. A butt joint meets two edges end-to-end along one flat plane—clean and neat, yet sensitive to crooked cuts or wide gaps. A lap joint overlaps one plate over another, adding generous contact area for bolts, rivets, or fillet welds, though the hidden overlap seam traps moisture outdoors unless sealed.\n\nA corner joint meets two pieces at an angle such as the ninety-degree corner of a square-tube gate frame—either straight butt-cut or neatly mitred at matching angles. A T-joint lands the end of one rail squarely onto the flat middle face of another, common on gate pickets and table legs. An edge joint stacks two parallel edges side by side, suited mostly to light trim or low-load sheet seams."
+    },
+    {
+      "type": "text",
+      "heading": "Tight gaps, bright edges, and removing contaminants",
+      "body": "Strong joints rely on consistent contact. Wide uneven gaps force filler metal to bridge empty air, creating distortion, burn-through on thin tubing, or weak thin throats. Square filing and careful checking eliminate daylight wedges before clamping.\n\nSurface cleanliness matters just as much as tight gaps. Heavy mill scale, loose orange rust, old enamel paint, cutting oil, and zinc galvanising block clean fusion and trap gas bubbles inside molten weld pools. Trained fabricators brighten the immediate contact zone on mild steel back to dull bare metal and wipe oils clean before joining—taking strict respiratory and extraction precautions whenever zinc or unknown old paint sits near the seam."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting fit-up mistakes before permanent assembly",
+      "body": "Inspect joints dry under bright light before committing. Watch for five telltale fit-up errors: uneven tapered daylight gaps across a corner, one tube twisted slightly higher than its neighbour, uneven bevel depths along thick plates, dark oily smudges near bolt or weld edges, and unsealed zinc or paint running directly inside the contact face."
+    },
+    {
+      "type": "warning",
+      "body": "Never clean or prepare painted, plated, or galvanised joint edges with power tools or heat unless trained and protected against hazardous fumes and dust. If thick structural plate bevels or certified joints appear on an engineering drawing, follow the designer's written fit-up specification strictly."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four common frame joint layouts compared",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "butt", "label": "Butt: End to end", "kind": "part" },
+          { "id": "lap", "label": "Lap: Overlapping faces", "kind": "part" },
+          { "id": "corner", "label": "Corner: L angle meet", "kind": "part" },
+          { "id": "tjoint", "label": "T-joint: Rail to face", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "butt", "to": "lap", "kind": "mechanical" },
+          { "from": "lap", "to": "corner", "kind": "mechanical" },
+          { "from": "corner", "to": "tjoint", "kind": "mechanical" }
+        ],
+        "notes": {
+          "butt": "Needs square edges and even close fit.",
+          "lap": "Strong contact; seal hidden gap outdoors.",
+          "corner": "Square-cut or matching mitre corners.",
+          "tjoint": "Forms pickets, braces, and shelf rails."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "File cut ends cleanly square so dry-fitted joints close evenly with minimal daylight gap.",
+        "Clean oil, rust, and mill scale safely back to bare dry steel across the contact zone.",
+        "Seal overlapping outdoor lap seams carefully so rainwater cannot wick inside hidden faces."
+      ],
+      "bad": [
+        "Leaving uneven wedge gaps and trusting thick weld lumps or extra paint to fill empty air.",
+        "Bolting or handing over steel covered in dark grease, flaking rust, or zinc paint inside the seam.",
+        "Mixing uneven mismatched bevel cuts across a corner joint and pulling clamps violently to force fit."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Fit-up",
+          "original": "Joint fit-up",
+          "meaning": "How tightly, squarely, and cleanly two pieces meet together before permanent fastening or welding."
+        },
+        {
+          "term": "Mitre joint",
+          "original": "Mitre corner joint",
+          "meaning": "Two tube or bar ends cut at matching opposite angles so they enclose the corner end smoothly."
+        },
+        {
+          "term": "Lap joint",
+          "original": "Lap joint",
+          "meaning": "Two flat metal surfaces overlapping slightly, common for riveted sheets and bolted brackets."
+        },
+        {
+          "term": "Edge bevel",
+          "original": "Joint bevel / Chamfer",
+          "meaning": "An angled slope prepared on thick plate edges so joining reaches deeper into the joint root."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Clean tight corner fit beside a crooked gap",
+      "picture": {
+        "brief": "Overhead close photo on a clean dry workbench comparing two pairs of bare square steel tube corners: left pair meeting tightly flush along clean bright bevelled edges, right pair showing a wide uneven tapered gap and dark mill scale, daylight.",
+        "alt": "Clean tight steel corner joint compared beside an uneven gapped corner."
+      },
+      "caption": "Closing uneven gaps before assembly prevents distortion, weak fusion, and racked frames."
+    },
+    {
+      "type": "image",
+      "heading": "Butt, lap, and T-joint shapes laid out dry",
+      "picture": {
+        "brief": "Overhead flat lay on a light wooden bench displaying bare clean mild steel offcuts arranged into three simple shapes: an end-to-end butt pair, an overlapping lap pair, and a perpendicular T-joint pair, daylight.",
+        "alt": "Bare steel pieces arranged as butt, lap, and T-joints on a bench."
+      },
+      "caption": "Recognising joint geometry helps describe repairs clearly in notes and drawings."
+    }
+  ],
+  "keyPoints": [
+    "Five everyday joints are butt, lap, corner, T-joint, and edge—each carries distinct alignment and water-trap needs.",
+    "Tight, square, even contact produces far stronger frames than forcing crooked gaps closed with clamps or heavy filler.",
+    "Oil, paint, loose rust, scale, and zinc coatings trapped inside seams cause contamination and weak joints.",
+    "Always seal overlapping outdoor lap joints against trapped rainwater and respect certified bevel specifications."
+  ],
+  "exercise": {
+    "title": "Joint-geometry and fit-up sketch sheet",
+    "steps": [
+      "Sketch four everyday joints on paper: butt, lap, mitred corner, and T-joint, labelling one household place where each appears (gate, shelf, duct, bracket).",
+      "Inspect two visible joints on an accessible outdoor metal gate or shelf rack without touching tools and note which geometry each uses.",
+      "List three fit-up defects to reject during dry fitting before permanent assembly (uneven gap, oil/paint residue, or twisted edge).",
+      "Explain in two sentences why outdoor lap joints need extra care against trapped water."
+    ],
+    "doneWhen": "Your sketch labels all four joint shapes accurately and records clean fit-up and moisture-trap checks.",
+    "safety": [
+      "Keep this strictly a drawing and visual inspection activity; leave saws and grinders untouched.",
+      "Never place bare fingers inside tight gaps or along freshly sheared metal edges.",
+      "Do not scrape unknown old paints or zinc coatings inside existing outdoor seams."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which joint shape connects the end of a vertical gate picket squarely onto the flat side of a horizontal rail?",
+      "options": [
+        "An end-to-end butt joint sitting inside one continuous straight line",
+        "A T-joint formed where one end lands flat against another rail face",
+        "A parallel edge joint stacked tightly side by side on sheet flanges",
+        "An overlapping lap joint hidden behind two wide bent steel gussets"
+      ],
+      "answer": 1,
+      "explanation": "A T-joint joins a member end perpendicularly onto the middle face of the crossing rail."
+    },
+    {
+      "id": "q2",
+      "question": "What extra corrosion risk hides inside an unsealed outdoor steel lap joint?",
+      "options": [
+        "Sunlight shrinks the outer overlapping edge until corner bolts snap loose",
+        "Air movement inside tight plates melts anti-rust zinc primer away fast",
+        "Capillary water pulls between touching plates where paint cannot reach",
+        "Two flat overlapping surfaces lose all magnetic pull across damp winters"
+      ],
+      "answer": 2,
+      "explanation": "Hidden moisture sits trapped between overlapped steel faces, causing rust to swell and pry the seam open."
+    },
+    {
+      "id": "q3",
+      "question": "Why should grease, old paint, and heavy scale be cleared from a joint contact zone before joining?",
+      "options": [
+        "Contaminants block clean fusion and trap gas bubbles or slip layers",
+        "Bare bright steel corners keep measuring tapes reading half a scale lighter",
+        "Removing scale widens hollow square tubes to accept larger lock nuts",
+        "Clean edges allow workers to skip eye protection during finishing tasks"
+      ],
+      "answer": 0,
+      "explanation": "Surface dirt, oil, and coatings break weld fusion and create porosity, fumes, and unreliable bolt friction."
+    },
+    {
+      "id": "q4",
+      "question": "What happens when a fabricator tries to force a crooked wide gap closed using heavy clamps or thick filler?",
+      "options": [
+        "Joint strength increases steadily because thicker filler cools slower",
+        "Frame diagonals square up automatically without measuring corner spans",
+        "Thin mill scale fuses neatly into bright rust-proof stainless edges",
+        "Locked-in stress, distortion, and weak thin spots weaken the whole frame"
+      ],
+      "answer": 3,
+      "explanation": "Bridging uneven gaps heats or stresses metal unevenly, causing twist, burn-through, and weak joints."
+    },
+    {
+      "id": "q5",
+      "question": "Which visible clue during dry fitting shows a corner joint needs adjustment before permanent joining?",
+      "options": [
+        "Both outer tube faces sit cleanly flush along one dry wooden trestle",
+        "A tapered daylight wedge gap shows between the two cut tube faces",
+        "Matched diagonals measure identically from identical outer corners",
+        "Light chamfer bevels ease sharp burrs neatly along safe outer rims"
+      ],
+      "answer": 1,
+      "explanation": "An uneven tapered gap indicates a crooked cut angle that should be squared before clamping permanently."
+    }
+  ]
+}

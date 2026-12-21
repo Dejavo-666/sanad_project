@@ -1,0 +1,1394 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "slug": "metalwork",
+      "levels": [
+        {
+          "level": 1,
+          "modules": [
+            {
+              "slug": "metal-l1-safety-materials",
+              "title": {
+                "en": "Workshop Safety and Understanding Common Metals",
+                "ar": "سلامة الورشة وفهم المعادن الشائعة"
+              },
+              "summary": {
+                "en": "Learn core metalwork hazards, personal protection, common metal types, basic measuring, and safe workholding.",
+                "ar": "تعرّف على مخاطر الحدادة الأساسية ومعدات الوقاية الشخصية وأنواع المعادن الشائعة والقياس والتخطيط والتثبيت الآمن."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-workshop-hazards-ppe",
+                  "title": {
+                    "en": "Workshop Hazards, Protective Gear, and When to Stop",
+                    "ar": "مخاطر الورشة ومعدات الوقاية ومتى يجب التوقف"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify the main eye, hearing, hand, breathing, and fire hazards in metalwork",
+                      "ar": "تحديد المخاطر الرئيسية على العينين والسمع واليدين والتنفس ومخاطر الحريق في الحدادة"
+                    },
+                    {
+                      "en": "Match appropriate protective gear to sharp edges, dust, noise, sparks, and hot metal",
+                      "ar": "مطابقة معدات الوقاية المناسبة مع الحواف الحادة والغبار والضجيج والشرر والمعدن الساخن"
+                    },
+                    {
+                      "en": "Recognise clear stop signs that require stopping immediately or calling a professional",
+                      "ar": "تمييز علامات التوقف الواضحة التي تستوجب الإيقاف الفوري أو الاستعانة بمختص"
+                    }
+                  ],
+                  "requires": [],
+                  "minutes": 12
+                },
+                {
+                  "slug": "metal-common-metals-profiles",
+                  "title": {
+                    "en": "Identifying Mild Steel, Stainless Steel, Aluminium, and Profiles",
+                    "ar": "تمييز الحديد الطري والستانلس والألمنيوم والقطاعات المعدنية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish mild steel, stainless steel, galvanised steel, and aluminium using safe visual and magnet clues",
+                      "ar": "التمييز بين الفولاذ الطري والستانلس ستيل والحديد المجلفن والألمنيوم بوسائل بصرية وباختبار المغناطيس الآمن"
+                    },
+                    {
+                      "en": "Recognise flat bar, angle iron, square tube, round pipe, and sheet stock",
+                      "ar": "التعرّف على الخوص المسطحة والزوايا والتيوبات المربعة والمواسير الدائرية والألواح"
+                    },
+                    {
+                      "en": "Record metal type and profile shape clearly before selecting tools or coatings",
+                      "ar": "تدوين نوع المعدن وشكل القطاع بوضوح قبل اختيار الأدوات أو الطلاءات"
+                    }
+                  ],
+                  "requires": [
+                    "metal-workshop-hazards-ppe"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-measuring-marking-basics",
+                  "title": {
+                    "en": "Measuring, Squaring, and Marking Out Metal Stock",
+                    "ar": "القياس والتربيع والتخطيط على القطاعات المعدنية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Select tape measures, steel rules, combination squares, and scribers for clean layout lines",
+                      "ar": "اختيار شريط القياس والمسطرة الفولاذية وزاوية التربيع وقلم التعليم لرسم خطوط واضحة"
+                    },
+                    {
+                      "en": "Check a reference edge first and mark cut or hole lines clearly without guessing",
+                      "ar": "فحص حافة مرجعية أولًا وتحديد خطوط القص أو الثقوب بوضوح دون تخمين"
+                    },
+                    {
+                      "en": "Account for the width removed by a saw blade and prevent cumulative layout errors",
+                      "ar": "مراعاة سماكة أثر النشر وتفادي تراكم أخطاء التخطيط"
+                    }
+                  ],
+                  "requires": [
+                    "metal-common-metals-profiles"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "metal-clamping-workholding-safety",
+                  "title": {
+                    "en": "Clamping, Bench Vises, and Stable Support Before Any Work",
+                    "ar": "الشد والملازم والتثبيت المستقر قبل أي عمل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why loose metal pieces spin, bind, or kick back dangerously during work",
+                      "ar": "شرح سبب دوران القطع غير المثبتة أو انحشارها أو ارتدادها بخطورة أثناء العمل"
+                    },
+                    {
+                      "en": "Choose between bench vises, G-clamps, locking pliers, and support stands for different shapes",
+                      "ar": "الاختيار بين ملزمة الطاولة والمرابط والملاقط القابلة للقفل وحوامل الإسناد حسب شكل القطعة"
+                    },
+                    {
+                      "en": "Verify stability, overhang support, and clear work zones before beginning any task",
+                      "ar": "التحقق من ثبات القطعة وإسناد الأجزاء الممتدة وخلو منطقة العمل قبل البدء"
+                    }
+                  ],
+                  "requires": [
+                    "metal-workshop-hazards-ppe",
+                    "metal-measuring-marking-basics"
+                  ],
+                  "minutes": 12
+                }
+              ]
+            },
+            {
+              "slug": "metal-l1-cutting-drilling-basics",
+              "title": {
+                "en": "Basic Hand Cutting, Drilling, and Deburring",
+                "ar": "أساسيات القص اليدوي والثقب وإزالة الحواف الحادة"
+              },
+              "summary": {
+                "en": "Understand hand saws, files, deburring, twist drill bits, and the strict safety boundaries of powered grinders and saws.",
+                "ar": "فهم المناشير اليدوية والمبارد وإزالة الرايش وريش الثقب والحدود الصارمة للسلامة مع الصاروخ والمناشير الكهربائية."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-hacksaw-shears-basics",
+                  "title": {
+                    "en": "Hacksaws, Tin Snips, and Choosing the Right Hand Cutter",
+                    "ar": "منشار الحديد اليدوي ومقص الصاج واختيار أداة القص المناسبة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell when a hacksaw, aviation snips, or bolt cutter suits a specific metal shape and thickness",
+                      "ar": "تمييز الحالات التي يناسب فيها منشار الحديد أو مقص الصاج أو قاطع الأسياخ شكل المعدن وسماكته"
+                    },
+                    {
+                      "en": "Understand hacksaw blade direction, tooth spacing concepts, and why blades bind or snap",
+                      "ar": "فهم اتجاه أسنان شفرة المنشار ومبدأ تباعد الأسنان وأسباب انحشار الشفرة أو انكسارها"
+                    },
+                    {
+                      "en": "Explain safe posture, grip, and keeping the free hand well clear of the cut line",
+                      "ar": "شرح الوقفة والقبضة الآمنتين وإبقاء اليد الحرة بعيدًا عن مسار القص"
+                    }
+                  ],
+                  "requires": [
+                    "metal-measuring-marking-basics",
+                    "metal-clamping-workholding-safety"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-filing-deburring-edges",
+                  "title": {
+                    "en": "Metal Files, Deburring Tools, and Removing Sharp Edges",
+                    "ar": "المبارد المعدنية وأدوات التنعيم وإزالة الحواف الحادة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise flat, half-round, round, and triangular files and where each profile fits",
+                      "ar": "تمييز المبرد المسطح ونصف الدائري والدائري والمثلث واستخدام كل شكل"
+                    },
+                    {
+                      "en": "Understand why safe handles, forward-stroke pressure, and cleaning file teeth matter",
+                      "ar": "فهم أهمية المقابض السليمة والضغط في شوط التقديم وتنظيف أسنان المبرد"
+                    },
+                    {
+                      "en": "Spot hidden burrs and sharp fins after cutting or drilling before handling stock with bare hands",
+                      "ar": "اكتشاف الرايش والحواف الحادة المخفية بعد القص أو الثقب قبل إمساك المعدن"
+                    }
+                  ],
+                  "requires": [
+                    "metal-hacksaw-shears-basics"
+                  ],
+                  "minutes": 13
+                },
+                {
+                  "slug": "metal-drilling-bits-principles",
+                  "title": {
+                    "en": "Twist Drill Bits, Centre Punching, and Cooling Basics",
+                    "ar": "ريش الثقب الحلزونية والنقرة المركزية وأساسيات التبريد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how metal twist drill bits differ from masonry and wood bits",
+                      "ar": "شرح الفرق بين ريش ثقب المعادن وريش الجدران والخشب"
+                    },
+                    {
+                      "en": "Describe why centre punching, pilot holes, and firm clamping prevent bit wandering",
+                      "ar": "وصف دور سنبك التعليم والثقب التمهيدي والتثبيت المحكم في منع انزلاق الريشة"
+                    },
+                    {
+                      "en": "Recognise overheating signs, lubrication needs, and when to stop and check the drill manual",
+                      "ar": "تمييز علامات فرط الحرارة والحاجة للتشحيم ومتى يجب التوقف ومراجعة دليل المثقاب"
+                    }
+                  ],
+                  "requires": [
+                    "metal-measuring-marking-basics",
+                    "metal-clamping-workholding-safety"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-grinder-risks-boundaries",
+                  "title": {
+                    "en": "Angle Grinder and Power Saw Hazards (Observation Only)",
+                    "ar": "مخاطر الجلخ الزاوي والمناشير الكهربائية (للملاحظة فقط)"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify kickback, disc shatter, flying debris, entanglement, and spark-fire hazards on power tools",
+                      "ar": "تحديد مخاطر الارتداد وتفتت القرص والشظايا المتطايرة والتشابك واشتعال الشرر في العدد الكهربائية"
+                    },
+                    {
+                      "en": "Recognise the mandatory guard, side handle, undamaged disc, and unplugged-check rules from a safe distance",
+                      "ar": "تمييز شروط الواقي والمقبض الجانبي وسلامة القرص وفصل الكهرباء من مسافة آمنة"
+                    },
+                    {
+                      "en": "Explain why beginners must receive in-person supervised training before ever using high-speed cutting tools",
+                      "ar": "توضيح سبب حاجة المبتدئ إلى تدريب عملي مباشر بإشراف قبل استخدام أدوات القص السريعة"
+                    }
+                  ],
+                  "requires": [
+                    "metal-workshop-hazards-ppe",
+                    "metal-clamping-workholding-safety"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "metal-l1-welding-awareness",
+              "title": {
+                "en": "Welding Safety and Process Basics (Observation Only)",
+                "ar": "سلامة اللحام وأساسيات عملياته (للملاحظة فقط)"
+              },
+              "summary": {
+                "en": "Understand welding dangers, arc light, toxic fumes, fire risks, the main welding processes, and how to recognise weld quality by sight.",
+                "ar": "فهم أخطار اللحام وأشعة القوس والأبخرة السامة ومخاطر الحريق والأنواع الرئيسية للحام وتمييز جودة اللحام بالنظر."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-welding-hazards-boundary",
+                  "title": {
+                    "en": "Welding Arc, Fumes, Heat, Fire, and Licensing Boundaries",
+                    "ar": "قوس اللحام والأبخرة والحرارة والحريق وحدود الترخيص"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how arc light, metal fumes, molten spatter, electric shock, and hidden embers cause serious injury or fire",
+                      "ar": "شرح كيفية تسبب أشعة القوس والأبخرة والشرر المنصهر والصدمة الكهربائية والجمرات المخفية بإصابات وحرائق خطيرة"
+                    },
+                    {
+                      "en": "Identify special fume dangers such as zinc coatings on galvanised steel and painted or closed containers",
+                      "ar": "تمييز أخطار الأبخرة الخاصة مثل طبقة الزنك على الحديد المجلفن والأوعية المطلية أو المغلقة"
+                    },
+                    {
+                      "en": "State clearly which welding jobs require formal training, permits, or certified welders",
+                      "ar": "تحديد أعمال اللحام التي تستلزم تدريبًا رسميًا أو تصاريح أو لحامًا معتمدًا بوضوح"
+                    }
+                  ],
+                  "requires": [
+                    "metal-workshop-hazards-ppe"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-stick-vs-mig-overview",
+                  "title": {
+                    "en": "Understanding Stick (MMA), MIG, and TIG Welding Roles",
+                    "ar": "فهم أدوار لحام القوس اليدوي والميغ والتيغ"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare how stick, MIG, and TIG processes supply filler metal and shield the molten pool",
+                      "ar": "المقارنة بين طرق لحام القوس اليدوي والميغ والتيغ في تغذية معدن الملء وحماية بركة اللحام"
+                    },
+                    {
+                      "en": "Recognise which process is typically chosen for outdoor frames, thin sheet, or neat precision joints",
+                      "ar": "تمييز العملية المعتادة للهياكل الخارجية والصفائح الرقيقة والوصلات الدقيقة النظيفة"
+                    },
+                    {
+                      "en": "Identify the main visible parts of a welding bay without touching energised equipment",
+                      "ar": "تحديد الأجزاء الرئيسية الظاهرة في ركن اللحام دون لمس المعدات الموصولة بالطاقة"
+                    }
+                  ],
+                  "requires": [
+                    "metal-welding-hazards-boundary",
+                    "metal-common-metals-profiles"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "metal-reading-basic-welds",
+                  "title": {
+                    "en": "Recognising Good and Defective Welds by Sight",
+                    "ar": "تمييز اللحام الجيد والمعيب بالنظر"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify steady width, smooth fusion along both edges, and continuous bead shape on cooled welds",
+                      "ar": "تحديد انتظام العرض وسلاسة الاندماج على الحافتين واستمرارية خط اللحام في الوصلات الباردة"
+                    },
+                    {
+                      "en": "Spot visible defects such as pinholes, heavy spatter, cracks, uneven lumps, and grooved edges",
+                      "ar": "اكتشاف العيوب الظاهرة مثل المسام والطرطشة الكثيفة والشقوق والكتل غير المنتظمة وتآكل الحواف"
+                    },
+                    {
+                      "en": "Know when a questionable weld on a gate, rack, or frame requires assessment by a qualified welder",
+                      "ar": "معرفة متى يتطلب اللحام المشكوك فيه في بوابة أو رف أو هيكل فحصًا من لحام مؤهل"
+                    }
+                  ],
+                  "requires": [
+                    "metal-stick-vs-mig-overview"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "metal-l1-rust-surface-care",
+              "title": {
+                "en": "Rust Basics and Simple Surface Protection",
+                "ar": "أساسيات الصدأ والحماية البسيطة للأسطح"
+              },
+              "summary": {
+                "en": "Understand why bare steel corrodes, how to clean light surface rust safely by hand, and how primers and topcoats protect metal.",
+                "ar": "فهم سبب تآكل الفولاذ المكشوف، وكيفية تنظيف الصدأ السطحي الخفيف يدويًا بأمان، ودور الأساس والدهان النهائي في الحماية."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-why-metal-rusts",
+                  "title": {
+                    "en": "How Moisture, Salt, and Bare Steel Create Rust",
+                    "ar": "كيف تُنتج الرطوبة والأملاح والفولاذ المكشوف الصدأ"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain the basic reaction of iron, water, and oxygen and how salt or trapped dirt speeds corrosion",
+                      "ar": "شرح التفاعل الأساسي بين الحديد والماء والأكسجين ودور الملح والأوساخ المحبوسة في تسريع التآكل"
+                    },
+                    {
+                      "en": "Distinguish harmless surface flash rust from flaking scale and structural pitting",
+                      "ar": "التمييز بين الصدأ السطحي الخفيف والتقشّر والنتوءات العميقة المؤثرة على المتانة"
+                    },
+                    {
+                      "en": "Identify water traps such as open tube ends, overlapping plates, and scratched paint corners",
+                      "ar": "تحديد مواضع تجمع الماء مثل نهايات التيوبات المفتوحة والصفائح المتراكبة وزوايا الطلاء المخدوشة"
+                    }
+                  ],
+                  "requires": [
+                    "metal-common-metals-profiles"
+                  ],
+                  "minutes": 12
+                },
+                {
+                  "slug": "metal-manual-rust-cleaning",
+                  "title": {
+                    "en": "Wire Brushes, Scrapers, and Safe Hand Surface Prep",
+                    "ar": "الفرش السلكية والمكاشط والتحضير اليدوي الآمن للأسطح"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Choose between scrapers, hand wire brushes, abrasive pads, and sandpaper for loose rust and peeling paint",
+                      "ar": "الاختيار بين المكشط والفرشاة السلكية اليدوية والوسادات الكاشطة وورق الصنفرة للصدأ السائب والدهان المتقشر"
+                    },
+                    {
+                      "en": "Protect eyes, skin, and breathing from dust and old paint chips that could contain hazardous coatings",
+                      "ar": "حماية العينين والجلد والتنفس من الغبار ورقائق الدهان القديم التي قد تحتوي على مواد خطرة"
+                    },
+                    {
+                      "en": "Recognise when deeply corroded metal or unknown industrial paint needs a specialist",
+                      "ar": "معرفة متى يتطلب المعدن المتآكل بعمق أو الدهان الصناعي غير المعروف الاستعانة بمختص"
+                    }
+                  ],
+                  "requires": [
+                    "metal-workshop-hazards-ppe",
+                    "metal-why-metal-rusts"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "metal-primer-paint-basics",
+                  "title": {
+                    "en": "Degreasing, Metal Primer, and Topcoat Protection Concepts",
+                    "ar": "مفاهيم إزالة الشحوم وأساس المعادن والطلاء النهائي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why degreasing and drying come before primer so coatings adhere reliably",
+                      "ar": "شرح سبب أولوية إزالة الشحوم والتجفيف قبل الأساس لضمان تماسك الطلاء"
+                    },
+                    {
+                      "en": "Tell the different jobs of primer, undercoat, and weather-resistant topcoat layers",
+                      "ar": "تمييز الدور المختلف لكل من طبقة الأساس والطبقة التمهيدية والدهان النهائي المقاوم للطقس"
+                    },
+                    {
+                      "en": "Check product labels for ventilation, skin protection, drying conditions, and metal compatibility",
+                      "ar": "قراءة ملصقات المنتجات للتحقق من التهوية وحماية الجلد وظروف الجفاف والتوافق مع نوع المعدن"
+                    }
+                  ],
+                  "requires": [
+                    "metal-manual-rust-cleaning"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "modules": [
+            {
+              "slug": "metal-l2-layout-fastening",
+              "title": {
+                "en": "Accurate Layout, Mechanical Fasteners, and Threads",
+                "ar": "التخطيط الدقيق والمثبتات الميكانيكية والتسنين"
+              },
+              "summary": {
+                "en": "Build precision with threads, mechanical fasteners, pop rivets, masonry anchors, and square-frame layout checks.",
+                "ar": "تعلّم الدقة في التسنين والمثبتات الميكانيكية والبرشام ومثبتات الجدران والتحقق من تربيع الهياكل."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-tapping-threading-basics",
+                  "title": {
+                    "en": "Internal Threads, Taps, Dies, and Fastener Matching",
+                    "ar": "الأسنان الداخلية والذكر والقلاووظ ومطابقة المثبتات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish internal tapping from external threading with a die and identify coarse versus fine thread concepts",
+                      "ar": "التمييز بين التسنين الداخلي والخارجي ومفهوم السن الخشن والناعم"
+                    },
+                    {
+                      "en": "Explain why pilot hole charts, alignment, cutting fluid, and gentle backing off prevent snapped taps",
+                      "ar": "شرح دور جداول الثقب التمهيدي والاستقامة وزيت التقطيع والرجوع المتقطع في منع كسر ذكر التسنين"
+                    },
+                    {
+                      "en": "Match thread family and pitch by checking hardware documentation or a thread gauge instead of forcing a nut",
+                      "ar": "مطابقة نوع السن وخطوته بالرجوع للوثائق أو مقياس الأسنان بدل إجبار الصامولة بالقوة"
+                    }
+                  ],
+                  "requires": [
+                    "metal-drilling-bits-principles",
+                    "metal-measuring-marking-basics"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "metal-bolts-rivets-anchors",
+                  "title": {
+                    "en": "Bolts, Pop Rivets, Self-Drilling Screws, and Wall Anchors",
+                    "ar": "البراغي والبرشام والبراغي ذاتية الثقب ومثبتات الجدران"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare bolted joints, blind pop rivets, self-drilling screws, and wall anchors for common steel projects",
+                      "ar": "المقارنة بين وصلات البراغي والبرشام الأعمى والبراغي ذاتية الثقب ومثبتات الجدران في مشاريع الحديد"
+                    },
+                    {
+                      "en": "Recognise washer, locking nut, and corrosion-compatibility issues when mixing steel and aluminium",
+                      "ar": "تمييز دور الحلقات والصواميل المقاومة للفك ومخاطر التآكل عند جمع الحديد والألمنيوم"
+                    },
+                    {
+                      "en": "Check material type and manufacturer guidance before attaching brackets or frames to masonry walls",
+                      "ar": "التحقق من نوع الجدار وتوصيات الشركة المصنعة قبل تثبيت الحوامل أو الهياكل على الطوب والخرسانة"
+                    }
+                  ],
+                  "requires": [
+                    "metal-common-metals-profiles",
+                    "metal-tapping-threading-basics"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-squaring-diagonals-frames",
+                  "title": {
+                    "en": "Checking Squareness, Diagonals, and Simple Frame Layouts",
+                    "ar": "فحص التربيع والأقطار وتخطيط الهياكل البسيطة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why matching opposite sides alone does not guarantee a rectangular frame is square",
+                      "ar": "شرح سبب عدم كفاية تساوي الأضلاع المتقابلة لضمان تربيع الإطار المستطيل"
+                    },
+                    {
+                      "en": "Use diagonal comparison and straightedge checks to detect racking, twist, and bowed rails",
+                      "ar": "استخدام مقارنة الأقطار والمسطرة المستقيمة لاكتشاف الميلان والالتواء والتقوس في الإطار"
+                    },
+                    {
+                      "en": "Record diagonal differences and plan dry-fit adjustments before permanent joining",
+                      "ar": "تدوين فرق الأقطار وتخطيط التعديلات خلال التجميع التجريبي قبل التثبيت الدائم"
+                    }
+                  ],
+                  "requires": [
+                    "metal-measuring-marking-basics",
+                    "metal-clamping-workholding-safety"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "metal-l2-cutting-grinding-prep",
+              "title": {
+                "en": "Cutting, Grinding, and Joint Preparation Concepts",
+                "ar": "مفاهيم القص والجلخ وتجهيز الوصلات"
+              },
+              "summary": {
+                "en": "Understand abrasive disc types, safe cut-off and drill-press inspections, and clean joint preparation for strong metal connections.",
+                "ar": "فهم أنواع أقراص الجلخ والقص وفحوص السلامة لمناشير القطع والمثقاب العمودي وتجهيز الوصلات النظيفة."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-abrasive-discs-selection",
+                  "title": {
+                    "en": "Cutting Discs, Grinding Wheels, and Flap Discs Explained",
+                    "ar": "شرح أقراص القص وأقراص الجلخ وأقراص الصنفرة المروحية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish thin cut-off wheels, depressed-centre grinding discs, flap discs, and wire wheels by job and safe angle",
+                      "ar": "التمييز بين أقراص القص الرفيعة وأقراص الجلخ والفلاب ديسك والفرش الدوارة حسب الوظيفة والزاوية الآمنة"
+                    },
+                    {
+                      "en": "Explain why side-loading a cutting disc or ignoring disc speed ratings and expiry dates risks shattering",
+                      "ar": "شرح خطر تفتت القرص عند التحميل الجانبي أو تجاهل السرعة المقررة وتاريخ الصلاحية"
+                    },
+                    {
+                      "en": "Recognise contamination rules separating discs used on mild steel from stainless steel",
+                      "ar": "تمييز قاعدة فصل الأقراص المستخدمة للحديد العادي عن أقراص الستانلس ستيل لمنع التلوث"
+                    }
+                  ],
+                  "requires": [
+                    "metal-grinder-risks-boundaries"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-joint-prep-fitup",
+                  "title": {
+                    "en": "Butt, Lap, Corner, and T-Joint Fit-Up and Edge Cleaning",
+                    "ar": "مطابقة وصلات التناكب والتراكب والزاوية والتي وتنظيف الحواف"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise butt, lap, corner, edge, and T-joint geometries used in everyday frames and brackets",
+                      "ar": "تمييز أشكال وصلات التناكب والتراكب والزاوية والحافة ووصلة التي في الهياكل والحوامل اليومية"
+                    },
+                    {
+                      "en": "Explain how tight gaps, clean bright edges, and removing scale or paint prepare sound joints",
+                      "ar": "شرح أهمية الفجوات الضيقة وتنظيف الحواف وإزالة القشور والدهان لتهيئة وصلة متينة"
+                    },
+                    {
+                      "en": "Spot fit-up problems such as mismatched bevels, oil residue, and trapped galvanising or paint",
+                      "ar": "اكتشاف مشاكل المطابقة مثل اختلاف الشطف وبقايا الزيوت والطلاء أو الزنك المحصور"
+                    }
+                  ],
+                  "requires": [
+                    "metal-filing-deburring-edges",
+                    "metal-squaring-diagonals-frames"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "metal-cut-off-drill-press-checks",
+                  "title": {
+                    "en": "Chop Saws, Band Saws, and Drill Press Safety Checks",
+                    "ar": "فحوص السلامة لمنشار القطع ومنشار الشريط والمثقاب العمودي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify key guards, clamping vises, emergency stops, and support rollers on stationary shop machines",
+                      "ar": "تحديد الواقيات الرئيسية وملازم الشد وأزرار الإيقاف الطارئ وبكرات الإسناد في ماكينات الورشة الثابتة"
+                    },
+                    {
+                      "en": "Explain why gloves are dangerous around rotating drill presses while secure clamps are mandatory",
+                      "ar": "توضيح سبب خطورة القفازات حول ريشة المثقاب الدوارة وضرورة الاعتماد على المرابط المحكمة"
+                    },
+                    {
+                      "en": "Know which visual defects mean tagging a machine out of service until a technician inspects it",
+                      "ar": "معرفة العيوب الظاهرة التي تستوجب إيقاف الماكينة ووضع تنبيه عليها لحين فحص الفني"
+                    }
+                  ],
+                  "requires": [
+                    "metal-drilling-bits-principles",
+                    "metal-grinder-risks-boundaries"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "metal-l2-welding-machine-setup",
+              "title": {
+                "en": "Arc and MIG Welding Setup Concepts (Observation Only)",
+                "ar": "مفاهيم تجهيز ماكينات اللحام الكهربائي والغازي (للملاحظة فقط)"
+              },
+              "summary": {
+                "en": "Learn how stick and MIG machines are organised, shielding gas safety, polarity concepts, and controlling heat distortion.",
+                "ar": "تعلّم تنظيم ماكينات لحام القوس اليدوي والميغ وسلامة أسطوانات الغاز ومفاهيم القطبية والحد من تشوّه الحرارة."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-arc-welding-components",
+                  "title": {
+                    "en": "Stick Welder Controls, Electrode Holders, and Earth Clamps",
+                    "ar": "مفاتيح ماكينة لحام القوس وحامل الإلكترود وملقط التأريض"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify the power switch, current dial, lead sockets, electrode holder, and work clamp on a stick welder",
+                      "ar": "تحديد مفتاح الطاقة ومؤشر الضبط ومخارج الكابلات وحامل الإلكترود وملقط العمل في ماكينة القوس اليدوي"
+                    },
+                    {
+                      "en": "Explain why clean bare-metal earth clamping, dry electrode storage, and intact cable insulation matter",
+                      "ar": "شرح أهمية توصيل ملقط التأريض على معدن نظيف وتخزين الإلكترودات جافة وسلامة عزل الكابلات"
+                    },
+                    {
+                      "en": "Know why current and polarity settings always come from the electrode box and machine rating plate",
+                      "ar": "معرفة أن إعدادات التيار والقطبية تُؤخذ دائمًا من عبوة الإلكترود ولوحة الماكينة لا بالتخمين"
+                    }
+                  ],
+                  "requires": [
+                    "metal-stick-vs-mig-overview",
+                    "metal-welding-hazards-boundary"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-mig-wire-gas-concepts",
+                  "title": {
+                    "en": "MIG Wire Feed, Shielding Gas Cylinders, and Safety Rules",
+                    "ar": "مفاهيم تغذية سلك الميغ وأسطوانات غاز الحماية وقواعد السلامة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain the path of the wire spool, drive rollers, torch liner, contact tip, and shielding gas nozzle",
+                      "ar": "شرح مسار بكرة السلك وبكرات السحب وبطانة التورش والفوهة النحاسية وفوهة غاز الحماية"
+                    },
+                    {
+                      "en": "Distinguish solid wire with shielding gas from flux-cored self-shielded wire concepts",
+                      "ar": "التمييز بين السلك المصمت مع غاز الحماية والسلك المحشو بالفلكس ذاتي الحماية"
+                    },
+                    {
+                      "en": "Identify upright cylinder chaining, valve caps, regulator checks, and leak hazards around compressed gas",
+                      "ar": "تمييز شروط تثبيت الأسطوانة عموديًا وأغطية الصمامات وفحص المنظم ومخاطر تسرب الغاز المضغوط"
+                    }
+                  ],
+                  "requires": [
+                    "metal-stick-vs-mig-overview",
+                    "metal-welding-hazards-boundary"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "metal-weld-distortion-heat-control",
+                  "title": {
+                    "en": "Understanding Heat Distortion, Tack Planning, and Cooling",
+                    "ar": "فهم تشوّه الحرارة وتخطيط نقاط التثبيت والتبريد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why uneven heating and cooling pulls flat plates and straight frames out of square",
+                      "ar": "شرح سبب سحب الصفائح المستوية والهياكل المستقيمة عن الاستقامة بسبب التسخين والتبريد غير المتكافئين"
+                    },
+                    {
+                      "en": "Describe how clamping, alternating weld sequences, and balanced tack placement help control distortion",
+                      "ar": "وصف كيف يساعد التثبيت بالمرابط وتوزيع خطوات اللحام بالتناوب ونقاط التثبيت المتوازنة في تقليل التشوّه"
+                    },
+                    {
+                      "en": "Understand why natural cooling matters and why quenching hot steel in water can damage the joint",
+                      "ar": "فهم أهمية التبريد الطبيعي وسبب احتمال تضرر الوصلة عند تبريد الفولاذ الساخن بالماء فجأة"
+                    }
+                  ],
+                  "requires": [
+                    "metal-joint-prep-fitup",
+                    "metal-reading-basic-welds"
+                  ],
+                  "minutes": 15
+                }
+              ]
+            },
+            {
+              "slug": "metal-l2-gates-railings-coatings",
+              "title": {
+                "en": "Maintaining Gates, Railings, Frames, and Protective Coatings",
+                "ar": "صيانة البوابات والدرابزين والهياكل والطلاءات الواقية"
+              },
+              "summary": {
+                "en": "Inspect domestic gates, hinges, latches, handrails, and racks for wear and rust, and plan lasting outdoor corrosion protection.",
+                "ar": "فحص البوابات والمفصلات والأقفال والدرابزين والأرفف بحثًا عن التآكل والصدأ، وتخطيط حماية خارجية طويلة الأمد."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-gate-hinge-latch-care",
+                  "title": {
+                    "en": "Inspecting Sagging Gates, Hinges, Rollers, and Latches",
+                    "ar": "فحص البوابات المائلة والمفصلات والبكرات والمزاليج"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Diagnose common visible causes of gate sag, scraping, loose latches, and stiff sliding rollers",
+                      "ar": "تشخيص الأسباب الظاهرة الشائعة لميلان البوابة واحتكاكها وارتخاء المزلاج وثقل بكرات السحب"
+                    },
+                    {
+                      "en": "Perform safe lubrication, debris clearing, and bolt-tightness inspection on lightweight gates",
+                      "ar": "تنفيذ التزييت الآمن وإزالة العوائق وفحص إحكام البراغي في البوابات الخفيفة"
+                    },
+                    {
+                      "en": "Recognise heavy sliding gates, damaged springs, automated motors, and cracked hinge welds needing professionals",
+                      "ar": "تمييز البوابات المنزلقة الثقيلة والنوابض التالفة والمحركات الآلية وشقوق لحام المفصلات التي تستدعي مختصًا"
+                    }
+                  ],
+                  "requires": [
+                    "metal-squaring-diagonals-frames",
+                    "metal-bolts-rivets-anchors"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "metal-railing-shelf-inspection",
+                  "title": {
+                    "en": "Checking Handrails, Brackets, and Shelving for Safety",
+                    "ar": "فحص الدرابزين والحوامل والأرفف المعدنية للسلامة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Inspect base plates, wall brackets, loose fasteners, sharp edges, and corroded anchor points systematically",
+                      "ar": "فحص القواعد السفلية وحوامل الجدران والمثبتات المرتخية والحواف الحادة ونقاط التآكل بصورة منظمة"
+                    },
+                    {
+                      "en": "Distinguish cosmetic paint peeling from rusted posts, bent shelves, or cracked structural welds",
+                      "ar": "التمييز بين تقشّر الطلاء السطحي وبين تآكل القوائم أو انحناء الأرفف أو تشقق اللحامات الحاملة"
+                    },
+                    {
+                      "en": "Know when to cordon off an unsafe stair rail, balcony guard, or loaded rack and call a qualified contractor",
+                      "ar": "معرفة متى يجب منع استخدام درابزين درج أو شرفة أو رف محمّل غير آمن واستدعاء مقاول مؤهل"
+                    }
+                  ],
+                  "requires": [
+                    "metal-bolts-rivets-anchors",
+                    "metal-reading-basic-welds"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "metal-corrosion-treatment-coatings",
+                  "title": {
+                    "en": "Rust Converters, Galvanised Touch-Up, and Outdoor Coatings",
+                    "ar": "محوّلات الصدأ ولمسات الجلفنة والطلاءات الخارجية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand how rust converters, zinc-rich primers, alkyd enamels, and epoxy coatings serve different conditions",
+                      "ar": "فهم اختلاف استخدام محوّلات الصدأ وأساس الزنك ودهانات الألكيد وطلاءات الإيبوكسي حسب ظروف المكان"
+                    },
+                    {
+                      "en": "Explain why sealing exposed tube ends, underside joints, and fasteners stops repeat outdoor rust",
+                      "ar": "شرح أهمية إغلاق نهايات التيوبات المكشوفة والوصلات السفلية والمثبتات لمنع عودة الصدأ الخارجي"
+                    },
+                    {
+                      "en": "Follow product safety sheets, ventilation guidance, and multi-coat maintenance intervals",
+                      "ar": "الالتزام بنشرات السلامة وإرشادات التهوية ومتابعة فواصل الصيانة للطبقات المتعددة"
+                    }
+                  ],
+                  "requires": [
+                    "metal-primer-paint-basics",
+                    "metal-why-metal-rusts"
+                  ],
+                  "minutes": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "modules": [
+            {
+              "slug": "metal-l3-welding-diagnosis",
+              "title": {
+                "en": "Welding Troubleshooting and Defect Diagnosis (Theory)",
+                "ar": "تشخيص أعطال اللحام وعيوب الخطوط (نظري)"
+              },
+              "summary": {
+                "en": "Analyse common arc and MIG weld defects, grounding problems, duty-cycle limits, and alloy cracking risks.",
+                "ar": "تحليل عيوب اللحام الشائعة ومشاكل التأريض وحدود دورة التشغيل ومخاطر التشقق في السبائك."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-weld-porosity-slag-diagnosis",
+                  "title": {
+                    "en": "Diagnosing Porosity, Slag Inclusions, and Contamination",
+                    "ar": "تشخيص المسامية وانحصار الخبث والتلوث في اللحام"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Link surface porosity and wormholes to wind, poor gas flow, oil, moisture, or rusted base metal",
+                      "ar": "ربط المسامية السطحية بالرياح أو ضعف الغاز أو الزيت أو الرطوبة أو صدأ المعدن الأساسي"
+                    },
+                    {
+                      "en": "Recognise trapped slag pockets between multi-pass runs and how cleaning prevents them",
+                      "ar": "تمييز جيوب الخبث المحبوسة بين أشواط اللحام المتعددة وكيفية منعها بالتنظيف السليم"
+                    },
+                    {
+                      "en": "Prepare a structured fault checklist for a certified welder to verify equipment and consumables",
+                      "ar": "إعداد قائمة فحص منظمة ليساعد بها اللحام المعتمد في التحقق من المعدات ومواد الاستهلاك"
+                    }
+                  ],
+                  "requires": [
+                    "metal-reading-basic-welds",
+                    "metal-mig-wire-gas-concepts"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "metal-weld-penetration-undercut",
+                  "title": {
+                    "en": "Incomplete Fusion, Undercut, and Burn-Through Analysis",
+                    "ar": "تحليل ضعف الاندماج وتآكل الحواف والاختراق الزائد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Differentiate lack of fusion, cold lap, undercut, and burn-through from visual appearance",
+                      "ar": "التمييز بين نقص الاندماج والتراكب البارد وتآكل الحافة والثقب الناتج عن الحرارة من المظهر الخارجي"
+                    },
+                    {
+                      "en": "Connect travel speed, arc angle, joint gap, and heat input concepts to each defect family",
+                      "ar": "ربط مفاهيم سرعة الحركة وزاوية القوس وفجوة الوصلة ومقدار الحرارة بكل نوع من العيوب"
+                    },
+                    {
+                      "en": "Explain why surface grinding cannot hide structural lack of fusion inside a load-bearing joint",
+                      "ar": "توضيح سبب عدم قدرة الجلخ السطحي على إخفاء ضعف الاندماج الداخلي في الوصلات الحاملة"
+                    }
+                  ],
+                  "requires": [
+                    "metal-weld-porosity-slag-diagnosis",
+                    "metal-weld-distortion-heat-control"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "metal-welding-electrical-fault-awareness",
+                  "title": {
+                    "en": "Grounding Issues, Duty Cycle, and Cable Overheating Checks",
+                    "ar": "فهم مشاكل التأريض ودورة التشغيل وارتفاع حرارة الكابلات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand welder duty cycle labels and why ignoring cooling intervals causes thermal shutdown or damage",
+                      "ar": "فهم معنى دورة التشغيل في لوحة الماكينة وأثر تجاهل فترات التبريد على الفصل الحراري أو التلف"
+                    },
+                    {
+                      "en": "Spot signs of poor earth return paths, loose lugs, worn liner friction, and damaged power leads",
+                      "ar": "اكتشاف علامات ضعف مسار التأريض وارتخاء النهايات واحتكاك البطانة وتلف كابلات الطاقة"
+                    },
+                    {
+                      "en": "Refer mains supply, internal inverter faults, and plug modifications strictly to licensed electricians",
+                      "ar": "إحالة أعطال التغذية الكهربائية والأعطال الداخلية للماكينة وتعديل القوابس للكهربائي المرخّص"
+                    }
+                  ],
+                  "requires": [
+                    "metal-arc-welding-components",
+                    "metal-mig-wire-gas-concepts"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-welding-cracking-material-risks",
+                  "title": {
+                    "en": "Hot Cracking, Cold Cracking, and Cast-Iron or Alloy Limits",
+                    "ar": "التشقق الساخن والبارد وحدود لحام الزهر والسبائك"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish mild steel from cast iron, high-carbon steel, and hardened tool parts before planning any repair",
+                      "ar": "التمييز بين الفولاذ الطري وحديد الزهر والفولاذ عالي الكربون والقطع المقسّاة قبل التخطيط لأي إصلاح"
+                    },
+                    {
+                      "en": "Explain in plain language how rapid cooling, restraint, and hydrogen contamination trigger weld cracks",
+                      "ar": "شرح كيفية تسبب التبريد السريع والتقييد والتلوث بالهيدروجين في ظهور شقوق اللحام"
+                    },
+                    {
+                      "en": "Recognise when cracked axles, trailer drawbars, lifting eyes, and cast housings must be replaced or handed to specialists",
+                      "ar": "معرفة متى يجب استبدال المحاور وأذرع المقطورات وحلقات الرفع والهياكل المصبوبة المتشققة أو إحالتها لمختصين"
+                    }
+                  ],
+                  "requires": [
+                    "metal-weld-penetration-undercut"
+                  ],
+                  "minutes": 16
+                }
+              ]
+            },
+            {
+              "slug": "metal-l3-gates-frames-planning",
+              "title": {
+                "en": "Designing and Planning Gates, Frames, and Railings",
+                "ar": "تصميم وتخطيط البوابات والهياكل والدرابزين"
+              },
+              "summary": {
+                "en": "Plan profile selection, cut lists, gate hardware clearances, and safety limits for guardrails and structural frames.",
+                "ar": "تخطيط اختيار القطاعات وجداول القص وخلوصات البوابات وحدود السلامة للدرابزين والهياكل الإنشائية."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-frame-bill-of-materials",
+                  "title": {
+                    "en": "Selecting Profile Sections, Cuts, and Bill of Materials",
+                    "ar": "اختيار القطاعات وجداول القص وقائمة المواد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Match square tube, rectangular tube, angle, and flat bar orientations to stiffness and weight goals",
+                      "ar": "مطابقة اتجاه التيوبات المربعة والمستطيلة والزوايا والخوص مع متطلبات الصلابة والوزن"
+                    },
+                    {
+                      "en": "Break a simple non-structural frame sketch into a labelled cut list accounting for kerf and waste",
+                      "ar": "تحويل رسم هيكل بسيط غير إنشائي إلى جدول قص منظم يراعي سماكة النشر والهالك"
+                    },
+                    {
+                      "en": "Include fasteners, caps, hinges, primers, and consumables in a realistic bill of materials",
+                      "ar": "تضمين المثبتات والأغطية والمفصلات والأساس والمواد الاستهلاكية ضمن قائمة مواد واقعية"
+                    }
+                  ],
+                  "requires": [
+                    "metal-squaring-diagonals-frames",
+                    "metal-bolts-rivets-anchors"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "metal-sliding-swing-gate-layout",
+                  "title": {
+                    "en": "Planning Clearances, Stops, and Hardware for Gates",
+                    "ar": "تخطيط الخلوصات والمصدّات والإكسسوارات للبوابات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Plan ground slope, hinge swing arc, latch gap, rain drainage, and end-stop safety on swing and sliding gates",
+                      "ar": "تخطيط ميل الأرضية ومسار حركة المفصلة وفجوة المزلاج وتصريف المياه ومصدات الأمان للبوابات"
+                    },
+                    {
+                      "en": "Explain anti-lift protection, safety guides, and pinch-point hazards on heavy or motorised sliding gates",
+                      "ar": "شرح الحماية ضد السقوط وموجهات الأمان ومخاطر الانحشار في البوابات المنزلقة الثقيلة أو الآلية"
+                    },
+                    {
+                      "en": "Know when foundation footings, post sizes, and gate automation require structural or electrical professionals",
+                      "ar": "معرفة متى تتطلب القواعد الخرسانية ومقاسات الأعمدة وأنظمة التشغيل الآلي مهندسًا أو كهربائيًا مختصًا"
+                    }
+                  ],
+                  "requires": [
+                    "metal-gate-hinge-latch-care",
+                    "metal-frame-bill-of-materials"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "metal-structural-railing-limits",
+                  "title": {
+                    "en": "Guardrail Loads, Fall-Protection Rules, and Engineer Sign-Off",
+                    "ar": "أحمال الدرابزين وقواعد الحماية من السقوط واعتماد المهندس"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why balcony guards, stair railings, mezzanines, and canopies carry life-safety loads",
+                      "ar": "توضيح سبب حمل درابزين الشرفات والسلالم والسدد والمظلات لأحمال مرتبطة بسلامة الأرواح"
+                    },
+                    {
+                      "en": "Identify local building-code checks for climb resistance, opening gaps, anchor substrates, and height",
+                      "ar": "تحديد متطلبات الكود المحلي المتعلقة بعدم قابلية التسلق وتباعد القضبان ونوعية قاعدة التثبيت والارتفاع"
+                    },
+                    {
+                      "en": "Recognise which fabrication drawings and site anchors must be specified and approved by a structural engineer",
+                      "ar": "معرفة الرسومات ونقاط التثبيت التي يجب تحديدها واعتمادها من مهندس إنشائي مختص"
+                    }
+                  ],
+                  "requires": [
+                    "metal-railing-shelf-inspection",
+                    "metal-frame-bill-of-materials"
+                  ],
+                  "minutes": 15
+                }
+              ]
+            },
+            {
+              "slug": "metal-l3-advanced-cutting-coatings",
+              "title": {
+                "en": "Advanced Surface Prep, Stainless, and Aluminium Concepts",
+                "ar": "التحضير المتقدم للأسطح ومفاهيم الستانلس والألمنيوم"
+              },
+              "summary": {
+                "en": "Prevent cross-contamination on corrosion-resistant metals and understand industrial coating prep and solvent hazards.",
+                "ar": "منع التلوث المتبادل للمعادن المقاومة للصدأ وفهم تحضير الطلاء الصناعي ومخاطر المذيبات."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-stainless-aluminium-handling",
+                  "title": {
+                    "en": "Preventing Cross-Contamination on Stainless and Aluminium",
+                    "ar": "منع التلوث المتبادل في الستانلس ستيل والألمنيوم"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why carbon-steel dust, brushes, and discs cause rust staining on stainless steel",
+                      "ar": "شرح سبب تسبب غبار وفرش وأقراص الحديد العادي في بقع صدأ على سطح الستانلس ستيل"
+                    },
+                    {
+                      "en": "Understand aluminium oxide skin removal, dedicated tools, and clean storage practices",
+                      "ar": "فهم طبقة أكسيد الألمنيوم وأهمية تخصيص الأدوات والتخزين النظيف"
+                    },
+                    {
+                      "en": "Note thermal expansion, distortion, and specialist welding differences compared with mild steel",
+                      "ar": "ملاحظة اختلاف التمدد الحراري والتشوّه ومتطلبات اللحام المختص مقارنة بالحديد الطري"
+                    }
+                  ],
+                  "requires": [
+                    "metal-abrasive-discs-selection",
+                    "metal-common-metals-profiles"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-blast-cleaning-coating-specs",
+                  "title": {
+                    "en": "Understanding Surface Profiles and Coating Data Sheets",
+                    "ar": "فهم خشونة السطح ونشرات بيانات الطلاءات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Read manufacturer coating data sheets for surface cleanliness, recoat windows, humidity, and dew-point guidance",
+                      "ar": "قراءة نشرات بيانات الطلاء لمعرفة نظافة السطح وأوقات إعادة الطلاء والرطوبة ونقطة الندى"
+                    },
+                    {
+                      "en": "Compare hand prep, power-tool prep, and professional abrasive blasting for durability expectations",
+                      "ar": "المقارنة بين التحضير اليدوي والآلي والترميل الاحترافي من حيث عمر الحماية المتوقع"
+                    },
+                    {
+                      "en": "Recognise industrial coating jobs where specialist containment and blast contractors are required",
+                      "ar": "تمييز أعمال الطلاء الصناعي التي تتطلب مقاولين مختصين وأنظمة احتواء"
+                    }
+                  ],
+                  "requires": [
+                    "metal-corrosion-treatment-coatings"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-chemical-stripping-ventilation",
+                  "title": {
+                    "en": "Hazards of Chemical Paint Strippers, Acids, and Solvents",
+                    "ar": "مخاطر مزيلات الطلاء الكيميائية والأحماض والمذيبات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify vapor inhalation, skin-burn, ignition, and wastewater disposal hazards of stripping chemicals",
+                      "ar": "تحديد مخاطر استنشاق الأبخرة وحروق الجلد والاشتعال وتصريف مخلفات المواد الكيميائية المزيلة للطلاء"
+                    },
+                    {
+                      "en": "Explain why mixing cleaners or using harsh solvents near sparks, heaters, or enclosed rooms is dangerous",
+                      "ar": "شرح خطورة خلط المنظفات أو استخدام المذيبات القوية قرب الشرر أو المدافئ أو الغرف المغلقة"
+                    },
+                    {
+                      "en": "Know how to read safety data sheets and arrange licensed disposal or professional coating removal",
+                      "ar": "معرفة قراءة نشرات السلامة الكيميائية وترتيب التخلص المرخّص أو الإزالة الاحترافية للطلاء"
+                    }
+                  ],
+                  "requires": [
+                    "metal-manual-rust-cleaning",
+                    "metal-corrosion-treatment-coatings"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "modules": [
+            {
+              "slug": "metal-l4-welding-standards-inspection",
+              "title": {
+                "en": "Welding Quality, Procedures, and Inspection Boundaries",
+                "ar": "جودة اللحام وإجراءات العمل وحدود الفحص"
+              },
+              "summary": {
+                "en": "Understand fabrication drawings, weld symbols, structured visual inspection, formal procedures, and statutory certification limits.",
+                "ar": "فهم رسومات التصنيع ورموز اللحام والفحص البصري المنظم والإجراءات الرسمية وحدود الاعتماد النظامي."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-reading-weld-symbols",
+                  "title": {
+                    "en": "Reading Basic Fabrication Drawings and Weld Symbols",
+                    "ar": "قراءة رسومات التصنيع الأساسية ورموز اللحام"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify reference line, arrow side, other side, fillet symbol, groove symbol, and all-around notation",
+                      "ar": "تحديد خط المرجع وجهة السهم والجهة المقابلة ورموز اللحام الزاوي والتناكبي واللحام المحيطي"
+                    },
+                    {
+                      "en": "Cross-check drawing revisions, material callouts, and tolerances before ordering or marking stock",
+                      "ar": "مراجعة إصدار الرسم وتوصيف المواد والتفاوتات قبل طلب القطاعات أو التخطيط"
+                    },
+                    {
+                      "en": "Ask the designer for written clarification instead of guessing missing or contradictory symbols",
+                      "ar": "طلب توضيح كتابي من المصمم بدل تخمين الرموز الناقصة أو المتعارضة"
+                    }
+                  ],
+                  "requires": [
+                    "metal-joint-prep-fitup",
+                    "metal-frame-bill-of-materials"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "metal-visual-weld-inspection",
+                  "title": {
+                    "en": "Structured Visual Weld Inspection and Defect Logging",
+                    "ar": "الفحص البصري المنظم للحام وتوثيق العيوب"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Conduct a consistent before, during, and after visual review using photos, location marks, and plain notes",
+                      "ar": "إجراء مراجعة بصرية منظمة قبل وأثناء وبعد العمل باستخدام الصور وتحديد المواقع والملاحظات الواضحة"
+                    },
+                    {
+                      "en": "Understand why visual checks cannot detect hidden internal cracks or lack of fusion without non-destructive testing",
+                      "ar": "فهم سبب عجز الفحص البصري عن كشف الشقوق الداخلية أو نقص الاندماج دون فحوصات غير إتلافية"
+                    },
+                    {
+                      "en": "Route suspect welds to certified welding inspectors for dye-penetrant, ultrasonic, or radiographic evaluation",
+                      "ar": "تحويل اللحامات المشكوك فيها لمفتشي لحام معتمدين لإجراء الفحوصات المتخصصة"
+                    }
+                  ],
+                  "requires": [
+                    "metal-weld-penetration-undercut",
+                    "metal-reading-weld-symbols"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "metal-wps-qualification-roles",
+                  "title": {
+                    "en": "Understanding Welding Procedure Specifications and Certification",
+                    "ar": "فهم مواصفات إجراءات اللحام وشهادات الاعتماد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain the purpose of a written welding procedure specification and why it controls repeatability",
+                      "ar": "شرح غرض مواصفة إجراء اللحام المكتوبة ودورها في توحيد الجودة"
+                    },
+                    {
+                      "en": "Distinguish between hobby practice, workshop competence, and third-party welder qualification testing",
+                      "ar": "التمييز بين الممارسة الهواية وكفاءة الورشة واختبارات التأهيل المعتمدة من جهة ثالثة"
+                    },
+                    {
+                      "en": "Track material traceability and certificate dates when clients request documented quality work",
+                      "ar": "تتبع شهادات المواد وتواريخ الصلاحية عند طلب العميل أعمالًا موثقة الجودة"
+                    }
+                  ],
+                  "requires": [
+                    "metal-visual-weld-inspection"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-structural-pressure-handover",
+                  "title": {
+                    "en": "Why Pressure Vessels and Load-Bearing Steel Need Certified Pros",
+                    "ar": "لماذا تتطلب أوعية الضغط والحديد الإنشائي مختصين معتمدين"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise high-consequence metalwork including building frames, lifting gear, fuel tanks, boilers, and piping",
+                      "ar": "تمييز الأعمال عالية الخطورة مثل الهياكل الإنشائية ومعدات الرفع وخزانات الوقود والمراجل والمواسير"
+                    },
+                    {
+                      "en": "Explain catastrophic failure risks of unapproved repairs on pressurised vessels or vehicle chassis components",
+                      "ar": "شرح مخاطر الفشل الكارثي للإصلاحات غير المعتمدة في الأوعية المضغوطة أو شاسيهات المركبات"
+                    },
+                    {
+                      "en": "Know how to refuse unsafe jobs politely and refer clients to licensed engineering and coded welding firms",
+                      "ar": "معرفة كيفية رفض الأعمال غير الآمنة بلباقة وإحالة العملاء لشركات الهندسة واللحام المعتمدة"
+                    }
+                  ],
+                  "requires": [
+                    "metal-welding-cracking-material-risks",
+                    "metal-wps-qualification-roles"
+                  ],
+                  "minutes": 15
+                }
+              ]
+            },
+            {
+              "slug": "metal-l4-workshop-management",
+              "title": {
+                "en": "Workshop Layout, Extraction, and Risk Management",
+                "ar": "تخطيط الورشة وأنظمة الشفط وإدارة المخاطر"
+              },
+              "summary": {
+                "en": "Organise hot-work permits, cylinder storage, fume extraction, noise protection, and equipment inspection logs.",
+                "ar": "تنظيم تصاريح الأعمال الساخنة وتخزين الأسطوانات وشفط الأبخرة وحماية السمع وسجلات فحص المعدات."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-hot-work-permits-fire-watch",
+                  "title": {
+                    "en": "Hot-Work Controls, Gas Cylinder Storage, and Fire Watches",
+                    "ar": "ضوابط الأعمال الساخنة وتخزين أسطوانات الغاز ومراقبة الحريق"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Describe how clearing combustibles, welding screens, suitable extinguishers, and post-work fire watches prevent delayed fires",
+                      "ar": "وصف دور إبعاد المواد القابلة للاشتعال والستائر الواقية والطفايات المناسبة ومراقبة الحريق بعد العمل"
+                    },
+                    {
+                      "en": "Outline safe upright storage, chaining, separation of fuel and oxygen cylinders, and leak reporting",
+                      "ar": "توضيح قواعد التخزين العمودي والتثبيت بالسلاسل وفصل أسطوانات الوقود عن الأكسجين والإبلاغ عن التسرب"
+                    },
+                    {
+                      "en": "Recognise confined spaces and tank-work rules that require specialist permits and gas monitoring",
+                      "ar": "تمييز الأماكن المحصورة وأعمال الخزانات التي تتطلب تصاريح مختصة ومراقبة غازات"
+                    }
+                  ],
+                  "requires": [
+                    "metal-welding-hazards-boundary",
+                    "metal-mig-wire-gas-concepts"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "metal-fume-extraction-noise-control",
+                  "title": {
+                    "en": "Local Exhaust Ventilation, Dust Control, and Hearing Programs",
+                    "ar": "التهوية الموضعية والحد من الغبار وبرامج حماية السمع"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish general room ventilation from source-capture fume extraction and proper respiratory fit",
+                      "ar": "التمييز بين التهوية العامة للغرفة وشفط الأبخرة عند المصدر وملاءمة الكمامات الواقية"
+                    },
+                    {
+                      "en": "Plan quieter workflows, acoustic barriers, and hearing protection habits around grinding and hammering",
+                      "ar": "تخطيط طرق عمل أهدأ وحواجز صوتية وعادات حماية السمع قرب الجلخ والطرق"
+                    },
+                    {
+                      "en": "Understand when occupational hygiene specialists should measure air quality and noise exposure",
+                      "ar": "فهم متى يجب الاستعانة بمختصي الصحة المهنية لقياس جودة الهواء والتعرض للضجيج"
+                    }
+                  ],
+                  "requires": [
+                    "metal-chemical-stripping-ventilation",
+                    "metal-hot-work-permits-fire-watch"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-equipment-maintenance-records",
+                  "title": {
+                    "en": "Keeping Inspection Logs for Grinders, Saws, and Welders",
+                    "ar": "إعداد سجلات فحص الصاروخ والمناشير وماكينات اللحام"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Organise routine visual checks for guards, cables, plugs, earth leads, hoses, and disc expiry dates",
+                      "ar": "تنظيم فحوصات بصرية دورية للواقيات والكابلات والقوابس وخطوط التأريض والخراطيم وصلاحية الأقراص"
+                    },
+                    {
+                      "en": "Apply lock-out and tag-out steps conceptually so damaged tools stay out of use until repaired",
+                      "ar": "تطبيق مفهوم العزل والتوسيم لإبقاء الأدوات التالفة خارج الخدمة حتى تُصلح"
+                    },
+                    {
+                      "en": "Maintain a dated equipment log showing who inspected each item and which repairs need authorised service",
+                      "ar": "الاحتفاظ بسجل مؤرخ للمعدات يبيّن القائم بالفحص والأعطال التي تحتاج لمركز صيانة معتمد"
+                    }
+                  ],
+                  "requires": [
+                    "metal-cut-off-drill-press-checks",
+                    "metal-welding-electrical-fault-awareness"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "metal-l4-estimating-handover",
+              "title": {
+                "en": "Quoting, Coating Warranties, and Client Handover",
+                "ar": "التسعير وضمانات الطلاء وتسليم الأعمال"
+              },
+              "summary": {
+                "en": "Prepare transparent material estimates, coordinate specialist coating shops, and deliver documented metalwork handovers.",
+                "ar": "إعداد تقديرات مواد شفافة والتنسيق مع ورش الطلاء المتخصصة وتسليم الأعمال المعدنية بوثائق واضحة."
+              },
+              "lessons": [
+                {
+                  "slug": "metal-job-estimating-waste-allowance",
+                  "title": {
+                    "en": "Estimating Materials, Consumables, and Cut-Waste Allowances",
+                    "ar": "تقدير المواد والمستهلكات ونسبة هالك القص"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate steel stock, hardware, surface-prep consumables, coatings, transport, and contingency items in an estimate",
+                      "ar": "فصل القطاعات المعدنية والمثبتات ومستهلكات التحضير والدهانات والنقل والاحتياط في التقدير"
+                    },
+                    {
+                      "en": "Plan standard-length nesting so leftover offcuts and kerf waste do not cause mid-job shortages",
+                      "ar": "تخطيط توزيع الأطوال القياسية لتجنب النقص أثناء العمل بسبب الفضلات وأثر النشر"
+                    },
+                    {
+                      "en": "State assumptions, site-access limits, and exclusions clearly before asking a client to approve a quote",
+                      "ar": "توضيح الافتراضات وشروط الوصول للموقع والاستثناءات قبل طلب موافقة العميل على السعر"
+                    }
+                  ],
+                  "requires": [
+                    "metal-frame-bill-of-materials",
+                    "metal-sliding-swing-gate-layout"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-galvanising-powder-coating",
+                  "title": {
+                    "en": "Working with Hot-Dip Galvanising and Powder-Coating Shops",
+                    "ar": "التنسيق مع مصانع الجلفنة الساخنة والدهان الحراري"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare wet paint, powder coating, and hot-dip galvanising for durability, repairability, and indoor or outdoor use",
+                      "ar": "المقارنة بين الدهان العادي والدهان الحراري والجلفنة الساخنة من حيث المتانة وسهولة الإصلاح ومكان الاستخدام"
+                    },
+                    {
+                      "en": "Confirm drainage and venting holes, thread masking, and lifting points with the coating shop beforehand",
+                      "ar": "التأكد من فتحات التصريف والتهوية وحماية الأسنان ونقاط التعليق مع المصنع مسبقًا"
+                    },
+                    {
+                      "en": "Inspect returned coatings for bare spots, drips, distortion, and blocked holes before site assembly",
+                      "ar": "فحص القطع بعد الطلاء بحثًا عن المناطق المكشوفة والتسييل والتشوّه وانسداد الثقوب قبل التركيب"
+                    }
+                  ],
+                  "requires": [
+                    "metal-blast-cleaning-coating-specs",
+                    "metal-job-estimating-waste-allowance"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "metal-fabrication-handover-records",
+                  "title": {
+                    "en": "Handover Packs, Maintenance Guides, and Warranty Boundaries",
+                    "ar": "ملف التسليم وأدلة الصيانة وحدود الضمان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Assemble a simple handover pack with dated photos, finish system details, hardware codes, and inspection notes",
+                      "ar": "تجميع ملف تسليم بسيط يضم صورًا مؤرخة وتفاصيل الطلاء ومواصفات الإكسسوارات وملاحظات الفحص"
+                    },
+                    {
+                      "en": "Explain care intervals for lubrication, drainage clearing, touch-up paint, and coastal or wet environments",
+                      "ar": "شرح مواعيد الصيانة للتزييت وتنظيف التصريف وتصحيح الطلاء في البيئات الرطبة أو الساحلية"
+                    },
+                    {
+                      "en": "Document clear warranty boundaries covering user alterations, impact damage, harsh chemicals, and structural limits",
+                      "ar": "توثيق حدود الضمان بوضوح فيما يخص تعديلات المستخدم وأضرار الصدمات والمواد القوية والحدود الإنشائية"
+                    }
+                  ],
+                  "requires": [
+                    "metal-galvanising-powder-coating",
+                    "metal-structural-railing-limits"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

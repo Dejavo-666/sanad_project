@@ -1,0 +1,204 @@
+{
+  "minutes": 15,
+  "recap": "You already learned how to lay out crossed hole marks from a fixed datum edge and why every flat bracket needs firm two-point clamping against spinning. Now you can understand how metal drill bits cut, why centre punching prevents wandering, and how heat warns you to stop.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Drilling a clean round hole in steel looks effortless until a smooth bit skates sideways across a scratched mark, screeches loudly, turns dark blue from heat, and snaps in half. Metal demands a very different bit geometry, starting dimple, clamping setup, and steady cooling rhythm than wood or brick. Understanding these principles prevents broken bits, bent parts, and sudden spinning injuries.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How metal twist drill bits differ from wood and masonry bits",
+      "body": "Three common drill bit families look vaguely similar in a shop case yet behave completely differently. Metal twist bits—typically high-speed steel (HSS) or cobalt-alloyed bits for harder steels—have a smooth conical pointed tip with angled slicing lips and twisted flutes that curl metal chips up and out of the hole.\n\nWood brad-point and spade bits rely on a long sharp needle tip and side spurs designed to score soft wood fibres; touching steel dulls and bends them instantly. Masonry bits carry a blunt flat tungsten-carbide wing bonded to the tip meant to pound brick or concrete under hammer action—never switch a drill onto hammer mode when drilling steel, because impact shatters brittle tips without cutting chips.\n\nAlso remember rotation direction: standard drills turn forward clockwise viewed from behind the handle so the angled flutes lift metal upward cleanly."
+    },
+    {
+      "type": "text",
+      "heading": "Centre punching, pilot holes, and firm clamping",
+      "body": "A twist bit tip refuses to stay put on flat slick steel without a starter guide. Place a hardened centre punch directly onto your crossed scribe lines, tap it cleanly once with a hammer while the metal rests over solid support, and check that a crisp conical dimple sits centred on the cross.\n\nFor larger holes, stepping up through a smaller pilot hole first cuts far more smoothly and keeps the hole accurately centred, because a wide bit web pushes steel rather than slicing easily. Always back flat sheet or thin brackets with a clean scrap hardwood block underneath and lock the workpiece firmly with two clamps or a bench vise—never hold sheet metal with bare fingers, and take gloves off whenever a rotating bit spins."
+    },
+    {
+      "type": "text",
+      "heading": "Overheating signs, lubrication, and speed rules",
+      "body": "Steel builds friction heat rapidly. In general, thicker holes and harder metals need much slower drill speeds and steady moderate pressure—never guess speed or feed numbers from memory, always consult the drill manual or bit chart printed on the case. You want continuous curling chips lifting out of the hole, not fine dusty powder or high-pitched shrieking.\n\nA drop of dedicated cutting fluid or light cutting oil on mild steel reduces friction, protects the cutting edge, and extends bit life dramatically. Stop immediately if the metal smells burnt, smoke rises from the hole, the tip changes colour to straw or dark blue, or the bit grabs violently. Let hot bits and fresh burred holes cool naturally before touching them."
+    },
+    {
+      "type": "warning",
+      "body": "Remove leather gloves, rings, and loose cuffs before operating any rotating drill—spinning flutes catch fabric instantaneously and pull fingers straight toward the metal. Unplug the drill or remove its battery pack completely before changing bits or clearing stuck chips."
+    },
+    {
+      "type": "order",
+      "heading": "Safe sequence for understanding a steel drilling setup",
+      "items": [
+        "Confirm the drill is unplugged or has its battery removed, choose a sharp metal twist bit, and inspect it for cracks or bent shanks.",
+        "Centre-punch the crossed layout mark firmly and clamp the stock onto a wooden backing board with two spaced clamps or a vise.",
+        "Consult the drill manual for the appropriate slow speed setting (hammer mode switched off) and prepare cutting oil beside the bench.",
+        "Apply steady light pressure with eye protection on, backing the bit out briefly to clear hot curled chips, and ease off sharply at breakthrough."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of three drill bits laid side by side on a clean dark workbench: a smooth high-speed metal twist bit, a flat-tipped masonry bit with carbide insert, and a wood brad-point bit, daylight.",
+            "alt": "Metal twist bit, masonry bit, and wood brad-point bit side by side."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Macro close view of a steel centre punch resting straight upright inside a tiny dimple where two scribed lines cross on a clamped bare steel plate backed by wood, gloved hand steady away from any drill.",
+            "alt": "Centre punch seated on crossed scribe lines on clamped steel."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Use a hardened centre punch first so the twist bit seats cleanly without skating off the mark.",
+        "Remove gloves around rotating chucks while clamping work rigidly against a scrap backing board.",
+        "Stop and check speed and cutting oil whenever continuous curled chips turn into fine dusty powder."
+      ],
+      "bad": [
+        "Engaging hammer-drill mode on mild steel with a dull masonry bit hoping for faster progress.",
+        "Holding a small sheet metal bracket steady with one bare or gloved hand while drilling.",
+        "Leaning full body weight onto a squealing dry bit until the tip glows dark blue and smokes."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "From crossed mark to finished cooled hole",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "mark", "label": "Scribed cross" },
+          { "id": "punch", "label": "Centre punch dimple" },
+          { "id": "clamp", "label": "Two-point clamp" },
+          { "id": "pilot", "label": "Slow pilot pass" },
+          { "id": "deburr", "label": "Cool and deburr" }
+        ],
+        "notes": {
+          "mark": "Two sharp intersecting lines stay centred.",
+          "punch": "Prevents bit wandering on smooth metal.",
+          "clamp": "Wood backing protects bench and stops tear-out.",
+          "pilot": "Cutting oil and steady curls prevent overheating.",
+          "deburr": "Remove sharp exit fins before bare-hand handling."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "HSS bit",
+          "original": "High-Speed Steel twist bit",
+          "meaning": "A hardened steel drill bit with angled cutting lips made specifically for drilling metals."
+        },
+        {
+          "term": "Centre punch",
+          "original": "Centre punch",
+          "meaning": "A tapered steel hand punch struck with a hammer to stamp a small dimple that guides a drill tip."
+        },
+        {
+          "term": "Pilot hole",
+          "original": "Pilot hole",
+          "meaning": "A smaller starter hole drilled first to guide and reduce cutting load on a larger final bit."
+        },
+        {
+          "term": "Cutting fluid",
+          "original": "Cutting oil / Fluid",
+          "meaning": "Specialised lubricant placed at the drill tip to cut heat and friction and protect bit edges."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Curled chips compared with overheated dust",
+      "picture": {
+        "brief": "Close overhead photo on a clean steel plate showing long neat shiny curled metal shavings on the left side and burnt powdery dark dust beside a bluish scorched tip mark on the right side, daylight.",
+        "alt": "Healthy curled metal chips compared beside fine burnt powder."
+      },
+      "caption": "Healthy drilling lifts smooth chips; fine dust and screeching warn of heat and dull edges."
+    }
+  ],
+  "keyPoints": [
+    "Metal twist bits slice with sharp angled lips; wood bits bend on steel and masonry hammer mode shatters tips.",
+    "Always dimple crossed layout marks with a centre punch first and clamp stock tightly onto a scrap wooden backing.",
+    "Remove gloves near rotating chucks and isolate the drill from power before changing bits or clearing chips.",
+    "Slow down, apply cutting fluid, and stop immediately if smoke, blue heat marks, screeching, or dusty powder appear."
+  ],
+  "exercise": {
+    "title": "Drill-bit identification and hole-plan chart",
+    "steps": [
+      "Keep all drills unplugged and inspect any existing bit set you own by sight (or review the shapes in this lesson's diagram).",
+      "Group bits on paper into metal twist bits, wood brad-point bits, and carbide masonry bits, writing one visible clue that separates each type.",
+      "Write a four-line setup plan for a hypothetical future hole in mild steel flat bar: punch, clamp backing, safety rule on gloves, and overheating warning signs.",
+      "Note where you would look up the proper speed setting for the bit and material in the tool's own manual or chart."
+    ],
+    "doneWhen": "You can distinguish all three bit families accurately and explain why gloves come off and hammer mode stays off.",
+    "safety": [
+      "Leave every drill unplugged with batteries removed during this identification exercise.",
+      "Store sharp drill bits flat inside their tray so tips do not roll onto bare hands or feet.",
+      "Never touch recently drilled metal or bits with bare skin."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you stamp a dimple with a centre punch before positioning a twist drill bit on smooth mild steel?",
+      "options": [
+        "It softens top oxide scale so cordless batteries last longer",
+        "A starter seat stops the spinning bit tip from skating sideways",
+        "It cleans oily residue away without wiping the flat plate beforehand",
+        "It widens the final hole so smaller pilot bits are not required"
+      ],
+      "answer": 1,
+      "explanation": "On slick flat metal a drill tip wanders easily; a crisp centre-punch dimple anchors the point squarely on the layout cross."
+    },
+    {
+      "id": "q2",
+      "question": "Which warning sign during drilling shows the bit is overheating, dull, or running too fast?",
+      "options": [
+        "Continuous smooth curled ribbons lifting out along the flutes",
+        "A calm steady cutting hum while oil pools lightly at the rim",
+        "Shrieking, fine dusty powder, and blue heat colour at the tip",
+        "Clean burr rings forming along the bottom face inside backing"
+      ],
+      "answer": 2,
+      "explanation": "Shrieking, fine dust instead of curled chips, smoke, and blue tempering marks warn of friction heat ruining the bit edge."
+    },
+    {
+      "id": "q3",
+      "question": "What happens if hammer-drill mode is accidentally left switched on when using a drill bit against steel?",
+      "options": [
+        "Repeated pounding impact chips brittle edges instead of cutting",
+        "The chuck spins backward and gently polishes the upper steel face",
+        "Hammer vibration cools steel faster by shaking trapped dust loose",
+        "It locks flat plates down so external bench clamps are optional"
+      ],
+      "answer": 0,
+      "explanation": "Hammer mode belongs strictly to masonry; pounding on steel ruins metal and carbide tips without producing clean cuts."
+    },
+    {
+      "id": "q4",
+      "question": "What is the safest rule regarding gloves and power isolation when working with a rotating drill?",
+      "options": [
+        "Wear loose welding gloves and leave the battery docked for quick swaps",
+        "Keep one leather glove on to guide hot curled chips off straight",
+        "Switch to thin cloth gloves to feel bit wobble much earlier",
+        "Remove gloves near spinning bits and unplug before bit swaps"
+      ],
+      "answer": 3,
+      "explanation": "Rotating parts pull gloved hands into the chuck instantly; isolating power prevents accidental startup while swapping bits."
+    },
+    {
+      "id": "q5",
+      "question": "Why does drilling a smaller pilot hole first help when planning a wider finished hole in steel?",
+      "options": [
+        "Pilot holes soften mild steel for dull wood bits",
+        "It eases push on the larger bit web and centres the hole",
+        "It replaces backing boards and bench clamping below",
+        "It seals the outer rim against rust without applying primer"
+      ],
+      "answer": 1,
+      "explanation": "A pilot hole clears the thick centre web of a larger twist bit, lowering resistance and preventing wandering."
+    }
+  ]
+}

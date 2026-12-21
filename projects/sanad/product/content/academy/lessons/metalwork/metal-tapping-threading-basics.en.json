@@ -1,0 +1,208 @@
+{
+  "minutes": 16,
+  "recap": "You already learned how to lay out accurate crossed hole marks from a fixed datum edge and how to set up twist drill bits safely with centre punching, clamping, and cutting fluid. Now you can move from plain clearance holes to internal threads, taps, dies, and matching fasteners reliably.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "When a steel frame or bracket needs a removable bolt without room for a nut behind the wall, internal threads let the steel itself act like the nut. Tapping internal holes and cutting external threads with a die give neat, strong mechanical joints—provided you respect pilot-hole charts, keep taps dead square, use cutting fluid, and never force a mismatched thread by strength alone.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Taps, dies, and coarse versus fine thread families",
+      "body": "Two hand tools form machine threads. A tap cuts internal threads inside a smooth pre-drilled pilot hole, turning it with a T-handle tap wrench. A die cuts external threads around the outside of a round bar or repairs bruised ridges on an existing bolt when held inside a die stock.\n\nMost everyday hardware follows either metric coarse/fine systems or imperial coarse/fine series—they look frustratingly close to the naked eye yet bind and strip after one turn if mixed. Coarse threads engage deeper, tolerate minor shop dirt or paint, and work rapidly in softer steel or aluminium. Fine threads have more crests packed closely along the shaft, offering stronger grip against vibration and thinner walls on precision tubes or machines."
+    },
+    {
+      "type": "text",
+      "heading": "Why pilot charts, square alignment, and backing off prevent broken taps",
+      "body": "Taps are made of intensely hard, brittle tool steel—snap one flush inside a drilled bracket hole and extraction becomes a stubborn headache. Preventing breaks rests on four disciplined habits. First, always look up the exact tap-drill pilot size in a printed thread chart matching both the fastener diameter and thread pitch; drilling too small jams the tap solidly, while drilling too large leaves weak shallow crests that strip.\n\nSecond, start the taper tap straight upright from every side using a small square—tilting sideways snaps small taps instantly. Third, keep clean cutting oil flowing across steel threads to drop friction. Fourth, turn forward briefly and reverse gently to snap brittle metal chips free before advancing again."
+    },
+    {
+      "type": "text",
+      "heading": "Matching existing threads before reaching for a spanner",
+      "body": "Whenever a bolt feels tight after the very first turn, stop immediately instead of leaning harder on a wrench. Rust, crossed alignment, paint inside the hole, or a mismatched pitch (such as forcing an imperial bolt into a metric hole) ruins threads permanently.\n\nIdentify unknown hardware safely by reading markings in equipment manuals, comparing known bolts gently tooth-to-tooth against daylight, or dropping a steel thread pitch gauge across the crests. Once confirmed, lightly lubricate clean threads and start every fastener strictly by fingers first before applying any tool."
+    },
+    {
+      "type": "warning",
+      "body": "Never hammer or pry on a jammed tap, and wear safety glasses when cutting or reversing threads—broken hardened tap flutes shatter into sharp flying chips. Do not alter threads on load-bearing suspension, steering, brake, or structural bolts; those require certified OEM hardware and inspection."
+    },
+    {
+      "type": "order",
+      "heading": "Safe hand-tapping concept sequence",
+      "items": [
+        "Verify the fastener diameter and pitch in documentation and look up the matching tap-drill size on a printed chart.",
+        "Clamp the workpiece rigid in a bench vise, centre-punch, drill cleanly square, and lightly countersink the hole mouth.",
+        "Seat the tapered starter tap in a T-handle wrench, align square from two sides, apply cutting fluid, and engage smoothly.",
+        "Advance steadily while periodically reversing gently to break chips free, then flush swarf cleanly before finger-testing the bolt."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Overhead flat lay on a clean wooden bench showing a hand tap wrench holding a steel tap, a round external threading die inside a die stock, small steel thread pitch gauge, and cutting oil bottle, daylight.",
+            "alt": "Tap wrench, threading die, pitch gauge, and cutting oil on a workbench."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a gloved adult hand turning a steel T-handle tap wrench squarely upright above a clamped thick mild steel bar held in a heavy vise with a small engineer square resting nearby, daylight.",
+            "alt": "Tap wrench kept square upright over a clamped mild steel bar."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Check printed tap-drill charts rather than guessing hole sizes by eye or holding bits beside bolts.",
+        "Reverse gently at regular turns so brittle metal chips snap clear before binding the tap flutes.",
+        "Start every matching bolt strictly by finger turns before reaching for a spanner or socket."
+      ],
+      "bad": [
+        "Forcing a slightly stiff bolt straight into a bracket hole using a long leverage wrench.",
+        "Tapping dry bare mild steel continuously forward without oil or backing off to break chips.",
+        "Mixing similar-looking imperial and metric bolts simply because the first tip catches softly."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How taps, dies, and pitch gauges connect",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "spec", "label": "Confirm bolt spec", "kind": "source" },
+          { "id": "chart", "label": "Read pilot chart", "kind": "control" },
+          { "id": "tap", "label": "Tap internal / Die outer", "kind": "part" },
+          { "id": "test", "label": "Finger-fit match", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "spec", "to": "chart", "kind": "signal" },
+          { "from": "chart", "to": "tap", "kind": "mechanical" },
+          { "from": "tap", "to": "test", "kind": "signal" }
+        ],
+        "notes": {
+          "spec": "Diameter and pitch from chart or manual.",
+          "chart": "Wrong pilot size strips crests or snaps taps.",
+          "tap": "Cutting oil, square start, and chip relief.",
+          "test": "A matching bolt threads smoothly without force."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Tap",
+          "original": "Thread tap",
+          "meaning": "A fluted hardened cutting tool turned inside a pilot hole to form internal screw threads."
+        },
+        {
+          "term": "Die",
+          "original": "Threading die",
+          "meaning": "A circular hardened cutting nut turned around round bar stock to form external screw threads."
+        },
+        {
+          "term": "Thread pitch",
+          "original": "Thread pitch",
+          "meaning": "The spacing between matching thread crests; even slight mismatch causes binding or cross-threading."
+        },
+        {
+          "term": "Cross-threading",
+          "original": "Cross-threading",
+          "meaning": "Starting a fastener crookedly or with wrong pitch so it cuts destructive new grooves instead of tracking."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Matching thread crests against daylight",
+      "picture": {
+        "brief": "Macro close photo of two bare steel bolts laid side by side with threads interlocking neatly against a plain light grey background, showing identical crisp crest spacing clearly, daylight.",
+        "alt": "Two steel bolts aligned tooth-to-tooth showing matching thread pitch."
+      },
+      "caption": "Comparing crests side by side or with a pitch gauge confirms compatibility before tightening."
+    }
+  ],
+  "keyPoints": [
+    "Taps cut internal threads inside pre-drilled pilot holes; dies form or clean external threads on round shafts.",
+    "Always look up pilot drill sizes on printed thread charts—never guess hole width against a bolt tip.",
+    "Keep taps square, oiled, and backed off periodically to break chips clear and avoid snapping brittle flutes.",
+    "Confirm thread pitch visually or with a gauge, and always start bolts by fingers first to prevent cross-threading."
+  ],
+  "exercise": {
+    "title": "Bolt-thread matching and chart-lookup practice",
+    "steps": [
+      "Collect three loose spare household bolts and nuts (from non-critical furniture or shelf hardware) on a dry table.",
+      "Hold pairs side by side up to daylight to observe whether thread spacing matches tightly or leaves visible gaps.",
+      "Test finger-threading each nut onto its bolt lightly—stopping straight away at any resistance—and note which ones fit cleanly.",
+      "Write a four-step checklist noting what information (diameter, pitch system, material, and printed pilot chart) you need before ever cutting internal threads."
+    ],
+    "doneWhen": "Your written checklist captures diameter, pitch, pilot chart lookup, oil, and chip-clearing steps clearly.",
+    "safety": [
+      "Use only spare loose household fasteners; never loosen automotive, gas, or structural bolts.",
+      "Never force tight threads together with pliers or wrenches.",
+      "Wash hands after handling oily hardware."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What happens when you try to tap internal threads inside a hole drilled slightly too small for the tap chart size?",
+      "options": [
+        "The hole produces stronger coarse crests that resist vibration permanently",
+        "Cutting resistance spikes sharply and risks snapping the brittle tap inside",
+        "The cutting fluid turns thicker and lifts chips out twice as cleanly",
+        "The finished bolt spins freely without gripping the steel side walls"
+      ],
+      "answer": 1,
+      "explanation": "An undersized pilot hole leaves excess solid metal for the tap teeth to carve, spiking torque until the hard tap shatters."
+    },
+    {
+      "id": "q2",
+      "question": "Why do machinists periodically reverse a tap slightly backward during hand tapping?",
+      "options": [
+        "To enlarge the pilot mouth so thick gloss paint fits smoothly inside",
+        "To cool the hardened shank down with fresh dry shop air between turns",
+        "To snap brittle curled metal chips clear before they jam the flutes",
+        "To convert a coarse metric profile gently into a fine pitch groove"
+      ],
+      "answer": 2,
+      "explanation": "Continuous forward cutting packs long curls tightly inside narrow flutes; a gentle reverse snaps chips loose safely."
+    },
+    {
+      "id": "q3",
+      "question": "What is the main advantage of fine threads compared with coarse threads on matching steel shafts?",
+      "options": [
+        "Stronger resistance against loosening vibration and thinner wall engagement",
+        "Faster assembly by hand when threads hold thick coats of outdoor dirt",
+        "Wider gap tolerances that let imperial nuts fit straight on metric bolts",
+        "Deeper grooves that prevent brittle tool-steel taps from ever snapping"
+      ],
+      "answer": 0,
+      "explanation": "Fine pitches pack more thread engagement into shallow walls and grip firmly against shaking vibration."
+    },
+    {
+      "id": "q4",
+      "question": "A bolt starts easily for half a turn into a steel bracket, then suddenly binds tightly. What should you do first?",
+      "options": [
+        "Switch to a longer lever wrench and push steadily past the tight spot",
+        "Strike the bolt head squarely with a hammer to clear paint dust away",
+        "Apply extra thread-locking glue so the fastener holds despite the drag",
+        "Back it out immediately and inspect pitch, alignment, and hole debris"
+      ],
+      "answer": 3,
+      "explanation": "Early binding signals cross-threading, wrong pitch, or paint/burrs; forcing it destroys both bolt and bracket threads."
+    },
+    {
+      "id": "q5",
+      "question": "Where is the most reliable place to confirm the correct pilot drill size before tapping a bracket?",
+      "options": [
+        "Comparing the bare bolt shaft roughly beside random loose drill bits",
+        "In a printed tap-drill chart matched to the exact diameter and pitch",
+        "Estimating the width from a nearby finished hole holding painted wood",
+        "Asking a hardware shop counter clerk to guess without measuring pitch"
+      ],
+      "answer": 1,
+      "explanation": "Even slight pilot errors either strip threads or break taps, so always consult the matching printed chart."
+    }
+  ]
+}

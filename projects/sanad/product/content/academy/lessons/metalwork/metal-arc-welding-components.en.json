@@ -1,0 +1,192 @@
+{
+  "minutes": 15,
+  "recap": "You already learned the main hazards of arc radiation, shock, toxic fumes, spatter, and delayed fires, and how stick (MMA) welding uses a flux-coated rod to shield molten steel. With those safety rules clear, you can now identify the visible controls, holders, cables, and rating-plate rules on a stick welding unit from outside.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A modern inverter or transformer stick welder looks simple on a workshop shelf—just a box, a knob, and two heavy rubber cables. Yet overlooking a damaged cable jacket, clamping the earth return onto thick paint, storing damp electrodes beside a garage floor, or guessing settings instead of checking the box causes erratic arcs, overheating, and shock hazards. This observation-only lesson maps every visible component safely.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Controls, lead sockets, electrode holder, and earth clamp",
+      "body": "Looking at the front panel of an unplugged stick welder, you will see five main elements. First is the mains power switch and cooling indicator lights, usually paired with an overheat warning lamp showing when the machine paused to cool. Second is the adjustment dial setting output level for the exact electrode being used.\n\nThird are the two front DINSE sockets marked positive and negative. Heavy insulated copper cables plug tightly into them: one leads to the spring-jawed electrode holder (stinger) gripping the bare stub end of the coated rod, and the other leads to the work/earth return clamp closing the circuit on the workpiece."
+    },
+    {
+      "type": "text",
+      "heading": "Clean earth clamping, dry electrode storage, and cable care",
+      "body": "Current must return smoothly through solid bare steel back to the welder. Clamping the earth return onto heavy paint, oil, thick rust, or a swinging hinge pin forces electricity through poor contact—creating hot arcing right at the clamp jaw or pushing stray current through nearby bearings.\n\nCoatings on stick electrodes absorb damp air steadily like chalk. Damp rods sputter wildly, leave porous gas bubbles, and crack high-strength joints—that is why shops store packets sealed dry inside cabinets or warm holding ovens according to the maker's instructions.\n\nInspect cable jackets strictly when power is disconnected: cracked rubber, exposed copper strands, loose hot plugs, or melted stinger jaws mean stopping work straight away."
+    },
+    {
+      "type": "text",
+      "heading": "Why current and polarity come strictly from labels and manuals",
+      "body": "Never guess knob settings or polarity from a friend's memory or random online charts. Every electrode packet lists its approved current range and whether the holder plugs into positive or negative (some rods run straight polarity, others reverse polarity), while the machine's side rating plate shows duty cycle and mains supply limits. Checking those printed references keeps the arc smooth and avoids tripping circuits or damaging cables."
+    },
+    {
+      "type": "warning",
+      "body": "Observation only: never touch energised electrode jaws, damp lead plugs, or inside panels of any welding machine. Internal capacitors inside inverter welders retain dangerous electrical voltage even after unplugging—internal faults belong strictly to qualified service technicians or licensed electricians."
+    },
+    {
+      "type": "diagram",
+      "heading": "Closed electrical loop of a stick welding machine",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "unit", "label": "Welder power unit", "kind": "source" },
+          { "id": "lead", "label": "Holder and rod lead", "kind": "control" },
+          { "id": "work", "label": "Bare steel workpiece", "kind": "part" },
+          { "id": "earth", "label": "Clean earth clamp", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "unit", "to": "lead", "kind": "power" },
+          { "from": "lead", "to": "work", "kind": "power" },
+          { "from": "work", "to": "earth", "kind": "power" },
+          { "from": "earth", "to": "unit", "kind": "power" }
+        ],
+        "notes": {
+          "unit": "Check rating plate for duty cycle and supply.",
+          "lead": "Keep rubber cable jackets sound and dry.",
+          "work": "Circuit must stay clear of painted hinges.",
+          "earth": "Clamped firmly onto clean bare metal."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirm output range and polarity directly on the electrode packet and machine manual.",
+        "Seat the earth clamp solidly onto clean bare steel close to the active joint zone.",
+        "Store rod packets sealed dry off damp concrete floors and check cable insulation first."
+      ],
+      "bad": [
+        "Clipping the earth clamp over thick gloss paint, oil, or a loose gate hinge pivot.",
+        "Leaving open electrode packets sitting next to damp courtyard puddles overnight.",
+        "Taping over exposed bare copper strands on lead cables and running higher power anyway."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Electrode holder",
+          "original": "Stinger / Holder",
+          "meaning": "The insulated spring-jawed handle connected to one cable to grip coated stick rods safely."
+        },
+        {
+          "term": "Polarity",
+          "original": "Welding polarity (DCEN / DCEP)",
+          "meaning": "Which front socket—positive or negative—receives the holder cable versus the earth return."
+        },
+        {
+          "term": "Duty cycle",
+          "original": "Machine duty cycle",
+          "meaning": "The share of running time a welder may stay active before needing cooling rest."
+        },
+        {
+          "term": "DINSE connector",
+          "original": "Twist-lock lead socket",
+          "meaning": "The insulated twist-locking front socket connecting heavy copper cables to the power box."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Front layout of an unplugged stick welding box",
+      "picture": {
+        "brief": "Straight-on medium view of a small plain unplugged inverter stick welder sitting on a dry wooden shelf with two twist-lock cable plugs connected, clear control dial, dry coiled leads resting below, bright daylight.",
+        "alt": "Unplugged stick welder unit with front sockets, dial, and coiled leads."
+      },
+      "caption": "Inspect sockets, cooling vents, and intact rubber insulation before any trained startup."
+    },
+    {
+      "type": "image",
+      "heading": "Earth clamp seated cleanly on bare steel",
+      "picture": {
+        "brief": "Close view of a heavy brass-jawed earth return clamp gripping firmly onto a clean shiny bare corner of mild steel bar on a dry shop table, thick intact black rubber lead extending back, daylight.",
+        "alt": "Earth clamp gripping clean bare mild steel firmly on a dry bench."
+      },
+      "caption": "Clean bare steel keeps return current steady instead of overheating loose painted joints."
+    }
+  ],
+  "keyPoints": [
+    "Key stick machine parts are the power switch, output dial, cooling lamp, twist-lock sockets, electrode holder, and earth clamp.",
+    "Always clamp the earth return to clean bare metal—never across paint, rust, or hinges—and keep cables dry and intact.",
+    "Store stick electrodes sealed dry to stop moisture from causing sputtering and porosity.",
+    "Read exact polarity, current range, and duty cycle from the electrode packet and machine rating plate."
+  ],
+  "exercise": {
+    "title": "Stick welder loop diagram (paper only)",
+    "steps": [
+      "Sit away from shop boxes and sketch the four parts of the closed electrical loop on paper: power unit, holder lead, steel piece, and earth clamp.",
+      "Label arrows tracing the path back to the front panel and write one note explaining why thick paint beneath the clamp breaks that path.",
+      "List three places where a qualified user checks real settings instead of guessing: the rod packet, machine manual, and side rating plate.",
+      "Write one sentence stating why cracked cable jackets or internal inverter faults belong strictly to authorised technicians."
+    ],
+    "doneWhen": "Your sketch traces the full circuit loop cleanly and records clamp, dry storage, and reference-label rules.",
+    "safety": [
+      "Complete this on paper away from machines; leave all boxes unplugged, closed, and untouched.",
+      "Never place hands inside front sockets, holder jaws, or outer cover vents.",
+      "Keep damp boots and water bottles far from every electrical equipment shelf."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must the earth return clamp bite firmly onto clean bare steel rather than thick gloss paint or rust?",
+      "options": [
+        "Paint weakens the magnetic field inside dry inverter cooling fans quickly",
+        "Poor contact causes hot arcing and unstable current right at the clamp jaw",
+        "Thick gloss enamel melts the copper lead sockets on the front box panel",
+        "Rusty frames push current straight backward toward the wall outlet cord"
+      ],
+      "answer": 1,
+      "explanation": "Paint and rust insulate against current flow, overheating the clamp and starving the arc of smooth power."
+    },
+    {
+      "id": "q2",
+      "question": "What problem appears when coated stick electrodes are stored unsealed in damp garage air?",
+      "options": [
+        "Steel rod cores shrink too narrow to stay seated in twist-lock sockets",
+        "Outer rubber cable insulation splits along the front panel connectors",
+        "Absorbed moisture causes wild sputtering, porosity, and cracking risk",
+        "The output dial spins upward automatically during warm morning runs"
+      ],
+      "answer": 2,
+      "explanation": "Flux absorbs humidity readily, turning into gas and hydrogen inside the puddle unless kept dry and sealed."
+    },
+    {
+      "id": "q3",
+      "question": "Where should a trained user read the approved polarity and output range for a stick rod?",
+      "options": [
+        "Printed on the electrode packet alongside the machine rating plate",
+        "Estimated from the outer thickness of the cardboard workshop storage box",
+        "Copied blindly from a completely different brand of shielding gas bottle",
+        "Guessed halfway around the front knob on every job regardless of metal"
+      ],
+      "answer": 0,
+      "explanation": "Each electrode type specifies its exact current range and polarity—guessing risks poor beads or tripped circuits."
+    },
+    {
+      "id": "q4",
+      "question": "What does the 'duty cycle' figure printed on a machine's rating plate tell an operator?",
+      "options": [
+        "How tightly the insulated twist-lock front plugs turn inside sockets",
+        "How many bare mild steel rods fit dry inside an ordinary shop cabinet",
+        "The maximum outdoor wind speed allowed around solid wire spools",
+        "How long the machine may run safely before needing cooling rest time"
+      ],
+      "answer": 3,
+      "explanation": "Exceeding duty cycle overheats internal transformers or electronics, triggering thermal shutdown or permanent damage."
+    },
+    {
+      "id": "q5",
+      "question": "Why should no beginner open the outer cover of an unplugged inverter machine to inspect an odd smell?",
+      "options": [
+        "Opening the latch erases printed settings along the electrode holder",
+        "Internal capacitors can store dangerous voltage even after unplugging",
+        "Dust inside the cooling fan vents voids warranty on leather work gloves",
+        "Side screws seal compressed shielding gas stored behind the front knob"
+      ],
+      "answer": 1,
+      "explanation": "Power electronics hold stored charge briefly after disconnection; internal servicing belongs solely to qualified technicians."
+    }
+  ]
+}

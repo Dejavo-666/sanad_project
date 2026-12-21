@@ -1,0 +1,191 @@
+{
+  "minutes": 12,
+  "recap": "You already learned how to tell mild steel, galvanised steel, stainless steel, and aluminium apart by colour, weight, and magnet clues, and how to name standard profiles such as flat bar and hollow square tube. Now you can examine why bare mild steel corrodes outdoors and where water hides inside everyday metalwork.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Rust quietly destroys more outdoor gates, railings, brackets, and steel racks than mechanical damage ever does. Unlike solid metal, flaky orange rust takes up far more space than the steel it replaced—swelling inside joints, blistering paint straight off frames, and eventually eating walls paper-thin. Understanding what triggers rust and where moisture collects lets you stop minor spots early before replacement becomes necessary.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why iron, water, oxygen, and salt drive corrosion",
+      "body": "Ordinary rust is iron oxide formed whenever bare iron or mild steel meets both moisture and oxygen. Remove water completely—inside a dry indoor cupboard—and bare steel stays nearly unchanged. Submerge or dampen it repeatedly with oxygen-rich air, morning dew, or rain, and corrosion begins immediately.\n\nSalt, garden fertilisers, coastal mist, pool chlorine, and acidic bird droppings accelerate rust dramatically by helping electrical currents flow across wet steel surfaces. Dirt, wet leaves, and cobwebs packed against bottom gate rails act like damp sponges, holding moisture long after surrounding air feels warm and dry."
+    },
+    {
+      "type": "text",
+      "heading": "Flash rust, flaking scale, and structural pitting",
+      "body": "Not all rust means the same repair effort. Light surface flash rust looks like thin powdery orange dust across freshly cut or damp bare steel; solid steel remains intact underneath and responds easily to gentle cleaning.\n\nFlaking lamellar rust forms thick brown crusty layers that lift paint coats and peel off in brittle chips when tapped. Structural pitting eats deep craters or holes completely through hollow tube walls, base plates, or hinge brackets. Once steel loses substantial thickness or perforates, brushing and painting cannot bring back lost strength—the weakened part must be assessed or replaced."
+    },
+    {
+      "type": "text",
+      "heading": "Common water traps on gates, frames, and rails",
+      "body": "Most serious rust begins in predictable hidden spots rather than on wide sunny flat faces. Uncapped hollow square tube tops catch rain straight down inside where paint never reaches, rotting bottom corners from within.\n\nFlat overlapping steel plates trap capillary dampness between faces even when outside paint looks clean. Sharp corners and un-deburred edges pull wet paint thin as it dries, creating microscopic pinholes where rust starts first. Finally, masonry wall anchors and ground-contact posts wick moisture directly out of wet soil and damp concrete slabs."
+    },
+    {
+      "type": "warning",
+      "body": "Never assume a heavily rusted handrail, balcony post, overhead canopy, or stair stringer stays safe simply because thick paint still wraps around the crust. Pitted or perforated load-bearing steel can snap suddenly under leaning weight and requires professional assessment and replacement."
+    },
+    {
+      "type": "diagram",
+      "heading": "What drives rust and how it progresses",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "bare", "label": "Bare mild steel", "kind": "source" },
+          { "id": "wet", "label": "Moisture + oxygen", "kind": "sensor" },
+          { "id": "salt", "label": "Salt / trapped dirt", "kind": "control" },
+          { "id": "pit", "label": "Flake and pitting", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "bare", "to": "wet", "kind": "water" },
+          { "from": "wet", "to": "salt", "kind": "water" },
+          { "from": "salt", "to": "pit", "kind": "signal" }
+        ],
+        "notes": {
+          "bare": "Scratches and open tube ends expose raw iron.",
+          "wet": "Morning dew and condensation keep steel damp.",
+          "salt": "Accelerates corrosion far faster than clean air.",
+          "pit": "Deep craters permanently reduce metal thickness."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Cap open hollow tube tops and allow small underside drainage points where water enters.",
+        "Sweep soil, wet leaves, and hose splash away from bottom gate rails and base plates.",
+        "Spot chipped corners early while steel remains thick and only flash rust shows."
+      ],
+      "bad": [
+        "Leaving vertical fence tubes open at the top to fill silently with winter rainwater.",
+        "Burying thin painted gate bottoms directly in damp soil or pooled courtyard runoff.",
+        "Covering thick bubbling rust scales with shiny paint without assessing metal loss."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Flash rust",
+          "original": "Flash rust",
+          "meaning": "A very thin orange surface dust layer that forms quickly on freshly damp bare mild steel."
+        },
+        {
+          "term": "Pitting",
+          "original": "Structural pitting",
+          "meaning": "Deep localised rust craters or pinholes that thin metal walls and reduce real strength."
+        },
+        {
+          "term": "Water trap",
+          "original": "Moisture / Water trap",
+          "meaning": "An uncapped tube, tight lap seam, or soil contact corner that holds water against bare steel."
+        },
+        {
+          "term": "Galvanic contact",
+          "original": "Dissimilar metal corrosion",
+          "meaning": "Accelerated corrosion where wet bare metals such as steel and aluminium touch directly."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Uncapped hollow tube trapping water inside",
+      "picture": {
+        "brief": "Close daytime view of the top of an uncapped vertical outdoor square steel fence post showing dark rainwater marks and orange rust streaks running down from the sharp bare inner rim, no hands touching it.",
+        "alt": "Uncapped outdoor square steel post showing water and rust streaks."
+      },
+      "caption": "Open tube ends channel rain straight into unpainted interior walls where rust grows unseen."
+    },
+    {
+      "type": "image",
+      "heading": "Surface flash rust compared with flaking scale",
+      "picture": {
+        "brief": "Close overhead photo comparing two dry weathered mild steel plates side by side: one with light even orange surface dust and the other showing swollen blistered rust flakes and dark pitted craters, daylight.",
+        "alt": "Light surface flash rust beside deep flaking rust scale and pitting."
+      },
+      "caption": "Flash rust cleans off cleanly; flaking scale and pitting signal real metal loss."
+    }
+  ],
+  "keyPoints": [
+    "Mild steel needs both water and oxygen to rust; salt, damp dirt, leaves, and coastal air speed corrosion sharply.",
+    "Distinguish removable flash rust from flaking scale and structural pitting that weakens metal permanently.",
+    "Common water traps include uncapped hollow tubes, tight overlapping plates, sharp paint corners, and soil-contact bases.",
+    "Painting over thick rust crust never restores lost wall thickness or structural safety."
+  ],
+  "exercise": {
+    "title": "Outdoor rust and water-trap inspection map",
+    "steps": [
+      "Walk around an accessible gate, metal shelf, fence post, or stair rail outdoors in bright daylight.",
+      "Inspect bottom rails, overlapping brackets, sharp corners, open tube ends, and base plates strictly by sight.",
+      "Classify any rust you spot as light flash dust, flaking scale, or deep pitting/holes, and record the likely water source nearby.",
+      "Sketch one simple gate or railing panel and mark with arrows the top three water traps to watch during wet seasons."
+    ],
+    "doneWhen": "Your written map records real moisture traps and honestly flags any perforated or flaking load-bearing steel for professional review.",
+    "safety": [
+      "Do not poke, scrape, or lean hard against rusted posts, balcony guards, or gates during inspection.",
+      "Keep loose peeling flakes away from eyes and bare skin.",
+      "Warn adults and keep people clear of any badly corroded railing or post."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which combination of conditions causes bare mild steel to form orange rust quickly outdoors?",
+      "options": [
+        "Dry indoor sunlight bouncing steadily across brushed steel corner welds",
+        "Moisture plus oxygen, made much faster by salt or trapped wet debris",
+        "Cool shaded airflow keeping bare steel sheets dry throughout dry months",
+        "A tight oil coating wiped thinly over clean mill scale inside a toolbox"
+      ],
+      "answer": 1,
+      "explanation": "Rust needs water and oxygen together; salt and damp packed leaves keep steel wet and speed corrosion dramatically."
+    },
+    {
+      "id": "q2",
+      "question": "Why are uncapped vertical hollow square steel fence posts prone to rotting out near the bottom?",
+      "options": [
+        "Top sunlight softens lower paint coats faster than shaded upper side walls",
+        "Winter frost expands solid flat caps upward away from internal welds",
+        "Rain drains inside unpainted hollow walls and collects at the closed base",
+        "Gravity pulls loose silver zinc coatings straight out through top joints"
+      ],
+      "answer": 2,
+      "explanation": "Rainwater enters open tops and pools on uncoated interior steel where it never dries cleanly."
+    },
+    {
+      "id": "q3",
+      "question": "Which type of corrosion warns that steel thickness and strength are already permanently reduced?",
+      "options": [
+        "Structural pitting with deep craters or holes worn into the wall",
+        "Thin dry powdery orange flash rust resting atop clean newly sawn stock",
+        "Light silver mottling visible naturally on outdoor galvanised fence rail",
+        "Faint dusty cobwebs gathered softly around painted flat corner hinges"
+      ],
+      "answer": 0,
+      "explanation": "Deep pitting and perforation remove solid metal; coating over them does not restore original load capacity."
+    },
+    {
+      "id": "q4",
+      "question": "Why does rust frequently show up first along sharp square corners of painted metal frames?",
+      "options": [
+        "Sharp edges draw moisture inward from surrounding dry indoor concrete floors",
+        "Paint dries faster in deep hollow corners than along sunny flat strips",
+        "Weld slag dissolves ordinary primer exclusively beside right-angle edges",
+        "Liquid paint pulls thinner over sharp edges, leaving weak protective cover"
+      ],
+      "answer": 3,
+      "explanation": "Surface tension pulls wet paint back from sharp ridges, leaving microscopic thin spots; light chamfering helps coatings hold."
+    },
+    {
+      "id": "q5",
+      "question": "You find a balcony railing post with thick blistered rust and small holes near its concrete base plate. What is the right step?",
+      "options": [
+        "Brush off loose outer flakes and seal the holes neatly with gloss paint",
+        "Restrict load and arrange assessment or replacement by a qualified pro",
+        "Wrap black insulating tape firmly around the base to block garden rain",
+        "Leave it unchanged until paint peels higher up beside the top rail cap"
+      ],
+      "answer": 1,
+      "explanation": "Perforated load-bearing posts have lost structural strength and cannot be made safe with paint or tape."
+    }
+  ]
+}

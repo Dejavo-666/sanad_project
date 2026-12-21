@@ -4200,6 +4200,806 @@
           "ملاحظة الشهر القادم مبنية على ما تُظهره الورقة."
         ]
       }
+    },
+    {
+      "id": "metal-l1-safety-ppe-corner-check",
+      "field": "metalwork",
+      "level": 1,
+      "moduleSlug": "metal-l1-safety-materials",
+      "title": {
+        "en": "Photograph a home corner and map its metalwork safety zones",
+        "ar": "صوّر زاوية منزلية وارسم خريطة مناطق السلامة للحدادة"
+      },
+      "description": {
+        "en": "I want to see whether a bright, ventilated space at home is suitable for simple metalwork later. I will photograph the cleared corner, draw a safety map noting nearby flammables and exits, and list the protective gear I already have.",
+        "ar": "أريد معرفة ما إذا كانت مساحة مضاءة ومهواة في المنزل مناسبة لأعمال حدادة بسيطة لاحقًا. سأصوّر الزاوية الفارغة وأرسم خريطة سلامة توضح المواد القابلة للاشتعال والمخارج القريبة، وأسجّل معدات الوقاية المتوفرة لدي."
+      },
+      "instructions": {
+        "en": [
+          "Choose a level, dry, well-lit spot such as a doorway courtyard or open garage corner and photograph it from standing distance without moving heavy stock.",
+          "List every flammable item visible nearby, plus the nearest water tap, extinguisher location, and clear walkway for keeping others back.",
+          "Lay any safety glasses, ear protection, closed boots, or work gloves you own on a table, photograph them together, and note what is missing or damaged."
+        ],
+        "ar": [
+          "اختر مكانًا مستويًا وجافًا ومضاءً جيدًا مثل زاوية فناء أو مرآب مفتوح وصوّره من وقفة ثابتة دون تحريك قطع ثقيلة.",
+          "دوّن كل مادة قابلة للاشتعال قريبة، بالإضافة إلى أقرب مصدر ماء وموقع الطفاية والممر الخالي لإبعاد الآخرين.",
+          "ضع ما تملكه من نظارات سلامة وحماية سمع وحذاء مغلق وقفازات فوق طاولة وصوّرها معًا، وسجّل ما ينقص أو يتضرر."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A wide photo of the chosen dry work corner showing floor and surroundings",
+          "A photo of your available protective gear and written safety map"
+        ],
+        "ar": [
+          "صورة واسعة للزاوية الجافة المختارة تُظهر الأرضية والمحيط",
+          "صورة لمعدات الوقاية المتوفرة لديك مع خريطة السلامة المكتوبة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The chosen corner is clearly visible with floor and surroundings shown.",
+          "Nearby flammable items and emergency locations are named in the notes.",
+          "Available protective gear is shown and missing items are flagged honestly.",
+          "The record stays visual and confirms heavy stock and tools remained untouched."
+        ],
+        "ar": [
+          "تظهر الزاوية المختارة بوضوح مع الأرضية والمحيط.",
+          "ذُكرت المواد القابلة للاشتعال ومواقع الطوارئ في الملاحظات.",
+          "ظهرت معدات الوقاية المتوفرة وسُجّل النقص بأمانة.",
+          "بقي السجل بصريًا وأكّد عدم لمس القطع الثقيلة أو الأدوات."
+        ]
+      }
+    },
+    {
+      "id": "metal-l1-safety-metal-magnet-log",
+      "field": "metalwork",
+      "level": 1,
+      "moduleSlug": "metal-l1-safety-materials",
+      "title": {
+        "en": "Identify household metal shapes with a simple magnet log",
+        "ar": "تعرّف على أشكال المعادن المنزلية بسجل مغناطيس بسيط"
+      },
+      "description": {
+        "en": "I am learning to tell mild steel, stainless steel, galvanised steel, and aluminium apart before choosing tools or coatings. I will photograph four accessible household metal items, note each profile shape and magnet pull, and mark painted items as unconfirmed.",
+        "ar": "أتعلم التمييز بين الفولاذ الطري والستانلس والمجلفن والألمنيوم قبل اختيار الأدوات أو الطلاءات. سأصوّر أربع قطع معدنية منزلية متاحة وأدوّن شكل كل قطاع وجذب المغناطيس وأوسم القطع المطلية كغير مؤكدة."
+      },
+      "instructions": {
+        "en": [
+          "Pick four safe, already-mounted or smooth household metal items such as a hinge, shelving post, baking tray, or window frame.",
+          "Photograph each item closely in good daylight showing its visible surface colour and cross-section shape.",
+          "Hold a small fridge magnet gently against a clean spot on each item, write down strong, weak, or zero pull, and note the likely metal family."
+        ],
+        "ar": [
+          "اختر أربع قطع معدنية منزلية آمنة وملساء مثل مفصلة باب أو عمود رف أو صينية فرن أو إطار نافذة.",
+          "صوّر كل قطعة عن قرب في ضوء النهار لإظهار لون السطح وشكل المقطع.",
+          "قرّب مغناطيس ثلاجة صغيرًا برفق من موضع نظيف في كل قطعة ودوّن الجذب قويًا أم ضعيفًا أم منعدمًا مع نوع المعدن المرجّح."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "Clear close photos of the four metal items showing colour and shape",
+          "A photo of the completed four-row metal and magnet table"
+        ],
+        "ar": [
+          "صور قريبة واضحة للقطع المعدنية الأربع تُظهر اللون والشكل",
+          "صورة للجدول المكتمل من أربعة صفوف للمعادن واستجابة المغناطيس"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Four distinct accessible metal items are photographed clearly.",
+          "Each entry describes visible colour, profile shape, and magnet response.",
+          "Painted or unknown coatings are honestly marked as unconfirmed.",
+          "The written table agrees with the visible clues in the photos."
+        ],
+        "ar": [
+          "صُوّرت أربع قطع معدنية مختلفة متاحة بوضوح.",
+          "يصف كل سجل اللون الظاهر وشكل القطاع واستجابة المغناطيس.",
+          "وُسمت الأسطح المطلية أو المجهولة بأمانة كغير مؤكدة.",
+          "يتوافق الجدول المكتوب مع الدلائل الظاهرة في الصور."
+        ]
+      }
+    },
+    {
+      "id": "metal-l1-cutting-tooth-direction-sheet",
+      "field": "metalwork",
+      "level": 1,
+      "moduleSlug": "metal-l1-cutting-drilling-basics",
+      "title": {
+        "en": "Sketch hacksaw tooth direction and hand-cutter matching notes",
+        "ar": "ارسم اتجاه أسنان المنشار مع ملاحظات اختيار أدوات القص اليدوية"
+      },
+      "description": {
+        "en": "I want to make sure I understand which hand cutter matches each stock shape and how hacksaw teeth face for safe push strokes. I will draw a labelled sketch on paper and match typical household metal shapes without using any tool.",
+        "ar": "أريد التأكد من فهمي لاختيار أداة القص اليدوية المناسبة لكل قطاع واتجاه أسنان المنشار الآمن لشوط الدفع. سأرسم مخططًا مسمّى على الورق وأطابق أشكال المعادن الشائعة دون استخدام أي أداة."
+      },
+      "instructions": {
+        "en": [
+          "Draw a clear side view of a standard hand saw frame on paper with angled teeth pointing away from the rear grip toward the front nose.",
+          "Add four written rows below matching thin sheet, soft wire mesh, hollow square tube, and a hardened padlock shackle to the right tool or specialist boundary.",
+          "Photograph your drawing and note beside it why a fine blade suits thin hollow walls and why hardened steel stays off bolt cutters."
+        ],
+        "ar": [
+          "ارسم منظرًا جانبيًا واضحًا لإطار منشار الحديد اليدوي على الورق بأسنان مائلة تتجه بعيدًا عن المقبض الخلفي نحو المقدمة.",
+          "أضف أربعة صفوف مكتوبة تطابق الصاج الرقيق والشبك السلكي الطري والتيوب المربع وحلقة القفل المقسّى مع الأداة المناسبة أو حد المختص.",
+          "صوّر رسمك واكتب بجانبه لماذا تناسب الشفرة الناعمة الجدران الرقيقة ولماذا يُستبعد الفولاذ المقسّى عن قاطع الأسياخ."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A clear photo of the full hacksaw tooth-direction sketch and labels",
+          "A photo of the written four-row cutter matching sheet"
+        ],
+        "ar": [
+          "صورة واضحة للرسم الكامل لاتجاه أسنان المنشار وتسمياته",
+          "صورة للورقة المكتوبة الخاصة بمطابقة المهام الأربع"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The sketch clearly shows teeth pointing forward away from the handle.",
+          "All four metal shapes are matched correctly, flagging hardened steel as unsafe for bolt cutters.",
+          "Notes explain tooth pitch on thin hollow tubing in plain language.",
+          "The record stays strictly paper-based and observation-only."
+        ],
+        "ar": [
+          "يُظهر الرسم بوضوح اتجاه الأسنان للأمام بعيدًا عن المقبض.",
+          "طوبقت الأشكال الأربعة بدقة مع التنبيه لخطر الفولاذ المقسّى على قاطع الأسياخ.",
+          "تشرح الملاحظات تباعد الأسنان للتيوبات الرقيقة بلغة واضحة.",
+          "بقي السجل ورقيًا وللملاحظة فقط."
+        ]
+      }
+    },
+    {
+      "id": "metal-l1-cutting-bit-family-card",
+      "field": "metalwork",
+      "level": 1,
+      "moduleSlug": "metal-l1-cutting-drilling-basics",
+      "title": {
+        "en": "Sort visual clues for metal, wood, and masonry drill bits",
+        "ar": "رتّب الدلائل البصرية لتمييز ريش المعادن والخشب والجدران"
+      },
+      "description": {
+        "en": "I want to distinguish twist metal bits from wood and masonry bits before any future job. I will draw or photograph idle bits laid flat on paper, label their tip shapes, and note the safety boundary rules for gloves and guards.",
+        "ar": "أريد التمييز بين ريش المعادن الحلزونية وريش الخشب والجدران قبل أي عمل مستقبلي. سأرسم أو أصوّر ريشًا ساكنة على الورق وأسمّي أشكال أطرافها وأدوّن قواعد الأمان للقفازات والواقيات."
+      },
+      "instructions": {
+        "en": [
+          "Create a three-column sheet headed metal twist bit, wood brad-point bit, and masonry carbide bit, drawing each tip shape or placing idle bits flat inside a tray beside the paper.",
+          "List one clear visual clue under each heading, plus whether hammer mode stays on or off for steel.",
+          "Add a short safety box stating the boundary rules around rotating spindles (gloves off, rigid clamps, and unplugged checks) and powered guards."
+        ],
+        "ar": [
+          "أعدّ ورقة من ثلاثة أعمدة بعنوان ريشة معادن حلزونية وريشة خشب وريشة جدران، مع رسم شكل كل طرف أو وضع ريش ساكنة مسطحة داخل علبة بجانب الورقة.",
+          "دوّن علامة بصرية واحدة واضحة تحت كل عنوان واذكر بقاء وضع الدقاق مغلقًا مع الفولاذ.",
+          "أضف مربع سلامة قصيرًا يوضّح حدود العمل قرب المحاور الدوارة (نزع القفازات والمرابط وفصل الكهرباء) والواقيات."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A sharp overhead photo of the three-column tip comparison sheet",
+          "A close photo of the written safety box covering gloves and guards"
+        ],
+        "ar": [
+          "صورة علوية واضحة لورقة مقارنة أطراف الريش ذات الأعمدة الثلاثة",
+          "صورة قريبة لمربع السلامة المكتوب حول القفازات والواقيات"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "All three bit tip shapes are clearly distinguished by accurate visual clues.",
+          "Notes state clearly that hammer mode stays off on steel.",
+          "Safety rules cover removing gloves around spinning chucks and keeping guards fitted.",
+          "The sheet stays strictly visual and paper-based."
+        ],
+        "ar": [
+          "مُيّزت أطراف الريش الثلاثة بدلائل بصرية دقيقة وواضحة.",
+          "تنص الملاحظات بوضوح على إبقاء وضع الدقاق مغلقًا على الفولاذ.",
+          "تغطي قواعد السلامة نزع القفازات قرب الظرف الدوار وإبقاء الواقيات.",
+          "بقيت الورقة بصرية وورقية فقط."
+        ]
+      }
+    },
+    {
+      "id": "metal-l1-welding-bay-boundary-map",
+      "field": "metalwork",
+      "level": 1,
+      "moduleSlug": "metal-l1-welding-awareness",
+      "title": {
+        "en": "Draw a hot-work hazard map and professional boundary sheet",
+        "ar": "ارسم خريطة مخاطر الأعمال الساخنة وحدود العمل المعتمد"
+      },
+      "description": {
+        "en": "I am learning the dangers of arc light, toxic fumes, electric shock, and delayed fires strictly by study. I will create a clear paper map naming each hazard beside its protective barrier and list jobs reserved strictly for certified professionals.",
+        "ar": "أتعلّم مخاطر أشعة القوس والأبخرة السامة والصدمة الكهربائية والحرائق المتأخرة بالدراسة فقط. سأعدّ خريطة ورقية واضحة تربط كل خطر بوسيلة الحماية وأسرد الأعمال الحصرية للمختصين المعتمدين."
+      },
+      "instructions": {
+        "en": [
+          "Draw a two-column notebook page listing arc light, toxic fumes, electric shock, molten spatter, and delayed fire on one side.",
+          "Beside each item, write the matching protective barrier (rated helmet, screens, open ventilation, dry floor, and fire extinguisher).",
+          "Add a separate box naming four high-risk items always handed to certified specialists: balcony guards, trailer frames, sealed drums, and pressure tanks."
+        ],
+        "ar": [
+          "ارسم صفحة دفتر من عمودين تسرد أشعة القوس والأبخرة السامة والصدمة الكهربائية والطرطشة المنصهرة والحريق المتأخر في جهة واحدة.",
+          "اكتب بجانب كل بند وسيلة الحماية المطابقة (خوذة مصنّفة، ستائر معتمة، تهوية مفتوحة، أرضية جافة، وطفاية حريق).",
+          "أضف مربعًا مستقلًا يسمي أربعة أعمال عالية الخطورة تبقى للمعتمدين: درابزين الشرفات وهياكل المقطورات والبراميل المغلقة وخزانات الضغط."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A well-lit straight-on photo of the complete two-column hazard map",
+          "A close photo of the certified-specialist boundary box"
+        ],
+        "ar": [
+          "صورة مضاءة ومستقيمة للخريطة الكاملة ذات العمودين للمخاطر",
+          "صورة قريبة لمربع حدود المختصين المعتمدين"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "All five core arc hazards appear paired with correct protective barriers.",
+          "Special fume and explosion traps such as zinc coatings and sealed drums are mentioned.",
+          "All four certified-professional jobs are listed clearly in the boundary box.",
+          "The work is strictly a paper study with calm, legible notes."
+        ],
+        "ar": [
+          "ظهرت المخاطر الخمسة الأساسية مقترنة بوسائل الحماية الصحيحة.",
+          "ذُكرت مصائد الأبخرة والانفجار كطبقة الزنك والبراميل المغلقة.",
+          "أُدرجت الأعمال الأربعة الحصرية للمختصين بوضوح داخل المربع.",
+          "العمل ورقي دراسي فقط بملاحظات واضحة ومرتبة."
+        ]
+      }
+    },
+    {
+      "id": "metal-l1-welding-cooled-joint-sight-log",
+      "field": "metalwork",
+      "level": 1,
+      "moduleSlug": "metal-l1-welding-awareness",
+      "title": {
+        "en": "Photograph already-cooled household metal joints by sight",
+        "ar": "صوّر وصلات معدنية منزلية باردة قديمة وقيّم مظهرها بالنظر"
+      },
+      "description": {
+        "en": "I want to train my eyes to tell uniform smooth seams apart from pinholes, undercut, spatter, or cracks on cooled household items. I will photograph two accessible existing joints in daylight and write an honest visual report.",
+        "ar": "أريد تدريب نظري على التمييز بين الخطوط السلسة المنتظمة وبين المسام وتآكل الحافة والطرطشة والشقوق في القطع المنزلية الباردة. سأصوّر وصلتين متاحتين في ضوء النهار وأكتب تقريرًا بصريًا أمينًا."
+      },
+      "instructions": {
+        "en": [
+          "Choose two fully cooled, stationary household items in daylight—such as an outdoor gate hinge or metal chair leg—staying well clear of active workshops.",
+          "Photograph each cooled seam squarely from close standing range so width, edges, paint condition, and any pinholes or hairline lines remain sharp.",
+          "Write a short card for each photo describing steady width, smooth or abrupt edges, visible blemishes, and whether qualified specialist review is wise."
+        ],
+        "ar": [
+          "اختر قطعتين منزليتين ثابتتين وباردتين تمامًا في ضوء النهار مثل مفصلة بوابة أو رجل كرسي معدني مع البقاء بعيدًا عن الورش النشطة.",
+          "صوّر كل وصلة باردة باستقامة من مسافة قريبة واضحة لتظهر السماكة والحواف وحالة الدهان وأي مسام أو خطوط شعرية.",
+          "اكتب بطاقة قصيرة لكل صورة تصف انتظام العرض ونعومة الحواف وأي عيوب ظاهرة وما إذا كانت تحتاج مراجعة مختص."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A sharp daylight photo of the first cooled household seam",
+          "A sharp daylight photo of the second cooled seam with your written note"
+        ],
+        "ar": [
+          "صورة نهارية واضحة للوصلة المنزلية الباردة الأولى",
+          "صورة نهارية واضحة للوصلة الباردة الثانية مع ملاحظتك المكتوبة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Both photographed seams are sharp enough to judge width and outer edge smoothness.",
+          "Notes accurately name visible traits such as uniformity, spatter, pinholes, or cracks.",
+          "Suspect seams on load-bearing parts are clearly referred for specialist assessment.",
+          "The record stays strictly visual on cooled stationary items."
+        ],
+        "ar": [
+          "كلتا الصورتين واضحتان بما يكفي لتقييم العرض وسلاسة الحواف الخارجية.",
+          "تذكر الملاحظات بدقة السمات الظاهرة كالانتظام والطرطشة والمسام أو الشقوق.",
+          "أُحيلت الوصلات المشكوك فيها على الأجزاء الحاملة صراحة لفحص مختص.",
+          "بقي السجل بصريًا فقط على قطع باردة وثابتة."
+        ]
+      }
+    },
+    {
+      "id": "metal-l1-rust-water-trap-survey",
+      "field": "metalwork",
+      "level": 1,
+      "moduleSlug": "metal-l1-rust-surface-care",
+      "title": {
+        "en": "Photograph outdoor rust and water traps on a gate or rail",
+        "ar": "صوّر الصدأ ومصائد المياه الخارجية في بوابة أو درابزين"
+      },
+      "description": {
+        "en": "I want to learn where outdoor rust actually starts and how surface dust differs from deep pitting. I will photograph three spots on an accessible outdoor metal item and record the moisture source and corrosion stage for each.",
+        "ar": "أريد معرفة أين يبدأ الصدأ الخارجي فعليًا وكيف يختلف الغبار السطحي عن النقر العميق. سأصوّر ثلاثة مواضع في قطعة معدنية خارجية متاحة وأسجّل مصدر الرطوبة ومرحلة التآكل لكل موضع."
+      },
+      "instructions": {
+        "en": [
+          "Walk outdoors in bright daylight around one accessible gate, post, shelf, or rail without leaning hard against rusty parts.",
+          "Photograph three specific areas such as an open tube top, a lower wet-zone seam, and a sharp painted corner.",
+          "Write a note matching each photo to flash rust, flaking scale, or structural pitting, naming the water source and flagging any holes for specialist review."
+        ],
+        "ar": [
+          "تفقّد في ضوء النهار بوابة أو عمودًا أو رفًا أو درابزين خارجيًا متاحًا دون الاتكاء بقوة على الأجزاء الصدئة.",
+          "صوّر ثلاثة مواضع محددة مثل قمة تيوب مفتوح وفاصل سفلي رطب وزاوية مطلية حادة.",
+          "اكتب ملاحظة تصنّف كل صورة إلى صدأ سطحي أو قشور أو نقر إنشائي، مع ذكر مصدر الماء وتحديد أي ثقوب لمراجعة مختص."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "Close daylight photos of three outdoor metal areas showing condition",
+          "A photo of the written rust-stage and water-trap log"
+        ],
+        "ar": [
+          "صور نهارية قريبة لثلاث مناطق معدنية خارجية تُظهر الحالة",
+          "صورة للسجل المكتوب لمراحل الصدأ ومصائد المياه"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Three distinct moisture-prone areas are clearly photographed.",
+          "Each photo is classified honestly as flash dust, flaking scale, or pitting.",
+          "Likely water sources such as open tops or soil splash are named accurately.",
+          "Any perforated or flaking load-bearing steel is flagged for a professional."
+        ],
+        "ar": [
+          "صُوّرت ثلاث مناطق معرضة للرطوبة بوضوح.",
+          "صُنّفت كل صورة بأمانة كغبار سطحي أو قشور أو نقر عميق.",
+          "ذُكرت مصادر الرطوبة المحتملة كالأطراف المفتوحة أو رذاذ التربة بدقة.",
+          "أُشير إلى أي فولاذ حامل مثقوب أو متقشر لعرضه على مختص."
+        ]
+      }
+    },
+    {
+      "id": "metal-l1-rust-coating-label-study",
+      "field": "metalwork",
+      "level": 1,
+      "moduleSlug": "metal-l1-rust-surface-care",
+      "title": {
+        "en": "Read a metal paint label and sketch the protective layers",
+        "ar": "اقرأ ملصق دهان معادن وارسم طبقات الحماية"
+      },
+      "description": {
+        "en": "I want to prepare properly before painting outdoor steel later. I will photograph the back label of a closed household metal primer or paint tin, record its key rules, and draw the layer stack from bare steel to topcoat.",
+        "ar": "أريد التحضير السليم قبل دهان الفولاذ الخارجي لاحقًا. سأصوّر الملصق الخلفي لعلبة أساس أو دهان معادن منزلية مغلقة، وأدوّن قواعدها الرئيسية، وأرسم تسلسل الطبقات من المعدن العاري وحتى الدهان النهائي."
+      },
+      "instructions": {
+        "en": [
+          "Keep the tin tightly closed upright in good light and photograph the printed instructions side straight on so text reads clearly.",
+          "Copy five facts into your notebook: suitable metals, prep advice, ventilation and PPE guidance, recoat instructions, and safe rag/cleanup notes.",
+          "Draw a neat four-layer stack (bare metal, matched primer, optional undercoat, weather topcoat) showing each layer's protective job."
+        ],
+        "ar": [
+          "أبقِ العبوة مغلقة وقائمة عموديًا في إضاءة جيدة وصوّر جهة التعليمات المطبوعة باستقامة لتظهر الكتابة واضحة.",
+          "انسخ خمس حقائق في دفترك: المعادن المناسبة، وإرشادات التحضير، والتهوية ومعدات الوقاية، وتعليمات إعادة الطلاء، وقواعد الخرق والتنظيف.",
+          "ارسم تسلسل الطبقات الأربع (معدن عارٍ، أساس مطابق، تمهيدي اختياري، دهان نهائي) مع وظيفة كل طبقة."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A crisp straight-on photo of the closed paint tin instructions label",
+          "A photo of your five-point notes alongside the four-layer sketch"
+        ],
+        "ar": [
+          "صورة مستقيمة واضحة لملصق التعليمات على عبوة الدهان المغلقة",
+          "صورة لملاحظاتك الخمس مع رسم الطبقات الأربع"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The label instructions photo is readable and the tin stayed closed.",
+          "Copied facts accurately match the metal compatibility and safety lines printed.",
+          "The layer sketch names all four jobs correctly, including UV topcoat protection.",
+          "Safe flat outdoor handling of oil-damp rags is included in the notes."
+        ],
+        "ar": [
+          "صورة ملصق التعليمات قابلة للقراءة وبقيت العبوة مغلقة.",
+          "تطابق الحقائق المنسوخة توافق المعادن وإرشادات السلامة المطبوعة.",
+          "يسمي رسم الطبقات الوظائف الأربع بدقة بما في ذلك حماية الطلاء النهائي من الشمس.",
+          "ذُكرت قاعدة فرد الخرق الزيتية مسطحة بالخارج في الملاحظات."
+        ]
+      }
+    },
+    {
+      "id": "metal-l2-layout-fastener-survey",
+      "field": "metalwork",
+      "level": 2,
+      "moduleSlug": "metal-l2-layout-fastening",
+      "title": {
+        "en": "Photograph everyday bolts, rivets, and wall brackets around home",
+        "ar": "صوّر البراغي والبرشام وحوامل الجدران اليومية حول المنزل"
+      },
+      "description": {
+        "en": "I want to recognise mechanical fasteners and corrosion clues accurately in real use. I will inspect three accessible non-critical hardware joints without turning anything, photograph each up close, and note washers and substrate checks.",
+        "ar": "أريد تمييز المثبتات الميكانيكية ودلائل التآكل بدقة في الاستخدام الفعلي. سأفحص ثلاث وصلات معدنية غير حرجة متاحة دون تحريك أي قطعة، وأصوّر كل واحدة عن قرب، وأدوّن الحلقات وفحوص الجدار."
+      },
+      "instructions": {
+        "en": [
+          "Choose three visible non-critical household fixtures showing bolts, blind rivets, screws, or masonry wall brackets.",
+          "Take a sharp close photo of each fastener head and surrounding joint surface in daylight without loosening hardware.",
+          "Write a compact table naming the fastener family, whether flat washers appear, any white/orange corrosion clues, and what wall checks apply before anchoring."
+        ],
+        "ar": [
+          "اختر ثلاث قطع منزلية ظاهرة غير حرجة تبيّن براغي أو برشامًا أعمى أو براغي صاج أو حوامل جدران.",
+          "التقط صورة قريبة واضحة لرأس كل مثبت والسطح المحيط في ضوء النهار دون فك أي قطعة.",
+          "اكتب جدولًا مختصرًا يسمي نوع المثبت، ووجود الحلقات المسطحة، وأي آثار تآكل بيضاء أو برتقالية، وفحوص الجدار قبل التثبيت."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "Clear close photos of the three visible fastener joints",
+          "A photo of the completed fastener and washer observation table"
+        ],
+        "ar": [
+          "صور قريبة واضحة للوصلات الثلاث الظاهرة بالمثبتات",
+          "صورة للجدول المكتمل الخاص بملاحظة المثبتات والحلقات"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Three distinct accessible fastener joints are shown clearly in daylight.",
+          "Each fastener family and washer presence is identified accurately.",
+          "Mixed-metal corrosion or loose-anchor signs are noted honestly.",
+          "Wall substrate and hidden-utility checks are stated before masonry anchoring."
+        ],
+        "ar": [
+          "تظهر ثلاث وصلات مثبتات مختلفة متاحة بوضوح في ضوء النهار.",
+          "حُدّدت عائلة كل مثبت ووجود الحلقات بدقة.",
+          "دوّنت علامات تآكل المعادن المختلطة أو الارتخاء بأمانة.",
+          "ذُكرت فحوص مادة الجدار والتمديدات المخفية قبل تثبيت الحوامل."
+        ]
+      }
+    },
+    {
+      "id": "metal-l2-layout-diagonal-square-check",
+      "field": "metalwork",
+      "level": 2,
+      "moduleSlug": "metal-l2-layout-fastening",
+      "title": {
+        "en": "Check both diagonals of an accessible door or table frame",
+        "ar": "افحص قطري باب أو إطار طاولة منزلي متاح"
+      },
+      "description": {
+        "en": "I am learning why equal opposite sides never prove a rectangle is square. Standing safely on the floor, I will check both sides and both diagonals of one accessible household frame, photograph my reading record, and note any racking.",
+        "ar": "أتعلّم لماذا لا يكفي تساوي الأضلاع المتقابلة لإثبات تربيع المستطيل. ومن وقفة ثابتة على الأرض سأفحص أضلاع وقطري إطار منزلي متاح وأصوّر سجل قراءاتي وأدوّن أي ميلان."
+      },
+      "instructions": {
+        "en": [
+          "Select one sturdy floor-level rectangle such as a metal door frame, table base, or low garden gate standing firmly shut.",
+          "Use a tape measure to compare top/bottom and left/right lengths, then measure both corner-to-corner diagonals from identical corner styles.",
+          "Photograph the rectangle straight on plus your written sketch showing side pairs, both diagonals, and whether the frame reads square or slightly racked."
+        ],
+        "ar": [
+          "اختر مستطيلًا ثابتًا بمستوى الأرض مثل إطار باب معدني أو قاعدة طاولة أو بوابة حديقة منخفضة مغلقة.",
+          "قِس الأضلاع المتقابلة أعلى وأسفل ويمين ويسار بشريط القياس ثم قِس القطرين بين زوايا متماثلة.",
+          "صوّر الإطار باستقامة بجانب رسمك المكتوب للأضلاع والقطرين مع بيان هل يبدو مربعًا أم مائلًا قليلًا."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A straight-on photo of the measured floor-level rectangular frame",
+          "A photo of the labelled sketch showing both diagonals and conclusion"
+        ],
+        "ar": [
+          "صورة مستقيمة للإطار المستطيل المقاس بمستوى الأرض",
+          "صورة للرسم المسمّى الذي يعرض كلا القطرين والاستنتاج"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The measured rectangular frame sits clearly visible at safe floor level.",
+          "The sketch records both opposite side pairs and both diagonal readings from matching corners.",
+          "The written conclusion correctly interprets whether diagonals match or show racking.",
+          "The explanation covers sighting twist separately from flat diagonals."
+        ],
+        "ar": [
+          "يظهر الإطار المستطيل المقاس بوضوح في مستوى أرضي آمن.",
+          "يسجّل الرسم كلا زوجي الأضلاع المتقابلة وقراءتي القطرين من زوايا متماثلة.",
+          "يفسّر الاستنتاج المكتوب بدقة تطابق القطرين أو وجود ميلان.",
+          "يشرح التقرير فحص الالتواء منفصلًا عن قياس الأقطار المستوي."
+        ]
+      }
+    },
+    {
+      "id": "metal-l2-prep-disc-selector-chart",
+      "field": "metalwork",
+      "level": 2,
+      "moduleSlug": "metal-l2-cutting-grinding-prep",
+      "title": {
+        "en": "Draw an abrasive wheel selector and stainless-separation chart",
+        "ar": "ارسم جدول اختيار الأقراص الكاشطة وفصل الستانلس"
+      },
+      "description": {
+        "en": "I want to tell flat thin discs, thick grinding wheels, flap discs, and wire cup wheels apart on paper before ever standing near a shop bench. I will sketch each wheel shape, list safe jobs, and highlight speed, expiry, and contamination rules.",
+        "ar": "أريد التمييز ورقيًا بين الأقراص الرفيعة وأقراص الجلخ السميكة والفلاب وفرش القدح السلكية قبل الوقوف قرب أي طاولة ورشة. سأرسم كل شكل وأسرد وظائفه الآمنة وأبرز قواعد السرعة والصلاحية ومنع التلوث."
+      },
+      "instructions": {
+        "en": [
+          "Draw four simple labelled shapes on one sheet representing thin flat wheel, thick depressed-centre wheel, layered flap disc, and wire cup brush.",
+          "Write one proper use and one unsafe misuse beneath each shape—clearly noting side-loading hazards on thin wheels.",
+          "Add a summary box explaining why stainless discs stay separated from mild steel discs and what nameplate speed and expiry checks mean."
+        ],
+        "ar": [
+          "ارسم أربعة أشكال مسمّاة بسيطة في ورقة واحدة تمثّل القرص الرفيع والسميك منخفض المركز وقرص الفلاب وفرشاة القدح السلكية.",
+          "اكتب استخدامًا صحيحًا واحدًا وإساءة استخدام خطرة تحت كل شكل مع بيان خطر الضغط الجانبي على القرص الرفيع.",
+          "أضف مربع ملخص يشرح فصل أقراص الستانلس عن الحديد العادي ومعنى فحص السرعة والصلاحية."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A crisp overhead photo of the four-wheel comparison sheet",
+          "A close photo of the written summary box covering stainless separation and ratings"
+        ],
+        "ar": [
+          "صورة علوية واضحة لورقة مقارنة الأقراص الأربعة",
+          "صورة قريبة لمربع الملخص الخاص بفصل الستانلس وتصنيفات السرعة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "All four wheel shapes and distinct tasks are illustrated accurately.",
+          "Side-loading thin wheels is clearly flagged as a shattering hazard.",
+          "Mild-steel to stainless contamination rules are explained accurately.",
+          "The record stays strictly paper-based and observation-only."
+        ],
+        "ar": [
+          "وُضحت أشكال الأقراص الأربعة ومهامها المتميزة بدقة.",
+          "وُسم الضغط الجانبي للأقراص الرفيعة صراحة كخطر تفتت.",
+          "شُرحت قواعد منع تلوث الستانلس بالحديد العادي بدقة.",
+          "بقي السجل ورقيًا وللملاحظة فقط."
+        ]
+      }
+    },
+    {
+      "id": "metal-l2-prep-joint-geometry-log",
+      "field": "metalwork",
+      "level": 2,
+      "moduleSlug": "metal-l2-cutting-grinding-prep",
+      "title": {
+        "en": "Sketch four joint shapes and match them to home gates or shelves",
+        "ar": "ارسم أربعة أشكال للوصلات وطابقها مع البوابات أو الأرفف المنزلية"
+      },
+      "description": {
+        "en": "I want to identify butt, lap, corner, and T-joints easily when planning or reporting metalwork. I will sketch all four shapes on paper, photograph one visible joint on a home gate or rack, and list fit-up defects to reject.",
+        "ar": "أريد تمييز وصلات التناكب والتراكب والزاوية والتي بسهولة عند تخطيط الحدادة أو توثيقها. سأرسم الأشكال الأربعة على الورق وأصوّر وصلة ظاهرة في بوابة أو رف منزلي وأسرد عيوب المطابقة المرفوضة."
+      },
+      "instructions": {
+        "en": [
+          "Draw simple clean top/side views of a butt joint, lap joint, mitred corner joint, and T-joint with clear labels.",
+          "Photograph one existing accessible joint on a household gate, table frame, or shelf rack in daylight and name which shape it shows.",
+          "Write three fit-up checks below your photo covering tight uniform gaps, bare clean surfaces, and sealing outdoor lap seams against water."
+        ],
+        "ar": [
+          "ارسم مناظر بسيطة واضحة لوصلة تناكب وتراكب وزاوية مشطوفة ووصلة تي مع تسميات مرتبة.",
+          "صوّر وصلة واحدة قائمة ومتاحة في بوابة أو إطار طاولة أو رف منزلي بضوء النهار وحدّد شكلها.",
+          "اكتب ثلاثة فحوص مطابقة أسفل الصورة حول ضيق الفجوة ونظافة السطح وإغلاق التراكب الخارجي ضد الماء."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A clear photo of your labelled four-joint sketch sheet",
+          "A sharp daylight photo of the real household joint matched to your notes"
+        ],
+        "ar": [
+          "صورة واضحة لورقة رسم أشكال الوصلات الأربع المسمّاة",
+          "صورة نهارية واضحة للوصلة المنزلية الحقيقية المطابقة لملاحظاتك"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "All four joint geometries are drawn and labelled accurately.",
+          "The photographed real joint matches the geometry named in the notes.",
+          "Three valid fit-up quality checks are explained clearly.",
+          "Water-trap risk on outdoor lap joints is noted correctly."
+        ],
+        "ar": [
+          "رُسمت وسُمّيت أشكال الوصلات الأربع بدقة.",
+          "تطابق الوصلة الحقيقية المصوّرة الشكل المذكور في الملاحظات.",
+          "شُرحت ثلاثة فحوص صحيحة لجودة المطابقة بوضوح.",
+          "ذُكر خطر احتباس الماء في وصلات التراكب الخارجية بدقة."
+        ]
+      }
+    },
+    {
+      "id": "metal-l2-setup-stick-loop-diagram",
+      "field": "metalwork",
+      "level": 2,
+      "moduleSlug": "metal-l2-welding-machine-setup",
+      "title": {
+        "en": "Draw the stick circuit loop and reference-label checklist",
+        "ar": "ارسم دائرة القوس اليدوي مع قائمة مراجع الإعدادات"
+      },
+      "description": {
+        "en": "I am studying how power boxes, holders, cables, and earth clamps work together purely by diagram. I will sketch the complete closed path, label clean bare-metal clamping rules, and list where qualified users check printed settings.",
+        "ar": "أدرس طريقة تكامل وحدة الطاقة والحامل والكابلات وملقط التأريض عبر المخطط فقط. سأرسم المسار المغلق الكامل وأسمّي قواعد التأريض النظيف وأسرد المراجع المطبوعة التي يعتمدها المختص."
+      },
+      "instructions": {
+        "en": [
+          "Draw a clean notebook diagram showing the power box, holder lead, steel workpiece, and earth return clamp forming one closed loop.",
+          "Add directional arrows and write one note showing why thick paint or loose hinge pivots ruin the earth path.",
+          "Include a short checklist listing packet polarity/range, machine duty-cycle plate, dry rod storage, and leaving internal inverter panels strictly to authorised technicians."
+        ],
+        "ar": [
+          "ارسم مخططًا نظيفًا يوضّح وحدة الطاقة وكابل الحامل والقطعة الفولاذية وملقط التأريض ضمن دائرة مغلقة واحدة.",
+          "أضف أسهم الاتجاه واكتب ملاحظة تشرح لماذا يضعف الدهان السميك أو المفصلة المرتخية مسار التأريض.",
+          "أضف قائمة قصيرة تشمل بيانات القطبية والتيار على العبوة ولوحة دورة التشغيل والتخزين الجاف وإحالة الأعطال الداخلية لمختص معتمد."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A sharp overhead photo of the complete closed-loop diagram",
+          "A close photo of the written reference-label and safety checklist"
+        ],
+        "ar": [
+          "صورة علوية واضحة للمخطط الكامل للدائرة المغلقة",
+          "صورة قريبة لقائمة مراجع الإعدادات والسلامة المكتوبة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "All four loop components and return arrows appear clearly in order.",
+          "Clean bare-metal earth clamping is contrasted accurately against paint or rust.",
+          "Notes list rod packet, manual, and rating plate instead of guessed settings.",
+          "The sheet stays strictly paper-based with internal capacitor safety noted."
+        ],
+        "ar": [
+          "ظهرت المكونات الأربعة للدائرة وأسهم العودة بوضوح وترتيب.",
+          "قورِن تثبيت التأريض على معدن نظيف بأمانة مع الدهان أو الصدأ.",
+          "ذكرت الملاحظات العبوة والدليل واللوحة بدل تخمين الإعدادات.",
+          "بقي النشاط ورقيًا مع الإشارة لخطر المكثفات الداخلية."
+        ]
+      }
+    },
+    {
+      "id": "metal-l2-setup-mig-cylinder-card",
+      "field": "metalwork",
+      "level": 2,
+      "moduleSlug": "metal-l2-welding-machine-setup",
+      "title": {
+        "en": "Create a MIG feed-path sketch and gas-cylinder safety card",
+        "ar": "أعدّ رسم مسار تغذية الميغ وبطاقة سلامة أسطوانة الغاز"
+      },
+      "description": {
+        "en": "I want to remember the internal components of a spool-feed system and key compressed-gas precautions by study alone. I will draw the five-step feed path and write a clear upright cylinder and ventilation card.",
+        "ar": "أريد ترسيخ مكونات التغذية الداخلية واحتياطات الغاز المضغوط بالدراسة فقط. سأرسم مسار التغذية ذا المراحل الخمس وأكتب بطاقة واضحة للتثبيت العمودي والتهوية."
+      },
+      "instructions": {
+        "en": [
+          "Sketch the five stages along one horizontal line on paper: spool hub, matched drive rollers, torch liner, copper contact tip, and outer gas nozzle.",
+          "Below the sketch, compare solid filler plus bottled gas against self-shielded flux-cored filler in two crisp rows.",
+          "Write four cylinder safety rules covering upright chaining, valve caps, bubble-solution leak checks, and fresh-air ventilation against odourless gas displacement."
+        ],
+        "ar": [
+          "ارسم المراحل الخمس على خط أفقي واحد: محور البكرة وبكرات الدفع وبطانة الخرطوم والطرف النحاسي وفوهة الغاز الخارجية.",
+          "أسفل الرسم قارن في صفين بين المعدن المصمت مع الغاز وبين المحشو ذاتي الحماية.",
+          "اكتب أربع قواعد لسلامة الأسطوانات تشمل التثبيت العمودي والأغطية وفحص الرغوة والتهوية لمنع إزاحة الأكسجين."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A clear photo of the full five-stage feed-path drawing and comparison",
+          "A close photo of the four-rule compressed-gas safety card"
+        ],
+        "ar": [
+          "صورة واضحة للرسم الكامل ذي المراحل الخمس والمقارنة",
+          "صورة قريبة لبطاقة قواعد سلامة الغاز المضغوط الأربع"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "All five feed-path parts appear in exact sequence with accurate labels.",
+          "Comparison accurately separates solid filler with gas from self-shielded filler.",
+          "All four gas-cylinder safety rules appear clearly, including oxygen displacement.",
+          "The work remains strictly a neat paper study record."
+        ],
+        "ar": [
+          "ظهرت الأجزاء الخمسة للمسار بالتسلسل الدقيق والتسميات الصحيحة.",
+          "فصلت المقارنة بدقة بين المصمت بالغاز وذاتي الحماية.",
+          "ظهرت قواعد سلامة الأسطوانات الأربع بوضوح بما فيها خطر إزاحة الأكسجين.",
+          "بقي العمل سجلًا ورقيًا دراسيًا منظمًا فقط."
+        ]
+      }
+    },
+    {
+      "id": "metal-l2-gates-hinge-track-inspection",
+      "field": "metalwork",
+      "level": 2,
+      "moduleSlug": "metal-l2-gates-railings-coatings",
+      "title": {
+        "en": "Inspect a lightweight gate, hinge set, and bottom clearance",
+        "ar": "افحص بوابة خفيفة ومفصلاتها وخلوصها السفلي بالنظر"
+      },
+      "description": {
+        "en": "I want to spot early sagging, worn hinges, grit buildup, and safety-stop issues before a gate binds or fails. I will photograph one accessible gate while stationary and log its hinges, alignment, and specialist limits.",
+        "ar": "أريد رصد علامات الهبوط المبكر وتآكل المفصلات وتجمع الحصى ومصدات الأمان قبل تعطل البوابة. سأصوّر بوابة متاحة وهي ساكنة وأدوّن حالة المفصلات والمحاذاة وحدود المختص."
+      },
+      "instructions": {
+        "en": [
+          "Stand clear of moving pinch gaps and photograph one stationary lightweight courtyard gate showing the full leaf and supporting pier.",
+          "Take a closer photo of the upper hinge hardware and the bottom floor clearance or track (if sliding).",
+          "Record whether mounting bolts look tight, rust marks appear near joints, latch alignment looks even, and heavy stops/guides belong to a technician."
+        ],
+        "ar": [
+          "قف بعيدًا عن فجوات الانحشار وصوّر بوابة فناء خفيفة ساكنة تُظهر الضلفة كاملة والدعامة الحاملة.",
+          "التقط صورة أقرب لمجموعة المفصلة العليا والخلوص السفلي أو المجرى الأرضي إن كانت منزلقة.",
+          "دوّن حالة البراغي الظاهرة وآثار الصدأ قرب الوصلات ومحاذاة المزلاج وأي أجزاء ثقيلة أو آلية تحتاج فنيًا."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A full daylight photo of the stationary gate and supporting pier",
+          "A close photo of the upper hinge and written maintenance log"
+        ],
+        "ar": [
+          "صورة نهارية كاملة للبوابة الساكنة والدعامة الحاملة",
+          "صورة قريبة للمفصلة العليا مع سجل الصيانة المكتوب"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Both wide and close photos clearly show gate leaf, pier, and upper hinge.",
+          "Notes check hinge bolts, wear rust, track grit, and latch alignment.",
+          "Dust-resistant lubrication advice replaces thick grease in outdoor dust.",
+          "Powered openers, springs, or cracked hinges are clearly flagged for specialists."
+        ],
+        "ar": [
+          "تُظهر الصورتان الواسعة والقريبة ضلفة البوابة والدعامة والمفصلة العليا بوضوح.",
+          "تفحص الملاحظات براغي المفصلة وصدأ التآكل وحصى المجرى ومحاذاة المزلاج.",
+          "يُذكر التزييت الخفيف المقاوم للغبار بدل الشحم اللزج خارجيًا.",
+          "أُشير بوضوح للمحركات الآلية والنوابض والشقوق لعرضها على مختص."
+        ]
+      }
+    },
+    {
+      "id": "metal-l2-gates-railing-coating-log",
+      "field": "metalwork",
+      "level": 2,
+      "moduleSlug": "metal-l2-gates-railings-coatings",
+      "title": {
+        "en": "Audit a handrail base plate, shelf frame, and end-cap protection",
+        "ar": "تفحّص قاعدة درابزين أو هيكل رف وأغطية التيوبات الواقية"
+      },
+      "description": {
+        "en": "I want to separate harmless cosmetic wear from serious base-plate, anchor, or post corrosion issues on home metalwork. I will photograph two accessible spots and record the right maintenance coating or safety cordon action.",
+        "ar": "أريد الفصل بين التلف التجميلي البسيط وبين مشاكل القاعدة والمثبتات أو تآكل الأعمدة في الأعمال المنزلية. سأصوّر موضعين متاحين وأسجّل طلاء الصيانة المناسب أو إجراء العزل الوقائي."
+      },
+      "instructions": {
+        "en": [
+          "Without leaning weight on rails or climbing shelves, choose two safe floor-level spots such as a railing base flange and a top post cap or shelf upright.",
+          "Photograph both spots in clear daylight so concrete around anchors, flange paint, and open or capped tube ends read sharply.",
+          "Write a short audit dividing cosmetic paint wear from structural red flags, noting end caps, shaded undersides, and when to call a licensed contractor."
+        ],
+        "ar": [
+          "دون الاتكاء على الدرابزين أو تسلق الأرفف، اختر موضعين آمنين بمستوى الأرض مثل قاعدة درابزين وغطاء عمود أو قائمة رف.",
+          "صوّر كلا الموضعين في ضوء النهار بحيث تظهر الخرسانة حول المثبتات والطلاء وأطراف التيوبات المفتوحة أو المغلقة بوضوح.",
+          "اكتب تقييمًا قصيرًا يفصل التآكل التجميلي عن التحذيرات الإنشائية مع ذكر الأغطية والأسطح السفلية ومتى يُستدعى مقاول مرخّص."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A sharp daylight photo of the base plate or shelf upright footing",
+          "A close photo of the tube end cap or underside edge with your written audit"
+        ],
+        "ar": [
+          "صورة نهارية واضحة لقاعدة الدرابزين أو رجل قائم الرف",
+          "صورة قريبة لغطاء طرف التيوب أو الحافة السفلية مع التقرير المكتوب"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Both photos clearly capture anchoring concrete, steel edges, and cap condition.",
+          "Written notes honestly separate cosmetic wear from structural cracks or pitting.",
+          "Coating plan matches product role correctly (cap, converter, zinc primer, or topcoat).",
+          "Suspect load-bearing rails or bent uprights are clearly referred to a contractor."
+        ],
+        "ar": [
+          "تُظهر الصورتان بوضوح الخرسانة المثبتة وحواف الفولاذ وحالة الغطاء.",
+          "تفصل الملاحظات بأمانة التآكل التجميلي عن الشقوق الإنشائية أو النقر.",
+          "تطابق خطة الطلاء وظيفة المنتج الصحيحة (غطاء أو محوّل أو أساس زنك أو نهائي).",
+          "أُحيلت الدرابزين المشكوك فيها أو القوائم المنبعجة بوضوح إلى مقاول مختص."
+        ]
+      }
     }
   ]
 }

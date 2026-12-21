@@ -1,0 +1,191 @@
+{
+  "minutes": 15,
+  "recap": "You already learned the severe kickback, shatter, spark-fire, and entanglement hazards surrounding high-speed angle grinders, along with mandatory guard, handle, and isolation checks. Knowing how individual abrasive discs differ—and why mixing them causes shattering or rust stains—builds safer judgement from outside the work zone.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "To an untrained eye, every round wheel hanging above a metal bench looks interchangeable. In reality, using a thin cut-off wheel flat sideways for smoothing, grabbing a mild-steel disc for stainless handrail work, or mounting an expired wheel with an oversized speed rating invites violent shattering or ruined corrosion resistance. This conceptual lesson explains how four common abrasive wheels differ and what markings trained workers inspect.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Four common abrasive wheels and their separate jobs",
+      "body": "Thin flat cut-off wheels are built strictly to slice straight into metal along their outer narrow rim. They carry internal fibreglass mesh reinforcement yet tolerate almost zero sideways bending—leaning them flat against a surface risks immediate shattering.\n\nDepressed-centre grinding wheels are noticeably thicker and shaped with a recessed mounting hub built to knock down high beads, bevel thick plate edges, and shape heavy mild steel at a shallow trailing angle. Flap discs arrange overlapping coated abrasive strips around a backing plate, blending welds cleanly and smoothing finishes more quietly with lower gouging than solid grinding discs.\n\nWire cup and twisted-knot wheel brushes strip scale, light rust, and loose paint—but throw stiff steel bristles aggressively like tiny needles, demanding full eye protection beneath a face shield, heavy apron, and firm stance."
+    },
+    {
+      "type": "text",
+      "heading": "Why speed ratings, side loads, and expiry dates prevent shattering",
+      "body": "Every bonded wheel carries vital information around its centre ring: intended task (cutting or grinding), approved material family, maximum safe rotational speed, and an expiry date code. Never mount a disc whose rated speed sits lower than the grinder's nameplate speed—centrifugal force tears under-rated wheels apart instantly.\n\nSide-loading a thin cut-off wheel or pinching it inside sagging tube flexes the brittle resin core past its limit. Dropping a disc onto hard concrete, storing wheels damp beside rain leaks, or piling heavy wrenches across them introduces invisible hairline cracks—any suspect wheel is discarded rather than tested on a live spindle."
+    },
+    {
+      "type": "text",
+      "heading": "Cross-contamination separation between mild and stainless steel",
+      "body": "Stainless steel owes its bright rust resistance to an invisible protective oxide film. Cutting or blending stainless using a wheel that previously touched ordinary mild steel blasts microscopic iron particles deep into the stainless surface. Days later outdoors, ugly orange rust blooms across the clean rail even though the base alloy never rusted on its own.\n\nProfessional shops label and store dedicated stainless discs, flap wheels, and stainless wire brushes in separate marked bins away from mild steel dust—and pick dedicated iron-free wheels rated specifically for stainless steel."
+    },
+    {
+      "type": "warning",
+      "body": "Observation only: never fit, spin, or touch abrasive discs on a powered grinder without formal hands-on training and supervision. Always discard dropped, chipped, damp, or expired wheels, and never exceed the rated speed or use a cutting disc for sideways smoothing."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Match wheel thickness and label strictly to cutting, heavy grinding, blending, or brushing.",
+        "Confirm maximum safe speed exceeds machine nameplate speed and check expiry dates before use.",
+        "Store dedicated stainless-rated wheels apart from mild steel wheels in dry racks."
+      ],
+      "bad": [
+        "Pushing the flat face of a thin cut-off disc sideways to smooth down an uneven bead.",
+        "Mounting a wheel pulled from a damp floor puddle or dropped solidly onto concrete.",
+        "Using a mild-steel grinding disc briefly on stainless railings to save buying one disc."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching abrasive wheel type to safe workshop job",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "task", "label": "Confirm metal and job", "kind": "sensor" },
+          { "id": "cut", "label": "Straight slice -> Thin disc", "kind": "part" },
+          { "id": "grind", "label": "Heavy shaping -> Grinding wheel", "kind": "part" },
+          { "id": "blend", "label": "Smooth finish -> Flap disc", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "task", "to": "cut", "kind": "mechanical" },
+          { "from": "task", "to": "grind", "kind": "mechanical" },
+          { "from": "task", "to": "blend", "kind": "mechanical" }
+        ],
+        "notes": {
+          "task": "Keep mild steel and stainless wheels strictly apart.",
+          "cut": "Rim contact only; zero sideways bending load.",
+          "grind": "Thicker body angled cleanly for heavy stock.",
+          "blend": "Layered strips give smooth controlled blending."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Flap disc",
+          "original": "Flap disc",
+          "meaning": "Overlapping coated sandpaper flaps bonded onto a backing disc for smooth weld blending and finishing."
+        },
+        {
+          "term": "Side loading",
+          "original": "Side-loading hazard",
+          "meaning": "Pushing sideways across the flat face of a thin wheel built only for straight rim contact."
+        },
+        {
+          "term": "INOX wheel",
+          "original": "INOX / Iron-free disc",
+          "meaning": "An abrasive disc manufactured free of iron contaminants specifically for stainless steel work."
+        },
+        {
+          "term": "Wire cup wheel",
+          "original": "Twisted-knot / Wire wheel",
+          "meaning": "A spinning brush disc used to lift rust and paint, throwing sharp bristles at high velocity."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Four distinct abrasive wheel types side by side",
+      "picture": {
+        "brief": "Overhead flat lay on a clean dry dark bench showing four unmounted wheels separated neatly: thin flat cut-off wheel, thick depressed-centre grinding disc, layered flap disc, and twisted wire cup brush, daylight.",
+        "alt": "Cut-off wheel, grinding disc, flap disc, and wire cup brush arranged side by side."
+      },
+      "caption": "Thickness, hub recess, and abrasive face identify each wheel's intended task immediately."
+    },
+    {
+      "type": "image",
+      "heading": "Dry separated storage keeping wheels safe",
+      "picture": {
+        "brief": "Medium view of a tidy dry wall pegboard rack in a sunlit workshop holding two separate closed plastic bins containing plain dry abrasive discs kept upright away from puddles and tools, calm atmosphere.",
+        "alt": "Dry separated plastic storage bins holding plain abrasive discs neatly."
+      },
+      "caption": "Keeping wheels dry, flat, and separated prevents moisture cracks and stainless contamination."
+    }
+  ],
+  "keyPoints": [
+    "Thin cut-off discs slice along their rim only; grinding discs shape heavy welds; flap discs blend smoothly; wire wheels throw stiff bristles.",
+    "Verify rated speed exceeds the machine nameplate, discard expired or dropped discs, and avoid side-loading thin wheels.",
+    "Store stainless-rated discs separately from mild steel discs to prevent embedded iron particles from causing orange rust stains.",
+    "All angle-grinder wheel mounting and operation stay strictly for trained supervised operators."
+  ],
+  "exercise": {
+    "title": "Abrasive wheel identification sheet (paper only)",
+    "steps": [
+      "Without handling loose wheels or machines, sketch four simple side/top shapes representing a thin wheel, thick recessed wheel, layered flap disc, and wire brush wheel.",
+      "Write one short sentence beneath each sketch stating its proper job and one unsafe misuse to avoid.",
+      "Make a short three-line storage card noting why wheels stay dry, free from heavy stacking, and separated between mild steel and stainless steel.",
+      "Explain why reading the machine nameplate speed beside the disc speed rating prevents shattering."
+    ],
+    "doneWhen": "Your sheet separates all four wheels accurately and records speed, expiry, dry storage, and contamination rules.",
+    "safety": [
+      "Complete this on paper away from machines; leave all power tools unplugged and untouched.",
+      "Never pick up cracked or discarded abrasive discs with bare hands or spin them for testing.",
+      "Report expired or damp wheel stock straight to the workshop supervisor."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is pushing a thin cut-off wheel flat sideways against a raised bead dangerous?",
+      "options": [
+        "Flat contact dulls the steel centre ring and loosens side handles quickly",
+        "Thin wheels lack side strength and can shatter violently under side bending",
+        "Side rubbing transfers mild steel paint marks straight across clean bench tops",
+        "Side contact lowers grinder motor speed until the wheel melts gently away"
+      ],
+      "answer": 1,
+      "explanation": "Thin bonded cut-off discs carry rim-cutting loads only; side bending fractures the brittle resin matrix instantly."
+    },
+    {
+      "id": "q2",
+      "question": "Which abrasive wheel type blends rough surfaces smoothly using overlapping abrasive sandpaper strips?",
+      "options": [
+        "A twisted-knot steel wire cup wheel built for peeling heavy crusted paint",
+        "A narrow thin flat cut-off disc rated strictly for straight slicing work",
+        "A layered flap disc designed for smooth finishing and controlled blending",
+        "A coarse dry hand bastard file clamped tightly inside a bench vise"
+      ],
+      "answer": 2,
+      "explanation": "Flap discs expose layered abrasive cloth steadily for cleaner, gentler finishing than thick solid grinding wheels."
+    },
+    {
+      "id": "q3",
+      "question": "Why do workshops keep stainless steel discs separated from mild steel discs in marked dry bins?",
+      "options": [
+        "Embedded iron dust from mild steel discs causes rust spots on stainless steel",
+        "Mild steel dust permanently softens the protective metal flange on grinders",
+        "Stainless discs fit only wider electric plugs found inside commercial bays",
+        "Sharing discs drops motor torque sharply during outdoor handrail repairs"
+      ],
+      "answer": 0,
+      "explanation": "Iron particles smeared onto stainless steel corrode outdoors, creating rust streaks across the bright surface."
+    },
+    {
+      "id": "q4",
+      "question": "What should a trained user check regarding rated wheel speed against the tool's nameplate rating?",
+      "options": [
+        "That the wheel speed sits lower so motor brushes run noticeably cooler",
+        "That both ratings stay ignored whenever working on light thin aluminium",
+        "That the disc expiry code sits underneath the thick heavy locking washer",
+        "That the wheel's safe rated speed equals or exceeds the tool speed rating"
+      ],
+      "answer": 3,
+      "explanation": "Spinning a wheel faster than its safe rated limit creates extreme centrifugal force capable of shattering the disc."
+    },
+    {
+      "id": "q5",
+      "question": "What is the correct action if a new bonded abrasive wheel slips off a bench and hits hard concrete?",
+      "options": [
+        "Mount it briefly behind a dry cloth rag to hear whether vibration appears",
+        "Discard it permanently because hidden cracks can make it shatter at speed",
+        "Dip the chipped rim quickly into clean tap water to smooth minor flaking",
+        "Save it exclusively for light edge work on thin painted outdoor brackets"
+      ],
+      "answer": 1,
+      "explanation": "Impact cracks often hide inside resin layers invisible to the eye; dropped bonded wheels are never safe to run."
+    }
+  ]
+}

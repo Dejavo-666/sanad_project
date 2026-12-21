@@ -1,0 +1,199 @@
+{
+  "minutes": 14,
+  "recap": "You already learned core workshop hazards, matching protective gear, and how to distinguish mild steel, galvanised steel, stainless steel, and aluminium by safe clues. You can also name everyday profile shapes such as flat bar, angle iron, square hollow tube, and round pipe before planning any layout.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A metal cut cannot be pushed back together once it goes wrong, and a drilled hole off by even a little ruins the fit of a bracket or hinge. Good metalwork starts long before a saw or drill appears—it starts with accurate measuring tools, a single trusted reference edge, sharp layout lines, and remembering that every saw blade removes a narrow strip of metal.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Layout tools built for steel and aluminium",
+      "body": "Everyday metal layout uses four reliable tools. A steel rule reads cleanly right at the cut mark without a sliding end hook to introduce slack on short pieces. A locking tape measure covers long bars, gates, and diagonal checks; its slightly loose end hook is intentional because it shifts inward when pushed against a surface and outward when hooked over an edge to keep both readings equal.\n\nA combination square or engineer's try square transfers clean right angles across tube faces and checks cut ends for lean. A hardened steel scriber scratches a hair-thin bright line straight into bare steel or oxide scale, unlike a thick carpenter pencil whose blunt tip drifts across edges. For dark or oily metal, layout fluid or a fine paint marker makes the scribed line easy to read under bright bench lighting."
+    },
+    {
+      "type": "text",
+      "heading": "Checking a reference edge and drawing clean lines",
+      "body": "Never assume the factory end of a steel bar is straight or square. Mills shear lengths roughly, so start every layout by choosing one straight, clean side as your reference edge and marking it with a small chalk arrow. Measure and square every hole centre and cut line from that same reference edge whenever possible.\n\nWhen marking a square tube on all four sides, hold the stock of your square firmly against one face, scribe the top line, rotate the tube carefully to align the square precisely with the end of that line, and continue across each adjacent face until the line closes back on itself. A gap where the line meets shows a tilted square or twisted tube immediately.\n\nFor hole locations, scribe two crossing lines—like a neat plus mark—rather than placing a single dot that disappears once a punch or marker smudges."
+    },
+    {
+      "type": "text",
+      "heading": "Kerf allowance and stopping cumulative errors",
+      "body": "Every saw blade, shears pass, or abrasive disc turns a narrow ribbon of metal into dust or chips. That removed strip is called the kerf. If you mark a line and slice straight down the middle of it, your finished piece comes out shorter than intended. Instead, keep the cut strictly on the waste side of your scribed line, marking the unwanted side with a quick X so you never mix up which side to keep.\n\nWhen laying out several equal parts along one bar, avoid hopping from mark to mark end-to-end. A tiny error repeated on each mark multiplies across the whole bar. Instead, anchor your tape or rule once at the datum end and add each step cleanly from that fixed zero, or measure each piece separately after trimming the previous end square and accounting for the kerf."
+    },
+    {
+      "type": "order",
+      "heading": "Clean layout sequence on a metal bar",
+      "items": [
+        "Inspect the stock with gloves on, remove dirt or loose rust along the marking zone, and check whether the starting end is square.",
+        "Choose and mark one straight reference edge and one reference end (datum) to measure from consistently.",
+        "Read the required length clearly, scribe a crisp line using a square, and draw a small cross or waste mark on the offcut side.",
+        "Carry the line onto adjacent faces of hollow tube and re-check the final reading once before clamping or cutting."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a gloved hand pressing an unbranded steel combination square firmly against a bare square steel tube resting on a wooden bench, bright side daylight, no scribed digits visible.",
+            "alt": "Combination square held flat against a square steel tube on a bench."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Macro close view of a steel scriber tip drawing a thin shiny line along a metal square edge onto dull grey mild steel, light chalk waste mark beside the line, gloved fingers steadying the tool.",
+            "alt": "Hardened scriber scratching a fine layout line onto bare mild steel."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Measure multiple marks from a single fixed datum end to prevent errors from adding up.",
+        "Mark the waste side clearly with an X and leave the scribed line visible on the keeper piece.",
+        "Use a fine scriber or thin marker line and check squareness around all faces of hollow tube."
+      ],
+      "bad": [
+        "Moving the tape from mark to mark along a bar so small mistakes stack up steadily.",
+        "Drawing thick blunt chalk lines and guessing which edge of the line to follow.",
+        "Assuming a rough supplier-sheared bar end is perfectly square without testing it first."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How kerf affects a cut line",
+      "spec": {
+        "type": "section",
+        "direction": "left_to_right",
+        "layers": [
+          { "id": "keep", "label": "Keeper piece", "thickness": "thick" },
+          { "id": "line", "label": "Scribed layout line", "thickness": "thin" },
+          { "id": "kerf", "label": "Blade kerf width", "thickness": "thin" },
+          { "id": "waste", "label": "Waste offcut", "thickness": "medium" }
+        ],
+        "notes": {
+          "keep": "Retains its full target length untouched.",
+          "line": "Leave this fine mark visible right at the edge.",
+          "kerf": "Metal removed into chips during the cut.",
+          "waste": "Mark with an X so cuts always stay on this side."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Kerf",
+          "original": "Kerf",
+          "meaning": "The narrow strip of metal turned into chips or dust by the width of a saw blade or cutting disc."
+        },
+        {
+          "term": "Scriber",
+          "original": "Metal scriber",
+          "meaning": "A slim pen-like tool with a hardened tip used to scratch fine, lasting layout lines on metal."
+        },
+        {
+          "term": "Datum edge",
+          "original": "Reference / Datum edge",
+          "meaning": "The single straight, trusted edge or end chosen as the starting point for every measurement."
+        },
+        {
+          "term": "Cumulative error",
+          "original": "Cumulative error",
+          "meaning": "Small individual measuring mistakes that add together and grow larger along a row of marks."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Marking intersecting lines for a future hole",
+      "picture": {
+        "brief": "Overhead close view of two crisp intersecting scribed lines forming a neat cross on a clean flat steel bracket clamped to a dry workbench, an engineer square resting beside it, natural light.",
+        "alt": "Clean intersecting scribed lines marking a hole centre on a steel bracket."
+      },
+      "caption": "Crossed scribe lines stay visible and centred far better than a single blunt dot."
+    }
+  ],
+  "keyPoints": [
+    "Steel rules suit short precision work while tape measures cover long spans; a tape hook shifts slightly by design.",
+    "Never trust a raw mill-cut end as square—verify a reference edge and datum end first.",
+    "Leave the scribed line visible on the keeper piece and keep every cut on the marked waste side to allow for kerf.",
+    "Measure repeated marks from one fixed datum end so tiny errors do not stack up across a frame."
+  ],
+  "exercise": {
+    "title": "Practice datum layout on cardboard or scrap bar",
+    "steps": [
+      "Take a clean strip of stiff cardboard (or a clean, burr-free flat piece of scrap aluminium if wearing gloves) and lay it flat on a dry table.",
+      "Choose one straight edge as your datum edge, mark an arrow on it, and test both ends with a square to see which end sits truly square.",
+      "Mark three equal spaced intervals using a rule from the fixed datum end, then mark a fourth interval using the end-to-end hopping method on the back side.",
+      "Compare the two rows of marks visually, mark a clear waste X beside one line, and draw two neat crossing marks for a mock hole centre."
+    ],
+    "doneWhen": "You can explain why the datum row matches more accurately than hopping marks and where the blade kerf goes.",
+    "safety": [
+      "If using metal scrap instead of cardboard, wear gloves and check that all edges are smooth and safe to touch.",
+      "Keep sharp scriber tips capped or stored flat away from the edge of the table.",
+      "Do not cut or drill during this measuring-only exercise."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does the metal hook at the end of a tape measure slide slightly back and forth on its rivets?",
+      "options": [
+        "Constant rolling against the spring slowly wears down the rivets inside the case",
+        "It stops the tape blade from snapping back too hard against the plastic housing",
+        "It compensates for the thickness of the hook on inside pushes and outside pulls",
+        "It lets the user switch between reading metric centimetres and imperial inches"
+      ],
+      "answer": 2,
+      "explanation": "The hook travels by its own thickness so the zero mark stays accurate whether pushed against a wall or hooked over a bar end."
+    },
+    {
+      "id": "q2",
+      "question": "When laying out a cut line on a steel bar, where should the saw kerf fall?",
+      "options": [
+        "Directly along the centre of the thick chalk mark on both sides equally",
+        "Fully on the marked waste side beside the scribed line left on the keeper",
+        "Inside the keeper piece so the final bar ends up slightly shorter and tighter",
+        "Half inside the keeper piece and half across the reference edge corner"
+      ],
+      "answer": 1,
+      "explanation": "Keeping the kerf on the waste side ensures the keeper retains its full intended length without losing the width of the blade."
+    },
+    {
+      "id": "q3",
+      "question": "What problem occurs when you mark five equal brackets along one bar by shifting your rule from each new mark to the next?",
+      "options": [
+        "The scribed line fades too quickly on bare steel once the rule slides",
+        "The factory-cut mill end gradually loses its square angle between marks",
+        "Every small reading mistake compounds into a larger cumulative error at the end",
+        "The steel rule flexes downward under the weight of the hollow square tube"
+      ],
+      "answer": 2,
+      "explanation": "Measuring sequentially adds each tiny placement or thickness mistake to the next, whereas measuring from one datum keeps errors independent."
+    },
+    {
+      "id": "q4",
+      "question": "You wrap a square line around all four faces of a square hollow tube, but the final line misses its starting point. What does that show?",
+      "options": [
+        "Either the square slipped during marking or the tube surface is slightly twisted",
+        "The scriber tip was held at an angle too steep to scratch flat mild steel",
+        "Hollow box section always shrinks slightly along the side facing the floor",
+        "Two opposite sides of a square tube never share the same factory width"
+      ],
+      "answer": 0,
+      "explanation": "On a true straight tube with firm square seating, a line traced around four faces closes cleanly back on itself."
+    },
+    {
+      "id": "q5",
+      "question": "Why is marking a future hole centre with two crossed scribe lines better than a single felt-tip dot?",
+      "options": [
+        "Ink dots react chemically with bare mild steel and trigger rapid surface pitting",
+        "Crossing lines stay crisp and show the exact centre even after chalk rubs away",
+        "Felt marker tips bend the thin corner edge of soft aluminium angle stock",
+        "A single dot prevents a hardened centre punch from leaving a visible dent"
+      ],
+      "answer": 1,
+      "explanation": "A fine scribed cross remains sharp under oil or wiping and gives a precise target point for centre punching."
+    }
+  ]
+}

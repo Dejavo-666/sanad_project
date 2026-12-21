@@ -1,0 +1,208 @@
+{
+  "minutes": 15,
+  "recap": "You already learned how to measure from a fixed datum edge, allow for blade kerf, and clamp metal rigidly close to vise jaws with overhang support. With your layout line clear and protective gear fitted, the next foundation is choosing and understanding safe hand cutting tools.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Before any power saw enters a workshop, beginners need to understand the calm, quiet precision of hand cutting tools. A hacksaw slices solid bars and hollow tubes cleanly with far less heat, dust, and kickback risk than a fast disc, while aviation snips shear thin sheet metal without tearing jagged corners. Picking the right cutter and reading blade tooth pitch keeps work smooth, straight, and safe.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Matching hand cutters to stock shape and thickness",
+      "body": "Three hand cutters cover most household metalwork. A standard frame hacksaw cuts mild steel flat bar, angle iron, round rod, threaded rod, and hollow box section efficiently when the metal is firmly clamped. Choose a hacksaw whenever the part is too thick for scissors-style jaws or needs a straight square end.\n\nAviation tin snips handle thin flat sheet metal, flashing, ductwork, and metal strapping. Straight-cut snips track long straight lines cleanly, while left-curve and right-curve snips turn tight curves without buckling the sheet. Using ordinary household scissors bends the blades and tears rough razor edges.\n\nBolt cutters pinch apart soft steel wire, chain links, mesh, and light round rods. They crush ends into a pinched wedge rather than a flat square face, and they must never be forced against hardened padlocks, spring steel, or high-tensile wire where brittle jaw edges can chip and fly toward the eyes."
+    },
+    {
+      "type": "text",
+      "heading": "Blade direction, tooth pitch, and why blades bind",
+      "body": "A hacksaw cuts on the forward push stroke, not the pull stroke, so blade teeth must always point away from the handle toward the front nose of the frame. A loose or slack blade wanders sideways off the scribed line and twists until it snaps. Tightening the tension nut evenly until the blade rings softly when lightly tapped—without bending the steel frame—keeps cuts straight.\n\nTooth spacing matters just as much as tension. The classic rule is simple: keep at least several teeth touching the thickness of the metal at the same time. Coarse blades with fewer teeth clear thick solid bar quickly without clogging, while fine-toothed blades glide across thin-walled square tube, conduit, and sheet without snagging between teeth and stripping them off in a single jerk.\n\nBlades usually bind or snap for three reasons: pushing too hard instead of letting the teeth work steadily, rocking the frame sideways mid-cut, or pinching the kerf closed because a long bar end droops."
+    },
+    {
+      "type": "text",
+      "heading": "Safe posture, grip, and keeping hands clear",
+      "body": "Stand slightly sideways with feet apart for natural balance—one foot forward, one foot back—so your shoulder moves straight along the scribed line. Grip the rear handle firmly and guide the front frame nose lightly with your opposite hand while keeping fingers above the frame rail and far clear of the toothed edge.\n\nUse long, steady, unhurried strokes across the middle of the blade rather than short frantic sawing motions that overheat only a few teeth. Ease your downward weight slightly near the end of a cut so the blade does not burst through abruptly and slam knuckles against sharp metal or vise steel."
+    },
+    {
+      "type": "warning",
+      "body": "Wear safety glasses and sturdy work gloves when handling cut offcuts or tensioning a springy hacksaw blade—snapped blades recoil sharply. Never force bolt cutters across hardened steel rods or springs, and never reach beneath a falling offcut with your free hand to catch it."
+    },
+    {
+      "type": "order",
+      "heading": "Observing a safe hand hacksaw cut",
+      "items": [
+        "Verify the stock is clamped close to the vise jaws with the scribed waste mark clearly visible beside the jaw edge.",
+        "Check that the hacksaw blade teeth point forward away from the handle and that frame tension feels firm with no sideways wobble.",
+        "Start the groove gently on the waste side using light controlled forward strokes before leaning into steady full-length rhythm.",
+        "Support the offcut safely as the cut nears completion, lighten downward force, and leave sharp fresh ends for immediate deburring."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close side view of an adult gloved hand holding a metal hacksaw frame horizontally over a workbench, showing teeth clearly angled forward away from the rear handle, natural garage daylight.",
+            "alt": "Close view of hacksaw blade teeth pointing forward away from the handle."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view of an adult wearing safety glasses, cotton sleeves, and gloves standing balanced beside a heavy bench vise with a square steel tube clamped securely and hacksaw aligned on the outer waste mark.",
+            "alt": "Worker in safety glasses aligned for a balanced hacksaw cut at a vise."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Choose a fine-toothed blade for thin hollow tubing so several teeth always bridge the wall.",
+        "Keep smooth steady forward strokes along the full blade length and lift slightly on the return.",
+        "Back away with ease as the final thin strip separates so hands stay clear of sharp edges."
+      ],
+      "bad": [
+        "Forcing a coarse bar blade straight across thin sheet or tube walls until teeth strip away.",
+        "Sawing rapidly in short jerky motions with heavy sideways twisting to finish sooner.",
+        "Catching a falling cut offcut bare-handed before it touches the mat or concrete floor."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching cutter choice to metal form",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "stock", "label": "Identify stock form", "kind": "sensor" },
+          { "id": "thin", "label": "Thin sheet -> Tin snips", "kind": "part" },
+          { "id": "wire", "label": "Soft wire -> Bolt cutter", "kind": "part" },
+          { "id": "solid", "label": "Bars and tube -> Hacksaw", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "stock", "to": "thin", "kind": "mechanical" },
+          { "from": "stock", "to": "wire", "kind": "mechanical" },
+          { "from": "stock", "to": "solid", "kind": "mechanical" }
+        ],
+        "notes": {
+          "stock": "Check hardness, wall thickness, and clamping.",
+          "thin": "Straight or curved aviation snips avoid buckling.",
+          "wire": "Never pinch hardened steel or spring wire.",
+          "solid": "Match coarse or fine tooth pitch to thickness."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Tooth pitch",
+          "original": "Blade pitch (TPI)",
+          "meaning": "How closely spaced the saw teeth sit along the blade; finer pitch suits thinner metal walls."
+        },
+        {
+          "term": "Aviation snips",
+          "original": "Tin snips / Aviation snips",
+          "meaning": "Compound-leverage hand shears shaped for cutting thin flat sheet metal cleanly without tearing."
+        },
+        {
+          "term": "Push stroke",
+          "original": "Forward cutting stroke",
+          "meaning": "The outward motion away from the body where angled hacksaw teeth slice metal away."
+        },
+        {
+          "term": "Binding",
+          "original": "Blade binding",
+          "meaning": "Pinching or jamming of the blade inside the narrow cut groove, often from twisting or sagging stock."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Three common hand cutters for metalwork",
+      "picture": {
+        "brief": "Overhead flat lay on a clean dry wooden bench showing a metal frame hacksaw, straight aviation tin snips, and small forged bolt cutters arranged neatly beside gloves and safety glasses, daylight.",
+        "alt": "Hacksaw, aviation snips, and bolt cutters displayed on a workbench."
+      },
+      "caption": "Each hand cutter matches a specific stock shape and leaves a different finished edge."
+    }
+  ],
+  "keyPoints": [
+    "Hacksaws cut bars and tubes square, aviation snips slice thin sheet, and bolt cutters pinch only soft wire or light rod.",
+    "Mount hacksaw blades with teeth pointing forward away from the handle and tighten them cleanly to prevent wandering.",
+    "Choose tooth pitch so several teeth touch the metal wall together; fine teeth prevent snagging on thin hollow tube.",
+    "Work with balanced sideways footing, long steady push strokes, and eased force near the end of the cut."
+  ],
+  "exercise": {
+    "title": "Hand cutter matching and tooth-pitch notebook",
+    "steps": [
+      "Stay hands-off from sharp scrap and review five typical jobs on paper: soft wire mesh, thin flashing sheet, hollow square tube, solid flat bar, and hardened padlock shackle.",
+      "Assign the suitable hand cutter (or mark professional/specialist boundary) for each of the five jobs and write one sentence explaining why.",
+      "Sketch a simple side view of a hacksaw frame and draw angled arrow teeth pointing correctly toward the front nose.",
+      "List three checks you would perform before beginning any future hand cut—clamping, blade direction, tension, and protective gear."
+    ],
+    "doneWhen": "Your written sheet matches all five jobs correctly, flags hardened steel as unsafe for bolt cutters, and shows correct tooth direction.",
+    "safety": [
+      "Keep this as a paper planning and sketching exercise only; leave saws and snips stored safely.",
+      "Never place bare fingers along metal teeth or sheared sheet edges to test sharpness.",
+      "Flag any thick or hardened steel job for appropriate powered equipment under supervision."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which way should the teeth point when fitting a replacement blade into a standard hand hacksaw frame?",
+      "options": [
+        "Backward toward the grip so effort happens on the pull stroke",
+        "Forward away from the handle for clean push cutting",
+        "Alternating directions across each side to cut equally both ways",
+        "Angled sideways to widen the cut groove"
+      ],
+      "answer": 1,
+      "explanation": "Standard hacksaw frames are designed to push through metal cleanly; forward-facing teeth engage on the outward push stroke."
+    },
+    {
+      "id": "q2",
+      "question": "What happens when a coarse blade with widely spaced teeth is forced through thin-walled square hollow tube?",
+      "options": [
+        "Teeth polish the cut face and remove burrs inside",
+        "Tube walls tighten together and cool friction heat fast",
+        "Thin tube walls catch between teeth and snap them",
+        "The blade flexes upward to curve the square end gently"
+      ],
+      "answer": 2,
+      "explanation": "When fewer teeth touch the thin wall at once, the metal drops into the deep gullets between teeth, catching and breaking them."
+    },
+    {
+      "id": "q3",
+      "question": "Which hand cutter is unsafe to force across a hardened steel padlock shackle or spring coil?",
+      "options": [
+        "Bolt cutters, because jaws can chip and fly off",
+        "Fine hacksaws clamped inside a bench vise",
+        "Left-curve aviation snips held upright against a bench corner",
+        "Straight-cut tin snips squeezed slowly with both gloved hands"
+      ],
+      "answer": 0,
+      "explanation": "Hardened steel exceeds the jaw rating of bolt cutters, risking chipped steel flying at high speed toward the eyes and face."
+    },
+    {
+      "id": "q4",
+      "question": "Which habit most often causes a hand hacksaw blade to wander sideways off the scribed line and snap?",
+      "options": [
+        "Taking long calm push strokes after clamping close to the vise",
+        "Easing hand weight slightly as the final narrow web separates",
+        "Supporting both ends of a heavy bar on a matched stand",
+        "Slack blade tension paired with twisting the frame sideways"
+      ],
+      "answer": 3,
+      "explanation": "A slack blade twists out of alignment, binds tightly inside the groove, and snaps under side bending."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you ease downward force near the end of a hacksaw cut on a hollow steel bar?",
+      "options": [
+        "It keeps the tape measure hook anchored along the far factory edge",
+        "It stops sudden drop-through that pinches blades or knocks hands",
+        "It makes rough mill scale bond back along the outer corner seam",
+        "It lets bare fingers catch the falling offcut before reaching the floor"
+      ],
+      "answer": 1,
+      "explanation": "Lightening pressure at breakthrough keeps control, saves blade teeth, and prevents bruised knuckles or dropped steel."
+    }
+  ]
+}

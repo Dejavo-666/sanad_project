@@ -1,0 +1,197 @@
+{
+  "minutes": 12,
+  "recap": "You already learned core workshop hazards, protective gear, how to identify common metal families and profiles, and how to measure from a single datum edge. Before putting any tool to a scribed line, your next priority is securing the workpiece firmly so it cannot slip, spin, or fall.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A surprising number of metalwork injuries happen when a beginner tries to hold a small bracket steady with one hand while sawing, filing, or drilling with the other. Metal is smooth, heavy, and rigid—the instant a tooth catches or a drill bit grabs, hand strength vanishes and the workpiece becomes a spinning blade or falling weight. Safe workholding turns a shaky struggle into calm, predictable control.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why unrestrained metal moves dangerously",
+      "body": "Unlike soft wood that gives slightly under a tool, steel transfers cutting force abruptly. During hand sawing, an unclamped bar chatters, pinches the blade, and snaps teeth. During filing, vibration causes the file to skate across bare knuckles. During drilling, a loose flat plate catches on the spinning flutes and whirls around like a propeller before your finger leaves the trigger.\n\nHeavy overhangs create another hazard: once a long length of angle iron or tube is nearly sawn through, the unsupported free end drops abruptly, pinching the tool and throwing sharp steel straight toward shins and feet."
+    },
+    {
+      "type": "text",
+      "heading": "Choosing vises, clamps, and support stands",
+      "body": "A heavy bench vise bolted solidly to a sturdy bench is the foundation of hand metalwork. Place the cut or filed area close to the jaws so the metal does not flex and shriek like a tuning fork. Add soft jaw covers made of aluminium, copper, or hardwood scraps when holding finished paint, thin stainless, or soft aluminium so hard serrated steel jaws do not dent the face.\n\nG-clamps (C-clamps) and heavy forged F-clamps lock flat plates, angle iron, and hollow tubes directly to a bench edge or welding frame. Locking pliers grip thin sheet corners and awkward tabs temporarily during layout or tack setup, though they never substitute for a proper vise under heavy cutting or drilling force.\n\nFor long lengths overhanging a bench, place a height-matched sawhorse or roller support stand under the outer end—and support the keeper side independently so a finished drop piece falls safely onto a padded mat or stays held."
+    },
+    {
+      "type": "text",
+      "heading": "Stability checks before starting any task",
+      "body": "Good clamping includes checking the bench itself. A lightweight folding table wobbles under sawing strokes and tips easily when a long steel bar hangs out past its legs. Test the mounted piece firmly with a controlled sideways tug before picking up a tool. If it rocks, slips, or twists the bench, stop and add another clamp or lower the overhang.\n\nAlso check clearance directly below your work line so you do not saw through a bench corner, clamp handle, electrical cord, or hidden leg. Keep floor space free of rolling offcuts and keep clamps out of the path of moving elbows and handles."
+    },
+    {
+      "type": "warning",
+      "body": "Never hold small metal pieces by hand for drilling, cutting, or grinding—not even for a single quick hole. A grabbed bracket can break fingers or slash wrists in a fraction of a second. Always clamp the bench itself against tipping when supporting long, heavy profiles."
+    },
+    {
+      "type": "order",
+      "heading": "Four-step clamping check before touching a tool",
+      "items": [
+        "Confirm the workbench sits solidly on level ground and cannot slide or tip under sideways push.",
+        "Seat the workpiece flat against vise jaws or bench supports with the scribed mark close to the clamp zone.",
+        "Add support under any long overhang and verify soft jaw pads protect finished or soft aluminium surfaces.",
+        "Give the clamped stock a firm tug by hand, check tool clearance beneath the line, and confirm no cords sit in the cut zone."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a heavy steel bench vise mounted on a solid wooden workbench holding a square hollow steel tube close to the jaws with thin smooth aluminium jaw covers fitted, bright daylight.",
+            "alt": "Bench vise clamping a square steel tube close to soft jaw covers."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view of a long bare steel angle bar clamped to a sturdy workbench with two forged clamps and supported further along on an adjustable metal support stand over a dry concrete floor.",
+            "alt": "Long steel angle bar clamped and supported by an outer stand."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Clamp flat brackets tightly onto a scrap backing board with two clamps before any hole work.",
+        "Keep the work area close to the vise jaws to reduce chatter and tool binding.",
+        "Support both long ends on stable stands so severed pieces cannot drop violently."
+      ],
+      "bad": [
+        "Pinning a short steel strap down with one knee or bare palm while sawing.",
+        "Letting a long heavy steel tube cantilever far past a light bench with no support stand.",
+        "Tightening serrated jaws hard onto soft aluminium or finished painted rails without pads."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Balanced support for a long steel bar",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          { "id": "stand", "label": "Outer support stand", "shape": "box", "note": "Matches bench height under the free end." },
+          { "id": "bar", "label": "Clamped metal bar", "shape": "pipe", "note": "Rests flat across both supports." },
+          { "id": "clamp", "label": "Two-point clamp", "shape": "plate", "note": "Stops tipping, lifting, and twisting." },
+          { "id": "bench", "label": "Heavy fixed bench", "shape": "box", "note": "Absorbs cutting and filing push." }
+        ]
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Soft jaws",
+          "original": "Vise jaw caps / Soft jaws",
+          "meaning": "Smooth protective liners made of aluminium, copper, plastic, or wood fitted over serrated vise jaws."
+        },
+        {
+          "term": "Workholding",
+          "original": "Workholding",
+          "meaning": "Any vise, clamp, jig, or support system used to hold stock completely rigid and hands-free."
+        },
+        {
+          "term": "Chatter",
+          "original": "Vibration / Chatter",
+          "meaning": "Rapid rattling or vibration caused when stock projects too far from a clamp or sits loosely."
+        },
+        {
+          "term": "Two-point clamping",
+          "original": "Two-point clamping",
+          "meaning": "Using two spaced clamps or a vise jaw grip so a flat part cannot pivot around a single point."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Clamping flat stock flat against a bench",
+      "picture": {
+        "brief": "Overhead view of a small mild steel flat plate resting on a wooden scrap board and clamped on opposite corners with two forged steel clamps on a dry bench, safe space around the scribed cross.",
+        "alt": "Flat steel plate secured with two clamps over a wooden backing board."
+      },
+      "caption": "Two spaced clamps stop a flat plate from spinning if a bit or file catches."
+    }
+  ],
+  "keyPoints": [
+    "Never rely on hand strength to hold small metal parts during sawing, filing, or drilling—caught bits spin parts dangerously.",
+    "Seat the marked area close to bench vise jaws to stop chatter and blade snapping, adding soft jaws on soft or painted parts.",
+    "Use two spaced clamps on flat stock so it cannot pivot around one point like a hinge.",
+    "Always support long overhanging stock with a height-matched stand and test stability with a firm tug first."
+  ],
+  "exercise": {
+    "title": "Bench and clamp stability check (dry run)",
+    "steps": [
+      "Without plugging in any tool, inspect your table or bench for wobble, level feet, and safe weight support.",
+      "Clamp a harmless wooden batten or smooth burr-free scrap piece using a vise or two clamps so the end stays well supported.",
+      "Perform the firm sideways tug test and check whether the bench shifts, the piece pivots, or anything hangs in the path beneath the mark.",
+      "Record what extra clamp, soft jaw liner, or support stand you would need before holding long or smooth metal safely."
+    ],
+    "doneWhen": "You have tested a solid two-point hold, checked bench stability, and listed any missing support gear.",
+    "safety": [
+      "Use only light wooden battens or smooth safe scrap during this dry practice.",
+      "Never place fingers beneath clamped jaws while tightening.",
+      "Keep heavy steel bars off elevated edges where a shift could drop them onto feet."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does using only one clamp on a flat metal bracket remain unsafe during drilling?",
+      "options": [
+        "One clamp concentrates heat near the hole and softens mild steel fast",
+        "A caught bit can pivot the bracket around one clamp like a blade",
+        "One clamp lets soft aluminium jaw covers slide sideways off the vise",
+        "Single clamps bend flat steel upward before the drill tip contacts it"
+      ],
+      "answer": 1,
+      "explanation": "One clamp acts like a hinge pivot; two spaced clamps prevent rotation if a drill bit binds."
+    },
+    {
+      "id": "q2",
+      "question": "Why should you position your work area close to the jaws of a bench vise rather than far out on the bar?",
+      "options": [
+        "Keeping work close stops the need for eye protection when filing",
+        "Longer overhang lowers steel hardness and wears out blades faster",
+        "Short overhang stops vibration that snaps blades and skates files",
+        "Vise jaws grip securely only when equal steel hangs on both sides"
+      ],
+      "answer": 2,
+      "explanation": "Long unsupported overhangs flex and vibrate under tool force, ruining accuracy and risking snapped blades."
+    },
+    {
+      "id": "q3",
+      "question": "When is fitting soft jaw covers over serrated steel vise jaws the right choice?",
+      "options": [
+        "When gripping soft aluminium, stainless, or painted rails safely",
+        "When levelling a wobbling bench leg across an uneven concrete floor",
+        "When cooling freshly sawn mild steel pieces with cold tap water",
+        "When clamping thick rusty bars purely to boost jaw squeezing force"
+      ],
+      "answer": 0,
+      "explanation": "Soft covers protect finished or softer metals from being dented or scratched by hardened steel vise serrations."
+    },
+    {
+      "id": "q4",
+      "question": "What happens if you ignore supporting the long free end of a heavy steel angle hanging past a bench?",
+      "options": [
+        "The tape measure end hook locks tighter during final checking",
+        "The steel bar springs back toward the opposite bench side fast",
+        "Extra overhang weight anchors the bench and stops blade chatter",
+        "It drops at breakthrough, pinching tools and throwing sharp steel"
+      ],
+      "answer": 3,
+      "explanation": "Unsupported overhangs sag as material weakens, binding blades and dropping suddenly toward legs and feet."
+    },
+    {
+      "id": "q5",
+      "question": "Why should locking pliers not replace a bench vise during heavy cutting or drilling?",
+      "options": [
+        "They lose magnetic force when steel filings settle in the pivot",
+        "They are temporary holds lacking rigid mass to resist kickback",
+        "They leave oily marks that wipe scribed lines off dull steel bars",
+        "Their steel handles bend inward if clamped on hollow square tube"
+      ],
+      "answer": 1,
+      "explanation": "Locking pliers help position tabs or hold light edges briefly, but a bolted vise or paired bench clamps supply safe rigid resistance."
+    }
+  ]
+}

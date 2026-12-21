@@ -1,0 +1,208 @@
+{
+  "minutes": 14,
+  "recap": "You already learned core workshop hazards, protective gear, and how to hold workpieces solidly with vises, clamps, and support stands before touching any tool. Unlike quiet hand saws and files, powered cutting and grinding tools carry extreme rotational speed, so understanding their risks strictly by observation comes first.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Angle grinders and powered metal cut-off saws cause some of the most severe injuries in home workshops. Spinning abrasive discs turn far faster than any hand tool, throwing showers of glowing sparks, tearing through gloves or skin in an instant, and shattering violently when pinched or mishandled. This observation-only lesson maps the exact dangers, mandatory safety checks, and training boundary before you ever stand near a running tool.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why high-speed grinders and saws are uniquely dangerous",
+      "body": "Four hazards define high-speed abrasive tools. First is kickback: if a rotating edge pinches inside a sagging kerf or touches metal at the wrong zone, the tool leaps straight back toward the operator's face, chest, or leg before reflexes can react.\n\nSecond is disc shatter: thin bonded abrasive wheels are stiff and brittle against sideways bending, dropping onto concrete, moisture damage, or expired shelf life. A cracked disc flying apart sprays high-speed fragments in every direction.\n\nThird is flying debris and spark fires: bright hot steel sparks ricochet off walls and travel surprisingly far into dry rags, cardboard, grass, or fuel cans—sometimes smouldering unseen long after shutdown. Fourth is entanglement and ear damage: loose sleeves, drawstrings, hair, and cords get grabbed instantly, while loud high-pitched noise injures hearing rapidly."
+    },
+    {
+      "type": "text",
+      "heading": "Mandatory guard, handle, disc, and isolation rules",
+      "body": "From a safe distance with the tool unplugged, trained users check five non-negotiable items every single time. First, the solid metal guard stays firmly bolted in place angled between the spinning disc and the operator—never removed to reach a tight corner or fit an oversized wheel.\n\nSecond, the side auxiliary handle stays screwed in so both hands control sudden torque. Third, the disc matches the tool type, rated speed limit printed on the disc ring, and metal family, with zero chips, cracks, dampness, or expired date codes—and a ring check or careful visual check never uses a questionable wheel.\n\nFourth, the power cord and plug look intact with zero taped splices or dampness, and the switch starts cleanly without being jammed on. Fifth, power is disconnected completely before inspecting, fitting, or changing any wheel."
+    },
+    {
+      "type": "text",
+      "heading": "Why beginners need in-person supervised training",
+      "body": "Reading about kickback cannot teach how a grinder reacts in two hands or how to judge spark trajectory and body stance safely. Beginners should observe quietly from outside the spark line while a qualified tradesperson handles setup, clamping, guard positioning, and controlled technique—and seek formal hands-on instruction before using any powered grinder, chop saw, or reciprocating metal saw independently.\n\nIf you encounter an unguarded grinder, a cracked disc, a missing side handle, a frayed cord, or metal that might contain sealed tanks, gas lines, or hidden tension, step away and leave the equipment unplugged."
+    },
+    {
+      "type": "warning",
+      "body": "Observation only: never touch, test, or run an angle grinder or powered metal saw without direct supervision and proper training. Never remove a safety guard, never fit a wood-cutting toothed blade onto an angle grinder, and never operate near fuel, gas bottles, paint thinners, or dry brush."
+    },
+    {
+      "type": "diagram",
+      "heading": "High-speed tool safety boundary check",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "off", "label": "Tool unplugged", "kind": "source" },
+          { "id": "guard", "label": "Guard and handle", "kind": "control" },
+          { "id": "disc", "label": "Sound valid disc", "kind": "part" },
+          { "id": "zone", "label": "Clear spark zone", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "off", "to": "guard", "kind": "power" },
+          { "from": "guard", "to": "disc", "kind": "mechanical" },
+          { "from": "disc", "to": "zone", "kind": "signal" }
+        ],
+        "notes": {
+          "off": "Isolation comes before any visual inspection.",
+          "guard": "Both metal guard and side handle remain fitted.",
+          "disc": "No chips, cracks, dampness, or wrong speed.",
+          "zone": "No fuel, flammables, or unprotected bystanders."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep the metal guard, side handle, safety glasses, face shield, and ear protection together as a complete system.",
+        "Confirm power cords stay out of the spark line and flammables are removed far from the work bay.",
+        "Stop and tag out any machine with a missing guard, cracked disc, or damaged power cord."
+      ],
+      "bad": [
+        "Removing the metal guard temporarily to squeeze an oversized disc into a tight railing corner.",
+        "Fitting a toothed circular wood blade onto a high-speed grinder for faster metal or wood shaping.",
+        "Standing directly in the bright spark stream with bare eyes or synthetic clothing during demonstrations."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "What to observe from outside the danger zone",
+      "items": [
+        "Verify the area is free of fuel tins, rags, cardboard, gas cylinders, and dry vegetation well beyond the visible spark spray.",
+        "Confirm the metal protective guard and side auxiliary handle stay firmly fitted facing the right shield angle.",
+        "Check that the operator wears eye protection under a full face shield, ear protection, fitted natural sleeves, and closed boots.",
+        "Watch from well behind and to the side of the spark path while the workpiece remains firmly clamped with both ends supported."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close side view of an unplugged angle grinder resting motionless on a clean dry bench with its heavy metal guard and side auxiliary handle firmly installed and coiled cord unplugged beside it, daylight.",
+            "alt": "Unplugged angle grinder with metal guard and side handle fitted."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Wide safe-distance view of a cleared outdoor concrete workshop apron showing an adult observer standing far behind and clear of a clamped bench, safety cone and dry space marking the boundary, daylight.",
+            "alt": "Cleared safe boundary area around a clamped workbench viewed from afar."
+          }
+        }
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Kickback",
+          "original": "Kickback",
+          "meaning": "A violent sudden leap of a spinning saw or grinder straight toward the user when a wheel binds or pinches."
+        },
+        {
+          "term": "Guard",
+          "original": "Wheel guard",
+          "meaning": "The heavy bolted steel shield designed to catch shattered disc fragments and deflect sparks away from the body."
+        },
+        {
+          "term": "Disc expiry",
+          "original": "Wheel expiry date",
+          "meaning": "The shelf-life limit printed on a bonded abrasive wheel ring after which resin glue weakens dangerously."
+        },
+        {
+          "term": "Entanglement",
+          "original": "Entanglement hazard",
+          "meaning": "Loose fabric, hair, jewellery, or cords wrapping suddenly around a high-speed rotating shaft or disc."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Warning signs on a damaged abrasive wheel",
+      "picture": {
+        "brief": "Close overhead view on a dry dark wooden table of a cracked chipped abrasive wheel placed beside a dry cotton rag as a rejected sample, no power tool attached, bright daylight.",
+        "alt": "Rejected cracked abrasive wheel kept separate on a workbench."
+      },
+      "caption": "Any chipped, cracked, or damp abrasive disc belongs out of service permanently."
+    }
+  ],
+  "keyPoints": [
+    "High-speed grinders and saws carry severe kickback, disc shatter, flying spark, fire, hearing, and entanglement hazards.",
+    "The metal guard, side handle, intact valid disc, sound cord, and full PPE are non-negotiable safety requirements.",
+    "Never fit wood-cutting toothed blades on a grinder or remove a guard to reach tight corners.",
+    "This topic is strictly observation-only for beginners until trained in person by a qualified professional."
+  ],
+  "exercise": {
+    "title": "Observation-only grinder safety boundary sketch",
+    "steps": [
+      "Sit away from workshop tools and draw a simple top-down floor plan of a bench bay showing where a bystander stands safely.",
+      "Label four safety zones on your sketch: the clamped steel location, the bright spark direction, the cleared flammable-free perimeter, and the nearest fire extinguisher.",
+      "Write a short checklist of the five visual items a qualified instructor confirms from outside the machine before starting work.",
+      "Describe in three sentences why a beginner stays outside the work zone and watches first instead of practising alone."
+    ],
+    "doneWhen": "Your paper sketch marks all four safety zones clearly and your checklist explains every mandatory machine guard and boundary.",
+    "safety": [
+      "This is a paper-and-pencil observation exercise only; leave every power tool unplugged and completely untouched.",
+      "Never approach a spinning disc or inspect a mounted wheel closely.",
+      "Report missing guards, frayed cords, or damaged wheels straight to a supervisor or qualified technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must the bolted metal wheel guard stay installed on an angle grinder at all times?",
+      "options": [
+        "It helps cool the electric motor windings evenly during long outdoor runs",
+        "It catches shattered disc shards and directs sparks away from the body",
+        "It keeps lightweight aluminium frames pressed flat against wooden benches",
+        "It lowers noise enough that ear protection becomes optional outdoors"
+      ],
+      "answer": 1,
+      "explanation": "If a spinning wheel breaks or throws fragments, the heavy metal guard shields the operator's face, hands, and torso."
+    },
+    {
+      "id": "q2",
+      "question": "What happens when a thin abrasive disc pinches sideways inside a sagging steel slot?",
+      "options": [
+        "The disc glides cleanly onward and leaves a smooth bevelled chamfer edge",
+        "Motor speed drops quietly until the operator taps the rear release button",
+        "Severe kickback or violent wheel shatter sends sharp fragments flying out",
+        "The locking nut loosens softly so the wheel slips free without danger"
+      ],
+      "answer": 2,
+      "explanation": "Side forces and pinching overload brittle bonded abrasive wheels, triggering sudden kickback or catastrophic shattering."
+    },
+    {
+      "id": "q3",
+      "question": "Why do bonded abrasive discs carry an expiry date printed on their metal centre ring?",
+      "options": [
+        "Aging resin weakens over time, raising the chance of shattering at speed",
+        "Older discs rust slowly along the steel core and stain dark mild steel bars",
+        "Outdated abrasives turn magnetic and pull fine dust toward the side handle",
+        "Expired wheels fit only older power cords with narrow insulated plug pins"
+      ],
+      "answer": 0,
+      "explanation": "Organic bonding resin degrades with age and humidity, so expired abrasive discs can disintegrate under high rotational speed."
+    },
+    {
+      "id": "q4",
+      "question": "Which combination creates an immediate fire hazard in a grinder work area?",
+      "options": [
+        "Dry concrete flooring beside a solid bolted steel workbench away from doorways",
+        "Bright natural sunlight entering an open garage with closed metal tool trays",
+        "A damp cloth hanging neatly inside a separate sealed laundry cupboard room",
+        "Sparks travelling into cardboard, oily rags, fuel cans, or dry weeds nearby"
+      ],
+      "answer": 3,
+      "explanation": "Grinder sparks travel surprisingly far and ignite rags, cardboard, dry brush, or vapours—sometimes smouldering unseen."
+    },
+    {
+      "id": "q5",
+      "question": "Why must beginners never place a toothed wood-cutting blade onto a standard angle grinder?",
+      "options": [
+        "Wood blades turn backwards inside angle grinder gears and scratch paint coats",
+        "Extreme grinder speed causes aggressive uncontrolled grab and lethal kickback",
+        "Small steel mounting flanges bend flat wood teeth inward without slicing anything",
+        "Toothed discs drain tool batteries far faster than thin bonded abrasive wheels"
+      ],
+      "answer": 1,
+      "explanation": "Angle grinders spin far faster than circular saws and lack pivoting lower guards; toothed blades grab violently and cause severe injuries."
+    }
+  ]
+}

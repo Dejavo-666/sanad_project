@@ -1,0 +1,187 @@
+{
+  "minutes": 16,
+  "recap": "You already learned how stick, MIG, and TIG processes protect molten steel and why wind strips shielding gas away from solid-wire MIG beads. Now you can trace the wire-feed path inside a MIG machine and understand strict safety rules for chained compressed shielding gas cylinders.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A MIG welding machine looks much busier inside its hinged side door than a simple stick box: a rotating wire spool, tensioned drive rollers, a flexible gun hose, copper contact tips, and a tall pressurised cylinder strapped behind it. Understanding how wire and gas flow together—and why damaged cylinders or regulators are unforgiving—prepares you to read equipment safely from outside.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Following the wire-feed path and shielding gas nozzle",
+      "body": "Open the side cover of an unplugged MIG unit conceptually and six parts form one neat sequence. First sits the wire spool hub holding coiled steel, stainless, or aluminium wire kept clean and rust-free. Next sit the drive rollers—matched specifically to the wire shape (smooth V-grooves for solid steel, knurled grooves for soft flux-cored wire)—pushing wire smoothly forward under balanced spring tension.\n\nFrom there, wire travels through a slim guide tube called the torch liner inside the flexible umbilical cable, passes through the screwed copper contact tip (where electrical current transfers into the moving wire), and exits inside the outer brass or copper gas nozzle that focuses shielding gas evenly around the molten pool."
+    },
+    {
+      "type": "text",
+      "heading": "Solid wire with shielding gas versus self-shielded flux-cored wire",
+      "body": "Two wire families run inside similar-looking MIG machines, yet need different setups. Solid wire carries no internal chemicals, so it relies entirely on bottled shielding gas (commonly argon blends matched to the metal) flowing smoothly from the nozzle—making it clean and nearly slag-free indoors out of drafts.\n\nSelf-shielded flux-cored wire packs powdered mineral flux inside a hollow steel tube, burning its own protective gas and slag crust like a continuous stick rod. It handles breezy outdoor gate frames far better without carrying gas bottles, though it throws heavier spatter, produces thicker fumes, and typically needs opposite polarity and knurled drive rollers as listed on the spool carton."
+    },
+    {
+      "type": "text",
+      "heading": "Compressed shielding gas cylinders, caps, and regulator safety",
+      "body": "Compressed cylinders store gas under intense pressure even when gauges read low. Keep four safety habits absolute. First, chain every cylinder tightly upright to a solid wall bracket or proper wheeled trolley—never stand bottles free in walkways or lay them flat.\n\nSecond, screw the heavy steel valve protection cap onto cylinders whenever moved or disconnected from regulators. Third, keep regulator gauges and valves clean and oil-free, inspect hoses for cracks or brittle wear, and close the main cylinder valve fully when work stops. Fourth, suspect leaks are checked by trained staff using approved leak-detection solution—never open flames—and confined indoor rooms always need ventilation because displaced shielding gas pushes breathable oxygen quietly out of low corners."
+    },
+    {
+      "type": "warning",
+      "body": "Observation only: never open cylinder valves, adjust pressure regulators, thread wire through drive rollers, or pull MIG triggers without direct qualified supervision. Escaping inert shielding gas has no smell or colour and can suffocate people silently inside small closed garages or pits."
+    },
+    {
+      "type": "diagram",
+      "heading": "MIG wire and shielding gas path to the nozzle",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "spool", "label": "Wire spool hub" },
+          { "id": "rollers", "label": "Matched drive rollers" },
+          { "id": "liner", "label": "Torch cable liner" },
+          { "id": "tip", "label": "Copper contact tip" },
+          { "id": "nozzle", "label": "Shielding gas nozzle" }
+        ],
+        "notes": {
+          "spool": "Keep dry and clean to stop rust feeding in.",
+          "rollers": "Smooth groove for solid; knurled for flux core.",
+          "liner": "Kinked cables cause jerky wire jamming.",
+          "tip": "Transfers welding current to the sliding wire.",
+          "nozzle": "Channels protective gas around the arc zone."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep gas cylinders chained upright with valve caps fitted during transport or storage.",
+        "Match drive rollers, contact tips, and polarity strictly to the exact wire spool label.",
+        "Maintain steady open airflow so inert gas never pools unseen inside closed corners."
+      ],
+      "bad": [
+        "Wheeling a tall shielding bottle loose with an exposed regulator hanging on the side.",
+        "Running oily gloves over pressure fittings or hunting suspected leaks with a lighter.",
+        "Using solid bare wire outdoors in gusty courtyard wind without shielding or windbreaks."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Drive rollers",
+          "original": "Wire feed drive rollers",
+          "meaning": "Spring-tensioned grooved wheels inside the machine that push wire steadily down the liner."
+        },
+        {
+          "term": "Contact tip",
+          "original": "Copper contact tip",
+          "meaning": "The small replaceable copper nozzle that delivers current into the moving MIG wire."
+        },
+        {
+          "term": "Flux-cored wire",
+          "original": "FCAW self-shielded wire",
+          "meaning": "Tubular welding wire filled with flux powder so it shields itself without external gas bottles."
+        },
+        {
+          "term": "Asphyxiation hazard",
+          "original": "Oxygen displacement hazard",
+          "meaning": "Silent suffocation risk when odourless heavy shielding gas pushes breathable air out of tight spaces."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Internal wire spool and drive rollers viewed switched off",
+      "picture": {
+        "brief": "Close side view inside the open compartment of an unplugged MIG welding box showing a clean steel wire spool on its hub beside neat twin grooved drive rollers, dry spotless housing, natural daylight.",
+        "alt": "Unplugged MIG welder compartment showing wire spool and drive rollers."
+      },
+      "caption": "Balanced roller tension and clean dry wire keep feeding smooth without bird-nesting."
+    },
+    {
+      "type": "image",
+      "heading": "Exploded view of clean MIG nozzle and copper tip",
+      "picture": {
+        "brief": "Overhead close photo on a clean dark workbench showing a disconnected MIG gun neck beside its removed outer gas nozzle, brass diffuser, and slim copper contact tip, dry parts cleanly spaced, daylight.",
+        "alt": "MIG torch neck beside outer gas nozzle, diffuser, and copper contact tip."
+      },
+      "caption": "The contact tip feeds electrical current while the outer nozzle directs shielding gas evenly."
+    }
+  ],
+  "keyPoints": [
+    "MIG wire runs from spool through matched drive rollers, torch liner, and copper contact tip inside the shielding gas nozzle.",
+    "Solid wire requires calm indoor air and bottled shielding gas; self-shielded flux-cored wire runs outdoors without bottles but leaves slag.",
+    "Cylinders stay chained upright with valve caps fitted when moved, closed after use, and checked only with safe leak solution.",
+    "Odourless shielding gas can displace breathable oxygen inside small closed spaces—ventilation stays mandatory."
+  ],
+  "exercise": {
+    "title": "MIG feed path and cylinder safety sheet (paper only)",
+    "steps": [
+      "Draw the five-stage MIG feed path on paper from spool hub through drive rollers, liner, contact tip, and outer gas nozzle.",
+      "Beside your sketch, add a small comparison box separating solid filler spool (plus bottled gas) from self-shielded flux-cored filler on outdoor wind resistance and slag.",
+      "Write four cylinder safety rules covering upright chaining, valve caps, safe leak checking, and keeping tight rooms ventilated.",
+      "Note why a kinked gun cable interrupts steady filler feeding without touching any live equipment."
+    ],
+    "doneWhen": "Your drawing tracks every internal feed stage accurately and lists all four gas-cylinder safety habits.",
+    "safety": [
+      "Keep this strictly a paper exercise far from machines, hoses, valves, and compressed bottles.",
+      "Never open a cylinder valve, loosen a regulator, or test hoses yourself.",
+      "Step outside into fresh air straight away if a leaking gas cylinder hisses inside an enclosed room."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which small replaceable part inside the end of a MIG torch transfers electrical current into the moving wire?",
+      "options": [
+        "The outer steel wire spool brake hub inside the hinged side door",
+        "The screwed copper contact tip sitting inside the outer gas nozzle",
+        "The brass regulator pressure dial attached to the upright cylinder",
+        "The flexible coiled rubber outer sheath surrounding the power cable"
+      ],
+      "answer": 1,
+      "explanation": "Wire slides straight through the bore of the copper contact tip where current passes into it right behind the arc."
+    },
+    {
+      "id": "q2",
+      "question": "How does self-shielded flux-cored wire differ from solid bare wire in typical outdoor jobs?",
+      "options": [
+        "Solid wire requires zero voltage dial setting inside sheltered bays",
+        "Flux-cored wire runs cleanly without creating any smoke or slag crust",
+        "Flux-cored wire shields itself without gas bottles in light breezes",
+        "Solid wire pushes backward away from the rollers toward the gas valve"
+      ],
+      "answer": 2,
+      "explanation": "Flux powder inside the hollow wire generates protective gas and slag directly at the pool, tolerating outdoor breeze."
+    },
+    {
+      "id": "q3",
+      "question": "Why can a leaking shielding gas bottle pose a silent danger inside a small closed garage or pit?",
+      "options": [
+        "Odourless inert gas displaces breathable oxygen without giving warning",
+        "Thick rust mist turns floor concrete slippery under heavy leather boots",
+        "Compressed argon freezes steel hinges solid until latches snap cleanly",
+        "Leaking gas reverses polarity plugs mounted across front machine boxes"
+      ],
+      "answer": 0,
+      "explanation": "Most shielding gases have no smell or colour; pooling in tight spaces lowers oxygen dangerously."
+    },
+    {
+      "id": "q4",
+      "question": "What is the safest way for trained staff to inspect a suspected tiny hose leak on a gas regulator?",
+      "options": [
+        "Sweeping an open lighter flame quickly along brass fitting threads",
+        "Wrapping damp cotton rags loosely over the hissing steel nut collar",
+        "Turning the main cylinder valve wider open until the whistle stops",
+        "Applying approved leak-detection solution to watch for growing bubbles"
+      ],
+      "answer": 3,
+      "explanation": "Bubble solution locates leaks safely with zero ignition or high-pressure risk."
+    },
+    {
+      "id": "q5",
+      "question": "When must the heavy steel valve protection cap stay screwed firmly onto a shielding gas bottle?",
+      "options": [
+        "Only after outdoor paint finishes drying across the side trolley wheels",
+        "Whenever the bottle is stored disconnected or moved without a regulator",
+        "Only while pressure gauges stay fully open during active shop sessions",
+        "Never, because steel caps trap dust inside the inner bottle cylinder"
+      ],
+      "answer": 1,
+      "explanation": "A protective cap shields the vulnerable brass valve neck from shearing off if a bottle bumps or tips."
+    }
+  ]
+}

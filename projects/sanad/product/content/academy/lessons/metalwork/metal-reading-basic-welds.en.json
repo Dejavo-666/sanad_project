@@ -1,0 +1,192 @@
+{
+  "minutes": 14,
+  "recap": "You already learned the hazards surrounding every welding arc and how stick, MIG, and TIG processes melt metal and protect the molten pool. Now you can put that background to practical use by learning what a sound cooled weld looks like and which visible defects warn you to call a qualified professional.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "You do not need to strike an arc yourself to spot a bad weld holding up a gate hinge, shelf bracket, or courtyard railing. A careful visual check on cooled metal reveals surprisingly clear clues about whether the edges fused smoothly or merely stuck together like thick chewing gum on paint. Knowing what good and defective beads look like protects your home and helps you report exact faults to a certified welder.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What a steady, sound cooled weld looks like",
+      "body": "After metal has cooled completely and slag has been cleaned away by a tradesperson, a healthy weld bead tells a calm visual story. First, its width and height stay consistent along the joint rather than bulging wide in one spot and pinching narrow in the next.\n\nSecond, look closely at the toes—the outer edges where the weld meets the base metal. Good toes blend smoothly into both plates like a neat fillet of frosting with zero sharp overhanging lips or deep carved ditches.\n\nThird, surface ripples sit evenly spaced with clean continuous coverage from start to finish, free of shiny round lumps piled up on top or black soot craters at the ends. Remember, however, that even a neat-looking bead can still hide internal flaws invisible to the eye."
+    },
+    {
+      "type": "text",
+      "heading": "Six common visible weld defects to recognise",
+      "body": "Six everyday defects stand out clearly under bright raking light on cooled steel. Porosity looks like tiny pinholes or worm-like pits clustered on the bead, showing gas bubbles trapped inside by oil, rust, moisture, or wind blowing shielding gas away.\n\nUndercut forms a sunken groove melted along the side toe of the weld, thinning the parent metal right where bending stress concentrates most. Overlap (cold lap) looks like rounded metal spilling over the base surface without melting in—often leaving a faint dark crease underneath.\n\nHeavy spatter scatters stubborn round beads across surrounding steel, suggesting rough unstable setup. Irregular lumps and gaps show erratic travel speed or skipped fusion. Most serious of all are cracks—hairline zigzags running across or right down the middle of the bead or alongside the heat-affected edge, meaning structural failure may already be underway."
+    },
+    {
+      "type": "text",
+      "heading": "When a questionable weld needs qualified assessment",
+      "body": "Never conceal a cracked or undercut weld beneath heavy body filler, thick paint, or surface smoothing just to make a gate look tidy. Cosmetic cover-ups hide safety failures until a loaded bracket or stair rail breaks suddenly.\n\nTreat any visible crack, broken hinge weld, deep undercut, widespread pinholes, or bead pulling away along one plate edge as a stop sign. Keep heavy loads or people away from suspect railings, gates, shelves, or frames, photograph the cooled area clearly in bright light, and request inspection or certified repair by a qualified welder."
+    },
+    {
+      "type": "warning",
+      "body": "Check only fully cooled metal from a safe stance—steel retains burn-level heat long after colour fades. Any crack on a balcony guard, stair rail, trailer hitch, vehicle frame, or heavy sliding gate must be taken out of service straight away and handed to a certified tradesperson."
+    },
+    {
+      "type": "diagram",
+      "heading": "Cross-section view comparing good fusion and undercut",
+      "spec": {
+        "type": "compare",
+        "reason": "Smooth toes blend into the steel; undercut carves a weak groove beside the bead.",
+        "right": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            { "id": "rbead", "label": "Smooth convex bead", "thickness": "medium" },
+            { "id": "rfuse", "label": "Clean edge fusion", "thickness": "thin" },
+            { "id": "rbase", "label": "Intact base steel", "thickness": "thick" }
+          ]
+        },
+        "wrong": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            { "id": "wbead", "label": "Bulged uneven bead", "thickness": "thick" },
+            { "id": "wcut", "label": "Grooved undercut toe", "thickness": "thin" },
+            { "id": "wbase", "label": "Weakened thin steel", "thickness": "medium" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Even bead width and clean ripples tapering smoothly down onto both plates.",
+        "Zero pinholes, zero cracks, and minimal scattered spatter marks around the joint.",
+        "Clear close photographs of suspect cooled welds sent to a qualified welder before repair."
+      ],
+      "bad": [
+        "Painting thick gloss enamel over a hairline weld crack to hide the gap from view.",
+        "Assuming a tall heaped lump of weld metal always holds stronger than a smooth flat bead.",
+        "Relying on visual checks alone to approve pressure tanks, lifting eyes, or vehicle chassis."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Weld toe",
+          "original": "Weld toe",
+          "meaning": "The outer junction line where the molten weld metal meets the surface of the base steel."
+        },
+        {
+          "term": "Porosity",
+          "original": "Porosity",
+          "meaning": "Clusters of tiny gas pinholes trapped inside or across the surface of a cooled bead."
+        },
+        {
+          "term": "Undercut",
+          "original": "Undercut",
+          "meaning": "A melted-out groove along the weld toe that thins and weakens the parent steel."
+        },
+        {
+          "term": "Cold lap",
+          "original": "Overlap / Cold lap",
+          "meaning": "Spilled weld metal sitting atop base steel without true fusion underneath the edge."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Steady cooled bead compared with porous lumpy bead",
+      "picture": {
+        "brief": "Macro side-by-side close view of two cooled bare steel test plates on a dry wooden bench: upper plate shows one neat uniform rippled bead blended cleanly, lower plate shows uneven lumpy bead covered in tiny gas pinholes and dark spatter, daylight.",
+        "alt": "Clean uniform steel weld bead compared above a porous lumpy bead."
+      },
+      "caption": "Uniform smooth toes indicate steady fusion; lumps and pinholes warn of weak trapped faults."
+    },
+    {
+      "type": "image",
+      "heading": "Inspecting a cooled gate hinge weld under bright light",
+      "picture": {
+        "brief": "Close daytime photo of a painted outdoor steel gate hinge area showing a thin dark hairline crack running along one side of an old weld bead near slight orange rust staining, no hands touching the gate.",
+        "alt": "Hairline crack beside orange rust on an outdoor steel gate hinge joint."
+      },
+      "caption": "Hairline cracks beside hinge joints always require taking load off and consulting a professional."
+    }
+  ],
+  "keyPoints": [
+    "Healthy cooled beads show steady width, regular ripples, smooth blended toes, and clean surfaces without holes or cracks.",
+    "Porosity (pinholes), undercut (edge grooves), overlap (cold lap), heavy spatter, and cracks are key warning signs.",
+    "A hairline crack along any gate hinge, balcony rail, or load-bearing shelf means stopping use and calling a certified welder.",
+    "Never disguise suspect beads with thick paint or filler; neat appearance still cannot prove internal hidden strength."
+  ],
+  "exercise": {
+    "title": "Visual joint inspection notebook (cooled items only)",
+    "steps": [
+      "Pick three fully cooled, stationary metal joints already in place around home—such as a gate hinge, shelf bracket, or metal chair leg—and inspect them by sight only in good daylight.",
+      "Note for each joint whether the bead width looks steady or uneven, whether edges blend smoothly or overhang, and whether any pinholes, gaps, or cracks appear.",
+      "Photograph one clean-looking joint and one worn or suspicious joint (if present) squarely so a reviewer can see the seam clearly.",
+      "Write one sentence for each item stating either normal visual condition or immediate need for qualified professional inspection."
+    ],
+    "doneWhen": "You have clear notes and photos judging visible bead quality honestly without touching hot tools or coating over flaws.",
+    "safety": [
+      "Observe fully cooled painted or stationary household items only; leave power tools and active bays untouched.",
+      "Keep weight and people away from any loose gate, wobbly rail, or cracked bracket.",
+      "Do not scrape heavy rust or attempt paint touch-ups over suspected cracks."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which visual feature best describes a healthy weld toe on cooled mild steel?",
+      "options": [
+        "A steep shiny overhanging lip that sits loosely above the flat painted base edge",
+        "A smooth seamless transition where bead metal blends cleanly into base steel",
+        "A sharp narrow trench melted beside the bead deep into the parent corner wall",
+        "A thick dark crust of brittle black slag left permanently over the joint seam"
+      ],
+      "answer": 1,
+      "explanation": "Smooth toes show good fusion with no stress-concentrating groove or unmelted cold lap."
+    },
+    {
+      "id": "q2",
+      "question": "What does a cluster of tiny pinholes on top of a cooled bead tell an inspector?",
+      "options": [
+        "The painter forgot to apply anti-rust primer before the final gloss layer dried",
+        "Heavy rain fell across the bare mild steel plate earlier that same dry week",
+        "Porosity caused by trapped gas bubbles from contamination or lost shielding",
+        "Extra-strong deep fusion formed between thick hollow square tube wall edges"
+      ],
+      "answer": 2,
+      "explanation": "Porosity occurs when moisture, oil, rust, or wind lets gas bubbles trap inside the solidifying puddle."
+    },
+    {
+      "id": "q3",
+      "question": "Why is undercut along the edge of a weld bead considered a serious structural flaw?",
+      "options": [
+        "It carves away base steel right where bending stress concentrates the most",
+        "It prevents magnet tests from reading magnetic pull on plain steel brackets",
+        "It forces ordinary gloss paint to dry darker along the outer frame corners",
+        "It widens flat tube stock beyond standard hinge mounting bracket dimensions"
+      ],
+      "answer": 0,
+      "explanation": "Undercut reduces parent plate thickness along the toe, creating a notch where cracks easily start."
+    },
+    {
+      "id": "q4",
+      "question": "You spot a faint dark hairline crack running along a loaded stair handrail weld. What should you do?",
+      "options": [
+        "Cover it neatly with thick outdoor epoxy filler and gloss paint to seal out rain",
+        "Hang extra weight temporarily below the rail to verify whether the gap spreads",
+        "Wait until bright orange rust spreads evenly across the whole vertical stair post",
+        "Restrict access immediately and call a qualified welder to inspect the joint"
+      ],
+      "answer": 3,
+      "explanation": "Cracks on safety-critical handrails mean failure can occur suddenly; cover-ups hide lethal danger."
+    },
+    {
+      "id": "q5",
+      "question": "What does a careful visual check on a neat-looking steel bead still NOT guarantee?",
+      "options": [
+        "Whether any visible pinholes or heavy round spatter sit across the top face",
+        "Whether hidden internal lack of fusion or deep cracks exist below the surface",
+        "Whether thick paint chips are peeling loose along the outer edge of the frame",
+        "Whether the outer gate latch pin drops smoothly inside its matching catch ring"
+      ],
+      "answer": 1,
+      "explanation": "Visual checks reveal only surface flaws; critical load-bearing steel needs formal procedures and non-destructive inspection."
+    }
+  ]
+}

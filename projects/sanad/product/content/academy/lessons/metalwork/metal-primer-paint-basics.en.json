@@ -1,0 +1,203 @@
+{
+  "minutes": 14,
+  "recap": "You already learned how to clean loose rust and flaking paint manually using matched brushes, scrapers, dust containment, and protective gear while stopping for deep pitting or unknown old coatings. With clean bare metal revealed, you can now understand how degreasing, primer, and topcoat layers protect it reliably.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Brushing a shiny outdoor colour coat straight onto bare steel almost always ends in early peeling and orange bubbles beneath the paint film. Reliable metal protection works like a layered shield: degrease and dry first, bond with the right metal primer next, build thickness with an undercoat where specified, and finish with a weather-resistant topcoat matched to the exact metal.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why degreasing and thorough drying always come first",
+      "body": "Fresh steel from a supplier carries a thin preservative oil film to delay rust in storage, while touched gates hold skin oils, soap residue, cooking grease, and dust. Even microscopic oil prevents water-based or oil-based primers from gripping metal tightly, creating silent blisters weeks later.\n\nAlways wipe prepared surfaces cleanly using a lint-free cloth dampened with a mild compatible degreaser chosen from the paint label, working outdoors away from flames or sparks. Give wiped metal time to dry completely—and never paint cold sweating metal covered in early-morning dew or condensation, because trapped water breaks bond immediately."
+    },
+    {
+      "type": "text",
+      "heading": "The separate roles of primer, undercoat, and topcoat",
+      "body": "Each paint layer performs a distinct job and rarely replaces another. Metal primer bonds directly to bare steel or aluminium and carries rust-inhibiting pigments that slow corrosion at microscopic scratches. Bare mild steel takes an anti-corrosion metal primer; bare aluminium and smooth zinc galvanising need a dedicated etch or adhesion primer, because ordinary steel primer peels straight off slick non-ferrous surfaces.\n\nAn optional undercoat builds uniform body, fills fine sanding marks, and creates even background colour so topcoat coverage looks rich. The weather-resistant topcoat forms the tough outer shield resisting sunlight UV rays, rain, abrasion, and dirt—note that many primers chalk and fail outdoors when left uncovered by a topcoat."
+    },
+    {
+      "type": "text",
+      "heading": "Reading coating labels for safety, weather, and drying",
+      "body": "Treat the printed paint tin label and technical data sheet as your rulebook rather than guessing drying waits or mixing brands casually. Check five key items every time: exact metal compatibility, surface prep directions, recoat timing window (and humidity or temperature warnings), required ventilation and skin/respirator gear, and safe brush cleaning plus waste disposal.\n\nAlways paint outdoors or in strong cross-ventilation away from ignition sources, pilot lights, heaters, and parked cars, keeping lids sealed upright when paused and oily rags laid flat to dry outdoors so self-heating never starts a bin fire."
+    },
+    {
+      "type": "warning",
+      "body": "Coatings and degreasers can release flammable, irritating, or toxic vapours. Keep every open tin and solvent rag far from sparks, heaters, welding bays, and smoking areas. Never bunch solvent-soaked rags tightly inside closed plastic bags or bins—some oil-based coatings can self-heat and ignite."
+    },
+    {
+      "type": "diagram",
+      "heading": "Layered protective coating system on mild steel",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "top", "label": "Weather-resistant topcoat", "thickness": "medium" },
+          { "id": "under", "label": "Optional undercoat", "thickness": "thin" },
+          { "id": "prime", "label": "Metal-matched primer", "thickness": "thin" },
+          { "id": "steel", "label": "Clean dry bare steel", "thickness": "thick" }
+        ],
+        "notes": {
+          "top": "Blocks sunlight UV rays, rain, and wear.",
+          "under": "Evens colour and smooths minor marks.",
+          "prime": "Grips clean metal and slows rust creeping.",
+          "steel": "Mechanically prepped, degreased, and dry."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Degrease outdoors with clean cloths and let condensation vanish completely before priming.",
+        "Match primer directly to mild steel, galvanised zinc, or bare aluminium as listed on the label.",
+        "Follow exact recoat windows and keep solvent-damp rags spread flat outdoors away from bins."
+      ],
+      "bad": [
+        "Skipping primer and brushing shiny outdoor colour enamel straight over bare mild steel.",
+        "Coating damp morning-dew steel outdoors hoping bright noon sunshine dries water beneath.",
+        "Stuffing oil-soaked wiping rags into a sealed workshop bucket right beside wooden shelves."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Correct sequence for a durable simple metal finish",
+      "items": [
+        "Inspect the tin label for metal compatibility, ventilation, PPE, weather limits, and recoat guidance.",
+        "Degrease the cleaned dry metal with lint-free cloths in open air and confirm no dew, dust, or oil remains.",
+        "Apply thin even primer matched to that metal—paying extra care to sharp corners and seams—and wait as directed.",
+        "Follow with optional undercoat and weather-resistant topcoat within the label's recommended window, disposing of waste safely."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a gloved hand wiping a clean dry bare steel flat bar with a folded white lint-free cotton cloth outdoors on a dry wooden trestle, open unbranded tin lid closed nearby, daylight.",
+            "alt": "Gloved hand degreasing bare flat steel bar with a white cloth."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close daylight view of a painted mild steel strip showing three neat stepped bands side by side: dull bare metal, matte grey primer, and glossy petrol-blue topcoat on a clean bench.",
+            "alt": "Sample steel strip showing bare metal, primer band, and topcoat band."
+          }
+        }
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Degreasing",
+          "original": "Degreasing",
+          "meaning": "Removing invisible protective mill oils, skin grease, and residue so coatings bond tightly to metal."
+        },
+        {
+          "term": "Etch primer",
+          "original": "Etch / Adhesion primer",
+          "meaning": "A special bonding primer made to grip slick non-ferrous surfaces like aluminium and fresh zinc galvanising."
+        },
+        {
+          "term": "Recoat window",
+          "original": "Recoat window",
+          "meaning": "The manufacturer's stated timing interval when the next coat bonds best onto the previous layer."
+        },
+        {
+          "term": "UV resistance",
+          "original": "Ultraviolet resistance",
+          "meaning": "A topcoat's ability to endure harsh outdoor sunlight without fading, chalking, or cracking prematurely."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Why proper ventilation and safe rag storage matter",
+      "picture": {
+        "brief": "Medium view of a tidy open-air shaded courtyard painting trestle with paint brush, stir stick, sealed blank metal paint cans upright, and one cotton rag spread flat across concrete stone to dry safely, bright daylight.",
+        "alt": "Tidy outdoor painting setup with sealed cans and rag laid flat to dry."
+      },
+      "caption": "Open airflow prevents vapour buildup, and flat drying stops oily rags from self-heating."
+    }
+  ],
+  "keyPoints": [
+    "Always degrease and fully dry metal first—invisible oil and morning dew wreck adhesion beneath fresh coats.",
+    "Primer inhibits rust and grips metal; undercoat evens body; topcoat blocks UV sunlight and rain.",
+    "Mild steel, galvanised steel, and aluminium require different primers—check the tin label instead of guessing.",
+    "Spread solvent or oil-soaked rags flat outdoors away from ignition sources and keep bins sealed against self-heating fires."
+  ],
+  "exercise": {
+    "title": "Coating label reading and layer diagram (dry study)",
+    "steps": [
+      "Without opening any paint tin, read the printed instructions on one existing household metal paint or primer can (or check an online product sheet from a known hardware shop).",
+      "Write down five facts from that label: suitable metals, recommended surface prep, ventilation/PPE note, drying or recoat guidance, and cleanup rule.",
+      "Sketch a simple cross-section box showing bare metal, primer, undercoat, and topcoat, labelling the job of each layer.",
+      "Write one safety rule explaining how you would handle used oil-damp rags safely after a future coat."
+    ],
+    "doneWhen": "Your notes capture all five label checks accurately and clearly separate primer, undercoat, and topcoat jobs.",
+    "safety": [
+      "Keep all paint and solvent tins closed upright during this label-reading exercise.",
+      "Store chemical cans out of reach of children and well away from water heaters or sparks.",
+      "Work strictly in open airflow whenever coats are actually opened on future jobs."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does painting bare new steel straight from the supplier without degreasing often peel early?",
+      "options": [
+        "New factory steel stays slightly softer until sunlight warms its surface up",
+        "Thin mill preservative oil and fingerprints stop primer gripping tightly",
+        "Mill scale absorbs ordinary gloss pigments too deeply into solid walls",
+        "Bare grey surfaces need a thick coat of sand mixed underneath fresh primer"
+      ],
+      "answer": 1,
+      "explanation": "Protective storage oil and hand grease block adhesion so paint lifts away in sheets or blisters."
+    },
+    {
+      "id": "q2",
+      "question": "Which primer mistake commonly causes paint to peel cleanly off bare aluminium or smooth galvanised steel?",
+      "options": [
+        "Brushing topcoat steadily across vertical rails during calm shaded weather",
+        "Wiping clean grease marks away gently with a dry lint-free cotton rag first",
+        "Applying ordinary steel primer instead of a dedicated etch or adhesion primer",
+        "Allowing wet morning condensation to evaporate completely before coating starts"
+      ],
+      "answer": 2,
+      "explanation": "Slick zinc and aluminium surfaces shed standard steel primers; dedicated etch or adhesion primers bond properly."
+    },
+    {
+      "id": "q3",
+      "question": "Why shouldn't a standard metal primer be left outdoors permanently without a weather-resistant topcoat?",
+      "options": [
+        "Many primers lack UV resistance and chalk or admit water when uncovered",
+        "Exposed primer turns strongly magnetic and pulls iron filings toward gates",
+        "Sunlight shrinks dried primer violently until hollow square tubes buckle in",
+        "Primer only cures properly once coated underneath heavy dark rust scale"
+      ],
+      "answer": 0,
+      "explanation": "Primer protects against corrosion and bonds layers, while the topcoat provides sunlight UV and abrasion protection."
+    },
+    {
+      "id": "q4",
+      "question": "What is the safest way to handle cotton rags dampened with oil-based coatings or solvents after work?",
+      "options": [
+        "Stuff them tightly together inside a sealed plastic bag beside the bench",
+        "Tuck them neatly beneath wooden stairs inside a dry indoor broom cupboard",
+        "Stack them inside an open cardboard box directly under the workshop lights",
+        "Spread them flat outdoors away from ignition sources until completely dry"
+      ],
+      "answer": 3,
+      "explanation": "Bunched oily rags trap heat generated during drying and can self-ignite; flat outdoor drying dissipates heat safely."
+    },
+    {
+      "id": "q5",
+      "question": "Where should you always find exact humidity limits, ventilation rules, and recoat wait times for a metal paint?",
+      "options": [
+        "By guessing that all outdoor paints dry uniformly after brief warm breezes",
+        "On the manufacturer's printed tin label and technical data sheet",
+        "By smelling whether the sealed metal lid feels cool under morning shade",
+        "From leftover dried paint drips along the outer lip of an old workshop brush"
+      ],
+      "answer": 1,
+      "explanation": "Every coating formulation differs sharply; the tin label and data sheet state exact compatibility, recoat, and safety rules."
+    }
+  ]
+}

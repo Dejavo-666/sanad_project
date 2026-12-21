@@ -1,0 +1,205 @@
+{
+  "minutes": 12,
+  "recap": "",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Metal behaves very differently from wood or plastic. Even a quiet piece of steel sitting on a bench can slice skin along a freshly sheared edge, burn a hand minutes after it stops glowing, or hide heavy weight that crushes a foot when it shifts. Before you measure a bar, lift a sheet, or stand anywhere near workshop tools, the first skill is learning how metalworking injures people, which protective gear blocks each hazard, and which warning signs mean stopping straight away.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "The five everyday hazards in metalwork",
+      "body": "Most metalwork injuries come from five predictable sources rather than freak accidents. First are sharp edges and swarf. A freshly sawn tube, drilled hole, or stamped bracket leaves razor-thin metal fins called burrs and curled chips called swarf. Brushing them off with bare fingers drives splinters deep under the skin.\n\nSecond are flying fragments and sparks. Grinding, chiselling, hammering hard steel, and wire brushing throw tiny chips and hot embers straight toward the eyes and face. Ordinary eyeglasses leave the sides wide open and shatter easily.\n\nThird is noise and vibration. Steel rings sharply when hammered, sawn, or ground inside a small garage or walled courtyard. Repeated loud ringing wears down hearing permanently without causing pain while it happens.\n\nFourth are dust, oil mists, and fumes. Rust dust, peeling paint, cutting oils, and welding smoke irritate lungs and sometimes carry hidden toxins such as old lead coatings or zinc vapor from galvanised steel.\n\nFifth are heat, heavy loads, and fire. Hot metal looks identical to cold metal long after work ends, and glowing sparks can slip into rags, sawdust, cardboard, or cracked concrete corners and smoulder quietly into a fire later."
+    },
+    {
+      "type": "text",
+      "heading": "Matching protective gear to the actual task",
+      "body": "No single item protects you from everything, so treat personal protective equipment as a set matched to what is in front of you. For eye protection, close-fitting safety glasses with side shields are the baseline for handling stock, filing, and hand sawing. Whenever sparks, flying wire bristles, dust clouds, or chemical splashes are possible, add a full face shield over your safety glasses—a shield alone never replaces sealed eye protection underneath.\n\nFor hands, sturdy leather or cut-resistant gloves protect against sharp burrs, rust, and rough bar stock, while insulated leather gloves resist brief contact with warm parts. However, gloves create a fatal snag hazard around rotating drill bits, lathes, and spinning shafts; you remove gloves and rely on clamps whenever rotating machinery is running.\n\nFor hearing, ear plugs or earmuffs belong on your head before noisy hammering, cutting, or grinding begins. For feet, closed leather boots with reinforced toes protect against dropped flat bar and fallen clamps. For clothing, wear fitted cotton or natural-fibre sleeves and trousers with no loose cuffs, dangling drawstrings, necklaces, or rings. Synthetic fabrics melt against skin when hit by sparks, whereas cotton resists brief contact.\n\nFor breathing, a properly fitted particulate respirator helps against dry rust and sanding dust outdoors or in ventilated rooms, whereas fumes from coatings, solvents, or welding require specialised cartridges or source extraction."
+    },
+    {
+      "type": "warning",
+      "body": "Stop immediately and step back if you smell melting plastic, burning oil, or sweet metallic smoke, if a tool vibrates wildly or throws an unexpected shower of sparks near flammable material, or if an electrical cord feels warm, cracked, or damp. Work involving gas cylinders, high-speed cutting discs, mains wiring, old painted surfaces you cannot identify, or heavy overhead steel requires trained professionals or formal workshop supervision."
+    },
+    {
+      "type": "order",
+      "heading": "Quick pre-work safety walk before touching metal",
+      "items": [
+        "Clear rags, paint tins, cardboard, fuel cans, and dry weeds well away from your bench and floor area.",
+        "Check lighting, stable footing, dry floor surfaces, and where the nearest fire extinguisher and first-aid kit sit.",
+        "Put on eye protection, closed boots, fitted cotton clothing, and any hearing, dust, or hand protection suited to the task.",
+        "Confirm no bystanders, children, or pets are standing inside the work area before picking up stock or tools."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium view of a clean home garage workbench cleared of rags, cardboard boxes, and paint cans, dry concrete floor around the steel legs, bright natural daylight from an open doorway.",
+            "alt": "Cleared metalwork bench with dry concrete floor and no flammable clutter."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view on a wooden bench of safety glasses with side shields, ear defenders, leather work gloves, a particulate dust mask, and closed leather boots resting neatly on clean steel sheet.",
+            "alt": "Metalwork protective gear arranged on a clean bench before starting."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Wear safety glasses under a face shield whenever sparks, chips, or wire bristles may fly.",
+        "Brush metal shavings away with a hand brush and scoop while keeping bare hands off sharp edges.",
+        "Keep cotton work clothes fitted with hair tied back and all jewellery removed.",
+        "Test unknown metal temperature cautiously by holding the back of a hand nearby without touching it."
+      ],
+      "bad": [
+        "Relying on regular prescription spectacles as workshop eye protection.",
+        "Wearing loose synthetic hoodies, scarves, or dangling watch straps near tools.",
+        "Leaving oily rags, open thinners, or dry leaves beneath a cutting bench.",
+        "Grabbing a recently cut or welded bar directly because it stopped glowing."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How a metalwork hazard check flows",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "hazard", "label": "Spot the hazard", "kind": "sensor" },
+          { "id": "area", "label": "Clear the area", "kind": "control" },
+          { "id": "ppe", "label": "Match protective gear", "kind": "part" },
+          { "id": "boundary", "label": "Check skill limit", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "hazard", "to": "area", "kind": "signal" },
+          { "from": "area", "to": "ppe", "kind": "signal" },
+          { "from": "ppe", "to": "boundary", "kind": "signal" }
+        ],
+        "notes": {
+          "hazard": "Edges, sparks, noise, fumes, heat, and weight.",
+          "area": "Dry floor, good light, no fuel or bystanders.",
+          "ppe": "Protect eyes, ears, hands, feet, and lungs.",
+          "boundary": "Stop and call a pro for risky or licensed jobs."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Burr",
+          "original": "Burr",
+          "meaning": "A razor-sharp raised metal ridge or fin left along an edge after cutting, shearing, or drilling."
+        },
+        {
+          "term": "Swarf",
+          "original": "Swarf / Metal chips",
+          "meaning": "Sharp curled shavings or tiny filings produced when metal is sawn, filed, or drilled."
+        },
+        {
+          "term": "PPE",
+          "original": "Personal Protective Equipment",
+          "meaning": "Wearable barriers such as safety glasses, face shields, gloves, ear protection, boots, and respirators."
+        },
+        {
+          "term": "Stop sign",
+          "original": "Stop-work trigger",
+          "meaning": "Any hazard, damaged tool, strange smell, or lack of training that requires halting the job straight away."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Why cotton clothing matters around sparks",
+      "picture": {
+        "brief": "Side-by-side overhead close view on a clean workshop bench of an adult forearm in a snug cotton long sleeve beside loose dangling synthetic cords crossed out with red chalk line on slate tile, good daylight.",
+        "alt": "Fitted cotton sleeve compared beside loose cords on a workshop surface."
+      },
+      "caption": "Fitted natural fabric prevents snags and resists brief sparks better than synthetics."
+    }
+  ],
+  "keyPoints": [
+    "Sharp burrs, flying chips, loud ringing noise, dust or fumes, hidden heat, and fire are the core metalwork hazards.",
+    "Safety glasses with side shields are always the baseline; a face shield goes over them when sparks or dust fly.",
+    "Gloves protect against sharp stock but must come off near rotating drill bits or spinning shafts to prevent snagging.",
+    "Hot steel looks identical to cold steel, and synthetic clothing melts against skin when hit by sparks."
+  ],
+  "exercise": {
+    "title": "Plan a safe home metalwork corner",
+    "steps": [
+      "Choose a well-lit, ventilated spot on level ground—such as an open garage bay or shaded courtyard corner—and inspect it by sight only.",
+      "List every flammable item nearby such as cardboard, dry leaves, rags, paint tins, plastic fuel cans, or parked carpets.",
+      "Inspect whatever protective items you already own (glasses, gloves, ear protection, closed boots, cotton shirt) and note anything missing or damaged.",
+      "Write down the location of the nearest fire extinguisher, clean water tap, and main electrical shut-off before future work."
+    ],
+    "doneWhen": "You have a written hazard checklist, a clear PPE gap list, and a marked safe boundary for keeping others away.",
+    "safety": [
+      "Do not handle rusted scrap, power tools, or sharp offcuts during this visual planning walk.",
+      "Keep children and bystanders away from any storage area containing sharp steel or chemical tins.",
+      "Do not attempt old-paint removal or cutting until you know what coating is on the metal."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must you wear safety glasses underneath a full face shield during wire brushing or spark-producing work?",
+      "options": [
+        "Face shields cloud up too quickly without tinted lenses underneath",
+        "Safety glasses stop stray sparks melting the plastic shield edge",
+        "Glasses guard the eyes from chips bouncing up beneath the shield",
+        "Wearing both prevents loud metallic ringing noise in the ear canal"
+      ],
+      "answer": 2,
+      "explanation": "A face shield guards the wider face, but fragments and sparks can bounce upward or sideways underneath it; safety glasses seal the area around the eyes."
+    },
+    {
+      "id": "q2",
+      "question": "When is it safer to take your sturdy leather gloves off during metalwork?",
+      "options": [
+        "Near a spinning drill bit or shaft that can pull a glove in",
+        "When sweeping sharp metal chips off a bench with your palm",
+        "When carrying freshly sheared steel angle across a courtyard",
+        "When loosening rusted bolts on an outdoor gate with a spanner"
+      ],
+      "answer": 0,
+      "explanation": "Rotating parts can catch glove fabric and pull a hand straight into the bit or shaft; rely on clamps and keep bare hands clear when spinning tools run."
+    },
+    {
+      "id": "q3",
+      "question": "Why is fitted cotton clothing recommended over a loose polyester jacket in a metal workshop?",
+      "options": [
+        "Cotton blocks ultraviolet arc rays without leather jackets",
+        "Polyester absorbs dust and carries shock through seams",
+        "Loose sleeves improve airflow while filing",
+        "Loose synthetic sleeves can snag and melt onto skin"
+      ],
+      "answer": 3,
+      "explanation": "Fitted cotton resists brief spark contact without melting and removes loose fabric that could tangle with tools or stock."
+    },
+    {
+      "id": "q4",
+      "question": "A steel bar was cut and ground a few minutes ago and no longer glows red. What should you assume?",
+      "options": [
+        "It is safe to hold once metallic ringing stops",
+        "It can still burn skin because steel holds heat",
+        "Only painted corners stay warm while bare steel cools",
+        "Spraying cold water once cools the entire steel bar"
+      ],
+      "answer": 1,
+      "explanation": "Steel radiates little visible colour well below glowing red yet easily burns skin on contact; always test heat cautiously without touching or use pliers."
+    },
+    {
+      "id": "q5",
+      "question": "Which situation is a clear stop sign that requires halting work and getting professional advice?",
+      "options": [
+        "A flat file leaves fine shiny dust inside its grooves",
+        "A steel gate post shows dry orange dust after rain",
+        "Unknown old paint gives off sharp smoke and odours",
+        "A new tape measure hook shifts slightly on its rivets"
+      ],
+      "answer": 2,
+      "explanation": "Smoke or sharp odours from unknown coatings signal potentially hazardous fumes such as lead or chemical residues, so work must stop immediately."
+    }
+  ]
+}

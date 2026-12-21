@@ -1,0 +1,191 @@
+{
+  "minutes": 14,
+  "recap": "You already learned the main welding safety hazards—arc flash, electric shock, toxic fumes, spatter, and delayed fires—along with how to distinguish mild steel, stainless steel, galvanised steel, and aluminium safely. With those boundaries clear, you can now compare the three everyday welding processes conceptually.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "When you walk past fabrication shops, you hear three short names constantly: stick welding (MMA), MIG, and TIG. Each process melts base metal and protects that glowing molten puddle from oxygen in the air, yet they deliver filler metal and shielding in very different ways. Knowing how they compare helps you communicate accurately with professionals and understand what sits inside a welding bay.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How stick, MIG, and TIG supply filler and shield the pool",
+      "body": "Hot molten steel absorbs oxygen and nitrogen from ordinary air immediately, leaving brittle sponge-like welds full of holes. Every welding process solves that shielding problem differently.\n\nStick welding (shielded metal arc welding, MMA or SMAW) uses a replaceable metal rod coated in baked mineral flux. As the arc melts the rod into the joint, the burning flux generates a protective gas cloud plus a crust of glassy slag that floats over the cooling bead and must be chipped off afterwards.\n\nMIG welding (gas metal arc welding, GMAW) feeds a continuous thin wire electrode automatically from a spool through a flexible hose to the trigger gun. Shielding gas—supplied from a chained upright cylinder—flows around the wire tip to shield the weld with little or no slag crust. A variant called flux-cored wire places protective flux inside a hollow wire for breezy outdoor sites.\n\nTIG welding (gas tungsten arc welding, GTAW) creates the arc using a non-melting tungsten tip while the operator feeds a separate bare filler rod with the opposite hand under an inert gas stream, producing exceptionally clean, controlled beads."
+    },
+    {
+      "type": "text",
+      "heading": "Where each process fits in real fabrication work",
+      "body": "No single machine wins every job. Stick welding shines outdoors in light breezes on thicker mild steel frames, heavy gates, farm repairs, and slightly rusty surfaces where bottled shielding gas would blow away instantly. Its equipment stays rugged and portable, though it leaves spatter and slag to clean.\n\nMIG welding excels in sheltered garages and shops for fast, repetitive fabrication on thin sheet metal, square hollow gates, shelving frames, and auto body panels—assuming the base metal sits clean and wind stays blocked so shielding gas covers the puddle.\n\nTIG welding suits thin stainless steel handrails, aluminium tanks, clean food-grade tubing, and neat visible architectural joints where precision and zero spatter justify slower travel speed and intensive operator skill."
+    },
+    {
+      "type": "text",
+      "heading": "Visible parts inside a welding bay (look, do not touch)",
+      "body": "Standing behind the protective curtain line with machines switched off, you can spot the basic layout of every bay. All three processes connect a power unit, a sturdy earth return clamp attached straight to bare clean workpiece steel, and a shielded lead feeding the electrode holder or torch.\n\nMIG and TIG bays add upright gas cylinders chained firmly to a wall or trolley, paired with pressure regulators and flow gauges. Notice also the steel bench surface, dry insulated cable jackets, cooling fan vents kept free of dust, and nearby chipping hammer, wire brush, and fire extinguisher."
+    },
+    {
+      "type": "warning",
+      "body": "Observation only: never touch electrode holders, MIG gun triggers, tungsten torches, gas cylinder valves, or energised machine controls without direct qualified supervision. Chained compressed gas cylinders store high pressure and can rocket across a room if knocked over with a damaged valve."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Match stick welding to sheltered or breezy outdoor steel repairs on thicker sections.",
+        "Keep MIG work clean and wind-free so shielding gas protects the molten pool evenly.",
+        "Reserve precision TIG stainless or aluminium work for trained, skilled specialists."
+      ],
+      "bad": [
+        "Using solid-wire MIG outdoors in gusty wind expecting clean strong welds without windbreaks.",
+        "Leaving shielding gas cylinders standing loose in the middle of a walkway unchained.",
+        "Assuming every welding method works identically on thin sheet, cast iron, and aluminium."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How the three welding processes shield molten metal",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "pool", "label": "Molten weld pool", "kind": "source" },
+          { "id": "stick", "label": "Stick: flux coating + slag", "kind": "part" },
+          { "id": "mig", "label": "MIG: spooled wire + gas", "kind": "part" },
+          { "id": "tig", "label": "TIG: tungsten + separate rod", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "pool", "to": "stick", "kind": "signal" },
+          { "from": "pool", "to": "mig", "kind": "air" },
+          { "from": "pool", "to": "tig", "kind": "air" }
+        ],
+        "notes": {
+          "pool": "Must be protected from open air while liquid.",
+          "stick": "Tolerates breeze outdoors; leaves slag to chip.",
+          "mig": "Fast indoors; sensitive to wind blowing gas off.",
+          "tig": "Very clean control on thin stainless or aluminium."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Slag",
+          "original": "Weld slag",
+          "meaning": "The brittle glassy crust formed over a stick or flux-cored bead by burned flux protecting cooling metal."
+        },
+        {
+          "term": "Shielding gas",
+          "original": "Shielding gas",
+          "meaning": "An inert or active gas stream blown over the molten pool in MIG and TIG work to block outside air."
+        },
+        {
+          "term": "MMA / Stick",
+          "original": "Manual Metal Arc (Stick)",
+          "meaning": "Arc welding using a consumable flux-coated rod gripped in an insulated holder."
+        },
+        {
+          "term": "Earth clamp",
+          "original": "Work / Earth return clamp",
+          "meaning": "The heavy copper-jawed clamp attached to clean bare steel to complete the welding current path."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Stick, MIG, and TIG torches shown switched off",
+      "picture": {
+        "brief": "Overhead flat lay on a clean dry wooden workbench showing three disconnected torches resting side by side: a stick electrode holder with coated rod nearby, a curved MIG gun nozzle, and a slim TIG torch with ceramic cup, bright daylight.",
+        "alt": "Disconnected stick holder, MIG gun, and TIG torch arranged side by side."
+      },
+      "caption": "Each torch shape reflects how filler metal and shielding reach the molten joint."
+    },
+    {
+      "type": "image",
+      "heading": "Chained upright shielding gas cylinder",
+      "picture": {
+        "brief": "Medium view of an upright plain steel gas cylinder chained tightly inside a sturdy wheeled workshop trolley corner against a concrete wall, dry floor, brass regulator closed and calm daylight.",
+        "alt": "Upright shielding gas cylinder chained securely to a trolley corner."
+      },
+      "caption": "Compressed gas cylinders stay upright and chained at all times, even when empty."
+    }
+  ],
+  "keyPoints": [
+    "Every welding process shields molten metal from air; stick uses flux coating, MIG uses spooled wire plus gas, and TIG uses tungsten plus separate rod.",
+    "Stick suits outdoor heavier steel in breeze; MIG suits sheltered shops and thin square tube; TIG delivers ultra-clean stainless and aluminium joints.",
+    "Flux-cored wire runs inside sheltered or windy bays without external gas tanks but leaves slag behind.",
+    "Never touch live holders, guns, torches, or unchained compressed gas cylinders without qualified supervision."
+  ],
+  "exercise": {
+    "title": "Process selection comparison table (viewing only)",
+    "steps": [
+      "Draw a simple three-column table on paper headed Stick (MMA), MIG, and TIG.",
+      "Fill in four rows beneath each heading: how filler enters, how the molten pool stays shielded, wind tolerance, and one typical job.",
+      "Add one note below explaining which job belongs to each process: a breezy outdoor farm gate frame, a sheltered steel shelf rack, and a neat stainless kitchen rail.",
+      "Record the exact safety reason gas cylinders remain chained upright even when empty."
+    ],
+    "doneWhen": "Your paper chart separates all three processes cleanly and names accurate shielding and cylinder safety facts.",
+    "safety": [
+      "Keep this strictly a notebook exercise far from active equipment, cables, and gas bottles.",
+      "Never touch valves, regulators, triggers, or electrode jaws in a workshop bay.",
+      "Leave gas leak checks and equipment hookups strictly to trained professionals."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does every arc welding process need either flux coating or shielding gas around the molten pool?",
+      "options": [
+        "Open air weakens the electrical switch inside the wall distribution panel quickly",
+        "Liquid steel absorbs air gases, leaving brittle porous holes inside the joint",
+        "Shielding gas cools the steel bar immediately so bare hands lift it sooner",
+        "Flux layers polish mild steel bright enough to skip primer before rain exposure"
+      ],
+      "answer": 1,
+      "explanation": "Unprotected molten steel reacts with oxygen and nitrogen in air, creating porosity and weak brittle welds."
+    },
+    {
+      "id": "q2",
+      "question": "Which process generally handles thick outdoor gate repairs in light breeze without blowing away shielding gas?",
+      "options": [
+        "Solid-wire MIG using a small bottle positioned along an open courtyard edge",
+        "Bare TIG torch work relying on low gas flow beside an open garage roller door",
+        "Stick welding (MMA) with a flux-coated consumable rod producing its own shield",
+        "Standard bright oxy-heating tips without any protective screen or cylinder strap"
+      ],
+      "answer": 2,
+      "explanation": "Stick rods generate gas and slag right at the arc, resisting light outdoor wind far better than bottle-fed gas shrouds."
+    },
+    {
+      "id": "q3",
+      "question": "How does TIG welding deliver filler metal differently from standard MIG welding?",
+      "options": [
+        "TIG uses a non-melting tungsten tip and a separate hand-fed filler rod",
+        "MIG feeds bare tungsten coils steadily through a heavy brass spring nozzle",
+        "TIG pushes flux-coated rods forward automatically using electric drive rollers",
+        "MIG melts two separate bare steel bars purely by rubbing them rapidly together"
+      ],
+      "answer": 0,
+      "explanation": "Unlike MIG's self-feeding wire spool, TIG holds a separate tungsten arc tip while feeding filler rod by hand."
+    },
+    {
+      "id": "q4",
+      "question": "Why must compressed shielding gas cylinders remain chained upright even when thought to be nearly empty?",
+      "options": [
+        "Horizontal cylinders absorb workshop humidity straight into heavy steel walls",
+        "Upright chains keep pressure gauges aligned straight with the nearest wall lamp",
+        "Empty cylinders rust immediately from bottom up unless lifted off cold concrete",
+        "A tipped bottle can snap its valve and launch like a violent high-speed projectile"
+      ],
+      "answer": 3,
+      "explanation": "Even residual cylinder pressure carries tremendous force; shearing the valve off releases thrust violently."
+    },
+    {
+      "id": "q5",
+      "question": "Why does solid-wire MIG welding lose bead quality rapidly when used inside a windy driveway?",
+      "options": [
+        "Cool wind hardens the soft copper contact tip until wire stops sliding forward",
+        "Moving air blows shielding gas away, letting outside oxygen contaminate the pool",
+        "Outdoor gusts pull the heavy earth clamp loose off the clean steel plate edge",
+        "Sunlight fades the tinted plastic screen on the dark auto-darkening helmet fast"
+      ],
+      "answer": 1,
+      "explanation": "Gas-shielded MIG needs calm air around the nozzle; wind strips the protective gas envelope and causes porosity."
+    }
+  ]
+}

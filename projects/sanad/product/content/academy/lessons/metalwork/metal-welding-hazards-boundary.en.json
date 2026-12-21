@@ -1,0 +1,191 @@
+{
+  "minutes": 15,
+  "recap": "You already learned the five everyday metalwork hazards, matched personal protective equipment, and clear stop signs that require calling a professional. Welding combines bright optical radiation, molten metal, toxic fumes, electrical shock, and delayed fires, so strict boundaries come first.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Welding joins solid metal by melting edges together using extreme electrical or flame heat. Because it looks dramatic yet compact inside a small bay, beginners sometimes underestimate how quietly it injures eyes, lungs, skin, and nearby buildings. This observation-only lesson introduces every major welding hazard, special fume traps such as galvanised steel and closed tanks, and where formal certification or licensed work begins.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Five life-safety hazards surrounding every welding arc",
+      "body": "First is arc radiation. A welding arc emits intense ultraviolet and infrared light—even glancing at it unprotected for a brief instant causes severe painful eye burns called arc flash (feeling like hot sand inside the eyelids hours later) and sunburn-like skin burns through thin shirts. Bystanders need tinted curtains or solid walls blocking the glow.\n\nSecond is electric shock. Arc welders supply live current across an open circuit to create the arc. Standing on damp concrete, wearing sweat-soaked gloves, or touching damaged cable leads exposes the body to dangerous shock paths.\n\nThird is molten spatter and hot slag. Tiny white-hot droplets bounce into shoes, cuffs, ears, and clothing seams, while chipped glassy slag flakes toward unprotected eyes. Fourth is delayed fire: sparks settle behind wooden panels, inside wall gaps, or onto dry cardboard and smoulder unseen until flames erupt later.\n\nFifth is welding fume. Invisible gases and ultra-fine metal particles rise straight from the molten pool into the breathing zone, irritating airways immediately and harming lungs over time without open ventilation or source extraction."
+    },
+    {
+      "type": "text",
+      "heading": "Special fume and explosion traps you must never disturb",
+      "body": "Not every steel piece behaves safely under intense heat. Galvanised steel is coated in zinc; melting it releases dense whitish zinc-oxide fumes capable of causing acute flu-like poisoning known as metal fume fever alongside long-term lung harm. Painted, plated, or oil-soaked scrap releases unpredictable toxic gases—old coatings may hold lead or harsh chemicals.\n\nEven deadlier are closed or previously filled containers: old fuel drums, paint tins, propane bottles, hydraulic cylinders, and sealed hollow pipes. Residual vapour inside expands or explodes violently the instant heat touches the outer wall, even if the drum looked empty years earlier. Heating sealed hollow steel can also trap expanding air and burst hot droplets outward."
+    },
+    {
+      "type": "text",
+      "heading": "Formal training, permits, and certified welding boundaries",
+      "body": "Hobby practice never replaces qualified workmanship on safety-critical steel. Building frames, roof trusses, vehicle chassis rails, trailers, tow bars, balcony guards, stair handrails, lifting hooks, fuel tanks, boilers, and pressure piping can kill people if a hidden weld fails. Those jobs demand certified welders, formal procedures, inspection, and often engineering sign-off.\n\nEven light home welding belongs strictly in trained hands wearing proper auto-darkening or shaded helmets rated for the exact process, flame-resistant leather gloves and aprons, closed leather boots, and active fire-watch habits. If you encounter cracked gate hinges carrying heavy overhead weight, corroded structural posts, or pressurised lines, stop and call a certified professional."
+    },
+    {
+      "type": "warning",
+      "body": "Observation only: never strike an arc, stand without an approved welding screen or helmet near live work, touch galvanised or painted metal with heat, or go near fuel drums and sealed tanks with any spark source. Structural, vehicle, pressure, and overhead jobs always require licensed certified tradespeople."
+    },
+    {
+      "type": "diagram",
+      "heading": "Five core hazards radiating from a welding bay",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "arc", "label": "Welding arc zone", "kind": "source" },
+          { "id": "light", "label": "UV light -> Eye burns", "kind": "sensor" },
+          { "id": "fume", "label": "Fumes -> Lung harm", "kind": "sensor" },
+          { "id": "fire", "label": "Spatter -> Delayed fire", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "arc", "to": "light", "kind": "signal" },
+          { "from": "arc", "to": "fume", "kind": "air" },
+          { "from": "arc", "to": "fire", "kind": "power" }
+        ],
+        "notes": {
+          "arc": "Also carries shock hazard on damp floors.",
+          "light": "Screens and helmets shield everyone nearby.",
+          "fume": "Zinc and old paint fumes require pro extraction.",
+          "fire": "Fire watch continues long after work stops."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Block welding light completely behind proper tinted screens so passers-by stay safe.",
+        "Keep dry concrete floors, sound insulated cables, and dry leather gear between body and current.",
+        "Refer vehicles, balcony guards, lifting gear, and closed drums strictly to certified professionals."
+      ],
+      "bad": [
+        "Glancing away briefly or squinting with ordinary sunglasses near a live welding flash.",
+        "Working in damp boots on wet garage stone with cracked lead cables resting in puddles.",
+        "Approaching old oil drums or sealed hollow containers with hot spark sources."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Arc flash",
+          "original": "Arc flash / Welder's flash",
+          "meaning": "Painful ultraviolet eye burn caused by brief unprotected exposure to welding arc light."
+        },
+        {
+          "term": "Metal fume fever",
+          "original": "Metal fume fever",
+          "meaning": "Acute illness with chills and fever triggered by inhaling zinc or heated coating fumes."
+        },
+        {
+          "term": "Hot work",
+          "original": "Hot work",
+          "meaning": "Any activity producing arcs, flames, intense heat, or sparks that can ignite nearby materials."
+        },
+        {
+          "term": "Certified welder",
+          "original": "Coded / Certified welder",
+          "meaning": "A tradesperson formally tested and approved to join structural, vehicle, or pressurised metalwork safely."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Shielded welding bay boundary viewed safely",
+      "picture": {
+        "brief": "Wide view of an empty quiet metal workshop bay showing a dark green translucent protective welding curtain surrounding a bare steel table, dry concrete floor, and a red fire extinguisher mounted on the wall, daylight, machine switched off.",
+        "alt": "Empty welding bay enclosed by protective curtains and a wall fire extinguisher."
+      },
+      "caption": "Proper screens, dry floors, and nearby extinguishers separate hot work from bystanders."
+    },
+    {
+      "type": "image",
+      "heading": "Complete welding protective outfit laid out",
+      "picture": {
+        "brief": "Overhead flat lay on a dry wooden bench showing an unbranded dark auto-darkening welding helmet, long cuffed leather welding gloves, a split-leather apron, safety glasses, and closed leather boots, bright natural light.",
+        "alt": "Welding helmet, leather gloves, apron, safety glasses, and closed boots on a bench."
+      },
+      "caption": "Ordinary sunglasses and thin cotton shirts never protect against arc light and molten droplets."
+    }
+  ],
+  "keyPoints": [
+    "Welding exposes operators and bystanders to arc-flash eye burns, electric shock, toxic fumes, molten spatter, and delayed fires.",
+    "Zinc coatings on galvanised steel and unknown old paints generate hazardous fumes requiring professional controls.",
+    "Old fuel drums, paint tins, and closed hollow containers risk violent explosions under any heat source.",
+    "Structural steel, trailers, railings, pressure lines, and overhead supports strictly belong to certified professionals."
+  ],
+  "exercise": {
+    "title": "Hot-work hazard boundary chart (viewing only)",
+    "steps": [
+      "Sit in a calm room away from workshop gear and review the five arc-work hazards described above.",
+      "Make a two-column sheet listing each hazard on the left and the exact protective control or bystander distance rule on the right.",
+      "Add a short warning box naming four items that must stay strictly with certified professionals: balcony guards, trailer frames, sealed drums, and pressurised tanks.",
+      "Share your sheet with another adult at home and explain why ordinary sunglasses fail around arc light."
+    ],
+    "doneWhen": "Your written hazard sheet links every danger to its control and names all professional-only boundaries cleanly.",
+    "safety": [
+      "This is strictly a paper-and-pencil viewing exercise; stay away from active arc bays and live machines.",
+      "Keep hands off cables, cylinders, drums, and coated scrap at all times.",
+      "Seek emergency care immediately if anyone experiences suspected arc flash or fume illness."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What causes the painful gritty feeling known as arc flash hours after unprotected exposure to a welding arc?",
+      "options": [
+        "Fine metal sawdust drifting into open eyelids while standing beside the workshop door",
+        "Intense ultraviolet arc rays burning the clear front surface of both eyes",
+        "Bright orange reflected light heating up the dry air inside an enclosed steel garage",
+        "Warm exhaust heat rising upward from the metal cooling fan inside the power box"
+      ],
+      "answer": 1,
+      "explanation": "Welding arcs emit strong UV radiation that sunburns the cornea; pain often peaks hours after exposure."
+    },
+    {
+      "id": "q2",
+      "question": "Why are empty old fuel drums or paint tins still extremely dangerous near hot sparks or flames?",
+      "options": [
+        "Thin sheet drum walls melt faster than thick flat bars and collapse onto toes",
+        "Old factory decals peel loose and block visibility through shaded glass shields",
+        "Trapped leftover vapour inside can ignite and explode violently when heated",
+        "Rusty inner seams conduct higher household shock voltage toward the floor"
+      ],
+      "answer": 2,
+      "explanation": "Even drums left open for years can retain flammable vapours or residue that explode rapidly under heat."
+    },
+    {
+      "id": "q3",
+      "question": "Which health risk comes directly from applying extreme heat to zinc-coated galvanised steel without extraction?",
+      "options": [
+        "Metal fume fever from breathing toxic zinc oxide smoke and gases inside",
+        "Instant loss of hearing caused by zinc cracking loudly during cooling",
+        "Permanent darkening of protective cotton sleeves under normal daylight",
+        "Sudden magnetic pull drawing loose wrenches across the steel worktable"
+      ],
+      "answer": 0,
+      "explanation": "Vaporised zinc oxide causes acute chills, fever, and lung irritation, requiring dedicated source extraction and professional safeguards."
+    },
+    {
+      "id": "q4",
+      "question": "Why should ordinary dark sunglasses never be worn to watch a nearby demonstration of live arc work?",
+      "options": [
+        "Sunglass lenses rattle loose inside plastic frames whenever steel cools down",
+        "Dark glass blocks ordinary indoor lamps too strongly to view clear benches",
+        "Tinted sunglasses concentrate warm dry air straight against the bare cheeks",
+        "They lack proper UV shade ratings and leave sides open to arc rays"
+      ],
+      "answer": 3,
+      "explanation": "Only helmets or curtains rated specifically for the welding process shield eyes completely from UV and infrared rays."
+    },
+    {
+      "id": "q5",
+      "question": "Which type of metalwork must always go to a certified professional rather than an amateur home project?",
+      "options": [
+        "Sketching layout marks on clean cardboard strips for a future storage shelf",
+        "Safety-critical steel like balcony guards, chassis rails, or sealed tanks",
+        "Checking whether an accessible outdoor gate post pulls a fridge magnet",
+        "Listing nearby dry leaves and paint tins around a sunny courtyard wall"
+      ],
+      "answer": 1,
+      "explanation": "Structural frames, vehicles, railings, lifting gear, and pressurised vessels carry life-safety loads demanding coded certified work."
+    }
+  ]
+}

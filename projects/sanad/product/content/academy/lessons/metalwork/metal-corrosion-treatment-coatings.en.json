@@ -1,0 +1,192 @@
+{
+  "minutes": 15,
+  "recap": "You already learned why bare steel rusts outdoors, how to remove loose flakes manually with matched brushes and dust protection, and how primer, undercoat, and topcoat work together. Now you can compare specialised treatments—rust converters, zinc-rich primers, enamels, and epoxies—and understand how outdoor sealing stops repeat rust.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Once a gate or steel frame sits outside in rain, harsh summer sun, and coastal breeze, ordinary decorative paint wears thin surprisingly fast. Choosing the right maintenance coating—and remembering hidden tube ends, underside joints, and cut edges—turns a short-term patch into durable multi-year protection.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Rust converters, zinc-rich primers, alkyd enamels, and epoxies",
+      "body": "Four common outdoor coating families appear on hardware shelves. A rust converter reacts chemically with firmly bonded light residual rust left inside fine pores after brushing, changing flaky iron oxide into a dark stable compound ready for priming—it never repairs thick crumbling scale or deep pits.\n\nZinc-rich cold galvanising sprays and primers contain high zinc dust meant to touch up cut ends, scratched welds, or worn galvanised gates, offering cathodic sacrificial protection near minor bare spots. Alkyd metal enamels stay easy to brush, flexible, and widely available for ordinary home gates and railings over matching primer.\n\nTwo-pack epoxy primers and coatings form intensely hard chemical-resistant barriers used on coastal frames, wet utility rooms, and heavy workshop benches—though many epoxies chalk outdoors unless topped with UV-stable polyurethane or weather enamel as specified on their data sheet."
+    },
+    {
+      "type": "text",
+      "heading": "Sealing tube ends, underside seams, and fasteners against repeat rust",
+      "body": "Even the best coating fails if water sneaks behind it. Cap open vertical square tubes tightly with UV-resistant plastic caps or welded steel end plates with tiny low-point drainage holes where internal condensation could pool. Run exterior paintable sealant neatly along non-moving outdoor lap edges where rain would otherwise creep underneath.\n\nDo not neglect underside horizontal rails, bottom door edges facing wet concrete splash, and bare bolt threads—water clings longest on shaded downward faces nobody sees straight on. Dab protective primer around freshly touched bolt heads and washers where wrenches nicked paint."
+    },
+    {
+      "type": "text",
+      "heading": "Safety data sheets, ventilation, and multi-coat maintenance",
+      "body": "Specialised coatings carry stronger solvents, acids, or curing hardeners than ordinary household emulsion paint. Always review the manufacturer's safety data sheet (SDS) for eye, chemical-glove, and vapour-respirator needs, ventilation requirements, skin-wash steps, and safe leftover disposal.\n\nRemember maintenance beats full stripping: an annual visual walk noting tiny chips, flaking caps, and chalked sun-facing rails lets you touch up tiny blemishes early before deep flaking scale takes hold."
+    },
+    {
+      "type": "warning",
+      "body": "Never mix leftover paints or hardeners from different brands casually—incompatible chemicals fume, spoil, or fail to cure. Rust converters often contain mild acids and epoxies contain harsh sensitising hardeners; read every SDS strictly and keep work in strong open ventilation."
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching outdoor coating type to site condition",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "site", "label": "Assess metal and exposure", "kind": "sensor" },
+          { "id": "light", "label": "Tight pore rust -> Converter", "kind": "part" },
+          { "id": "galv", "label": "Galvanised nick -> Zinc primer", "kind": "part" },
+          { "id": "top", "label": "Sun/rain -> Weather topcoat", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "site", "to": "light", "kind": "signal" },
+          { "from": "site", "to": "galv", "kind": "signal" },
+          { "from": "light", "to": "top", "kind": "signal" },
+          { "from": "galv", "to": "top", "kind": "signal" }
+        ],
+        "notes": {
+          "site": "Dry weather, coastal salt, or wet washdown.",
+          "light": "Removes loose flakes first; never thick scale.",
+          "galv": "Needs direct contact with clean bare steel.",
+          "top": "Blocks UV sunlight from chalking primers."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Fit UV-rated plastic caps onto open vertical hollow tubes to keep winter rain out.",
+        "Apply zinc-rich touch-up directly on clean bare cut edges of galvanised railings.",
+        "Follow safety data sheets for chemical gloves, ventilation, and exact recoat times."
+      ],
+      "bad": [
+        "Brushing rust converter thick over heavy crumbling scale without wire-brushing first.",
+        "Leaving epoxy primer exposed uncovered outdoors expecting permanent UV resistance.",
+        "Mixing leftover tin hardeners from two unrelated brands to avoid buying fresh stock."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Rust converter",
+          "original": "Rust converter",
+          "meaning": "A chemical wash reacting with thin bonded light rust to form a dark stable paintable base."
+        },
+        {
+          "term": "Zinc-rich primer",
+          "original": "Cold galvanising / Zinc-rich",
+          "meaning": "A metallic zinc-loaded coating that slows corrosion sacrificially over small bare steel spots."
+        },
+        {
+          "term": "Alkyd enamel",
+          "original": "Alkyd metal enamel",
+          "meaning": "A tough flexible oil-modified topcoat widely used over primer on outdoor gates and rails."
+        },
+        {
+          "term": "SDS",
+          "original": "Safety Data Sheet",
+          "meaning": "The manufacturer's reference sheet detailing chemical hazards, PPE, ventilation, and disposal."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Capping open square tubes to block hidden rain",
+      "picture": {
+        "brief": "Close daytime view of two outdoor painted square steel fence post tops side by side: one fitted snugly with a neat black ribbed plastic end cap, the adjacent one open showing dark rainwater marks inside, bright daylight.",
+        "alt": "Capped square steel fence post beside an uncapped water-stained post."
+      },
+      "caption": "Snug end caps prevent rain from corroding hollow structural posts silently from within."
+    },
+    {
+      "type": "image",
+      "heading": "Checking shaded undersides where paint wears first",
+      "picture": {
+        "brief": "Low-angle daylight view beneath a painted courtyard steel gate bottom rail showing dry concrete clearance below and clean sealed weld edges along the shaded underside, no hands or tools.",
+        "alt": "Low-angle view of the clean sealed underside of a steel gate rail."
+      },
+      "caption": "Checking shaded bottom edges catches early moisture blisters before rust spreads upward."
+    }
+  ],
+  "keyPoints": [
+    "Rust converters stabilise tight light residual rust only—they never replace brushing loose scale or repairing deep pits.",
+    "Zinc-rich primers protect small galvanised nicks; alkyd enamels finish gates well; epoxies add chemical resistance under UV topcoats.",
+    "Fit end caps on open tubes, protect underside faces, and touch up wrench-nicked bolts to stop repeat corrosion.",
+    "Read each product's Safety Data Sheet strictly and never mix unrelated coating chemicals together."
+  ],
+  "exercise": {
+    "title": "Outdoor maintenance coating plan (paper only)",
+    "steps": [
+      "Walk outdoors by sight only and pick one weathered painted gate, railing, or post showing mild wear or an open tube end.",
+      "List which coating layer or cap item matches each visible clue: end cap, rust-converter coat on pore rust, zinc touch-up, or weatherproof topcoat.",
+      "Read one online or tin-label Safety Data Sheet (or printed label) for a rust-inhibiting primer and note required gloves, ventilation, and drying notes.",
+      "Create a simple annual check calendar noting when to inspect shaded undersides, bolt heads, and rain traps."
+    ],
+    "doneWhen": "Your maintenance plan matches products accurately to surface clues and records SDS PPE and open-air rules.",
+    "safety": [
+      "Keep all chemical containers sealed upright during this planning exercise.",
+      "Never mix leftover coatings, thinners, or two-pack hardeners together.",
+      "Arrange professional removal or replacement whenever thick peeling rust hides deep structural holes."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What is the realistic limit of a chemical rust converter during outdoor steel preparation?",
+      "options": [
+        "It rebuilds perforated hollow square tube walls back to full strength",
+        "It converts tight light pore rust only after loose scale is cleaned",
+        "It replaces the need for UV-resistant topcoats under desert sunlight",
+        "It dissolves thick flaking oil grease off brand-new flat bar stock"
+      ],
+      "answer": 1,
+      "explanation": "Rust converters stabilise thin bonded residue in surface pores; heavy scale, grease, and holes still need removal or repair."
+    },
+    {
+      "id": "q2",
+      "question": "Why are zinc-rich cold galvanising primers helpful on freshly cut ends of galvanised fence rails?",
+      "options": [
+        "They thicken soft aluminium hinges against heavy sliding gate impact",
+        "They allow plain gloss enamel to dry rapidly during rain showers",
+        "High zinc content offers sacrificial rust protection on bare edges",
+        "They seal open square hollow tube tops without installing plastic caps"
+      ],
+      "answer": 2,
+      "explanation": "Zinc-rich coats must touch bare clean steel directly to protect exposed edges sacrificially."
+    },
+    {
+      "id": "q3",
+      "question": "Why do many tough two-pack epoxy primers still require a compatible weatherproof topcoat outdoors?",
+      "options": [
+        "Sunlight UV rays chalk and degrade exposed epoxy surfaces over time",
+        "Rain washes hard cured epoxy coats straight off dry mild steel rails",
+        "Unsealed epoxy makes ordinary steel bolts unthread under cool breeze",
+        "Bare epoxy primers attract static iron dust across bright garden gates"
+      ],
+      "answer": 0,
+      "explanation": "Epoxies excel at chemical and moisture barriers, while UV-stable topcoats protect them against outdoor sun."
+    },
+    {
+      "id": "q4",
+      "question": "Which hidden area on an outdoor painted metal gate often develops repeat rust blisters first?",
+      "options": [
+        "The bright sunny flat middle face checked cleanly each afternoon",
+        "The smooth upper edge of a plastic cap closing vertical square posts",
+        "Clean stainless hinge washers greased lightly inside dry shade",
+        "Shaded underside horizontal rails and bare wrench-nicked bolt heads"
+      ],
+      "answer": 3,
+      "explanation": "Shaded bottom edges stay damp longest and small wrench nicks break protective paint rings around fasteners."
+    },
+    {
+      "id": "q5",
+      "question": "Why must you never pour leftover epoxy hardener from one brand into half-used paint from another?",
+      "options": [
+        "Different lids shrink slightly once warm garage air hits wet threads",
+        "Mismatched chemicals can fume, fail to cure, or react unpredictably",
+        "Mixing colours permanently lowers magnet attraction on gate latches",
+        "Combined brands block light plastic end caps from fitting square tubes"
+      ],
+      "answer": 1,
+      "explanation": "Each coating system is chemically engineered for its own ratio; mixing brands creates hazardous fumes or failed soft coats."
+    }
+  ]
+}

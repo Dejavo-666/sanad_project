@@ -1,0 +1,190 @@
+{
+  "minutes": 15,
+  "recap": "You already learned how tight joint fit-up prepares clean steel corners and how to recognise healthy versus defective weld beads by sight. Even with clean cuts and square diagonals, intense localised heating and cooling pulls straight metal badly out of shape unless heat is managed carefully.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Anyone who watches fabrication for the first time is startled when a dead-flat steel plate curls up like a banana or a square gate frame twists off the bench once cooling finishes. Metal expands noticeably when heated along a single edge and contracts tightly as it cools back down. Understanding distortion, balanced tack planning, clamping, and slow natural cooling explains why careful fabricators never race from one corner straight down an entire rail.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why uneven heating and cooling pulls frames crooked",
+      "body": "Steel stretches when heated locally into a glowing stripe while surrounding cold metal holds it back. That pushed-up hot zone upsets slightly, then shrinks shorter than it started as it cools back to room temperature. Because one edge shortens while the opposite face stays full length, the entire plate bows toward the heated side.\n\nOn thin-walled square gate tubing, long continuous passes pump intense heat along one narrow face, twisting the tube and pulling diagonals visibly out of square—often ruining latch clearance before finishing."
+    },
+    {
+      "type": "text",
+      "heading": "Clamping, balanced tacks, and alternating step sequences",
+      "body": "Experienced fabricators defeat distortion with three steady habits rather than hammering bent frames straight later. First, they clamp the dry-fitted frame flat onto a rigid table or matched jig so steel stays restrained until cool.\n\nSecond, they use small balanced tack welds spaced symmetrically on opposite corners and both sides before any longer run—checking diagonals straight after tacking while gentle correction is still easy. Third, they break long runs into shorter spaced passes (called stitch or back-step sequences), jumping across to opposite corners between passes so heat spreads evenly instead of stacking along one hot edge."
+    },
+    {
+      "type": "text",
+      "heading": "Natural cooling versus risky water quenching",
+      "body": "Patience protects both straightness and metal strength. Letting cooled mild steel relax naturally in still workshop air keeps grain structure tough and predictable. Dunking glowing or hot steel straight into a bucket of cold water—called quenching—cools outer surfaces violently faster than inner metal.\n\nOn higher-carbon steels, alloy parts, or loaded hinges, rapid water quenching creates sudden brittleness and hidden micro-cracks right beside the weld toe, plus scalding steam bursts toward bare arms and eyes."
+    },
+    {
+      "type": "warning",
+      "body": "Observation only: hot steel holds severe burn heat silently long after glowing fades. Never quench unknown steel parts in water buckets to hurry handling, and stay clear of hot frames left cooling on marked benches or racks."
+    },
+    {
+      "type": "diagram",
+      "heading": "Why balanced sequencing controls heat shrinkage",
+      "spec": {
+        "type": "compare",
+        "reason": "One hot corner pulls rails crooked; alternating opposite corners balances shrinkage.",
+        "right": {
+          "type": "sequence",
+          "boxes": [
+            { "id": "rclamp", "label": "Flat rigid clamping" },
+            { "id": "rtack", "label": "Opposite corner tacks" },
+            { "id": "ralt", "label": "Alternate short runs" }
+          ]
+        },
+        "wrong": {
+          "type": "sequence",
+          "boxes": [
+            { "id": "wloose", "label": "Unclamped free frame" },
+            { "id": "wone", "label": "Finish one hot corner" },
+            { "id": "wbow", "label": "Shrinkage pulls twist" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Verify diagonals again straight after balanced corner tacking before full passes begin.",
+        "Alternate short spaced passes across opposite sides to balance cooling shrinkage.",
+        "Allow steel joints to cool naturally in still air away from walkways and water buckets."
+      ],
+      "bad": [
+        "Running one continuous uninterrupted pass fully along a single edge of thin tubing.",
+        "Tossing glowing hot brackets into cold water to pick them up sooner bare-handed.",
+        "Skipping flat clamping during heat cycles and hoping to bend twisted gates straight."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Distortion",
+          "original": "Thermal / Weld distortion",
+          "meaning": "Bowing, twisting, or pulling out of square caused by uneven heating expansion and cooling shrinkage."
+        },
+        {
+          "term": "Tack plan",
+          "original": "Balanced tack sequence",
+          "meaning": "Small temporary anchor spots placed on opposite corners first to lock squareness during checks."
+        },
+        {
+          "term": "Back-stepping",
+          "original": "Stitch / Back-step sequence",
+          "meaning": "Short spaced passes laid alternately across a joint to spread heat evenly and lower shrinkage."
+        },
+        {
+          "term": "Quenching",
+          "original": "Water quenching",
+          "meaning": "Cooling hot steel rapidly in water; risks brittleness, hidden cracking, warping, and steam burns."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Warped plate bowed toward its heated face",
+      "picture": {
+        "brief": "Side-level close view on a flat dark steel bench showing a short cooled bare mild steel plate visibly cupped slightly upward along one heated side beside a straight steel rule highlighting the curve gap, daylight.",
+        "alt": "Warped steel plate bowed slightly upward beside a straight reference rule."
+      },
+      "caption": "Cooling shrinkage shortens the heated face, pulling flat steel cleanly toward that side."
+    },
+    {
+      "type": "image",
+      "heading": "Frame held flat while cooling naturally",
+      "picture": {
+        "brief": "Medium view of a small cool rectangular square-tube frame clamped symmetrically at all four corners onto a heavy flat steel bench inside a quiet sunlit workshop, bright calm setting, no machine running.",
+        "alt": "Rectangular steel frame clamped flat at all corners on a bench."
+      },
+      "caption": "Balanced clamping and patience let shrinkage settle evenly without twisting the finished frame."
+    }
+  ],
+  "keyPoints": [
+    "Steel expands when heated and shrinks shorter as it cools, pulling plates and tubes toward the hottest side.",
+    "Flat clamping, balanced opposite tack spots, diagonal re-checks, and alternating short runs prevent major warping.",
+    "Always leave cooled metal to rest naturally in still air—water quenching risks brittleness, hidden cracks, and steam burns.",
+    "Mark cooling steel clearly so no one grabs a silently hot frame bare-handed."
+  ],
+  "exercise": {
+    "title": "Balanced heat-sequence plan on paper",
+    "steps": [
+      "Draw a simple rectangular frame on paper representing four corners joined on a flat table.",
+      "Number a balanced order showing opposite corners locked first (one, opposite corner two, three, four) and arrows jumping sides instead of circling continuously.",
+      "Write two sentences explaining why cooling slowly in air stays safer and stronger than dunking hot metal in water.",
+      "Add one note reminding viewers why hot grey steel looks identical to cold steel."
+    ],
+    "doneWhen": "Your sketch shows opposite balanced sequencing clearly and explains both cooling and silent-heat rules.",
+    "safety": [
+      "Keep this strictly a paper planning activity away from active workshop benches and hot parts.",
+      "Never place hands near cooling steel or splash water onto hot metal.",
+      "Leave heat-control decisions on real alloy or structural frames to certified professionals."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which direction does a flat mild steel plate normally bow when heated heavily along its top face alone?",
+      "options": [
+        "Straight downward toward the cool concrete workshop floor below",
+        "Upward toward the heated face as that cooled side shrinks",
+        "Equally sideways into a flat smooth oval with zero edge lifting",
+        "Alternating up and down until ordinary rust flattens both edges"
+      ],
+      "answer": 1,
+      "explanation": "The heated top edge shrinks shorter than the cold bottom face during cooling, pulling the ends upward."
+    },
+    {
+      "id": "q2",
+      "question": "Why do fabricators alternate short spaced passes across opposite corners instead of finishing one side first?",
+      "options": [
+        "Continuous passes dull steel tape measure blades along flat edges",
+        "Skipping corners lets leftover slag thicken into paintable primer",
+        "Alternating balances heat expansion and lowers twisting shrinkage",
+        "Short breaks drain excess shielding gas cleanly back into bottles"
+      ],
+      "answer": 2,
+      "explanation": "Spreading heat evenly across opposite zones prevents one edge from shrinking sharply ahead of the rest."
+    },
+    {
+      "id": "q3",
+      "question": "What major risk occurs if someone dunks a hot unknown steel hinge straight into a cold water bucket?",
+      "options": [
+        "Quenching can cause brittleness, hidden cracks, and steam burns",
+        "Water softens dark mill scale into permanent rust-proof plating",
+        "Rapid cooling expands bolt holes wide enough for loose washers",
+        "Cold water draws invisible oil residue safely out of paint seams"
+      ],
+      "answer": 0,
+      "explanation": "Rapid quenching shocks metal structure—especially higher-carbon alloys—triggering hidden cracks and scalding steam."
+    },
+    {
+      "id": "q4",
+      "question": "When is the easiest moment to verify and adjust diagonals slightly on a new rectangular gate frame?",
+      "options": [
+        "After every corner receives full heavy passes and gloss topcoat",
+        "After bolting the bent gate solidly against concrete entry piers",
+        "Right after removing clamps while the rails remain bright glowing",
+        "Right after balanced corner tacks and before full heavy runs"
+      ],
+      "answer": 3,
+      "explanation": "Small tack spots hold shape lightly so squareness errors can still be corrected before permanent locking."
+    },
+    {
+      "id": "q5",
+      "question": "Why should cooling metal resting on a steel table be clearly noted even after all glow vanishes?",
+      "options": [
+        "Invisible UV rays keep reflecting softly upward into bare eyes",
+        "Grey steel keeps burn-level heat silently with no colour clue",
+        "Shrinking corners emit loud popping sparks for many dry hours",
+        "Cold steel becomes strongly magnetic while resting beside vises"
+      ],
+      "answer": 1,
+      "explanation": "Metal cools well below glowing red while staying hot enough to burn skin severely on touch."
+    }
+  ]
+}

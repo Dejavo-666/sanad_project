@@ -1,0 +1,191 @@
+{
+  "minutes": 14,
+  "recap": "You already learned how to inspect bolts, wall anchors, and masonry substrates, and how to recognise weld cracks, porosity, and undercut by sight. Handrails, balcony guards, wall brackets, and loaded shelving rely on those same checks—except failure puts people and heavy loads directly at risk.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A slightly wobbly stair handrail or bowed steel storage shelf rarely collapses out of nowhere—it warns observers for months with loose base bolts, rust bleeding out of concrete anchors, chipped paint hiding hairline weld cracks, or sagging shelf beams. Systematic visual inspection spots life-safety risks early so unsafe structures are cordoned off before an accident occurs.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Systematic inspection of base plates, brackets, anchors, and edges",
+      "body": "Work methodically from the load down into the floor or wall. Start at the base plates and wall mounting brackets: check that every bolt hole holds its matched fastener and washer, concrete shows no radiating edge cracks, and anchor heads sit tight against steel rather than pulling gaps.\n\nNext, inspect vertical posts and horizontal rails closely at moisture traps—where steel passes into concrete, meets tile grout, or joins horizontal bars. Check for sharp exposed burrs, torn end-caps, or missing screws that could slice hands sliding along a handrail.\n\nOn metal shelving racks, inspect upright posts for dents or leaning out of plumb, cross-beams for bowing downward under uneven boxes, and lock-pins or clip brackets ensuring beams cannot unhook upward when pushed."
+    },
+    {
+      "type": "text",
+      "heading": "Distinguishing cosmetic peeling paint from structural damage",
+      "body": "Keep calm perspective by separating appearance from real safety loss. Thin dry peeling topcoat over solid flat steel bar—with zero wobble, zero swelling flakes, and solid thickness—is generally a cosmetic coating job scheduled for normal prep and repainting.\n\nStructural red flags look unmistakably different: orange rust bleeding out of bolt sleeves, swollen layered scale flaking off base-plate edges, deep pitted craters or daylight pinholes near ground level, bent or bowed shelf posts, hairline cracks circling a rail weld, or visible movement under light gentle hand steadying."
+    },
+    {
+      "type": "text",
+      "heading": "When to cordon off rails or racks and call a qualified contractor",
+      "body": "Any balcony guard, roof parapet rail, stair handrail, overhead mezzanine bracket, or heavily loaded steel rack protects lives directly. Never patch a loose railing anchor with caulk, glue, or ordinary household plugs, and never test a suspect balcony guard by leaning body weight onto it.\n\nIf you find movement, cracked anchors, missing bolts, bent uprights, or cracked structural welds, clear loads off racks, keep children and adults back with clear warning markers, photograph each defect squarely, and call a qualified contractor or structural engineer."
+    },
+    {
+      "type": "warning",
+      "body": "Never lean body weight against a loose balcony guard, stair rail, or damaged shelf rack to test how weak it feels. Cordon off damaged fall-protection rails and overloaded racks immediately and refer structural anchors and welds strictly to licensed contractors or engineers."
+    },
+    {
+      "type": "diagram",
+      "heading": "Load path from handrail or shelf straight into anchors",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "load", "label": "Handrail or shelf load", "kind": "source" },
+          { "id": "joint", "label": "Welded or bolted joints", "kind": "part" },
+          { "id": "base", "label": "Base plate and flange", "kind": "control" },
+          { "id": "wall", "label": "Solid masonry anchors", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "load", "to": "joint", "kind": "mechanical" },
+          { "from": "joint", "to": "base", "kind": "mechanical" },
+          { "from": "base", "to": "wall", "kind": "mechanical" }
+        ],
+        "notes": {
+          "load": "Never exceeds maker's rating or safety code.",
+          "joint": "Watch for cracks, missing pins, or bow.",
+          "base": "Base rust often hides real thinning.",
+          "wall": "Cracked concrete means anchor failure risk."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Inspect base plates, anchor concrete, corner welds, and shelf upright plumb in bright daylight.",
+        "Unload damaged racks gently and mark loose stair or balcony rails clearly out of use.",
+        "Keep heavy items on lower shelf levels and never climb shelving uprights like ladders."
+      ],
+      "bad": [
+        "Leaning hard outward against a suspicious balcony guardrail just to check its strength.",
+        "Filling gaps beside pulled-out wall anchors with decorative silicone sealant or filler.",
+        "Ignoring slight dents or twist inside tall upright posts supporting heavy stacked stock."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Base plate",
+          "original": "Post base plate",
+          "meaning": "The flat welded steel flange at the bottom of a post drilled for bolts anchoring into concrete."
+        },
+        {
+          "term": "Guardrail",
+          "original": "Balcony / Safety guardrail",
+          "meaning": "A fall-protection barrier along raised stairs, roofs, or balconies carrying life-safety codes."
+        },
+        {
+          "term": "Plumb",
+          "original": "Out of plumb",
+          "meaning": "Whether a vertical post or rack upright stands dead straight vertically without leaning."
+        },
+        {
+          "term": "Cordon off",
+          "original": "Isolate / Restrict access",
+          "meaning": "Clearly blocking people and loads away from an unsafe rail, frame, or shelf until repaired."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Cracked concrete beside a rusted base-plate anchor",
+      "picture": {
+        "brief": "Close daylight photo of a steel handrail base plate bolted to an outdoor concrete balcony slab showing radial hairline concrete cracks near one anchor nut and dark rust staining bleeding under the flange, no feet or hands.",
+        "alt": "Rusted railing base plate with concrete cracks near an anchor bolt."
+      },
+      "caption": "Cracked concrete and rust stains around anchor flanges require restricting access and pro review."
+    },
+    {
+      "type": "image",
+      "heading": "Level upright steel shelf frame compared with bowed beam",
+      "picture": {
+        "brief": "Medium view of a tidy household metal storage rack against a dry garage wall showing straight vertical uprights, intact horizontal beams, and safety lock pins seated neatly at beam hooks, bright daylight.",
+        "alt": "Straight metal shelving rack showing plumb uprights and locked beam hooks."
+      },
+      "caption": "Straight uprights, intact lock pins, and balanced lower loads keep shelving predictable and safe."
+    }
+  ],
+  "keyPoints": [
+    "Follow the full load path from rail or shelf beam through joints and base plates straight into concrete anchors.",
+    "Cosmetic paint peeling over thick steel differs sharply from anchor cracks, base pitting, weld splits, and bowed uprights.",
+    "Keep heavy items low on metal racks, never climb shelves, and check that safety locking pins stay seated.",
+    "Never lean weight on suspect balcony or stair rails—cordon them off and consult qualified contractors."
+  ],
+  "exercise": {
+    "title": "Visual railing and shelf safety checklist",
+    "steps": [
+      "Pick one easily reachable ground-level stair rail or indoor metal storage shelf and examine it strictly by sight in good light.",
+      "Trace four inspection points in your notebook: upper rail/beams, corner joints, base plates/feet, and wall/floor fastener condition.",
+      "Classify any mark you see honestly as cosmetic wear (like minor scuffed paint) or a structural warning needing specialist inspection.",
+      "Write one short rule reminding household members why heavy loads stay on bottom shelves and why loose rails are marked out of use."
+    ],
+    "doneWhen": "Your checklist traces the complete load path and separates cosmetic scuffs from structural safety flags.",
+    "safety": [
+      "Do not lean body weight on balcony rails, climb shelves, or loosen wall bolts during inspection.",
+      "Warn adults immediately if any raised rail feels loose, rusted through, or missing anchors.",
+      "Unload heavily bowed shelves cautiously from the top down only when safe to reach from the floor."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which combination clearly indicates a structural safety problem rather than harmless cosmetic paint peeling?",
+      "options": [
+        "Slightly faded matte blue topcoat across a dry indoor sunny rail face",
+        "Hairline concrete cracks and rust stains beside a railing base plate",
+        "Fine household dust resting gently along an unused bottom shelf lip",
+        "Light surface scuff marks left behind by sliding cardboard boxes"
+      ],
+      "answer": 1,
+      "explanation": "Concrete cracking and rust bleeding from anchors signal weakening support directly beneath a safety barrier."
+    },
+    {
+      "id": "q2",
+      "question": "What should you do if a balcony guardrail or upper stair handrail shifts slightly when viewed in use?",
+      "options": [
+        "Press full body weight outward to measure how far the post tilts",
+        "Fill loose anchor gaps neatly with flexible clear bathroom caulk",
+        "Cordon the area off safely and call a qualified contractor promptly",
+        "Repaint the base flange quickly to seal out future morning moisture"
+      ],
+      "answer": 2,
+      "explanation": "Fall-protection barriers carry life-safety loads; never test them hard or conceal loose anchors—isolate and inspect professionally."
+    },
+    {
+      "id": "q3",
+      "question": "Why do metal shelving beams use small safety lock-pins or clips where they hook into vertical uprights?",
+      "options": [
+        "To keep beams from unhooking upward when boxes lift or bump beneath",
+        "To improve bright light reflection inside dark concrete garage corners",
+        "To join mild steel shelves seamlessly onto hollow copper water pipes",
+        "To allow owners to skip checking upright plumb against flat floors"
+      ],
+      "answer": 0,
+      "explanation": "Without beam lock pins, an upward bump from removing heavy stock can lift a shelf loose and collapse the rack."
+    },
+    {
+      "id": "q4",
+      "question": "Where should the heaviest boxes or equipment be stored on a freestanding metal garage rack?",
+      "options": [
+        "Across the very highest open bay to keep walking aisles wider below",
+        "Hanging lightly off the outer front edge using bent steel wire hooks",
+        "Balanced strictly along one side end post to stiffen narrow beams",
+        "On the lowest shelves to keep the centre of gravity steady and safe"
+      ],
+      "answer": 3,
+      "explanation": "Low loading keeps freestanding shelving stable against tipping and lowers beam and anchor stress."
+    },
+    {
+      "id": "q5",
+      "question": "Why should a noticeably dented vertical post on a tall loaded metal rack never be ignored?",
+      "options": [
+        "Minor dents strip dark anti-rust primer off adjacent wooden shelves",
+        "Even small bends sharply reduce the vertical weight a column supports",
+        "Dented steel changes magnetic pull across nearby wall socket plates",
+        "Bent posts keep loose paint flakes permanently trapped inside joints"
+      ],
+      "answer": 1,
+      "explanation": "Columns rely on straight geometry under compression; dents trigger sudden buckling far below normal rated capacity."
+    }
+  ]
+}

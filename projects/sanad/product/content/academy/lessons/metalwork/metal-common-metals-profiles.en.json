@@ -1,0 +1,191 @@
+{
+  "minutes": 15,
+  "recap": "You already learned that sharp burrs, flying chips, noise, fumes, hidden heat, and fire are the everyday hazards in metalwork. Always pair eye protection, closed boots, fitted cotton clothing, and task-matched gloves before inspecting or handling stock.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Before choosing a saw blade, drill bit, fastener, or coat of paint, you need to know what metal you are holding. Mild steel, galvanised steel, stainless steel, and aluminium can look remarkably similar under shop dust, yet they cut, corrode, and react to heat and fumes in completely different ways. Knowing basic profile shapes also helps you describe a repair accurately to a supplier or fabricator.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Four common metals and safe ways to tell them apart",
+      "body": "The safest beginner identification tools are your eyes, a clean corner, relative weight, and an ordinary fridge magnet. Mild steel, often called black steel or ordinary iron in local yards, is heavy, dark grey or coated with dark mill scale, develops orange-brown rust easily when exposed to moisture, and attracts a magnet strongly.\n\nGalvanised steel is mild steel coated in a protective zinc layer. It looks dull silvery or mottled with small crystalline patches called spangle, resists rust well until cut or scratched, and still pulls a magnet firmly. Never heat or weld galvanised steel without professional controls because zinc creates dangerous fumes.\n\nStainless steel looks brighter, stays clean outdoors, feels heavy like mild steel, and resists ordinary orange rust. Many common household grades attract a magnet weakly or not at all, though certain harder grades remain slightly magnetic, so treat the magnet as a helpful clue rather than absolute proof.\n\nAluminium is noticeably lighter than steel of the same size, has a soft matte silver surface that never forms orange rust (instead forming a thin pale oxide), scratches easily, and does not attract a magnet at all."
+    },
+    {
+      "type": "text",
+      "heading": "Everyday profile shapes used in homes and workshops",
+      "body": "Stock metal arrives from suppliers in standard cross-sections called profiles. Flat bar is a solid rectangular strip widely used for brackets, straps, and reinforcement plates. Round bar is a solid rod used for hinges, pins, and decorative pickets, while round pipe or hollow tube saves weight for handrails, frames, and sleeves.\n\nSquare tube and rectangular hollow section (often called box section or RHS) are the backbone of gates, shelves, benches, and canopies because hollow walls give high stiffness without excessive weight. Angle iron has an L-shaped cross-section ideal for shelf frames, corner edges, and door stops. Sheet metal is flat thin stock used for panels, boxes, and flashing, whereas plate refers to thicker flat structural stock.\n\nWhen ordering or documenting a part, name both the shape and how it looks at the cut end: hollow or solid, smooth or ridged, bare or coated."
+    },
+    {
+      "type": "text",
+      "heading": "Recording metal clues before picking tools or coatings",
+      "body": "A simple written note prevents expensive mistakes. Standard mild steel needs rust-blocking primer and paint outdoors, whereas bare aluminium needs compatible etching primer and never shares direct bare contact with steel in damp places without separation. Mixing mild steel tools with stainless steel embeds iron dust that later rusts across the clean stainless surface.\n\nWhenever you inspect an unfamiliar bracket or gate, write down four details: the visible colour or surface finish, how strongly a magnet pulls on a clean spot, how heavy it feels compared with steel of similar size, and its exact profile shape. Note any painted, plated, or unknown layer as unconfirmed so a supplier or fabricator checks it before cutting or heating."
+    },
+    {
+      "type": "warning",
+      "body": "Never grind metal just to judge sparks as a beginner, and never apply heat or welding arcs to galvanised steel, painted metal, or unknown alloys. Coated scrap can release hazardous fumes such as zinc oxide or old lead pigments. Keep heavy bars balanced low to the floor and wear gloves against sharp mill edges."
+    },
+    {
+      "type": "diagram",
+      "heading": "Safe beginner metal identification path",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "visual", "label": "Inspect surface colour", "kind": "sensor" },
+          { "id": "magnet", "label": "Check magnet pull", "kind": "control" },
+          { "id": "weight", "label": "Compare feel and rust", "kind": "part" },
+          { "id": "record", "label": "Record profile and note", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "visual", "to": "magnet", "kind": "signal" },
+          { "from": "magnet", "to": "weight", "kind": "signal" },
+          { "from": "weight", "to": "record", "kind": "signal" }
+        ],
+        "notes": {
+          "visual": "Spot dark scale, spangle, bright sheen, or paint.",
+          "magnet": "Strong pull, weak pull, or no pull at all.",
+          "weight": "Aluminium feels very light; steel feels heavy.",
+          "record": "Mark coatings and unknown parts as unconfirmed."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Combine surface colour, orange rust, relative weight, and a magnet test on clean areas.",
+        "Keep mild steel offcuts, stainless offcuts, and aluminium separated to prevent surface staining.",
+        "Describe hollow tube by outer shape plus wall look rather than confusing it with solid bar."
+      ],
+      "bad": [
+        "Calling a part stainless steel solely because it looks shiny underneath a coat of silver paint.",
+        "Relying on a magnet alone to guarantee exact alloy composition for structural work.",
+        "Assuming every dull grey bar in a scrap pile is safe uncoated mild steel."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Mild steel",
+          "original": "Mild steel / Carbon steel",
+          "meaning": "Low-cost, strong, magnetic structural steel that rusts quickly outdoors unless coated."
+        },
+        {
+          "term": "Galvanised steel",
+          "original": "Galvanised steel",
+          "meaning": "Mild steel coated with zinc to resist rust; creates hazardous zinc fumes if heated or welded."
+        },
+        {
+          "term": "Mill scale",
+          "original": "Mill scale",
+          "meaning": "The dark bluish-grey brittle oxide skin formed on hot-rolled steel at the mill."
+        },
+        {
+          "term": "Box section",
+          "original": "RHS / SHS hollow section",
+          "meaning": "Square or rectangular hollow steel tube commonly used for gates, frames, and shelving."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Four everyday metal profiles side by side",
+      "picture": {
+        "brief": "Overhead close view on a clean workshop bench of four short bare metal offcuts lined neatly side by side: flat bar, L-shaped angle iron, square hollow tube, and round hollow pipe, natural light, plain background.",
+        "alt": "Flat bar, angle iron, square tube, and round pipe arranged on a bench."
+      },
+      "caption": "Comparing cut ends quickly distinguishes solid bars from hollow tubes and angle sections."
+    },
+    {
+      "type": "image",
+      "heading": "Simple magnet clue on two metals",
+      "picture": {
+        "brief": "Close view of an adult gloved hand holding a plain unbranded magnet against a dull grey steel bar beside a bright matte aluminium strip on a dry wooden bench, daylight.",
+        "alt": "Hand testing a plain magnet beside steel and aluminium strips."
+      },
+      "caption": "A magnet is a fast clue alongside weight, rust colour, and surface appearance."
+    }
+  ],
+  "keyPoints": [
+    "Mild steel and galvanised steel pull a magnet strongly; aluminium is light and non-magnetic; stainless steel varies by grade.",
+    "Galvanised zinc coatings look mottled silver and release toxic fumes if heated or welded without special controls.",
+    "Common shapes include flat bar, round bar, angle iron, square or rectangular hollow tube, pipe, and sheet.",
+    "Always note surface colour, magnet response, weight, profile shape, and any unknown coating before selecting work methods."
+  ],
+  "exercise": {
+    "title": "Household metal identification table",
+    "steps": [
+      "Wear work gloves and pick five safely accessible household metal objects such as a hinge, shelving post, baking tray, window frame, or fence rail.",
+      "Examine each object visually for dark scale, orange rust, silver spangle, bright sheen, or paint, and describe its profile shape.",
+      "Touch a small fridge magnet gently to a clean spot on each item and note strong, weak, or zero pull.",
+      "Build a four-column paper table listing object, profile shape, magnet response, and likely metal family (noting painted items as unconfirmed)."
+    ],
+    "doneWhen": "Your table classifies five everyday items with safe visual and magnet clues and flags painted surfaces honestly as unconfirmed.",
+    "safety": [
+      "Do not scrape off old paint or file unknown metal coatings during this inspection.",
+      "Keep fingers clear of sharp stamped sheet edges and heavy loose gates.",
+      "Wash hands after handling rusty or dusty outdoor steel."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A household frame feels very light, shows no orange rust outdoors, and ignores a magnet completely. Which metal is most likely?",
+      "options": [
+        "Hot-rolled mild steel with dark mill scale",
+        "Extruded or formed aluminium profile stock",
+        "Galvanised steel hollow square tube",
+        "Painted cast iron courtyard gate bracket"
+      ],
+      "answer": 1,
+      "explanation": "Aluminium is noticeably lighter than steel, does not form orange iron rust, and is non-magnetic."
+    },
+    {
+      "id": "q2",
+      "question": "Why should a magnet test be paired with visual and weight clues rather than used as final proof of stainless steel?",
+      "options": [
+        "Magnets lose pull near the seams of hollow tube",
+        "Mill scale blocks magnets on all bare mild steel",
+        "Paint makes galvanised rails repel test magnets",
+        "Some stainless pulls weakly and coated aluminium ignores magnets"
+      ],
+      "answer": 3,
+      "explanation": "Aluminium is non-magnetic too, and certain stainless steel grades are slightly magnetic, so several clues must agree."
+    },
+    {
+      "id": "q3",
+      "question": "Which visual clue most strongly suggests a piece of steel is galvanised rather than bare mild steel?",
+      "options": [
+        "Mottled silver zinc skin resisting orange rust",
+        "Dark bluish mill scale flashing orange in damp air",
+        "Lightweight matte metal that bends without cracking",
+        "Deep flaking red-brown rust layers across the surface"
+      ],
+      "answer": 0,
+      "explanation": "Zinc galvanising produces a dull or spangled silvery protective layer over steel that slows rust formation."
+    },
+    {
+      "id": "q4",
+      "question": "Why is identifying galvanised steel critical before any workshop cutting or heating task?",
+      "options": [
+        "Zinc coatings crack straight through inside a vise",
+        "Galvanised frames soften fast in humid weather",
+        "Heating zinc produces toxic fumes harming lungs",
+        "Magnets magnetise zinc and ruin nearby layout tools"
+      ],
+      "answer": 2,
+      "explanation": "When galvanised steel is heated or welded, the zinc layer vaporises into hazardous fumes requiring professional extraction and controls."
+    },
+    {
+      "id": "q5",
+      "question": "Which profile shape has an L-shaped cross-section ideal for shelf edges, door stops, and corner brackets?",
+      "options": [
+        "Solid round bar cut into hinge pins and rods",
+        "Square hollow section tube sealed on both ends",
+        "Thin flat sheet metal rolled for enclosure panels",
+        "Angle iron bent cleanly along one right angle"
+      ],
+      "answer": 3,
+      "explanation": "Angle iron forms an L profile that adds corner stiffness for shelving, brackets, and door frames."
+    }
+  ]
+}

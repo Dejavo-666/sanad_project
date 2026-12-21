@@ -1,0 +1,207 @@
+{
+  "minutes": 14,
+  "recap": "You already learned how to measure from a single trusted datum edge and how to clamp metal rigidly before work. Now you can scale those habits up from a single bar to rectangular frames—doors, gates, shelves, and racks—by verifying squareness, diagonals, and twist.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A gate frame or metal shelf rack can have perfectly matched opposite side lengths and still lean badly like a playing card pushed sideways. A tilted rectangle jams inside its opening, throws latches out of alignment, and puts uneven strain on hinges. Measuring corner-to-corner diagonals and checking flatness catches racking and twist during dry fitting before any permanent fastening happens.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why equal opposite sides do not guarantee a square frame",
+      "body": "Geometry tells an everyday shop truth: a four-sided frame with equal top and bottom rails and equal left and right stiles is still only guaranteed to be a parallelogram—it can lean into a diamond shape silently while every tape reading on the sides looks identical.\n\nSmall try squares help align one short corner, yet over a wide gate or tall shelving frame even a tiny gap across a short square blade multiplies into a big slant at the opposite end. Only the corner-to-corner diagonals prove true rectangular squareness across the entire frame."
+    },
+    {
+      "type": "text",
+      "heading": "Checking diagonals, racking, twist, and bowed rails",
+      "body": "To test squareness, hook your tape measure neatly onto one outer corner (or inner corner if consistently reachable) and measure straight across to the opposite diagonal corner. Record that number, then measure the second diagonal between the remaining two corners. If both diagonals match identically, all four corners sit squarely upright; if one diagonal reads longer, gently nudge the longer-diagonal corners inward until both readings agree.\n\nSquareness is flat geometry only—a frame can still twist like a potato chip! Lay a straightedge across each rail to catch curved bowing, then sight across the top edge from one corner toward the far corner to verify both parallel edges line up evenly instead of crossing in X-shape twist."
+    },
+    {
+      "type": "text",
+      "heading": "Recording diagonal differences during dry-fit planning",
+      "body": "Always lay parts dry on a flat level surface or matched trestles first—called dry fitting—before adding bolts, rivets, or passing a frame to a fabricator for permanent joining. Note three readings on paper: opposite side lengths, both diagonal measurements plus their difference, and any twist or bow spotted by sighting.\n\nCheck that the frame actually matches the real opening if repairing an existing gate or window guard: older concrete walls and masonry piers are rarely perfectly plumb or square themselves."
+    },
+    {
+      "type": "warning",
+      "body": "Keep heavy laid-out steel frames resting solidly on low matched supports—never prop tall unsecured rectangular gates upright against a wall where wind or a gentle knock can tip them onto feet or bystanders."
+    },
+    {
+      "type": "order",
+      "heading": "Four-step frame squareness check during dry fitting",
+      "items": [
+        "Arrange the cut rails flat across a level bench or pair of matched supports with opposite matching lengths paired carefully.",
+        "Measure top against bottom and left against right directly from outer end to outer end to confirm side pairs match.",
+        "Pull one tape measure across both corner-to-corner diagonals from identical corner faces and record both readings.",
+        "Sight down parallel rails for twist or bow, adjust lightly if diagonals differ, and re-measure both diagonals once more."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "High-angle view of a small bare square-tube rectangular frame lying flat on a clean dry bench with a steel tape stretched diagonally between opposite outer corners, gloved hands steadying the tape, daylight.",
+            "alt": "Tape measure stretched diagonally across a flat rectangular steel frame."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Low eye-level view looking lengthwise along two parallel hollow steel rails resting flat on wooden trestles to inspect twist and alignment against open daylight, clean dry floor.",
+            "alt": "Low sightline along parallel steel frame rails checking for twist."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Diagonal test comparing square and racked frames",
+      "spec": {
+        "type": "compare",
+        "reason": "Equal opposite sides still allow leaning; matching diagonals prove true right angles.",
+        "right": {
+          "type": "sequence",
+          "boxes": [
+            { "id": "rsides", "label": "Equal opposite sides" },
+            { "id": "rdiag", "label": "Both diagonals match" },
+            { "id": "rflat", "label": "Square flat frame" }
+          ]
+        },
+        "wrong": {
+          "type": "sequence",
+          "boxes": [
+            { "id": "wsides", "label": "Equal opposite sides" },
+            { "id": "wdiag", "label": "One diagonal longer" },
+            { "id": "wflat", "label": "Leaning racked frame" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Compare both corner-to-corner diagonals using the same corner style on every pull.",
+        "Lay parts on flat matched supports and check twist separately by sighting down edges.",
+        "Check real brick wall openings as well as the frame so clearances stay usable."
+      ],
+      "bad": [
+        "Assuming a tall gate sits square purely because top and bottom lengths match evenly.",
+        "Pushing a short hand square against one corner and skipping full diagonal checks.",
+        "Propping tall unassembled steel gates upright loose against concrete courtyard walls."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Racking",
+          "original": "Out-of-square / Racking",
+          "meaning": "A leaning diamond distortion where opposite sides match yet corners are no longer right angles."
+        },
+        {
+          "term": "Twist (wind)",
+          "original": "Frame twist / Wind",
+          "meaning": "A corkscrew warp where one corner lifts above the flat plane formed by the other three."
+        },
+        {
+          "term": "Dry fit",
+          "original": "Dry fitting",
+          "meaning": "Assembling parts temporarily without permanent joining to check squareness, gaps, and errors."
+        },
+        {
+          "term": "Diagonal check",
+          "original": "Diagonal measurement",
+          "meaning": "Comparing both corner-to-corner spans across a rectangle to prove true squareness."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Straightedge checking a bowed rail",
+      "picture": {
+        "brief": "Close side view of a flat metal straightedge resting cleanly along the edge of a bare steel rectangular frame rail on a dry bench, natural light revealing a slim uniform contact line, no markings visible.",
+        "alt": "Straightedge laid along a steel rail checking for bowing or gaps."
+      },
+      "caption": "Even with equal diagonals, a bowed or twisted rail causes hinges and latches to bind."
+    }
+  ],
+  "keyPoints": [
+    "Matching opposite side lengths only makes a parallelogram—equal corner-to-corner diagonals prove true squareness.",
+    "Always test twist and bowing separately from squareness by sighting along rails and checking with a straightedge.",
+    "Dry-fit frames flat on matched level supports before committing to permanent holes, fasteners, or welds.",
+    "Verify real doorway or pier openings because older masonry walls are frequently out of plumb themselves."
+  ],
+  "exercise": {
+    "title": "Test diagonal squareness on a real doorway or frame",
+    "steps": [
+      "Choose an accessible household rectangle such as a metal door frame, sturdy table frame, or window guard on solid flat ground.",
+      "With a tape measure, compare opposite top/bottom and left/right edge lengths and record whether they match closely.",
+      "Measure both corner-to-corner diagonals carefully from matching outer or inner points and note whether they agree or differ.",
+      "Explain in two sentences which direction you would nudge the corners if one diagonal measured longer during a future dry fit."
+    ],
+    "doneWhen": "You have recorded all four sides, both diagonals, and a clear explanation of racking correction.",
+    "safety": [
+      "Stand securely on the floor—never climb chairs or ladders to reach high doorway tops.",
+      "Watch sharp metal corners and keep tape blades from whipping back toward bare hands or eyes.",
+      "Do not adjust or loosen installed structural gates or window grilles."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A dry-fitted steel gate frame has matching top/bottom lengths and matching side lengths, yet still leans visibly. Why?",
+      "options": [
+        "Thick mill scale changed the tape measure hook tension between measurements",
+        "Matching opposite sides alone still permits a leaning parallelogram shape",
+        "Hollow box tubing naturally shrinks shorter along its lower horizontal edge",
+        "Short corner welds pull steel straight inward only on sunny warm days"
+      ],
+      "answer": 1,
+      "explanation": "Four-sided frames need equal opposite sides AND equal diagonals to lock all corners at true right angles."
+    },
+    {
+      "id": "q2",
+      "question": "What proves that a flat rectangular frame sits truly square across its full width and height?",
+      "options": [
+        "All four corner edges feel smooth and free of sharp sawing burrs",
+        "A short try square touches nicely inside the bottom left corner alone",
+        "Both corner-to-corner diagonal readings match each other cleanly",
+        "Each rail sits coated evenly in matte grey anti-rust primer paint"
+      ],
+      "answer": 2,
+      "explanation": "When opposite sides match and both full diagonals read identically, the rectangle is truly square."
+    },
+    {
+      "id": "q3",
+      "question": "If one diagonal across a dry-fitted gate frame measures longer than the other, what should you check?",
+      "options": [
+        "Nudge the longer-diagonal corners slightly inward until both match",
+        "Trim one long steel side shorter straight away before checking twist",
+        "Flip the entire frame upside down so gravity levels both sides evenly",
+        "Paint the shorter corner first so thicker coats even out the length"
+      ],
+      "answer": 0,
+      "explanation": "Compressing the longer diagonal opens the shorter diagonal symmetrically until both equalise at square."
+    },
+    {
+      "id": "q4",
+      "question": "Which problem can still hide inside a frame even when both corner-to-corner diagonals match perfectly?",
+      "options": [
+        "Wrong hook thickness on the sliding tip of a standard tape measure",
+        "Mismatched coarse versus fine pitch inside solid threaded bolts",
+        "Pinched kerf loss inside an unfinished hacksaw cut along flat bar",
+        "Frame twist or bowed rails where one corner lifts off a flat plane"
+      ],
+      "answer": 3,
+      "explanation": "Diagonals check flatness in two directions only; sighting edges and straightedges catch twist and bowing."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you always check the real masonry opening alongside building a square metal gate frame?",
+      "options": [
+        "Outdoor sunlight shifts straight brick piers wider during cool evenings",
+        "Older concrete walls and piers are often slightly out of plumb or square",
+        "Standard hinge bolts expand faster against painted brick mortar lines",
+        "Masonry walls always mirror exact factory rectangular steel dimensions"
+      ],
+      "answer": 1,
+      "explanation": "Building a dead-square frame without checking a tilted wall opening can leave unsightly or jamming latch gaps."
+    }
+  ]
+}
