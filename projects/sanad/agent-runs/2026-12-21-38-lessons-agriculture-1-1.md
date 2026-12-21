@@ -23,7 +23,11 @@
     - `PASS: 0 error(s), 8 warning(s).` (all 8 warnings are strictly on the two untouched grandfathered starter lessons `agri-drip-irrigation-basics` and `agri-soil-texture-hand-test`; all 23 new lessons have 0 errors and 0 warnings)
     - `Not written yet: 0 lesson(s).`
     - `Review sample: 9 lesson(s).` (`agri-drip-irrigation-basics`, `agri-farm-notebook-simple-costs`, `agri-flock-herd-health-signs`, `agri-hand-tool-safety`, `agri-hydroponics-concepts-basics`, `agri-low-tunnels-basics`, `agri-poultry-coop-basics`, `agri-soil-texture-hand-test`, `agri-young-tree-watering-mulch`)
-  - `bash scripts/agent-quick-check.sh lessons agriculture --levels 1`: (pending run right after initial commit; exact result lines will be added below before final push)
+  - `bash scripts/agent-quick-check.sh lessons agriculture --levels 1` (run after commit `50f9cb3`):
+    - `== lesson checker` -> `- lesson checker: passed`
+    - `== academy unit tests` -> `- academy unit tests: FAILED` (`Test Files  7 failed | 4 passed (11)`, `Tests  22 failed | 84 passed (106)`, `Duration  88.12s`; tail showed `TestTimeoutError: Test timed out in 5000ms.` in `createTestDb()` tests in `tests/unit/academy/service.test.ts` — same 5s timeout environment issue recorded in tasks 33 and 34; earlier failure lines were truncated by `agent-quick-check.sh`'s `tail -n 40`, and no extra vitest rerun was executed per Hard Rule 4 so GitHub CI will run the full suite)
+    - `== change log` -> `Change log: PASSED. 49 file(s) compared with the run log.` -> `- change log: passed`
+    - `RESULT: FAILED`
 - **Notes and uncertainties for review:**
   - False-positive safety regex triggers noticed during `check.ts` on observation-only exercises (reported here rather than modifying code):
     - In `agri-water-sources-quality-basics.{en,ar}.json`, `draw a small clear glass sample` triggered `textHasProfessionalOnlyHandsOn`; updated to pure visual observation of water already visible in a clean bucket (`Look at any water already visible...`).
@@ -32,11 +36,12 @@
   - The two pre-existing task-09 starter lessons (`agri-soil-texture-hand-test` and `agri-drip-irrigation-basics`) were left untouched to preserve their `QUIZ_BALANCE_BASELINE` fingerprints.
   - No outside links were added in any new lesson file, so no link could break or land on a home page.
   - All 23 new lessons use all 4 quiz answer positions (`0, 1, 2, 3`) and pass `longest <= 2` and `shortest <= 2` in both English and Arabic.
+  - `academy unit tests` timed out under the default 5s timeout in this VM (cannot adjust timeouts in the lessons lane); `lesson checker` and `change log` both passed cleanly.
 
 ## Usage
 
 - started: 2026-12-21 14:12
-- ended: 2026-12-21 14:31
+- ended: 2026-12-21 14:34
 - lane: lessons
 - lessons written: 46
 - pictures made: 0
