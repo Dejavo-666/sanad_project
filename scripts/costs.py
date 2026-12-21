@@ -271,7 +271,7 @@ def parse_log(text, task, rnd, source):
 
 def fill_claude(row, u):
     row["model"] = u.get("model", row["model"])
-    for k in ("tokens_in", "tokens_out", "minutes", "paid_by", "cost_usd", "result", "started"):
+    for k in ("tokens_in", "tokens_out", "minutes", "paid_by", "cost_usd", "result", "started", "queue_min"):
         if u.get(k):
             row[k] = u[k]
 

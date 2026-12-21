@@ -169,3 +169,6 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - A test that counts content (modules, practicals) with a fixed number breaks as soon as a new syllabus file adds level 1-2 modules: count from the syllabus files and check that each module has what it needs. [34]
 - A lesson syllabus that adds level 1-2 modules in a launch field needs two practicals per new module in `practicals.json`, or task 21's checks fail. [34]
 - In Arabic, write the plural of a rubber seal as الحشوات, not جِلد, which readers take as "skin" or "leather". [34]
+- A test that needs a module with few quiz questions must make that module small itself (draft the other lessons) rather than rely on a real module staying small, because new syllabus files add lessons to it. [36]
+- In electrical and gas practicals and exercises, write observe-and-record steps without hands-on verbs, even negated ones ("open only the outer door", "nothing was unplugged"): the check reads them as hands-on work. [36]
+- In Arabic, call a cable gland حلقة إحكام or جلبة, not جلدة, which reads as "skin" or "leather". [36]
