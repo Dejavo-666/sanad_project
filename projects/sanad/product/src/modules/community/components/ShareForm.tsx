@@ -307,19 +307,8 @@ export function ShareForm({
   const showPreview = kind !== 'project' || previewSnapshot !== null;
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-6" data-testid="share-form">
-      <p className="text-base text-muted">{t('share.intro')}</p>
-
-      {error ? (
-        <Notice tone="danger" live>
-          <span data-testid="share-error">{error}</span>
-        </Notice>
-      ) : null}
-      {submitted ? (
-        <Notice tone="success" live>
-          <span data-testid="share-submitted">{t('share.submitted')}</span>
-        </Notice>
-      ) : null}
+    <>
+      {/* Kept outside the share form: browsers drop a nested form, so its button would submit this one. */}
       {profileRequired ? (
         <ProfileForm
           onSaved={(profile) => {
@@ -330,71 +319,81 @@ export function ShareForm({
           onCancel={() => setProfileRequired(false)}
         />
       ) : null}
-      {savedProfile ? (
-        <Notice tone="success" live>
-          {t('profileSetup.saved')}
-        </Notice>
-      ) : null}
-
-      <ShareFields
-        kind={kind}
-        projects={projects}
-        projectId={projectId}
-        parentPostId={parentPostId}
-        earlierPosts={earlierPosts}
-        title={title}
-        tip={tip}
-        update={update}
-        choices={choices}
-        audience={audience}
-        photoChecked={photoChecked}
-        videoDescription={videoDescription}
-        onKindChange={setKind}
-        onProjectChange={handleProjectChange}
-        onParentChange={setParentPostId}
-        onTitleChange={setTitle}
-        onTipChange={setTip}
-        onUpdateChange={setUpdate}
-        onChoiceChange={(key, checked) =>
-          setChoices((current) => ({ ...current, [key]: checked }))
-        }
-        onAudienceChange={setAudience}
-        onPhotoCheckedChange={setPhotoChecked}
-        onVideoFileChange={setVideoFile}
-        onPosterFileChange={setPosterFile}
-        onVideoDescriptionChange={setVideoDescription}
-      />
-
-      {showPreview ? (
-        <SharePreview
-          title={previewTitle}
-          snapshot={previewSnapshot}
-          sections={previewSectionsForKind}
-          media={kind === 'project' ? selectedPhotos : []}
-          videoDescription={kind === 'video' ? videoDescription : null}
-          error={kind === 'project' ? projectPreviewError : null}
+      <form onSubmit={handleSubmit} className="flex flex-col gap-6" data-testid="share-form">
+        <p className="text-base text-muted">{t('share.intro')}</p>
+        {error ? (
+          <Notice tone="danger" live>
+            <span data-testid="share-error">{error}</span>
+          </Notice>
+        ) : null}
+        {submitted ? (
+          <Notice tone="success" live>
+            <span data-testid="share-submitted">{t('share.submitted')}</span>
+          </Notice>
+        ) : null}
+        {savedProfile ? (
+          <Notice tone="success" live>
+            {t('profileSetup.saved')}
+          </Notice>
+        ) : null}
+        <ShareFields
+          kind={kind}
+          projects={projects}
+          projectId={projectId}
+          parentPostId={parentPostId}
+          earlierPosts={earlierPosts}
+          title={title}
+          tip={tip}
+          update={update}
+          choices={choices}
+          audience={audience}
+          photoChecked={photoChecked}
+          videoDescription={videoDescription}
+          onKindChange={setKind}
+          onProjectChange={handleProjectChange}
+          onParentChange={setParentPostId}
+          onTitleChange={setTitle}
+          onTipChange={setTip}
+          onUpdateChange={setUpdate}
+          onChoiceChange={(key, checked) =>
+            setChoices((current) => ({ ...current, [key]: checked }))
+          }
+          onAudienceChange={setAudience}
+          onPhotoCheckedChange={setPhotoChecked}
+          onVideoFileChange={setVideoFile}
+          onPosterFileChange={setPosterFile}
+          onVideoDescriptionChange={setVideoDescription}
         />
-      ) : (
-        <SharePreview
-          title={previewTitle}
-          snapshot={null}
-          sections={[]}
-          media={[]}
-          error={projectPreviewError}
-        />
-      )}
-
-      <div>
-        <Button
-          type="submit"
-          variant="action"
-          size="lg"
-          loading={submitting}
-          data-testid="share-submit-button"
-        >
-          {t('share.submit')}
-        </Button>
-      </div>
-    </form>
+        {showPreview ? (
+          <SharePreview
+            title={previewTitle}
+            snapshot={previewSnapshot}
+            sections={previewSectionsForKind}
+            media={kind === 'project' ? selectedPhotos : []}
+            videoDescription={kind === 'video' ? videoDescription : null}
+            error={kind === 'project' ? projectPreviewError : null}
+          />
+        ) : (
+          <SharePreview
+            title={previewTitle}
+            snapshot={null}
+            sections={[]}
+            media={[]}
+            error={projectPreviewError}
+          />
+        )}
+        <div>
+          <Button
+            type="submit"
+            variant="action"
+            size="lg"
+            loading={submitting}
+            data-testid="share-submit-button"
+          >
+            {t('share.submit')}
+          </Button>
+        </div>
+      </form>
+    </>
   );
 }

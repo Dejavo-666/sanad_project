@@ -22,6 +22,7 @@ export function BottomNav({
 }: BottomNavProps) {
   const pathname = usePathname();
   const t = useTranslations('nav');
+  const tCommunity = useTranslations('community');
   const [moreOpen, setMoreOpen] = useState(false);
 
   if (items.length === 0) {
@@ -93,8 +94,14 @@ export function BottomNav({
                   <span
                     className="absolute -top-1 end-0 rounded-full bg-action px-1 text-[10px] font-semibold leading-4 text-on-solid"
                     data-testid="community-activity-badge-mobile"
+                    aria-hidden="true"
                   >
                     {communityActivityCount}
+                  </span>
+                ) : null}
+                {communityActivityCount > 0 ? (
+                  <span className="sr-only">
+                    {tCommunity('activity.badge', { count: communityActivityCount })}
                   </span>
                 ) : null}
               </span>

@@ -56,14 +56,20 @@ export function MoreSheet({
                     {t(`items.${item.key}`)}
                   </span>
                   {item.key === 'community' && communityActivityCount > 0 ? (
-                    <span
-                      className="rounded-full bg-action px-1.5 py-0.5 text-[11px] font-semibold text-on-solid"
-                      data-testid="community-activity-badge-more"
-                    >
-                      {tCommunity('activity.badge', {
-                        count: communityActivityCount,
-                      })}
-                    </span>
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="rounded-full bg-action px-1.5 py-0.5 text-[11px] font-semibold text-on-solid"
+                        data-testid="community-activity-badge-more"
+                      >
+                        {communityActivityCount}
+                      </span>
+                      <span className="sr-only">
+                        {tCommunity('activity.badge', {
+                          count: communityActivityCount,
+                        })}
+                      </span>
+                    </>
                   ) : null}
                   <ChevronRight
                     aria-hidden="true"

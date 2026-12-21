@@ -146,14 +146,20 @@ export function SideNav({
                         {t(`items.${item.key}`)}
                       </span>
                       {item.key === 'community' && communityActivityCount > 0 ? (
-                        <span
-                          className="rounded-full bg-action px-1.5 py-0.5 text-[11px] font-semibold text-on-solid"
-                          data-testid="community-activity-badge"
-                        >
-                          {tCommunity('activity.badge', {
-                            count: communityActivityCount,
-                          })}
-                        </span>
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="rounded-full bg-action px-1.5 py-0.5 text-[11px] font-semibold text-on-solid"
+                            data-testid="community-activity-badge"
+                          >
+                            {communityActivityCount}
+                          </span>
+                          <span className="sr-only">
+                            {tCommunity('activity.badge', {
+                              count: communityActivityCount,
+                            })}
+                          </span>
+                        </>
                       ) : null}
                     </Link>
                   </li>
