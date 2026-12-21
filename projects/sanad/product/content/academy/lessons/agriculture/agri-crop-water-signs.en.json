@@ -44,7 +44,7 @@
       "type": "image",
       "heading": "Compare soil moisture across the same bed",
       "picture": {
-        "brief": "Overhead close photograph of three small mounds of garden soil resting on a plain board: dusty pale dry sand on the left, softly clumped dark moist loam in the middle, and wet shiny smeared clay mud on the right.",
+        "brief": "Overhead close photograph of three small mounds of the same garden soil resting on a plain board: pale dusty dry crumbs on the left, softly clumped dark moist soil in the middle, and wet shiny smeared mud on the right.",
         "alt": "Three soil mounds showing dry crumbly soil, ideal moist soil, and overly wet muddy soil."
       },
       "caption": "Dry dust, softly moist crumbs, and glossy saturated mud need completely different watering decisions."
@@ -142,7 +142,7 @@
     "doneWhen": "You have logged morning and afternoon leaf observations alongside real root-zone soil feel for two spots.",
     "safety": [
       "Wear thin gloves when digging around unfamiliar beds so thorns, broken glass, or sharp stones do not cut your fingers.",
-      "Work outside during peak heat with a hat and drinking water rather than staying bent over in direct afternoon sun.",
+      "Avoid long work bent over in direct afternoon sun; wear a hat and keep drinking water with you.",
       "Wash your hands thoroughly with soap and water after touching soil."
     ]
   },
@@ -151,10 +151,10 @@
       "id": "q1",
       "question": "A tomato plant droops heavily in the hot afternoon, yet its soil feels cool and softly moist at root depth. What should you do first?",
       "options": [
-        "Open the irrigation valve right away until puddles form along the row",
-        "Strip off lower leafy branches so remaining foliage gets more sun",
-        "Check the plant again early the next morning to confirm leaves recover",
-        "Mix dry coarse sand into the wet soil right beside the base of the stem"
+        "Water it at once, because drooping leaves always mean thirst",
+        "Give the bed a long extra soak that evening just to be safe",
+        "Check it again early next morning to see if the leaves recover",
+        "Spray the leaves with cold water to cool the plant down right now"
       ],
       "answer": 2,
       "explanation": "Large-leaved crops often experience temporary midday droop when evaporation outpaces uptake; checking early the next morning distinguishes harmless heat droop from true drought."
@@ -163,10 +163,10 @@
       "id": "q2",
       "question": "Why can a waterlogged plant droop and look just as limp as a thirsty plant?",
       "options": [
-        "Flooded pores push out oxygen, weakening roots and uptake",
-        "Excess water washes nutrients below the active root zone quickly",
-        "Wet surface crust reflects heat back onto the lower foliage",
-        "Damp soil compacts near the stem and blocks upward leaf lift"
+        "Flooded pores push out the oxygen roots need to work",
+        "Extra water thins the plant's sap so the leaves go soft",
+        "The leaves fill with so much water they get too heavy",
+        "Wet soil swells around the stem and squeezes it shut"
       ],
       "answer": 0,
       "explanation": "Roots need oxygen as well as water; when saturated soil drives air out of the pores, roots suffocate and can no longer supply water upward."
@@ -175,22 +175,22 @@
       "id": "q3",
       "question": "Which place gives the most trustworthy reading when deciding whether a vegetable bed needs water?",
       "options": [
-        "The pale dusty crust along the sunny path beside the bed",
-        "The shaded soil directly beneath a damp manifold joint",
-        "The surface colour seen from far across the garden at noon",
-        "A small soil pinch at root depth beside a typical row"
+        "The soil surface in the middle of the bed at noon",
+        "The wettest-looking spot, right under a drip emitter",
+        "The driest corner of the bed, since it shows the worst case",
+        "A pinch of soil at root depth beside a typical plant row"
       ],
       "answer": 3,
-      "explanation": "Sun and wind dry the surface fast while paths and leaks mislead; active roots sit below the crust in representative parts of the bed."
+      "explanation": "Sun and wind dry the surface fast, and leaks or odd corners mislead; active roots sit below the crust in representative parts of the bed."
     },
     {
       "id": "q4",
       "question": "One patch in your clay bed stays glossy wet and smells sour while the rest looks healthy. What does that point to?",
       "options": [
-        "The whole bed needs extra irrigation time to soften the crust",
-        "Poor local drainage or a dripping emitter is saturating that spot",
-        "Plants in that patch show early heat droop from midday sun",
-        "Cool shaded air is slowing leaf growth along the entire row"
+        "That patch has richer soil that simply holds more water",
+        "Poor drainage or a leaking emitter is flooding that spot",
+        "Fertiliser has built up there and turned the soil sour",
+        "That corner gets more shade, so nothing there needs to change"
       ],
       "answer": 1,
       "explanation": "Sour-smelling glossy mud in one spot signals standing saturation from slow drainage, a low depression, or a leaking emitter—not a shortage of water."
@@ -199,10 +199,10 @@
       "id": "q5",
       "question": "Why do newly transplanted seedlings usually need checking more often than mature fruit trees?",
       "options": [
-        "Young seedlings transpire more water daily than full canopies",
-        "Mature trees sit in deep clay layers that never dry in heat",
-        "Shallow seedling roots sit in the top layer that dries out first",
-        "Drip emitters release smaller drops beside young vegetable rows"
+        "Young seedlings drink more water each day than a whole tree",
+        "Mature trees store water in their trunks to last the summer",
+        "Their shallow roots sit in the top layer, which dries first",
+        "Young plants need soaking-wet soil until their roots settle"
       ],
       "answer": 2,
       "explanation": "Shallow new roots only reach the upper soil layer that dries quickly, whereas established trees tap deeper, steadier moisture reserves."

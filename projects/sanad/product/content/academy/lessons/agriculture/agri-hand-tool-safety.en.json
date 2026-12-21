@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Checking a hand tool before picking it up for work",
-      "body": "Spend a brief moment inspecting every tool before using it. Look for cracked or splintered wooden handles, loose heads that wiggle on their shaft, rusty pitted cutting edges, or broken safety latches on pruning shears. A loose hoe head can fly off mid-swing, and a blunt blade forces you to push harder—the exact moment hands slip.\n\nChoose the right tool size for the job and your grip. Heavy digging with a tiny trowel strains wrists, while forcing thick woody branches through delicate bypass pruners bends blades and sends pinched steel flying. Always wear closed sturdy boots, snug work gloves when gripping rough shafts or thorny branches, and eye protection whenever cutting dry springy twigs."
+      "body": "Spend a brief moment inspecting every tool before using it. Look for cracked or splintered wooden handles, loose heads that wiggle on their shaft, rusty pitted cutting edges, or broken safety latches on pruning shears. A loose hoe head can fly off mid-swing, and a blunt blade forces you to push harder—the exact moment hands slip.\n\nChoose the right tool size for the job and your grip. Heavy digging with a tiny trowel strains wrists, while forcing thick woody branches through light bypass pruners bends the blades and makes the tool twist and slip in your hand. Always wear closed sturdy boots, snug work gloves when gripping rough shafts or thorny branches, and eye protection whenever cutting dry springy twigs."
     },
     {
       "type": "order",
@@ -15,7 +15,7 @@
       "items": [
         "Carry long-handled tools such as hoes, forks, and rakes low at your side with the sharp blade or tines angled downward and facing away from your body.",
         "Keep a clear working circle around you so nobody walks into the swing zone of a hoe, shovel, or raised branch pull.",
-        "When pausing to tie a stem or answer a call, never lay a rake or hoe teeth-up on the ground: lean it flat against a solid wall or lay tines pressed straight down into soil out of the walkway.",
+        "When pausing to tie a stem or answer a call, never lay a rake or hoe teeth-up on the ground: lean it upright against a solid wall with the teeth turned inward, or lay it off the walkway with the teeth facing down into the soil.",
         "Close and latch pruning shears immediately after every cut sequence before sliding them into a holster or setting them inside a visible bright bucket."
       ],
       "pictures": [
@@ -144,22 +144,22 @@
       "id": "q1",
       "question": "You need to pause hoeing for a moment beside a grassy vegetable bed. Where should you place the rake or hoe?",
       "options": [
-        "Laid flat with the sharp metal tines pointing straight upward in weeds",
-        "Rested upright against a dry wall with teeth turned inward",
-        "Propped diagonally across the narrow walkway so it stays visible",
-        "Hooked loosely by its wooden handle over a brittle irrigation riser"
+        "Laid flat in the grass with the teeth up so they are easy to see",
+        "Rested upright against a dry wall with the teeth turned inward",
+        "Laid across the walkway where you will spot it when you return",
+        "Left in the bed with its blade hidden lightly under loose mulch"
       ],
       "answer": 1,
-      "explanation": "Teeth pointing upward can flip the handle rapidly into your face if stepped on, while tools across walkways trip people; turning teeth inward against a wall prevents both."
+      "explanation": "Teeth pointing up can flip the handle into your face if stepped on, tools across walkways trip people, and blades hidden in mulch catch feet and hands; resting it against a wall with the teeth turned inward prevents all three."
     },
     {
       "id": "q2",
       "question": "Why must pruning blades be cleaned and sanitised between suspicious diseased stems and healthy crops?",
       "options": [
-        "Sticky dried sap makes the return spring expand outward too quickly",
-        "Soil dust on steel blades raises soil alkalinity around fresh cuts",
-        "Wet blades carry plant sap containing bacteria or viruses directly into wounds",
-        "Sunlight heats unwashed metal faster and turns nearby green leaves yellow"
+        "Sap from sick plants rusts the steel and weakens the blade",
+        "The sanitiser leaves a thin coating that seals the next cut against rot",
+        "Blades carry sap with bacteria or viruses straight into fresh cuts",
+        "Cutting diseased stems blunts the blade faster than healthy ones"
       ],
       "answer": 2,
       "explanation": "Pruning opens fresh tissue; contaminated sap left on blades transfers bacterial, fungal, or viral pathogens directly to healthy plants."
@@ -168,10 +168,10 @@
       "id": "q3",
       "question": "What is the safest way to carry a shovel or hoe past another person along a farm track?",
       "options": [
-        "Balanced horizontally across your shoulder so the blade stays off mud",
-        "Low at your side with the sharp blade angled downward and away",
-        "Held straight upward above head level like a tall wooden marker pole",
-        "Dragged backward behind your boots so heavy dust stays away from clothes"
+        "Over your shoulder with the blade behind you, out of your sight",
+        "Low at your side, with the sharp blade angled downward and away",
+        "Upright in front of you with the blade high where you can see it",
+        "Held across your body with both hands and the blade to one side"
       ],
       "answer": 1,
       "explanation": "Carrying long tools low at your side with the edge aimed downward protects nearby faces and legs if you stumble or turn."
@@ -180,22 +180,22 @@
       "id": "q4",
       "question": "Which problem tells you a wooden hoe handle should be replaced instead of patched with tape?",
       "options": [
-        "Light surface soil darkening near the lower half of the dry shaft",
-        "A pale smooth spot where gloved palms grip the handle regularly",
-        "Minor dust collected around the metal collar after dry weeding work",
-        "A deep lengthwise split or loose head that wiggles during gentle movement"
+        "Faded colour and a rough surface after a season in the sun",
+        "A smooth, worn patch where your hands usually grip the shaft",
+        "A thin crack in the outer varnish that stops at the surface",
+        "A deep lengthwise split, or a head that wiggles when moved"
       ],
       "answer": 3,
-      "explanation": "A split shaft or loose head can break or fly off during work; tape hides cracks without restoring safe structural strength."
+      "explanation": "Fading, roughness, a worn grip patch and surface varnish cracks are cosmetic; a deep split or loose head can break or fly off during work, and tape hides the crack without restoring safe strength."
     },
     {
       "id": "q5",
       "question": "Why does keeping a blunt pruning blade increase the risk of injuring your hand?",
       "options": [
-        "It forces extra squeezing pressure where stems crush and blades slip",
-        "It locks the small safety latch shut automatically while cutting stems",
-        "It softens nearby wet bark so sap sprays directly onto the handle",
-        "It pulls dry mulch upward across the lower part of the cutting hook"
+        "It needs extra squeezing force, so stems crush and blades slip",
+        "Friction makes a blunt blade hot enough to burn your palm",
+        "A blunt blade is more likely to snap in half while cutting",
+        "Blunt shears wear out the safety latch so that it opens by itself"
       ],
       "answer": 0,
       "explanation": "Sharp blades slice smoothly with controlled pressure; dull edges bind and force extra effort that easily slips into fingers."

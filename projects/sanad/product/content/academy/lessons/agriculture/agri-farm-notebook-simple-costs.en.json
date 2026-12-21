@@ -13,7 +13,7 @@
       "type": "image",
       "heading": "Simple organised farm notebook and seasonal folder",
       "picture": {
-        "brief": "Overhead natural daylight photograph of a neat rustic wooden desk showing a plain open lined farm notebook beside a ballpoint pen, folded paper receipts clipped together inside a clear plastic pouch, and a wooden plant marker tag.",
+        "brief": "Overhead natural daylight photograph of a neat rustic wooden desk showing a plain open lined farm notebook with blank pages beside a ballpoint pen, folded paper receipts with their print hidden, clipped together inside a clear plastic pouch, and a blank wooden plant marker tag.",
         "alt": "Open lined farm notebook beside clipped receipts folder and wooden marker tag."
       },
       "caption": "Keeping daily notes, paper receipts, and variety tags together by season prevents lost memory and guesswork."
@@ -31,14 +31,14 @@
         {
           "step": 0,
           "picture": {
-            "brief": "Close overhead shot of a hand writing neat handwritten lines across two simple columns inside a plain paper ledger book on a dry shaded table, pen resting beside folded supplier receipt.",
-            "alt": "Hand writing farm costs and harvests inside a simple two-column notebook."
+            "brief": "Close overhead shot of a hand holding a pen above a plain paper ledger book ruled into two blank columns on a dry shaded table, a folded plain receipt beside it, no writing visible.",
+            "alt": "Hand with a pen ready to record costs in a simple two-column notebook."
           }
         },
         {
           "step": 2,
           "picture": {
-            "brief": "Medium outdoor farm photo of a clean plastic harvest crate filled with freshly picked red tomatoes resting beside a hanging kitchen scale and open clipboard on a shaded wooden bench.",
+            "brief": "Medium outdoor farm photo of a clean plastic harvest crate filled with freshly picked red tomatoes resting beside a simple hanging scale seen from the side and a clipboard with a blank sheet on a shaded wooden bench.",
             "alt": "Harvest crate of fresh tomatoes weighed beside a recording clipboard."
           }
         }
@@ -139,10 +139,10 @@
       "id": "q1",
       "question": "Why should small repeated trips for drip connectors, tape, or extra seeds be written in the cost log?",
       "options": [
-        "Shops ask for proof before refilling clean pipes",
-        "Small plastic items raise salt risk in dry beds",
-        "Writing fees stops slips from fading in sun",
-        "Small costs add up and hide real expenses"
+        "So faulty parts can be returned without the shop receipt",
+        "So the plot log shows which days you worked in each bed",
+        "Because tax rules require every small purchase to be listed",
+        "Small costs add up and quietly hide the real crop expense"
       ],
       "answer": 3,
       "explanation": "Skipping minor purchases makes a crop look more profitable than it truly was once the full season totals up."
@@ -151,10 +151,10 @@
       "id": "q2",
       "question": "Why is it smart to log produce eaten at home on a separate line from crops sold for cash?",
       "options": [
-        "It keeps real harvest output visible alongside true cash income",
-        "It stops kitchen food from spoiling inside ventilated crates",
-        "It removes the need to record seed costs at planting time",
-        "It turns faded thermal receipts readable during dry months"
+        "It shows the whole harvest while keeping cash income clear",
+        "It lets you leave home-eaten produce out of the harvest total",
+        "Produce eaten at home is taxed differently from crops sold",
+        "It shows which crops were too poor in quality to sell"
       ],
       "answer": 0,
       "explanation": "Separating lines prevents mixing cash income with household value while still honouring total harvest produced."
@@ -163,22 +163,22 @@
       "id": "q3",
       "question": "What happens when thermal paper receipts sit loose on a sunny truck dashboard or damp shed pocket?",
       "options": [
-        "Heavy ink marks transfer onto nearby nursery tags",
-        "Heat and damp fade print, erasing cost proof",
-        "Receipts turn stiffer so folders stay organised",
-        "Moisture restores old faded totals back to black"
+        "Very little, since thermal print lasts for many years",
+        "Heat and damp fade the print and erase the cost record",
+        "The print stays, but the slips curl and are hard to file",
+        "Only the shop name fades, while the amounts stay clear"
       ],
       "answer": 1,
-      "explanation": "Thermal print darkens or blanks out swiftly in heat and light, so snapping photos and filing slips dry protects records."
+      "explanation": "Thermal print darkens or blanks out swiftly in heat and light, often within weeks, so snapping photos and filing slips dry protects records."
     },
     {
       "id": "q4",
       "question": "Which habit turns a farm notebook into an accurate record instead of rough end-of-season guesswork?",
       "options": [
-        "Estimating all totals once a year right after summer harvest",
-        "Recording only large equipment repairs while skipping small work",
-        "Writing brief dated lines right after work or purchases finish",
-        "Keeping notes solely on loose scraps scattered across sheds"
+        "Writing one long, detailed summary at the end of each month",
+        "Recording only big purchases and skipping small daily jobs",
+        "Writing short dated lines right after the work or purchase",
+        "Writing everything up once the season's harvest is sold"
       ],
       "answer": 2,
       "explanation": "Short same-day entries take moments and prevent memory drift about exact planting dates, water changes, and small expenses."
@@ -187,13 +187,13 @@
       "id": "q5",
       "question": "How do dated photos stored inside seasonal folders help when asking an agronomist or vet for advice?",
       "options": [
-        "Photos eliminate the need for soil or laboratory water tests",
-        "Clear images replace locked chemical cabinets inside barns",
-        "Snapshots guarantee high market prices before crops ripen",
-        "They show how crop symptoms changed clearly over real days"
+        "They remove the need for soil or water laboratory tests",
+        "One recent close-up shows all the expert ever needs to see",
+        "They prove to buyers that the crop is free of disease",
+        "They show clearly how the symptoms changed over real dates"
       ],
       "answer": 3,
-      "explanation": "A timed photo series reveals progression, variety tags, and equipment plates clearly so specialists give better guidance."
+      "explanation": "A dated photo series reveals how symptoms progressed, plus variety tags and equipment plates, so specialists give better guidance; photos support tests but do not replace them."
     }
   ]
 }

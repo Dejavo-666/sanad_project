@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Common soilless growing media compared",
-      "body": "Coco coir comes from processed coconut husk fibres: it holds water comfortably yet stays springy and airy, and serves as a renewable alternative to peat moss. Check manufacturer packaging first because low-grade unwashed coir can carry excess salts that stunt seedlings.\n\nPerlite is lightweight popped volcanic glass that looks like white pebbles; it stores almost no food yet opens vital air pores inside dense mixes. Peat alternatives and aged composted bark add soft moisture retention and gentle structure for potted crops. Washed coarse gravel or clay pellets hold almost no water on their own, making them ideal for drain beds, bench liners, or hydroponic net pots where roots breathe continuously."
+      "body": "Coco coir comes from processed coconut husk fibres: it holds water comfortably yet stays springy and airy, and serves as a renewable alternative to peat moss. Check manufacturer packaging first because low-grade unwashed coir can carry excess salts that stunt seedlings.\n\nPerlite is lightweight expanded volcanic glass that looks like white pebbles; it stores almost no food yet opens vital air pores inside dense mixes. Peat alternatives and aged composted bark add soft moisture retention and gentle structure for potted crops. Washed coarse gravel or clay pellets hold almost no water on their own, making them ideal for drain beds, bench liners, or hydroponic net pots where roots breathe continuously."
     },
     {
       "type": "image",
@@ -21,7 +21,7 @@
     {
       "type": "text",
       "heading": "Why drainage holes and air-filled pores prevent drowning",
-      "body": "Inside a sealed bucket or flat grow bag with no exit slots, extra irrigation water pools at the bottom like a bowl of mud. Roots sitting in that stagnant zone lose oxygen rapidly, stop feeding, and develop slimy dark rot.\n\nGood containers have open bottom or lower-side drainage holes wide enough to let excess water run away freely without spilling out all the media. Pairing drainage holes with an airy substrate prevents saturation even after generous watering, while keeping a catch tray clean beneath avoids roots sitting backward in stale runoff."
+      "body": "Inside a sealed bucket or flat grow bag with no exit slots, extra irrigation water pools at the bottom like a bowl of mud. Roots sitting in that stagnant zone lose oxygen rapidly, stop feeding, and develop slimy dark rot.\n\nGood containers have open bottom or lower-side drainage holes wide enough to let excess water run away freely without spilling out all the media. Pairing drainage holes with an airy substrate prevents saturation even after generous watering, while keeping a catch tray clean beneath avoids roots sitting in stale runoff."
     },
     {
       "type": "order",
@@ -96,13 +96,13 @@
       "items": [
         {
           "term": "Coco coir",
-          "original": "Coco coir / peat",
+          "original": "Coco coir",
           "meaning": "Processed coconut husk fibre that holds water softly while keeping airy root spaces inside containers."
         },
         {
           "term": "Perlite",
           "original": "Perlite",
-          "meaning": "Lightweight popped volcanic grains mixed into media to open drainage and oxygen pores."
+          "meaning": "Lightweight expanded volcanic grains mixed into media to open drainage and oxygen pores."
         },
         {
           "term": "Substrate",
@@ -143,10 +143,10 @@
       "id": "q1",
       "question": "Why is white perlite commonly blended into coco coir or bark inside vegetable grow bags?",
       "options": [
-        "It replaces the need for water or nutrients",
-        "It binds loose dry fibre against strong wind",
-        "It absorbs excess dissolved salts from water",
-        "It opens airy pores so excess water drains away from roots"
+        "It feeds the roots with slow-release minerals",
+        "It soaks up water and releases it on dry days",
+        "It keeps the mix from turning sour or mouldy",
+        "It opens air pores so extra water drains away"
       ],
       "answer": 3,
       "explanation": "Perlite holds minimal water itself, yet its lightweight grains create stable air gaps that keep dense blends well drained and oxygenated."
@@ -155,10 +155,10 @@
       "id": "q2",
       "question": "Why should you raise open-bottom grow bags on clean pallets or bricks instead of setting them directly on bare soil?",
       "options": [
-        "Raised bags catch rain off concrete paths",
-        "Clear gaps aid drainage and block soil diseases below bags",
-        "Elevated bags stop sun from warming stems",
-        "High benches let clay replace potting mix"
+        "The bags stay warmer off the ground, so roots grow faster",
+        "Drain holes stay clear and soil diseases stay down below",
+        "It stops snails and ants from climbing into the bags",
+        "Air flowing under the bags means they need less water"
       ],
       "answer": 1,
       "explanation": "Keeping containers elevated ensures drainage holes stay unblocked and prevents soil-borne diseases or nematodes from entering from bare ground."
@@ -167,10 +167,10 @@
       "id": "q3",
       "question": "What happens when a potted plant stands permanently inside a deep saucer filled with brown drain water?",
       "options": [
-        "Extra water evaporates cleanly and keeps the upper crust cool",
-        "Coir fibres turn gradually into nutrient-rich dark garden clay",
+        "The plant drinks steadily from below and never goes thirsty",
+        "Salts drain down into the saucer and keep the mix clean",
         "Lower roots lose oxygen and develop dark waterlogged rot",
-        "Perlite granules sink downward and plug upper drip emitters"
+        "The bottom roots stay cool, which protects them in summer heat"
       ],
       "answer": 2,
       "explanation": "Standing water fills the bottom air pores, starving roots of oxygen and encouraging slimy root rot."
@@ -180,9 +180,9 @@
       "question": "Why should you check coco coir packaging for washed low-salt preparation before planting sensitive seedlings?",
       "options": [
         "Unwashed coir may retain excess salts that stunt young roots",
-        "Unwashed fibre cannot hold irrigation moisture inside plastic bags",
-        "Washed coir prevents white perlite grains from floating upward",
-        "Washed coco stops overhead sun from drying container rims"
+        "Unwashed coir dries into hard lumps that shed irrigation water",
+        "Unwashed coir carries weed seeds that sprout among seedlings",
+        "Unwashed coir is too acidic for most young vegetable roots"
       ],
       "answer": 0,
       "explanation": "Low-grade raw coconut husk can carry natural salts that burn delicate seedling roots unless properly washed and buffered."
@@ -191,10 +191,10 @@
       "id": "q5",
       "question": "What simple safety step matters most when opening and mixing dry bags of dusty perlite?",
       "options": [
-        "Mix dry bags quickly inside a tightly closed dry shed corner",
-        "Sift dry grains vigorously near eye level before watering pots",
+        "Mix it indoors with windows shut so the dust cannot blow about",
+        "Pour it quickly to finish fast, then wash your hands afterwards",
         "Dampen lightly outdoors and wear a dust mask against fine dust",
-        "Store opened dry bags right beside livestock feed and kitchen flour"
+        "Wear gloves only, since the white dust is harmless to breathe"
       ],
       "answer": 2,
       "explanation": "Dry perlite dust irritates eyes and airways; working outdoors, dampening lightly, and wearing a dust mask keeps breathing safe."

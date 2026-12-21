@@ -13,7 +13,7 @@
       "type": "image",
       "heading": "Tidy dry farm feed room layout",
       "picture": {
-        "brief": "Medium interior photograph of a clean dry farm storage room showing sealed grain drums with clamped lids beside stacked burlap feed sacks lifted neatly onto a wooden pallet away from plaster walls, broom resting in dry corner, warm daylight from high screened window.",
+        "brief": "Medium interior photograph of a clean dry farm storage room showing sealed grain drums with clamped lids beside stacked plain unprinted burlap feed sacks lifted neatly onto a wooden pallet away from plaster walls, broom resting in dry corner, warm daylight from high screened window.",
         "alt": "Sealed grain bins and stacked feed sacks raised on a pallet off a dry floor."
       },
       "caption": "Keeping sacks lifted on pallets and slightly off walls allows airflow, easy sweeping, and rapid rodent checks."
@@ -38,7 +38,7 @@
         {
           "step": 2,
           "picture": {
-            "brief": "Close interior shot of sturdy stitched grain sacks arranged neatly atop a slatted wooden pallet with a narrow sweeping gap visible between the stack and a dry stone wall.",
+            "brief": "Close interior shot of sturdy stitched plain unprinted grain sacks arranged neatly atop a slatted wooden pallet with a narrow sweeping gap visible between the stack and a dry stone wall.",
             "alt": "Feed sacks stacked on a wooden pallet with airflow gap from the wall."
           }
         }
@@ -60,7 +60,7 @@
     {
       "type": "text",
       "heading": "Recognising mould, heating, and unsafe spoilage",
-      "body": "Always discard suspect feed rather than gambling with animal lives. Clumped rock-hard lumps inside a pellet sack, fuzzy grey, white, or green mould threads, slimy wet bottoms, sour vinegar smells, or dusty clouds rising from hay all warn that spoilage organisms are active.\n\nWarmth inside the core of a damp hay stack is doubly dangerous: moulds release toxins that hurt livers and pregnancies, and tightly stacked damp hay can even overheat until it catches fire on its own. If a stack ever feels unusually warm or smells toasted or smoky, move people away and seek fire-safety help immediately before breaking it open blindly."
+      "body": "Always discard suspect feed rather than gambling with animal lives. Clumped rock-hard lumps inside a pellet sack, fuzzy grey, white, or green mould threads, slimy wet bottoms, sour vinegar smells, or dusty clouds rising from hay all warn that spoilage organisms are active.\n\nWarmth inside the core of a damp hay stack is doubly dangerous: moulds release toxins that hurt livers and pregnancies, and tightly stacked damp hay can even overheat until it catches fire on its own. If a stack feels hot inside or smells toasted, smoky, or burning, do not open, dig into, or move it: keep people and animals away and call the fire service from outside. Never go into the barn to check it."
     },
     {
       "type": "warning",
@@ -86,7 +86,7 @@
           { "from": "sep", "to": "vet", "kind": "signal" }
         ],
         "notes": {
-          "hay": "Check core warmth periodically in damp seasons.",
+          "hay": "Watch for warmth or a toasted smell in damp seasons.",
           "grain": "Keep lids latched after every single scoop.",
           "gap": "Reveals dampness or rodent tracks early.",
           "sep": "Never place fuel or sprays above animal feed.",
@@ -146,61 +146,61 @@
       "id": "q1",
       "question": "What should you do when you notice grey fuzzy mould and sour odour inside one corner of a grain sack?",
       "options": [
-        "Scoop away the grey corner and feed the dry middle portion",
-        "Spread the grain briefly in midday sun to kill the sour smell",
-        "Discard the spoiled feed safely without giving it to stock",
-        "Blend the damp corner evenly inside fresh clean poultry pellets"
+        "Cut off the mouldy corner and feed the clean-looking rest",
+        "Dry the grain in strong sun first, then feed it as usual",
+        "Throw the spoiled grain away instead of feeding any of it",
+        "Feed it only to strong adult animals, never to the young"
       ],
       "answer": 2,
-      "explanation": "Mould produces invisible toxins spreading far beyond fuzzy patches; feeding spoiled grain risks severe illness or death."
+      "explanation": "Mould toxins spread far beyond the visible patch and are not removed by sun-drying; spoiled grain can make any animal, young or adult, seriously ill."
     },
     {
       "id": "q2",
       "question": "Why should feed sacks rest on slatted pallets slightly away from stone or concrete store walls?",
       "options": [
-        "Slats let open rain run underneath grain during winter storms",
-        "Air gaps block damp wicking and expose rodent tracks early",
-        "Dry walls absorb natural feed dust faster than wooden floors",
-        "Pallets raise protein strength inside stored barley sacks"
+        "Rats and mice cannot climb up onto raised wooden pallets",
+        "Gaps keep damp from creeping in and show pest signs early",
+        "Pallets let you stack the sacks higher and save floor space",
+        "Raised sacks stay out of reach of animals that wander in"
       ],
       "answer": 1,
-      "explanation": "Raising and spacing sacks prevents dampness wicking up from floors or walls and lets you sweep spills and spot pests."
+      "explanation": "Raising and spacing sacks stops dampness wicking up from floors or walls and lets you sweep spills and spot pests; rodents climb pallets easily."
     },
     {
       "id": "q3",
       "question": "Which storage error poses a sudden hidden poisoning risk even when feed sacks look completely dry?",
       "options": [
-        "Storing fuel cans or chemicals on shelves above open feed",
-        "Keeping older clean sacks near the front of the pallet row",
-        "Using sealed plastic lids clamped down after every feeding",
-        "Sweeping spilled grains up cleanly beside wooden doorways"
+        "Keeping fuel cans or chemicals on a shelf above open feed",
+        "Putting new deliveries in front of the older feed sacks",
+        "Leaving the grain bin lid open while you hand out feed",
+        "Stacking sacks so high that the bottom row gets squashed flat"
       ],
       "answer": 0,
-      "explanation": "Leaks, dust, or fumes from fuels, cleaners, or farm chemicals contaminate feed invisibly even when sacks look dry."
+      "explanation": "Leaks, dust, or fumes from fuels, cleaners, or farm chemicals contaminate feed invisibly even when sacks look dry; the other habits cause waste or spoilage, not hidden poisoning."
     },
     {
       "id": "q4",
       "question": "What serious hazard can tightly stacked damp hay create besides dusty mould spoilage?",
       "options": [
-        "Rapid frost cracking along sturdy outdoor metal bale twine",
-        "Sudden hardening of dry wood pallets below upper sack rows",
-        "Immediate insect control across nearby ventilated grain drums",
-        "Internal self-heating that can eventually ignite a barn fire"
+        "Bales drying into hard blocks that animals refuse to eat",
+        "The stack sagging and slowly crushing the lower layers",
+        "The hay losing its green colour and slowly turning pale and dull",
+        "Inner heat that builds up until the hay stack catches fire"
       ],
       "answer": 3,
-      "explanation": "Damp hay packed tightly ferments and builds dangerous internal heat that can trigger spontaneous combustion."
+      "explanation": "Damp hay packed tightly ferments and builds dangerous internal heat that can lead to spontaneous combustion."
     },
     {
       "id": "q5",
       "question": "What does rotating feed stock so older clean deliveries sit at the front help prevent?",
       "options": [
-        "Sweeping spilled crumbs directly beneath wooden wall gaps",
-        "Sealing airtight metal lids too tightly during hot weeks",
-        "Old sacks sitting forgotten until insects or damp spoil them",
-        "Fresh dry hay bales absorbing winter breeze from windows"
+        "Mould spreading from one sack to the next along the stack",
+        "Animals getting sudden changes in the feed they are given",
+        "Older sacks sitting unused until pests or damp spoil them",
+        "Lower sacks splitting under the weight of newer stock"
       ],
       "answer": 2,
-      "explanation": "First-in, first-out rotation keeps feed fresh and avoids wasting aged bags left behind newer stacks."
+      "explanation": "First-in, first-out rotation keeps feed fresh and avoids wasting aged bags left forgotten behind newer stacks."
     }
   ]
 }

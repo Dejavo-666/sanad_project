@@ -21,7 +21,7 @@
     {
       "type": "text",
       "heading": "Reading the seed packet instead of guessing",
-      "body": "Every reliable seed packet carries practical answers you should read before opening the seal: the crop and variety name, the planting season, recommended sowing depth, row and plant spacing, typical germination window, and pack date or expiry date. Guessing depth causes the most common failure: burying tiny lettuce or carrot seeds too deep leaves them exhausted before sprouts reach light, while setting large bean seeds on top of dry soil leaves them scorched.\n\nAs a visual habit only when a packet is worn, check a regional extension guide rather than trusting memory—soil texture matters too. Fine sandy soil lets sprouts push upward slightly more easily than crusting clay. Also verify whether seeds carry any protective seed coating; coated or treated seeds must be handled with gloves and never confused with kitchen food or livestock feed."
+      "body": "Every reliable seed packet carries practical answers you should read before opening the seal: the crop and variety name, the planting season, recommended sowing depth, row and plant spacing, typical germination window, and pack date or expiry date. Guessing depth causes the most common failure: burying tiny lettuce or carrot seeds too deep leaves them exhausted before sprouts reach light, while leaving large bean seeds on top of dry soil lets them dry out or be taken by birds.\n\nWhen a packet is worn or unclear, check a regional extension guide rather than trusting memory—and remember that soil texture matters too. Fine sandy soil lets sprouts push upward slightly more easily than crusting clay. Also verify whether seeds carry any protective seed coating; coated or treated seeds must be handled with gloves and never confused with kitchen food or livestock feed."
     },
     {
       "type": "order",
@@ -144,10 +144,10 @@
       "id": "q1",
       "question": "Which group of crops almost always performs best when sown directly into the final bed instead of transplanted?",
       "options": [
-        "Slow warm-season nightshades such as peppers, eggplants, and tomatoes",
-        "Taproot crops such as carrots, radishes, turnips, and beets",
-        "Grafted orchard fruit saplings selected for disease-prone clay land",
-        "Indoor ornamental houseplants grown inside shaded hanging baskets"
+        "Warm-season crops such as tomatoes, peppers, and eggplants",
+        "Root crops such as carrots, radishes, turnips, and beets",
+        "Cabbage-family crops such as cauliflower and broccoli",
+        "Onions and leeks grown for large, mature bulbs"
       ],
       "answer": 1,
       "explanation": "Moving taproot crops disturbs and bends their primary root, causing forked or stunted roots, so direct sowing works far better."
@@ -156,10 +156,10 @@
       "id": "q2",
       "question": "Why is pre-moistening a dry seed furrow helpful before dropping tiny seeds in?",
       "options": [
-        "It pushes loose fine clay particles down toward deeper subsoil layers",
-        "It keeps later gentle watering from washing light seeds into clumps",
-        "It removes the need to cover the seeds with any loose garden soil",
-        "It warms cold winter soil above peak summer sprouting temperatures"
+        "It softens the seed coats so they sprout almost at once",
+        "It stops later watering from washing light seeds into clumps",
+        "It means the row needs no more water until sprouts appear",
+        "It cools the furrow so the seeds do not cook in the strong sun"
       ],
       "answer": 1,
       "explanation": "Wet furrow walls hold light seeds in place so subsequent light misting keeps rows even instead of floating seeds into corners."
@@ -168,10 +168,10 @@
       "id": "q3",
       "question": "You laid light shade over a newly sown row to keep the crust soft. When should you remove it?",
       "options": [
-        "Wait until every plant reaches mature flowering height in mid-season",
-        "Leave it in place permanently so watering stays unnecessary in heat",
-        "Lift it right after green sprouts push up through the soil surface",
-        "Remove it before sowing so seeds receive bright noon sunlight first"
+        "Once the seedlings have grown their first true leaves",
+        "Not until the hot season ends, to save on watering",
+        "As soon as the green sprouts push up through the soil",
+        "When the seedlings grow tall enough to touch the cover"
       ],
       "answer": 2,
       "explanation": "Once green shoots emerge they need strong daylight immediately; leaving covers on too long stretches them pale, thin, and weak."
@@ -180,25 +180,25 @@
       "id": "q4",
       "question": "A newly sown carrot row comes up thick with crowded seedlings touching tightly. What should you do?",
       "options": [
-        "Apply extra irrigation bursts to stretch the crowded taproots downward",
-        "Pour dry builder's sand between sprouts so stems stiffen faster",
-        "Dig up the entire crowded cluster and replant every sprout singly",
-        "Thin extra sprouts gently early so spaced plants develop cleanly"
+        "Water more often so all the crowded carrots get enough water",
+        "Leave them, since crowded carrots grow long and straight",
+        "Lift the whole clump and replant each seedling on its own",
+        "Gently thin out extra seedlings early so the rest can grow"
       ],
       "answer": 3,
-      "explanation": "Overcrowded root crops compete for space and light; early gentle thinning gives each remaining plant room to size up properly."
+      "explanation": "Overcrowded root crops compete for space and light, and replanting carrots bends their taproots; early gentle thinning gives each remaining plant room to size up properly."
     },
     {
       "id": "q5",
       "question": "What is the safest way to handle commercial field seeds coated with a protective dye?",
       "options": [
-        "Wear gloves, seal packets away from food, and wash hands afterwards",
-        "Rinse off the coloured coating in a kitchen sink before sowing them",
-        "Mix any leftover coated seeds lightly into backyard poultry grain",
-        "Store opened coated bags beside dry herbs on a shaded pantry shelf"
+        "Wear gloves, keep packets sealed away from food, wash hands",
+        "Rinse the coloured coating off under the tap before sowing",
+        "Give leftover coated seed to the chickens rather than waste it",
+        "Handle them bare-handed, since the dye is only there for colour"
       ],
       "answer": 0,
-      "explanation": "Treated coatings may contain protective chemicals; gloves, sealed separate storage away from food or feed, and thorough handwashing prevent exposure."
+      "explanation": "The coating may contain protective chemicals; gloves, sealed storage away from food or feed, and thorough handwashing prevent exposure. Never rinse it off in a kitchen sink or feed it to animals."
     }
   ]
 }

@@ -38,7 +38,7 @@
         {
           "step": 3,
           "picture": {
-            "brief": "Close view of gloved hands holding a plain open farm notebook and pen resting on a dry wooden fence post overlooking a shaded animal yard in soft daylight.",
+            "brief": "Close view of gloved hands holding a plain open farm notebook with blank pages and a pen, resting on a dry wooden fence post overlooking a shaded animal yard in soft daylight.",
             "alt": "Plain farm notebook used to record daily animal health observations."
           }
         }
@@ -49,7 +49,7 @@
       "good": [
         "Recording quiet daily observations of appetite, posture, eyes, droppings, and group alertness.",
         "Calling a licensed veterinarian immediately for sudden collapse, laboured breathing, or group illness.",
-        "Keeping newly purchased or sick-looking animals separated only as directed by veterinary advice."
+        "Keeping newly bought or sick-looking animals apart, following the vet's advice on how and for how long."
       ],
       "bad": [
         "Guessing a disease name online and giving leftover antibiotics or borrowed medicines without a vet.",
@@ -121,7 +121,7 @@
   ],
   "keyPoints": [
     "Learn your healthy animals' daily baseline—alert posture, clear eyes, calm breathing, steady appetite, and normal droppings.",
-    "Separating alone, refusing feed, limping, thick discharge, coughing, bloating, collapse, or group illness warrant calling a vet.",
+    "Standing apart alone, refusing feed, limping, thick discharge, coughing, bloating, collapse, or group illness warrant calling a vet.",
     "Never guess diagnoses or give unprescribed medicines, injections, or home remedies; respect vet withdrawal periods.",
     "Never touch dead animals or body discharges bare-handed—some illnesses spread straight from livestock to humans."
   ],
@@ -131,7 +131,7 @@
       "Create a simple one-page observation card listing five healthy signs to check from outside a pen: posture, eyes/nose, breathing, appetite, and droppings.",
       "Add a separate urgent box naming four red-flag changes requiring an immediate call to a licensed veterinarian.",
       "If you can watch calm backyard hens or farm stock from behind a sturdy fence, quietly log today's observations—otherwise fill out a practice sample card.",
-      "Write down your nearest licensed veterinarian's contact spot on the card alongside a reminder never to touch dead animals or discharges."
+      "Write your nearest licensed veterinarian's contact details on the card alongside a reminder never to touch dead animals or discharges."
     ],
     "doneWhen": "You have written a complete vet-ready observation card covering healthy baselines, urgent warning signs, and human safety limits.",
     "safety": [
@@ -145,22 +145,22 @@
       "id": "q1",
       "question": "When watching a small flock of hens from outside the wire, which behaviour is a classic early warning sign?",
       "options": [
-        "Scratching dry bedding eagerly alongside the rest of the flock",
-        "Hiding quietly alone in a corner with puffed ruffled feathers",
-        "Jumping smoothly onto a higher wooden rail after sunset",
-        "Drinking cool water cleanly beside a raised hanging bell"
+        "Lying on her side in dry dirt, flicking dust through her feathers",
+        "Staying apart in a corner, hunched, with ruffled, puffed feathers",
+        "Going quiet and sitting fluffed up on the perch after sunset",
+        "Dropping some feathers in autumn while still eating and active"
       ],
       "answer": 1,
-      "explanation": "A healthy hen stays active with the flock; sitting apart, hunched, and ruffled often signals early illness requiring close notes and vet advice."
+      "explanation": "Dust bathing, settling fluffed on the perch at night, and moulting in a hen that still eats and moves normally are everyday behaviours; a hen that stays apart, hunched and ruffled, often signals early illness needing close notes and vet advice."
     },
     {
       "id": "q2",
       "question": "Why must beginners never give leftover antibiotics or home remedies to a coughing sheep without a vet?",
       "options": [
-        "Look-alike illnesses risk wrong drugs and residues",
-        "Oral medicines turn dry winter hay mouldy inside feed racks",
-        "Leftover liquids lower shade airflow under summer roof panels",
-        "Home remedies stop drinking troughs from refilling via floats"
+        "Similar-looking illnesses mean wrong drugs and unsafe residues",
+        "A cough in sheep nearly always clears up on its own anyway",
+        "Home remedies are fine, but antibiotics must be bought new",
+        "Only injected medicines work in sheep, not ones given by mouth"
       ],
       "answer": 0,
       "explanation": "Similar symptoms have very different causes; unprescribed drugs risk toxicity, drug resistance, and unsafe residues in milk or meat."
@@ -169,22 +169,22 @@
       "id": "q3",
       "question": "What should you do first if you find a dead animal or sudden group illness inside a fenced yard?",
       "options": [
-        "Open the animal yourself to inspect internal stomach contents",
-        "Move the remaining animals straight onto a neighbour's farm",
-        "Stay back, avoid bare contact, and call a local vet quickly",
-        "Hose all pen floors rapidly downhill toward the vegetable row"
+        "Bury the dead animal yourself quickly so the others stay safe",
+        "Move the healthy animals to a neighbour's yard straight away",
+        "Stay back, avoid bare-hand contact, and call a vet quickly",
+        "Hose down the whole pen at once to wash the germs away"
       ],
       "answer": 2,
-      "explanation": "Some livestock diseases pass straight to humans; keep people and pets clear, avoid bare contact, and notify licensed veterinary authorities."
+      "explanation": "Some livestock diseases pass straight to humans or spread on boots, water, and moved animals; keep people and pets clear, avoid bare contact, and let the vet or veterinary authorities direct what happens next."
     },
     {
       "id": "q4",
       "question": "Which details help a licensed veterinarian most when you call about an unwell goat?",
       "options": [
-        "The exact brand colour of the feed scoop kept inside the barn",
-        "A guess copied from an unrelated forum about cattle disease",
-        "Only the total weight of dry straw stacked in the winter shed",
-        "Observed signs, start time, count affected, and feed changes"
+        "Your best guess at the disease name from an online search",
+        "Only how the goat looks now, since earlier days do not matter",
+        "Just the goat's breed and the farm where you bought it",
+        "What you saw, when it began, how many are ill, feed changes"
       ],
       "answer": 3,
       "explanation": "Accurate dates, symptoms, animal counts, and recent feed or weather shifts give the vet useful facts immediately."
@@ -193,13 +193,13 @@
       "id": "q5",
       "question": "What does a veterinary withdrawal period mean after an animal receives a prescribed medicine?",
       "options": [
-        "The daily rest hour spent sleeping inside quiet nest boxes",
-        "The wait before milk, eggs, or meat are safe to eat",
-        "The warm afternoon pause before opening high coop vents",
-        "The seasonal date when older hay sacks move to the front"
+        "The days to wait before giving the next dose of medicine",
+        "The wait before milk, eggs, or meat from it are safe to eat",
+        "The time the animal must be kept apart from the rest of the herd",
+        "The period of stopping a medicine slowly instead of all at once"
       ],
       "answer": 1,
-      "explanation": "Withdrawal periods ensure medicines clear out of milk, eggs, and meat before human consumption."
+      "explanation": "Withdrawal periods, set by the vet, make sure medicine has cleared from milk, eggs, and meat before people eat them; they are not about dosing intervals, isolation, or tapering a drug."
     }
   ]
 }

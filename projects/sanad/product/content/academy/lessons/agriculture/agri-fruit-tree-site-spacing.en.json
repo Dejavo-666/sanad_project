@@ -21,7 +21,7 @@
     {
       "type": "text",
       "heading": "Spacing for the mature tree, not the tiny sapling",
-      "body": "A small nursery tree tucked inside a pot looks skinny and lonely, tempting beginners to plant rows tightly together. Within a few seasons, crowded canopies interlock, block sunlight from lower branches, force constant heavy pruning, and trap humid still air where fungal spots thrive.\n\nAlways read the nursery tag or local orchard extension guide for mature canopy spread before marking planting holes—never guess distances by eye. Remember too that roots stretch comfortably wider than the leafy crown overhead, so keep new trees respectfully back from house foundations, cistern walls, paved drives, and boundary fences."
+      "body": "A small nursery tree tucked inside a pot looks skinny and lonely, tempting beginners to plant rows tightly together. Within a few seasons, crowded canopies interlock, block sunlight from lower branches, force constant heavy pruning, and trap humid still air where fungal spots thrive.\n\nAlways read the nursery tag or local orchard extension guide for mature canopy spread before marking planting holes—never guess distances by eye. Remember too that roots stretch comfortably wider than the leafy crown overhead, so keep new trees well back from house foundations, cistern walls, paved drives, and boundary fences."
     },
     {
       "type": "order",
@@ -146,10 +146,10 @@
       "id": "q1",
       "question": "Why do beginners often end up with crowded, shaded, disease-prone orchard rows within a few years?",
       "options": [
-        "They placed trees on sloped terraces facing morning sunlight",
-        "They checked soil drainage before digging planting holes",
-        "They spaced holes for small saplings, not mature canopies",
-        "They kept trees well back from concrete walls and wires"
+        "They planted on open sunny ground instead of a sheltered corner",
+        "They skipped heavy pruning in the first few seasons after planting",
+        "They spaced the holes for small saplings, not for mature canopies",
+        "They mixed several kinds of fruit trees together in the same row"
       ],
       "answer": 2,
       "explanation": "Saplings look sparse when planted; ignoring mature canopy spread from the nursery tag causes interlocking branches and trapped humidity."
@@ -158,10 +158,10 @@
       "id": "q2",
       "question": "Which site risk makes the very bottom of a low enclosed valley poor for early-blooming fruit trees?",
       "options": [
-        "Cold heavy night air pools there and harms open blossoms",
-        "Overhead sunlight warms buds too rapidly in early autumn",
-        "Deep dry sand moves downward away from steady drip lines",
-        "Gentle breezes dry wet leaves too swiftly after winter rain"
+        "Cold, heavy night air pools there and harms the open blossoms",
+        "Strong winds funnel along the valley floor and strip the blossoms",
+        "Trapped warm daytime air builds up there and scorches the blossoms",
+        "Bees avoid low valley floors, so blossoms go unpollinated"
       ],
       "answer": 0,
       "explanation": "Cold air sinks into low enclosed basins, creating frost pockets that easily kill tender spring blossoms."
@@ -170,22 +170,22 @@
       "id": "q3",
       "question": "What should you reject right away when inspecting bare-root or potted saplings at a nursery?",
       "options": [
-        "Clean straight smooth bark with balanced branching above",
-        "Moist light fibrous roots spreading neatly across the pot",
-        "A sturdy wooden nursery tag listing variety and rootstock",
-        "Tightly coiled pot-bound roots or a cracked graft union"
+        "A smooth, healed bulge low on the trunk where it was once grafted",
+        "A slim young trunk that is thinner than the larger saplings",
+        "Pale fibrous roots showing at the edge of the root ball",
+        "Roots coiled tightly around the pot, or a cracked graft union"
       ],
       "answer": 3,
-      "explanation": "Coiled roots struggle to anchor properly and damaged graft unions often fail or invite trunk disease later."
+      "explanation": "A healed graft bulge, a slim young trunk and pale fibrous roots are normal; coiled roots struggle to anchor, and a cracked graft union often fails or invites trunk disease later."
     },
     {
       "id": "q4",
       "question": "Why must you keep generous clearance between new fruit trees and underground cistern walls or pipes?",
       "options": [
-        "Mature shade leaves cool surface pipes too much in winter",
+        "Buried pipes warm the soil around them and scorch young roots",
         "Spreading tree roots extend wide and can crack structures",
-        "Small sapling stems pull water straight from metal covers",
-        "Dry fallen blossoms clog rainwater filters on nearby roofs"
+        "Roots pull water through the cistern walls and slowly empty it",
+        "The canopy's shade keeps cistern water too cold"
       ],
       "answer": 1,
       "explanation": "Tree roots spread comfortably wider than the canopy overhead, risking damage to foundations, pipes, and cistern walls."
@@ -194,13 +194,13 @@
       "id": "q5",
       "question": "A tall fruit tree branch grows close to an overhead electrical power wire. What is the right action?",
       "options": [
-        "Trim the limb back carefully using dry wooden-handled shears",
-        "Tie the branch sideways with plastic rope from a ladder",
+        "Switch off the house main breaker, then trim the branch quickly",
+        "Cut it from the ground using a long insulated pole pruner",
         "Leave it alone and contact the electricity utility company",
-        "Wait until rain dries before pruning near the upper wire"
+        "Wait for a dry, calm day and trim it with wooden-handled shears"
       ],
       "answer": 2,
-      "explanation": "Branches touching or nearing power lines can energise tools and bodies instantly; only the utility company may clear them."
+      "explanation": "The house breaker does not switch off the overhead line, and no tool or weather makes the job safe; branches near power lines can carry current into tools and bodies, so only the utility company may clear them."
     }
   ]
 }

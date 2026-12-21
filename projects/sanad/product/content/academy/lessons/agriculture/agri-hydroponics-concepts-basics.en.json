@@ -143,10 +143,10 @@
       "id": "q1",
       "question": "What happens if you grow plants in a clear glass jar filled with sunlit nutrient water?",
       "options": [
-        "Algae blooms fast and takes oxygen and nutrients",
-        "Lower roots turn white faster from extra natural sunlight",
-        "Dissolved minerals drop cleanly into solid clear crystals",
-        "Evaporation slows down compared with dark covered vessels"
+        "Algae grows fast and uses up the oxygen and nutrients",
+        "Roots grow faster because the light gives them extra energy",
+        "Nothing harmful; a clear jar just lets you watch the roots",
+        "The water warms a little and helps roots take up food"
       ],
       "answer": 0,
       "explanation": "Light meeting warm nutrient water fuels rapid algae growth, which competes with roots for nutrients and depletes oxygen."
@@ -155,10 +155,10 @@
       "id": "q2",
       "question": "In a passive non-circulating tub, how do plant roots get enough oxygen without an electric air pump?",
       "options": [
-        "Solid plastic walls pull fresh oxygen directly through the rim",
-        "Tiny soil crumbs trapped inside clear cups release trapped air",
-        "Upper roots breathe inside an airy gap right above water level",
-        "Direct sunlight warms the lower water to bubble natural oxygen"
+        "The nutrient mix itself releases all the oxygen roots need",
+        "Stirring the water once a week puts back all the oxygen they need",
+        "Upper roots breathe in an air gap kept just above the water",
+        "Roots need no oxygen once they sit fully in nutrient water"
       ],
       "answer": 2,
       "explanation": "Leaving an open air space between the lid and water lets upper roots breathe oxygen while lower root tips absorb water."
@@ -167,10 +167,10 @@
       "id": "q3",
       "question": "Why should you avoid refilling a half-used passive tub all the way back up to the underside of the lid?",
       "options": [
-        "Cold fresh tap water freezes net cups onto the dark cover",
-        "Submerging air-adapted upper roots can drown and rot them",
-        "Extra water height dissolves thick opaque plastic lids quickly",
-        "High liquid levels turn fast leafy basil into woody vines"
+        "Filling it to the top makes the nutrient mix too weak for the plants",
+        "Covering upper roots that now breathe air can drown and rot them",
+        "A full tub gets too heavy and can crack as the plants grow",
+        "Water touching the lid lets light in and starts algae growth"
       ],
       "answer": 1,
       "explanation": "As water drops, exposed roots adapt to breathing air; submerging them suddenly deprives them of oxygen and triggers rot."
@@ -179,25 +179,25 @@
       "id": "q4",
       "question": "Which difference best separates a simple passive wick setup from a powered circulating system?",
       "options": [
-        "Passive tubs need bright glass walls whereas pump systems stay dark",
-        "Circulating systems work only for cool grains rather than vegetables",
-        "Wick pots demand licensed electricians before placing any leaf cup",
-        "Wick setups need no pump; circulating ones use power"
+        "Wick setups need no nutrients; circulating ones need fertiliser",
+        "Wick setups suit tomatoes; circulating ones suit herbs",
+        "Wick setups need daily water changes; circulating ones never do",
+        "Wick setups need no pump; circulating ones depend on power"
       ],
       "answer": 3,
-      "explanation": "Passive wick and static tubs avoid electricity entirely, while commercial circulating channels depend on steady pump flow and backups."
+      "explanation": "Passive wick and static tubs still need nutrients but no electricity, while circulating channels, used for fruiting crops like tomatoes, depend on steady pump flow and backups."
     },
     {
       "id": "q5",
       "question": "During a routine check, you lift a net cup and see slimy brown roots with a foul odour. What does that signal?",
       "options": [
-        "Healthy roots ready to move into bright midday summer heat",
-        "Ideal mineral strength waiting for higher top-up liquid levels",
+        "The plants need a stronger nutrient dose to feed their roots",
+        "The roots are only stained by the nutrient mix and are fine",
         "Poor oxygen, warm stale water, or light leaking into the tub",
-        "Excess dry wind drifting smoothly across upper leaf surfaces"
+        "The water level is too low and the roots are drying out"
       ],
       "answer": 2,
-      "explanation": "Clean roots stay firm and white or cream; slimy dark smelly roots point to oxygen shortage, dirty warm water, or algae contamination."
+      "explanation": "Clean roots stay firm and white or cream; slimy dark smelly roots point to oxygen shortage, dirty warm water, or algae, and a stronger dose or a top-up will not fix that."
     }
   ]
 }

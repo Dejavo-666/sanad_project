@@ -22,7 +22,7 @@
       "type": "order",
       "heading": "Daily visual inspection of troughs and drinkers",
       "items": [
-        "Walk up cleanly along the fence side using your calm voice and look into the trough without startling animals or crowding them into a corner.",
+        "Walk up calmly along the outside of the fence, speaking softly, and look into the trough without startling animals or crowding them into a corner.",
         "Check water clarity and smell: clean drinking water stays clear with zero green slime, floating manure, dead insects, or sour foul odour.",
         "Confirm steady refill flow from the supply pipe or float valve and inspect the trough rim for sharp rust, cracked concrete, or exposed screws.",
         "Note damp overflow mud puddles or stuck float valves right away so water is kept clean and footing stays dry without wasting farm supply."
@@ -146,10 +146,10 @@
       "id": "q1",
       "question": "Why is a firm gravel apron placed around livestock water troughs instead of leaving bare soft soil?",
       "options": [
-        "Gravel keeps winter ice solid inside raised metal rims",
-        "Rough stone edges trim long animal hooves automatically",
-        "Bare stones replace the need to scrub green algae inside",
-        "It stops hooves from churning leaks into deep foul mud"
+        "Gravel filters the water that splashes back into the trough",
+        "Stones wear hooves down, so hoof trimming is never needed",
+        "Gravel keeps the trough water cooler on hot summer days",
+        "It stops hooves churning spilled water into deep foul mud"
       ],
       "answer": 3,
       "explanation": "Repeated visits and splashes turn bare dirt around troughs into slippery mud that softens hooves and traps filth."
@@ -158,10 +158,10 @@
       "id": "q2",
       "question": "What is the main advantage of placing a drinking trough under light overhead shade?",
       "options": [
-        "Cooler water stays clearer and slows green algae growth",
-        "Shaded troughs fill faster even when float valves jam",
-        "Dark shadows stop all wind dust from crossing open yards",
-        "Roof shade eliminates the need for sturdy metal latches"
+        "Cooler water stays clearer and green algae grow more slowly",
+        "Animals drink less in the shade, so the water lasts longer",
+        "Shade kills germs already in the water, so cleaning is rarer",
+        "Shade stops dust settling, so the trough never needs scrubbing"
       ],
       "answer": 0,
       "explanation": "Keeping sunlight off water slows algae blooms and keeps drinking water appealing during hot summer days."
@@ -170,10 +170,10 @@
       "id": "q3",
       "question": "Why must loose rusted nails, baling wire, and discarded twine be cleared from farm fence lines immediately?",
       "options": [
-        "Dry baling twine blocks drainage ditches beside winter roofs",
-        "Sharp wire rust stains concrete shade pads orange quickly",
+        "Scrap left on the ground makes the fence posts rust faster",
+        "Shiny scrap scares animals away from the trough and feed",
         "Animals can swallow scraps and suffer severe internal harm",
-        "Loose scrap lowers airflow moving under summer shade roofs"
+        "Loose twine blows into troughs and makes the water taste bad"
       ],
       "answer": 2,
       "explanation": "Grazing livestock easily chew or swallow wire bits, nails, and plastic twine, causing dangerous internal blockages or punctures."
@@ -182,10 +182,10 @@
       "id": "q4",
       "question": "What happens when fresh dry straw is thrown repeatedly on top of wet, sour-smelling manure bedding?",
       "options": [
-        "Lower mud turns quickly into cool dry sand for hooves",
-        "Moisture stays trapped underneath, softening hooves and air",
-        "Fresh straw neutralises strong ammonia odours right away",
-        "Extra layers stop winter rain from hitting windbreak walls"
+        "The dry straw soaks up the wet layer below and fixes the problem",
+        "Wet rot stays trapped underneath and harms hooves and lungs",
+        "The smell goes away for good because fresh straw covers it",
+        "Heat from the rotting manure keeps the animals warm safely"
       ],
       "answer": 1,
       "explanation": "Covering soggy bedding hides rot underneath while trapping dampness and sharp odours that stress feet and lungs."
@@ -195,9 +195,9 @@
       "question": "What is the best summer shelter design for sheep, goats, or cattle during fierce hot afternoons?",
       "options": [
         "An overhead roof with open sides for steady cross-breeze",
-        "A fully sealed windowless room trapping warm humid air",
-        "A low bare dirt ditch lying below shaded water troughs",
-        "A clear plastic greenhouse film stretched tightly low"
+        "A closed shed with solid walls to keep out the hot wind",
+        "A low metal roof close to the animals' backs for deep shade",
+        "No roof at all, since local sheep and goats are used to sun"
       ],
       "answer": 0,
       "explanation": "Overhead shade blocks blazing sun while open sides let breezes carry away body heat instead of trapping stagnant warmth."

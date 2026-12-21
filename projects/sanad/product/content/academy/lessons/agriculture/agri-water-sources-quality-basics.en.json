@@ -109,7 +109,7 @@
         {
           "term": "Algae",
           "original": "Algae",
-          "meaning": "Tiny green plants that thrive in warm sunlit water and quickly plug screens and drip emitters."
+          "meaning": "Tiny green plant-like organisms that thrive in warm sunlit water and quickly plug screens and drip emitters."
         },
         {
           "term": "Sediment",
@@ -150,9 +150,9 @@
       "id": "q1",
       "question": "Why should a farm irrigation storage tank be opaque and tightly covered instead of left open in sunlight?",
       "options": [
-        "Open lids let lime salts evaporate away on sunny days",
-        "Dark sealed covers kill all bacteria from roof runoff",
-        "Open tanks keep water too cold for young seedlings",
+        "Sunlight makes stored water turn salty within weeks",
+        "A dark tank warms the water, which roots prefer",
+        "Covered water stays safe to drink without any testing",
         "Shade slows algae and lids block leaves and insects"
       ],
       "answer": 3,
@@ -162,22 +162,22 @@
       "id": "q2",
       "question": "During a safe jar check from a side tap, you notice a thin oily rainbow sheen and faint fuel smell. What should you do?",
       "options": [
-        "Pass the water through a fine mesh filter onto beds",
-        "Stop crop and animal use and inspect the source",
-        "Leave the bucket in sun until the oil sheen clears",
-        "Run water longer so soil dilutes the fuel odour"
+        "Pass it through a fine mesh filter, then use it on beds",
+        "Stop using it on crops and animals, and check the source",
+        "Use it only on trees and flowers, never on vegetables",
+        "Let it settle overnight, then use the clearer lower water"
       ],
       "answer": 1,
-      "explanation": "Mesh filters cannot remove dissolved fuel or oil, and oily contamination is unsafe for food crops and livestock until isolated and investigated."
+      "explanation": "Mesh filters and settling cannot remove fuel or oil, and contaminated water should not go onto any crop or to animals until the source is isolated and investigated."
     },
     {
       "id": "q3",
       "question": "Why does crystal-clear well water still need periodic laboratory testing before supplying sensitive crops or livestock?",
       "options": [
-        "Fine silt and debris stay hidden in clear jars",
-        "Clear water turns to algae inside dark pipes",
-        "Dissolved salts and microbes remain invisible to the eye",
-        "Pumps need a lab stamp before each dry season"
+        "Well water slowly goes stale while it sits in the pipes",
+        "A lab test shows how much water is left in the well",
+        "Dissolved salts and microbes can't be seen by the eye",
+        "A lab test shows how often each crop needs watering"
       ],
       "answer": 2,
       "explanation": "Looking clear only rules out heavy suspended grit or algae; dissolved salts, microbes, and chemical contaminants cannot be detected by eye."
@@ -187,21 +187,21 @@
       "question": "What is the safest approach when the inside wall of an underground cistern needs cleaning or inspection?",
       "options": [
         "Call confined-space specialists rather than entering",
-        "Climb down quickly on a ladder once most of the water has been pumped out",
-        "Lower a petrol pump inside the hatch so fumes blow upward out of the opening",
-        "Work alone inside during cool morning hours with the upper hatch wide open"
+        "Enter only after pumping it fully dry, so you cannot drown",
+        "Go in with a helper holding the ladder at the hatch",
+        "Open the hatch for an hour to air it out, then climb in"
       ],
       "answer": 0,
-      "explanation": "Cisterns and deep tanks are confined spaces with slipping, drowning, and poor-air hazards; never climb inside them without specialist crews and gear."
+      "explanation": "Cisterns and deep tanks are confined spaces where bad air can overcome a person even after pumping dry or airing out, and a helper at the hatch often becomes a second victim; only trained specialists with rescue gear go inside."
     },
     {
       "id": "q5",
       "question": "Which water source usually carries the lowest dissolved salt risk when its catchment and screens are kept clean?",
       "options": [
-        "An open earthen pond collecting salty runoff along a dry valley floor",
-        "A shallow unlined well located downhill beside a salty clay basin",
-        "An uncovered metal trough sitting beside a manure composting pad",
-        "A covered rainwater cistern fed from clean roof screens"
+        "A deep drilled well, because rock filters out the salt",
+        "An open farm pond filled by winter floodwater runoff",
+        "A spring flowing out at the foot of a limestone hill",
+        "A covered cistern fed by clean, screened roof runoff"
       ],
       "answer": 3,
       "explanation": "Properly caught and screened rainwater starts naturally low in dissolved salts compared with many groundwater wells or open runoff ponds."

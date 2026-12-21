@@ -54,7 +54,7 @@
       "good": [
         "Using drip lines on windy, dry sites for row vegetables and spaced fruit trees to keep paths dry.",
         "Running sprinklers during calmer cooler hours when watering dense fodder, lawn, or seed germination beds.",
-        "Keeping surface basins short and level around clay-soil trees only where gravity supply is clean and controlled."
+        "Keeping surface basins short and level around clay-soil trees only where the gravity supply is steady and controlled."
       ],
       "bad": [
         "Running overhead sprinklers during hot windy afternoons over blight-prone crops such as tomatoes.",
@@ -102,7 +102,7 @@
     },
     {
       "type": "warning",
-      "body": "Never run overhead sprinklers where spray can hit mains electrical pumps, sockets, lighting, or passing pedestrians on roads, and never assume surface runoff flowing onto a neighbour's land or road is harmless. Keep every spray arc inside your boundary and isolate power before adjusting any fitting."
+      "body": "Never run overhead sprinklers where spray can hit mains electrical pumps, sockets, lighting, or passing pedestrians on roads, and never assume surface runoff flowing onto a neighbour's land or road is harmless. Keep every spray arc inside your boundary, turn the water off before adjusting any fitting, and leave pump wiring to a licensed electrician."
     },
     {
       "type": "text",
@@ -161,10 +161,10 @@
       "id": "q1",
       "question": "Which situation is the strongest reason to choose drip irrigation instead of overhead sprinklers?",
       "options": [
-        "Dense pasture grass covering a flat sheltered valley with calm cool mornings",
-        "Spaced tomato rows on a hot breezy hillside where leaf wetness encourages spots",
-        "Silty river water delivered without any filter unit or routine line flushing",
-        "Large grain fields where machinery moves across the entire surface every week"
+        "A thick carpet of fodder sown edge to edge across a flat field",
+        "Spaced tomato rows on a hot, windy slope prone to leaf spots",
+        "Muddy canal water that you plan to use without any filters",
+        "A flat, sheltered seedbed sown thickly with tiny seeds"
       ],
       "answer": 1,
       "explanation": "Drip avoids wind drift and hot-air evaporation while keeping tomato leaves dry to limit foliar disease, especially on windy dry sites."
@@ -173,10 +173,10 @@
       "id": "q2",
       "question": "What is a major water loss risk when using long surface furrows on coarse sandy soil?",
       "options": [
-        "Water freezes quickly inside shallow furrows before crossing dry row paths",
-        "Fine mist drifts away across neighbouring fences during calm morning runs",
-        "Clogged emitter orifices stop water from leaving the start of the furrow",
-        "Deep percolation drains water below roots near the inlet before the end wets"
+        "Runoff spills off the far end because sand cannot soak up water",
+        "Wind blowing over the open furrow carries most of the water off",
+        "Sand holds the water near the surface, where the sun dries it",
+        "Water sinks below the roots near the inlet before the end wets"
       ],
       "answer": 3,
       "explanation": "Sand takes in water so quickly that the start of a long furrow absorbs water far below root depth before gravity carries flow to the far end."
@@ -185,22 +185,22 @@
       "id": "q3",
       "question": "Why does a grower sometimes pick surface basin irrigation around mature trees despite higher evaporation?",
       "options": [
-        "It handles silty gravity water simply without fine nozzles clogging up",
-        "It keeps the whole orchard canopy wet during hot sunny afternoon hours",
-        "It stops all evaporation completely even across wide exposed water sheets",
-        "It works evenly on steep rocky terraces without needing levelled ground"
+        "It copes with silty gravity water, with no fine nozzles to clog",
+        "It wets only the root zone, so it loses less water than drip",
+        "It is the method that suits steep, uneven terraces the best",
+        "Water standing around the trunk keeps the bark cool and healthy"
       ],
       "answer": 0,
-      "explanation": "Surface basins require minimal pressurised hardware and tolerate silt that would quickly plug unfiltered emitters, though levelling and water control remain important."
+      "explanation": "Surface basins need minimal pressurised hardware and tolerate silt that would quickly plug unfiltered emitters; they still need level ground, lose more water than drip, and water should not stand against the trunk."
     },
     {
       "id": "q4",
       "question": "When are overhead sprinklers generally the most practical choice among the three main methods?",
       "options": [
-        "Inside tightly packed row crops using very silty unfiltered open pond water",
-        "Along steeply angled windy ridges beside public footpaths and busy roads",
-        "Over dense low crops such as fodder or seedbeds during calm cooler hours",
-        "On widely spaced olive trees in dry windy summers with scarce tank water"
+        "Over tomatoes and peppers during the hottest part of the afternoon",
+        "On widely spaced fruit trees in places where the water supply is scarce",
+        "Over dense low crops like fodder or seedbeds in calm, cool hours",
+        "On windy sites, because the wind spreads the water further"
       ],
       "answer": 2,
       "explanation": "Sprinklers distribute water broadly over closely spaced crops like fodder, grains, or germination beds, especially when calm cool timing limits drift and evaporation."
@@ -209,13 +209,13 @@
       "id": "q5",
       "question": "What happens when water reaches clay soil on a slope faster than the ground can soak it in?",
       "options": [
-        "Surface runoff flows downhill and washes away loose topsoil and nutrients",
-        "Wind drift pulls water sideways out of the clay pores into nearby hedges",
-        "Deep percolation pushes water rapidly straight down into deep sand layers",
-        "Clean emitter flushing clears fine silt out through the far end of each row"
+        "Surface runoff flows downhill, carrying topsoil and nutrients",
+        "The slope pushes the water deeper into the ground, so less is lost",
+        "Clay soaks up the extra water quickly and stores it for later",
+        "Deep percolation carries the water below the crop's roots"
       ],
       "answer": 0,
-      "explanation": "Clay absorbs slowly, so delivering water too fast on sloped land causes runoff that wastes water and erodes topsoil."
+      "explanation": "Clay absorbs slowly, so delivering water too fast on sloped land causes runoff that wastes water and erodes topsoil; deep percolation is the problem of coarse sand, not slow clay."
     }
   ]
 }
