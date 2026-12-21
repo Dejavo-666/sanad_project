@@ -1,0 +1,219 @@
+{
+  "minutes": 12,
+  "recap": "Earlier you learned how electric shock harms the body and why water turns minor faults into urgent emergencies. You also saw how live, neutral, and protective earth work together with residual current devices to guard against earth-leakage shocks.",
+  "objectiveBlocks": [
+    0,
+    2
+  ],
+  "intro": "Bathrooms, kitchens, laundry corners, balconies, and gardens combine mains electricity with water, steam, wet tiles, metal pipes, and outdoor soil. Because moisture dramatically reduces the body's natural resistance, faults that might pass unnoticed in a dry bedroom can quickly become fatal near a sink or patio. This lesson explains wet-area risks, weatherproof markings, and why fixed wet-area work stays strictly with licensed electricians.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why wet spaces multiply electrical shock danger",
+      "body": "Dry skin adds a modest barrier against electric current, limiting how much current can cross the body. Water, sweat, soap film, condensation, and damp concrete strip that barrier away almost completely. Standing barefoot on a wet bathroom floor or touching a metal sink tap creates a direct low-resistance route straight toward earth.\n\nSteam also settles silently inside unsealed switches, lamp shades, and fan grilles even when water never sprays directly onto the wall. In kitchens, spilled liquids run underneath kettles, power strips, and coffee makers, bridging hidden contacts. Outdoors, morning dew, hose spray, and soil dampness turn garden sockets, pump leads, and decorative string lights into high-risk items unless they are specifically rated and protected for outdoor weather."
+    },
+    {
+      "type": "warning",
+      "body": "Keep portable heaters, radios, hair dryers, phone chargers, and ordinary indoor extension leads well away from baths, showers, washbasins, swimming areas, and wet patios. If water enters a wall socket, appliance, or breaker panel—or if you notice a damp patch near a switch—leave it untouched, isolate power only from a dry position if safe, and call a licensed electrician."
+    },
+    {
+      "type": "text",
+      "heading": "Reading weatherproof enclosures and wet-area ratings",
+      "body": "Equipment intended for damp or outdoor spots carries special sealed housings and an ingress protection (IP) marking printed in the manual or on the outer body. Rather than guessing from the colour or thickness of a plastic flap, check the maker's specification sheet to confirm whether a fixture resists light bathroom splashes, driving rain, or dusty outdoor gardens. Building regulations also divide bathrooms and shower areas into safety zones where only specially rated fixed lights, fans, or switches are permitted—exact zone rules vary by country and must be confirmed by a licensed electrician.\n\nOutdoor sockets typically use hinged spring lids and rubber gaskets that close snugly even when a weatherproof plug sits inside. Over time, harsh sunlight dries and cracks those rubber seals, letting insects and rainwater creep inside. Look at seals and hinged doors from the outside periodically; if a lid hangs broken, a gasket crumbles, or mist collects inside an outdoor lamp lens, stop using that fitting and book professional replacement."
+    },
+    {
+      "type": "order",
+      "heading": "Safe habits before using electricity near sinks or outdoors",
+      "items": [
+        "Dry your hands thoroughly and check that the floor, counter, and power cord jacket are completely free of puddles, drips, or condensation.",
+        "Keep portable appliances and chargers placed well away from splashes, sink edges, bath rims, and open rain or garden sprinklers.",
+        "Check that hinged outdoor socket flaps shut smoothly and that outdoor-rated leads carry intact outer jackets without cracks or tape.",
+        "Verify that sockets serving wet or outdoor areas are protected by a working residual current device (RCD) inside the closed breaker panel."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium view of a tidy dry kitchen counter showing a clean hand towel drying hands beside an ordinary wall socket mounted well away from a stainless sink, counter surface dry and clear of spills, daylight.",
+            "alt": "Clean hand towel and dry kitchen counter with socket mounted away from the sink."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a grey weatherproof outdoor wall socket with its hinged plastic cover closed tightly against a dry stone garden wall, intact dark rubber gasket visible around the rim, no cords plugged in, natural daylight.",
+            "alt": "Closed weatherproof outdoor socket with intact seal on a dry stone wall."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Store hair dryers and chargers completely unplugged away from baths, washbasins, and steamy mirrors.",
+        "Use only outdoor-rated fixtures and weatherproof enclosures with intact rubber gaskets for gardens and balconies.",
+        "Check that bathroom and outdoor circuits sit behind RCD protection confirmed by a licensed electrician.",
+        "Keep kitchen cords tucked back from sink splashes, hob heat, and dripping dish racks."
+      ],
+      "bad": [
+        "Charging a phone on the edge of a washbasin or beside a steaming shower enclosure.",
+        "Running an ordinary indoor extension lead out through a window to power garden lights or pumps.",
+        "Continuing to use an outdoor socket after its hinged lid cracks or lets rainwater drip inside.",
+        "Installing or moving a bathroom mirror light or outdoor fixture without licensed electrical approval."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Four layers of protection in damp and outdoor areas",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "distance",
+            "label": "Separation from water and spray",
+            "thickness": "thick"
+          },
+          {
+            "id": "enclosure",
+            "label": "Weather-sealed IP-rated housing",
+            "thickness": "medium"
+          },
+          {
+            "id": "rcd",
+            "label": "RCD earth-leakage protection",
+            "thickness": "thick"
+          },
+          {
+            "id": "licensed",
+            "label": "Licensed wet-area installation",
+            "thickness": "medium"
+          }
+        ],
+        "notes": {
+          "distance": "Dry separation is the first rule around sinks, baths, and hoses.",
+          "enclosure": "Intact lids and gaskets keep splashes, mist, and insects out.",
+          "rcd": "Disconnects supply rapidly if moisture creates leakage.",
+          "licensed": "Local bathroom and outdoor zone rules vary by country."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Spotting condensation inside an outdoor light cover",
+      "picture": {
+        "brief": "Close angled view of a wall-mounted outdoor bulkhead light fixture under natural daylight, fine water droplets and fogging condensation trapped visibly inside its clear polycarbonate cover, dry masonry wall around it, no people.",
+        "alt": "Outdoor bulkhead light fixture with trapped condensation droplets inside the cover."
+      },
+      "caption": "Trapped mist or water droplets inside a fixture mean its weather seal has failed—stop use and call a licensed electrician."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "IP rating",
+          "original": "Ingress Protection (IP) rating",
+          "meaning": "A maker's code describing how well an enclosure keeps dust, splashes, or jets of water out of electrical parts."
+        },
+        {
+          "term": "Wet-area zone",
+          "original": "Bathroom safety zone",
+          "meaning": "A regulated area near baths and showers where national codes limit which fixed lights, switches, or sockets are allowed."
+        },
+        {
+          "term": "Weather gasket",
+          "original": "Sealing gasket",
+          "meaning": "The soft rubber or silicone ring inside a cover lid that blocks rain, steam, and insects from entering."
+        },
+        {
+          "term": "Condensation",
+          "original": "Condensation",
+          "meaning": "Moisture settling as fine droplets inside a cooled fixture cover, warning that humid air is bypassing seals."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Water, sweat, wet tiles, metal sinks, and soil lower skin resistance and greatly raise electric-shock severity.",
+    "Keep indoor extension leads, chargers, and portable appliances well away from baths, sinks, and outdoor rain.",
+    "Damaged weatherproof lids, brittle gaskets, or mist trapped inside outdoor lights are clear stop signs.",
+    "Fixed lighting, switches, and sockets for bathrooms, kitchens, and gardens must always be selected and fitted by a licensed electrician."
+  ],
+  "exercise": {
+    "title": "Visual damp-area and outdoor fixture safety check",
+    "steps": [
+      "Observe your kitchen counter, bathroom edges, balcony, and garden exterior from a dry spot without touching any damp fitting.",
+      "Note any portable appliances, chargers, or indoor leads resting close to sinks, taps, steamy showers, or exposed weather.",
+      "Look at outdoor sockets and wall lights from outside to spot cracked hinged lids, missing gaskets, or trapped mist behind lenses.",
+      "Write a short note flagging anything needing relocation or a licensed electrician's inspection."
+    ],
+    "doneWhen": "You have mapped damp-area risks around your home and identified every cracked seal or misplaced portable item.",
+    "safety": [
+      "Stand strictly on dry ground and observe visually; never probe damp sockets or unscrew weatherproof covers.",
+      "Leave flooded or water-soaked sockets untouched and ask a licensed electrician to assess them.",
+      "Keep all indoor extension strips out of bathrooms, balconies, and wet garden areas."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why are bathrooms and wet patios treated much more strictly than dry bedrooms in electrical safety rules?",
+      "options": [
+        "Steam makes the wiring carry a higher voltage in wet rooms",
+        "The rules exist mainly to stop appliances rusting in damp air",
+        "Moisture lowers skin resistance and helps dangerous current cross the body",
+        "Bathrooms have no earth wire, so faults there cannot trip the breaker"
+      ],
+      "answer": 2,
+      "explanation": "Wet skin and damp floors create a much easier path for electric current to travel through the body during any fault."
+    },
+    {
+      "id": "q2",
+      "question": "What does trapped mist or water droplets inside a sealed outdoor wall light cover tell you?",
+      "options": [
+        "Normal cooling occurs whenever warm bulbs switch off after sunset outside",
+        "The weather seal has failed, letting moisture reach parts needing a pro",
+        "The light just needs a hotter bulb so the droplets dry off by themselves",
+        "The mist is harmless as long as the light still switches on and off normally"
+      ],
+      "answer": 1,
+      "explanation": "Condensation inside an outdoor lens signals a failing gasket or crack allowing humid air and water near electrical parts."
+    },
+    {
+      "id": "q3",
+      "question": "How should you decide whether a fixture is suitable for a damp shower wall or exposed garden fence?",
+      "options": [
+        "Check its IP weather rating in the manual and confirm with an electrician",
+        "Judge suitability by seeing whether the outer plastic lid feels thick enough",
+        "Use any standard indoor fixture if it mounts underneath a narrow roof eave",
+        "Wrap ordinary adhesive tape around the outer seams before switching it on"
+      ],
+      "answer": 0,
+      "explanation": "Only the maker's IP rating and national zone rules—confirmed by a licensed electrician—tell you what fits a wet area safely."
+    },
+    {
+      "id": "q4",
+      "question": "Why should an ordinary indoor extension lead never run through a window to power a garden pump?",
+      "options": [
+        "Pumps need a higher voltage than an indoor lead is able to supply",
+        "The window pinching the cord is the only real risk of doing this",
+        "Indoor leads are too short, so the pump would run underpowered",
+        "Indoor leads have no weather seals and crack under sun or damp"
+      ],
+      "answer": 3,
+      "explanation": "Indoor strips and cords are unsealed against rain, wet soil, and UV wear, creating severe shock and short-circuit danger outdoors."
+    },
+    {
+      "id": "q5",
+      "question": "An outdoor socket lid cracks and no longer snaps shut, though the socket still powers a hedge trimmer. What is right?",
+      "options": [
+        "Continue using the outlet during dry afternoons until the cord wears out",
+        "Cover the cracked flap loosely with a shopping bag whenever rain starts",
+        "Stop using the outlet and have a licensed pro inspect and fit a new cover",
+        "Keep a dry indoor plug seated inside so water cannot enter the pin slots"
+      ],
+      "answer": 2,
+      "explanation": "A broken weatherproof lid leaves live contacts exposed to rain, dew, and insects; stop using it until professionally replaced."
+    }
+  ]
+}

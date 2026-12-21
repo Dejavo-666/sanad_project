@@ -1,0 +1,220 @@
+{
+  "minutes": 12,
+  "recap": "Earlier you learned to spot electrical warning signs such as heat, humming, and loose mounts, and to stop work whenever fixed wiring is involved. You also learned to switch off power and wait before dusting or inspecting light fixtures from stable dry footing.",
+  "objectiveBlocks": [
+    0,
+    2,
+    4
+  ],
+  "intro": "Ceiling fans move a generous amount of air quietly and economically, keeping homes comfortable across hot summers and cool winters. Because they hang overhead with a heavy spinning rotor, even small mounting or electrical problems deserve calm, immediate respect. This lesson explains the external controls, gentle care habits, and clear stop signs that keep ceiling fans safe.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Controls you see: regulator, pull chain, and direction switch",
+      "body": "Most ceiling fans offer three straightforward controls. First is a wall speed regulator or remote receiver that steps the motor cleanly between low, medium, and high speeds. Unlike a lighting dimmer, a fan regulator is designed for motor loads—never swap a light dimmer onto a fan circuit, as that causes humming, poor torque, and rapid overheating.\n\nSecond, many fans carry a pull chain hanging below the motor housing to step through speeds (or toggle an attached light kit). Always pull smoothly downward in line with the chain without tugging sideways against the housing. Third is a small slide switch mounted on the side of the motor body to reverse blade direction seasonally. Change direction ONLY after switching the fan fully off and waiting until every blade has come to a complete dead stop. In hot weather, blades set to push air downward create a cooling breeze; in cool weather, reversing slowly pulls cool air upward to circulate trapped warm ceiling air gently."
+    },
+    {
+      "type": "diagram",
+      "heading": "Safe order for changing seasonal fan direction",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "off",
+            "label": "Switch regulator fully off"
+          },
+          {
+            "id": "stop",
+            "label": "Wait for blades to stop completely"
+          },
+          {
+            "id": "flip",
+            "label": "Slide side reverse switch gently"
+          },
+          {
+            "id": "watch",
+            "label": "Restart low and watch balance"
+          }
+        ],
+        "notes": {
+          "off": "Never attempt to catch or slow spinning blades by hand.",
+          "stop": "Moving rotors can injure fingers or strain motor coils.",
+          "flip": "The small direction switch sits flush on the motor side.",
+          "watch": "Listen for smooth air sound without hum or knocking."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Gentle cleaning and keeping blades balanced",
+      "body": "Uneven dust buildup is the most common harmless cause of a gentle ceiling-fan shake. Thick lint collects along the leading edge of each blade over months, tipping weight unevenly across the spinning hub. Turn the fan off at the wall switch (and the breaker panel if cleaning closely near an attached lamp), wait until the blades stop fully, and dust each blade gently from a stable dry position using a soft dry cloth or long-handled duster.\n\nSupport each blade lightly from underneath while wiping so you never bend its metal bracket arm—a single bent blade bracket causes lasting wobble. Avoid spraying wet cleaner directly toward motor vents, ceiling canopies, or light-kit collars. If a blade feels loose at its bracket, never climb to force screws randomly while balanced poorly; leave the fan off until a qualified tradesperson inspects both blade arms and the ceiling mounting bracket."
+    },
+    {
+      "type": "order",
+      "heading": "Dusting a ceiling fan safely from outside",
+      "items": [
+        "Turn the fan and any attached light kit completely off at the wall control and confirm blades have stopped turning altogether.",
+        "Stand solidly on a dry floor with a long-handled soft duster—avoid stretching sideways or balancing on beds or swivel chairs.",
+        "Wipe along each blade gently from root toward tip without pushing downward or twisting the blade-arm angle.",
+        "Observe from floor level for any dust lumps left behind, cracked canopy trim, or tilted downrod before turning power on low."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of a dry bedroom showing an adult standing safely on the flat floor using a long-handled soft microfibre duster to wipe a stationary white ceiling fan blade, bright daylight, face cropped out of frame.",
+            "alt": "Adult standing on a dry floor dusting a stationary ceiling fan blade with a long duster."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Upward view of a plain white ceiling fan mounted flush against a painted plaster ceiling, canopy seated neatly flat with straight downrod and evenly aligned clean blades, fan stationary in daylight.",
+            "alt": "Stationary ceiling fan with level canopy, straight downrod, and clean aligned blades."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Wobble, humming, and smell stop signs",
+      "body": "Learn to tell normal air noise apart from mechanical or electrical distress. A healthy ceiling fan emits only a soft rush of moving air with minimal gentle motion at the downrod. A persistent wobble where the canopy rocks visibly against the plaster, a rhythmic clicking or metallic knock, or a sudden drop in speed even on the high setting indicates mounting wear, loose brackets, or motor-capacitor trouble.\n\nSharp buzzing, electrical humming that grew loud recently, unusual heat radiating from the motor bell, or any smell of burnt varnish or plastic are urgent stop signs. Never keep running a hot, wobbling, or humming fan on low hoping it settles down. Switch the wall regulator off immediately, turn off the lighting or fan circuit at the closed breaker panel if safe, and call a licensed electrician to inspect the ceiling support box, wiring joints, and motor."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Wait for blades to stop completely before flipping the seasonal direction switch on the motor side.",
+        "Use a dedicated fan speed regulator rather than a standard lighting dimmer switch.",
+        "Dust blades gently using a dry cloth or long duster without bending bracket arms.",
+        "Shut down any fan showing visible canopy sway, loud hum, burning smell, or falling dust."
+      ],
+      "bad": [
+        "Stopping moving blades with a broom handle or hand to switch direction faster.",
+        "Running a ceiling fan from an ordinary light dimmer knob that causes loud humming.",
+        "Spraying liquid cleaner straight into the vented motor shell or ceiling canopy seam.",
+        "Ignoring a wobbling canopy or plaster crack spreading outward above the fan mount."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Seasonal slide switch location on the motor side",
+      "picture": {
+        "brief": "Close angled view of the smooth painted side rim of a stationary ceiling fan motor housing showing a small recessed black slide switch and clean cooling slots, no hand touching it, bright diffuse daylight.",
+        "alt": "Small recessed seasonal direction switch on the side of a stationary fan housing."
+      },
+      "caption": "Operate the direction switch only when the fan is switched off and every blade is completely motionless."
+    },
+    {
+      "type": "warning",
+      "body": "Overhead ceiling fans hang by a single structural support point above living areas. Never tug pull chains harshly, hang clothing or decorations from blades, or attempt fixed fan-box wiring yourself. Switch off and call a licensed electrician if a fan tilts, shakes the canopy, sparks, smells hot, or hums loudly."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Fan regulator",
+          "original": "Motor speed regulator",
+          "meaning": "A wall control built specifically for ceiling fan motors, preventing the hum and heat caused by light dimmers."
+        },
+        {
+          "term": "Downrod",
+          "original": "Downrod",
+          "meaning": "The rigid suspension tube linking the ceiling canopy mount down to the spinning motor housing."
+        },
+        {
+          "term": "Blade bracket",
+          "original": "Blade iron / bracket",
+          "meaning": "The angled arm bolting each blade to the motor hub; bending one creates wobble and uneven airflow."
+        },
+        {
+          "term": "Direction switch",
+          "original": "Reverse / seasonal switch",
+          "meaning": "The small housing slide control flipping rotation direction for summer cooling or gentle winter circulation."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always switch a ceiling fan completely off and wait for blades to stop before changing seasonal direction.",
+    "Ceiling fans need proper fan regulators—never ordinary lighting dimmers.",
+    "Clean blades gently from dry stable footing without spraying liquid into vents or bending blade brackets.",
+    "Visible canopy sway, plaster cracks, clicking knocks, sudden loud hum, or burnt smells mean calling a licensed electrician immediately."
+  ],
+  "exercise": {
+    "title": "Floor-level ceiling fan safety observation",
+    "steps": [
+      "Stand on dry floor space beneath one ceiling fan (or observe it while switched off) without climbing or touching spinning blades.",
+      "Identify whether the fan uses a wall regulator, remote receiver, pull chain, or visible side direction switch.",
+      "Check from below for uneven dust edges, tilted downrod alignment, plaster cracks around the canopy, or loose decorative rings.",
+      "Write down any wobble, hum, or slow-start symptoms to share with a licensed electrician if present."
+    ],
+    "doneWhen": "You have logged the fan's control layout and checked its canopy, alignment, and blade cleanliness from floor level.",
+    "safety": [
+      "Keep strictly at floor level during this visual check; never reach near moving blades or hang anything from the fan.",
+      "Switch the wall regulator off immediately if you hear buzzing, smell burning, or notice canopy sway.",
+      "Leave ceiling mounts, support boxes, and wiring joints strictly to licensed electricians."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What is the safest procedure before sliding a ceiling fan's seasonal reverse switch?",
+      "options": [
+        "Turn the fan fully off and wait until all blades come to a stop",
+        "Slide it while the fan runs on its lowest speed, when the blades turn slowly",
+        "Hold one blade gently with a dry cloth while you slide the switch",
+        "Switch off at the wall, then slide it as soon as the motor sound stops"
+      ],
+      "answer": 0,
+      "explanation": "Wait until the blades stop fully before reversing direction; flipping mid-spin risks hand injury and damages motor windings or switches."
+    },
+    {
+      "id": "q2",
+      "question": "Why should a standard wall lighting dimmer NOT be used to control a ceiling fan's speed?",
+      "options": [
+        "Light dimmers make the fan use more electricity at every speed",
+        "Light dimmers cannot slow a fan at all, so the setting does nothing",
+        "Light dimmers slow the blades so much that the fan stops cooling",
+        "Light dimmers are unsuited to motors and cause humming or overheating"
+      ],
+      "answer": 3,
+      "explanation": "Lighting dimmers distort motor supply, producing buzzing noise, weak startup torque, and overheating inside the fan motor."
+    },
+    {
+      "id": "q3",
+      "question": "Which harmless issue most frequently causes a slight ceiling-fan wobble after months of normal use?",
+      "options": [
+        "The motor wearing in, which makes every fan shake more with age",
+        "Using the wall regulator at medium speed instead of high speed",
+        "Uneven heavy dust clinging along one side or edge of the blades",
+        "Running the seasonal reverse switch in the winter airflow direction"
+      ],
+      "answer": 2,
+      "explanation": "Thick uneven dust imbalances the spinning rotor gently, though persistent sway or canopy movement requires professional inspection."
+    },
+    {
+      "id": "q4",
+      "question": "A ceiling fan starts humming loudly, slows down, and releases a faint burnt varnish smell. What is right?",
+      "options": [
+        "Switch it to low speed so cool room air blows across the warm housing",
+        "Stop the fan, turn off the circuit, and call a licensed electrician",
+        "Keep it running and open a window so the smell clears faster",
+        "Spray a little lubricant at the motor while it runs to quiet the noise"
+      ],
+      "answer": 1,
+      "explanation": "Loud hum, lost speed, and burnt varnish odours point to failing motor components or overheating insulation needing immediate shutdown."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you avoid pressing downward firmly while wiping a ceiling fan blade with a cloth?",
+      "options": [
+        "Firm wiping strips the smooth protective paint off blade edges",
+        "Downward pressure loosens the decorative glass cover under the hub",
+        "Hard wiping forces loose dust deeper into the upper motor bearings",
+        "Bending the metal blade bracket causes lasting wobble and imbalance"
+      ],
+      "answer": 3,
+      "explanation": "Even slight bending of a blade bracket alters pitch and weight balance, leaving the fan shaking whenever it runs."
+    }
+  ]
+}

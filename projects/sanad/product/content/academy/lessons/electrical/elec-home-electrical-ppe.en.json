@@ -1,0 +1,225 @@
+{
+  "minutes": 12,
+  "recap": "In earlier lessons you learned how electricity injures the body, why moisture increases danger, and which signs require a licensed electrician. You also learned what the main switch, circuit breakers, and residual current device do from the outside of the closed panel.",
+  "objectiveBlocks": [
+    0,
+    2,
+    5
+  ],
+  "intro": "Good electrical safety begins before you pick up any object or approach an appliance. How you dress, where you stand, which tools belong in a homeowner's hands, and how you communicate with others in the home all reduce the chance of an avoidable accident. This lesson sets practical personal-protection habits and clear boundaries for everyday checks.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Dress, footwear, and dry floor setup",
+      "body": "Whenever you inspect a plug-in appliance, check a cord, or stand in front of the breaker panel, begin with yourself and the floor under you. Wear dry, closed-toe shoes with solid rubber or synthetic insulating soles—never inspect electrical equipment barefoot, in wet slippers, or after stepping out of a shower. Dry skin and dry footwear do not make you immune to shock, yet they avoid creating an easy conductive path to damp tile or concrete.\n\nKeep sleeves fitted and remove loose jewellery, metal wristwatches, dangling necklaces, and key lanyards before bending over appliances or leaning near switches. Even a harmless low-voltage battery terminal can spark and heat a metal ring rapidly if bridged by mistake. Tie long hair back and stand with balanced footing on a dry, unobstructed floor so you never have to steady yourself against a metal sink, pipe, or wall fixture."
+    },
+    {
+      "type": "warning",
+      "body": "Ordinary rubber dishwashing gloves, garden gloves, and taped metal pliers are NOT electrical insulating gear. Certified insulated gloves and voltage-rated hand tools are tested for trained, licensed workers following formal live-work rules—never as permission for a beginner to touch live wiring."
+    },
+    {
+      "type": "text",
+      "heading": "Homeowner tools versus licensed electrician gear",
+      "body": "A homeowner checking visible items safely needs very little: a bright battery torch to look behind furniture or inside dry cupboards, a notebook or phone camera held at a safe distance to record rating plates and symptoms, dry closed shoes, and an ordinary cloth for dusting completely unplugged equipment.\n\nVoltage-rated insulated screwdrivers, clamp meters, insulation testers, and certified dielectric gloves belong in the toolkit of licensed electricians who know how to verify equipment ratings, inspect for pinholes, and apply formal safe-isolation rules. Seeing insulated handles at a hardware shop does not mean fixed household wiring becomes a beginner task. Even simple non-contact voltage pens can give false negative readings near shielded cables or worn batteries, so beginners should never rely on them to declare a wire safe."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Stand on dry flooring in dry, closed-toe non-conductive footwear before operating switches or checking plug-in leads.",
+        "Remove rings, metal watch straps, and dangling chains before inspecting appliances or battery compartments.",
+        "Use a bright torch from a safe distance so you never have to grope behind cabinets or reach blindly near outlets.",
+        "Tell household members clearly when an item is unplugged for inspection and keep its plug in plain sight."
+      ],
+      "bad": [
+        "Assuming ordinary kitchen rubber gloves or cloth work gloves make a live cord safe to grip.",
+        "Standing barefoot on damp kitchen or bathroom tiles while resetting a breaker or handling plugs.",
+        "Using a cheap pocket tester pen to decide that a bare wall wire is safe to touch.",
+        "Plugging a cord in behind furniture out of sight while someone else assumes it is off."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Preparing a safe space for an everyday check",
+      "items": [
+        "Clear wet towels, buckets, clutter, and tripping hazards away from the appliance and the route to the main breaker panel.",
+        "Put on dry, closed-toe shoes, tuck in loose cuffs, and take off metal rings, bracelets, or dangling necklaces.",
+        "Gather a bright torch and notebook so you can observe clearly without reaching blindly behind cabinets.",
+        "Inform everyone nearby which appliance is paused and keep the disconnected plug visible in front of you."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Top-down view of a pair of dry closed-toe rubber-soled work shoes standing beside a folded dry mat on a clean hallway floor, a small plain plastic torch and notebook nearby, soft daylight, ordinary home setting.",
+            "alt": "Dry rubber-soled shoes, torch, and notebook on a clean dry floor."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium view of a dry wooden counter with a small unplugged fan resting cleanly and its disconnected plug lying clearly beside it in full view, a plain blank note card sitting next to the plug, well-lit room.",
+            "alt": "Unplugged fan with its plug resting clearly in plain sight on a dry counter."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Preventing surprise re-energising in a shared home",
+      "body": "Many household electrical accidents happen because a second person tries to be helpful. Someone walks into the utility room, notices a breaker in the off position, and flips it back up without knowing why it was lowered. Or a family member plugs an appliance cord back in while you have gone to grab a dry cloth.\n\nBuild simple household communication rules before any inspection. Tell the adults in the home which appliance or room you are checking and agree not to touch switches until you say you are done. Keep a disconnected plug right beside you where you can see both pins. If you must pause and leave a defective appliance unused, place a clear handwritten note on the plug and tell everyone directly, because a spoken warning is easily forgotten. Never hold a panel door shut with tape or improvise locks that stop others from reaching the main switch during a real emergency."
+    },
+    {
+      "type": "diagram",
+      "heading": "Layers separating you from electrical harm",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "boundary",
+            "label": "Clear work boundary",
+            "thickness": "thick"
+          },
+          {
+            "id": "comms",
+            "label": "Household warning and visible plug",
+            "thickness": "medium"
+          },
+          {
+            "id": "dry",
+            "label": "Dry area and fitted clothing",
+            "thickness": "medium"
+          },
+          {
+            "id": "pro",
+            "label": "Licensed electrician for fixed work",
+            "thickness": "thick"
+          }
+        ],
+        "notes": {
+          "boundary": "Decide first whether a check belongs to an owner or a pro.",
+          "comms": "Prevent surprise switching by others in the house.",
+          "dry": "Dry shoes and hands reduce conductive contact paths.",
+          "pro": "Never rely on gloves to enter fixed enclosures."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Clear dry route to the main panel",
+      "picture": {
+        "brief": "Eye-level view of a bright dry hallway leading straight to a closed plain wall breaker cabinet, floor completely clear of shoes, buckets, and boxes, calm natural light, no people in frame.",
+        "alt": "Clear, dry hallway leading unobstructed to a closed breaker cabinet."
+      },
+      "caption": "An unobstructed dry route protects everyone during checks and emergencies alike."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Insulating footwear",
+          "original": "Insulating footwear",
+          "meaning": "Dry, closed-toe shoes with intact rubber or synthetic soles that limit contact with damp flooring."
+        },
+        {
+          "term": "Dielectric gloves",
+          "original": "Dielectric / insulated gloves",
+          "meaning": "Formally tested, voltage-rated gloves reserved for trained professionals, never ordinary kitchen gloves."
+        },
+        {
+          "term": "Re-energising",
+          "original": "Surprise re-energising",
+          "meaning": "Power being restored unexpectedly when someone else switches a circuit back on or inserts a plug."
+        },
+        {
+          "term": "Work boundary",
+          "original": "Owner work boundary",
+          "meaning": "The clear line separating safe visual checks and plug-in care from fixed wiring reserved for licensed electricians."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always prepare dry, closed-toe shoes, dry hands, fitted sleeves, and jewellery-free wrists before checking plug-in items.",
+    "Kitchen rubber gloves and pocket voltage pens do not make live wiring safe for beginners.",
+    "Homeowners rely on light, observation, dry cloths, and notes—never live-work electrical tools.",
+    "Prevent surprise re-energising by keeping disconnected plugs in sight and warning household members clearly."
+  ],
+  "exercise": {
+    "title": "Personal setup and household safety-rule checklist",
+    "steps": [
+      "Stand in your hallway and inspect the route to the main breaker panel to verify the floor stays dry and free of clutter.",
+      "Choose one pair of dry, closed-toe shoes at home and note which loose garments or metal jewellery you would set aside before checking an appliance.",
+      "Write a short three-line household rule card explaining who to notify before switching off a circuit and how to mark a faulty plug-in item out of use.",
+      "Walk through the note aloud with another adult in the home so everyone agrees on the boundary."
+    ],
+    "doneWhen": "You have identified proper footwear, confirmed an unobstructed path to the panel, and reviewed your written household warning rule.",
+    "safety": [
+      "Do not touch inside the breaker panel or probe any wall socket during this planning exercise.",
+      "Keep emergency access to the main isolator clear at all times—never block or tape the outer cabinet door.",
+      "Refer every fixed wiring fault or recurring trip straight to a licensed electrician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you remove metal rings and wristwatches before checking appliances or battery trays?",
+      "options": [
+        "Jewellery only matters near water; on a dry floor it makes no difference",
+        "Metal can bridge contacts and heat up fast, and it adds a path for a shock",
+        "Rings can catch on cords, and that snagging is the only reason to remove them",
+        "Gold and silver do not conduct electricity, so only steel watches matter"
+      ],
+      "answer": 1,
+      "explanation": "Even low-voltage battery terminals can overheat a metal ring instantly if bridged, and jewellery worsens shock contact paths."
+    },
+    {
+      "id": "q2",
+      "question": "Which statement about ordinary household rubber dishwashing gloves is accurate?",
+      "options": [
+        "They match tested electrician gloves as long as they are completely dry",
+        "They work safely on damaged power cords when you wear two pairs together",
+        "They protect well enough for a quick touch on a cord that might be live",
+        "They are not voltage-rated and give no safe protection on live parts"
+      ],
+      "answer": 3,
+      "explanation": "Household gloves are thin, untested against electrical voltage, and prone to tiny tears that offer no protection against shock."
+    },
+    {
+      "id": "q3",
+      "question": "Why should beginners avoid relying on a cheap pocket non-contact voltage pen to prove a wire is dead?",
+      "options": [
+        "It can miss a live wire if its battery is weak or the cable is shielded",
+        "It is made for outdoor cables and does not read indoor wiring at all",
+        "It can give you a shock itself if its tip touches a live conductor",
+        "It works only on wall sockets, never on light switches or cables"
+      ],
+      "answer": 0,
+      "explanation": "Simple voltage pens can give false negative indications due to flat batteries, shielding, or stray conditions, so they never prove isolation."
+    },
+    {
+      "id": "q4",
+      "question": "How do you best prevent surprise re-energising while checking a plug-in appliance in a shared home?",
+      "options": [
+        "Tell one person and trust them to pass the message on to everyone else",
+        "Switch the appliance off at its front button while its plug stays in the socket",
+        "Keep the pulled plug in plain sight and warn the adults not to touch it",
+        "Tape the breaker panel door shut so nobody can switch anything back on"
+      ],
+      "answer": 2,
+      "explanation": "Visible disconnection combined with a clear spoken warning stops others from plugging items back in by mistake, without blocking emergency access."
+    },
+    {
+      "id": "q5",
+      "question": "A hardware store sells screwdrivers with thick plastic handles. What does that mean for a beginner?",
+      "options": [
+        "Fixed wall sockets become safe to adjust while the breaker stays on",
+        "Any screwdriver with a plastic handle is rated for live electrical work",
+        "Ordinary tools give the same protection if their shafts are taped tightly",
+        "Insulated tools still belong to licensed pros trained in safe isolation"
+      ],
+      "answer": 3,
+      "explanation": "Proper insulated tools are part of professional training and formal isolation procedures, never a shortcut for beginners to enter live enclosures."
+    }
+  ]
+}

@@ -1080,8 +1080,10 @@ gh_step() { # task; returns 0 when it moved the task on
 run_checks() { # product folder, output folder, path to hide in the output
   local dir="$1" out="$2" here="${3:-}" step code failed="" extra
   run_step() { # name, command...
-    local name="$1"; shift
-    ( cd "$dir" && env -u GEMINI_API_KEY -u GOOGLE_API_KEY -u OPENCODE_API_KEY -u DEEPSEEK_API_KEY CI=1 NO_COLOR=1 FORCE_COLOR=0 NEXT_TELEMETRY_DISABLED=1 timeout 1200 "$@" ) > "$out/$name.log" 2>&1 < /dev/null
+    local name="$1" limit=1200; shift
+    # The unit tests get 40 minutes (WF_TEST_TIMEOUT, seconds): by task 25 they outgrew 20 on GitHub's runners.
+    [ "$name" = test ] && limit="${WF_TEST_TIMEOUT:-2400}"
+    ( cd "$dir" && env -u GEMINI_API_KEY -u GOOGLE_API_KEY -u OPENCODE_API_KEY -u DEEPSEEK_API_KEY CI=1 NO_COLOR=1 FORCE_COLOR=0 NEXT_TELEMETRY_DISABLED=1 timeout "$limit" "$@" ) > "$out/$name.log" 2>&1 < /dev/null
   }
   # WF_SKIP_INSTALL=1 (wf-check, when the lock file is the same as at its last run): the libraries are already there.
   if [ "${WF_SKIP_INSTALL:-}" = 1 ] && [ -d "$dir/node_modules" ]; then say "Libraries already installed (same lock file)"

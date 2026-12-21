@@ -128,6 +128,26 @@ async function answerModuleTest(
   return answers;
 }
 
+/**
+ * Leaves only the first lesson of a module published, so the module has fewer
+ * than eight quiz questions however many lessons later syllabus files add.
+ */
+async function keepOneLessonPublished(db: Db, moduleSlug: string, keepSlug: string): Promise<void> {
+  const rows = await db
+    .select({ id: schema.lessons.id, slug: schema.lessons.slug })
+    .from(schema.lessons)
+    .innerJoin(schema.courses, eq(schema.lessons.courseId, schema.courses.id))
+    .where(eq(schema.courses.slug, moduleSlug));
+  expect(rows.some((row) => row.slug === keepSlug)).toBe(true);
+  for (const row of rows) {
+    if (row.slug === keepSlug) continue;
+    await db
+      .update(schema.lessonContents)
+      .set({ status: 'draft' })
+      .where(eq(schema.lessonContents.lessonId, row.id));
+  }
+}
+
 describe('senior academy module test helpers', () => {
   it('checks availability and selects 8-10 deterministic questions with at most 3 per lesson', () => {
     expect(moduleTestAvailability([5, 5, 5])).toMatchObject({
@@ -325,6 +345,7 @@ describe('senior academy module test service edge cases', () => {
   it('hides the module test when fewer than eight eligible questions exist', async () => {
     const db = await createTestDb();
     const user = await createUser(db, 'senior-small-module@example.com');
+    await keepOneLessonPublished(db, 'elec-l1-safety-foundations', 'elec-hazards-and-limits');
     const detail = await getCourseBySlug('elec-l1-safety-foundations', user.id, db);
     expect(detail?.course.testAvailable).toBe(false);
     expect(

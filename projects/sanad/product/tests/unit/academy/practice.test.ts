@@ -129,10 +129,16 @@ describe('academy final content checks and practicals', () => {
       ),
     ) as { practicals: Array<{ field: string; moduleSlug: string; requiredPhotos: { en: string[]; ar: string[] }; markingList: { en: string[]; ar: string[] } }> };
     expect(practicals.practicals.length).toBeGreaterThanOrEqual(20);
+    const academyFields = (
+      JSON.parse(
+        fs.readFileSync(path.join(process.cwd(), 'content', 'categories.json'), 'utf8'),
+      ) as Array<{ slug: string; parentSlug: string | null }>
+    )
+      .filter((category) => !category.parentSlug)
+      .map((category) => category.slug);
     for (const practical of practicals.practicals) {
-      expect(['automotive', 'plumbing', 'appliances', 'electrical', 'agriculture']).toContain(
-        practical.field,
-      );
+      // Every academy field may have practicals (owner's decision, 21 December 2026).
+      expect(academyFields).toContain(practical.field);
       expect(practical.requiredPhotos.en.length).toBe(practical.requiredPhotos.ar.length);
       expect(practical.markingList.en.length).toBe(practical.markingList.ar.length);
       expect(practical.markingList.en.length).toBeGreaterThanOrEqual(3);

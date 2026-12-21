@@ -79,7 +79,8 @@ If no task is free, do not stop yet: make one picture batch ("Pictures lane"). W
 
 1. Read the task's `BRIEF.md` (`projects/sanad/tasks/<task>/BRIEF.md`) and do exactly what it says: the lessons,
    their quizzes, English and Arabic, in `projects/sanad/product/content/academy/`. Read two approved lessons of
-   the same field (if any) first, and match their format.
+   the same field (if any) first, and match their format. A level 1-2 set also writes two practice tasks per
+   level 1 and 2 module in `content/academy/practicals.json`, as its brief's "Practice tasks" says.
 2. Write for adult learners doing real work: concrete examples, correct units, and safety wording that says when to
    stop and call a professional. The Arabic is a faithful, natural translation of the English, not a summary.
 3. Every outside link must open the right page: open it and check. If you cannot check a link, leave it out and

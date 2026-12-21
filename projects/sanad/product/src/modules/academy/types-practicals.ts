@@ -27,6 +27,9 @@ export type PracticalTask = {
   markingList: PracticalLocalizedList;
 };
 
+// The five launch fields, which came first. Since 21 December 2026 (owner's decision) every
+// academy field has practicals; this list now only puts the launch fields first in the
+// picture queue. The content check ties each practical's field to its module's field.
 export const PRACTICAL_FIELDS = [
   'automotive',
   'plumbing',
@@ -45,7 +48,7 @@ export const practicalListSchema = z
 export const practicalTaskSchema = z
   .object({
     id: slugSchema,
-    field: z.enum(PRACTICAL_FIELDS),
+    field: slugSchema,
     level: z.union([z.literal(1), z.literal(2)]),
     moduleSlug: slugSchema,
     title: localizedTextSchema,

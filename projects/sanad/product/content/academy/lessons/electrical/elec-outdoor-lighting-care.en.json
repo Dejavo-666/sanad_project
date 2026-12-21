@@ -1,0 +1,218 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you learned why moisture, condensation, and outdoor soil sharply increase shock hazards and how IP ratings describe weather protection. You also learned to inspect light-fixture housings, diffusers, and seals from outside for heat damage and loose mounts.",
+  "objectiveBlocks": [
+    0,
+    2
+  ],
+  "intro": "Outdoor path lights, porch lanterns, and motion-sensor floodlights face harsh sun, blowing dust, heavy rain, cold nights, and insects all year round. Because they sit outdoors connected to mains circuits, even a hairline plastic crack or tired rubber seal quickly invites water inside. This lesson covers safe exterior inspection, motion-sensor basics, and the licensed boundary for outdoor lighting.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading weather ratings and checking lenses and seals outside",
+      "body": "Outdoor fixtures rely on intact enclosures and an ingress protection (IP) rating matched to how exposed they sit—covered porch roofs face far less blowing water than open garden posts or walls struck directly by hose spray. Check the product manual or exterior marking to confirm weather suitability rather than judging by shape alone.\n\nInspect outdoor fittings periodically from dry ground in calm daylight. Look for fine fogging or water beads trapped behind the clear lens, brittle sun-bleached polycarbonate cracking around corner screws, dark rust trails weeping down stucco walls, missing rubber cable glands at the bottom entry point, or spiders and wasps nesting behind guards. Condensation inside a sealed cover is an early seal-failure warning—do not wait until the fitting trips the shared house RCD during winter rain."
+    },
+    {
+      "type": "diagram",
+      "heading": "Outer parts that keep rain and dust out of an outdoor light",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "lens",
+            "label": "UV-resistant clear lens",
+            "thickness": "medium"
+          },
+          {
+            "id": "gasket",
+            "label": "Continuous rubber gasket",
+            "thickness": "thin"
+          },
+          {
+            "id": "body",
+            "label": "Sealed corrosion-resistant body",
+            "thickness": "thick"
+          },
+          {
+            "id": "gland",
+            "label": "Tight bottom cable gland",
+            "thickness": "medium"
+          }
+        ],
+        "notes": {
+          "lens": "Look for yellowing, spider-web cracks, or trapped fog.",
+          "gasket": "Crumbles over hot summers, letting mist creep inside.",
+          "gland": "Keep cable entry seals tight against rain runoff."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Understanding motion-sensor dials and why outdoor wiring stays licensed",
+      "body": "Many security floodlights pair an outdoor lamp with a passive infrared (PIR) motion sensor carrying two or three small external adjustment dials. Typically, Time sets how long the lamp stays lit after movement passes; Lux (daylight level) tells the sensor to stay quiet in bright sunshine and wake up at dusk; and Sens tunes how easily distant movement or swaying branches trigger activation.\n\nCheck those external clues before blaming wiring when a sensor light seems stubborn: bright nearby streetlights, passing car beams, warm dryer vents blowing past the lens, or thick tree branches often keep a healthy PIR sensor cycling on and off—or keep it asleep altogether if dust blurs the milky window. Remember, though: outdoor mains lighting works through damp plaster, exterior conduit, buried cables, and shared RCD circuits. Never open a wet junction box, splice garden cables, or unscrew an outdoor floodlight housing—leave all repairs, replacements, and seal renewals to a licensed electrician."
+    },
+    {
+      "type": "order",
+      "heading": "Seasonal outdoor-lighting visual walkaround",
+      "items": [
+        "Walk paths in dry daylight wearing dry closed shoes, looking from comfortable standing height without climbing ladders or wetting fixtures.",
+        "Check each clear lens for trapped water drops, internal fogging, sun-cracked plastic, rust stains, or loose bottom mounting seals.",
+        "Look at motion-sensor curved windows for spider webs, dust film, or swaying bushes and warm exhaust vents directly across their view.",
+        "Note every damaged seal, tilted mount, or constantly triggering fixture on a list for a licensed electrician—keeping damaged lamps switched off inside."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close exterior view of a dark grey wall-mounted outdoor security floodlight under daylight showing a small hairline crack and slight condensation haze across its clear front lens, dry stone wall behind, no hands.",
+            "alt": "Outdoor floodlight showing a hairline lens crack and condensation haze inside."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium daylight view of a clean white exterior wall light equipped with a small milky dome motion sensor beneath it, clear sightline free of swaying branches and cobwebs, tidy plaster surround.",
+            "alt": "Outdoor wall light with a clean unobstructed motion sensor dome below it."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirm weather suitability from the fixture's manual IP rating rather than guessing by size.",
+        "Wipe dry outdoor sensor domes gently only when safely reachable, switched off, and dry.",
+        "Note nearby streetlamps, swaying branches, or dryer vents when diagnosing nuisance motion lights.",
+        "Switch off inside and call a licensed electrician for misted lenses, rust leaks, or cracked cable glands."
+      ],
+      "bad": [
+        "Aiming a garden hose or pressure washer straight at exterior wall lights to rinse cobwebs away.",
+        "Wrapping cracked outdoor floodlight joints in ordinary household plastic tape for another winter.",
+        "Splicing new garden wall lamps onto an existing outdoor socket cable without licensed approval.",
+        "Climbing onto damp window sills or wet patio tiles to turn tiny sensor dials at night."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Bottom cable gland keeping rainwater out",
+      "picture": {
+        "brief": "Close angled view looking up slightly at the underside of a weatherproof outdoor porch wall light showing a neat black cable gland gripping an intact round exterior cable cleanly underneath, dry stucco wall, soft daylight.",
+        "alt": "Intact black cable gland sealing the underside entry of an outdoor wall light."
+      },
+      "caption": "Intact underside cable glands help stop rainwater from tracking down cables directly into live joints."
+    },
+    {
+      "type": "warning",
+      "body": "Never hose down exterior lights, touch wet outdoor fittings, or cut into buried garden cables. Outdoor mains circuits sit directly alongside rain, metal fences, and soil; all replacements, seal renewals, and buried-cable repairs belong strictly to licensed electricians."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "PIR motion sensor",
+          "original": "Passive infrared (PIR) sensor",
+          "meaning": "The curved milky eye on a security light detecting warm moving bodies across its field of view after dusk."
+        },
+        {
+          "term": "Lux setting",
+          "original": "Lux / dusk dial",
+          "meaning": "The sensor control setting how dark outdoor surroundings must become before motion turns the lamp on."
+        },
+        {
+          "term": "Cable gland",
+          "original": "Weatherproof cable gland",
+          "meaning": "The tight threaded collar sealing where an exterior cable enters an outdoor light enclosure against rain."
+        },
+        {
+          "term": "UV ageing",
+          "original": "UV degradation",
+          "meaning": "Sunlight turning outdoor plastic lenses and rubber gaskets brittle, cloudy, or cracked over seasons."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Sun, rain, and dust age outdoor seals quietly; check lenses for mist, UV cracks, rust streaks, and loose cable glands.",
+    "Never rinse exterior wall lights or security sensors with garden hoses or pressure washers.",
+    "Outdoor motion sensors respond to nearby heat vents, swaying shrubs, car headlights, and dirty sensor windows.",
+    "Outdoor mains fixtures, junction boxes, and buried cables remain strictly licensed-electrician territory."
+  ],
+  "exercise": {
+    "title": "Daylight exterior-lighting condition survey",
+    "steps": [
+      "Walk around accessible dry porches, balconies, or exterior walls in calm daylight observing each mounted outdoor light from ground level.",
+      "Note whether each unit sits sheltered beneath a roof overhang or fully exposed to rain and direct afternoon sun.",
+      "Check visually for foggy lenses, UV-cracked plastic, rust stains, loose cable entries, or cobwebs blocking motion-sensor domes.",
+      "Record every damaged seal or nuisance-triggering outdoor clue (such as overhanging branches) on paper for maintenance follow-up."
+    ],
+    "doneWhen": "You have logged exterior-light locations, exposure, lens condition, and sensor sightlines from dry ground level.",
+    "safety": [
+      "Inspect strictly from dry ground in daylight; never climb damp ladders or unscrew weatherproof outdoor fittings.",
+      "Keep water hoses and sprays aimed well away from every exterior light, switch, and cable entry.",
+      "Switch off any misted or cracked fitting indoors and call a licensed electrician to assess or renew it."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does an outdoor motion-sensor light sometimes switch on repeatedly even when nobody walks past?",
+      "options": [
+        "Minor condensation inside the clear lens reflects the street glow",
+        "The sensor's battery is running low, which makes it switch on at random",
+        "Warm air vents, car lights, or swaying branches fool the sensor",
+        "A low sensitivity setting causes longer activation after dark"
+      ],
+      "answer": 2,
+      "explanation": "PIR sensors react to sudden warmth or movement; swaying shrubs, pets, passing cars, or warm vents frequently trigger them."
+    },
+    {
+      "id": "q2",
+      "question": "What does the 'Lux' dial on an exterior security floodlight control?",
+      "options": [
+        "How far outward the sensor scans moving people across a path",
+        "How dark surroundings get before motion wakes the light up",
+        "How long the floodlight remains lit once movement clears away",
+        "How brightly the LED shines relative to porch ceiling bulbs"
+      ],
+      "answer": 1,
+      "explanation": "The Lux setting controls the dusk threshold so the lamp stays quiet in bright daylight and activates once dark."
+    },
+    {
+      "id": "q3",
+      "question": "Which sign tells you an outdoor light enclosure has lost its weather protection and needs professional replacement?",
+      "options": [
+        "Slight garden dust resting on the outer painted metal mounting bracket",
+        "A few dry autumn leaves resting beneath the porch roof steps below",
+        "The motion lamp staying asleep brightly during noon outdoor sunshine",
+        "Foggy condensation droplets trapped visibly behind the sealed lens"
+      ],
+      "answer": 3,
+      "explanation": "Moisture trapped inside a sealed lens warns that gaskets, cracks, or cable glands are failing and exposing parts to damp."
+    },
+    {
+      "id": "q4",
+      "question": "Why must you never clean cobwebs off an exterior wall light using a garden hose or pressure washer?",
+      "options": [
+        "Pressurised water forces moisture past seals to live joints",
+        "Cold tap spray temporarily clouds the clear front lens glass",
+        "Wet outer housings trigger the motion light sensor too often",
+        "Heavy spray washes paint lightly off external wall brackets"
+      ],
+      "answer": 0,
+      "explanation": "Pressurised jets defeat ordinary weather seals, driving water inside mains housings and raising shock and RCD-trip risk."
+    },
+    {
+      "id": "q5",
+      "question": "Why should an exterior wall lamp's cable entry gland sit on the underside of the housing whenever practical?",
+      "options": [
+        "Bottom mounting shades cable jackets gently from overhead sun",
+        "Underside entries hide spare cable loops neatly from passers-by",
+        "Bottom entry stops rainwater tracking straight down into seals",
+        "Lower cables ease tension on the top mounting wall anchors"
+      ],
+      "answer": 2,
+      "explanation": "Routing cables cleanly from below with an intact gland prevents rainwater from tracking along the jacket straight into the fixture."
+    }
+  ]
+}

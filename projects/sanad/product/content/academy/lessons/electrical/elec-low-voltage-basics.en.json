@@ -1,0 +1,245 @@
+{
+  "minutes": 14,
+  "recap": "Earlier you learned how damaged plugs, cracked cord jackets, and overloaded power strips create overheating and shock hazards. You also learned to inspect flexible leads from the outside and replace worn portable cords instead of taping over them.",
+  "objectiveBlocks": [
+    0,
+    2
+  ],
+  "intro": "Phones, laptops, routers, battery torches, wireless doorbells, and strip LEDs all run on extra-low-voltage direct current rather than household mains power. That lower level greatly lowers shock risk on the output side—yet the plug-in charger brick sits right on mains power, and even small batteries can overheat fiercely or catch fire when shorted or crushed.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Mains side versus isolated extra-low-voltage side",
+      "body": "Look closely at a laptop charger, phone wall plug, or router power adapter. It contains two distinct worlds separated inside by an insulating transformer barrier. The plug pins entering the wall socket—and the thick mains cord feeding a laptop brick—carry full hazardous household voltage. Coming out the far side, a slim flexible lead delivers isolated extra-low-voltage power directly to the device.\n\nBattery-powered items—such as AA remotes, cordless drills, handheld vacuums, and solar garden lamps—skip the wall socket during use altogether. Still, never assume every slim cable is automatically safe: damaged charger shells, counterfeit adapters lacking proper internal spacing, or wet plugs beside a bedside glass can bridge full mains voltage straight onto the thin output lead you hold against your face."
+    },
+    {
+      "type": "diagram",
+      "heading": "Two sides separated inside a plug-in power adapter",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "wall",
+            "label": "Mains wall socket",
+            "kind": "source"
+          },
+          {
+            "id": "in_lead",
+            "label": "High-hazard input side",
+            "kind": "control"
+          },
+          {
+            "id": "brick",
+            "label": "Isolated adapter housing",
+            "kind": "part"
+          },
+          {
+            "id": "out_lead",
+            "label": "Extra-low-voltage lead",
+            "kind": "sensor"
+          },
+          {
+            "id": "device",
+            "label": "Phone, router, or lamp",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "wall",
+            "to": "in_lead",
+            "kind": "power"
+          },
+          {
+            "from": "in_lead",
+            "to": "brick",
+            "kind": "power"
+          },
+          {
+            "from": "brick",
+            "to": "out_lead",
+            "kind": "signal"
+          },
+          {
+            "from": "out_lead",
+            "to": "device",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "in_lead": "Full mains shock and fire hazard.",
+          "brick": "Safety depends on undamaged approved insulation.",
+          "out_lead": "Low shock risk yet still vulnerable to pinch heat."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Battery short-circuit heat and damaged adapter warnings",
+      "body": "Low voltage does not mean low energy. Rechargeable lithium-ion packs inside cordless tools, power banks, laptops, and scooters—as well as ordinary block-shaped batteries tossed loose into a drawer—hold enough stored chemical energy to heat metal instantly if coins, keys, or foil bridge their positive and negative contacts. A shorted battery can turn blistering hot, vent toxic smoke, or ignite nearby bedding.\n\nInspect chargers and battery packs regularly from the outside. Warning signs include swollen or bulging phone or power-bank cases, a sharp sweet chemical smell, hissing sounds, adapters too hot to hold comfortably, buzzing or high-pitched whining plugs, cracked shells showing inner circuit boards, or frayed output cords near the moulded strain collar. Unplug and stop using any damaged charger immediately, keep batteries away from pillows and exits while charging, and recycle swollen or damaged packs following local hazardous-waste guidance."
+    },
+    {
+      "type": "order",
+      "heading": "Safe checking habit for plug-in chargers and battery packs",
+      "items": [
+        "Inspect the outer plastic adapter shell, plug pins, and cord collar for cracks, scorch marks, rattling loose parts, or exposed inner cores.",
+        "Check that the charger matches the exact device manufacturer rating or carries legitimate safety compliance marks—avoid unbranded knock-offs.",
+        "Set charging power banks, laptops, and cordless-tool batteries on a hard, dry, uncovered table rather than under pillows or on beds.",
+        "Unplug unused adapters calmly by the solid body and keep loose spare batteries stored with terminals taped or inside dry holders."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of a cracked white plug-in phone charger adapter lying unplugged beside a coiled frayed thin charging cord on a dry wooden desk, inner metal cores faintly peeking near the plug collar, soft daylight.",
+            "alt": "Damaged phone charger adapter and frayed charging cord on a dry desk."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view of a plain rectangular portable battery pack resting neatly on a hard dry ceramic tile counter beside an unplugged clean cable, clear open space around it well away from fabrics, bright daylight.",
+            "alt": "Battery pack resting safely on a hard uncovered surface while charging away from fabrics."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Charge laptops, power banks, and tool batteries on hard, ventilated, non-flammable surfaces.",
+        "Keep loose spare batteries inside original packaging or plastic cases far from coins and keys.",
+        "Stop using any charger shell that cracks, rattles, smells warm, or buzzes loudly when plugged in.",
+        "Buy approved replacement adapters matched directly to the device maker's rating guidance."
+      ],
+      "bad": [
+        "Charging a phone or power bank underneath a bed pillow or covered by thick sofa cushions.",
+        "Tossing unwrapped spare batteries loose into a metal toolbox full of washers and keys.",
+        "Continuing to bend a frayed charging lead until it works only at one pinched angle.",
+        "Using a swollen, puffed-up power bank or cordless-tool battery pack because it still holds charge."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Safe storage for loose household batteries",
+      "picture": {
+        "brief": "Top-down view of a neat small clear plastic compartment box on a dry shelf holding ordinary cylindrical batteries lined up separately in slots with zero loose keys, coins, or metal paperclips nearby, soft indoor daylight.",
+        "alt": "Spare household batteries stored separately inside a dry plastic compartment box."
+      },
+      "caption": "Keeping spare batteries away from loose metal prevents sudden accidental short-circuit heat."
+    },
+    {
+      "type": "warning",
+      "body": "If a lithium-ion battery pack swells, hisses, smokes, smells strongly chemical, or becomes scorching hot, stop using or charging it immediately, move people back, and follow local fire-safety guidance. Never puncture, crush, or throw damaged lithium packs into ordinary household rubbish."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Extra-low voltage",
+          "original": "ELV / SELV supply",
+          "meaning": "An isolated low-voltage output level separated from mains inside an approved adapter to lower shock danger."
+        },
+        {
+          "term": "Power adapter",
+          "original": "AC/DC adapter / charger brick",
+          "meaning": "A plug-in unit converting mains power into the safe extra-low-voltage supply required by electronics."
+        },
+        {
+          "term": "Short circuit",
+          "original": "Battery short circuit",
+          "meaning": "Metal bridging positive and negative battery terminals directly, causing intense sudden heat and spark risk."
+        },
+        {
+          "term": "Swollen cell",
+          "original": "Battery swelling / gas buildup",
+          "meaning": "A bulging lithium-ion pack signalling internal chemical breakdown and fire risk requiring immediate retirement."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "An adapter has two worlds: hazardous mains at the wall pins and isolated extra-low voltage at the slim output cord.",
+    "Cheap cracked or unapproved chargers can lose internal isolation and pass mains danger straight to your hands.",
+    "Even small batteries store high thermal energy—coins or keys bridging terminals can ignite nearby items.",
+    "Charge devices on hard uncovered surfaces and retire swollen, buzzing, or frayed items immediately."
+  ],
+  "exercise": {
+    "title": "Charger and spare-battery safety inspection at home",
+    "steps": [
+      "Gather visually up to three plug-in chargers or power banks currently used in dry bedrooms or desks without disturbing any mains outlet.",
+      "Look closely at each adapter housing, strain collar, and thin cord for hairline cracks, yellowing, loose seating, buzzing, or pinched spots.",
+      "Check where spare household batteries are kept and look for loose metal objects such as coins, paperclips, or keys touching terminals.",
+      "Write down any cracked adapter, frayed lead, or unsafe bed-charging spot to retire or relocate right away."
+    ],
+    "doneWhen": "You have inspected visible chargers and battery storage safely and listed any items needing proper disposal or relocation.",
+    "safety": [
+      "Inspect from outside only; never pry apart a plastic charger brick or puncture a bulging battery pack.",
+      "Stop using swollen, hissing, or scorching batteries at once and recycle through local hazardous-waste points.",
+      "Leave wall-socket repairs strictly to licensed electricians if any outlet shows heat or loose grip."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What separates a damaged unapproved phone charger from a legitimate approved adapter?",
+      "options": [
+        "Approved adapters are bigger only because they charge the phone faster",
+        "Knock-off adapters simply charge phones slower than maker originals",
+        "Nothing important, since every charger puts out the same safe voltage",
+        "Poor internal barriers in knock-offs can let mains reach the user cord"
+      ],
+      "answer": 3,
+      "explanation": "Legitimate adapters keep robust insulation separating mains pins from the thin output cable; poor knock-offs can fail lethally."
+    },
+    {
+      "id": "q2",
+      "question": "Why should loose spare batteries never sit mixed inside a pocket or drawer beside coins and keys?",
+      "options": [
+        "Metal objects drain the charge slowly, with no risk of any heat",
+        "Keys can only scratch the wrapper, which is a cosmetic problem",
+        "Metal bridging both terminals causes sudden heat or fire",
+        "Coins stop fresh batteries from holding their full voltage later"
+      ],
+      "answer": 2,
+      "explanation": "Conductive coins or keys can bridge battery terminals directly, heating the metal and battery body dangerously fast."
+    },
+    {
+      "id": "q3",
+      "question": "A portable power bank begins looking slightly puffed and swollen, though it still charges a phone normally. What is right?",
+      "options": [
+        "Drain it flat slowly under a cool towel before checking its size again",
+        "Stop using it straight away and take it to a hazardous battery drop-off",
+        "Press the bulge flat under something heavy so the case closes again",
+        "Keep charging it, but only outdoors in dry shade beside a wall"
+      ],
+      "answer": 1,
+      "explanation": "Swelling shows internal chemical failure and trapped gas inside the lithium cell; stop using it immediately and recycle safely."
+    },
+    {
+      "id": "q4",
+      "question": "Why should laptops and cordless-tool chargers sit on hard uncovered tables rather than beds or sofa cushions?",
+      "options": [
+        "Soft fabrics trap heat and turn minor faults into fires",
+        "Beds are fine as long as the charger is the maker's original one",
+        "Soft surfaces only scratch the device; heat is not a concern",
+        "Charging on a bed drains the battery faster and shortens its life"
+      ],
+      "answer": 0,
+      "explanation": "Chargers and batteries shed heat during charging; soft bedding insulates that heat and catches fire easily if a cell fails."
+    },
+    {
+      "id": "q5",
+      "question": "Which part of a laptop power adapter still carries full dangerous household mains voltage?",
+      "options": [
+        "Only the small barrel tip that slides into the side of the laptop",
+        "The wall plug pins and thick input cord running into the brick body",
+        "The cool slim low-voltage lead running between brick and laptop",
+        "Every part of it, including the slim lead that goes to the laptop"
+      ],
+      "answer": 1,
+      "explanation": "The input pins and thick mains cord connect directly to household supply voltage, even though the output side stays isolated."
+    }
+  ]
+}

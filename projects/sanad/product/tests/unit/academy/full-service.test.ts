@@ -74,6 +74,26 @@ function moduleAnswerMap(locale: 'en' | 'ar'): Map<string, string> {
   return answerByQuestion;
 }
 
+/**
+ * Leaves only the first lesson of a module published, so the module has fewer
+ * than eight quiz questions however many lessons later syllabus files add.
+ */
+async function keepOneLessonPublished(db: Db, moduleSlug: string, keepSlug: string): Promise<void> {
+  const rows = await db
+    .select({ id: schema.lessons.id, slug: schema.lessons.slug })
+    .from(schema.lessons)
+    .innerJoin(schema.courses, eq(schema.lessons.courseId, schema.courses.id))
+    .where(eq(schema.courses.slug, moduleSlug));
+  expect(rows.some((row) => row.slug === keepSlug)).toBe(true);
+  for (const row of rows) {
+    if (row.slug === keepSlug) continue;
+    await db
+      .update(schema.lessonContents)
+      .set({ status: 'draft' })
+      .where(eq(schema.lessonContents.lessonId, row.id));
+  }
+}
+
 describe('academy module tests, approval, reports, practicals, recommendations', () => {
   it('serves a 8-10 question module test without answers, marks it once, and refuses another user', async () => {
     const db = await createTestDb();
@@ -166,6 +186,7 @@ describe('academy module tests, approval, reports, practicals, recommendations',
   it('hides a module test when fewer than eight questions are available and records course_finished once', async () => {
     const db = await createTestDb();
     const user = await createUser(db, 'small-module@example.com');
+    await keepOneLessonPublished(db, 'elec-l1-safety-foundations', 'elec-hazards-and-limits');
     const detail = await getCourseBySlug('elec-l1-safety-foundations', user.id, db);
     expect(detail?.course.testAvailable).toBe(false);
     await expect(

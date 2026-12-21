@@ -1,0 +1,1279 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "slug": "electrical",
+      "levels": [
+        {
+          "level": 1,
+          "modules": [
+            {
+              "slug": "elec-l1-safety-foundations",
+              "title": {
+                "en": "Electrical Safety and Understanding Your Supply",
+                "ar": "السلامة الكهربائية وفهم التغذية المنزلية"
+              },
+              "summary": {
+                "en": "Understand how electricity harms the body, when to stop immediately, and what the breaker panel does from the outside.",
+                "ar": "فهم تأثير الكهرباء على الجسم، ومتى يجب التوقف فورًا، ووظيفة لوحة القواطع دون العمل بداخلها."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-hazards-and-limits",
+                  "title": {
+                    "en": "What Electricity Can Do to You and When to Stop",
+                    "ar": "ما الذي يمكن أن تفعله الكهرباء بك ومتى تتوقف فورًا"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Describe how electric shock, burns, and electrical fires happen in ordinary homes",
+                      "ar": "وصف كيفية حدوث الصدمة الكهربائية والحروق والحرائق الكهربائية في المنازل"
+                    },
+                    {
+                      "en": "Explain why water, damaged cords, and hidden wires sharply increase danger",
+                      "ar": "توضيح سبب تضاعف الخطر مع الماء والأسلاك التالفة والتمديدات المخفية"
+                    },
+                    {
+                      "en": "Recognise clear stop signs that always require a licensed electrician",
+                      "ar": "تمييز علامات التوقف الواضحة التي تستدعي دائمًا كهربائيًا مرخّصًا"
+                    }
+                  ],
+                  "requires": [],
+                  "minutes": 12
+                },
+                {
+                  "slug": "elec-breaker-panel-basics",
+                  "title": {
+                    "en": "What the Breaker Panel Does (No Work Inside It)",
+                    "ar": "وظيفة لوحة القواطع الكهربائية (دون العمل بداخلها)"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify the main switch, circuit breakers, and residual current device from the outside cover",
+                      "ar": "تمييز القاطع الرئيسي وقواطع الدوائر وقاطع التسريب الأرضي من الواجهة الخارجية للوحة"
+                    },
+                    {
+                      "en": "Understand why breakers trip and how to label household circuits safely",
+                      "ar": "فهم سبب فصل القواطع وكيفية ترقيم وتسمية الدوائر المنزلية بأمان"
+                    },
+                    {
+                      "en": "Follow the strict rule never to remove the panel cover or force a repeatedly tripping breaker",
+                      "ar": "الالتزام بالقاعدة الصارمة بعدم فتح غطاء اللوحة أو إجبار قاطع متكرر الفصل على البقاء مرفوعًا"
+                    }
+                  ],
+                  "requires": [
+                    "elec-hazards-and-limits"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "elec-cords-plugs-overloads",
+                  "title": {
+                    "en": "Safe Use of Extension Leads, Plugs, and Wall Sockets",
+                    "ar": "الاستخدام الآمن للوصلات والمقابس والقوابس"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Spot overheated plugs, loose sockets, and daisy-chained extension leads before they cause a fire",
+                      "ar": "اكتشاف سخونة القوابس وارتخاء المقابس وتوصيل الوصلات ببعضها قبل التسبب بحريق"
+                    },
+                    {
+                      "en": "Keep high-heat appliances plugged directly into sound wall outlets",
+                      "ar": "توصيل الأجهزة الحرارية مباشرة في مقابس جدارية سليمة"
+                    }
+                  ],
+                  "requires": [
+                    "elec-hazards-and-limits"
+                  ],
+                  "minutes": 12
+                },
+                {
+                  "slug": "elec-home-electrical-ppe",
+                  "title": {
+                    "en": "Personal Protection, Dry Setup, and Work Boundaries",
+                    "ar": "الحماية الشخصية وتجهيز المكان الجاف وحدود العمل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Choose dry footwear, clear floor space, and sensible clothing before checking plug-in items",
+                      "ar": "اختيار الحذاء الجاف والأرضية الخالية والملابس المناسبة قبل فحص الأجهزة القابلة للفصل"
+                    },
+                    {
+                      "en": "Tell the difference between homeowner checks and tools or tasks meant for licensed electricians",
+                      "ar": "التمييز بين الفحوص المنزلية البسيطة وبين الأدوات والمهام المخصصة للكهربائي المرخّص"
+                    },
+                    {
+                      "en": "Set up household rules so others do not energise equipment during an inspection",
+                      "ar": "وضع ترتيبات واضحة في المنزل لمنع إعادة تشغيل الأجهزة أثناء الفحص"
+                    }
+                  ],
+                  "requires": [
+                    "elec-hazards-and-limits",
+                    "elec-breaker-panel-basics"
+                  ],
+                  "minutes": 12
+                }
+              ]
+            },
+            {
+              "slug": "elec-l1-home-circuits",
+              "title": {
+                "en": "How Household Circuits Are Organised",
+                "ar": "كيف تُنظَّم الدوائر الكهربائية المنزلية"
+              },
+              "summary": {
+                "en": "Understand live, neutral, and earth concepts, safe lamp bulb changes, and wet-area precautions.",
+                "ar": "فهم مفهومي الفاز والمحايد والتأريض، وتبديل المصابيح بأمان، واحتياطات الأماكن الرطبة."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-live-neutral-earth",
+                  "title": {
+                    "en": "Live, Neutral, and Earth: What Each Path Does",
+                    "ar": "الحار والمحايد والتأريض: وظيفة كل خط"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain the basic purpose of live, neutral, and protective earth conductors in plain language",
+                      "ar": "شرح الوظيفة الأساسية لخطوط الحار والمحايد والتأريض الوقائي بلغة مبسطة"
+                    },
+                    {
+                      "en": "Understand why earthing and residual current protection work together to prevent fatal shocks",
+                      "ar": "فهم كيفية تكامل التأريض وقاطع التسريب الأرضي لمنع الصدمات القاتلة"
+                    }
+                  ],
+                  "requires": [
+                    "elec-breaker-panel-basics"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "elec-bulb-replacement-safety",
+                  "title": {
+                    "en": "Choosing and Replacing Light Bulbs Safely",
+                    "ar": "اختيار وتبديل المصابيح الكهربائية بأمان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Turn off power, let old bulbs cool, and match base type and fixture limits",
+                      "ar": "فصل التغذية وترك المصباح القديم يبرد ومطابقة نوع القاعدة وحدود وحدة الإنارة"
+                    },
+                    {
+                      "en": "Understand LED brightness and colour warmth labels without guesswork",
+                      "ar": "فهم ملصقات سطوع مصابيح الليد ودرجة لون الإضاءة بوضوح"
+                    }
+                  ],
+                  "requires": [
+                    "elec-hazards-and-limits"
+                  ],
+                  "minutes": 10
+                },
+                {
+                  "slug": "elec-wet-area-safety",
+                  "title": {
+                    "en": "Electricity Around Bathrooms, Kitchens, and Outdoors",
+                    "ar": "السلامة الكهربائية في الحمامات والمطابخ والأماكن الخارجية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why moisture lowers skin resistance and makes bathroom and outdoor faults far more dangerous",
+                      "ar": "توضيح سبب تقليل الرطوبة لمقاومة الجلد ومضاعفة خطورة الأعطال في الحمامات والخارج"
+                    },
+                    {
+                      "en": "Recognise weatherproof enclosures and know why wet-area wiring belongs to licensed electricians",
+                      "ar": "تمييز الأغطية المقاومة للعوامل الجوية ومعرفة أن تمديدات الأماكن الرطبة تقتصر على المرخّصين"
+                    }
+                  ],
+                  "requires": [
+                    "elec-hazards-and-limits",
+                    "elec-live-neutral-earth"
+                  ],
+                  "minutes": 12
+                },
+                {
+                  "slug": "elec-switches-and-outlets-types",
+                  "title": {
+                    "en": "Recognising Common Wall Switches, Sockets, and Plugs",
+                    "ar": "تمييز مفاتيح الحائط والمقابس والقوابس الشائعة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify common wall switch styles, socket outlets, safety shutters, and earthing pins from the outside",
+                      "ar": "تمييز أنماط مفاتيح الحائط والمقابس وغطاء الأمان ودبوس التأريض من الخارج"
+                    },
+                    {
+                      "en": "Match appliance plug shapes to properly grounded outlets without forcing mismatched adapters",
+                      "ar": "مطابقة شكل القابس مع المقبس المؤرض المناسب دون إجبار محولات غير متوافقة"
+                    },
+                    {
+                      "en": "Spot damaged faceplates and loose fittings that require a licensed electrician",
+                      "ar": "رصد الأغطية المتضررة والتركيبات المرتخية التي تتطلب كهربائيًا مرخّصًا"
+                    }
+                  ],
+                  "requires": [
+                    "elec-cords-plugs-overloads",
+                    "elec-live-neutral-earth"
+                  ],
+                  "minutes": 13
+                }
+              ]
+            },
+            {
+              "slug": "elec-l1-lighting-fans-basics",
+              "title": {
+                "en": "Lighting Fixtures, Ceiling Fans, and Exhaust Fans",
+                "ar": "وحدات الإنارة ومراوح السقف ومراوح الشفط"
+              },
+              "summary": {
+                "en": "Read fixture markings safely, understand basic fan and exhaust controls, and spot heat, noise, or moisture stop signs.",
+                "ar": "قراءة بيانات وحدات الإنارة بأمان، وفهم أزرار التحكم الأساسية بالمراوح والشفاطات، ورصد علامات الحرارة والضجيج والرطوبة."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-lighting-fixtures-anatomy",
+                  "title": {
+                    "en": "Understanding Light Fixtures, Shades, and Rating Labels",
+                    "ar": "فهم وحدات الإنارة والأغطية وملصقات التحمّل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify the outer parts of common ceiling, wall, and table light fixtures",
+                      "ar": "تمييز الأجزاء الخارجية لوحدات الإنارة السقفية والجدارية والمكتبية الشائعة"
+                    },
+                    {
+                      "en": "Read enclosure, bulb-type, and maximum-power markings before choosing a replacement lamp",
+                      "ar": "قراءة رموز الإغلاق ونوع المصباح والحد الأقصى للقدرة قبل اختيار مصباح بديل"
+                    },
+                    {
+                      "en": "Recognise heat damage and loose mounts that require a licensed electrician",
+                      "ar": "رصد آثار الحرارة وارتخاء التثبيت التي تستدعي كهربائيًا مرخّصًا"
+                    }
+                  ],
+                  "requires": [
+                    "elec-bulb-replacement-safety"
+                  ],
+                  "minutes": 13
+                },
+                {
+                  "slug": "elec-ceiling-fan-basics",
+                  "title": {
+                    "en": "Ceiling Fan Controls, Safe Care, and Warning Signs",
+                    "ar": "أزرار مراوح السقف والعناية الآمنة وعلامات التحذير"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain what the wall regulator, pull chain, and seasonal direction switch do",
+                      "ar": "توضيح وظيفة منظم السرعة الجداري وحبل السحب ومفتاح اتجاه الدوران الموسمي"
+                    },
+                    {
+                      "en": "Keep fan blades clean and balanced safely without touching fixed wiring",
+                      "ar": "الحفاظ على نظافة الشفرات وتوازنها بأمان دون لمس التمديدات الثابتة"
+                    },
+                    {
+                      "en": "Recognise wobble, humming, and burning smells that mean stopping the fan immediately",
+                      "ar": "تمييز الاهتزاز والأزيز ورائحة الاحتراق التي توجب إيقاف المروحة فورًا"
+                    }
+                  ],
+                  "requires": [
+                    "elec-hazards-and-limits",
+                    "elec-bulb-replacement-safety"
+                  ],
+                  "minutes": 12
+                },
+                {
+                  "slug": "elec-exhaust-fan-basics",
+                  "title": {
+                    "en": "Bathroom and Kitchen Exhaust Fans: Safe Care and Limits",
+                    "ar": "مراوح شفط الحمامات والمطابخ: العناية الآمنة وحدود العمل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand how exhaust fans clear steam, odours, and grease from enclosed rooms",
+                      "ar": "فهم دور مراوح الشفط في التخلص من البخار والروائح والدهون من الغرف المغلقة"
+                    },
+                    {
+                      "en": "Keep outer grilles clean and verify gentle airflow without opening fixed wiring",
+                      "ar": "الحفاظ على نظافة الشبكات الخارجية والتحقق من حركة الهواء دون فتح التمديدات الثابتة"
+                    },
+                    {
+                      "en": "Recognise dampness, rattling, and stalling signs that belong to a licensed electrician",
+                      "ar": "رصد علامات الرطوبة والخشخشة والتوقف التي تتطلب كهربائيًا مرخّصًا"
+                    }
+                  ],
+                  "requires": [
+                    "elec-wet-area-safety"
+                  ],
+                  "minutes": 12
+                }
+              ]
+            },
+            {
+              "slug": "elec-l1-doorbells-cabling-intro",
+              "title": {
+                "en": "Doorbells, Intercoms, and Low-Voltage Cabling Basics",
+                "ar": "الأجراس والإنتركم وأساسيات كابلات الجهد المنخفض"
+              },
+              "summary": {
+                "en": "Tell mains power apart from doorbell, intercom, data, and aerial cables, and learn safe visual checks for home entry systems.",
+                "ar": "التمييز بين كابلات الكهرباء الرئيسية وكابلات الأجراس والإنتركم والبيانات والهوائي، وتعلّم الفحص البصري الآمن لأنظمة الدخول المنزلية."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-doorbell-types-basics",
+                  "title": {
+                    "en": "Wireless, Battery, and Wired Doorbells Compared",
+                    "ar": "المقارنة بين الأجراس اللاسلكية والعاملة بالبطارية والسلكية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell wireless plug-in or battery doorbells apart from hard-wired chime systems",
+                      "ar": "التمييز بين الأجراس اللاسلكية أو العاملة بالبطارية وبين الأنظمة السلكية الثابتة"
+                    },
+                    {
+                      "en": "Understand where a wired doorbell transformer hides and why it connects to mains power",
+                      "ar": "معرفة مكان محول الجرس السلكي وسبب ارتباطه بالكهرباء الرئيسية"
+                    },
+                    {
+                      "en": "Recognise basic owner tasks such as changing button batteries versus licensed wiring work",
+                      "ar": "تحديد المهام البسيطة كتبديل بطارية الزر مقابل أعمال التمديد المخصصة للمختص"
+                    }
+                  ],
+                  "requires": [
+                    "elec-hazards-and-limits"
+                  ],
+                  "minutes": 12
+                },
+                {
+                  "slug": "elec-intercom-handset-basics",
+                  "title": {
+                    "en": "Home Intercoms and Building Entry Panels Explained",
+                    "ar": "شرح أجهزة الإنتركم المنزلية ولوحات دخول المباني"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Describe the roles of the outdoor call panel, indoor handset or screen, and door-release button",
+                      "ar": "وصف أدوار اللوحة الخارجية وسماعة أو شاشة المنزل وزر فتح الباب"
+                    },
+                    {
+                      "en": "Understand why intercoms stay low-voltage indoors yet still connect to mains power supplies",
+                      "ar": "فهم سبب عمل الإنتركم بجهد منخفض داخليًا مع اتصاله بمصدر كهرباء رئيسي"
+                    }
+                  ],
+                  "requires": [
+                    "elec-doorbell-types-basics"
+                  ],
+                  "minutes": 12
+                },
+                {
+                  "slug": "elec-low-voltage-cables-id",
+                  "title": {
+                    "en": "Identifying Power, Data, Coax, and Bell Cables Safely",
+                    "ar": "تمييز كابلات الكهرباء والبيانات والهوائي والجرس بأمان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise the outer jacket and connectors of mains cords, network cables, TV coax, and bell wire",
+                      "ar": "تمييز الغلاف الخارجي وموصلات أسلاك الكهرباء وكابلات الشبكة والتلفاز والجرس"
+                    },
+                    {
+                      "en": "Explain why signal cables must stay separate from mains leads and unlabelled cables are never cut",
+                      "ar": "توضيح سبب فصل كابلات الإشارة عن أسلاك الكهرباء وعدم قطع أي كابل غير معروف"
+                    }
+                  ],
+                  "requires": [
+                    "elec-cords-plugs-overloads"
+                  ],
+                  "minutes": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "modules": [
+            {
+              "slug": "elec-l2-isolation-testing",
+              "title": {
+                "en": "Safe Isolation and Testing Concepts",
+                "ar": "مفاهيم العزل الآمن والفحص"
+              },
+              "summary": {
+                "en": "Understand lock-off habits, prove-test-prove thinking, and safe low-voltage battery circuits.",
+                "ar": "فهم عادات منع إعادة التشغيل، ومبدأ التحقق قبل وبعد الفحص، ودوائر البطاريات منخفضة الجهد."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-prove-dead-principles",
+                  "title": {
+                    "en": "Why You Never Rely on a Wall Switch Alone",
+                    "ar": "لماذا لا يكفي الاعتماد على مفتاح الحائط وحده"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why a wall switch may leave live conductors inside a box",
+                      "ar": "توضيح سبب احتمال بقاء أسلاك مكهربة داخل العلبة حتى مع إطفاء المفتاح"
+                    },
+                    {
+                      "en": "Describe the prove-test-prove principle used by trained technicians to verify dead circuits",
+                      "ar": "وصف مبدأ اختبار جهاز الفحص قبل وبعد القياس الذي يعتمده الفنيون للتأكد من انقطاع الكهرباء"
+                    }
+                  ],
+                  "requires": [
+                    "elec-breaker-panel-basics",
+                    "elec-live-neutral-earth"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "elec-rcd-test-button",
+                  "title": {
+                    "en": "Testing Your Residual Current Device Regularly",
+                    "ar": "اختبار قاطع التسريب الأرضي بشكل دوري"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Use the external test button safely to check mechanical tripping",
+                      "ar": "استخدام زر الاختبار الخارجي بأمان للتحقق من فصل القاطع ميكانيكيًا"
+                    },
+                    {
+                      "en": "Know what to do if the test button fails to trip the device",
+                      "ar": "معرفة الإجراء اللازم إذا لم يفصل القاطع عند الضغط على زر الاختبار"
+                    }
+                  ],
+                  "requires": [
+                    "elec-breaker-panel-basics"
+                  ],
+                  "minutes": 12
+                },
+                {
+                  "slug": "elec-low-voltage-basics",
+                  "title": {
+                    "en": "Battery-Powered and Extra-Low-Voltage Devices",
+                    "ar": "الأجهزة العاملة بالبطاريات والجهد المنخفض جدًا"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish isolated battery or plug-in adapter devices from mains wiring",
+                      "ar": "التمييز بين الأجهزة العاملة بالبطارية أو المحول المعزول وبين تمديدات الكهرباء الرئيسية"
+                    },
+                    {
+                      "en": "Respect battery short-circuit heat hazards and damaged power adapters",
+                      "ar": "الانتباه لمخاطر حرارة قصر البطاريات والمحولات التالفة"
+                    }
+                  ],
+                  "requires": [
+                    "elec-cords-plugs-overloads"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "elec-l2-fault-triage",
+              "title": {
+                "en": "Safe Fault Triage at Home",
+                "ar": "الفرز الآمن للأعطال الكهربائية المنزلية"
+              },
+              "summary": {
+                "en": "Narrow down which unplugged appliance causes a breaker trip without touching wiring.",
+                "ar": "تحديد الجهاز المسبب لفصل القاطع عبر فصل القوابس دون لمس أي أسلاك."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-tripped-breaker-triage",
+                  "title": {
+                    "en": "Tracing a Tripped Circuit by Unplugging Loads",
+                    "ar": "تحديد سبب فصل القاطع بفصل الأجهزة الموصلة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate a faulty plug-in appliance from a fixed-wiring problem safely",
+                      "ar": "الفصل بأمان بين عطل جهاز موصل بالقابس وبين مشكلة في التمديدات الثابتة"
+                    },
+                    {
+                      "en": "Stop and call a licensed electrician if a breaker trips with nothing plugged in",
+                      "ar": "التوقف واستدعاء كهربائي مرخّص إذا فصل القاطع مع عدم توصيل أي جهاز"
+                    }
+                  ],
+                  "requires": [
+                    "elec-breaker-panel-basics"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "elec-recognising-wiring-warning-signs",
+                  "title": {
+                    "en": "Spotting Early Signs of Loose or Ageing Wiring",
+                    "ar": "رصد العلامات المبكرة لارتخاء أو تقادم التمديدات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify flickering lights, warm faceplates, buzzing sounds, and scorch marks",
+                      "ar": "تمييز وميض المصابيح وسخونة المفاتيح وأصوات الأزيز وعلامات الاحتراق"
+                    },
+                    {
+                      "en": "Document symptoms accurately when reporting them to an electrician",
+                      "ar": "توثيق الأعراض بدقة عند الإبلاغ عنها للكهربائي"
+                    }
+                  ],
+                  "requires": [
+                    "elec-hazards-and-limits",
+                    "elec-cords-plugs-overloads"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "elec-surge-and-outage-care",
+                  "title": {
+                    "en": "Protecting Equipment During Power Outages",
+                    "ar": "حماية الأجهزة أثناء انقطاع وعودة التيار"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Unplug sensitive electronics during unstable supply or grid restoration",
+                      "ar": "فصل الأجهزة الإلكترونية الحساسة عند عدم استقرار التيار أو عودته"
+                    },
+                    {
+                      "en": "Understand what plug-in surge protectors can and cannot protect against",
+                      "ar": "فهم ما تستطيع واقيات التموج الكهربائي حمايته وما لا تستطيع حمايته"
+                    }
+                  ],
+                  "requires": [
+                    "elec-cords-plugs-overloads"
+                  ],
+                  "minutes": 12
+                }
+              ]
+            },
+            {
+              "slug": "elec-l2-lighting-switches-care",
+              "title": {
+                "en": "Checking Lighting, Switches, and Outdoor Fixtures",
+                "ar": "فحص الإنارة والمفاتيح والتركيبات الخارجية"
+              },
+              "summary": {
+                "en": "Observe flicker, dimmer mismatch, switch wear, and outdoor weather-seal problems safely from the outside.",
+                "ar": "رصد الوميض وعدم توافق المخفتات وتآكل المفاتيح ومشكلات العزل الخارجي بأمان من الخارج."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-led-flicker-and-dimming",
+                  "title": {
+                    "en": "Diagnosing Flickering, Buzzing, and Glowing LED Lights",
+                    "ar": "تشخيص وميض وأزيز وتوهج مصابيح الليد الخافت"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish harmless bulb-to-dimmer mismatch from loose connections that pose a fire risk",
+                      "ar": "التمييز بين عدم توافق المصباح مع المخفت وبين ارتخاء التوصيلات المسبب لخطر الحريق"
+                    },
+                    {
+                      "en": "Check lamp seating and bulb markings safely before calling a licensed electrician",
+                      "ar": "مراجعة تثبيت المصباح وبياناته بأمان قبل استدعاء كهربائي مرخّص"
+                    }
+                  ],
+                  "requires": [
+                    "elec-lighting-fixtures-anatomy",
+                    "elec-recognising-wiring-warning-signs"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "elec-socket-switch-wear-signs",
+                  "title": {
+                    "en": "Spotting Wear on Switches and Outlets From Outside",
+                    "ar": "رصد علامات تآكل المفاتيح والمقابس من الخارج"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise spongy rockers, loose plug grip, sticking shutters, and mounting movement",
+                      "ar": "تمييز ليونة زر المفتاح وضعف إمساك القابس وعلق الأغطية وحركة العلبة"
+                    },
+                    {
+                      "en": "Record clear observations and retire worn outlets from use until a pro replaces them",
+                      "ar": "تدوين ملاحظات واضحة وإيقاف استخدام المقبس المتآكل حتى يستبدله مختص"
+                    }
+                  ],
+                  "requires": [
+                    "elec-switches-and-outlets-types",
+                    "elec-recognising-wiring-warning-signs"
+                  ],
+                  "minutes": 13
+                },
+                {
+                  "slug": "elec-outdoor-lighting-care",
+                  "title": {
+                    "en": "Outdoor, Garden, and Motion-Sensor Lighting Checks",
+                    "ar": "فحص الإنارة الخارجية وإضاءة الحدائق وحساسات الحركة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Read weather-protection ratings and inspect outer lenses and seals for condensation or cracks",
+                      "ar": "قراءة رموز الحماية من الطقس وفحص الأغطية الخارجية بحثًا عن التكثف أو الشقوق"
+                    },
+                    {
+                      "en": "Understand basic motion-sensor dial behaviour and why wet outdoor wiring stays licensed work",
+                      "ar": "فهم إعدادات حساسات الحركة الأساسية وسبب بقاء تمديدات الخارج للمرخّصين"
+                    }
+                  ],
+                  "requires": [
+                    "elec-wet-area-safety",
+                    "elec-lighting-fixtures-anatomy"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "elec-l2-fans-intercoms-triage",
+              "title": {
+                "en": "Fan, Intercom, and Cable Protection Triage",
+                "ar": "فرز أعطال المراوح والإنتركم وحماية الكابلات"
+              },
+              "summary": {
+                "en": "Separate airflow blockages, flat batteries, and cable routing wear from fixed-wiring faults before calling a specialist.",
+                "ar": "التمييز بين انسداد الهواء ونفاد البطاريات وتآكل تمديد الكابلات وبين أعطال التمديدات الثابتة قبل استدعاء المختص."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-fan-noise-airflow-triage",
+                  "title": {
+                    "en": "Troubleshooting Weak Airflow, Noise, and Odours in Fans",
+                    "ar": "فرز مشكلات ضعف السحب والضجيج والروائح في المراوح"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell dust buildup, blocked flaps, and normal timer overrun apart from motor faults",
+                      "ar": "التمييز بين تراكم الغبار وانسداد البوابات والمؤقت الطبيعي وبين أعطال المحرك"
+                    },
+                    {
+                      "en": "Recognise grinding bearings, stalling, and electrical smells as immediate stop signs",
+                      "ar": "تمييز صوت احتكاك المحامل والتوقف والروائح الكهربائية كعلامات توقف فوري"
+                    }
+                  ],
+                  "requires": [
+                    "elec-ceiling-fan-basics",
+                    "elec-exhaust-fan-basics"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "elec-doorbell-intercom-triage",
+                  "title": {
+                    "en": "Triage for Silent Doorbells and Unclear Intercoms",
+                    "ar": "فرز أعطال الأجراس الصامتة وتشويش الإنتركم"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Run safe owner checks on wireless batteries, mute settings, chime placement, and handset seating",
+                      "ar": "إجراء فحوص منزلية آمنة لبطاريات الجرس اللاسلكي وكتم الصوت ومكان الرنان وتثبيت السماعة"
+                    },
+                    {
+                      "en": "Describe hum, dead buttons, or door-release failure clearly for a building technician",
+                      "ar": "وصف الطنين أو تعطل الأزرار أو قفل الباب بوضوح لفني المبنى"
+                    }
+                  ],
+                  "requires": [
+                    "elec-doorbell-types-basics",
+                    "elec-intercom-handset-basics"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "elec-cable-routing-protection",
+                  "title": {
+                    "en": "Protecting Visible Power Cords and Data Cables",
+                    "ar": "حماية أسلاك الكهرباء الظاهرة وكابلات البيانات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Spot pinch points, sharp bends, trailing trip hazards, and heat exposure along visible leads",
+                      "ar": "رصد نقاط الانضغاط والانحناء الحاد وخطر التعثر والحرارة على طول الأسلاك الظاهرة"
+                    },
+                    {
+                      "en": "Select surface trunking, clips, and strain-relief habits without burying cords under carpets",
+                      "ar": "اختيار مجاري الكابلات السطحية والمشابك الآمنة دون إخفاء الأسلاك تحت السجاد"
+                    }
+                  ],
+                  "requires": [
+                    "elec-low-voltage-cables-id",
+                    "elec-cords-plugs-overloads"
+                  ],
+                  "minutes": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "modules": [
+            {
+              "slug": "elec-l3-circuit-understanding",
+              "title": {
+                "en": "Understanding Circuit Design and Protection",
+                "ar": "فهم تصميم الدوائر وأجهزة الحماية"
+              },
+              "summary": {
+                "en": "Learn how circuit sizing, protective devices, and lighting switching schemes are planned for safety.",
+                "ar": "تعلم كيفية تخطيط سعة الدوائر وأجهزة الحماية ومخططات مفاتيح الإنارة لضمان السلامة."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-overload-vs-short-vs-earth",
+                  "title": {
+                    "en": "Overload, Short Circuit, and Earth Fault Compared",
+                    "ar": "المقارنة بين الحمل الزائد وقصر الدائرة والتسريب الأرضي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish thermal overload trips from sudden short-circuit and earth-leakage trips",
+                      "ar": "التمييز بين فصل الحمل الزائد وفصل القصر المفاجئ وفصل التسريب الأرضي"
+                    },
+                    {
+                      "en": "Understand why each fault needs a different protective response and licensed investigation",
+                      "ar": "فهم سبب حاجة كل نوع عطل إلى استجابة حماية مختلفة وفحص من مختص مرخّص"
+                    }
+                  ],
+                  "requires": [
+                    "elec-tripped-breaker-triage",
+                    "elec-live-neutral-earth"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "elec-lighting-switching-concepts",
+                  "title": {
+                    "en": "How One-Way, Two-Way, and Dimmer Circuits Work",
+                    "ar": "كيف تعمل دوائر المفاتيح العادية والمزدوجة ومخفتات الإضاءة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand conceptually how two switches control one stairwell or hallway light",
+                      "ar": "فهم المبدأ النظري لتحكم مفتاحين في مصباح واحد في الدرج أو الممر"
+                    },
+                    {
+                      "en": "Recognise LED compatibility requirements for dimmers and smart switches",
+                      "ar": "معرفة متطلبات توافق مصابيح الليد مع مخفتات الإضاءة والمفاتيح الذكية"
+                    }
+                  ],
+                  "requires": [
+                    "elec-bulb-replacement-safety",
+                    "elec-prove-dead-principles"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "elec-earthing-bonding-overview",
+                  "title": {
+                    "en": "Earthing and Equipotential Bonding Explained",
+                    "ar": "شرح التأريض والربط متساوي الجهد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why metal appliance casings and metallic pipes are bonded to earth",
+                      "ar": "توضيح سبب ربط الهياكل المعدنية للأجهزة والأنابيب المعدنية بالتأريض"
+                    },
+                    {
+                      "en": "Understand why earthing verification requires specialist test instruments and licensed electricians",
+                      "ar": "فهم سبب تطلب فحص التأريض أجهزة اختبار متخصصة وكهربائيًا مرخّصًا"
+                    }
+                  ],
+                  "requires": [
+                    "elec-live-neutral-earth",
+                    "elec-wet-area-safety"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "elec-l3-planning-diagnostics",
+              "title": {
+                "en": "Planning Renovations and Interpreting Inspections",
+                "ar": "تخطيط التجديدات وفهم تقارير الفحص الكهربائي"
+              },
+              "summary": {
+                "en": "Plan socket placement, lighting zones, and structured fault reports for licensed tradespeople.",
+                "ar": "تخطيط توزيع المقابس ومناطق الإنارة وإعداد تقارير الأعطال المنظمة للفنيين المرخّصين."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-room-layout-planning",
+                  "title": {
+                    "en": "Planning Sockets and Lighting Before Renovating",
+                    "ar": "تخطيط المقابس والإنارة قبل أعمال التجديد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Map furniture, fixed appliances, and switch reach before a licensed electrician quotes the work",
+                      "ar": "تحديد مواقع الأثاث والأجهزة الثابتة والمفاتيح قبل تسعير العمل من الكهربائي المرخّص"
+                    },
+                    {
+                      "en": "Plan dedicated circuits for heavy kitchen and laundry loads to avoid extension leads",
+                      "ar": "التخطيط لدوائر مستقلة لأحمال المطبخ والغسيل لتجنب الوصلات الكهربائية"
+                    }
+                  ],
+                  "requires": [
+                    "elec-cords-plugs-overloads",
+                    "elec-overload-vs-short-vs-earth"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "elec-cable-zones-drilling",
+                  "title": {
+                    "en": "Where Hidden Cables Run Inside Walls",
+                    "ar": "أين تمر الأسلاك المخفية داخل الجدران"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise typical vertical and horizontal cable routes around switches and sockets",
+                      "ar": "معرفة المسارات الشائعة الرأسية والأفقية للأسلاك حول المفاتيح والمقابس"
+                    },
+                    {
+                      "en": "Explain how wall detectors and visual clues help plan around likely cable routes, and why work stops when unsure",
+                      "ar": "شرح كيف تساعد كواشف الجدران والدلائل البصرية على التخطيط بعيدًا عن مسارات الأسلاك المحتملة، ولماذا يتوقف العمل عند الشك"
+                    }
+                  ],
+                  "requires": [
+                    "elec-hazards-and-limits"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "elec-reading-inspection-reports",
+                  "title": {
+                    "en": "Understanding an Electrician's Safety Inspection Report",
+                    "ar": "فهم تقرير الفحص الكهربائي للسلامة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish immediate danger observations from recommended improvements",
+                      "ar": "التمييز بين ملاحظات الخطر الفوري والتوصيات التحسينية"
+                    },
+                    {
+                      "en": "Ask clear follow-up questions about circuit protection, earthing, and compliance",
+                      "ar": "طرح أسئلة واضحة حول حماية الدوائر والتأريض والمطابقة"
+                    }
+                  ],
+                  "requires": [
+                    "elec-earthing-bonding-overview"
+                  ],
+                  "minutes": 16
+                }
+              ]
+            },
+            {
+              "slug": "elec-l3-systems-planning",
+              "title": {
+                "en": "Sub-System Concepts, Meters, and Layout Planning",
+                "ar": "مفاهيم الأنظمة الفرعية وأجهزة القياس وتخطيط المسارات"
+              },
+              "summary": {
+                "en": "Understand electrical test tools, ventilation layouts, lighting layers, data pathways, and smart controls before engaging licensed specialists.",
+                "ar": "فهم أجهزة الفحص الكهربائية ومخططات التهوية وطبقات الإنارة ومسارات البيانات وأنظمة التحكم الذكية قبل الاستعانة بالمختصين."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-testing-instruments-concepts",
+                  "title": {
+                    "en": "What Multimeters, Clamp Meters, and Insulation Testers Measure",
+                    "ar": "ماذا تقيس أجهزة القياس المتعدد والكماشة وفاحص العزل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain the conceptual difference between voltage checks, current clamps, and insulation resistance instruments",
+                      "ar": "شرح الفرق النظري بين قياس الجهد ومقياس الكماشة وفاحص مقاومة العزل"
+                    },
+                    {
+                      "en": "Recognise safety-category markings and why live diagnostic measurements require licensed training",
+                      "ar": "تمييز فئات السلامة وسبب اشتراط التدريب المرخّص لأي قياسات على الدوائر المكهربة"
+                    }
+                  ],
+                  "requires": [
+                    "elec-prove-dead-principles",
+                    "elec-overload-vs-short-vs-earth"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "elec-fan-ventilation-planning",
+                  "title": {
+                    "en": "Planning Exhaust Ventilation and Fan Controls",
+                    "ar": "تخطيط تهوية الشفط وأنظمة التحكم بالمراوح"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare ducted outside extraction, backdraft dampers, humidity sensors, and timer overrun controls",
+                      "ar": "المقارنة بين الشفط الموجه للخارج وصمامات منع الارتداد وحساسات الرطوبة والمؤقتات"
+                    },
+                    {
+                      "en": "Prepare room details so a licensed electrician and ventilation fitter can size the scheme properly",
+                      "ar": "تجهيز تفاصيل الغرفة ليتمكن الكهربائي وفني التهوية من اختيار النظام المناسب"
+                    }
+                  ],
+                  "requires": [
+                    "elec-fan-noise-airflow-triage",
+                    "elec-wet-area-safety"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "elec-lighting-design-concepts",
+                  "title": {
+                    "en": "Planning Ambient, Task, and Accent Lighting Safely",
+                    "ar": "تخطيط الإضاءة العامة والوظيفية والمركزة بأمان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand colour warmth, glare control, beam angle, and heat clearance around drivers and insulation",
+                      "ar": "فهم درجة لون الإضاءة والحد من الوهج وزاوية الانتشار وتهوية محولات الإضاءة"
+                    },
+                    {
+                      "en": "Plan wet-zone ratings and maintenance access before approving a lighting quotation",
+                      "ar": "تخطيط درجات الحماية للمناطق الرطبة وسهولة الوصول للصيانة قبل اعتماد عرض السعر"
+                    }
+                  ],
+                  "requires": [
+                    "elec-led-flicker-and-dimming",
+                    "elec-room-layout-planning"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "elec-structured-cabling-planning",
+                  "title": {
+                    "en": "Planning Ethernet, Coax, and Intercom Pathways",
+                    "ar": "تخطيط مسارات كابلات الشبكة والتلفاز والإنتركم"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand star-layout runs back to a central cabinet and clear separation from mains power paths",
+                      "ar": "فهم مبدأ التمديد النجمي نحو خزانة مركزية وضرورة الفصل عن مسارات الكهرباء الرئيسية"
+                    },
+                    {
+                      "en": "Plan labelling, spare pull space, and gentle bends with a qualified cabling technician",
+                      "ar": "التخطيط للترقيم ومساحة التوسعة والانحناءات اللطيفة مع فني شبكات مؤهل"
+                    }
+                  ],
+                  "requires": [
+                    "elec-cable-routing-protection",
+                    "elec-cable-zones-drilling"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "elec-smart-controls-compatibility",
+                  "title": {
+                    "en": "Smart Switches, Sensors, and Neutral-Conductor Concepts",
+                    "ar": "المفاتيح الذكية والحساسات ومفهوم خط المحايد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why many smart wall controls require a neutral return path and fail-safe manual switching",
+                      "ar": "توضيح سبب حاجة كثير من المفاتيح الذكية إلى خط محايد وخيار تشغيل يدوي آمن"
+                    },
+                    {
+                      "en": "Evaluate load compatibility and radio coverage before asking an electrician to quote smart controls",
+                      "ar": "تقييم توافق الأحمال وتغطية الإشارة قبل طلب عرض سعر لأنظمة التحكم الذكية"
+                    }
+                  ],
+                  "requires": [
+                    "elec-lighting-switching-concepts",
+                    "elec-led-flicker-and-dimming"
+                  ],
+                  "minutes": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "modules": [
+            {
+              "slug": "elec-l4-standards-licensing",
+              "title": {
+                "en": "Electrical Codes, Permits, and Licensed Pathways",
+                "ar": "الكود الكهربائي والتراخيص ومسار التأهيل المهني"
+              },
+              "summary": {
+                "en": "Understand why electrical installation work is regulated, how national codes work, and what licensed training covers.",
+                "ar": "فهم سبب تنظيم أعمال التمديدات الكهربائية، وكيفية عمل الكود الوطني، وما يشمله التدريب المرخّص."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-why-licensing-exists",
+                  "title": {
+                    "en": "Why Fixed Electrical Work Requires Formal Licensing",
+                    "ar": "لماذا تتطلب التمديدات الكهربائية الثابتة ترخيصًا رسميًا"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how hidden wiring errors create delayed fire and shock hazards",
+                      "ar": "توضيح كيف تتسبب أخطاء التمديدات المخفية في مخاطر حريق وصدمة مؤجلة"
+                    },
+                    {
+                      "en": "Understand the role of national wiring regulations, utility approvals, and supervised apprenticeships",
+                      "ar": "فهم دور لوائح التمديدات الوطنية وموافقات شركات الكهرباء والتدريب العملي الخاضع للإشراف"
+                    }
+                  ],
+                  "requires": [
+                    "elec-reading-inspection-reports"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "elec-distribution-upgrade-planning",
+                  "title": {
+                    "en": "Planning a Service or Panel Upgrade With an Electrician",
+                    "ar": "التخطيط لتحديث لوحة التوزيع مع كهربائي مرخّص"
+                  },
+                  "objectives": [
+                    {
+                      "en": "List existing and planned major loads such as EV chargers, solar inverters, or heat pumps",
+                      "ar": "حصر الأحمال الكبرى الحالية والمخطط لها كشواحن السيارات أو الطاقة الشمسية"
+                    },
+                    {
+                      "en": "Verify that upgrades include labelled circuits, RCD protection, and signed test records",
+                      "ar": "التأكد من اشتمال التحديث على ترقيم الدوائر وحماية التسريب الأرضي وسجلات فحص موقّعة"
+                    }
+                  ],
+                  "requires": [
+                    "elec-room-layout-planning",
+                    "elec-why-licensing-exists"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "elec-three-phase-awareness",
+                  "title": {
+                    "en": "Single-Phase and Three-Phase Supply Awareness",
+                    "ar": "التعرف على التغذية أحادية الطور وثلاثية الطور"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand where three-phase power is used in workshops, farms, and larger buildings",
+                      "ar": "فهم أماكن استخدام التغذية ثلاثية الطور في الورش والمزارع والمباني الكبيرة"
+                    },
+                    {
+                      "en": "Recognise the heightened arc and shock risks that keep three-phase work strictly for licensed professionals",
+                      "ar": "إدراك مخاطر القوس الكهربائي والصدمة المضاعفة التي تجعل أعمال ثلاثي الطور حصرًا على المرخّصين"
+                    }
+                  ],
+                  "requires": [
+                    "elec-why-licensing-exists"
+                  ],
+                  "minutes": 16
+                }
+              ]
+            },
+            {
+              "slug": "elec-l4-backup-renewables-safety",
+              "title": {
+                "en": "Generators, Solar Interconnections, and Emergency Safety",
+                "ar": "المولدات وربط الطاقة الشمسية وسلامة الطوارئ"
+              },
+              "summary": {
+                "en": "Understand backfeed hazards, transfer switches, and safe emergency response around electrical systems.",
+                "ar": "فهم مخاطر التغذية العكسية ومفاتيح التحويل والتصرف الآمن في حالات الطوارئ الكهربائية."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-generator-backfeed-danger",
+                  "title": {
+                    "en": "Generator Safety and Why Backfeeding Kills",
+                    "ar": "سلامة المولدات وخطورة التغذية العكسية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why plugging a generator into a wall socket endangers utility workers and household wiring",
+                      "ar": "توضيح سبب خطورة توصيل المولد بمقبس جداري على عمال الشبكة وتمديدات المنزل"
+                    },
+                    {
+                      "en": "Understand approved transfer switches and outdoor exhaust placement against carbon monoxide",
+                      "ar": "فهم دور مفتاح التحويل المعتمد ووضع المولد خارجيًا لتفادي أول أكسيد الكربون"
+                    }
+                  ],
+                  "requires": [
+                    "elec-breaker-panel-basics",
+                    "elec-why-licensing-exists"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "elec-solar-inverter-shutdown",
+                  "title": {
+                    "en": "Understanding Solar Isolators and Multiple Power Sources",
+                    "ar": "فهم قواطع الطاقة الشمسية وتعدد مصادر التغذية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise that solar arrays and batteries remain live in daylight even when the grid is off",
+                      "ar": "إدراك أن الألواح الشمسية والبطاريات تبقى مكهربة نهارًا حتى عند انقطاع الشبكة"
+                    },
+                    {
+                      "en": "Know where emergency shutdown switches and warning labels must be displayed",
+                      "ar": "معرفة أماكن مفاتيح الإيقاف الطارئ وملصقات التحذير الواجب وجودها"
+                    }
+                  ],
+                  "requires": [
+                    "elec-distribution-upgrade-planning"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "elec-emergency-response-plan",
+                  "title": {
+                    "en": "Responding Safely to Electrical Fires and Shocks",
+                    "ar": "التصرف الآمن عند الحرائق والصدمات الكهربائية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "State why you must never touch a shocked person while the circuit is live or pour water on an electrical fire",
+                      "ar": "توضيح سبب منع لمس المصاب أثناء اتصال التيار أو سكب الماء على حريق كهربائي"
+                    },
+                    {
+                      "en": "Prepare a household emergency plan with clear main-switch access and emergency numbers",
+                      "ar": "إعداد خطة طوارئ منزلية بمسار واضح للقاطع الرئيسي وأرقام الطوارئ"
+                    }
+                  ],
+                  "requires": [
+                    "elec-hazards-and-limits",
+                    "elec-breaker-panel-basics"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "elec-l4-commissioning-handover",
+              "title": {
+                "en": "Load Coordination, Access Systems, and Handover Records",
+                "ar": "تنسيق الأحمال وأنظمة الدخول ووثائق التسليم"
+              },
+              "summary": {
+                "en": "Read load schedules, understand protection coordination and intercom access planning, and verify professional handover paperwork.",
+                "ar": "قراءة جداول الأحمال، وفهم تنسيق الحماية وتخطيط الإنتركم والتحكم بالدخول، والتحقق من وثائق التسليم المهنية."
+              },
+              "lessons": [
+                {
+                  "slug": "elec-load-balancing-concepts",
+                  "title": {
+                    "en": "Understanding Load Schedules and Demand Diversity",
+                    "ar": "فهم جداول الأحمال وتنوع الطلب الكهربائي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how simultaneous loads shape circuit planning and balance across phases",
+                      "ar": "شرح كيف تحدد الأحمال المتزامنة تخطيط الدوائر وتوازن التوزيع بين الأطوار"
+                    },
+                    {
+                      "en": "Review an electrician load schedule and spot missing future allowances early",
+                      "ar": "مراجعة جدول الأحمال المعد من الكهربائي ورصد النقص في احتياجات التوسع مبكرًا"
+                    }
+                  ],
+                  "requires": [
+                    "elec-distribution-upgrade-planning",
+                    "elec-three-phase-awareness"
+                  ],
+                  "minutes": 17
+                },
+                {
+                  "slug": "elec-protective-coordination",
+                  "title": {
+                    "en": "How MCBs, RCDs, RCBOs, and Surge Protection Coordinate",
+                    "ar": "كيفية تنسيق القواطع وحماية التسريب ومانعات التموج"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare grouped RCD layouts with individual RCBO circuits conceptually",
+                      "ar": "المقارنة النظرية بين مجموعات قاطع التسريب وبين القواطع المدمجة لكل دائرة"
+                    },
+                    {
+                      "en": "Understand selectivity and why nuisance trips are solved by proper design rather than lower safety",
+                      "ar": "فهم الانتقائية وسبب معالجة الفصل المزعج بالتصميم السليم لا بتقليل الحماية"
+                    }
+                  ],
+                  "requires": [
+                    "elec-overload-vs-short-vs-earth",
+                    "elec-distribution-upgrade-planning"
+                  ],
+                  "minutes": 17
+                },
+                {
+                  "slug": "elec-intercom-access-planning",
+                  "title": {
+                    "en": "Planning Multi-Unit Intercom and Door-Access Systems",
+                    "ar": "تخطيط أنظمة الإنتركم والتحكم بالدخول للمباني المتعددة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain fail-safe versus fail-secure door release concepts in fire-escape doorways",
+                      "ar": "توضيح مفهوم القفل الآمن عند الانقطاع مقابل القفل المحكم في مخارج الطوارئ"
+                    },
+                    {
+                      "en": "Coordinate backup power, weather sealing, and licensed access-control sign-off",
+                      "ar": "تنسيق الطاقة الاحتياطية ومقاومة الطقس واعتماد مختص أنظمة الدخول المرخّص"
+                    }
+                  ],
+                  "requires": [
+                    "elec-structured-cabling-planning",
+                    "elec-doorbell-intercom-triage"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "elec-commissioning-handover-pack",
+                  "title": {
+                    "en": "Checking As-Built Drawings, Schedules, and Test Records",
+                    "ar": "مراجعة المخططات النهائية وجداول الدوائر وسجلات الفحص"
+                  },
+                  "objectives": [
+                    {
+                      "en": "List the core handover documents expected after any major electrical project",
+                      "ar": "حصر وثائق التسليم الأساسية المتوقعة بعد أي مشروع كهربائي كبير"
+                    },
+                    {
+                      "en": "Confirm circuit legends, manuals, and signed safety certificates are stored together for future work",
+                      "ar": "التأكد من حفظ جداول الدوائر والكتيبات وشهادات السلامة الموقّعة معًا للرجوع إليها لاحقًا"
+                    }
+                  ],
+                  "requires": [
+                    "elec-reading-inspection-reports",
+                    "elec-why-licensing-exists"
+                  ],
+                  "minutes": 16
+                },
+                {
+                  "slug": "elec-maintenance-scheduling",
+                  "title": {
+                    "en": "Building a Periodic Electrical Safety Maintenance Log",
+                    "ar": "إعداد سجل صيانة دورية للسلامة الكهربائية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Organise visual inspection routines, external RCD-test dates, and recorded fault symptoms",
+                      "ar": "تنظيم جولات الفحص البصري ومواعيد فحص قاطع التسريب وتوثيق الأعراض المسجلة"
+                    },
+                    {
+                      "en": "Know when age, moisture, or changed loads call for a licensed periodic inspection",
+                      "ar": "معرفة متى يستدعي تقادم المبنى أو الرطوبة أو زيادة الأحمال فحصًا دوريًا مرخّصًا"
+                    }
+                  ],
+                  "requires": [
+                    "elec-commissioning-handover-pack",
+                    "elec-emergency-response-plan"
+                  ],
+                  "minutes": 15
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

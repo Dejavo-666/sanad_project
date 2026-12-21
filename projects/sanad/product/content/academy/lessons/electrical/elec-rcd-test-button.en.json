@@ -1,0 +1,244 @@
+{
+  "minutes": 12,
+  "recap": "In the previous lesson on the breaker panel you learned to recognise a residual current device (RCD) from the outside by its small Test or T button. You also learned that RCDs protect human life by tripping rapidly when tiny electrical leakage escapes toward earth.",
+  "objectiveBlocks": [
+    0,
+    2
+  ],
+  "intro": "A residual current device is like a smoke alarm: you only discover whether its internal spring mechanism still releases smoothly by checking it periodically from the outside. Most manufacturers print a reminder right beside the Test button. This lesson explains what that external button checks, how to prepare your home before operating it, and what to do if it ever refuses to trip.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What the external Test button actually checks—and what it does not",
+      "body": "The small button labelled Test or T sits on the front face of every RCD and combined RCBO breaker. When pressed firmly once while mains power is on, it briefly mimics a small internal earth leakage inside the switch housing. If the sensing coil and mechanical trip latch remain healthy, the switch snaps cleanly to the off position right away, interrupting the circuits it protects.\n\nJust as important is knowing its limit. The Test button proves the RCD mechanism itself moves freely—it does NOT verify your house's earthing rod, wiring resistance, or exact trip speed. Only a licensed electrician using calibrated instruments checks complete earthing and tripping performance during formal safety inspections."
+    },
+    {
+      "type": "order",
+      "heading": "Safe steps for preparing and pressing the external RCD button",
+      "items": [
+        "Warn everyone in the home before interrupting power and check that medical devices, desktop computers, or active laundry cycles are safely shut down.",
+        "Stand on dry flooring with dry hands, open only the outer hinged cabinet door (never unscrew any inner cover), and locate the button marked Test or T.",
+        "Press the Test button firmly once from the outside and release; the switch handle should snap immediately to the off position.",
+        "Reset the switch firmly back on once (pushing fully off first if it rests midway), note the date in your household log, and check affected clocks or appliances."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close eye-level view of a closed white breaker panel inner face seen through the open outer hinged door, dry adult finger hovering calmly in front of a small recessed plain test button on an RCD switch, dry clean floor, soft daylight.",
+            "alt": "Dry finger hovering cleanly beside the external test button on a panel RCD."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium view of a dry wooden table showing a simple plain open paper notebook and pen resting beside a closed breaker panel wall corner, calm daylight, representing recording a routine test date.",
+            "alt": "Plain notebook and pen ready to record a routine RCD check date."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "What to do if the button fails to trip—or will not reset",
+      "body": "Two abnormal outcomes require calm, decisive action. First, if you press the Test button firmly while mains power is on and the handle stays stubbornly up—making no click and leaving power on—the RCD mechanism has failed or mains feed is not present across that device. Treat that as an urgent safety gap: life-saving earth-leakage protection may be dead even though lights still glow. Note the result, stop using sockets and appliances in the bathroom, kitchen and outdoors on those circuits until it is checked, and call a licensed electrician right away.\n\nSecond, if the switch trips cleanly yet refuses to stay back up when reset, do not hold it forced upward or tape it. Disconnect or unplug recently used appliances on the affected circuits once and try one gentle reset; if it still drops out straight away, leave it off and arrange a licensed inspection. Remember too to follow the maker's printed interval guidance on the panel face (many makers say every three months, some say monthly) rather than pressing the button playfully every week."
+    },
+    {
+      "type": "diagram",
+      "heading": "Expected outcomes when checking the external Test button",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "press",
+            "label": "Press external T button once",
+            "kind": "control"
+          },
+          {
+            "id": "snap",
+            "label": "Trips off cleanly",
+            "kind": "sensor"
+          },
+          {
+            "id": "ok",
+            "label": "Reset once and log date",
+            "kind": "outlet"
+          },
+          {
+            "id": "fail",
+            "label": "Stays up or fails to reset",
+            "kind": "part"
+          },
+          {
+            "id": "pro",
+            "label": "Call licensed electrician",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "press",
+            "to": "snap",
+            "kind": "signal"
+          },
+          {
+            "from": "snap",
+            "to": "ok",
+            "kind": "signal"
+          },
+          {
+            "from": "press",
+            "to": "fail",
+            "kind": "signal"
+          },
+          {
+            "from": "fail",
+            "to": "pro",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "ok": "Confirms mechanical trip latch moves freely.",
+          "fail": "Do not tape or force the handle upward."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Warn household members and shut down computers or sensitive loads before operating the Test button.",
+        "Follow the interval printed on the device or panel instructions and write each check date in a log.",
+        "Call a licensed electrician promptly whenever a Test button fails to trip the switch immediately.",
+        "Keep dry hands, dry shoes, and the inner screwed panel cover completely untouched."
+      ],
+      "bad": [
+        "Holding down the Test button continuously for several seconds hoping it clicks harder.",
+        "Ignoring an RCD that stays latched up when tested simply because household lights still work.",
+        "Using the Test button casually while someone works on a computer or medical equipment.",
+        "Removing the inner panel cover to look behind a stiff RCD handle yourself."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "External test button clearly visible through the outer door",
+      "picture": {
+        "brief": "Straight-on close photo of a modern closed breaker panel faceplate with outer hinged door open, row of plain white circuit breaker toggles beside one slightly wider RCD switch featuring a small contrasting unmarked test button, crisp natural light, dry wall.",
+        "alt": "Breaker panel faceplate showing ordinary MCBs beside a wider RCD with a test button."
+      },
+      "caption": "All routine checks happen strictly on the closed outer face—never unscrew the inner panel cover."
+    },
+    {
+      "type": "warning",
+      "body": "If pressing the Test button fails to trip the RCD while power is on, your protection against fatal electric shock may no longer work. Never ignore a stuck Test button or attempt internal replacement yourself—call a licensed electrician immediately."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "RCBO",
+          "original": "RCBO (combined breaker)",
+          "meaning": "A single panel device combining overload, short-circuit, and earth-leakage protection with its own Test button."
+        },
+        {
+          "term": "Trip latch",
+          "original": "Mechanical trip mechanism",
+          "meaning": "The internal spring release inside an RCD that snaps contacts apart rapidly when leakage occurs."
+        },
+        {
+          "term": "Test button",
+          "original": "External Test (T) button",
+          "meaning": "The front-panel button letting homeowners verify that an RCD's mechanical trip releases cleanly from outside."
+        },
+        {
+          "term": "Test interval",
+          "original": "Recommended check interval",
+          "meaning": "How often the manufacturer advises operating the external Test button—typically noted on the unit or booklet."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "The external Test (T) button checks the RCD's mechanical trip release from outside—never your home's earthing rod.",
+    "Always warn household members and pause sensitive gear before intentionally cutting power with the Test button.",
+    "Log each check date according to the manufacturer's printed interval guidance.",
+    "If the Test button fails to trip the switch or it refuses to reset, stop and call a licensed electrician."
+  ],
+  "exercise": {
+    "title": "Planning your household RCD check schedule and checklist",
+    "steps": [
+      "Stand on dry flooring in front of your breaker panel and, looking only at the front of the switches behind the outer door, locate by sight any switch carrying a small external Test button.",
+      "Count how many devices carry a Test button (there may be one shared RCD or several individual RCBOs) and read the printed reminder wording.",
+      "Write a short four-line preparation card listing who to warn, which sensitive electronics to pause, and where to note the check date.",
+      "Keep the note neatly beside your household maintenance folder and plan to share it with another adult before the next scheduled check."
+    ],
+    "doneWhen": "You have counted every Test-button device visually and prepared a household warning and logging card.",
+    "safety": [
+      "This exercise is observation and planning only; keep the inner screwed panel cover completely untouched.",
+      "Never force or tape an RCD handle upward if it drops out or refuses to latch.",
+      "Call a licensed electrician promptly whenever an RCD fails to trip on its scheduled external check."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What does pressing the external Test (T) button on an RCD actually prove?",
+      "options": [
+        "Your home earthing rod meets full national resistance limits",
+        "The sensing coil and trip latch release cleanly on signal",
+        "The whole house wiring is safe until the next yearly check",
+        "The main switch and every circuit breaker will trip correctly"
+      ],
+      "answer": 1,
+      "explanation": "The Test button proves the RCD trips mechanically; only a licensed electrician's instruments verify earth resistance and trip times."
+    },
+    {
+      "id": "q2",
+      "question": "Why must you warn household members before pressing an RCD's Test button?",
+      "options": [
+        "Tripping cuts power abruptly to computers or medical gear",
+        "Anyone touching an appliance during the test could get a shock",
+        "The test sends a small current through sockets that people feel",
+        "The test can damage phones left charging on those circuits"
+      ],
+      "answer": 0,
+      "explanation": "Pressing the Test button intentionally trips live circuits off, so people need notice to save work and protect sensitive equipment."
+    },
+    {
+      "id": "q3",
+      "question": "While household lights are on, you press the RCD Test button firmly and nothing trips. What should you do?",
+      "options": [
+        "Hold the button down for a full minute until the springs loosen inside",
+        "Press the Test button repeatedly each week until the latch clicks free",
+        "Leave it alone and call a licensed pro because shock protection failed",
+        "Ignore it calmly since glowing room lights confirm the panel stays healthy"
+      ],
+      "answer": 2,
+      "explanation": "An RCD that fails to trip under power may no longer protect against electrocution and needs urgent licensed replacement."
+    },
+    {
+      "id": "q4",
+      "question": "Which step belongs right after an RCD trips cleanly on its scheduled check and stays reset back on?",
+      "options": [
+        "Press the button a few more times to be sure it works every time",
+        "Leave the RCD off for an hour so its mechanism can rest",
+        "Nothing; there is no need to note the date when a test passes",
+        "Record the check date in your log and check key appliances"
+      ],
+      "answer": 3,
+      "explanation": "Logging the date tracks your maintenance interval, and checking appliances confirms fridges or alarms restarted cleanly."
+    },
+    {
+      "id": "q5",
+      "question": "How is an RCBO inside a breaker panel different from an ordinary miniature circuit breaker (MCB)?",
+      "options": [
+        "An RCBO combines overload, short-circuit, and leakage protection",
+        "An RCBO covers the entire home panel through one wide toggle",
+        "An RCBO omits the external Test button because it self-checks",
+        "An RCBO replaces protective earth conductors on metal washers"
+      ],
+      "answer": 0,
+      "explanation": "An RCBO merges MCB overcurrent protection and RCD earth-leakage protection inside one unit with its own Test button."
+    }
+  ]
+}

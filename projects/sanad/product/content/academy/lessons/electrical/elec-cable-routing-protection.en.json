@@ -1,0 +1,244 @@
+{
+  "minutes": 13,
+  "recap": "Earlier you learned to tell mains power cords, Ethernet network leads, TV coax cables, and slim bell wire apart by sight and connector shape, and why mystery wall cables stay uncut. You also learned how heat, crushing, and coiled drums damage extension leads.",
+  "objectiveBlocks": [
+    0,
+    2
+  ],
+  "intro": "Once a visible power cord, laptop adapter, or network lead leaves a wall outlet, where it runs shapes how long it stays safe. Cables trapped in door hinges, bent sharply behind heavy cabinets, draped beside hot heaters, or snaking across walkways wear down silently every day. This lesson teaches clean, durable routing and protection habits for everyday visible cables.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Four common wear traps along visible cords and cables",
+      "body": "Walk your eye along every accessible lead from plug to device and scan for four familiar hazards. Pinch points appear inside hinged room doors, sliding sofa frames, bed wheels, and heavy bookcase legs—each movement slowly cuts through outer insulation toward live copper. Sharp bends and kinks right behind plugs or TV brackets fatigue copper strands inside power cords and deform delicate inner spacing inside coaxial and Ethernet data cables.\n\nTrip hazards form whenever flexible leads cross open walkways or stair landings—catching a foot does not only injure a person, it violently wrenches plug pins out of wall sockets. Heat exposure degrades plastic jackets quietly beside portable radiators, toaster backs, oven vents, sunlight-baked window sills, and steam pipes. Spotting these four traps early avoids both electrical failures and painful falls."
+    },
+    {
+      "type": "diagram",
+      "heading": "Five zones to check along any visible cable route",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "plug",
+            "label": "Plug exit (no sharp bend)",
+            "kind": "source"
+          },
+          {
+            "id": "path",
+            "label": "Edge path (no pinch or footway)",
+            "kind": "part"
+          },
+          {
+            "id": "heat",
+            "label": "Cool gap from heaters/sun",
+            "kind": "sensor"
+          },
+          {
+            "id": "sep",
+            "label": "Power apart from signal leads",
+            "kind": "control"
+          },
+          {
+            "id": "device",
+            "label": "Slack loop at device end",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "plug",
+            "to": "path",
+            "kind": "signal"
+          },
+          {
+            "from": "path",
+            "to": "heat",
+            "kind": "signal"
+          },
+          {
+            "from": "heat",
+            "to": "sep",
+            "kind": "signal"
+          },
+          {
+            "from": "sep",
+            "to": "device",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "plug": "Keep gentle curves so strain collars stay intact.",
+          "sep": "Use separate trunking channels for data and power."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Surface trunking, clips, and strain-relief habits",
+      "body": "Protecting visible cables does not require hiding them under carpets or plaster. Adhesive or clip-on surface trunking (small hinged plastic channels fitted along skirting boards) shields both low-voltage data cables and ordinary light cords neatly from mop water, pet teeth, vacuums, and furniture legs while keeping lids easy to inspect. Keep mains leads and Ethernet or TV coax in separate channels or spaced trays so signal interference and accidental contact stay low.\n\nUse rounded plastic cable clips matched snugly to the cable diameter rather than driving staples or metal tacks through jackets. Leave gentle relaxed loops behind desks and TV stands so coaxial and Ethernet bends curve smoothly—and give appliance cords enough slack so pulling a kettle slightly forward never yanks the plug collar. Remember: never trap power cords permanently beneath carpets, tack flexible leads permanently as substitutes for fixed sockets, or seal damaged cords inside plastic trunking out of sight."
+    },
+    {
+      "type": "order",
+      "heading": "Tidying a messy desk or entertainment cable run safely",
+      "items": [
+        "Switch off and pull power-strip plugs cleanly into view before shifting furniture or untangling dusty cords.",
+        "Discard any cracked, flattened, chewed, or taped lead straight away rather than hiding it inside new plastic trunking.",
+        "Plan smooth edge routes clear of doorway hinges, chair castors, rugs, heater vents, and standing mop water—keeping signal cords apart from mains.",
+        "Secure cords softly using sized plastic clips or surface trunking with relaxed curves at corners and gentle slack beside plugs."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view of a dry wooden hallway skirting board fitted with clean white snap-shut plastic surface trunking running straight beside a closed door frame, keeping cords neat and raised off the floor, natural daylight.",
+            "alt": "Clean white surface trunking along a skirting board holding cords neatly off the floor."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close angled view of a smooth white Ethernet cable curving gently around a clean painted room corner held by rounded white plastic clips spaced evenly, zero staples or kinks, soft indoor daylight.",
+            "alt": "Ethernet cable curving smoothly around a corner secured with rounded plastic clips."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Use neat plastic surface trunking along room edges to guard cords from pets, mops, and chair wheels.",
+        "Keep gentle curved bend loops on coax and Ethernet leads so inner cores stay intact.",
+        "Separate mains cords cleanly from data, phone, and intercom cables along parallel routes.",
+        "Maintain air gap and shade away from heaters, sunny sills, toaster backs, and oven vents."
+      ],
+      "bad": [
+        "Running flexible extension cords permanently underneath hall rugs or doorway thresholds.",
+        "Hammering bare metal staples or nails tightly across electrical or network cable jackets.",
+        "Pushing heavy metal bed frames straight against moulded wall plugs until leads bend sharply.",
+        "Hiding a cracked or taped power cord cleanly inside white plastic trunking out of sight."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Clear gap behind furniture prevents sharp plug bends",
+      "picture": {
+        "brief": "Side-view photo of a clean dry living room showing a wooden media cabinet spaced sensibly slightly away from the pale wall so a moulded power plug and gentle curved cord hang freely without crushing, natural window light.",
+        "alt": "Cabinet spaced away from the wall so a moulded plug and cord curve safely."
+      },
+      "caption": "Leaving modest clearance behind furniture protects both the plug pins and cord strain collar from crushing."
+    },
+    {
+      "type": "warning",
+      "body": "Flexible extension leads are temporary aids—never permanent building wiring. If a room consistently lacks reachable wall sockets, ask a licensed electrician to add properly protected fixed outlets rather than stapling long extension cords around door frames."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Surface trunking",
+          "original": "Cable trunking / raceway",
+          "meaning": "A neat plastic wall channel with a snap-on lid shielding visible cables from crushing, pets, and mop splashes."
+        },
+        {
+          "term": "Bend radius",
+          "original": "Minimum bend radius",
+          "meaning": "How gently a cable may curve without kinking copper strands or degrading coaxial and network signal integrity."
+        },
+        {
+          "term": "Pinch point",
+          "original": "Crush / pinch point",
+          "meaning": "Any gap around doors, castors, or heavy furniture legs capable of flattening and piercing cable insulation."
+        },
+        {
+          "term": "Cable clip",
+          "original": "Rounded insulated cable clip",
+          "meaning": "A plastic saddle clip sized to cradle a cable jacket gently without squeezing or piercing its outer layer."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Check every visible cable for pinch points, sharp bends, walkway trip hazards, and nearby heat or sun.",
+    "Surface trunking and rounded sized clips protect accessible leads cleanly while leaving inspection easy.",
+    "Keep mains power cords separate from Ethernet, coax, and intercom lines along edges and corners.",
+    "Never bury cords beneath carpets, crush plugs behind furniture, staple leads permanently, or hide damaged jackets inside trunking."
+  ],
+  "exercise": {
+    "title": "Visible cable-route safety map for one room",
+    "steps": [
+      "Pick one busy dry room (such as a home desk corner or living room) and trace visible plug-in and data cords by sight only.",
+      "List any pinch points beside doors or chair wheels, sharp bends behind furniture, cords crossing walkways, or leads touching heat sources.",
+      "Sketch a simple edge-routing sketch showing where plastic trunking, gentle corner loops, or furniture clearance would protect each sound cable.",
+      "Note whether any area needs a licensed electrician to add a proper wall socket instead of relying on long extension cords."
+    ],
+    "doneWhen": "You have mapped every visible hazard along one room's cables and planned safe surface routing or pro upgrades.",
+    "safety": [
+      "Inspect routes by sight only; leave fixed plaster cables untouched and never hammer nails or staples into cords.",
+      "Set aside cracked, flattened, or taped leads immediately—never hide damaged cables inside trunking.",
+      "Use a licensed electrician whenever extra permanent wall sockets are needed."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should flexible cords never sit permanently beneath a heavy room rug or hallway carpet?",
+      "options": [
+        "Foot pressure crushes insulation while trapped heat builds unseen",
+        "Rugs are fine for thin cords; only thick heater cords can overheat",
+        "Rug dust settles inside the plug pins and corrodes brass contacts",
+        "The only problem is that the bump makes the rug wear out faster"
+      ],
+      "answer": 0,
+      "explanation": "Hidden cords take crushing wear underfoot and trap heat with no air circulation or easy visual inspection."
+    },
+    {
+      "id": "q2",
+      "question": "What happens when someone pushes a heavy cabinet flush against a moulded wall plug with zero gap?",
+      "options": [
+        "The plug pins loosen inside the socket until the appliance shuts off",
+        "Pressed furniture warms the cord jacket slightly with no internal harm",
+        "Nothing, as long as the appliance on that plug still works normally",
+        "Side pressure bends the cord exit and loosens hidden wall contacts"
+      ],
+      "answer": 3,
+      "explanation": "Crushing a plug sideways fractures insulation, fatigues copper strands, and slowly levers the socket faceplate loose."
+    },
+    {
+      "id": "q3",
+      "question": "Which mounting method protects a neat low-voltage network cable running along a painted skirting board?",
+      "options": [
+        "Metal upholstery staples driven tightly flat across the jacket",
+        "Adhesive masking tape run lightly along the walkway carpet",
+        "Surface trunking or rounded clips sized loosely to the jacket",
+        "Hot glue run along the whole jacket to fix it to the skirting"
+      ],
+      "answer": 2,
+      "explanation": "Surface trunking or rounded sized plastic clips support the jacket securely without piercing or crushing conductors."
+    },
+    {
+      "id": "q4",
+      "question": "Why is preserving a gentle bend radius important when routing stiff TV coax or Ethernet leads?",
+      "options": [
+        "Tight folds make the cable draw more electricity from the router",
+        "Sharp kinks deform the inner layout and weaken data or TV signals",
+        "Sharp bends only matter for mains cords, never for signal cables",
+        "Bends shorten the cable so it no longer reaches the TV socket"
+      ],
+      "answer": 1,
+      "explanation": "Data and coax cables depend on consistent internal spacing; sharp right-angle bends deform geometry and cut performance."
+    },
+    {
+      "id": "q5",
+      "question": "What is the right long-term solution when a desk corner always needs long extension cords strung across a doorway?",
+      "options": [
+        "Staple a long indoor strip neatly up and over the wooden door frame",
+        "Tape the flexible cord flat across the floor tiles beside the door",
+        "Ask a licensed electrician to fit proper fixed sockets closer by",
+        "Hide the frayed extension cord cleanly inside white wall trunking"
+      ],
+      "answer": 2,
+      "explanation": "Extension leads are temporary aids; recurring demand calls for properly rated fixed sockets installed by a licensed electrician."
+    }
+  ]
+}

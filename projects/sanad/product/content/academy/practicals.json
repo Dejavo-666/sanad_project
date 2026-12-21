@@ -2802,6 +2802,406 @@
       }
     },
     {
+      "id": "elec-l1-lighting-fixture-label-record",
+      "field": "electrical",
+      "level": 1,
+      "moduleSlug": "elec-l1-lighting-fans-basics",
+      "title": {
+        "en": "Read and record the markings on a lamp or light fixture",
+        "ar": "اقرأ بيانات مصباح أو وحدة إنارة وسجّلها"
+      },
+      "description": {
+        "en": "I want to choose the right bulb without guessing. With the lamp switched off, unplugged and cool, I will photograph its rating label or the spare bulb box, and write down the base type, the maximum power, the enclosed-fixture marking and whether the bulb is dimmable.",
+        "ar": "أريد أن أختار المصباح المناسب دون تخمين. وبعد إطفاء المصباح وفصله وتركه يبرد، سأصوّر ملصق بياناته أو علبة المصباح الاحتياطي، وأدوّن نوع القاعدة والحد الأقصى للقدرة وعلامة الغطاء المغلق وهل المصباح قابل للتعتيم."
+      },
+      "instructions": {
+        "en": [
+          "Pick a table lamp that is already off, unplugged and fully cool, or a spare bulb box you can reach from the floor.",
+          "Photograph the fixture label or the bulb box straight on so the base type, maximum power and other markings can be read.",
+          "Write the base type, maximum power, enclosed-fixture rating, dimmable marking and lumens in your notes, and say which details were missing."
+        ],
+        "ar": [
+          "اختر مصباح طاولة مطفأً وبارداً تمامًا وقابسه خارج المقبس منذ مدة، أو علبة مصباح احتياطي يمكنك الوصول إليها من الأرض.",
+          "صوّر ملصق الوحدة أو علبة المصباح من الأمام مباشرة بحيث تُقرأ نوع القاعدة والحد الأقصى للقدرة وبقية البيانات.",
+          "دوّن نوع القاعدة والحد الأقصى للقدرة وتصنيف الغطاء المغلق وعلامة قابلية التعتيم واللومن، واذكر البيانات غير الموجودة."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A straight-on photo of the label or bulb box with the markings readable",
+          "A wider photo showing the unplugged lamp or the box beside it"
+        ],
+        "ar": [
+          "صورة أمامية للملصق أو علبة المصباح تُقرأ فيها البيانات",
+          "صورة أوسع تُظهر المصباح مفصولًا أو العلبة بجانبه"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The markings in the photo can be read clearly.",
+          "The notes copy the base type and maximum power exactly as printed.",
+          "The notes say whether the bulb is dimmable and rated for enclosed fixtures.",
+          "The wider photo shows the lamp unplugged or a boxed bulb only."
+        ],
+        "ar": [
+          "البيانات في الصورة مقروءة بوضوح.",
+          "تنقل الملاحظات نوع القاعدة والحد الأقصى للقدرة كما هما مطبوعان تمامًا.",
+          "تذكر الملاحظات هل المصباح قابل للتعتيم ومصنّف للأغطية المغلقة.",
+          "تُظهر الصورة الأوسع المصباح مفصولًا أو مصباحًا داخل علبته فقط."
+        ]
+      }
+    },
+    {
+      "id": "elec-l1-fans-exhaust-airflow-record",
+      "field": "electrical",
+      "level": 1,
+      "moduleSlug": "elec-l1-lighting-fans-basics",
+      "title": {
+        "en": "Check and record how well an exhaust fan clears air",
+        "ar": "راقب أداء مروحة شفط وسجّل النتيجة"
+      },
+      "description": {
+        "en": "I want to know whether my bathroom or kitchen exhaust fan really moves air. From a dry spot I will photograph its grille, hold a dry tissue near the running fan to see if it clings, look at the outside vent from the ground and note anything for a licensed electrician.",
+        "ar": "أريد أن أعرف هل تسحب مروحة الشفط في الحمام أو المطبخ الهواء فعلًا. سأصوّر شبكتها من موضع جاف، وأمسك منديلًا جافًا قرب المروحة وهي تعمل لأرى هل يلتصق، وأنظر إلى المخرج الخارجي من الأرض، وأدوّن ما يحتاج كهربائيًا مرخّصًا."
+      },
+      "instructions": {
+        "en": [
+          "Stand on a dry floor and photograph the fan grille without climbing, touching the cover or spraying anything.",
+          "Switch the fan on from its normal switch and hold one dry tissue near the grille face, never pushing anything through the slats; note whether it clings.",
+          "Look at the outside vent flap from the ground if you can see it, and write down dust, a stuck flap, noise, heat or dripping water as items for a licensed electrician."
+        ],
+        "ar": [
+          "قف على أرضية جافة وصوّر شبكة المروحة دون تسلق أو لمس الغطاء أو رش أي شيء.",
+          "شغّل المروحة من مفتاحها المعتاد وأمسك منديلًا جافًا واحدًا قرب واجهة الشبكة دون إدخال أي شيء بين الشرائح، ودوّن هل يلتصق.",
+          "انظر إلى بوابة المخرج الخارجي من الأرض إن كانت ظاهرة، ودوّن الغبار أو البوابة العالقة أو الضجيج أو الحرارة أو تقطّر الماء كبنود لكهربائي مرخّص."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of the fan grille taken from the floor",
+          "A photo of the tissue held near the running grille"
+        ],
+        "ar": [
+          "صورة لشبكة المروحة ملتقطة من مستوى الأرض",
+          "صورة للمنديل ممسوكًا قرب الشبكة والمروحة تعمل"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The grille photo shows how much dust or grease has built up.",
+          "The tissue result is recorded as clinging, weak or not moving.",
+          "Any noise, heat, dripping or stuck flap is listed for a licensed electrician.",
+          "Nothing was pushed through the grille and no cover was opened."
+        ],
+        "ar": [
+          "تُظهر صورة الشبكة مقدار تراكم الغبار أو الدهون.",
+          "سُجّلت نتيجة المنديل: يلتصق أو ضعيف أو لا يتحرك.",
+          "أُدرج أي ضجيج أو حرارة أو تقطّر أو بوابة عالقة لكهربائي مرخّص.",
+          "لم يُدخل أي شيء بين الشرائح ولم يُفتح أي غطاء."
+        ]
+      }
+    },
+    {
+      "id": "elec-l1-doorbell-system-identify",
+      "field": "electrical",
+      "level": 1,
+      "moduleSlug": "elec-l1-doorbells-cabling-intro",
+      "title": {
+        "en": "Identify your doorbell system and photograph its parts",
+        "ar": "حدّد نوع جرس بابك وصوّر أجزاءه"
+      },
+      "description": {
+        "en": "I want to know what kind of doorbell my home has and what I may look after myself. I will photograph the outdoor button and the indoor chime as they are, decide whether the system is battery wireless, plug-in wireless, mains-powered or a smart video bell, and write what is mine to do and what needs a licensed electrician.",
+        "ar": "أريد أن أعرف نوع جرس منزلي وما يمكنني العناية به بنفسي. سأصوّر الزر الخارجي والرنان الداخلي كما هما، وأحدد هل النظام لاسلكي بالبطارية أم لاسلكي بالقابس أم سلكي أم جرس فيديو ذكي، وأكتب ما يخصني وما يحتاج كهربائيًا مرخّصًا."
+      },
+      "instructions": {
+        "en": [
+          "Photograph the outdoor button from the front and the side as it is, by looking only.",
+          "Photograph the indoor chime or receiver and note whether it plugs into a socket, takes batteries or is fixed to the wall.",
+          "Write which family the system belongs to, which tasks are yours (such as fresh batteries from the leaflet) and which need a licensed electrician."
+        ],
+        "ar": [
+          "صوّر الزر الخارجي من الأمام والجانب كما هو، بالنظر فقط.",
+          "صوّر الرنان أو المستقبل الداخلي ودوّن هل يُوصل بمقبس أم يعمل بالبطاريات أم مثبّت على الجدار.",
+          "اكتب نوع النظام والمهام التي تخصك (مثل البطاريات الجديدة حسب الكتيّب) والمهام التي تحتاج كهربائيًا مرخّصًا."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of the outdoor doorbell button",
+          "A photo of the indoor chime or receiver"
+        ],
+        "ar": [
+          "صورة لزر الجرس الخارجي",
+          "صورة للرنان أو المستقبل الداخلي"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The system type chosen matches what the photos show.",
+          "The owner tasks named are limited to batteries, pairing and placement.",
+          "Anything powered from the mains behind the wall is listed for a licensed electrician.",
+          "No cover was opened to take the photos."
+        ],
+        "ar": [
+          "نوع النظام المختار يطابق ما تُظهره الصور.",
+          "تقتصر مهام المالك المذكورة على البطاريات والإقران وموضع الرنان.",
+          "أُدرج كل ما يعمل من كهرباء الجدار لكهربائي مرخّص.",
+          "لم يُفتح أي غطاء لالتقاط الصور."
+        ]
+      }
+    },
+    {
+      "id": "elec-l1-cables-family-sort",
+      "field": "electrical",
+      "level": 1,
+      "moduleSlug": "elec-l1-doorbells-cabling-intro",
+      "title": {
+        "en": "Sort and photograph the cables behind a TV or desk",
+        "ar": "فرز كابلات خلف التلفاز أو المكتب وتصويرها"
+      },
+      "description": {
+        "en": "I want to tell mains cords from network, TV and bell cables. I will look behind one TV unit or desk with a torch, photograph the plug ends, name each cable family and note where signal cables lie bundled against power cords.",
+        "ar": "أريد أن أميّز أسلاك الكهرباء عن كابلات الشبكة والتلفاز والجرس. سأنظر خلف وحدة تلفاز أو مكتب واحد بمصباح يدوي، وأصوّر أطراف القوابس، وأسمّي عائلة كل كابل، وأدوّن مواضع تلاصق كابلات الإشارة مع أسلاك الكهرباء."
+      },
+      "instructions": {
+        "en": [
+          "Use a torch to look behind one dry TV unit or desk without unplugging wall sockets or cutting any tie.",
+          "Photograph the connector ends you can see and label each cable as mains, Ethernet, TV coax or bell and phone cable.",
+          "Write where signal cables are bundled tightly with power cords, and mark any cable coming out of the wall as one to leave alone."
+        ],
+        "ar": [
+          "استخدم مصباحًا يدويًا للنظر خلف وحدة تلفاز أو مكتب جاف، وأبقِ كل شيء في مكانه كما هو.",
+          "صوّر أطراف الموصلات الظاهرة وسمِّ كل كابل: كهرباء أو إيثرنت أو كابل تلفاز محوري أو سلك جرس وهاتف.",
+          "دوّن مواضع تلاصق كابلات الإشارة بإحكام مع أسلاك الكهرباء، وعلّم أي كابل يخرج من الجدار بأنه يُترك دون لمس."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of the cable ends with each family visible",
+          "A photo of your labelled cable list"
+        ],
+        "ar": [
+          "صورة لأطراف الكابلات تظهر فيها كل عائلة",
+          "صورة لقائمة الكابلات المسماة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Each cable family in the photo is named correctly.",
+          "Places where signal and power cables are bundled together are listed.",
+          "Any cable coming out of the wall is marked to be left alone.",
+          "Every cable is still where it was; the photos were taken by looking only."
+        ],
+        "ar": [
+          "سُمّيت كل عائلة كابلات في الصورة بشكل صحيح.",
+          "أُدرجت مواضع تجمّع كابلات الإشارة مع أسلاك الكهرباء.",
+          "عُلّم أي كابل يخرج من الجدار بأنه يُترك دون لمس.",
+          "بقي كل كابل في مكانه، والتُقطت الصور بالنظر فقط."
+        ]
+      }
+    },
+    {
+      "id": "elec-l2-lighting-led-dimmer-match",
+      "field": "electrical",
+      "level": 2,
+      "moduleSlug": "elec-l2-lighting-switches-care",
+      "title": {
+        "en": "Check that an LED bulb suits its switch and record the result",
+        "ar": "تحقق من توافق مصباح الليد مع مفتاحه وسجّل النتيجة"
+      },
+      "description": {
+        "en": "I want to know whether a flickering or buzzing light is a simple mismatch. With the light switched off and cool, I will photograph the switch and the bulb markings or box, check whether the bulb is dimmable and rated for its shade, and note any urgent signs for a licensed electrician.",
+        "ar": "أريد أن أعرف هل وميض الإنارة أو أزيزها مجرد عدم توافق بسيط. وبعد إطفاء الإنارة وتركها تبرد، سأصوّر المفتاح وبيانات المصباح أو علبته، وأتحقق هل المصباح قابل للتعتيم ومناسب لغطائه، وأدوّن أي علامة عاجلة لكهربائي مرخّص."
+      },
+      "instructions": {
+        "en": [
+          "Choose one light you can see from the floor, switch it off and let the bulb cool; do not touch a warm or crackling switch.",
+          "Photograph the wall control and the bulb markings or its box, and note whether the control is a dimmer or a plain switch.",
+          "Write whether the bulb is dimmable and rated for an enclosed shade, and list any crackling, warm plates or dimming across rooms for a licensed electrician."
+        ],
+        "ar": [
+          "اختر مصباحًا واحدًا تراه من الأرض، وأطفئه واترك المصباح يبرد، ولا تلمس مفتاحًا دافئًا أو يطقطق.",
+          "صوّر مفتاح التحكم الجداري وبيانات المصباح أو علبته، ودوّن هل المفتاح مخفّت أم مفتاح عادي.",
+          "اكتب هل المصباح قابل للتعتيم ومصنّف للأغطية المغلقة، وأدرج أي طقطقة أو دفء في الغطاء أو خفوت في عدة غرف لكهربائي مرخّص."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of the wall switch or dimmer",
+          "A photo of the bulb markings or its box"
+        ],
+        "ar": [
+          "صورة لمفتاح الحائط أو المخفّت",
+          "صورة لبيانات المصباح أو علبته"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The control type is named correctly from the photo.",
+          "The dimmable and enclosed-fixture markings are recorded accurately.",
+          "The notes say whether the problem looks like a mismatch or an urgent sign.",
+          "Urgent signs are referred to a licensed electrician without touching the switch."
+        ],
+        "ar": [
+          "سُمّي نوع مفتاح التحكم بشكل صحيح من الصورة.",
+          "سُجّلت علامتا قابلية التعتيم والغطاء المغلق بدقة.",
+          "تذكر الملاحظات هل تبدو المشكلة عدم توافق أم علامة عاجلة.",
+          "أُحيلت العلامات العاجلة إلى كهربائي مرخّص دون لمس المفتاح."
+        ]
+      }
+    },
+    {
+      "id": "elec-l2-switches-wear-survey",
+      "field": "electrical",
+      "level": 2,
+      "moduleSlug": "elec-l2-lighting-switches-care",
+      "title": {
+        "en": "Survey switches and sockets in two rooms for wear",
+        "ar": "افحص المفاتيح والمقابس في غرفتين بحثًا عن التآكل"
+      },
+      "description": {
+        "en": "I want to retire worn switches and sockets before they overheat. I will look at the switches and sockets in two busy rooms by sight, photograph any gap, crack, stain or sagging plug, and write a priority list for a licensed electrician.",
+        "ar": "أريد أن أوقف المفاتيح والمقابس المتآكلة قبل أن تسخن. سأنظر إلى مفاتيح ومقابس غرفتين كثيرتي الاستخدام، وأصوّر أي فجوة أو شق أو تبقع أو قابس متدلٍ، وأكتب قائمة أولويات لكهربائي مرخّص."
+      },
+      "instructions": {
+        "en": [
+          "Look at each switch and socket plate in two rooms from a normal standing position without wiggling plates or inserting anything.",
+          "Photograph any gap at the wall, crack, brown stain or plug that sags in its socket.",
+          "Write a list with room, wall, switch or socket, what you saw and priority (urgent heat or damage, or routine), and mark worn ones out of use."
+        ],
+        "ar": [
+          "انظر إلى كل غطاء مفتاح ومقبس في غرفتين من وضع وقوف عادي دون هز الأغطية أو إدخال أي شيء.",
+          "صوّر أي فجوة مع الجدار أو شق أو بقعة بنية أو قابس يتدلى من مقبسه.",
+          "اكتب قائمة بالغرفة والجدار والمفتاح أو المقبس وما شاهدته والأولوية (سخونة أو تلف عاجل أو أمر روتيني)، وعلّم المتآكل منها بأنه خارج الاستخدام."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of each worn or damaged switch or socket you found, or of one healthy plate if none",
+          "A photo of your written priority list"
+        ],
+        "ar": [
+          "صورة لكل وحدة متآكلة أو تالفة وجدتها، أو لغطاء سليم واحد إن لم تجد",
+          "صورة لقائمة الأولويات المكتوبة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Every switch or socket in the photos appears on the written list.",
+          "Each entry gives the room, the wall and what was seen.",
+          "Heat, scorching or sparking is marked urgent for a licensed electrician.",
+          "Every plate was checked by sight from a normal standing position."
+        ],
+        "ar": [
+          "تظهر كل وحدة في الصور ضمن القائمة المكتوبة.",
+          "يذكر كل بند الغرفة والجدار وما شوهد.",
+          "عُلّمت السخونة أو الاحتراق أو الشرر كأمر عاجل لكهربائي مرخّص.",
+          "فُحص كل غطاء بالنظر من وضع الوقوف العادي."
+        ]
+      }
+    },
+    {
+      "id": "elec-l2-intercom-fault-report-card",
+      "field": "electrical",
+      "level": 2,
+      "moduleSlug": "elec-l2-fans-intercoms-triage",
+      "title": {
+        "en": "Prepare a doorbell or intercom fault report card",
+        "ar": "أعدّ بطاقة إبلاغ عن أعطال الجرس أو الإنتركم"
+      },
+      "description": {
+        "en": "I want to report doorbell or intercom faults clearly to the building technician. I will photograph the outside controls of my handset or chime, write the four questions a technician needs answered and fill in one example report.",
+        "ar": "أريد أن أبلغ فني المبنى عن أعطال الجرس أو الإنتركم بوضوح. سأصوّر عناصر التحكم الخارجية في السماعة أو الرنان، وأكتب الأسئلة الأربعة التي يحتاج الفني إلى إجاباتها، وأملأ مثالًا واحدًا لبلاغ."
+      },
+      "instructions": {
+        "en": [
+          "Photograph the outside mute, volume or ring controls of your handset or chime without opening the casing.",
+          "Write the four questions: one flat or the whole building, which function fails, what sound you hear, and whether rain or a power outage came first.",
+          "Fill in one example report in plain words, and add the building manager's or licensed electrician's contact below it."
+        ],
+        "ar": [
+          "صوّر أزرار الكتم أو الصوت أو الرنين الخارجية في السماعة أو الرنان دون فتح الغلاف.",
+          "اكتب الأسئلة الأربعة: شقة واحدة أم المبنى كله، وأي وظيفة تتعطل، وما الصوت المسموع، وهل سبق ذلك مطر أو انقطاع كهرباء.",
+          "املأ مثالًا واحدًا لبلاغ بكلمات بسيطة، وأضف أسفله رقم مسؤول المبنى أو الكهربائي المرخّص."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of the outside controls on the handset or chime",
+          "A photo of the completed report card"
+        ],
+        "ar": [
+          "صورة لعناصر التحكم الخارجية في السماعة أو الرنان",
+          "صورة لبطاقة البلاغ المكتملة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The photo shows the controls without any opened casing.",
+          "All four questions are on the card.",
+          "The example report states only what was seen and heard.",
+          "A contact for the building technician or licensed electrician is written down."
+        ],
+        "ar": [
+          "تُظهر الصورة عناصر التحكم دون فتح أي غلاف.",
+          "تتضمن البطاقة الأسئلة الأربعة كلها.",
+          "يذكر البلاغ المثال ما شوهد وسُمع فقط.",
+          "دُوّن رقم فني المبنى أو الكهربائي المرخّص."
+        ]
+      }
+    },
+    {
+      "id": "elec-l2-cable-route-map",
+      "field": "electrical",
+      "level": 2,
+      "moduleSlug": "elec-l2-fans-intercoms-triage",
+      "title": {
+        "en": "Map the visible cable routes in one room",
+        "ar": "ارسم خريطة مسارات الكابلات الظاهرة في غرفة واحدة"
+      },
+      "description": {
+        "en": "I want my visible cords and cables to last and to stop tripping people. I will trace the cables in one room by sight, photograph pinch points, sharp bends, cords across walkways or near heat, and sketch a safer route for each.",
+        "ar": "أريد أن تدوم الأسلاك والكابلات الظاهرة وألا يتعثر بها أحد. سأتتبع كابلات غرفة واحدة بالنظر، وأصوّر نقاط الانضغاط والانحناءات الحادة والأسلاك العابرة للممرات أو القريبة من الحرارة، وأرسم مسارًا أكثر أمانًا لكل منها."
+      },
+      "instructions": {
+        "en": [
+          "Trace each visible cord in one dry room by sight from the plug to the device, without moving furniture while plugs are in.",
+          "Photograph every pinch point, sharp bend, walkway crossing or cord near a heater or sunny sill.",
+          "Sketch a safer edge route for each sound cable, and list damaged cords to retire and any spot where a licensed electrician should add a socket."
+        ],
+        "ar": [
+          "تتبّع كل سلك ظاهر في غرفة جافة واحدة بالنظر من القابس إلى الجهاز، دون تحريك الأثاث والقوابس موصولة.",
+          "صوّر كل نقطة انضغاط أو انحناء حاد أو عبور لممر أو سلك قريب من مدفأة أو حافة نافذة مشمسة.",
+          "ارسم مسارًا جانبيًا أكثر أمانًا لكل كابل سليم، وأدرج الأسلاك التالفة الواجب استبعادها وأي موضع يحتاج كهربائيًا مرخّصًا لإضافة مقبس."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of each cable hazard you found",
+          "A photo of your sketched safer route"
+        ],
+        "ar": [
+          "صورة لكل خطر وجدته على مسار الكابلات",
+          "صورة للمسار الأكثر أمانًا الذي رسمته"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Each hazard photo matches an entry in the notes.",
+          "The sketch keeps power cords apart from signal cables.",
+          "Damaged cords are listed for retirement, not for hiding in trunking.",
+          "A licensed electrician is named for any new fixed socket."
+        ],
+        "ar": [
+          "تطابق كل صورة خطر بندًا في الملاحظات.",
+          "يُبقي المخطط أسلاك الكهرباء منفصلة عن كابلات الإشارة.",
+          "أُدرجت الأسلاك التالفة للاستبعاد لا لإخفائها داخل المجاري.",
+          "ذُكر كهربائي مرخّص لأي مقبس ثابت جديد."
+        ]
+      }
+    },
+    {
       "id": "agri-l1-soil-texture-jar-test",
       "field": "agriculture",
       "level": 1,

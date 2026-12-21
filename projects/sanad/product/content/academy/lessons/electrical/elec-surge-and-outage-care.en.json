@@ -1,0 +1,218 @@
+{
+  "minutes": 12,
+  "recap": "Earlier you learned how plugs, extension leads, and overloaded sockets suffer heat damage and why heavy appliances belong directly in sound wall outlets. You also saw how to spot worn cords and power strips early.",
+  "objectiveBlocks": [
+    0,
+    2
+  ],
+  "intro": "Power cuts, flickering streetlights, and storms rarely injure appliances only while the lights are off. The riskiest moments are unstable brownouts and the sudden rush when grid power returns alongside switching spikes. This lesson shows you how to protect sensitive electronics calmly and explains what plug-in surge protectors can—and cannot—stop.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why outages and grid restoration stress appliances",
+      "body": "When utility supply cuts suddenly and bounces back repeatedly, voltage may swing briefly above or below normal operating level. Electronics with fine circuit boards—such as televisions, desktop computers, smart fridges, routers, and microwaves—dislike those sudden spikes and rapid restarts. Motors inside air conditioners, compressors, and pumps can also struggle when restarted against trapped head pressure after only a second off.\n\nIf lights flicker noticeably across your whole street, or the grid goes down during severe weather, calmly unplug sensitive electronics and high-heat items (such as kettles, irons, and portable heaters) by gripping their dry moulded plugs. Leaving one small lamp switched on acts as a clear quiet signal telling you when steady power returns. Once lights glow steadily again, wait a short pause before reconnecting refrigerators and electronics one at a time."
+    },
+    {
+      "type": "order",
+      "heading": "Safe outage and restoration routine at home",
+      "items": [
+        "Switch off heavy motors and heating items (air conditioners, heaters, kettles) and unplug sensitive computers, TVs, and routers when supply becomes unstable.",
+        "Keep one accessible lamp switched on so you can tell clearly when steady electricity returns to the house.",
+        "Keep fridge and freezer doors closed during the cut so stored cold lasts much longer—and avoid candles near curtains or power strips.",
+        "After steady light returns and stays calm, reconnect essential appliances one at a time with short pauses, checking for unusual hums or warning lights."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium view of a dry living room media corner showing a television plug neatly pulled out and resting beside a clear surge strip on a dry floor, soft natural light through a window, calm room.",
+            "alt": "TV plug pulled cleanly out of a surge strip during an outage precaution."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a plain white battery lantern glowing softly on a dry wooden kitchen table beside a closed refrigerator door, zero candles or flames nearby, evening ambient light.",
+            "alt": "Safe battery lantern on a kitchen table beside a closed refrigerator."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "What plug-in surge protectors can—and cannot—protect against",
+      "body": "A plug-in surge-protected power strip contains small internal components designed to soak up minor switching spikes travelling along mains cables, diverting excess energy briefly toward earth before sensitive electronics see it. That protection helps against everyday grid ripples and appliance switching bumps—provided the strip sits inside a properly grounded wall socket.\n\nJust as important are its limits. A plug-in strip cannot prevent damage from a direct or very close lightning strike, sustained severe over-voltage faults (such as a broken supply neutral), or a full blackout. Worse, surge components wear out invisibly over time after absorbing spikes: an older strip may keep feeding power smoothly even after its protection light turns dim or goes dark! Always check the strip's indicator light periodically, remember that whole-home surge arresters sit inside the panel (fitted strictly by licensed electricians), and still unplug electronics during fierce thunderstorms."
+    },
+    {
+      "type": "diagram",
+      "heading": "Everyday protection layers against surges and spikes",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "unplug",
+            "label": "Physical unplugging in storms",
+            "thickness": "thick"
+          },
+          {
+            "id": "strip",
+            "label": "Grounded plug-in surge strip",
+            "thickness": "medium"
+          },
+          {
+            "id": "panel_spd",
+            "label": "Panel surge arrester (pro fitted)",
+            "thickness": "thick"
+          },
+          {
+            "id": "delay",
+            "label": "Delayed restart after outage",
+            "thickness": "medium"
+          }
+        ],
+        "notes": {
+          "unplug": "Strongest simple step against nearby storm surges.",
+          "strip": "Wears out silently—watch its status light.",
+          "panel_spd": "Requires licensed installation inside the breaker panel."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Unplug computers, TVs, and heating appliances during flickering brownouts or fierce electrical storms.",
+        "Plug surge-protected strips into properly grounded outlets and check their indicator lights regularly.",
+        "Use battery torches or rechargeable lanterns during blackouts instead of open candles near furniture.",
+        "Wait briefly after grid power stabilises before reconnecting fridges and electronics one by one."
+      ],
+      "bad": [
+        "Assuming a basic multi-way extension strip without surge circuitry blocks power spikes.",
+        "Trusting an old surge strip forever even after its protection status light stops glowing.",
+        "Relying on any plug-in power strip to stop a direct lightning strike safely.",
+        "Leaving irons, kettles, or stove rings switched on unattended during an unexpected power cut."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Checking the protection indicator on a surge strip",
+      "picture": {
+        "brief": "Close view of a plain white surge-protected power strip resting on a dry wooden floor beside a small glowing green indicator dot on its clean blank casing, intact cord, natural daylight.",
+        "alt": "Surge-protected power strip showing its glowing protection indicator light."
+      },
+      "caption": "If a surge strip's protection indicator goes dark, replace the strip—its outlets may still run with zero surge defence left."
+    },
+    {
+      "type": "warning",
+      "body": "During severe lightning storms, keep away from plugged-in appliances, wired landline phones, and indoor plumbing, and never step outdoors in rain to inspect overhead cables or utility poles. Report fallen street wires straight to utility emergency responders from far away."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Surge protector",
+          "original": "Plug-in surge-protected strip",
+          "meaning": "A socket strip containing replaceable-life parts that absorb minor voltage spikes when plugged into a grounded outlet."
+        },
+        {
+          "term": "Brownout",
+          "original": "Voltage sag / brownout",
+          "meaning": "An unstable dip in mains supply causing lights to dim and stressing motors and sensitive electronics."
+        },
+        {
+          "term": "Grid restoration",
+          "original": "Power restoration surge",
+          "meaning": "The sudden moment utility supply returns, often bringing brief switching spikes and simultaneous load starts."
+        },
+        {
+          "term": "Whole-home arrester",
+          "original": "Panel surge protective device (SPD)",
+          "meaning": "A heavy surge-diverting device mounted inside the breaker panel strictly by a licensed electrician."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Unstable voltage dips and sudden restoration spikes cause far more electronics damage than calm blackouts.",
+    "Unplug sensitive electronics and high-heat items early, leaving one lamp on to signal steady power returning.",
+    "Plug-in surge strips absorb minor spikes only when properly grounded and still within working life—check their indicator light.",
+    "No plug-in strip stops a direct lightning strike; unplug during severe storms and use battery lanterns safely."
+  ],
+  "exercise": {
+    "title": "Household blackout and surge readiness plan",
+    "steps": [
+      "Walk through your living room, kitchen, and desk area noting which sensitive electronics sit on plain strips versus surge-protected strips.",
+      "Look at any surge strip's outer protection light by sight only to verify whether it appears lit (noting dim or dark strips to retire from use).",
+      "Locate a working battery lantern or torch and confirm spare batteries sit ready away from loose metal.",
+      "Write a four-line outage card listing what to unplug, keep shut (fridges), and reconnect slowly after steady light returns."
+    ],
+    "doneWhen": "You have audited your surge strips visually, located safe blackout lighting, and prepared a short outage card.",
+    "safety": [
+      "Observe strips from outside only; never pry apart a surge strip or touch sockets during thunderstorms.",
+      "Avoid lit candles near curtains, papers, or sleeping rooms during blackouts.",
+      "Report fallen street lines or damaged outdoor supply boxes strictly to emergency utility services from a safe distance."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What happens when a plug-in surge strip's internal surge parts wear out after absorbing earlier spikes?",
+      "options": [
+        "The strip starts tripping the breaker so you know it needs replacing",
+        "The strip often keeps feeding power while giving no surge defence",
+        "All outlets shut off for good until an electrician resets the strip",
+        "The strip becomes a fire risk at once and gives off a burning smell"
+      ],
+      "answer": 1,
+      "explanation": "Worn surge components commonly fail invisibly; outlets stay live while the protection indicator fades out."
+    },
+    {
+      "id": "q2",
+      "question": "Why should you leave one ordinary lamp switched on after unplugging sensitive gear during a blackout?",
+      "options": [
+        "One load left on the circuit softens spikes arriving from the street",
+        "The lamp tells the power company that your house is still occupied",
+        "It gives a clear visual clue the moment steady power returns",
+        "A lamp left on makes the power come back sooner in your area"
+      ],
+      "answer": 2,
+      "explanation": "One small lamp lets you notice calm restoration right away without keeping expensive electronics plugged in during flickers."
+    },
+    {
+      "id": "q3",
+      "question": "Which limitation applies to every ordinary plug-in surge-protected power strip sold for homes?",
+      "options": [
+        "It cannot block direct lightning strikes or severe broken-neutral faults",
+        "It cannot protect a phone charger, only large appliances such as TVs",
+        "It cuts the power completely during every small evening voltage flicker",
+        "It protects devices just as well in ungrounded two-pin wall sockets"
+      ],
+      "answer": 0,
+      "explanation": "Plug-in strips soften minor spikes when grounded, but cannot withstand direct lightning strikes or major supply faults."
+    },
+    {
+      "id": "q4",
+      "question": "Why is waiting a short pause after power returns wise before plugging a refrigerator or air conditioner back in?",
+      "options": [
+        "The food inside needs time to settle before the motor restarts",
+        "Wall sockets stay weak for several minutes after power returns",
+        "Plugging in quickly resets the appliance to its factory settings",
+        "Supply may bounce again while the compressor settles down"
+      ],
+      "answer": 3,
+      "explanation": "Grid voltage often flickers during restoration, and cooling compressors protect motors better when allowed to settle first."
+    },
+    {
+      "id": "q5",
+      "question": "Who must install a whole-home surge protective device (SPD) inside a building's main breaker panel?",
+      "options": [
+        "Any homeowner wearing dry rubber shoes and kitchen dishwashing gloves",
+        "The power company, which fits one in every home free of charge",
+        "A licensed electrician trained to work safely inside distribution panels",
+        "The surge strip's maker, on a home visit after you buy one of its strips"
+      ],
+      "answer": 2,
+      "explanation": "Panel-mounted surge devices connect straight inside the energised distribution board, requiring licensed electrical work."
+    }
+  ]
+}

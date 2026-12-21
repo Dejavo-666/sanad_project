@@ -337,15 +337,8 @@ describe('senior academy final content checks edge cases', () => {
     ).toBe(true);
   });
 
-  it('covers every level 1-2 module in the five launch fields with two practicals', () => {
+  it('covers every level 1-2 module in every field with two practicals', () => {
     const contentRoot = path.join(process.cwd(), 'content', 'academy');
-    const allowedFields = [
-      'automotive',
-      'plumbing',
-      'appliances',
-      'electrical',
-      'agriculture',
-    ];
     type Outline = {
       categories: Array<{
         slug: string;
@@ -379,9 +372,8 @@ describe('senior academy final content checks edge cases', () => {
           ),
       ),
     );
-    const expectedModules = [...modules.entries()].filter(([, info]) =>
-      allowedFields.includes(info.field),
-    );
+    // Every field, since the owner's decision of 21 December 2026.
+    const expectedModules = [...modules.entries()];
     // At least the 28 launch modules of task 21; a later syllabus file can add level 1-2
     // modules, each with two practicals (review of PR #4).
     expect(expectedModules.length).toBeGreaterThanOrEqual(28);
@@ -404,7 +396,7 @@ describe('senior academy final content checks edge cases', () => {
     }
     for (const practical of practicals) {
       expect(modules.has(practical.moduleSlug), practical.id).toBe(true);
-      expect(allowedFields).toContain(practical.field);
+      expect(practical.field, practical.id).toBe(modules.get(practical.moduleSlug)?.field);
     }
   });
 

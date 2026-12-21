@@ -1,0 +1,249 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you learned how to identify light-fixture parts, bulb markings, and enclosed-fixture limits. You also learned how to spot flickering, buzzing, warm covers, and fishy smells and record factual symptom logs for a licensed electrician.",
+  "objectiveBlocks": [
+    0,
+    2
+  ],
+  "intro": "LED bulbs last far longer and use much less energy than older filament lamps, yet they often show quirky symptoms: faint flickering on a dimmer knob, gentle buzzing from a wall plate, or glowing dimly at night even when switched off. Some causes come from harmless part mismatches, while others point to loose, hazardous wiring. This lesson helps you tell them apart safely.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Harmless LED compatibility quirks versus dangerous wiring faults",
+      "body": "LED bulbs contain tiny internal electronic drivers converting household supply smoothly. When an older dimmer switch built for heating filaments connects to modern LEDs—or connects to a bulb marked non-dimmable—the dimmer chops power irregularly, causing pulsing flicker, humming at the knob, or dropping out abruptly near low brightness. Likewise, faint after-glow (ghosting) when an LED switch sits off often happens because tiny stray voltage leaks through illuminated switch indicators or parallel cables.\n\nBy contrast, dangerous flicker behaves unpredictably and crosses safety boundaries. Warning signs include lights dimming or flashing across several rooms when heavy appliances start, flickering accompanied by crackling sounds behind a switch, warm or yellowed faceplates, lamps glowing brighter than normal briefly, or flicker that continues inside a plain non-dimmed fixture with a fresh compatible bulb. Treat those clues as potential loose connections needing a licensed electrician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Sorting LED flicker clues before calling a specialist",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "symptom",
+            "label": "Flicker, buzz, or dim glow",
+            "kind": "source"
+          },
+          {
+            "id": "scope",
+            "label": "One lamp or multiple rooms?",
+            "kind": "sensor"
+          },
+          {
+            "id": "match",
+            "label": "Check dimmable and heat rating",
+            "kind": "control"
+          },
+          {
+            "id": "warn",
+            "label": "Crackling, heat, or wide dip",
+            "kind": "part"
+          },
+          {
+            "id": "pro",
+            "label": "Licensed electrician check",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "symptom",
+            "to": "scope",
+            "kind": "signal"
+          },
+          {
+            "from": "scope",
+            "to": "match",
+            "kind": "signal"
+          },
+          {
+            "from": "scope",
+            "to": "warn",
+            "kind": "signal"
+          },
+          {
+            "from": "warn",
+            "to": "pro",
+            "kind": "signal"
+          },
+          {
+            "from": "match",
+            "to": "pro",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "match": "Non-dimmable bulbs buzz and fail early on dimmers.",
+          "warn": "Stop use right away when sound or heat accompanies flicker."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Safe bulb-marking and seating checks from outside",
+      "body": "When a single accessible fixture flickers silently with zero heat, smell, or crackling, start with calm packaging checks. Switch off the wall switch, wait for the bulb to cool fully, and confirm whether the control is a dimmer dial or plain rocker. Read the bulb markings from outside or from its original carton: confirm it says dimmable (if wired to a dimmer), matches the dimmer maker's LED compatibility list, and carries an enclosed-fixture rating if tucked inside a sealed dome.\n\nIf an accessible lamp simply stopped seating tightly after dusting, turn power off, let it cool, and verify from dry stable footing that the bulb base engages cleanly without forcing. Note too that a failing internal LED driver inside a sealed ceiling disc or older plug-in desk lamp often blinks steadily right before dying. If a brand-new matched bulb still flickers inside the same ceiling socket—or if any switch plate feels warm—stop immediately and book a licensed electrician."
+    },
+    {
+      "type": "order",
+      "heading": "Safe triage sequence for a flickering household light",
+      "items": [
+        "Stop and check first for urgent warning clues: crackling, buzzing behind the wall, warmth on the switch plate, burnt smells, or dimming across multiple rooms.",
+        "If any urgent sign appears, switch the circuit off from outside the closed panel (if safe and labelled) and call a licensed electrician straight away.",
+        "If silent and limited to one accessible lamp, check whether it sits on a dimmer switch and read its carton for dimmable and enclosed-fixture markings.",
+        "Record whether the flicker persists with a matching rated bulb—and hand that factual note to a licensed electrician without inspecting fixed wiring."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close flat-lay photo on a dry wooden table showing a matte white LED light bulb beside its plain cardboard carton and a clean rotary dimmer knob resting separately, clean unmarked surfaces, soft daylight.",
+            "alt": "LED bulb beside its carton and a separate rotary dimmer knob on a dry table."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium interior view of a dry hallway wall showing a smooth plain dimmer switch beside an open notebook and pen resting on a small dry console table, calm natural light, no exposed wiring.",
+            "alt": "Wall dimmer switch beside a notebook ready to record flicker symptoms."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Check dimmable compatibility and enclosed-fixture ratings before pairing LEDs with dimmer dials.",
+        "Note clearly whether flickering hits one bulb only, one dimmer group, or several rooms at once.",
+        "Ask a licensed electrician to upgrade older non-LED dimmers or test loose neutral connections.",
+        "Stop immediately when flickering joins buzzing walls, warm plates, or odd fishy smells."
+      ],
+      "bad": [
+        "Fitting standard non-dimmable LEDs onto a wall dimmer and ignoring rhythmic pulsing.",
+        "Twisting a flickering ceiling bulb tighter while the wall switch stays turned on.",
+        "Assuming house-wide dimming during kettle use is just harmless LED bulb ageing.",
+        "Prying open a buzzing rotary dimmer cover to inspect hidden wiring inside the box."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Faint ghost glow in a switched-off LED fixture",
+      "picture": {
+        "brief": "Low-light evening interior photo of a quiet dry bedroom ceiling showing a single flush circular LED lamp glowing very faintly in the dark while the wall switch rests off, calm realistic shadows, no people.",
+        "alt": "Ceiling LED lamp showing a faint ghost glow while switched off in a dark room."
+      },
+      "caption": "Faint ghosting often stems from indicator-switch leakage or stray coupling—have a licensed electrician review the circuit."
+    },
+    {
+      "type": "warning",
+      "body": "Never dismiss flickering lights paired with crackling noises, warm switch plates, brown shadows, or dimming across different rooms as a mere bulb quirk. Those signs warn of loose terminals or supply faults that can spark fires—switch the circuit off and call a licensed electrician."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Ghosting",
+          "original": "LED ghosting / afterglow",
+          "meaning": "A very faint glow on an LED lamp when switched off, often caused by tiny stray leakage from illuminated switches or adjacent cables."
+        },
+        {
+          "term": "Leading-edge dimmer",
+          "original": "Older filament dimmer",
+          "meaning": "An older wall dimmer built for heating bulbs that frequently flickers or buzzes when paired with modern LEDs."
+        },
+        {
+          "term": "Driver ageing",
+          "original": "Failing LED driver",
+          "meaning": "Wear inside the bulb's power-converting circuit (especially from heat) causing steady blinking or sudden dim failure."
+        },
+        {
+          "term": "Supply dip",
+          "original": "Voltage drop / dip",
+          "meaning": "Brief dimming across multiple circuits when large appliances start, warning a pro to check supply or joints."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Harmless pulsing and buzzing often come from pairing non-dimmable LEDs or older dimmers with modern lamps.",
+    "Faint ghosting when switched off typically reflects stray leakage that a licensed electrician can resolve safely.",
+    "Flickering across several rooms, crackling switches, warm plates, or odd smells signal hazardous loose connections.",
+    "Always switch power off and let lamps cool before checking markings; leave fixed dimmers and sockets to licensed pros."
+  ],
+  "exercise": {
+    "title": "LED dimming and flicker triage notebook check",
+    "steps": [
+      "Pick one lighting control in your home (a dimmer dial or ordinary rocker) and observe by sight whether any attached LEDs buzz, pulse, or glow faintly when off.",
+      "Inspect one spare boxed LED bulb (if handy) for visible markings confirming dimmable status and enclosed-fixture suitability.",
+      "Write a short comparison table listing two harmless mismatch signs versus two urgent wiring stop signs.",
+      "Keep notes ready to share with a licensed electrician before upgrading bulbs or switching to smart dimmers."
+    ],
+    "doneWhen": "You have checked one lighting control visually and created a crisp mismatch-versus-hazard reference note.",
+    "safety": [
+      "Observe switches and lamps from outside only; never touch a crackling or warm dimmer plate.",
+      "Do not adjust ceiling sockets while power stays on or climb unstable chairs to check bulbs.",
+      "Call a licensed electrician straight away if flicker accompanies heat, buzzing walls, or multi-room dimming."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a newly fitted LED bulb often buzz and pulse rapidly when controlled by an older rotary wall dimmer?",
+      "options": [
+        "High-brightness LEDs overload ordinary household lighting wires",
+        "The new bulb is faulty and should be swapped for another of the same type",
+        "LEDs always buzz a little on dimmers, so it is normal and harmless",
+        "The dimmer lacks LED compatibility or the bulb is non-dimmable"
+      ],
+      "answer": 3,
+      "explanation": "Older filament dimmers chop supply irregularly, causing non-dimmable or incompatible LEDs to flicker, buzz, and wear fast."
+    },
+    {
+      "id": "q2",
+      "question": "Which flicker symptom points toward a serious wiring or supply issue rather than a simple bulb mismatch?",
+      "options": [
+        "One table lamp blinking slightly when turned low on a plug-in dial",
+        "Lights across several rooms dimming alongside crackling wall switches",
+        "A new LED taking a second to light up after the switch is pressed",
+        "One enclosed dome lamp fading slowly after years of steady evening use"
+      ],
+      "answer": 1,
+      "explanation": "Multi-room dimming paired with crackling signals loose connections, overload, or wider supply faults needing licensed testing."
+    },
+    {
+      "id": "q3",
+      "question": "What usually causes LED 'ghosting', a very faint glow that stays on all night after a wall light switch is turned off?",
+      "options": [
+        "Small stray leakage from lit switch indicators or nearby wires",
+        "Residual phosphor glow lasting inside matte bulbs after power off",
+        "Heat stored inside an enclosed dome keeping LED chips lit softly",
+        "A low backup charge retained inside the internal bulb capacitor"
+      ],
+      "answer": 0,
+      "explanation": "Modern LEDs need very little current to glow faintly, so tiny stray leakage currents can create harmless-looking afterglow—still worth pro review."
+    },
+    {
+      "id": "q4",
+      "question": "A single bulb keeps flickering inside a non-dimmed hallway ceiling dome even after fitting a fresh matched bulb. What next?",
+      "options": [
+        "Try fitting a hotter filament bulb well above the shade sticker limit",
+        "Try different brands of LED bulb until one finally stops flickering",
+        "Switch that circuit off and ask a licensed pro to inspect the holder",
+        "Leave it, since one flickering bulb is never a safety concern"
+      ],
+      "answer": 2,
+      "explanation": "Persistent flicker with a fresh rated bulb in a plain fixture points to a loose holder or wiring joint needing professional repair."
+    },
+    {
+      "id": "q5",
+      "question": "Why does an LED bulb placed inside a tightly sealed glass bowl often start blinking before stopping permanently?",
+      "options": [
+        "The bowl blocks some light, so the bulb pulses to make up for it",
+        "Trapped heat stresses the internal driver if not enclosed-rated",
+        "Sealed bowls trap gentle moisture that fogs the outer lens fast",
+        "The sealed bowl stops fresh air reaching the bulb, which LEDs need"
+      ],
+      "answer": 1,
+      "explanation": "Heat buildup inside sealed shades degrades the bulb's electronic driver early unless the lamp is rated for enclosed fixtures."
+    }
+  ]
+}

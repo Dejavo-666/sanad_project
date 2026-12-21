@@ -1,0 +1,214 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you learned to tell battery wireless, plug-in wireless, and hard-wired doorbells apart, and you saw how indoor intercom handsets link to outdoor call panels and a mains-fed central power supply. You also learned why apartment risers stay strictly for building technicians.",
+  "objectiveBlocks": [
+    0,
+    2
+  ],
+  "intro": "When a doorbell stops ringing or an intercom crackles so badly you cannot hear a visitor, the fault is often simple—a spent wireless battery, an accidental mute switch, or an unseated handset—rather than broken building wiring. This lesson guides you through calm owner checks first and shows how to report genuine faults clearly to a technician.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Safe owner checks for silent doorbells and intercoms",
+      "body": "Start with the simplest non-wired items before assuming a wall fault. On wireless doorbells, check the outdoor push button battery first (often a coin cell) and confirm the tiny indicator lamp blinks briefly when pressed. Then inspect the indoor chime: verify plug-in units sit firmly in a live dry wall socket, check battery chimes for fresh cells matching polarity, check volume or silent toggles, and make sure thick concrete walls, foil mirrors, or metal fridge doors are not blocking the radio path between button and chime.\n\nOn indoor intercoms, check that corded audio handsets rest cleanly on their hook cradle—an ajar handset leaves the flat busy and silent for callers downstairs. Inspect external mute, ring-off, or do-not-disturb toggles on screens and handsets, and check the short curled handset plug externally if it snaps loose from its socket clip. If wireless chimes still stay quiet after fresh batteries, follow the maker's printed re-pairing steps rather than prying casings apart."
+    },
+    {
+      "type": "order",
+      "heading": "Quick triage order when a doorbell or intercom stays silent",
+      "items": [
+        "Listen and smell first: stop straight away and call a licensed pro if you hear continuous humming, buzzing, or feel warmth at a wired chime or panel.",
+        "On wireless bells, confirm the indoor receiver has power or fresh batteries, check volume and mute switches, and check the outdoor button battery and indicator LED.",
+        "On intercoms, seat the handset firmly on the cradle, check ring-volume and mute toggles, and test gently whether neighbours share the exact same outage.",
+        "Write down clear symptom clues (one flat or whole building, ringing vs voice vs door-release) to hand to the building technician."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close flat-lay view on a dry pale table showing a plain white wireless doorbell button resting beside its detached back clip and a fresh small coin cell battery laid cleanly next to it, no writing, soft daylight.",
+            "alt": "Wireless doorbell push button beside a spare coin cell battery on a dry table."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a plain white indoor intercom handset being lowered gently straight back onto its wall hook cradle by a dry adult hand, neat curled cord below, clean dry hallway wall, natural light.",
+            "alt": "Dry hand seating an indoor intercom handset properly back onto its cradle."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Reporting hum, dead buttons, and door-release failures clearly",
+      "body": "When owner checks do not fix the issue—or when a system belongs to shared apartment risers or a hard-wired bell transformer—accurate notes save repeated repair visits. Ask yourself four quick questions before calling the technician: Does the problem hit only your unit or the whole building? Does the outdoor call button ring normally indoors while voice audio fails, or stay completely dead? Is the electric door-release silent, clicking weakly, or buzzing constantly without releasing the latch? Did rain, recent hallway painting, or a brief power cut happen right beforehand?\n\nShare those crisp facts instead of guessing internal wire colours. Mention loud microphone feedback squealing, distorted hum, fogged video camera lenses outdoors, or cracked outdoor push buttons clearly. Never pry open the shared lobby panel, fiddle with electric lock latches, or remove a wired transformer cover—those systems connect straight to mains power supplies and emergency exit doors."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four clues to hand over to an intercom or bell technician",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "scope",
+            "label": "One flat or whole building?"
+          },
+          {
+            "id": "func",
+            "label": "Ring, audio, video, or door latch?"
+          },
+          {
+            "id": "sound",
+            "label": "Dead silence, hum, or feedback?"
+          },
+          {
+            "id": "event",
+            "label": "Rain, outage, or work nearby?"
+          }
+        ],
+        "notes": {
+          "scope": "Whole-building faults point to central PSU or riser.",
+          "func": "Separates button faults from lock-strike or audio issues.",
+          "sound": "Constant hum means stop holding buttons immediately.",
+          "event": "Moisture or power spikes narrow root causes fast."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Check batteries, mute toggles, chime socket power, and handset seating before booking a call.",
+        "Confirm whether neighbours share the outage to tell flat faults apart from riser faults.",
+        "Report exact failed functions—ring, voice, picture, or door release—clearly in one short message.",
+        "Move plug-in wireless chimes closer or away from thick metal appliances if signal drops out."
+      ],
+      "bad": [
+        "Holding an apartment door-release button down repeatedly when the street lock hums weakly.",
+        "Opening the hallway riser cabinet or indoor intercom backplate to test loose wires yourself.",
+        "Spraying lubricant or water cleaner into a jammed outdoor apartment call button seam.",
+        "Ignoring a hot hard-wired chime box that hums continuously behind a quiet hallway door."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Checking external mute and volume toggles on a handset",
+      "picture": {
+        "brief": "Close angled photo of the clean white side edge of a wall-mounted audio intercom handset showing a tiny smooth sliding volume and mute toggle switch clearly accessible outside the casing, soft indoor daylight, no hands.",
+        "alt": "Accessible side volume and mute toggle switch on an intercom handset."
+      },
+      "caption": "External mute switches knocked during dusting are a surprisingly frequent cause of silent intercom calls."
+    },
+    {
+      "type": "warning",
+      "body": "Stop immediately if a wired doorbell chime or intercom unit stays hot, smells burnt, buzzes constantly, or shares a tripped mains breaker. Isolate only a safely labelled circuit from outside the closed panel and call a licensed electrician or building technician."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Radio range block",
+          "original": "Signal attenuation",
+          "meaning": "Thick masonry walls, metal doors, or appliances weakening wireless doorbell signals between button and chime."
+        },
+        {
+          "term": "Acoustic feedback",
+          "original": "Intercom squeal / feedback",
+          "meaning": "A loud whistling loop caused when speaker audio loops straight back into the microphone or volume sits too high."
+        },
+        {
+          "term": "Re-pairing",
+          "original": "Wireless re-pairing",
+          "meaning": "Re-linking a wireless bell button and plug-in chime using the maker's external push-button steps after battery swaps."
+        },
+        {
+          "term": "Shared outage",
+          "original": "Common riser fault",
+          "meaning": "Several apartments losing intercom audio, calls, or entry unlock together, pointing to central equipment."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Check simple owner items first: wireless batteries, mute/volume toggles, plug-in chime sockets, signal range, and handset seating.",
+    "Always re-check whether thick concrete or metal appliances block a wireless doorbell's signal path.",
+    "Asking whether neighbours share an intercom fault separates single-flat problems from shared riser issues immediately.",
+    "Report exact symptoms—ring, voice, video, hum, or door release—and leave hard-wired transformers and risers strictly to professionals."
+  ],
+  "exercise": {
+    "title": "Doorbell and intercom quick-report card",
+    "steps": [
+      "Observe your own doorbell or intercom from the outside and check where its external mute or volume switch sits (if fitted).",
+      "Write down the four diagnostic questions technicians value most: scope (one flat or building), failed function, sound heard, and recent rain or outages.",
+      "Prepare a short sample fault message on paper describing a clear hypothetical fault (for instance, ring works yet door lock hums without opening).",
+      "Save the building manager's or licensed electrician's contact number right below your checklist."
+    ],
+    "doneWhen": "You have located accessible external controls and prepared a clear four-point fault report card.",
+    "safety": [
+      "Observe external switches and controls only; never pry off intercom plates or reach into building riser boxes.",
+      "Stop pressing or holding any jammed outdoor button or door-release key that hums continuously.",
+      "Refer warm chimes, tripped bell breakers, or shared entry-lock failures strictly to qualified technicians."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A wireless plug-in doorbell stops ringing indoors after fresh batteries go into the outdoor button. What is worth checking?",
+      "options": [
+        "Buy a stronger battery, since a fresh one of the same type is too weak",
+        "Move the button indoors, because wireless bells do not work outdoors",
+        "Spray contact cleaner straight across the outdoor push button",
+        "Re-pairing per the leaflet, and the chime's socket power or thick walls"
+      ],
+      "answer": 3,
+      "explanation": "Wireless kits sometimes lose pairing after battery swaps, or lose signal behind metal doors and thick concrete walls."
+    },
+    {
+      "id": "q2",
+      "question": "Why does checking whether neighbours also lost their intercom save time when calling a technician?",
+      "options": [
+        "A shared outage points to the central supply or common riser trunk",
+        "The technician will only come out if at least two flats report it",
+        "If neighbours are fine, your handset just needs a firm knock to reset",
+        "If neighbours lost it too, the fault will clear by itself within a day"
+      ],
+      "answer": 0,
+      "explanation": "If several flats fail together, the fault almost certainly lives in shared building equipment rather than one handset."
+    },
+    {
+      "id": "q3",
+      "question": "Which harmless oversight leaves an audio intercom flat silent to downstairs visitors even with power healthy?",
+      "options": [
+        "Setting the intercom ring volume down by one notch during the evening",
+        "The indoor handset resting slightly ajar off its wall hook cradle",
+        "A neighbour leaving the building's front door propped open",
+        "Wiping the blank outer plastic monitor frame with a dry cloth"
+      ],
+      "answer": 1,
+      "explanation": "A handset knocked slightly off its hook keeps the call line engaged or muted until seated cleanly back on the cradle."
+    },
+    {
+      "id": "q4",
+      "question": "What produces a loud piercing squeal inside an intercom speaker as soon as someone presses talk?",
+      "options": [
+        "A loose wire in the building riser sending mains hum into the speaker",
+        "Rainwater inside the outdoor panel making its microphone crackle",
+        "Audio feedback looping between the speaker and the open microphone",
+        "Standing too far from the handset, so the unit boosts your voice"
+      ],
+      "answer": 2,
+      "explanation": "Acoustic feedback occurs when volume runs too high or speaker output loops back straight into the microphone."
+    },
+    {
+      "id": "q5",
+      "question": "A hallway chime on a wired doorbell begins humming non-stop and feels warm though nobody stands outside. What next?",
+      "options": [
+        "Press the outdoor button firmly a few times to free it, then wait",
+        "Isolate a safely labelled bell circuit and call a licensed pro now",
+        "Unplug the nearest hallway socket to cut the chime's power",
+        "Remove the chime lid quickly to check for loose copper wire splices"
+      ],
+      "answer": 1,
+      "explanation": "A continuously humming, warm wired chime signals a stuck button or failing transformer requiring shutdown and professional repair."
+    }
+  ]
+}

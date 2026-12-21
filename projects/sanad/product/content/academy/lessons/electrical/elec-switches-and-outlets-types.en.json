@@ -1,0 +1,240 @@
+{
+  "minutes": 13,
+  "recap": "Earlier you learned how to recognise overloaded extension leads, damaged cords, and loose wall plugs before they overheat. You also learned the roles of live, neutral, and protective earth, including why metal-bodied appliances need grounded outlets.",
+  "objectiveBlocks": [
+    0,
+    2,
+    5
+  ],
+  "intro": "Wall switches and socket outlets look simple from the outside, yet each style serves a specific job and carries built-in safety features. Knowing what you are looking at helps you choose compatible plugs, respect safety shutters and earthing contacts, and spot broken faceplates before someone gets hurt. This lesson covers everyday switch and outlet types from the outside only.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Recognising common wall switch styles from the outside",
+      "body": "Walk around most homes and you will spot four common wall controls. Standard one-way rocker switches turn one light or group of lights on and off from a single doorway. Two-way switches look nearly identical, yet appear in pairs at both ends of a hallway or staircase so you can toggle the same light from either spot—meaning neither rocker position permanently means on or off.\n\nDimmer controls use a rotary dial, slide bar, or soft push plate to vary lighting brightness; they require compatible dimmable bulbs. Larger heavy-duty switches—often wider, marked with a small neon indicator window, or placed beside water heaters, ovens, and air-conditioning units—serve as local appliance isolator switches. Unlike light switches, local isolators are designed to shut off higher loads cleanly when maintenance is scheduled, though fixed work inside still belongs to licensed electricians."
+    },
+    {
+      "type": "image",
+      "heading": "Common wall switch faces side by side",
+      "picture": {
+        "brief": "Straight-on wall view showing three clean plain white wall controls mounted neatly in a row on a dry plaster wall: a single rocker switch, a rotary dimmer dial, and a wider double-pole isolator switch, soft even daylight, no people.",
+        "alt": "Three wall controls side by side: rocker switch, rotary dimmer, and wider isolator."
+      },
+      "caption": "External shape and switching feel distinguish basic lighting controls from local appliance isolators."
+    },
+    {
+      "type": "text",
+      "heading": "Socket outlets, safety shutters, and plug compatibility",
+      "body": "Socket styles vary across countries and building ages. Some outlets accept flat blades, some round pins, and others three sturdy rectangular pins with a built-in plug fuse. Across modern designs, look for two quiet safety features: earth contacts (either a dedicated third pin hole or spring metal clips recessed on the socket sides) and internal safety shutters that keep live holes blocked until a proper plug pushes in evenly.\n\nMatching plug shapes directly to sound outlets is far safer than stacking travel adapters. Travel adapters are meant for temporary low-power items such as phone chargers and often lack reliable earth continuity, tight grip, or full current rating for kettles and heaters. Never force a mismatched plug into slots, wiggle it diagonally to bypass shutters, or trim plastic edges so an incompatible plug slides in."
+    },
+    {
+      "type": "order",
+      "heading": "Checking plug and outlet compatibility before use",
+      "items": [
+        "Inspect the wall socket faceplate from a safe distance for cracks, gaps at the plaster wall, scorch marks, or stiff shutters.",
+        "Check whether the appliance plug has an earth pin or side earth clips and confirm the wall outlet provides matching earth contact.",
+        "Insert the matching plug straight and square by its insulated body without forcing, rocking, or stacking temporary travel adapters.",
+        "Confirm the plug sits flat with no loose sag, gap, or strain pulling downward on the flexible cord."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a clean modern wall socket outlet mounted flush on a dry pale wall showing two pin openings with closed inner plastic shutters and recessed earth contact hole, soft natural daylight, no fingers or tools near it.",
+            "alt": "Flush modern wall socket with closed internal safety shutters."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close side-angle view of a dry adult hand holding the solid body of a moulded plug aligned straight in front of a matching wall socket, cord hanging freely below, dry wall, natural indoor light.",
+            "alt": "Dry hand holding a moulded plug straight before inserting it into a matching socket."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Match three-pin or side-earthed plugs directly to properly grounded outlets of the same regional type.",
+        "Treat wider wall isolator switches beside ovens, boilers, or cookers as high-load controls—not lamp switches.",
+        "Stop using any outlet whose shutters jam, whose faceplate wobbles, or whose socket feels warm.",
+        "Ask a licensed electrician to replace mismatched sockets instead of relying permanently on travel adapters."
+      ],
+      "bad": [
+        "Pushing a screwdriver or single pin into an earth slot to force open child-safety shutters.",
+        "Running a heavy heater or washing machine permanently through a compact plastic travel adapter.",
+        "Wiggling a bent plug forcefully until it squeezes into a different country's socket shape.",
+        "Continuing to flip a cracked switch cover or loose rocker that leans away from the plaster wall."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Faceplate damage and mounting faults that need a pro",
+      "body": "A wall switch or socket faceplate is both an insulator and a mechanical shield keeping live terminals tucked safely behind the wall. Even a hairline crack beside a mounting screw, a chipped corner revealing dark gap space into the wall box, or a loose plate shifting slightly whenever you pull a plug means that protective barrier is compromised.\n\nMoisture or plaster dust can enter through gaps, and rocking movement gradually stresses fixed copper connections inside—eventually causing heat, arcing, or unexpected tripping. Never glue a cracked plastic cover back together or tighten faceplate screws with a household knife. Note which room and wall the fitting sits on, tell household members not to use it, switch its circuit off from the closed breaker panel if damaged deeply, and call a licensed electrician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching socket family to appliance need",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "plug",
+            "label": "Appliance plug design",
+            "kind": "source"
+          },
+          {
+            "id": "earth",
+            "label": "Earth contact check",
+            "kind": "control"
+          },
+          {
+            "id": "outlet",
+            "label": "Matching fixed outlet",
+            "kind": "part"
+          },
+          {
+            "id": "pro",
+            "label": "Licensed upgrade if mismatched",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "plug",
+            "to": "earth",
+            "kind": "signal"
+          },
+          {
+            "from": "earth",
+            "to": "outlet",
+            "kind": "power"
+          },
+          {
+            "from": "earth",
+            "to": "pro",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "earth": "Verify grounded match before plugging in metal appliances.",
+          "pro": "Never live permanently on stacked travel adapters."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Never pry off a switch or socket faceplate, poke objects past safety shutters, or use an outlet with a broken front cover or exposed internal wall box. Call a licensed electrician for all fixed faceplate replacements and loose box repairs."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Safety shutters",
+          "original": "Socket safety shutters",
+          "meaning": "Internal spring-loaded barriers inside socket holes that stay closed until a matching plug presses in straight."
+        },
+        {
+          "term": "Two-way switch",
+          "original": "Two-way switching",
+          "meaning": "A pair of switches controlling one light from two points, such as both ends of a hallway or stairs."
+        },
+        {
+          "term": "Local isolator",
+          "original": "Local isolator switch",
+          "meaning": "A heavier dedicated switch beside a fixed appliance used to cut power locally before servicing."
+        },
+        {
+          "term": "Faceplate",
+          "original": "Switch / socket faceplate",
+          "meaning": "The insulated front cover shielding fixed electrical terminals inside the wall box from touch and dust."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Learn to tell one-way light switches, two-way stairwell pairs, dimmers, and heavy appliance isolators apart from the outside.",
+    "Safety shutters and earthing contacts protect people only when matched to the right undamaged plug inserted straight.",
+    "Compact travel adapters are poor permanent substitutes for proper matching wall outlets—especially for heavy loads.",
+    "Cracked, shifting, or gaping faceplates expose hidden risk and must be stopped from use and replaced by a licensed electrician."
+  ],
+  "exercise": {
+    "title": "Mapping switches and outlet types across two rooms",
+    "steps": [
+      "Pick one dry living room or hallway and one kitchen or utility corner, observing wall controls by sight only.",
+      "Count and list each switch style you see: one-way light switch, two-way pair, dimmer dial, or wider appliance isolator.",
+      "Note the outlet style and whether safety shutters, earth pin holes, or side earth clips appear intact—without inserting anything.",
+      "Flag any cracked cover, wobbling plate, or permanent travel adapter on paper for household follow-up or a licensed electrician."
+    ],
+    "doneWhen": "You have a neat written map of switch and outlet styles in two rooms plus a list of any worn plates or adapters to address.",
+    "safety": [
+      "Look from outside only; never insert tools past shutters or loosen faceplate screws.",
+      "Do not wiggle cracked switches or outlets to see how loose they feel.",
+      "Refer every broken faceplate or mismatched heavy-load outlet straight to a licensed electrician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does the lever position of a hallway two-way switch not reliably show whether a light circuit is off?",
+      "options": [
+        "Two-way switches only work when both levers point the same way",
+        "Either switch toggles the same lamp, so up or down changes meaning",
+        "The upper switch is the master, so only its lever shows the true state",
+        "The lever springs back to the middle after each press, so it shows nothing"
+      ],
+      "answer": 1,
+      "explanation": "Because either paired switch flips the circuit state, neither up nor down consistently indicates on, off, or safe isolation."
+    },
+    {
+      "id": "q2",
+      "question": "What is the purpose of internal safety shutters sitting behind modern wall socket holes?",
+      "options": [
+        "They block stray objects until a matching plug presses in squarely",
+        "They absorb voltage surges arriving from nearby lightning strikes",
+        "They hold the plug in so it cannot be pulled out by its cord",
+        "They cut the power by themselves whenever a plug stays warm too long"
+      ],
+      "answer": 0,
+      "explanation": "Shutters act as a mechanical shield keeping live contacts covered unless a correctly shaped plug opens them evenly."
+    },
+    {
+      "id": "q3",
+      "question": "Why are compact plastic travel adapters unsuitable as permanent fittings for a kitchen kettle or heater?",
+      "options": [
+        "They wear out the kettle's heating element faster than a socket would",
+        "They change the voltage to suit the kettle, which overheats it",
+        "Their weight strains the cord jacket where it leaves the plug",
+        "They often lack earth contact, a firm grip, and the needed load rating"
+      ],
+      "answer": 3,
+      "explanation": "Many travel adapters lack full load ratings, firm spring grip, or reliable earthing continuity needed for heavy heat appliances."
+    },
+    {
+      "id": "q4",
+      "question": "A wall socket faceplate shifts slightly whenever you pull out a vacuum plug, though no scorch marks show. Why act?",
+      "options": [
+        "It does not matter while there are no scorch marks on the faceplate",
+        "A little movement is normal in newer houses while the plaster settles",
+        "Movement stresses fixed connections behind the wall and risks arcing",
+        "It only needs its screws tightened firmly with a kitchen knife"
+      ],
+      "answer": 2,
+      "explanation": "Ongoing movement loosens terminal screws inside the wall box over time, raising heat and arcing risk until professionally secured."
+    },
+    {
+      "id": "q5",
+      "question": "How do you normally spot a local appliance isolator switch beside an oven, cooker, or water heater?",
+      "options": [
+        "It looks exactly like a light switch, so you can only tell by trying it",
+        "It is wider and sturdier, often with a small indicator light or window",
+        "It is always fitted inside the appliance, behind its front panel",
+        "It is a round dial, like a dimmer, that sets the water temperature"
+      ],
+      "answer": 1,
+      "explanation": "Local isolators for fixed heavy appliances are typically built wider and sturdier, often with a small indicator light or window."
+    }
+  ]
+}
