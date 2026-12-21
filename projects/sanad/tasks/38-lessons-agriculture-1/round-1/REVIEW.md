@@ -76,12 +76,21 @@ Rejected: the tester's quiz drafts S19-S244 as written (many still guessable fro
 step already matched), and its gloved hand for desk writing.
 
 ## For the owner
-- 36 electrical and later lesson tasks whose syllabus adds level 1-2 modules still need two practicals per new module;
-  their briefs do not say so, so the review adds them each time (as here and in 34).
-- The agent PR checks time out on unit tests when two lesson PRs are checked at once (both #6 and #7 hit exit 124).
+- Nothing to decide. Both points from earlier reviews are settled on main since this pull request was opened: lesson
+  briefs 41-57 now ask the writer for practicals, and unit tests get 40 minutes (the agent PR checks of #6 and #7 hit
+  the old 20-minute limit).
+- Branches you can delete: `claude/project-thread-4ffizp` (sanad_project) and `agent/38-lessons-agriculture-1` on the
+  sanad-agents fork.
 
 ## Browser tests
-BROWSER_TESTS_HERE
+GitHub run 50877658271 (branch `cloud/sanad/38-lessons-agriculture-1/r3/e2e`, this review merged with main after 36 and the
+"practice tasks in every field" change): full checks with every browser test on phone, tablet and desktop, RESULT: PASSED (habit checks, typecheck, lint, every unit test, build, every browser test).
+The same fixes before that merge passed too (run 50871864441: habit checks, typecheck, lint, every unit test, build,
+every browser test). The run on the agent's lessons before these fixes (50865536597) failed 15 unit tests: task 21's
+practical tests (the six new modules had none) and task 63's lesson-editor tests, which looked for the automotive lesson
+`auto-main-car-parts` on the first page of "Pictures wanted"; agriculture now sorts first and pushed it off that page.
+Those tests now ask for the automotive field (7 lines in 5 test files). The lint-warning comparison could not read
+main's product in that job; this review changed only lesson JSON, practicals.json and one argument in those test calls.
 
 ## New mistakes to avoid
 - Never tell learners to store farm chemicals "uphill": away from homes, food, feed and water, never above or upslope of them. [38]
@@ -91,6 +100,6 @@ BROWSER_TESTS_HERE
 - In Arabic farm lessons a hoe is معزقة (not فأس, an axe) and a mower is جزّازة (not حصادة, a harvester). [38]
 - Arabic lesson text often drops one item of an English list; compare lists item by item. [38]
 
-Run usage: RUN_USAGE_HERE
+Run usage: model=claude-opus-5-5 tokens_in=~4500000 tokens_out=~150000 paid_by="Duet credit" minutes=~110 started="2026-12-21 18:05 UTC" queue_wait_min=0 (started on spawn)
 
 VERDICT: APPROVED
