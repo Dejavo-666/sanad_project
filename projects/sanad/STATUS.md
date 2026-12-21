@@ -1,6 +1,6 @@
 # sanad: status
 
-**39 of 65 tasks approved.** Updated 2026-12-21 21:01.
+**39 of 65 tasks approved.** Updated 2026-12-21 21:14.
 
 ## Now
 
@@ -42,7 +42,7 @@
 | [22-skills](tasks/22-skills/BRIEF.md) Skill profile, practical assessment and certificates | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/22-skills/round-2/REPORT.md) | [round 2](tasks/22-skills/round-2/REVIEW.md) | `b01b2ae` |
 | [23-regional](tasks/23-regional/BRIEF.md) Regional knowledge and translation | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/23-regional/round-3/REPORT.md) | [round 3](tasks/23-regional/round-3/REVIEW.md) | `9622ffe` |
 | [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/24-global-search/round-3/REPORT.md) | [round 3](tasks/24-global-search/round-3/REVIEW.md) | `79a6aaf` |
-| [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | Waiting for review | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/25-community/round-2/REPORT.md) | [round 1](tasks/25-community/round-1/REVIEW.md) | `5f3c6bd` |
+| [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | Waiting for review | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/25-community/round-2/REPORT.md) | [round 2](tasks/25-community/round-2/REVIEW.md) | `5f3c6bd` |
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | Not started | - | 0 | - | - |  |
 | [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | Not started | - | 0 | - | - |  |
 | [28-hardening](tasks/28-hardening/BRIEF.md) Security, accessibility, backup and easy start | Not started | - | 0 | - | - |  |
