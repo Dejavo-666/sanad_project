@@ -95,3 +95,9 @@ is how: one review pack instead of one file at a time, and one change list inste
    and the tests as before), fix what fails, commit, and merge as before.
 7. No parallel Opus helpers for reading (they cost about half again as much on set 38). Aim for under 50 steps.
 8. Add `started=<UTC>` to the Run usage line, as for every Opus review.
+9. If a product test fails only because the new lessons exist, the test is wrong, not the lessons (owner, 22 Dec 2026).
+   Fix it so it holds for every later set too: count from the content files, find an unwritten lesson from the files, or
+   use a temporary content folder. Never just swap in another field that is still empty. Search the other tests for the
+   same assumption before pushing. On 22 December all 14 fields were filled with stand-in lessons: only
+   `tests/unit/search/suggestions.test.ts` broke (search shows at most 8 suggestions, and appliance lessons pushed the
+   field "Home appliances" out), so set 35 breaks it unless task 26's review has already fixed it.

@@ -191,3 +191,4 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - Do not say every bonded wheel has an expiry date; many resin-bonded wheels do, vitrified ones usually do not. [43]
 - Count the items before writing "five parts" or "three checks"; the agent's numbers were wrong three times. [43]
 - In gas or electrical practicals, avoid Arabic action verbs (سحب, فك, وصل) near gas words even inside part names. [43]
+- A test must hold when any academy field gets lessons, because a new lesson set lands every few days. Never assume that a field has no lessons, a fixed number of them, or that a lesson, field or category stays inside a capped or paged list. Read the count from the content files, look up an unwritten lesson from the files (and skip that step when none is left), or build the case in a temporary content folder. [41]
