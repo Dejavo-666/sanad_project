@@ -1,8 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { CheckCircle2 } from 'lucide-react';
-import { RichText, TrustBadge } from '@/components/ui';
+import { CheckCircle2, ShieldCheck } from 'lucide-react';
+import { Badge, RichText, TrustBadge } from '@/components/ui';
 import type {
   CommunityMediaView,
   PostSection,
@@ -18,6 +18,7 @@ export type PostContentProps = {
   media: readonly CommunityMediaView[];
   videoDescription?: string | null;
   body?: string;
+  verified?: boolean;
 };
 
 function outcomeKey(outcome: ShareOutcome) {
@@ -279,6 +280,7 @@ function sectionTitle(
 
 export function PostContent(props: PostContentProps) {
   const t = useTranslations('community');
+  const tAll = useTranslations();
   const { snapshot, sections } = props;
   return (
     <article className="flex flex-col gap-5" data-testid="community-post-content">
@@ -286,12 +288,28 @@ export function PostContent(props: PostContentProps) {
         <h1 className="break-words text-2xl font-semibold text-ink" dir="auto">
           <RichText text={props.title} className="text-2xl font-semibold text-ink" />
         </h1>
-        <div className="flex flex-wrap items-center gap-2">
-          <TrustBadge level="community" />
-          <span className="text-sm text-muted" data-testid="not-verified-label">
-            {t('post.notVerified')}
-          </span>
-        </div>
+        {props.verified ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <span data-testid="verified-badge">
+              <Badge
+                tone="success"
+                icon={<ShieldCheck className="h-3.5 w-3.5" />}
+              >
+                {tAll('moderation.verify.badge')}
+              </Badge>
+            </span>
+            <span className="text-xs text-muted" data-testid="verified-badge-help">
+              {tAll('moderation.verify.badgeHelp')}
+            </span>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2">
+            <TrustBadge level="community" />
+            <span className="text-sm text-muted" data-testid="not-verified-label">
+              {t('post.notVerified')}
+            </span>
+          </div>
+        )}
       </header>
 
       {sections.map((section) => {

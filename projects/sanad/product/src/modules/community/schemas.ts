@@ -1,9 +1,11 @@
 import { z } from 'zod';
 import {
   MAX_BIO_CHARS,
+  MAX_COMMENT_CHARS,
   MAX_DISPLAY_NAME_CHARS,
   MAX_POST_BODY_CHARS,
   MAX_POST_TITLE_CHARS,
+  MAX_VIDEO_DESCRIPTION_CHARS,
   MODERATION_OUTCOMES,
   REPORT_REASONS,
 } from './types';
@@ -99,6 +101,62 @@ export const reportContentBodySchema = z
 export const publishPostBodySchema = z
   .object({
     status: z.enum(MODERATION_OUTCOMES),
+    reason: z.string().trim().max(500).optional(),
+  })
+  .strict();
+
+const editShareSchema = z
+  .object({
+    description: z
+      .string()
+      .trim()
+      .max(MAX_POST_BODY_CHARS)
+      .nullable()
+      .optional(),
+    notes: z.string().trim().max(MAX_POST_BODY_CHARS).nullable().optional(),
+    steps: z
+      .array(
+        z
+          .object({
+            index: z.number().int().min(0).max(500),
+            note: z.string().trim().max(2000).nullable().optional(),
+          })
+          .strict(),
+      )
+      .max(100)
+      .optional(),
+    problems: z
+      .array(
+        z
+          .object({
+            index: z.number().int().min(0).max(500),
+            cause: z.string().trim().max(2000).nullable().optional(),
+            solution: z.string().trim().max(2000).nullable().optional(),
+          })
+          .strict(),
+      )
+      .max(100)
+      .optional(),
+  })
+  .strict();
+
+export const editPostBodySchema = z
+  .object({
+    title: z.string().trim().min(1).max(MAX_POST_TITLE_CHARS).optional(),
+    body: z.string().trim().max(MAX_POST_BODY_CHARS).optional(),
+    videoDescription: z
+      .string()
+      .trim()
+      .max(MAX_VIDEO_DESCRIPTION_CHARS)
+      .nullable()
+      .optional(),
+    share: editShareSchema.optional(),
+  })
+  .strict();
+
+export const editCommentBodySchema = z
+  .object({
+    body: z.string().trim().min(1).max(MAX_COMMENT_CHARS),
   })
   .strict();
 

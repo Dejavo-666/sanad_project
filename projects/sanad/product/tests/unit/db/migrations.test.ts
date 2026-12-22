@@ -38,6 +38,7 @@ describe('database migrations and seeding', () => {
         '0023_regional.sql',
         '0024_search.sql',
         '0025_community.sql',
+        '0026_moderation.sql',
         '0029_fix_library.sql',
         '0063_lesson_editor.sql',
         '0064_academy_full_reports.sql',

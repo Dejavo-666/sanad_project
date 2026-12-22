@@ -13,7 +13,8 @@ import {
 import { aiStatus, createAi, getAi, type Ai } from '@/server/ai';
 import { logEvent } from '@/server/log';
 import { getUploadThumbUrl, getUploadUrl } from '@/modules/uploads/types';
-import { formatUserHistoryPrompt } from './prompts';
+import { verifiedCommunitySimilarProvider } from '@/modules/community/similar-provider';
+import { formatUserHistoryPrompt, formatVerifiedCommunityPrompt } from './prompts';
 import {
   RECORDS_SEARCH_PURPOSE,
   type PhotoRole,
@@ -39,8 +40,8 @@ export const SIMILARITY_WEIGHTS = {
 export const SIMILAR_THRESHOLD = 0.55;
 export const SIMILAR_MAX_RESULTS = 3;
 
-// Task 26 (approved community solutions) pushes provider functions here.
-export const similarProviders: SimilarProvider[] = [];
+// Task 26: verified community solutions are searched as their own source kind.
+export const similarProviders: SimilarProvider[] = [verifiedCommunitySimilarProvider];
 
 export type SimilarServiceOptions = {
   db?: Db;
@@ -1090,6 +1091,10 @@ function normalizeProviderMatches(
         : new Date(0).toISOString();
     const didNotWork =
       outcome === 'not_solved' || outcome === 'handed_to_professional';
+    const resolvedProviderKey =
+      typeof item.providerKey === 'string' && item.providerKey.trim().length > 0
+        ? item.providerKey.trim()
+        : providerKey;
     matches.push({
       source: 'community',
       id:
@@ -1097,11 +1102,11 @@ function normalizeProviderMatches(
           ? item.fixId
           : typeof item.id === 'string'
             ? item.id
-            : `${providerKey}-${indexOffset + index}`,
+            : `${resolvedProviderKey}-${indexOffset + index}`,
       recordId: null,
       projectId:
         typeof item.projectId === 'string' ? item.projectId : null,
-      providerKey,
+      providerKey: resolvedProviderKey,
       fixId: typeof item.fixId === 'string' ? item.fixId : undefined,
       title,
       fault,
@@ -1372,7 +1377,7 @@ export async function getUserHistoryPrompt(
   options?: SimilarServiceOptions | Db,
 ): Promise<string> {
   const opts = normalizeSimilarOptions(options);
-  const matches = await getUserHistoryMatches(userId, query, {
+  const result = await findSimilar(userId, query, {
     ...opts,
     skipEmbedding: true,
   });
@@ -1388,9 +1393,13 @@ export async function getUserHistoryPrompt(
   } catch {
     locale = 'en';
   }
-  return formatUserHistoryPrompt(matches, locale);
+  return [
+    formatUserHistoryPrompt(result.own, locale),
+    '',
+    formatVerifiedCommunityPrompt(result.community, locale),
+  ].join('\n');
 }
 
-export { formatUserHistoryPrompt };
+export { formatUserHistoryPrompt, formatVerifiedCommunityPrompt };
 
 export type SimilarOutcome = RecordOutcome;

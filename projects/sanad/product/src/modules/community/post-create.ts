@@ -11,6 +11,7 @@ import {
 } from '@/db/schema';
 import { AppError, isAppError } from '@/lib/errors';
 import { deleteUpload } from '@/modules/uploads/service';
+import { assertNotSuspended, assertRulesAccepted } from '@/modules/moderation/db';
 import { getStorage, type Storage } from '@/server/storage';
 import { logEvent } from '@/server/log';
 import { rateLimit } from '@/server/rate-limit';
@@ -93,7 +94,9 @@ export async function createPost(
   const now = opts.now ?? new Date();
   const input = rawInput;
 
-  await requireCommunityProfile(userId, { db });
+  const profile = await requireCommunityProfile(userId, { db });
+  await assertNotSuspended(db, userId, now);
+  assertRulesAccepted(profile);
 
   const kind = input.kind as PostKind;
   if (!['project', 'video', 'tip', 'progress'].includes(kind)) {

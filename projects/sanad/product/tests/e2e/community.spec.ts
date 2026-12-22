@@ -42,7 +42,8 @@ function fixtureTexts(locale: 'en' | 'ar') {
   if (locale === 'ar') {
     return {
       title: 'استبدال خرطوشة خلاط المطبخ المسرّب',
-      goal: 'الجهة الساخنة تنقّط حتى وهي مغلقة، وأريد تغيير الخرطوشة بنفسي.',
+      goal:
+        'الجهة الساخنة تنقّط حتى وهي مغلقة، وأريد تغيير الخرطوشة بنفسي. أطفأت سخان الماء قبل البدء.',
       comment: 'ما مقاس الخرطوشة التي احتجتها، 35 أم 40 مم؟',
       notes: 'أُغلقت الوصلة ولا يوجد تسريب بعد عشر دقائق.',
       ranaDisplay: 'رنا للإصلاح',
@@ -53,7 +54,8 @@ function fixtureTexts(locale: 'en' | 'ar') {
   }
   return {
     title: 'Replaced the leaking kitchen mixer cartridge',
-    goal: 'The hot side drips even when closed; I want to change the cartridge myself.',
+    goal:
+      'The hot side drips even when closed; I want to change the cartridge myself. I turned off the water heater before starting.',
     comment: 'Which cartridge size did you need, 35 or 40 mm?',
     notes: 'Closed the fitting and no leak after ten minutes.',
     ranaDisplay: 'Rana Fixes',
@@ -207,6 +209,9 @@ for (const locale of ['en', 'ar'] as const) {
         .locator('input[name="visibility"][value="everyone"]')
         .locator('xpath=ancestor::label')
         .click();
+      await profileForm.getByTestId('profile-save-button').click();
+      const rulesPrompt = ranaPage.getByTestId('rules-prompt');
+      await expect(rulesPrompt).toBeVisible();
       const createPostResponse = ranaPage.waitForResponse(
         (response) =>
           response.url().includes('/api/community/posts') &&
@@ -214,7 +219,7 @@ for (const locale of ['en', 'ar'] as const) {
           response.request().method() === 'POST' &&
           response.status() === 201,
       );
-      await profileForm.getByTestId('profile-save-button').click();
+      await rulesPrompt.getByTestId('rules-accept-button').click();
       const created = (await (await createPostResponse).json()) as {
         post: { id: string };
       };
@@ -289,13 +294,16 @@ for (const locale of ['en', 'ar'] as const) {
         .locator('input[name="visibility"][value="everyone"]')
         .locator('xpath=ancestor::label')
         .click();
+      await omarProfileForm.getByTestId('profile-save-button').click();
+      const omarRulesPrompt = omarPage.getByTestId('rules-prompt');
+      await expect(omarRulesPrompt).toBeVisible();
       const commentResponse = omarPage.waitForResponse(
         (response) =>
           response.url().includes(`/api/community/posts/${postId}/comments`) &&
           response.request().method() === 'POST' &&
           response.status() === 201,
       );
-      await omarProfileForm.getByTestId('profile-save-button').click();
+      await omarRulesPrompt.getByTestId('rules-accept-button').click();
       expect((await commentResponse).status()).toBe(201);
       await expect(omarPage.getByTestId('comments-list')).toContainText(
         texts.comment,

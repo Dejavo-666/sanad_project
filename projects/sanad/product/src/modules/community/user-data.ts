@@ -13,6 +13,9 @@ import {
 import { registerUserData } from '@/modules/accounts/export-registry';
 import { deleteRateLimitKeys } from '@/server/rate-limit';
 import {
+  MODERATION_EDIT_RATE_LIMIT_KEY_PREFIX,
+} from '@/modules/moderation/types';
+import {
   COMMENT_RATE_LIMIT_KEY_PREFIX,
   POST_RATE_LIMIT_KEY_PREFIX,
 } from './types';
@@ -122,6 +125,7 @@ async function deleteCommunityUserFiles(
     [
       `${POST_RATE_LIMIT_KEY_PREFIX}${userId}`,
       `${COMMENT_RATE_LIMIT_KEY_PREFIX}${userId}`,
+      `${MODERATION_EDIT_RATE_LIMIT_KEY_PREFIX}${userId}`,
     ],
     db,
   );

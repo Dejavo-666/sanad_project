@@ -12,6 +12,7 @@ import {
 import { user } from './accounts';
 import { projects } from './projects';
 import { categories, uploads } from './shared';
+import type { ModerationReasonData } from './moderation';
 import type { LocaleCode, TrustLevel } from './types';
 
 export type ProfileVisibility = 'everyone' | 'followers' | 'nobody';
@@ -28,6 +29,11 @@ export const communityProfiles = pgTable('community_profiles', {
     .notNull()
     .default('everyone'),
   seenAt: timestamp('seen_at', { withTimezone: true }),
+  sharingSuspendedUntil: timestamp('sharing_suspended_until', {
+    withTimezone: true,
+  }),
+  rulesAcceptedAt: timestamp('rules_accepted_at', { withTimezone: true }),
+  rulesVersion: integer('rules_version'),
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),
@@ -77,6 +83,15 @@ export const posts = pgTable(
     status: text('status').$type<PostStatus>().notNull().default('pending'),
     trust: text('trust').$type<TrustLevel>().notNull().default('community'),
     publishedAt: timestamp('published_at', { withTimezone: true }),
+    version: integer('version').notNull().default(1),
+    heldAt: timestamp('held_at', { withTimezone: true }),
+    moderationReason: jsonb('moderation_reason').$type<ModerationReasonData | null>(),
+    reviewRequestedAt: timestamp('review_requested_at', { withTimezone: true }),
+    verifiedAt: timestamp('verified_at', { withTimezone: true }),
+    verifiedBy: text('verified_by').references(() => user.id, {
+      onDelete: 'set null',
+    }),
+    verifiedHash: text('verified_hash'),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -90,6 +105,7 @@ export const posts = pgTable(
     index('posts_parent_post_id_idx').on(t.parentPostId),
     index('posts_category_slug_idx').on(t.categorySlug),
     index('posts_status_published_at_idx').on(t.status, t.publishedAt.desc()),
+    index('posts_held_at_idx').on(t.heldAt),
   ],
 );
 
@@ -114,6 +130,9 @@ export const comments = pgTable(
       .$type<CommentStatus>()
       .notNull()
       .default('published'),
+    version: integer('version').notNull().default(1),
+    moderationReason: jsonb('moderation_reason').$type<ModerationReasonData | null>(),
+    reviewRequestedAt: timestamp('review_requested_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -229,31 +248,15 @@ export const reports = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (t) => [index('reports_reporter_id_idx').on(t.reporterId)],
-);
-
-export type ModerationSource = 'ai' | 'human';
-
-export type ModerationDecisionKind = 'approve' | 'limit' | 'reject' | 'remove';
-
-export const moderationDecisions = pgTable(
-  'moderation_decisions',
-  {
-    id: text('id').primaryKey(),
-    target: text('target').notNull(),
-    source: text('source').$type<ModerationSource>().notNull(),
-    decision: text('decision')
-      .$type<ModerationDecisionKind>()
-      .notNull(),
-    reasons: jsonb('reasons').$type<string[]>().notNull().default([]),
-    reviewerId: text('reviewer_id').references(() => user.id, {
-      onDelete: 'set null',
-    }),
-    createdAt: timestamp('created_at', { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-  },
-  (t) => [index('moderation_decisions_reviewer_id_idx').on(t.reviewerId)],
+  (t) => [
+    index('reports_reporter_id_idx').on(t.reporterId),
+    uniqueIndex('reports_reporter_target_uidx').on(
+      t.reporterId,
+      t.targetType,
+      t.targetId,
+    ),
+    index('reports_target_idx').on(t.targetType, t.targetId),
+  ],
 );
 
 export type CommunityMediaRole = 'before' | 'after' | 'video' | 'poster';

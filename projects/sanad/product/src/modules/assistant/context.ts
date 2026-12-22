@@ -50,6 +50,9 @@ import type {
 import { getRisk } from '@/modules/safety/service';
 import { maxRiskLevel } from '@/modules/safety/types';
 import type { RiskAssessment } from '@/modules/safety/types';
+import { findVerifiedCommunitySolutions } from '@/modules/community/similar-provider';
+import { VERIFIED_COMMUNITY_PROMPT_HEADER } from '@/modules/records/prompts';
+import type { SimilarProviderResult } from '@/modules/records/types';
 import { toUploadDto, toAiParts } from '@/modules/uploads/service';
 import type { Upload } from '@/modules/uploads/types';
 import { logEvent } from '@/server/log';
@@ -151,6 +154,7 @@ export type AssistantContext = {
   summary: string | null;
   recentMessages: AssistantMessageView[];
   passages: Passage[];
+  verifiedCommunity: SimilarProviderResult[];
   photos: AssistantContextPhotos;
   imageUploadIds: string[];
   allowedNumbers: AllowedNumber[];
@@ -855,6 +859,42 @@ export async function loadAssistantContext(
     farmDesignRow?.result ?? null,
   );
 
+  let verifiedCommunity: SimilarProviderResult[] = [];
+  try {
+    const communityQueryText = [
+      project.title,
+      project.goal ?? '',
+      question,
+      step?.title ?? '',
+    ]
+      .filter((part) => part.trim().length > 0)
+      .join('\n')
+      .slice(0, 5000);
+    if (communityQueryText.trim().length > 0) {
+      verifiedCommunity = await findVerifiedCommunitySolutions(
+        userId,
+        {
+          text: communityQueryText,
+          product: product
+            ? {
+                itemType: product.itemType,
+                manufacturer: product.manufacturer,
+                model: product.model,
+              }
+            : null,
+          categorySlug: project.categorySlug,
+        },
+        { db, limit: 3 },
+      );
+    }
+  } catch (error) {
+    logEvent('warn', 'assistant.verified_community_failed', {
+      projectId,
+      reason: error instanceof Error ? error.name : 'unknown',
+    });
+    verifiedCommunity = [];
+  }
+
   const context: AssistantContext = {
     projectId: project.id,
     projectTitle: project.title,
@@ -885,6 +925,7 @@ export async function loadAssistantContext(
     summary,
     recentMessages,
     passages,
+    verifiedCommunity,
     photos: {
       newUploadIds: newImageIds,
       earlierStepPhotoId,
@@ -1230,6 +1271,34 @@ export function renderAssistantContextText(context: AssistantContext): string {
       : []),
   ];
   push('11. Photos', clipText(photoLines.join('\n'), 1_500));
+
+  push(
+    `12. ${VERIFIED_COMMUNITY_PROMPT_HEADER}`,
+    clipText(
+      context.verifiedCommunity.length > 0
+        ? context.verifiedCommunity
+            .map((solution, index) =>
+              [
+                `[Solution ${index + 1}] id=${solution.id ?? '-'}`,
+                `title: ${solution.title ?? ''}`,
+                `problem: ${solution.fault ?? ''}`,
+                `cause: ${solution.cause ?? ''}`,
+                `solution: ${solution.solution ?? ''}`,
+                solution.parts && solution.parts.length > 0
+                  ? `parts: ${solution.parts.map((part) => [part.name, part.spec].filter(Boolean).join(' — ')).join('; ')}`
+                  : '',
+                solution.tools && solution.tools.length > 0
+                  ? `tools: ${solution.tools.map((tool) => [tool.name, tool.size].filter(Boolean).join(' — ')).join('; ')}`
+                  : '',
+              ]
+                .filter((line) => line.length > 0)
+                .join('\n'),
+            )
+            .join('\n\n')
+        : '(none)',
+      6_000,
+    ),
+  );
 
   const text = sections.join('\n\n');
   return clipText(text, ASSISTANT_MAX_CONTEXT_CHARS);

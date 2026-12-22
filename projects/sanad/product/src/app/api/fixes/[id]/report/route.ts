@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { AppError } from '@/lib/errors';
 import { reportFix } from '@/modules/fixes/service';
+import { afterReport } from '@/modules/moderation/service';
 import { apiRoute } from '@/server/http';
 
 export const dynamic = 'force-dynamic';
@@ -23,6 +24,7 @@ export const POST = apiRoute(
       throw new AppError('not_found', 404);
     }
     const report = await reportFix(user.id, id, body ?? {});
+    await afterReport('fix', report.targetId, user.id);
     return NextResponse.json({ report }, { status: 201 });
   },
 );

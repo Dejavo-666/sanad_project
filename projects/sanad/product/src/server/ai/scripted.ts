@@ -165,6 +165,35 @@ function readGuideFixtureForInput(
   return { found: false };
 }
 
+function readModerationFixtureForInput(
+  input: ScriptInput,
+  purpose: string,
+): { found: boolean; value?: unknown } {
+  if (purpose !== 'moderation.check' || input.kind !== 'generate' || !input.parts) {
+    return { found: false };
+  }
+  const text = input.parts
+    .filter((part) => part.kind === 'text')
+    .map((part) => (part.kind === 'text' ? part.text : ''))
+    .join('\n')
+    .normalize('NFKC')
+    .toLowerCase();
+  const cases = readFixtureForPurpose('moderation.cases');
+  if (cases.found && Array.isArray(cases.value)) {
+    for (const entry of cases.value) {
+      if (
+        isRecord(entry) &&
+        typeof entry.contains === 'string' &&
+        entry.contains.length > 0 &&
+        text.includes(entry.contains.normalize('NFKC').toLowerCase())
+      ) {
+        return { found: true, value: entry.result };
+      }
+    }
+  }
+  return readFixtureForPurpose('moderation.check');
+}
+
 function statusForErrorCode(code: ErrorCode): number {
   switch (code) {
     case 'bad_request':
@@ -592,6 +621,10 @@ async function resolveScriptValue(
   );
   if (translateFixture.found) {
     return translateFixture;
+  }
+  const moderationFixture = readModerationFixtureForInput(input, purpose);
+  if (moderationFixture.found) {
+    return moderationFixture;
   }
   const fromFixture = readFixtureForPurpose(purpose);
   if (fromFixture.found) {

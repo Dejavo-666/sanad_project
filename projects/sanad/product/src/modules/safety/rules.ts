@@ -61,7 +61,7 @@ export function normalizeSafetyText(input: string): string {
   let text = mapDigits(input.normalize('NFKC').toLowerCase());
   text = text
     .replace(ARABIC_DIACRITICS_RE, '')
-    .replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, '')
+    .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff\u061c]/g, '')
     .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
     .replace(/\u0649/g, '\u064a')
     .replace(/\u0629/g, '\u0647')

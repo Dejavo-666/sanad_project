@@ -346,6 +346,23 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
       await db.insert(schema.bookmarks).values({ id: crypto.randomUUID(), userId, targetType: 'post', targetId: communityPostId });
       await rateLimit(`community-post:${userId}`, 10, 86400, { db });
       await rateLimit(`community-comment:${userId}`, 60, 86400, { db });
+      await rateLimit(`community-edit:${userId}`, 20, 86400, { db });
+      await db.insert(schema.moderationNotices).values({
+        id: crypto.randomUUID(),
+        userId,
+        kind: 'warning',
+        reason: 'Test warning notice.',
+      });
+      await db.insert(schema.moderationCases).values({
+        id: crypto.randomUUID(),
+        targetType: 'post',
+        targetId: 'deleted-user-case',
+        version: 1,
+        authorId: userId,
+        status: 'waiting',
+        trigger: 'submitted',
+        quick: {},
+      });
 
       // Seed an expert conversation, message, expert/voice rate limits, and cached TTS file.
       const conversationId = crypto.randomUUID();

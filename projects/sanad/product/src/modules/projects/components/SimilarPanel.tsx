@@ -250,6 +250,10 @@ export function SimilarPanel({
 
   const renderMatch = (match: SimilarMatch) => {
     const matchKey = match.id;
+    const communityPostId =
+      match.source === 'community' && match.id.startsWith('post:')
+        ? match.id.slice('post:'.length)
+        : null;
     return (
       <Card
         key={`${match.source}-${matchKey}`}
@@ -347,6 +351,15 @@ export function SimilarPanel({
         ) : null}
 
         <div className="flex flex-wrap items-center gap-2">
+          {communityPostId ? (
+            <LinkButton
+              href={`/community/${communityPostId}`}
+              variant="secondary"
+              data-testid={`similar-open-post-${communityPostId}`}
+            >
+              {t('similar.open')}
+            </LinkButton>
+          ) : null}
           {match.projectId ? (
             <LinkButton
               href={`/projects/${match.projectId}`}

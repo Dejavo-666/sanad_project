@@ -2,10 +2,11 @@ import { BookOpen, History, Pencil } from 'lucide-react';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { EmptyState, LinkButton, PageHeader } from '@/components/ui';
+import { EmptyState, LinkButton, Notice, PageHeader } from '@/components/ui';
 import { routing } from '@/i18n/routing';
 import { LessonReader } from '@/modules/academy/components/LessonReader';
 import { getLesson } from '@/modules/academy/service';
+import { isLessonHeld } from '@/modules/moderation/service';
 import { requirePageUser } from '@/server/auth';
 
 export const dynamic = 'force-dynamic';
@@ -24,16 +25,19 @@ export default async function AcademyLessonPage({ params }: LessonPageProps) {
   setRequestLocale(locale);
 
   const user = await requirePageUser({ locale });
-  const [t, tLevels, tEditor, lesson] = await Promise.all([
+  const [t, tLevels, tEditor, tModeration, lesson] = await Promise.all([
     getTranslations('academy.lesson'),
     getTranslations('academy.levels'),
     getTranslations('lessonEditor'),
+    getTranslations('moderation'),
     getLesson(slug, locale, user.id),
   ]);
 
   if (!lesson) {
     notFound();
   }
+  const held = await isLessonHeld(lesson.id);
+  const canReview = user.role === 'reviewer' || user.role === 'admin';
 
   const levelKey = String(lesson.course.level) as '1' | '2' | '3' | '4';
   const eyebrow = `${lesson.category.name[locale]} · ${tLevels('label', { level: lesson.course.level })} — ${tLevels(levelKey)}`;
@@ -69,7 +73,15 @@ export default async function AcademyLessonPage({ params }: LessonPageProps) {
         }
       />
 
-      {lesson.hasContent && lesson.content ? (
+      {held ? (
+        <Notice tone="info" data-testid="held-lesson-notice">
+          {tModeration(
+            canReview ? 'heldNotice.lessonReviewer' : 'heldNotice.lesson',
+          )}
+        </Notice>
+      ) : null}
+
+      {held && !canReview ? null : lesson.hasContent && lesson.content ? (
         <LessonReader lesson={lesson} locale={locale} isAdmin={user.role === 'admin'} />
       ) : (
         <EmptyState
