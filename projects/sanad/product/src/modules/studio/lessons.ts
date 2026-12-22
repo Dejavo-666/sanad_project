@@ -36,6 +36,13 @@ export type AdminLessonRow = {
   updatedAt: string;
   reportCount: number;
   holdCaseId: string | null;
+  reports: Array<{
+    id: string;
+    reason: string;
+    details: string | null;
+    status: string;
+    createdAt: string;
+  }>;
   contents: AdminLessonContent[];
 };
 
@@ -132,8 +139,13 @@ export async function listAdminLessons(
     ids.length > 0
       ? db
           .select({
+            id: reports.id,
             targetId: reports.targetId,
-            count: sql<number>`count(distinct ${reports.reporterId})::int`,
+            reporterId: reports.reporterId,
+            reason: reports.reason,
+            details: reports.details,
+            status: reports.status,
+            createdAt: reports.createdAt,
           })
           .from(reports)
           .where(
@@ -143,7 +155,7 @@ export async function listAdminLessons(
               inArray(reports.status, ['open', 'reviewing']),
             ),
           )
-          .groupBy(reports.targetId)
+          .orderBy(desc(reports.createdAt))
       : Promise.resolve([]),
     ids.length > 0
       ? db
@@ -158,7 +170,32 @@ export async function listAdminLessons(
           )
       : Promise.resolve([]),
   ]);
-  const reportMap = new Map(reportRows.map((row) => [row.targetId, Number(row.count)]));
+  type TargetReports = {
+    reporters: Set<string>;
+    rows: Array<{
+      id: string;
+      reason: string;
+      details: string | null;
+      status: string;
+      createdAt: string;
+    }>;
+  };
+  const reportsByTarget = new Map<string, TargetReports>();
+  for (const row of reportRows) {
+    const entry: TargetReports = reportsByTarget.get(row.targetId) ?? {
+      reporters: new Set<string>(),
+      rows: [],
+    };
+    entry.reporters.add(row.reporterId);
+    entry.rows.push({
+      id: row.id,
+      reason: row.reason,
+      details: row.details,
+      status: row.status,
+      createdAt: row.createdAt.toISOString(),
+    });
+    reportsByTarget.set(row.targetId, entry);
+  }
   const holdMap = new Map(holdRows.map((row) => [row.targetId, row.id]));
   return {
     items: rows.map((row) => ({
@@ -168,8 +205,9 @@ export async function listAdminLessons(
       categorySlug: row.categorySlug,
       level: row.level,
       updatedAt: row.updatedAt.toISOString(),
-      reportCount: reportMap.get(row.id) ?? 0,
+      reportCount: reportsByTarget.get(row.id)?.reporters.size ?? 0,
       holdCaseId: holdMap.get(row.id) ?? null,
+      reports: reportsByTarget.get(row.id)?.rows ?? [],
       contents: contentsMap.get(row.id) ?? [],
     })),
     total: Number(totalRow?.total ?? 0),

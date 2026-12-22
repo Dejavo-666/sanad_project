@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/ui';
 import { routing } from '@/i18n/routing';
 import { AdminUsersClient } from '@/modules/admin/components/AdminUsersClient';
 import { listAdminUsers } from '@/modules/admin/users';
+import { loadPlanTexts } from '@/modules/plans/limits';
 import { requirePageUser } from '@/server/auth';
 
 export const dynamic = 'force-dynamic';
@@ -31,10 +32,14 @@ export default async function AdminUsersPage({ params, searchParams }: AdminUser
     getTranslations('admin'),
     listAdminUsers({ query: first(query.q) ?? '', page }),
   ]);
+  const planTexts = loadPlanTexts(locale);
+  const planNames = Object.fromEntries(
+    Object.entries(planTexts.plans).map(([id, value]) => [id, value.name]),
+  );
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
       <PageHeader title={t('users.title')} description={t('users.roleHelp')} />
-      <AdminUsersClient initial={initial} />
+      <AdminUsersClient initial={initial} planNames={planNames} />
     </div>
   );
 }

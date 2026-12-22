@@ -96,6 +96,7 @@ export default async function AdminContentPage({ params, searchParams }: Content
           page,
           categorySlug: category || undefined,
           reportedOnly,
+          status: status || undefined,
         })
       : null;
 
@@ -160,10 +161,12 @@ export default async function AdminContentPage({ params, searchParams }: Content
               {t('list.updated', { date: formatDate(lesson.updatedAt, pageLocale) })}
             </p>
             <LessonRowActions
+              canEdit={user.role === 'admin'}
               lesson={{
                 id: lesson.id,
                 slug: lesson.slug,
                 holdCaseId: lesson.holdCaseId,
+                reports: lesson.reports,
                 contents: lesson.contents.map((content) => ({
                   id: content.id,
                   locale: content.locale,

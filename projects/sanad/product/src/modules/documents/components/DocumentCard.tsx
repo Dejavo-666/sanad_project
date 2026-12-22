@@ -14,6 +14,10 @@ import {
   type BadgeTone,
 } from '@/components/ui';
 import {
+  LimitNotice,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
+import {
   documentSourceToTrustLevel,
   MAX_DOCUMENT_PAGES,
   type DocumentStatus,
@@ -45,26 +49,47 @@ export function DocumentCard({
 }: DocumentCardProps) {
   const t = useTranslations('documents');
   const locale = useLocale();
-  const [maxDocuments, setMaxDocuments] = useState<number | null>(null);
+  const [documentsLimitError, setDocumentsLimitError] =
+    useState<LimitErrorInfo | null>(null);
 
   useEffect(() => {
-    if (document.errorCode !== 'document_limit_reached' || maxDocuments !== null) {
+    if (document.errorCode !== 'document_limit_reached' || documentsLimitError !== null) {
       return;
     }
     let active = true;
     void fetch('/api/plans', { headers: { 'x-locale': locale } })
       .then((response) => (response.ok ? response.json() : null))
-      .then((payload: { usage?: Array<{ metric: string; limit: number }> } | null) => {
-        const item = payload?.usage?.find((entry) => entry.metric === 'documents');
-        if (active && item) setMaxDocuments(item.limit);
-      })
+      .then(
+        (
+          payload:
+            | {
+                usage?: Array<{
+                  metric: string;
+                  limit: number;
+                  used: number;
+                  resetsAt: string | null;
+                }>;
+              }
+            | null,
+        ) => {
+          const item = payload?.usage?.find((entry) => entry.metric === 'documents');
+          if (active && item) {
+            setDocumentsLimitError({
+              metric: 'documents',
+              limit: item.limit,
+              used: item.used,
+              resetsAt: item.resetsAt ?? null,
+            });
+          }
+        },
+      )
       .catch((error: unknown) => {
         console.warn('[documents] max documents request failed', error);
       });
     return () => {
       active = false;
     };
-  }, [document.errorCode, locale, maxDocuments]);
+  }, [document.errorCode, locale, documentsLimitError]);
   const [busySuggestion, setBusySuggestion] = useState(false);
   const [unlinking, setUnlinking] = useState(false);
 
@@ -204,17 +229,19 @@ export function DocumentCard({
       </div>
 
       {document.status === 'failed' && document.errorCode ? (
-        <Notice tone="danger">
-          {document.errorCode === 'too_many_pages'
-            ? t('errors.too_many_pages', { maxPages: MAX_DOCUMENT_PAGES })
-            : document.errorCode === 'document_limit_reached'
-              ? t('errors.document_limit_reached', {
-                  maxDocuments: maxDocuments ?? '',
-                })
+        document.errorCode === 'document_limit_reached' ? (
+          documentsLimitError ? (
+            <LimitNotice {...documentsLimitError} />
+          ) : null
+        ) : (
+          <Notice tone="danger">
+            {document.errorCode === 'too_many_pages'
+              ? t('errors.too_many_pages', { maxPages: MAX_DOCUMENT_PAGES })
               : t.has(`errors.${document.errorCode}`)
                 ? t(`errors.${document.errorCode as 'internal'}`)
                 : t('errors.internal')}
-        </Notice>
+          </Notice>
+        )
       ) : null}
 
       {document.unreadablePages.length > 0 ? (

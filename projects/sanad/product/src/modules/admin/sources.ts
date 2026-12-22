@@ -69,38 +69,45 @@ export async function confirmDocumentSource(
   const db = options.db ?? (await getDb());
   const now = options.now ?? new Date();
   await verifyAdmin(db, actorId);
-  const [updated] = await db
-    .update(documents)
-    .set({ verifiedBy: actorId, updatedAt: now })
-    .where(
-      and(
-        eq(documents.id, documentId),
-        isNotNull(documents.sourceUrl),
-        isNull(documents.verifiedBy),
-      ),
-    )
-    .returning({
-      id: documents.id,
-      title: documents.title,
-      sourceUrl: documents.sourceUrl,
-    });
-  if (!updated) {
-    const [exists] = await db
-      .select({ id: documents.id, verifiedBy: documents.verifiedBy })
-      .from(documents)
-      .where(eq(documents.id, documentId))
-      .limit(1);
-    if (!exists) throw new AppError('not_found', 404);
-    throw new AppError('conflict', 409, { detail: 'already_verified' });
-  }
-  await audit(
-    {
-      actorId,
-      action: 'admin.document_source_confirmed',
-      target: `document:${updated.id}`,
-      data: { sourceUrl: updated.sourceUrl },
-    },
-    db,
-  );
-  return { id: updated.id, verifiedBy: actorId };
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    const [updated] = await txDb
+      .update(documents)
+      .set({ verifiedBy: actorId, updatedAt: now })
+      .where(
+        and(
+          eq(documents.id, documentId),
+          isNotNull(documents.sourceUrl),
+          isNull(documents.verifiedBy),
+        ),
+      )
+      .returning({
+        id: documents.id,
+        title: documents.title,
+        sourceUrl: documents.sourceUrl,
+      });
+    if (!updated) {
+      const [exists] = await txDb
+        .select({
+          id: documents.id,
+          sourceUrl: documents.sourceUrl,
+          verifiedBy: documents.verifiedBy,
+        })
+        .from(documents)
+        .where(eq(documents.id, documentId))
+        .limit(1);
+      if (!exists || !exists.sourceUrl) throw new AppError('not_found', 404);
+      throw new AppError('conflict', 409, { detail: 'already_verified' });
+    }
+    await audit(
+      {
+        actorId,
+        action: 'admin.document_source_confirmed',
+        target: `document:${updated.id}`,
+        data: { sourceUrl: updated.sourceUrl },
+      },
+      txDb,
+    );
+    return { id: updated.id, verifiedBy: actorId };
+  });
 }

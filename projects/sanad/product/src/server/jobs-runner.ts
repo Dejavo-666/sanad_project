@@ -47,6 +47,11 @@ export function startJobsRunner(): JobRunner {
     logEvent('info', 'job_runner.started');
   } else if (!store[GLOBAL_JOB_RUNNER_KEY].isRunning()) {
     store[GLOBAL_JOB_RUNNER_KEY].start();
+    void sweepFailedJobCharges().catch((error) => {
+      logEvent('error', 'plans.refund_sweep_failed', {
+        reason: error instanceof Error ? error.name : 'unknown',
+      });
+    });
     warmAiBudgetCache();
     logEvent('info', 'job_runner.started');
   }

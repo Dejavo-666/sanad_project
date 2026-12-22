@@ -117,6 +117,9 @@ export function AdminDomainsClient({ initial }: { initial: AdminDomainView[] }) 
                 <div className="flex min-w-0 flex-col">
                   <span dir="ltr" className="font-medium text-ink">{item.domain}</span>
                   <span className="text-sm text-muted">{item.manufacturer}</span>
+                  {item.note ? (
+                    <span className="text-xs text-muted" dir="auto">{item.note}</span>
+                  ) : null}
                   {item.addedAt ? (
                     <span className="text-xs text-muted">{formatDate(item.addedAt, locale)}</span>
                   ) : null}

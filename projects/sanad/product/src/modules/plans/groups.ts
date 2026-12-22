@@ -133,15 +133,14 @@ export async function createGroup(
   const id = crypto.randomUUID();
   return db.transaction(async (tx) => {
     const txDb = tx as unknown as Db;
-    const existing = await findOwnOrganization(ownerId, txDb);
-    if (existing) {
-      throw new AppError('conflict', 409, { detail: 'already_have_group' });
-    }
     const [inserted] = await txDb
       .insert(organizations)
       .values({ id, ownerId, name, createdAt: now, updatedAt: now })
+      .onConflictDoNothing({ target: organizations.ownerId })
       .returning({ id: organizations.id, name: organizations.name });
-    if (!inserted) throw new AppError('internal', 500);
+    if (!inserted) {
+      throw new AppError('conflict', 409, { detail: 'already_have_group' });
+    }
     return inserted;
   });
 }

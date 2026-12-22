@@ -219,7 +219,7 @@ export function normalizeStudioCreateInput(input: StudioCreateInput): {
     throw new AppError('bad_request', 400, { detail: 'objectives_range' });
   }
   if (ar.length !== en.length) {
-    ar = [...en];
+    throw new AppError('bad_request', 400, { detail: 'objectives_mismatch' });
   }
   const documentIds = Array.from(
     new Set((input.documentIds ?? input.documents ?? []).map((id) => id.trim()).filter(Boolean)),

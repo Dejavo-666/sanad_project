@@ -72,6 +72,7 @@ export function UsageCharts({ report, t }: { report: AiUsageReport; t: Translate
         <Card padding="md" className="flex flex-col gap-1">
           <p className="text-sm font-medium text-ink">{t('usage.projectsTitle')}</p>
           <p className="text-sm text-muted">
+            {t('usage.projectsTotal')}: {formatNumber(report.projects.total)} ·{' '}
             {t('usage.projectsRunning')}: {formatNumber(report.projects.running)} ·{' '}
             {t('usage.projectsFinished')}: {formatNumber(report.projects.finished)}
           </p>
@@ -151,7 +152,7 @@ export function UsageCharts({ report, t }: { report: AiUsageReport; t: Translate
 
       <Card padding="lg" className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold text-ink">{t('usage.outcomesTitle')}</h2>
-        <ul className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <li>
             {t('usage.outcomeSolved')}: <strong>{formatNumber(report.outcomes.solved)}</strong>
           </li>
@@ -160,6 +161,10 @@ export function UsageCharts({ report, t }: { report: AiUsageReport; t: Translate
           </li>
           <li>
             {t('usage.outcomeNotSolved')}: <strong>{formatNumber(report.outcomes.notSolved)}</strong>
+          </li>
+          <li>
+            {t('usage.outcomeHanded')}:{' '}
+            <strong>{formatNumber(report.outcomes.handedToProfessional)}</strong>
           </li>
         </ul>
       </Card>

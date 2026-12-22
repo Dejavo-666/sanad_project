@@ -1,7 +1,7 @@
 import 'server-only';
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
-import { fixLibrary, fixLibraryVersions, reports } from '@/db/schema';
+import { fixLibrary, fixLibraryVersions, moderationCases, reports } from '@/db/schema';
 import {
   normalizeFixAdminOptions,
   parseFixContent,
@@ -14,7 +14,10 @@ export * from './fixes-admin-base';
 export * from './fixes-checks';
 export * from './fixes-versions';
 
-function buildRow(row: typeof fixLibrary.$inferSelect): AdminFixRow {
+function buildRow(
+  row: typeof fixLibrary.$inferSelect,
+  openCaseId: string | null = null,
+): AdminFixRow {
   return {
     id: row.id,
     productType: row.productType,
@@ -30,7 +33,7 @@ function buildRow(row: typeof fixLibrary.$inferSelect): AdminFixRow {
     notSolved: row.notSolved,
     reportCount: 0,
     updatedAt: row.updatedAt.toISOString(),
-    openCaseId: null,
+    openCaseId,
   };
 }
 
@@ -73,9 +76,24 @@ export async function listAdminFixes(
     .orderBy(desc(fixLibrary.updatedAt), desc(fixLibrary.id))
     .limit(pageSize)
     .offset((page - 1) * pageSize);
+  const fixIds = rows.map((item) => item.row.id);
+  const openCases: Array<{ id: string; targetId: string }> =
+    fixIds.length > 0
+      ? await db
+          .select({ id: moderationCases.id, targetId: moderationCases.targetId })
+          .from(moderationCases)
+          .where(
+            and(
+              eq(moderationCases.targetType, 'fix'),
+              inArray(moderationCases.targetId, fixIds),
+              eq(moderationCases.status, 'waiting'),
+            ),
+          )
+      : [];
+  const openCaseMap = new Map(openCases.map((row) => [row.targetId, row.id]));
   return {
     items: rows.map((item) => ({
-      ...buildRow(item.row),
+      ...buildRow(item.row, openCaseMap.get(item.row.id) ?? null),
       reportCount: Number(item.reportCount ?? 0),
     })),
     total: Number(totalRow?.total ?? 0),
@@ -107,7 +125,7 @@ export async function getAdminFix(
     .where(eq(fixLibrary.id, fixId))
     .limit(1);
   if (!row) return null;
-  const [versionRows, reportRows, reportCount] = await Promise.all([
+  const [versionRows, reportRows, reportCount, openCases] = await Promise.all([
     db
       .select()
       .from(fixLibraryVersions)
@@ -134,10 +152,24 @@ export async function getAdminFix(
           inArray(reports.status, ['open', 'reviewing']),
         ),
       ),
+    db
+      .select({ id: moderationCases.id })
+      .from(moderationCases)
+      .where(
+        and(
+          eq(moderationCases.targetType, 'fix'),
+          eq(moderationCases.targetId, fixId),
+          eq(moderationCases.status, 'waiting'),
+        ),
+      )
+      .limit(1),
   ]);
   const content = parseFixContent(row.content);
   return {
-    fix: { ...buildRow(row), reportCount: Number(reportCount[0]?.count ?? 0) },
+    fix: {
+      ...buildRow(row, openCases[0]?.id ?? null),
+      reportCount: Number(reportCount[0]?.count ?? 0),
+    },
     content,
     versions: versionRows.map((v) => ({
       version: v.version,

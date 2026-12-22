@@ -133,7 +133,7 @@ export async function restoreSharedFix(
     old.content,
     `Restored version ${version}`,
     { ...options, db },
-    false,
+    true,
   );
 }
 

@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, desc, eq, inArray } from 'drizzle-orm';
+import { and, desc, eq, inArray, isNotNull } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import { documents, studioPieces, studioVersions } from '@/db/schema';
 import { lessonContentSchema, type LessonContentPublic } from '@/modules/academy/types';
@@ -49,7 +49,13 @@ export async function getPublishedPieceBySlug(
   const [piece] = await db
     .select()
     .from(studioPieces)
-    .where(and(eq(studioPieces.slug, slug), eq(studioPieces.status, 'published')))
+    .where(
+      and(
+        eq(studioPieces.slug, slug),
+        isNotNull(studioPieces.publishedVersion),
+        inArray(studioPieces.status, ['published', 'review', 'returned']),
+      ),
+    )
     .limit(1);
   if (!piece || piece.publishedVersion === null) return null;
   const [version] = await db
@@ -116,7 +122,8 @@ export async function listPublishedPiecesForCategory(
     .where(
       and(
         eq(studioPieces.categorySlug, categorySlug),
-        eq(studioPieces.status, 'published'),
+        isNotNull(studioPieces.publishedVersion),
+        inArray(studioPieces.status, ['published', 'review', 'returned']),
       ),
     )
     .orderBy(desc(studioPieces.publishedAt), desc(studioPieces.createdAt))

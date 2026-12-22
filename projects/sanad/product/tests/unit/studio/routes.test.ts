@@ -31,6 +31,7 @@ import * as overviewRoute from '@/app/api/admin/overview/route';
 import * as settingsRoute from '@/app/api/admin/settings/route';
 import * as usersRoute from '@/app/api/admin/users/route';
 import * as usageRoute from '@/app/api/admin/usage/route';
+import * as plansRoute from '@/app/api/admin/plans/route';
 import * as domainsRoute from '@/app/api/admin/domains/route';
 import * as sourcesRoute from '@/app/api/admin/sources/route';
 import * as regionalRoute from '@/app/api/admin/regional/route';
@@ -221,6 +222,7 @@ describe('admin API route permissions and privacy', () => {
       { name: 'settings', handler: settingsRoute.GET, adminOnly: true },
       { name: 'users', handler: usersRoute.GET, adminOnly: true },
       { name: 'usage', handler: usageRoute.GET, adminOnly: true },
+      { name: 'plans', handler: plansRoute.GET, adminOnly: true },
       { name: 'domains', handler: domainsRoute.GET, adminOnly: true },
       { name: 'sources', handler: sourcesRoute.GET, adminOnly: true },
       { name: 'regional', handler: regionalRoute.GET, adminOnly: true },

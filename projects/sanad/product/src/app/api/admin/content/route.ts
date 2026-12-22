@@ -38,15 +38,16 @@ export const GET = apiRoute(
           page: query.page,
           categorySlug: query.category,
           reportedOnly: query.reportedOnly === '1',
+          status: query.status,
         }),
       );
     }
-    const status = query.tab === 'review' ? 'review' : query.status;
     const result = await listStudioPieces({
       kind: query.kind,
       categorySlug: query.category,
-      status,
+      status: query.tab === 'review' ? undefined : query.status,
       reportedOnly: query.reportedOnly === '1',
+      includeOutdated: query.tab === 'review',
       page: query.page,
     });
     return NextResponse.json(result);

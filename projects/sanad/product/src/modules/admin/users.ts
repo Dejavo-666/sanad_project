@@ -226,29 +226,32 @@ export async function pauseSharingByAdmin(
     .where(eq(user.id, targetUserId))
     .limit(1);
   if (!targetUser) throw new AppError('not_found', 404);
-  const [before] = await db
-    .select({ sharingSuspendedUntil: communityProfiles.sharingSuspendedUntil })
-    .from(communityProfiles)
-    .where(eq(communityProfiles.userId, targetUserId))
-    .limit(1);
-  const until = await pauseUserSharing(db, actorId, targetUserId, days, { now });
-  await audit(
-    {
-      actorId,
-      action: 'admin.user_sharing_paused',
-      target: `user:${targetUserId}`,
-      data: {
-        days,
-        reason: trimmed,
-        oldUntil: before?.sharingSuspendedUntil
-          ? before.sharingSuspendedUntil.toISOString()
-          : null,
-        newUntil: until.toISOString(),
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    const [before] = await txDb
+      .select({ sharingSuspendedUntil: communityProfiles.sharingSuspendedUntil })
+      .from(communityProfiles)
+      .where(eq(communityProfiles.userId, targetUserId))
+      .limit(1);
+    const until = await pauseUserSharing(txDb, actorId, targetUserId, days, { now });
+    await audit(
+      {
+        actorId,
+        action: 'admin.user_sharing_paused',
+        target: `user:${targetUserId}`,
+        data: {
+          days,
+          reason: trimmed,
+          oldUntil: before?.sharingSuspendedUntil
+            ? before.sharingSuspendedUntil.toISOString()
+            : null,
+          newUntil: until.toISOString(),
+        },
       },
-    },
-    db,
-  );
-  return { id: targetUserId, until: until.toISOString(), days };
+      txDb,
+    );
+    return { id: targetUserId, until: until.toISOString(), days };
+  });
 }
 
 export async function resumeSharingByAdmin(
@@ -265,17 +268,20 @@ export async function resumeSharingByAdmin(
     .where(eq(user.id, targetUserId))
     .limit(1);
   if (!targetUser) throw new AppError('not_found', 404);
-  await resumeUserSharing(db, targetUserId, { now });
-  await audit(
-    {
-      actorId,
-      action: 'admin.user_sharing_resumed',
-      target: `user:${targetUserId}`,
-      data: { newUntil: null },
-    },
-    db,
-  );
-  return { id: targetUserId };
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    await resumeUserSharing(txDb, targetUserId, { now });
+    await audit(
+      {
+        actorId,
+        action: 'admin.user_sharing_resumed',
+        target: `user:${targetUserId}`,
+        data: { newUntil: null },
+      },
+      txDb,
+    );
+    return { id: targetUserId };
+  });
 }
 
 export async function adminUserExists(userId: string, db: Db): Promise<boolean> {

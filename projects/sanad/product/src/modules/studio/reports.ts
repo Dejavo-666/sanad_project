@@ -58,45 +58,52 @@ export async function reportStudioPiece(
       ? detailsRaw.trim().slice(0, 2000)
       : null;
   const reportId = crypto.randomUUID();
-  const [inserted] = await db
-    .insert(reports)
-    .values({
-      id: reportId,
-      reporterId: userId,
-      targetType: 'piece',
-      targetId: pieceId,
-      reason,
-      details,
-      status: 'open',
-      createdAt: now,
-      updatedAt: now,
-    })
-    .onConflictDoNothing({
-      target: [reports.reporterId, reports.targetType, reports.targetId],
-    })
-    .returning();
-  if (!inserted) {
-    throw new AppError('conflict', 409, { detail: 'already_reported' });
-  }
-  await db
-    .update(studioPieces)
-    .set({ status: 'hidden', updatedAt: now })
-    .where(
-      and(
-        eq(studioPieces.id, pieceId),
-        eq(studioPieces.status, 'published'),
-        sql`(select count(distinct r.reporter_id) from reports r where r.target_type = 'piece' and r.target_id = ${pieceId} and r.status in ('open', 'reviewing')) >= 3`,
-      ),
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    await txDb.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtextextended(${`studio-report:${pieceId}`}, 0))`,
     );
-  return {
-    id: inserted.id,
-    targetType: 'piece',
-    targetId: inserted.targetId,
-    reason: inserted.reason,
-    details: inserted.details,
-    status: 'open',
-    createdAt: inserted.createdAt.toISOString(),
-  };
+    const [inserted] = await txDb
+      .insert(reports)
+      .values({
+        id: reportId,
+        reporterId: userId,
+        targetType: 'piece',
+        targetId: pieceId,
+        reason,
+        details,
+        status: 'open',
+        createdAt: now,
+        updatedAt: now,
+      })
+      .onConflictDoNothing({
+        target: [reports.reporterId, reports.targetType, reports.targetId],
+      })
+      .returning();
+    if (!inserted) {
+      throw new AppError('conflict', 409, { detail: 'already_reported' });
+    }
+    await txDb
+      .update(studioPieces)
+      .set({ status: 'hidden', updatedAt: now })
+      .where(
+        and(
+          eq(studioPieces.id, pieceId),
+          sql`${studioPieces.status} in ('published', 'review', 'returned')`,
+          sql`${studioPieces.publishedVersion} is not null`,
+          sql`(select count(distinct r.reporter_id) from reports r where r.target_type = 'piece' and r.target_id = ${pieceId} and r.status in ('open', 'reviewing')) >= 3`,
+        ),
+      );
+    return {
+      id: inserted.id,
+      targetType: 'piece' as const,
+      targetId: inserted.targetId,
+      reason: inserted.reason,
+      details: inserted.details,
+      status: 'open' as const,
+      createdAt: inserted.createdAt.toISOString(),
+    };
+  });
 }
 
 export const reportPiece = reportStudioPiece;
@@ -118,30 +125,45 @@ export async function markStudioReportLookedAt(
   const [report] = await db
     .select()
     .from(reports)
-    .where(and(eq(reports.id, reportId), eq(reports.targetType, 'piece')))
+    .where(
+      and(
+        eq(reports.id, reportId),
+        inArray(reports.targetType, ['piece', 'lesson', 'fix']),
+      ),
+    )
     .limit(1);
   if (!report) throw new AppError('not_found', 404);
   return db.transaction(async (tx) => {
     const txDb = tx as unknown as Db;
+    await txDb.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtextextended(${`studio-report:${report.targetId}`}, 0))`,
+    );
     const [updated] = await txDb
       .update(reports)
       .set({ status: 'resolved', updatedAt: now })
-      .where(eq(reports.id, reportId))
+      .where(
+        and(
+          eq(reports.id, reportId),
+          inArray(reports.status, ['open', 'reviewing']),
+        ),
+      )
       .returning();
-    if (!updated) throw new AppError('internal', 500);
+    if (!updated) {
+      throw new AppError('conflict', 409, { detail: 'already_resolved' });
+    }
     const remaining = await txDb
       .select({ id: reports.id })
       .from(reports)
       .where(
         and(
-          eq(reports.targetType, 'piece'),
+          eq(reports.targetType, report.targetType),
           eq(reports.targetId, report.targetId),
           inArray(reports.status, ['open', 'reviewing']),
         ),
       )
       .limit(1);
     let restoredPiece = false;
-    if (remaining.length === 0) {
+    if (remaining.length === 0 && report.targetType === 'piece') {
       const [restored] = await txDb
         .update(studioPieces)
         .set({ status: 'published', updatedAt: now })
@@ -159,7 +181,7 @@ export async function markStudioReportLookedAt(
       {
         actorId: actor.id,
         action: 'studio.report_looked_at',
-        target: `piece:${report.targetId}`,
+        target: `${report.targetType}:${report.targetId}`,
         data: {
           reportId,
           oldStatus: report.status,

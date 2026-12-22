@@ -13,7 +13,7 @@ import {
 } from '@/db/schema';
 import { AppError } from '@/lib/errors';
 import { logEvent } from '@/server/log';
-import type { Storage } from '@/server/storage';
+import { getStorage, type Storage } from '@/server/storage';
 import { getEntitlements, getUserCountry, resolveDefaultDb } from './entitlements';
 import { periodFor, timeZoneForCountry } from './limits';
 import {
@@ -106,6 +106,23 @@ export async function liveUsed(
           total += (await opts.storage.get(doc.storageKey)).byteLength;
         } catch {
           logEvent('warn', 'plans.storage_size_unreadable', { userId });
+        }
+      }
+    } else if (webDocs.length > 0) {
+      let storage: Storage | null = null;
+      try {
+        storage = getStorage();
+      } catch {
+        logEvent('warn', 'plans.storage_unavailable', { userId });
+      }
+      if (storage) {
+        for (const doc of webDocs) {
+          if (!doc.storageKey) continue;
+          try {
+            total += (await storage.get(doc.storageKey)).byteLength;
+          } catch {
+            logEvent('warn', 'plans.storage_size_unreadable', { userId });
+          }
         }
       }
     }
@@ -241,7 +258,7 @@ export const refundFailedJobCharges = sweepFailedJobCharges;
 
 export async function getUsage(
   userId: string,
-  options?: { db?: Db; now?: Date },
+  options?: { db?: Db; now?: Date; storage?: Storage },
 ): Promise<UsageItem[]> {
   const db = options?.db ?? (await resolveDefaultDb());
   const now = options?.now ?? new Date();
@@ -253,7 +270,10 @@ export async function getUsage(
   for (const metric of USAGE_METRICS) {
     const limit = limitForMetric(entitlements, metric);
     if (metric === 'documents' || metric === 'storage' || metric === 'members') {
-      const used = await liveUsed(db, userId, metric, { now });
+      const used = await liveUsed(db, userId, metric, {
+        now,
+        ...(options?.storage ? { storage: options.storage } : {}),
+      });
       items.push({
         metric,
         used,

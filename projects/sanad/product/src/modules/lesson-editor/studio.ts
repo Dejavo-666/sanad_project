@@ -77,7 +77,10 @@ export async function createLessonForStudio(
   const now = new Date();
   const slugBase = slugify(input.title.en) || slugify(input.title.ar) || 'lesson';
   const slug = input.slug?.trim() || `studio-${slugBase}-${crypto.randomBytes(3).toString('hex')}`;
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+  if (
+    !slug.startsWith('studio-') ||
+    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+  ) {
     throw new AppError('bad_request', 400, { detail: 'invalid_slug' });
   }
   const trust: TrustLevel = input.trust ?? 'general_ai';

@@ -3,7 +3,7 @@ import { sql } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import { studioPieces, studioVersions, type StudioPiece } from '@/db/schema';
 import { AppError, isAppError } from '@/lib/errors';
-import { saveLessonDraft } from '@/modules/lesson-editor/service';
+import { createLessonForStudio, saveLessonDraft } from '@/modules/lesson-editor/service';
 import { logEvent } from '@/server/log';
 import { canPublishWithoutPerson } from './checks';
 import type { StudioBrief, StudioChecks, StudioContentPair } from './types';
@@ -123,6 +123,32 @@ export async function saveVersionAndFinish(input: {
         logEvent('warn', 'studio.replace_draft_failed', {
           pieceId: piece.id,
           slug: brief.replaceLessonSlug,
+          reason: isAppError(error) ? error.code : 'unknown',
+        });
+      }
+    } else if (outcome.published && piece.kind === 'lesson' && !brief.replaceLessonSlug) {
+      try {
+        await createLessonForStudio(
+          {
+            slug: piece.slug,
+            moduleSlug: brief.moduleSlug ?? undefined,
+            categorySlug: piece.categorySlug,
+            level: piece.level,
+            title: brief.title,
+            objectives: brief.objectives.en.map((text, index) => ({
+              en: text,
+              ar: brief.objectives.ar[index] ?? text,
+            })),
+            content,
+            actorId: piece.createdBy,
+            note: 'Published from the content studio',
+            trust: 'general_ai',
+          },
+          { db },
+        );
+      } catch (error) {
+        logEvent('warn', 'studio.auto_publish_lesson_sync_failed', {
+          pieceId: piece.id,
           reason: isAppError(error) ? error.code : 'unknown',
         });
       }

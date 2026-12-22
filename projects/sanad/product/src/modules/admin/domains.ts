@@ -163,32 +163,35 @@ export async function addManufacturerDomain(
   if (note.length < 3) {
     throw new AppError('bad_request', 400, { detail: 'note_required' });
   }
-  const [inserted] = await db
-    .insert(manufacturerDomains)
-    .values({
-      domain,
-      manufacturer,
-      note,
-      addedBy: actorId,
-      addedAt: now,
-      createdAt: now,
-    })
-    .onConflictDoNothing()
-    .returning({ domain: manufacturerDomains.domain });
-  if (!inserted) {
-    throw new AppError('conflict', 409, { detail: 'domain_exists' });
-  }
-  const refreshedDocuments = await refreshDocumentSourceTypes(db);
-  await audit(
-    {
-      actorId,
-      action: 'admin.domain_added',
-      target: `domain:${domain}`,
-      data: { manufacturer, note, refreshedDocuments },
-    },
-    db,
-  );
-  return { domain, manufacturer, refreshedDocuments };
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    const [inserted] = await txDb
+      .insert(manufacturerDomains)
+      .values({
+        domain,
+        manufacturer,
+        note,
+        addedBy: actorId,
+        addedAt: now,
+        createdAt: now,
+      })
+      .onConflictDoNothing()
+      .returning({ domain: manufacturerDomains.domain });
+    if (!inserted) {
+      throw new AppError('conflict', 409, { detail: 'domain_exists' });
+    }
+    const refreshedDocuments = await refreshDocumentSourceTypes(txDb);
+    await audit(
+      {
+        actorId,
+        action: 'admin.domain_added',
+        target: `domain:${domain}`,
+        data: { manufacturer, note, refreshedDocuments },
+      },
+      txDb,
+    );
+    return { domain, manufacturer, refreshedDocuments };
+  });
 }
 
 export async function removeManufacturerDomain(
@@ -199,20 +202,23 @@ export async function removeManufacturerDomain(
   const db = options.db ?? (await getDb());
   await verifyAdmin(db, actorId);
   const domain = normalizeManufacturerDomain(rawDomain);
-  const [deleted] = await db
-    .delete(manufacturerDomains)
-    .where(eq(manufacturerDomains.domain, domain))
-    .returning({ domain: manufacturerDomains.domain });
-  if (!deleted) throw new AppError('not_found', 404);
-  const refreshedDocuments = await refreshDocumentSourceTypes(db);
-  await audit(
-    {
-      actorId,
-      action: 'admin.domain_removed',
-      target: `domain:${deleted.domain}`,
-      data: { refreshedDocuments },
-    },
-    db,
-  );
-  return { domain: deleted.domain, refreshedDocuments };
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    const [deleted] = await txDb
+      .delete(manufacturerDomains)
+      .where(eq(manufacturerDomains.domain, domain))
+      .returning({ domain: manufacturerDomains.domain });
+    if (!deleted) throw new AppError('not_found', 404);
+    const refreshedDocuments = await refreshDocumentSourceTypes(txDb);
+    await audit(
+      {
+        actorId,
+        action: 'admin.domain_removed',
+        target: `domain:${deleted.domain}`,
+        data: { refreshedDocuments },
+      },
+      txDb,
+    );
+    return { domain: deleted.domain, refreshedDocuments };
+  });
 }

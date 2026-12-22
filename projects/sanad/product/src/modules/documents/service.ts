@@ -28,6 +28,7 @@ import {
 } from '@/modules/manual-search/types';
 import { deleteUpload } from '@/modules/uploads/service';
 import { assertWithinTotal, getUsage } from '@/modules/plans/service';
+import { getPlanLimits } from '@/modules/plans/limits';
 import { aiStatus, getAi, type Ai } from '@/server/ai';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
 import { logEvent } from '@/server/log';
@@ -62,7 +63,6 @@ import {
   MAX_DOCUMENT_PAGES,
   MAX_DOCUMENT_PUBLISHER_CHARS,
   MAX_DOCUMENT_TITLE_CHARS,
-  MAX_DOCUMENTS_FREE_PLAN,
   normalizeModelList,
   type DocumentDetailView,
   type DocumentErrorCode,
@@ -1717,7 +1717,7 @@ export function getLocalizedDocumentErrorMessage(
         String(
           typeof record.maxDocuments === 'number'
             ? record.maxDocuments
-            : MAX_DOCUMENTS_FREE_PLAN,
+            : getPlanLimits('free').documents_total,
         ),
       );
     default:

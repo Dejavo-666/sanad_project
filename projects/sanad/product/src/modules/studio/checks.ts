@@ -185,6 +185,7 @@ export function runStudioChecks(input: StudioCheckInput): StudioChecks {
     }
     const content = result.data;
     parsed[locale] = content;
+    const meta = { title: input.title[locale], objectives: input.objectives.map((objective) => objective[locale]) };
     const file = `studio.${input.kind}.${locale}`;
 
     if (input.kind === 'lesson') {
@@ -242,7 +243,7 @@ export function runStudioChecks(input: StudioCheckInput): StudioChecks {
 
     }
 
-    checkRawCodes(content, locale, issues);
+    checkRawCodes({ meta, content }, locale, issues);
     const evaluation = checkClaimsAndSafety(content, locale, allowed, issues);
     if (evaluation) {
       if (riskLevelRank(evaluation.level) > riskLevelRank(highestRisk)) {

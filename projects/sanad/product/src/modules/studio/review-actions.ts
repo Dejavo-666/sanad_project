@@ -55,6 +55,10 @@ export function parseActionArgs(args: readonly unknown[]): ParsedStudioAction {
       typeof args[cursor] === 'object' && args[cursor] !== null
         ? (args[cursor] as Record<string, unknown>)
         : {};
+    const parsedVersion = (extra as { version?: unknown }).version;
+    if (typeof parsedVersion === 'number' && Number.isFinite(parsedVersion)) {
+      version = parsedVersion;
+    }
     const options = normalizeOptions(args[cursor + 1] ?? extra);
     return {
       pieceId: first,

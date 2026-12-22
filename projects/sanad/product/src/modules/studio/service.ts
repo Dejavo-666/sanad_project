@@ -4,6 +4,7 @@ import { and, desc, eq, inArray } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import {
   categories,
+  courses,
   documents,
   lessons,
   reports,
@@ -130,6 +131,38 @@ export async function createStudioPieces(
     );
     if (documentIds.some((id) => !validDocs.has(id))) {
       throw new AppError('bad_request', 400, { detail: 'source_document_unavailable' });
+    }
+  }
+  const moduleSlugs = Array.from(
+    new Set(
+      normalized
+        .filter((item) => item.kind === 'lesson' && item.moduleSlug)
+        .map((item) => item.moduleSlug as string),
+    ),
+  );
+  if (moduleSlugs.length > 0) {
+    const moduleRows = await db
+      .select({ slug: courses.slug })
+      .from(courses)
+      .where(inArray(courses.slug, moduleSlugs));
+    if (moduleSlugs.some((slug) => !moduleRows.some((row) => row.slug === slug))) {
+      throw new AppError('bad_request', 400, { detail: 'module_not_found' });
+    }
+  }
+  const replaceSlugs = Array.from(
+    new Set(
+      normalized
+        .filter((item) => item.kind === 'lesson' && item.replaceLessonSlug)
+        .map((item) => item.replaceLessonSlug as string),
+    ),
+  );
+  if (replaceSlugs.length > 0) {
+    const lessonRows = await db
+      .select({ slug: lessons.slug })
+      .from(lessons)
+      .where(inArray(lessons.slug, replaceSlugs));
+    if (replaceSlugs.some((slug) => !lessonRows.some((row) => row.slug === slug))) {
+      throw new AppError('bad_request', 400, { detail: 'lesson_not_found' });
     }
   }
 

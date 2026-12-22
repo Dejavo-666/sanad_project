@@ -24,6 +24,7 @@ import {
   listMatchingOwnDocuments,
 } from '@/modules/manual-search/service';
 import { getConfirmedProduct } from '@/modules/identification/service';
+import { getPlanLimits } from '@/modules/plans/limits';
 import {
   registerManualSearchJobs,
   setManualSearchJobDepsForTests,
@@ -466,7 +467,8 @@ describe('manual search service, queries, storage, limits and fit', () => {
     expect(staleStart.jobId).toBeTruthy();
   });
 
-  it('limits searches to 5 a day per user and returns cached results without spending quota', async () => {
+  it('limits searches to the free plan daily amount per user and returns cached results without spending quota', async () => {
+    const limit = getPlanLimits('free').manual_searches_per_day;
     await confirmProduct(db, projectId);
     const ai = makeAi(db);
     const now = new Date('2026-12-15T10:00:00.000Z');
@@ -481,7 +483,7 @@ describe('manual search service, queries, storage, limits and fit', () => {
       };
     });
 
-    for (let i = 0; i < 5; i += 1) {
+    for (let i = 0; i < limit; i += 1) {
       const identificationId = crypto.randomUUID();
       const result = {
         itemType: 'Washing machine',

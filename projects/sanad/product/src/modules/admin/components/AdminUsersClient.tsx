@@ -15,7 +15,13 @@ function detailOf(data: unknown): string {
   return record?.error?.details?.detail ?? '';
 }
 
-export function AdminUsersClient({ initial }: { initial: AdminUsersPageView }) {
+export function AdminUsersClient({
+  initial,
+  planNames = {},
+}: {
+  initial: AdminUsersPageView;
+  planNames?: Partial<Record<string, string>>;
+}) {
   const locale = (useLocale() === 'ar' ? 'ar' : 'en') as LocaleCode;
   const t = useTranslations('admin');
   const tUi = useTranslations('ui');
@@ -221,7 +227,10 @@ export function AdminUsersClient({ initial }: { initial: AdminUsersPageView }) {
                               [row.id]: event.target.value,
                             }))
                           }
-                          options={PLAN_IDS.map((id) => ({ value: id, label: id }))}
+                          options={PLAN_IDS.map((id) => ({
+                            value: id,
+                            label: planNames[id] ?? id,
+                          }))}
                         />
                       </Field>
                       <Button

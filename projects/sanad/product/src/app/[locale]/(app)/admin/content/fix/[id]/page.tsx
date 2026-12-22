@@ -7,6 +7,7 @@ import { routing } from '@/i18n/routing';
 import { formatDate } from '@/modules/plans/components/format';
 import { FixActions } from '@/modules/studio/components/FixActions';
 import { FixEditForm } from '@/modules/studio/components/FixEditForm';
+import { StudioReportLookedAt } from '@/modules/studio/components/StudioReportLookedAt';
 import { VersionRestoreButton } from '@/modules/studio/components/VersionRestoreButton';
 import { getAdminFix } from '@/modules/studio/fixes-admin';
 import { requirePageUser } from '@/server/auth';
@@ -57,7 +58,15 @@ export default async function FixDetailPage({ params }: FixDetailPageProps) {
 
       <Card padding="lg" className="flex flex-col gap-3">
         <h2 className="text-base font-semibold text-ink">{t('review.preview')}</h2>
-        <FixActions fixId={fix.id} status={fix.status} />
+        {fix.openCaseId ? (
+          <div>
+            <LinkButton href="/moderation" variant="secondary" size="md">
+              {t('reports.openCase')}
+            </LinkButton>
+          </div>
+        ) : (
+          <FixActions fixId={fix.id} status={fix.status} />
+        )}
       </Card>
 
       <Card padding="lg" className="flex flex-col gap-2">
@@ -76,11 +85,17 @@ export default async function FixDetailPage({ params }: FixDetailPageProps) {
                   </span>
                 </div>
                 {report.details ? <p className="mt-1 text-ink">{report.details}</p> : null}
+                {!fix.openCaseId &&
+                (report.status === 'open' || report.status === 'reviewing') ? (
+                  <div className="mt-2">
+                    <StudioReportLookedAt pieceId={fix.id} reportId={report.id} />
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>
         )}
-        {fix.status === 'review' ? (
+        {fix.openCaseId ? (
           <div>
             <LinkButton href="/moderation" variant="secondary" size="md">
               {t('reports.openCase')}

@@ -41,10 +41,7 @@ for (const locale of ['en', 'ar'] as const) {
   test(`administrator creates, reviews, publishes and a user reads a lesson in ${locale}`, async ({
     browser,
   }, testInfo) => {
-    test.skip(
-      testInfo.project.name === 'tablet',
-      'The admin studio flow runs at phone and desktop sizes.',
-    );
+    test.skip(testInfo.project.name === 'tablet', 'The admin studio flow runs at phone and desktop sizes.'); // wf-ok: brief requires desktop and phone only
     test.setTimeout(300_000); // wf-ok: self-hosted studio lesson review browser journey
     const dataDir = makeTempDataDir();
     const contexts: BrowserContext[] = [];
@@ -360,10 +357,7 @@ for (const locale of ['en', 'ar'] as const) {
   test(`group owner invites, member joins and agrees, then leaves in ${locale}`, async ({
     browser,
   }, testInfo) => {
-    test.skip(
-      testInfo.project.name === 'tablet',
-      'The plans group flow runs at phone and desktop sizes.',
-    );
+    test.skip(testInfo.project.name === 'tablet', 'The plans group flow runs at phone and desktop sizes.'); // wf-ok: brief requires desktop and phone only
     test.setTimeout(300_000); // wf-ok: self-hosted group invite and consent browser journey
     const dataDir = makeTempDataDir();
     const contexts: BrowserContext[] = [];
