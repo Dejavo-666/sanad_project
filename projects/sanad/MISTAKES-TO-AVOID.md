@@ -20,7 +20,8 @@ MISTAKES-CHECK.md; a gate fails the round before the tester when it is missing, 
    optional field, a narrowed union). Run the typecheck on test files too. [05, 06, 10]
 4. **Text only in English, or Arabic slips.** Visible text hard-coded in a component, English-only error messages from
    a library, Arabic grammar slips, text without `dir="auto"` where the other language can appear. Every visible
-   string goes through the message files in both languages. [01, 03, 04, 08, 11, 13, 32]
+   string goes through the message files in both languages. Text written in a component now fails the checks (22
+   December 2026); Arabic wording and `dir` still need your eye. [01, 03, 04, 08, 11, 13, 32]
 
 5. **Fixing one spot of a problem that appears in many places.** Raw `{{fact}}` codes were fixed in one field per
    attempt and missed in tools, materials, print view and summary, three times; fixing the shared text helper solved
@@ -33,9 +34,12 @@ MISTAKES-CHECK.md; a gate fails the round before the tester when it is missing, 
 
 ## Arabic and unusual input
 7. Arabic matched as substrings or only in one form: check whole words, alef forms (أ إ آ ا), taa marbuta/haa,
-   yaa/alef maqsura, attached و/ب/ال and pronoun suffixes (ه، ها، هم), dual and plural forms. [10, 12, 13, 14, 59, 62]
+   yaa/alef maqsura, attached و/ب/ال and pronoun suffixes (ه، ها، هم), dual and plural forms. The checks now fail `\b` next to Arabic letters and a hand-written
+   `to_tsquery` (use `buildWordTsQuery`); the other forms still need your own tests. [10, 12, 13, 14, 26, 59, 62]
 8. Invisible or look-alike characters defeat checks: run NFKC, strip zero-width and bidi marks, harakat and tatweel
-   before testing text; fold Arabic-Indic and Persian digits. [10, 12, 14, 62]
+   before testing text; fold Arabic-Indic and Persian digits. The checks now run every new word filter
+   with hidden characters in its own words, and fail a pattern that strips only some of them (U+2060, U+061C and U+00AD
+   were missed). [10, 12, 14, 26, 62]
 9. Numbers and units: `25` inside `25.4`, a range dash read as minus (`10–12`), unit words in other spellings
    (`metres`, `N m`, `12v`, `كيلوفولت`). Match on token boundaries. [10, 13]
 
@@ -144,7 +148,7 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - Catching a failed AI call and treating it like a bad answer saves the original text as a "translation" and retries every field: when the call itself fails, retry the call once and then fail the job; retry per field only for answers that fail the checks. [23]
 - A dash with a space before it and none after it ("at -5°C") is a minus sign, not a range: a range rule that ignores spaces drops real minus signs. [23]
 - فدان (feddan, about 4,200 m²) is not an acre: write إيكر for acre in Arabic and never map one to the other. [23]
-- Arabic plural messages need two/few/many forms, not only one/other ("عنصران", "11 عنصراً"). [23]
+- Arabic plural messages need two/few/many forms, not only one/other ("عنصران", "11 عنصراً"). The checks now fail a count without them. [23]
 - A browser privacy check where the second person lacks the filter (country, city) passes without proving anything: give the second person the same filter so a leak would show. [23]
 - Every new per-user rate-limit key must be deleted in the module's user-data delete hook and checked in the every-table test. [23]
 - A wording change made by find-and-replace across a content file must be reread in every place it landed: it can split a phrase ("للوحة من الأمام مباشرة البيانات") or carry the wrong meaning into another item ("before and after cleaning" in a watering task). [21]
@@ -163,7 +167,7 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - A caption or label passed as a zoomable viewer's `overlay` is drawn on top of the picture and scales with it, so it hides part of the picture at every zoom. Put text beside the picture, never on it. [64]
 - A rule tested with an input that cannot exist in real data (a picture slot on a `warning` block, which has no picture) passes while the rule never fires. Build test content in the real shape and check the rule fires on the real lessons. [64]
 - Removing duplicates by a key that repeats across lessons or folders (a bare file name such as `steps-3-2.webp`) merges different items: include the lesson or full path in the key and in what people see. [64]
-- One screen that formats some numbers with `Intl.NumberFormat('ar-JO')` and passes others raw to next-intl shows Arabic-Indic and Latin digits side by side; format all numbers on a page the same way. [64]
+- One screen that formats some numbers with `Intl.NumberFormat('ar-JO')` and passes others raw to next-intl shows Arabic-Indic and Latin digits side by side; format all numbers on a page the same way. The checks now fail `ar-JO` and other locales with Arabic-Indic digits: use `ar`. [64, 26]
 - A SQL prefilter added beside JS matching must normalise the same way in SQL (Arabic-Indic digits, alef forms, case), or it drops rows the JS check would accept: `regexp_replace(lower(text), '[^a-z0-9]', '')` deleted ٢٨٢٨١ instead of folding it. Use the shared SQL normaliser and test with Arabic-Indic digits. [24]
 - Never build one sentence from two translated fragments joined in a component ("We understood: X" + ", codes: " + codes); use one message with placeholders or rich tags so each language keeps its own word order. [24]
 - A test that counts content (modules, practicals) with a fixed number breaks as soon as a new syllabus file adds level 1-2 modules: count from the syllabus files and check that each module has what it needs. [34]

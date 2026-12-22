@@ -81,6 +81,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | practicals-all-fields | 1 | 1,800,000 | 25,000 | 0.00 | 7.70 | 15 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | quality-rules-briefs-22-24 | 1 | 1,100,000 | 15,000 | 0.00 | 4.70 | 12 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | quiz-balance-check | 1 | 2,500,000 | 30,000 | 0.00 | 10.60 | 50 | 0 | 0 | 0 | 0 | 0 | Duet credit |
+| repeat-checks | 1 | 2,600,000 | 50,000 | 0.00 | 3.86 | 20 | 0 | 0 | 0 | 0 | 0 | Claude plan (Project Sanad thread) |
 
 ## Every run
 
@@ -504,3 +505,4 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | practicals-all-fields | 1 |  | Opus helper (practice tasks in every field and in lesson briefs 41-57, owner's ask) | claude-opus-5-5 | 2026-12-21 19:01 UTC | ~15 |  |  | ~1800000 | ~25000 |  | Duet credit | ~7.70 | merged to main; queue 0 min (started 13 s after the owner's ask); typecheck, lint on changed files, 299 academy and skills unit tests passed; agent quick check lessons electrical passed; no GitHub full checks (tests, one schema line and briefs only) |
 | quality-rules-briefs-22-24 | 1 |  | Opus helper (3 quality rules: checklist, mistakes list, briefs 22 and 24) | claude-opus-5-5 | 2026-12-20 07:40 UTC (logged) | ~12 |  |  | ~1100000 | ~15000 |  | Duet credit | ~4.70 | rules and 7 checked links added to main |
 | quiz-balance-check | 1 |  | Opus helper (automatic quiz balance check, owner's ask) | claude-opus-5-5 | 2026-12-20 15:51 UTC | ~50 |  |  | ~2500000 | ~30000 |  | Duet credit | ~10.60 | merged to main; queue 0 min (started 8 s after the owner's ask); GitHub full checks incl. all browser tests passed, run 50649009580 (queue 0.4 min, 19.4 min running) |
+| repeat-checks | 0 |  | workflow change (automatic checks for repeated mistakes, owner's ask) | claude-opus-5-6 | 2026-12-22 05:40 UTC (logged) | ~20 |  |  | ~2600000 | ~50000 |  | Claude plan (Project Sanad thread) | ~3.86 | on main; estimate (steps x conversation size, no usage data in this session); self-test 137 passed |

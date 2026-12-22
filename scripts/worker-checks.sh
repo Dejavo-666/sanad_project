@@ -5,7 +5,7 @@
 #       makes the user "wfcheck" and the command "wf-check" the worker may type. Needs sudo (GitHub machines have it).
 #   worker-checks.sh run [test file...]
 #       what "wf-check" does: copies the product folder as it is now and runs the same checks as the checks job
-#       (install, typecheck, lint, lint warnings compared with main, test, build) as the user "wfcheck", then prints the result. With test files, named
+#       (install, typecheck, lint, lint warnings and repeated mistakes compared with main, test, build) as the user "wfcheck", then prints the result. With test files, named
 #       after it or listed in .handoff/QUICK-TESTS.txt (a fix attempt, the owner's rule of 17 December 2026; the model
 #       may type only "wf-check", so it lists them in that file): typecheck, lint and only those tests, no build.
 #       The libraries are installed again only when package-lock.json changed since the last run.

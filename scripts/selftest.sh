@@ -263,6 +263,47 @@ rm "$lw/p/src/new.ts"; mv "$lw/p/node_modules" "$lw/nm"
 ok "lint warnings: no ESLint installed is a note, not a pass (exit 2)" 'lwrun; [ $? = 2 ] && grep -q "^note: ESLint is not installed" "$lw/out"'
 mv "$lw/nm" "$lw/p/node_modules"
 
+# Repeated mistakes compared with main (the owner's rule, 22 December 2026). Needs TypeScript and the message parser, so
+# the real scan runs when a product here has its libraries; the wiring is tested with a stand-in either way.
+rp="$T/.wt/repeats"; mkdir -p "$rp/main/src/modules/x" "$rp/main/messages/ar"
+echo '{}' > "$rp/main/package.json"; printf 'export const OLD = /[\\u200b-\\u200f]/g;\n' > "$rp/main/src/modules/x/old.ts"
+cp -r "$rp/main" "$rp/p"
+reps() { node scripts/repeat-checks.mjs check "$rp/p" "$rp/main" > "$rp/out" 2>&1; }
+ok "repeats: no libraries is a note, not a pass (exit 2)" 'reps; [ $? = 2 ] && grep -q "^note: " "$rp/out"'
+lib="${WF_SELFTEST_MODULES:-$SRC/projects/sanad/product/node_modules}"
+if [ -d "$lib/typescript" ] && [ -d "$lib/@formatjs/icu-messageformat-parser" ]; then
+  ln -s "$lib" "$rp/p/node_modules"
+  ok "repeats: what main already has does not count" 'reps && grep -q "^repeated mistakes: 0 found" "$rp/out"'
+  mv "$rp/p/src/modules/x/old.ts" "$rp/p/src/modules/x/moved.ts"
+  ok "repeats: old code moved to another file does not count" 'reps'
+  cat > "$rp/p/src/modules/x/bad.tsx" <<'M'
+export const STRIP = /[\u200b-\u200f\ufeff]/g;
+export const WORD = /\b(?:foo|ري)\b/;
+export const q = sql`plainto_tsquery('simple', ${x})`;
+export const n = new Intl.NumberFormat('ar-JO');
+export const V = () => <p title="Close it">{t('a')} Hello there</p>;
+M
+  printf '{\n  "c": "{n, plural, one {# جزء} other {# جزء}}",\n  "d": "٢٥ نيوتن"\n}\n' > "$rp/p/messages/ar/x.json"
+  no "repeats: new ones fail" 'reps'
+  ok "repeats: every kind is named with its file and line" 'reps; for x in "bad.tsx:1:.*hidden-marks" "bad.tsx:2:.*arabic-boundary" "bad.tsx:3:.*arabic-search" "bad.tsx:4:.*digits" "bad.tsx:5:.*Close it.*screen-text" "bad.tsx:5:.*Hello there.*screen-text" "x.json:2:.*plural" "x.json:3:.*digits"; do grep -q "^repeat: .*$x" "$rp/out" || echo "$x" >> "$rp/missing"; done; [ ! -s "$rp/missing" ] && [ "$(grep -c "^repeat: " "$rp/out")" = 8 ]'
+  cat > "$rp/p/src/modules/x/bad.tsx" <<'M'
+export const STRIP = /[\u00AD\u061C\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g;
+export const WORD = /\bfoo\b|(?<!\p{L})ري(?!\p{L})/u;
+export const n = new Intl.NumberFormat('ar');
+// wf-ok: the brand name is the same everywhere
+export const V = () => <p title={t('b')}>Sanad</p>;
+M
+  printf '{\n  "c": "{n, plural, one {جزء} two {جزءان} few {# أجزاء} many {# جزءًا} other {# جزء}}"\n}\n' > "$rp/p/messages/ar/x.json"
+  ok "repeats: the right way of writing each one passes" 'reps'
+  if [ -d "$lib/vitest" ]; then
+    echo 'export default { test: { include: [] } };' > "$rp/p/vitest.config.ts"
+    printf 'const BAD = ["rubbish", "scoundrel", "حقير"];\nexport function findBad(text: string): string[] {\n  return BAD.filter((w) => text.replace(/[\\u0640\\u064e]/g, "").includes(w));\n}\n' > "$rp/p/src/modules/x/filter.ts"
+    ok "repeats: a new word filter that a hidden character gets past is found by running it" 'reps; [ $? = 1 ] && grep -q "^repeat: src/modules/x/filter.ts:2: findBad() finds .*(U+2060 word joiner).*\[text-filter\]" "$rp/out" && ! grep -q tatweel "$rp/out"'
+    sed -i 's/\\u0640/\\u00AD\\u061C\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u2064\\u2066-\\u2069\\uFEFF\\u0640/' "$rp/p/src/modules/x/filter.ts"
+    ok "repeats: the filter passes once it strips them, and nothing is left in the product" 'reps && grep -q "1 of them look for words" "$rp/out" && [ -z "$(find "$rp/p" -maxdepth 1 -name "wf-repeat*")" ]'
+  fi
+else echo "  (the scan itself was not tested: the product's libraries are not installed here)"; fi
+
 # The checks run: the full suite with every browser test.
 qc="$T/.wt/qc"; mkdir -p "$qc/projects/demo/product/node_modules" "$qc/bin"; qp="$qc/projects/demo/product"
 printf 'echo "$*" >> "$(dirname "$0")/ran.log"\n' > "$qp/log.sh"; echo 'export default {}' > "$qp/playwright.config.ts"
@@ -278,6 +319,7 @@ ok "checks: with no copy of main, lint warnings are reported as not compared" 'g
 mkdir -p "$qc/main" "$qp/node_modules/eslint" && cp -r "$lw/p/node_modules/eslint/." "$qp/node_modules/eslint/" && cp "$qp/package.json" "$qc/main/" && printf 'WARN r5 new in this change\n' > "$qp/w.ts"
 ok "checks: a new lint warning fails the checks, is listed and is in the failure list" 'qrun env WF_MAIN_PRODUCT="$qc/main"; grep -q "^- lint warnings compared with main: FAILED" "$qc/out/PRECHECK.md" && grep -q "^  - w.ts:1: new in this change (r5)" "$qc/out/PRECHECK.md" && grep -q "^F[0-9]*\. lint warning (new compared with main): w.ts:1:" "$qc/out/PRECHECK.md" && grep -q "^RESULT: FAILED" "$qc/out/PRECHECK.md"'
 rm -f "$qp/w.ts"; rm -rf "$qp/node_modules/eslint"
+ok "checks: repeated mistakes are compared from task 27 on, not for task 26" 'qrun env WF_MAIN_PRODUCT="$qc/main" GITHUB_REF_NAME=cloud/sanad/26-moderation/r1/e2e; grep -q "^- repeated mistakes compared with main: not run" "$qc/out/PRECHECK.md" && qrun env WF_MAIN_PRODUCT="$qc/main" GITHUB_REF_NAME=cloud/sanad/27-studio-plans/r1-a1/start; grep -q "^- repeated mistakes compared with main: not compared (the repeated-mistake checks need" "$qc/out/PRECHECK.md"'
 ok "checks: the GitHub checks and wf-check pass main's product for the lint warnings" 'grep -q "WF_MAIN_PRODUCT=" .github/workflows/opencode-round.yml && grep -q "WF_MAIN_PRODUCT=" .github/workflows/agent-pr.yml && grep -q "WF_MAIN_PRODUCT=" scripts/worker-checks.sh && grep -q "lint-warnings.mjs" scripts/agent-quick-check.sh'
 ok "checks: the workflow always runs the full checks (the fresh pass and its quick check are gone)" 'w=.github/workflows/opencode-round.yml; ! grep -qiE "quick|checks-kind" $w && grep -q "name: Run the product'"'"'s checks" $w && ! grep -q "WF_QUICK_AFTER_FRESH" scripts/wf.sh'
 ok "cost log: older rounds still show which checks ran" 'python3 -c "import sys; sys.path.insert(0, \"scripts\"); import costs as c; q=\"Quick checks (the fresh pass added only tests)\"; f=\"Run the product'"'"'s checks\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"success\"}, {\"name\": f, \"conclusion\": \"skipped\"}]) == \"quick\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"failure\"}, {\"name\": f, \"conclusion\": \"success\"}]) == \"quick, then full\"; assert c.checks_variant([{\"name\": q, \"conclusion\": \"skipped\"}, {\"name\": f, \"conclusion\": \"success\"}]) == \"full\"; assert c.checks_variant([]) == \"full\"" && grep -q "name: Run the product'"'"'s checks" .github/workflows/opencode-round.yml'

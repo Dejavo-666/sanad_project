@@ -55,7 +55,14 @@ if [ "$lane" = content ]; then
       1) failed=1; echo "- lint warnings: FAILED. The lines above name each new warning; fix them in the code, do not switch the rule off." ;;
       *) echo "- lint warnings: not compared (see the note above)" ;;
     esac
-  else echo "- lint warnings: not compared (main's product could not be read)"; fi
+    echo "== repeated mistakes compared with main"
+    node scripts/repeat-checks.mjs check "$product" "$mp/$product"; code=$?
+    case "$code" in
+      0) echo "- repeated mistakes: none found" ;;
+      1) failed=1; echo "- repeated mistakes: FAILED. Each \"repeat:\" line above says what to change." ;;
+      *) echo "- repeated mistakes: not compared (see the note above)" ;;
+    esac
+  else echo "- lint warnings and repeated mistakes: not compared (main's product could not be read)"; fi
   rm -rf "$mp"
 fi
 echo "== change log"

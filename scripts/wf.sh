@@ -1167,9 +1167,29 @@ run_checks() { # product folder, output folder, path to hide in the output
   else
     echo "- lint warnings compared with main: not compared (main's product could not be read here)" >> "$out/PRECHECK.md"
   fi
+  # Mistakes that came back in several tasks (the owner's rule, 22 December 2026; scripts/repeat-checks.mjs), compared
+  # with main's product. From task 27 on: task 26 was in its review when the checks started.
+  if repeats_off; then echo "- repeated mistakes compared with main: not run (this task started before the checks, which begin with task 27)" >> "$out/PRECHECK.md"
+  elif [ -n "${WF_MAIN_PRODUCT:-}" ] && [ -d "$WF_MAIN_PRODUCT" ]; then
+    say "Running: repeated mistakes compared with main"
+    timeout 600 node "$ROOT/scripts/repeat-checks.mjs" check "$dir" "$WF_MAIN_PRODUCT" > "$out/repeats.log" 2>&1 < /dev/null; code=$?
+    if [ "$code" -eq 0 ]; then echo "- repeated mistakes compared with main: none found"
+    elif [ "$code" -eq 1 ] && grep -q '^repeat: ' "$out/repeats.log"; then failed=1
+      echo "- repeated mistakes compared with main: FAILED. This change repeats mistakes that earlier tasks made. Fix each one in the code:"; echo
+      grep '^repeat: ' "$out/repeats.log" | head -n 40 | sed 's/^repeat: /  - /'; echo
+    else echo "- repeated mistakes compared with main: not compared ($(grep -m1 '^note: ' "$out/repeats.log" | sed 's/^note: //' | cut -c1-200))"; fi >> "$out/PRECHECK.md"
+    [ "$code" -gt 1 ] || grep '^note: ' "$out/repeats.log" | sed 's/^note: /  - note: /' >> "$out/PRECHECK.md"
+  else echo "- repeated mistakes compared with main: not compared (main's product could not be read here)" >> "$out/PRECHECK.md"; fi
   [ -z "$failed" ] || failure_list "$out" "$here" "$dir" >> "$out/PRECHECK.md"
   echo >> "$out/PRECHECK.md"; echo "RESULT: $([ -n "$failed" ] && echo FAILED || echo PASSED)" >> "$out/PRECHECK.md"
   [ -z "$failed" ]
+}
+
+# True for Sanad's tasks up to 26, which were built or in review before the repeated-mistake checks started.
+repeats_off() {
+  local me="${WF_TASK:-}"
+  [ -n "$me" ] || { [[ "${GITHUB_REF_NAME:-}" == cloud/sanad/*/* ]] && me="$(cut -d/ -f3 <<< "$GITHUB_REF_NAME")"; }
+  [[ "$me" =~ ^([0-9]{2})- ]] && [ "$((10#${BASH_REMATCH[1]}))" -le 26 ]
 }
 
 # The test names in the project's KNOWN-FAILURES.md (next to the product folder): "- <test file> > ... > <name> | why".
@@ -1223,6 +1243,7 @@ failure_list() { # output folder of run_checks, path to hide
     [ ! -f "$out/habits.log" ] || grep '^habit: ' "$out/habits.log" | head -n 40
     [ ! -f "$out/typecheck.log" ] || clean "$out/typecheck.log" | grep -E 'error TS[0-9]+' | head -n 40 | sed -E 's/^ +//; s/^/typecheck: /'
     [ ! -f "$out/lintwarn.log" ] || grep '^lint-warning: ' "$out/lintwarn.log" | head -n 40 | sed 's/^lint-warning: /lint warning (new compared with main): /'
+    [ ! -f "$out/repeats.log" ] || grep '^repeat: ' "$out/repeats.log" | head -n 40 | sed 's/^repeat: /repeated mistake: /'
     [ ! -f "$out/lint.log" ] || clean "$out/lint.log" | awk '/^[^ ]/{f=$0} /^ +[0-9]+:[0-9]+ +error/{l=$1; sub(/^ +[0-9]+:[0-9]+ +error +/,""); print "lint: " f ":" l ": " $0}' | head -n 40
     [ ! -f "$out/test.log" ] || clean "$out/test.log" | awk -v known="$out/known.txt" '
       function emit() { if (name != "" && !(name in seen)) { seen[name] = 1; printf "test: %s%s: %s\n", name, (loc != "" ? " (at " loc ")" : ""), substr(err, 1, 300) } name = "" }
