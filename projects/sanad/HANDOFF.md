@@ -10,8 +10,6 @@ Last updated: 2026-12-22 12:55 UTC by "Automate Sanad merges and task starts".
 - **27-studio-plans** round 1 is building on GitHub, run by the conversation "Build Sanad phase 3 tasks". Its text comes
   from the Antigravity agent (started by the owner 22 Dec 12:05 UTC) as a content pull request; the Opus review waits for
   both, takes the pull request's files in, and closes it as included.
-- A small fix to the emergency check (a hidden character in place of a space) is made by the conversation "Fix missed
-  gas smell emergencies"; it goes to main by itself.
 
 ## Next
 1. **28-hardening**, in a fresh conversation, once 27's last review says APPROVED. Approved by the owner (21 Dec: "Okay,
