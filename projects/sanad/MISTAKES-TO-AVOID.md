@@ -181,3 +181,6 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - A test that looks for one lesson in a paged list must filter by that lesson's field: a new field that sorts first pushes it off page 1. [38]
 - A form component (such as a profile form shown on demand) rendered inside another `<form>`: the browser drops the inner form and its button submits the outer one. Render it next to the outer form, and cover the flow with a browser test. [25]
 - A badge or counter that shows a plural sentence: Arabic dual and singular forms carry no digit. Show the number itself and give the sentence to screen readers. [25]
+- Paste wax is a surface finish, not a penetrating oil; name each finish's own cleanup solvent (alcohol for shellac). [41]
+- A safety line that says "test on scrap" must match the exercise; never send learners to test on furniture. [41]
+- Concealed hinges have three adjustments, not always three screws on the arm; do not count screws a model may not have. [41]
