@@ -1324,14 +1324,17 @@ export async function runVisualsPlanJob(
           skippedVisualIds.add(visualId);
           picturesSkipped = true;
           await db
-            .update(visuals)
-            .set({
-              status: 'failed',
-              uploadId: null,
-              spec: { errorCode: 'limit_reached' },
-              updatedAt: options.now ?? new Date(),
-            })
-            .where(eq(visuals.id, visualId));
+            .delete(visuals)
+            .where(eq(visuals.id, visualId))
+            .catch((deleteError) => {
+              logEvent('warn', 'visuals.illustration_skip_cleanup_failed', {
+                visualId,
+                reason:
+                  deleteError instanceof Error
+                    ? deleteError.name
+                    : 'unknown',
+              });
+            });
           logEvent('info', 'visuals.illustration_skipped_limit', {
             visualId,
             guideId: guideRow.id,

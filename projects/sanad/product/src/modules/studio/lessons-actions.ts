@@ -36,27 +36,30 @@ export async function approveLessonContent(
     .where(eq(lessonContents.id, contentId))
     .limit(1);
   if (!row) throw new AppError('not_found', 404);
-  const updated = await approveLesson(actor.id, contentId, db);
-  await audit(
-    {
-      actorId: actor.id,
-      action: 'studio.lesson_approve',
-      target: `lesson:${row.lessonId}`,
-      data: {
-        contentId,
-        locale: row.locale,
-        oldTrust: row.trust,
-        newTrust: updated.trust,
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    const updated = await approveLesson(actor.id, contentId, txDb);
+    await audit(
+      {
+        actorId: actor.id,
+        action: 'studio.lesson_approve',
+        target: `lesson:${row.lessonId}`,
+        data: {
+          contentId,
+          locale: row.locale,
+          oldTrust: row.trust,
+          newTrust: updated.trust,
+        },
       },
-    },
-    db,
-  );
-  return {
-    id: updated.id,
-    lessonId: row.lessonId,
-    trust: updated.trust,
-    previousTrust: row.trust,
-  };
+      txDb,
+    );
+    return {
+      id: updated.id,
+      lessonId: row.lessonId,
+      trust: updated.trust,
+      previousTrust: row.trust,
+    };
+  });
 }
 
 export function nextOutdatedDate(now: Date): string {
@@ -97,23 +100,26 @@ export async function markLessonStillCorrect(
     .select({ id: lessonContents.id, outdatedAfter: lessonContents.outdatedAfter })
     .from(lessonContents)
     .where(eq(lessonContents.lessonId, lessonId));
-  await db
-    .update(lessonContents)
-    .set({ outdatedAfter: nextDate, updatedAt: now })
-    .where(eq(lessonContents.lessonId, lessonId));
-  await audit(
-    {
-      actorId: actor.id,
-      action: 'studio.lesson_still_correct',
-      target: `lesson:${lessonId}`,
-      data: {
-        oldDates: previous.map((row) => row.outdatedAfter),
-        newDate: nextDate,
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    await txDb
+      .update(lessonContents)
+      .set({ outdatedAfter: nextDate, updatedAt: now })
+      .where(eq(lessonContents.lessonId, lessonId));
+    await audit(
+      {
+        actorId: actor.id,
+        action: 'studio.lesson_still_correct',
+        target: `lesson:${lessonId}`,
+        data: {
+          oldDates: previous.map((row) => row.outdatedAfter),
+          newDate: nextDate,
+        },
       },
-    },
-    db,
-  );
-  return { lessonId, outdatedAfter: nextDate };
+      txDb,
+    );
+    return { lessonId, outdatedAfter: nextDate };
+  });
 }
 
 export async function hideLessonByAdmin(

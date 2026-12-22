@@ -2,6 +2,7 @@ import 'server-only';
 import { eq, or } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import {
+  auditLog,
   organizationInvites,
   organizationMembers,
   organizations,
@@ -124,6 +125,9 @@ async function deletePlansUserData(
   await db
     .delete(usageCharges)
     .where(eq(usageCharges.userId, userId));
+  await db
+    .delete(auditLog)
+    .where(eq(auditLog.target, `user:${userId}`));
   await deleteRateLimitKeys(
     [getGroupInviteRateLimitKey(userId), getGroupJoinRateLimitKey(userId)],
     db,

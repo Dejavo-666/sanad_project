@@ -2,7 +2,7 @@ import 'server-only';
 import crypto from 'node:crypto';
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
-import { reports, studioPieces } from '@/db/schema';
+import { reports, studioPieces, moderationCases } from '@/db/schema';
 import { AppError } from '@/lib/errors';
 import { audit } from '@/server/audit';
 import { resolveStudioActor, type StudioActor } from './review-actions';
@@ -138,6 +138,22 @@ export async function markStudioReportLookedAt(
     await txDb.execute(
       sql`SELECT pg_advisory_xact_lock(hashtextextended(${`studio-report:${report.targetId}`}, 0))`,
     );
+    if (report.targetType === 'lesson' || report.targetType === 'fix') {
+      const [openCase] = await txDb
+        .select({ id: moderationCases.id })
+        .from(moderationCases)
+        .where(
+          and(
+            eq(moderationCases.targetType, report.targetType),
+            eq(moderationCases.targetId, report.targetId),
+            eq(moderationCases.status, 'waiting'),
+          ),
+        )
+        .limit(1);
+      if (openCase) {
+        throw new AppError('conflict', 409, { detail: 'open_case' });
+      }
+    }
     const [updated] = await txDb
       .update(reports)
       .set({ status: 'resolved', updatedAt: now })

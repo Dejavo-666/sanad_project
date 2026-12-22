@@ -6,8 +6,8 @@ import { Button, Card, Field, Input, Notice, Tech } from '@/components/ui';
 import type { GroupPayloadView } from './ui-types';
 import { GroupJoinPanel } from './GroupJoinPanel';
 import { formatDate, postJson } from './format';
-import { limitErrorFromPayload, type LimitErrorInfo } from '../limit-error';
-import { LimitNotice } from './LimitNotice';
+import { type LimitErrorInfo } from '../limit-error';
+import { LimitNotice, readLimitError } from './LimitNotice';
 
 type GroupPanelProps = {
   group: GroupPayloadView;
@@ -78,21 +78,32 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
     event.preventDefault();
     void run(async () => {
       setLimitError(null);
-      const result = await postJson<{ invite?: { code: string; email: string } }>(
-        '/api/plans/group/invites',
-        'POST',
-        { email },
-      );
-      const limit = limitErrorFromPayload(result.data);
-      if (limit) {
-        setLimitError(limit);
-        return;
-      }
-      if (!result.ok || !result.data?.invite) {
+      const response = await fetch('/api/plans/group/invites', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      if (!response.ok) {
+        const limit = await readLimitError(response);
+        if (limit) {
+          setLimitError(limit);
+          return;
+        }
         setError(t('group.codeWrong'));
         return;
       }
-      setCreatedCode({ code: result.data.invite.code, email: result.data.invite.email });
+      let data: { invite?: { code: string; email: string } } | null = null;
+      try {
+        data = (await response.json()) as { invite?: { code: string; email: string } };
+      } catch {
+        data = null;
+      }
+      const created = data?.invite;
+      if (!created) {
+        setError(t('group.codeWrong'));
+        return;
+      }
+      setCreatedCode({ code: created.code, email: created.email });
       setCopied(false);
       setEmail('');
       await onReload();

@@ -26,7 +26,7 @@ import {
   type GroupOptions,
 } from './groups';
 import { getPlanLimits } from './limits';
-import { assertWithinTotal } from './usage';
+import { assertWithinTotal, limitReachedError } from './usage';
 
 export type GroupInviteOptions = GroupOptions;
 
@@ -288,7 +288,7 @@ export async function joinGroupWithCode(
       .where(eq(organizationMembers.organizationId, resolved.organization.id));
     const memberCount = Number(memberCountRow?.count ?? 0);
     if (memberCount >= ownerPlan.members) {
-      throw new AppError('conflict', 409, { detail: 'group_full' });
+      throw limitReachedError('members', ownerPlan.members, memberCount, null);
     }
     const [claimed] = await txDb
       .update(organizationInvites)
