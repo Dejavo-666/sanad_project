@@ -50,7 +50,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 23-regional | 11 | 161,708,874 | 764,287 | 1.02 | 32.14 | 310 | 37 | 2116 | 21 | 74 | 3 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 24-global-search | 14 | 195,566,038 | 906,394 | 1.31 | 21.63 | 383 | 45 | 3 | 32 | 43 | 4 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo), on the review's row |
 | 25-community | 10 | 189,368,610 | 842,379 | 0.00 | 33.92 | 513 | 84 | 2 | 12 | 47 | 1 | Duet credit, GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
-| 26-moderation | 9 | 325,939,854 | 1,153,257 | 0.00 | 4.45 | 557 | 87 | 1 | 19 | 51 | 0 | Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan |
+| 26-moderation | 10 | 326,439,854 | 1,283,257 | 0.00 | -105.95 | 557 | 87 | 184 | 19 | 51 | 20 | Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
 | 27-studio-plans | 1 | 2,800,000 | 38,000 | 0.00 | 3.66 | 7 | 0 | 0 | 0 | 0 | 0 | Claude plan (Project Sanad thread) |
 | 28-hardening | 1 | 1,700,000 | 24,000 | 0.00 | 2.38 | 5 | 0 | 0 | 0 | 0 | 0 | Claude plan (Project Sanad thread) |
 | 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 7.46 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
@@ -383,7 +383,8 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 26-moderation | 1 | 1 | checks |  | 2026-12-22 03:30 UTC | 40 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
 | 26-moderation | 1 | 2 (tester fix) | tester (fixing) | opencode-go/deepseek-v4.1-flash | 2026-12-22 04:13 UTC | 45 | 0.4 | 51 | 25543281 | 86193 |  | OpenCode Go plan | 0.3622 | finished |
 | 26-moderation | 1 | 2 (tester fix) | checks |  | 2026-12-22 04:58 UTC | 47 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
-| 26-moderation | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-22 08:06 UTC (logged) | ~61 |  |  |  |  |  | Claude plan (Project Sanad thread) |  | stopped at the Claude 5-hour limit before its verdict; fixes made and full checks passed (run 50986259859); on 5.5 by mistake; its tool showed only 242,867 tokens of conversation size, 121 steps; full usage is in this thread's running total |
+| 26-moderation | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-22 08:06 UTC (logged) | ~61 | ~183 |  | ~500000 | ~130000 |  | Claude plan (Project Sanad thread) | ~-110.40 | stopped at the Claude 5-hour limit before its verdict; fixes made and full checks passed (run 50986259859); on 5.5 by mistake; its tool showed only 242,867 tokens of conversation size, 121 steps; full usage is in this thread's running total |
+| 26-moderation | 2 |  | Opus reviewer's own fix | claude-opus-5-5 | 2026-12-22 09:50 |  |  | 20 |  |  |  | on the review's row |  | the round 1 review's own fix, recorded as this round |
 | 27-studio-plans | 0 |  | brief sharpening | claude-opus-5-6 | 2026-12-22 05:11 UTC (logged) | ~7 |  |  | ~2800000 | ~38000 |  | Claude plan (Project Sanad thread) | ~3.66 | builder notes and content brief added; estimate (steps x conversation size, no usage data in this session); the first reads ran on Opus 5.5 |
 | 28-hardening | 0 |  | brief sharpening | claude-opus-5-6 | 2026-12-22 05:12 UTC (logged) | ~5 |  |  | ~1700000 | ~24000 |  | Claude plan (Project Sanad thread) | ~2.38 | builder notes and content brief added; estimate (steps x conversation size) |
 | 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~194 |  | ~250000 | ~6000 |  | Duet credit | ~1.12 | CHANGES REQUIRED |
