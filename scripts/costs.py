@@ -226,9 +226,11 @@ def parse_log(text, task, rnd, source):
 
     pending = []  # finished runs of this attempt still waiting for the attempt's checks result
     for line in text.splitlines():
-        if m := re.match(r"## Round \d+, attempt (\d+)(, fresh tester pass)?", line):
+        if m := re.match(r"## Round \d+, attempt (\d+)(?:, (fresh tester pass)|, builder (\d+))?", line):
             close(); pending.clear()
             attempt, fresh = m.group(1), bool(m.group(2))
+            if m.group(3):  # a split task (scripts/split-build.sh): several builders in one round
+                attempt += f" (builder {m.group(3)})"
             if fresh:
                 attempt += " (fresh pass)"
         elif m := re.match(r"Worker: (\S+)\s+Model: (\S+)\s+Started( on GitHub)?: (\S+ \S+)", line):
@@ -434,11 +436,11 @@ def github_jobs(pdir, repo, fetch):
     jobs = []
     for rows in runs.values():
         for j in rows:
-            m = re.fullmatch(rf"cloud/{re.escape(pdir.name)}/([^/]+)/r(\d+)(?:-a(\d+)([ft]?))?/start", j["branch"])
+            m = re.fullmatch(rf"cloud/{re.escape(pdir.name)}/([^/]+)/r(\d+)(?:-p(\d+))?(?:-a(\d+)([ft]?))?/start", j["branch"])
             if not m or j["job"] == "(run)" or j["result"] == "skipped":
                 continue
-            att = m.group(3) or "1"
-            j = dict(j, task=m.group(1), round=m.group(2), attempt=att + ATTEMPT_KIND.get(m.group(4), ""),
+            att = (m.group(4) or "1") + (f" (builder {m.group(3)})" if m.group(3) else "")
+            j = dict(j, task=m.group(1), round=m.group(2), attempt=att + ATTEMPT_KIND.get(m.group(5), ""),
                      t_created=iso(j["created"]), t_started=iso(j["started"]), t_completed=iso(j["completed"]))
             if j["t_started"] and j["t_created"]:
                 j["queue_min"] = f'{max(0.0, (j["t_started"] - j["t_created"]).total_seconds()) / 60:.1f}'

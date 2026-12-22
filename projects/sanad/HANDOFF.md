@@ -12,7 +12,9 @@ Last updated: 2026-12-22 12:55 UTC by "Automate Sanad merges and task starts".
   both, takes the pull request's files in, and closes it as included.
 
 ## Next
-1. **28-hardening**, in a fresh conversation, once 27's last review says APPROVED. Approved by the owner (21 Dec: "Okay,
+1. **28-hardening**, in a fresh conversation, once 27's last review says APPROVED. Two builders at once, then a
+   joining builder (the owner, 22 Dec 15:32 UTC): the roles are the PART-*.md files in its folder; it starts like any task.
+   If a builder stops at a limit, start the task again after the reset: finished parts are kept. Approved by the owner (21 Dec: "Okay,
    start them", one at a time). First compare section 14 of its BRIEF.md with 27's code and add its SENIOR-TESTER file (as
    in 27), then `wf.sh ready sanad 28-hardening --after 27-studio-plans --owner "Okay, start them (21 Dec)"`: it starts by
    itself when 27 is merged. Its content lane writes only the user guides and must not start before 27 is merged (the
