@@ -46,7 +46,7 @@ afterEach(() => {
 async function reportAs(
   db: Db,
   userId: string,
-  targetType: 'post' | 'comment' | 'profile',
+  targetType: 'post' | 'comment',
   targetId: string,
   reason = 'wrong',
 ): Promise<void> {

@@ -1,6 +1,6 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { comments, posts, reports } from '@/db/schema';
 import { AppError } from '@/lib/errors';
 import { canView, isBlockedBetween, resolveCommunityDb } from './feed';
@@ -50,6 +50,26 @@ export async function reportContent(
     throw new AppError('bad_request', 400, { detail: 'details_too_long' });
   }
 
+  const rejectDuplicate = async (): Promise<void> => {
+    // The unique index still decides concurrent inserts; this check runs after
+    // ownership/block checks but before visibility so a repeated report on a
+    // just-held item answers already_reported instead of not_found.
+    const [existingReport] = await db
+      .select({ id: reports.id })
+      .from(reports)
+      .where(
+        and(
+          eq(reports.reporterId, reporterId),
+          eq(reports.targetType, input.targetType),
+          eq(reports.targetId, input.targetId),
+        ),
+      )
+      .limit(1);
+    if (existingReport) {
+      throw new AppError('conflict', 409, { detail: 'already_reported' });
+    }
+  };
+
   if (input.targetType === 'post') {
     const [postRow] = await db
       .select()
@@ -63,6 +83,7 @@ export async function reportContent(
     if (await isBlockedBetween(db, reporterId, postRow.userId)) {
       throw new AppError('forbidden', 403, { detail: 'blocked' });
     }
+    await rejectDuplicate();
     const visible = await canView(reporterId, postRow, { db });
     if (!visible) throw new AppError('not_found', 404);
   } else if (input.targetType === 'comment') {
@@ -74,9 +95,6 @@ export async function reportContent(
     if (!commentRow) throw new AppError('not_found', 404);
     if (commentRow.userId === reporterId) {
       throw new AppError('bad_request', 400, { detail: 'own_content' });
-    }
-    if (commentRow.status !== 'published') {
-      throw new AppError('not_found', 404);
     }
     if (await isBlockedBetween(db, reporterId, commentRow.userId)) {
       throw new AppError('forbidden', 403, { detail: 'blocked' });
@@ -91,6 +109,12 @@ export async function reportContent(
       if (await isBlockedBetween(db, reporterId, postRow.userId)) {
         throw new AppError('forbidden', 403, { detail: 'blocked' });
       }
+    }
+    await rejectDuplicate();
+    if (commentRow.status !== 'published') {
+      throw new AppError('not_found', 404);
+    }
+    if (postRow.userId !== reporterId) {
       const visible = await canView(reporterId, postRow, { db });
       if (!visible) throw new AppError('not_found', 404);
     }
@@ -103,6 +127,7 @@ export async function reportContent(
     if (await isBlockedBetween(db, reporterId, resolved.userId)) {
       throw new AppError('forbidden', 403, { detail: 'blocked' });
     }
+    await rejectDuplicate();
     const relation = await getProfileRelation(reporterId, resolved.userId, { db });
     if (!relation.visible) throw new AppError('not_found', 404);
   }

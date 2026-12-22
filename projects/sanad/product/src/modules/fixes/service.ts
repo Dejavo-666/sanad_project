@@ -344,6 +344,20 @@ export async function reportFix(
   }
   const options = normalizeOptions(optionsInput);
   const db = options.db ?? (await resolveDefaultDb());
+  const [existingReport] = await db
+    .select({ id: reports.id })
+    .from(reports)
+    .where(
+      and(
+        eq(reports.reporterId, userId),
+        eq(reports.targetType, 'fix'),
+        eq(reports.targetId, id),
+      ),
+    )
+    .limit(1);
+  if (existingReport) {
+    throw new AppError('conflict', 409, { detail: 'already_reported' });
+  }
   const [fix] = await db
     .select({ id: fixLibrary.id, status: fixLibrary.status })
     .from(fixLibrary)

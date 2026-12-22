@@ -409,7 +409,7 @@ describe('moderation verification, edits, and similar solutions', () => {
             problems: [{ index: 0, solution: 'Replaced the cartridge and checked for leaks' }],
           },
         },
-        { db, storage },
+        { db },
       );
       expect(edited.version).toBe(2);
       expect(edited.status).toBe('pending');

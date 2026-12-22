@@ -63,13 +63,18 @@ export function ModerationQueueClient({
   const [days, setDays] = useState(7);
   const [busy, setBusy] = useState(false);
 
-  const load = async (cursor?: string) => {
+  const load = async (
+    cursor?: string,
+    overrides?: { type?: string; reason?: string },
+  ) => {
     setLoading(true);
     setError(null);
     try {
+      const activeType = overrides?.type ?? typeFilter;
+      const activeReason = overrides?.reason ?? reasonFilter;
       const params = new URLSearchParams({ status: 'waiting' });
-      if (typeFilter) params.set('type', typeFilter);
-      if (reasonFilter) params.set('reason', reasonFilter);
+      if (activeType) params.set('type', activeType);
+      if (activeReason) params.set('reason', activeReason);
       if (cursor) params.set('cursor', cursor);
       const response = await fetch(
         `/api/admin/moderation/cases?${params.toString()}`,
@@ -157,7 +162,11 @@ export function ModerationQueueClient({
           <Select
             name="type"
             value={typeFilter}
-            onChange={(event) => setTypeFilter(event.target.value)}
+            onChange={(event) => {
+              const nextType = event.target.value;
+              setTypeFilter(nextType);
+              void load(undefined, { type: nextType });
+            }}
             data-testid="moderation-filter-type"
             options={[
               { value: '', label: t('queue.filters.allTypes') },
@@ -172,7 +181,11 @@ export function ModerationQueueClient({
           <Select
             name="reason"
             value={reasonFilter}
-            onChange={(event) => setReasonFilter(event.target.value)}
+            onChange={(event) => {
+              const nextReason = event.target.value;
+              setReasonFilter(nextReason);
+              void load(undefined, { reason: nextReason });
+            }}
             data-testid="moderation-filter-reason"
             options={[
               { value: '', label: t('queue.filters.allReasons') },

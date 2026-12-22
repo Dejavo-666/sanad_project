@@ -15,7 +15,12 @@ import {
 } from '@/db/schema';
 import { audit } from '@/server/audit';
 import { logEvent } from '@/server/log';
-import { resolveModerationDb } from './db';
+import {
+  getProjectRiskLevel,
+  postTextForModeration,
+  resolveModerationDb,
+} from './db';
+import { runQuickRules } from './policy';
 
 export type ReportHoldTargetType = 'post' | 'comment' | 'lesson' | 'fix';
 
@@ -42,6 +47,7 @@ async function ensureHoldCase(
     targetId: string;
     version: number;
     authorId: string | null;
+    quick?: Record<string, unknown>;
     now: Date;
   },
 ): Promise<{ caseRow: typeof moderationCases.$inferSelect; opened: boolean }> {
@@ -57,7 +63,7 @@ async function ensureHoldCase(
       authorId: args.authorId,
       status: 'waiting',
       trigger,
-      quick: {},
+      quick: args.quick ?? {},
       ai: null,
       aiError: null,
       outcome: 'waiting',
@@ -154,6 +160,7 @@ export async function afterReport(
     targetId: string;
     version: number;
     authorId: string | null;
+    quick?: Record<string, unknown>;
   } | null = null;
 
   if (targetType === 'post') {
@@ -163,11 +170,19 @@ export async function afterReport(
       .where(eq(posts.id, targetId))
       .limit(1);
     if (!row) return { held: false, caseId: null };
+    const projectRisk = await getProjectRiskLevel(db, row.projectId);
+    const quick = runQuickRules({
+      title: row.title,
+      text: postTextForModeration(row),
+      locale: row.locale,
+      projectRisk,
+    });
     caseArgs = {
       targetType,
       targetId,
       version: row.version,
       authorId: row.userId,
+      quick: quick as unknown as Record<string, unknown>,
     };
   } else if (targetType === 'comment') {
     const [row] = await db
@@ -176,11 +191,18 @@ export async function afterReport(
       .where(eq(comments.id, targetId))
       .limit(1);
     if (!row) return { held: false, caseId: null };
+    const quick = runQuickRules({
+      title: '',
+      text: row.body,
+      locale: 'en',
+      projectRisk: null,
+    });
     caseArgs = {
       targetType,
       targetId,
       version: row.version,
       authorId: row.userId,
+      quick: quick as unknown as Record<string, unknown>,
     };
   } else if (targetType === 'fix') {
     const [row] = await db
@@ -188,6 +210,7 @@ export async function afterReport(
         id: fixLibrary.id,
         version: fixLibrary.version,
         sourceUserId: fixLibrary.sourceUserId,
+        riskLevel: fixLibrary.riskLevel,
       })
       .from(fixLibrary)
       .where(eq(fixLibrary.id, targetId))
@@ -198,6 +221,15 @@ export async function afterReport(
       targetId,
       version: row.version,
       authorId: row.sourceUserId,
+      quick: {
+        safetyLevel: row.riskLevel,
+        safetyRuleIds: [],
+        claims: [],
+        contacts: [],
+        links: [],
+        repeated: false,
+        bannedWords: [],
+      },
     };
   } else {
     const [row] = await db

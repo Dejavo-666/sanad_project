@@ -115,11 +115,19 @@ export function extractLinks(input: string): string[] {
   const cleaned = cleanForPatterns(input);
   const found: string[] = [];
   const seen = new Set<string>();
+  const spans: Array<{ start: number; end: number }> = [];
   const patterns: RegExp[] = [URL_RE, WWW_RE, BARE_DOMAIN_RE];
   for (const pattern of patterns) {
     pattern.lastIndex = 0;
     for (const match of cleaned.matchAll(pattern)) {
-      const value = trimUrl(match[0] ?? '');
+      const raw = match[0] ?? '';
+      const start = match.index ?? 0;
+      const end = start + raw.length;
+      if (spans.some((span) => start < span.end && end > span.start)) {
+        continue;
+      }
+      spans.push({ start, end });
+      const value = trimUrl(raw);
       const key = value.toLowerCase();
       if (!value || seen.has(key)) {
         continue;
@@ -201,7 +209,8 @@ export function runQuickRules(input: QuickRulesInput): QuickRuleResult {
 
 export function hasQuickHit(quick: QuickRuleResult): boolean {
   return (
-    quick.safetyLevel !== 'low' ||
+    quick.safetyLevel === 'high' ||
+    quick.safetyLevel === 'professional_only' ||
     quick.claims.length > 0 ||
     quick.contacts.length > 0 ||
     quick.links.length > 0 ||

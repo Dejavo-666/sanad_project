@@ -1,5 +1,5 @@
 export function formatModerationDate(
-  locale: 'en' | 'ar',
+  locale: string | null | undefined,
   value: string | null | undefined,
 ): string {
   if (!value) return '';
@@ -18,7 +18,7 @@ export function formatModerationDate(
 }
 
 export function formatModerationNumber(
-  locale: 'en' | 'ar',
+  locale: string | null | undefined,
   value: number | string,
 ): string {
   if (typeof value === 'string') return value;

@@ -9,10 +9,8 @@ import {
   createProfile,
   publishPost,
 } from '../../src/modules/community/service';
-import {
-  completeProject,
-  createProject,
-} from '../../src/modules/projects/service';
+import { createProject } from '../../src/modules/projects/service';
+import { completeProject } from '../../src/modules/records/service';
 import { applyTestEnv } from './skills-helpers';
 
 type ModerationSeedInput = {

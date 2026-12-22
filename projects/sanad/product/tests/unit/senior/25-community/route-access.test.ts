@@ -77,11 +77,17 @@ describe('senior community route access and profile privacy', () => {
       try {
         const rana = await seedUser(db, { email: 'rana-route@example.com', name: 'Rana Account Secret' });
         const omar = await seedUser(db, { email: 'omar-route@example.com', name: 'Omar Account Secret' });
+        const layla = await seedUser(db, {
+          email: 'layla-route@example.com',
+          name: 'Layla Route Admin',
+          role: 'admin',
+        });
         await seedProfile(db, rana.id, { handle: 'rana-route', displayName: 'Rana Fixes' });
         await seedProfile(db, omar.id, { handle: 'omar-route', displayName: 'Omar Fixes' });
         const project = await seedShareProject(db, storage, rana.id);
         const ranaDeps = { db, storage, getSession: () => sessionOf(rana) };
         const omarDeps = { db, storage, getSession: () => sessionOf(omar) };
+        const adminDeps = { db, storage, getSession: () => sessionOf(layla) };
 
         const createResponse = await createCommunityPostsPostRoute(ranaDeps)(
           request('/api/community/posts', 'POST', {
@@ -99,11 +105,7 @@ describe('senior community route access and profile privacy', () => {
         };
         const postId = created.post.id;
         const copyId = created.post.media[0]!.url.split('/').pop()!;
-        const publishResponse = await createCommunityPostPublishRoute({
-          db,
-          storage,
-          getSession: () => sessionOf({ ...rana, role: 'admin' as const }),
-        })(
+        const publishResponse = await createCommunityPostPublishRoute(adminDeps)(
           request(`/api/community/posts/${postId}/publish`, 'POST', { status: 'published' }),
           { params: Promise.resolve({ id: postId }) },
         );

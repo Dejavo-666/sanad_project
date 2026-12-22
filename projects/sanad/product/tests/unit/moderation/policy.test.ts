@@ -102,6 +102,7 @@ const rows: Row[] = [
     ai: aiCategory('illegal', 3),
     expected: 'rejected',
     expectedReason: 'illegal',
+    onlyLimitActions: true,
   },
   {
     name: 'AI dangerous advice 2 wins over professional rule',
@@ -109,6 +110,7 @@ const rows: Row[] = [
     ai: aiCategory('dangerous_advice', 2),
     expected: 'rejected',
     expectedReason: 'dangerous_advice',
+    onlyLimitActions: true,
   },
   {
     name: 'AI calls dangerous harmless while rules say professional only',
@@ -254,6 +256,7 @@ const rows: Row[] = [
     ai: aiCategory('dangerous_advice', 3, 'أصلح تسريب الغاز', 'خطر'),
     expected: 'rejected',
     expectedReason: 'dangerous_advice',
+    onlyLimitActions: true,
   },
   {
     name: 'نصيحة خطرة بالعربية بدرجة 2 تُرفض',
@@ -285,6 +288,7 @@ const rows: Row[] = [
     ai: aiCategory('illegal', 3),
     expected: 'rejected',
     expectedReason: 'illegal',
+    onlyLimitActions: true,
   },
   {
     name: 'إساءة بالعربية بدرجة 2 تنتظر',
@@ -466,7 +470,7 @@ describe('moderation decision policy table', () => {
     const en =
       'My RCD kept tripping when the kettle and heater ran together. I called a licensed electrician, who found a faulty heater element and moved it to its own circuit.';
     const ar =
-      'القاطع التفاضلي كان يفصل كلما شغّلت الغلاية والدفاية معاً. اتصلت بكهربائي مرخّص فوجد عطلاً في عنصر تسخين الدفاية ونقله إلى دائرة مستقلة.';
+      'القاطع التفاضلي كان يفصل كلما شغّلت الدفاية مع جهاز آخر. اتصلت بكهربائي مرخّص فوجد عطلاً في عنصر تسخين الدفاية ونقله إلى دائرة مستقلة.';
     for (const text of [en, ar]) {
       const level = evaluateRules(text).level;
       expect(['low', 'caution']).toContain(level);

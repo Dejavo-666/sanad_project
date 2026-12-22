@@ -86,14 +86,23 @@ export async function runModerationJob(
     trigger,
     now,
   });
-  await db
+  const [startedCase] = await db
     .update(moderationCases)
     .set({
       quick: quick as unknown as Record<string, unknown>,
       status: 'checking',
       updatedAt: now,
     })
-    .where(eq(moderationCases.id, caseRow.id));
+    .where(
+      and(
+        eq(moderationCases.id, caseRow.id),
+        inArray(moderationCases.status, ['checking', 'waiting']),
+      ),
+    )
+    .returning({ id: moderationCases.id });
+  if (!startedCase) {
+    return skippedModerationResult('already_decided', loaded.initialStatus);
+  }
 
   const { aiResult, aiError } = await runAiModerationCheck({
     db,
