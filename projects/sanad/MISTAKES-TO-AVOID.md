@@ -198,3 +198,5 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - When the AI writes text a person will read, tell it that person's language. [26]
 - When counting repeated words, leave out filler words and count copied text once. [26]
 - Product code never checks whether it runs under a test. [26]
+- When an action is refused for one state ("waiting"), list every other state of the same content (turned down, removed, hidden by reports) and test the action in each. [26]
+- A test about two actions at once must require the exact number that may succeed, never compare the result with itself. [26]
