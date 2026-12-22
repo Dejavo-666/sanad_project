@@ -20,7 +20,10 @@ lesson reviews and workflow changes. At the end of each step (or once per hour f
 then commit and push `projects/sanad/CLAUDE-RUNS.csv` with the next records (pull first). Roles: "brief sharpening",
 "task starter", "orchestrator", "Opus reviewer", "Opus fixer", "lean re-review", "lesson review", "workflow change".
 Count tokens from the session's real usage, which includes the whole conversation re-sent at every step: a helper
-started with the Agent tool reports its own total in its result; otherwise use the session's usage or cost display.
+started with the Agent tool reports its own total in its result. For a cloud session or thread, the `get_session` tool
+(claude-code-remote) gives a running total under `external_metadata.usage`: tokens in = input + cache_read +
+cache_write, cached input = cache_read. It updates when a turn ends and is not split by model or task, so log the
+difference since the last row. Always give the cached input: without it the dollar figure can be several times wrong.
 Where no real figure can be read, estimate (steps x conversation size) and write "~" before each estimated number.
 `costs.py` adds the list-price dollar figure (column list_price_usd) and keeps "~" on estimates. A Run usage line in
 REVIEW.md or a fix commit still counts; do not log the same run twice.

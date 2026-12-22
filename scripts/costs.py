@@ -270,9 +270,12 @@ def parse_log(text, task, rnd, source):
 
 
 # Claude list prices per 1M tokens (Anthropic API, Opus 5.5 and 5.6, checked 22 Dec 2026): input, cache read,
-# output. The plan or Duet credit pays, not these; they are for comparison. Without a cache_read split every input
-# token is priced as fresh (an upper bound) and the figure is marked ~.
+# output. The plan or Duet credit pays, not these; they are for comparison. Claude Code saves nearly all new input to
+# the one-hour cache, which costs twice the input price, so with a cache_read split the rest of the input is priced
+# that way (checked against two sessions' own totals: 31.82 against 31.84 USD, 23.3 against 23.75). Without a split
+# all input is priced at the plain input price: a guess, marked ~.
 CLAUDE_PRICES = {"opus": (4.00, 0.20, 20.00), "sonnet": (2.00, 0.10, 10.00), "fable": (8.00, 0.20, 40.00)}
+CACHE_WRITE = 2
 
 
 def claude_list_price(row):
@@ -289,7 +292,7 @@ def claude_list_price(row):
     if tin is None or tout is None:
         return
     pi, pc, po = CLAUDE_PRICES[kind]
-    est = ((tin - (cr or 0)) * pi + (cr or 0) * pc + tout * po) / 1e6
+    est = ((tin - (cr or 0)) * pi * (CACHE_WRITE if cr else 1) + (cr or 0) * pc + tout * po) / 1e6
     rough = cr is None or "~" in f'{row.get("tokens_in")}{row.get("tokens_out")}{row.get("cache_read")}'
     row["list_price_usd"] = f"{'~' if rough else ''}{est:.2f}"
 
@@ -599,9 +602,9 @@ def main():
            "Tokens in = fresh + cached input; tokens out = output + reasoning. \"Cost\" is what the provider charged;",
            "plans that show no price leave it empty and name the plan. \"List price\" is the DeepSeek list price of the",
            "same tokens at the peak price, for comparison (DeepSeek charges half off-peak). Times: GitHub runs in UTC.",
-           "For Claude runs it is the Anthropic API list price (Opus: $4 per 1M fresh input, $0.20 cached, $20 output);",
-           "the Claude plan or Duet credit pays, not this. \"~\" marks an estimate; with no cached-input split all input",
-           "is priced as fresh, so those figures are upper bounds.",
+           "For Claude runs it is the Anthropic API list price (Opus: $8 per 1M new input, saved to the one-hour cache,",
+           "$0.20 cached, $20 output); the Claude plan or Duet credit pays, not this. \"~\" marks an estimate; rows with",
+           "no cached-input split price all input at $4 and can be far off, too high or too low.",
            "\"Min\" is a step's running time; \"Wait\" is how long it waited before it started: for GitHub jobs, from being",
            "queued (once the jobs it needs ended) to starting; for Opus reviews and fixes, from the round being ready (review",
            "request, or the review asking for changes) to the start, ~ when the start is worked out from the end and minutes.",
