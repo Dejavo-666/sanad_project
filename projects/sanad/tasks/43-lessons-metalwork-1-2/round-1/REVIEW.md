@@ -64,6 +64,6 @@ Reading and fixes ran on Opus 5.5; Opus 5.6 did the records and the merge (owner
 usage is in `CLAUDE-RUNS.csv`). Tokens are this task's estimated share of the session's measured total, cached input
 included. GitHub waits: the full run queued 0 min and ran 35 min.
 
-Run usage: model=claude-opus-5-5 tokens_in=~26600000 tokens_out=~97000 paid_by="Claude plan" minutes=~15 started="2026-12-22 03:20 UTC" queue_min=212
+Run usage: model=claude-opus-5-5 tokens_in=~26600000 cache_read=~25900000 tokens_out=~97000 paid_by="Claude plan" minutes=~15 started="2026-12-22 03:20 UTC" queue_min=212
 
 VERDICT: APPROVED
