@@ -5,13 +5,13 @@
 Run by .github/workflows/stall-watch.yml about once an hour, and also after Records, OpenCode round and the agent
 workflows finish, so it does not depend on GitHub's schedule alone (the schedule is what went quiet on 21 December).
 It uses no model. It posts one comment on the review-queue pull request (REVIEW_QUEUE_PR in workflow.conf) per
-problem, never the same problem twice, and nothing while everything runs. The project's Claude thread follows that
+problem, never the same problem twice (a failing opener or Records run: once a day), and nothing while everything runs. The project's Claude thread follows that
 pull request, so the comment wakes it.
 
 What it checks:
-1. Agent PR opener: no run started for 40 minutes -> starts one itself (no comment). No run for 100 minutes even so,
-   or its last 3 runs failed -> comment.
-2. A build (OpenCode round run) queued or running for more than 6 hours -> comment.
+1. Agent PR opener: no run started for 40 minutes -> starts one itself. Comments only if that does not work, or if
+   its last 3 runs failed.
+2. A build (OpenCode round run) running for more than 6 hours, or queued for more than 1 -> comment.
 3. A task still waiting on GitHub (state STATUS="github") with no OpenCode round running and nothing finished in the
    last 75 minutes -> comment (the loop died, or its result was never collected).
 4. The newest Records run failed -> comment.
@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -34,6 +35,7 @@ DRY = os.environ.get("DRY_RUN") == "1"
 SIMULATE = os.environ.get("SIMULATE", "").strip()
 NOW = datetime.now(timezone.utc)
 API = "https://api.github.com"
+WAIT = 10  # seconds between looks for the restarted opener
 
 
 def call(method, path, body=None):
@@ -68,6 +70,22 @@ def runs(workflow, n=30):
     return d.get("workflow_runs") or []
 
 
+def restart_opener(before):
+    """Starts the PR opener and waits up to 2 minutes for the new run to appear."""
+    code, _ = call("POST", f"repos/{REPO}/actions/workflows/agent-pr-opener.yml/dispatches", {"ref": "main"})
+    if code not in (200, 204):
+        print(f"  could not start it ({code}).")
+        return False
+    known = {r["id"] for r in before}
+    for _ in range(12):
+        time.sleep(WAIT)
+        if any(r["id"] not in known for r in runs("agent-pr-opener.yml", 5) or []):
+            print("  it is running again.")
+            return True
+    print("  no new run appeared.")
+    return False
+
+
 def conf(name, default=""):
     m = re.search(rf'^{name}="?([^"\n]*)"?', Path("workflow.conf").read_text(encoding="utf-8"), re.M)
     return m.group(1) if m else default
@@ -86,18 +104,18 @@ def main():
         if SIMULATE == "opener":
             age = 180
         last3 = [r.get("conclusion") for r in op if r.get("status") == "completed"][:3]
-        if age > 40 and not any(r.get("status") in ("queued", "in_progress") for r in op):
+        busy = any(r.get("status") in ("queued", "in_progress") for r in op)
+        if SIMULATE == "opener" or (age > 40 and not busy):
+            # A quiet schedule is common on GitHub, so start the opener and only speak up if that does not work.
             print(f"Agent PR opener: no run for {int(age)} minutes; starting one.")
-            if not DRY and not SIMULATE:
-                code, _ = call("POST", f"repos/{REPO}/actions/workflows/agent-pr-opener.yml/dispatches", {"ref": "main"})
-                print(f"  started ({code}).")
-        if age > 100:
-            alerts.append((f"opener-quiet-{newest:%Y%m%d%H%M}" if newest else "opener-quiet-none",
-                           f"**Agent PR opener has not run for {int(age // 60)} h {int(age % 60)} min** (its GitHub schedule "
-                           "went quiet, and starting it by hand from this check did not help). Finished agent branches get no "
-                           "pull request until it runs. Start it: Actions > Agent PR opener > Run workflow."))
-        elif len(last3) == 3 and all(c == "failure" for c in last3):
-            alerts.append((f"opener-failing-{op[0]['id']}",
+            worked = False if SIMULATE else True if DRY else restart_opener(op)
+            if not worked:
+                alerts.append((f"opener-quiet-{newest:%Y%m%d%H%M}" if newest else "opener-quiet-none",
+                               f"**Agent PR opener has not run for {int(age // 60)} h {int(age % 60)} min**, and starting it "
+                               "from this check did not work. Finished agent branches get no pull request until it runs. "
+                               "Start it: Actions > Agent PR opener > Run workflow."))
+        if len(last3) == 3 and all(c == "failure" for c in last3):
+            alerts.append((f"opener-failing-{NOW:%Y%m%d}",
                            "**Agent PR opener failed 3 times in a row.** Read the newest run's log: Actions > Agent PR opener."))
 
     # 2 and 3. Builds and the tasks waiting on them.
@@ -106,9 +124,9 @@ def main():
         for r in rounds:
             if r.get("status") in ("queued", "in_progress", "waiting", "pending"):
                 age = minutes(when(r["created_at"]))
-                if age > 360 or (SIMULATE == "build" and r is rounds[0]):
+                if age > 360 or (r["status"] != "in_progress" and age > 60) or (SIMULATE == "build" and r is rounds[0]):
                     alerts.append((f"build-long-{r['id']}",
-                                   f"**A build has been {r['status'].replace('_', ' ')} for {int(age // 60)} h:** "
+                                   f"**A build has been {r['status'].replace('_', ' ')} for {int(age // 60)} h {int(age % 60)} min:** "
                                    f"{r.get('display_title')} ({r.get('html_url')}). It may be stuck; cancel and restart it."))
         tasks = sorted(Path(f"projects/{project}/tasks").glob("*/state"))
         simulated_loop = False
@@ -137,20 +155,26 @@ def main():
     if rec is not None:
         done = [r for r in rec if r.get("status") == "completed"]
         if done and (done[0].get("conclusion") == "failure" or SIMULATE == "records"):
-            alerts.append((f"records-{done[0]['id']}",
+            alerts.append((f"records-{NOW:%Y%m%d}",
                            f"**The newest Records run failed** ({done[0].get('html_url')}). Rounds are not collected, "
                            "reviewed or started until Records works again."))
 
+    # A check that could not read GitHub must not look healthy: the run fails.
+    unread = [n for n, r in (("Agent PR opener", op), ("OpenCode round", rounds), ("Records", rec)) if r is None]
     if not alerts:
+        if unread:
+            sys.exit(f"Could not check: {', '.join(unread)}.")
         print("Everything is running.")
         return
     # One comment per problem, never twice: earlier comments carry a hidden key.
-    seen = set()
+    seen, failed = set(), False
     if queue:
         since = (NOW - timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")
         for page in range(1, 11):
             code, cs = call("GET", f"repos/{REPO}/issues/{queue}/comments?per_page=100&page={page}&since={since}")
-            if code != 200 or not cs:
+            if code != 200:
+                sys.exit(f"Could not read the review queue's comments ({code}); not posting, so nothing is said twice.")
+            if not cs:
                 break
             for c in cs:
                 seen.update(re.findall(r"<!-- stall-key: (\S+) -->", c.get("body") or ""))
@@ -167,6 +191,9 @@ def main():
             continue
         code, _ = call("POST", f"repos/{REPO}/issues/{queue}/comments", {"body": body})
         print(f"  posted ({code}).")
+        failed = failed or code != 201
+    if failed or unread:
+        sys.exit(f"Not everything worked: {'an alert was not posted; ' if failed else ''}unread: {unread or 'nothing'}.")
 
 
 if __name__ == "__main__":
