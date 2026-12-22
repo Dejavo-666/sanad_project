@@ -35,6 +35,7 @@ import {
 } from '@/modules/guides/types';
 import { addProjectUploads } from '@/modules/projects/service';
 import { EMERGENCY_DATA } from '@/modules/safety/rules';
+import { createHiddenSpaceReader } from './hidden-spaces';
 import {
   evaluateRules,
   maxRiskLevel,
@@ -2298,11 +2299,26 @@ function gasTriggerBelongsToOtherConduit(
   );
 }
 
+const proximityRules = Object.values(EMERGENCY_PROXIMITY).flat();
+const readHiddenSpaces = createHiddenSpaceReader(
+  [
+    ...Object.values(EMERGENCY_TRIGGERS).flatMap(({ en, ar }) => [...en, ...ar]),
+    ...proximityRules.flatMap((rule) => [...rule.anchors, ...rule.nearby]),
+  ],
+  [
+    ...Object.values(EMERGENCY_EXCEPTIONS).flat(),
+    ...proximityRules.flatMap((rule) => Object.values(rule).filter(Array.isArray).flat()),
+    ...PROXIMITY_NEGATIONS, ...PROXIMITY_PROTECTIVE_VERBS, ...PROXIMITY_PROTECTIVE_GAP_WORDS,
+    ...PROXIMITY_CONTRAST_WORDS, ...CHEMICAL_INCIDENT_WORDS, ...PROXIMITY_PROTECTION_FAILED,
+    ...PROXIMITY_CLAUSE_BREAKERS, ...PROXIMITY_COMMAND_VERBS,
+  ],
+);
+
 export function detectEmergencyActions(text: string): EmergencyActionKey[] {
   if (!text || !text.trim()) {
     return [];
   }
-  const normalized = normalizeSafetyText(text);
+  const normalized = normalizeSafetyText(readHiddenSpaces(text));
   const expanded = normalized
     .replace(/\bcan['’]t\b/g, 'can not')
     .replace(/\bwon['’]t\b/g, 'will not')
