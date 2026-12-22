@@ -2,7 +2,7 @@
   "feed": {
     "eyebrow": "Community",
     "title": "Learn from people fixing things",
-    "description": "Real projects, short videos and tips shared by members; posts come from users and are not checked by Sanad.",
+    "description": "Real projects, short videos and tips shared by members. Posts are checked for safety before others see them, and remain community experience.",
     "newPost": "Share something",
     "searchLabel": "Search community",
     "searchPlaceholder": "e.g. Bosch E18 drain filter, kitchen mixer cartridge",
@@ -35,7 +35,7 @@
     "published": "Published",
     "rejected": "Not published",
     "removed": "Removed",
-    "pendingNote": "Only you can see this for now. An administrator checks posts before publishing them for others."
+    "pendingNote": "Only you can see this for now. Every post is checked automatically, or by a Sanad reviewer when needed, before others can see it."
   },
   "audience": {
     "everyone": "Everyone",
@@ -118,7 +118,7 @@
   },
   "share": {
     "title": "Share with the community",
-    "intro": "You choose every detail to share, and the preview shows exactly what others will see. New posts wait until an administrator publishes them.",
+    "intro": "You choose every detail to share, and the preview shows exactly what others will see. New posts are checked before others can see them.",
     "kindLabel": "What do you want to share?",
     "kindHelp": {
       "project": "A project you finished or are still working on.",
@@ -158,8 +158,8 @@
     "photoReminder": "I checked my photos: no faces, number plates, addresses or documents can be read.",
     "photoReminderNeeded": "Confirm the photo check before sharing photos so no private details appear.",
     "audienceNeeded": "Choose who can see this post before sending it.",
-    "submit": "Send for publishing",
-    "submitted": "Sent for publishing. Others will see your post once an administrator publishes it.",
+    "submit": "Send for checking",
+    "submitted": "Sent for checking. Your post will appear to others once it passes the automatic check or a reviewer's check.",
     "dailyLimit": "You have reached the daily limit of 10 posts. Try again tomorrow.",
     "video": {
       "label": "Video file",
@@ -216,11 +216,12 @@
       "privacy": "Shows private details",
       "rude": "Rude or hurtful",
       "spam": "Advertising or spam",
+      "copyright": "Someone else's work or photos",
       "other": "Something else"
     },
     "detailsLabel": "Tell us more (optional)",
     "submit": "Send report",
-    "sent": "Thanks. Your report was sent and an administrator will review it."
+    "sent": "Thanks. Your report was sent, your name is not shown to the author, and a Sanad reviewer will look at it."
   },
   "activity": {
     "title": "Activity",
@@ -253,7 +254,7 @@
       "own": "Share only your own work and photos you took yourself.",
       "safety": "Posts about gas, mains electricity, brakes, steering or work at height must keep their safety steps (switch off, isolate, ventilate and use the right protection) and never tell anyone to skip them.",
       "kind": "Be respectful and helpful; people here are learning.",
-      "notVerified": "Posts are from users and not checked by Sanad. Always check values and specifications against your own manual."
+      "notVerified": "Posts are checked for safety before others see them, but values are not verified unless marked \"Reviewed by an expert\". Always check values and specifications against your own manual."
     }
   }
 }
