@@ -1,6 +1,6 @@
 # Academy lessons: Agriculture & Farming, level 3 and 4
 
-Depends on: 59-lesson-kit, 62-lesson-media, 38-lessons-agriculture-1
+Depends on: 59-lesson-kit, 62-lesson-media, 38-lessons-agriculture-1, 39-lessons-agriculture-2
 
 ## Goal
 Every lesson of Agriculture & Farming at level 3 and 4 is written in English and Arabic as data files, passes the content checks, and is ready for review.
@@ -36,7 +36,7 @@ belief people really hold.
 6. Before finishing, read every file against the checks in task 59's `content-checks.ts`, which the supervisor runs. List in your report any lesson you are unsure of and why.
 
 ## Interfaces
-Uses the lesson format, folders and checks from task 59, and the syllabus from task 38-lessons-agriculture-1. Later tasks rely only on the files existing and passing the checks.
+Uses the lesson format, folders and checks from task 59, the syllabus from task 38-lessons-agriculture-1, and the level 2 lessons of task 39-lessons-agriculture-2 (for the recaps). Later tasks rely only on the files existing and passing the checks.
 
 ## Done when
 - The standard check passes, including the content test, with no failure in this field.

@@ -37,8 +37,8 @@ import {
 } from '@/modules/farm/design';
 import { toGuideView } from '@/modules/guides/compose';
 import type { GuideStep, GuideView } from '@/modules/guides/types';
-import arAssistantMessages from '../../../messages/ar/assistant.json';
-import enAssistantMessages from '../../../messages/en/assistant.json';
+import arAssistantMessages from '../../../messages/ar/assistant.json' with { type: 'json' };
+import enAssistantMessages from '../../../messages/en/assistant.json' with { type: 'json' };
 import {
   getConfirmedProduct,
   listMeasurements,

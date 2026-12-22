@@ -179,3 +179,5 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - In Arabic farm lessons a hoe is معزقة (not فأس, an axe) and a mower is جزّازة (not حصادة, a harvester). [38]
 - Arabic lesson text often drops one item of an English list; compare lists item by item. [38]
 - A test that looks for one lesson in a paged list must filter by that lesson's field: a new field that sorts first pushes it off page 1. [38]
+- A form component (such as a profile form shown on demand) rendered inside another `<form>`: the browser drops the inner form and its button submits the outer one. Render it next to the outer form, and cover the flow with a browser test. [25]
+- A badge or counter that shows a plural sentence: Arabic dual and singular forms carry no digit. Show the number itself and give the sentence to screen readers. [25]

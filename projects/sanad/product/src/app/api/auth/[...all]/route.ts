@@ -1,8 +1,8 @@
 import { toNextJsHandler } from 'better-auth/next-js';
 import { eq, sql } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
-import arAccounts from '../../../../../messages/ar/accounts.json';
-import enAccounts from '../../../../../messages/en/accounts.json';
+import arAccounts from '../../../../../messages/ar/accounts.json' with { type: 'json' };
+import enAccounts from '../../../../../messages/en/accounts.json' with { type: 'json' };
 import { getDb } from '@/db/client';
 import { user, userProfiles, type LocaleCode } from '@/db/schema';
 import { isAppError, type ErrorCode } from '@/lib/errors';

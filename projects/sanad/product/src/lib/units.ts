@@ -1,8 +1,8 @@
 // Pure money and unit formatting; usable in both browser and server.
-import arRegions from '../../messages/ar/regions.json';
-import enRegions from '../../messages/en/regions.json';
+import arRegions from '../../messages/ar/regions.json' with { type: 'json' };
+import enRegions from '../../messages/en/regions.json' with { type: 'json' };
 import type { LocaleCode, UnitsSystem } from '@/db/schema';
-import currenciesData from '../../content/regions/currencies.json';
+import currenciesData from '../../content/regions/currencies.json' with { type: 'json' };
 import {
   UNIT_BY_ID,
   findUnit,

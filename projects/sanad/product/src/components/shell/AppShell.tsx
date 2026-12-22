@@ -19,6 +19,7 @@ export type AppShellProps = {
   activeKey?: NavItemKey;
   showTestBanner?: boolean;
   showSearch?: boolean;
+  communityActivityCount?: number;
 };
 
 export async function AppShell({
@@ -28,6 +29,7 @@ export async function AppShell({
   activeKey,
   showTestBanner = false,
   showSearch,
+  communityActivityCount = 0,
 }: AppShellProps) {
   const rawLocale = await getLocale();
   const locale: AppLocale = hasLocale(routing.locales, rawLocale)
@@ -57,6 +59,7 @@ export async function AppShell({
           activeKey={activeKey}
           user={user}
           showSearch={searchVisible}
+          communityActivityCount={communityActivityCount}
         />
 
         <main
@@ -75,7 +78,11 @@ export async function AppShell({
         </main>
       </div>
 
-      <BottomNav items={navItems} activeKey={activeKey} />
+      <BottomNav
+        items={navItems}
+        activeKey={activeKey}
+        communityActivityCount={communityActivityCount}
+      />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 // Pure guide checks usable in both browser and server; intentionally omits 'server-only'.
-import arGuides from '../../../messages/ar/guides.json';
-import enGuides from '../../../messages/en/guides.json';
+import arGuides from '../../../messages/ar/guides.json' with { type: 'json' };
+import enGuides from '../../../messages/en/guides.json' with { type: 'json' };
 import type {
   LocaleCode,
   RiskLevel,

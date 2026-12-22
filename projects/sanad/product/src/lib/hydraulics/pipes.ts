@@ -1,6 +1,6 @@
 // Pure Hazen-Williams friction, velocity, Christiansen factor and pipe catalogue helpers.
 // SI units inside: length in m, diameter in m, flow in m³/s, head loss in m.
-import pipesJson from '../../../content/farm/pipes.json';
+import pipesJson from '../../../content/farm/pipes.json' with { type: 'json' };
 import { m3hToM3s } from './units';
 
 export const HAZEN_WILLIAMS_EXPONENT_FLOW = 1.852;

@@ -1,7 +1,7 @@
 // Pure irrigation design calculator. All internal calculations use SI units and
 // tested formulas; every result exposes its inputs, assumptions and formulas.
-import cropsJson from '../../../content/farm/crops.json';
-import soilsJson from '../../../content/farm/soils.json';
+import cropsJson from '../../../content/farm/crops.json' with { type: 'json' };
+import soilsJson from '../../../content/farm/soils.json' with { type: 'json' };
 import {
   christiansenF,
   assessVelocity,

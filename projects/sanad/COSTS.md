@@ -46,7 +46,8 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 22-skills+24-global-search | 2 | 5,500,000 | 31,000 | 0.00 | 0.00 | 31 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | 23-regional | 11 | 161,708,874 | 764,287 | 1.02 | 2.04 | 310 | 37 | 2116 | 21 | 74 | 3 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 24-global-search | 14 | 195,566,038 | 906,394 | 1.31 | 2.61 | 383 | 45 | 3 | 32 | 43 | 4 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo), on the review's row |
-| 25-community | 6 | 153,554,578 | 680,059 | 0.00 | 2.29 | 325 | 84 | 1 | 0 | 0 | 0 | GitHub Actions (free, public repo), OpenCode Go plan |
+| 25-community | 10 | 189,368,610 | 842,379 | 0.00 | 2.68 | 513 | 84 | 2 | 12 | 47 | 1 | Duet credit, GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
+| 26-moderation | 3 | 247,082,610 | 848,573 | 0.00 | 3.29 | 250 | 0 | 0 | 0 | 0 | 0 | OpenCode Go plan |
 | 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 2.52 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 31-lessons-automotive-3-4 | 2 | 18,042,436 | 143,389 | 0.13 | 0.25 | 56 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit |
@@ -55,6 +56,8 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 34-lessons-appliances-1-2 | 3 | 14,361,601 | 255,322 | 0.16 | 0.32 | 81 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
 | 36-lessons-electrical-1-2 | 3 | 21,663,860 | 322,572 | 0.21 | 0.41 | 93 | 0 | 37 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
 | 38-lessons-agriculture-1 | 3 | 19,606,855 | 366,899 | 0.24 | 0.48 | 144 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
+| 41-lessons-carpentry-1-2 | 1 | 10,035,590 | 137,266 | 0.17 | 0.34 | 8 | 0 | 0 | 0 | 0 | 0 | DeepSeek API |
+| 43-lessons-metalwork-1-2 | 1 | 11,165,670 | 145,442 | 0.17 | 0.35 | 9 | 0 | 0 | 0 | 0 | 0 | DeepSeek API |
 | 59-lesson-kit | 8 | 0 | 0 | 0.00 | 0.00 | 41 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 60-arabic-font | 2 | 0 | 0 | 0.00 | 0.00 | 1 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 61-font-choice | 5 | 0 | 0 | 0.00 | 0.00 | 49 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
@@ -65,6 +68,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | canada-911-note | 2 | 1,650,000 | 28,000 | 0.00 | 0.00 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | codespaces-setup | 2 | 2,810,000 | 40,000 | 0.00 | 0.00 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | emergency-links-fix | 2 | 2,160,000 | 35,000 | 0.00 | 0.00 | 42 | 0 | 0 | 0 | 0 | 0 | Duet credit |
+| lessons-all-to-antigravity | 1 | 800,000 | 12,000 | 0.00 | 0.00 | 10 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | lint-warnings-check | 1 | 2,200,000 | 25,000 | 0.00 | 0.00 | 15 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | mistakes-gate-habits-audit | 2 | 9,595,000 | 205,000 | 0.00 | 0.00 | 58 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | opener-check | 1 | 1,500,000 | 20,000 | 0.00 | 0.00 | 10 | 0 | 0 | 0 | 0 | 0 | Duet credit |
@@ -356,10 +360,17 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 24-global-search | 3 |  | Opus reviewer | claude-opus-5-5 | 2026-12-20 23:46 UTC | ~3 | 1 |  | ~90000 | ~4000 |  | Duet credit |  | APPROVED |
 | 25-community | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-21 12:39 UTC | 91 | 0.1 |  | 78613653 | 334311 |  | OpenCode Go plan | 1.0745 | stopped (exit code 124) |
 | 25-community | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-21 14:11 UTC | 70 | 0.1 |  | 32695373 | 115645 |  | OpenCode Go plan | 0.4682 | finished |
-| 25-community | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-21 15:22 UTC | 5 | 0.3 |  | 1857963 | 27533 |  | OpenCode Go plan | 0.0853 | finished; checks FAILED |
+| 25-community | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-21 15:22 UTC | 5 | 0.3 | 12 | 1857963 | 27533 |  | OpenCode Go plan | 0.0853 | finished; checks FAILED |
 | 25-community | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-21 15:28 UTC | 75 | 0.1 |  | 40387589 | 202570 |  | OpenCode Go plan | 0.6581 | finished; checks FAILED |
 | 25-community | 1 | 1 | checks |  | 2026-12-21 16:43 UTC | 22 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
+| 25-community | 1 | 2 (tester fix) | tester (fixing) | opencode-go/deepseek-v4.1-flash | 2026-12-21 17:07 UTC | 90 | 0.1 | 47 | 28364032 | 90320 |  | OpenCode Go plan | 0.3928 | stopped (exit code 124) |
 | 25-community | 1 | 2 (tester fix) | checks |  | 2026-12-21 18:38 UTC | 62 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
+| 25-community | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-21 19:41 UTC | 82 |  |  | ~7000000 | ~60000 |  | Duet credit |  | APPROVED |
+| 25-community | 2 |  | Opus reviewer's own fix | claude-opus-5-5 | 2026-12-21 21:01 |  |  | 1 |  |  |  | on the review's row |  | the round 1 review's own fix, recorded as this round |
+| 25-community | 2 |  | Opus reviewer | claude-opus-5-5 | 2026-12-21 21:02 UTC | ~16 | 1 |  | ~450000 | ~12000 |  | Duet credit |  | APPROVED |
+| 26-moderation | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-21 21:24 UTC | 91 | 0.1 |  | 154582874 | 542121 |  | OpenCode Go plan | 2.0202 | stopped (exit code 124) |
+| 26-moderation | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-21 22:55 UTC | 91 | 0.1 |  | 42890750 | 155004 |  | OpenCode Go plan | 0.6215 | stopped (exit code 124) |
+| 26-moderation | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 00:26 UTC | 68 | 0.1 |  | 49608986 | 151448 |  | OpenCode Go plan | 0.6456 | finished |
 | 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~194 |  | ~250000 | ~6000 |  | Duet credit |  | CHANGES REQUIRED |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 0.1 |  | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 21:18 UTC | 30 | 0.1 |  | 24014851 | 130899 | 0.1852 | DeepSeek API | 0.3704 | finished; checks FAILED |
@@ -406,6 +417,8 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 38-lessons-agriculture-1 |  | 2026-12-21-38-lessons-agriculture-1-1 | Gemini agent (lessons) | Gemini (Google Antigravity) | 2026-12-21 14:12 UTC | 22 | n/a |  |  |  |  | Google AI plan (Antigravity) |  | lessons written 46; quota not visible (read Antigravity Settings > Models) |
 | 38-lessons-agriculture-1 |  | PR 7 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 17:17 UTC | 12 | 0 |  | 15106855 | 216899 | 0.2410 | DeepSeek API | 0.4820 | verdict FAIL (exit code 1) |
 | 38-lessons-agriculture-1 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-21 18:05 UTC | ~110 |  |  | ~4500000 | ~150000 |  | Duet credit |  | APPROVED |
+| 41-lessons-carpentry-1-2 |  | PR 9 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 23:39 UTC | 8 | 0 |  | 10035590 | 137266 | 0.1690 | DeepSeek API | 0.3381 | verdict FAIL (exit code 1) |
+| 43-lessons-metalwork-1-2 |  | PR 10 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 23:38 UTC | 9 | 0 |  | 11165670 | 145442 | 0.1750 | DeepSeek API | 0.3499 | verdict FAIL (exit code 1) |
 | 59-lesson-kit | 1 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:19 UTC | 19 |  |  |  |  |  | OpenCode Go plan |  | finished |
 | 59-lesson-kit | 2 |  | Opus reviewer | claude-opus-5-5 |  |  |  |  |  |  |  | Claude (plan not recorded) |  | CHANGES REQUIRED |
 | 59-lesson-kit | 2 | 1 | worker | opencode-go/kimi-k3.1-pro | 2026-12-14 22:44 UTC | 1 |  |  |  |  |  | OpenCode Go plan |  | finished |
@@ -469,6 +482,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | codespaces-setup | 1 |  | Opus reviewer (2 fresh reviews) | claude-opus-5-5 | 2026-12-18 16:50 UTC (logged) | ~6 |  |  | ~310000 | ~10000 |  | Duet credit |  | 5 fixes asked, then approved |
 | emergency-links-fix | 1 |  | Opus helper (fix, checks, merge) | claude-opus-5-5 | 2026-12-18 14:27 UTC (logged) | ~40 |  |  | ~2000000 | ~30000 |  | Duet credit |  | 4 emergency links replaced, merged |
 | emergency-links-fix | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:27 UTC (logged) | ~2 |  |  | ~160000 | ~5000 |  | Duet credit |  | approved |
+| lessons-all-to-antigravity | 1 |  | Opus helper (move the 13 lesson tasks left on the PC to the Antigravity agent, owner's ask) | claude-opus-5-5 | 2026-12-21 20:22 UTC | ~10 |  |  | ~800000 | ~12000 |  | Duet credit |  | merged to main; queue 0 min (started 13 s after the coordinator's brief, 20 s after the owner's ask); REMOTE-AGENT files for 13 tasks, 40 now depends on 39; opener test 7 passed; wf.sh work refuses the moved tasks; no product change, so no GitHub full checks |
 | lint-warnings-check | 1 |  | Opus helper (lint warnings compared with main, owner's ask) | claude-opus-5-5 | 2026-12-20 21:28 UTC | ~15 |  |  | ~2200000 | ~25000 |  | Duet credit |  | merged to main; queue 0 min (started 15 s after the owner's ask); selftest 125 passed; no product change, so no GitHub full checks |
 | mistakes-gate-habits-audit | 1 |  | Opus helper (build + audit + 2 review fixes) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~50 |  |  | ~9000000 | ~180000 |  | Duet credit |  | gate, habit checks and audit merged |
 | mistakes-gate-habits-audit | 1 |  | Opus reviewer (3 fresh reviews) | claude-opus-5-5 | 2026-12-18 13:32 UTC (logged) | ~8 |  |  | ~595000 | ~25000 |  | Duet credit |  | 2 rounds of changes, then approved |

@@ -1,8 +1,8 @@
 import 'server-only';
 import { crc32 } from 'node:zlib';
 import { and, asc, eq } from 'drizzle-orm';
-import arRecords from '../../../messages/ar/records.json';
-import enRecords from '../../../messages/en/records.json';
+import arRecords from '../../../messages/ar/records.json' with { type: 'json' };
+import enRecords from '../../../messages/en/records.json' with { type: 'json' };
 import { getDb, type Db } from '@/db/client';
 import {
   documents,

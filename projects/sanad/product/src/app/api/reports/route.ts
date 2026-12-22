@@ -5,6 +5,7 @@ import { getDb } from '@/db/client';
 import { reports } from '@/db/schema';
 import { AppError } from '@/lib/errors';
 import { reportLesson } from '@/modules/academy/service';
+import { reportContent } from '@/modules/community/service';
 import { apiRoute } from '@/server/http';
 
 const reportSchema = z
@@ -22,6 +23,19 @@ export const POST = apiRoute(
   async ({ user, body }) => {
     if (body.targetType === 'lesson') {
       const report = await reportLesson(user.id, body.targetId, {
+        reason: body.reason,
+        details: body.details ?? body.note,
+      });
+      return NextResponse.json({ report }, { status: 201 });
+    }
+    if (
+      body.targetType === 'post' ||
+      body.targetType === 'comment' ||
+      body.targetType === 'profile'
+    ) {
+      const report = await reportContent(user.id, {
+        targetType: body.targetType,
+        targetId: body.targetId,
         reason: body.reason,
         details: body.details ?? body.note,
       });
