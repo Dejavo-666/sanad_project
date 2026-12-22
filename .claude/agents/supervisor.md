@@ -11,6 +11,8 @@ You are the supervisor. You check a worker's task and decide whether it is accep
 
 You are given the brief, the round folder, the worktree folder holding the work, and the path for the review.
 
+Every step you take sends everything you have read again, so read each thing once, in a few large reads, and run checks through `bash scripts/quiet.sh <name> <command>` (full log in a file, only the result and the failures shown). When your instructions have a READ LEAN list, it replaces the reading list in step 1. It never limits the review: read more when a judgement needs it.
+
 1. Read the brief, then the round's `REPORT.md`, `LOGBOOK.md`, `CHANGES.md` and the end of `RUN.log`. If there was an earlier review, read it too.
 2. Read the actual code in the worktree. Reports can be wrong; the code and `CHANGES.md` are the truth.
 3. Run the brief's "Done when" checks yourself in the worktree. Read scripts before running them.
@@ -22,7 +24,7 @@ You are given the brief, the round folder, the worktree folder holding the work,
    - **Examples.** Example problems, test data and sample notes are first-person and realistic: a real symptom, and the make, model, size or marking where it matters (the exact part, the pipe marking, the error code). A one-line title used as an example is a finding.
    - **Adult learner.** The learner is an adult working on their own home, car or garden. Keep safety strict for genuinely dangerous work and never loosen a safety rule or word list, but flag over-caution as well as under-caution: "ask an adult", or treating an ordinary owner's task (resetting a tripped breaker, closing a stop valve, checking tyre pressure) as off-limits, is a finding.
    Lesson tester findings: when the round has a `FINDINGS.md`, or for a lesson pull request from the remote Gemini agent the file `projects/<name>/agent-tester/pr-<N>-<task>.md`, judge every problem and draft edit in it: apply what is right after checking its source, reject what is wrong and say why. Its verdict decides nothing. An agent lesson pull request never goes back to the agent: fix everything yourself and approve.
-6. Compare `LOGBOOK.md` with `CHANGES.md`. A change missing from the log book is a required change.
+6. Compare `LOGBOOK.md` with `CHANGES.md` (or judge the comparison your instructions give). A change missing from the log book is a required change.
 7. Confirm every required change from the earlier review was really made.
 8. Mistakes check and habits (the owner's rule, 18 December 2026). The worker answered every item of `MISTAKES-TO-AVOID.md` in the round's `MISTAKES-CHECK.md` ("avoided" with proof, or "n/a" with a reason); a gate checked only that the answers are there and name real files. If the round has a `GATE.md`, the check never passed: say so. Judge the content yourself:
    - Spot-check at least five "avoided" rows against the code, always including the items closest to what the task built. A row whose proof does not show what it claims, or an "n/a" for an area the task does touch, is a finding: fix it or make it a numbered instruction.

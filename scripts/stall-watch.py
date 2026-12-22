@@ -15,6 +15,7 @@ What it checks:
 3. A task still waiting on GitHub (state STATUS="github") with no OpenCode round running and nothing finished in the
    last 75 minutes -> comment (the loop died, or its result was never collected).
 4. The newest Records run failed -> comment.
+5. An approved app task waiting more than 3 hours for its merge with no merge run going -> comment.
 
 Settings for a test: SIMULATE=opener|build|loop|records makes that check see a stall, and posts a comment marked as a
 test. DRY_RUN=1 prints instead of posting or starting anything.
@@ -159,8 +160,24 @@ def main():
                            f"**The newest Records run failed** ({done[0].get('html_url')}). Rounds are not collected, "
                            "reviewed or started until Records works again."))
 
+    # 5. Approved work that should merge by itself (scripts/merge-gate.sh).
+    merges = runs("merge-approved.yml", 10)
+    if merges is not None and not any(r.get("status") != "completed" for r in merges):
+        for gate in sorted(Path(f"projects/{project}/tasks").glob("*/round-*/MERGE-GATE")):
+            text = gate.read_text(encoding="utf-8", errors="replace")
+            since = re.search(r"^TIME=([0-9-]+ [0-9:]+)", text, re.M)
+            if "STATE=waiting" not in text or not since:
+                continue
+            age = minutes(datetime.strptime(since.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc))
+            state = (gate.parent.parent / "state").read_text(encoding="utf-8", errors="replace")
+            if age > 180 and re.search(r'^STATUS="?review"?', state, re.M):
+                task = gate.parent.parent.name
+                alerts.append((f"merge-{task}-{since.group(1).replace(' ', 'T')}",
+                               f"**{task} is approved but not merged after {int(age // 60)} hours**, and no merge run is going. "
+                               f"Start it: Actions > Merge approved work > Run workflow, with {task} under \"again\"."))
+
     # A check that could not read GitHub must not look healthy: the run fails.
-    unread = [n for n, r in (("Agent PR opener", op), ("OpenCode round", rounds), ("Records", rec)) if r is None]
+    unread = [n for n, r in (("Agent PR opener", op), ("OpenCode round", rounds), ("Records", rec), ("Merge approved work", merges)) if r is None]
     if not alerts:
         if unread:
             sys.exit(f"Could not check: {', '.join(unread)}.")

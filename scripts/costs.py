@@ -57,7 +57,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 COLS = ["task", "round", "attempt", "role", "model", "started", "minutes", "tokens_in", "tokens_out",
-        "cache_read", "cost_usd", "paid_by", "list_price_usd", "result", "source", "queue_min", "tests_added"]
+        "cache_read", "cost_usd", "paid_by", "list_price_usd", "result", "source", "queue_min", "tests_added", "activity"]
 JOB_COLS = ["run_id", "branch", "job", "created", "started", "completed", "result", "variant"]
 QUICK_STEP = "Quick checks (the fresh pass added only tests)"  # rounds started before the tester's fix step (20 Dec 2026)
 TESTER_ROLES = ("tester", "fresh tester", "tester (fixing)")
@@ -295,6 +295,32 @@ def claude_list_price(row):
     est = ((tin - (cr or 0)) * pi * (CACHE_WRITE if cr else 1) + (cr or 0) * pc + tout * po) / 1e6
     rough = cr is None or "~" in f'{row.get("tokens_in")}{row.get("tokens_out")}{row.get("cache_read")}'
     row["list_price_usd"] = f"{'~' if rough else ''}{est:.2f}"
+
+
+# What a run was for (the owner's request of 22 December 2026: split the log, to see where the usage goes). New Claude
+# rows carry one of these as their role (`wf.sh cost ... meter`); older rows are sorted by the role they were given.
+CLAUDE_ACTIVITIES = ("project chat", "takeover", "task start", "following a build", "wake-up", "review", "fixes",
+                     "records and merge", "workflow change", "side request")
+
+
+def activity(row):
+    """(who, what for) of a row."""
+    role, model = row["role"].lower(), row["model"].lower()
+    if "claude" not in model and not role.startswith("opus"):
+        if role == "checks":
+            return "GitHub", "checks"
+        if role.startswith("gemini agent") or "gemini" in model or model.startswith("agy"):
+            return "Gemini", "writing"
+        return "OpenCode models", "building" if role.startswith("worker") else "testing"
+    if role in CLAUDE_ACTIVITIES:
+        return "Claude", role
+    for words, name in ((("sharpening", "recheck", "starter"), "task start"), (("workflow change",), "workflow change"),
+                        (("orchestrator",), "orchestrating (older rows, not split)"),
+                        (("helper",), "one-off jobs (older rows, not split)"),
+                        (("reviewer's own fix", "fixer"), "fixes"), (("review",), "review")):
+        if any(w in role for w in words):
+            return "Claude", name
+    return "Claude", "other"
 
 
 def fill_claude(row, u):
@@ -585,6 +611,8 @@ def main():
     # Empty restarts (a run that stopped at once, 0 tokens) add nothing but noise: keep them, they show stalls.
     rows.sort(key=lambda r: (r["task"], int(r["round"] or 0), r["started"]))
 
+    for r in rows:
+        r["activity"] = ": ".join(activity(r))
     buf = io.StringIO()
     w = csv.DictWriter(buf, COLS, lineterminator="\n")
     w.writeheader()
@@ -615,7 +643,22 @@ def main():
            "\"Tests\" counts new it()/test() cases",
            "in the round's own commit: the senior tester's (tests/unit/senior/<task>/), the worker's (the rest), or the Opus",
            "fixer's in a round made by the reviewer. Empty for rounds still running or older than this repository.",
-           "", "## Totals per task", "",
+           "", "## Where the usage goes", "",
+           "What every run was for, the most expensive first. \"List price\" is what the tokens would cost at API prices, so",
+           "that plans and credits can be compared; it is not a bill. \"No numbers\" counts runs whose tokens nobody recorded:",
+           "they are missing from the sums. A Claude review that fixes what it finds counts as review.", "",
+           "| Who | What for | Runs | No numbers | Tokens in | of which cached | Tokens out | List price ($) | Share |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    groups = {}
+    for r in rows:
+        g = groups.setdefault(activity(r), [0, 0, 0, 0, 0, 0.0])
+        g[0] += 1; g[1] += not num(r["tokens_in"]) and r["role"] != "checks"
+        g[2] += int(num(r["tokens_in"])); g[3] += int(num(r["cache_read"])); g[4] += int(num(r["tokens_out"]))
+        g[5] += num(r["list_price_usd"])
+    whole = sum(g[5] for g in groups.values()) or 1
+    for (who, what), g in sorted(groups.items(), key=lambda x: -x[1][5]):
+        out.append(f"| {who} | {what} | {g[0]} | {g[1]} | {g[2]:,} | {g[3]:,} | {g[4]:,} | {g[5]:.2f} | {100 * g[5] / whole:.0f}% |")
+    out += ["", "## Totals per task", "",
            "| Task | Runs | Tokens in | Tokens out | Cost charged ($) | DeepSeek list price ($) | Minutes | Checks minutes "
            "| Queue wait (min) | Worker tests | Tester tests | Fixer tests | Paid by |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]

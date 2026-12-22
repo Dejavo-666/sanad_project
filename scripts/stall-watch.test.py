@@ -25,11 +25,12 @@ def run(i, m, status="completed", conclusion="success", title="x"):
             "display_title": title, "html_url": f"https://example.test/{i}"}
 
 
-def check(name, want, opener=None, rounds=None, records=None, state="approved", restart=True, comments=None, code=200):
+def check(name, want, opener=None, rounds=None, records=None, state="approved", restart=True, comments=None, code=200, gate=None, merges=None):
     """want: the start of each stall key expected in new comments; returns the comments for a second pass."""
     global bad
     opener = [run(1, 5)] if opener is None else opener
-    data = {"agent-pr-opener.yml": opener, "opencode-round.yml": rounds or [], "records.yml": records or [run(3, 5)]}
+    data = {"agent-pr-opener.yml": opener, "opencode-round.yml": rounds or [], "records.yml": records or [run(3, 5)],
+            "merge-approved.yml": merges or []}
     comments = comments if comments is not None else []
     before, started = len(comments), []
 
@@ -51,6 +52,10 @@ def check(name, want, opener=None, rounds=None, records=None, state="approved", 
         t = Path(d, "projects/sanad/tasks/26-x")
         t.mkdir(parents=True)
         (t / "state").write_text(f'STATUS="{state}"\nROUND=1\nUPDATED="2026-01-01 00:00"\n')
+        if gate:
+            (t / "round-1").mkdir()
+            when = (datetime.now(timezone.utc) - timedelta(minutes=gate)).strftime("%Y-%m-%d %H:%M")
+            (t / "round-1" / "MERGE-GATE").write_text(f"STATE=waiting\nWORK=x\nTIME={when}\n")
         Path(d, "workflow.conf").write_text('REVIEW_QUEUE_PR="1"   # queue\n')
         old = os.getcwd()
         os.chdir(d)
@@ -87,6 +92,10 @@ check("task on GitHub that never got a build", ["loop-26-x-none"], state="github
 check("build running for 7 hours", ["build-long-7"], rounds=[run(7, 420, "in_progress", None, T)], state="github")
 check("build queued for 2 hours", ["build-long-7"], rounds=[run(7, 120, "queued", None, T)], state="github")
 check("newest Records run failed", ["records-2"], records=[run(3, 5, "completed", "failure")])
+check("approved 4 hours ago, no merge run going", ["merge-26-x-"], state="review", gate=240)
+check("approved 4 hours ago, a merge run at work: healthy", [], state="review", gate=240, merges=[run(8, 60, "in_progress", None)])
+check("approved an hour ago: healthy", [], state="review", gate=60)
+check("merged: healthy", [], gate=600)
 check("GitHub cannot be read: the run fails instead of looking healthy", [], code=500)
 print(f"{'FAILED' if bad else 'passed'}")
 sys.exit(1 if bad else 0)

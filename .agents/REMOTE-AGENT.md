@@ -102,6 +102,8 @@ The owner's plan of 20 December 2026: in app tasks, a separate worker writes the
 (English and Arabic) while DeepSeek writes the code. You are that content worker. You run only when the task has a
 `CONTENT-BRIEF.md` (`projects/sanad/tasks/<task>/CONTENT-BRIEF.md`) and the automation prompt names the task.
 
+0. If a task on the "Depends on:" line of its `BRIEF.md` is not approved yet (its `projects/sanad/tasks/<that task>/state` on
+   Sanad's main has no `STATUS="approved"`), change nothing, say which task it waits for, and end the run.
 1. Read `CONTENT-BRIEF.md`, the task's `BRIEF.md` for context, and `projects/sanad/MISTAKES-TO-AVOID.md`: every
    item applies to you.
 2. Write only the text and examples the content brief asks for, only in the files it lists: messages, labels, help
