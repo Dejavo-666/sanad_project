@@ -11,6 +11,20 @@ already running keep going as they are.
 
 **Model (owner, 22 Dec 2026 04:50 UTC, "Yes, do that"):** from task 26 on, every Opus review, the fixes made in it and the lean re-review run on **Opus 5.6** (`claude-opus-5-6`), at effort high. `SUPERVISOR_MODEL` in workflow.conf and the supervisor agent file say so.
 
+**Every Claude step goes in the cost log (owner, 22 Dec 2026 04:56 UTC: "every usage should be in the log"):** not only
+reviews and fixes, but also sharpening a brief, starting a task, the orchestrator thread's own work, lean re-reviews,
+lesson reviews and workflow changes. At the end of each step (or once per hour for a long one), add one line:
+
+    bash scripts/wf.sh cost sanad add <task or _workflow> <round or 0> "<role>" <model> <tokens_in> <tokens_out> "<who paid: Duet credit / Claude plan>" <minutes> "<result>" "" <cached input>
+
+then commit and push `projects/sanad/CLAUDE-RUNS.csv` with the next records (pull first). Roles: "brief sharpening",
+"task starter", "orchestrator", "Opus reviewer", "Opus fixer", "lean re-review", "lesson review", "workflow change".
+Count tokens from the session's real usage, which includes the whole conversation re-sent at every step: a helper
+started with the Agent tool reports its own total in its result; otherwise use the session's usage or cost display.
+Where no real figure can be read, estimate (steps x conversation size) and write "~" before each estimated number.
+`costs.py` adds the list-price dollar figure (column list_price_usd) and keeps "~" on estimates. A Run usage line in
+REVIEW.md or a fix commit still counts; do not log the same run twice.
+
 ## 1. App tasks: a helper only when the review is due
 
 **Starting a task** is not a review. The main chat starts it with a short starter helper (or the owner starts it on

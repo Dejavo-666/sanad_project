@@ -269,9 +269,34 @@ def parse_log(text, task, rnd, source):
     return rows
 
 
+# Claude list prices per 1M tokens (Anthropic API, Opus 5.5 and 5.6, checked 22 Dec 2026): input, cache read,
+# output. The plan or Duet credit pays, not these; they are for comparison. Without a cache_read split every input
+# token is priced as fresh (an upper bound) and the figure is marked ~.
+CLAUDE_PRICES = {"opus": (4.00, 0.20, 20.00), "sonnet": (2.00, 0.10, 10.00), "fable": (8.00, 0.20, 40.00)}
+
+
+def claude_list_price(row):
+    m = (row.get("model") or "").lower()
+    kind = next((k for k in CLAUDE_PRICES if f"claude-{k}" in m), None)
+    if not kind or row.get("list_price_usd"):
+        return
+    def n(v):
+        try:
+            return float(str(v).replace("~", "").replace(",", ""))
+        except ValueError:
+            return None
+    tin, tout, cr = n(row.get("tokens_in")), n(row.get("tokens_out")), n(row.get("cache_read"))
+    if tin is None or tout is None:
+        return
+    pi, pc, po = CLAUDE_PRICES[kind]
+    est = ((tin - (cr or 0)) * pi + (cr or 0) * pc + tout * po) / 1e6
+    rough = cr is None or "~" in f'{row.get("tokens_in")}{row.get("tokens_out")}{row.get("cache_read")}'
+    row["list_price_usd"] = f"{'~' if rough else ''}{est:.2f}"
+
+
 def fill_claude(row, u):
     row["model"] = u.get("model", row["model"])
-    for k in ("tokens_in", "tokens_out", "minutes", "paid_by", "cost_usd", "result", "started", "queue_min"):
+    for k in ("tokens_in", "tokens_out", "cache_read", "minutes", "paid_by", "cost_usd", "result", "started", "queue_min"):
         if u.get(k):
             row[k] = u[k]
 
@@ -550,6 +575,8 @@ def main():
                     rows.append(r | {"source": r["source"] or "CLAUDE-RUNS.csv"})
     add_job_times(rows, github_jobs(pdir, repo, fetch), {p.name for p in (pdir / "tasks").iterdir() if p.is_dir()})
     add_claude_waits(rows, pdir, repo)
+    for r in rows:
+        claude_list_price(r)
     rows.sort(key=lambda r: (r["task"], int(r["round"] or 0), r["started"]))
     add_tests(rows, pdir, repo)
     # Empty restarts (a run that stopped at once, 0 tokens) add nothing but noise: keep them, they show stalls.
@@ -572,6 +599,9 @@ def main():
            "Tokens in = fresh + cached input; tokens out = output + reasoning. \"Cost\" is what the provider charged;",
            "plans that show no price leave it empty and name the plan. \"List price\" is the DeepSeek list price of the",
            "same tokens at the peak price, for comparison (DeepSeek charges half off-peak). Times: GitHub runs in UTC.",
+           "For Claude runs it is the Anthropic API list price (Opus: $4 per 1M fresh input, $0.20 cached, $20 output);",
+           "the Claude plan or Duet credit pays, not this. \"~\" marks an estimate; with no cached-input split all input",
+           "is priced as fresh, so those figures are upper bounds.",
            "\"Min\" is a step's running time; \"Wait\" is how long it waited before it started: for GitHub jobs, from being",
            "queued (once the jobs it needs ended) to starting; for Opus reviews and fixes, from the round being ready (review",
            "request, or the review asking for changes) to the start, ~ when the start is worked out from the end and minutes.",
