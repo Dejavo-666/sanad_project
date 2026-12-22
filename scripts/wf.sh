@@ -170,7 +170,7 @@ now_section() {
     lines="$lines- **$t**: $w"$'\n'
   done
   holder="none"
-  [ -f "$PDIR/ORCHESTRATOR.lock" ] && holder="$(sed -n 's/^NAME=//p' "$PDIR/ORCHESTRATOR.lock") since $(sed -n 's/^SINCE=//p' "$PDIR/ORCHESTRATOR.lock") UTC"
+  [ -f "$PDIR/ORCHESTRATOR.lock" ] && holder="$(sed -n 's/^NAME=//p' "$PDIR/ORCHESTRATOR.lock") since $(sed -n 's/^SINCE=//p' "$PDIR/ORCHESTRATOR.lock") UTC$(sed -n 's/^JOB=/, for /p' "$PDIR/ORCHESTRATOR.lock")"
   echo "## Now"; echo
   if [ -n "$lines" ]; then printf '%s' "$lines"; else echo "- Nothing is running or waiting."; fi
   echo "- **Can start on GitHub** (dependencies approved, not started):${ready:- none}"
@@ -290,6 +290,8 @@ ensure_worktree() { # start commit
   git worktree add -q "$WT" "$BRANCH"
 }
 
+# Every post wakes a Claude conversation, which sends its whole history again: post only when a review or a fix is due,
+# something failed, a task is approved (so the conversation hands over), or the owner is needed (owner, 22 Dec 2026).
 # Tells whoever follows the review queue (a pull request this project's Claude thread watches) that something is due.
 ring() { # message
   local pr="${REVIEW_QUEUE_PR:-}"
@@ -994,6 +996,62 @@ with open(f, "a", encoding="utf-8", newline="") as h:
     w.writerow(row)
 PY
   fi
+  # One Claude conversation's running total (its session's own usage numbers), split by what the time since the last
+  # reading was for (the owner's request of 22 December 2026). Readings are kept in CLAUDE-METER.csv.
+  if [ "${1:-}" = meter ]; then
+    shift; [ $# -ge 9 ] || die "cost meter needs: <conversation> <task> <activity> <input> <cache_read> <cache_write> <output> <cost_usd> <what was done> [--baseline] [--model MODEL]"
+    local py; py="$(command -v python3 || command -v python)" || die "Python is needed."
+    "$py" -I - "$ROOT/scripts" "$PDIR" "$@" <<'PY' || die "The reading was not logged."
+import csv, os, sys
+from datetime import datetime, timezone
+sys.path.insert(0, sys.argv[1])
+from costs import CLAUDE_ACTIVITIES
+pdir, a = sys.argv[2], sys.argv[3:]
+model = "claude-opus-5-6"
+if "--model" in a:
+    i = a.index("--model"); model = a[i + 1]; del a[i:i + 2]
+base = "--baseline" in a
+a = [x for x in a if x != "--baseline"]
+name, task, what, text = a[0], a[1], a[2], a[8]
+if what not in CLAUDE_ACTIVITIES:
+    sys.exit("Activity must be one of: " + ", ".join(CLAUDE_ACTIVITIES))
+KEYS = ["input", "cache_read", "cache_write", "output", "cost_usd"]
+try:
+    new = [int(x) for x in a[3:7]] + [float(a[7])]
+except ValueError:
+    sys.exit("The five numbers are the session's running totals: whole numbers, then the cost in USD.")
+cols = ["conversation", "read_at", *KEYS]
+f = os.path.join(pdir, "CLAUDE-METER.csv")
+rows = list(csv.DictReader(open(f, encoding="utf-8", newline=""))) if os.path.exists(f) else []
+last = next((r for r in reversed(rows) if r["conversation"] == name), None)
+old = [float(last[k]) for k in KEYS] if last else [0] * 5
+d = [n - o for n, o in zip(new, old)]
+if min(d) < -1e-6:
+    sys.exit(f"These totals are lower than the last reading of '{name}'. Another conversation needs another name.")
+now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+def append(path, header, row):
+    fresh = not os.path.exists(path)
+    with open(path, "a", encoding="utf-8", newline="") as h:
+        w = csv.DictWriter(h, header, lineterminator="\n")
+        if fresh:
+            w.writeheader()
+        w.writerow(row)
+if base:
+    print(f"Baseline of '{name}' noted; nothing logged.")
+elif d[0] + d[1] + d[2] + d[3] < 1:
+    print("Nothing new since the last reading (the totals change when a turn ends)."); sys.exit(0)
+else:
+    runs = ["task", "round", "attempt", "role", "model", "started", "minutes", "tokens_in", "tokens_out", "cache_read",
+            "cost_usd", "paid_by", "list_price_usd", "result", "source"]
+    append(os.path.join(pdir, "CLAUDE-RUNS.csv"), runs, dict(dict.fromkeys(runs, ""), task=task, round="0", role=what,
+           model=model, started=now + " UTC (logged)", tokens_in=int(d[0] + d[1] + d[2]), tokens_out=int(d[3]),
+           cache_read=int(d[1]), paid_by="Claude plan", list_price_usd=f"{d[4]:.2f}",
+           result=f"{text} (measured; conversation: {name})", source="CLAUDE-RUNS.csv"))
+    print(f"Logged {what} for {task}: ${d[4]:.2f} at API prices.")
+append(f, cols, dict(zip(cols, [name, now, *new])))
+PY
+    set --
+  fi
   local py; py="$(command -v python3 || command -v python)" || die "Python is needed."
   "$py" -I "$ROOT/scripts/costs.py" "$PDIR" "$@"
   say "Commit and push $PDIR/COSTS.csv, COSTS.md (and CLAUDE-RUNS.csv) with the next records, or now."
@@ -1030,8 +1088,10 @@ gh_step() { # task; returns 0 when it moved the task on
         bash "$wf" verdict "$P" "$T" 2> "$WT_ROOT/verdict.err" || { stuck "verdict refused the review: $(tail -n 1 "$WT_ROOT/verdict.err")"; return 1; }
         load_state "$TDIR"; push_task
         case "$STATUS" in
-          approved) ring "$P/$T is APPROVED and merged." ;;
-          review) ring "$P/$T: the reviewer's fix is round $ROUND and needs a fresh review." ;;
+          approved) ring "$P/$T is APPROVED and merged. The conversation that ran it now hands over (wf.sh orchestrator $P release prints how); the next task gets a fresh one." ;;
+          # Not on the queue: "Review due" for the new round follows within seconds, and every post there wakes a paid
+          # conversation (the owner's request of 22 December 2026).
+          review) say "$P/$T: the reviewer's fix is round $ROUND and needs a fresh review." ;;
         esac
         return 0
       fi
@@ -1555,16 +1615,60 @@ cmd_verdict() {
 # One Claude orchestrator session per project at a time (the owner's request, 16 December 2026). The lock is
 # projects/<p>/ORCHESTRATOR.lock on GitHub main, so every session, the owner's main chat and GitHub see it. It is
 # pushed without merging: if GitHub's main moved meanwhile, we fetch and check again, so two sessions cannot both win.
+# One conversation per job (the owner's rule, 22 December 2026): every step of a conversation sends its whole history
+# again, so a long one costs many times a fresh one. The lock names the job; "beat" says when the job is done, and
+# "release" makes sure the next conversation can start from a short, current HANDOFF.md.
+handoff_problem() { # start of this session (UTC); prints why the next conversation cannot start from HANDOFF.md
+  local h="$PDIR/HANDOFF.md" size max="${HANDOFF_MAX_BYTES:-8000}" changed
+  [ -f "$h" ] || { echo "there is no $h"; return 0; }
+  size="$(wc -c < "$h" | tr -d ' ')"
+  [ "$size" -le "$max" ] || { echo "$h is $size bytes; the limit is $max. Move finished things to HANDOFF-HISTORY.md"; return 0; }
+  git diff --quiet HEAD -- "$h" || { echo "$h has changes that are not saved yet (wf.sh save $P \"handoff\")"; return 0; }
+  changed="$(git log -1 --format=%ct -- "$h")"
+  [ "${changed:-0}" -ge "$(date -u -d "$1" +%s 2>/dev/null || echo 0)" ] || echo "$h was not updated since this session began ($1 UTC)"
+}
+
+job_done() { [ -n "$1" ] && [ -f "$PDIR/tasks/$1/state" ] && grep -q '^STATUS="approved"' "$PDIR/tasks/$1/state"; }
+
+session_steps() { # job
+  cat <<EOF
+This conversation is for one job: $1. Its steps:
+  1. Read $PDIR/STATUS.md ("Now") and $PDIR/HANDOFF.md, then only the files this job needs. Do not read
+     HANDOFF-HISTORY.md, COSTS.md or USAGE.md whole: search them.
+  2. Do the job. Reviews and fixes run in fresh helpers (REVIEW-HELPERS.md). While GitHub works, end your turn: the
+     review queue wakes you, and the stall watch reports a build that stops. No checking in between.
+     Follow only the review queue (draft pull request ${REVIEW_QUEUE_PR:-of the project}); set no reminders for yourself.
+     Each time you begin a new part of the job, first log what the part before it used (wf.sh cost $P meter).
+  3. A new request that is not part of this job gets its own conversation.
+  4. When the job is done: update HANDOFF.md (replace, do not add; history goes to HANDOFF-HISTORY.md), log this
+     conversation's last usage and the project chat's (wf.sh cost $P meter; REVIEW-HELPERS.md), save, then: wf.sh orchestrator $P release --name "..."
+     --next <next task>. It prints the message that starts the next conversation. Stop following the review queue
+     (unsubscribe: it wakes one conversation at a time, and the next one needs it). Then stop.
+EOF
+}
+
+next_message() { # next task
+  cat <<EOF
+Handover message for whoever starts conversations (in the project: the coordinator):
+  Please start a fresh conversation, on the project's default model, with this text:
+  "Run ${1:-the job under Next in HANDOFF.md} for project $P in the workflow repository, as its orchestrator, if the owner has approved it
+  (HANDOFF.md says so under Next; otherwise ask). First, on main: bash scripts/wf.sh orchestrator $P take --name '<your title>' --job ${1:-<job>}
+  and follow the steps it prints."
+EOF
+}
+
 cmd_orchestrator() {
-  set_paths "${1:-}"; local action="${2:-show}" name="" force="" f i holder beat age stale
+  set_paths "${1:-}"; local action="${2:-show}" name="" force="" job="" next="" since="" why f i holder beat age stale
   shift 2 2>/dev/null || shift $#
   while [ $# -gt 0 ]; do
-    case "$1" in --name) name="${2:-}"; shift 2 ;; --force) force=1; shift ;; *) die "Unknown option $1" ;; esac
+    case "$1" in --name) name="${2:-}"; shift 2 || die "--name needs a name" ;; --job) job="${2:-}"; shift 2 || die "--job needs a task" ;; --next) next="${2:-}"; shift 2 || die "--next needs a task" ;; --force) force=1; shift ;; *) die "Unknown option $1" ;; esac
   done
   f="$PDIR/ORCHESTRATOR.lock"; stale="${ORCHESTRATOR_STALE_HOURS:-3}"; local pre
   [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || die "Run this on the main branch of a clone of the workflow."
   case "$action" in show|take|release|beat) ;; *) die "orchestrator: take, release, beat or show" ;; esac
   [ "$action" = show ] || [ -n "$name" ] || die "Give the session's name: --name \"Build Sanad task 16\""
+  [ "$action" != take ] || [ -n "$job" ] || die "Say which one job this conversation is for: --job <task> (or a few words). Each job gets its own fresh conversation."
+  [[ "$job$next" != *$'\n'* ]] || die "--job and --next take one line."
   for i in 1 2 3 4 5; do
     if has_origin; then
       git fetch -q origin main || die "Cannot reach GitHub."
@@ -1572,30 +1676,53 @@ cmd_orchestrator() {
     fi
     holder=""; beat=""
     [ -f "$f" ] && { holder="$(sed -n 's/^NAME=//p' "$f")"; beat="$(sed -n 's/^BEAT=//p' "$f")"; }
+    since="$(sed -n 's/^SINCE=//p' "$f" 2>/dev/null)"
+    # "take" brings the job; every other step reads it from the lock (a lock from before this rule has none).
+    [ "$action" = take ] || job="$(sed -n 's/^JOB=//p' "$f" 2>/dev/null)"
     age=999999
     [ -z "$beat" ] || age=$(( ( $(date -u +%s) - $(date -u -d "$beat" +%s 2>/dev/null || echo 0) ) / 60 ))
     case "$action" in
       show)
-        if [ -z "$holder" ]; then echo "No orchestrator session holds $P."; else echo "Held by: $holder (last sign of life $beat UTC, $age minutes ago)"; fi
+        if [ -z "$holder" ]; then echo "No orchestrator session holds $P."; else echo "Held by: $holder${job:+, for $job} (last sign of life $beat UTC, $age minutes ago)"; fi
         return 0 ;;
       take|beat)
         if [ -n "$holder" ] && [ "$holder" != "$name" ] && [ -z "$force" ] && [ "$age" -lt $((stale * 60)) ]; then
           die "Another orchestrator session holds $P: $holder (last sign of life $age minutes ago). Do not run a second one. Ask the owner, or take over with --force only when the owner says so or that session is out of Claude usage."
         fi
         [ "$action" = take ] || [ "$holder" = "$name" ] || die "This session does not hold $P; use take."
+        if [ "$action" = take ]; then
+          ! job_done "$job" || die "$job is already approved. Take the next job in a fresh conversation."
+          why="$(sed -n 's/^JOB=//p' "$f" 2>/dev/null)"
+          [ "$holder" != "$name" ] || [ -z "$why" ] || [ "$why" = "$job" ] || [ -n "$force" ] ||
+            die "This conversation is for $why. Hand over (release --next $job) and let a fresh conversation do $job."
+        fi
         { echo "NAME=$name"; if [ "$holder" = "$name" ] && [ "$action" = beat ]; then sed -n 's/^SINCE=/SINCE=/p' "$f"; else echo "SINCE=$(date -u '+%Y-%m-%d %H:%M')"; fi
-          echo "BEAT=$(date -u '+%Y-%m-%d %H:%M')"; [ -z "$holder" ] || [ "$holder" = "$name" ] || echo "TOOK_OVER_FROM=$holder"; } > "$f.new"
+          echo "BEAT=$(date -u '+%Y-%m-%d %H:%M')"; [ -z "$job" ] || echo "JOB=$job"; [ -z "$holder" ] || [ "$holder" = "$name" ] || echo "TOOK_OVER_FROM=$holder"; } > "$f.new"
         mv "$f.new" "$f" ;;
       release)
         [ -n "$holder" ] || { echo "Nobody holds $P."; return 0; }
         [ "$holder" = "$name" ] || [ -n "$force" ] || die "$P is held by $holder, not $name."
+        if [ "$holder" = "$name" ]; then
+          why="$(handoff_problem "$since")"
+          if [ -n "$why" ]; then
+            [ -z "$job" ] || [ -n "$force" ] || die "Not released: $why. The next conversation starts from that note."
+            say "Note for the next conversation: $why."
+          fi
+        fi
         rm -f "$f" ;;
     esac
     pre="$(git rev-parse HEAD)"
     write_status; git add -A -- "$f" "$PDIR/STATUS.md"
     git diff --cached --quiet || git commit -q -m "[$P] orchestrator: $action by $name" -- "$f" "$PDIR/STATUS.md"
-    has_origin || { say "Done (no GitHub here)."; return 0; }
-    if git push -q origin HEAD:refs/heads/main 2>/dev/null; then say "$P orchestrator lock: $action by $name"; return 0; fi
+    if ! has_origin || git push -q origin HEAD:refs/heads/main 2>/dev/null; then
+      say "$P orchestrator lock: $action by $name"
+      case "$action" in
+        take) session_steps "$job" ;;
+        beat) ! job_done "$job" || say "$job is approved, so this conversation's job is done. Hand over now: update HANDOFF.md, log the usage, then release --next <next task>." ;;
+        release) next_message "$next" ;;
+      esac
+      return 0
+    fi
     git reset -q --keep "$pre"; sleep $((i * 2))
   done
   die "Could not update the lock on GitHub after 5 tries."
@@ -1656,13 +1783,18 @@ bash scripts/wf.sh <command>
   gh-records <project> [--model M] [task ...]   on GitHub: start the named tasks, then the next step of every task
   verdict <project> <task>     act on REVIEW.md: merge, or send back
   status <project>             refresh and show the summary page
-  orchestrator <project> take|release|beat|show [--name NAME] [--force]
+  orchestrator <project> take|release|beat|show [--name NAME] [--job TASK] [--next TASK] [--force]
+                               one conversation per job: take needs --job and prints the steps; release checks HANDOFF.md
+                               (short and current) and prints the message that starts the next conversation;
                                one Claude orchestrator session at a time (lock file on GitHub main): take refuses while
                                another session holds it, unless it is older than ORCHESTRATOR_STALE_HOURS or --force
                                (the owner's main chat taking over when the holder is out of Claude usage)
   cost <project> [--fetch]     rebuild COSTS.csv and COSTS.md (model, tokens, cost, time, result of every run)
   cost <project> add <task> <round> <role> <model> <tokens_in> <tokens_out> <paid_by> <minutes> <result> [cost_usd]
                                log a Claude run (e.g. "Opus reviewer" ... "Duet credit") in CLAUDE-RUNS.csv
+  cost <project> meter <conversation> <task> <activity> <input> <cache_read> <cache_write> <output> <cost_usd> <what>
+                               log what a Claude conversation used since its last reading, from its session's running
+                               totals (REVIEW-HELPERS.md); --baseline only notes where it stands
   save <project> "message"     commit plan, accounts, briefs or final review
 EOF
 }

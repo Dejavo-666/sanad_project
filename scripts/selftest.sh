@@ -391,6 +391,37 @@ ok "agent lesson tester: a commit tested with a verdict is not tested again, wha
 ok "lesson review: scripts/lesson-review.test.sh passes" 'bash scripts/lesson-review.test.sh > "$T/lrv.out" 2>&1 || { cat "$T/lrv.out" >&2; false; }'
 # The stall alert (owner, 22 December 2026): speaks up once per stall, restarts a quiet opener, silent when healthy.
 ok "stall watch: scripts/stall-watch.test.py passes" 'python3 scripts/stall-watch.test.py > "$T/sw.out" 2>&1 || { cat "$T/sw.out" >&2; false; }'
+# One conversation per job, starting from a short handoff note (owner, 22 December 2026). Its own throwaway project,
+# without the change log's GitHub: the lock is a commit here.
+O="$W orchestrator hand"
+$W new hand >/dev/null; $W task hand 01-x >/dev/null; $W task hand 02-y >/dev/null; git add -A; git commit -qm hand
+no "one job: take without --job refused" '$O take --name S1'
+ok "one job: take names the job and prints the steps" '$O take --name S1 --job 01-x > "$T/o1" && grep -q "one job: 01-x" "$T/o1" && grep -qx "JOB=01-x" projects/hand/ORCHESTRATOR.lock && grep -q "S1 since .*, for 01-x" projects/hand/STATUS.md'
+no "one job: another session is refused while it is held" '$O take --name S2 --job 02-y'
+no "one job: the same conversation cannot take a second job" '$O take --name S1 --job 02-y'
+ok "one job: beat keeps the job and stays quiet while it runs" '$O beat --name S1 > "$T/o2" && grep -qx "JOB=01-x" projects/hand/ORCHESTRATOR.lock && ! grep -q "Hand over" "$T/o2"'
+no "one job: no release without a handoff note" '$O release --name S1'
+head -c 9000 /dev/zero | tr "\0" x > projects/hand/HANDOFF.md; git add -A; git commit -qm long
+no "one job: no release with a handoff note that is too long" '$O release --name S1'
+echo short > projects/hand/HANDOFF.md
+no "one job: no release with an unsaved handoff note" '$O release --name S1'
+GIT_COMMITTER_DATE="2020-01-01T00:00:00Z" git commit -qam old
+no "one job: no release with a handoff note from before this session" '$O release --name S1'
+echo current > projects/hand/HANDOFF.md; git commit -qam current
+echo 'STATUS="approved"' > projects/hand/tasks/01-x/state; git add -A; git commit -qm approved
+ok "one job: beat says to hand over once the job is approved" '$O beat --name S1 > "$T/o4"; grep -q "Hand over now" "$T/o4"'
+ok "one job: release prints the next conversation's message" '$O release --name S1 --next 02-y > "$T/o3" && grep -q "Run 02-y" "$T/o3" && grep -q -- "--job 02-y" "$T/o3" && test ! -f projects/hand/ORCHESTRATOR.lock'
+no "one job: an approved job cannot be taken again" '$O take --name S3 --job 01-x'
+printf "NAME=Old\nSINCE=2026-01-01 00:00\nBEAT=%s\n" "$(date -u "+%Y-%m-%d %H:%M")" > projects/hand/ORCHESTRATOR.lock; rm projects/hand/HANDOFF.md; git add -A; git commit -qm oldlock
+ok "one job: a lock from before the rule still beats and releases, with a note" '$O beat --name Old && ! grep -q JOB= projects/hand/ORCHESTRATOR.lock && $O release --name Old > "$T/o5"; grep -q "Note for the next" "$T/o5" && test ! -f projects/hand/ORCHESTRATOR.lock'
+# The cost log, split by what the usage was for (owner, 22 December 2026).
+M="$W cost hand meter"
+ok "cost meter: the first reading logs all of it, the next only the difference" '$M "chat 1" 02-y "task start" 10 1000 200 50 1.50 "started" && $M "chat 1" 02-y review 10 4000 300 90 2.25 "reviewed" && grep -q "^02-y,0,,task start,claude-opus-5-6,.*,,1210,50,1000,,Claude plan,1.50," projects/hand/CLAUDE-RUNS.csv && grep -q "^02-y,0,,review,.*,,3100,40,3000,,Claude plan,0.75," projects/hand/CLAUDE-RUNS.csv'
+ok "cost meter: a baseline logs nothing" '$M "chat 2" 02-y review 10 4000 300 90 2.25 "earlier" --baseline && [ "$(grep -c "" projects/hand/CLAUDE-RUNS.csv)" = 3 ] && $M "chat 2" 02-y fixes 10 4000 300 91 2.26 "one fix" && grep -q ",fixes,.*,0.01," projects/hand/CLAUDE-RUNS.csv'
+no "cost meter: an unknown activity is refused" '$M "chat 1" 02-y chatting 10 9000 300 90 3 "x"'
+no "cost meter: totals that went down are refused" '$M "chat 1" 02-y review 10 10 10 10 1 "x"'
+ok "cost log: usage is split by activity" 'grep -q "^| Claude | task start | 1 | 0 | 1,210 | 1,000 | 50 | 1.50 | 66% |" projects/hand/COSTS.md && head -1 projects/hand/COSTS.csv | grep -q ",activity$"'
+ok "one job: sanad's own handoff note is within its limit" 'test "$(wc -c < "$SRC/projects/sanad/HANDOFF.md")" -le "$(sed -n "s/^HANDOFF_MAX_BYTES=\"\([0-9]*\)\".*/\1/p" workflow.conf)"'
 # Every bash step of every workflow parses (a stray quote once stopped a step halfway on GitHub, 20 December 2026).
 ok "workflows: every bash step has valid shell syntax" 'python3 -I scripts/check-workflow-scripts.py . > "$T/wfs.out" 2>&1 || { cat "$T/wfs.out" >&2; false; }'
 

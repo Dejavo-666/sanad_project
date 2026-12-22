@@ -12,7 +12,7 @@ already running keep going as they are.
 **Model (owner, 22 Dec 2026 04:50 UTC, "Yes, do that"):** from task 26 on, every Opus review, the fixes made in it and the lean re-review run on **Opus 5.6** (`claude-opus-5-6`), at effort high. `SUPERVISOR_MODEL` in workflow.conf and the supervisor agent file say so.
 
 **Every Claude step goes in the cost log (owner, 22 Dec 2026 04:56 UTC: "every usage should be in the log"):** not only
-reviews and fixes, but also sharpening a brief, starting a task, the orchestrator thread's own work, lean re-reviews,
+reviews and fixes, but also the project chat, sharpening a brief, starting a task, the orchestrator thread's own work, lean re-reviews,
 lesson reviews and workflow changes. At the end of each step (or once per hour for a long one), add one line:
 
     bash scripts/wf.sh cost sanad add <task or _workflow> <round or 0> "<role>" <model> <tokens_in> <tokens_out> "<who paid: Duet credit / Claude plan>" <minutes> "<result>" "" <cached input>
@@ -24,11 +24,38 @@ started with the Agent tool reports its own total in its result. For a cloud ses
 (claude-code-remote) gives a running total under `external_metadata.usage`: tokens in = input + cache_read +
 cache_write, cached input = cache_read. It updates when a turn ends and is not split by model or task, so log the
 difference since the last row. Always give the cached input: without it the dollar figure can be several times wrong.
-Where no real figure can be read, estimate (steps x conversation size) and write "~" before each estimated number.
+
+**Split by activity (owner, 22 Dec 2026 12:24 UTC: "split it when you can", to see where the usage goes).** A
+conversation logs itself in parts with the meter, which works out the difference since its last reading:
+
+    bash scripts/wf.sh cost sanad meter "<conversation>" <task> "<activity>" <input> <cache_read> <cache_write> <output> <cost_usd> "<what was done>"
+
+The five numbers are the running totals in `external_metadata.usage`, as they are. Activities: `project chat`, `takeover`
+(reading in at the start), `task start` (brief and start), `following a build`, `wake-up` (a turn started by a GitHub notice or another conversation, not by the owner,
+that only reads it and answers; if it starts a review, the rest is `review`), `review`, `fixes`, `records and merge`,
+`workflow change`, `side request`. Take a reading when a new part begins, at the start of a turn (the totals change only
+when a turn ends): the usage since the last reading belongs to the part that just ended. A review helper's usage is in the
+totals of the conversation that started it, so read before it starts and after it ends. Name the conversation in plain
+words, without session ids (this repository is public). COSTS.md, "Where the usage goes", adds it all up.
+
+**The project chat** is logged too, activity `project chat`, task `_project-chat`: the conversation that runs a task takes a
+reading of it at its handover (`get_session` on its own `parent_session_id`, named "project chat, from <day> <time> UTC").
+The project chat is replaced by a fresh one now and then: the coordinator passes on the last totals of the one before.
+
+Where no real figure can be read, use `cost ... add` and estimate (steps x conversation size) and write "~" before each estimated number.
 `costs.py` adds the list-price dollar figure (column list_price_usd) and keeps "~" on estimates. A Run usage line in
 REVIEW.md or a fix commit still counts; do not log the same run twice.
 
 ## 1. App tasks: a helper only when the review is due
+
+**In the project (owner, 22 Dec 2026, from task 28 on):** one fresh conversation runs one app task from start to merge and
+then hands over (CLAUDE.md, "One fresh conversation per job"). It starts the task, ends its turn while GitHub works,
+starts one fresh review helper when the review queue says the review is due (the brief below), and after the merge
+updates HANDOFF.md, logs its usage under the task and releases the lock. It follows only the review queue
+and sets itself no reminders. **What may wake it:** a review or fix that is due, a failure or a stall, an approval (then
+it hands over). A "lesson tester finished" note is for a lesson review conversation: pass it on to the coordinator in one
+message and end the turn. The rest of this section, which has a starter
+and a review starter routine, is for when the owner's main chat runs the tasks; the review helper's brief is the same.
 
 **Starting a task** is not a review. The main chat starts it with a short starter helper (or the owner starts it on
 GitHub: Actions > Records > Run workflow, the task under "start"). The starter sharpens the brief one task ahead
