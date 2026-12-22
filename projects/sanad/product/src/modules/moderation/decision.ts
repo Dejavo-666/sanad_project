@@ -23,6 +23,7 @@ import {
 } from './db';
 import {
   applyDecisionToTarget,
+  isUnpublished,
   loadDecisionTarget,
   postOutcomeForStatus,
   targetAwaitsDecision,
@@ -205,7 +206,10 @@ export async function decideModerationCase(
     !humanActionsFor({
       targetType: caseRow.targetType,
       safetyLevel: safetyLevel ?? null,
-      pending: awaitsDecision,
+      unpublished: isUnpublished(
+        target.postRow?.status ?? target.commentRow?.status,
+        caseRow.trigger,
+      ),
     }).includes(input.action)
   ) {
     throw new AppError('bad_request', 400, { detail: 'action_not_allowed' });

@@ -17,6 +17,7 @@ import type { CommunityMediaView } from '@/modules/community/types';
 import { getUploadThumbUrl, getUploadUrl } from '@/modules/uploads/types';
 import { buildTargetView } from './queue-target';
 import { getProjectRiskLevel, postTextForModeration } from './db';
+import { isUnpublished } from './decision-targets';
 import { humanActionsFor, runQuickRules } from './policy';
 import type {
   ModerationAiResult,
@@ -338,9 +339,10 @@ export async function buildQueueItems(
       Boolean(postForRequest?.reviewRequestedAt) ||
       Boolean(commentForRequest?.reviewRequestedAt);
     const isOwn = authorId !== null && authorId === viewer.id;
-    const pending =
-      postForRequest?.status === 'pending' ||
-      commentForRequest?.status === 'pending';
+    const unpublished = isUnpublished(
+      postForRequest?.status ?? commentForRequest?.status,
+      row.trigger,
+    );
     return {
       id: row.id,
       targetType: row.targetType,
@@ -366,7 +368,7 @@ export async function buildQueueItems(
         : humanActionsFor({
             targetType: row.targetType,
             safetyLevel: quick?.safetyLevel ?? null,
-            pending,
+            unpublished,
           }),
       reports: {
         count: reportItems.length,

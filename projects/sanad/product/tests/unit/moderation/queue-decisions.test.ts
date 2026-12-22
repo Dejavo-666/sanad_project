@@ -15,6 +15,7 @@ import {
   listModerationCases,
   listUserNotices,
   moderatePostDirect,
+  requestReview,
 } from '@/modules/moderation/service';
 import {
   cleanUp,
@@ -144,13 +145,11 @@ describe('a waiting item is never left without a decision', () => {
     const warn = () =>
       decideModerationCase(huda.id, caseId, { action: 'warn', reason: REASON }, { db });
     const taps = await Promise.allSettled([warn(), warn()]);
-    expect(taps.some((tap) => tap.status === 'fulfilled')).toBe(true);
+    expect(taps.filter((tap) => tap.status === 'fulfilled')).toHaveLength(1);
     const warnings = (await listUserNotices(rana.id, { db })).filter(
       (notice) => notice.kind === 'warning',
     );
-    expect(warnings).toHaveLength(
-      taps.filter((tap) => tap.status === 'fulfilled').length,
-    );
+    expect(warnings).toHaveLength(1);
     expect((await caseRow(db, caseId)).status).toBe('waiting');
     expect((await postRow(db, postId)).status).toBe('pending');
 
@@ -194,6 +193,32 @@ describe('a waiting item is never left without a decision', () => {
       expect((await caseRow(db, caseId)).status).toBe('waiting');
     },
   );
+
+  it('offers no "dismiss" or "release" when a turned-down post or comment is asked about', async () => {
+    const { db, rana, huda } = await setup();
+    const moderationReason = { code: 'dangerous_advice' };
+    const postId = await insertPost(db, rana.id, { status: 'rejected', moderationReason });
+    const parentId = await insertPost(db, huda.id);
+    const { id } = await createComment(rana.id, parentId, { body: 'Hold it by hand.' }, { db });
+    await db
+      .update(schema.comments)
+      .set({ status: 'hidden', moderationReason })
+      .where(eq(schema.comments.id, id));
+    await requestReview(rana.id, 'post', postId, { db });
+    await requestReview(rana.id, 'comment', id, { db });
+    const { items } = await listModerationCases({ id: huda.id, role: 'reviewer' }, {}, { db });
+    expect(items).toHaveLength(2);
+    for (const item of items) {
+      expect(item.allowedHumanActions).toContain('publish');
+      for (const action of ['dismiss', 'release'] as const) {
+        expect(item.allowedHumanActions).not.toContain(action);
+        await expect(
+          decideModerationCase(huda.id, item.id, { action, reason: REASON }, { db }),
+        ).rejects.toMatchObject({ details: { detail: 'action_not_allowed' } });
+      }
+    }
+    expect(await postRow(db, postId)).toMatchObject({ status: 'rejected', moderationReason });
+  });
 
   it('keeps a held lesson hidden: only showing it again closes its case', async () => {
     const { db, huda } = await setup();

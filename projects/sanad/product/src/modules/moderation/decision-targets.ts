@@ -109,6 +109,18 @@ export function targetAwaitsDecision(target: DecisionTargetInfo): boolean {
   );
 }
 
+/**
+ * True for a post or comment that waits or was turned down: only "publish" can
+ * show it, never "show again". Reports also hide comments; those can come back.
+ */
+export function isUnpublished(status: string | undefined, trigger: string): boolean {
+  return (
+    status === 'pending' ||
+    status === 'rejected' ||
+    (status === 'hidden' && trigger !== 'reports')
+  );
+}
+
 export function postOutcomeForStatus(status: PostStatus): ModerationOutcome {
   if (status === 'published') return 'published';
   if (status === 'limited') return 'limited';

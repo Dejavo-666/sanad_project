@@ -246,14 +246,14 @@ const LESSON_ACTIONS: AllowedHumanAction[] = ['dismiss', 'release'];
 export function humanActionsFor(input: {
   targetType: 'post' | 'comment' | 'lesson' | 'fix';
   safetyLevel: RiskLevel | null;
-  /** The content waits for its first decision, so there is nothing to restore. */
-  pending: boolean;
+  /** See isUnpublished in decision-targets: there is nothing to restore. */
+  unpublished: boolean;
 }): AllowedHumanAction[] {
   if (input.targetType === 'lesson') return [...LESSON_ACTIONS];
   if (input.safetyLevel === 'professional_only') {
     return [...PROFESSIONAL_ONLY_ACTIONS];
   }
-  if (input.pending && input.targetType !== 'fix') {
+  if (input.unpublished && input.targetType !== 'fix') {
     return ALLOWED_HUMAN_ACTIONS.filter(
       (action) => action !== 'dismiss' && action !== 'release',
     );
