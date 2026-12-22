@@ -36,6 +36,10 @@ lock() {
 unlock() { [ -n "$HAVE_LOCK" ] && rm -rf "$LOCK"; HAVE_LOCK=""; }
 trap unlock EXIT
 
+# Merging approved work and starting the next app task by script (22 December 2026).
+# shellcheck disable=SC1091
+source "$ROOT/scripts/merge-gate.sh"
+
 # ---------- helpers ----------
 valid_name() { [[ "$1" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || die "Use lowercase letters, numbers and dashes: '$1'"; }
 
@@ -149,7 +153,8 @@ now_section() {
         for dep in $(task_deps "$d"); do
           [ -f "$PDIR/tasks/$dep/state" ] && grep -q '^STATUS="approved"' "$PDIR/tasks/$dep/state" || { ok2=""; break; }
         done
-        if [ -f "$d/WAITS-FOR-OWNER" ]; then lines="$lines- **$t**: not started; **waits for the owner:** $(head -n 1 "$d/WAITS-FOR-OWNER" | cut -c1-200)"$'\n'
+        if [ -f "$d/READY-TO-START" ]; then lines="$lines- **$t**: ready; starts by itself once what it needs is merged"$'\n'
+        elif [ -f "$d/WAITS-FOR-OWNER" ]; then lines="$lines- **$t**: not started; **waits for the owner:** $(head -n 1 "$d/WAITS-FOR-OWNER" | cut -c1-200)"$'\n'
         elif [ -n "$ok2" ]; then
           # REMOTE-AGENT: the task is the Antigravity agent's (the owner's choice of 20 December 2026); the PC never starts it.
           if [ -f "$d/REMOTE-AGENT" ]; then ready_agent="$ready_agent $t"
@@ -157,7 +162,7 @@ now_section() {
         fi; continue ;;
       github) w="running on GitHub (automatic worker and tester loop)" ;;
       running) w="worker busy on the computer" ;;
-      review) w="waiting for review" ;;
+      review) w="$(gate_words "$d")" ;;
       changes) w="review asked for changes" ;;
       conflict) w="overlaps main; merge fix due" ;;
       failed) w="worker run failed" ;;
@@ -173,6 +178,8 @@ now_section() {
   [ -f "$PDIR/ORCHESTRATOR.lock" ] && holder="$(sed -n 's/^NAME=//p' "$PDIR/ORCHESTRATOR.lock") since $(sed -n 's/^SINCE=//p' "$PDIR/ORCHESTRATOR.lock") UTC$(sed -n 's/^JOB=/, for /p' "$PDIR/ORCHESTRATOR.lock")"
   echo "## Now"; echo
   if [ -n "$lines" ]; then printf '%s' "$lines"; else echo "- Nothing is running or waiting."; fi
+  # Approvals and merges are written here and posted nowhere (the owner's rule, 22 December 2026).
+  echo "- **Approved and merged last** (UTC):$(merged_lately)"
   echo "- **Can start on GitHub** (dependencies approved, not started):${ready:- none}"
   echo "- **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on):${ready_pc:- none}"
   echo "- **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them):${ready_agent:- none}"
@@ -291,7 +298,7 @@ ensure_worktree() { # start commit
 }
 
 # Every post wakes a Claude conversation, which sends its whole history again: post only when a review or a fix is due,
-# something failed, a task is approved (so the conversation hands over), or the owner is needed (owner, 22 Dec 2026).
+# something failed or the owner is needed. Approvals and merges are only written to STATUS.md (owner, 22 Dec 2026).
 # Tells whoever follows the review queue (a pull request this project's Claude thread watches) that something is due.
 ring() { # message
   local pr="${REVIEW_QUEUE_PR:-}"
@@ -964,6 +971,7 @@ cmd_gh-records() {
     # Each step is its own run of wf.sh, so one task's error does not stop the others.
     while [ "$n" -lt 4 ] && gh_step "$t"; do n=$((n + 1)); done
   done
+  set_paths "$P"; start_next
   set_paths "$P"; lock; cost_note --fetch; git add -- "$PDIR/COSTS.csv" "$PDIR/COSTS.md" "$PDIR/GITHUB-JOBS.csv" 2>/dev/null
   git diff --cached --quiet -- "$PDIR" || git commit -q -m "[$P] cost of every run rebuilt" -- "$PDIR"
   push_main; unlock
@@ -1085,10 +1093,14 @@ gh_step() { # task; returns 0 when it moved the task on
       if [ -f "$rd/REVIEW.md" ]; then
         # A fix the review names was fetched by "receive", maybe in an earlier run: fetch it again.
         ! remote_has "$b/fix" || git fetch -q origin "+refs/heads/$b/fix:refs/reviewer-fixes/$P/$T" 2>/dev/null
+        # Approved app work merges only after the full checks passed on it combined with main (merge-gate.sh).
+        if gate_on && [ "$(review_verdict < "$rd/REVIEW.md")" = APPROVED ]; then
+          gate_step; v=$?; [ "$v" -eq 2 ] || return "$v"
+        fi
         bash "$wf" verdict "$P" "$T" 2> "$WT_ROOT/verdict.err" || { stuck "verdict refused the review: $(tail -n 1 "$WT_ROOT/verdict.err")"; return 1; }
         load_state "$TDIR"; push_task
         case "$STATUS" in
-          approved) ring "$P/$T is APPROVED and merged. The conversation that ran it now hands over (wf.sh orchestrator $P release prints how); the next task gets a fresh one." ;;
+          approved) say "$P/$T is approved and merged." ;;
           # Not on the queue: "Review due" for the new round follows within seconds, and every post there wakes a paid
           # conversation (the owner's request of 22 December 2026).
           review) say "$P/$T: the reviewer's fix is round $ROUND and needs a fresh review." ;;
@@ -1657,10 +1669,12 @@ Its steps:
      Follow only the review queue (draft pull request ${REVIEW_QUEUE_PR:-of the project}); set no reminders for yourself.
      Each time you begin a new part of the job, first log what the part before it used (wf.sh cost $P meter).
   3. A new request that is not part of this job gets its own conversation.
-  4. When the job is done: update HANDOFF.md (replace, do not add; history goes to HANDOFF-HISTORY.md), log this
+  4. The job is done when the last review says APPROVED: a script merges it after the full checks (STATUS.md shows it,
+     nothing is posted), so do not wait for the merge. Update HANDOFF.md (replace, do not add; history goes to HANDOFF-HISTORY.md), log this
      conversation's last usage and the project chat's (wf.sh cost $P meter; REVIEW-HELPERS.md), save, then: wf.sh orchestrator $P release --name "..."
      --next <next task>. It prints the message that starts the next conversation. Stop following the review queue
-     (unsubscribe: it wakes one conversation at a time, and the next one needs it). Then stop.
+     (unsubscribe: it wakes one conversation at a time, and the next one needs it; with no next task, keep following it,
+     for problems only). Then stop.
 EOF
 }
 
@@ -1670,7 +1684,8 @@ Handover message for whoever starts conversations (in the project: the coordinat
   Please start a fresh conversation, on the project's default model, with this text:
   "Run ${1:-the job under Next in HANDOFF.md} for project $P in the workflow repository, as its orchestrator, if the owner has approved it
   (HANDOFF.md says so under Next; otherwise ask). First, on main: bash scripts/wf.sh orchestrator $P take --name '<your title>' --job ${1:-<job>}
-  and follow the steps it prints."
+  and follow the steps it prints. If it is an app task that has not started: compare its brief with the newest code, then
+  wf.sh ready (REVIEW-HELPERS.md, 'Preparing the next app task'); it starts by itself."
 EOF
 }
 
@@ -1799,6 +1814,10 @@ bash scripts/wf.sh <command>
   retry <project> <task>       send a round whose checks failed back to the worker without a review
   gh-records <project> [--model M] [task ...]   on GitHub: start the named tasks, then the next step of every task
   verdict <project> <task>     act on REVIEW.md: merge, or send back
+  approve-lessons <project> <task>   the reviewer of a lesson set, on its branch: hand the approval to GitHub, which checks and merges
+  merge-pick, merge-finish     the steps of merge-approved.yml on GitHub: combine approved work with main, merge it once checked
+  ready <project> <task> --after TASK --owner "WORDS, DATE" [--model M]
+                               the brief is compared with TASK's code and the owner approved: GitHub starts it when TASK is merged
   status <project>             refresh and show the summary page
   orchestrator <project> take|release|beat|show [--name NAME] [--job TASK] [--next TASK] [--force]
                                one conversation per job: take needs --job and prints the steps; release checks HANDOFF.md
@@ -1818,6 +1837,6 @@ EOF
 
 cmd="${1:-help}"; [ $# -gt 0 ] && shift
 case "$cmd" in
-  apply|check|quota|new|task|work|auto|precheck|collect|test-github|adopt-github|gh-records|ci-checks|habits-baseline|guard|reviewer-fix|retry|verdict|status|orchestrator|cost|save|help) "cmd_$cmd" "$@" ;;
+  apply|check|quota|new|task|work|auto|precheck|collect|test-github|adopt-github|gh-records|ci-checks|habits-baseline|guard|reviewer-fix|retry|verdict|approve-lessons|merge-pick|merge-finish|ready|status|orchestrator|cost|save|help) "cmd_$cmd" "$@" ;;
   *) cmd_help; exit 1 ;;
 esac
