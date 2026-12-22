@@ -92,6 +92,22 @@ loopnext() { ( cd "$lp/wt" && mkdir -p .handoff && echo "# prompt" > .handoff/PR
 ok "loop: a failed 1st attempt gets a 2nd" '[ "$(loopnext 1 "ESCALATE_AFTER=2\n")" = continued ]'
 ok "loop: a failed 2nd attempt goes to the review" '[ "$(loopnext 2 "ESCALATE_AFTER=2\n")" = final ]'
 ok "loop: with ESCALATE the 3rd try is the stronger model" '[ "$(loopnext 2 "ESCALATE_AFTER=2\nESCALATE=opencode-go/grok-4.7\n")" = continued ] && git --git-dir="$lp/o.git" show cloud/demo/09-i/r1-a3/start:.handoff/job.env | grep -qx MODEL=opencode-go/grok-4.7'
+# A run cut by the time limit is restarted at most twice (3 runs of 150 minutes); one that stopped otherwise, 3 times.
+echo false > "$lp/in/worker/FINISHED"; echo 124 > "$lp/in/worker/EXIT"
+ok "loop: a run cut by the time limit is restarted a 2nd time" '[ "$(loopnext 1 "RESTARTS=1\n")" = continued ]'
+ok "loop: after 2 restarts a run cut by the time limit ends the build" '[ "$(loopnext 1 "RESTARTS=2\n")" = final ]'
+echo 1 > "$lp/in/worker/EXIT"
+ok "loop: a run that stopped for another reason keeps its 3rd restart" '[ "$(loopnext 1 "RESTARTS=2\n")" = continued ] && [ "$(loopnext 1 "RESTARTS=3\n")" = final ]'
+echo true > "$lp/in/worker/FINISHED"; rm -f "$lp/in/worker/EXIT"
+# A run that writes no new step for WORKER_SILENCE minutes is stopped; one that works, and any run off GitHub, is not.
+hg="$T/.wt/hung"; mkdir -p "$hg/root/scripts/workers" "$hg/bin" "$hg/wt/.handoff"; cp scripts/workers/opencode*.json "$hg/root/scripts/workers/"
+echo 'WORKER_SILENCE="30"   # note' > "$hg/root/workflow.conf"; echo "# prompt" > "$hg/wt/.handoff/PROMPT.md"
+printf '#!/bin/bash\necho "{}"; [ -z "${OLD:-}" ] || touch -d "2 hours ago" "$WF_ROOT"/.wt/logs/*.jsonl; sleep "$NAP"; exit "${CODE:-0}"\n' > "$hg/bin/opencode"; chmod +x "$hg/bin/opencode"
+hung() { ( cd "$hg/wt" && rm -rf "$hg/root/.wt" && env "$@" PATH="$hg/bin:$PATH" WF_ROOT="$hg/root" WF_SILENCE_CHECK=1 bash "$SRC/scripts/workers/opencode.sh" ) > "$hg/log" 2>&1; }
+ok "hung run: stopped on GitHub, and the log says why" 's=$SECONDS; hung GITHUB_ACTIONS=true OLD=1 NAP=30; c=$?; [ $c -ne 0 ] && [ $c -ne 124 ] && [ $((SECONDS - s)) -lt 20 ] && grep -q "no new step for 30 minutes" "$hg/log"'
+ok "hung run: a working run keeps going, with its own exit code" 'hung GITHUB_ACTIONS=true NAP=3 CODE=7; [ $? -eq 7 ] && ! grep -q "Stopped" "$hg/log"'
+ok "hung run: nothing is stopped off GitHub" 'hung GITHUB_ACTIONS= OLD=1 NAP=3'
+ok "time limit: still exit code 124" 'hung GITHUB_ACTIONS=true NAP=30 WORKER_TIMEOUT=2s; [ $? -eq 124 ] && grep -q "took longer than 2s" "$hg/log"'
 ok "loop: older rounds keep 3 attempts" '[ "$(loopnext 2 "")" = continued ]'
 # The owner's rule of 20 December 2026: one build; if it fails, the senior tester fixes the code (PHASE=testerfix,
 # branch rN-a2t, no worker run), then the review whatever the result. No fresh tester pass any more.

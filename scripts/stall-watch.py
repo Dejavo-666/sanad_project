@@ -11,7 +11,7 @@ pull request, so the comment wakes it.
 What it checks:
 1. Agent PR opener: no run started for 40 minutes -> starts one itself. Comments only if that does not work, or if
    its last 3 runs failed.
-2. A build (OpenCode round run) running for more than 6 hours, or queued for more than 1 -> comment.
+2. A build (OpenCode round run) running for more than 8 hours (builder, tester and checks may take 7 together), or queued for more than 1 -> comment.
 3. A task still waiting on GitHub (state STATUS="github") with no OpenCode round running and nothing finished in the
    last 75 minutes -> comment (the loop died, or its result was never collected).
 4. The newest Records run failed -> comment.
@@ -125,7 +125,7 @@ def main():
         for r in rounds:
             if r.get("status") in ("queued", "in_progress", "waiting", "pending"):
                 age = minutes(when(r["created_at"]))
-                if age > 360 or (r["status"] != "in_progress" and age > 60) or (SIMULATE == "build" and r is rounds[0]):
+                if age > 480 or (r["status"] != "in_progress" and age > 60) or (SIMULATE == "build" and r is rounds[0]):
                     alerts.append((f"build-long-{r['id']}",
                                    f"**A build has been {r['status'].replace('_', ' ')} for {int(age // 60)} h {int(age % 60)} min:** "
                                    f"{r.get('display_title')} ({r.get('html_url')}). It may be stuck; cancel and restart it."))

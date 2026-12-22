@@ -49,9 +49,24 @@ echo "Detailed log: ${detail#"$WF_ROOT"/}.steps.jsonl"
 
 echo "Effort (variant): ${OPENCODE_VARIANT:-model default}"
 # --standalone: the shared background service may have been started without the settings above.
+# WORKER_SILENCE (minutes, from workflow.conf, for runs on GitHub only): a run that writes no new step for that long is
+# hung, so it is stopped instead of using up the whole time limit. A long thinking step or wf-check (answers within 2
+# minutes) stays far below it.
+: > "$detail.steps.jsonl"; rm -f "$detail.hung"
+silence=0; [ -z "${GITHUB_ACTIONS:-}" ] || silence="${WORKER_SILENCE:-$(sed -n 's/^WORKER_SILENCE="\([0-9]*\)".*/\1/p' "$WF_ROOT/workflow.conf" 2>/dev/null)}"
 timeout "${WORKER_TIMEOUT:-45m}" opencode run --standalone --model "$model${OPENCODE_VARIANT:+#$OPENCODE_VARIANT}" --format json --title "${WF_RUN:-check}" \
-  "Read the whole file .handoff/PROMPT.md in the current folder: it has $(wc -l < .handoff/PROMPT.md | tr -d ' ') lines. If your tool shows only part of it, read on from where it stopped until the last line. Then carry out everything it says." > "$detail.steps.jsonl"
-code=$?
+  "Read the whole file .handoff/PROMPT.md in the current folder: it has $(wc -l < .handoff/PROMPT.md | tr -d ' ') lines. If your tool shows only part of it, read on from where it stopped until the last line. Then carry out everything it says." > "$detail.steps.jsonl" &
+run=$!; watch=""
+if [[ "$silence" =~ ^[1-9][0-9]*$ ]]; then
+  ( while sleep "${WF_SILENCE_CHECK:-60}" && kill -0 "$run" 2>/dev/null; do
+      [ -n "$(find "$detail.steps.jsonl" -mmin "+$silence" 2>/dev/null)" ] || continue
+      : > "$detail.hung"; kill "$run"; break
+    done ) > /dev/null 2>&1 &
+  watch=$!
+fi
+wait "$run"; code=$?
+[ -z "$watch" ] || kill "$watch" 2>/dev/null
+[ ! -f "$detail.hung" ] || { rm -f "$detail.hung"; echo "Stopped: no new step for $silence minutes, so the run was hung."; }
 [ "$code" -eq 124 ] && echo "Stopped: the round took longer than ${WORKER_TIMEOUT:-45m}."
 errors="$(grep -i '"type":"error"\|permission.*\(denied\|rejected\)' "$detail.steps.jsonl" | cut -c1-900 | head -5)"
 [ -z "$errors" ] || { echo "Errors or blocked steps:"; echo "$errors"; }
