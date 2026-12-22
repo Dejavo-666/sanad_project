@@ -47,7 +47,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 23-regional | 11 | 161,708,874 | 764,287 | 1.02 | 2.04 | 310 | 37 | 2116 | 21 | 74 | 3 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 24-global-search | 14 | 195,566,038 | 906,394 | 1.31 | 2.61 | 383 | 45 | 3 | 32 | 43 | 4 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo), on the review's row |
 | 25-community | 10 | 189,368,610 | 842,379 | 0.00 | 2.68 | 513 | 84 | 2 | 12 | 47 | 1 | Duet credit, GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
-| 26-moderation | 3 | 247,082,610 | 848,573 | 0.00 | 3.29 | 250 | 0 | 0 | 0 | 0 | 0 | OpenCode Go plan |
+| 26-moderation | 6 | 300,396,573 | 1,067,064 | 0.00 | 4.09 | 404 | 40 | 1 | 0 | 0 | 0 | GitHub Actions (free, public repo), OpenCode Go plan |
 | 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 2.52 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 31-lessons-automotive-3-4 | 2 | 18,042,436 | 143,389 | 0.13 | 0.25 | 56 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit |
@@ -371,6 +371,9 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 26-moderation | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-21 21:24 UTC | 91 | 0.1 |  | 154582874 | 542121 |  | OpenCode Go plan | 2.0202 | stopped (exit code 124) |
 | 26-moderation | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-21 22:55 UTC | 91 | 0.1 |  | 42890750 | 155004 |  | OpenCode Go plan | 0.6215 | stopped (exit code 124) |
 | 26-moderation | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 00:26 UTC | 68 | 0.1 |  | 49608986 | 151448 |  | OpenCode Go plan | 0.6456 | finished |
+| 26-moderation | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 01:35 UTC | 30 | 0.1 |  | 4572299 | 34036 |  | OpenCode Go plan | 0.1199 | finished; checks FAILED |
+| 26-moderation | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-22 02:06 UTC | 84 | 0.1 |  | 48741664 | 184455 |  | OpenCode Go plan | 0.6822 | stopped (exit code 1) |
+| 26-moderation | 1 | 1 | checks |  | 2026-12-22 03:30 UTC | 40 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
 | 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~194 |  | ~250000 | ~6000 |  | Duet credit |  | CHANGES REQUIRED |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 0.1 |  | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 21:18 UTC | 30 | 0.1 |  | 24014851 | 130899 | 0.1852 | DeepSeek API | 0.3704 | finished; checks FAILED |
