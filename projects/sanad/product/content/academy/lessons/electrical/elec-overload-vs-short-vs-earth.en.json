@@ -1,0 +1,261 @@
+{
+  "minutes": 18,
+  "recap": "Earlier you learned how to narrow down a tripped breaker from outside the closed panel by unplugging portable appliances one at a time. You also learned that live carries supply voltage, neutral completes the working return path, and protective earth provides an emergency safety route back to the supply.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Every circuit breaker or residual current device trips because something exceeded safe limits, yet not every trip describes the same danger. A slow overload from too many healthy heaters is very different from a sudden short circuit or current leaking to earth through a damp appliance body. Understanding these three fault types helps you read symptoms accurately, describe what happened clearly to a licensed electrician, and respect why each fault requires its own protective device and formal investigation.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Thermal overload versus sudden short circuit",
+      "body": "An overload happens when healthy equipment plugged into one circuit asks for more total current than the cable and breaker are planned to carry continuously. Typical examples include running a kettle, a toaster, and a portable room heater together on one general socket circuit. Because the extra current builds heat gradually inside the cable insulation, the miniature circuit breaker relies on an internal thermal strip that warms up and trips after a short delay rather than instantaneously. There is usually no flash, bang, or burnt smell at first, and shifting one healthy appliance to another circuit removes the excess demand.\n\nA short circuit is far more severe and sudden. It occurs when live touches neutral directly—or live touches earth through a very low-resistance path—bypassing the appliance's normal working load. Insulation crushed inside a pinched cord, melted terminal blocks, or water bridging live and neutral tracks inside a damaged socket can trigger it. Because current surges almost instantaneously to an extremely high level, the breaker's magnetic trip mechanism snaps open immediately to stop arcing and fire. A short circuit can leave scorch marks, tripping sparks, a sharp pop sound, or a blackened plug pin, and it never fixes itself by moving appliances around."
+    },
+    {
+      "type": "warning",
+      "body": "Never treat repeated breaker trips, snapping sounds, flash marks, or warm wall plates as harmless overload inconveniences. A short circuit or earth fault can damage hidden joints behind plaster every time power is restored. Leave the affected circuit off and arrange inspection by a licensed electrician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Comparing the three fault pathways",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "src-ok",
+              "label": "Supply breaker",
+              "kind": "source"
+            },
+            {
+              "id": "load-ok",
+              "label": "Normal working load",
+              "kind": "part"
+            },
+            {
+              "id": "ret-ok",
+              "label": "Neutral return path",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "src-ok",
+              "to": "load-ok",
+              "kind": "power"
+            },
+            {
+              "from": "load-ok",
+              "to": "ret-ok",
+              "kind": "power"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "src-flt",
+              "label": "Supply breaker",
+              "kind": "source"
+            },
+            {
+              "id": "fault-pt",
+              "label": "Bypass or earth leak",
+              "kind": "sensor"
+            },
+            {
+              "id": "path-flt",
+              "label": "Neutral or earth casing",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "src-flt",
+              "to": "fault-pt",
+              "kind": "power"
+            },
+            {
+              "from": "fault-pt",
+              "to": "path-flt",
+              "kind": "power"
+            }
+          ]
+        },
+        "reason": "Normal current flows through the appliance load and returns along neutral, whereas short circuits and earth faults bypass the load or energise casings.",
+        "notes": {
+          "src-ok": "Overload raises current along this same intended path when too many healthy loads run together.",
+          "fault-pt": "Short circuits bridge live to neutral; earth faults divert current to exposed metal or dampness."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Earth faults and why separate protection matters",
+      "body": "An earth fault occurs when live current escapes from its insulated conductor and flows onto an earthed metal casing, a damp wall, or directly toward earth. A classic everyday cause is moisture seeping into a water-heater element, an outdoor garden fitting, or a worn steam iron. Even when the leaked current is far too small to trip a standard miniature circuit breaker designed to guard cables against overheating, it can still be fatal to a person touching the appliance.\n\nThat is why buildings pair overcurrent devices with residual current protection. A miniature circuit breaker monitors total current magnitude using its thermal element for slow overloads and its magnetic coil for instant short circuits. A residual current device ignores normal load totals and instead compares outgoing current on live with returning current on neutral. If those two no longer match because current is escaping to earth, the residual current device trips rapidly. Notice that neither device replaces the other: a residual current device alone cannot guard against an ordinary overload between live and neutral, while a plain miniature circuit breaker cannot protect against a tiny leak through a human body. Diagnosing which fault occurred inside fixed wiring requires insulation testing, earth-loop verification, and licensed training."
+    },
+    {
+      "type": "order",
+      "heading": "Recording useful fault clues before calling a licensed electrician",
+      "items": [
+        "Note exactly which protective handle dropped on the closed panel front—an individual circuit breaker, a grouped residual current device, or both together.",
+        "Record whether power cut out gradually while several heavy appliances ran simultaneously or snapped off instantly as one switch or plug engaged.",
+        "Check visually from a safe distance for smoke marks, condensation, water leaks, damaged flexible leads, or a sudden pop sound before disconnecting any affected plug-in item only if dry and undamaged.",
+        "Write down recent changes—such as rain, newly plugged equipment, drilling, or flickering lights—so the electrician can target testing directly."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close eye-level view of the outside front row of switches inside an open outer household breaker cabinet door, one narrow toggle resting downward while neighbouring switches stay upward, clean inner cover fully closed, bright neutral daylight, ordinary home hallway.",
+            "alt": "One tripped circuit breaker toggle beside upright switches inside a closed-front panel."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view of a dry tiled kitchen floor beside a baseboard showing a clean unplugged appliance cord inspected visually with a small dark scuff mark on its outer sheath, dry environment, bright daylight, no hands touching the cord or wall socket.",
+            "alt": "Dry kitchen floor view of an unplugged appliance cord with visible outer sheath damage."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Use the difference between slow thermal trips, instant magnetic trips, and earth-leakage trips to gather accurate notes.",
+        "Expect a licensed electrician to verify cable size, breaker rating, and insulation condition rather than upsizing a breaker.",
+        "Keep wet-area circuits and outdoor fixtures paired with residual current protection as required by the national standard.",
+        "Stop resetting immediately once a fault points beyond ordinary plug-in overload."
+      ],
+      "bad": [
+        "Asking an electrician to install a higher-rated breaker so heavy heaters stop tripping a circuit designed for lighter cable.",
+        "Assuming a residual current device trip means the room simply has too many lamps or phone chargers switched on.",
+        "Ignoring a faint pop or tripped breaker when a socket faceplate shows faint darkening around a pin slot.",
+        "Blaming the breaker mechanism automatically before testing hidden wiring, moisture ingress, or hard-wired elements."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Moisture around outdoor fittings commonly triggers earth faults",
+      "picture": {
+        "brief": "Medium side view of an exterior stone garden wall with a weathered outdoor bulk-head lamp showing fine condensation droplets inside the clear glass cover after rain, damp mortar around the mounting edge, overcast natural daylight, no people.",
+        "alt": "Outdoor wall light with visible moisture droplets trapped behind its clear glass lens."
+      },
+      "caption": "Trapped rain or condensation creates leakage paths to earth that trip residual current protection even with low load."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Thermal overload",
+          "original": "Overload current",
+          "meaning": "Excess current flowing along normal live-to-neutral paths because too many healthy loads run together, heating cables slowly."
+        },
+        {
+          "term": "Short circuit",
+          "original": "Short-circuit fault",
+          "meaning": "An unintended low-resistance bridge between live and neutral (or live and earth) causing a sudden severe current surge."
+        },
+        {
+          "term": "Earth fault",
+          "original": "Earth-leakage fault",
+          "meaning": "Current escaping insulation onto an earthed casing, damp structure, or path to ground instead of returning through neutral."
+        },
+        {
+          "term": "Magnetic trip",
+          "original": "Magnetic tripping element",
+          "meaning": "The fast electromagnetic coil inside a breaker that snaps the circuit open almost instantly during a severe short circuit."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Overloads heat cables gradually along the intended path; short circuits surge instantaneously through a bypass; earth faults divert current outside neutral.",
+    "Miniature circuit breakers handle overloads and short circuits, while residual current devices detect small earth-leakage imbalances.",
+    "Never ask for a larger breaker to cure nuisance overload trips—check the cable and circuit design rating in the manual or standard.",
+    "Finding hidden insulation breaks, damaged joints, or persistent earth faults always requires specialist meters and licensed electricians."
+  ],
+  "exercise": {
+    "title": "Classifying real-world household trip scenarios",
+    "steps": [
+      "Draw a three-column table on paper headed Overload, Short Circuit, and Earth Fault.",
+      "Assign four everyday scenarios to the right column: running two heaters plus a kettle on one room circuit; a damp outdoor garden lamp causing power to drop immediately during rain; a crushed table-lamp cord producing a sharp pop and instant trip; a water heater element leaking gently onto the tank body.",
+      "Beneath each scenario, write which protective device reacts first (thermal element, magnetic coil, or residual current balance) and what extra clue you would note for a licensed electrician.",
+      "Read your table back to check that you clearly marked which scenarios mean stopping right away with no repeat resets."
+    ],
+    "doneWhen": "Your paper table classifies all four scenarios accurately, matches each to the right trip mechanism, and states when to call a licensed electrician.",
+    "safety": [
+      "Complete this entire exercise on paper from observation and reasoning only.",
+      "Leave every wall socket, switch cover, and inner panel screw untouched.",
+      "Never provoke a fault or deliberately trip equipment to watch how a protective device responds."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A kitchen circuit trips only after a kettle, toaster, and space heater run together for a short while, with no pop or scorch marks. Which fault fits best?",
+      "options": [
+        "An earth fault caused by gentle steam escaping near the kettle lid base",
+        "A short circuit where live and neutral fuse together inside the wall box",
+        "A thermal overload where healthy combined demand exceeds cable capacity",
+        "A worn magnetic coil inside the breaker weakening in warm room weather"
+      ],
+      "answer": 2,
+      "explanation": "Multiple healthy high-heat appliances sharing one circuit create a gradual thermal overload with no sudden arc or flash."
+    },
+    {
+      "id": "q2",
+      "question": "Why does a plain miniature circuit breaker fail to protect someone touching a damp metal appliance with a small earth leak?",
+      "options": [
+        "Small leakage current stays well below the breaker's cable-protection trip point",
+        "Plain breakers monitor only the neutral return conductor rather than the live wire",
+        "Wet metal lowers voltage too far for the breaker handle latch to release safely",
+        "Plain breakers disconnect slowly only after the outer metal casing turns visibly warm"
+      ],
+      "answer": 0,
+      "explanation": "Miniature circuit breakers protect cables from heavy overloads and short circuits; small lethal leaks need residual current protection."
+    },
+    {
+      "id": "q3",
+      "question": "How does a residual current device recognise an earth fault inside a faulty water heater or outdoor lamp?",
+      "options": [
+        "It measures how hot the incoming cable jacket becomes inside the breaker box",
+        "It waits for the metal appliance casing to build up static voltage against earth",
+        "It listens for arcing noise across the main supply terminals inside the panel",
+        "It compares outgoing live current against returning neutral current imbalance"
+      ],
+      "answer": 3,
+      "explanation": "When current escapes to earth instead of returning through neutral, the live-versus-neutral imbalance triggers the residual current device."
+    },
+    {
+      "id": "q4",
+      "question": "A homeowner asks an electrician to swap a tripping socket breaker for a larger-rated breaker so more heaters can run at once. Why is that unsafe?",
+      "options": [
+        "A larger breaker trips faster during normal appliances starting up together",
+        "The hidden wall cable can overheat and catch fire before the larger breaker trips",
+        "A larger breaker stops the residual current device from comparing live and neutral",
+        "Larger breakers fit poorly inside household panels and block the outer door latch"
+      ],
+      "answer": 1,
+      "explanation": "Breaker ratings match the safe carrying limit of the installed cable; upsizing removes protection and risks hidden cable fires."
+    },
+    {
+      "id": "q5",
+      "question": "Which combination best describes what distinguishes a sudden short circuit from an ordinary household overload?",
+      "options": [
+        "Gradual tripping during evening peak demand with warm appliance plugs nearby",
+        "Delayed tripping after heavy rain accompanied by damp outdoor junction covers",
+        "Instant magnetic tripping often marked by a pop, flash, or scorch sign",
+        "Gentle buzzing inside a ceiling fan regulator whenever the speed dial rotates"
+      ],
+      "answer": 2,
+      "explanation": "A short circuit creates a very low-resistance bypass that triggers the fast magnetic trip and often leaves audible or visible arc damage."
+    }
+  ]
+}

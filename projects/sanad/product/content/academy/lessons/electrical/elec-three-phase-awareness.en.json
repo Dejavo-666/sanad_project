@@ -1,0 +1,261 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned why hidden wiring errors, utility approvals, and supervised licensing govern fixed residential electrical work. Knowing those legal and safety boundaries prepares you to understand higher-energy commercial and rural supply systems safely.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Most small apartments run on a single-phase electrical supply—one live conductor, one neutral, and protective earth. Walk into a carpentry workshop, irrigation pump house, farm cold store, or large villa, however, and you will often meet a three-phase supply carrying far greater energy. This lesson explains conceptually where three-phase power is used and why its arc and shock risks keep every task strictly for licensed professionals.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Where single-phase and three-phase supplies are used",
+      "body": "A single-phase supply delivers alternating electrical power along one live wave paired with its neutral return. That arrangement suits ordinary homes, lighting, kitchen appliances, and small offices cleanly. When a building needs substantially more total power—or runs heavy rotating machinery smoothly—utilities deliver three-phase power using three separate live phase conductors staggered evenly in timing, plus neutral and protective earth.\n\nThose staggered phases deliver smoother, steadier mechanical force for large three-phase induction motors, which is why workshops (table saws, dust extractors, compressors), agricultural sites (deep borehole water pumps, grain mills, cold rooms), commercial bakeries, lifts, and large homes with heavy heating or air-conditioning demand rely on three-phase feeds. Inside a large three-phase building, smaller rooms and lighting circuits usually split across individual phases so overall demand balances evenly instead of overloading one line. From the outside, owners often recognise a three-phase installation by a wider main isolator handle linking multiple poles together or distinct round multi-pin industrial socket outlets feeding fixed machines."
+    },
+    {
+      "type": "diagram",
+      "heading": "Single-phase versus three-phase building distribution",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "sp-in",
+              "label": "Single live + neutral + earth",
+              "kind": "source"
+            },
+            {
+              "id": "sp-bd",
+              "label": "Home breaker panel",
+              "kind": "control"
+            },
+            {
+              "id": "sp-ld",
+              "label": "Lights, sockets, home loads",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "sp-in",
+              "to": "sp-bd",
+              "kind": "power"
+            },
+            {
+              "from": "sp-bd",
+              "to": "sp-ld",
+              "kind": "power"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "tp-in",
+              "label": "Three live phases + N + E",
+              "kind": "source"
+            },
+            {
+              "id": "tp-bd",
+              "label": "Three-phase panel (pro only)",
+              "kind": "control"
+            },
+            {
+              "id": "tp-ld",
+              "label": "Heavy motors and balanced rooms",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "tp-in",
+              "to": "tp-bd",
+              "kind": "power"
+            },
+            {
+              "from": "tp-bd",
+              "to": "tp-ld",
+              "kind": "power"
+            }
+          ]
+        },
+        "reason": "Three-phase distributes heavy demand smoothly across three staggered live conductors and supplies larger motors—raising voltage and arc energy sharply.",
+        "notes": {
+          "tp-in": "Voltage between two different live phases is higher than phase-to-neutral.",
+          "tp-bd": "Strictly reserved for licensed professionals trained on arc hazards."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Three-phase panels and industrial sockets carry higher phase-to-phase voltage and severe arc-flash energy. Never open a three-phase cabinet, probe multi-pin outlets, swap phase plugs to reverse a motor, or reset a repeatedly tripping industrial isolator. Call a licensed electrical technician immediately."
+    },
+    {
+      "type": "text",
+      "heading": "Heightened shock, phase-to-phase, and arc risks on three-phase systems",
+      "body": "Why is three-phase strictly harder and more dangerous than ordinary domestic work? First, voltage between any two different live phase conductors is substantially higher than the voltage between one phase and neutral—delivering far harsher electric shock instantly if someone bridges two phases. Second, available short-circuit fault energy inside commercial or farm three-phase switchgear is often dramatically higher, turning an accidental slipped tool or loose lug into an explosive arc flash capable of severe burns, blinding light, and flying molten metal.\n\nThird, phase-rotation errors and neutral faults behave unexpectedly: reversing two live conductors makes a pump or saw spin backwards dangerously, damaging seals or ejecting workpieces, while a lost neutral on an unbalanced three-phase board can push damaging overvoltage across ordinary single-phase room circuits simultaneously. Even seemingly simple tasks like choosing residual current devices or testing motor protection demand formal three-phase training, category-rated instruments, arc-rated clothing, and written lock-out procedures. Knowing how to recognise a three-phase supply externally lets farm owners, workshop managers, and homeowners spot the boundary early and bring in qualified specialists."
+    },
+    {
+      "type": "order",
+      "heading": "Managing three-phase equipment safely as a building owner",
+      "items": [
+        "Confirm from official utility bills, handover drawings, or a licensed electrician whether your workshop, farm, or villa uses single-phase or three-phase power.",
+        "Keep three-phase distribution doors closed, latched, and unobstructed, clearly showing emergency contact details and main isolator positions outside.",
+        "Teach workers never to swap industrial multi-pin plugs, force tripped rotary isolators, or run wet machinery near damaged heavy cables.",
+        "Schedule licensed periodic inspections covering load balance across phases, motor starter condition, earthing continuity, and infrared heat checks."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of a dry clean small workshop masonry wall showing a closed grey metal three-phase distribution cabinet door with clear floor space in front and a plain bright yellow triangle hazard outline sticker with no words, natural workshop daylight.",
+            "alt": "Closed grey metal workshop distribution cabinet with clear standing space in front."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a dry concrete agricultural pump-house wall showing an intact red-and-grey round multi-pin industrial wall socket beside a locked rotary isolator switch housing, clean surfaces, calm daylight, zero hands or cords.",
+            "alt": "Intact multi-pin industrial socket beside a closed rotary isolator switch on a dry wall."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Recognise larger rotary isolators, multi-pin industrial sockets, and farm pump boards as higher-risk zones.",
+        "Maintain dry floors, intact heavy cords, and locked enclosure doors around workshop or agricultural equipment.",
+        "Report sudden dimming on one room group, reversed motor spin, or panel warmth straight to a licensed electrician.",
+        "Plan periodic professional checks of phase balance and switchgear terminals in busy buildings."
+      ],
+      "bad": [
+        "Assuming a three-phase panel works identically to a bedroom lighting box because both hold switches.",
+        "Asking an untrained worker to swap wires inside a plug when a pump or saw spins the wrong direction.",
+        "Ignoring odd flickering or flickering-bright bulbs across different rooms of a three-phase house.",
+        "Forcing a heavy workshop rotary isolator back on after a loud pop or burning odour."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Agricultural pump houses frequently depend on three-phase power",
+      "picture": {
+        "brief": "Medium exterior view beside a clean dry stone farm pump room showing a shaded closed metal control enclosure mounted neatly high off the floor beside heavy insulated water piping, calm morning sunlight, ordinary regional farm.",
+        "alt": "Shaded closed metal electrical control enclosure mounted cleanly inside a dry farm pump room."
+      },
+      "caption": "Dust, dampness, and heavy motor demand make professional enclosures and licensed care vital on agricultural sites."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Three-phase supply",
+          "original": "Three-phase AC supply",
+          "meaning": "An electrical supply using three staggered live phase conductors plus neutral and earth for heavier smooth power delivery."
+        },
+        {
+          "term": "Phase-to-phase voltage",
+          "original": "Line-to-line voltage",
+          "meaning": "The higher voltage existing between any two separate live phase wires, sharply greater than one phase to neutral."
+        },
+        {
+          "term": "Phase rotation",
+          "original": "Phase sequence / rotation",
+          "meaning": "The timing order of the three live phases, governing which direction a three-phase motor or pump turns."
+        },
+        {
+          "term": "Lost neutral fault",
+          "original": "Open neutral on three-phase",
+          "meaning": "A serious failure that can shift voltage wildly across unbalanced single-phase rooms and destroy appliances."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Single-phase suits ordinary homes; three-phase serves workshops, farms, irrigation pumps, lifts, and large high-demand buildings.",
+    "Voltage between two live phases exceeds phase-to-neutral, raising electric shock severity and arc-flash explosion risk sharply.",
+    "Wrong phase sequence spins motors backwards, and a lost neutral can push damaging voltage across normal single-phase rooms.",
+    "Owners keep doors latched and pathways dry; all three-phase fault finding, balancing, and switching alterations stay strictly licensed."
+  ],
+  "exercise": {
+    "title": "Identifying single-phase versus three-phase cues from outside",
+    "steps": [
+      "Check your home or family workplace utility bill or handover binder on paper to record whether the supply is listed as single-phase or three-phase.",
+      "Write two typical examples of sites where three-phase power is common (such as a deep farm pump house or carpentry workshop) and explain why motors benefit.",
+      "List three specific hazards that separate three-phase panels from ordinary small apartment boards.",
+      "Note down the emergency shut-off location and licensed electrician contact number kept for the building on a clean reference card."
+    ],
+    "doneWhen": "Your notes confirm your supply type from paperwork, give two motor examples, list three hazards, and record emergency contacts.",
+    "safety": [
+      "Consult bills and handover paperwork only—leave all industrial sockets, isolators, and metal enclosures shut.",
+      "Never judge phase count or dead conductors from outside appearances or socket colour alone.",
+      "Assign every three-phase inspection, motor issue, or phase-balance adjustment strictly to licensed professionals."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why do workshops, grain mills, and deep irrigation pump stations commonly use three-phase electrical supply?",
+      "options": [
+        "Three-phase removes the need for earth rods or residual current devices",
+        "Three-phase plugs allow ordinary desk lamps to glow twice as brightly",
+        "Three-phase lets motors spin without needing protective overload breakers",
+        "Staggered phases drive heavy motors smoothly and share high building demand"
+      ],
+      "answer": 3,
+      "explanation": "Three staggered phases deliver smooth mechanical torque to large induction motors and balance heavier total loads."
+    },
+    {
+      "id": "q2",
+      "question": "How does the voltage between two separate live phase wires compare with the voltage between one phase and neutral?",
+      "options": [
+        "It equals exactly half the normal phase-to-neutral lighting supply",
+        "It is substantially higher, creating far harsher shock and arc risk",
+        "It drops to harmless extra-low voltage during quiet night-time hours",
+        "It cancels straight down to zero whenever both phases feed one pump"
+      ],
+      "answer": 1,
+      "explanation": "Because phases are staggered in timing, line-to-line voltage significantly exceeds ordinary phase-to-neutral voltage."
+    },
+    {
+      "id": "q3",
+      "question": "What dangerous malfunction can happen if two live conductors swap sequence on a three-phase pump or workshop saw?",
+      "options": [
+        "The motor can spin backwards, harming seals or throwing workpieces",
+        "The machine stops drawing current entirely until daylight warms it",
+        "The neutral conductor automatically reverses direction to protect blades",
+        "Ordinary lighting breakers double their trip threshold inside the panel"
+      ],
+      "answer": 0,
+      "explanation": "Swapping two phases reverses phase sequence, causing three-phase motors to rotate opposite to their safe design direction."
+    },
+    {
+      "id": "q4",
+      "question": "Why is a lost neutral connection especially dangerous inside an unbalanced three-phase residential building?",
+      "options": [
+        "Every socket stops working softly with zero risk to plugged appliances",
+        "Workshop rotary isolators automatically lock open across the entire roof",
+        "Damaging overvoltage can swing across normal single-phase room circuits",
+        "Solar panels convert harmless low voltage straight into clean mains air"
+      ],
+      "answer": 2,
+      "explanation": "Without a healthy neutral reference, phase voltages shift unevenly across single-phase rooms, risking fires and destroyed gear."
+    },
+    {
+      "id": "q5",
+      "question": "What should a workshop manager do if a three-phase rotary isolator trips with a loud pop or burnt smell?",
+      "options": [
+        "Swap two industrial plug pins carefully to see whether the saw clears",
+        "Reset the rotary switch repeatedly until the motor settles down quietly",
+        "Spray clean water around the metal box lid to cool warm inner switches",
+        "Leave the unit off and summon a licensed electrician with proper gear"
+      ],
+      "answer": 3,
+      "explanation": "High fault energy makes three-phase arc flash extremely dangerous; any pop or burning smell requires leaving power off for licensed diagnosis."
+    }
+  ]
+}

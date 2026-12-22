@@ -1,0 +1,261 @@
+{
+  "minutes": 15,
+  "recap": "Earlier you learned how one-way, two-way, and LED dimmer switches operate conceptually and why smart switches often differ from older plates. You also learned how mismatched LED drivers trigger flicker, buzzing, or faint ghostly glowing when switched off.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Adding smart wall switches, occupancy sensors, or timed relays promises convenience and lower energy waste, yet many homeowners discover after purchase that their older wall boxes lack the wiring or depth required. Buying first and checking later leads to flickering lights, stuck relays, or locked-out rooms whenever internet drops. This lesson explains neutral-conductor needs, fail-safe manual switching, load compatibility, and signal planning before you request an electrician's quote.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why smart wall controls often need a neutral return path and manual fallback",
+      "body": "A traditional mechanical light switch needs zero power of its own—it simply opens or closes metal contacts with your thumb, so older lighting circuits frequently ran only permanent live and switched live down to the wall box while neutral looped overhead at the ceiling rose. Smart switches, motion sensors, and connected dimmers are miniature computers: their radio chips, processors, and relay coils need continuous power even while the ceiling lamp is switched off.\n\nThe cleanest way to feed that tiny standby load is connecting both live and neutral straight inside the switch box. Some no-neutral smart switches try to bypass this requirement by trickling a sliver of standby current straight through the light bulb—which works smoothly on older filament lamps yet can cause modern low-wattage LED bulbs to glow dimly or strobe unless a compatible bypass module sits at the fixture. Equally vital is fail-safe manual switching: every smart light control should still operate physically at the wall plate just like an ordinary switch whenever Wi-Fi freezes, a hub restarts, or a mobile app disappears. Never install cloud-only controls on stairwells, hallways, or exit routes where darkness becomes a trip hazard."
+    },
+    {
+      "type": "diagram",
+      "heading": "Why connected wall controls behave differently from mechanical switches",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "l-ok",
+              "label": "Live and neutral at box",
+              "kind": "source"
+            },
+            {
+              "id": "sm-ok",
+              "label": "Smart switch with fallback",
+              "kind": "control"
+            },
+            {
+              "id": "lp-ok",
+              "label": "LED lamp cleanly off",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "l-ok",
+              "to": "sm-ok",
+              "kind": "power"
+            },
+            {
+              "from": "sm-ok",
+              "to": "lp-ok",
+              "kind": "power"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "l-bad",
+              "label": "Live only, no neutral",
+              "kind": "source"
+            },
+            {
+              "id": "sm-bad",
+              "label": "Unmatched smart switch",
+              "kind": "control"
+            },
+            {
+              "id": "lp-bad",
+              "label": "LED glows or strobes",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "l-bad",
+              "to": "sm-bad",
+              "kind": "power"
+            },
+            {
+              "from": "sm-bad",
+              "to": "lp-bad",
+              "kind": "power"
+            }
+          ]
+        },
+        "reason": "Standby electronics powered via neutral avoid leaking trickle current through sensitive LED drivers.",
+        "notes": {
+          "sm-ok": "Manual push-button still toggles lights even if wireless network fails.",
+          "lp-bad": "No-neutral models demand verified LED compatibility or an approved bypass."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Never pry open a wall switch plate to inspect for a neutral wire or swap a smart control yourself. Smart switches connect directly to fixed live conductors inside cramped wall boxes. Checking box depth, conductor presence, load ratings, and safe installation belongs strictly to a licensed electrician."
+    },
+    {
+      "type": "text",
+      "heading": "Load compatibility, radio coverage, and planning before ordering",
+      "body": "Smart controls differ sharply in which loads they can switch safely. A smart dimmer built for dimmable LEDs cannot switch a ceiling fan, bathroom extractor motor, or heater—motors and resistive heaters need specifically rated relay switches matching their startup surge and power factor published on the data sheet. Always confirm both minimum and maximum lamp limits for LED dimmers, and check whether two-way stairwell circuits require matched companion switches rather than ordinary secondary toggles.\n\nPhysical box depth and wireless coverage catch buyers off guard just as often. Smart electronics sit deeper than slim mechanical rockers, so shallow masonry back boxes may need licensed deepening before plates fit cleanly without pinching insulation. On the radio side, thick stone or concrete walls—common across homes in the region—block wireless signals far more aggressively than thin plaster partitions, especially inside metal mounting boxes. Check whether the product family uses local mesh standards or relies on distant Wi-Fi access points, and verify placement of wireless routers or hubs before committing to dozens of switches. Sharing the complete spec sheet with a licensed electrician prior to purchasing avoids incompatible hardware and repeat site visits."
+    },
+    {
+      "type": "order",
+      "heading": "Checking smart-control readiness before buying hardware",
+      "items": [
+        "Decide where genuine smart control helps—such as outdoor dusk timers or hallway sensors—keeping simple manual rockers where reliability matters most.",
+        "Read the official manufacturer data sheet to confirm neutral requirements, relay load type (LED, fan, or resistive), and minimum load rules.",
+        "Ask a licensed electrician to verify switch-box depth, neutral conductor availability, and any two-way companion wiring needed before placing your order.",
+        "Test wireless signal reach from your planned hub position through interior stone or concrete walls so distant switches never drop offline unexpectedly."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a clean dry wooden desk displaying a plain modern white smart wall touch switch resting neatly beside a standard mechanical rocker switch plate to compare body depth, natural indoor daylight, unmarked fronts, no exposed live wires.",
+            "alt": "Smart wall switch resting beside a standard mechanical switch plate to compare profile."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium view of a calm ordinary hallway featuring painted masonry walls and a plain white wall-mounted motion sensor switch placed neatly at chest height near the doorway, bright natural daylight, intact clean surface, no people.",
+            "alt": "Plain wall-mounted smart sensor switch seated cleanly in a dry masonry hallway."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Choose smart switches with physical manual override so lights still work whenever internet drops.",
+        "Verify neutral presence and box depth with a licensed electrician before buying connected plates.",
+        "Match switch ratings separately for LED lighting, fan motors, and resistive heating loads.",
+        "Plan wireless coverage accounting for stone, concrete walls, and metallic back boxes."
+      ],
+      "bad": [
+        "Ordering online smart dimmers assuming they fit shallow boxes and control bathroom exhaust fans.",
+        "Using cloud-dependent switches with zero manual button along dark stairwells or exit paths.",
+        "Pairing no-neutral smart controls with random low-wattage LED bulbs without checking bypass needs.",
+        "Assuming strong phone signal beside the router guarantees coverage inside thick corner hallways."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Keep manual control effortless in shared rooms and hallways",
+      "picture": {
+        "brief": "Eye-level view of an ordinary dry entryway hallway wall showing a clean unmarked smart tactile wall switch plate positioned clearly at natural reach height beside a closed wooden front door, warm daylight, tidy plastered wall.",
+        "alt": "Clean tactile smart wall switch at reach height beside a home entrance door."
+      },
+      "caption": "Visitors and household members should always be able to toggle lighting intuitively by hand—even when wireless links go down."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Neutral return path",
+          "original": "Neutral conductor at switch",
+          "meaning": "The continuous return wire providing clean standby power to a smart switch without leaking current through the lamp."
+        },
+        {
+          "term": "Fail-safe manual override",
+          "original": "Manual local fallback",
+          "meaning": "A physical button or rocker toggling lights normally even when wireless networks, apps, or remote hubs go offline."
+        },
+        {
+          "term": "Bypass module",
+          "original": "LED dimmer bypass",
+          "meaning": "An approved component fitted by an electrician at the lamp to steady no-neutral smart controls running low-wattage LEDs."
+        },
+        {
+          "term": "Companion switch",
+          "original": "Smart auxiliary switch",
+          "meaning": "A matched secondary wall control designed to pair cleanly with a smart switch in two-way or multi-way circuits."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Many smart wall controls need a neutral wire inside the switch box so standby electronics avoid leaking current through LED bulbs.",
+    "Always demand fail-safe manual switching at the plate—especially on stairwells, hallways, and shared rooms.",
+    "Match load type carefully: LED dimmers never suit exhaust fans or motors, and shallow boxes may lack depth for smart relays.",
+    "Check wireless reach through concrete or stone walls and confirm compatibility with a licensed electrician before purchasing."
+  ],
+  "exercise": {
+    "title": "Evaluating one room for smart-switch suitability",
+    "steps": [
+      "Choose one hallway, bedroom, or outdoor light switch and observe whether it controls a plain LED lamp, a ceiling fan, or a two-way pair.",
+      "Write down on paper how essential manual control feels there if wireless internet disconnects at night.",
+      "Note the wall construction (light plasterboard versus thick stone or concrete) and roughly how far that switch sits from your router.",
+      "List three questions you would send a licensed electrician before buying any smart control: neutral availability, box depth, and load/companion compatibility."
+    ],
+    "doneWhen": "Your worksheet identifies load type, notes manual fallback importance and wall thickness, and lists three electrician verification questions.",
+    "safety": [
+      "Observe switch plates externally only—keep all covers closed and firmly mounted.",
+      "Never judge whether a neutral conductor sits behind a plate by looking at the switch front.",
+      "Leave all smart-control selection checks inside boxes, deepening, and installation strictly to licensed electricians."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why do many smart wall switches request a neutral wire inside the switch box when older mechanical switches did not?",
+      "options": [
+        "Mechanical switches store power inside plastic rockers to stay lit at night",
+        "Neutral wires increase light brightness above ordinary ceiling fixtures",
+        "Smart switches replace the main breaker panel's protective earthing path",
+        "Their internal radios and relays need steady standby power while lights rest"
+      ],
+      "answer": 3,
+      "explanation": "Unlike passive mechanical contacts, smart electronics draw continuous standby power; neutral supplies it cleanly without leaking through LEDs."
+    },
+    {
+      "id": "q2",
+      "question": "What common symptom appears when an incompatible no-neutral smart switch leaks trickle current through a low-wattage LED lamp?",
+      "options": [
+        "The main breaker panel heats noticeably during sunny afternoon hours",
+        "The lamp glows dimly or strobes softly even while switched off",
+        "The hallway router drops signal whenever the doorway stays closed",
+        "Two-way travellers automatically swap into a single-way circuit"
+      ],
+      "answer": 1,
+      "explanation": "No-neutral switches trickle tiny standby current through the lamp; sensitive LED drivers often turn that trickle into ghost glow or flicker."
+    },
+    {
+      "id": "q3",
+      "question": "Why is a fail-safe manual physical button essential on any smart lighting switch fitted in stairwells or corridors?",
+      "options": [
+        "Lights remain operable immediately when internet, hubs, or apps stop",
+        "Manual buttons keep stone walls from blocking wireless mesh signals",
+        "Physical toggles let LED dimmers control heavy bathroom heater loads",
+        "Fallback rockers allow homeowners to skip box-depth measurements"
+      ],
+      "answer": 0,
+      "explanation": "Essential access lighting must never fail into darkness simply because an app crashes or Wi-Fi goes offline."
+    },
+    {
+      "id": "q4",
+      "question": "Which smart-control mistake can overheat or damage a bathroom exhaust fan or ceiling fan motor?",
+      "options": [
+        "Putting the control plate on the latch side outside the bathroom door",
+        "Checking wireless signal strength inside thick stone corridor walls",
+        "Using a smart LED lighting dimmer instead of a motor-rated relay switch",
+        "Labeling the circuit schedule clearly inside the outer breaker door"
+      ],
+      "answer": 2,
+      "explanation": "Motors require specifically rated relay or fan-speed controls—LED dimmers alter waveforms dangerously for inductive fan motors."
+    },
+    {
+      "id": "q5",
+      "question": "Why do thick stone or concrete walls affect smart-switch planning inside many residential buildings?",
+      "options": [
+        "Heavy walls raise voltage levels above normal smart-switch operating ranges",
+        "Dense masonry weakens wireless radio range, causing unreliable switch links",
+        "Concrete walls eliminate the need for neutral return wires inside boxes",
+        "Masonry prevents physical push-buttons from latching cleanly on click"
+      ],
+      "answer": 1,
+      "explanation": "Dense masonry attenuates radio signals far more sharply than hollow plaster partitions, so coverage must be planned ahead."
+    }
+  ]
+}

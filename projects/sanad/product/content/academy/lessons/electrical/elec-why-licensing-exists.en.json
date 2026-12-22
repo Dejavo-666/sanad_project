@@ -1,0 +1,214 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned how to read an electrician's safety inspection report, separating immediate danger items from recommended improvements and checking listed limitations. You also learned why signed retest records matter before closing out serious electrical defects.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Unlike a crooked picture frame or a squeaky cupboard hinge, a poorly made electrical joint stays hidden behind plaster until load or humidity pushes it over the edge. Everything can switch on cleanly on day one while slowly charring insulation inside the wall. This lesson explains why fixed electrical work is regulated worldwide, how national wiring standards and utility approvals protect occupants, and what supervised licensing truly covers.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How hidden wiring errors create delayed fire and shock hazards",
+      "body": "When someone splices wires casually, leaves a terminal screw half-tight, or mixes mismatched cable sizes behind a wall, lamps and sockets still turn on normally during a brief test. That quiet startup creates a dangerous illusion of success. Hidden defects rarely strike on the first evening; instead, they worsen steadily over months or years as seasonal heating loads rise and fall.\n\nA loose terminal behaves like a tiny hidden heater whenever high current passes through it, gradually oxidising copper, weakening spring grip, and scorching nearby plastic insulation until arcing erupts inside the wall box. Undersized cables carry heavy appliance loads silently until heat softens the outer sheath. Missing or wrongly routed protective earthing stays totally invisible until a stray insulation fault energises a metallic washing-machine shell or shower frame. Because smoke, arcing, and unguarded metalwork strike without warning long after the installer left, societies regulate fixed wiring rather than treating it as casual handyman work."
+    },
+    {
+      "type": "diagram",
+      "heading": "How a hidden wiring mistake escalates over time",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "err",
+            "label": "Loose joint or wrong wire"
+          },
+          {
+            "id": "ok",
+            "label": "Lights work normally at first"
+          },
+          {
+            "id": "heat",
+            "label": "Heat and oxidation build slowly"
+          },
+          {
+            "id": "fail",
+            "label": "Arcing fire or shock fault"
+          }
+        ],
+        "notes": {
+          "err": "Hidden behind plaster, tiles, or metal distribution covers.",
+          "ok": "Brief switch-on check misses resistance and earthing flaws.",
+          "heat": "Heavy winter or summer loads accelerate insulation damage.",
+          "fail": "Often happens silently months or years after installation."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Always confirm official electrical licensing before allowing anyone to alter fixed wiring, breaker panels, earthing systems, or outdoor power feeds. Uncertified work risks lives, voids many building insurance policies, and can create legal liability during property sales or tenant handovers."
+    },
+    {
+      "type": "text",
+      "heading": "Wiring regulations, utility approvals, and supervised apprenticeships",
+      "body": "Formal electrical licensing links three layers of protection together. First, national wiring regulations (codes) publish tested engineering rules for cable sizing, protective coordination, wet-zone clearances, earthing arrangements, and periodic inspection—updated regularly as new technologies like electric-vehicle chargers and solar inverters arrive. Second, utility approvals and municipal permits govern incoming service capacity, meter sealing, earthing connections, and grid-tied generation so one building fault cannot endanger public street lines or neighbours.\n\nThird, supervised apprenticeships and formal licensing exams ensure practitioners actually practise safe isolation, fault-loop calculation, test-instrument use, and code application under experienced mentors before signing off live installations alone. Studying theory courses, watching videos, or reading manuals builds valuable owner awareness—yet never replaces supervised practical hours, assessment boards, and active licence renewal. Checking a contractor's current licence card, permit requirement, and signed completion paperwork protects your household long after the invoice is paid."
+    },
+    {
+      "type": "order",
+      "heading": "Verifying formal credentials before hiring for fixed electrical work",
+      "items": [
+        "Confirm whether the planned scope—panel upgrades, new circuits, solar tie-ins, or bathroom wiring—requires a permit or utility notification locally.",
+        "Ask to see the contractor's current electrical licence reference and check it against the official registry or trade regulator in your area.",
+        "Agree in writing that the completed work includes circuit legend updates, signed test measurements, and any required utility or municipal sign-off.",
+        "File the invoice, permit receipt, licence reference, and signed test certificate together with your permanent property records."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of a dry home entryway where an adult homeowner welcomes a uniformed electrician holding a closed tool bag and blank clipboard card, calm natural daylight, faces slightly out of focus, intact ordinary hallway.",
+            "alt": "Homeowner greeting a uniformed licensed electrician holding a blank clipboard at the doorway."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Top-down view of a neat wooden table holding a blank official-style folded paper folder stamped only with a plain green wax-style seal mark beside a pen and clean keys, soft morning daylight, zero readable printing.",
+            "alt": "Blank official compliance folder with a pen resting on a wooden table."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Check active licence credentials and utility approval rules before commissioning fixed electrical work.",
+        "Recognise that a lamp turning on briefly never proves safe torque, insulation, or earth continuity.",
+        "Keep permits, inspection sign-offs, and circuit legends permanently inside the home handover folder.",
+        "Respect the gap between homeowner safety literacy and supervised apprenticeship training."
+      ],
+      "bad": [
+        "Hiring an unlicensed handyman for panel work purely because the quoted fee appears lower.",
+        "Assuming years of casual odd jobs equal certified training on fault loops and protective coordination.",
+        "Skipping utility notification when increasing main service demand or adding backup power sources.",
+        "Judging completed wiring solely by whether every room light glows right after installation."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Modern utility meters and panels sit under regulated boundaries",
+      "picture": {
+        "brief": "Eye-level exterior view of a tidy painted utility meter enclosure mounted cleanly on a stone residential courtyard wall beside a closed service conduit, dry shaded walkway, natural afternoon light, no people or open doors.",
+        "alt": "Closed regulated residential utility meter enclosure on an exterior stone wall."
+      },
+      "caption": "Service seals, meter enclosures, and main earthing links fall under strict utility and national regulatory rules."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "National wiring code",
+          "original": "Wiring regulations / code",
+          "meaning": "The official published rulebook setting minimum safety standards for fixed cables, earthing, wet zones, and testing."
+        },
+        {
+          "term": "Supervised apprenticeship",
+          "original": "Electrical apprenticeship",
+          "meaning": "Structured multi-year field training under licensed mentors combined with classroom theory and formal exams."
+        },
+        {
+          "term": "Utility approval",
+          "original": "Grid / utility permission",
+          "meaning": "Formal sign-off from the electricity supplier for service upgrades, meter seals, or solar and generator connections."
+        },
+        {
+          "term": "Delayed fault hazard",
+          "original": "Latent wiring defect",
+          "meaning": "A hidden installation flaw that passes casual switch-on checks yet degrades silently into fire or shock later."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Hidden wiring errors pass brief switch-on checks yet degrade silently over time into serious fire and shock hazards.",
+    "National wiring regulations, utility approvals, and supervised licensing work together to protect homes and street grids.",
+    "Reading guides or completing theory lessons builds informed owners—never substitute permission for licensed practical work.",
+    "Always verify licence credentials, permits, and signed test records before paying final completion fees."
+  ],
+  "exercise": {
+    "title": "Building a contractor credential check card",
+    "steps": [
+      "Note down on blank paper the name of your local electricity utility and municipal or national licensing regulator (using public directories or an old utility bill).",
+      "Write four clear verification questions to ask before hiring anyone for fixed electrical work: licence validity, permit need, test instruments used, and completion certificates.",
+      "Draft one short paragraph in your own words explaining why a light turning on today cannot prove a hidden joint is safe next winter.",
+      "Keep this check card inside your household maintenance binder beside previous inspection reports."
+    ],
+    "doneWhen": "Your check card names local oversight bodies, lists four credential questions, and explains latent electrical hazard clearly.",
+    "safety": [
+      "Prepare this card using public paperwork and household records only—leave all meters and panels closed.",
+      "Never treat online videos, informal advice, or theory badges as qualification for fixed wiring.",
+      "Always involve licensed electricians and approved utility representatives for regulated work."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why can a casual switch-on check right after renovation fail to reveal a dangerous hidden wiring mistake?",
+      "options": [
+        "Fresh wall plaster holds temporary charge that hides short circuits for weeks",
+        "New copper cables automatically mask reversed polarity until breakers age",
+        "Loose joints and missing earths look normal until heavy load or faults occur",
+        "Utility meters delay reporting excess heat inside private home circuits"
+      ],
+      "answer": 2,
+      "explanation": "Latent defects like loose terminals, undersized wire, or missing earth stay silent under light testing yet fail later under load or fault."
+    },
+    {
+      "id": "q2",
+      "question": "What role do utility approvals and permits play beyond the private homeowner's safety inside one flat?",
+      "options": [
+        "They guard street supply lines, meter seals, and neighbours from shared faults",
+        "They waive periodic safety checks whenever new appliances arrive later",
+        "They let unlicensed installers skip earthing tests on indoor lighting loops",
+        "They guarantee identical retail pricing on sockets across different suppliers"
+      ],
+      "answer": 0,
+      "explanation": "Service capacity, meter sealing, and grid interconnections affect public networks and neighbouring properties, not only one home."
+    },
+    {
+      "id": "q3",
+      "question": "What essential element does a supervised apprenticeship provide that online lessons alone can never replace?",
+      "options": [
+        "Early discounts when buying uncertified smart dimmers directly online",
+        "Permission to raise panel breaker sizes without consulting local codes",
+        "Automatic exemption from carrying calibrated two-pole voltage indicators",
+        "Guided hands-on field practice and formal assessment under licensed mentors"
+      ],
+      "answer": 3,
+      "explanation": "Real electrical safety combines theory with supervised practical work, safe isolation habits, testing skill, and regulated exams."
+    },
+    {
+      "id": "q4",
+      "question": "Which consequence commonly follows uncertified fixed electrical work discovered during a home sale or insurance claim?",
+      "options": [
+        "The local utility automatically upgrades the panel cover free of charge",
+        "Coverage may be invalidated, leaving costly legal and repair liability",
+        "Existing circuit breakers gain extra thermal protection without retesting",
+        "Old wiring regulations permanently apply regardless of new hazards found"
+      ],
+      "answer": 1,
+      "explanation": "Insurers and buyers frequently require certified compliance records; unlicensed hidden defects create major safety and legal exposure."
+    },
+    {
+      "id": "q5",
+      "question": "Which document set proves a licensed electrician closed out a new fixed circuit properly?",
+      "options": [
+        "Licence reference, updated legend, permit record, and signed test sheet",
+        "An unsigned cash receipt showing only the total hardware count purchased",
+        "A casual text screenshot claiming every ceiling light stayed bright overnight",
+        "An unsigned supply quotation drafted by the contractor before work began"
+      ],
+      "answer": 0,
+      "explanation": "Traceable credentials, circuit schedules, permits, and signed measured test sheets establish verified safe completion."
+    }
+  ]
+}

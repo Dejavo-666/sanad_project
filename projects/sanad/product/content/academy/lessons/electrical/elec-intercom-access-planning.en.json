@@ -1,0 +1,261 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned how star-layout low-voltage conduits stay strictly separated from mains cables and how to run safe owner triage on silent doorbells or noisy intercoms. This lesson scales those ideas to multi-apartment entry panels and electric door-access planning.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Multi-unit apartment blocks, gated courtyards, and small offices rely on intercom entry systems and electric door releases every hour of the day. Yet one careless choice—fitting the wrong lock behaviour on an escape doorway, skipping backup batteries, or ignoring rain seals—can trap residents during a fire or disable access during a simple outage. This lesson explains fail-safe versus fail-secure releases and smart access-control coordination.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Fail-safe versus fail-secure electric door releases on escape routes",
+      "body": "Two very different locking principles govern electric door strikes and magnetic locks. A fail-safe release stays locked only while receiving continuous electrical power; the instant mains power drops—or a building fire alarm signals evacuation—the lock releases automatically so people push straight outside cleanly. That is why fire-escape exits, stairwell doors, and main shared evacuation doorways commonly require fail-safe locking paired with a clear manual green break-glass release or mechanical push bar from inside.\n\nA fail-secure release behaves oppositely: it stays mechanically latched when power disappears, needing a brief electrical pulse or key turn to unlock from the outside. Fail-secure locks suit restricted security rooms, equipment stores, or private outer street gates where keeping intruders out during a power cut matters—provided occupants inside always keep an unrestricted mechanical thumb-turn, handle, or override key to leave swiftly without electricity. Choosing the wrong mode creates deadly entrapment or wide-open security risks, so life-safety egress codes always override convenience. Confirm door-release selection jointly with local fire rules and a licensed access-control specialist."
+    },
+    {
+      "type": "diagram",
+      "heading": "Power-loss behaviour of fail-safe versus fail-secure locks",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "fs-p",
+              "label": "Power loss or fire alarm",
+              "kind": "source"
+            },
+            {
+              "id": "fs-l",
+              "label": "Fail-safe lock releases",
+              "kind": "control"
+            },
+            {
+              "id": "fs-e",
+              "label": "Clear escape route open",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "fs-p",
+              "to": "fs-l",
+              "kind": "power"
+            },
+            {
+              "from": "fs-l",
+              "to": "fs-e",
+              "kind": "signal"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "fx-p",
+              "label": "Power loss hits door",
+              "kind": "source"
+            },
+            {
+              "id": "fx-l",
+              "label": "Fail-secure stays locked",
+              "kind": "control"
+            },
+            {
+              "id": "fx-e",
+              "label": "Needs mechanical free exit",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "fx-p",
+              "to": "fx-l",
+              "kind": "power"
+            },
+            {
+              "from": "fx-l",
+              "to": "fx-e",
+              "kind": "signal"
+            }
+          ]
+        },
+        "reason": "Escape doors must never trap residents when power or alarms drop; fail-secure locks suit security boundaries only with mechanical free exit.",
+        "notes": {
+          "fs-l": "Typical magnetic locks release instantly during power or fire-alarm failure.",
+          "fx-e": "Always preserve unrestricted mechanical egress from inside."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Never modify a building's fire-escape door lock, disable a fire-alarm release relay, or bridge mains wiring beside outdoor intercom panels. Access-control systems intersecting emergency exits and shared power supplies require licensed electrical, fire-safety, and access-control sign-off."
+    },
+    {
+      "type": "text",
+      "heading": "Backup power, weather sealing, and multi-unit access coordination",
+      "body": "A reliable multi-unit intercom plans beyond the shiny video screen inside each flat. First, central power supplies should live in a dry, locked, ventilated riser cupboard with proper battery backup so apartment call panels, doorbells, and access controllers stay predictable during brief brownouts rather than losing memory or freezing doors mid-cycle. Always note that battery backups eventually age and require periodic testing and safe replacement by building technicians.\n\nSecond, outdoor call panels and street-gate readers face harsh sun, driving rain, dust storms, and heat cycling. Specify outdoor-rated enclosures with recessed weather hoods, sealed cable glands angled downward against drip entry, and sun-readable buttons or displays shaded slightly from afternoon glare. Third, plan cabling cleanly along separate extra-low-voltage conduits back to the central riser—keeping mains supply feeds physically isolated—and keep clear mechanical key overrides plus signed wiring diagrams matching every apartment handset. Requiring final fire-release testing and handover records protects every resident from day one."
+    },
+    {
+      "type": "order",
+      "heading": "Coordinating a multi-unit intercom and door-access specification",
+      "items": [
+        "Classify every doorway clearly: shared fire-escape exits versus restricted storage or outer gates requiring free mechanical exit inside.",
+        "Specify weather-sealed outdoor call panels with rain hoods, glare shading, and downward-facing drip entries suited to local climate.",
+        "Plan a locked, cool, ventilated central riser holding the intercom power supply, battery backup, and conduits separated cleanly from mains feeds.",
+        "Require licensed sign-off confirming fire-alarm door release tests, matched apartment diagrams, key overrides, and battery maintenance schedules."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of a stone apartment building entrance wall showing a sleek dark weather-hooded outdoor intercom call panel mounted under a shaded eave beside a neat stainless push-bar door, bright calm daylight, no readable writing.",
+            "alt": "Weather-hooded outdoor intercom panel mounted cleanly beneath a shaded building entry eave."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium interior view of a neat dry residential stairwell exit doorway fitted with a plain unmarked green push-bar bar handle and clean overhead magnetic lock housing, calm even daylight, unobstructed corridor floor.",
+            "alt": "Unobstructed exit door fitted with a mechanical push bar and overhead magnetic lock."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Use fail-safe release modes on shared fire-escape exits linked to clear mechanical egress.",
+        "Keep central intercom supplies and backup batteries dry, ventilated, locked, and regularly tested.",
+        "Shield outdoor call stations with rain hoods, sealed cable glands, and shade against glare.",
+        "Document flat-by-flat handset wiring and fire-alarm release checks inside the building handover file."
+      ],
+      "bad": [
+        "Fitting fail-secure locks on shared stairwell escape doors with no inside mechanical handle.",
+        "Mounting bare unshielded intercom panels flush against sun-baked, rain-swept stone walls.",
+        "Running low-voltage intercom and card-reader leads inside crowded mains lighting conduits.",
+        "Accepting completion without testing emergency door release during a simulated power loss."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Mechanical free exit backs up electronic building access",
+      "picture": {
+        "brief": "Eye-level interior view of a clean modern apartment lobby exit door showing a solid horizontal mechanical exit bar and a plain unmarked green manual emergency box mounted neatly beside the doorframe, soft daylight, no people.",
+        "alt": "Lobby exit door with horizontal mechanical exit bar and plain green manual release box."
+      },
+      "caption": "Every secured doorway must keep an unmistakable mechanical exit path working even if batteries and electronics fail."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Fail-safe lock",
+          "original": "Fail-safe release",
+          "meaning": "An electric lock that unlocks automatically when power cuts out or a fire alarm triggers, protecting escape routes."
+        },
+        {
+          "term": "Fail-secure lock",
+          "original": "Fail-secure strike",
+          "meaning": "An electric lock staying latched during power failure to keep outsiders out, requiring mechanical free exit inside."
+        },
+        {
+          "term": "Weather hood",
+          "original": "Rain and glare shroud",
+          "meaning": "A projecting enclosure rim shielding outdoor intercom panels and keypads from direct rain, dust, and harsh sun."
+        },
+        {
+          "term": "Key override",
+          "original": "Mechanical override cylinder",
+          "meaning": "A physical lock path letting residents or emergency crews open a doorway whenever electronics or batteries fail."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Fail-safe locks release automatically on power loss for escape doorways; fail-secure locks stay latched and still demand inside mechanical exit.",
+    "Never let convenience override local fire-safety egress rules—emergency doors require licensed sign-off and tested release relays.",
+    "Dry central power cupboards, battery backups, and shaded weather-hooded outdoor panels prevent most multi-unit faults.",
+    "Separate signal conduits from mains cables and keep flat-by-flat wiring diagrams and key overrides inside the building file."
+  ],
+  "exercise": {
+    "title": "Auditing a building doorway and intercom plan on paper",
+    "steps": [
+      "Observe your apartment building or home entry gate from the outside and inside without touching locking hardware.",
+      "Classify the doorway on paper as either a fire-escape exit route or a secondary security gate, stating whether fail-safe or fail-secure belongs there and why.",
+      "Note whether the outdoor call panel enjoys shade, rain hooding, or clear drainage beneath it against regional sun and rain.",
+      "Write three handover questions for a building manager or specialist: backup battery service schedule, fire-release proof, and flat-by-flat handset diagram."
+    ],
+    "doneWhen": "Your sheet classifies the doorway correctly, assesses weather protection, and lists three specialist handover questions.",
+    "safety": [
+      "Observe entrances visually only—never trigger fire-alarm releases or disturb electric strikes during exercises.",
+      "Keep exit paths clear of stored items, bicycles, and wedges at all times.",
+      "Refer every lock-mode choice, fire-interlock change, and riser fault to licensed electrical and access-control specialists."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "How does a fail-safe electric door lock behave the moment building power cuts out during a fire alarm?",
+      "options": [
+        "It locks tighter mechanically so smoke cannot push outward into corridors",
+        "It switches smoothly onto flat intercom screens to display exit maps",
+        "It keeps the gate shut until a guard unlocks it using a central phone app",
+        "It releases automatically so occupants can push through the escape door"
+      ],
+      "answer": 3,
+      "explanation": "Fail-safe locks require continuous power to stay closed, so losing power or triggering an alarm opens escape routes instantly."
+    },
+    {
+      "id": "q2",
+      "question": "Where is a fail-secure electric strike acceptable only when paired with unrestricted inside mechanical free exit?",
+      "options": [
+        "On a restricted storage door or outer gate meant to stay latched in outages",
+        "Across an unmonitored shared stairwell fire door lacking any push bar",
+        "Inside an underground riser cupboard lacking any mechanical door handle",
+        "On a main evacuation exit wired without any override cylinder or thumb-turn"
+      ],
+      "answer": 0,
+      "explanation": "Fail-secure protects security boundaries during blackouts, provided people inside always have an independent mechanical exit."
+    },
+    {
+      "id": "q3",
+      "question": "Why should central multi-unit intercom power supplies sit inside a dry ventilated riser cupboard with battery backup?",
+      "options": [
+        "Battery backups power heavy building lifts safely during winter storms",
+        "Systems stay reliable in brief outages and avoid heat or damp failure",
+        "Ventilated cupboards stop outdoor panels needing any rain-shield hood",
+        "Locking power units removes the need to separate data from mains wire"
+      ],
+      "answer": 1,
+      "explanation": "Protected cool placement and healthy backup batteries keep entry panels stable through brief brownouts and harsh weather."
+    },
+    {
+      "id": "q4",
+      "question": "Which exterior mounting detail best protects an apartment intercom call panel from driving rain and harsh afternoon sun?",
+      "options": [
+        "Sealing the panel flat into unshaded stone directly beside a garden tap",
+        "Running top-entry unprotected cable holes straight down into the speaker",
+        "Fitting a projecting weather hood, sealed lower glands, and glare shade",
+        "Mounting indoor unsealed handsets outdoors inside thin plastic pouches"
+      ],
+      "answer": 2,
+      "explanation": "Rain hoods, bottom-entry sealed glands, and shading protect electronics from water ingress, sun damage, and unreadable glare."
+    },
+    {
+      "id": "q5",
+      "question": "Which commissioning verification must happen before signing off a multi-unit electric access-control system?",
+      "options": [
+        "Confirming locks release properly on fire alarm or power-loss simulation",
+        "Removing mechanical override keys so residents only tap entry fobs",
+        "Bypassing the battery backup to test full street-gate lockup overnight",
+        "Painting over outdoor seal joints to hide stainless mounting screws"
+      ],
+      "answer": 0,
+      "explanation": "Live safety testing under simulated alarm and power-loss conditions proves escape doors never trap residents."
+    }
+  ]
+}

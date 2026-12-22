@@ -1,0 +1,245 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned how to protect visible power cords and low-voltage cables from pinch points and heat without hiding leads beneath rugs. You also learned where hidden mains cables usually run inside walls so planning stays safely clear of risky zones.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Weak wireless signals, tangled router cables behind the television, and intermittent intercoms often stem from poor building-stage planning rather than faulty electronics. Running ethernet, television coax, and intercom cables cleanly back to one central cabinet keeps speeds reliable, reduces interference, and maintains strict safety separation from mains wiring. This lesson helps you plan pathways clearly before a qualified cabling technician quotes.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Star-layout runs and safe separation from mains power paths",
+      "body": "Modern homes and small workshops rely on a star layout (sometimes called homerun cabling). Instead of looping one thin data cable from room to room like old telephone wiring, every wall outlet—desk ethernet ports, ceiling wireless access points, television coax points, and intercom screens—gets its own unbroken cable running directly back to one cool, ventilated central communications cabinet. That hub holds the incoming broadband modem, network switch, coax splitter, and intercom supply neatly together.\n\nWhy does strict separation from mains cables matter? First, safety: if insulation ever fails inside a cramped shared duct or box, lethal mains voltage could energise signal sockets, computers, or metal TV connectors throughout the house. National standards require separate conduits, divided trunking channels, or generous physical spacing between extra-low-voltage data cables and power lines. Second, reliability: mains wiring carrying heavy loads generates electromagnetic interference that can degrade high-speed network links and hum through intercom audio when bundled tightly parallel for long distances. Where crossing is unavoidable, technicians cross power and signal paths cleanly at a right angle."
+    },
+    {
+      "type": "diagram",
+      "heading": "Star topology linking rooms back to a central cabinet",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "hub",
+            "label": "Central ventilated cabinet",
+            "kind": "source"
+          },
+          {
+            "id": "eth",
+            "label": "Room ethernet wall ports",
+            "kind": "outlet"
+          },
+          {
+            "id": "wap",
+            "label": "Ceiling wireless access point",
+            "kind": "outlet"
+          },
+          {
+            "id": "tv",
+            "label": "TV coax and media points",
+            "kind": "outlet"
+          },
+          {
+            "id": "icm",
+            "label": "Doorbell and intercom path",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "hub",
+            "to": "eth",
+            "kind": "signal"
+          },
+          {
+            "from": "hub",
+            "to": "wap",
+            "kind": "signal"
+          },
+          {
+            "from": "hub",
+            "to": "tv",
+            "kind": "signal"
+          },
+          {
+            "from": "hub",
+            "to": "icm",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "hub": "Keep dry, cool, accessible, and fitted with a licensed nearby socket.",
+          "eth": "Dedicated unbroken run per port keeps fault finding straightforward.",
+          "icm": "Keep low-voltage signal conduits strictly separate from mains cables."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Never pull data, aerial, or intercom wires inside an existing mains conduit or poke signal leads through a live breaker panel. Any work placing cables near mains wiring, riser shafts, or exterior roof entries must be carried out by qualified cabling installers working alongside a licensed electrician."
+    },
+    {
+      "type": "text",
+      "heading": "Labelling, spare pull space, and gentle bend radii",
+      "body": "Cabling stays useful for decades only when built with future changes in mind. Copper data cables and television coaxial cables dislike tight kinks, stapled crushing, and sharp stretching during installation; pinching a gentle corner inside conduit flattens the internal geometry and ruins performance invisibly. Cabling fitters use smooth swept bends rather than tight elbows, leave generous spare coils tucked neatly inside the cabinet, and avoid stuffing conduits full so a replacement or fibre cable can still be pulled years later using a spare draw cord.\n\nConsistent end-to-end labelling transforms future troubleshooting from guesswork into seconds: both the cabinet patch panel and the matching room faceplate share clear permanent identifiers recorded on a simple floor map. Before approving a renovation plan, choose a dry ventilated spot for the central cabinet—never sealed tightly beside a hot water cylinder, inside a damp bathroom, or hidden high behind kitchen grease. Also ask the licensed electrician to provide a dedicated safe socket for the router and switch, leaving separate physical barriers between mains supplies and low-voltage gear."
+    },
+    {
+      "type": "order",
+      "heading": "Planning structured cabling pathways with a qualified technician",
+      "items": [
+        "Pick one dry, cool, accessible central location for the communications cabinet—with space for airflow, future switches, and a safe nearby power socket.",
+        "List every room outlet needed: desks, smart TVs, ceiling wireless points, garden cameras, and entry intercom handsets, keeping spare capacity for growth.",
+        "Verify separate conduit paths from mains cables throughout walls and risers, crossing power lines only at right angles where routes must meet.",
+        "Require permanent matched tagging on both ends, gentle swept bends, spare draw cords, and a tested handover sheet from the qualified cabling fitter."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium view of an open neat wall-mounted home communications cabinet inside a dry hallway cupboard showing tidy bundled blue data cables entering separate smooth conduits with blank patch rails and open airflow slots, calm daylight, no writing.",
+            "alt": "Tidy ventilated central communications cabinet with blue data conduits inside a dry cupboard."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a clean dry timber service wall panel showing two clearly separated parallel plastic conduits—one white power conduit and one grey data conduit—with generous spacing between them, plain workshop daylight, no exposed live copper.",
+            "alt": "Two clearly separated parallel conduits keeping power and data paths physically apart."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Run each data, TV, and intercom point directly back to a cool, ventilated central cabinet.",
+        "Keep separate conduits or physical barriers between mains wiring and low-voltage signal leads.",
+        "Plan gentle swept conduit bends, spare capacity, and a pull cord for future upgrades.",
+        "Match permanent tags on both ends and file the technician's cable test record."
+      ],
+      "bad": [
+        "Sharing one crowded wall conduit between mains power cables and household ethernet leads.",
+        "Sealing broadband routers and switches inside airtight cupboard cavities above hot boilers.",
+        "Daisy-chaining modern computer network ports from room to room through one thin cable.",
+        "Pulling data or coax cables tight around sharp corners and securing them with crushing staples."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Matched wall outlets keep equipment tidy and reliable",
+      "picture": {
+        "brief": "Eye-level close view of a plain dry study wall above a wooden desk showing two neat separate white faceplates side by side: one for power sockets and a spaced adjacent faceplate carrying clean data and coax ports, soft daylight, no cords.",
+        "alt": "Separate clean power and data wall plates spaced neatly above a desk."
+      },
+      "caption": "Keeping power and signal outlets neatly spaced matches the separated conduits running behind the plaster."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Star layout",
+          "original": "Star / homerun topology",
+          "meaning": "Running every room's signal cable independently back to one central cabinet instead of looping outlet to outlet."
+        },
+        {
+          "term": "Electromagnetic interference",
+          "original": "EMI / crosstalk",
+          "meaning": "Electrical noise from nearby mains cables that can corrupt data signals or add hum to intercom audio."
+        },
+        {
+          "term": "Bend radius",
+          "original": "Minimum bend radius",
+          "meaning": "The gentlest curve a data or coax cable can follow without flattening its inner core or weakening signal quality."
+        },
+        {
+          "term": "Draw cord",
+          "original": "Pull / draw string",
+          "meaning": "A lightweight spare cord left inside an oversized conduit so technicians can pull new cables later easily."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Star layouts give every room port its own home run to a cool, dry, ventilated central cabinet for reliable performance.",
+    "Strict separation between mains cables and signal leads prevents fatal shock crossover and electromagnetic interference.",
+    "Gentle bends, oversized conduits with draw cords, and matching end-to-end tags keep walls upgrade-ready for years.",
+    "Leave mains-adjacent routing, riser work, and cabinet socket provision strictly to qualified installers and licensed electricians."
+  ],
+  "exercise": {
+    "title": "Sketching a home star-layout cabling plan",
+    "steps": [
+      "Pick one dry central location in your home—such as a cool hallway cupboard—and mark it as the communications cabinet on blank paper.",
+      "List every room needing reliable ethernet, TV coax, ceiling Wi-Fi, or intercom access, drawing one separate line from each point back to the hub.",
+      "Highlight one spot where signal paths might run near mains supply paths (like a riser or desk wall) and note how separation would be kept.",
+      "Write two handover requirements you would include in a cabling quote covering matched end-to-end tagging and spare conduit pull space."
+    ],
+    "doneWhen": "Your sketch maps separate star runs to a cool hub, flags mains separation points, and lists two clear handover items.",
+    "safety": [
+      "Plan solely on paper using ordinary room observation—keep every wall plate, riser door, and panel shut.",
+      "Never route signal leads near exposed wiring or inside breaker enclosures.",
+      "Engage qualified cabling technicians and licensed electricians for all physical conduit and socket work."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is strict separation between mains power cables and ethernet or intercom cables required inside walls and conduits?",
+      "options": [
+        "It prevents shock voltage crossing to signal ports and cuts interference",
+        "It lets signal ports carry heavy heater power whenever outlets fill up",
+        "It keeps ethernet cables warmer so internet speeds increase during winter",
+        "It removes the requirement for residual current protection on sockets"
+      ],
+      "answer": 0,
+      "explanation": "Separating power and signal protects people from insulation-fault crossover and keeps electromagnetic noise off data and audio links."
+    },
+    {
+      "id": "q2",
+      "question": "What defines a star (homerun) cabling layout compared with looping one cable between rooms?",
+      "options": [
+        "Every room shares one single thin coaxial cord running around the skirting",
+        "Each data port connects strictly to the nearest bedroom lighting switch",
+        "Each room outlet gets its own unbroken cable back to one central cabinet",
+        "Wireless repeaters replace every wall outlet across upper and lower floors"
+      ],
+      "answer": 2,
+      "explanation": "Star topology runs separate cables from each wall port back to a central hub for clean fault isolation and higher reliability."
+    },
+    {
+      "id": "q3",
+      "question": "What happens when a copper data or coax cable is pulled sharply around a tight kinked conduit elbow?",
+      "options": [
+        "The outer plastic jacket automatically shields the cable from interference",
+        "Internal spacing flattens invisibly, degrading signal speed and reliability",
+        "The main breaker panel detects the kink and switches off the whole room",
+        "Matched end-to-end tagging stops working until the conduit dries out"
+      ],
+      "answer": 1,
+      "explanation": "Exceeding minimum bend radius deforms twisted pairs or coaxial insulation invisibly, causing dropouts and slow links."
+    },
+    {
+      "id": "q4",
+      "question": "Which spot is most suitable for placing a home's central communications cabinet during renovation planning?",
+      "options": [
+        "Sealed airtight right beside a hot-water cylinder inside a roof closet",
+        "Directly beneath a leaky garden wall tap outside the main doorway",
+        "Tucked behind a heavy sealed wall panel with zero ventilation slots",
+        "A dry, cool, accessible cupboard fitted with airflow and a safe socket"
+      ],
+      "answer": 3,
+      "explanation": "Network switches and modems generate steady warmth and need dry, cool, ventilated access away from steam and leaks."
+    },
+    {
+      "id": "q5",
+      "question": "Why do qualified cabling fitters leave spare conduit space and a draw cord during new installations?",
+      "options": [
+        "Future fibre or replacement cables can be pulled without opening walls",
+        "Spare cords act as backup earth paths beside nearby socket circuits",
+        "Empty space raises broadband speeds by cooling copper jackets inside",
+        "Draw cords let homeowners thread mains wires alongside data lines later"
+      ],
+      "answer": 0,
+      "explanation": "Extra room and a pull cord allow smooth future upgrades without destructive chasing or plaster repairs."
+    }
+  ]
+}

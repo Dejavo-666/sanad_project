@@ -1,0 +1,214 @@
+{
+  "minutes": 14,
+  "recap": "Earlier you learned how electric shock, burns, and hidden wiring fires occur in homes and how to identify the main isolating switch from outside the closed breaker panel. This lesson turns that foundation into a calm household emergency plan for electrical shock and fire.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "During an electrical shock or panel fire, panic causes fatal second mistakes: grabbing a shocked relative while the wire is still live, throwing a bucket of water onto sparking equipment, or rushing into a dark flooded cellar. Preparing clear steps before trouble happens protects every adult in the household and helps emergency responders take over safely.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why you never touch a live shock victim or throw water on an electrical fire",
+      "body": "When someone grabs a damaged cord or faulty wet appliance and cannot let go, their body has become part of an energised electrical circuit. Reaching out directly to pull them free turns you into the second link in that same fatal path—leaving two victims instead of one. The first priority is always cutting power from a dry safe position: switch off the main isolator at the panel or pull the dry moulded plug only if completely clear of water and damage. If power cannot be switched off safely, call emergency services immediately and keep everyone back.\n\nElectrical fires demand an equally strict rule: never pour water or use a plain water or foam extinguisher onto energised equipment or a smoking breaker panel. Water conducts electricity straight back up the stream toward the person holding the bucket or nozzle and triggers violent arcing inside live cabinets. If a small appliance fire starts safely within reach and you can kill power first without smoke exposure, isolate the circuit and smother only with an approved electrical-rated extinguisher (such as dry powder or carbon dioxide) if trained—never fighting spreading smoke or panel flames. Shut the room door behind you, evacuate everyone outdoors, and dial emergency services immediately."
+    },
+    {
+      "type": "diagram",
+      "heading": "First response sequence during an electrical emergency",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "stop",
+            "label": "Stop — never touch victim or fire"
+          },
+          {
+            "id": "iso",
+            "label": "Cut main switch if dry and safe"
+          },
+          {
+            "id": "call",
+            "label": "Call emergency services right away"
+          },
+          {
+            "id": "wait",
+            "label": "Evacuate and leave power off"
+          }
+        ],
+        "notes": {
+          "stop": "Protect yourself from becoming a second shock victim.",
+          "iso": "Skip panel approach if smoke, sparks, or flood water block access.",
+          "call": "Report shock or electrical fire plus any rooftop solar or gas on site.",
+          "wait": "Even mild-looking shocks need medical evaluation for hidden heart effects."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Every person who suffers a significant mains electric shock needs urgent medical evaluation—even if they feel fine minutes later—because hidden internal burns or delayed heart-rhythm disturbances can appear afterwards. Never re-energise circuits involved in smoke, arcing, flooding, or shock until cleared by a licensed electrician."
+    },
+    {
+      "type": "text",
+      "heading": "Building a clear household emergency plan and keeping main-switch access open",
+      "body": "A calm emergency plan relies on simple visible preparation completed on an ordinary sunny day. First, ensure every adult household member knows exactly where the main isolator switch sits, how to turn it cleanly off, and what dual supplies exist (such as rooftop solar isolators, batteries, or backup generators). Second, keep the hallway floor and wall immediately beside the breaker cabinet completely unobstructed—no shoe racks, mop buckets, coats, or bikes—and place a working rechargeable torch nearby in case lighting fails at night.\n\nThird, post local emergency service numbers, your exact street address or landmark details, your utility emergency fault line, and your trusted licensed electrician's phone number neatly inside a kitchen cupboard or hallway noticeboard—remember callers under shock stress often forget simple addresses. If flooding enters a basement or ground floor near outlets, never step into standing water to reach the panel; evacuate upward or outdoors and summon the utility or fire service to isolate externally. Rehearsing this plan verbally once a year turns frantic guessing into fast, disciplined action."
+    },
+    {
+      "type": "order",
+      "heading": "Setting up your home's electrical emergency readiness",
+      "items": [
+        "Walk every adult occupant to the closed main panel so everyone recognises the main isolator position and any solar, battery, or generator warning plaques.",
+        "Clear away clutter blocking the cabinet door and hang a charged LED torch cleanly within easy reach nearby.",
+        "Write one simple emergency contact card listing local emergency services, your exact address, the electricity utility fault line, and a licensed electrician.",
+        "Agree on the household evacuation rule: step outside away from smoke or flooding, call for help immediately, and leave damaged circuits off until professionally cleared."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of a dry clean home corridor showing a closed white main breaker cabinet with wide open clear floor beneath it and a simple compact charged flashlight resting neatly on a small clear adjacent shelf, bright daylight, no clutter.",
+            "alt": "Clear unobstructed breaker cabinet beside a compact torch on a neat hallway shelf."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a plain wooden utility wall holding a small red clean dry powder fire extinguisher securely in its mounting bracket beside a blank white emergency contact card clipped neatly to a cork board, calm natural daylight, no readable writing.",
+            "alt": "Mounted compact fire extinguisher beside a blank emergency contact card on a dry wall."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Cut supply at the dry main isolator before approaching anyone trapped by live electricity.",
+        "Evacuate smoky rooms, shut doors behind you, and summon emergency services right away.",
+        "Keep permanent clear floor space, a charged torch, and local emergency contacts easy to spot.",
+        "Arrange prompt medical review after any electrical shock even if symptoms seem minor."
+      ],
+      "bad": [
+        "Grabbing a shocked person bare-handed while the faulty appliance remains energised.",
+        "Throwing water from a kitchen pan or garden hose onto sparking sockets or a smoking panel.",
+        "Wading through standing flood water inside a room to reach the bottom breaker switch.",
+        "Resetting a tripped breaker immediately after extinguishing smoke to see what still works."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Know when evacuation beats fighting a developing fire",
+      "picture": {
+        "brief": "Calm eye-level exterior view looking back toward an ordinary closed residential front door opening onto a clear dry concrete path leading safely to the street gathering area, gentle morning daylight, no smoke or people.",
+        "alt": "Clear unobstructed home exit pathway leading calmly to the street gathering area."
+      },
+      "caption": "When smoke, spreading heat, or flood water appears, closing the door and stepping safely outside protects every life first."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Secondary shock",
+          "original": "Rescuer electrocution",
+          "meaning": "An electrical shock received by a helper who grabs a victim still connected to an energised live circuit."
+        },
+        {
+          "term": "Electrical fire class",
+          "original": "Energised electrical fire",
+          "meaning": "A fire involving live panels, cables, or appliances where water and foam create deadly shock hazards."
+        },
+        {
+          "term": "Utility emergency line",
+          "original": "Grid emergency fault number",
+          "meaning": "The electricity supplier's round-the-clock line for fallen outdoor wires, flooding hazards, or burning service meters."
+        },
+        {
+          "term": "Medical observation",
+          "original": "Post-shock cardiac check",
+          "meaning": "Urgent medical review after shock to detect hidden internal burns or delayed irregular heartbeat safely."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Never touch a victim still connected to live electricity—cut power from a dry safe place first or call emergency services.",
+    "Never pour water or plain foam on an electrical fire; evacuate smoke, isolate only if safe, and call emergency responders.",
+    "Keep panel access permanently clear, store a charged torch nearby, and post local emergency numbers and your address.",
+    "Always seek medical review after any significant mains shock and leave damaged circuits off until licensed clearance."
+  ],
+  "exercise": {
+    "title": "Creating a household electrical emergency card",
+    "steps": [
+      "Take a clean index card or sheet of paper and write four clear headings: Emergency Services, Utility Fault Line, Home Address, and Licensed Electrician.",
+      "Fill in verified public numbers for your area plus a simple one-line note listing whether the home has solar panels, batteries, or a backup generator.",
+      "Walk visually to your closed breaker cabinet and check that the floor directly in front holds zero obstacles blocking instant main-switch access.",
+      "Review the calm four-step order aloud with another household adult: do not touch victim or pour water, isolate if dry and safe, call help, and evacuate."
+    ],
+    "doneWhen": "Your completed emergency card lists verified contacts, notes any backup/solar sources, and confirms clear access to the closed panel.",
+    "safety": [
+      "Write and rehearse verbally from dry standing areas—leave switches, breakers, and fire equipment untouched.",
+      "Never practise stepping into puddles or touching people as part of a rehearsal.",
+      "If any real electrical burn, smoke, sparking panel, or fallen outdoor cable occurs, keep well clear and dial emergency services."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You find an adult holding a damaged kitchen appliance and shaking violently. What must come before helping them physically?",
+      "options": [
+        "Pull their shirt sleeve swiftly backwards using both bare hands together",
+        "Sprinkle dry baking powder gently over the appliance plug and floor",
+        "Switch off the kitchen ceiling light plate closest to the doorway",
+        "Cut supply safely at a dry switch or pull power off before contact"
+      ],
+      "answer": 3,
+      "explanation": "Touching someone still linked to live electricity makes you a second victim; power must be isolated safely first."
+    },
+    {
+      "id": "q2",
+      "question": "Why must you never throw a bucket of water onto a sparking wall socket or smoking breaker panel?",
+      "options": [
+        "Water cools the copper too quickly and snaps plastic breaker switches",
+        "Water conducts shock current back toward you and intensifies arcing",
+        "Steam makes household smoke alarms go quiet inside adjacent bedrooms",
+        "Water clears only battery fires while leaving main cables undamaged"
+      ],
+      "answer": 1,
+      "explanation": "Ordinary water conducts electricity back along the stream toward the user and can worsen violent electrical arcing."
+    },
+    {
+      "id": "q3",
+      "question": "A person feels alert and fine ten minutes after taking a strong mains shock from a damp appliance. What is safest?",
+      "options": [
+        "Arrange prompt medical evaluation for hidden burns or heart rhythm issues",
+        "Observe them quietly at home unless visible skin redness appears later",
+        "Let them rest immediately once dry insulated footwear is placed nearby",
+        "Test the same socket lightly with another dry kettle to trace the fault"
+      ],
+      "answer": 0,
+      "explanation": "Serious shocks can leave hidden internal injuries or delayed cardiac disturbances that only clinicians can rule out."
+    },
+    {
+      "id": "q4",
+      "question": "Flood water has covered the ground-floor tiles beside the hallway distribution cabinet. What is the right action?",
+      "options": [
+        "Wear thick rubber kitchen gloves and wade swiftly to flip the main switch",
+        "Use a damp wooden broom handle from inside the doorway to nudge breakers",
+        "Stay out of standing water, evacuate safely, and call utility responders",
+        "Open every upstairs window first so hallway moisture dries out faster"
+      ],
+      "answer": 2,
+      "explanation": "Standing flood water near live electrics creates fatal electrocution danger; keep clear and summon utility or fire crews."
+    },
+    {
+      "id": "q5",
+      "question": "Which extra detail is most helpful to mention immediately when calling emergency services to an electrical panel fire?",
+      "options": [
+        "Whether bedroom lights currently use trailing-edge LED dimmer plates",
+        "How many blank spare breaker slots remain empty inside the panel door",
+        "Whether the external RCD test button tripped cleanly during last month",
+        "Whether rooftop solar panels, batteries, or generators sit on site"
+      ],
+      "answer": 3,
+      "explanation": "Firefighters need immediate notice of solar arrays, batteries, or generators because main-switch shutdown still leaves live sources."
+    }
+  ]
+}

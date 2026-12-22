@@ -1,0 +1,219 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned how to diagnose LED flicker and dimming mismatch safely and how to map room furniture before choosing socket and switch positions. Combining those habits lets you plan calm, practical room lighting before a licensed electrician quotes.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A single harsh overhead bulb flattens a room, throws dark shadows across worktops, and strains the eyes during detailed tasks. Well-planned homes layer three distinct lighting types while paying close attention to colour warmth, glare control, heat clearance around LED drivers, and wet-zone protection. This lesson equips you to review and approve lighting plans with clarity before licensed installation begins.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Ambient, task, and accent lighting—plus beam angle and colour warmth",
+      "body": "Good lighting plans separate three jobs rather than forcing one ceiling lamp to do everything. Ambient lighting provides gentle overall brightness for safe walking and conversation—such as diffused pendants, ceiling fixtures, or soft indirect coves. Task lighting directs focused, shadow-free illumination onto real work surfaces: under-cabinet kitchen strips lighting chopping boards, desk lamps, reading sconces beside beds, or mirror lights flanking a bathroom basin. Accent lighting highlights architectural texture, artwork, or shelves subtly to add depth without increasing harsh glare.\n\nThree specifications determine how comfortable each layer feels. Colour warmth (published on packaging as warm white, neutral white, or cool daylight, alongside Kelvin rating) shapes mood: cosy living rooms and bedrooms suit warm tones, kitchens and workshops benefit from clearer neutral light, and matching warmth across one open room avoids jarring clashes. Glare control shields bare glowing LED chips behind frosted diffusers or deeply recessed baffles so eyes see lit surfaces rather than blinding dots. Beam angle describes how tightly light spreads—narrow beams highlight pictures or tall counters, while wide beams blend evenly across ceilings and floors without harsh dark rings."
+    },
+    {
+      "type": "diagram",
+      "heading": "Combining three lighting layers inside one working room",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "amb",
+            "label": "Ambient layer — broad comfort",
+            "thickness": "medium"
+          },
+          {
+            "id": "tsk",
+            "label": "Task layer — focused worktop",
+            "thickness": "medium"
+          },
+          {
+            "id": "acc",
+            "label": "Accent layer — gentle depth",
+            "thickness": "thin"
+          },
+          {
+            "id": "drv",
+            "label": "Clear driver ventilation above",
+            "thickness": "thin"
+          }
+        ],
+        "notes": {
+          "amb": "Wide beam angle, diffused glare shield, gentle evening dimming.",
+          "tsk": "Placed forward of shoulders so shadows never fall onto work.",
+          "acc": "Narrow controlled beams highlight shelves or artwork subtly.",
+          "drv": "Never smother unrated LED drivers beneath tight ceiling insulation."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Recessed downlights and LED drivers still generate heat inside closed ceilings. Packing attic insulation tightly over unrated lamps or drivers creates serious fire risk and early burnout. Confirm insulation-contact ratings, wet-zone ingress ratings, and licensed fitting before approving any lighting work."
+    },
+    {
+      "type": "text",
+      "heading": "Driver clearance, wet-zone ratings, and maintenance access",
+      "body": "Although LED chips run cooler than older halogen bulbs, their small driver power supplies still dislike trapped heat. Before approving recessed ceiling downlights, ask the electrician to check the fixture's official manual for required airspace clearance—or choose insulation-contact-rated fittings specifically certified to sit beneath loft insulation—and verify every driver sits accessible through the ceiling cutout so failed drivers can be swapped cleanly years later without breaking plaster.\n\nWet-zone protection matters equally in bathrooms, laundry walls, and outdoor eaves. Fittings carry two-digit ingress protection markings indicating dust and water resistance; consult national bathroom zoning maps with your licensed electrician so fixtures near showers, baths, or splashing taps meet the required moisture protection level. Finally, think about maintenance access before falling in love with dramatic fixtures: a chandelier hung blindly above a narrow stairwell or high atrium may require specialist scaffolding just to dust shades or replace a lamp driver. Always keep packaging or spec sheets listing colour warmth, dimmability, and replacement driver types inside your home folder."
+    },
+    {
+      "type": "order",
+      "heading": "Reviewing a lighting quotation before giving approval",
+      "items": [
+        "Verify each room includes sensible switching separation between ambient, task, and accent layers rather than tying every lamp to one switch.",
+        "Confirm matching colour warmth within each open-plan area, glare-shielded optics, and beam angles suited to ceiling height and work surfaces.",
+        "Check published driver clearance, insulation-contact ratings above insulated ceilings, and future removal access for maintenance without plaster damage.",
+        "Confirm wet-zone ingress ratings near showers, sinks, and outdoor terraces, plus compatible dimmable LED drivers where dimming is planned."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium view of a calm ordinary home kitchen at dusk showing soft diffused ceiling lights paired with warm recessed under-cabinet strips shining brightly across a clean stone food-prep counter, dry neat interior, no glare or people.",
+            "alt": "Kitchen using diffused ceiling ambient lights and under-cabinet task lighting over the counter."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close side view on a dry workshop bench showing a plain round recessed ceiling downlight fixture sitting cleanly beside its compact white driver module with generous open space shown around both parts, crisp daylight, no writing.",
+            "alt": "Recessed downlight fixture and compact LED driver module displayed on a dry bench."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Layer ambient, task, and accent light on separate switches so rooms adapt calmly from chores to rest.",
+        "Place kitchen under-cabinet or desk task lights in front of the user to eliminate hand shadows.",
+        "Match colour warmth across connected rooms and choose baffled or frosted lenses against harsh glare.",
+        "Verify insulation clearance, driver access, and moisture ratings directly from manufacturer spec sheets."
+      ],
+      "bad": [
+        "Installing one grid of blinding unshielded spotlights expecting them to serve relaxing evenings and chopping tasks.",
+        "Mixing cool blue lamps beside very warm lamps across the same small kitchen or living ceiling.",
+        "Sealing unrated LED drivers buried underneath heavy loose roof insulation with zero hatch access.",
+        "Selecting decorative low-rated indoor wall lamps directly inside wet shower splash zones."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Side lighting near mirrors prevents harsh overhead shadows",
+      "picture": {
+        "brief": "Eye-level view of a dry tiled bathroom vanity area showing a plain rectangular mirror flanked evenly by two frosted glass enclosed wall sconces casting calm gentle light, intact clean surfaces, natural daylight, no people.",
+        "alt": "Bathroom mirror flanked cleanly by two enclosed frosted wall sconces."
+      },
+      "caption": "Placing enclosed wet-rated task lights on both sides of a mirror lights faces evenly without ceiling glare or shadows."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Ambient lighting",
+          "original": "Ambient layer",
+          "meaning": "Broad, comfortable background illumination letting occupants move safely and see the whole room clearly."
+        },
+        {
+          "term": "Task lighting",
+          "original": "Task layer",
+          "meaning": "Focused, shadow-free lighting aimed onto worktops, desks, reading chairs, cookers, or bathroom mirrors."
+        },
+        {
+          "term": "Glare control",
+          "original": "Glare shielding / baffle",
+          "meaning": "Frosted diffusers or recessed trims hiding bright LED dots from direct view so rooms stay visually comfortable."
+        },
+        {
+          "term": "Ingress protection rating",
+          "original": "IP moisture rating",
+          "meaning": "The standardised marking defining how effectively an enclosure blocks dust and water spray inside wet or outdoor zones."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Layered ambient, task, and accent lighting on separate switches prevents glare, shadows, and flat harsh rooms.",
+    "Match colour warmth across open spaces, shield bright LED chips behind diffusers, and pick beam angles suited to each zone.",
+    "Protect recessed fixtures and drivers with approved insulation clearance and practical access for future servicing.",
+    "Always verify wet-zone ingress ratings with a licensed electrician near showers, basins, laundry areas, and outdoors."
+  ],
+  "exercise": {
+    "title": "Planning three lighting layers for one living or work room",
+    "steps": [
+      "Pick one dry room in your home—such as a kitchen, living area, or study—and observe where glare or shadows appear during evening use.",
+      "Sketch the room on paper marking one ambient source, one focused task area, and one gentle accent detail.",
+      "Write down the preferred colour warmth (warm, neutral, or cool) for that room and note whether any glare shield or beam change would help.",
+      "Add two questions for a licensed electrician covering ceiling insulation clearance around recessed drivers and moisture-zone ratings if near water."
+    ],
+    "doneWhen": "Your sketch maps three distinct lighting layers with matching warmth notes and lists two clearance or wet-zone review questions.",
+    "safety": [
+      "Plan on paper and observe lamps from normal standing height—never stand on furniture or adjust ceiling fittings.",
+      "Leave all recessed housings, drivers, switches, and bathroom fixtures untouched.",
+      "Hand every lighting design change and fixture fitting directly to a licensed electrician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does placing task lighting under kitchen wall cabinets work better than relying only on one central ceiling lamp?",
+      "options": [
+        "Ceiling lamps draw far too little power to illuminate glossy worktops",
+        "Central ceiling lamps always buzz loudly when dimmed near meal times",
+        "Task strips shine in front of your body so shadows never block the counter",
+        "Under-cabinet strips eliminate the need for residual current protection"
+      ],
+      "answer": 2,
+      "explanation": "Standing beneath a central ceiling lamp casts your own shadow across the prep surface; front-placed task strips light it clearly."
+    },
+    {
+      "id": "q2",
+      "question": "What hazard arises when loose attic insulation is packed tightly over unrated recessed ceiling downlights and drivers?",
+      "options": [
+        "Insulation turns warm white LED lamps into harsh blue daylight tones",
+        "Trapped heat causes overheating, fire hazard, and early driver burnout",
+        "Insulation grounds the ceiling fixture and trips two-way switch pairs",
+        "Trapped moisture drains downward straight into bedside wall sockets"
+      ],
+      "answer": 1,
+      "explanation": "Unless certified for insulation contact, recessed fixtures and LED drivers need open ventilation space to shed heat safely."
+    },
+    {
+      "id": "q3",
+      "question": "What does pairing frosted diffusers or deeply recessed baffles with LED fixtures primarily improve?",
+      "options": [
+        "It increases total wattage output across long corridors and stairwells",
+        "It upgrades indoor dry fittings automatically for wet shower zones",
+        "It doubles driver lifespan even when packed tightly under insulation",
+        "It reduces uncomfortable direct glare from bright bare LED chips"
+      ],
+      "answer": 3,
+      "explanation": "Shielding optics hide bright pinpoints of LED light from direct eye contact, keeping illumination comfortable and calm."
+    },
+    {
+      "id": "q4",
+      "question": "Why should recessed LED drivers stay reachable through the ceiling cutout or a service hatch after installation?",
+      "options": [
+        "Failed drivers can be checked and swapped later without cutting plaster",
+        "Accessible drivers eliminate the need for wet-zone ratings in bathrooms",
+        "Drivers must be dusted weekly using a handheld cloth during cleaning",
+        "Open cutouts let dimmer switches adjust beam angle automatically"
+      ],
+      "answer": 0,
+      "explanation": "Electronic drivers eventually wear out; planning maintenance access avoids destructive ceiling repairs later."
+    },
+    {
+      "id": "q5",
+      "question": "Which lighting guideline keeps an open-plan kitchen and dining space feeling visually cohesive?",
+      "options": [
+        "Mixing cool blue ceiling spots directly beside amber table lamps",
+        "Placing one unshielded bare lamp high above the doorway threshold",
+        "Matching colour warmth across linked zones and separating controls",
+        "Putting every ambient, task, and accent fixture on one single rocker"
+      ],
+      "answer": 2,
+      "explanation": "Consistent colour warmth avoids jarring clashes, and separate switching lets each layer suit the activity."
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "minutes": 18,
+  "recap": "Earlier you learned the separate roles of live, neutral, and protective earth, and how earthing works beside residual current devices to guard against fatal shock. You also learned why bathrooms, kitchens, and outdoor zones sharply raise shock danger because moisture lowers skin resistance.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Two safety measures sit quietly behind almost every modern building installation: protective earthing and equipotential bonding. Although people often treat them as the same green-and-yellow wire, each solves a different shock scenario. Knowing what both systems protect—and why visual glances can never prove they actually work—helps you spot obvious external clues, plan wet-area renovations responsibly, and insist on proper licensed testing.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why metal casings need earthing and metal pipes need bonding",
+      "body": "Protective earthing connects exposed metal parts of electrical appliances—such as a washing-machine shell, electric oven door frame, or metallic wall light—back to the building's main earthing terminal. If a live wire shakes loose inside the machine and touches that metal body, protective earth gives fault current a low-resistance highway straight back to the supply so the breaker or residual current device trips rapidly before a person receives a sustained shock.\n\nEquipotential bonding serves a related but distinct purpose. Its job is not to carry fault current from a single broken appliance, but to keep separate large conductive parts in a building—such as incoming metal water pipes, gas pipework, metal bath supports, or metallic heating lines—at the same electrical potential as the earthing terminal. Suppose a fault in a neighbouring flat or a hidden cable accidentally energises a copper water pipe. Without bonding, touching a grounded tap and a washing machine at the same moment creates a dangerous voltage difference right across your chest. Main protective bonding connects incoming services close to entry, while supplementary bonding links exposed metalwork inside high-risk wet zones where required by national wiring codes. Always verify bonding rules against your local standard, because plastic pipe sections interrupt continuity."
+    },
+    {
+      "type": "warning",
+      "body": "Never disconnect, paint over, cut, or use earth or bonding conductors as makeshift hangers or supports. Removing a green-and-yellow clamp during plumbing or renovation work can silently remove shock protection across the entire home. Report any loose or missing bonding clamp straight to a licensed electrician."
+    },
+    {
+      "type": "diagram",
+      "heading": "How earthing and bonding converge at the main terminal",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          {
+            "id": "met",
+            "label": "Main earthing terminal",
+            "kind": "source"
+          },
+          {
+            "id": "rod",
+            "label": "Supply earth or earth rod",
+            "kind": "outlet"
+          },
+          {
+            "id": "cpc",
+            "label": "Appliance protective earth",
+            "kind": "part"
+          },
+          {
+            "id": "bond",
+            "label": "Metal water and gas bonding",
+            "kind": "part"
+          }
+        ],
+        "edges": [
+          {
+            "from": "met",
+            "to": "rod",
+            "kind": "power"
+          },
+          {
+            "from": "cpc",
+            "to": "met",
+            "kind": "power"
+          },
+          {
+            "from": "bond",
+            "to": "met",
+            "kind": "power"
+          }
+        ],
+        "notes": {
+          "cpc": "Gives appliance fault current a fast path back to trip protection.",
+          "bond": "Keeps separate metallic pipes at equal potential to prevent touch voltage.",
+          "rod": "Actual earthing arrangement depends on local utility and code rules."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Why verifying earthing demands specialist instruments and training",
+      "body": "A green-and-yellow wire clamped visibly onto a pipe looks reassuring, yet looks can deceive dangerously. Inside older buildings, an earth wire may terminate at nothing behind the socket plate, stop at a corroded underground rod in dry soil, break continuity after someone replaced one section of steel pipe with plastic, or suffer high-resistance loose joints invisible to the naked eye. Worse still, a broken earth path causes zero daily symptoms: lamps still glow and appliances still run normally right up until the instant a fault happens.\n\nTesting whether earthing and bonding can genuinely trip protection in time requires dedicated professional instruments and licensed competence. Electricians isolate circuits safely, run continuity tests from end to end across protective conductors and bonding clamps, measure earth fault loop impedance and earth-electrode resistance, and test residual current device tripping response under controlled conditions. None of those values can be judged with a pocket voltage pen, a household glance, or an ordinary hobby meter. If a homeowner swaps a metal water section for plastic, renovates a bathroom, or notices a mild tingle from a tap or washing-machine casing, stop using the item immediately and arrange licensed earthing inspection."
+    },
+    {
+      "type": "order",
+      "heading": "Spotting external bonding clues worth reporting to an electrician",
+      "items": [
+        "Look from a dry vantage point around the main water or gas entry point for intact green-and-yellow bonding clamps attached firmly to bare clean metal.",
+        "Note any plumbing updates where a short plastic repair section sits between two metal pipe lengths, because plastic breaks bonding continuity.",
+        "Watch for corrosion, green patina, loose tape, disconnected tails, or paint covering clamp tags near water heaters and meter cupboards.",
+        "Log even the slightest tingle felt on a tap, sink, or metal casing as an urgent fault—stop touching it and summon a licensed electrician immediately."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of a clean copper water pipe entering beside an ordinary tiled utility wall with an intact green-and-yellow earth bonding conductor clamped tightly by a brass strap onto bare metal, dry floor, crisp natural daylight, no people.",
+            "alt": "Green-and-yellow bonding wire clamped tightly onto an incoming copper water pipe."
+          }
+        },
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view under a dry utility shelf showing a grey plastic pipe coupling joining two lengths of older metal water pipe with no jumper wire bridging the gap, clean natural indoor daylight, dry environment, no hands.",
+            "alt": "Plastic pipe section interrupting continuity between two lengths of metal water pipe."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep every visible earth clamp intact, clean, and dry after painting or plumbing work.",
+        "Tell a licensed electrician before replacing sections of metallic water or heating pipes with plastic.",
+        "Treat any mild tingle from a tap, shower, or appliance body as a dangerous earthing or leakage symptom.",
+        "Request formal signed continuity and earth-loop test records after panel or bathroom upgrades."
+      ],
+      "bad": [
+        "Removing a bonding clamp permanently because it looks untidy next to a freshly painted wall.",
+        "Assuming appliances run safely without earth simply because lights and motors switch on normally.",
+        "Replacing a metal pipe section with plastic and leaving disconnected bonding hanging loose.",
+        "Using a socket plug-in light checker alone as proof that whole-home bonding meets the code."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Wet rooms demand careful bonding verification during renovation",
+      "picture": {
+        "brief": "Medium view of an ordinary dry tiled bathroom corner showing a brushed metal floor drain edge, chrome mixer tap, and white electric water heater mounted high on the wall with intact sealed housing, bright natural window light, no water running or people.",
+        "alt": "Dry tiled bathroom corner with metal fixtures and sealed wall-mounted water heater."
+      },
+      "caption": "Bathrooms bring conductive plumbing, wet skin, and power close together, making licensed earthing verification essential."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Protective earth",
+          "original": "Circuit protective conductor",
+          "meaning": "The conductor linking exposed appliance metal back to the main earthing terminal so fault current trips protection."
+        },
+        {
+          "term": "Equipotential bonding",
+          "original": "Equipotential bonding",
+          "meaning": "Linking metallic pipes and building services together so dangerous voltage differences cannot form between touchable parts."
+        },
+        {
+          "term": "Earth fault loop impedance",
+          "original": "Earth fault loop impedance",
+          "meaning": "The total resistance of the fault return path measured by licensed electricians to verify protection trips swiftly."
+        },
+        {
+          "term": "Touch voltage",
+          "original": "Touch voltage",
+          "meaning": "The voltage appearing between two conductive objects a person can reach at the same time during an electrical fault."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Protective earth carries appliance fault current back to trip protection; equipotential bonding equalises voltage across metallic building pipes.",
+    "A broken earth wire gives zero everyday symptoms until a fault arrives—and plastic pipe repairs can break bonding paths invisibly.",
+    "Any tingle from a tap, sink, or metal casing signals an urgent hazard requiring immediate isolation advice and a licensed electrician.",
+    "Visual inspection never proves earth effectiveness; specialist continuity, earth-loop, and electrode testing belong to licensed pros."
+  ],
+  "exercise": {
+    "title": "Observing bonding locations and listing plumbing questions",
+    "steps": [
+      "Without disturbing panels or reaching behind appliances, look around your home's accessible water-meter area or utility cupboard for green-and-yellow bonding clamps.",
+      "Note on paper whether incoming pipes appear metallic, plastic, or mixed with plastic replacement sections.",
+      "Write two clear sentences distinguishing protective earthing of an oven door from equipotential bonding of copper water pipes.",
+      "Prepare three questions to ask a licensed electrician during a future inspection covering earth-electrode condition, bonding continuity, and signed test records."
+    ],
+    "doneWhen": "Your notes distinguish earthing from bonding accurately and identify visible pipe materials plus three inspection questions.",
+    "safety": [
+      "Look with eyes only; leave all clamps, pipework, and enclosure screws untouched.",
+      "If you see a disconnected green-and-yellow conductor or ever feel a tingle from metalwork, stay clear and call a licensed electrician.",
+      "Never assume a dry-looking clamp guarantees effective earthing without licensed instrument tests."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What is the primary purpose of equipotential bonding clamps connecting incoming metal water and gas pipes to the main earthing terminal?",
+      "options": [
+        "They carry normal neutral return current back from large kitchen appliances daily",
+        "They warm metal pipes slightly during winter to stop hidden frost cracks forming",
+        "They act as backup breakers whenever the main utility supply surges higher outside",
+        "They keep separate metallic services at equal potential against touch voltage now"
+      ],
+      "answer": 3,
+      "explanation": "Bonding equalises electrical potential across conductive pipes and building parts so a person cannot bridge a dangerous voltage difference."
+    },
+    {
+      "id": "q2",
+      "question": "How can replacing one short section of corroded metal water pipe with plastic affect electrical safety?",
+      "options": [
+        "Plastic absorbs extra voltage directly from the residual current device panel",
+        "Plastic breaks electrical continuity, leaving distant metal pipework unbonded",
+        "Plastic raises water pressure enough to push leakage through tap washers fast",
+        "Plastic makes the main breaker trip gently each time hot water runs indoors"
+      ],
+      "answer": 1,
+      "explanation": "Non-conductive plastic interrupts the metallic bonding chain, so metal pipe lengths beyond the repair may lose continuity to earth."
+    },
+    {
+      "id": "q3",
+      "question": "Why does a broken or disconnected protective earth wire inside an appliance socket often go unnoticed for years?",
+      "options": [
+        "Neutral automatically becomes protective earth during ordinary daily use",
+        "Low-load lamps store extra earth voltage safely inside the plastic cover",
+        "Normal working current uses live and neutral, so the fault stays silent",
+        "Circuit breakers test themselves automatically and hide minor earth loss"
+      ],
+      "answer": 2,
+      "explanation": "Equipment runs normally using live and neutral alone; protective earth matters only when an insulation fault energises metalwork."
+    },
+    {
+      "id": "q4",
+      "question": "Why can visual inspection of green-and-yellow wires never replace a licensed electrician's earthing test?",
+      "options": [
+        "Hidden breaks, corrosion, or poor ground resistance stay invisible to the eye",
+        "Bonding conductors are wrapped inside thick black insulation throughout walls",
+        "Licensed meters change wire colours slightly while verifying copper quality",
+        "Green-and-yellow tape fades rapidly indoors and cannot confirm polarity"
+      ],
+      "answer": 0,
+      "explanation": "Only dedicated continuity, earth-loop impedance, and electrode resistance instruments confirm a fault will disconnect swiftly."
+    },
+    {
+      "id": "q5",
+      "question": "You feel a very faint tingle when touching a bathroom tap while standing barefoot near a washing machine. What should you do?",
+      "options": [
+        "Dry the tap handle thoroughly and wait until the scheduled yearly service check",
+        "Switch off only the bathroom lamp plate and continue running the machine gently",
+        "Wrap dry insulating tape around the tap spout so bare skin avoids touching chrome",
+        "Stop touching the area and call a licensed electrician to investigate"
+      ],
+      "answer": 3,
+      "explanation": "Even a mild tingle signals dangerous stray voltage on metalwork and demands urgent licensed fault and earthing testing."
+    }
+  ]
+}

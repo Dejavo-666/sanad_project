@@ -1,0 +1,245 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned how to plan panel upgrades considering future loads like solar inverters and batteries, and why service capacity approvals matter. Understanding multiple energy sources prepares you to handle solar emergency isolators calmly and safely.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Homes with rooftop solar panels or battery storage behave completely differently from ordinary grid-only buildings during faults or emergencies. Flipping off the main utility switch inside the hallway panel does not make every cable dead—sunlight keeps solar panels live, and batteries hold high stored energy day and night. This lesson teaches multiple-source awareness, emergency isolator locations, and required warning signs.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why solar arrays and batteries stay live even when the grid switches off",
+      "body": "In an ordinary grid-only home, switching off the main utility isolator drops power to downstream room circuits. Add rooftop photovoltaic panels or a lithium battery wall, however, and your building now contains two or three independent power sources at once: the public utility grid, the solar direct-current array on the roof, and any stored battery system inside a garage or utility room.\n\nDaylight hitting rooftop solar panels generates direct-current voltage immediately—even through bright clouds, and even when the grid fails completely. Standard grid-tied inverters include anti-islanding protection that stops them pushing AC power back onto a dead street line during outages, yet the rooftop DC cables leading down from the panels to the inverter stay continuously energised while light falls on the glass. Likewise, hybrid systems and home batteries store substantial direct-current energy ready to discharge around the clock, keeping backup circuits live during blackouts. Direct current is especially unforgiving because a sustained arc does not drop to zero each cycle like alternating household current—so solar DC cables and isolators must never be disturbed by untrained hands."
+    },
+    {
+      "type": "diagram",
+      "heading": "Multiple live power sources inside a solar-and-battery home",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "pv",
+            "label": "Rooftop solar DC array",
+            "kind": "source"
+          },
+          {
+            "id": "dciso",
+            "label": "DC isolator switch",
+            "kind": "control"
+          },
+          {
+            "id": "inv",
+            "label": "Solar or hybrid inverter",
+            "kind": "part"
+          },
+          {
+            "id": "batt",
+            "label": "Battery storage isolator",
+            "kind": "source"
+          },
+          {
+            "id": "ac",
+            "label": "AC isolator and main board",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "pv",
+            "to": "dciso",
+            "kind": "power"
+          },
+          {
+            "from": "dciso",
+            "to": "inv",
+            "kind": "power"
+          },
+          {
+            "from": "batt",
+            "to": "inv",
+            "kind": "power"
+          },
+          {
+            "from": "inv",
+            "to": "ac",
+            "kind": "power"
+          }
+        ],
+        "notes": {
+          "pv": "Generates live DC whenever daylight strikes the glass—even during grid outages.",
+          "batt": "Remains energised day and night unless isolated safely.",
+          "ac": "Switching off only the AC grid switch leaves DC panel runs energised."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Never climb onto a roof to inspect damaged solar glass, never unplug DC solar connectors under load, and never assume a dark room means a dead inverter. If you see smoke, hissing, burnt smells, or flood water near solar panels, inverters, or batteries, stay clear and call emergency services plus a licensed solar specialist."
+    },
+    {
+      "type": "text",
+      "heading": "Where emergency shutdown switches and warning labels must appear",
+      "body": "Because firefighters, ambulance crews, and future electricians must spot multiple sources instantly under stress, national solar standards mandate clear, weather-resistant warning signs and labelled external isolator switches. Typical sites show a permanent dual-supply warning plaque at the main utility meter and breaker panel alerting readers that solar or battery generation sits on site, plus distinct labelled shutdown switches for AC inverter supply, rooftop DC isolator, and battery breaker or emergency stop—positioned cleanly at reachable height and documented on a simple shutdown placard.\n\nKeep the installer's laminated shutdown sequence beside the main distribution board and learn which switches stay safe for an adult owner to turn off visually during emergencies according to your specific system manual—never improvising a sequence across unknown levers. Remember that even after turning off the DC isolator beside the inverter, the upstream cables running between the rooftop modules and that switch remain live throughout daylight hours. Keeping plants, ladders, and stored boxes clear of inverter walls maintains vital cooling airflow and guarantees immediate emergency visibility."
+    },
+    {
+      "type": "order",
+      "heading": "Confirming solar safety visibility with your licensed installer",
+      "items": [
+        "Walk the installation with the licensed solar contractor from dry ground to spot every AC isolator, DC isolator, battery switch, and emergency stop button.",
+        "Confirm permanent weather-resistant dual-supply warning plaques sit cleanly on the meter box, main breaker panel, and inverter wall.",
+        "Store the system's printed emergency shutdown card—plus roof cable route map—right inside your main breaker door pocket and household folder.",
+        "Keep cooling clearance clear around inverter fins and batteries, and report any cracked conduit, humming, fault light, or burnt smell immediately to the licensed installer."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium view of a shaded clean stone exterior wall showing a tidy white wall-mounted solar inverter enclosure flanked by two neat rotary isolator switches with clear empty airflow space around the casing, bright calm daylight, unmarked plain fronts.",
+            "alt": "Shaded exterior wall-mounted solar inverter with rotary isolator switches and clear space."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a clean home utility cupboard showing a plain bright yellow diamond-shaped warning outline sticker beside a closed white distribution cabinet door and a blank laminated card sleeve tucked neatly outside, soft natural daylight.",
+            "alt": "Distribution cabinet door displaying a plain warning symbol and blank reference card sleeve."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Treat rooftop solar cables and batteries as energised even when utility power fails completely.",
+        "Keep printed dual-supply warnings and the installer's exact shutdown card visible by the panel.",
+        "Maintain unobstructed airflow and dry clear standing space around inverters and battery packs.",
+        "Alert firefighters and licensed technicians upfront that solar panels or batteries sit on the roof."
+      ],
+      "bad": [
+        "Assuming flipping off the hallway main switch makes rooftop solar DC cables harmless in daylight.",
+        "Unplugging a rooftop solar connector by hand in bright sun to stop an inverter warning light.",
+        "Stacking cardboard boxes, paint tins, or garden gear right against hot inverter cooling fins.",
+        "Allowing weather-faded missing warning signs beside the main meter box to stay unreplaced."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Rooftop arrays produce direct current throughout daylight hours",
+      "picture": {
+        "brief": "Wide angled view from safe ground level looking across a flat sunlit regional rooftop holding clean angled dark glass solar panels mounted on sturdy aluminium frames with neat conduit running down a dry stone wall, bright clear sky, no people.",
+        "alt": "Rooftop solar panel array mounted on aluminium frames above a sunlit stone house."
+      },
+      "caption": "Whenever daylight hits rooftop panels, cables between the array and the DC isolator stay live—even during a power cut."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Anti-islanding",
+          "original": "Grid anti-islanding protection",
+          "meaning": "Safety logic shutting down a grid-tied inverter's AC output during a utility outage so street lines stay dead."
+        },
+        {
+          "term": "DC isolator",
+          "original": "Photovoltaic DC isolator switch",
+          "meaning": "A dedicated switch rated to break direct-current solar power safely between the array and inverter during servicing."
+        },
+        {
+          "term": "Dual-supply plaque",
+          "original": "Multiple-source warning sign",
+          "meaning": "A permanent sign warning responders and electricians that utility power is not the property's only live energy source."
+        },
+        {
+          "term": "Hybrid battery system",
+          "original": "Solar-plus-storage inverter",
+          "meaning": "A system pairing rooftop panels with stored batteries that can keep backup circuits live around the clock."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Rooftop solar panels stay live in daylight and home batteries stay live day and night even when utility power cuts off.",
+    "Anti-islanding stops grid-tied inverters exporting onto dead street lines, yet DC array cables above the isolator remain energised.",
+    "Permanent dual-supply signs and clear shutdown cards beside the meter and panel protect emergency crews and future electricians.",
+    "Keep cooling space unobstructed and report storm damage, smells, hissing, or fault lights straight to a licensed solar specialist."
+  ],
+  "exercise": {
+    "title": "Mapping multiple power sources on paper",
+    "steps": [
+      "Draw a simple flow sketch of a home equipped with utility power, rooftop solar panels, a hybrid inverter, and battery storage.",
+      "Label clearly which cables stay live during a sunny daytime grid outage (rooftop DC run to the isolator, plus battery supply) and which stop if anti-islanding trips.",
+      "List three places where permanent dual-supply warning plaques should appear: utility meter, main breaker panel, and inverter or battery wall.",
+      "Write two household emergency reminders stating that firefighters and arriving electricians must always be informed about rooftop solar or battery storage."
+    ],
+    "doneWhen": "Your sketch highlights live daytime DC cables, names all three plaque locations, and records both emergency reminders.",
+    "safety": [
+      "Draw this diagram from ground level and manuals only—never climb roofs or inspect solar connectors up close.",
+      "Keep all AC, DC, and battery isolators untouched during ordinary learning exercises.",
+      "Call emergency services and a licensed solar specialist whenever panels, inverters, or batteries show smoke, heat, or water intrusion."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "During a sunny daytime grid outage, which cables remain dangerously energised in a standard solar-panel home?",
+      "options": [
+        "Only the upstairs bedroom lighting switch wires linked to the hallway",
+        "Street supply lines coming straight back from the distant utility pole",
+        "The DC cables connecting sunlit rooftop panels down to the DC isolator",
+        "Empty spare conduits kept behind the central communications cabinet"
+      ],
+      "answer": 2,
+      "explanation": "Sunlight immediately generates DC voltage on rooftop panels, keeping array cables live down to the DC isolator even without grid power."
+    },
+    {
+      "id": "q2",
+      "question": "What does anti-islanding protection inside a grid-tied solar inverter prevent during a public utility blackout?",
+      "options": [
+        "It stops the inverter exporting AC power back onto dead street lines",
+        "It turns sunlit solar panels completely off to keep roof glass cool",
+        "It drains stored household battery packs safely into the ground rod",
+        "It locks the outdoor meter door shut so neighbours cannot inspect fuses"
+      ],
+      "answer": 0,
+      "explanation": "Anti-islanding disconnects AC export whenever the grid fails so utility line workers stay safe from backfed electricity."
+    },
+    {
+      "id": "q3",
+      "question": "Why must dual-supply warning plaques sit on both the utility meter enclosure and the main distribution board?",
+      "options": [
+        "Plaques keep sunlight off plastic meter covers during hot summer months",
+        "Signs remind homeowners to wipe solar panel dust off once every week",
+        "Labels cancel out electromagnetic hum near adjacent telephone conduits",
+        "Responders must know immediately that utility switch-off leaves live sources"
+      ],
+      "answer": 3,
+      "explanation": "Firefighters and electricians rely on unmistakable plaques to spot solar or battery energy sources immediately."
+    },
+    {
+      "id": "q4",
+      "question": "Why is direct-current (DC) solar wiring treated as especially unforgiving compared with ordinary alternating lighting circuits?",
+      "options": [
+        "DC wires heat up twice as slowly, hiding glowing joints from smoke alarms",
+        "DC arcs do not drop to zero each cycle, so they sustain intense burning",
+        "DC voltage travels easily through thick rubber gloves without warning",
+        "DC circuits never accept mechanical enclosures or warning label plaques"
+      ],
+      "answer": 1,
+      "explanation": "Unlike AC alternating waves that cross zero repeatedly, DC maintains continuous arc energy across open gaps."
+    },
+    {
+      "id": "q5",
+      "question": "Which everyday housekeeping habit protects a wall-mounted solar inverter and battery enclosure over time?",
+      "options": [
+        "Keeping surrounding floor and cooling fins clear, dry, and unobstructed",
+        "Covering cooling vents tightly with plastic sheets against courtyard dust",
+        "Stacking spare paint cans neatly beneath the battery box for shade",
+        "Hosing dust off inverter heatsink fins lightly during sunny afternoons"
+      ],
+      "answer": 0,
+      "explanation": "Unobstructed dry airflow stops inverters and batteries overheating while keeping emergency switches immediately accessible."
+    }
+  ]
+}
