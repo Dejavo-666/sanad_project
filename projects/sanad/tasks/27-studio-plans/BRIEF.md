@@ -176,3 +176,15 @@ Read main, and where it differs from these notes follow main and say so in REPOR
 - `src/server/ai/scripted.ts`: where new readers go. `USER_DATA_AREAS`, the table counts and the last migration number.
 - Whether 26's review changed a shared component you use (status badges, the confirmation dialog, the queue tabs).
 - The port of 26's browser test (3104 on its branch).
+
+**Checked against main after task 26 merged (22 Dec, `a5fd483`). These are the answers to the points above:**
+- `src/modules/moderation/reports.ts`: `afterReport(targetType, targetId, reporterId, options?)` handles only `post`, `comment`, `lesson` and `fix` and returns `{ held, caseId }`; `isLessonHeld(lessonId)` and `getLessonHoldCase(db, lessonId)` answer "is it held" (an open case with trigger `reports`). A held shared fix has `fix_library.status = 'review'`; `getHeldFix(id)` in `src/modules/fixes/held.ts` reads it for reviewers.
+- `decideModerationCase(actor, caseId, input)` in `decision.ts` is the only way to decide a case. For a lesson it takes only `dismiss` and `release`; every decision is one transaction.
+- `reports` has one row per person and target (unique `reports_reporter_target_uidx` on `reporter_id, target_type, target_id`). Handled means `reports.status = 'resolved'`; use that for "looked at". The route `src/app/api/reports/route.ts` branches on `targetType` in its Zod enum: add `piece` there with its own branch, and do not pass `piece` to `afterReport`.
+- Pausing sharing is not a function yet: `decision.ts` sets `community_profiles.sharing_suspended_until` inside its transaction, and nothing happens for a person without a community profile. Move that write into one shared function in `src/modules/moderation` that also covers a person with no profile row, use it from `decision.ts` and from the users page, and keep it administrators only, with 1, 7 or 30 days.
+- The moderation page is `/moderation` (reviewers and administrators; everyone else gets "not found").
+- The last migration by number of the app tasks is `0026_moderation.sql`; `0027_studio_plans.sql` is free (0063 to 0065 are older lesson tasks).
+- `src/server/ai/scripted.ts` has 868 lines, over the size limit: put the new readers in `src/server/ai/scripted-studio.ts`, as `scripted-regions.ts` does, and only call them from there. No product code may check whether it runs under a test.
+- `USER_DATA_AREAS` has 14 names (moderation's data goes out with `community`). In `src/components/ui`, task 26 changed only `notice.tsx` (a test id property).
+- Browser test ports 3100 to 3104 are used; 3105 is free.
+- Keep every source file under 400 lines and every test file under 600 from the start: task 26 lost three full check runs to splits at the end.
