@@ -49,6 +49,11 @@ On such a line the main chat starts a **fresh** Opus helper for that one item (t
 question first), with the brief below. One helper per item; a lean re-review after a larger fix is the next
 `REVIEW DUE` line and gets its own fresh helper.
 
+**The model (owner, 22 Dec 2026: reviews on Opus 5.6).** A session keeps the agent definitions it loaded at its start,
+so the `supervisor` agent can still start on an older model after `.claude/agents/supervisor.md` changed (task 26's first
+review ran on Opus 5.5 that way). Start it with the Agent tool's `model: "opus"` and, once per session, first ask a
+one-line helper which model id it runs on. If it is not `claude-opus-5-6`, tell the owner before the review.
+
 **The brief of an app-task review (or fix) helper** contains:
 1. The task, the round, and the path of `REVIEW-REQUEST.md` (or, for a fix, the round's `REVIEW.md`): the
    instructions are there (reviewer fixes its own findings, lean re-review rule, MISTAKES-TO-AVOID.md, content
