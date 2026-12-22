@@ -15,11 +15,14 @@ die() { echo "ERROR: $*" >&2; exit 1; }
 say() { echo "[workflow] $*"; }
 now() { date '+%Y-%m-%d %H:%M'; }
 
-# Commits work even when the computer has no git name set up.
-if [ -z "$(git config user.email 2>/dev/null)" ]; then
-  export GIT_AUTHOR_NAME="Agent Workflow" GIT_AUTHOR_EMAIL="agent-workflow@localhost"
-  export GIT_COMMITTER_NAME="Agent Workflow" GIT_COMMITTER_EMAIL="agent-workflow@localhost"
-fi
+# Commits never carry a personal address (the repository is public) and work even when no git name is set up.
+case "$(git config user.email 2>/dev/null)" in
+  *@users.noreply.github.com|noreply@anthropic.com|*@localhost) ;;
+  *) export GIT_AUTHOR_NAME="sanad-bot" GIT_AUTHOR_EMAIL="sanad-bot@users.noreply.github.com"
+     export GIT_COMMITTER_NAME="sanad-bot" GIT_COMMITTER_EMAIL="sanad-bot@users.noreply.github.com" ;;
+esac
+# Every push is checked for personal addresses (.githooks/pre-push), unless this copy already has hooks of its own.
+[ ! -f "$ROOT/.githooks/pre-push" ] || [ -n "$(git config core.hooksPath)" ] || git config core.hooksPath .githooks
 
 # ---------- lock: parallel workers take turns writing to the main folder ----------
 lock() {
