@@ -27,6 +27,12 @@ handlers, dead links, quiz balance, weakened checks (the guard), indexes missing
 ## What main already had on 22 December 2026
 Found by `node scripts/repeat-checks.mjs list projects/sanad/product`; for a later clean-up task.
 
+**Update, 22 December 2026 12:15 UTC:** two of these are gone since task 26 (5708dd1): `src/modules/safety/rules.ts:64`
+and `detectEmergencyActions()` in `src/modules/assistant/service.ts`. Checked by putting invisible characters at
+every place inside the words of 11 English and Arabic emergency sentences: none is missed now. Still missed: an invisible
+character that stands *instead of the space* ("gas" + U+200B + "smell"), because the words are then joined. That was
+already so for U+200B, U+200C, U+200E and U+FEFF; since 5708dd1 also for U+00AD, U+061C and U+2060. The owner decides.
+
 - src/app/[locale]/(app)/academy/lesson/[slug]/history/page.tsx:106: the locale "ar-JO" writes numbers as ٢٥, but the app's messages ("ar") write 25, so one screen shows both. [digits]
 - src/db/text.ts:12: a hand-written websearch_to_tsquery finds an Arabic word only in the exact form typed, so "خرطوشة" misses "الخرطوشة" (or the reverse). [arabic-search]
 - src/modules/claims/numbers.ts:39: this pattern strips some invisible characters but leaves U+00AD, U+061C, U+2060, so one of them inside a word gets past the check. [hidden-marks]
