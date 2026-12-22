@@ -54,7 +54,7 @@
     "refusedText": "Download the manual from the site yourself, then upload the PDF here.",
     "uploadInstead": "Upload the manual instead",
     "errorGeneric": "Could not add this manual right now. Please try again.",
-    "errorRateLimited": "You have used all 5 manual searches for today. Try again tomorrow."
+    "errorRateLimited": "Today's manual searches are used up. You can search again tomorrow."
   },
   "suggestions": {
     "title": "Search suggestions from Google"
@@ -69,7 +69,7 @@
   "errors": {
     "no_confirmed_product": "Confirm the product before searching for manuals.",
     "no_product_details": "There is not enough product information to search. Add the manufacturer and model first.",
-    "rate_limited": "You have used all 5 manual searches for today. Try again tomorrow.",
+    "rate_limited": "Today's manual searches are used up. You can search again tomorrow.",
     "ai_unavailable": "Web search is not available right now.",
     "budget_reached": "The daily AI budget has been reached. Try again tomorrow.",
     "ai_failed": "The web search failed. Please try again.",

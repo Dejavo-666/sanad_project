@@ -1,0 +1,214 @@
+import 'server-only';
+import crypto from 'node:crypto';
+import { and, desc, eq, inArray, sql } from 'drizzle-orm';
+import { getDb, type Db } from '@/db/client';
+import { reports, studioPieces } from '@/db/schema';
+import { AppError } from '@/lib/errors';
+import { audit } from '@/server/audit';
+import { resolveStudioActor, type StudioActor } from './review-actions';
+
+export type StudioReportInput = {
+  reason?: string | null;
+  details?: string | null;
+  note?: string | null;
+};
+
+export async function reportStudioPiece(
+  userId: string,
+  pieceId: string,
+  input: StudioReportInput = {},
+  optionsInput?: { db?: Db; now?: Date } | Db,
+): Promise<{
+  id: string;
+  targetType: 'piece';
+  targetId: string;
+  reason: string;
+  details: string | null;
+  status: 'open';
+  createdAt: string;
+}> {
+  const options =
+    optionsInput &&
+    typeof optionsInput === 'object' &&
+    'select' in optionsInput
+      ? { db: optionsInput as Db }
+      : (optionsInput ?? {});
+  const db = options.db ?? (await getDb());
+  const now = options.now ?? new Date();
+  const [piece] = await db
+    .select({ id: studioPieces.id, status: studioPieces.status })
+    .from(studioPieces)
+    .where(eq(studioPieces.id, pieceId))
+    .limit(1);
+  if (!piece || piece.status === 'draft' || piece.status === 'checking') {
+    throw new AppError('not_found', 404);
+  }
+  const reason =
+    typeof input.reason === 'string' && input.reason.trim().length > 0
+      ? input.reason.trim().slice(0, 200)
+      : 'other';
+  const detailsRaw =
+    typeof input.details === 'string'
+      ? input.details
+      : typeof input.note === 'string'
+        ? input.note
+        : null;
+  const details =
+    detailsRaw && detailsRaw.trim().length > 0
+      ? detailsRaw.trim().slice(0, 2000)
+      : null;
+  const reportId = crypto.randomUUID();
+  const [inserted] = await db
+    .insert(reports)
+    .values({
+      id: reportId,
+      reporterId: userId,
+      targetType: 'piece',
+      targetId: pieceId,
+      reason,
+      details,
+      status: 'open',
+      createdAt: now,
+      updatedAt: now,
+    })
+    .onConflictDoNothing({
+      target: [reports.reporterId, reports.targetType, reports.targetId],
+    })
+    .returning();
+  if (!inserted) {
+    throw new AppError('conflict', 409, { detail: 'already_reported' });
+  }
+  await db
+    .update(studioPieces)
+    .set({ status: 'hidden', updatedAt: now })
+    .where(
+      and(
+        eq(studioPieces.id, pieceId),
+        eq(studioPieces.status, 'published'),
+        sql`(select count(distinct r.reporter_id) from reports r where r.target_type = 'piece' and r.target_id = ${pieceId} and r.status in ('open', 'reviewing')) >= 3`,
+      ),
+    );
+  return {
+    id: inserted.id,
+    targetType: 'piece',
+    targetId: inserted.targetId,
+    reason: inserted.reason,
+    details: inserted.details,
+    status: 'open',
+    createdAt: inserted.createdAt.toISOString(),
+  };
+}
+
+export const reportPiece = reportStudioPiece;
+
+export async function markStudioReportLookedAt(
+  reportId: string,
+  actorId: StudioActor,
+  optionsInput?: { db?: Db; now?: Date } | Db,
+): Promise<{ id: string; targetId: string; restoredPiece: boolean }> {
+  const options =
+    optionsInput &&
+    typeof optionsInput === 'object' &&
+    'select' in optionsInput
+      ? { db: optionsInput as Db }
+      : (optionsInput ?? {});
+  const db = options.db ?? (await getDb());
+  const now = options.now ?? new Date();
+  const actor = await resolveStudioActor(db, actorId);
+  const [report] = await db
+    .select()
+    .from(reports)
+    .where(and(eq(reports.id, reportId), eq(reports.targetType, 'piece')))
+    .limit(1);
+  if (!report) throw new AppError('not_found', 404);
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    const [updated] = await txDb
+      .update(reports)
+      .set({ status: 'resolved', updatedAt: now })
+      .where(eq(reports.id, reportId))
+      .returning();
+    if (!updated) throw new AppError('internal', 500);
+    const remaining = await txDb
+      .select({ id: reports.id })
+      .from(reports)
+      .where(
+        and(
+          eq(reports.targetType, 'piece'),
+          eq(reports.targetId, report.targetId),
+          inArray(reports.status, ['open', 'reviewing']),
+        ),
+      )
+      .limit(1);
+    let restoredPiece = false;
+    if (remaining.length === 0) {
+      const [restored] = await txDb
+        .update(studioPieces)
+        .set({ status: 'published', updatedAt: now })
+        .where(
+          and(
+            eq(studioPieces.id, report.targetId),
+            eq(studioPieces.status, 'hidden'),
+            sql`${studioPieces.publishedVersion} is not null`,
+          ),
+        )
+        .returning({ id: studioPieces.id });
+      restoredPiece = Boolean(restored);
+    }
+    await audit(
+      {
+        actorId: actor.id,
+        action: 'studio.report_looked_at',
+        target: `piece:${report.targetId}`,
+        data: {
+          reportId,
+          oldStatus: report.status,
+          newStatus: 'resolved',
+          restoredPiece,
+        },
+      },
+      txDb,
+    );
+    return { id: reportId, targetId: report.targetId, restoredPiece };
+  });
+}
+
+export const lookedAtPieceReport = markStudioReportLookedAt;
+
+export type PieceReportRow = {
+  id: string;
+  pieceId: string;
+  reason: string;
+  details: string | null;
+  status: string;
+  createdAt: string;
+  openCaseId: string | null;
+};
+
+export async function listReportsForPiece(
+  pieceId: string,
+  optionsInput?: { db?: Db },
+): Promise<PieceReportRow[]> {
+  const db = optionsInput?.db ?? (await getDb());
+  const rows = await db
+    .select({
+      id: reports.id,
+      targetId: reports.targetId,
+      reason: reports.reason,
+      details: reports.details,
+      status: reports.status,
+      createdAt: reports.createdAt,
+    })
+    .from(reports)
+    .where(and(eq(reports.targetType, 'piece'), eq(reports.targetId, pieceId)))
+    .orderBy(desc(reports.createdAt));
+  return rows.map((row) => ({
+    id: row.id,
+    pieceId: row.targetId,
+    reason: row.reason,
+    details: row.details,
+    status: row.status,
+    createdAt: row.createdAt.toISOString(),
+    openCaseId: null,
+  }));
+}

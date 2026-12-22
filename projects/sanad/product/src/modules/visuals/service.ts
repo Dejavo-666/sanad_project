@@ -31,6 +31,7 @@ import type { FactView } from '@/modules/claims/types';
 import { parseStoredGuideContent } from '@/modules/guides/compose';
 import { guideReadyListeners } from '@/modules/guides/reuse';
 import type { GuideContent, GuideStep } from '@/modules/guides/types';
+import { consume, refundJobCharges } from '@/modules/plans/service';
 import { listMeasurements } from '@/modules/identification/service';
 import type { MeasurementView } from '@/modules/identification/types';
 import {
@@ -1291,28 +1292,74 @@ export async function runVisualsPlanJob(
     }
     pendingIllustrationIds = Array.from(pendingSet);
     registerVisualJobs();
+    const skippedVisualIds = new Set<string>();
+    let picturesSkipped = false;
     for (const visualId of pendingIllustrationIds) {
       try {
-        await enqueueJob(
-          VISUAL_ILLUSTRATE_JOB_TYPE,
-          handle.userId,
-          {
-            projectId: projectRow.id,
-            guideId: guideRow.id,
-            visualId,
-          },
-          {
-            dedupeKey: `visuals.illustrate:${visualId}`,
-            projectId: projectRow.id,
-            db,
-          },
-        );
+        await db.transaction(async (tx) => {
+          const txDb = tx as unknown as Db;
+          const jobId = await enqueueJob(
+            VISUAL_ILLUSTRATE_JOB_TYPE,
+            handle.userId,
+            {
+              projectId: projectRow.id,
+              guideId: guideRow.id,
+              visualId,
+            },
+            {
+              dedupeKey: `visuals.illustrate:${visualId}`,
+              projectId: projectRow.id,
+              db: txDb,
+            },
+          );
+          await consume(handle.userId, 'illustrations', 1, {
+            db: txDb,
+            jobId,
+            now: options.now,
+          });
+        });
       } catch (error) {
+        if (isAppError(error) && error.code === 'limit_reached') {
+          skippedVisualIds.add(visualId);
+          picturesSkipped = true;
+          await db
+            .update(visuals)
+            .set({
+              status: 'failed',
+              uploadId: null,
+              spec: { errorCode: 'limit_reached' },
+              updatedAt: options.now ?? new Date(),
+            })
+            .where(eq(visuals.id, visualId));
+          logEvent('info', 'visuals.illustration_skipped_limit', {
+            visualId,
+            guideId: guideRow.id,
+          });
+          continue;
+        }
         logEvent('warn', 'visuals.illustration_enqueue_failed', {
           visualId,
           reason: isAppError(error) ? error.code : 'unknown',
         });
       }
+    }
+    if (picturesSkipped) {
+      const currentChecks =
+        guideRow.checks && typeof guideRow.checks === 'object'
+          ? (guideRow.checks as Record<string, unknown>)
+          : {};
+      await db
+        .update(guides)
+        .set({
+          checks: { ...currentChecks, picturesSkipped: true },
+          updatedAt: options.now ?? new Date(),
+        })
+        .where(eq(guides.id, guideRow.id));
+    }
+    if (skippedVisualIds.size > 0) {
+      const kept = created.filter((view) => !skippedVisualIds.has(view.id));
+      created.length = 0;
+      created.push(...kept);
     }
   }
 
@@ -1680,6 +1727,9 @@ export async function runVisualsIllustrateJob(
       aiStatusOverride: options.aiStatusOverride,
       now: options.now,
     });
+    if (view.status === 'failed') {
+      await refundJobCharges(handle.jobId, { db });
+    }
     return {
       visualId: view.id,
       status: view.status,
@@ -1786,6 +1836,9 @@ export async function runVisualsIllustrateJob(
       aiStatusOverride: options.aiStatusOverride,
       now: options.now,
     });
+    if (view.status === 'failed') {
+      await refundJobCharges(handle.jobId, { db });
+    }
     return {
       visualId: view.id,
       status: view.status,
@@ -1946,23 +1999,29 @@ async function enqueueIllustrationRow(
   db: Db,
   userId: string,
   row: typeof visuals.$inferSelect,
+  now?: Date,
 ): Promise<string> {
   registerVisualJobs();
-  return enqueueJob(
-    VISUAL_ILLUSTRATE_JOB_TYPE,
-    userId,
-    {
-      projectId: row.projectId ?? undefined,
-      guideId: row.guideId ?? undefined,
-      stepKey: row.stepKey ?? undefined,
-      visualId: row.id,
-    },
-    {
-      dedupeKey: `visuals.illustrate:${row.id}`,
-      ...(row.projectId ? { projectId: row.projectId } : {}),
-      db,
-    },
-  );
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    const jobId = await enqueueJob(
+      VISUAL_ILLUSTRATE_JOB_TYPE,
+      userId,
+      {
+        projectId: row.projectId ?? undefined,
+        guideId: row.guideId ?? undefined,
+        stepKey: row.stepKey ?? undefined,
+        visualId: row.id,
+      },
+      {
+        dedupeKey: `visuals.illustrate:${row.id}`,
+        ...(row.projectId ? { projectId: row.projectId } : {}),
+        db: txDb,
+      },
+    );
+    await consume(userId, 'illustrations', 1, { db: txDb, jobId, now });
+    return jobId;
+  });
 }
 
 export async function requestIllustration(
@@ -2173,6 +2232,12 @@ export async function requestIllustration(
       }
       throw new AppError('ai_unavailable', 503);
     }
+    const existingBefore = await findLatestStepIllustration(
+      db,
+      projectRow.id,
+      guideRow.id,
+      step.key,
+    );
     const row = await ensureStepIllustration(
       db,
       projectRow,
@@ -2185,6 +2250,7 @@ export async function requestIllustration(
       },
       now,
     );
+    const isNewRow = !existingBefore;
     if (row.status === 'ready' && row.uploadId) {
       return {
         visualId: row.id,
@@ -2196,61 +2262,105 @@ export async function requestIllustration(
 
     assertAiAvailable(options);
     if (options.ai) {
-      const view = await generateIllustrationForRow({
-        db,
-        ai: options.ai,
-        storage: options.storage,
-        userId: ownerId,
-        visualRow: row,
-        locale,
-        projectId: projectRow.id,
-        stepTitle: step.title,
-        usingInjectedAi: true,
-        aiStatusOverride: options.aiStatusOverride,
-        now: options.now,
-      });
-      let jobId: string | null = null;
+      const jobId = crypto.randomUUID();
       try {
-        jobId = crypto.randomUUID();
-        await db.insert(jobs).values({
-          id: jobId,
-          type: VISUAL_ILLUSTRATE_JOB_TYPE,
-          userId: ownerId,
-          projectId: projectRow.id,
-          payload: {
-            projectId: projectRow.id,
-            guideId: guideRow.id,
-            stepKey: step.key,
-            visualId: view.id,
-          },
-          status: 'done',
-          progress: 100,
-          stageKey: null,
-          result: {
-            visualId: view.id,
-            status: view.status,
-            uploadId: view.uploadId,
-            visual: view,
-          },
-          errorCode: null,
-          dedupeKey: null,
-          attempts: 1,
-          lockedAt: null,
-          createdAt: now,
-          updatedAt: now,
+        await consume(ownerId, 'illustrations', 1, {
+          db,
+          jobId,
+          now,
         });
-      } catch {
-        jobId = null;
+        const view = await generateIllustrationForRow({
+          db,
+          ai: options.ai,
+          storage: options.storage,
+          userId: ownerId,
+          visualRow: row,
+          locale,
+          projectId: projectRow.id,
+          stepTitle: step.title,
+          usingInjectedAi: true,
+          aiStatusOverride: options.aiStatusOverride,
+          now: options.now,
+        });
+        if (view.status === 'failed') {
+          await refundJobCharges(jobId, { db });
+        }
+        let savedJobId: string | null = jobId;
+        try {
+          await db.insert(jobs).values({
+            id: jobId,
+            type: VISUAL_ILLUSTRATE_JOB_TYPE,
+            userId: ownerId,
+            projectId: projectRow.id,
+            payload: {
+              projectId: projectRow.id,
+              guideId: guideRow.id,
+              stepKey: step.key,
+              visualId: view.id,
+            },
+            status: 'done',
+            progress: 100,
+            stageKey: null,
+            result: {
+              visualId: view.id,
+              status: view.status,
+              uploadId: view.uploadId,
+              visual: view,
+            },
+            errorCode: null,
+            dedupeKey: null,
+            attempts: 1,
+            lockedAt: null,
+            createdAt: now,
+            updatedAt: now,
+          });
+        } catch (error) {
+          logEvent('warn', 'visuals.injected_job_save_failed', {
+            visualId: view.id,
+            reason: error instanceof Error ? error.name : 'unknown',
+          });
+          savedJobId = null;
+          await refundJobCharges(jobId, { db });
+        }
+        return {
+          visualId: view.id,
+          jobId: savedJobId,
+          status: view.status,
+          visual: view,
+        };
+      } catch (error) {
+        await refundJobCharges(jobId, { db }).catch((refundError) => {
+          logEvent('warn', 'visuals.illustration_refund_failed', {
+            visualId: row.id,
+            reason: refundError instanceof Error ? refundError.name : 'unknown',
+          });
+        });
+        if (isNewRow) {
+          await db.delete(visuals).where(eq(visuals.id, row.id)).catch((deleteError) => {
+            logEvent('warn', 'visuals.illustration_cleanup_failed', {
+              visualId: row.id,
+              reason: deleteError instanceof Error ? deleteError.name : 'unknown',
+            });
+          });
+        }
+        throw error;
       }
-      return {
-        visualId: view.id,
-        jobId,
-        status: view.status,
-        visual: view,
-      };
     }
     mergeVisualsJobDeps(options);
-    const jobId = await enqueueIllustrationRow(db, ownerId, row);
+    let jobId: string;
+    try {
+      jobId = await enqueueIllustrationRow(db, ownerId, row, options.now);
+    } catch (error) {
+      if (isNewRow) {
+        await db.delete(visuals).where(eq(visuals.id, row.id)).catch((deleteError) => {
+          logEvent('warn', 'visuals.illustration_cleanup_failed', {
+            visualId: row.id,
+            reason: deleteError instanceof Error ? deleteError.name : 'unknown',
+          });
+        });
+      }
+      throw error;
+    }
     return {
       visualId: row.id,
       jobId,

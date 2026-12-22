@@ -64,6 +64,7 @@ import {
   type GenerateOptions,
 } from '@/server/ai';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
+import { consume, refundJobCharges } from '@/modules/plans/service';
 import { logEvent } from '@/server/log';
 import {
   applyRepairPatches,
@@ -201,6 +202,7 @@ export type RequestGuideOptions = {
   db?: Db;
   ai?: Ai;
   aiStatusOverride?: AiStatus;
+  now?: Date;
 };
 
 export type GuideJobResult = {
@@ -1471,7 +1473,13 @@ async function executeGuideGeneration(
               failedPart: error.part,
               errorCode,
               existingRowId: failedRow?.id ?? null,
-            }).catch(() => undefined);
+            }).catch((persistError) => {
+              logEvent('error', 'guide.failed_save_failed', {
+                projectId,
+                reason: persistError instanceof Error ? persistError.name : 'unknown',
+              });
+            });
+            await refundJobCharges(handle.jobId, { db });
             logEvent('error', 'guide.failed', {
               projectId,
               stage: error.stage,
@@ -1959,7 +1967,13 @@ async function executeGuideGeneration(
         failedPart: error.part,
         errorCode,
         existingRowId: failedRow?.id ?? null,
-      }).catch(() => undefined);
+      }).catch((persistError) => {
+        logEvent('error', 'guide.failed_save_failed', {
+          projectId,
+          reason: persistError instanceof Error ? persistError.name : 'unknown',
+        });
+      });
+      await refundJobCharges(handle.jobId, { db });
       logEvent('error', 'guide.failed', {
         projectId,
         stage: error.stage,
@@ -2418,10 +2432,19 @@ export async function requestGuide(
     ...(options.fresh === true ? { fresh: true } : {}),
     ...(latestFailed ? { resumeGuideId: latestFailed.id } : {}),
   };
-  const jobId = await enqueueJob(GUIDE_JOB_TYPE, userId, payload, {
-    dedupeKey: projectId,
-    projectId,
-    db,
+  const jobId = await db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    const id = await enqueueJob(GUIDE_JOB_TYPE, userId, payload, {
+      dedupeKey: projectId,
+      projectId,
+      db: txDb,
+    });
+    await consume(userId, 'guides', 1, {
+      db: txDb,
+      jobId: id,
+      now: options.now ?? opts.now,
+    });
+    return id;
   });
   return { jobId };
 }

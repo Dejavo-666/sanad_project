@@ -5,6 +5,11 @@ import { useTranslations } from 'next-intl';
 import { Button, LinkButton, Notice } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { useJob } from '@/lib/use-job';
+import {
+  LimitNotice,
+  readLimitError,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
 
 export type StartFarmGuideButtonProps = {
   projectId: string;
@@ -21,6 +26,7 @@ export function StartFarmGuideButton({
   const [jobId, setJobId] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
   const [guideId, setGuideId] = useState<string | null>(activeGuide?.id ?? null);
   const handledJobRef = useRef<string | null>(null);
   const job = useJob<{ guideId?: string }>(jobId);
@@ -56,6 +62,7 @@ export function StartFarmGuideButton({
       return;
     }
     setError(null);
+    setLimitError(null);
     setStarting(true);
     try {
       const response = await fetch(
@@ -69,6 +76,12 @@ export function StartFarmGuideButton({
           body: JSON.stringify({}),
         },
       );
+      const limit = response.ok ? null : await readLimitError(response);
+      if (limit) {
+        setLimitError(limit);
+        setStarting(false);
+        return;
+      }
       let payload: { jobId?: string; error?: { message?: string } } = {};
       try {
         payload = (await response.json()) as typeof payload;
@@ -114,6 +127,11 @@ export function StartFarmGuideButton({
 
   return (
     <div className="flex flex-col items-start gap-3">
+      {limitError ? (
+        <div data-testid="farm-limit-error">
+          <LimitNotice {...limitError} />
+        </div>
+      ) : null}
       {error ? (
         <div data-testid="farm-guide-error">
           <Notice tone="danger" live>

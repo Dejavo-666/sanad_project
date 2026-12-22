@@ -30,7 +30,7 @@ import { aiStatus, getAi, type Ai } from '@/server/ai';
 import type { JobHandle } from '@/server/jobs';
 import { enqueueJob, registerJob } from '@/server/jobs';
 import { logEvent } from '@/server/log';
-import { enforceRateLimit } from '@/server/rate-limit';
+import { consume } from '@/modules/plans/service';
 import {
   MANUAL_SEARCH_CLEANUP_JOB_TYPE,
   MANUAL_SEARCH_JOB_TYPE,
@@ -400,13 +400,6 @@ async function enqueueManualSearchLocked(
     }
   }
 
-  await enforceRateLimit(
-    getManualSearchRateLimitKey(userId),
-    MANUAL_SEARCH_RATE_LIMIT,
-    MANUAL_SEARCH_RATE_WINDOW_SECONDS,
-    { db, now },
-  );
-
   ensureManualSearchJobsRegistered();
   const jobId = await enqueueJob(
     MANUAL_SEARCH_JOB_TYPE,
@@ -418,6 +411,7 @@ async function enqueueManualSearchLocked(
       db,
     },
   );
+  await consume(userId, 'manual_searches', 1, { db, jobId, now });
   return { jobId, cached: false };
 }
 

@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ExternalLink, Trash2, Unlink } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   Badge,
   Button,
@@ -16,7 +16,6 @@ import {
 import {
   documentSourceToTrustLevel,
   MAX_DOCUMENT_PAGES,
-  MAX_DOCUMENTS_FREE_PLAN,
   type DocumentStatus,
   type DocumentView,
 } from '../types';
@@ -45,6 +44,25 @@ export function DocumentCard({
   onDeleteRequest,
 }: DocumentCardProps) {
   const t = useTranslations('documents');
+  const locale = useLocale();
+  const [maxDocuments, setMaxDocuments] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (document.errorCode !== 'document_limit_reached' || maxDocuments !== null) {
+      return;
+    }
+    let active = true;
+    void fetch('/api/plans', { headers: { 'x-locale': locale } })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload: { usage?: Array<{ metric: string; limit: number }> } | null) => {
+        const item = payload?.usage?.find((entry) => entry.metric === 'documents');
+        if (active && item) setMaxDocuments(item.limit);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [document.errorCode, locale, maxDocuments]);
   const [busySuggestion, setBusySuggestion] = useState(false);
   const [unlinking, setUnlinking] = useState(false);
 
@@ -189,7 +207,7 @@ export function DocumentCard({
             ? t('errors.too_many_pages', { maxPages: MAX_DOCUMENT_PAGES })
             : document.errorCode === 'document_limit_reached'
               ? t('errors.document_limit_reached', {
-                  maxDocuments: MAX_DOCUMENTS_FREE_PLAN,
+                  maxDocuments: maxDocuments ?? '',
                 })
               : t.has(`errors.${document.errorCode}`)
                 ? t(`errors.${document.errorCode as 'internal'}`)

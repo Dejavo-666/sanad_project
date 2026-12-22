@@ -18,6 +18,11 @@ import type { LocaleCode, RiskLevel, TrustLevel } from '@/db/schema';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useJob } from '@/lib/use-job';
 import type { FactView } from '@/modules/claims/types';
+import {
+  LimitNotice,
+  readLimitError,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
 import { GuideLanguageLabel } from '@/modules/regions/components/GuideLanguageLabel';
 import { GuideField, GuideLocaleProvider } from './GuideText';
 
@@ -84,6 +89,7 @@ export function GuideSectionClient({
   const [jobId, setJobId] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
   const [confirmNewOpen, setConfirmNewOpen] = useState(false);
   const handledJobRef = useRef<string | null>(null);
   const job = useJob<{ guideId?: string }>(jobId);
@@ -126,6 +132,7 @@ export function GuideSectionClient({
       return;
     }
     setError(null);
+    setLimitError(null);
     setStarting(true);
     try {
       const response = await fetch(
@@ -139,6 +146,12 @@ export function GuideSectionClient({
           body: JSON.stringify(fresh ? { fresh: true } : {}),
         },
       );
+      const limit = response.ok ? null : await readLimitError(response);
+      if (limit) {
+        setLimitError(limit);
+        setStarting(false);
+        return;
+      }
       let payload: {
         jobId?: string;
         error?: { message?: string; code?: string; details?: { code?: string } };
@@ -204,6 +217,12 @@ export function GuideSectionClient({
             ))}
           </ul>
         </Notice>
+      ) : null}
+
+      {limitError ? (
+        <div data-testid="guide-limit-error">
+          <LimitNotice {...limitError} />
+        </div>
       ) : null}
 
       {error ? (

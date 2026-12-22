@@ -4,6 +4,11 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button, Notice } from '@/components/ui';
 import { RulesPrompt } from '@/modules/moderation/components/RulesPrompt';
+import {
+  LimitNotice,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
+import { limitErrorFromPayload } from '@/modules/plans/limit-error';
 import { readJsonSafe } from '../http-client';
 import type {
   CommunityMediaView,
@@ -64,6 +69,7 @@ export function ShareForm({
   const [posterFile, setPosterFile] = useState<File | null>(null);
   const [videoDescription, setVideoDescription] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [profileRequired, setProfileRequired] = useState(false);
@@ -118,6 +124,11 @@ export function ShareForm({
       ApiError & { videoUploadId?: string; posterUploadId?: string }
     >(response);
     if (!response.ok) {
+      const limit = limitErrorFromPayload(payload);
+      if (limit) {
+        setLimitError(limit);
+        return null;
+      }
       setError(mapError(payload, t('errors.generic')));
       return null;
     }
@@ -135,6 +146,7 @@ export function ShareForm({
 
   const submitPost = async () => {
     setError(null);
+    setLimitError(null);
     setSubmitted(false);
     if (!title.trim()) {
       setError(t('errors.generic'));
@@ -218,6 +230,11 @@ export function ShareForm({
         return;
       }
       if (!response.ok) {
+        const limit = limitErrorFromPayload(payload);
+        if (limit) {
+          setLimitError(limit);
+          return;
+        }
         setError(mapError(payload, t('errors.generic')));
         return;
       }
@@ -313,6 +330,7 @@ export function ShareForm({
       ) : null}
       <form onSubmit={handleSubmit} className="flex flex-col gap-6" data-testid="share-form">
         <p className="text-base text-muted">{t('share.intro')}</p>
+        {limitError ? <LimitNotice {...limitError} /> : null}
         {error ? (
           <Notice tone="danger" live>
             <span data-testid="share-error">{error}</span>

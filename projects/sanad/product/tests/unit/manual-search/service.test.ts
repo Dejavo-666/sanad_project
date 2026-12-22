@@ -569,7 +569,11 @@ describe('manual search service, queries, storage, limits and fit', () => {
 
     await expect(
       startManualSearch(userId, projectId, { db, ai, now }),
-    ).rejects.toMatchObject({ code: 'rate_limited', status: 429 });
+    ).rejects.toMatchObject({
+      code: 'limit_reached',
+      status: 429,
+      details: { metric: 'manual_searches' },
+    });
     expect(calls).toBe(0);
   });
 
@@ -600,10 +604,12 @@ describe('manual search service, queries, storage, limits and fit', () => {
     expect(first.jobId).toBeTruthy();
     expect(second.jobId).toBe(first.jobId);
 
-    const limits = await db
-      .select({ count: schema.rateLimits.count })
-      .from(schema.rateLimits);
-    expect(limits).toEqual([{ count: 1 }]);
+    const counters = await db
+      .select({ metric: schema.usageCounters.metric, used: schema.usageCounters.used })
+      .from(schema.usageCounters);
+    expect(counters).toEqual([{ metric: 'manual_searches', used: 1 }]);
+    const limits = await db.select().from(schema.rateLimits);
+    expect(limits).toEqual([]);
     const queued = await db
       .select({ id: schema.jobs.id })
       .from(schema.jobs)

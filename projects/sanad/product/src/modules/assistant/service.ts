@@ -37,9 +37,11 @@ import { addProjectUploads } from '@/modules/projects/service';
 import { EMERGENCY_DATA } from '@/modules/safety/rules';
 import {
   evaluateRules,
+  getRisk,
   maxRiskLevel,
   normalizeSafetyText,
 } from '@/modules/safety/service';
+import { consume } from '@/modules/plans/service';
 import {
   riskLevelRank,
   type EmergencyActionKey,
@@ -2470,124 +2472,137 @@ export async function sendAssistantMessage(
     project,
     now,
   );
+  const risk = await getRisk(projectId, db);
+  const exemptFromLimit =
+    project.status === 'active' &&
+    (risk?.level === 'high' || risk?.level === 'professional_only');
 
   return withLock(
     getLockMap(GLOBAL_ASSISTANT_CONVERSATION_LOCKS_KEY),
     conversation.id,
-    async () => {
-      const activeJob = await findActiveAssistantJob(
-        db,
-        userId,
-        conversation.id,
-      );
-      if (activeJob) {
-        throw new AppError('conflict', 409, { detail: 'answer_in_progress' });
-      }
+    async () =>
+      db.transaction(async (tx) => {
+        const txDb = tx as unknown as Db;
+        const activeJob = await findActiveAssistantJob(
+          txDb,
+          userId,
+          conversation.id,
+        );
+        if (activeJob) {
+          throw new AppError('conflict', 409, { detail: 'answer_in_progress' });
+        }
 
-      if (uploadIds.length > 0) {
-        await addProjectUploads(userId, projectId, uploadIds, {
-          db,
-          ...(stepKey ? { stepKey } : {}),
+        if (uploadIds.length > 0) {
+          await addProjectUploads(userId, projectId, uploadIds, {
+            db: txDb,
+            ...(stepKey ? { stepKey } : {}),
+          });
+        }
+
+        const messageId = crypto.randomUUID();
+        const content: Record<string, unknown> = { text };
+        await txDb.insert(messages).values({
+          id: messageId,
+          conversationId: conversation.id,
+          role: 'user',
+          content,
+          uploadIds,
+          stepKey,
+          createdAt: now,
         });
-      }
 
-      const messageId = crypto.randomUUID();
-      const content: Record<string, unknown> = { text };
-      await db.insert(messages).values({
-        id: messageId,
-        conversationId: conversation.id,
-        role: 'user',
-        content,
-        uploadIds,
-        stepKey,
-        createdAt: now,
-      });
-
-      const nextTitle =
-        conversation.title && conversation.title.trim().length > 0
-          ? conversation.title
-          : text.length > 0
-            ? text.replace(/\s+/g, ' ').slice(0, 60)
-            : (attachedUploads[0]?.originalName.slice(0, 60) ?? null);
-      await db
-        .update(conversations)
-        .set({ title: nextTitle, updatedAt: now })
-        .where(
-          and(
-            eq(conversations.id, conversation.id),
-            eq(conversations.userId, userId),
-          ),
-        );
-
-      const userView: AssistantUserMessageView = {
-        id: messageId,
-        conversationId: conversation.id,
-        role: 'user',
-        text,
-        uploads: attachedUploads,
-        stepKey,
-        createdAt: now.toISOString(),
-      };
-
-      if (emergencyActionKeys.length > 0) {
-        const assistantNow = new Date(now.getTime() + 1);
-        const assistantId = crypto.randomUUID();
-        const stored = emergencyStoredContent(
-          locale,
-          emergencyActionKeys,
-          messageId,
-        );
-        const [assistantRow] = await db
-          .insert(messages)
-          .values({
-            id: assistantId,
-            conversationId: conversation.id,
-            role: 'assistant',
-            content: stored as unknown as Record<string, unknown>,
-            uploadIds: [],
-            stepKey,
-            createdAt: assistantNow,
-          })
-          .returning();
-        await db
+        const nextTitle =
+          conversation.title && conversation.title.trim().length > 0
+            ? conversation.title
+            : text.length > 0
+              ? text.replace(/\s+/g, ' ').slice(0, 60)
+              : (attachedUploads[0]?.originalName.slice(0, 60) ?? null);
+        await txDb
           .update(conversations)
-          .set({ updatedAt: assistantNow })
-          .where(eq(conversations.id, conversation.id));
-        const assistantView = assistantRow
-          ? toAssistantMessageView(assistantRow, new Map())
-          : null;
-        return {
-          message: userView,
-          jobId: null,
-          ...(assistantView ? { assistantMessage: assistantView } : {}),
-          emergency: true as const,
-          emergencyActionKeys,
-        };
-      }
+          .set({ title: nextTitle, updatedAt: now })
+          .where(
+            and(
+              eq(conversations.id, conversation.id),
+              eq(conversations.userId, userId),
+            ),
+          );
 
-      registerAssistantJobs();
-      mergeAssistantJobDeps(opts);
-      const payload: AssistantAnswerJobPayload | AssistantCheckJobPayload = {
-        projectId,
-        conversationId: conversation.id,
-        messageId,
-        guideId,
-        locale,
-      };
-      const jobId = await enqueueJob(
-        mode === 'check'
-          ? ASSISTANT_CHECK_JOB_TYPE
-          : ASSISTANT_ANSWER_JOB_TYPE,
-        userId,
-        payload,
-        {
-          dedupeKey: `assistant:${messageId}`,
+        const userView: AssistantUserMessageView = {
+          id: messageId,
+          conversationId: conversation.id,
+          role: 'user',
+          text,
+          uploads: attachedUploads,
+          stepKey,
+          createdAt: now.toISOString(),
+        };
+
+        if (emergencyActionKeys.length > 0) {
+          const assistantNow = new Date(now.getTime() + 1);
+          const assistantId = crypto.randomUUID();
+          const stored = emergencyStoredContent(
+            locale,
+            emergencyActionKeys,
+            messageId,
+          );
+          const [assistantRow] = await txDb
+            .insert(messages)
+            .values({
+              id: assistantId,
+              conversationId: conversation.id,
+              role: 'assistant',
+              content: stored as unknown as Record<string, unknown>,
+              uploadIds: [],
+              stepKey,
+              createdAt: assistantNow,
+            })
+            .returning();
+          await txDb
+            .update(conversations)
+            .set({ updatedAt: assistantNow })
+            .where(eq(conversations.id, conversation.id));
+          const assistantView = assistantRow
+            ? toAssistantMessageView(assistantRow, new Map())
+            : null;
+          return {
+            message: userView,
+            jobId: null,
+            ...(assistantView ? { assistantMessage: assistantView } : {}),
+            emergency: true as const,
+            emergencyActionKeys,
+          };
+        }
+
+        registerAssistantJobs();
+        mergeAssistantJobDeps(opts);
+        const payload: AssistantAnswerJobPayload | AssistantCheckJobPayload = {
           projectId,
-          db,
-        },
-      );
-      return { message: userView, jobId };
-    },
+          conversationId: conversation.id,
+          messageId,
+          guideId,
+          locale,
+        };
+        const jobId = await enqueueJob(
+          mode === 'check'
+            ? ASSISTANT_CHECK_JOB_TYPE
+            : ASSISTANT_ANSWER_JOB_TYPE,
+          userId,
+          payload,
+          {
+            dedupeKey: `assistant:${messageId}`,
+            projectId,
+            db: txDb,
+          },
+        );
+        if (!exemptFromLimit) {
+          await consume(userId, 'expert_messages', 1, {
+            db: txDb,
+            jobId,
+            now,
+          });
+        }
+        return { message: userView, jobId };
+      }),
   );
 }
 

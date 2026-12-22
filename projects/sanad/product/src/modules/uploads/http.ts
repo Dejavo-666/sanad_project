@@ -1,6 +1,6 @@
 import 'server-only';
 import { NextResponse } from 'next/server';
-import type { Db } from '@/db/client';
+import { getDb, type Db } from '@/db/client';
 import type { LocaleCode } from '@/db/schema';
 import { AppError, isAppError } from '@/lib/errors';
 import { aiStatus } from '@/server/ai';
@@ -12,6 +12,7 @@ import {
 } from '@/server/http';
 import { readJob } from '@/server/jobs';
 import { enforceRateLimit } from '@/server/rate-limit';
+import { checkStorageRoom } from '@/modules/plans/service';
 import { getStorage, type Storage } from '@/server/storage';
 import {
   buildContentDisposition,
@@ -317,6 +318,16 @@ export function createUploadsPostRoute(deps: RouteTestDeps = {}) {
           UPLOAD_RATE_WINDOW_SECONDS,
           { db: deps.db },
         );
+
+        const declaredLength = Number(req.headers.get('content-length'));
+        if (Number.isFinite(declaredLength) && declaredLength > 0) {
+          await checkStorageRoom(
+            deps.db ?? (await getDb()),
+            user.id,
+            Math.max(0, declaredLength - NON_VIDEO_MULTIPART_OVERHEAD_BYTES),
+            { storage: deps.storage },
+          );
+        }
 
         const formData = await readBoundedMultipartFormData(
           req,
