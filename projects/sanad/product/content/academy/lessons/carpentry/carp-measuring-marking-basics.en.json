@@ -131,7 +131,7 @@
       "Find one clean household drawer or wooden picture frame and place it flat on a table, clearing debris from the corners.",
       "Pick one long outer edge as your datum edge, then measure both opposite sides with one tape measure and write down whether they match closely.",
       "Measure from corner to corner along both diagonals without bending the tape sharply, and record whether the frame leans slightly to one side.",
-      "If you own a try square, gently test it on a straight smooth table edge by drawing a light removable pencil line, flipping it over, and checking whether a second line stays parallel, then erase the mark."
+      "If you own a try square, gently test it on the straight edge of a scrap board by drawing a light pencil line, flipping it over, and checking whether a second line stays parallel, then erase the marks."
     ],
     "doneWhen": "You have written measurements showing whether opposite sides and diagonals match, plus a note on squareness without altering the item.",
     "safety": [
@@ -145,10 +145,10 @@
       "id": "q1",
       "question": "Why does the metal hook on a healthy tape measure slide slightly back and forth on its rivets?",
       "options": [
-        "So it springs backward when dropped onto workshop concrete",
-        "To let users bend the blade smoothly around curved furniture",
-        "Because factory rivets loosen quickly after light wooden pulls",
-        "To offset its own thickness for inside and outside readings"
+        "So the hook absorbs the shock when the tape is dropped",
+        "So the hook can tilt and grip edges that are not square",
+        "Because the rivets have worn loose and need tightening",
+        "To make up for its own thickness"
       ],
       "answer": 3,
       "explanation": "That controlled slot shifts the hook precisely by its metal thickness so hooked pulls and pushed butt measurements stay accurate."
@@ -157,10 +157,10 @@
       "id": "q2",
       "question": "You want to test whether your try square is truly accurate using a straight board edge. How do you check it?",
       "options": [
-        "Lay it flat against a bright windowpane and check reflection gaps closely",
+        "Hold it against a door frame and see if the door closes flush",
         "Draw a light line, flip the square over, and compare a second line",
-        "Stretch a loose chalk string between the handle tip and far blade corner",
-        "Hold two corner marks beside a bent tape measure edge gently"
+        "Measure both arms with a tape and check they are equal length",
+        "Check that the blade looks straight when you sight along it"
       ],
       "answer": 1,
       "explanation": "Flipping the square doubles any angular error, turning a tiny drift into an obvious wedge between the two pencil lines."
@@ -169,10 +169,10 @@
       "id": "q3",
       "question": "What happens if you mark four identical sections by measuring each new mark from the previous pencil mark?",
       "options": [
-        "Every section turns out strictly equal to the first section marked",
-        "The tape hook automatically centres the final leftover waste piece",
+        "Every section comes out equal, since each one used the same tape",
+        "Only the last section is off, so trimming it fixes the problem",
         "Small reading errors accumulate and push later marks off target",
-        "The pencil line widens evenly so cutting tolerances get safer"
+        "Nothing changes, as long as you read the tape from overhead"
       ],
       "answer": 2,
       "explanation": "Incremental marking stacks every tiny offset; measuring continuously from one fixed datum edge stops errors from compounding."
@@ -182,9 +182,9 @@
       "question": "Both opposite sides of a drawer box match in length, yet one diagonal measures noticeably longer than the other. What does that mean?",
       "options": [
         "The frame is racked slightly out of square like a diamond",
-        "One side panel is definitely warped into a shallow cup shape",
-        "The drawer runner sits looser along the shorter front face",
-        "The tape measure rivets slipped inside the corner wood joint"
+        "One of the panels is cupped, since the lengths already match",
+        "The tape sagged on one diagonal; the box itself is square",
+        "The box is square; diagonals only need to be close"
       ],
       "answer": 0,
       "explanation": "Equal opposite sides can still lean into a parallelogram; matching corner-to-corner diagonals proves true rectangular squareness."
@@ -193,9 +193,9 @@
       "id": "q5",
       "question": "Why should you write a small cross on the waste side immediately after drawing a layout line?",
       "options": [
-        "To mark which edge faces downward inside the finished cabinet",
-        "To show which side needs extra primer before final assembly",
-        "To indicate the straightest datum edge for later measurements",
+        "To show the tool which way to feed the board into the blade",
+        "To remind you which face of the board is the show face",
+        "To mark where the next measurement should start from",
         "To prevent trimming the wrong side and leaving the piece short"
       ],
       "answer": 3,

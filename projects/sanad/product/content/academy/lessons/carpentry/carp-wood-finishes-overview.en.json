@@ -7,12 +7,12 @@
     {
       "type": "text",
       "heading": "Penetrating finishes, film finishes, stains, and opaque paint",
-      "body": "Penetrating finishes—such as tung oil, boiled linseed oil, hardwax oil, and paste wax—soak into open wood fibres and dry inside the grain rather than forming a thick plastic sheet on top. They highlight natural wood texture warmly and let you spot-repair scratches easily, though they resist heavy water spills less than tough coatings.\n\nFilm-forming clear coats—such as water-based acrylic varnish, polyurethane, and shellac—cure into a solid protective layer sitting atop the timber. They guard kitchen tabletops and shelves well against rings and scuffs, yet once cracked outdoors by sunlight they peel and require heavier stripping before recoating. Wood stain changes colour only without protecting the wood itself—it must always be topped with oil, wax, or clear varnish. Opaque paint hides grain completely behind solid pigment over a matching primer, making it forgiving over patched MDF or mixed repair boards."
+      "body": "Penetrating finishes—such as tung oil, boiled linseed oil, and hardwax oil—soak into open wood fibres and dry inside the grain rather than forming a thick plastic sheet on top. They highlight natural wood texture warmly and let you spot-repair scratches easily, though they resist heavy water spills less than tough coatings.\n\nFilm-forming clear coats—such as water-based acrylic varnish, polyurethane, and shellac—cure into a solid protective layer sitting atop the timber. They guard kitchen tabletops and shelves well against rings and scuffs, yet once cracked outdoors by sunlight they peel and require heavier stripping before recoating. Wood stain changes colour only without protecting the wood itself—it must always be topped with oil, wax, or clear varnish. Opaque paint hides grain completely behind solid pigment over a matching primer, making it forgiving over patched MDF or mixed repair boards."
     },
     {
       "type": "text",
       "heading": "Ventilation, product labels, and oil-soaked rag fire safety",
-      "body": "Every finish tin carries vital safety and application facts printed directly on the label: indoor versus outdoor rating, water-based versus solvent cleanup, recommended airflow, protective gloves, dry times between coats, and safe disposal. Water-based finishes smell milder, dry faster, and clean with soap and water; oil-based and solvent products need strong cross-ventilation and matching mineral spirits.\n\nOne workshop hazard catches many beginners off guard: drying oils (such as linseed oil, tung oil, and oil-based stains) generate gentle chemical heat as oxygen cures them. Crumpled oily rags tossed together in a bin trap that heat until they ignite spontaneously hours later—with no match or spark required. Always lay used oily cloths flat outdoors away from buildings until dry and stiff, or seal them completely submerged in a covered metal container filled with water as the tin label advises."
+      "body": "Every finish tin carries vital safety and application facts printed directly on the label: indoor versus outdoor rating, water-based versus solvent cleanup, recommended airflow, protective gloves, dry times between coats, and safe disposal. Water-based finishes smell milder, dry faster, and clean with soap and water; oil-based and solvent products need strong cross-ventilation and the cleanup solvent named on the tin (often mineral spirits, or denatured alcohol for shellac).\n\nOne workshop hazard catches many beginners off guard: drying oils (such as linseed oil, tung oil, and oil-based stains) generate gentle chemical heat as oxygen cures them. Crumpled oily rags tossed together in a bin trap that heat until they ignite spontaneously hours later—with no match or spark required. Always lay used oily cloths flat outdoors away from buildings until dry and stiff, or seal them completely submerged in a covered metal container filled with water as the tin label advises."
     },
     {
       "type": "text",
@@ -136,10 +136,10 @@
       "id": "q1",
       "question": "What important step is still required right after colouring bare wood with ordinary wood stain?",
       "options": [
-        "Wiping heavy rough grit sandpaper straight across the coloured edges",
-        "Sealing the cabinet indoors inside a dark unventilated plastic bag",
-        "Applying a protective oil, wax, or clear varnish topcoat over it",
-        "Soaking the timber face in clean tap water to lock deep pigment"
+        "Nothing more; stain soaks in and protects the wood by itself",
+        "Sanding the stained surface smooth with fine paper",
+        "A clear topcoat of oil, wax or varnish",
+        "A second coat of stain to seal the first one"
       ],
       "answer": 2,
       "explanation": "Wood stain changes colour only and offers virtually no barrier against spills or abrasion until sealed with a topcoat."
@@ -148,10 +148,10 @@
       "id": "q2",
       "question": "Why should crumpled rags soaked with linseed oil or oil-based stain never be tossed into an indoor bin?",
       "options": [
-        "Their damp cloth fibres swell up and jam hinged plastic trash lids",
+        "The smell spreads through the house and lingers for days",
         "Curing oils generate trapped heat that can ignite cloths without a flame",
-        "Dry fumes instantly bleach nearby indoor solid wood flooring bright grey",
-        "Old paint brushes dissolve rapidly whenever wet oily fabric rests nearby"
+        "Oily rags are fine in a bin once they have been wrung out",
+        "The oil soaks through the bag and stains the floor"
       ],
       "answer": 1,
       "explanation": "Drying oils oxidise exothermically; bunched cloths insulate that chemical heat until spontaneous ignition occurs hours later."
@@ -172,10 +172,10 @@
       "id": "q4",
       "question": "Why does standard interior polyurethane varnish often fail quickly on a sunny outdoor garden bench?",
       "options": [
-        "Fresh rainwater absorbs straight into dry pine without reaching the face",
-        "Outdoor wind pulls dust straight through thick solid oak grain lines",
-        "Bright garden insects routinely digest cured clear water-based acrylic",
-        "Sunlight UV breaks down rigid indoor films until they crack and peel"
+        "Rain gets under the varnish because it was put on too thin",
+        "Indoor varnish never fully dries in cold outdoor air",
+        "The wood was not stained first, so the varnish did not grip",
+        "UV in sunlight cracks and peels indoor films"
       ],
       "answer": 3,
       "explanation": "Rigid interior clear coats lack UV blockers and outdoor flexibility, causing yellowing, brittleness, and peeling outside."
@@ -184,10 +184,10 @@
       "id": "q5",
       "question": "How do penetrating oils differ most clearly from film-forming varnishes during future scratches or wear?",
       "options": [
-        "Penetrating oils permanently prevent every deep kitchen knife dent",
-        "Penetrating oils must be heat-stripped completely before every patch",
+        "Oils resist scratches better, so repairs are rarely needed",
+        "Both need sanding back to bare wood before any repair",
         "Penetrating oils let you spot-repair small scuffs without full stripping",
-        "Penetrating oils build a thick glass-like plastic sheet above the pores"
+        "Varnish can be touched up in spots; oil must be stripped first"
       ],
       "answer": 2,
       "explanation": "Because oil cures inside the wood rather than as a brittle surface film, local scratches blend neatly with light refreshing."

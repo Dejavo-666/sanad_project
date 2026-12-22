@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Wood screws, chipboard screws, nails, dowels, and drive heads",
-      "body": "Screws resist pulling apart far better than nails because helical threads bite into wood fibres; nails flex more easily under sideways shear, making them common on trim, backing panels, and framing hidden behind shear loads. Traditional wood screws often feature a smooth shank beneath the head so the top board pulls tightly down against the bottom board. Chipboard and multipurpose screws run coarse sharp threads almost to the head to bite aggressively into plywood and particleboard—though you must clamp parts tight before driving so a thread does not jack a gap open.\n\nDrive heads matter too. Pozidriv, Torx star, and square-drive recesses transfer turning force cleanly without slipping out, whereas shallow slot or worn Phillips heads cam out and strip quickly under strain. Wooden dowels—short fluted pegs dipped in glue—align two boards cleanly and add hidden strength across joints without showing metal heads."
+      "body": "Screws resist pulling apart far better than nails because helical threads bite into wood fibres; nails flex more easily under sideways shear, making them common on trim, backing panels, and framing where loads push sideways rather than pull apart. Traditional wood screws often feature a smooth shank beneath the head so the top board pulls tightly down against the bottom board. Chipboard and multipurpose screws run coarse sharp threads almost to the head to bite aggressively into plywood and particleboard—though you must clamp parts tight before driving so a thread does not jack a gap open.\n\nDrive heads matter too. Pozidriv, Torx star, and square-drive recesses transfer turning force cleanly without slipping out, whereas shallow slot or worn Phillips heads cam out and strip quickly under strain. Wooden dowels—short fluted pegs dipped in glue—align two boards cleanly and add hidden strength across joints without showing metal heads."
     },
     {
       "type": "text",
@@ -136,7 +136,7 @@
       "id": "q1",
       "question": "Why does a wood screw with a full coarse thread sometimes hold two boards slightly apart instead of clamping them tight?",
       "options": [
-        "Coarse threads swell slightly whenever water-based white glue contacts steel",
+        "The screw is too short to reach far into the bottom board",
         "The driver bit cams out before the steel shank reaches deep enough inside",
         "Upper wood fibres split open quietly and push outward against the screw head",
         "Threads grip the top board too, stopping it from pulling tight to the bottom"
@@ -148,10 +148,10 @@
       "id": "q2",
       "question": "What is the main purpose of drilling a narrow pilot hole before driving a screw near the end of a hardwood rail?",
       "options": [
-        "To let extra decorative wood glue drain freely beneath the rail face",
-        "To reduce driver battery drain when working outdoors in cold air",
-        "To stop the screw shank from acting like a wedge and splitting wood",
-        "To widen the outer recess so the painted screw head sinks deeper"
+        "To make the screw easier to remove later without damage",
+        "To let the screw go in straight; strength is not affected",
+        "To stop the screw wedging the wood apart and splitting it",
+        "To sink the screw head below the surface for filling"
       ],
       "answer": 2,
       "explanation": "Removing wood equal to the screw's core prevents sideways wedging pressure that cracks dense timber and narrow board ends."
@@ -161,9 +161,9 @@
       "question": "Which surface condition allows ordinary white PVA wood glue to create its strongest lasting bond?",
       "options": [
         "Clean, bare, dust-free wood faces held closely under even clamp force",
-        "Smooth glossy varnish lightly wiped with a damp cloth just beforehand",
-        "Two wide panels coated thickly with old flaky dried adhesive crusts",
-        "Freshly oiled cedar boards placed loosely together without clamping"
+        "Over the old varnish, lightly cleaned, so the glue has more to grip",
+        "A thick layer of glue that fills any gaps between the parts",
+        "Slightly damp wood, so the water-based glue soaks in deeper"
       ],
       "answer": 0,
       "explanation": "Wood glue needs direct contact with clean porous wood fibres and snug clamping; varnish, oil, and old crusts block bonding."
@@ -184,9 +184,9 @@
       "id": "q5",
       "question": "Why should bright indoor zinc screws be avoided on uncovered outdoor wooden planters?",
       "options": [
-        "Their star-shaped heads expand rapidly when exposed to bright sunlight",
-        "Their threads grip soft cedar poorly compared to dry indoor plywood",
-        "Their smooth necks absorb water and crack painted timber surfaces",
+        "Zinc screws are too soft for the hard woods used outdoors",
+        "Outdoor wood moves so much that only nails stay put",
+        "They are fine outdoors if the heads are painted over",
         "Moisture corrodes unprotected metal quickly, weakening heads and staining wood"
       ],
       "answer": 3,

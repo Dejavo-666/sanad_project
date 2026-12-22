@@ -141,9 +141,9 @@
       "id": "q1",
       "question": "You rotate a rocking dining chair slightly across your kitchen tiles and the wobble vanishes completely. What caused it?",
       "options": [
-        "One hidden hardwood dowel dried shorter inside the rear apron",
-        "The diagonal wooden corner block rusted smooth beneath the seat",
-        "Fresh indoor humidity softened both front leg glue joints overnight",
+        "One leg is slightly shorter and needs a felt pad glued under it",
+        "A corner-block screw has loosened and needs tightening at once",
+        "The glue in one rear joint has failed and the joint needs re-gluing",
         "Uneven floor tiles or grout lines, rather than loose chair joinery"
       ],
       "answer": 3,
@@ -153,10 +153,10 @@
       "id": "q2",
       "question": "Why does squeezing fresh wood glue straight onto brittle flakes inside a loose joint rarely hold for long?",
       "options": [
-        "Wet glue instantly turns glossy white over smooth brass bolt heads",
+        "Two glues of different brands react and weaken each other",
         "New adhesive bonds only to loose old flakes rather than bare wood",
-        "Old dried glue acts like a moisture barrier preventing wood swelling",
-        "Open gaps draw fresh glue deeper into the upper chair seat cushion"
+        "The gap is too wide; only a thicker gap-filling glue would hold",
+        "The joint was not left long enough; it just needs a longer clamp"
       ],
       "answer": 1,
       "explanation": "Wood glue needs clean direct wood-to-wood contact; gluing onto chalky old residue simply bonds two layers that flake apart again."
@@ -165,10 +165,10 @@
       "id": "q3",
       "question": "Why should you rest all four legs of a clamped chair on a flat floor before leaving glue to cure?",
       "options": [
-        "To let gravity drag fresh glue evenly down inside the rear socket",
-        "To prevent heavy metal bar clamps from bending thin wooden rungs",
+        "So the glue squeezes out evenly from all four joints at once",
+        "So the chair's weight presses the joints closed instead of clamps",
         "To make sure the frame does not dry twisted with one lifted foot",
-        "To flatten soft felt glides tightly against glossy ceramic tiles"
+        "So the clamps do not slip; on a bench they would slide off"
       ],
       "answer": 2,
       "explanation": "Clamping in mid-air can twist opposite legs slightly out of plane; checking upright on a flat surface keeps all four feet planted."
@@ -189,9 +189,9 @@
       "id": "q5",
       "question": "Why might a flat metal washer added beneath a loose corner-block bolt help keep a chair frame tighter longer?",
       "options": [
-        "It prevents seasonal humidity from entering the hidden wooden dowel",
-        "It pushes dry old glue flakes outward away from clean face grain",
-        "It stops the threaded bolt head from shaking during floor sweeping",
+        "It acts as a lock so the nut can never vibrate loose again",
+        "It fills the gap left by wood shrinkage so the joint is tight",
+        "It lets you use a shorter bolt that is easier to tighten",
         "It spreads bolt force so soft timber resists crushing and loosening"
       ],
       "answer": 3,

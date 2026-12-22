@@ -141,10 +141,10 @@
       "id": "q1",
       "question": "Why does a plain unreinforced butt joint glued only end-grain-to-face snap so easily under light stress?",
       "options": [
-        "Hard metal screws inside expand sideways during humid winter days",
+        "Not enough glue was used; a thicker layer would hold it fine",
         "Porous end grain drinks glue away, leaving weak fibre contact",
-        "Flat broad faces naturally repel water-based PVA adhesives flatly",
-        "Heavy sawdust swells the outside edge wider than the inner seam"
+        "Glue needs screws to dry, so a joint without screws stays soft",
+        "Wood glue only works on softwood, and furniture is mostly hardwood"
       ],
       "answer": 1,
       "explanation": "Open end grain absorbs adhesive deeply like a sponge, starving the seam unless reinforced mechanically or reshaped for face contact."
@@ -153,9 +153,9 @@
       "id": "q2",
       "question": "Which joint cuts a shallow trench across a bookcase side wall so a shelf rests physically on solid timber?",
       "options": [
-        "A flush glued corner reinforced with narrow brass hinge pins",
-        "A hidden rear angled slot holding a coarse chipboard screw",
-        "A half-lapped tabletop rail notched across the apron centre",
+        "A half-lap joint notched halfway into both the shelf and the side",
+        "A pocket-screw joint driven up from under the shelf into the side",
+        "A dowel joint with pegs glued into holes in the shelf end",
         "A housing dado groove machined straight across the side panel"
       ],
       "answer": 3,
@@ -166,9 +166,9 @@
       "question": "What makes a half-lap joint significantly stronger under glue than a plain end-grain butt joint?",
       "options": [
         "Broad face-to-face long grain creates generous strong glue area",
-        "Metal plates clamp invisibly inside both notched wooden pockets",
-        "Short hidden cam locks twist downward as seasonal air dries out",
-        "Sharp cross-grain bevels stop water from reaching the top coat"
+        "The notches trap extra glue in pockets that harden like a plug",
+        "Removing half the thickness makes the wood lighter and less stressed",
+        "The notches let the screws go in deeper than in a butt joint"
       ],
       "answer": 0,
       "explanation": "Overlapping half-thickness notches let wide flat long-grain faces bond cleanly together under even clamp pressure."
@@ -177,10 +177,10 @@
       "id": "q4",
       "question": "What happens easily if you drive a pocket screw while the two clamped boards are left slightly loose?",
       "options": [
-        "The angled steel thread snaps silently inside soft pine grain",
-        "The rear pocket widens open until decorative wood caps fall off",
+        "Nothing; the angled screw pulls the boards flush by itself",
+        "The screw cannot bite, so it spins without pulling anything",
         "The angled screw pulls one board slightly sideways out of flush",
-        "The concealed fluted dowel shrinks away from the mating shoulder"
+        "The glue squeezes out and the joint ends up too tight to align"
       ],
       "answer": 2,
       "explanation": "Because pocket screws enter at a steep angle, parts shift sideways immediately unless clamped flush first."
@@ -189,10 +189,10 @@
       "id": "q5",
       "question": "You inspect a flat-pack wooden cabinet corner and notice a round slotted metal disc inside the side panel. What is it?",
       "options": [
-        "A concealed brass counterweight keeping wide doors swinging shut",
+        "A screw cover cap that pops off to reach a normal wood screw",
         "A knockdown cam-lock fastener that locks onto a metal pin",
-        "A permanent decorative plug hiding a deep hardwood dowel pin",
-        "A moisture vent cover allowing air behind particleboard cores"
+        "A shelf-pin socket that holds a removable shelf support",
+        "A hinge cup for a concealed hinge on the cabinet door"
       ],
       "answer": 1,
       "explanation": "Cam-lock discs rotate slightly to pull a mating threaded stud tight; forcing them past their stop cracks weak particleboard."
