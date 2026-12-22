@@ -347,6 +347,8 @@ ok "agent lesson tester: never checks out or runs the pull request's code" 'w=.g
 ok "agent lesson tester: a commit tested with a verdict is not tested again, whatever OpenCode's exit code" 'grep -qF "exit=[0-9]* verdict=\\(PASS\\|FAIL\\)\$" .github/workflows/agent-lesson-tester.yml'
 # Lean lesson reviews (owner, 21 December 2026): the review pack and the change list.
 ok "lesson review: scripts/lesson-review.test.sh passes" 'bash scripts/lesson-review.test.sh > "$T/lrv.out" 2>&1 || { cat "$T/lrv.out" >&2; false; }'
+# The stall alert (owner, 22 December 2026): speaks up once per stall, restarts a quiet opener, silent when healthy.
+ok "stall watch: scripts/stall-watch.test.py passes" 'python3 scripts/stall-watch.test.py > "$T/sw.out" 2>&1 || { cat "$T/sw.out" >&2; false; }'
 # Every bash step of every workflow parses (a stray quote once stopped a step halfway on GitHub, 20 December 2026).
 ok "workflows: every bash step has valid shell syntax" 'python3 -I scripts/check-workflow-scripts.py . > "$T/wfs.out" 2>&1 || { cat "$T/wfs.out" >&2; false; }'
 
