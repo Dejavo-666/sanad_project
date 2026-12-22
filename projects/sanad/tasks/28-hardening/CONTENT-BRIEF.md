@@ -1,8 +1,9 @@
 # Content brief: The user guide in English and Arabic (task 28)
 
 Written by Opus on 22 Dec 2026 for the content lane (`.agents/REMOTE-AGENT.md`, "Content lane"). **Start only when task
-27-studio-plans is merged into main,** because the guide describes its screens. DeepSeek writes the code of task 28 at
-the same time. You write the guide a new user follows, in English and Arabic. Read this whole file, the task's
+27-studio-plans is merged into main,** because the guide describes its screens. Two DeepSeek builders write the code of
+task 28 at the same time; the second one builds what your guide says about starting, backup, restore and doctor, with
+the names and commands fixed below, and leaves placeholders where your two files go. You write the guide a new user follows, in English and Arabic. Read this whole file, the task's
 `BRIEF.md` (with its "Builder notes") and every item of `projects/sanad/MISTAKES-TO-AVOID.md` before you write.
 
 ## Files

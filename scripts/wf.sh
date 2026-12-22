@@ -414,6 +414,8 @@ build_prompt() { # round, conflicted files
   if [ -z "$mlist" ] && ! tester_report_only && [ -s "$PDIR/MISTAKES-TO-AVOID.md" ]; then
     echo; echo "---"; echo "# MISTAKES EARLIER TASKS MADE: AVOID THEM"; echo; sed '1,/^$/d' "$PDIR/MISTAKES-TO-AVOID.md"
   fi
+  # A split task: scripts/split-build.sh puts each builder's role between these two lines.
+  ! split_round || { echo; echo "<!-- part:begin -->"; echo "<!-- part:end -->"; }
   echo; echo "---"; echo "# YOUR TASK"; echo; cat "$TDIR/BRIEF.md"
   # Reviews and errors come before the long plan: some workers read only the first part of a long file at once.
   local s
@@ -450,6 +452,12 @@ build_prompt() { # round, conflicted files
   fi
   echo; echo "---"; echo "# PROJECT PLAN (for context only; do only your own task)"; echo; cat "$PDIR/PLAN.md"
   [ -z "$mlist" ] || mistakes_end "$mlist"
+}
+
+# True when this round is built by several builders at once and a joining builder (scripts/split-build.sh): the task has
+# their role files, runs on GitHub, and was never reviewed. Uses the variables of cmd_work.
+split_round() {
+  [ -n "${github:-}" ] && [ -s "$TDIR/PART-1.md" ] && ! compgen -G "$TDIR/round-*/REVIEW.md" >/dev/null
 }
 
 # The end of an app task's prompt: the whole list again and how to fill in MISTAKES-CHECK.md (the owner's rule, 18 December 2026).
@@ -724,6 +732,10 @@ start_on_github() { # optional: "done" when the worker already ran on this compu
     echo "AUTO=$([ -n "$fromhere" ] && echo no || echo yes)"
   } > "$WT/.handoff/job.env"
   [ -z "$fromhere" ] || files="$files REPORT.md LOGBOOK.md CHANGED.txt"
+  if [ -z "$fromhere" ] && split_round; then
+    DISPATCH="$(on_runner && echo yes)" bash "$ROOT/scripts/split-build.sh" start "$WT" "$TDIR" "$ROUND" >> "$RDIR/RUN.log" 2>&1 || "$oops" "The builders could not be started."
+    sent_to_github "$b/start (after the builders' parts, $b-p1 and so on)"; return
+  fi
   # The start commit is the worker's copy plus its two hand-off files. The task branch itself does not move.
   idx="$WT_ROOT/github-index-$$"; rm -f "$idx"
   GIT_INDEX_FILE="$idx" git -C "$WT" read-tree HEAD || "$oops" "Could not prepare the upload."
@@ -747,11 +759,14 @@ start_on_github() { # optional: "done" when the worker already ran on this compu
     "$oops" "Could not prepare the upload."
   git -C "$WT" push -q origin ":refs/heads/$b/result" 2>/dev/null
   git -C "$WT" push -q --force origin "$start:refs/heads/$b/start" || "$oops" "Upload to GitHub failed."
-  { echo "BASE=$base"; echo "BEFORE=$before"; echo "START=$START"; echo "SENT=\"$(now)\""; echo "AUTO=$([ -n "$fromhere" ] && echo no || echo yes)"; } > "$(notes_file)"
-  push_task
   # Pushes made on GitHub with its own token start no workflow, so start this one by hand.
   if on_runner; then gh workflow run opencode-round.yml --ref "$b/start" >/dev/null 2>&1 || ring "Could not start $P/$T round $ROUND on GitHub."; fi
-  echo "Sent to GitHub: $(now). Branch: $b/start" >> "$RDIR/RUN.log"
+  sent_to_github "$b/start"
+}
+sent_to_github() { # branch; the records of a round that was just sent. Uses the variables of start_on_github
+  { echo "BASE=$base"; echo "BEFORE=$before"; echo "START=$START"; echo "SENT=\"$(now)\""; echo "AUTO=$([ -n "$fromhere" ] && echo no || echo yes)"; } > "$(notes_file)"
+  push_task
+  echo "Sent to GitHub: $(now). Branch: $1" >> "$RDIR/RUN.log"
   lock; STATUS="github"; PID=""; save_state
   commit_records "[$P/$T] round $ROUND: sent to GitHub"; unlock
   say "$P/$T round $ROUND is running on GitHub ($(git remote get-url origin | sed 's/\.git$//')/actions)."
@@ -1090,7 +1105,7 @@ gh_step() { # task; returns 0 when it moved the task on
   case "$STATUS" in
     github)
       remote_has "$b/result" || return 1
-      bash "$wf" collect "$P" "$T" || { load_state "$TDIR"; stuck "the worker run failed on GitHub after its restarts. It needs the supervisor."; }
+      bash "$wf" collect "$P" "$T" || { load_state "$TDIR"; v="$(grep -h '^SPLIT: ' "$rd/RUN.log" 2>/dev/null | tail -n 1)"; stuck "the worker run failed on GitHub after its restarts. ${v:-It needs the supervisor.}"; }
       return 0 ;;
     review)
       if [ -f "$rd/REVIEW.md" ]; then
