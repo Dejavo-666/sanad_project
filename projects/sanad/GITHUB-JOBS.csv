@@ -364,5 +364,10 @@ run_id,branch,job,created,started,completed,result,variant
 51046189676,cloud/sanad/27-studio-plans/r1/start,tester,2026-12-22T13:00:55Z,2026-12-22T13:00:55Z,2026-12-22T13:00:54Z,skipped,
 51046189676,cloud/sanad/27-studio-plans/r1/start,checks,2026-12-22T13:00:55Z,2026-12-22T13:00:55Z,2026-12-22T13:00:54Z,skipped,full
 51046189676,cloud/sanad/27-studio-plans/r1/start,(run),2026-12-22T11:29:58Z,2026-12-22T11:29:58Z,2026-12-22T13:01:14Z,success,
-51063961633,cloud/sanad/27-studio-plans/r1-a1/start,worker,2026-12-22T13:01:11Z,2026-12-22T13:01:16Z,,in_progress,
-51063961633,cloud/sanad/27-studio-plans/r1-a1/start,(run),2026-12-22T13:01:10Z,2026-12-22T13:01:10Z,,in_progress,
+51063961633,cloud/sanad/27-studio-plans/r1-a1/start,worker,2026-12-22T13:01:11Z,2026-12-22T13:01:16Z,2026-12-22T14:31:54Z,success,
+51063961633,cloud/sanad/27-studio-plans/r1-a1/start,publish,2026-12-22T14:31:54Z,2026-12-22T14:32:01Z,2026-12-22T14:32:16Z,success,
+51063961633,cloud/sanad/27-studio-plans/r1-a1/start,tester,2026-12-22T14:31:54Z,2026-12-22T14:31:54Z,2026-12-22T14:31:54Z,skipped,
+51063961633,cloud/sanad/27-studio-plans/r1-a1/start,checks,2026-12-22T14:31:54Z,2026-12-22T14:31:54Z,2026-12-22T14:31:54Z,skipped,full
+51063961633,cloud/sanad/27-studio-plans/r1-a1/start,(run),2026-12-22T13:01:10Z,2026-12-22T13:01:10Z,2026-12-22T14:32:16Z,cancelled,
+51083260412,cloud/sanad/27-studio-plans/r1-a1/start,worker,2026-12-22T14:32:16Z,2026-12-22T14:32:23Z,,in_progress,
+51083260412,cloud/sanad/27-studio-plans/r1-a1/start,(run),2026-12-22T14:32:12Z,2026-12-22T14:32:12Z,,in_progress,
