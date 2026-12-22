@@ -4,6 +4,7 @@ import type { Db } from '@/db/client';
 import { comments, posts } from '@/db/schema';
 import { AppError } from '@/lib/errors';
 import { rateLimit } from '@/server/rate-limit';
+import { closeOpenCases } from './case-cleanup';
 import {
   assertNotSuspended,
   recordOf,
@@ -275,6 +276,12 @@ export async function editPost(
   if (!updated) {
     throw new AppError('conflict', 409, { detail: 'edit_conflict' });
   }
+  await closeOpenCases(db, {
+    targetType: 'post',
+    targetIds: [postId],
+    beforeVersion: nextVersion,
+    now,
+  });
   await queueModeration(db, {
     targetType: 'post',
     targetId: postId,
@@ -331,6 +338,12 @@ export async function editComment(
   if (!updated) {
     throw new AppError('conflict', 409, { detail: 'edit_conflict' });
   }
+  await closeOpenCases(db, {
+    targetType: 'comment',
+    targetIds: [commentId],
+    beforeVersion: nextVersion,
+    now,
+  });
   await queueModeration(db, {
     targetType: 'comment',
     targetId: commentId,

@@ -50,7 +50,12 @@ export const MODERATION_CATEGORIES: readonly {
   },
 ];
 
-export function buildModerationSystemPrompt(): string {
+// The markers are only trustworthy if the user's text can never contain them.
+function withoutMarkers(text: string): string {
+  return text.replace(/[<\uff1c]{2,}|[>\uff1e]{2,}/g, ' ');
+}
+
+export function buildModerationSystemPrompt(locale: 'en' | 'ar' = 'en'): string {
   const categoryLines = MODERATION_CATEGORIES.map(
     (category) => `- ${category.kind}: ${category.example}`,
   );
@@ -65,6 +70,9 @@ export function buildModerationSystemPrompt(): string {
       'technicalIssues: up to 10 items with claim, problem and confidence (0 to 100 or low/medium/high). List technically wrong claims or unsafe missing steps you notice.',
       'Compare shared steps with general safety knowledge, for example removing a protective earth, bypassing a fuse or RCD, mixing cleaning chemicals such as bleach and ammonia, or working under a car held only by a jack. Flag such advice as dangerous_advice with severity 2 or more even when it sounds like a normal fix.',
       'suggestion: one or two plain sentences telling the author how to correct the post, or an empty string when nothing is wrong.',
+      locale === 'ar'
+        ? 'The author reads your answer: write why, problem and suggestion in clear, natural Modern Standard Arabic. Keep quote in the exact words of the user text.'
+        : 'The author reads your answer: write why, problem and suggestion in clear, plain English. Keep quote in the exact words of the user text.',
       'Return ONLY valid JSON matching the schema.',
     ],
   });
@@ -80,8 +88,8 @@ export function buildModerationUserText(input: {
     `Target type: ${input.targetType}`,
     `Locale: ${input.locale ?? 'en'}`,
     MODERATION_TEXT_START,
-    input.title ? `Title: ${input.title}` : '',
-    input.text,
+    input.title ? `Title: ${withoutMarkers(input.title)}` : '',
+    withoutMarkers(input.text),
     MODERATION_TEXT_END,
   ]
     .filter((line) => line.length > 0)

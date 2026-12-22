@@ -4,8 +4,10 @@ import { scanClaims } from '@/modules/claims/scan';
 import {
   combineLevels,
   evaluateRules,
+  INVISIBLE_MARKS_RE,
   normalizeSafetyText,
 } from '@/modules/safety/rules';
+import { isFillerWord } from '@/modules/search/query-terms';
 import { findBannedWords } from './banned-words';
 import {
   ALLOWED_HUMAN_ACTIONS,
@@ -17,8 +19,6 @@ import {
   type QuickRuleResult,
 } from './types';
 
-const INVISIBLE_MARKS_RE =
-  /[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff\u061c]/g;
 const ARABIC_MARKS_RE =
   /[\u0610-\u061a\u0640\u064b-\u065f\u0670\u06d6-\u06dc\u06df-\u06e4\u06e7-\u06e8\u06ea-\u06ed]/g;
 
@@ -142,6 +142,10 @@ export function extractLinks(input: string): string[] {
   return found;
 }
 
+/**
+ * One word repeated eight times or more. Glue words ("the", "in", "في") reach
+ * that in any ordinary long post, so they only count when they stand in a row.
+ */
 export function hasRepeatedWord(text: string, threshold = 8): boolean {
   const normalized = normalizeSafetyText(text);
   if (!normalized) {
@@ -149,7 +153,17 @@ export function hasRepeatedWord(text: string, threshold = 8): boolean {
   }
   const words = normalized.match(/[\p{L}\p{N}]+/gu) ?? [];
   const counts = new Map<string, number>();
+  let previous = '';
+  let run = 0;
   for (const word of words) {
+    run = word === previous ? run + 1 : 1;
+    previous = word;
+    if (run >= threshold) {
+      return true;
+    }
+    if (isFillerWord(word)) {
+      continue;
+    }
     const next = (counts.get(word) ?? 0) + 1;
     if (next >= threshold) {
       return true;
@@ -224,6 +238,28 @@ const PROFESSIONAL_ONLY_ACTIONS: AllowedHumanAction[] = [
   'reject',
   'remove',
 ];
+
+// A lesson is held by its open case, so only showing it again may close it.
+const LESSON_ACTIONS: AllowedHumanAction[] = ['dismiss', 'release'];
+
+/** What a reviewer may do with one case; the queue and the decision share it. */
+export function humanActionsFor(input: {
+  targetType: 'post' | 'comment' | 'lesson' | 'fix';
+  safetyLevel: RiskLevel | null;
+  /** The content waits for its first decision, so there is nothing to restore. */
+  pending: boolean;
+}): AllowedHumanAction[] {
+  if (input.targetType === 'lesson') return [...LESSON_ACTIONS];
+  if (input.safetyLevel === 'professional_only') {
+    return [...PROFESSIONAL_ONLY_ACTIONS];
+  }
+  if (input.pending && input.targetType !== 'fix') {
+    return ALLOWED_HUMAN_ACTIONS.filter(
+      (action) => action !== 'dismiss' && action !== 'release',
+    );
+  }
+  return [...ALLOWED_HUMAN_ACTIONS];
+}
 
 function actionsFor(quick: QuickRuleResult): AllowedHumanAction[] {
   if (quick.safetyLevel === 'professional_only') {

@@ -92,7 +92,12 @@ export function PostCard({ post, locale }: PostCardProps) {
             data-testid="post-card-moderation-reason"
           >
             <p className="font-semibold">
-              {tAll('moderation.author.reasonTitle')}:{' '}
+              {tAll(
+                post.moderation.status === 'limited'
+                  ? 'moderation.author.limitedReasonTitle'
+                  : 'moderation.author.reasonTitle',
+              )}
+              :{' '}
               {tAll(
                 `moderation.reasons.${
                   KNOWN_MODERATION_REASONS.has(post.moderation.reason.code)

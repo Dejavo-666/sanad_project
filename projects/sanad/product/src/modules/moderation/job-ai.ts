@@ -132,7 +132,7 @@ export async function runAiModerationCheck(args: {
       { userId: args.authorId, purpose: MODERATION_CHECK_PURPOSE },
       {
         schema: moderationAiResultSchema,
-        system: buildModerationSystemPrompt(),
+        system: buildModerationSystemPrompt(args.locale),
         parts,
         tier: 'main',
         maxOutputTokens: 1500,

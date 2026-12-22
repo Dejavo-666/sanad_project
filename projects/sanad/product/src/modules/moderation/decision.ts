@@ -25,8 +25,10 @@ import {
   applyDecisionToTarget,
   loadDecisionTarget,
   postOutcomeForStatus,
+  targetAwaitsDecision,
 } from './decision-targets';
-import { runQuickRules } from './policy';
+import { closeOpenCases } from './case-cleanup';
+import { humanActionsFor, runQuickRules } from './policy';
 import {
   MODERATION_DECISION_ACTIONS,
   MODERATION_REASON_MAX,
@@ -138,6 +140,15 @@ export async function decideModerationCase(
   if (!caseRow) throw new AppError('not_found', 404);
 
   const target = await loadDecisionTarget(db, caseRow);
+  if (!target) {
+    // The content was deleted: nothing is left to decide, so the case closes.
+    await closeOpenCases(db, {
+      targetType: caseRow.targetType,
+      targetIds: [caseRow.targetId],
+      now,
+    });
+    throw new AppError('conflict', 409, { detail: 'already_decided' });
+  }
   if (target.authorId && target.authorId === actor.id) {
     throw new AppError('forbidden', 403, { detail: 'own_content' });
   }
@@ -145,6 +156,12 @@ export async function decideModerationCase(
     (caseRow.targetType === 'post' || caseRow.targetType === 'comment') &&
     target.version !== caseRow.version
   ) {
+    await closeOpenCases(db, {
+      targetType: caseRow.targetType,
+      targetIds: [caseRow.targetId],
+      beforeVersion: target.version,
+      now,
+    });
     throw new AppError('conflict', 409, { detail: 'already_decided' });
   }
   const quick = caseRow.quick as unknown as Partial<QuickRuleResult>;
@@ -182,6 +199,21 @@ export async function decideModerationCase(
       detail: 'professional_only_actions',
     });
   }
+  const awaitsDecision = targetAwaitsDecision(target);
+  if (
+    safetyLevel !== 'professional_only' &&
+    !humanActionsFor({
+      targetType: caseRow.targetType,
+      safetyLevel: safetyLevel ?? null,
+      pending: awaitsDecision,
+    }).includes(input.action)
+  ) {
+    throw new AppError('bad_request', 400, { detail: 'action_not_allowed' });
+  }
+  // A warning or a pause says nothing about the content: while it still waits,
+  // the case stays open so that someone decides on it.
+  const staysOpen =
+    awaitsDecision && (input.action === 'warn' || input.action === 'suspend');
   const suspendUntil =
     input.action === 'suspend' && input.days
       ? new Date(now.getTime() + input.days * 24 * 60 * 60 * 1000)
@@ -201,108 +233,124 @@ export async function decideModerationCase(
               ? 'published'
               : postOutcomeForStatus(target.postRow?.status ?? 'pending');
 
-  // Claim the case with one conditional UPDATE before any side effect. This is
-  // the single writer guard: a second reviewer or a job sees status = done.
-  const [claimed] = await db
-    .update(moderationCases)
-    .set({
-      status: 'done',
-      outcome: initialOutcome,
-      reason: reasonRecord,
-      decidedBy: actor.id,
-      decidedAt: now,
-      updatedAt: now,
-    })
-    .where(
-      and(
-        eq(moderationCases.id, caseId),
-        eq(moderationCases.status, 'waiting'),
-      ),
-    )
-    .returning();
-  if (!claimed) {
-    throw new AppError('conflict', 409, { detail: 'already_decided' });
-  }
-  const outcome = await applyDecisionToTarget(
-    db,
-    caseRow,
-    target,
-    input.action,
-    reasonRecord,
-    now,
-  );
-  const [finalCase] = await db
-    .update(moderationCases)
-    .set({ outcome, updatedAt: now })
-    .where(eq(moderationCases.id, caseId))
-    .returning();
-
-  await db.insert(moderationDecisions).values({
-    id: crypto.randomUUID(),
-    target: `${caseRow.targetType}:${caseRow.targetId}`,
-    source: 'human',
-    decision: decisionKind,
-    reasons: [input.action],
-    reviewerId: actor.id,
-    caseId,
-    targetType: caseRow.targetType,
-    targetId: caseRow.targetId,
-    note: input.reason,
-    until: suspendUntil,
-    createdAt: now,
-  });
-  await audit(
-    {
-      actorId: actor.id,
-      action: 'moderation.decision',
-      target: `${caseRow.targetType}:${caseRow.targetId}`,
-      data: {
-        action: input.action,
-        caseId,
-        decision: decisionKind,
-        ...(input.days ? { days: input.days } : {}),
-      },
-    },
-    db,
-  );
-  await db
-    .update(reports)
-    .set({
-      status: input.action === 'dismiss' ? 'dismissed' : 'resolved',
-      updatedAt: now,
-    })
-    .where(
-      and(
-        eq(reports.targetType, caseRow.targetType),
-        eq(reports.targetId, caseRow.targetId),
-        inArray(reports.status, ['open', 'reviewing']),
-      ),
+  // One transaction: a case is never closed without its effect on the content,
+  // its record and the author's notice.
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    // Claim the case with one conditional UPDATE before any side effect. This is
+    // the single writer guard: a second reviewer or a job sees status = done.
+    const [claimed] = await txDb
+      .update(moderationCases)
+      .set(
+        staysOpen
+          ? { updatedAt: new Date(Math.max(now.getTime(), caseRow.updatedAt.getTime() + 1)) }
+          : {
+              status: 'done',
+              outcome: initialOutcome,
+              reason: reasonRecord,
+              decidedBy: actor.id,
+              decidedAt: now,
+              updatedAt: now,
+            },
+      )
+      .where(
+        and(
+          eq(moderationCases.id, caseId),
+          eq(moderationCases.status, 'waiting'),
+          // A case that stays open is claimed by its last change, so a double
+          // tap does not send the same warning twice.
+          staysOpen ? eq(moderationCases.updatedAt, caseRow.updatedAt) : undefined,
+        ),
+      )
+      .returning();
+    if (!claimed) {
+      throw new AppError('conflict', 409, { detail: 'already_decided' });
+    }
+    const outcome = await applyDecisionToTarget(
+      txDb,
+      caseRow,
+      target,
+      input.action,
+      reasonRecord,
+      now,
     );
-  if (input.action === 'suspend' && target.authorId && suspendUntil) {
-    await db
-      .update(communityProfiles)
-      .set({ sharingSuspendedUntil: suspendUntil, updatedAt: now })
-      .where(eq(communityProfiles.userId, target.authorId));
-  }
-  if (target.authorId) {
-    const noticeKind =
-      input.action === 'warn'
-        ? 'warning'
-        : input.action === 'suspend'
-          ? 'suspension'
-          : 'decision';
-    await db.insert(moderationNotices).values({
+    const [finalCase] = staysOpen
+      ? [claimed]
+      : await txDb
+          .update(moderationCases)
+          .set({ outcome, updatedAt: now })
+          .where(eq(moderationCases.id, caseId))
+          .returning();
+
+    await txDb.insert(moderationDecisions).values({
       id: crypto.randomUUID(),
-      userId: target.authorId,
-      kind: noticeKind,
-      reason: input.reason,
+      target: `${caseRow.targetType}:${caseRow.targetId}`,
+      source: 'human',
+      decision: decisionKind,
+      reasons: [input.action],
+      reviewerId: actor.id,
+      caseId,
+      targetType: caseRow.targetType,
+      targetId: caseRow.targetId,
+      note: input.reason,
       until: suspendUntil,
-      target: noticeKind === 'suspension' ? null : target.title,
       createdAt: now,
-      seenAt: null,
     });
-  }
-  return { case: finalCase ?? claimed, outcome, action: input.action };
+    await audit(
+      {
+        actorId: actor.id,
+        action: 'moderation.decision',
+        target: `${caseRow.targetType}:${caseRow.targetId}`,
+        data: {
+          action: input.action,
+          caseId,
+          decision: decisionKind,
+          ...(input.days ? { days: input.days } : {}),
+        },
+      },
+      txDb,
+    );
+    if (!staysOpen) {
+      await txDb
+        .update(reports)
+        .set({
+          status: input.action === 'dismiss' ? 'dismissed' : 'resolved',
+          updatedAt: now,
+        })
+        .where(
+          and(
+            eq(reports.targetType, caseRow.targetType),
+            eq(reports.targetId, caseRow.targetId),
+            inArray(reports.status, ['open', 'reviewing']),
+          ),
+        );
+    }
+    if (input.action === 'suspend' && target.authorId && suspendUntil) {
+      await txDb
+        .update(communityProfiles)
+        .set({ sharingSuspendedUntil: suspendUntil, updatedAt: now })
+        .where(eq(communityProfiles.userId, target.authorId));
+    }
+    if (target.authorId) {
+      const noticeKind =
+        input.action === 'warn'
+          ? 'warning'
+          : input.action === 'suspend'
+            ? 'suspension'
+            : 'decision';
+      await txDb.insert(moderationNotices).values({
+        id: crypto.randomUUID(),
+        userId: target.authorId,
+        kind: noticeKind,
+        reason: input.reason,
+        until: suspendUntil,
+        target: noticeKind === 'suspension' ? null : target.title,
+        createdAt: now,
+        seenAt: null,
+      });
+    }
+    return { case: finalCase ?? claimed, outcome, action: input.action };
+  });
 }
 
 export async function getReviewerDefaultLocaleReason(

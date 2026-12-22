@@ -192,7 +192,11 @@ export function AuthorModerationPanel({
           data-testid="moderation-author-reason"
         >
           <h2 className="text-base font-semibold text-ink">
-            {t('author.reasonTitle')}
+            {t(
+              moderation.status === 'limited'
+                ? 'author.limitedReasonTitle'
+                : 'author.reasonTitle',
+            )}
           </h2>
           <p className="text-sm text-ink" data-testid="moderation-reason-text">
             {reasonText}

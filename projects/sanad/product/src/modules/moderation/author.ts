@@ -169,7 +169,8 @@ export async function requestReview(
   const reason = row.moderationReason as ModerationReason | null;
   const rejectedComment =
     row.status === 'hidden' && Boolean(reason) && reason?.code !== 'reports';
-  if (!rejectedComment) {
+  const limitedComment = row.status === 'published' && Boolean(reason);
+  if (!rejectedComment && !limitedComment) {
     throw new AppError('bad_request', 400, {
       detail: 'review_not_allowed',
     });

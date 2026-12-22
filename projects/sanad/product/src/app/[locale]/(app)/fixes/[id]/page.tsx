@@ -5,7 +5,7 @@ import { Notice, PageHeader } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { routing } from '@/i18n/routing';
 import { FixView } from '@/modules/fixes/components/FixView';
-import { getHeldFixSummary } from '@/modules/fixes/held';
+import { getHeldFix } from '@/modules/fixes/held';
 import { getFix } from '@/modules/fixes/service';
 import { requirePageUser } from '@/server/auth';
 
@@ -22,32 +22,20 @@ export default async function FixPage({ params }: FixPageProps) {
   }
   setRequestLocale(locale);
   const pageLocale = locale as LocaleCode;
-  await requirePageUser({ locale: pageLocale });
+  const user = await requirePageUser({ locale: pageLocale });
   const [t, tModeration] = await Promise.all([
     getTranslations('fixes.page'),
     getTranslations('moderation'),
   ]);
-  const fix = await getFix(id);
+  const activeFix = await getFix(id);
+  const heldFix = activeFix ? null : await getHeldFix(id);
+  const fix = activeFix ?? heldFix;
   if (!fix) {
-    const raw = await getHeldFixSummary(id);
-    if (raw) {
-      return (
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-          <PageHeader
-            eyebrow={t('eyebrow')}
-            title={raw.faultKey}
-            description={raw.productType}
-            backHref="/home"
-            backLabel={t('back')}
-          />
-          <Notice tone="info" data-testid="held-fix-notice">
-            {tModeration('heldNotice.fix')}
-          </Notice>
-        </div>
-      );
-    }
     notFound();
   }
+  // Reviewers read a held fix here before they decide on it in the queue.
+  const canRead =
+    activeFix !== null || user.role === 'reviewer' || user.role === 'admin';
   const needLabel = t('needValue');
   const displayText = (value: string): string =>
     value.replace(
@@ -64,7 +52,18 @@ export default async function FixPage({ params }: FixPageProps) {
         backHref="/home"
         backLabel={t('back')}
       />
-      <FixView fix={fix} />
+      {heldFix ? (
+        <Notice tone="info" data-testid="held-fix-notice">
+          {tModeration('heldNotice.fix')}
+        </Notice>
+      ) : null}
+      {canRead ? (
+        <FixView
+          fix={fix}
+          showReport={heldFix === null}
+          showStartProject={heldFix === null}
+        />
+      ) : null}
     </div>
   );
 }

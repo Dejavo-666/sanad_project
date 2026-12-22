@@ -332,14 +332,6 @@ export async function isLessonHeld(
   options?: { db?: Db } | Db,
 ): Promise<boolean> {
   const opts = normalizeAfterReportOptions(options);
-  const store = globalThis as { __sanadActiveTestDb__?: Db | null };
-  if (
-    !opts.db &&
-    !store.__sanadActiveTestDb__ &&
-    process.env.NODE_ENV === 'test'
-  ) {
-    return false;
-  }
   const db = await resolveModerationDb(opts.db);
   return Boolean(await getLessonHoldCase(db, lessonId));
 }

@@ -1,98 +1,101 @@
 {
   "version": 1,
   "title": "Community rules",
-  "intro": "This community is for adults who fix, build and grow things to share their own practical work and learn from others. Every post and every edit is checked by fixed rules and an automatic check before others see it, and some posts wait for a reviewer.",
+  "intro": "This community is a place for adults to share practical repair, maintenance, building and farming work so others can learn from real experience. Every post and edit is checked before others can see it to keep harmful advice, private details and spam out. Read these rules carefully before you share or comment.",
   "sections": [
     {
       "id": "safety",
-      "heading": "Safety first",
+      "heading": "Safety comes first",
       "points": [
-        "Keep safety steps in your posts: switch off, isolate, ventilate and use the right protection.",
-        "Never tell anyone to skip or bypass a safety step, such as removing the earth, bypassing a fuse or RCD, or mixing cleaning chemicals.",
-        "Never advise working under a car held only by a jack.",
-        "If something could hurt someone, stop and say so instead of sharing it as a tip."
+        "Always keep every safety step in your post, including switching off and isolating power or supply, ventilating the area and using the right protection.",
+        "Never tell anyone to skip, disable or bypass a safety step or protective device.",
+        "Advice such as removing a protective earth, bypassing a fuse or residual-current device (RCD), mixing cleaning chemicals or working under a car held only by a jack is never published.",
+        "Pay extra care when writing about gas, mains electricity, brakes, steering, work at height or chemicals, and state clearly when to stop and call a specialist."
       ]
     },
     {
       "id": "accuracy",
-      "heading": "Be accurate",
+      "heading": "Be clear and accurate",
       "points": [
-        "Say what you did and what actually happened, including when something did not work.",
-        "Give the source of any value or specification you share, or say where you looked it up.",
-        "Do not guess a part size, a torque or a setting; say what you measured or where you read it."
+        "Describe what you actually did, which item or model you worked on and what happened afterwards.",
+        "State the source of any measurement, torque, pressure or other technical value, and remind readers to check their own manual.",
+        "Say honestly when a step did not work or when you had to stop and hand the job to a professional."
       ]
     },
     {
       "id": "respect",
-      "heading": "Be respectful",
+      "heading": "Treat others with respect",
       "points": [
-        "No insults, mocking or hurtful words aimed at anyone.",
-        "Beginners are welcome here; explain instead of belittling.",
-        "Do not share private messages or personal arguments."
+        "Keep comments helpful and polite; everyone here is learning from practical work.",
+        "Never insult, harass or mock beginners or anyone who asks a basic question.",
+        "Sexual, violent or illegal content is never allowed anywhere in the community."
       ]
     },
     {
       "id": "privacy",
       "heading": "Protect privacy",
       "points": [
-        "Do not share faces, number plates, addresses or documents, of yourself or anyone else.",
-        "Do not share phone numbers or e-mail addresses in posts or comments.",
-        "Check your photos before sharing them."
+        "Never share faces, vehicle number plates, home addresses or identity documents in your text, photos or videos, whether yours or someone else's.",
+        "Do not include phone numbers or email addresses in posts or comments.",
+        "Share only your own work and photos or videos that you took yourself."
       ]
     },
     {
       "id": "spam",
-      "heading": "No spam",
+      "heading": "No advertising or spam",
       "points": [
-        "No advertising or selling in posts and comments.",
-        "Do not post links; links are not allowed in posts and comments.",
-        "Do not send the same post or comment again and again."
+        "Do not post advertisements, sales offers or promotions for businesses or services.",
+        "Links are not allowed in posts or comments; name a manual or part in plain words instead.",
+        "Do not send the same post or comment repeatedly, and keep everything focused on fixing, building, maintaining or growing things."
       ]
     },
     {
       "id": "professional",
-      "heading": "Licensed work",
+      "heading": "Work for a licensed professional",
       "points": [
-        "Gas lines and gas appliances need a licensed gas professional.",
-        "Mains wiring at the breaker panel, meter or supply cable needs a licensed electrician.",
-        "Brakes and steering repairs that need a licensed professional are shared as experience, never as instructions."
+        "Jobs that require a licensed professional, such as gas lines, mains wiring at the distribution board, or critical brake and steering repairs, are never published as step-by-step instructions.",
+        "You may share what happened and what the specialist found as personal experience, without telling others how to carry out the work themselves.",
+        "Any post covering professional-only work waits for a Sanad reviewer and can at most be shown with a warning, never published as regular instructions."
       ]
     },
     {
       "id": "checks",
-      "heading": "How checks work",
+      "heading": "How posts and comments are checked",
       "points": [
-        "Every post and every edit is checked before others see it: first by fixed rules in the app, then by an automatic check.",
-        "Comments with nothing suspicious appear at once and are checked right after; other comments wait.",
-        "The result is published, shown with a warning, not published with a reason, or waiting for a reviewer.",
-        "If the automatic check cannot run, the post waits for a person; it is never published unchecked."
+        "Every new post and every edit is checked before others see it: first by fixed rules in the app, then by an automatic AI check.",
+        "Comments that do not trigger any quick rule appear immediately and are checked right after, while comments that trigger a rule wait to be checked first.",
+        "If the automatic check cannot run, the post waits for a Sanad reviewer and is never published unchecked.",
+        "Being published means a post is now visible to others, not that Sanad has verified every detail or confirmed that the work is safe for your case."
       ]
     },
     {
       "id": "reports",
-      "heading": "Reports",
+      "heading": "Reporting problems",
       "points": [
-        "Anyone can report a post, comment, lesson or shared fix.",
-        "When three different people report the same thing, or a reviewer reports it as unsafe, it is hidden until a reviewer looks at it.",
-        "Reporters are never named to the author, and one person can report an item once."
+        "Anyone can report a post, comment, lesson or shared fix that seems unsafe, wrong, abusive, private, spam or someone else's work.",
+        "Each member can submit one report per item.",
+        "When three different people report the same item, or a reviewer reports it as unsafe, it is hidden until a reviewer looks at it.",
+        "Reporters are never named to the author."
       ]
     },
     {
       "id": "decisions",
-      "heading": "Reviewer decisions",
+      "heading": "Decisions, corrections and review requests",
       "points": [
-        "Reviewers can publish, limit, turn down or remove content, warn the user or dismiss reports, always with a reason.",
-        "Administrators can also pause someone's sharing for 1, 7 or 30 days.",
-        "The author sees the status and reason, can correct the post and can ask once for a reviewer to look again."
+        "A post can be published, shown with a warning and kept out of recommendations, not published, or held while a Sanad reviewer looks at it.",
+        "The author always sees the status and reason, can correct the post so it is checked again, and can ask once for a Sanad reviewer to look at a decision.",
+        "Reviewers can publish, limit, turn down or remove content, send a warning or dismiss reports, and they always write a reason.",
+        "Administrators can also pause a member's sharing for 1, 7 or 30 days after serious or repeated rule breaks."
       ]
     },
     {
       "id": "verified",
       "heading": "Reviewed by an expert",
       "points": [
-        "A reviewer can mark a published project post as Reviewed by an expert after checking that the cause fits the symptoms, the steps are safe and complete, the parts fit and values have sources.",
-        "This approves that exact version; any edit removes the mark.",
-        "It is still community experience, never manufacturer information."
+        "A Sanad reviewer can mark a published project post as \"Reviewed by an expert\" after checking that the cause fits the symptoms, the steps are safe and complete, the parts fit the item and values have sources.",
+        "The mark applies only to that exact version of the post, and any edit removes it immediately.",
+        "Posts marked \"Reviewed by an expert\" can appear as verified community solutions when another member faces a similar problem.",
+        "Even with this mark, a post remains community experience and is never manufacturer information."
       ]
     }
   ]

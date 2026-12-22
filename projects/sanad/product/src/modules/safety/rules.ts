@@ -54,6 +54,15 @@ function mapDigits(value: string): string {
   return out;
 }
 
+// Characters that are never seen but can sit inside a word and split it:
+// every Unicode format character (zero-width space and joiners, direction
+// marks and isolates, the Arabic letter mark U+061C, the soft hyphen U+00AD,
+// the word joiner U+2060 and its neighbours, the byte order mark) and the
+// other default-ignorable code points (variation selectors, the combining
+// grapheme joiner, Hangul fillers). Shared by every word check that uses
+// normalizeSafetyText and by the moderation link and contact patterns.
+export const INVISIBLE_MARKS_RE = /[\p{Cf}\p{Default_Ignorable_Code_Point}]/gu;
+
 export function normalizeSafetyText(input: string): string {
   if (!input) {
     return '';
@@ -61,7 +70,7 @@ export function normalizeSafetyText(input: string): string {
   let text = mapDigits(input.normalize('NFKC').toLowerCase());
   text = text
     .replace(ARABIC_DIACRITICS_RE, '')
-    .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff\u061c]/g, '')
+    .replace(INVISIBLE_MARKS_RE, '')
     .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
     .replace(/\u0649/g, '\u064a')
     .replace(/\u0629/g, '\u0647')

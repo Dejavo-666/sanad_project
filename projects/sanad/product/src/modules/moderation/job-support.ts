@@ -7,6 +7,7 @@ import {
   comments,
   moderationCases,
   posts,
+  userProfiles,
   type ModerationCaseTrigger,
 } from '@/db/schema';
 import type { Ai } from '@/server/ai';
@@ -253,12 +254,17 @@ export async function loadModerationTarget(
   if (row.status !== 'pending' && row.status !== 'published') {
     return { ok: false, skipped: 'status_changed', status: row.status };
   }
+  const [author] = await db
+    .select({ locale: userProfiles.locale })
+    .from(userProfiles)
+    .where(eq(userProfiles.userId, row.userId))
+    .limit(1);
   return {
     ok: true,
     targetType: 'comment',
     comment: row,
     authorId: row.userId,
-    locale: 'en',
+    locale: author?.locale === 'ar' ? 'ar' : 'en',
     title: '',
     text: row.body,
     initialStatus: row.status,

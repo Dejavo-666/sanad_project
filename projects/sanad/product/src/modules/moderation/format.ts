@@ -16,7 +16,7 @@ export function formatModerationDate(
   if (Number.isNaN(date.getTime())) return value;
   try {
     const formatted = new Intl.DateTimeFormat(
-      locale === 'ar' ? 'ar-JO' : 'en-GB',
+      locale === 'ar' ? 'ar' : 'en-GB',
       {
         day: 'numeric',
         month: 'short',
@@ -37,7 +37,7 @@ export function formatModerationNumber(
   if (typeof value === 'string') return toLatinDigits(value);
   try {
     const formatted = new Intl.NumberFormat(
-      locale === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB',
+      locale === 'ar' ? 'ar-u-nu-latn' : 'en-GB',
       {
         maximumFractionDigits: 2,
       },

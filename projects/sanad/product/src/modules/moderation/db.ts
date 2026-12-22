@@ -102,22 +102,19 @@ function collectStrings(
   }
 }
 
-export function shareTextForModeration(share: unknown): string {
-  const parts: string[] = [];
-  collectStrings(share, parts);
-  return parts.join('\n');
-}
-
 export function postTextForModeration(row: {
   title: string;
   body: string;
   videoDescription: string | null;
   share: unknown;
 }): string {
-  // Callers pass the title separately to the quick rules and AI prompt.
-  return [row.body, row.videoDescription ?? '', shareTextForModeration(row.share)]
-    .map((part) => part.trim())
-    .filter((part) => part.length > 0)
+  // Callers pass the title separately to the quick rules and AI prompt. The
+  // snapshot repeats the title and the body: each text is checked once.
+  const parts: string[] = [];
+  collectStrings([row.body, row.videoDescription, row.share], parts);
+  const title = row.title.trim();
+  return Array.from(new Set(parts))
+    .filter((part) => part !== title)
     .join('\n')
     .slice(0, 20_000);
 }
@@ -177,7 +174,8 @@ export async function getProjectRiskLevel(
       projectId,
       reason: error instanceof Error ? error.name : 'unknown',
     });
-    return null;
+    // An unknown level must not publish by itself: a person decides.
+    return 'high';
   }
 }
 

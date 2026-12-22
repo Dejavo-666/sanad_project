@@ -55,6 +55,8 @@ export function ModerationQueueClient({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [decided, setDecided] = useState<Record<string, AllowedHumanAction>>({});
+  // Decided for good; a warning alone leaves a waiting item open.
+  const [closed, setClosed] = useState<Record<string, boolean>>({});
   const [activeAction, setActiveAction] = useState<{
     caseId: string;
     action: AllowedHumanAction;
@@ -131,9 +133,9 @@ export function ModerationQueueClient({
           }),
         },
       );
-      const payload = await readJsonSafe<ApiError & { outcome?: string }>(
-        response,
-      );
+      const payload = await readJsonSafe<
+        ApiError & { case?: { status?: string } }
+      >(response);
       if (!response.ok) {
         setError(mapError(payload));
         if (payload?.error?.details?.detail === 'already_decided') {
@@ -146,6 +148,9 @@ export function ModerationQueueClient({
         ...current,
         [activeAction.caseId]: activeAction.action,
       }));
+      if (payload?.case?.status !== 'waiting') {
+        setClosed((current) => ({ ...current, [activeAction.caseId]: true }));
+      }
       setActiveAction(null);
       setReason('');
     } catch {
@@ -282,7 +287,7 @@ export function ModerationQueueClient({
                       <p className="text-sm text-muted" data-testid="moderation-own-item">
                         {t('queue.ownItem')}
                       </p>
-                    ) : doneAction ? null : (
+                    ) : closed[item.id] ? null : (
                       <div className="flex flex-col gap-3">
                         <div className="flex flex-wrap gap-2">
                           {allowed.map((action) => (

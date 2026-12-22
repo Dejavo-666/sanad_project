@@ -40,6 +40,10 @@ export function PostEditForm({
   const locale = useLocale();
   const t = useTranslations('moderation');
   const tUi = useTranslations('ui');
+  const tCommunity = useTranslations('community');
+  // Only what the author shared can be corrected; the rest was never sent.
+  const hasDescription = 'description' in initialShare;
+  const hasNotes = 'notes' in initialShare;
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [title, setTitle] = useState(initialTitle);
@@ -84,8 +88,10 @@ export function PostEditForm({
       const payload: Record<string, unknown> = { title: title.trim() };
       if (kind === 'project') {
         payload.share = {
-          description: description.trim() || null,
-          notes: notes.trim() || null,
+          ...(hasDescription
+            ? { description: description.trim() || null }
+            : {}),
+          ...(hasNotes ? { notes: notes.trim() || null } : {}),
           ...(stepNotes.length > 0
             ? {
                 steps: stepNotes.map((note, index) => ({
@@ -143,7 +149,7 @@ export function PostEditForm({
           <span data-testid="moderation-edit-error">{error}</span>
         </Notice>
       ) : null}
-      <Field label={t('author.edit')} required>
+      <Field label={tCommunity('share.titleLabel')} required>
         <Input
           name="title"
           dir="auto"
@@ -154,44 +160,54 @@ export function PostEditForm({
       </Field>
       {kind === 'project' ? (
         <>
-          <Field label={t('author.edit')}>
-            <Textarea
-              name="description"
-              dir="auto"
-              value={description}
-              onChange={(event) => setDescription(event.target.value)}
-              data-testid="post-edit-description"
-            />
-          </Field>
-          <Field label={t('author.edit')}>
-            <Textarea
-              name="notes"
-              dir="auto"
-              value={notes}
-              onChange={(event) => setNotes(event.target.value)}
-              data-testid="post-edit-notes"
-            />
-          </Field>
-          {stepNotes.map((note, index) => (
-            <Field key={`step-${index}`} label={t('author.edit')}>
+          {hasDescription ? (
+            <Field label={tCommunity('post.sections.description')}>
               <Textarea
-                name={`step-${index}`}
+                name="description"
                 dir="auto"
-                value={note}
-                onChange={(event) =>
-                  setStepNotes((current) =>
-                    current.map((item, itemIndex) =>
-                      itemIndex === index ? event.target.value : item,
-                    ),
-                  )
-                }
-                data-testid={`post-edit-step-${index}`}
+                value={description}
+                onChange={(event) => setDescription(event.target.value)}
+                data-testid="post-edit-description"
               />
             </Field>
-          ))}
+          ) : null}
+          {stepNotes.length > 0 ? (
+            <fieldset className="flex flex-col gap-3">
+              <legend className="mb-2 text-sm font-semibold text-ink">
+                {tCommunity('post.sections.steps')}
+              </legend>
+              {stepNotes.map((note, index) => (
+                <Field
+                  key={`step-${index}`}
+                  label={
+                    initialShare.steps?.[index]?.title ||
+                    tCommunity('post.sections.steps')
+                  }
+                >
+                  <Textarea
+                    name={`step-${index}`}
+                    dir="auto"
+                    value={note}
+                    onChange={(event) =>
+                      setStepNotes((current) =>
+                        current.map((item, itemIndex) =>
+                          itemIndex === index ? event.target.value : item,
+                        ),
+                      )
+                    }
+                    data-testid={`post-edit-step-${index}`}
+                  />
+                </Field>
+              ))}
+            </fieldset>
+          ) : null}
           {problemCauses.map((cause, index) => (
-            <div key={`problem-${index}`} className="flex flex-col gap-2">
-              <Field label={t('author.edit')}>
+            <fieldset key={`problem-${index}`} className="flex flex-col gap-2">
+              <legend className="mb-2 text-sm font-semibold text-ink" dir="auto">
+                {initialShare.problems?.[index]?.problem ??
+                  tCommunity('post.sections.problems')}
+              </legend>
+              <Field label={t('author.problemCause')}>
                 <Textarea
                   name={`cause-${index}`}
                   dir="auto"
@@ -206,7 +222,7 @@ export function PostEditForm({
                   data-testid={`post-edit-problem-cause-${index}`}
                 />
               </Field>
-              <Field label={t('author.edit')}>
+              <Field label={t('author.problemSolution')}>
                 <Textarea
                   name={`solution-${index}`}
                   dir="auto"
@@ -221,11 +237,22 @@ export function PostEditForm({
                   data-testid={`post-edit-problem-solution-${index}`}
                 />
               </Field>
-            </div>
+            </fieldset>
           ))}
+          {hasNotes ? (
+            <Field label={tCommunity('post.sections.notes')}>
+              <Textarea
+                name="notes"
+                dir="auto"
+                value={notes}
+                onChange={(event) => setNotes(event.target.value)}
+                data-testid="post-edit-notes"
+              />
+            </Field>
+          ) : null}
         </>
       ) : kind === 'video' ? (
-        <Field label={t('author.edit')}>
+        <Field label={tCommunity('share.video.descriptionLabel')}>
           <Textarea
             name="videoDescription"
             dir="auto"
@@ -235,7 +262,9 @@ export function PostEditForm({
           />
         </Field>
       ) : (
-        <Field label={t('author.edit')}>
+        <Field
+          label={tCommunity(kind === 'tip' ? 'share.tipLabel' : 'share.updateLabel')}
+        >
           <Textarea
             name="body"
             dir="auto"

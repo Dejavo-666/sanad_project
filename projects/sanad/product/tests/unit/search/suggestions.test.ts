@@ -140,4 +140,37 @@ describe('search suggestions', () => {
       ),
     ).toBe(true);
   });
+
+  it('keeps a field whose name matches the typed word when more than eight lessons match', async () => {
+    // A crowded case built here, so it holds however many real lessons the
+    // academy has: ten lessons whose titles start with the typed word sort
+    // before the field "Home Appliances" and would fill all eight places.
+    for (let index = 1; index <= 10; index += 1) {
+      await seedLesson(db, {
+        slug: `appliances-crowd-${index}`,
+        title: {
+          en: `Appliances check ${index}: door seal and filter`,
+          ar: `الأجهزة: فحص ${index} لجلدة الباب والفلتر`,
+        },
+        categorySlug: 'appliances',
+      });
+    }
+
+    const english = await suggestSearchForUser(userId, 'appliances', { db });
+    expect(english).toHaveLength(8);
+    expect(
+      english.some((item) => item.type === 'category' && item.title === 'Home Appliances'),
+    ).toBe(true);
+    expect(english.some((item) => item.type === 'lesson')).toBe(true);
+
+    const arabicUser = await seedUser(db, 'ar');
+    const arabic = await suggestSearchForUser(arabicUser, 'الأجهزة', { db });
+    expect(arabic).toHaveLength(8);
+    expect(
+      arabic.some(
+        (item) => item.type === 'category' && item.title === 'الأجهزة المنزلية',
+      ),
+    ).toBe(true);
+    expect(arabic.some((item) => item.type === 'lesson')).toBe(true);
+  });
 });

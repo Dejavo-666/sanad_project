@@ -464,3 +464,92 @@ describe('moderation verification, edits, and similar solutions', () => {
     }
   });
 });
+
+describe('verified community solutions match word forms', () => {
+  const allChecks = {
+    causeFitsSymptoms: true,
+    stepsSafeComplete: true,
+    partsFit: true,
+    valuesSourced: true,
+  };
+
+  it('finds a verified post written with attached Arabic prefixes and English plurals', async () => {
+    const { db, cleanup } = await setup();
+    try {
+      const rana = await seedUser(db, { email: 'rana-forms@example.com', name: 'Rana Forms' });
+      await seedProfile(db, rana.id, { handle: 'rana-forms' });
+      const huda = await seedUser(db, {
+        email: 'huda-forms@example.com',
+        name: 'Huda Forms',
+        role: 'reviewer',
+      });
+      await seedProfile(db, huda.id, { handle: 'huda-forms' });
+      const omar = await seedUser(db, { email: 'omar-forms@example.com', name: 'Omar Forms' });
+      await seedProfile(db, omar.id, { handle: 'omar-forms' });
+
+      // Every word of the question appears in the post only with an attached
+      // prefix ("للخلاط", "بخرطوشة", "وينقط") or as a plural ("wipers").
+      const arabicPost = await seedPublishedPost(db, {
+        userId: rana.id,
+        title: 'قطعة بخرطوشة جديدة للخلاط',
+        kind: 'project',
+        body: 'كان الماء يتسرّب من الجهة الساخنة وينقط ليلًا، فركّبت قطعة بخرطوشة جديدة للخلاط.',
+        share: {
+          title: 'قطعة بخرطوشة جديدة للخلاط',
+          outcome: 'solved',
+          description: 'كان الماء يتسرّب من الجهة الساخنة وينقط ليلًا.',
+          problems: [
+            {
+              problem: 'تسرّب من الجهة الساخنة',
+              cause: 'تآكل القرص الخزفي',
+              solution: 'ركّبت قطعة بخرطوشة جديدة للخلاط',
+            },
+          ],
+        },
+      });
+      await verifyPost(huda.id, arabicPost, allChecks, { db });
+      const arabic = await findVerifiedCommunitySolutions(
+        omar.id,
+        { text: 'خلاط ينقط واريد خرطوشة' },
+        { db },
+      );
+      expect(arabic.map((match) => match.id)).toContain(`post:${arabicPost}`);
+
+      const englishPost = await seedPublishedPost(db, {
+        userId: rana.id,
+        title: 'New rubbers for smeared wipers',
+        kind: 'project',
+        body: 'The wipers smeared the windscreen in rain, so I fitted new blades.',
+        share: {
+          title: 'New rubbers for smeared wipers',
+          outcome: 'solved',
+          description: 'The wipers smeared the windscreen in rain; both blades were cracked.',
+          problems: [
+            {
+              problem: 'Wipers smeared the windscreen',
+              cause: 'Cracked rubber blades',
+              solution: 'Fitted new blades',
+            },
+          ],
+        },
+      });
+      await verifyPost(huda.id, englishPost, allChecks, { db });
+      const english = await findVerifiedCommunitySolutions(
+        omar.id,
+        { text: 'wiper blade smear' },
+        { db },
+      );
+      expect(english.map((match) => match.id)).toContain(`post:${englishPost}`);
+
+      expect(
+        await findVerifiedCommunitySolutions(
+          omar.id,
+          { text: 'washing machine drum bearing noise' },
+          { db },
+        ),
+      ).toEqual([]);
+    } finally {
+      await cleanup();
+    }
+  });
+});

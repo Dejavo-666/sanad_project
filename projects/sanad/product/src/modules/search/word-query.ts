@@ -11,7 +11,9 @@ import { buildWordVariants } from './word-variants';
  */
 const DECIMAL_TERM_RE = /^\d+\.\d+$/;
 
-export function buildWordTsQuery(parsed: ParsedQuery): SQL | null {
+export function buildWordTsQuery(
+  parsed: Pick<ParsedQuery, 'words'>,
+): SQL | null {
   const terms = new Set<string>();
   for (const word of parsed.words) {
     for (const variant of buildWordVariants(word)) {

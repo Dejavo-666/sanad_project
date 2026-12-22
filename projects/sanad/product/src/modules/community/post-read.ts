@@ -148,7 +148,10 @@ export async function getPostDetail(
   const role = await resolveRole(db, viewerId, opts.role);
   const isAdmin = role === 'admin';
   const isOwner = viewerId === row.userId;
-  if (!isOwner && !isAdmin) {
+  // Reviewers decide on waiting and held posts, so they can open those.
+  const reviewerDecides =
+    role === 'reviewer' && (row.status === 'pending' || row.heldAt !== null);
+  if (!isOwner && !isAdmin && !reviewerDecides) {
     const visible = await canView(viewerId, row, { db, actorRole: role });
     if (!visible) throw new AppError('not_found', 404);
   }

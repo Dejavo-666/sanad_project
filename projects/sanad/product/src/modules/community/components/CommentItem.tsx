@@ -17,6 +17,19 @@ export type CommentUpdate = {
   moderation?: AuthorModerationInfo | null;
 };
 
+function LimitedCommentWarning({ commentId }: { commentId: string }) {
+  const t = useTranslations('moderation');
+  return (
+    <div
+      className="mt-2 rounded-control border border-warning/40 bg-warning-soft p-2 text-sm text-ink"
+      data-testid={`comment-limited-warning-${commentId}`}
+    >
+      <p className="font-semibold">{t('limitedWarning.title')}</p>
+      <p>{t('limitedWarning.commentBody')}</p>
+    </div>
+  );
+}
+
 export function CommentItem({
   comment,
   replyTo,
@@ -57,6 +70,7 @@ export function CommentItem({
         </Link>
         <span dir="ltr">@{comment.author.handle}</span>
       </div>
+      {comment.limited ? <LimitedCommentWarning commentId={comment.id} /> : null}
       <div className="mt-2 text-base text-ink" dir="auto" data-testid="comment-body">
         <RichText text={comment.body} />
       </div>
@@ -139,6 +153,7 @@ export function CommentItem({
                 </Link>
                 <span dir="ltr">@{reply.author.handle}</span>
               </div>
+              {reply.limited ? <LimitedCommentWarning commentId={reply.id} /> : null}
               <div className="mt-1 text-base text-ink" dir="auto" data-testid="comment-body">
                 <RichText text={reply.body} />
               </div>

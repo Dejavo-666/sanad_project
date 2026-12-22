@@ -18,6 +18,7 @@ import {
   assertRulesAccepted,
   recentTextsForUser,
 } from '@/modules/moderation/db';
+import { closeOpenCases } from '@/modules/moderation/case-cleanup';
 import { hasQuickHit, runQuickRules } from '@/modules/moderation/policy';
 import type {
   AuthorModerationInfo,
@@ -31,6 +32,12 @@ import {
 } from './types';
 import { rateLimit } from '@/server/rate-limit';
 
+// Comments have no "limited" status of their own: a published comment that
+// still carries a reviewer's reason is shown with the warning above it.
+function isLimitedComment(row: typeof comments.$inferSelect): boolean {
+  return row.status === 'published' && row.moderationReason !== null;
+}
+
 function deriveCommentModeration(
   row: typeof comments.$inferSelect,
 ): AuthorModerationInfo {
@@ -43,7 +50,7 @@ function deriveCommentModeration(
   } else if (row.status === 'removed') {
     status = 'removed';
   } else {
-    status = 'published';
+    status = isLimitedComment(row) ? 'limited' : 'published';
   }
   const rejected =
     row.status === 'hidden' && Boolean(reason) && reason?.code !== 'reports';
@@ -51,7 +58,8 @@ function deriveCommentModeration(
     status,
     reason,
     canEdit: row.status !== 'removed',
-    canRequestReview: rejected && row.reviewRequestedAt === null,
+    canRequestReview:
+      (rejected || isLimitedComment(row)) && row.reviewRequestedAt === null,
     reviewRequested: row.reviewRequestedAt !== null,
   };
 }
@@ -88,6 +96,7 @@ export async function listComments(
       parentCommentId: row.parentCommentId,
       body: row.body,
       status: row.status,
+      limited: isLimitedComment(row),
       author: authorMap.get(row.userId) ?? { handle: 'unknown', displayName: '' },
       createdAt: row.createdAt.toISOString(),
       canDelete: viewerId === row.userId || viewerId === postAuthorId,
@@ -252,6 +261,14 @@ export async function deleteComment(
   if (commentRow.userId !== userId && postRow.userId !== userId) {
     throw new AppError('forbidden', 403, { detail: 'not_allowed' });
   }
+  const replyRows = await db
+    .select({ id: comments.id })
+    .from(comments)
+    .where(eq(comments.parentCommentId, commentId));
+  await closeOpenCases(db, {
+    targetType: 'comment',
+    targetIds: [commentId, ...replyRows.map((reply) => reply.id)],
+  });
   await db.delete(comments).where(eq(comments.id, commentId));
   return { deleted: true, id: commentId };
 }

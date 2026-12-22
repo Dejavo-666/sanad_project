@@ -19,6 +19,7 @@ import {
   resolveModerationDb,
 } from './db';
 import { runQuickRules } from './policy';
+import { CLEARED_VERIFICATION } from './verify-hash';
 import {
   decideModerationCase,
   getReviewerDefaultLocaleReason,
@@ -152,77 +153,81 @@ export async function moderatePostDirect(
 
   const reasonRecord = { code: 'reviewer', why: defaultReason };
   const nextStatus: PostStatus = status;
-  const [updated] = await db
-    .update(posts)
-    .set({
-      status: nextStatus,
-      moderationReason:
-        nextStatus === 'published' ? null : reasonRecord,
-      heldAt: null,
-      ...(nextStatus === 'published'
-        ? { publishedAt: row.publishedAt ?? now }
-        : {}),
-      updatedAt: now,
-    })
-    .where(
-      and(
-        eq(posts.id, postId),
-        eq(posts.version, row.version),
-        eq(posts.status, row.status),
-      ),
-    )
-    .returning();
-  if (!updated) {
-    throw new AppError('conflict', 409, { detail: 'already_decided' });
-  }
-  const outcome: ModerationOutcome =
-    nextStatus === 'published'
-      ? 'published'
-      : nextStatus === 'rejected'
-        ? 'rejected'
-        : 'removed';
-  await db.insert(moderationDecisions).values({
-    id: crypto.randomUUID(),
-    target: `post:${postId}`,
-    source: 'human',
-    decision: kindForAction(action),
-    reasons: [action],
-    reviewerId: actor.id,
-    caseId: null,
-    targetType: 'post',
-    targetId: postId,
-    note: defaultReason,
-    until: null,
-    createdAt: now,
-  });
-  await audit(
-    {
-      actorId: actor.id,
-      action: 'moderation.decision',
+  // One transaction: the status never changes without its record and notice.
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    const [updated] = await txDb
+      .update(posts)
+      .set({
+        status: nextStatus,
+        moderationReason:
+          nextStatus === 'published' ? null : reasonRecord,
+        heldAt: null,
+        ...(nextStatus === 'published'
+          ? { publishedAt: row.publishedAt ?? now }
+          : CLEARED_VERIFICATION),
+        updatedAt: now,
+      })
+      .where(
+        and(
+          eq(posts.id, postId),
+          eq(posts.version, row.version),
+          eq(posts.status, row.status),
+        ),
+      )
+      .returning();
+    if (!updated) {
+      throw new AppError('conflict', 409, { detail: 'already_decided' });
+    }
+    const outcome: ModerationOutcome =
+      nextStatus === 'published'
+        ? 'published'
+        : nextStatus === 'rejected'
+          ? 'rejected'
+          : 'removed';
+    await txDb.insert(moderationDecisions).values({
+      id: crypto.randomUUID(),
       target: `post:${postId}`,
-      data: { action, decision: kindForAction(action), outcome },
-    },
-    db,
-  );
-  await db
-    .update(reports)
-    .set({ status: 'resolved', updatedAt: now })
-    .where(
-      and(
-        eq(reports.targetType, 'post'),
-        eq(reports.targetId, postId),
-        inArray(reports.status, ['open', 'reviewing']),
-      ),
+      source: 'human',
+      decision: kindForAction(action),
+      reasons: [action],
+      reviewerId: actor.id,
+      caseId: null,
+      targetType: 'post',
+      targetId: postId,
+      note: defaultReason,
+      until: null,
+      createdAt: now,
+    });
+    await audit(
+      {
+        actorId: actor.id,
+        action: 'moderation.decision',
+        target: `post:${postId}`,
+        data: { action, decision: kindForAction(action), outcome },
+      },
+      txDb,
     );
-  await db.insert(moderationNotices).values({
-    id: crypto.randomUUID(),
-    userId: row.userId,
-    kind: 'decision',
-    reason: defaultReason,
-    until: null,
-    target: row.title,
-    createdAt: now,
-    seenAt: null,
+    await txDb
+      .update(reports)
+      .set({ status: 'resolved', updatedAt: now })
+      .where(
+        and(
+          eq(reports.targetType, 'post'),
+          eq(reports.targetId, postId),
+          inArray(reports.status, ['open', 'reviewing']),
+        ),
+      );
+    await txDb.insert(moderationNotices).values({
+      id: crypto.randomUUID(),
+      userId: row.userId,
+      kind: 'decision',
+      reason: defaultReason,
+      until: null,
+      target: row.title,
+      createdAt: now,
+      seenAt: null,
+    });
+    return updated;
   });
-  return updated;
 }

@@ -88,6 +88,8 @@ export async function exportCommunityUserData(
     posts: postRows.map((row) => ({
       ...row,
       share: row.share,
+      // Another person's account id is not part of this user's data.
+      verifiedBy: undefined,
       createdAt: row.createdAt.toISOString(),
       updatedAt: row.updatedAt.toISOString(),
       publishedAt: iso(row.publishedAt),

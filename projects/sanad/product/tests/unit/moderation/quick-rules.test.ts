@@ -132,3 +132,26 @@ describe('moderation banned words both ways', () => {
     expect(findBannedWords('أساسيات الكهرباء')).toEqual([]);
   });
 });
+
+describe('moderation quick rules with hidden characters', () => {
+  const MARKS = ['\u2060', '\u061c', '\u00ad', '\u2063', '\u180e', '\ufe0f'].map(
+    (mark) => [mark.codePointAt(0)!.toString(16).padStart(4, '0'), mark] as const,
+  );
+
+  it.each(MARKS)('finds banned words with U+%s inside them in both languages', (_code, mark) => {
+    expect(findBannedWords(`you id${mark}iot`)).toEqual(['idiot']);
+    expect(findBannedWords(`اسكت يا غ${mark}بي`)).toEqual(['يا غبي']);
+  });
+
+  it.each(MARKS)('finds links, e-mail and phone numbers with U+%s inside', (_code, mark) => {
+    expect(extractLinks(`buy at parts${mark}shop.com today`)).toEqual(['partsshop.com']);
+    expect(extractEmails(`write to rana${mark}@example.com`)).toEqual(['rana@example.com']);
+    expect(extractPhones(`Call me on 0791${mark}234567`)).toHaveLength(1);
+    expect(extractPhones(`اتصل على ٠٧٩${mark}١٢٣٤٥٦٧`)).toHaveLength(1);
+  });
+
+  it('still leaves ordinary text alone', () => {
+    expect(findBannedWords('my dog chewed the hose')).toEqual([]);
+    expect(extractLinks('the gasket is 2.5 mm thick')).toEqual([]);
+  });
+});

@@ -3,12 +3,14 @@ import { and, eq, inArray } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import {
   bookmarks,
+  comments,
   communityPostMedia,
   posts,
   userProfiles,
   type UserRole,
 } from '@/db/schema';
 import { AppError, isAppError } from '@/lib/errors';
+import { closeOpenCases } from '@/modules/moderation/case-cleanup';
 import { deleteUpload } from '@/modules/uploads/service';
 import { logEvent } from '@/server/log';
 import type { Storage } from '@/server/storage';
@@ -149,6 +151,15 @@ export async function deletePost(
       .where(
         and(eq(bookmarks.targetType, 'post'), inArray(bookmarks.targetId, postIds)),
       );
+    const commentRows = await txDb
+      .select({ id: comments.id })
+      .from(comments)
+      .where(inArray(comments.postId, postIds));
+    await closeOpenCases(txDb, { targetType: 'post', targetIds: postIds });
+    await closeOpenCases(txDb, {
+      targetType: 'comment',
+      targetIds: commentRows.map((comment) => comment.id),
+    });
     await txDb.delete(posts).where(eq(posts.id, postId));
   });
 

@@ -11,6 +11,11 @@ import type {
   SummaryTool,
 } from '@/modules/records/types';
 import { isVerifiedHashValid } from '@/modules/moderation/verify-hash';
+import { buildWordTsQuery } from '@/modules/search/word-query';
+import {
+  countWordMatches,
+  tokenizeNormalizedText,
+} from '@/modules/search/word-variants';
 import { resolveCommunityDb, visiblePostsWhere } from './feed';
 import { parseShareSnapshot } from './view-helpers';
 import type { ShareProblem, ShareSnapshot, ShareTool } from './types';
@@ -174,17 +179,10 @@ export async function findVerifiedCommunitySolutions(
   const queryWords = queryWordsOf(query);
   if (queryWords.length === 0) return [];
 
-  const tsTerms = new Set<string>();
-  for (const word of queryWords) {
-    const cleanedWord = word.replace(/[\\'":&|!()<>*]/g, '');
-    if (!cleanedWord) continue;
-    tsTerms.add(cleanedWord);
-    if (/[\u0600-\u06ff]/.test(cleanedWord) && !cleanedWord.startsWith('ال')) {
-      tsTerms.add(`ال${cleanedWord}`);
-    }
-  }
-  const tsQuery = Array.from(tsTerms).join(' | ');
-  if (!tsQuery) return [];
+  // The shared word query knows Arabic prefixes ("ال", "و", "بال"), endings
+  // and English plurals, the same forms the word count below accepts.
+  const wordQuery = buildWordTsQuery({ words: queryWords });
+  if (!wordQuery) return [];
 
   const shareSql = sql<string>`coalesce(
     jsonb_path_query_array(${posts.share}, '$.** ? (@.type() == "string")')::text,
@@ -192,7 +190,6 @@ export async function findVerifiedCommunitySolutions(
   )`;
   const documentText = sql<string>`coalesce(${posts.title}, '') || ' ' || ${shareSql} || ' ' || coalesce(${posts.body}, '') || ' ' || coalesce(${posts.videoDescription}, '')`;
   const document = sql`to_tsvector('simple', sanad_search_normalize(${documentText}))`;
-  const wordQuery = sql`to_tsquery('simple', ${tsQuery})`;
   const rows = await db
     .select({ post: posts })
     .from(posts)
@@ -234,8 +231,8 @@ export async function findVerifiedCommunitySolutions(
     ]
       .filter((part) => part.trim().length > 0)
       .join('\n');
-    const docTokens = new Set(tokenize(documentTextValue));
-    const found = queryWords.filter((word) => docTokens.has(word)).length;
+    const docTokens = tokenizeNormalizedText(normalizeSearch(documentTextValue));
+    const found = countWordMatches(docTokens, queryWords);
     const shareRatio = queryWords.length > 0 ? found / queryWords.length : 0;
     if (shareRatio < 0.3 - 1e-9) continue;
 

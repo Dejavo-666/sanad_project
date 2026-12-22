@@ -265,6 +265,7 @@ export type CommunityCommentView = {
   parentCommentId: string | null;
   body: string;
   status: string;
+  limited?: boolean;
   author: CommunityAuthor;
   createdAt: string;
   canDelete: boolean;

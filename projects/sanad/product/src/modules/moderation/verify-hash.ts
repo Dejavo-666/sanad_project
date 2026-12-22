@@ -41,6 +41,14 @@ export function computeVerifiedHash(fields: VerifiablePostFields): string {
     .digest('hex');
 }
 
+/** Set when a reviewer limits, turns down or removes a post marked earlier. */
+export const CLEARED_VERIFICATION = {
+  verifiedAt: null,
+  verifiedBy: null,
+  verifiedHash: null,
+  trust: 'community',
+} as const;
+
 export function isVerifiedHashValid(row: {
   title: string;
   body: string;

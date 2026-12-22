@@ -16,6 +16,7 @@ import type {
   ModerationDecisionAction,
   ModerationOutcome,
 } from './types';
+import { CLEARED_VERIFICATION } from './verify-hash';
 
 export type DecisionTargetInfo = {
   authorId: string | null;
@@ -30,14 +31,14 @@ export type DecisionTargetInfo = {
 export async function loadDecisionTarget(
   db: Db,
   caseRow: typeof moderationCases.$inferSelect,
-): Promise<DecisionTargetInfo> {
+): Promise<DecisionTargetInfo | null> {
   if (caseRow.targetType === 'post') {
     const [row] = await db
       .select()
       .from(posts)
       .where(eq(posts.id, caseRow.targetId))
       .limit(1);
-    if (!row) throw new AppError('not_found', 404);
+    if (!row) return null;
     return {
       authorId: row.userId,
       version: row.version,
@@ -51,7 +52,7 @@ export async function loadDecisionTarget(
       .from(comments)
       .where(eq(comments.id, caseRow.targetId))
       .limit(1);
-    if (!row) throw new AppError('not_found', 404);
+    if (!row) return null;
     const [postRow] = await db
       .select({ title: posts.title })
       .from(posts)
@@ -70,7 +71,7 @@ export async function loadDecisionTarget(
       .from(lessons)
       .where(eq(lessons.id, caseRow.targetId))
       .limit(1);
-    if (!row) throw new AppError('not_found', 404);
+    if (!row) return null;
     const titleObj = row.title as unknown as Record<string, unknown>;
     const title =
       (typeof titleObj?.en === 'string' && titleObj.en.trim()) || row.slug;
@@ -86,13 +87,26 @@ export async function loadDecisionTarget(
     .from(fixLibrary)
     .where(eq(fixLibrary.id, caseRow.targetId))
     .limit(1);
-  if (!row) throw new AppError('not_found', 404);
+  if (!row) return null;
   return {
     authorId: row.sourceUserId,
     version: row.version,
     title: `${row.productType}: ${row.faultKey}`,
     fixRow: row,
   };
+}
+
+/**
+ * True while the content is hidden and only a decision can settle it: a post or
+ * comment that waits, or a held shared fix. A warning or a pause of the author
+ * does not settle it, so its case stays in the queue.
+ */
+export function targetAwaitsDecision(target: DecisionTargetInfo): boolean {
+  return (
+    target.postRow?.status === 'pending' ||
+    target.commentRow?.status === 'pending' ||
+    target.fixRow?.status === 'review'
+  );
 }
 
 export function postOutcomeForStatus(status: PostStatus): ModerationOutcome {
@@ -184,6 +198,9 @@ export async function applyDecisionToTarget(
             ? { moderationReason: nextReason }
             : {}),
           ...(clearHeld ? { heldAt: null } : {}),
+          ...(nextStatus !== null && nextStatus !== 'published'
+            ? CLEARED_VERIFICATION
+            : {}),
           ...(nextPublishedAt !== row.publishedAt
             ? { publishedAt: nextPublishedAt }
             : {}),
@@ -215,23 +232,23 @@ export async function applyDecisionToTarget(
       nextReason = reasonRecord;
       outcome = 'removed';
     } else if (action === 'limit') {
+      // The reason stays on the row: readers then see the limited warning.
       nextStatus = 'published';
-      nextReason = null;
+      nextReason = reasonRecord;
       outcome = 'limited';
     } else if (action === 'dismiss' || action === 'release') {
       if (row.status === 'hidden') {
         nextStatus = 'published';
-        nextReason = null;
-        outcome = 'published';
+        nextReason = caseRow.trigger === 'reports' ? row.moderationReason : null;
+        outcome = nextReason ? 'limited' : 'published';
       }
     } else if (
       (action === 'warn' || action === 'suspend') &&
       row.status === 'hidden' &&
-      !row.moderationReason
+      caseRow.trigger === 'reports'
     ) {
       nextStatus = 'published';
-      nextReason = null;
-      outcome = 'published';
+      outcome = row.moderationReason ? 'limited' : 'published';
     }
     if (nextStatus !== null || nextReason !== row.moderationReason) {
       const [updated] = await txDb

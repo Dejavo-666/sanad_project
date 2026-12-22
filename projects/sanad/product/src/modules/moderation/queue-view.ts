@@ -17,9 +17,8 @@ import type { CommunityMediaView } from '@/modules/community/types';
 import { getUploadThumbUrl, getUploadUrl } from '@/modules/uploads/types';
 import { buildTargetView } from './queue-target';
 import { getProjectRiskLevel, postTextForModeration } from './db';
-import { runQuickRules } from './policy';
+import { humanActionsFor, runQuickRules } from './policy';
 import type {
-  AllowedHumanAction,
   ModerationAiResult,
   ModerationCaseQueueItem,
   ModerationReason,
@@ -83,24 +82,6 @@ export function normalizeReasonRecord(value: unknown): ModerationReason | null {
       ? { howToFix: record.howToFix }
       : {}),
   } as ModerationReason;
-}
-
-export function allowedActionsForQuick(
-  quick: QuickRuleResult | null,
-): AllowedHumanAction[] {
-  if (quick?.safetyLevel === 'professional_only') {
-    return ['limit', 'reject', 'remove'];
-  }
-  return [
-    'publish',
-    'limit',
-    'reject',
-    'remove',
-    'warn',
-    'suspend',
-    'dismiss',
-    'release',
-  ];
 }
 
 export function hasRulesHit(quick: QuickRuleResult | null): boolean {
@@ -356,6 +337,10 @@ export async function buildQueueItems(
       row.trigger === 'review_request' ||
       Boolean(postForRequest?.reviewRequestedAt) ||
       Boolean(commentForRequest?.reviewRequestedAt);
+    const isOwn = authorId !== null && authorId === viewer.id;
+    const pending =
+      postForRequest?.status === 'pending' ||
+      commentForRequest?.status === 'pending';
     return {
       id: row.id,
       targetType: row.targetType,
@@ -364,18 +349,29 @@ export async function buildQueueItems(
       status: row.status,
       trigger: row.trigger,
       outcome: row.outcome,
-      reason,
-      quick,
-      ai,
-      aiError: row.aiError,
+      // A reviewer who is the author sees that the item waits, never the
+      // evidence or what the reports say about their own content.
+      reason: isOwn ? null : reason,
+      quick: isOwn ? null : quick,
+      ai: isOwn ? null : ai,
+      aiError: isOwn ? null : row.aiError,
       createdAt: row.createdAt.toISOString(),
       updatedAt: row.updatedAt.toISOString(),
       authorHandle: authorProfile?.handle ?? null,
       authorDisplayName: authorProfile?.displayName ?? null,
-      isOwn: authorId !== null && authorId === viewer.id,
+      isOwn,
       reviewRequested,
-      allowedHumanActions: allowedActionsForQuick(quick),
-      reports: { count: reportItems.length, items: reportItems },
+      allowedHumanActions: isOwn
+        ? []
+        : humanActionsFor({
+            targetType: row.targetType,
+            safetyLevel: quick?.safetyLevel ?? null,
+            pending,
+          }),
+      reports: {
+        count: reportItems.length,
+        items: isOwn ? [] : reportItems,
+      },
       target: target.view,
     };
   });
