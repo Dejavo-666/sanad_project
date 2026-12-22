@@ -10,6 +10,7 @@ Work only inside this folder, including in shell commands. Settings are in `work
 - Never put keys or passwords in any file except `product/.env`, which the user fills in.
 - Before installing anything on the user's computer, say what and why, and ask.
 - Ask before anything that costs money, publishes, deploys or pushes. Records and approved work are pushed to main at once (the user agreed).
+- Small updates to notes, the cost log and other records need no question first (the user, 22 December 2026); app code is not covered. End such a commit message with a `What:` and a `Why:` line in plain words for the user: a script on GitHub copies them to `projects/<name>/UPDATES.md`, the user's log. Do not read or edit that log.
 
 ## One conversation, one job, small reads (the user's rules, 16 and 22 December 2026)
 Every step of a conversation sends everything it has read again, so what you read decides what it costs.

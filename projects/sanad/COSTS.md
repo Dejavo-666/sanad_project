@@ -33,8 +33,8 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | Claude | task start | 5 | 0 | 13,500,000 | 4,000,000 | 105,000 | 42.90 | 6% |
 | OpenCode models | building | 90 | 37 | 1,633,050,266 | 1,616,513,536 | 6,982,947 | 23.98 | 3% |
 | OpenCode models | testing | 74 | 21 | 699,317,838 | 686,317,948 | 5,167,004 | 14.22 | 2% |
+| Claude | workflow change | 5 | 0 | 11,650,582 | 10,923,918 | 128,187 | 10.57 | 1% |
 | Claude | project chat | 2 | 0 | 16,697,683 | 16,007,986 | 43,074 | 9.97 | 1% |
-| Claude | workflow change | 4 | 0 | 9,028,708 | 8,306,760 | 121,039 | 9.86 | 1% |
 | Claude | following a build | 1 | 0 | 609,945 | 606,951 | 490 | 0.16 | 0% |
 | Claude | wake-up | 1 | 0 | 614,182 | 612,235 | 372 | 0.14 | 0% |
 | Gemini | writing | 37 | 37 | 0 | 0 | 0 | 0.00 | 0% |
@@ -94,7 +94,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 65-lesson-picture-slots | 9 | 39,151,158 | 328,871 | 0.46 | 11.02 | 138 | 41 | 0 | 0 | 51 | 0 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | _orchestration | 3 | 75,813,359 | 226,037 | 0.00 | 44.96 | 65 | 0 | 0 | 0 | 0 | 0 | Claude plan (Project Sanad thread) |
 | _project-chat | 2 | 16,697,683 | 43,074 | 0.00 | 9.97 | 0 | 0 | 0 | 0 | 0 | 0 | Claude plan |
-| _workflow | 3 | 6,428,708 | 71,039 | 0.00 | 6.00 | 21 | 0 | 0 | 0 | 0 | 0 | Claude plan, Claude plan (Project Sanad thread) |
+| _workflow | 4 | 9,050,582 | 78,187 | 0.00 | 6.71 | 14 | 0 | 0 | 0 | 0 | 0 | Claude plan, Claude plan (Project Sanad thread) |
 | canada-911-note | 2 | 1,650,000 | 28,000 | 0.00 | 7.16 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | codespaces-setup | 2 | 2,810,000 | 40,000 | 0.00 | 12.04 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | emergency-links-fix | 2 | 2,160,000 | 35,000 | 0.00 | 9.34 | 42 | 0 | 0 | 0 | 0 | 0 | Duet credit |
@@ -535,7 +535,8 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | _project-chat | 0 |  | project chat | claude-opus-5-6 | 2026-12-22 12:30 UTC (logged) |  |  |  | 3506606 | 10469 |  | Claude plan | 2.08 | 22 Dec 11:32 to 12:24 UTC (measured; conversation: project chat, from 22 Dec 11:32 UTC) |
 | _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 12:14 UTC (logged) | ~6 |  |  | ~650000 | ~11000 |  | Claude plan (Project Sanad thread) | ~1.05 | emergency check (gas smell with hidden characters): already fixed by 26, verified; notes corrected |
 | _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 12:48 UTC (logged) |  |  |  | 3378708 | 35039 |  | Claude plan | 3.19 | one fresh conversation per task, short handoff note, cost log split by activity, fewer wake-ups (measured; conversation: Cut Claude usage per Sanad task) |
-| _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 12:48 UTC (logged) | ~15 |  |  | ~2400000 | ~25000 |  | Claude plan | ~1.76 | small reads: short CLAUDE.md, reading lists for tasks and reviews, quiet logs; estimate (steps x conversation size), not in the meter |
+| _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 12:56 UTC (logged) |  |  |  | 2721874 | 18148 |  | Claude plan | 1.34 | small reads: short CLAUDE.md, reading lists for tasks and reviews, quiet logs (measured; conversation: Cut Claude usage per Sanad task) |
+| _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 12:57 UTC (logged) | ~8 |  |  | ~2300000 | ~14000 |  | Claude plan | ~1.13 | log of small updates (UPDATES.md); estimate (steps x conversation size), not in the meter |
 | canada-911-note | 1 |  | Opus helper (Canada note, checks, merge) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~45 |  |  | ~1500000 | ~25000 |  | Duet credit | ~6.50 | Canada 9-1-1 note merged; Jordan 199 held (no source that opens from GitHub) |
 | canada-911-note | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~1 |  |  | ~150000 | ~3000 |  | Duet credit | ~0.66 | approved, 2 wording fixes |
 | codespaces-setup | 1 |  | Opus helper (setup, tests, merge) | claude-opus-5-5 | 2026-12-18 16:50 UTC (logged) | ~40 |  |  | ~2500000 | ~30000 |  | Duet credit | ~10.60 | Codespaces auto setup merged; real dev container ready in ~70 s; full checks incl. all browser tests passed |

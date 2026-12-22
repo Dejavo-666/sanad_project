@@ -431,6 +431,19 @@ no "cost meter: an unknown activity is refused" '$M "chat 1" 02-y chatting 10 90
 no "cost meter: totals that went down are refused" '$M "chat 1" 02-y review 10 10 10 10 1 "x"'
 ok "cost log: usage is split by activity" 'grep -q "^| Claude | task start | 1 | 0 | 1,210 | 1,000 | 50 | 1.50 | 66% |" projects/hand/COSTS.md && head -1 projects/hand/COSTS.csv | grep -q ",activity$"'
 ok "one job: sanad's own handoff note is within its limit" 'test "$(wc -c < "$SRC/projects/sanad/HANDOFF.md")" -le "$(sed -n "s/^HANDOFF_MAX_BYTES=\"\([0-9]*\)\".*/\1/p" workflow.conf)"'
+# The log of small updates made without asking (owner, 22 December 2026), in its own throwaway repository.
+U="$T/updates"; mkdir -p "$U/projects/p/product"; git init -q -b main "$U"
+upd() { python3 -I "$SRC/scripts/updates-log.py" projects/p o/r; }
+uc() { git add -A; GIT_AUTHOR_NAME="$1" git commit -qm "$2"; }
+( cd "$U" && echo 1 > projects/p/NOTE.md && uc sanad-bot "[p] note one
+
+What: The first note was corrected.
+Why: It was out of date.
+
+Co-Authored-By: X <x@x>" && echo 2 > projects/p/product/a.ts && uc sanad-bot "[p] app code" && echo 3 > projects/p/STATUS.md && uc sanad-bot "[p] orchestrator: beat by S" && echo 4 > projects/p/COSTS.md && uc "Agent Workflow" "[p] round 1: started" && upd ) > "$T/u1" 2>&1
+ok "updates log: a note is listed with what, why and link; app code and scripted commits are not" '[ "$(grep -c "^- " "$U/projects/p/UPDATES.md")" = 1 ] && grep -qE "\(Notes\): The first note was corrected\. \*\*Why:\*\* It was out of date\. \[See the change\]\(https://github.com/o/r/commit/[0-9a-f]{40}\)$" "$U/projects/p/UPDATES.md"'
+( cd "$U" && sed -i "s/It was out of date/Corrected by hand/" projects/p/UPDATES.md && uc "Agent Workflow" "log" && echo x > projects/p/CLAUDE-RUNS.csv && uc sanad-bot "[p] cost log: one row" && upd && upd ) > "$T/u2" 2>&1
+ok "updates log: newest first, nothing twice, earlier entries untouched" 'grep "^- " "$U/projects/p/UPDATES.md" | sed -n 1p | grep -q "(Cost log): Cost log: one row\." && grep -q "Corrected by hand" "$U/projects/p/UPDATES.md" && [ "$(grep -c "^- " "$U/projects/p/UPDATES.md")" = 2 ]'
 # Every bash step of every workflow parses (a stray quote once stopped a step halfway on GitHub, 20 December 2026).
 ok "workflows: every bash step has valid shell syntax" 'python3 -I scripts/check-workflow-scripts.py . > "$T/wfs.out" 2>&1 || { cat "$T/wfs.out" >&2; false; }'
 
