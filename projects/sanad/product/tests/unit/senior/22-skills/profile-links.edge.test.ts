@@ -39,13 +39,19 @@ describe('senior practical next-step links and approved profile facts', () => {
     expect(practicalHrefForCategory(ctx, { taskId: first.id })).toBe(
       `/skills/record?task=${encodeURIComponent(first.id)}`,
     );
+    // A field with no practicals yet falls back to its academy page. Real fields gain
+    // practicals as their lessons are written, so pick one that has none.
+    const fieldsWithPracticals = new Set(listPracticalDefinitions().map((entry) => entry.field));
+    const emptyField = ['carpentry', 'painting', 'masonry', 'hvac', 'example-empty-field'].find(
+      (field) => !fieldsWithPracticals.has(field),
+    )!;
     expect(
       practicalHrefForCategory({
-        categorySlug: 'carpentry',
-        fieldHref: '/academy/carpentry',
+        categorySlug: emptyField,
+        fieldHref: `/academy/${emptyField}`,
         approvedTaskIds: new Set<string>(),
       }),
-    ).toBe('/academy/carpentry');
+    ).toBe(`/academy/${emptyField}`);
   });
 
   it('keeps the profile approved task and withdrawal facts consistent', async () => {

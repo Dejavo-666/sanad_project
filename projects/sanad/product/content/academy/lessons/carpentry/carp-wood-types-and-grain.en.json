@@ -1,0 +1,197 @@
+{
+  "minutes": 14,
+  "recap": "In the previous lesson you learned how to protect your eyes, ears, lungs, and hands before starting woodworking tasks. You also learned to set up a bright, steady, ventilated work area and stop when unknown coatings or hazards appear.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Wood is not a uniform slab of plastic—it grows from living fibres that act differently along their length than across their width, and manufactured boards behave completely differently from solid timber. Before you pick screws, glue, or sandpaper, you need to recognise the board in front of you and read which way its grain runs. That single visual habit explains why some shelves stay flat, why screws pull straight out of weak edges, and why a board suddenly splits during simple repair work.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Solid softwood, solid hardwood, and common manufactured boards",
+      "body": "Solid timber comes from two broad tree groups. Softwoods such as pine, spruce, and cedar come from needle-bearing trees; they are usually lighter, cheaper, and easier to shape, though soft dents show quickly. Hardwoods such as oak, beech, walnut, and ash come from broad-leaved trees; they are often denser and more wear-resistant, yet the terms describe tree biology rather than guaranteed hardness—some softwoods are firmer than very light hardwoods.\n\nManufactured boards solve problems that solid timber struggles with, such as wide flat cabinet sides and seasonal shrinking. Plywood glues thin wood veneers together with grain crossed at right angles on alternating layers, giving strong resistance against warping and good screw hold on its flat face. Particleboard compresses wood chips with resin and is widely used under decorative laminate in affordable furniture; it is affordable yet crumbles if soaked or screwed repeatedly. Medium-density fibreboard, often called MDF, compresses fine wood fibres into a smooth, heavy sheet suited for painted doors and mouldings, though it creates very fine dust and swells badly when wet."
+    },
+    {
+      "type": "text",
+      "heading": "Reading grain direction and end grain",
+      "body": "Look closely at the long face of a solid board and picture a bundle of tiny drinking straws glued side by side. Those fibres are the grain. Timber splits easily along the grain—between the straws—and resists breaking across them. Where fibres run in wavy arches or dip around a tight knot, the wood becomes weaker and tears out readily when planed or chiselled against the slope.\n\nLook at the cut tip of the board to spot end grain, which resembles the open ends of those straws. End grain soaks up glue and water like a sponge, leaving a dry weak joint unless properly reinforced and sealed. It also accepts nails and screws poorly because fasteners push straight between parallel fibres instead of locking across them. When planning a shelf, chair rail, or table leg, orient the long grain along the span that carries bending load so the fibres work together rather than snapping apart."
+    },
+    {
+      "type": "text",
+      "heading": "Matching wood products to moisture and household loads",
+      "body": "Choosing the right material saves hours of disappointment. Indoor painted trim and smooth cabinet faces often favour MDF or veneered plywood, whereas moisture-prone kitchen bases or laundry cabinets demand moisture-resistant plywood, sealed edges, and careful protection from standing water. Solid softwood works well for light storage frames and garden planters when protected from soil contact and rain, while solid hardwood suits dining tables, stair treads, and chair parts that face daily knocks.\n\nCheck sheet labels and timber supplier stamps for interior versus exterior ratings before starting any damp-area or outdoor job. Veneered particleboard and standard MDF lose strength quickly once edge banding lifts and steam or splashes creep inside. Keep boards stored flat on evenly spaced support strips in a dry room so they stay straight while settling to indoor conditions. If a project carries heavy wall loads, structural framing, or outdoor roof elements, consult an experienced carpenter or engineer for material grades rather than guessing."
+    },
+    {
+      "type": "warning",
+      "body": "Cutting, drilling, or sanding MDF and particleboard releases very fine dust containing bonding resins, and chemically treated outdoor timber may contain preservatives harmful when inhaled. Always wear a rated dust respirator, work with ventilation or vacuum extraction, keep food and drink away, and never burn offcuts of treated timber or manufactured boards."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Inspect the exposed edge of a panel to confirm whether it is solid wood, plywood, MDF, or particleboard.",
+        "Run long timber grain along the loaded span of a shelf or rail to maximise bending strength.",
+        "Seal raw edges of manufactured boards in kitchens and bathrooms before moisture can sneak underneath.",
+        "Choose a dust respirator whenever disturbing fine-fibred sheet goods or unfamiliar imported timber."
+      ],
+      "bad": [
+        "Assuming every wood-look cabinet panel is solid hardwood just because the front face shows grain.",
+        "Driving a structural load screw straight into bare end grain or crumbling particleboard edges.",
+        "Leaving unsealed standard MDF sitting directly beside a leaking kitchen sink or damp outdoor terrace.",
+        "Burning leftover plywood, MDF, or green-tinted outdoor timber scraps inside a fireplace or barbecue."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "How to identify an unfamiliar board at home",
+      "items": [
+        "Check an unfinished edge, inside a hinge cup, or underneath a drawer to look past any printed foil or veneer face.",
+        "Notice layered alternating stripes for plywood, chunky wood chips for particleboard, uniform dusty brown fibre for MDF, or continuous rings for solid wood.",
+        "Feel the weight and check for tiny ripples, knots, or open pore lines along the long surface to confirm whether grain runs straight or wavy.",
+        "Inspect nearby water sources, sunlight, and daily bumps so you can decide whether that board suits its room."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close angled studio view of four raw wood sample edges standing side by side on a pale workbench: solid pine timber with curved rings, cross-layered plywood, chip-filled particleboard, and smooth uniform brown fibreboard, bright soft daylight.",
+            "alt": "Side-by-side edges of solid wood, plywood, particleboard, and fibreboard on a workbench."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Cross-section of common wood products",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "plywood_face", "label": "Plywood: crossed veneer layers", "thickness": "thin" },
+          { "id": "plywood_core", "label": "Alternating core plies resist warp", "thickness": "medium" },
+          { "id": "mdf_core", "label": "MDF: dense uniform fine fibres", "thickness": "thick" },
+          { "id": "chip_core", "label": "Particleboard: pressed wood chips", "thickness": "thick" }
+        ],
+        "notes": {
+          "plywood_face": "Strong screw hold across its face and stable over wide spans.",
+          "mdf_core": "Smooth for paint yet produces very fine dust and swells if wet.",
+          "chip_core": "Economical under laminate; edges crumble easily when damp."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Reading long grain versus porous end grain",
+      "picture": {
+        "brief": "Macro close-up of a clean pale solid wood block resting diagonally on a plain bench showing long parallel face grain lines alongside the darker open porous cut tip of end grain at the front corner, crisp natural daylight.",
+        "alt": "Close-up of a wood block comparing long face grain and porous end grain."
+      },
+      "caption": "End grain absorbs glue and water rapidly and offers weaker screw hold than face grain."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Wood grain",
+          "original": "Grain direction",
+          "meaning": "The alignment of long cellulose fibres running along a tree trunk, controlling strength, splitting, and smooth sanding."
+        },
+        {
+          "term": "End grain",
+          "original": "End grain",
+          "meaning": "The exposed cross-cut ends of wood fibres at the tip of a board, which soak up liquids and hold fasteners poorly."
+        },
+        {
+          "term": "Plywood",
+          "original": "Plywood",
+          "meaning": "A sheet panel built from thin wood veneers glued with alternating grain directions for stiffness and warp resistance."
+        },
+        {
+          "term": "MDF",
+          "original": "Medium-density fibreboard",
+          "meaning": "A heavy, smooth manufactured sheet of compressed fine wood fibres ideal for painted indoor surfaces when kept dry."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always inspect an unfinished panel edge to distinguish solid timber, plywood, particleboard, and MDF beneath decorative coatings.",
+    "Think of wood grain as glued straws: strong across the bundle, easy to split between fibres, and spongy at exposed end grain.",
+    "Standard MDF and particleboard swell and weaken rapidly when unsealed edges meet kitchen or bathroom moisture.",
+    "Never burn treated timber or resin-bound manufactured sheet offcuts, and always wear a rated dust respirator when shaping them."
+  ],
+  "exercise": {
+    "title": "Identify five wooden items around your home",
+    "steps": [
+      "Pick five household pieces such as a kitchen cabinet door, a bookshelf, a wooden chair leg, a bedroom door trim, and a drawer bottom.",
+      "Look at an unfinished edge, inside a cupboard hinge spot, or under a drawer to classify each piece as solid softwood, solid hardwood, plywood, particleboard, or MDF.",
+      "On any solid-wood piece, trace the direction of the long grain and locate where exposed end grain sits.",
+      "Write a short note beside each item noting whether moisture, sunlight, or daily knocks reach it, and whether its material fits that spot well."
+    ],
+    "doneWhen": "You have identified all five items by material type, noted grain direction on solid parts, and flagged any moisture-risk edges.",
+    "safety": [
+      "Inspect existing household furniture gently by sight without removing screws, prying veneers, or sanding painted surfaces.",
+      "Keep fingers clear of rough unfinished edges and splintered undersides under tables or drawers.",
+      "Do not cut or burn unfamiliar offcuts while inspecting materials."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What does plywood's crossed-layer construction mainly improve compared to a wide solid wood board?",
+      "options": [
+        "It makes the sheet waterproof, so it can be used outdoors bare",
+        "It resists warping and holds strength evenly across wide spans",
+        "It makes the sheet much lighter than solid wood of the same size",
+        "It gives a harder face that resists dents better than oak"
+      ],
+      "answer": 1,
+      "explanation": "Alternating perpendicular veneer layers balance internal stress, reducing cupping, shrinking, and splitting across wide panels."
+    },
+    {
+      "id": "q2",
+      "question": "Why should you avoid inspecting only the printed front face of a cabinet door to tell its material?",
+      "options": [
+        "The front is always solid wood; only the back panels differ",
+        "Painted doors are always MDF, so the face tells you enough",
+        "The front face is enough if the grain pattern looks natural",
+        "Decorative veneer or foil often covers particleboard or MDF"
+      ],
+      "answer": 3,
+      "explanation": "Thin veneer and printed plastic films imitate solid timber closely; checking an unfinished edge reveals the true core material."
+    },
+    {
+      "id": "q3",
+      "question": "Why does a wood screw driven straight into bare end grain pull out much more easily than into face grain?",
+      "options": [
+        "The threads slide between parallel fibres instead of gripping across",
+        "End grain is softer, so the screw strips its own threads",
+        "End grain is harder, so the threads cannot bite into it",
+        "Screws in end grain rust faster because water soaks in there"
+      ],
+      "answer": 0,
+      "explanation": "Screw threads lock securely when cutting across wood fibres; in end grain they wedge between parallel fibres with weak grip."
+    },
+    {
+      "id": "q4",
+      "question": "Which manufactured panel handles painted indoor trim smoothly yet swells badly when exposed to standing water?",
+      "options": [
+        "Exterior marine-rated cedar board with fully sealed edges",
+        "Kiln-dried solid ash rail finished evenly with exterior oil",
+        "Standard medium-density fibreboard left unsealed at edges",
+        "Hardwood face veneer glued firmly to a thick solid core frame"
+      ],
+      "answer": 2,
+      "explanation": "Standard MDF offers a very smooth paint surface indoors, yet its compressed fibres wick moisture quickly and swell out of shape."
+    },
+    {
+      "id": "q5",
+      "question": "Why do woodworking guides compare the grain of solid timber to a bundle of drinking straws?",
+      "options": [
+        "Because water travels up the fibres as it does in a living tree",
+        "Because it bends strongly across the bundle yet splits along lines",
+        "Because the fibres are hollow, which makes the wood light",
+        "Because wood bends easily both along and across the fibres"
+      ],
+      "answer": 1,
+      "explanation": "Just like parallel straws, wood fibres resist snapping across their length yet separate fairly easily along the lines between them."
+    }
+  ]
+}

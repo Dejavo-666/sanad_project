@@ -2,7 +2,7 @@
 name: supervisor
 description: Reviews one worker round, or the finished product, for mistakes and writes the review file. Use after every "wf.sh work" run and for the final review.
 tools: Read, Grep, Glob, Bash, Write
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 omitClaudeMd: true
 ---

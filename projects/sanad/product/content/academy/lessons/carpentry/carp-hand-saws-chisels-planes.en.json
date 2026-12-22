@@ -1,0 +1,201 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you learned how to protect your eyes, ears, lungs, and hands in a bright, clear work area. You also learned to identify solid timber, plywood, particleboard, and MDF and read which way wood grain runs.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Before relying on powered equipment, learning core hand tools teaches you how wood really cuts, splits, and smooths. Hand tools are quieter, far slower to cause harm, and give immediate feedback through your hands when a blade is dull or going against the grain. Knowing each tool's shape, job, and safe handling habit prevents slipped blades and ruined joints.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Crosscut, rip, and fine back saws",
+      "body": "Look closely at the teeth of a traditional hand saw and you will spot two classic designs. Crosscut saw teeth are bevelled like tiny knife points that slice cleanly across the wood fibres without splintering the surface. Rip saw teeth are shaped like miniature chisel blades filed straight across to pare fibres lengthwise along the grain. Many everyday panel saws use hybrid teeth designed for general home cuts.\n\nFine joinery saws add a folded brass or steel spine along the top edge—these are back saws, such as tenon or dovetail saws. That stiff spine keeps the thin blade dead straight for tight shoulders and trim joints, though it limits how deep the saw can cut into a wide board. Keep your non-dominant hand well behind the teeth and start gently with short guide strokes rather than forcing downward weight."
+    },
+    {
+      "type": "text",
+      "heading": "Chisels, block planes, and wooden mallets",
+      "body": "A bevel-edge chisel pairs a flat back with an angled cutting bevel for paring thin shavings, squaring hinge mortises, and cleaning joint shoulders. Always keep both hands behind the cutting edge, never hold timber in your palm directly in front of the blade, and take light controlled shavings instead of prying deep chunks that split wood along its grain. Use a wooden or hard-rubber mallet on wooden chisel handles rather than a steel claw hammer, which mushrooms and splits the handle.\n\nA compact block plane sits comfortably in one or two hands to smooth slightly proud edges, ease sharp corners, and trim minor end-grain steps. Keep its sole flat against the timber and plane downhill with the grain direction so fibres lay smooth instead of tearing out. When resting a plane on a bench, lay it neatly on its side or place the nose on a thin scrap strip so the razor iron never dulls against grit or steel fasteners."
+    },
+    {
+      "type": "text",
+      "heading": "Inspecting, carrying, and storing sharp edges safely",
+      "body": "Surprisingly, dull or nicked blades cause more hand injuries than sharp ones because they demand heavy pushing force that slips suddenly across the board. Before starting work, glance along the edge in good light for bright reflective flat spots or tiny chipped notches, and check handles for cracks or loose ferrules. Never test sharpness by sliding a bare thumb across an edge.\n\nCarry chisels and saws with teeth or edges pointed downward and slightly away from your legs, keeping plastic tooth guards and chisel tip covers snapped on whenever stored. Hang tools on clear wall racks or dedicated rolled pouches so sharp edges never rattle against hammers and screws inside one cluttered drawer. If a blade turns seriously rounded, deeply chipped, or rusted through, set it aside for proper sharpening or replacement."
+    },
+    {
+      "type": "warning",
+      "body": "Never brace a workpiece with your knee or hold a small block in your bare palm while driving a chisel toward your hand. A single slip on dense grain or a hidden knot can sever tendons instantly. Clamp work solid, keep both hands behind the cutting edge, and stop if a blade requires heavy force to move."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Match crosscut teeth to across-grain cuts, rip teeth to along-grain cuts, and back saws to shallow fine joints.",
+        "Keep both hands safely behind a chisel edge and tap wooden handles gently with a mallet.",
+        "Lay a resting hand plane on its side or on a clean scrap block to shield the cutting iron.",
+        "Cover teeth and bevel tips with guards inside racks or pouches after inspecting for looseness."
+      ],
+      "bad": [
+        "Prying open paint tins, nails, or stubborn drawer corners with a sharp bevel-edge chisel.",
+        "Striking a delicate wooden chisel handle directly with a heavy steel carpenter's hammer.",
+        "Holding small timber loose in one hand while pushing a chisel forward toward your fingers.",
+        "Tossing unprotected saws and chisels together inside a crowded metal toolbox drawer."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Quick safety check before using a hand tool",
+      "items": [
+        "Confirm the wooden or moulded handle sits tight without cracks, splits, or loose metal collars.",
+        "Check the cutting edge visually under bright light for chips, rust, or bright blunt flats—without using your thumb.",
+        "Verify the workpiece is held steady on the bench with clamps or a vise, never balanced by hand.",
+        "Clear the line of travel directly behind any chisel stroke so no hand, cord, or leg sits in the path."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close angled view of a wooden mallet, a bevel-edge wood chisel with a protective plastic tip cap beside it, a brass-backed tenon saw, and a small block plane laid neatly on a clean pale timber bench in soft daylight.",
+            "alt": "Wooden mallet, wood chisel with tip guard, back saw, and block plane laid neatly on a bench."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching common hand tools to jobs",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "cut", "label": "Rough cut: panel or rip saw", "kind": "source" },
+          { "id": "fine", "label": "Tight joint: stiff back saw", "kind": "part" },
+          { "id": "pare", "label": "Clean notch: bevel chisel", "kind": "control" },
+          { "id": "smooth", "label": "Flush edge: block plane", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "cut", "to": "fine", "kind": "mechanical" },
+          { "from": "fine", "to": "pare", "kind": "mechanical" },
+          { "from": "pare", "to": "smooth", "kind": "mechanical" }
+        ],
+        "notes": {
+          "fine": "Brass or steel spine keeps thin blades straight.",
+          "pare": "Keep both hands behind the edge at all times."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Resting a hand plane to protect its blade",
+      "picture": {
+        "brief": "Side close-up of a dark metal block plane resting neatly on its side edge on a smooth clean workbench beside a few pale wood curls, showing its flat sole angled sideways safely off the bench surface.",
+        "alt": "Metal block plane laid on its side beside wood shavings to protect the cutting iron."
+      },
+      "caption": "Resting a plane on its side protects both the sharp iron and the bench surface."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Back saw",
+          "original": "Back saw / tenon saw",
+          "meaning": "A fine-toothed hand saw with a rigid metal spine along its top edge that keeps cuts straight and crisp."
+        },
+        {
+          "term": "Bevel-edge chisel",
+          "original": "Bevel-edge chisel",
+          "meaning": "A flat-backed steel blade with sloped side bevels used for paring shavings and squaring corners in joints."
+        },
+        {
+          "term": "Block plane",
+          "original": "Block plane",
+          "meaning": "A compact one-handed plane suited for trimming end grain, easing sharp edges, and flattening minor steps."
+        },
+        {
+          "term": "Mallet",
+          "original": "Wooden mallet",
+          "meaning": "A wide-faced wooden or hard-rubber striker that drives chisels cleanly without splitting their handles."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Crosscut teeth slice across fibres, rip teeth chisel lengthwise, and back saws stiffen fine joinery cuts.",
+    "Always keep both hands behind a chisel edge and strike wooden handles with a mallet rather than a steel hammer.",
+    "Blunt blades slip under heavy pressure, so inspect edges visually and keep plastic guards fitted in storage.",
+    "Lay block planes on their side or on scrap wood so the iron stays clear of grit."
+  ],
+  "exercise": {
+    "title": "Inspect and catalogue available hand tools",
+    "steps": [
+      "Gather any woodworking hand tools already in your home—such as a saw, chisel, mallet, or plane—onto a clear table.",
+      "Identify each saw type by looking at tooth shape and checking whether it has a rigid metal spine along the top.",
+      "Inspect handles, guards, and blade edges visually in bright daylight without sliding fingers across any sharp steel.",
+      "Write a short storage plan listing which tools need tip guards, rust wiping, or dedicated hanging spots away from clutter."
+    ],
+    "doneWhen": "Each hand tool is identified by job, checked visually for damage, and assigned a safe dry storage spot.",
+    "safety": [
+      "Handle tools by their wooden or moulded handles only and keep protective covers on whenever moving blades.",
+      "Never test blade sharpness with bare fingers or push a chisel toward your body.",
+      "Keep all sharp blades out of reach of children during and after this visual inspection."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a tenon or dovetail saw include a stiff metal spine running along its top edge?",
+      "options": [
+        "To add weight so the saw cuts faster and with less effort",
+        "To strengthen the handle joint so the saw can rip long boards",
+        "To keep the thin blade stiff and straight for fine cuts",
+        "To give a second grip so you can push down with both hands"
+      ],
+      "answer": 2,
+      "explanation": "A rigid back spine prevents the thin saw blade from bending sideways, keeping joinery shoulders straight and tight."
+    },
+    {
+      "id": "q2",
+      "question": "Which striking tool suits tapping a wooden-handled chisel when cleaning out a shallow hinge notch?",
+      "options": [
+        "A steel claw hammer, used gently so the handle is not marked",
+        "A wooden or hard-rubber mallet with a broad flat striking face",
+        "The heel of your palm, which gives the finest control on the cut",
+        "A heavy lump hammer, so one blow finishes the notch quickly"
+      ],
+      "answer": 1,
+      "explanation": "A wooden or rubber mallet transfers smooth controlled energy while protecting wooden chisel handles from splitting or mushrooming."
+    },
+    {
+      "id": "q3",
+      "question": "Why are dull woodworking chisels often considered more dangerous than freshly sharpened ones?",
+      "options": [
+        "They are not; a dull chisel cannot cut skin, only wood fibres",
+        "Dull edges crack under pressure and send chips into your eyes",
+        "Dull chisels are only dangerous because they ruin the wood",
+        "Extra pushing force makes the blade slip suddenly across the board"
+      ],
+      "answer": 3,
+      "explanation": "Sharp blades glide cleanly under gentle control, whereas blunt edges demand heavy pushing force that shoots forward abruptly."
+    },
+    {
+      "id": "q4",
+      "question": "Where should a block plane rest on your workbench between short trimming passes?",
+      "options": [
+        "Neatly on its side or perched on a clean thin scrap strip",
+        "Flat on its sole, so the blade stays aligned for the next pass",
+        "Hanging off the bench edge so the sole does not touch anything",
+        "In the vise jaws, clamped by its sides so it cannot fall"
+      ],
+      "answer": 0,
+      "explanation": "Setting a plane on its side lifts the razor iron safely clear of hard grit, chips, and metal hardware on the bench."
+    },
+    {
+      "id": "q5",
+      "question": "How should you inspect a hand saw or chisel edge before starting a job?",
+      "options": [
+        "Slide a bare thumb gently along the edge to feel for burrs",
+        "Shave a little hair off your arm to see if it cuts cleanly",
+        "Look under bright light for chips, rust, or bright blunt reflections",
+        "Press the edge into your fingernail to see if it catches"
+      ],
+      "answer": 2,
+      "explanation": "Visual checks under strong light spot nicks and blunt shiny flats safely without risking cuts from running fingers over steel."
+    }
+  ]
+}

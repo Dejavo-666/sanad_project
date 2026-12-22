@@ -1,0 +1,51 @@
+# Stall alert (the owner's request of 22 December 2026): posts on the review queue when the agent PR opener, a build,
+# a task's GitHub loop or the Records workflow has stopped. No model; see scripts/stall-watch.py.
+# It runs on its own schedule AND after the main workflows finish, so a quiet GitHub schedule alone does not stop it.
+name: Stall watch
+run-name: Stall watch ${{ inputs.simulate && format('(test {0})', inputs.simulate) || github.event_name }}
+
+on:
+  schedule:
+    - cron: "29 * * * *"
+  workflow_run:
+    workflows: ["Records", "OpenCode round", "Agent PR opener", "Agent change log", "Agent lesson tester"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      simulate:
+        description: "Test: pretend this stalled (opener, build, loop or records); empty = real check"
+        default: ""
+      dry_run:
+        description: Only print
+        type: boolean
+        default: false
+
+concurrency:
+  group: stall-watch
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write        # read runs; start the PR opener when its schedule went quiet
+      issues: write         # comment on the review queue
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SIMULATE: ${{ inputs.simulate }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          IN_SIMULATE: ${{ inputs.simulate }}
+        run: |
+          [[ "${IN_SIMULATE:-}" =~ ^(|opener|build|loop|records)$ ]] || { echo "Bad simulate value"; exit 1; }
+          python3 scripts/stall-watch.py sanad

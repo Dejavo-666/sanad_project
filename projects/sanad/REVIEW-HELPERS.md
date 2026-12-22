@@ -7,6 +7,10 @@ an app-task helper that lived through the whole GitHub loop cost $26 to $56, and
 notices after its work was done. These rules apply from the next items: task 25's review and any lesson review
 already running keep going as they are.
 
+**Effort (owner, 22 Dec 2026 03:31 UTC: "Make it high here and for the reviews"):** Opus review and fix helpers run at effort **high**.
+
+**Model (owner, 22 Dec 2026 04:50 UTC, "Yes, do that"):** from task 26 on, every Opus review, the fixes made in it and the lean re-review run on **Opus 5.6** (`claude-opus-5-6`), at effort high. `SUPERVISOR_MODEL` in workflow.conf and the supervisor agent file say so.
+
 ## 1. App tasks: a helper only when the review is due
 
 **Starting a task** is not a review. The main chat starts it with a short starter helper (or the owner starts it on

@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you learned the names of every part of an interior door and frame, and how wood warps, cups, or racks out of square. Reading those margins first prevents unnecessary planing of healthy timber.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "When an interior door rubs its upper corner or drags across tile flooring, grabbing a plane right away is the worst first step. Removing timber permanently masks the real culprit—often just a loose top hinge screw, thick layers of old gloss paint, or seasonal humidity swelling that shrinks back next winter. Reading the reveal like a simple clue map lets you pinpoint the real cause in minutes.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading door reveals to spot sagging hinges versus swelling",
+      "body": "Close the door as far as it goes without slamming and trace the narrow gap along the head, hinge jamb, and strike jamb. A sagging door caused by loose top hinge screws creates an unmistakable wedge: the top gap opens wide toward the latch side, the upper latch corner scrapes the strike jamb, and the lower latch corner may drop onto the floor.\n\nSeasonal humidity swelling behaves differently. Rather than leaning sharply into one wedge, solid-core or panel doors expand uniformly across their width, making the entire latch-side edge hug tightly top to bottom during damp weather—often easing naturally once indoor heating dries the room out."
+    },
+    {
+      "type": "text",
+      "heading": "Checking paint build-up, loose frame screws, and settling floors",
+      "body": "Before altering any wooden edge, run your eyes closely over the rubbing contact patch. Glossy smeared paint tracks, chipped enamel, or ridges built up over several repainting cycles commonly steal crucial clearance on older doors—smoothing away thick paint drips solves the stick completely without cutting timber.\n\nCheck also whether the jamb itself rocks when pushed gently, indicating loose frame fixings behind the casing, or whether one corner of the house settled slightly over time, skewing the top head out of level. Verify straightness along the door edge with a straightedge to rule out bow or warp before touching hardware."
+    },
+    {
+      "type": "text",
+      "heading": "Fire-rated and exterior security doors stay specialist work",
+      "body": "Ordinary bedroom or closet hollow-core doors tolerate simple owner triage and minor hardware tightening. Apartment entrance doors, stairwell fire doors with automatic closers, and heavy exterior security doors follow strict safety tolerances and sealing rules.\n\nNever plane edges off a fire-rated door, change rated hinges for lightweight replacements, or peel smoke seals away to stop stiffness—those modifications defeat certified protection and belong exclusively to authorised specialists."
+    },
+    {
+      "type": "warning",
+      "body": "Stop immediately if a door shows fresh diagonal plaster cracks flaring above its frame corners, sudden jamming right after structural work, or swelling beside a damp plumbing wall—these warn of building movement or hidden leaks. Leave fire-rated entrance doors and stairwell doors untouched for licensed specialists."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Trace the top and side reveal gaps together to distinguish hinge sag from uniform humidity swell.",
+        "Check for loose top hinge screws and heavy paint ridges before considering any timber trimming.",
+        "Observe whether sticking happens only in damp months before altering seasonal solid wood doors.",
+        "Leave apartment fire-rated doors, closers, and security frames strictly to qualified specialists."
+      ],
+      "bad": [
+        "Planing timber off the rubbing top corner right away without tightening loose top hinges.",
+        "Slamming a swollen wooden bathroom door harder until the frame splits behind the strike plate.",
+        "Removing black smoke-seal strips around an entrance fire door to make latching easier.",
+        "Ignoring diagonal wall cracks opening rapidly above a suddenly jammed door header."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Four-step visual triage for a sticking interior door",
+      "items": [
+        "Close the door gently and inspect top, hinge-side, and latch-side margins for wedge shapes versus tight even rubbing.",
+        "Test the upper hinge leaf carefully by lifting the open door slightly from its outer handle edge to spot screw play.",
+        "Inspect the rubbing patch for thick layered paint drips, moisture swelling, or straightedge warp along the stile.",
+        "Check the wall above the frame for fresh cracks or dampness before deciding on hinge tightening or pro referral."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close angled view of the top latch-side corner of a closed painted interior wooden door where the upper gap widens into a narrow wedge and the side edge pinches tight against the painted door jamb, bright daylight.",
+            "alt": "Top corner of a closed interior door showing a sagging wedge gap pinching the latch side."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching reveal clues to sticking door causes",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "wedge", "label": "Wide top gap -> sagging hinge", "kind": "source" },
+          { "id": "tight", "label": "Even tight edge -> humidity swell", "kind": "part" },
+          { "id": "paint", "label": "Thick drips -> paint build-up", "kind": "control" },
+          { "id": "crack", "label": "Frame cracks -> specialist check", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "wedge", "to": "tight", "kind": "signal" },
+          { "from": "tight", "to": "paint", "kind": "signal" },
+          { "from": "paint", "to": "crack", "kind": "signal" }
+        ],
+        "notes": {
+          "wedge": "Check top hinge screws first before trimming any wood.",
+          "crack": "Sudden jamming with plaster cracks signals movement."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Spotting paint build-up rubbing along a jamb",
+      "picture": {
+        "brief": "Close-up of the painted timber edge of an open wooden interior door showing glossy scuffed paint ridges rubbed raw against a matching door frame stop, soft clear indoor daylight, no hands or tools touching.",
+        "alt": "Scuffed layered paint ridges along an interior door edge where it rubs the frame."
+      },
+      "caption": "Heavy old paint ridges often steal needed clearance—confirm before blaming hinges or wood."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Wedge reveal",
+          "original": "Tapering door gap",
+          "meaning": "A top or side clearance that grows wider toward one corner, commonly revealing loose upper hinge screws."
+        },
+        {
+          "term": "Seasonal swell",
+          "original": "Humidity wood swelling",
+          "meaning": "Temporary across-the-grain expansion in damp weather that eases back once indoor air dries out."
+        },
+        {
+          "term": "Paint build-up",
+          "original": "Layered paint ridges",
+          "meaning": "Thick accumulated enamel coats narrowing clearances between a door edge and its jamb stop."
+        },
+        {
+          "term": "Door bind",
+          "original": "Hinge or frame binding",
+          "meaning": "Tight pinching resistance preventing smooth closure caused by misaligned hinges, proud paint, or moisture."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always inspect the closed reveal before touching a plane: a tapering wedge signals hinge sag, not excess wood.",
+    "Uniform tight rubbing during wet seasons suggests temporary humidity swelling rather than bad hinges.",
+    "Check for heavy layered paint ridges and loose frame screws before altering any timber edge.",
+    "Refer fire-rated doors, security frames, and sudden jamming accompanied by plaster cracks to specialists."
+  ],
+  "exercise": {
+    "title": "Run a non-invasive triage on one interior door",
+    "steps": [
+      "Select one interior wooden door at home and gently swing it closed without forcing.",
+      "Sketch the three margins (top, hinge side, latch side) marking where the gap looks widest, tightest, or even.",
+      "Inspect the frame paint surface and upper hinge leaf for scuffed paint ridges, lifted hinge pins, or rocking movement.",
+      "Write one sentence naming the most likely cause—healthy, loose top hinge, paint ridge, seasonal swell, or specialist check."
+    ],
+    "doneWhen": "You have a reveal sketch and written root-cause note without unscrewing or trimming the door.",
+    "safety": [
+      "Observe gently and keep fingers clear of the hinge gap when opening and closing doors.",
+      "Do not force jammed doors open or tamper with apartment fire doors.",
+      "Report fresh diagonal plaster cracks above frames to a qualified builder or landlord."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A closed bedroom door shows a top gap widening toward the handle side and rubs the top latch jamb corner. What is the likeliest cause?",
+      "options": [
+        "Damp weather has swollen the door evenly along its latch edge",
+        "Too much paint on the latch side of the frame",
+        "The floor has settled, so the whole frame is leaning",
+        "Loose top hinge screws letting the door sag"
+      ],
+      "answer": 3,
+      "explanation": "A sagging door tilts diagonally downward from its upper hinge, opening a wedge at the top latch corner while pinching the jamb."
+    },
+    {
+      "id": "q2",
+      "question": "What clue suggests seasonal humidity swelling rather than a sagging hinge is making an interior door stick?",
+      "options": [
+        "A wide gap at the top that narrows toward the handle",
+        "The whole latch edge tightens evenly in damp months and clears later",
+        "It sticks only at the top corner, all year round",
+        "The handle feels loose when you turn it"
+      ],
+      "answer": 1,
+      "explanation": "Moisture swells wood evenly across the grain during humid seasons, pinching the entire stile rather than tilting one corner."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you inspect for thick old paint ridges before ever trimming wood off a sticking door?",
+      "options": [
+        "Built-up paint often eats the gap with no wood movement",
+        "Paint is softer than wood, so it is easier to plane through",
+        "A plane cuts paint and wood equally, so the order does not matter",
+        "Thick paint means the door was trimmed before, so trimming is safe"
+      ],
+      "answer": 0,
+      "explanation": "Repeated thick coats narrow frame margins significantly; clearing paint build-up preserves the original door structure."
+    },
+    {
+      "id": "q4",
+      "question": "Which situation calls for stopping immediately and consulting a building specialist rather than adjusting hinges?",
+      "options": [
+        "A faint dusty squeak sounding softly as a dry closet door swings",
+        "A thin scuff line on old interior gloss paint near the wood stop",
+        "Fresh diagonal plaster cracks opening beside a suddenly jammed frame",
+        "A slight seasonal tightness on a wooden bathroom door in wet weather"
+      ],
+      "answer": 2,
+      "explanation": "Sudden door jamming paired with diagonal plaster cracks can indicate structural building settlement needing assessment."
+    },
+    {
+      "id": "q5",
+      "question": "Why is shaving material off an apartment entrance fire door strictly outside casual DIY triage?",
+      "options": [
+        "It is fine if you only take off a millimetre or two",
+        "The door is too heavy to lift off without help",
+        "Fire doors are made of metal, which a hand plane cannot cut",
+        "Changing edges or seals defeats certified fire and smoke protection"
+      ],
+      "answer": 3,
+      "explanation": "Fire doors rely on precise certified gaps and smoke seals; only authorised specialists should inspect or adjust them."
+    }
+  ]
+}
