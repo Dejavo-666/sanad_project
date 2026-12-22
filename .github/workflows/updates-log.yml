@@ -1,0 +1,41 @@
+# Adds small updates that Claude conversations pushed without asking to projects/sanad/UPDATES.md (the owner's request
+# of 22 December 2026). No model. Its own push starts no workflow.
+name: Updates log
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "projects/*/product/**"
+  workflow_dispatch:
+
+concurrency:
+  group: updates-log
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Add the new updates and push
+        run: |
+          git config user.name "Agent Workflow"; git config user.email "agent-workflow@localhost"
+          for i in 1 2 3 4 5; do
+            git pull -q --no-rebase origin main
+            python3 -I scripts/updates-log.py projects/sanad "$GITHUB_REPOSITORY"
+            git add -- projects/sanad/UPDATES.md
+            git diff --cached --quiet && { echo "No change."; exit 0; }
+            git commit -q -m "[sanad] updates log: new entries"
+            git push -q origin HEAD:main && { echo "Pushed."; exit 0; }
+            git reset -q --hard HEAD~1; sleep $((i * 5))
+          done
+          echo "Could not push; the next push to main adds them."

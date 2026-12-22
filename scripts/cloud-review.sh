@@ -96,6 +96,33 @@ if [ "$action" = send ]; then
    LEAN RE-REVIEW (the owner's rule, 20 December 2026): this round is one fix, made by the reviewer or the Opus fixer of round $((r - 1)). Read only: the review of round $((r - 1)) ($dir/round-$((r - 1))/REVIEW.md), the fix itself (in the worktree: git diff $fixbase HEAD) and the fix's short test summary (in that review when the reviewer fixed its own findings, otherwise in the fix commit's message: git log -1 HEAD). Do not read the whole task, the brief, other rounds or the tester's files, and do not do a full code review. This overrides the reading steps of your role file and step 3 above: judge the mistakes to avoid and the content quality only in the changed lines. Check that every fix the review lists, or every instruction it gave, is done, right and complete; that the fix broke nothing next to it and weakened no test, check or safety rule; and that the summary shows the full checks (browser tests included) passed on this exact commit. Run checks yourself only when the summary is missing, does not cover this commit or shows failures, or after you change code, and say which in REVIEW.md; a full-check summary on this exact commit counts as your run of the checks."
     fixes="This round was written by the reviewer of the round before, so check it as strictly as a worker's round; an earlier approval counts for nothing. You may make only small fixes, within the limits under \"Small fixes\" in your role file. List anything larger under \"Suggestions\" with the heading \"For the final review\", and approve. Only a serious problem larger than a small fix (security, personal data, a safety rule, lost data) is a required change: then use CHANGES REQUIRED with exact, numbered instructions; Opus 5.5 (the fixer) carries them out and a fresh, lean review checks that fix. If you fix small problems, run every check again, then:"
   fi
+  # What to read (the owner's request of 22 December 2026): the review still reads every changed line and the whole
+  # brief, but nothing twice and no logs. CHANGES.md is only the first 3,000 lines of the same diff.
+  reading=""
+  if [ ! -f "$round/BY-REVIEWER" ] && [ -z "$reportonly" ]; then
+    base="$(git merge-base main "$work" 2>/dev/null || git merge-base origin/main "$work" 2>/dev/null)" || base="$work^"
+    [ "$(git rev-parse "$base")" != "$(git rev-parse "$work")" ] || base="$work^"
+    base="$(git rev-parse --short "$base")"; unlogged=""; nfiles=0
+    while IFS= read -r f; do
+      [ -n "$f" ] || continue; nfiles=$((nfiles + 1))
+      # By its path in the product, or by its own name unless many files share that name.
+      grep -qsF -- "${f#projects/"$p"/product/}" "$round/LOGBOOK.md" && continue
+      case "$(basename "$f")" in page.tsx|route.ts|layout.tsx|index.ts|index.tsx) ;; *) grep -qsF -- "$(basename "$f")" "$round/LOGBOOK.md" && continue ;; esac
+      unlogged="$unlogged ${f#projects/"$p"/product/}"
+    done < <(git -c core.quotePath=false diff --name-only "$base" "$work" -- "projects/$p/product" 2>/dev/null)
+    kb() { [ -f "$1" ] && echo "$(( ($(wc -c < "$1") + 1023) / 1024 )) KB" || echo "not there"; }
+    diffkb() { echo "$(( ($(git diff "$base" "$work" -- "$@" | wc -c) + 1023) / 1024 )) KB"; }
+    reading="
+   READ LEAN (the owner's request, 22 December 2026): each step you take sends everything you have read again. Read all the work, but each thing once, in a few large reads, and no logs. This replaces the reading list in step 1 of your role file; every judgement it asks for stays.
+   - Whole, once: the brief ($(kb "$dir/BRIEF.md")), REPORT.md ($(kb "$round/REPORT.md")), FINDINGS.md ($(kb "$round/FINDINGS.md")), TESTER-GUARD.md ($(kb "$round/TESTER-GUARD.md")), MISTAKES-TO-AVOID.md ($(kb "projects/$p/MISTAKES-TO-AVOID.md")), and earlier reviews of this task.
+   - The work ($nfiles files): every changed line, from the diff in the worktree, folder by folder: git diff $base HEAD -- <folders>. First the code, content and messages ($(diffkb "projects/$p/product" ":(exclude)projects/$p/product/tests")), then the tests ($(diffkb "projects/$p/product/tests")). A new file is complete in the diff, so do not open it again; of a changed file open the part around the change when the diff does not explain it.
+   - PRECHECK.md ($(kb "$round/PRECHECK.md")): the result lines, \"Every failure, one per line\" and the Guard section. Open a failed check's output only for the failure you are working on.
+   - MISTAKES-CHECK.md ($(kb "$round/MISTAKES-CHECK.md")): the n/a rows (grep -n '| n/a |') and the rows you spot-check.
+   - LOGBOOK.md ($(kb "$round/LOGBOOK.md")): compared with the diff by script. Changed files whose name it does not mention:${unlogged:- none}. Judge those; read the log book only if you need its reasons.
+   - Do not read: CHANGES.md (the start of the same diff), PROMPT.md, RUN.log (search it), PLAN.md (search it), other tasks, cost and usage files.
+   - Run every check, test and build as: bash scripts/quiet.sh <name> <command>. It keeps the full log in a file and shows the result and the failures (from the worktree, give the script's full path).
+   This limits repeats and logs, never the review: when a judgement needs more, read more, and do not approve what you have not read."
+  fi
   cat <<EOF
 REPOSITORY:           $(git remote get-url origin | sed "s/\.git$//")
 MODEL / EFFORT:       $SUPERVISOR_MODEL / $SUPERVISOR_EFFORT
@@ -117,7 +144,7 @@ You are the supervisor of one task. Nobody is available to answer questions, so 
    If a REVIEW.md for this round already exists, do not read it; write your own in its place.
    MISTAKES TO AVOID (the owner's rule, 17 December 2026): read projects/$p/MISTAKES-TO-AVOID.md and check the work for each mistake there. If you find a mistake that another task could repeat and the list does not have it, end REVIEW.md (before the VERDICT line) with a section "## New mistakes to avoid" holding one short "- " line per mistake: what went wrong and what to do instead. They are added to the list automatically.
    CONTENT QUALITY (the owner's rule, 18 December 2026): do step 5 of your role file on every review. Read the user-facing content (guides, examples, lessons, quizzes, English and Arabic wording, safety wording, links) for accuracy, clarity, realism and a faithful, natural Arabic translation, and improve it where needed as part of your fixes or instructions, not only the code.
-   COST LOG (the owner's rule, 17 December 2026): just before the VERDICT line, write one line "Run usage: model=<your model id> tokens_in=<input tokens, cached included> tokens_out=<output tokens> paid_by=\"<Claude plan, Duet credit or API>\" minutes=<minutes this review took> started=\"<YYYY-MM-DD HH:MM> UTC\"" (started = when this review began, in UTC; it measures how long the round waited for its review), with the best numbers your session shows (write ~ before an estimate). scripts/costs.py puts it in COSTS.csv.$triage
+   COST LOG (the owner's rule, 17 December 2026): just before the VERDICT line, write one line "Run usage: model=<your model id> tokens_in=<input tokens, cached included> tokens_out=<output tokens> paid_by=\"<Claude plan, Duet credit or API>\" minutes=<minutes this review took> started=\"<YYYY-MM-DD HH:MM> UTC\"" (started = when this review began, in UTC; it measures how long the round waited for its review), with the best numbers your session shows (write ~ before an estimate). scripts/costs.py puts it in COSTS.csv.$reading$triage
 4. This is a Linux cloud machine and the project is for Windows. You may install what the checks need here. If a check cannot run here, or only fails because this is Linux, say exactly that and use VERDICT: NOT TESTED as your role file describes. Do not ask the worker to change correct code because of it.
    - Use the runtime version the project asks for (for example "engines" in package.json). Install it here if this machine has another one.
    - Chromium is already installed; do not download browsers. If browser tests are fixed to Microsoft Edge, run the same tests with the installed Chromium through a temporary config file that changes only the browser. Keep that file out of the commit, and say in the review that Chromium was used. That counts as running the check.

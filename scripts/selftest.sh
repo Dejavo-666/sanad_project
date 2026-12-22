@@ -22,7 +22,7 @@ log="$D/log $(basename "$PWD").txt"; grep -q MODE-PLAIN $P && log="$D/log with s
 grep -q 'REVIEW OF YOUR EARLIER WORK' $P && echo fixed > $D/fixed.txt
 echo "did it" > .handoff/REPORT.md; echo "| 1 | x |" > .handoff/LOGBOOK.md
 M
-sed -i 's/^WORKER=.*/WORKER="mock"/; s/^MAX_REVIEWS=.*/MAX_REVIEWS="2"/' workflow.conf
+sed -i 's/^WORKER=.*/WORKER="mock"/; s/^MAX_REVIEWS=.*/MAX_REVIEWS="2"/; s/^MERGE_GATE=.*/MERGE_GATE="no"/' workflow.conf   # the merge by script has its own test
 git add -A; git commit -qm cfg
 W="bash scripts/wf.sh"; pass=0; fail=0
 ok()  { if eval "$2" >/dev/null 2>"$T/err"; then pass=$((pass+1)); echo "ok    $1"; else fail=$((fail+1)); echo "FAIL  $1"; cat "$T/err"; fi; }
@@ -136,6 +136,7 @@ rm projects/demo/tasks/11-k/round-1/TESTER-GUARD.md
 ok "no tester fix: no guard check wording" '! bash scripts/cloud-review.sh send demo 11-k | grep -q "GUARD CHECK"'
 # The owner's rule of 20 December 2026: the review of an app task fixes its own findings; OLD-REVIEW-FLOW keeps the old flow.
 ok "app task: the reviewer is told to fix its own findings and run the full checks once" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "^5\. REVIEWER FIXES ITS OWN FINDINGS" <<< "$out" && grep -q "fix what you find yourself" <<< "$out" && grep -q "run the FULL checks once" <<< "$out" && ! grep -q "use VERDICT: CHANGES REQUIRED and turn each" <<< "$out"'
+ok "small reads: the review gets its reading list and the diff to read" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "^   READ LEAN" <<< "$out" && grep -qE "every changed line, .*git diff [0-9a-f]{7,} HEAD" <<< "$out" && grep -qE "The work \([1-9][0-9]* files\)" <<< "$out"'
 touch projects/demo/tasks/11-k/OLD-REVIEW-FLOW
 ok "app task with OLD-REVIEW-FLOW: the review still hands larger problems to the fixer" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "use VERDICT: CHANGES REQUIRED and turn each" <<< "$out" && ! grep -q "REVIEWER FIXES ITS OWN" <<< "$out"'
 rm projects/demo/tasks/11-k/OLD-REVIEW-FLOW
@@ -336,7 +337,7 @@ printf 'Reviewer fix commit: %s\n\nRun usage: model=claude-opus-5-5 tokens_in=9 
 ok "own larger fix: becomes round 2 by the reviewer, waiting for a review" '$W verdict demo 12-l; grep -q "STATUS=\"review\"" projects/demo/tasks/12-l/state && grep -q "^ROUND=2" projects/demo/tasks/12-l/state && test -f projects/demo/tasks/12-l/round-2/BY-REVIEWER'
 ok "own larger fix: logged as the review's own fix, with its commit message for the lean re-review" 'r=projects/demo/tasks/12-l/round-2; grep -q "the review'"'"'s own fix" $r/RUN.log && ! grep -q "^Run usage" $r/RUN.log && grep -q "^## Fix commit message" $r/REPORT.md && grep -q "npm run check: passed" $r/REPORT.md'
 git init -q --bare "$T/.wt/remote2.git" && git remote add origin "$T/.wt/remote2.git"   # send uploads; main's remote is gone by now
-ok "own larger fix: the next review is a lean re-review of the fix" 'out="$(bash scripts/cloud-review.sh send demo 12-l)"; grep -q "LEAN RE-REVIEW" <<< "$out" && grep -q "git diff $(git rev-parse --short "$fx^") HEAD" <<< "$out" && ! grep -q "REVIEWER FIXES ITS OWN" <<< "$out"'
+ok "own larger fix: the next review is a lean re-review of the fix" 'out="$(bash scripts/cloud-review.sh send demo 12-l)"; grep -q "LEAN RE-REVIEW" <<< "$out" && grep -q "git diff $(git rev-parse --short "$fx^") HEAD" <<< "$out" && ! grep -q "REVIEWER FIXES ITS OWN" <<< "$out" && ! grep -q "READ LEAN" <<< "$out"'
 git remote remove origin
 ok "own larger fix: the cost log shows it with no tokens of its own" 'python3 scripts/costs.py projects/demo >/dev/null && grep "^12-l,2," projects/demo/COSTS.csv | grep -q "Opus reviewer'"'"'s own fix"'
 
@@ -391,6 +392,59 @@ ok "agent lesson tester: a commit tested with a verdict is not tested again, wha
 ok "lesson review: scripts/lesson-review.test.sh passes" 'bash scripts/lesson-review.test.sh > "$T/lrv.out" 2>&1 || { cat "$T/lrv.out" >&2; false; }'
 # The stall alert (owner, 22 December 2026): speaks up once per stall, restarts a quiet opener, silent when healthy.
 ok "stall watch: scripts/stall-watch.test.py passes" 'python3 scripts/stall-watch.test.py > "$T/sw.out" 2>&1 || { cat "$T/sw.out" >&2; false; }'
+# One conversation per job, starting from a short handoff note (owner, 22 December 2026). Its own throwaway project,
+# without the change log's GitHub: the lock is a commit here.
+O="$W orchestrator hand"
+$W new hand >/dev/null; $W task hand 01-x >/dev/null; $W task hand 02-y >/dev/null; git add -A; git commit -qm hand
+no "one job: take without --job refused" '$O take --name S1'
+ok "one job: take names the job and prints the steps" '$O take --name S1 --job 01-x > "$T/o1" && grep -q "one job: 01-x" "$T/o1" && grep -qx "JOB=01-x" projects/hand/ORCHESTRATOR.lock && grep -q "S1 since .*, for 01-x" projects/hand/STATUS.md'
+no "one job: another session is refused while it is held" '$O take --name S2 --job 02-y'
+no "one job: the same conversation cannot take a second job" '$O take --name S1 --job 02-y'
+ok "one job: beat keeps the job and stays quiet while it runs" '$O beat --name S1 > "$T/o2" && grep -qx "JOB=01-x" projects/hand/ORCHESTRATOR.lock && ! grep -q "Hand over" "$T/o2"'
+no "one job: no release without a handoff note" '$O release --name S1'
+head -c 9000 /dev/zero | tr "\0" x > projects/hand/HANDOFF.md; git add -A; git commit -qm long
+no "one job: no release with a handoff note that is too long" '$O release --name S1'
+echo short > projects/hand/HANDOFF.md
+no "one job: no release with an unsaved handoff note" '$O release --name S1'
+GIT_COMMITTER_DATE="2020-01-01T00:00:00Z" git commit -qam old
+no "one job: no release with a handoff note from before this session" '$O release --name S1'
+echo current > projects/hand/HANDOFF.md; git commit -qam current
+echo 'STATUS="approved"' > projects/hand/tasks/01-x/state; git add -A; git commit -qm approved
+ok "one job: beat says to hand over once the job is approved" '$O beat --name S1 > "$T/o4"; grep -q "Hand over now" "$T/o4"'
+ok "one job: release prints the next conversation's message" '$O release --name S1 --next 02-y > "$T/o3" && grep -q "Run 02-y" "$T/o3" && grep -q -- "--job 02-y" "$T/o3" && test ! -f projects/hand/ORCHESTRATOR.lock'
+no "one job: an approved job cannot be taken again" '$O take --name S3 --job 01-x'
+printf "NAME=Old\nSINCE=2026-01-01 00:00\nBEAT=%s\n" "$(date -u "+%Y-%m-%d %H:%M")" > projects/hand/ORCHESTRATOR.lock; rm projects/hand/HANDOFF.md; git add -A; git commit -qm oldlock
+ok "one job: a lock from before the rule still beats and releases, with a note" '$O beat --name Old && ! grep -q JOB= projects/hand/ORCHESTRATOR.lock && $O release --name Old > "$T/o5"; grep -q "Note for the next" "$T/o5" && test ! -f projects/hand/ORCHESTRATOR.lock'
+# Small reads (owner, 22 December 2026).
+ok "small reads: take lists what to read, with sizes" 'grep -q "^## Now" "$T/o1" && grep -q "01-x/BRIEF.md ([0-9]* KB)" "$T/o1" && grep -q "Search, never read whole" "$T/o1"'
+ok "small reads: CLAUDE.md, loaded at every step, stays under 8,000 bytes" 'test "$(wc -c < "$SRC/CLAUDE.md")" -le 8000'
+Q="bash scripts/quiet.sh"; export QUIET_DIR="$T/quiet"
+ok "quiet: a passing command shows its end and keeps the whole log" '$Q long seq 1 5000 > "$T/q1" && [ "$(wc -l < "$T/q1")" -le 12 ] && grep -qx 5000 "$T/q1" && [ "$(cat "$T"/quiet/long-*.log | wc -l)" = 5000 ]'
+ok "quiet: a failing command shows its failures and keeps its exit code" '$Q bad bash -c "echo \"FAIL tests/a.test.ts > adds\"; seq 1 5000; exit 3" > "$T/q2"; [ $? = 3 ] && grep -q "FAIL tests/a.test.ts > adds" "$T/q2" && [ "$(wc -l < "$T/q2")" -le 40 ]'
+no "quiet: a name without a command is refused" '$Q only'
+unset QUIET_DIR
+# The cost log, split by what the usage was for (owner, 22 December 2026).
+M="$W cost hand meter"
+ok "cost meter: the first reading logs all of it, the next only the difference" '$M "chat 1" 02-y "task start" 10 1000 200 50 1.50 "started" && $M "chat 1" 02-y review 10 4000 300 90 2.25 "reviewed" && grep -q "^02-y,0,,task start,claude-opus-5-6,.*,,1210,50,1000,,Claude plan,1.50," projects/hand/CLAUDE-RUNS.csv && grep -q "^02-y,0,,review,.*,,3100,40,3000,,Claude plan,0.75," projects/hand/CLAUDE-RUNS.csv'
+ok "cost meter: a baseline logs nothing" '$M "chat 2" 02-y review 10 4000 300 90 2.25 "earlier" --baseline && [ "$(grep -c "" projects/hand/CLAUDE-RUNS.csv)" = 3 ] && $M "chat 2" 02-y fixes 10 4000 300 91 2.26 "one fix" && grep -q ",fixes,.*,0.01," projects/hand/CLAUDE-RUNS.csv'
+no "cost meter: an unknown activity is refused" '$M "chat 1" 02-y chatting 10 9000 300 90 3 "x"'
+no "cost meter: totals that went down are refused" '$M "chat 1" 02-y review 10 10 10 10 1 "x"'
+ok "cost log: usage is split by activity" 'grep -q "^| Claude | task start | 1 | 0 | 1,210 | 1,000 | 50 | 1.50 | 66% |" projects/hand/COSTS.md && head -1 projects/hand/COSTS.csv | grep -q ",activity$"'
+ok "one job: sanad's own handoff note is within its limit" 'test "$(wc -c < "$SRC/projects/sanad/HANDOFF.md")" -le "$(sed -n "s/^HANDOFF_MAX_BYTES=\"\([0-9]*\)\".*/\1/p" workflow.conf)"'
+# The log of small updates made without asking (owner, 22 December 2026), in its own throwaway repository.
+U="$T/updates"; mkdir -p "$U/projects/p/product"; git init -q -b main "$U"
+upd() { python3 -I "$SRC/scripts/updates-log.py" projects/p o/r; }
+uc() { git add -A; GIT_AUTHOR_NAME="$1" git commit -qm "$2"; }
+( cd "$U" && echo 1 > projects/p/NOTE.md && uc sanad-bot "[p] note one
+
+What: The first note was corrected.
+Why: It was out of date.
+
+Co-Authored-By: X <x@x>" && echo 2 > projects/p/product/a.ts && uc sanad-bot "[p] app code" && echo 3 > projects/p/STATUS.md && uc sanad-bot "[p] orchestrator: beat by S" && echo 4 > projects/p/COSTS.md && uc "Agent Workflow" "[p] round 1: started" && upd ) > "$T/u1" 2>&1
+ok "updates log: a note is listed with what, why and link; app code and scripted commits are not" '[ "$(grep -c "^- " "$U/projects/p/UPDATES.md")" = 1 ] && grep -qE "\(Notes\): The first note was corrected\. \*\*Why:\*\* It was out of date\. \[See the change\]\(https://github.com/o/r/commit/[0-9a-f]{40}\)$" "$U/projects/p/UPDATES.md"'
+( cd "$U" && sed -i "s/It was out of date/Corrected by hand/" projects/p/UPDATES.md && uc "Agent Workflow" "log" && echo x > projects/p/CLAUDE-RUNS.csv && uc sanad-bot "[p] cost log: one row" && upd && upd ) > "$T/u2" 2>&1
+ok "updates log: newest first, nothing twice, earlier entries untouched" 'grep "^- " "$U/projects/p/UPDATES.md" | sed -n 1p | grep -q "(Cost log): Cost log: one row\." && grep -q "Corrected by hand" "$U/projects/p/UPDATES.md" && [ "$(grep -c "^- " "$U/projects/p/UPDATES.md")" = 2 ]'
+ok "merge by script: approvals, forged approvals, clashes and the next task's start" 'bash "$SRC/scripts/merge-gate.test.sh" > "$T/mg.out" 2>&1 || { grep -A6 "^FAIL" "$T/mg.out" >&2; false; }'
 # Every bash step of every workflow parses (a stray quote once stopped a step halfway on GitHub, 20 December 2026).
 ok "workflows: every bash step has valid shell syntax" 'python3 -I scripts/check-workflow-scripts.py . > "$T/wfs.out" 2>&1 || { cat "$T/wfs.out" >&2; false; }'
 

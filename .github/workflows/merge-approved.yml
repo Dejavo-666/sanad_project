@@ -1,0 +1,176 @@
+# Merges approved work by itself (the owner's "yes, do that", 22 December 2026): app tasks whose review said APPROVED
+# and lesson sets that the review handed over with "wf.sh approve-lessons". No model runs here.
+#   pick    checks the approval, combines the work with main and uploads the combination (runs only main's scripts)
+#   checks  runs every product check on the combination, browser tests included: no secrets, no write access
+#   finish  merges it if they passed and the product is exactly what was checked, and records it in STATUS.md
+# Who can start a merge: this starts only by workflow_dispatch, which needs write access, and reads approvals only from
+# this repository's cloud/ branches. The lesson agent's fork can do neither. Details: scripts/merge-gate.sh.
+# A merge posts nothing; one that stops is posted on the review queue. By hand: Actions > Merge approved work >
+# Run workflow; "again" names a task whose merge had stopped.
+name: Merge approved work
+run-name: Merge approved work ${{ inputs.again }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project
+        default: sanad
+      again:
+        description: Task to try again after its merge stopped
+        default: ''
+
+# One at a time, never cancelled midway. A waiting run may be replaced by a newer one: each looks for all waiting work.
+concurrency:
+  group: merge-approved
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  pick:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write       # the combination's branch; the task's records
+      actions: write        # start Records when a merge has to be prepared again
+      statuses: write       # the mark "Merge after approval" on a lesson set's approved commit
+      pull-requests: write  # read the lesson pull request; comment on the review queue
+      issues: write
+    outputs:
+      found: ${{ steps.pick.outputs.found }}
+      kind: ${{ steps.pick.outputs.kind }}
+      task: ${{ steps.pick.outputs.task }}
+      work: ${{ steps.pick.outputs.work }}
+      sha: ${{ steps.pick.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Find approved work and combine it with main
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AGENT_ACCOUNT: ${{ vars.AGENT_ACCOUNT || 'sanad-agents' }}
+          IN_PROJECT: ${{ inputs.project }}
+          IN_AGAIN: ${{ inputs.again }}
+        run: |
+          git config user.name "Agent Workflow"; git config user.email "agent-workflow@localhost"
+          bash scripts/wf.sh merge-pick "$IN_PROJECT" ${IN_AGAIN:+"$IN_AGAIN"}
+
+  checks:
+    needs: pick
+    if: needs.pick.outputs.found == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: wt
+          ref: ${{ needs.pick.outputs.sha }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Take the workflow's scripts from main
+        env:
+          IN_PROJECT: ${{ inputs.project }}
+        run: |
+          [[ "$IN_PROJECT" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || { echo "Bad project name"; exit 1; }
+          git -C wt fetch -q origin main
+          mkdir -p "$RUNNER_TEMP/tools"
+          git -C wt archive origin/main scripts templates workflow.conf | tar -x -C "$RUNNER_TEMP/tools"
+          v="$(node -p "(require('./wt/projects/$IN_PROJECT/product/package.json').engines||{}).node||''" 2>/dev/null | grep -oE '[0-9]+' | head -n 1)"
+          echo "NODE_MAJOR=${v:-24}" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_MAJOR }}
+      - name: Run the product's checks
+        env:
+          WF_E2E: "1"
+          WF_TASK: ${{ needs.pick.outputs.task }}
+          IN_PROJECT: ${{ inputs.project }}
+        run: |
+          product="projects/$IN_PROJECT/product"; tools="$RUNNER_TEMP/tools/scripts/wf.sh"
+          bash "$tools" habits-baseline "$GITHUB_WORKSPACE/wt" "$product" "$RUNNER_TEMP/habits-baseline.txt" "$RUNNER_TEMP/main-product" || true
+          [ ! -s "$RUNNER_TEMP/habits-baseline.txt" ] || export WF_HABITS_BASELINE="$RUNNER_TEMP/habits-baseline.txt"
+          [ ! -d "$RUNNER_TEMP/main-product" ] || export WF_MAIN_PRODUCT="$RUNNER_TEMP/main-product"
+          bash "$tools" ci-checks "$GITHUB_WORKSPACE/wt/$product" "$GITHUB_WORKSPACE/checks" 1 || true
+          [ -f checks/PRECHECK.md ] || { echo "The checks wrote no PRECHECK.md."; exit 1; }
+          cat checks/PRECHECK.md >> "$GITHUB_STEP_SUMMARY"
+          cat checks/PRECHECK.md
+          [ "$(grep '^RESULT: ' checks/PRECHECK.md | tail -n 1)" = "RESULT: PASSED" ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: merge-checks
+          path: checks/PRECHECK.md
+          if-no-files-found: ignore
+          retention-days: 7
+
+  finish:
+    needs: [pick, checks]
+    if: always() && needs.pick.outputs.found == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: write
+      statuses: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        continue-on-error: true  # no file when the checks did not finish; the script then says so
+        with:
+          name: merge-checks
+          path: ${{ runner.temp }}/checks
+      - name: Merge it, or say why not
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AGENT_ACCOUNT: ${{ vars.AGENT_ACCOUNT || 'sanad-agents' }}
+          IN_PROJECT: ${{ inputs.project }}
+          KIND: ${{ needs.pick.outputs.kind }}
+          TASK: ${{ needs.pick.outputs.task }}
+          WORK: ${{ needs.pick.outputs.work }}
+          SHA: ${{ needs.pick.outputs.sha }}
+          RESULT: ${{ needs.checks.result }}
+        run: |
+          git config user.name "Agent Workflow"; git config user.email "agent-workflow@localhost"
+          bash scripts/wf.sh merge-finish "$IN_PROJECT" "$KIND" "$TASK" "$WORK" "$SHA" "$RESULT" "$RUNNER_TEMP/checks/PRECHECK.md"
+
+  # Looks for more approved work after each merge. If a step above broke, it says so instead and starts nothing.
+  next:
+    needs: [pick, finish]
+    if: always() && github.ref == 'refs/heads/main' && (needs.pick.outputs.found == 'yes' || needs.pick.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          IN_PROJECT: ${{ inputs.project }}
+          TASK: ${{ needs.pick.outputs.task }}
+          DONE: ${{ needs.finish.result }}
+        run: |
+          if [ "$DONE" = success ]; then
+            gh workflow run merge-approved.yml --repo "$GITHUB_REPOSITORY" --ref main -f project="$IN_PROJECT"
+          else
+            source workflow.conf
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$REVIEW_QUEUE_PR/comments" -f body="The merge of approved work ${TASK:+($TASK) }stopped with an error, so nothing more is merged until someone looks: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
