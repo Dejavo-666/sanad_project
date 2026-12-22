@@ -184,3 +184,6 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - Paste wax is a surface finish, not a penetrating oil; name each finish's own cleanup solvent (alcohol for shellac). [41]
 - A safety line that says "test on scrap" must match the exercise; never send learners to test on furniture. [41]
 - Concealed hinges have three adjustments, not always three screws on the arm; do not count screws a model may not have. [41]
+- Do not say every bonded wheel has an expiry date; many resin-bonded wheels do, vitrified ones usually do not. [43]
+- Count the items before writing "five parts" or "three checks"; the agent's numbers were wrong three times. [43]
+- In gas or electrical practicals, avoid Arabic action verbs (سحب, فك, وصل) near gas words even inside part names. [43]
