@@ -154,7 +154,9 @@ export function createHiddenSpaceReader(
       }
       // "There's" + mark + "gas": the "s" ends the word before the mark.
       const [first = '', ...rest] = pieces;
-      if (/['’]/.test(text[offset - 1] ?? '') && AFTER_APOSTROPHE.includes(first)) {
+      // A quote mark that opens a word ("'smoke'") has no letter before it.
+      const before = text.slice(Math.max(0, offset - 2), offset);
+      if (/[\p{L}\p{Cf}]['’]$/u.test(before) && AFTER_APOSTROPHE.includes(first)) {
         return `${first} ${readPieces(rest)}`;
       }
       return readPieces(pieces);

@@ -70,6 +70,7 @@ describe.each(MARKS)('emergency wording with a %s', (_name, mark) => {
       ['gasSmell', 'I just|smelled gas'],
       ['gasSmell', 'ok|gas|leak'],
       ['gasSmell', '2|gas|leaks'],
+      ['gasSmell', 'any|gas odour near a boiler means danger'],
       ['fire', 'صار|حريق في المطبخ'],
       ['fire', 'يوجد|حريق في البيت'],
       ['fire', 'بيتي|حريق'],
@@ -79,6 +80,11 @@ describe.each(MARKS)('emergency wording with a %s', (_name, mark) => {
       return !detectEmergencyActions(text.replaceAll('|', mark)).includes(key);
     });
     expect(missed).toEqual([]);
+  });
+
+  it('is seen inside a word that follows an opening quote mark', () => {
+    expect(detectEmergencyActions(`He said 's${mark}moke coming from the wall'`)).toContain('fire');
+    expect(detectEmergencyActions(`She wrote 's${mark}mell of gas'`)).toContain('gasSmell');
   });
 
   it('gives no false alarm when it breaks a longer word', () => {
