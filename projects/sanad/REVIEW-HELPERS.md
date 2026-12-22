@@ -50,10 +50,19 @@ REVIEW.md or a fix commit still counts; do not log the same run twice.
 
 **In the project (owner, 22 Dec 2026, from task 28 on):** one fresh conversation runs one app task from start to merge and
 then hands over (CLAUDE.md, "One fresh conversation per job"). It starts the task, ends its turn while GitHub works,
-starts one fresh review helper when the review queue says the review is due (the brief below), and after the merge
-updates HANDOFF.md, logs its usage under the task and releases the lock. It follows only the review queue
-and sets itself no reminders. **What may wake it:** a review or fix that is due, a failure or a stall, an approval (then
-it hands over). A "lesson tester finished" note is for a lesson review conversation: pass it on to the coordinator in one
+starts one fresh review helper when the review queue says the review is due (the brief below). When the last review says
+APPROVED it updates HANDOFF.md, logs its usage under the task and releases the lock, without waiting for the merge: a
+script runs the full checks on the work combined with main (about 40 minutes) and merges it. It follows only the review
+queue and sets itself no reminders. **What may wake it:** a review or fix that is due, a failure or a stall. Approvals and
+merges are not posted (owner, 22 Dec 2026); STATUS.md has them. A merge that stops is posted as "Fix due" or "NOT
+merged", and whoever follows the queue then starts one fix helper for it, also for the task before theirs. When no
+conversation comes next, the last one keeps following the queue, so that a problem is not missed.
+
+**Preparing the next app task** is the first step of its own conversation, while the checks of the task before may still
+run: compare its brief with the newest code (the approved work is on the branch `task/sanad/<task before>` until it is
+merged), add SENIOR-TESTER, then `bash scripts/wf.sh ready sanad <task> --after <task before> --owner "<their words,
+date>"`. It then starts by itself. Anything only the owner can start (Antigravity) is told to them in that conversation's
+first report; the agent itself refuses to begin before the task it depends on is merged. A "lesson tester finished" note is for a lesson review conversation: pass it on to the coordinator in one
 message and end the turn. The rest of this section, which has a starter
 and a review starter routine, is for when the owner's main chat runs the tasks; the review helper's brief is the same.
 
@@ -97,7 +106,7 @@ one-line helper which model id it runs on. If it is not `claude-opus-5-6`, tell 
    - Do not subscribe to pull request activity and do not watch the review queue.
    - To wait for a GitHub run, use one blocking command per step of up to 10 minutes (a loop with sleep inside one
      command), never many short polls, and never a gap of an hour or more between steps.
-   - When the round is merged (or CHANGES REQUIRED is written for the next fresh helper), write the Run usage line,
+   - When the review is pushed (or CHANGES REQUIRED is written for the next fresh helper), write the Run usage line,
      update HANDOFF.md, send the report, and end. Do not stay to watch anything.
 
 ## 2. Lesson sets: the lean full review
@@ -127,7 +136,12 @@ is how: one review pack instead of one file at a time, and one change list inste
    and run it again. Every fix lands in the lesson's own file, with its formatting kept; the pack and the change list
    are never committed.
 6. Practicals and syllabus changes are small: edit them directly. Then run the checks in one step (the lesson checker
-   and the tests as before), fix what fails, commit, and merge as before.
+   and the tests as before), fix what fails, and commit. Then write `tasks/<task>/round-1/REVIEW.md` (ending with the Run
+   usage line and `VERDICT: APPROVED`; new mistakes under "## New mistakes to avoid"), commit it on the same branch and
+   run `bash scripts/wf.sh approve-lessons sanad <task>`. GitHub combines it with main (the usual clashes in
+   AGENT-RUNS.md and practicals.json included), runs the full checks with every browser test, merges it and updates the
+   records and STATUS.md. Do not start the browser tests yourself, do not touch HANDOFF.md, MISTAKES-TO-AVOID.md or the
+   `state` file on that branch (the script refuses them), and do not wait. If it stops, the review queue says why.
 7. No parallel Opus helpers for reading (they cost about half again as much on set 38). Aim for under 50 steps.
 8. Add `started=<UTC>` to the Run usage line, as for every Opus review.
 9. If a product test fails only because the new lessons exist, the test is wrong, not the lessons (owner, 22 Dec 2026).

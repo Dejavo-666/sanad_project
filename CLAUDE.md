@@ -18,8 +18,8 @@ Every step of a conversation sends everything it has read again, so what you rea
 - Read what the job needs and nothing else. Look at a file's size first; over about 15 KB, search it (`grep -n`) and read the part you need. Do not read a file twice, and do not read what a helper will read for you.
 - Never read whole: `HANDOFF-HISTORY.md`, `COSTS.md`, `USAGE.md`, `PLAN.md`, `CHANGES.md`, `PROMPT.md`, `RUN.log`, build and test logs.
 - Run builds, tests and other long commands through `bash scripts/quiet.sh <name> <command>`: it keeps the full log in a file and shows the result and the errors.
-- Nobody watches a running build: end your turn. Scripts watch it, and the review queue (`REVIEW_QUEUE_PR`) wakes you.
-- When the job is done: update `HANDOFF.md` (the present only; finished things go to the top of `HANDOFF-HISTORY.md`), log the usage (`wf.sh cost <project> meter`), run `release --next <task>`, pass on the message it prints (in a claude.ai project: to the coordinator) and stop. Other requests get their own conversation. If the history was summarised before the job is done, hand over the same way with the same task.
+- Nobody watches a running build: end your turn. Scripts watch it, and the review queue (`REVIEW_QUEUE_PR`) wakes you, only for a review or fix that is due or a problem. Approvals and merges are not posted: `STATUS.md` has them with their time.
+- The job is done when the last review says APPROVED: a script merges it. Do not wait for the merge. Update `HANDOFF.md` (the present only; finished things go to the top of `HANDOFF-HISTORY.md`), log the usage (`wf.sh cost <project> meter`), run `release --next <task>`, pass on the message it prints (in a claude.ai project: to the coordinator) and stop. Other requests get their own conversation. If the history was summarised before the job is done, hand over the same way with the same task.
 
 ## Steps for a project
 1. **Understand.** Ask only the questions whose answers change the plan.
@@ -39,7 +39,9 @@ Every step of a conversation sends everything it has read again, so what you rea
 - **The review** (one fresh helper, model and effort from `workflow.conf`) fixes everything it finds, runs the full checks once, browser tests included, and approves. A larger fix becomes a new round with a lean re-review by another fresh helper. After `MAX_FIXES` Opus fixes the user decides ("OWNER DECIDES").
 - **Lessons and content** come from the remote Gemini agent as pull requests: tester, checks, then one Opus review that reads every lesson in English and Arabic, fixes and approves.
 - **Helper briefs, signal lines, reading rules and the cost log:** `projects/sanad/REVIEW-HELPERS.md` (section 1 app tasks, section 2 lessons).
-- **Records** run on GitHub (`records.yml`): it collects rounds, asks for reviews, acts on verdicts. By hand only when that fails: `wf.sh collect`, `verdict`, `reviewer-fix`.
+- **Records** run on GitHub (`records.yml`): it collects rounds, asks for reviews, acts on verdicts.
+- **Merging and starting are scripts** (`merge-approved.yml`, `scripts/merge-gate.sh`): approved work merges by itself once the full checks pass on it combined with main; lesson reviews hand over with `wf.sh approve-lessons`. An app task starts by itself after `wf.sh ready`, which needs its brief compared with the newest code and the user's approval in their own words.
+- By hand only when that fails: `wf.sh collect`, `verdict`, `reviewer-fix`.
 - Every fix covers every place the problem appears, and never weakens a test, a check or a safety rule. `KNOWN-FAILURES.md` lists failures that do not count; `MISTAKES-TO-AVOID.md` grows from the reviews.
 - `NOT TESTED` is never an approval: get the missing checks run, or ask the user. For sign-in or usage-limit problems tell the user; do not keep retrying.
 - Pass the "Usage:" line of each round on to the user in the round report.

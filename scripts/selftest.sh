@@ -22,7 +22,7 @@ log="$D/log $(basename "$PWD").txt"; grep -q MODE-PLAIN $P && log="$D/log with s
 grep -q 'REVIEW OF YOUR EARLIER WORK' $P && echo fixed > $D/fixed.txt
 echo "did it" > .handoff/REPORT.md; echo "| 1 | x |" > .handoff/LOGBOOK.md
 M
-sed -i 's/^WORKER=.*/WORKER="mock"/; s/^MAX_REVIEWS=.*/MAX_REVIEWS="2"/' workflow.conf
+sed -i 's/^WORKER=.*/WORKER="mock"/; s/^MAX_REVIEWS=.*/MAX_REVIEWS="2"/; s/^MERGE_GATE=.*/MERGE_GATE="no"/' workflow.conf   # the merge by script has its own test
 git add -A; git commit -qm cfg
 W="bash scripts/wf.sh"; pass=0; fail=0
 ok()  { if eval "$2" >/dev/null 2>"$T/err"; then pass=$((pass+1)); echo "ok    $1"; else fail=$((fail+1)); echo "FAIL  $1"; cat "$T/err"; fi; }
@@ -444,6 +444,7 @@ Co-Authored-By: X <x@x>" && echo 2 > projects/p/product/a.ts && uc sanad-bot "[p
 ok "updates log: a note is listed with what, why and link; app code and scripted commits are not" '[ "$(grep -c "^- " "$U/projects/p/UPDATES.md")" = 1 ] && grep -qE "\(Notes\): The first note was corrected\. \*\*Why:\*\* It was out of date\. \[See the change\]\(https://github.com/o/r/commit/[0-9a-f]{40}\)$" "$U/projects/p/UPDATES.md"'
 ( cd "$U" && sed -i "s/It was out of date/Corrected by hand/" projects/p/UPDATES.md && uc "Agent Workflow" "log" && echo x > projects/p/CLAUDE-RUNS.csv && uc sanad-bot "[p] cost log: one row" && upd && upd ) > "$T/u2" 2>&1
 ok "updates log: newest first, nothing twice, earlier entries untouched" 'grep "^- " "$U/projects/p/UPDATES.md" | sed -n 1p | grep -q "(Cost log): Cost log: one row\." && grep -q "Corrected by hand" "$U/projects/p/UPDATES.md" && [ "$(grep -c "^- " "$U/projects/p/UPDATES.md")" = 2 ]'
+ok "merge by script: approvals, forged approvals, clashes and the next task's start" 'bash "$SRC/scripts/merge-gate.test.sh" > "$T/mg.out" 2>&1 || { grep -A6 "^FAIL" "$T/mg.out" >&2; false; }'
 # Every bash step of every workflow parses (a stray quote once stopped a step halfway on GitHub, 20 December 2026).
 ok "workflows: every bash step has valid shell syntax" 'python3 -I scripts/check-workflow-scripts.py . > "$T/wfs.out" 2>&1 || { cat "$T/wfs.out" >&2; false; }'
 

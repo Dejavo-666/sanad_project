@@ -4,7 +4,7 @@ What a fresh conversation needs to go on, and nothing else (limit 8,000 bytes, c
 release`). Replace what changed; move finished things to [HANDOFF-HISTORY.md](HANDOFF-HISTORY.md) (search it, do not read
 it whole). What is running, what is approved and who holds the lock: [STATUS.md](STATUS.md), "Now". Rules: `CLAUDE.md` (full text, to search: `docs/WORKFLOW-RULES.md`).
 
-Last updated: 2026-12-22 12:55 UTC by "Cut Claude usage per Sanad task".
+Last updated: 2026-12-22 12:55 UTC by "Automate Sanad merges and task starts".
 
 ## Now
 - **27-studio-plans** round 1 is building on GitHub, run by the conversation "Build Sanad phase 3 tasks". Its text comes
@@ -14,10 +14,12 @@ Last updated: 2026-12-22 12:55 UTC by "Cut Claude usage per Sanad task".
   gas smell emergencies"; it goes to main by itself.
 
 ## Next
-1. **28-hardening**, in a fresh conversation, after 27 is merged. Approved by the owner (21 Dec: "Okay, start them", one
-   at a time). Before starting it: compare section 14 of its BRIEF.md with main, and add its SENIOR-TESTER file (as in
-   27). Its content lane writes only the user guides and must not start before 27 is merged; then give the owner this
-   prompt for Antigravity: `Read .agents/REMOTE-AGENT.md in the sanad_project repository and follow it exactly. Lane:
+1. **28-hardening**, in a fresh conversation, once 27's last review says APPROVED. Approved by the owner (21 Dec: "Okay,
+   start them", one at a time). First compare section 14 of its BRIEF.md with 27's code and add its SENIOR-TESTER file (as
+   in 27), then `wf.sh ready sanad 28-hardening --after 27-studio-plans --owner "Okay, start them (21 Dec)"`: it starts by
+   itself when 27 is merged. Its content lane writes only the user guides and must not start before 27 is merged (the
+   agent checks that itself and stops if it is too early); give the owner this prompt for Antigravity: `Read
+   .agents/REMOTE-AGENT.md in the sanad_project repository and follow it exactly. Lane:
    content. Task: 28-hardening.` `start-sanad.cmd` needs a try on the owner's PC after 28.
 2. Lessons: the Antigravity agent writes them, at most 2 open pull requests; STATUS.md lists the free sets. Each finished
    set gets its own conversation for the review (REVIEW-HELPERS.md, section 2).
@@ -41,6 +43,9 @@ Last updated: 2026-12-22 12:55 UTC by "Cut Claude usage per Sanad task".
 - **Watching is a script's job:** `stall-watch.yml` runs hourly, restarts a quiet pull request opener and posts on the
   queue when a build hangs or is lost. A finished agent branch with no pull request after 15 quiet minutes: Actions >
   Agent PR opener > Run workflow.
+- **Merging:** approved work merges by itself after the full checks passed on it combined with main (about 40 minutes).
+  STATUS.md shows it with its time; the queue hears of it only when it stops. Lesson reviews end with `wf.sh
+  approve-lessons`. Details: docs/WORKFLOW-RULES.md, "Merging and starting by script". 27 still gets its approval post.
 - **Review:** one fresh helper on Opus 5.6 (`claude-opus-5-6`), effort high, with the brief in REVIEW-HELPERS.md. It fixes
   what it finds; a larger fix gets a lean re-review by another fresh helper. At most 3 Opus fixes, then the owner decides.
 - **Cost log:** every Claude step gets a row (REVIEW-HELPERS.md). A conversation that ran one task logs its whole total
