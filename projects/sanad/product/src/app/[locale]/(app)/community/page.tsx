@@ -10,10 +10,12 @@ import { listTopCategories } from '@/modules/categories/service';
 import { ActivityList } from '@/modules/community/components/ActivityList';
 import { CommunityFeedControls } from '@/modules/community/components/CommunityFeedControls';
 import { PostCardList } from '@/modules/community/components/PostCard';
+import { NoticesBox } from '@/modules/moderation/components/NoticesBox';
 import {
   getActivityCount,
   getFeed,
   listActivity,
+  listUserNotices,
   markActivitySeen,
 } from '@/modules/community/service';
 import type { FeedTab } from '@/modules/community/types';
@@ -52,10 +54,10 @@ export default async function CommunityPage({
   const query = await searchParams;
 
   const requestedTab = first(query.tab);
-  const allowedTabs: FeedTab[] =
-    user.role === 'admin'
-      ? ['newest', 'following', 'pending', 'activity']
-      : ['newest', 'following', 'activity'];
+  const canReview = user.role === 'reviewer' || user.role === 'admin';
+  const allowedTabs: FeedTab[] = canReview
+    ? ['newest', 'following', 'pending', 'activity']
+    : ['newest', 'following', 'activity'];
   const tab: FeedTab = (allowedTabs as string[]).includes(requestedTab)
     ? (requestedTab as FeedTab)
     : 'newest';
@@ -65,15 +67,17 @@ export default async function CommunityPage({
   const cursor = first(query.cursor);
 
   const t = await getTranslations('community');
-  const [categories, activityCount] = await Promise.all([
+  const tModeration = await getTranslations('moderation');
+  const [categories, activityCount, notices] = await Promise.all([
     listTopCategories(),
     getActivityCount(user.id),
+    listUserNotices(user.id),
   ]);
 
   const tabLabels: Array<{ id: FeedTab; label: string }> = [
     { id: 'newest', label: t('feed.tabs.newest') },
     { id: 'following', label: t('feed.tabs.following') },
-    ...(user.role === 'admin'
+    ...(canReview
       ? [{ id: 'pending' as const, label: t('feed.tabs.pending') }]
       : []),
     { id: 'activity', label: t('feed.tabs.activity') },
@@ -112,15 +116,34 @@ export default async function CommunityPage({
 
   return (
     <div className="flex flex-col gap-6" data-testid="community-feed-page">
+      <NoticesBox initialNotices={notices} />
       <PageHeader
         eyebrow={t('feed.eyebrow')}
         title={t('feed.title')}
         description={t('feed.description')}
         action={
-          <LinkButton href="/community/new" variant="action">
-            <Plus aria-hidden="true" className="h-4 w-4" />
-            <span>{t('feed.newPost')}</span>
-          </LinkButton>
+          <div className="flex flex-wrap items-center gap-2">
+            <LinkButton href="/community/new" variant="action">
+              <Plus aria-hidden="true" className="h-4 w-4" />
+              <span>{t('feed.newPost')}</span>
+            </LinkButton>
+            <LinkButton
+              href="/community/rules"
+              variant="secondary"
+              data-testid="community-rules-link"
+            >
+              {tModeration('rules.linkLabel')}
+            </LinkButton>
+            {canReview ? (
+              <LinkButton
+                href="/moderation"
+                variant="secondary"
+                data-testid="moderation-queue-link"
+              >
+                {tModeration('queue.openQueue')}
+              </LinkButton>
+            ) : null}
+          </div>
         }
       />
 

@@ -11,9 +11,11 @@ export {
   createCommunityPostLikeRoute,
   createCommunityPostUnreactRoute,
   createCommunityPostPublishRoute,
+  createCommunityPostPatchRoute,
   createCommunityPostCommentsGetRoute,
   createCommunityPostCommentsPostRoute,
   createCommunityCommentDeleteRoute,
+  createCommunityCommentPatchRoute,
   createCommunityVideosPostRoute,
 } from './http-posts';
 export {

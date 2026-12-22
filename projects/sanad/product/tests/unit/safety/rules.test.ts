@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   evaluateRules,
   getEmergencyInfo,
+  normalizeSafetyText,
   riskLevelRank,
 } from '@/modules/safety/rules';
 import type { RiskLevel } from '@/modules/safety/types';
@@ -194,5 +195,40 @@ describe('safety fixed rules', () => {
         'Carbon monoxide',
       ]),
     );
+  });
+});
+
+describe('safety rules with hidden characters inside a word', () => {
+  // Each of these is invisible on screen; typed or pasted inside a word they
+  // must not hide the word from the safety rules.
+  const HIDDEN = [
+    ['word joiner', '\u2060'],
+    ['Arabic letter mark', '\u061c'],
+    ['soft hyphen', '\u00ad'],
+    ['zero-width space', '\u200b'],
+    ['left-to-right isolate', '\u2066'],
+    ['invisible separator', '\u2063'],
+    ['Mongolian vowel separator', '\u180e'],
+    ['variation selector', '\ufe0f'],
+    ['combining grapheme joiner', '\u034f'],
+  ] as const;
+
+  it.each(HIDDEN)('still sees "gas smell" with a %s inside "gas"', (_name, mark) => {
+    const text = `There is a g${mark}as smell near the cooker.`;
+    expect(normalizeSafetyText(text)).toBe('there is a gas smell near the cooker.');
+    const result = evaluateRules(text);
+    expect(result.level).toBe('professional_only');
+    expect(result.matchedRuleIds).toContain('gas_systems');
+  });
+
+  it.each(HIDDEN)('still sees "رائحة غاز" with a %s inside the Arabic word', (_name, mark) => {
+    const text = `في رائحة غ${mark}از قرب الطباخ`;
+    const result = evaluateRules(text);
+    expect(result.level).toBe('professional_only');
+    expect(result.matchedRuleIds).toContain('gas_systems');
+  });
+
+  it('keeps visible letters, digits and spaces', () => {
+    expect(normalizeSafetyText('Gas  valve ٢٥ mm')).toBe('gas valve 25 mm');
   });
 });

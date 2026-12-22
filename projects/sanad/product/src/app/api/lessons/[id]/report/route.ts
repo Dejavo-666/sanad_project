@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { AppError } from '@/lib/errors';
 import { reportLesson } from '@/modules/academy/service';
+import { afterReport } from '@/modules/moderation/service';
 import { apiRoute } from '@/server/http';
 
 const lessonReportSchema = z
@@ -20,6 +21,7 @@ export const POST = apiRoute(
       throw new AppError('bad_request', 400);
     }
     const report = await reportLesson(user.id, lessonId, body ?? {});
+    await afterReport('lesson', report.targetId, user.id);
     return NextResponse.json({ report }, { status: 201 });
   },
 );

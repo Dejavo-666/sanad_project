@@ -44,17 +44,24 @@ export function readPracticals(): PracticalFile {
   ) as PracticalFile;
 }
 
-export function readLocaleMessages(locale: 'en' | 'ar'): Record<string, unknown> {
+export function readLocaleMessages(
+  locale: 'en' | 'ar',
+  file = 'skills',
+): Record<string, unknown> {
   return JSON.parse(
     fs.readFileSync(
-      path.join(process.cwd(), 'messages', locale, 'skills.json'),
+      path.join(process.cwd(), 'messages', locale, `${file}.json`),
       'utf8',
     ),
   ) as Record<string, unknown>;
 }
 
-export function message(locale: 'en' | 'ar', keyPath: string): string {
-  let value: unknown = readLocaleMessages(locale);
+export function message(
+  locale: 'en' | 'ar',
+  keyPath: string,
+  file = 'skills',
+): string {
+  let value: unknown = readLocaleMessages(locale, file);
   for (const segment of keyPath.split('.')) {
     if (typeof value !== 'object' || value === null) return '';
     value = (value as Record<string, unknown>)[segment];

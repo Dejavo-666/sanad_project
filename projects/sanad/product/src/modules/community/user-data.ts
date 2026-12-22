@@ -13,6 +13,9 @@ import {
 import { registerUserData } from '@/modules/accounts/export-registry';
 import { deleteRateLimitKeys } from '@/server/rate-limit';
 import {
+  MODERATION_EDIT_RATE_LIMIT_KEY_PREFIX,
+} from '@/modules/moderation/types';
+import {
   COMMENT_RATE_LIMIT_KEY_PREFIX,
   POST_RATE_LIMIT_KEY_PREFIX,
 } from './types';
@@ -85,6 +88,8 @@ export async function exportCommunityUserData(
     posts: postRows.map((row) => ({
       ...row,
       share: row.share,
+      // Another person's account id is not part of this user's data.
+      verifiedBy: undefined,
       createdAt: row.createdAt.toISOString(),
       updatedAt: row.updatedAt.toISOString(),
       publishedAt: iso(row.publishedAt),
@@ -122,6 +127,7 @@ async function deleteCommunityUserFiles(
     [
       `${POST_RATE_LIMIT_KEY_PREFIX}${userId}`,
       `${COMMENT_RATE_LIMIT_KEY_PREFIX}${userId}`,
+      `${MODERATION_EDIT_RATE_LIMIT_KEY_PREFIX}${userId}`,
     ],
     db,
   );

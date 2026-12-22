@@ -14,6 +14,8 @@ import { listActivity } from './social';
 import { searchCommunityPostRows } from './search-provider';
 import {
   buildSections,
+  derivePostAuthorModeration,
+  isPostVerifiedRow,
   loadAuthorMap,
   loadMediaMap,
   loadPostCounts,
@@ -146,7 +148,10 @@ export async function getPostDetail(
   const role = await resolveRole(db, viewerId, opts.role);
   const isAdmin = role === 'admin';
   const isOwner = viewerId === row.userId;
-  if (!isOwner && !isAdmin) {
+  // Reviewers decide on waiting and held posts, so they can open those.
+  const reviewerDecides =
+    role === 'reviewer' && (row.status === 'pending' || row.heldAt !== null);
+  if (!isOwner && !isAdmin && !reviewerDecides) {
     const visible = await canView(viewerId, row, { db, actorRole: role });
     if (!visible) throw new AppError('not_found', 404);
   }
@@ -168,6 +173,7 @@ export async function getPostDetail(
     title: row.title,
     outcome: 'running' as const,
   };
+  const verified = isPostVerifiedRow(row);
   const detail: CommunityPostDetailView = {
     id: row.id,
     kind: row.kind,
@@ -177,7 +183,8 @@ export async function getPostDetail(
     categorySlug: row.categorySlug,
     locale: row.locale,
     status: row.status,
-    trust: row.trust,
+    trust:
+      verified ? row.trust : row.trust === 'expert' ? 'community' : row.trust,
     createdAt: row.createdAt.toISOString(),
     publishedAt: row.publishedAt ? row.publishedAt.toISOString() : null,
     likeCount: counts.likeCount,
@@ -193,9 +200,21 @@ export async function getPostDetail(
     timeline: await loadTimeline(db, viewerId, row),
     comments,
     isOwner,
-    canModerate: isAdmin,
+    canModerate: (isAdmin || role === 'reviewer') && !isOwner,
+    canVerify:
+      (isAdmin || role === 'reviewer') &&
+      !isOwner &&
+      row.kind === 'project' &&
+      row.status === 'published' &&
+      row.heldAt === null,
+    verified,
+    version: row.version,
   };
   if (isOwner) {
+    detail.moderation = derivePostAuthorModeration(row);
+    detail.reviewRequestedAt = row.reviewRequestedAt
+      ? row.reviewRequestedAt.toISOString()
+      : null;
     detail.projectId = row.projectId;
   }
   return detail;
@@ -219,7 +238,7 @@ export async function listFeed(
   const q = typeof filters.q === 'string' ? filters.q.trim() : '';
 
   if (tab === 'pending') {
-    if (role !== 'admin') {
+    if (role !== 'admin' && role !== 'reviewer') {
       throw new AppError('forbidden', 403, { detail: 'admin_only' });
     }
     if (q) {

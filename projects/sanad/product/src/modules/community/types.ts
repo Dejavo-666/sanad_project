@@ -7,6 +7,10 @@ import type {
   ProfileVisibility,
   TrustLevel,
 } from '@/db/schema';
+import type {
+  AuthorModerationInfo,
+  ModerationReason,
+} from '@/modules/moderation/types';
 
 export type {
   PostAudience,
@@ -44,6 +48,7 @@ export const REPORT_REASONS = [
   'privacy',
   'rude',
   'spam',
+  'copyright',
   'other',
 ] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
@@ -249,6 +254,9 @@ export type CommunityPostCardView = {
   bookmarked: boolean;
   followingAuthor: boolean;
   media: CommunityMediaView[];
+  verified?: boolean;
+  authorStatus?: AuthorModerationInfo['status'];
+  moderation?: AuthorModerationInfo | null;
 };
 
 export type CommunityCommentView = {
@@ -257,11 +265,15 @@ export type CommunityCommentView = {
   parentCommentId: string | null;
   body: string;
   status: string;
+  limited?: boolean;
   author: CommunityAuthor;
   createdAt: string;
   canDelete: boolean;
   replies: CommunityCommentView[];
+  moderation?: AuthorModerationInfo | null;
 };
+
+export type { AuthorModerationInfo, ModerationReason };
 
 export type TimelineEntry = {
   id: string;
@@ -283,6 +295,11 @@ export type CommunityPostDetailView = CommunityPostCardView & {
   comments: CommunityCommentView[];
   isOwner: boolean;
   canModerate: boolean;
+  canVerify?: boolean;
+  verified?: boolean;
+  version?: number;
+  moderation?: AuthorModerationInfo | null;
+  reviewRequestedAt?: string | null;
   projectId?: string | null;
 };
 

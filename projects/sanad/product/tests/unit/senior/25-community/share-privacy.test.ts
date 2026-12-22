@@ -311,6 +311,10 @@ describe('senior community share snapshot privacy and copies', () => {
         { handle: 'rana-checks', displayName: 'Rana Fixes', visibility: 'everyone' },
         { db },
       );
+      await db
+        .update(schema.communityProfiles)
+        .set({ rulesAcceptedAt: new Date(), rulesVersion: 1 })
+        .where(eq(schema.communityProfiles.userId, rana.id));
       await expect(
         createPost(
           rana.id,

@@ -416,7 +416,10 @@ describe('senior community blocks, bookmarks, reports and activity edges', () =>
       ).rejects.toMatchObject({ code: 'not_found' });
       await expect(
         reportContent(layla.id, { targetType: 'post', targetId: postId, reason: 'rude' }, { db }),
-      ).resolves.toMatchObject({ reason: 'rude' });
+      ).rejects.toMatchObject({
+        code: 'conflict',
+        details: { detail: 'already_reported' },
+      });
       await expect(
         reportContent(rana.id, { targetType: 'comment', targetId: comment.id, reason: 'wrong' }, { db }),
       ).resolves.toMatchObject({ targetType: 'comment' });

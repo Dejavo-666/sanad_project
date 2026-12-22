@@ -74,6 +74,8 @@ export async function seedProfile(
     bio: options.bio ?? null,
     visibility: options.visibility ?? 'everyone',
     seenAt: null,
+    rulesAcceptedAt: now,
+    rulesVersion: 1,
     createdAt: now,
     updatedAt: now,
   });

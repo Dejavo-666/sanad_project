@@ -103,8 +103,13 @@ export async function reportLesson(
       createdAt: now,
       updatedAt: now,
     })
+    .onConflictDoNothing({
+      target: [reports.reporterId, reports.targetType, reports.targetId],
+    })
     .returning();
-  if (!inserted) throw new AppError('internal', 500);
+  if (!inserted) {
+    throw new AppError('conflict', 409, { detail: 'already_reported' });
+  }
   return {
     id: inserted.id,
     reporterId: inserted.reporterId,

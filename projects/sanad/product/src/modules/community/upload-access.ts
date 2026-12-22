@@ -12,6 +12,14 @@ export const communityPostUploadAccessRule: UploadAccessRule = async (
   if (!user.id) return false;
   try {
     const db = await resolveCommunityDb();
+    if (user.role === 'reviewer' || user.role === 'admin') {
+      const [row] = await db
+        .select({ id: communityPostMedia.id })
+        .from(communityPostMedia)
+        .where(eq(communityPostMedia.uploadId, upload.id))
+        .limit(1);
+      return Boolean(row);
+    }
     const [row] = await db
       .select({ id: communityPostMedia.id })
       .from(communityPostMedia)

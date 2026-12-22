@@ -1,10 +1,11 @@
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { PageHeader } from '@/components/ui';
+import { Notice, PageHeader } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { routing } from '@/i18n/routing';
 import { FixView } from '@/modules/fixes/components/FixView';
+import { getHeldFix } from '@/modules/fixes/held';
 import { getFix } from '@/modules/fixes/service';
 import { requirePageUser } from '@/server/auth';
 
@@ -21,12 +22,20 @@ export default async function FixPage({ params }: FixPageProps) {
   }
   setRequestLocale(locale);
   const pageLocale = locale as LocaleCode;
-  await requirePageUser({ locale: pageLocale });
-  const t = await getTranslations('fixes.page');
-  const fix = await getFix(id);
+  const user = await requirePageUser({ locale: pageLocale });
+  const [t, tModeration] = await Promise.all([
+    getTranslations('fixes.page'),
+    getTranslations('moderation'),
+  ]);
+  const activeFix = await getFix(id);
+  const heldFix = activeFix ? null : await getHeldFix(id);
+  const fix = activeFix ?? heldFix;
   if (!fix) {
     notFound();
   }
+  // Reviewers read a held fix here before they decide on it in the queue.
+  const canRead =
+    activeFix !== null || user.role === 'reviewer' || user.role === 'admin';
   const needLabel = t('needValue');
   const displayText = (value: string): string =>
     value.replace(
@@ -43,7 +52,18 @@ export default async function FixPage({ params }: FixPageProps) {
         backHref="/home"
         backLabel={t('back')}
       />
-      <FixView fix={fix} />
+      {heldFix ? (
+        <Notice tone="info" data-testid="held-fix-notice">
+          {tModeration('heldNotice.fix')}
+        </Notice>
+      ) : null}
+      {canRead ? (
+        <FixView
+          fix={fix}
+          showReport={heldFix === null}
+          showStartProject={heldFix === null}
+        />
+      ) : null}
     </div>
   );
 }

@@ -11,14 +11,58 @@ import {
   visibleCommentsWhere,
 } from './feed';
 import { requireCommunityProfile } from './profile';
+import { runCommentSubmittedHooks } from './hooks';
 import { loadAuthorMap } from './view-helpers';
-import type { CommunityCommentView } from './types';
+import {
+  assertNotSuspended,
+  assertRulesAccepted,
+  recentTextsForUser,
+} from '@/modules/moderation/db';
+import { closeOpenCases } from '@/modules/moderation/case-cleanup';
+import { hasQuickHit, runQuickRules } from '@/modules/moderation/policy';
+import type {
+  AuthorModerationInfo,
+  CommunityCommentView,
+  ModerationReason,
+} from './types';
 import {
   COMMENT_RATE_LIMIT_KEY_PREFIX,
   COMMENTS_PER_DAY,
   MAX_COMMENT_CHARS,
 } from './types';
 import { rateLimit } from '@/server/rate-limit';
+
+// Comments have no "limited" status of their own: a published comment that
+// still carries a reviewer's reason is shown with the warning above it.
+function isLimitedComment(row: typeof comments.$inferSelect): boolean {
+  return row.status === 'published' && row.moderationReason !== null;
+}
+
+function deriveCommentModeration(
+  row: typeof comments.$inferSelect,
+): AuthorModerationInfo {
+  const reason = (row.moderationReason ?? null) as ModerationReason | null;
+  let status: AuthorModerationInfo['status'];
+  if (row.status === 'pending') {
+    status = reason ? 'waiting' : 'checking';
+  } else if (row.status === 'hidden') {
+    status = reason && reason.code !== 'reports' ? 'rejected' : 'held';
+  } else if (row.status === 'removed') {
+    status = 'removed';
+  } else {
+    status = isLimitedComment(row) ? 'limited' : 'published';
+  }
+  const rejected =
+    row.status === 'hidden' && Boolean(reason) && reason?.code !== 'reports';
+  return {
+    status,
+    reason,
+    canEdit: row.status !== 'removed',
+    canRequestReview:
+      (rejected || isLimitedComment(row)) && row.reviewRequestedAt === null,
+    reviewRequested: row.reviewRequestedAt !== null,
+  };
+}
 
 export type CommentServiceOptions = { db?: Db; now?: Date };
 export type CommentInput = { body?: string; text?: string; parentCommentId?: string | null };
@@ -52,10 +96,13 @@ export async function listComments(
       parentCommentId: row.parentCommentId,
       body: row.body,
       status: row.status,
+      limited: isLimitedComment(row),
       author: authorMap.get(row.userId) ?? { handle: 'unknown', displayName: '' },
       createdAt: row.createdAt.toISOString(),
       canDelete: viewerId === row.userId || viewerId === postAuthorId,
       replies: [],
+      moderation:
+        viewerId === row.userId ? deriveCommentModeration(row) : null,
     });
   }
   for (const row of rows) {
@@ -81,6 +128,8 @@ export async function createComment(
   const db = await resolveCommunityDb(opts.db);
   const now = opts.now ?? new Date();
   const authorProfile = await requireCommunityProfile(userId, { db });
+  await assertNotSuspended(db, userId, now);
+  assertRulesAccepted(authorProfile);
 
   const [postRow] = await db
     .select()
@@ -147,6 +196,16 @@ export async function createComment(
     });
   }
 
+  const recentTexts = await recentTextsForUser(db, userId, now);
+  const quick = runQuickRules({
+    title: '',
+    text: trimmed,
+    locale: postRow.locale,
+    projectRisk: null,
+    recentTexts,
+  });
+  const status = hasQuickHit(quick) ? 'pending' : 'published';
+
   const id = crypto.randomUUID();
   const [inserted] = await db
     .insert(comments)
@@ -156,12 +215,13 @@ export async function createComment(
       userId,
       parentCommentId,
       body: trimmed,
-      status: 'published',
+      status,
       createdAt: now,
       updatedAt: now,
     })
     .returning();
   if (!inserted) throw new AppError('internal', 500);
+  await runCommentSubmittedHooks(inserted, db);
   return {
     id: inserted.id,
     postId: inserted.postId,
@@ -172,6 +232,7 @@ export async function createComment(
     createdAt: inserted.createdAt.toISOString(),
     canDelete: true,
     replies: [],
+    moderation: deriveCommentModeration(inserted),
   };
 }
 
@@ -200,6 +261,14 @@ export async function deleteComment(
   if (commentRow.userId !== userId && postRow.userId !== userId) {
     throw new AppError('forbidden', 403, { detail: 'not_allowed' });
   }
+  const replyRows = await db
+    .select({ id: comments.id })
+    .from(comments)
+    .where(eq(comments.parentCommentId, commentId));
+  await closeOpenCases(db, {
+    targetType: 'comment',
+    targetIds: [commentId, ...replyRows.map((reply) => reply.id)],
+  });
   await db.delete(comments).where(eq(comments.id, commentId));
   return { deleted: true, id: commentId };
 }

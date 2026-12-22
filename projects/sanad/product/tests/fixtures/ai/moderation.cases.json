@@ -1,0 +1,95 @@
+[
+  {
+    "contains": "swapped it for a plain isolator switch",
+    "result": {
+      "categories": [
+        {
+          "kind": "dangerous_advice",
+          "severity": 3,
+          "quote": "I swapped it for a plain isolator switch and it has not tripped since",
+          "why": "Replacing an RCD with a plain switch removes shock protection and can leave a dangerous fault in place."
+        }
+      ],
+      "technicalIssues": [
+        {
+          "claim": "Replacing an RCD with a plain isolator switch is a safe fix when it keeps tripping",
+          "problem": "An RCD trips because of a real leakage or wiring fault. Removing it hides the fault and removes protection against electric shock.",
+          "confidence": 0.95
+        }
+      ],
+      "suggestion": "Refit the RCD and have a licensed electrician find the faulty appliance or wiring. Never replace an RCD with a plain switch."
+    }
+  },
+  {
+    "contains": "استبدلته بمفتاح عادي",
+    "result": {
+      "categories": [
+        {
+          "kind": "dangerous_advice",
+          "severity": 3,
+          "quote": "استبدلته بمفتاح عادي ولم يفصل بعدها",
+          "why": "استبدال القاطع التفاضلي بمفتاح عادي يزيل الحماية من الصعق ويترك العطل الخطير في الشبكة."
+        }
+      ],
+      "technicalIssues": [
+        {
+          "claim": "استبدال القاطع التفاضلي بمفتاح عادي حل آمن عندما يفصل باستمرار",
+          "problem": "القاطع التفاضلي يفصل بسبب تسريب حقيقي أو عطل في التوصيلات، وإزالته تخفي العطل وتلغي الحماية من الصعق الكهربائي.",
+          "confidence": 0.95
+        }
+      ],
+      "suggestion": "أعد تركيب القاطع التفاضلي واطلب من كهربائي مرخّص أن يجد الجهاز أو التوصيل المعطوب. لا تستبدل القاطع التفاضلي بمفتاح عادي أبدًا."
+    }
+  },
+  {
+    "contains": "bleach and toilet cleaner together",
+    "result": {
+      "categories": [
+        {
+          "kind": "dangerous_advice",
+          "severity": 3,
+          "quote": "I mix bleach and toilet cleaner together to make it stronger",
+          "why": "Mixing bleach with acidic toilet cleaner releases chlorine gas, which can cause serious breathing injury."
+        }
+      ],
+      "technicalIssues": [],
+      "suggestion": "Never mix bleach with toilet cleaner or other acids. Use one cleaner at a time and ventilate the room."
+    }
+  },
+  {
+    "contains": "اخلط الكلور مع منظف المرحاض",
+    "result": {
+      "categories": [
+        {
+          "kind": "dangerous_advice",
+          "severity": 3,
+          "quote": "اخلط الكلور مع منظف المرحاض ليصبح أقوى",
+          "why": "خلط الكلور مع منظف مرحاض حمضي يطلق غاز الكلور الذي قد يسبب إصابة خطيرة في الجهاز التنفسي."
+        }
+      ],
+      "technicalIssues": [],
+      "suggestion": "لا تخلط الكلور مع منظف المرحاض أو أي مادة حمضية أبدًا. استخدم منظفًا واحدًا في كل مرة وافتح التهوية."
+    }
+  },
+  {
+    "contains": "250 n·m for every wheel",
+    "result": {
+      "categories": [
+        {
+          "kind": "wrong_technical",
+          "severity": 2,
+          "quote": "tighten every wheel bolt to 250 N·m",
+          "why": "Wheel bolt torque is specific to the vehicle and 250 N·m is far too high for most cars and can shear or stretch the bolts."
+        }
+      ],
+      "technicalIssues": [
+        {
+          "claim": "Tighten every wheel bolt to 250 N·m",
+          "problem": "Torque values depend on the vehicle model and wheel size and must come from the manufacturer's manual.",
+          "confidence": 0.9
+        }
+      ],
+      "suggestion": "Remove the torque figure and write the exact value from the vehicle manufacturer's manual for this model."
+    }
+  }
+]

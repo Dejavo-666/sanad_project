@@ -108,7 +108,6 @@ export {
   communityPostMedia,
   communityProfiles,
   follows,
-  moderationDecisions,
   posts,
   reactions,
   reports,
@@ -117,8 +116,6 @@ export type {
   BookmarkTargetType,
   CommentStatus,
   CommunityMediaRole,
-  ModerationDecisionKind,
-  ModerationSource,
   PostAudience,
   PostKind,
   PostStatus,
@@ -127,6 +124,22 @@ export type {
   ReportStatus,
   ReportTargetType,
 } from './community';
+
+export {
+  moderationCases,
+  moderationDecisions,
+  moderationNotices,
+} from './moderation';
+export type {
+  ModerationCaseOutcome,
+  ModerationCaseStatus,
+  ModerationCaseTargetType,
+  ModerationCaseTrigger,
+  ModerationDecisionKind,
+  ModerationNoticeKind,
+  ModerationReasonData,
+  ModerationSource,
+} from './moderation';
 
 export type {
   ExperienceLevel,

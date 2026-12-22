@@ -46,23 +46,49 @@ function pickLocalized(value: unknown, locale: LocaleCode): string {
   return '';
 }
 
+type MatchKind = 'word' | 'part' | null;
+
+// "word": every typed word is a word of the candidate (in any of its forms);
+// "part": the typed text only appears inside the candidate's letters.
 function makeMatcher(rawQuery: string) {
   const normalized = normalizeQueryText(rawQuery);
   const tokens = tokenizeNormalizedText(normalized).filter(
     (token) => !isFillerWord(token),
   );
   const compactQuery = normalized.replace(/[^\p{L}\p{N}]+/gu, '');
-  return (candidate: string): boolean => {
-    if (!candidate.trim() || tokens.length === 0) return false;
+  return (candidate: string): MatchKind => {
+    if (!candidate.trim() || tokens.length === 0) return null;
     const candidateNorm = normalizedText(candidate);
     const candidateTokens = tokenizeNormalizedText(candidateNorm);
     if (tokens.every((token) => textMatchesWord(candidateTokens, token))) {
-      return true;
+      return 'word';
     }
-    if (compactQuery.length < 2) return false;
+    if (compactQuery.length < 2) return null;
     const compactCandidate = candidateNorm.replace(/[^\p{L}\p{N}]+/gu, '');
-    return compactCandidate.includes(compactQuery);
+    return compactCandidate.includes(compactQuery) ? 'part' : null;
   };
+}
+
+const MAX_SUGGESTIONS = 8;
+
+// Keeps the list at eight while a field (category) whose name holds the typed
+// words is never pushed out by lessons, projects or documents that sort before
+// it: such fields take their places first, the rest of the places go in the
+// usual order, and the list keeps the usual order. With no such field (for
+// example only the user's own projects match), the first eight are shown.
+function capSuggestions(
+  sorted: Suggestion[],
+  isWordField: (item: Suggestion) => boolean,
+): Suggestion[] {
+  if (sorted.length <= MAX_SUGGESTIONS) return sorted;
+  const kept = new Set<Suggestion>(
+    sorted.filter(isWordField).slice(0, MAX_SUGGESTIONS),
+  );
+  for (const item of sorted) {
+    if (kept.size >= MAX_SUGGESTIONS) break;
+    kept.add(item);
+  }
+  return sorted.filter((item) => kept.has(item));
 }
 
 function typeRank(type: SearchSuggestionType): number {
@@ -111,18 +137,25 @@ export async function suggestSearchForUser(
   const matches = makeMatcher(cleaned);
   const suggestions: Suggestion[] = [];
   const seen = new Set<string>();
-  const add = (type: SearchSuggestionType, label: string) => {
+  const wordFields = new Set<Suggestion>();
+  const add = (
+    type: SearchSuggestionType,
+    label: string,
+    match: MatchKind = 'part',
+  ) => {
     const trimmed = resolveDisplayText(label.trim(), locale);
     if (!trimmed) return;
     const key = `${type}:${normalizedText(trimmed)}`;
     if (seen.has(key)) return;
     seen.add(key);
-    suggestions.push({
+    const suggestion: Suggestion = {
       type,
       title: trimmed,
       label: trimmed,
       text: trimmed,
-    });
+    };
+    suggestions.push(suggestion);
+    if (type === 'category' && match === 'word') wordFields.add(suggestion);
   };
 
   const [projectRows, documentRows, lessonRows, categoryRows] =
@@ -185,8 +218,14 @@ export async function suggestSearchForUser(
   }
   for (const row of categoryRows) {
     const name: LocalizedText = row.name;
-    if (matches(name.en) || matches(name.ar)) {
-      add('category', pickLocalized(name, locale));
+    const enMatch = matches(name.en);
+    const arMatch = matches(name.ar);
+    if (enMatch || arMatch) {
+      add(
+        'category',
+        pickLocalized(name, locale),
+        enMatch === 'word' || arMatch === 'word' ? 'word' : 'part',
+      );
     }
   }
 
@@ -199,7 +238,7 @@ export async function suggestSearchForUser(
     if (typeDiff !== 0) return typeDiff;
     return a.label.localeCompare(b.label);
   });
-  return suggestions.slice(0, 8);
+  return capSuggestions(suggestions, (item) => wordFields.has(item));
 }
 
 export const suggestForUser = suggestSearchForUser;

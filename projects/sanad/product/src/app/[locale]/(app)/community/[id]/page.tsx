@@ -11,6 +11,8 @@ import { AdminActions } from '@/modules/community/components/AdminActions';
 import { CommentSection } from '@/modules/community/components/CommentSection';
 import { PostActions } from '@/modules/community/components/PostActions';
 import { PostContent } from '@/modules/community/components/PostContent';
+import { AuthorModerationPanel } from '@/modules/moderation/components/AuthorModerationPanel';
+import { VerifyPostPanel } from '@/modules/moderation/components/VerifyPostPanel';
 import { getPostDetail } from '@/modules/community/service';
 import { requirePageUser } from '@/server/auth';
 
@@ -35,8 +37,12 @@ export default async function CommunityPostPage({ params }: PostPageProps) {
     throw error;
   }
 
-  const t = await getTranslations('community');
+  const [t, tModeration] = await Promise.all([
+    getTranslations('community'),
+    getTranslations('moderation'),
+  ]);
   const format = await getFormatter();
+  const statusKey = post.moderation?.status ?? post.status;
 
   return (
     <div className="flex flex-col gap-6" data-testid="community-post-page">
@@ -58,8 +64,10 @@ export default async function CommunityPostPage({ params }: PostPageProps) {
         </Link>
         <span dir="ltr">@{post.author.handle}</span>
         <Badge tone="primary">{t(`kinds.${post.kind}`)}</Badge>
-        {post.status !== 'published' ? (
-          <Badge tone="warning">{t(`status.${post.status}` as never)}</Badge>
+        {post.moderation || post.status !== 'published' ? (
+          <Badge tone={statusKey === 'published' ? 'success' : 'warning'}>
+            {tModeration(`status.${statusKey}` as never)}
+          </Badge>
         ) : null}
         <span>
           {format.dateTime(
@@ -69,10 +77,26 @@ export default async function CommunityPostPage({ params }: PostPageProps) {
         </span>
       </div>
 
-      {post.status === 'pending' && post.isOwner ? (
-        <Notice tone="info">
-          <span data-testid="pending-note">{t('status.pendingNote')}</span>
+      {post.status === 'limited' ? (
+        <Notice
+          tone="warning"
+          title={tModeration('limitedWarning.title')}
+          data-testid="limited-warning-banner"
+        >
+          {tModeration('limitedWarning.body')}
         </Notice>
+      ) : null}
+
+      {post.isOwner && post.moderation ? (
+        <AuthorModerationPanel
+          postId={post.id}
+          kind={post.kind}
+          moderation={post.moderation}
+          initialTitle={post.title}
+          initialBody={post.body}
+          initialVideoDescription={post.videoDescription}
+          initialShare={post.share}
+        />
       ) : null}
 
       <AdminActions
@@ -81,6 +105,10 @@ export default async function CommunityPostPage({ params }: PostPageProps) {
         canModerate={post.canModerate}
       />
 
+      {post.canVerify ? (
+        <VerifyPostPanel postId={post.id} verified={Boolean(post.verified)} />
+      ) : null}
+
       <PostContent
         title={post.title}
         snapshot={post.share}
@@ -88,6 +116,7 @@ export default async function CommunityPostPage({ params }: PostPageProps) {
         media={post.media}
         videoDescription={post.videoDescription}
         body={post.body}
+        verified={Boolean(post.verified)}
       />
 
       {post.timeline.length > 0 &&

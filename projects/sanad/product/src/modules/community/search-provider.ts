@@ -18,6 +18,7 @@ import type {
   SearchProviderContext,
   SearchUser,
 } from '@/modules/search/types';
+import { isVerifiedHashValid } from '@/modules/moderation/verify-hash';
 import { visiblePostsWhere } from './feed';
 import { postSnippet, type PostRow } from './view-helpers';
 
@@ -64,7 +65,7 @@ export async function searchCommunityPostRows(
     jsonb_path_query_array(${posts.share}, '$.** ? (@.type() == "string")')::text,
     ''
   )`;
-  const documentText = sql<string>`coalesce(${posts.title}, '') || ' ' || ${shareText} || ' ' || coalesce(${posts.videoDescription}, '')`;
+  const documentText = sql<string>`coalesce(${posts.title}, '') || ' ' || coalesce(${posts.body}, '') || ' ' || ${shareText} || ' ' || coalesce(${posts.videoDescription}, '')`;
   const document = sql`to_tsvector('simple', sanad_search_normalize(${documentText}))`;
   const plainQuery = sql`plainto_tsquery('simple', sanad_search_normalize(${cleaned}))`;
   const rank = sql<number>`ts_rank_cd(${document}, ${plainQuery})`;
@@ -136,31 +137,63 @@ async function searchCommunity(
       onlyMine: ctx?.filters.onlyMine,
     },
   );
-  const candidates: CandidateHit[] = rows.map((row, index) => ({
-    key: `community:${row.id}`,
-    type: 'community',
-    title: row.title,
-    snippet: buildSnippet(postSnippet(row), [searchText]),
-    href: `/${caller.locale}/community/${row.id}`,
-    trust: 'community',
-    wordRank: index + 1,
-    meta: {
-      id: row.id,
-      kind: row.kind,
-      status: row.status,
-      categorySlug: row.categorySlug,
-      locale: row.locale,
-      createdAt: row.createdAt.toISOString(),
-      updatedAt: row.updatedAt.toISOString(),
-      publishedAt: row.publishedAt ? row.publishedAt.toISOString() : null,
-    },
-  }));
-  return finalizeProviderHits(candidates, {
-    weight: SEARCH_WEIGHTS.community,
-    limit,
+  const verifiedCandidates: CandidateHit[] = [];
+  const otherCandidates: CandidateHit[] = [];
+  rows.forEach((row, index) => {
+    const verified = isVerifiedHashValid(row);
+    const candidate: CandidateHit = {
+      key: `community:${row.id}`,
+      type: 'community',
+      title: row.title,
+      snippet: buildSnippet(postSnippet(row), [searchText]),
+      href: `/${caller.locale}/community/${row.id}`,
+      trust: verified ? 'expert' : 'community',
+      wordRank: index + 1,
+      meta: {
+        id: row.id,
+        kind: row.kind,
+        status: row.status,
+        categorySlug: row.categorySlug,
+        locale: row.locale,
+        createdAt: row.createdAt.toISOString(),
+        updatedAt: row.updatedAt.toISOString(),
+        publishedAt: row.publishedAt ? row.publishedAt.toISOString() : null,
+      },
+    };
+    if (verified) verifiedCandidates.push(candidate);
+    else otherCandidates.push(candidate);
+  });
+  const verifiedHits = finalizeProviderHits(verifiedCandidates, {
+    weight: 1.05,
+    limit: Math.max(limit * 2, limit),
     filters,
     sort: filters.sort,
   });
+  const otherHits = finalizeProviderHits(otherCandidates, {
+    weight: SEARCH_WEIGHTS.community,
+    limit: Math.max(limit * 2, limit),
+    filters,
+    sort: filters.sort,
+  });
+  const merged = [...verifiedHits, ...otherHits];
+  if (filters.sort === 'newest') {
+    merged.sort((left, right) => {
+      const leftTime = Date.parse(
+        String(left.meta.updatedAt ?? left.meta.createdAt ?? ''),
+      );
+      const rightTime = Date.parse(
+        String(right.meta.updatedAt ?? right.meta.createdAt ?? ''),
+      );
+      return (
+        (Number.isFinite(rightTime) ? rightTime : 0) -
+          (Number.isFinite(leftTime) ? leftTime : 0) ||
+        right.score - left.score
+      );
+    });
+  } else {
+    merged.sort((left, right) => right.score - left.score);
+  }
+  return merged.slice(0, limit);
 }
 
 export const communitySearchProvider: SearchProvider = {
