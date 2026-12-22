@@ -1,0 +1,195 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you captured exact model and revision details from appliance rating plates and narrowed faults logically across five subsystems before touching any cover. Those two habits give you everything needed to hand a complex electronic-board fault smoothly to a specialist technician.",
+  "objectiveBlocks": [0, 2],
+  "intro": "Modern washers, dishwashers, fridges, and split ACs run on smart **inverter and control boards** directly connected to mains electricity. Live probing inside them belongs strictly to trained technicians—yet preparing a crisp, organised service-call dossier cuts diagnostic time and prevents costly misdiagnosis.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why live control-board and inverter probing requires specialists",
+      "body": "Older appliances ran simple rotary timers; newer energy-saving machines pack **switch-mode power supplies, microcontrollers, and variable-speed inverter drives** onto dense circuit boards often coated in protective clear silicone resin. Several hidden dangers sit right beside those tiny chips.\n\nFirst, **non-isolated mains voltage runs directly across the board**—even the small metal heatsinks and display ribbon headers that look \"low voltage\" can sit directly at dangerous wall potential. Touching a probe tip carelessly or slipping across two closely spaced pins creates a bright short-circuit arc, destroys the board instantly, and risks serious shock. Second, **large DC filter capacitors on inverter boards hold dangerous stored charge even after unplugging**, just like miniature versions of power-stage storage banks. Third, trained technicians use **insulated diagnostic instruments, isolation transformers, and exact manufacturer wiring diagrams** to confirm whether a board actually failed—or whether a short-circuited drain pump, heater, or pinched door harness blew the board instead. Installing a pricey fresh board without testing the external loads ruins the replacement immediately."
+    },
+    {
+      "type": "diagram",
+      "heading": "Owner hand-off kit versus specialist electronic diagnosis",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "obs", "label": "Plate, code & timeline", "kind": "source" },
+          { "id": "ext", "label": "External utility check", "kind": "sensor" },
+          { "id": "tech", "label": "Specialist load test", "kind": "control" },
+          { "id": "fix", "label": "Board repair or swap", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "obs", "to": "ext", "kind": "signal" },
+          { "from": "ext", "to": "tech", "kind": "signal" },
+          { "from": "tech", "to": "fix", "kind": "power" }
+        ],
+        "notes": {
+          "obs": "Clear photo of plate + exact error or blink clip.",
+          "ext": "Outlet, water tap, drain & filters confirmed.",
+          "tech": "Tests pumps, heaters & harnesses before swapping boards.",
+          "fix": "Uses insulated gear and exact programmed revision."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Preparing a complete specialist service-call dossier",
+      "items": [
+        "Photograph the entire **rating plate** cleanly in good light so the technician can pull the exact wiring schematic, parts sheet, and board firmware revision before arriving.",
+        "Record the exact **error code or blink pattern** (with a short clip if lights flash) before switching off power or clearing any stored memory.",
+        "Write a brief **symptom timeline**: when it began, whether a power cut, surge, or water spill happened nearby, which cycle stage stalls, and whether restarting repeats it immediately.",
+        "List the **safe external checks already completed**—working wall outlet, open tap, un-kinked drain hose, clean lint or coin trap, dry door latch—so the visit moves straight to testing.",
+        "Note any **safety stop signs** clearly (breaker trips, burning smells, visible scorch marks, or water near electrics) and leave the appliance unplugged until the technician arrives."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of a clean home utility countertop holding a printed blank service checklist folder beside a smartphone showing a calm blurred image, a wooden pencil, and an unplugged appliance visible neatly behind, daylight, no readable markings.",
+            "alt": "Service-call checklist folder, phone, and pencil ready for technician hand-off."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Clean workshop view of a plain sealed protective anti-static pouch holding a generic unmounted green appliance circuit board beside a disconnected white housing cover on a dry wooden bench, bright light, no hands, no markings.",
+            "alt": "Unmounted appliance circuit board resting safely in protective packaging."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why \"swapping the board\" alone often disappoints",
+      "body": "Another reason electronic repairs demand specialist diagnostics is **downstream load damage**. Imagine a shorted water valve or leaking heater element sending a sudden surge back into the relay on the main control board. Replacing only the visibly burnt board produces a momentary flash on first test and fries the new board straight away. Similarly, **many replacement control boards arrive blank or require exact model-revision programming** using brand-specific service tools.\n\nPresenting your prepared dossier—clear plate photo, error clip, timeline, and external-check summary—helps the technician quote honestly up front, arrive carrying likely candidate parts, and confirm whether fixing the board beats replacing the entire appliance."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Sending a sharp rating-plate photo, error-code clip, symptom timeline, and completed external checks before the visit.",
+        "Leaving live board probing, DC capacitor checks, and load resistance tests strictly to qualified technicians.",
+        "Asking the technician to check connected pumps, valves, and heaters before fitting a replacement board."
+      ],
+      "bad": [
+        "Probing exposed control-board tracks with uninsulated meter leads while the machine stays plugged in.",
+        "Ordering a random used board online without confirming revision programming or testing downstream loads.",
+        "Calling service saying only \"it does not work\" after erasing stored fault codes with random resets."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Control and inverter boards carry non-isolated mains voltage across heatsinks and ribbon cables—and inverter filter capacitors can stay dangerously charged briefly after unplugging. Never probe live boards, never touch exposed tracks, and leave the appliance unplugged if you see scorch marks, smoke, or breaker trips."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Inverter drive board",
+          "original": "Variable-speed inverter PCB",
+          "meaning": "An electronic power board regulating motor or compressor speed smoothly while carrying high-voltage DC capacitors."
+        },
+        {
+          "term": "Non-isolated mains",
+          "original": "Live mains-referenced circuit",
+          "meaning": "Circuitry tied directly to wall electrical potential, where even small parts can deliver a severe shock."
+        },
+        {
+          "term": "Downstream load",
+          "original": "Connected actuator / load",
+          "meaning": "A pump, valve, heater, or motor driven by the board; if shorted, it can burn a fresh replacement board instantly."
+        },
+        {
+          "term": "Firmware configuration",
+          "original": "Model-specific board programming",
+          "meaning": "The software profile loaded onto a blank control board so it matches your exact machine revision."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Live control boards and inverter drives carry non-isolated mains potential and stored DC capacitor charge—specialist tools and training are essential.",
+    "Always leave external loads checked by a technician before fitting a new board, because a shorted valve or heater can ruin it instantly.",
+    "Many replacement boards require exact model-revision firmware configuration, not just plugging connectors in.",
+    "A crisp hand-off dossier—rating plate photo, error clip, symptom timeline, and completed external checks—saves time and repeat visits."
+  ],
+  "exercise": {
+    "title": "Build a specialist service-call dossier template for home appliances",
+    "steps": [
+      "Create a reusable one-page hand-off template (paper or digital note) with five sections: Appliance identity, Exact code or blink pattern, Symptom timeline, Safe external checks done, and Safety stop signs observed.",
+      "Fill in a sample scenario for a modern washing machine whose display shows lights but trips the breaker during the heating stage.",
+      "Explain aloud in two sentences why you hand over the dossier and keep the unit unplugged rather than inspecting the inverter board yourself.",
+      "Note one question you would ask the technician before authorising a costly replacement control board (such as whether downstream loads were tested first)."
+    ],
+    "doneWhen": "You have built a complete five-part technician hand-off sheet and practised clear safety-first communication.",
+    "safety": [
+      "Paperwork and preparation only: never remove electronic board covers, probe live tracks, or handle unmounted charged capacitors.",
+      "Leave any appliance that trips breakers or smells burnt completely unplugged until inspected by a qualified technician.",
+      "Never buy or install unverified second-hand mains control boards."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why can touching small heatsinks or ribbon connectors inside an appliance's control box deliver a serious shock?",
+      "options": [
+        "Because protective clear silicone resin turns conductive in dry room air",
+        "Because small heatsinks run purely off the tiny coin-cell backup battery",
+        "Because front display lights amplify wall socket power during spin mode",
+        "Because non-isolated mains voltage runs directly across parts of the board"
+      ],
+      "answer": 3,
+      "explanation": "On many appliance control and inverter boards, heatsinks and low-voltage-looking tracks sit directly at mains electrical potential—creating shock danger if touched or probed improperly."
+    },
+    {
+      "id": "q2",
+      "question": "A technician refuses to swap a visibly burnt control board until testing the drain pump and heater first. Why is that smart?",
+      "options": [
+        "Because new control boards need old pumps warm before booting properly",
+        "Because a shorted downstream load can instantly destroy the fresh board",
+        "Because heaters supply electricity backward into the front wall outlet",
+        "Because drain pumps erase the board's model software during cold rinses"
+      ],
+      "answer": 1,
+      "explanation": "If a failed pump, valve, or heater caused the original burn, installing a new board without fixing that shorted load ruins the replacement immediately."
+    },
+    {
+      "id": "q3",
+      "question": "Which bundle of details helps a specialist technician prepare parts and diagnose fastest on the very first visit?",
+      "options": [
+        "Rating-plate photo, error clip, symptom timeline, and external checks done",
+        "A front-door kitchen photo plus the brand name remembered from purchase",
+        "A reset cleared board memory and a quick guess from an online forum",
+        "Removing every rear cover before calling so the board sits fully exposed"
+      ],
+      "answer": 0,
+      "explanation": "Giving the exact revision plate, un-cleared error evidence, symptom timing, and confirmed utilities lets the technician check schematics and bring accurate candidate parts."
+    },
+    {
+      "id": "q4",
+      "question": "Why might a brand-new blank control board fail to work properly even if every wire plug clicks straight in?",
+      "options": [
+        "Because clean fresh boards require soaking gently inside descaling fluid",
+        "Because rubber door gaskets must wear down slightly before sensors match",
+        "Because it may require exact model-revision firmware programming first",
+        "Because unused ribbon cables block mains voltage until trimmed shorter"
+      ],
+      "answer": 2,
+      "explanation": "Manufacturers frequently ship generic hardware boards that must be programmed with your exact revision's firmware profile using specialist tools."
+    },
+    {
+      "id": "q5",
+      "question": "What stored-energy hazard can remain inside a modern variable-speed inverter board right after unplugging?",
+      "options": [
+        "Pressurised rinse water stored inside the flat copper heatsink plates",
+        "Residual refrigerant gas vented softly beneath the LED display ribbon",
+        "Hot oil trapped inside the front plastic rotary programme dial spring",
+        "Dangerous DC voltage held briefly inside the large filter capacitors"
+      ],
+      "answer": 3,
+      "explanation": "Inverter drives contain large DC link capacitors that retain dangerous voltage briefly after unplugging, reinforcing why specialist gear and waiting procedures apply."
+    }
+  ]
+}

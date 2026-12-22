@@ -1,0 +1,202 @@
+{
+  "minutes": 18,
+  "recap": "Earlier you learned to read an appliance rating plate to capture both the model number and the factory revision code instead of trusting the front badge alone. You also learned to map symptoms to one of five subsystems so you know which mechanical or water area you are actually investigating.",
+  "objectiveBlocks": [1, 3],
+  "intro": "Ordering an appliance part by guessing its name online often ends with a gasket that misses by a few millimetres or a switch whose connector plug will not fit. **Exploded parts diagrams**—the layered engineering drawings published by manufacturers—let you see how parts stack together and order exact matching kits the first time.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why the rating-plate revision code unlocks the right drawing",
+      "body": "Manufacturers routinely update internal components—switching pump suppliers, altering door-lock connectors, or changing tub gaskets—midway through a model's production run **without changing the marketing name printed on the front**. That is why two machines that look identical in two kitchens can require completely different spare parts inside.\n\nAlways open the exploded view using the full **model number plus factory revision, product, or service code** (and sometimes serial range) copied directly from the rating plate. Once matched, you receive a set of numbered sheets divided by functional zone—cabinet and door, drum and drive, water system, heating, or electronics—matching the exact subsystem framework you already use. Every part carries a short **callout position number** linking it to the parts table beside or beneath the drawing."
+    },
+    {
+      "type": "order",
+      "heading": "Reading an exploded parts diagram accurately before ordering",
+      "items": [
+        "Copy or photograph the entire rating plate clearly and locate the exact model code, factory revision or product code, and serial number range.",
+        "Open the manufacturer's or authorised parts supplier's exploded drawing set matching that exact revision—never stop at a shorter marketing name.",
+        "Navigate to the sheet covering your confirmed subsystem (for instance, lower pump and hoses rather than the front fascia) and trace dotted assembly lines to see how components sit in order.",
+        "Locate the callout number pointing to your target part, then read its matching row in the parts list: exact part number, description, quantity required, and whether a newer **superseded part number** replaces it.",
+        "Check dashed boxes or brackets grouping parts into a **sub-assembly kit**, and inspect adjacent **single-use seals, O-rings, clamps, or clips** listed separately that should be replaced alongside the main item."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of a clean home appliance door edge showing a small neutral metallic specification plate being photographed straight-on by a gloved hand holding a phone in daylight, plate details blurred and unreadable.",
+            "alt": "Photographing an appliance specification plate to capture revision details."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Overhead neat view of a flat printed blank technical exploded line drawing showing simple separated mechanical housing, ring seal, and pump shapes joined by dashed alignment lines beside a pencil on a dry desk, no readable characters.",
+            "alt": "Layered exploded mechanical drawing showing separated parts and dashed lines."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view of a clean parts tray containing a new black circular rubber gasket ring, stainless hose clamp, and plastic retaining clip laid neatly beside one another on a pale workbench mat, bright light, no markings.",
+            "alt": "Single-use rubber seal, clamp, and clip arranged neatly before assembly."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How an exploded drawing links the plate to a parts order",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "plate", "label": "Model & revision code", "kind": "source" },
+          { "id": "sheet", "label": "Subsystem drawing", "kind": "part" },
+          { "id": "callout", "label": "Callout & parts table", "kind": "sensor" },
+          { "id": "kit", "label": "Exact part & seals", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "plate", "to": "sheet", "kind": "signal" },
+          { "from": "sheet", "to": "callout", "kind": "signal" },
+          { "from": "callout", "to": "kit", "kind": "signal" }
+        ],
+        "notes": {
+          "plate": "Exact serial range prevents wrong revision sheets.",
+          "sheet": "Shows stacking order via dashed lines.",
+          "callout": "Check notes for superseded part numbers.",
+          "kit": "Verify brackets grouping assemblies and O-rings."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Sub-assemblies, superseded numbers, and single-use seals",
+      "body": "Three details inside a parts table trip up first-time readers. First, a **dashed box** drawn around several small parts means the maker sells them **only as one pre-matched sub-assembly** (for example, a complete door handle kit or a motor-plus-bracket unit), not piece by piece; sometimes a single screw or lever inside has no separate orderable code. Conversely, checking whether a tiny broken clip is sold inside a kit stops you from ordering the wrong bare shell.\n\nSecond, watch for **superseded part numbers**. When a manufacturer improves a weak hinge, valve, or latch, the original number is marked \"replaced by\" a newer code—often requiring a matching adaptor lead or extra bracket noted in the footnote. Always read footnotes line by line. Third, spot **single-use seals, O-rings, crush gaskets, and tension clamps** sitting right next to the part you are replacing. Reusing a flattened rubber gasket or stretched wire clamp on a pump, door, or water line causes immediate leaks during the very first test cycle. Adding those small companion items up front saves a second shipping delay and protects nearby electrical connectors from water drips."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Opening exploded drawings strictly with the full model, factory revision, and serial range from the plate.",
+        "Reading table footnotes for superseded numbers, required adaptors, and dashed-box sub-assemblies.",
+        "Including companion single-use O-rings, gaskets, and fresh hose clamps on the same parts checklist."
+      ],
+      "bad": [
+        "Ordering a spare part solely because the photo on a marketplace listing looks roughly similar.",
+        "Ignoring production serial breaks when the front marketing badge stays identical across years.",
+        "Reusing flattened water seals or bent spring clips just to avoid adding a small companion item."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Identifying a part on an exploded diagram does not mean replacing it is safe for a beginner. Never order or install internal gas-train components, sealed refrigerant parts, microwave high-voltage parts, or live mains electronic modules yourself—share the confirmed drawing reference with a licensed technician instead."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Exploded view",
+          "original": "Exploded parts diagram",
+          "meaning": "A technical drawing separating stacked parts along dashed alignment lines so assembly order and fit are clear."
+        },
+        {
+          "term": "Callout number",
+          "original": "Position / Callout number",
+          "meaning": "The reference digit pointing to a shape on the drawing that maps to a specific row in the parts list."
+        },
+        {
+          "term": "Sub-assembly",
+          "original": "Matched sub-assembly kit",
+          "meaning": "Several related pieces grouped inside a dashed box and supplied together under one orderable part number."
+        },
+        {
+          "term": "Superseded number",
+          "original": "Superseded / Replaced-by part code",
+          "meaning": "An older factory part code formally updated to an improved version, sometimes needing a companion bracket or lead."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always match an exploded parts diagram using the rating plate's full model, revision, and serial range—never the front badge alone.",
+    "Dashed alignment lines show stacking order, while callout numbers connect each shape to its exact row and footnotes in the table.",
+    "Check dashed grouping boxes for sub-assemblies and note superseded part codes requiring matching adaptors or kits.",
+    "Include companion single-use seals, O-rings, and clamps before ordering so one leak does not stall the whole repair."
+  ],
+  "exercise": {
+    "title": "Navigate an exploded parts drawing for a real household appliance",
+    "steps": [
+      "Copy the full model and revision code from one household appliance's rating plate (or use a sample model from an official manufacturer parts portal).",
+      "Open the matching exploded parts diagram sheet for a non-hazardous accessible area such as filters, drawers, baskets, or hoses.",
+      "Pick one replaceable item on the drawing and write down: its callout position number, exact manufacturer part number, any adjacent single-use seal or clip, and whether a footnote shows a superseded code or kit.",
+      "Explain in two sentences why two machines sharing the same front name might still need different sheets."
+    ],
+    "doneWhen": "You have traced one real part from rating plate through exploded sheet to its exact orderable number and companion seals.",
+    "safety": [
+      "This is a documentation and planning exercise only; do not disassemble appliances or order gas, refrigerant, or high-voltage microwave parts.",
+      "Keep appliances closed and dry when viewing door-rim or rear rating plates.",
+      "Hand confirmed technical part references for internal mains, heating, or gas assemblies to a qualified technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Two washing machines in different homes share the exact same marketing name on the front panel. Why can they require different internal spare parts?",
+      "options": [
+        "Makers change suppliers or plugs mid-run under updated revisions",
+        "Front marketing badges fade over time so doors need much larger bolts",
+        "Supply taps force makers to ship different outer panels",
+        "Older machines lose compatibility after a filter rinse"
+      ],
+      "answer": 0,
+      "explanation": "Factories regularly change valves, locks, or harnesses during a model's life under updated revision or serial codes without changing the visible front name."
+    },
+    {
+      "id": "q2",
+      "question": "On an exploded parts diagram, what does a dashed rectangle drawn around three connected pieces usually indicate?",
+      "options": [
+        "That those pieces remain optional and stay off once assembly finishes",
+        "That they ship together only as one dealer-only tool",
+        "That those pieces are sold together as a matched sub-assembly kit",
+        "That the three parts fit across every brand worldwide"
+      ],
+      "answer": 2,
+      "explanation": "Dashed boxes group components sold under one combined sub-assembly part number—preventing buyers from hunting for an individual unorderable screw or bracket."
+    },
+    {
+      "id": "q3",
+      "question": "A parts table lists your original pump code followed by a footnote pointing to a superseded part number. What should you do?",
+      "options": [
+        "Reject the new code and seek older stock on auction sites",
+        "Read the footnote for the updated code and any bracket needed",
+        "Assume the new code fits an unrelated dishwasher chassis",
+        "Ignore the footnote and order the older number twice"
+      ],
+      "answer": 1,
+      "explanation": "Superseded codes mark official factory updates or improvements, and footnotes explain whether an extra lead, clip, or gasket is needed to fit the revised part."
+    },
+    {
+      "id": "q4",
+      "question": "Why check for single-use O-rings, gaskets, and hose clamps right next to a faulty part before ordering?",
+      "options": [
+        "Because suppliers cancel warranty coverage unless you buy plastic packaging",
+        "Because metal hose clamps dissolve completely after every single wash cycle",
+        "Because new parts arrive dry and cannot fit unless extra clamps are stacked",
+        "Because reusing flattened seals or stretched clamps often leaks straight away"
+      ],
+      "answer": 3,
+      "explanation": "Compressing old rubber seals or stretching worn clamps a second time frequently causes leaks onto floors or live wiring during the very first test cycle."
+    },
+    {
+      "id": "q5",
+      "question": "How do callout position numbers on an exploded view help avoid buying the wrong component?",
+      "options": [
+        "They display the electrical power rating for checking circuit breaker size",
+        "They link each drawn shape directly to its exact row in the parts list",
+        "They tell buyers the exact tightening order for exterior plastic cabinet screws",
+        "They indicate the age limit after which an appliance must be recycled immediately"
+      ],
+      "answer": 1,
+      "explanation": "Each callout number points unambiguously to a specific drawing shape and corresponds to its table row, showing the exact part number, quantity, and footnotes."
+    }
+  ]
+}

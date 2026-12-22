@@ -1,0 +1,198 @@
+{
+  "minutes": 16,
+  "recap": "In the previous lesson you learned to group every household appliance into five subsystems—power, control, water or airflow, mechanical drive, and heating or cooling—and to separate causes using non-invasive observations before opening panels. That habit helps you spot when a machine refuses to begin because a single protective switch reports the wrong state.",
+  "objectiveBlocks": [0, 3],
+  "intro": "A washing machine, dryer, or dishwasher can look completely healthy—lights glowing, buttons beeping, programme chosen—yet refuse to start or spin. More often than beginners expect, the culprit is a door latch or safety interlock doing exactly what it was built to do: keeping dangerous motion, hot water, or live parts safely shut behind the door.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why appliances refuse to start when an interlock fails",
+      "body": "Safety interlocks exist to prevent serious injury before a cycle ever begins. Inside a front-loading washer, an electronic lock slides a bolt across the door hook so nobody can yank open a drum full of hot soapy water or reach into a fast-spinning cylinder. Inside a tumble dryer or dishwasher, door switches tell the control board immediately to cut power to the heater, drum motor, or spray pump the moment a door opens.\n\nIf the plastic striker pin bends, the hinge sags slightly, lint packs the latch mouth, or the internal micro-switch stops signalling \"closed,\" the control board assumes the door is still open. It therefore blocks filling, heating, spinning, or starting—sometimes showing a door symbol, a short blink pattern, or simply clicking softly while staying idle.\n\nDifferent machines use different designs. A simple mechanical **micro-switch** closes an internal contact when pressed by a door hook or latch arm. A **thermal PTC door lock** uses a tiny heating wafer and bimetal strip that locks the bolt shut while warm and takes a brief cooling pause to unlock after the cycle ends—which is why forcing the door right after shutdown snaps the handle. Newer machines may add a **solenoid lock** for quick click-unlocking or a **reed/magnetic sensor** tucked behind the casing that detects a magnet inside the door rim."
+    },
+    {
+      "type": "diagram",
+      "heading": "Where a door interlock sits in the start sequence",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "close", "label": "Door clicks shut" },
+          { "id": "sense", "label": "Switch signals closed" },
+          { "id": "lock", "label": "Lock engages bolt" },
+          { "id": "run", "label": "Board starts cycle" }
+        ],
+        "notes": {
+          "close": "Hinge alignment and striker pin guide the latch.",
+          "sense": "Micro-switch or magnetic sensor confirms shut door.",
+          "lock": "PTC or solenoid bolt blocks opening during motion.",
+          "run": "If any step fails, valves, motors and heaters stay off."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Checking door closure and interlock clues safely from outside",
+      "items": [
+        "Confirm the programme is selected and press Start while watching the door-lock light and listening for a distinct latch click.",
+        "Switch off and unplug the appliance visibly before inspecting the door rim, hinges, rubber gasket edge, and latch recess for stuck fabric, soap crust, or lint.",
+        "Look closely at the plastic door hook or striker pin: check whether it sits straight, free of cracks, and lined up smoothly with the cabinet slot when swung gently closed.",
+        "Test door play lightly with the appliance unplugged: a sagging hinge often lets the hook strike low on the bezel so the latch never seats far enough to click the switch.",
+        "Consult the exact model manual if the door shuts squarely yet the lock indicator keeps blinking; note whether the lock clicks repeatedly, stays silent, or fails to release after cooling."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of an unplugged front-loading washing machine door rim showing the clean metal door hook and plastic latch slot on the cabinet frame side by side in bright natural light, checking alignment without tools.",
+            "alt": "Clean door hook and latch slot on a front-loading washing machine."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a gloved hand gently wiping fine grey lint and dry soap residue away from the recessed rim of a closed-circuit appliance door latch area with a dry soft cloth, machine clearly idle and door open.",
+            "alt": "Clearing lint and residue around an appliance door latch recess."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why bypassing a safety switch is dangerous and why exact parts matter",
+      "body": "One of the most hazardous shortcuts circulated online is wedging a latch closed, taping down a lid switch, or joining switch wires together just to see if a machine starts. **Never bypass a safety interlock—not even briefly for a test.** A bypassed washer lets someone open a spinning drum; a bypassed dryer keeps heaters glowing behind an open door; a bypassed dishwasher sprays scalding detergent water across the kitchen floor. On microwave ovens, bypassing or disturbing the triple-interlock door switches exposes people to severe microwave energy hazards and lethal stored-charge components inside.\n\nWhen a door lock or latch genuinely fails, replacement must match the exact manufacturer part number found from the rating plate and exploded parts drawing. Even switches that look identical on the outside can carry different contact layouts, locking delays, connector keys, or thermal ratings. Installing an unverified generic substitute can overheat its connector plug, fail to unlock safely after hot cycles, or confuse the control board's feedback circuit.\n\nTreat interlock replacement as a job for a qualified appliance technician whenever it involves mains-fed locking modules, rear cabinet access, or adjusting hinge brackets on heavy doors. Your external check—confirming alignment, cleaning debris, and recording the exact click or blink behaviour—gives the technician everything needed without exposing yourself to shock or mechanical traps."
+    },
+    {
+      "type": "image",
+      "heading": "Comparing a clean aligned latch against sagging wear",
+      "picture": {
+        "brief": "Side-by-side clean workshop view showing an undamaged intact appliance door latch striker straight on the frame versus a cracked slightly bent plastic striker removed and resting on a neutral mat, no hands, no markings.",
+        "alt": "Intact straight door striker beside a cracked bent striker."
+      },
+      "caption": "Even a slight crack or bend in a door hook stops it from engaging the internal safety switch reliably."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking door alignment, gasket pinch, and lint inside the latch slot with the appliance unplugged.",
+        "Waiting calmly after a cycle ends for a thermal PTC door lock to cool and release on its own.",
+        "Replacing a failed interlock only with the exact manufacturer-matched part fitted properly."
+      ],
+      "bad": [
+        "Jamming a pen, coin, or tape into a lid or door switch to trick the machine into starting.",
+        "Yanking hard on a locked washer door right after a hot cycle instead of letting the lock cool.",
+        "Linking switch wires together or installing a look-alike generic latch with a different plug key."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never defeat, tape, wedge, or wire around any appliance safety interlock or lid switch. Microwave door interlocks are strictly specialist-only—even a misaligned microwave door must be taken out of service immediately until inspected by a certified technician."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Safety interlock",
+          "original": "Safety interlock",
+          "meaning": "A door, lid, or panel switch that prevents power from reaching hazardous motion, heat, or energy until closed securely."
+        },
+        {
+          "term": "Striker pin",
+          "original": "Door striker / Latch hook",
+          "meaning": "The rigid plastic or metal finger on the door that enters the cabinet slot to press the switch and receive the lock bolt."
+        },
+        {
+          "term": "PTC door lock",
+          "original": "Thermal PTC door lock",
+          "meaning": "A heat-activated washer lock that holds the door shut during a cycle and cools down before releasing afterward."
+        },
+        {
+          "term": "Reed switch",
+          "original": "Magnetic reed sensor",
+          "meaning": "A sealed glass switch inside the frame operated by a hidden magnet in the door edge instead of a mechanical lever."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Door locks and safety interlocks deliberately block filling, heating, and spinning whenever closure cannot be confirmed.",
+    "Sagging hinges, bent striker pins, soap crust, and lint build-up often mimic a burned-out interlock switch.",
+    "Thermal PTC door locks need a short cooling pause after cycle end; pulling hard snaps the handle or bezel.",
+    "Never bypass, wedge, or bridge a safety switch, and always insist on the exact rating-plate manufacturer replacement."
+  ],
+  "exercise": {
+    "title": "Inspect door latch alignment and interlock behaviour without dismantling",
+    "steps": [
+      "Choose a domestic front-load washer, dryer, or dishwasher at home while it is idle, cool, switched off, and clearly unplugged from the wall.",
+      "Visually inspect the door hook, hinges, gasket lip, and latch slot for lint, soap crust, bent plastic, or sagging alignment—write down what you see.",
+      "Swing the door gently closed and explain aloud what sequence happens between pressing shut, the switch sensing closure, and the machine locking before starting.",
+      "List two concrete hazards of taping down or bridging a door switch on a washer, dryer, or microwave."
+    ],
+    "doneWhen": "You have documented one appliance's door alignment and striker condition and explained both the start sequence and bypass hazards.",
+    "safety": [
+      "External visual inspection only: do not remove door trims, front panels, or internal wiring connectors.",
+      "Never press tools or fingers inside a live latch aperture or pull forcefully against a locked door.",
+      "If a microwave door feels loose, bent, or fails to latch flat, stop using it immediately and call a qualified technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A front-loading washer powers on normally, lets you choose a cycle, yet refuses to fill or spin while its door icon blinks. What is the likeliest explanation?",
+      "options": [
+        "The inlet hose screen is clogged with fine sand from the supply pipe",
+        "The door lock or interlock switch fails to confirm a shut door",
+        "The drum drive belt slipped slightly off the rear pulley overnight",
+        "The coin trap gasket is leaking dampness onto the lower drip sensor"
+      ],
+      "answer": 1,
+      "explanation": "A blinking door icon with zero fill or spin points straight to the safety interlock failing to register closed—blocking hazardous water flow and motion."
+    },
+    {
+      "id": "q2",
+      "question": "Why does a washing machine door often remain locked briefly right after a wash finishes and clicks open only after a short wait?",
+      "options": [
+        "Because residual water pressure keeps holding the rubber seal glued inward",
+        "Because the control board runs an invisible rinse pump check during pause",
+        "Because the main bearing needs time to expand before the frame releases",
+        "Because a thermal PTC door lock cools slightly before unlocking"
+      ],
+      "answer": 3,
+      "explanation": "Thermal PTC door locks use a small warm element and bimetal strip that hold the bolt engaged until cooling down after the cycle stops."
+    },
+    {
+      "id": "q3",
+      "question": "What external mechanical problem can stop a perfectly good door switch from signalling closed?",
+      "options": [
+        "A sagging door hinge or lint packed inside the frame latch recess",
+        "Too much rinse aid left standing inside the detergent dispenser drawer",
+        "Low hot-water supply pressure at the rear cold-water hose valve",
+        "A slightly tilted floor corner under the rear adjustable stabilising foot"
+      ],
+      "answer": 0,
+      "explanation": "A drooping hinge misaligns the striker hook, and packed lint or soap crust stops it from travelling deep enough to trigger the internal switch."
+    },
+    {
+      "id": "q4",
+      "question": "A look-alike door lock from another model shares the same plastic shell shape. Why must you still insist on the exact manufacturer part number?",
+      "options": [
+        "Generic shells usually come only in grey instead of matching white plastic",
+        "Matching parts run slightly quieter only on high-speed delicate programmes",
+        "Contact layout, plug keys, unlock delay, and thermal rating can still differ",
+        "Aftermarket door hooks always melt immediately on normal cold rinse cycles"
+      ],
+      "answer": 2,
+      "explanation": "Identical-looking locks can differ internally in wiring layout, connector keying, unlock timing, and electrical rating, causing faults or overheating."
+    },
+    {
+      "id": "q5",
+      "question": "Someone suggests wedging a small piece of plastic into a dryer lid switch just to check whether the drum still turns. What should you do?",
+      "options": [
+        "Refuse completely—never bypass a safety interlock even for a quick test",
+        "Try it once quickly while standing close to unplug it if the heater glows",
+        "Wedge it only on a cold air-fluff cycle where heat hazards are lower",
+        "Ask a helper to hold the switch pressed while watching from across the room"
+      ],
+      "answer": 0,
+      "explanation": "Safety interlocks exist to prevent burns, entanglement, and electrical hazards; bypassing one even briefly removes vital protection and is never acceptable."
+    }
+  ]
+}
