@@ -1,0 +1,210 @@
+{
+  "minutes": 13,
+  "recap": "From the soil texture lesson, you know how water behaves once it reaches sandy, loamy, and clay-rich soil. Good soil care cannot fix bad water, so the next step is understanding where farm water comes from and how to spot cleanliness and safety hazards early.",
+  "objectiveBlocks": [0, 2, 5],
+  "intro": "Every crop, greenhouse, and animal pen depends on a reliable water supply—yet water from a household tap, a deep well, a rainwater cistern, and an open farm pond behaves very differently. Recognising what each source carries and how to stay safe around deep storage prevents clogged lines, sick crops, and serious accidents.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Common farm water sources compared",
+      "body": "Mains supply water arrives pre-filtered and steady, which keeps drip emitters clean, though it is often costly for large plots and legally restricted from mixing backward into household drinking lines without backflow protection. Well water offers local independence, yet it can carry fine sand, dissolved lime scale, or elevated salts that only a laboratory test can confirm.\n\nRainwater cisterns capture relatively low-salt runoff from roofs or clean surfaces, making them valuable for seedlings and salt-sensitive plants, provided leaves, bird droppings, and sunlight are kept out. Open farm ponds and earthen basins collect larger volumes for gravity or pumped irrigation, yet sunlight, wind, and animals easily introduce algae, drifting silt, weeds, and organic debris that require stronger filtration before entering drip lines."
+    },
+    {
+      "type": "image",
+      "heading": "Spotting clean storage versus neglected water",
+      "picture": {
+        "brief": "Outdoor split scene of two farm water tanks: on the left, a dark opaque lidded storage tank on a firm concrete pad with dry fittings; on the right, an uncovered bright tank rim coated in green algae beside floating twigs, natural daylight.",
+        "alt": "Clean covered opaque farm water tank contrasted with an uncovered algae-coated rim."
+      },
+      "caption": "Keeping storage covered and dark slows algae growth, prevents debris entry, and keeps wildlife and insects out."
+    },
+    {
+      "type": "text",
+      "heading": "Early visual signs of water problems",
+      "body": "You do not need a laboratory to catch obvious surface clues during a walk-around inspection. Greenish colour, slimy strands, or floating mats show algae thriving in sunlit warm water—algae plugs screens and drip emitters rapidly. Cloudy brown colour or grit settling in a clear bucket signals suspended sand or silt that wears pump parts and settles in low lines.\n\nAn oily rainbow sheen across the water surface, a strong fuel or chemical smell, or sewage odour are stop signs: never use that water on edible crops or livestock troughs until the source is isolated and inspected. Likewise, faint white crusty rings left where water evaporates on fittings suggest dissolved minerals or salts worth checking through a laboratory sample."
+    },
+    {
+      "type": "order",
+      "heading": "Checking a farm water source safely from the outside",
+      "items": [
+        "Walk calmly around the tank pad, cistern rim, or pond bank and stay back from soft wet edges or fragile covers.",
+        "Check that lids, inspection hatches, and insect screens sit closed and locked so children, animals, mosquitoes, and falling leaves cannot get in.",
+        "Draw a small clear jar or bucket sample only from a safe side tap or dipper without leaning over deep open water.",
+        "Note colour, floating debris, grit at the bottom, and odour in your farm notebook, and mark any oily sheen or cracked tank wall for urgent help."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a heavy dark agricultural tank lid secured with a latch and a clean mesh screen fitted over the overflow pipe, solid concrete base visible, clear dry daylight.",
+            "alt": "Secured dark water tank lid and screened overflow outlet."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a gloved hand holding a clear glass jar filled with freshly drawn slightly cloudy irrigation water up to daylight beside an outdoor brass side tap, safe dry footing.",
+            "alt": "Gloved hand inspecting a jar of water drawn safely from an outdoor side tap."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keeping storage tanks opaque, tightly lidded, and fitted with fine insect screens on vents and overflows.",
+        "Scheduling periodic accredited laboratory tests for well or pond water before investing in delicate crops or drip lines.",
+        "Isolating irrigation taps from fuel storage, compost leachate, manure heaps, and chemical sheds."
+      ],
+      "bad": [
+        "Leaving irrigation barrels open under direct sunlight where mosquitoes breed and algae rapidly multiply.",
+        "Judging water safe for animals or leafy greens solely because it looks clear to the naked eye.",
+        "Parking tractors, fuel cans, or chemical sprayers right beside an uncovered cistern inlet or well head."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Deep tanks, underground cisterns, wells, and steep-sided farm ponds are drowning and confined-space hazards. Never climb inside an empty or partly full cistern or tank to clean it—stale air, fumes, or wet slippery walls can overcome a person quickly. Keep lids locked, post clear hazard markers, and hire trained specialists with rescue gear for any internal tank or well work."
+    },
+    {
+      "type": "diagram",
+      "heading": "Simple visual clues from source to crop",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "src", "label": "Water source and lid", "kind": "source" },
+          { "id": "jar", "label": "Side-tap jar check", "kind": "sensor" },
+          { "id": "clean", "label": "Clear: filter and irrigate", "kind": "outlet" },
+          { "id": "issue", "label": "Algae, grit, or sheen: hold", "kind": "control" },
+          { "id": "lab", "label": "Lab test or specialist", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "src", "to": "jar", "kind": "water" },
+          { "from": "jar", "to": "clean", "kind": "signal" },
+          { "from": "jar", "to": "issue", "kind": "signal" },
+          { "from": "issue", "to": "lab", "kind": "signal" }
+        ],
+        "notes": {
+          "src": "Inspect locked covers from firm ground only.",
+          "jar": "Look for floating slime, settled sand, and oily film.",
+          "issue": "Pause edible-crop or animal use if odour or oil appears.",
+          "lab": "Salts and microbes cannot be confirmed by eye alone."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Why clear water still needs testing",
+      "body": "Visual inspection catches algae, sand, rust flakes, and fuel spills, yet many serious agricultural problems are completely invisible. High dissolved salts, excess sodium, harmful bacteria from runoff, or trace chemical residues can all hide inside crystal-clear well or cistern water.\n\nIf you plan to drink the water, wash fresh harvest produce, supply livestock, or grow sensitive seedlings and hydroponic crops, treat visual clarity as only the first check. Ask a local accredited laboratory or extension office what basic water panel matches your use, and record every report alongside the season and source name so slow changes in salt levels stand out over time."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Cistern",
+          "original": "Rainwater cistern",
+          "meaning": "A covered underground or surface storage chamber that holds collected rainfall for later use."
+        },
+        {
+          "term": "Algae",
+          "original": "Algae",
+          "meaning": "Tiny green plant-like organisms that thrive in warm sunlit water and quickly plug screens and drip emitters."
+        },
+        {
+          "term": "Sediment",
+          "original": "Suspended sediment",
+          "meaning": "Fine sand, silt, or clay particles carried in water that settle in tanks and wear pump parts."
+        },
+        {
+          "term": "Confined space",
+          "original": "Confined space",
+          "meaning": "An enclosed tank, pit, or cistern with limited entry and exit where poor air can turn deadly quickly."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Mains, wells, rainwater cisterns, and open ponds differ widely in cleanliness, salt risk, debris load, and filtration needs.",
+    "Opaque locked lids and screened overflows keep sunlight, algae, mosquitoes, debris, and animals out of stored water.",
+    "An oily sheen, sewage smell, or chemical odour means stop immediately and never apply that water to food crops or animals.",
+    "Never enter a cistern, well, or deep tank; invisible salts and microbes also require accredited laboratory testing."
+  ],
+  "exercise": {
+    "title": "Safe outside audit of a water source",
+    "steps": [
+      "Visit one water source you use for plants or animals, such as a roof tank, garden barrel, cistern hatch, or farm pond edge, keeping firm dry footing.",
+      "Observe and sketch the storage cover, overflow screen, nearby slopes, and distance from fuel, manure, or chemical shelves.",
+      "Look at any water already visible in a clean clear bucket used during normal irrigation to note sand grit, green tint, or surface sheen.",
+      "List two simple cleanliness upgrades worth scheduling from outside and explain whether a laboratory test is needed for how you use that water."
+    ],
+    "doneWhen": "You have completed an outside sketch, lid and nearby-hazard check, and clear-bucket visual observation without touching deep water.",
+    "safety": [
+      "Never lean over an uncovered well, steep pond bank, or deep cistern rim, and never climb inside any tank.",
+      "Do not taste or smell water closely if you suspect sewage, fuel, or chemical contamination.",
+      "Wash hands with soap and clean water after inspecting an outdoor watering area."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a farm irrigation storage tank be opaque and tightly covered instead of left open in sunlight?",
+      "options": [
+        "Sunlight makes stored water turn salty within weeks",
+        "A dark tank warms the water, which roots prefer",
+        "Covered water stays safe to drink without any testing",
+        "Shade slows algae and lids block leaves and insects"
+      ],
+      "answer": 3,
+      "explanation": "Algae needs light to multiply and quickly plugs filters and emitters, while tight lids keep out debris, wildlife, and breeding mosquitoes."
+    },
+    {
+      "id": "q2",
+      "question": "During a safe jar check from a side tap, you notice a thin oily rainbow sheen and faint fuel smell. What should you do?",
+      "options": [
+        "Pass it through a fine mesh filter, then use it on beds",
+        "Stop using it on crops and animals, and check the source",
+        "Use it only on trees and flowers, never on vegetables",
+        "Let it settle overnight, then use the clearer lower water"
+      ],
+      "answer": 1,
+      "explanation": "Mesh filters and settling cannot remove fuel or oil, and contaminated water should not go onto any crop or to animals until the source is isolated and investigated."
+    },
+    {
+      "id": "q3",
+      "question": "Why does crystal-clear well water still need periodic laboratory testing before supplying sensitive crops or livestock?",
+      "options": [
+        "Well water slowly goes stale while it sits in the pipes",
+        "A lab test shows how much water is left in the well",
+        "Dissolved salts and microbes can't be seen by the eye",
+        "A lab test shows how often each crop needs watering"
+      ],
+      "answer": 2,
+      "explanation": "Looking clear only rules out heavy suspended grit or algae; dissolved salts, microbes, and chemical contaminants cannot be detected by eye."
+    },
+    {
+      "id": "q4",
+      "question": "What is the safest approach when the inside wall of an underground cistern needs cleaning or inspection?",
+      "options": [
+        "Call confined-space specialists rather than entering",
+        "Enter only after pumping it fully dry, so you cannot drown",
+        "Go in with a helper holding the ladder at the hatch",
+        "Open the hatch for an hour to air it out, then climb in"
+      ],
+      "answer": 0,
+      "explanation": "Cisterns and deep tanks are confined spaces where bad air can overcome a person even after pumping dry or airing out, and a helper at the hatch often becomes a second victim; only trained specialists with rescue gear go inside."
+    },
+    {
+      "id": "q5",
+      "question": "Which water source usually carries the lowest dissolved salt risk when its catchment and screens are kept clean?",
+      "options": [
+        "A deep drilled well, because rock filters out the salt",
+        "An open farm pond filled by winter floodwater runoff",
+        "A spring flowing out at the foot of a limestone hill",
+        "A covered cistern fed by clean, screened roof runoff"
+      ],
+      "answer": 3,
+      "explanation": "Properly caught and screened rainwater starts naturally low in dissolved salts compared with many groundwater wells or open runoff ponds."
+    }
+  ]
+}

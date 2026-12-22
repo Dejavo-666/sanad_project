@@ -1,0 +1,206 @@
+{
+  "minutes": 13,
+  "recap": "From the water sources lesson, you know how clean covered storage prevents algae and keeps irrigation water safer than open sunlit barrels, and why cisterns and deep tanks must never be entered. Rainwater harvesting applies those exact habits to turn seasonal roofs into dependable dry-month reserves.",
+  "objectiveBlocks": [0, 2, 4],
+  "intro": "In dry and semi-dry climates, winter rain falls heavily in brief windows and vanishes down roads before summer heat arrives. Capturing roof runoff through simple clean gutters, leaf screens, a first-flush diverter, and a covered tank gives small farms low-salt water ready for tender seedlings and drought reserves.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How clean roof rainwater flows into safe storage",
+      "body": "Follow the water from sky to tank in strict order. Rain drops land on a clean catchment surface—such as a sturdy sheet-metal or tiled shed roof—and flow along sloped gutters fitted with sturdy leaf guards. A coarse mesh basket drops twigs, feathers, and blowing leaves away before water enters the downspout.\n\nNext sits a clever low-tech part called a first-flush diverter: a short standing side pipe that traps the very first dirty splash of dust, bird droppings, and soot washed off the roof after dry weeks. Once that side pipe fills, cleaner water smoothly bypasses into a dark, tightly lidded, mosquito-screened tank resting on a solid level pad."
+    },
+    {
+      "type": "image",
+      "heading": "Simple roof rainwater harvesting components",
+      "picture": {
+        "brief": "Medium exterior photograph of a neat dry farm shed wall showing an aluminium gutter and leaf screen feeding down into a clean vertical white PVC first-flush diverter pipe connected to a dark opaque lidded water tank on a firm concrete base.",
+        "alt": "Roof gutter, leaf screen, first-flush diverter pipe, and dark covered rainwater tank."
+      },
+      "caption": "Trapping leaves and diverting the dusty first splash keeps tank sediment low and water clearer for seedlings."
+    },
+    {
+      "type": "order",
+      "heading": "Keeping storage tanks clean, dark, and separated",
+      "items": [
+        "Use thick opaque dark tanks seated on strong flat concrete or compacted level bases—a full tank is extremely heavy and can sink or tilt on soft mud.",
+        "Keep tank hatches tightly closed, overflow pipes fitted with fine insect mesh, and all vents screened so mosquitoes, lizards, and debris stay out.",
+        "Direct overflow outlets gently onto gravel splash pads or orchard channels downhill so excess winter rain never softens tank foundations or floods neighbours.",
+        "Keep rainwater tanks strictly separate from household drinking pipes—never cross-connect without approved backflow protection and certified treatment."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor view of a fine stainless insect mesh screen clamped securely over the end of a dark rainwater tank overflow pipe above a dry gravel splash pad.",
+            "alt": "Fine mesh insect screen covering a rainwater tank overflow outlet above gravel."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Wide outdoor farm shot showing an overflow pipe leading rainwater safely across a sloped bed of grey river gravel away from a concrete tank base toward a young olive row.",
+            "alt": "Gravel overflow channel directing excess rainwater safely away from a tank pad."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Fitting leaf screens and a first-flush diverter so dusty dry-season roof wash stays out of tanks.",
+        "Keeping tanks opaque, locked, mosquito-screened, and seated on firm engineered flat pads.",
+        "Inspecting gutters, brackets, overflow screens, and base settlement safely from ground level."
+      ],
+      "bad": [
+        "Running bare downspouts straight off dusty bird-roosting roofs into open sunlit water barrels.",
+        "Resting heavy full water tanks on loose sloped blocks or soft winter-soaked mud corners.",
+        "Piping harvested roof irrigation water straight into home kitchen taps with zero treatment."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Safe ground-level checks across the year",
+      "body": "Before winter storms arrive and after windy weeks, walk around the building from firm ground. Look upward at gutters for sagging brackets, dark leaf clumps spilling over edges, or cracked downspouts, and peek at the small slow-drain valve at the bottom of the first-flush pipe to confirm it clears between storms.\n\nIf gutters sit high above safe reach, hire trained roof workers using proper ladders and fall restraint rather than leaning out awkwardly yourself. Likewise, never climb onto tank roofs or drop inside empty cisterns for brushing—water tank sediment work is a confined-space task for equipped crews."
+    },
+    {
+      "type": "warning",
+      "body": "Full rainwater tanks hold tremendous weight that can crush weak platforms instantly, and roofs, ladders, and deep cisterns carry fatal fall and confined-space hazards. Never enter an empty or full cistern, never climb unstable roofs to clear gutters, and never assume roof rainwater is safe to drink without accredited treatment and testing. Structural tank pads and large buried cisterns require civil engineers."
+    },
+    {
+      "type": "diagram",
+      "heading": "Component sequence of a rainwater harvesting line",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "roof", "label": "Clean catchment roof", "kind": "source" },
+          { "id": "screen", "label": "Gutter and leaf screen", "kind": "part" },
+          { "id": "flush", "label": "First-flush diverter", "kind": "control" },
+          { "id": "tank", "label": "Opaque screened tank", "kind": "part" },
+          { "id": "over", "label": "Screened gravel overflow", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "roof", "to": "screen", "kind": "water" },
+          { "from": "screen", "to": "flush", "kind": "water" },
+          { "from": "flush", "to": "tank", "kind": "water" },
+          { "from": "tank", "to": "over", "kind": "water" }
+        ],
+        "notes": {
+          "roof": "Avoid bitumen, rust flaking, or overhanging trees.",
+          "screen": "Drops twigs and feathers before pipe entry.",
+          "flush": "Traps dusty initial splash after dry spells.",
+          "tank": "Keep dark, locked, and on a solid flat pad.",
+          "over": "Carries excess safely away from tank footings."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Catchment surface",
+          "original": "Rainwater catchment",
+          "meaning": "The clean roof or paved area designed to shed rainfall cleanly toward gutters and storage."
+        },
+        {
+          "term": "First-flush diverter",
+          "original": "First-flush diverter",
+          "meaning": "A side chamber that captures the initial dusty wash off a roof before cleaner rain flows into storage."
+        },
+        {
+          "term": "Mosquito screen",
+          "original": "Overflow insect screen",
+          "meaning": "Fine corrosion-resistant mesh covering vents and overflows so insects and small animals stay out."
+        },
+        {
+          "term": "Splash pad",
+          "original": "Overflow splash pad",
+          "meaning": "Firm gravel or stone ground protection under an overflow pipe to stop runoff eroding foundations."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Clean rainwater harvesting runs from roof -> gutter/leaf screen -> first-flush diverter -> dark screened tank -> gravel overflow.",
+    "A first-flush diverter catches the dusty initial bird-and-soot wash after dry spells so tanks stay clearer.",
+    "Heavy tanks need solid flat pads, locked lids, mosquito screens, and strict separation from household drinking pipes.",
+    "Inspect from firm ground only—never enter cisterns, climb high roofs unequipped, or drink untreated roof water."
+  ],
+  "exercise": {
+    "title": "Map a small rainwater harvesting line",
+    "steps": [
+      "Look at one ordinary shed, patio, or house eave edge from firm dry ground, keeping roof and gutter care for equipped crews.",
+      "Sketch the water path from roof slope into gutter, leaf screen, initial roof-wash diverter pipe, dark covered tank on a pad, and gravel overflow.",
+      "Note any overhanging tree branches, bird-roost spots, or soft sloping ground that could spoil water or weaken the base.",
+      "Write two safe ground-level seasonal checks and mark which high gutter or tank jobs belong to equipped specialists."
+    ],
+    "doneWhen": "You have sketched a full rainwater path with screening, initial wash diverter, base pad, overflow, and safe limits.",
+    "safety": [
+      "Do all observations from firm dry ground—never climb ladders or unstable roofs alone.",
+      "Keep tank hatches locked and never enter any empty or partly full cistern.",
+      "Never cross-connect harvested roof water into home drinking plumbing or taste untreated tank water."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What job does a first-flush diverter perform before rainwater enters the main storage tank?",
+      "options": [
+        "It traps the initial dusty roof wash away from clean storage",
+        "It makes the water safe to drink by removing all the germs",
+        "It catches the overflow when the main tank is already full",
+        "It slows the flow so the pipes are not damaged in heavy rain"
+      ],
+      "answer": 0,
+      "explanation": "After dry weather, roofs hold dust, pollen, and droppings; diverting the first flush keeps that dirty splash out of storage."
+    },
+    {
+      "id": "q2",
+      "question": "Why must a fine mesh screen cover the open end of a rainwater tank overflow pipe?",
+      "options": [
+        "It stops the tank from emptying too fast through the pipe",
+        "It filters the overflow so it is clean enough for crops",
+        "It keeps mosquitoes, lizards, and debris out of the tank",
+        "It catches roof leaves so they never get into the tank"
+      ],
+      "answer": 2,
+      "explanation": "Open overflows act like direct doorways for breeding mosquitoes and small wildlife unless covered with intact fine mesh."
+    },
+    {
+      "id": "q3",
+      "question": "Where should winter rainwater tank overflow water be guided safely?",
+      "options": [
+        "Right beside the tank, so the base soil stays damp and firm",
+        "Across a gravel splash pad, downhill and away from footings",
+        "Into the road drain, as overflow has no use on a small farm",
+        "Into a closed pipe uphill toward the house for later use"
+      ],
+      "answer": 1,
+      "explanation": "Guiding overflow onto gravel away from the pad prevents erosion and keeps extremely heavy full tanks level and stable."
+    },
+    {
+      "id": "q4",
+      "question": "Why must harvested roof rainwater never be piped straight into a home's drinking water taps?",
+      "options": [
+        "Rainwater lacks minerals, so it is too weak for drinking",
+        "It is safe after the first flush, but the pressure is too low",
+        "Dark tanks warm the water, which only spoils its taste a bit",
+        "Roof runoff can hold unseen microbes and requires treatment"
+      ],
+      "answer": 3,
+      "explanation": "Even clean-looking screened rainwater can carry bird-borne germs or dust contaminants; potable use requires certified treatment and separation."
+    },
+    {
+      "id": "q5",
+      "question": "High gutters along a farm shed are packed with wet leaves before winter rain. What is the safest option?",
+      "options": [
+        "Lean a ladder on the gutter and clear it alone while dry",
+        "Hire trained workers equipped with proper safe access gear",
+        "Leave the leaves, since rain will wash them into the tank",
+        "Stand on the tank lid, which is high enough to reach the gutter"
+      ],
+      "answer": 1,
+      "explanation": "High roof work and fragile sheeting carry serious fall hazards; equipped specialists should clear unreachable gutters safely."
+    }
+  ]
+}

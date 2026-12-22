@@ -1,14 +1,14 @@
 # sanad: status
 
-**38 of 65 tasks approved.** Updated 2026-12-21 18:57.
+**40 of 65 tasks approved.** Updated 2026-12-21 21:24.
 
 ## Now
 
-- **25-community**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-21 12:39
+- **26-moderation**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-21 21:24
 - **Can start on GitHub** (dependencies approved, not started): none
-- **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): 35-lessons-appliances-3-4 37-lessons-electrical-3-4
-- **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them): 38-lessons-agriculture-1 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
-- **Pictures lane** (Antigravity agent, merged lessons only, 30 pictures a run, 12 in its first): 0 of 415 lesson picture slots have a picture on main; open pull request: none
+- **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
+- **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them): 35-lessons-appliances-3-4 37-lessons-electrical-3-4 39-lessons-agriculture-2 41-lessons-carpentry-1-2 43-lessons-metalwork-1-2 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
+- **Pictures lane** (Antigravity agent, merged lessons only, 30 pictures a run, 12 in its first): 0 of 484 lesson picture slots have a picture on main; open pull request: none
 - **GitHub loop (app tasks):** one build by the task's worker model; if its checks fail, the senior tester fixes them in one run (its earlier tests locked); then the full checks and the Opus review, which fixes what is left. Tasks with OLD-LOOP keep the old loop.
 - **Orchestrator session:** Owner's main chat (until Sun 20 Dec 02:00 Amman) since 2026-12-17 15:28 UTC
 
@@ -42,8 +42,8 @@
 | [22-skills](tasks/22-skills/BRIEF.md) Skill profile, practical assessment and certificates | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/22-skills/round-2/REPORT.md) | [round 2](tasks/22-skills/round-2/REVIEW.md) | `b01b2ae` |
 | [23-regional](tasks/23-regional/BRIEF.md) Regional knowledge and translation | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/23-regional/round-3/REPORT.md) | [round 3](tasks/23-regional/round-3/REVIEW.md) | `9622ffe` |
 | [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/24-global-search/round-3/REPORT.md) | [round 3](tasks/24-global-search/round-3/REVIEW.md) | `79a6aaf` |
-| [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | Worker busy on GitHub | opencode (opencode-go/deepseek-v4.1-flash) | 1 | - | - |  |
-| [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | Not started | - | 0 | - | - |  |
+| [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/25-community/round-2/REPORT.md) | [round 2](tasks/25-community/round-2/REVIEW.md) | `29e441a` |
+| [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | Worker busy on GitHub | opencode (opencode-go/deepseek-v4.1-flash) | 1 | - | - |  |
 | [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | Not started | - | 0 | - | - |  |
 | [28-hardening](tasks/28-hardening/BRIEF.md) Security, accessibility, backup and easy start | Not started | - | 0 | - | - |  |
 | [29-fix-library](tasks/29-fix-library/BRIEF.md) Shared fix library: save fixes, use them first next time | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/29-fix-library/round-2/REPORT.md) | [round 2](tasks/29-fix-library/round-2/REVIEW.md) | `8830b83` |
@@ -55,7 +55,7 @@
 | [35-lessons-appliances-3-4](tasks/35-lessons-appliances-3-4/BRIEF.md) Academy lessons: Home Appliances, level 3 and 4 | Not started | - | 0 | - | - |  |
 | [36-lessons-electrical-1-2](tasks/36-lessons-electrical-1-2/BRIEF.md) Academy lessons: Electrical, level 1 and 2 | **Approved** | agent (Gemini 4 Neon (Antigravity)) | 1 | [round 1](tasks/36-lessons-electrical-1-2/round-1/REPORT.md) | [round 1](tasks/36-lessons-electrical-1-2/round-1/REVIEW.md) | `7f3a837` |
 | [37-lessons-electrical-3-4](tasks/37-lessons-electrical-3-4/BRIEF.md) Academy lessons: Electrical, level 3 and 4 | Not started | - | 0 | - | - |  |
-| [38-lessons-agriculture-1](tasks/38-lessons-agriculture-1/BRIEF.md) Academy lessons: Agriculture & Farming, level 1 | Not started | - | 0 | - | - |  |
+| [38-lessons-agriculture-1](tasks/38-lessons-agriculture-1/BRIEF.md) Academy lessons: Agriculture & Farming, level 1 | **Approved** | agent (Gemini 4 Neon (Antigravity)) | 1 | [round 1](tasks/38-lessons-agriculture-1/round-1/REPORT.md) | [round 1](tasks/38-lessons-agriculture-1/round-1/REVIEW.md) | `5d6fc8a` |
 | [39-lessons-agriculture-2](tasks/39-lessons-agriculture-2/BRIEF.md) Academy lessons: Agriculture & Farming, level 2 | Not started | - | 0 | - | - |  |
 | [40-lessons-agriculture-3-4](tasks/40-lessons-agriculture-3-4/BRIEF.md) Academy lessons: Agriculture & Farming, level 3 and 4 | Not started | - | 0 | - | - |  |
 | [41-lessons-carpentry-1-2](tasks/41-lessons-carpentry-1-2/BRIEF.md) Academy lessons: Carpentry & Woodworking, level 1 and 2 | Not started | - | 0 | - | - |  |

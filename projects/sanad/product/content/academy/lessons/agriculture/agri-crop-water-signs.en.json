@@ -1,0 +1,211 @@
+{
+  "minutes": 12,
+  "recap": "From the soil texture lesson, you already know how gritty sand, silky silt, and sticky clay feel when moistened and pressed into a ribbon. You also know that sand drains quickly and holds little moisture, while clay absorbs water slowly and stays wet for much longer.",
+  "objectiveBlocks": [1, 2, 6],
+  "intro": "Many beginners turn on the water the moment the soil surface looks pale and dusty, or the first time a squash leaf droops in hot afternoon sun. Both habits often cause overwatering, which harms roots just as badly as thirst. Reliable watering starts with checking moisture where roots actually live and reading plant signs at the right time of day.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why the dry surface fools beginners",
+      "body": "Direct sun and moving air dry out the top crust of soil very quickly, especially in warm dry regions where evaporation is strong. A thin pale layer on top can hide cool, dark, damp soil just a finger-length below it where young vegetable roots are drinking.\n\nAt the same time, soil texture changes how fast moisture leaves each depth. Sandy soil can look evenly damp right after watering yet lose moisture down past shallow roots swiftly. Clay soil can stay soggy and airless beneath a cracked crust, fooling a grower into adding water to roots that are already drowning."
+    },
+    {
+      "type": "order",
+      "heading": "Checking moisture in the root zone",
+      "items": [
+        "Pick a representative spot beside a healthy plant row, away from paths, shade walls, or dripping fittings.",
+        "Brush away loose mulch or dry surface crumbs, then press a trowel, clean stick, or gloved finger down into the active root zone rather than scraping only the top.",
+        "Lift a small pinch of soil from that depth and feel whether it is cool and holds together softly, crumbles dry and dusty, or turns glossy and smears mud across your glove.",
+        "Replace the soil and mulch gently, then write down the spot, the time of day, and what the soil felt like beside the plant appearance."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a gloved hand pushing a small garden trowel gently into dark bed soil beside a young leafy vegetable row, dry mulch pushed slightly aside, natural morning daylight.",
+            "alt": "Gloved hand checking soil depth beside a young vegetable plant with a trowel."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a gloved palm holding a soft dark clump of moist root-zone soil that holds its shape lightly without dripping water, garden row blurred behind.",
+            "alt": "Moist root-zone soil clump held lightly in a gloved palm."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Midday droop, true drought stress, and waterlogging",
+      "body": "Large-leaved crops such as tomatoes, cucumbers, squash, and peppers often droop briefly during peak afternoon heat even when soil moisture is adequate. Their leaves lose water faster than roots can pull it up for a short window, and then bounce back crisp and upright once evening cools.\n\nTrue drought stress shows up early in the morning as limp, dull, folded, or curling leaves when the air is still cool, paired with dry crumbly soil at root depth. Waterlogging looks surprisingly similar from across the yard: plants droop and turn pale yellow because flooded soil pushes out the oxygen roots need to drink. The difference is right beneath the surface—waterlogged roots sit in heavy, sour-smelling, glossy mud rather than dry soil."
+    },
+    {
+      "type": "image",
+      "heading": "Compare soil moisture across the same bed",
+      "picture": {
+        "brief": "Overhead close photograph of three small mounds of the same garden soil resting on a plain board: pale dusty dry crumbs on the left, softly clumped dark moist soil in the middle, and wet shiny smeared mud on the right.",
+        "alt": "Three soil mounds showing dry crumbly soil, ideal moist soil, and overly wet muddy soil."
+      },
+      "caption": "Dry dust, softly moist crumbs, and glossy saturated mud need completely different watering decisions."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking leaf uprightness in the cool early morning before deciding whether a crop is thirsty.",
+        "Feeling soil moisture at root depth in more than one spot across the bed or orchard row.",
+        "Checking wet soil smell and texture before watering a drooping plant so flooded roots are not soaked again."
+      ],
+      "bad": [
+        "Running irrigation on a fixed habit whenever the top crust looks pale and dry under midday sun.",
+        "Assuming every drooping plant needs extra water without feeling the root zone first.",
+        "Watering a slow-draining low spot heavily to match a dry ridge beside it on the same valve."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Overwatering starves roots of oxygen and encourages root rot, which can kill a crop faster than mild dryness. If soil smells sour or rotten, stays shiny wet, or forms standing puddles, stop watering that spot and investigate drainage or a leaking emitter before applying any treatment."
+    },
+    {
+      "type": "diagram",
+      "heading": "How to interpret plant droop safely",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "droop", "label": "Notice drooping leaves", "kind": "sensor" },
+          { "id": "time", "label": "Check again early morning", "kind": "control" },
+          { "id": "depth", "label": "Feel soil at root depth", "kind": "sensor" },
+          { "id": "dry", "label": "Dry crumbs: irrigate crop", "kind": "outlet" },
+          { "id": "wet", "label": "Wet mud: pause and check drain", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "droop", "to": "time", "kind": "signal" },
+          { "from": "time", "to": "depth", "kind": "signal" },
+          { "from": "depth", "to": "dry", "kind": "signal" },
+          { "from": "depth", "to": "wet", "kind": "signal" }
+        ],
+        "notes": {
+          "droop": "Record whether leaves curl, pale, or simply hang low.",
+          "time": "Midday heat droop often recovers naturally overnight.",
+          "depth": "Ignore the top crust and inspect near active roots.",
+          "dry": "Log the date and irrigation run after watering.",
+          "wet": "Look for clogged emitters, low basins, or clay pans."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Keeping a simple moisture log",
+      "body": "Every farm responds differently to sun, wind, crop age, and soil texture, so writing down short observations turns guesswork into steady skill. A pocket notebook line needs only the date, the plot name, whether leaves looked crisp in early morning, and whether the root-zone sample felt dry, softly moist, or muddy.\n\nOver a few weeks, patterns jump out clearly. Newly transplanted seedlings dry faster near the surface because their roots stay shallow, while established trees pull moisture from deeper layers. Cool cloudy weeks stretch the gap between waterings, and windy warm spells shorten it. If one patch stays wet while the rest of the row is dry, mark that spot on your sketch so you can inspect the drip emitter, pipe connection, or ground slope rather than raising the whole bed's run time.\n\nWhen poor drainage, salty white crusts, or repeated yellowing continue despite careful watering, bring your notebook log and photos to a local agricultural extension officer or experienced grower. Clear dates and soil observations let a specialist narrow down root disease, compaction, or water quality problems far faster than looking at a single wilted leaf."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Root zone",
+          "original": "Root zone",
+          "meaning": "The depth and spread of soil where a plant's active feeding roots absorb water and oxygen."
+        },
+        {
+          "term": "Midday droop",
+          "original": "Temporary midday wilting",
+          "meaning": "Short-lived leaf drooping during peak afternoon heat that recovers overnight when roots catch up."
+        },
+        {
+          "term": "Waterlogging",
+          "original": "Waterlogging",
+          "meaning": "Saturated soil with water filling air pores, starving roots of oxygen and encouraging rot."
+        },
+        {
+          "term": "Evaporation",
+          "original": "Surface evaporation",
+          "meaning": "Moisture escaping upward from warm bare soil directly into the air without passing through the plant."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always inspect soil moisture down in the active root zone, never from the dry sunlit top crust alone.",
+    "Temporary afternoon droop in big-leaved crops is normal if the leaves perk back up crisp and upright by early morning.",
+    "Waterlogged roots also cause wilting and yellowing, so check whether the soil is dusty dry or glossy wet mud before watering.",
+    "Short morning notebook entries help you match irrigation timing to crop stage, soil texture, and changing weather."
+  ],
+  "exercise": {
+    "title": "Morning and afternoon moisture check",
+    "steps": [
+      "Choose two spots in a garden bed, potted row, or yard planting where plants get similar sunlight.",
+      "Visit once in the cool early morning and once in the warm afternoon to sketch or note leaf angle, firmness, and colour.",
+      "Gently check soil moisture just below the surface crust in the root zone using a small trowel or clean wooden stick, noting dry, softly moist, or muddy feel.",
+      "Compare both visits and write whether each spot actually needs water, more waiting time, or a drainage check."
+    ],
+    "doneWhen": "You have logged morning and afternoon leaf observations alongside real root-zone soil feel for two spots.",
+    "safety": [
+      "Wear thin gloves when digging around unfamiliar beds so thorns, broken glass, or sharp stones do not cut your fingers.",
+      "Avoid long work bent over in direct afternoon sun; wear a hat and keep drinking water with you.",
+      "Wash your hands thoroughly with soap and water after touching soil."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A tomato plant droops heavily in the hot afternoon, yet its soil feels cool and softly moist at root depth. What should you do first?",
+      "options": [
+        "Water it at once, because drooping leaves always mean thirst",
+        "Give the bed a long extra soak that evening just to be safe",
+        "Check it again early next morning to see if the leaves recover",
+        "Spray the leaves with cold water to cool the plant down right now"
+      ],
+      "answer": 2,
+      "explanation": "Large-leaved crops often experience temporary midday droop when evaporation outpaces uptake; checking early the next morning distinguishes harmless heat droop from true drought."
+    },
+    {
+      "id": "q2",
+      "question": "Why can a waterlogged plant droop and look just as limp as a thirsty plant?",
+      "options": [
+        "Flooded pores push out the oxygen roots need to work",
+        "Extra water thins the plant's sap so the leaves go soft",
+        "The leaves fill with so much water they get too heavy",
+        "Wet soil swells around the stem and squeezes it shut"
+      ],
+      "answer": 0,
+      "explanation": "Roots need oxygen as well as water; when saturated soil drives air out of the pores, roots suffocate and can no longer supply water upward."
+    },
+    {
+      "id": "q3",
+      "question": "Which place gives the most trustworthy reading when deciding whether a vegetable bed needs water?",
+      "options": [
+        "The soil surface in the middle of the bed at noon",
+        "The wettest-looking spot, right under a drip emitter",
+        "The driest corner of the bed, since it shows the worst case",
+        "A pinch of soil at root depth beside a typical plant row"
+      ],
+      "answer": 3,
+      "explanation": "Sun and wind dry the surface fast, and leaks or odd corners mislead; active roots sit below the crust in representative parts of the bed."
+    },
+    {
+      "id": "q4",
+      "question": "One patch in your clay bed stays glossy wet and smells sour while the rest looks healthy. What does that point to?",
+      "options": [
+        "That patch has richer soil that simply holds more water",
+        "Poor drainage or a leaking emitter is flooding that spot",
+        "Fertiliser has built up there and turned the soil sour",
+        "That corner gets more shade, so nothing there needs to change"
+      ],
+      "answer": 1,
+      "explanation": "Sour-smelling glossy mud in one spot signals standing saturation from slow drainage, a low depression, or a leaking emitter—not a shortage of water."
+    },
+    {
+      "id": "q5",
+      "question": "Why do newly transplanted seedlings usually need checking more often than mature fruit trees?",
+      "options": [
+        "Young seedlings drink more water each day than a whole tree",
+        "Mature trees store water in their trunks to last the summer",
+        "Their shallow roots sit in the top layer, which dries first",
+        "Young plants need soaking-wet soil until their roots settle"
+      ],
+      "answer": 2,
+      "explanation": "Shallow new roots only reach the upper soil layer that dries quickly, whereas established trees tap deeper, steadier moisture reserves."
+    }
+  ]
+}

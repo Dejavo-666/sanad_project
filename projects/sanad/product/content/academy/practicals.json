@@ -3602,6 +3602,606 @@
       }
     },
     {
+      "id": "agri-l1-protected-tunnel-cover-check",
+      "field": "agriculture",
+      "level": 1,
+      "moduleSlug": "agri-l1-greenhouses-hydroponics",
+      "title": {
+        "en": "Check and photograph a low tunnel or small greenhouse cover",
+        "ar": "افحص وصوّر غطاء نفق منخفض أو بيت محمي صغير"
+      },
+      "description": {
+        "en": "I have a low tunnel or small plastic greenhouse over my vegetables. On a calm day I will walk around it, photograph the hoops, the cover and the way the edges are held down, and note any tears, loose edges or places where water collects.",
+        "ar": "لديّ نفق منخفض أو بيت بلاستيكي صغير فوق خضرواتي. في يوم هادئ سأتجوّل حوله وأصوّر الأقواس والغطاء وطريقة تثبيت الأطراف، وأسجّل أي تمزقات أو أطراف مرتخية أو أماكن يتجمع فيها الماء."
+      },
+      "instructions": {
+        "en": [
+          "Choose a calm, dry day, walk slowly around the tunnel or greenhouse from the outside and photograph each side.",
+          "Look closely at the cover along the hoops and edges for tears, holes, rubbing points and loose or lifted edges, and photograph each problem you find.",
+          "Write a short list of what you found and what you would do about each point, such as weighing down an edge or patching a small tear with repair tape."
+        ],
+        "ar": [
+          "اختر يومًا هادئًا جافًا وتجوّل ببطء حول النفق أو البيت المحمي من الخارج وصوّر كل جانب.",
+          "انظر عن قرب إلى الغطاء على امتداد الأقواس والأطراف بحثًا عن تمزقات أو ثقوب أو نقاط احتكاك أو أطراف مرتخية أو مرفوعة، وصوّر كل مشكلة تجدها.",
+          "اكتب قائمة قصيرة بما وجدته وما ستفعله لكل نقطة، مثل تثقيل طرف مرتخٍ أو ترقيع تمزق صغير بشريط إصلاح."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A wide photo of the whole tunnel or greenhouse from outside",
+          "Close photos of the edges and of any tear or loose point found"
+        ],
+        "ar": [
+          "صورة واسعة للنفق أو البيت المحمي كاملًا من الخارج",
+          "صور قريبة للأطراف ولأي تمزق أو نقطة مرتخية وُجدت"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The whole structure and its edges are clearly shown in the photos.",
+          "Every problem in the list can be seen in a photo.",
+          "The planned fix for each point is simple and suits a cover of this kind.",
+          "The check was done on a calm day without pulling on the cover."
+        ],
+        "ar": [
+          "الهيكل كاملًا وأطرافه ظاهرة بوضوح في الصور.",
+          "كل مشكلة في القائمة يمكن رؤيتها في صورة.",
+          "الإصلاح المخطط لكل نقطة بسيط ويناسب غطاء من هذا النوع.",
+          "تم الفحص في يوم هادئ من دون شدّ الغطاء."
+        ]
+      }
+    },
+    {
+      "id": "agri-l1-protected-soilless-container-setup",
+      "field": "agriculture",
+      "level": 1,
+      "moduleSlug": "agri-l1-greenhouses-hydroponics",
+      "title": {
+        "en": "Set up and photograph one soilless container with drainage",
+        "ar": "جهّز وصوّر حاوية زراعة واحدة بدون تربة مع تصريف جيد"
+      },
+      "description": {
+        "en": "I want to grow a few herbs without garden soil. I will fill one container that has drainage holes with a bought soilless mix such as coir and perlite, water it until it drains, plant one seedling and photograph each stage.",
+        "ar": "أريد زراعة بعض الأعشاب من دون تربة الحديقة. سأملأ حاوية واحدة فيها ثقوب تصريف بخلطة جاهزة بدون تربة مثل ألياف جوز الهند والبيرلايت، وأرويها حتى يخرج الماء من الأسفل، وأزرع شتلة واحدة وأصوّر كل مرحلة."
+      },
+      "instructions": {
+        "en": [
+          "Wear gloves and a dust mask while you moisten the dry mix in a bucket, and photograph the empty container showing its drainage holes.",
+          "Fill the container with the damp mix, leave a small gap below the rim for watering, and plant one seedling at the same depth it grew in its tray.",
+          "Water slowly until some water runs out of the holes, photograph the result, and write where you will place the container and how you will check if it needs water."
+        ],
+        "ar": [
+          "البس قفازات وكمامة غبار وأنت تبلّل الخلطة الجافة في دلو، وصوّر الحاوية الفارغة بحيث تظهر ثقوب التصريف.",
+          "املأ الحاوية بالخلطة الرطبة واترك فراغًا صغيرًا تحت الحافة للري، وازرع شتلة واحدة على العمق نفسه الذي نمت عليه في صينيتها.",
+          "اروِ ببطء حتى يخرج بعض الماء من الثقوب، وصوّر النتيجة، واكتب أين ستضع الحاوية وكيف ستعرف أنها تحتاج إلى ماء."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of the empty container showing its drainage holes",
+          "A photo of the planted container after its first watering"
+        ],
+        "ar": [
+          "صورة للحاوية الفارغة تظهر فيها ثقوب التصريف",
+          "صورة للحاوية المزروعة بعد أول رية"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The container has drainage holes that are visible in the photo.",
+          "The mix is a soilless medium and a watering gap is left below the rim.",
+          "The seedling is planted at its tray depth, not buried deeper.",
+          "The notes explain a sensible way to check when the mix needs water."
+        ],
+        "ar": [
+          "للحاوية ثقوب تصريف ظاهرة في الصورة.",
+          "الخلطة وسط زراعي بدون تربة وتُرك فراغ للري تحت الحافة.",
+          "زُرعت الشتلة على عمق صينيتها لا أعمق منه.",
+          "تشرح الملاحظات طريقة معقولة لمعرفة متى تحتاج الخلطة إلى ماء."
+        ]
+      }
+    },
+    {
+      "id": "agri-l1-livestock-water-shelter-walkround",
+      "field": "agriculture",
+      "level": 1,
+      "moduleSlug": "agri-l1-livestock-poultry",
+      "title": {
+        "en": "Photograph and check animals' water and shade from outside the fence",
+        "ar": "صوّر وافحص ماء الحيوانات وظلها من خارج السياج"
+      },
+      "description": {
+        "en": "I keep a few sheep, goats or chickens. I will walk around their pen from the outside of the fence, photograph the drinker and the shade or shelter, and record whether the water is clean and every animal can reach water and shade.",
+        "ar": "أربّي بعض الأغنام أو الماعز أو الدجاج. سأتجوّل حول الحظيرة من خارج السياج، وأصوّر المشرب والظل أو المأوى، وأسجّل هل الماء نظيف وهل يستطيع كل حيوان الوصول إلى الماء والظل."
+      },
+      "instructions": {
+        "en": [
+          "Stay outside the fence the whole time, move calmly and do not enter the pen or handle any animal.",
+          "Photograph the drinker and note whether the water looks clean, whether it has dung, algae or floating dirt in it, and whether it is placed where animals can drink without crowding.",
+          "Photograph the shade or shelter and write whether all the animals fit in it, whether its floor is dry, and what you would ask the owner or keeper to improve."
+        ],
+        "ar": [
+          "ابقَ خارج السياج طوال الوقت، وتحرّك بهدوء، ولا تدخل الحظيرة ولا تمسك أي حيوان.",
+          "صوّر المشرب وسجّل هل يبدو الماء نظيفًا، وهل فيه روث أو طحالب أو أوساخ طافية، وهل هو في مكان يشرب منه الحيوان دون تزاحم.",
+          "صوّر الظل أو المأوى واكتب هل يتسع لكل الحيوانات، وهل أرضيته جافة، وما الذي ستطلب من المالك أو المربّي تحسينه."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of the drinker taken from outside the fence",
+          "A photo of the shade or shelter area with the animals' resting place"
+        ],
+        "ar": [
+          "صورة للمشرب مأخوذة من خارج السياج",
+          "صورة لمنطقة الظل أو المأوى ومكان راحة الحيوانات"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "All photos were clearly taken from outside the fence.",
+          "The notes on water cleanliness match what the drinker photo shows.",
+          "The notes say whether every animal can reach water and shade.",
+          "The suggested improvements are simple and do not involve handling animals."
+        ],
+        "ar": [
+          "كل الصور مأخوذة بوضوح من خارج السياج.",
+          "ملاحظات نظافة الماء تطابق ما تُظهره صورة المشرب.",
+          "تذكر الملاحظات هل يصل كل حيوان إلى الماء والظل.",
+          "التحسينات المقترحة بسيطة ولا تتضمن الإمساك بالحيوانات."
+        ]
+      }
+    },
+    {
+      "id": "agri-l1-livestock-feed-store-check",
+      "field": "agriculture",
+      "level": 1,
+      "moduleSlug": "agri-l1-livestock-poultry",
+      "title": {
+        "en": "Inspect and photograph how animal feed is stored",
+        "ar": "افحص وصوّر طريقة تخزين أعلاف الحيوانات"
+      },
+      "description": {
+        "en": "I keep feed for my animals in a shed or store room. I will look at how the sacks or bins are stored, photograph them, and note any damp, mould, signs of rats or mice, or feed kept near chemicals.",
+        "ar": "أحفظ أعلاف حيواناتي في مخزن أو غرفة. سأنظر في طريقة تخزين الأكياس أو الحاويات وأصوّرها، وأسجّل أي رطوبة أو عفن أو علامات فئران أو جرذان أو أعلاف محفوظة قرب مواد كيميائية."
+      },
+      "instructions": {
+        "en": [
+          "Wear gloves and, if the feed is dusty, a dust mask, then photograph the whole feed area from the doorway.",
+          "Check whether sacks sit off the floor and away from the walls, whether bins have tight lids, and look for damp patches, mould, droppings or chewed bags, photographing anything you find.",
+          "Do not taste or feed any mouldy or musty feed; write which feed should be thrown away and what you would change in the store."
+        ],
+        "ar": [
+          "البس قفازات، وكمامة غبار إذا كان العلف مغبرًا، ثم صوّر منطقة الأعلاف كاملة من الباب.",
+          "تحقق هل الأكياس مرفوعة عن الأرض ومبعدة عن الجدران، وهل للحاويات أغطية محكمة، وابحث عن بقع رطوبة أو عفن أو فضلات قوارض أو أكياس مقضومة، وصوّر أي شيء تجده.",
+          "لا تتذوق أي علف متعفن أو ذي رائحة عفنة ولا تقدمه للحيوانات، واكتب أي علف يجب التخلص منه وما الذي ستغيّره في المخزن."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A wide photo of the feed store as you found it",
+          "Close photos of any damp, mould, droppings or chewed bags"
+        ],
+        "ar": [
+          "صورة واسعة لمخزن الأعلاف كما وجدته",
+          "صور قريبة لأي رطوبة أو عفن أو فضلات قوارض أو أكياس مقضومة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The photos show how the feed is raised and covered.",
+          "Every problem in the notes can be seen in a photo.",
+          "Mouldy or musty feed is marked for safe disposal, not for feeding.",
+          "The planned changes keep feed dry and away from chemicals and pests."
+        ],
+        "ar": [
+          "تُظهر الصور كيف رُفع العلف وغُطّي.",
+          "كل مشكلة في الملاحظات يمكن رؤيتها في صورة.",
+          "العلف المتعفن أو ذو الرائحة العفنة محدد للتخلص الآمن منه لا لتقديمه.",
+          "التغييرات المخططة تبقي العلف جافًا وبعيدًا عن المواد الكيميائية والآفات."
+        ]
+      }
+    },
+    {
+      "id": "agri-l1-orchard-young-tree-basin-mulch",
+      "field": "agriculture",
+      "level": 1,
+      "moduleSlug": "agri-l1-orchards-planning",
+      "title": {
+        "en": "Shape a watering basin and mulch ring around a young tree",
+        "ar": "شكّل حوض ري وحلقة غطاء عضوي حول شجرة صغيرة"
+      },
+      "description": {
+        "en": "A young fruit tree in my garden dries out fast and weeds grow around it. I will pull the weeds by hand, shape a shallow watering basin, spread mulch inside it while keeping it back from the trunk, and photograph before and after.",
+        "ar": "شجرة فاكهة صغيرة في حديقتي تجف بسرعة وتنمو الأعشاب حولها. سأقتلع الأعشاب باليد، وأشكّل حوض ري ضحلًا، وأفرش الغطاء العضوي داخله مع إبعاده عن الساق، وأصوّر قبل وبعد."
+      },
+      "instructions": {
+        "en": [
+          "Wear garden gloves, photograph the tree and the ground around it, then pull the weeds inside the root area by hand.",
+          "With a hand trowel, raise a low soil rim in a ring around the tree so water stays over the roots instead of running away.",
+          "Spread straw, wood chips or dry leaves inside the basin, keep a bare gap around the trunk, water the basin slowly and photograph the result."
+        ],
+        "ar": [
+          "البس قفازات البستنة وصوّر الشجرة والأرض حولها، ثم اقتلع الأعشاب داخل منطقة الجذور باليد.",
+          "ارفع بالمجرفة اليدوية حافة ترابية منخفضة على شكل حلقة حول الشجرة ليبقى الماء فوق الجذور بدل أن يسيل بعيدًا.",
+          "افرش القش أو رقائق الخشب أو الأوراق الجافة داخل الحوض، واترك فجوة عارية حول الساق، واروِ الحوض ببطء وصوّر النتيجة."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A before photo of the tree and the weedy ground around it",
+          "An after photo showing the basin rim, the mulch and the bare gap at the trunk"
+        ],
+        "ar": [
+          "صورة قبل للشجرة والأرض المعشبة حولها",
+          "صورة بعد تُظهر حافة الحوض والغطاء العضوي والفجوة العارية عند الساق"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The basin rim is visible and surrounds the root area.",
+          "The mulch is kept back from the trunk, not piled against it.",
+          "Weeds are clearly reduced between the before and after photos.",
+          "The work used hand tools only and the trunk bark is undamaged."
+        ],
+        "ar": [
+          "حافة الحوض ظاهرة وتحيط بمنطقة الجذور.",
+          "الغطاء العضوي مُبعد عن الساق وليس مكوّمًا عليه.",
+          "الأعشاب أقل بوضوح بين صورة قبل وصورة بعد.",
+          "استُخدمت أدوات يدوية فقط ولحاء الساق سليم."
+        ]
+      }
+    },
+    {
+      "id": "agri-l1-orchard-farm-notebook-week",
+      "field": "agriculture",
+      "level": 1,
+      "moduleSlug": "agri-l1-orchards-planning",
+      "title": {
+        "en": "Keep a one-week farm notebook of jobs and costs",
+        "ar": "احتفظ بدفتر مزرعة لأسبوع واحد للأعمال والتكاليف"
+      },
+      "description": {
+        "en": "I want to know where my garden or small farm money and time go. For one week I will write every job I do and every cost I pay in a simple notebook with columns, then photograph the pages and write a short summary.",
+        "ar": "أريد أن أعرف أين يذهب مال حديقتي أو مزرعتي الصغيرة ووقتها. لمدة أسبوع سأكتب كل عمل أقوم به وكل تكلفة أدفعها في دفتر بسيط مقسم إلى أعمدة، ثم أصوّر الصفحات وأكتب ملخصًا قصيرًا."
+      },
+      "instructions": {
+        "en": [
+          "Rule a notebook page into columns for the date, the job or item, the plot or animal it was for, and the cost.",
+          "Each day, write the jobs you did and anything you bought, and keep the receipts together in one envelope.",
+          "At the end of the week, add up the costs, photograph the pages, and write two or three sentences on what cost the most and what you would change."
+        ],
+        "ar": [
+          "قسّم صفحة الدفتر إلى أعمدة للتاريخ والعمل أو الشيء المشترى والقطعة أو الحيوان الذي خُصص له والتكلفة.",
+          "اكتب كل يوم الأعمال التي قمت بها وأي شيء اشتريته، واحفظ الإيصالات معًا في ظرف واحد.",
+          "في نهاية الأسبوع اجمع التكاليف وصوّر الصفحات، واكتب جملتين أو ثلاثًا عن أكثر ما كلّف وما الذي ستغيّره."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "Photos of the notebook pages for the whole week",
+          "A photo of the receipts kept together"
+        ],
+        "ar": [
+          "صور لصفحات الدفتر للأسبوع كله",
+          "صورة للإيصالات المحفوظة معًا"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The notebook has clear columns and an entry for every day of the week.",
+          "The weekly total matches the costs written in the pages.",
+          "The summary names what cost the most and one change to make.",
+          "Receipts are kept together so the entries can be checked."
+        ],
+        "ar": [
+          "للدفتر أعمدة واضحة وفيه تسجيل لكل يوم من أيام الأسبوع.",
+          "المجموع الأسبوعي يطابق التكاليف المكتوبة في الصفحات.",
+          "يذكر الملخص أكثر ما كلّف وتغييرًا واحدًا سيُجرى.",
+          "الإيصالات محفوظة معًا بحيث يمكن التحقق من التسجيلات."
+        ]
+      }
+    },
+    {
+      "id": "agri-l2-protected-venting-routine-log",
+      "field": "agriculture",
+      "level": 2,
+      "moduleSlug": "agri-l2-greenhouses-soilless",
+      "title": {
+        "en": "Keep a three-day venting and humidity log for a greenhouse or tunnel",
+        "ar": "سجّل التهوية والرطوبة لمدة ثلاثة أيام في بيت محمي أو نفق"
+      },
+      "description": {
+        "en": "My plants in a small greenhouse or walk-in tunnel get damp leaves and mould. For three days I will open the vents or doors in the morning and close them in the evening, note how the air and the leaves look, and photograph the vents open and closed.",
+        "ar": "نباتاتي في بيت محمي صغير أو نفق يمكن دخوله تصاب أوراقها بالرطوبة والعفن. لمدة ثلاثة أيام سأفتح فتحات التهوية أو الأبواب صباحًا وأغلقها مساءً، وأسجّل كيف يبدو الهواء والأوراق، وأصوّر فتحات التهوية مفتوحة ومغلقة."
+      },
+      "instructions": {
+        "en": [
+          "Each morning, open the side vents, roll-up sides or doors once the sun is up, and photograph them open.",
+          "Around midday and in the evening, note whether the air feels stuffy or damp, whether there are drops on the cover or leaves, and whether any leaves show mould spots.",
+          "Close the vents in the evening before the air cools, photograph them closed, and after three days write what you noticed and how you will vent from now on."
+        ],
+        "ar": [
+          "افتح كل صباح فتحات التهوية الجانبية أو الجوانب القابلة للطي أو الأبواب بعد طلوع الشمس، وصوّرها مفتوحة.",
+          "سجّل عند الظهر وفي المساء هل يبدو الهواء خانقًا أو رطبًا، وهل توجد قطرات على الغطاء أو الأوراق، وهل تظهر بقع عفن على أي أوراق.",
+          "أغلق فتحات التهوية مساءً قبل أن يبرد الهواء، وصوّرها مغلقة، وبعد ثلاثة أيام اكتب ما لاحظته وكيف ستهوّي من الآن فصاعدًا."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of the vents or doors open in the morning",
+          "A photo of the vents closed in the evening and of any leaves with drops or mould"
+        ],
+        "ar": [
+          "صورة لفتحات التهوية أو الأبواب مفتوحة صباحًا",
+          "صورة لفتحات التهوية مغلقة مساءً ولأي أوراق عليها قطرات أو عفن"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The log has morning, midday and evening notes for all three days.",
+          "The photos show the vents both open and closed.",
+          "The notes link damp air or drops on leaves to how the house was vented.",
+          "The final plan for venting follows from what was observed."
+        ],
+        "ar": [
+          "يحتوي السجل على ملاحظات الصباح والظهر والمساء للأيام الثلاثة.",
+          "تُظهر الصور فتحات التهوية مفتوحة ومغلقة.",
+          "تربط الملاحظات الهواء الرطب أو القطرات على الأوراق بطريقة تهوية البيت.",
+          "خطة التهوية النهائية مبنية على ما تمت ملاحظته."
+        ]
+      }
+    },
+    {
+      "id": "agri-l2-protected-seedling-tray-sowing",
+      "field": "agriculture",
+      "level": 2,
+      "moduleSlug": "agri-l2-greenhouses-soilless",
+      "title": {
+        "en": "Sow, label and photograph one seedling tray",
+        "ar": "ازرع صينية شتلات واحدة وضع لها بطاقة وصوّرها"
+      },
+      "description": {
+        "en": "I want to raise my own vegetable seedlings. I will fill one cell tray with moist seed-starting mix, sow two or three kinds of seed in marked rows, place it in a bright sheltered spot and photograph the tray on sowing day and after the seedlings come up.",
+        "ar": "أريد أن أنتج شتلات خضرواتي بنفسي. سأملأ صينية خلايا واحدة بخلطة إنبات رطبة، وأزرع نوعين أو ثلاثة من البذور في صفوف محددة، وأضعها في مكان مضيء ومحمي، وأصوّر الصينية يوم الزراعة وبعد ظهور الشتلات."
+      },
+      "instructions": {
+        "en": [
+          "Wear gloves, moisten the seed-starting mix, fill every cell evenly without pressing it hard, and photograph the filled tray.",
+          "Sow the seeds at the depth the seed packet shows, put a written stick at the start of each row with the crop and date, and water gently with a fine rose.",
+          "Keep the mix moist but not soggy, and when the seedlings come up photograph the tray and note which rows came up evenly and which did not."
+        ],
+        "ar": [
+          "البس قفازات وبلّل خلطة الإنبات واملأ كل الخلايا بالتساوي دون كبسها بقوة، وصوّر الصينية المملوءة.",
+          "ازرع البذور على العمق الذي تذكره عبوة البذور، وضع عودًا مكتوبًا عليه اسم المحصول والتاريخ في بداية كل صف، واروِ برفق برشاش ناعم.",
+          "حافظ على الخلطة رطبة لا مشبعة بالماء، وعند ظهور الشتلات صوّر الصينية وسجّل أي الصفوف نبتت بانتظام وأيها لم تنبت."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of the filled and marked tray on sowing day",
+          "A photo of the tray after the seedlings have come up"
+        ],
+        "ar": [
+          "صورة للصينية المملوءة والمعلَّمة يوم الزراعة",
+          "صورة للصينية بعد ظهور الشتلات"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Every row has a marker with the crop and the sowing date.",
+          "The cells are filled evenly and the mix looks moist, not waterlogged.",
+          "The notes on how evenly each row came up match the second photo.",
+          "The tray sits in a bright, sheltered place in the photos."
+        ],
+        "ar": [
+          "لكل صف عود يحمل اسم المحصول وتاريخ الزراعة.",
+          "الخلايا مملوءة بالتساوي والخلطة تبدو رطبة لا مشبعة بالماء.",
+          "ملاحظات انتظام إنبات كل صف تطابق الصورة الثانية.",
+          "تظهر الصينية في الصور في مكان مضيء ومحمي."
+        ]
+      }
+    },
+    {
+      "id": "agri-l2-livestock-daily-check-sheet",
+      "field": "agriculture",
+      "level": 2,
+      "moduleSlug": "agri-l2-livestock-poultry-care",
+      "title": {
+        "en": "Fill in a daily check sheet for a small flock or herd for three days",
+        "ar": "املأ ورقة فحص يومية لقطيع صغير أو دواجن لمدة ثلاثة أيام"
+      },
+      "description": {
+        "en": "I look after a few hens, sheep or goats. For three days I will watch them at feeding time from a safe place, record eating, drinking, droppings and behaviour on a simple check sheet, and photograph the group and the feed and water points.",
+        "ar": "أعتني ببعض الدجاج أو الأغنام أو الماعز. لمدة ثلاثة أيام سأراقبها وقت العلف من مكان آمن، وأسجّل الأكل والشرب والفضلات والسلوك في ورقة فحص بسيطة، وأصوّر المجموعة وأماكن العلف والماء."
+      },
+      "instructions": {
+        "en": [
+          "Make a check sheet with a row for each day and columns for eating, drinking, droppings, breathing, walking and anything unusual.",
+          "At feeding time, watch the whole group from outside the pen or from the doorway for several minutes without handling any animal, and fill in the sheet.",
+          "Photograph the group and the feed and water points each day, wash your hands afterwards, and write which animal you would report to the vet or keeper and why."
+        ],
+        "ar": [
+          "أعدّ ورقة فحص فيها صف لكل يوم وأعمدة للأكل والشرب والفضلات والتنفس والمشي وأي شيء غير معتاد.",
+          "راقب المجموعة كلها وقت العلف من خارج الحظيرة أو من الباب عدة دقائق دون أن تمسك أي حيوان، واملأ الورقة.",
+          "صوّر المجموعة وأماكن العلف والماء كل يوم، واغسل يديك بعد ذلك، واكتب أي حيوان ستبلّغ عنه الطبيب البيطري أو المربّي ولماذا."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of the group at feeding time on each day",
+          "A photo of the completed check sheet"
+        ],
+        "ar": [
+          "صورة للمجموعة وقت العلف في كل يوم",
+          "صورة لورقة الفحص المكتملة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The sheet has an entry for every day and every column.",
+          "The animals were watched without being handled, as the photos show.",
+          "Any unusual sign is described clearly and linked to reporting it to a vet or keeper.",
+          "The notes match what the daily photos show."
+        ],
+        "ar": [
+          "في الورقة تسجيل لكل يوم ولكل عمود.",
+          "رُوقبت الحيوانات دون الإمساك بها كما تُظهر الصور.",
+          "أي علامة غير معتادة موصوفة بوضوح ومرتبطة بإبلاغ الطبيب البيطري أو المربّي.",
+          "الملاحظات تطابق ما تُظهره الصور اليومية."
+        ]
+      }
+    },
+    {
+      "id": "agri-l2-livestock-bedding-refresh-record",
+      "field": "agriculture",
+      "level": 2,
+      "moduleSlug": "agri-l2-livestock-poultry-care",
+      "title": {
+        "en": "Refresh dry bedding in a coop or pen and record it",
+        "ar": "جدّد الفرشة الجافة في قن أو حظيرة وسجّل ذلك"
+      },
+      "description": {
+        "en": "The litter in my chicken coop or the bedding in a small pen has become wet and smelly near the drinker. I will remove the wet patch, add fresh dry bedding, take the old material to the compost heap and photograph before and after.",
+        "ar": "أصبحت الفرشة في قن الدجاج أو في حظيرة صغيرة مبللة وذات رائحة قرب المشرب. سأزيل الجزء المبلل وأضيف فرشة جديدة جافة وأنقل المادة القديمة إلى كومة السماد، وأصوّر قبل وبعد."
+      },
+      "instructions": {
+        "en": [
+          "Do this while the animals are out in the run or yard, wear gloves, boots and a dust mask, and photograph the wet bedding first.",
+          "Lift out the wet, caked bedding with a shovel or fork into a bucket or barrow, and spread clean dry straw or shavings in its place.",
+          "Take the old bedding to the compost heap away from wells and vegetable beds, wash your hands, photograph the fresh bedding and write why that spot got wet."
+        ],
+        "ar": [
+          "قم بذلك والحيوانات خارج القن أو في الساحة، والبس القفازات والحذاء الطويل وكمامة غبار، وصوّر الفرشة المبللة أولًا.",
+          "ارفع الفرشة المبللة والمتكتلة بالمجرفة أو الشوكة إلى دلو أو عربة، وافرش مكانها قشًا أو نشارة نظيفة جافة.",
+          "انقل الفرشة القديمة إلى كومة السماد بعيدًا عن الآبار وأحواض الخضار، واغسل يديك، وصوّر الفرشة الجديدة واكتب لماذا ابتلّ ذلك المكان."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A before photo of the wet bedding",
+          "An after photo of the fresh dry bedding"
+        ],
+        "ar": [
+          "صورة قبل للفرشة المبللة",
+          "صورة بعد للفرشة الجديدة الجافة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The wet bedding is clearly removed between the before and after photos.",
+          "The work was done with the animals outside and with gloves and a mask.",
+          "The old bedding went to compost away from water and food crops.",
+          "The notes give a likely reason for the wet spot and a way to prevent it."
+        ],
+        "ar": [
+          "أُزيلت الفرشة المبللة بوضوح بين صورة قبل وصورة بعد.",
+          "تم العمل والحيوانات خارج المكان ومع لبس القفازات والكمامة.",
+          "ذهبت الفرشة القديمة إلى السماد بعيدًا عن الماء ومحاصيل الطعام.",
+          "تذكر الملاحظات سببًا محتملًا للمكان المبلل وطريقة لمنعه."
+        ]
+      }
+    },
+    {
+      "id": "agri-l2-orchard-floor-weed-record",
+      "field": "agriculture",
+      "level": 2,
+      "moduleSlug": "agri-l2-orchards-economics",
+      "title": {
+        "en": "Clear weeds under young fruit trees and record the work",
+        "ar": "أزل الأعشاب تحت أشجار الفاكهة الصغيرة وسجّل العمل"
+      },
+      "description": {
+        "en": "Weeds and grass are growing right up to the trunks of my young fruit trees. Without weed killer, I will clear the area under three trees by hand and with a hoe, keep the bark undamaged, renew the mulch and photograph before and after.",
+        "ar": "تنمو الأعشاب والحشائش حتى سيقان أشجار الفاكهة الصغيرة عندي. من دون مبيد أعشاب سأنظف المنطقة تحت ثلاث أشجار باليد وبالمعزقة، مع الحفاظ على اللحاء سليمًا، وأجدد الغطاء العضوي وأصوّر قبل وبعد."
+      },
+      "instructions": {
+        "en": [
+          "Wear garden gloves and photograph the ground under each of the three trees before you start.",
+          "Pull the weeds near the trunk by hand and use a hoe only further out, working shallow so you do not cut roots or knock the bark.",
+          "Spread fresh mulch under each tree with a bare gap at the trunk, photograph the result, and write how long the work took and how often you think it needs doing."
+        ],
+        "ar": [
+          "البس قفازات البستنة وصوّر الأرض تحت كل شجرة من الأشجار الثلاث قبل أن تبدأ.",
+          "اقتلع الأعشاب القريبة من الساق باليد واستخدم المعزقة في الأبعد فقط، واعمل بعمق قليل حتى لا تقطع الجذور أو تصدم اللحاء.",
+          "افرش غطاءً عضويًا جديدًا تحت كل شجرة مع فجوة عارية عند الساق، وصوّر النتيجة، واكتب كم استغرق العمل وكم مرة تظن أنه يحتاج إلى التكرار."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "Before photos under each of the three trees",
+          "After photos showing the cleared ground, the mulch and the trunk bark"
+        ],
+        "ar": [
+          "صور قبل تحت كل شجرة من الأشجار الثلاث",
+          "صور بعد تُظهر الأرض المنظفة والغطاء العضوي ولحاء الساق"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "All three trees appear in before and after photos.",
+          "Weeds are clearly removed under each tree and no weed killer was used.",
+          "The trunk bark shows no fresh cuts or knocks in the after photos.",
+          "The record gives the time taken and a sensible plan for repeating the job."
+        ],
+        "ar": [
+          "تظهر الأشجار الثلاث في صور قبل وبعد.",
+          "أُزيلت الأعشاب بوضوح تحت كل شجرة ولم يُستخدم مبيد أعشاب.",
+          "لا يظهر على لحاء الساق جروح أو صدمات جديدة في صور بعد.",
+          "يذكر السجل الوقت المستغرق وخطة معقولة لتكرار العمل."
+        ]
+      }
+    },
+    {
+      "id": "agri-l2-orchard-simple-cash-flow-month",
+      "field": "agriculture",
+      "level": 2,
+      "moduleSlug": "agri-l2-orchards-economics",
+      "title": {
+        "en": "Make a one-month cash flow sheet for a small plot",
+        "ar": "أعدّ ورقة تدفق نقدي لشهر واحد لقطعة أرض صغيرة"
+      },
+      "description": {
+        "en": "I sell some vegetables, fruit or eggs and buy seed, feed and other supplies. For one month I will write all money in and money out on a simple sheet, add them up at the end, and photograph the sheet and my receipts.",
+        "ar": "أبيع بعض الخضار أو الفاكهة أو البيض وأشتري البذور والأعلاف ولوازم أخرى. لمدة شهر سأكتب كل المال الداخل والخارج في ورقة بسيطة، وأجمعه في النهاية، وأصوّر الورقة والإيصالات."
+      },
+      "instructions": {
+        "en": [
+          "Make a sheet with columns for the date, what the money was for, money in and money out.",
+          "Write every sale and every purchase on the day it happens, and keep the receipts in one envelope.",
+          "At the end of the month, add up money in and money out, find the difference, photograph the sheet and write one thing you would do differently next month."
+        ],
+        "ar": [
+          "أعدّ ورقة فيها أعمدة للتاريخ وسبب المال والمال الداخل والمال الخارج.",
+          "اكتب كل بيع وكل شراء في يوم حدوثه، واحفظ الإيصالات في ظرف واحد.",
+          "في نهاية الشهر اجمع المال الداخل والخارج واحسب الفرق، وصوّر الورقة واكتب شيئًا واحدًا ستفعله بشكل مختلف في الشهر القادم."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of the completed cash flow sheet",
+          "A photo of the receipts for the month kept together"
+        ],
+        "ar": [
+          "صورة لورقة التدفق النقدي المكتملة",
+          "صورة لإيصالات الشهر المحفوظة معًا"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Every entry has a date, a reason and an amount in the right column.",
+          "The totals and the difference are added up correctly.",
+          "The receipts kept support the money-out entries.",
+          "The note for next month follows from what the sheet shows."
+        ],
+        "ar": [
+          "لكل تسجيل تاريخ وسبب ومبلغ في العمود الصحيح.",
+          "المجاميع والفرق محسوبة بشكل صحيح.",
+          "الإيصالات المحفوظة تدعم تسجيلات المال الخارج.",
+          "ملاحظة الشهر القادم مبنية على ما تُظهره الورقة."
+        ]
+      }
+    },
+    {
       "id": "carp-l1-safety-and-wood-ppe-zone-record",
       "field": "carpentry",
       "level": 1,

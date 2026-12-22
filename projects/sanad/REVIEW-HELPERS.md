@@ -1,0 +1,76 @@
+# Opus helpers for reviews: when to start them and what their brief says
+
+The owner's choice of 21 December 2026 ("Set up 1 and 3", after the cost breakdown of that day). Each step of a Claude
+Duet helper re-sends its whole conversation (at least about 240,000 tokens), so what a helper costs depends mostly on
+how many steps it takes and how long it stays alive. Measured: a lesson set review took 120 to 145 steps (about $19);
+an app-task helper that lived through the whole GitHub loop cost $26 to $56, and kept waking (and paying) on GitHub
+notices after its work was done. These rules apply from the next items: task 25's review and any lesson review
+already running keep going as they are.
+
+## 1. App tasks: a helper only when the review is due
+
+**Starting a task** is not a review. The main chat starts it with a short starter helper (or the owner starts it on
+GitHub: Actions > Records > Run workflow, the task under "start"). The starter sharpens the brief one task ahead
+where that is the rule (Opus builder notes), starts the round (`bash scripts/wf.sh work sanad <task> --worker opencode
+--model <model> --github`), updates HANDOFF.md, reports in one line, and **ends**. It does not wait for the loop, does not
+subscribe to pull request activity, and does not run the review. The GitHub loop (build, tester fix, full checks) needs
+no Claude at all.
+
+**The signal.** When a round is ready, Records posts on the review-queue pull request (#1) a line that starts with
+`Review due: sanad/<task> round <N>` (or `Fix due` for the Opus fixer). The review starter routine copies it into the
+main chat as one line, in exactly this form, one line per item:
+
+    REVIEW DUE (app task): sanad/<task> round <N>, instructions projects/sanad/tasks/<task>/round-<N>/REVIEW-REQUEST.md
+    FIX DUE (app task): sanad/<task> round <N>, instructions projects/sanad/tasks/<task>/round-<N>/REVIEW.md
+    REVIEW DUE (lesson set): sanad/<task>, agent pull request #<N>, findings projects/sanad/agent-tester/pr-<N>-<task>.md
+
+On such a line the main chat starts a **fresh** Opus helper for that one item (the owner's standing ask: no
+question first), with the brief below. One helper per item; a lean re-review after a larger fix is the next
+`REVIEW DUE` line and gets its own fresh helper.
+
+**The brief of an app-task review (or fix) helper** contains:
+1. The task, the round, and the path of `REVIEW-REQUEST.md` (or, for a fix, the round's `REVIEW.md`): the
+   instructions are there (reviewer fixes its own findings, lean re-review rule, MISTAKES-TO-AVOID.md, content
+   quality, full checks with every browser test once before approving, the Run usage line with `started=<UTC>`).
+2. The owner's standing rules from the main chat's notes that the request file may lack (rerun only the failing
+   tests while fixing and the full suite once at the end; read every screen or gate a browser test passes before
+   writing it; check user-facing text for accuracy, clarity, faithful Arabic and English, safety wording and links).
+3. These working rules, word for word:
+   - Work in few steps: read the request, the round's check summary and the diff in a few large reads; put several
+     independent commands in one step; make related edits together.
+   - Do not subscribe to pull request activity and do not watch the review queue.
+   - To wait for a GitHub run, use one blocking command per step of up to 10 minutes (a loop with sleep inside one
+     command), never many short polls, and never a gap of an hour or more between steps.
+   - When the round is merged (or CHANGES REQUIRED is written for the next fresh helper), write the Run usage line,
+     update HANDOFF.md, send the report, and end. Do not stay to watch anything.
+
+## 2. Lesson sets: the lean full review
+
+The owner's "Keep full reviews" stands: the review reads every lesson of the set, in English and Arabic. What changes
+is how: one review pack instead of one file at a time, and one change list instead of one edit at a time.
+
+1. Wait until "Agent change log", "Agent PR checks" and "Agent lesson tester" have finished.
+2. Check out the pull request's branch and build the pack (temporary, outside the repository):
+   `python3 -I scripts/lesson-review.py pack <task> --base origin/main`
+   It prints the folder (by default `$TMPDIR/sanad-review/<task>/`): `part-01.md`, `part-02.md`, ... and `drafts.json`.
+3. Read every part once, in order, each in one step (the Read tool). Part 1 starts with the tester's findings and the
+   other changed academy files (practicals, syllabus) as a diff. Each lesson follows with English and Arabic side by
+   side, field by field, with the path of every text (`blocks/2/items/1`), the quizzes with the right answer marked
+   `(RIGHT)`, a quiz balance line, a mark where Arabic and English answers differ, and the tester's draft edits for
+   that lesson (`DRAFT S12`). A draft marked `OLD TEXT FOUND 0 TIMES` no longer matches the file.
+4. Judge as before (ANTIGRAVITY-SETUP.md, "The Opus review of an agent lesson pull request"): every finding and
+   draft, facts and safety wording, Arabic against English, quizzes with realistic wrong options.
+5. Write all decisions into one change list (a JSON list, in the pack folder) and apply it once:
+   `python3 -I scripts/lesson-review.py apply <pack folder>/changes.json`
+   - `{"draft": "S12"}` takes a draft as it is; `{"draft": "S19-S48"}` takes a range; `{"draft": "S7", "new_text":
+     "..."}` takes it with your own wording.
+   - `{"file": "lessons/<field>/<lesson>.en.json", "old_text": "...", "new_text": "..."}` replaces text that occurs once.
+   - `{"file": ..., "path": "quiz/2/answer", "old": 1, "new": 3}` replaces one value; `"insert"` and `"delete"` add
+     or remove a list item (see the top of the script).
+   Nothing is written unless every change applies; the error names each change that failed, so fix those entries
+   and run it again. Every fix lands in the lesson's own file, with its formatting kept; the pack and the change list
+   are never committed.
+6. Practicals and syllabus changes are small: edit them directly. Then run the checks in one step (the lesson checker
+   and the tests as before), fix what fails, commit, and merge as before.
+7. No parallel Opus helpers for reading (they cost about half again as much on set 38). Aim for under 50 steps.
+8. Add `started=<UTC>` to the Run usage line, as for every Opus review.

@@ -179,7 +179,7 @@ describe('senior lesson editor API route edges', () => {
     await insertAdmin(dbRef.current as Db, admin);
     sessionRef.current = admin;
     const db = dbRef.current as Db;
-    const missing = await listMissingPictures({ db, locale: 'en' });
+    const missing = await listMissingPictures({ db, locale: 'en', field: 'automotive', pageSize: 200 });
     const item = missing.find((entry) => entry.lesson.slug === SLUG);
     if (!item) throw new Error('Missing picture item not found.');
     const uploadId = crypto.randomUUID();

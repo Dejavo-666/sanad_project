@@ -1,0 +1,206 @@
+{
+  "minutes": 13,
+  "recap": "",
+  "objectiveBlocks": [0, 2, 5],
+  "intro": "Even calm goats, sheep, and dairy cattle react instantaneously when startled, cornered, or defending their young. Livestock injuries happen most often when beginners step silently into a blind spot, shout in tight pens, or stand without an exit path. Understanding how farm animals see, hear, and move keeps both you and the animals safe.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Blind spots, flight zones, and animal body language",
+      "body": "Prey animals such as sheep, goats, and cattle have eyes set on the sides of their heads, giving them wide vision all around—except directly behind their tails, where a blind spot sits. Walking silently into that rear blind spot startles an animal into kicking or bolting sideways.\n\nEvery animal also keeps a personal comfort bubble called a flight zone. When a calm person stands outside that zone, animals stay relaxed; stepping quietly across its edge prompts them to turn and walk away. Warning body language—pinned-back ears, stiff high or tucked tail, lowered head, pawing the ground, wide white eye edges, or loud snorting—tells you clearly to stop advancing and back away calmly along your clear path."
+    },
+    {
+      "type": "image",
+      "heading": "Observing calm goats outside the pen fence",
+      "picture": {
+        "brief": "Medium outdoor farm photograph in warm natural daylight showing a small group of calm goats standing comfortably near shade and water inside a sturdy fenced dirt yard, an adult observer standing outside the closed wooden fence at a respectful distance holding a plain notebook.",
+        "alt": "Observer standing safely outside a sturdy fence watching calm goats inside a yard."
+      },
+      "caption": "Watching animals from outside a solid fence lets you read posture, breathing, and herd calm without invading flight zones."
+    },
+    {
+      "type": "order",
+      "heading": "Staying safe whenever working near animal yards",
+      "items": [
+        "Approach within the animal's side field of vision using a steady calm voice, avoiding sudden arm waving, loud banging gates, or running children.",
+        "Before stepping inside any yard or alley, scan for a clear escape path—a sturdy gap, rail, or unlocked outward gate—and never wedge yourself into a tight dead-end corner.",
+        "Stay clear of mothers protecting newborns, sick or panicked animals, and all adult breeding males (rams, bucks, and bulls), whose behaviour shifts unpredictably.",
+        "Close latches securely behind you after leaving and leave any lifting, catching, restraining, hoof trimming, or loading to trained handlers using proper yards."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Wide rural yard view showing a calm flock of sheep resting under clean metal shade in a level dry dirt enclosure with wide unobstructed gates and a worker standing visible off to one side outside the gate.",
+            "alt": "Worker staying visible to the side of calm sheep resting under shade."
+          }
+        },
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor view of a sturdy metal farm gate latch firmly shut on a clear dry dirt alley beside strong timber fence rails, open unobstructed escape walkway visible behind.",
+            "alt": "Clear dry farm alley and sturdy latched gate beside timber fencing."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Observing livestock quietly from outside sturdy fences and announcing yourself calmly near the shoulder.",
+        "Keeping clear escape routes open and keeping dogs, noise, and sudden shadows out of yards.",
+        "Calling experienced handlers or a veterinarian for hoof care, horn work, moving large stock, or restraint."
+      ],
+      "bad": [
+        "Sneaking silently behind a resting cow or horse straight inside its rear blind spot.",
+        "Turning your back on a breeding ram, buck, or bull, or crowding a mother with newborn young.",
+        "Using shouting, sticks, or improvised ropes to force frightened animals through narrow broken gates."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Safe approach and observation zones around livestock",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "fence", "label": "Observe outside fence", "kind": "source" },
+          { "id": "voice", "label": "Calm voice, side angle", "kind": "control" },
+          { "id": "zone", "label": "Respect flight zone", "kind": "sensor" },
+          { "id": "exit", "label": "Keep escape path clear", "kind": "control" },
+          { "id": "stop", "label": "Warning signs: step back", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "fence", "to": "voice", "kind": "signal" },
+          { "from": "voice", "to": "zone", "kind": "signal" },
+          { "from": "zone", "to": "exit", "kind": "signal" },
+          { "from": "exit", "to": "stop", "kind": "signal" }
+        ],
+        "notes": {
+          "fence": "Default safe place for beginners.",
+          "voice": "Avoid approaching silently from directly behind.",
+          "zone": "Pause calmly if animals stiffen or turn away.",
+          "exit": "Never trap yourself in a dead-end corner.",
+          "stop": "Pinned ears, pawing, or lowered head mean leave."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Large farm animals can crush, kick, gore, or trample a person instantly—even familiar ones kept for years. Never turn your back on an adult breeding male, never step between a mother and her newborn, and never try to restrain a frightened animal with bare hands or household ropes. Injured, trapped, or aggressive livestock always require experienced handlers with proper handling pens and a licensed veterinarian."
+    },
+    {
+      "type": "text",
+      "heading": "When work requires trained handlers and proper yards",
+      "body": "Beginner care focuses on quiet watching, keeping clean walkways outside fences, and reporting problems promptly. Moving large herds, loading animals onto trailers, trimming hooves, giving injections, shearing, or catching distressed stock are specialist tasks that demand sturdy purpose-built yards, proper gates, and trained hands.\n\nIf an animal breaks loose onto a road, gets tangled in wire fencing, or collapses inside a pen, keep bystanders and vehicles back, protect your own safety first, and call the farm owner, an experienced stockperson, or local veterinary services right away."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Blind spot",
+          "original": "Rear blind spot",
+          "meaning": "The unseen area directly behind a grazing animal's tail where sudden movement triggers kicking or bolting."
+        },
+        {
+          "term": "Flight zone",
+          "original": "Flight zone",
+          "meaning": "The personal comfort space around an animal that prompts it to move away once quietly entered."
+        },
+        {
+          "term": "Escape path",
+          "original": "Clear escape route",
+          "meaning": "An unobstructed exit gap or gate kept behind you so you never get cornered by frightened stock."
+        },
+        {
+          "term": "Low-stress handling",
+          "original": "Low-stress stock handling",
+          "meaning": "Moving or observing animals calmly with quiet voice and space instead of shouting, chasing, or force."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Stay visible near an animal's side and speak softly—never walk silently into its rear blind spot.",
+    "Read warning signs early: pinned ears, lowered head, pawing, snorting, or rigid posture mean stop and step back calmly.",
+    "Always keep a clear escape path and avoid breeding males and mothers defending newborn young.",
+    "Restraint, hoof care, loading, and medical tasks belong exclusively to trained handlers and licensed veterinarians."
+  ],
+  "exercise": {
+    "title": "Observe and map safe animal boundaries",
+    "steps": [
+      "Stand outside a sturdy fence watching calm sheep, goats, or cattle—or study a farm yard diagram if no animals are nearby—without entering the pen.",
+      "Sketch the yard layout from above, marking feed areas, water troughs, sturdy gates, blind corners, and your clearest escape path.",
+      "Note three signs of calm animal posture you see and explain which warning signs would tell you to back away immediately.",
+      "Write down the phone contact or role of the experienced handler or licensed veterinarian you would call if an animal became hurt or aggressive."
+    ],
+    "doneWhen": "You have completed an outside fence-line sketch showing blind corners, escape routes, calm versus warning signs, and emergency contacts.",
+    "safety": [
+      "Remain strictly outside sturdy fences for this exercise—never enter a pen containing unfamiliar stock, mothers with young, or breeding males.",
+      "Do not shout, wave objects, feed treats by hand, or try to touch any farm animal.",
+      "Keep loose clothing, scarves, and camera straps tucked away from gates and latches."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you avoid walking silently directly behind a standing sheep, goat, or cow?",
+      "options": [
+        "The animal sees you there and reads quiet steps as a threat",
+        "That rear spot is a blind spot where surprise triggers kicks",
+        "Animals bite hard at anyone who stands close to their tails",
+        "Animals back up there to reach water and may step on you"
+      ],
+      "answer": 1,
+      "explanation": "Side-set eyes leave a blind spot directly behind the tail; startling an animal there can trigger a sudden defensive kick or bolt."
+    },
+    {
+      "id": "q2",
+      "question": "A goat pins its ears back, lowers its head, and paws the dirt while staring straight at you. What does this signal?",
+      "options": [
+        "It is curious and wants to sniff your hand, so hold it out",
+        "It is only playing like young goats do, so staying close is fine",
+        "It is hungry and asking for feed, so step in with some hay",
+        "It is giving a clear warning, so stop and back away calmly now"
+      ],
+      "answer": 3,
+      "explanation": "Lowered head, pinned ears, and pawing are classic threat signals meaning an animal feels defensive and may charge or butt."
+    },
+    {
+      "id": "q3",
+      "question": "Which group of farm animals requires the highest caution and distance from beginners at all times?",
+      "options": [
+        "Breeding males and mothers staying close to newborn young",
+        "Young lambs and kids, because they bite and kick the most",
+        "Old ewes and nanny goats, since age makes animals bad-tempered",
+        "Animals with horns, while hornless cattle need no extra care"
+      ],
+      "answer": 0,
+      "explanation": "Adult breeding males and mothers defending newborns react quickly and dangerously even when raised calmly on the same farm."
+    },
+    {
+      "id": "q4",
+      "question": "What should you verify before ever stepping near an open livestock alley or working area?",
+      "options": [
+        "That you have a bucket of feed ready to calm the animals",
+        "That the animals cannot see you, so you will not startle them",
+        "That a clear unobstructed escape path sits open behind you",
+        "That the gate behind you is latched shut so no animal escapes"
+      ],
+      "answer": 2,
+      "explanation": "Having a clear escape route keeps you from being trapped against rails or walls if an animal panics suddenly."
+    },
+    {
+      "id": "q5",
+      "question": "Who should carry out restraint, hoof trimming, or emergency freeing of a distressed tangled farm animal?",
+      "options": [
+        "Any adult on the farm, as long as they wear thick work gloves",
+        "Trained stock handlers with proper pens and a veterinarian",
+        "Whoever feeds the animals daily, since the animals trust them",
+        "Two strong helpers holding the animal still with a rope halter"
+      ],
+      "answer": 1,
+      "explanation": "Restraining frightened or injured livestock risks severe crushing or kicking injuries and requires trained personnel and proper handling equipment."
+    }
+  ]
+}

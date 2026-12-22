@@ -73,7 +73,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     key: 'community',
     href: '/community',
     icon: 'users',
-    enabled: false,
+    enabled: true,
     phonePrimary: false,
   },
 

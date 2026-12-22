@@ -117,6 +117,9 @@ The flow for an agent lesson: Gemini writes it, the DeepSeek lesson tester check
 
 ## The Opus review of an agent lesson pull request
 
+Read every lesson the lean way (the owner's choice of 21 December 2026): one review pack and one change list with
+`scripts/lesson-review.py`, steps in [REVIEW-HELPERS.md](REVIEW-HELPERS.md) part 2. What the review judges stays as below.
+
 1. Wait until "Agent change log", "Agent PR checks" and "Agent lesson tester" have finished.
 2. Read `agent-tester/pr-<N>-<task>.md` on main (or the tester's comment on the pull request). Judge every problem
    and draft edit: apply what is right (check the source it gives), reject what is wrong and say why, and check
@@ -136,8 +139,13 @@ The owner's choice of 20 December 2026 ("all but two at a time"): the 14 lesson 
 - The agent takes only tasks from that line, one per run: the first one with no agent pull request (open or closed)
   and no `agent/<task>` branch in its fork. It pushes that branch at the start of the run, so two runs never take
   the same task. A branch with no pull request and no commit for 12 hours is taken over by the next run.
-- Lesson tasks that become ready later are not the agent's by themselves: they stay on the PC's line until
-  someone adds a `REMOTE-AGENT` file to the task folder (tell Claude to).
+- The owner's choice of 21 December 2026 ("Move all to Antigravity"): the other 13 lesson tasks (35, 37, 39, 40,
+  42, 44, 46, 48, 50, 52, 54, 56, 58) are the agent's too, so every lesson task left is. The PC writes no more
+  lessons; a new lesson task is the agent's only once its folder has a `REMOTE-AGENT` file.
+- Order: the "Lessons for the Antigravity agent" line lists a task only once every task in its brief's `Depends on`
+  is approved (merged and recorded), so a level 3-4 set never starts before its level 1-2 set has merged.
+  Agriculture is split: 39 (level 2) waits for 38, and 40 (level 3-4) waits for 38 and 39. When a review merges a
+  lesson set, rebuilding STATUS.md (`wf.sh status sanad`) puts the next set on the line.
 
 ## Lesson pictures (task 64; the owner's choices of 20 December 2026)
 

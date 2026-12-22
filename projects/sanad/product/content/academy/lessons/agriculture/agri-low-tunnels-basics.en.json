@@ -1,0 +1,203 @@
+{
+  "minutes": 13,
+  "recap": "From the seedbed preparation lesson, you know how to shape level, crumbly planting beds with clear walkways before planting. Protecting those prepared beds with a low cover extends your season gently without building a full greenhouse.",
+  "objectiveBlocks": [0, 1, 3],
+  "intro": "Low tunnels are simple knee-high arches covered with clear film, fleece, or fine insect mesh stretched directly over a vegetable row. For small farms and home plots, they shield tender crops from chilly nights, drying wind, hail, and early insect pests using modest materials—as long as you remember to anchor them well and let trapped heat escape.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What low tunnels protect crops against",
+      "body": "Early in spring or late in autumn, clear nights drop rapidly while daytime sun warms young seedlings quickly. A plastic-covered low tunnel traps gentle warmth around young plants, helping crops start earlier and come through cool snaps and gusty spring winds.\n\nSwap clear plastic for fine insect netting during warmer months to keep whiteflies, aphids, and chewing beetles away from tender squash, cucumber, or leafy green rows while letting rain and airflow pass through. Light breathable garden fleece bridges the gap between the two by offering modest frost shelter with less overheating risk than sealed plastic."
+    },
+    {
+      "type": "image",
+      "heading": "Parts of a simple arched low tunnel",
+      "picture": {
+        "brief": "Medium outdoor farm photograph looking along a neat straight vegetable row covered by a knee-high arched low tunnel made of flexible bent hoops, clear plastic film pulled smoothly across, plastic clips holding film to hoops, and soil banked firmly along both lower edges.",
+        "alt": "Arched low tunnel with flexible hoops, clear film, clips, and soil-anchored edges."
+      },
+      "caption": "Flexible hoops hold the cover above leaves while clips and banked soil or sandbags keep wind from lifting the edges."
+    },
+    {
+      "type": "text",
+      "heading": "How hoops, clips, covers, and anchors work together",
+      "body": "Every low tunnel shares the same simple parts. Flexible wire, fibreglass, or plastic pipe hoops push firmly into moist soil on both sides of the prepared bed, spaced evenly so the cover does not sag onto tender leaves where cold or wet film transfers chill and fungal spots.\n\nSnap-on tunnel clips pinch the film or netting cleanly to the hoops so you can lift one side during the day for watering, scouting, and airflow without untying ropes. Heavy soil banked continuously along the base—or filled UV-stable sandbags—anchors the closed end and windward edge so sudden gusts cannot tear the tunnel open like a sail."
+    },
+    {
+      "type": "order",
+      "heading": "Morning venting routine on a sunny day",
+      "items": [
+        "Check outside sun and wind early in the morning before air inside a closed plastic tunnel spikes sharply.",
+        "Loosen clips along the leeward side—the side sheltered from wind—rather than opening directly into strong gusts.",
+        "Slide or roll the plastic smoothly partway up the hoops so warm damp air escapes steadily without chilling tender plants suddenly.",
+        "Inspect leaves for condensation drips, check soil moisture at root depth, and lower and re-anchor the skirt before evening chill returns."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor shot of a gloved hand unclipping a white snap clip from a curved white tunnel hoop along the sheltered side of a clear plastic low tunnel, sunlit green leaves visible inside.",
+            "alt": "Gloved hand loosening a tunnel clip along the sheltered side of a hoop."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view along a vegetable bed with the clear plastic low-tunnel cover lifted partway up the hoops on one side for morning airflow, held cleanly with clips above green rows.",
+            "alt": "Low tunnel cover rolled partway up on one side for safe morning ventilation."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Venting plastic tunnels on the sheltered side before sunny morning heat builds up inside.",
+        "Using insect netting rather than sealed plastic during warm months when heat traps easily.",
+        "Pushing hoops firmly into solid bed edges and weighting the skirt down with soil or sandbags."
+      ],
+      "bad": [
+        "Leaving a clear plastic tunnel sealed tight all day under bright spring or summer sun.",
+        "Letting wet plastic film droop flat against young leaves where frost and mould spread fast.",
+        "Securing wide sheets with only a few scattered stones that strong wind gusts lift instantly."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Inside a tightly sealed plastic tunnel, temperature climbs dramatically faster than outside air even on a mild sunny morning—young seedlings can scorch within a short window. Never leave torn, flapping plastic scraps around windy fields, where strips can harm wildlife or tangle nearby pumps and fences. Always wear gloves when handling springy metal hoops so a slipping arch cannot snap back toward your face."
+    },
+    {
+      "type": "diagram",
+      "heading": "Key parts of a low tunnel cross-section",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          { "id": "cover", "label": "Plastic, fleece, or mesh", "shape": "plate" },
+          { "id": "clips", "label": "Snap-on side clips", "shape": "seal" },
+          { "id": "hoops", "label": "Arched bed hoops", "shape": "ring" },
+          { "id": "anchor", "label": "Soil or sandbag skirt", "shape": "box" }
+        ],
+        "notes": {
+          "cover": "Choose cover to match frost, wind, or insect risk.",
+          "clips": "Lift sheltered side for airflow and scouting.",
+          "hoops": "Keep cover off foliage to limit rot and chill.",
+          "anchor": "Seals edge continuously against sudden wind."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "End-of-season removal and reuse care",
+      "body": "UV sunlight gradually turns thin plastic brittle, so brush dust off sheets gently, fold covers dry out of direct sun, and store them away from mice that chew folded tunnels for nesting. Label each rolled sheet with the bed length and cover type so setup next season is much quicker.\n\nWhen working over taller walk-in hoops or multi-span commercial tunnels, stop at beginner low-tunnel care—heavy wind loads, tall ladders, and tensioned roof wires call for trained greenhouse installers."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Low tunnel",
+          "original": "Low tunnel / mini hoop tunnel",
+          "meaning": "A knee-high row cover supported by flexible hoops that shields crops from cold, wind, or insects."
+        },
+        {
+          "term": "Insect netting",
+          "original": "Insect mesh / netting",
+          "meaning": "Fine woven screen stretched over hoops to block flying pests while letting rain and air through."
+        },
+        {
+          "term": "Leeward side",
+          "original": "Leeward (sheltered) side",
+          "meaning": "The side of a tunnel facing away from incoming wind, safest for lifting covers to vent."
+        },
+        {
+          "term": "Garden fleece",
+          "original": "Horticultural fleece / row cover",
+          "meaning": "Lightweight breathable fabric that traps gentle warmth with lower overheating risk than sealed plastic."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Match cover material to need: plastic for cool-season warmth, breathable fleece for light frost, and insect mesh in warm weather.",
+    "Hoops hold covers off leaves, clips make venting quick, and continuous soil or sandbag edges stop wind uplift.",
+    "Open the sheltered leeward side before bright morning sun spikes heat inside a closed plastic tunnel.",
+    "Wear gloves with springy hoops and leave tall walk-in frames or wind-damaged roofs to trained crews."
+  ],
+  "exercise": {
+    "title": "Plan a low-tunnel layout for one bed",
+    "steps": [
+      "Choose one existing or planned vegetable row and note the usual wind direction across that spot.",
+      "Select the best cover material—plastic film, breathable fleece, or insect mesh—for the season ahead and explain why.",
+      "Sketch the curved hoops, clip sides, end ties, and continuous edge weights, marking the sheltered leeward venting side.",
+      "Write a short morning-and-evening routine stating what you check before raising or closing the tunnel."
+    ],
+    "doneWhen": "You have sketched a complete low tunnel showing wind direction, cover type, leeward venting side, and daily opening checks.",
+    "safety": [
+      "Handle springy wire or pipe hoops with gloves and hold both ends firmly so arches never snap toward your face.",
+      "Avoid setting up or adjusting covers in strong gusts that pull plastic off the clips.",
+      "Gather torn plastic strips promptly so they do not litter land or tangle equipment."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which cover works best on a low tunnel during warm sunny weather when aphids and whiteflies are active?",
+      "options": [
+        "Clear plastic film kept closed all day so pests cannot get in",
+        "Shade cloth with wide holes, which keeps the bed cool all day",
+        "Fine insect netting that keeps pests out and lets air through",
+        "No cover at all, since covers trap the pests inside with crops"
+      ],
+      "answer": 2,
+      "explanation": "Insect netting stops flying pests from reaching tender crops while permitting airflow and preventing dangerous heat buildup."
+    },
+    {
+      "id": "q2",
+      "question": "On a breezy sunny morning, which side of a plastic low tunnel should you lift first to vent trapped heat?",
+      "options": [
+        "The sheltered leeward side, which faces away from the wind",
+        "The windward side, so the breeze blows the heat straight out",
+        "The sunny south side, where the most heat builds up inside",
+        "Whichever side is closest to the path, for quicker access"
+      ],
+      "answer": 0,
+      "explanation": "Opening the leeward side lets trapped warm damp air escape gently without allowing wind gusts to scoop inside and tear the tunnel off."
+    },
+    {
+      "id": "q3",
+      "question": "Why should hoops keep clear plastic film lifted cleanly above the plant leaves underneath?",
+      "options": [
+        "So the film cannot block the sunlight the leaves need to grow",
+        "So bees and other pollinators can fly in under the cover",
+        "So rain can drip through gaps between the hoops onto the soil",
+        "Because wet film on leaves passes on chill and fungal rot"
+      ],
+      "answer": 3,
+      "explanation": "Condensation collects on the inner film surface; leaf contact transfers cold shock and prolonged wetness that encourages fungal disease."
+    },
+    {
+      "id": "q4",
+      "question": "What happens when a clear plastic tunnel is anchored with only a few scattered stones instead of a continuous skirt?",
+      "options": [
+        "Nothing much, since a few heavy stones hold the cover in wind",
+        "Wind slips beneath the open edge and lifts or tears the cover",
+        "The gaps vent heat well, so the cover needs no daily opening",
+        "The stones heat up in sun and melt holes through the plastic"
+      ],
+      "answer": 1,
+      "explanation": "Gaps let wind catch the cover like a sail, lifting clips and ripping thin film away during sudden gusts."
+    },
+    {
+      "id": "q5",
+      "question": "Why is breathable garden fleece sometimes chosen over clear plastic for delicate spring seedlings?",
+      "options": [
+        "It guards against light frost with less risk of overheating",
+        "It holds much more heat than plastic on the coldest nights",
+        "It lets in more sunlight than clear plastic for faster growth",
+        "It is waterproof, so the seedlings stay dry when it rains"
+      ],
+      "answer": 0,
+      "explanation": "Breathable fleece admits some air and moisture, giving gentle frost shelter without spiking temperatures as fast as sealed plastic."
+    }
+  ]
+}

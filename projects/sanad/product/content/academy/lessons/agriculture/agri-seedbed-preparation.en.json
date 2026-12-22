@@ -1,0 +1,199 @@
+{
+  "minutes": 14,
+  "recap": "From the soil texture lesson, you know how sand, silt, and clay differ in drainage, feel, and water holding. You also know why working wet clay destroys soil structure instead of loosening it.",
+  "objectiveBlocks": [1, 2],
+  "intro": "Strong crops start long before a seed touches the ground. A level, crumbly, weed-free planting bed helps water soak evenly, lets tender roots push outward without hitting hard clods, and saves hours of weeding later. Taking a little extra care during bed preparation sets up the whole season.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why bed structure matters before planting",
+      "body": "Seeds and young transplants need three things right around them: steady moisture, air pockets for breathing roots, and firm contact with fine soil crumbs. Hard baked crust forces sprouts to twist sideways, while buried air cavities let delicate roots dry out suddenly.\n\nFoot traffic and heavy tools pack soil down along the same paths every season. Separating permanent walking strips from growing beds protects the loosened root zone from being crushed again. Aim to keep beds narrow enough that you can comfortably reach the centre from either walkway without stepping onto the planted soil."
+    },
+    {
+      "type": "order",
+      "heading": "Preparing a clean, crumbly planting bed",
+      "items": [
+        "Wait until soil moisture is right: a squeezed handful should break apart softly when nudged, never smear like mud or scatter hard rock-dry lumps.",
+        "Remove weeds—including perennial roots—stones, old plastic twine, and crop residue carrying disease spots before loosening the soil.",
+        "Fork or lightly cultivate the root layer to break shallow compaction without flipping dead subsoil up on top, then spread mature compost across the surface.",
+        "Work the compost gently into the upper layer, rake the bed surface level and crumbly, and mark firm walkways along both sides so irrigation water spreads evenly."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium outdoor shot of a gloved gardener clearing pulled weeds and stones into a plastic bucket beside a straight soil bed before digging, calm morning light, simple garden tools nearby.",
+            "alt": "Gardener clearing weeds and stones from a planting bed into a bucket."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close side view of dark crumbly compost spread evenly across loosened brown garden bed soil beside a metal garden fork resting upright, no dry crust left on top.",
+            "alt": "Mature compost spread over loosened planting bed soil next to a garden fork."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium view along a neatly raked flat raised vegetable bed with crisp straight edges and firm narrow walkways on either side, fine crumbly surface ready for drip line or seeds.",
+            "alt": "Level crumbly raised planting bed with clean walkways along both edges."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Choosing raised beds, level basins, or furrows",
+      "body": "Match the shape of your bed to your climate, soil texture, and slope rather than building one design everywhere. Raised beds lift roots above wet heavy clay, warm faster in cool springs, and make hand weeding easier where water drains slowly after winter rain.\n\nIn hot dry regions with sandy or well-drained loam, flat recessed beds or shallow contour furrows often conserve moisture better because soil edges catch irrigation water and shelter stems from drying wind. On sloped ground, align beds and furrows across the slope following the contour rather than running straight downhill, so heavy rain or fast watering cannot carve gullies through your topsoil."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Marking permanent narrow walkways so your boots never compact freshly loosened planting beds.",
+        "Mixing well-rotted, earthy-smelling compost into the upper root layer before levelling the surface.",
+        "Running beds across gentle slopes along the contour so water soaks in instead of rushing downhill."
+      ],
+      "bad": [
+        "Cultivating soggy clay soil right after rain and creating rock-hard baked clods later.",
+        "Burying fresh unrotted manure deep beside tender seeds where it can burn young roots.",
+        "Aligning furrows straight up and down a hillside where runoff washes loose topsoil away."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Before digging deeply into an unfamiliar plot, check for buried water pipes, drip mainlines, or underground electrical cables. Striking a buried service line with a pickaxe or fork can cause flooding or fatal electric shock. Use hand tools steadily, wear sturdy closed boots and gloves, and protect your lower back by working in short sessions."
+    },
+    {
+      "type": "diagram",
+      "heading": "Cross-section of a well-prepared planting bed",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "crumbs", "label": "Level crumbly seed surface", "thickness": "thin" },
+          { "id": "compost", "label": "Loosened soil with compost", "thickness": "medium" },
+          { "id": "subsoil", "label": "Undisturbed drainage layer", "thickness": "thick" }
+        ],
+        "notes": {
+          "crumbs": "Break large clods so water and sprouts move evenly.",
+          "compost": "Keep walkways outside this zone to prevent compaction.",
+          "subsoil": "Avoid flipping infertile deep subsoil onto the top."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Finishing checks before laying irrigation or planting",
+      "body": "Step back and inspect the bed from one end to spot high humps or low hollows before rolling out drip laterals. High humps stay drier than the rest of the row, while low dips collect extra water and drown seedlings. A quick final pass with the back of a flat rake solves both problems smoothly.\n\nIf you plan to install black drip tape or mulch film, keep the bed damp enough to settle lightly without turning muddy, and clear sharp stones or dry thorny stalks that could puncture thin tubing. Once ready, close the bed off to pets, children, and unnecessary foot traffic until sowing or transplanting begins."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Tilth",
+          "original": "Soil tilth",
+          "meaning": "The loose, crumbly physical condition of prepared soil that lets roots, water, and air move easily."
+        },
+        {
+          "term": "Raised bed",
+          "original": "Raised planting bed",
+          "meaning": "A shaped strip of soil lifted above walkway level to improve drainage and keep roots uncompacted."
+        },
+        {
+          "term": "Contour line",
+          "original": "Contour layout",
+          "meaning": "Planting beds or furrows aligned level across a slope so rainwater slows down instead of eroding soil."
+        },
+        {
+          "term": "Compaction",
+          "original": "Soil compaction",
+          "meaning": "Crushed, tightly packed soil caused by boots, wheels, or wet tillage that blocks air and roots."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Prepare beds only when soil crumbles softly in your hand—never while soggy mud or bone-hard clods.",
+    "Clear weeds, stones, and sharp debris first, then blend mature compost into loosened topsoil without flipping subsoil.",
+    "Use raised beds for poor drainage, recessed beds in dry heat, and contour rows across slopes to curb erosion.",
+    "Check for buried pipes or cables before deep digging, and keep feet off prepared beds by marking permanent paths."
+  ],
+  "exercise": {
+    "title": "Plan and inspect a bed layout",
+    "steps": [
+      "Pick a small garden strip, patio planter box, or unused farm corner where you might plant vegetables.",
+      "Sketch the bed edges and permanent walkways on paper so every part can be reached comfortably without stepping inside.",
+      "Note whether the ground slopes or holds puddles after rain, and choose raised bed, flat recessed bed, or contour furrow shape.",
+      "Check a small pinch of soil by hand to decide whether today is dry enough to cultivate or needs waiting."
+    ],
+    "doneWhen": "You have a sketched bed-and-walkway plan suited to slope and climate, plus a moisture-readiness note.",
+    "safety": [
+      "Check with the property owner or utility records for buried pipes or cables before digging deeply.",
+      "Wear closed sturdy footwear and gloves when clearing stones, thorns, or old twine.",
+      "Bend your knees and take breaks when raking or lifting buckets of compost."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should permanent walking paths be marked separately from planting beds before cultivation begins?",
+      "options": [
+        "Clear paths show the rows, so seeds get spaced evenly",
+        "Boots stay on paths, so root-zone soil is not compacted",
+        "Paths stop snails and pests crawling from bed to bed",
+        "Bare paths dry fast, so the beds beside them drain better"
+      ],
+      "answer": 1,
+      "explanation": "Repeated foot traffic crushes soil air pores and creates hard layers; permanent walkways keep the loosened planting zone airy and fertile."
+    },
+    {
+      "id": "q2",
+      "question": "On a gently sloped plot in a rainy area, which direction should planting beds and furrows run?",
+      "options": [
+        "Across the slope along contours to slow runoff",
+        "Straight downhill so extra rain drains off quickly",
+        "North to south so every row gets equal sunshine",
+        "Whichever way gives the longest straight rows"
+      ],
+      "answer": 0,
+      "explanation": "Contour rows act as gentle ridges across the slope, slowing water down so it soaks in rather than carving erosion gullies."
+    },
+    {
+      "id": "q3",
+      "question": "Why is it best to rake out high humps and low hollows before rolling out drip laterals?",
+      "options": [
+        "Drip emitters clog faster where tape runs over bumps",
+        "Level beds let the sun warm all the soil equally",
+        "A flat surface stops the drip tape sliding off the bed",
+        "Humps stay too dry while hollows hold extra water"
+      ],
+      "answer": 3,
+      "explanation": "Uneven beds cause water to pool in depressions and miss high spots, leading to soggy plants beside thirsty ones along the same line."
+    },
+    {
+      "id": "q4",
+      "question": "Which situation suits a recessed flat bed better than a tall raised bed?",
+      "options": [
+        "Heavy clay ground where water sits after winter rain",
+        "A cool shady plot where spring soil warms slowly",
+        "Hot, dry land with sandy soil that drains fast",
+        "A steep slope where rainwater rushes downhill"
+      ],
+      "answer": 2,
+      "explanation": "Raised beds drain and warm quickly, which helps in wet clay and cool shady plots; steep slopes need contour rows; recessed beds hold scarce water in hot, dry, sandy land."
+    },
+    {
+      "id": "q5",
+      "question": "What should you do if a squeezed handful of garden soil smears glossy wet mud across your glove?",
+      "options": [
+        "Dig it right away, since soft wet soil is much easier to turn",
+        "Wait until it dries enough to crumble softly when pressed",
+        "Work in dry sand now so the bed dries out and loosens",
+        "Turn it over now so sun and wind dry the clumps faster"
+      ],
+      "answer": 1,
+      "explanation": "Working smeared wet soil crushes its structure into hard clods once dry, and adding sand or turning it early does not undo that; wait until the handful crumbles easily before cultivating."
+    }
+  ]
+}

@@ -1,0 +1,2278 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "slug": "agriculture",
+      "levels": [
+        {
+          "level": 1,
+          "modules": [
+            {
+              "slug": "agri-l1-soil-water",
+              "title": {
+                "en": "Soil Foundations and Drip Irrigation",
+                "ar": "أساسيات التربة والري بالتنقيط"
+              },
+              "summary": {
+                "en": "Judge soil texture by hand, understand every part of a drip irrigation line, read plant water signs, compare irrigation methods, and protect clean farm water.",
+                "ar": "تقييم قوام التربة باختبار اليد، وفهم مكونات شبكة الري بالتنقيط، وقراءة علامات العطش على النبات، ومقارنة طرق الري، وحماية نظافة مياه المزرعة."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-soil-texture-hand-test",
+                  "title": {
+                    "en": "Testing Soil Texture by Hand",
+                    "ar": "فحص قوام التربة باختبار اليد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish sandy, loamy, and clay soils using the moist feel and ribbon test",
+                      "ar": "التمييز بين التربة الرملية والطينية والمزيجة باستخدام اختبار الرطوبة والشريط"
+                    },
+                    {
+                      "en": "Explain how soil texture controls water infiltration, drainage, and root aeration",
+                      "ar": "توضيح تأثير قوام التربة على نفاذ المياه وتصريفها وتهوية الجذور"
+                    },
+                    {
+                      "en": "Choose practical organic improvements without over-working wet soil",
+                      "ar": "اختيار طرق تحسين التربة بالمادة العضوية دون حراثة التربة المبللة"
+                    }
+                  ],
+                  "requires": [],
+                  "minutes": 12
+                },
+                {
+                  "slug": "agri-drip-irrigation-basics",
+                  "title": {
+                    "en": "How a Drip Irrigation System Is Put Together",
+                    "ar": "كيف تُركَّب شبكة الري بالتنقيط ومكوناتها"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Follow water in order from source and valve through filter, mainline, manifold, lateral, and emitter",
+                      "ar": "تتبع مسار المياه بالترتيب من المصدر والمحبس عبر الفلتر والخط الرئيسي والفرعي والأنابيب والنقاطات"
+                    },
+                    {
+                      "en": "Explain why filtration and pressure regulation protect emitters from clogging and uneven flow",
+                      "ar": "توضيح دور الفلترة وتنظيم الضغط في حماية النقاطات من الانسداد وتفاوت التدفق"
+                    },
+                    {
+                      "en": "Inspect a drip line for leaks, detached fittings, and blocked emitters",
+                      "ar": "فحص خطوط التنقيط لاكتشاف التسربات والوصلات المفكوكة والنقاطات المسدودة"
+                    }
+                  ],
+                  "requires": ["agri-soil-texture-hand-test"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "agri-crop-water-signs",
+                  "title": {
+                    "en": "Reading Soil Moisture and Plant Water Stress",
+                    "ar": "قراءة رطوبة التربة وعلامات الإجهاد المائي للنبات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Check moisture at root depth rather than judging only the dry soil crust",
+                      "ar": "فحص الرطوبة عند عمق الجذور بدلاً من الحكم على السطح الجاف فقط"
+                    },
+                    {
+                      "en": "Tell apart temporary midday droop from true drought stress or waterlogging",
+                      "ar": "التمييز بين الذبول المؤقت وقت الظهيرة وبين العطش الحقيقي أو تغدق الجذور"
+                    },
+                    {
+                      "en": "Record simple moisture observations to guide when to irrigate next",
+                      "ar": "تدوين ملاحظات بسيطة عن الرطوبة لتحديد موعد الري التالي بوعي"
+                    }
+                  ],
+                  "requires": ["agri-soil-texture-hand-test"],
+                  "minutes": 12
+                },
+                {
+                  "slug": "agri-irrigation-methods-overview",
+                  "title": {
+                    "en": "Comparing Drip, Sprinkler, and Surface Irrigation",
+                    "ar": "مقارنة الري بالتنقيط والرش والري السطحي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise how drip, sprinkler, and furrow or basin irrigation deliver water differently",
+                      "ar": "التمييز بين طرق إيصال المياه في الري بالتنقيط والرش والخطوط أو الأحواض"
+                    },
+                    {
+                      "en": "Match each irrigation method to crop spacing, wind exposure, and soil slope",
+                      "ar": "مواءمة كل طريقة ري مع مسافات الزراعة والتعرض للرياح وميل الأرض"
+                    },
+                    {
+                      "en": "Explain common water loss paths such as evaporation, runoff, and wind drift",
+                      "ar": "توضيح مسارات فقد المياه الشائعة كالتبخر والجريان السطحي وانجراف الرذاذ بالرياح"
+                    }
+                  ],
+                  "requires": ["agri-soil-texture-hand-test", "agri-drip-irrigation-basics"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "agri-water-sources-quality-basics",
+                  "title": {
+                    "en": "Farm Water Sources, Storage, and Cleanliness Basics",
+                    "ar": "مصادر مياه المزرعة وتخزينها وأساسيات نظافتها"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare common farm water sources such as mains, wells, cisterns, and open ponds",
+                      "ar": "مقارنة مصادر المياه الشائعة كالشبكة العامة والآبار والصهاريج والبرك المكشوفة"
+                    },
+                    {
+                      "en": "Spot early visual signs of algae, sediment, odour, or oil contamination in water",
+                      "ar": "رصد العلامات البصرية المبكرة للطحالب والرسوبيات والروائح أو التلوث الزيتي"
+                    },
+                    {
+                      "en": "Follow basic physical safety rules around deep tanks, cisterns, and open ponds",
+                      "ar": "اتباع قواعد السلامة البدنية حول الخزانات العميقة والصهاريج والبرك المكشوفة"
+                    }
+                  ],
+                  "requires": ["agri-soil-texture-hand-test"],
+                  "minutes": 13
+                }
+              ]
+            },
+            {
+              "slug": "agri-l1-crop-basics",
+              "title": {
+                "en": "Seedbeds, Planting, and Farm Tool Safety",
+                "ar": "تحضير الأرض والزراعة وسلامة الأدوات الزراعية"
+              },
+              "summary": {
+                "en": "Prepare planting beds cleanly, sow seeds and transplant seedlings carefully, group crops by season, and use hand tools safely.",
+                "ar": "تجهيز أحواض الزراعة، وبذر البذور وزراعة الأشتال بعناية، وتصنيف المحاصيل حسب الموسم، واستخدام الأدوات اليدوية بأمان."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-seedbed-preparation",
+                  "title": {
+                    "en": "Preparing Level, Crumbly Planting Beds",
+                    "ar": "تحضير أحواض ومصاطب زراعة متوازنة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Clear weeds, loosen compacted layers gently, and incorporate mature compost",
+                      "ar": "إزالة الأعشاب وتفكيك الطبقات المضغوطة بلطف ودمج السماد العضوي المتحلل"
+                    },
+                    {
+                      "en": "Shape raised beds or furrows suited to your soil and slope",
+                      "ar": "تشكيل المصاطب أو الخطوط بما يناسب طبيعة التربة وميل الأرض"
+                    }
+                  ],
+                  "requires": ["agri-soil-texture-hand-test"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "agri-transplanting-seedlings",
+                  "title": {
+                    "en": "Hardening Off and Transplanting Seedlings",
+                    "ar": "أقلمة وزراعة الأشتال بنجاح"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Acclimatise nursery seedlings gradually to outdoor sun and wind",
+                      "ar": "تعويد أشتال المشتل تدريجيًا على الشمس والرياح الخارجية"
+                    },
+                    {
+                      "en": "Set seedlings at the right depth, firm the root zone, and water in promptly",
+                      "ar": "غرس الأشتال بالعمق الصحيح وتثبيت التربة حول الجذور وسقايتها فورًا"
+                    }
+                  ],
+                  "requires": ["agri-seedbed-preparation", "agri-crop-water-signs"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "agri-hand-tool-safety",
+                  "title": {
+                    "en": "Using and Maintaining Farm Hand Tools Safely",
+                    "ar": "استخدام وصيانة الأدوات الزراعية اليدوية بأمان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Carry, swing, and store hoes, pruners, and shovels without injuring yourself or others",
+                      "ar": "حمل واستخدام وتخزين الفؤوس والمقصات والمجارف دون التسبب بإصابات"
+                    },
+                    {
+                      "en": "Clean and sanitise pruning blades between plants to limit disease spread",
+                      "ar": "تنظيف وتعقيم شفرات التقليم بين النباتات للحد من انتقال الأمراض"
+                    }
+                  ],
+                  "requires": [],
+                  "minutes": 10
+                },
+                {
+                  "slug": "agri-direct-sowing-field-crops",
+                  "title": {
+                    "en": "Direct Sowing Seeds for Field and Vegetable Crops",
+                    "ar": "البذر المباشر لمحاصيل الحقل والخضار"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell which crops start best by direct sowing versus nursery trays",
+                      "ar": "التمييز بين المحاصيل المناسبة للبذر المباشر وتلك التي تفضل صواني المشتل"
+                    },
+                    {
+                      "en": "Check seed packets for depth, spacing, and season instead of guessing",
+                      "ar": "قراءة عبوة البذور لمعرفة العمق والمسافة والموسم بدلاً من التخمين"
+                    },
+                    {
+                      "en": "Keep the germinating seedbed evenly moist without washing seeds away",
+                      "ar": "الحفاظ على رطوبة مهد البذرة بانتظام دون جرف البذور بالمياه"
+                    }
+                  ],
+                  "requires": ["agri-seedbed-preparation"],
+                  "minutes": 13
+                },
+                {
+                  "slug": "agri-seasonal-crop-families",
+                  "title": {
+                    "en": "Grouping Vegetable and Field Crops by Season and Family",
+                    "ar": "تصنيف محاصيل الخضار والحقل حسب الموسم والعائلة النباتية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate cool-season crops from warm-season crops when planning beds",
+                      "ar": "التفريق بين محاصيل الموسم البارد ومحاصيل الموسم الدافئ عند تخطيط الأحواض"
+                    },
+                    {
+                      "en": "Recognise major plant families such as nightshades, legumes, brassicas, and cucurbits",
+                      "ar": "التعرف على العائلات النباتية الرئيسية كالباذنجانيات والبقوليات والصليبيات والقرعيات"
+                    },
+                    {
+                      "en": "Explain why avoiding the same family in one bed helps reduce recurring stress",
+                      "ar": "توضيح أهمية تجنب تكرار العائلة النباتية نفسها في الحوض لتقليل الأمراض والآفات"
+                    }
+                  ],
+                  "requires": ["agri-seedbed-preparation"],
+                  "minutes": 13
+                }
+              ]
+            },
+            {
+              "slug": "agri-l1-greenhouses-hydroponics",
+              "title": {
+                "en": "Protected Growing and Soilless Basics",
+                "ar": "أساسيات الزراعة المحمية والزراعة بدون تربة"
+              },
+              "summary": {
+                "en": "Understand low tunnels, greenhouse parts, soilless containers, simple non-circulating hydroponics, and clean daily entry habits.",
+                "ar": "فهم الأنفاق المنخفضة وأجزاء البيت المحمي وأوساط الزراعة بدون تربة والأنظمة المائية البسيطة وعادات النظافة اليومية."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-low-tunnels-basics",
+                  "title": {
+                    "en": "Low Tunnels and Protective Covers for Early Crops",
+                    "ar": "الأنفاق المنخفضة والأغطية الواقية للمحاصيل المبكرة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how low tunnels shelter seedlings from cool nights, wind, and insects",
+                      "ar": "توضيح دور الأنفاق المنخفضة في حماية الأشتال من برد الليل والرياح والحشرات"
+                    },
+                    {
+                      "en": "Recognise the roles of hoops, clips, plastic film, insect netting, and soil anchors",
+                      "ar": "تمييز وظيفة الأقواس والمشابك والأغطية البلاستيكية وشباك الحشرات وتثبيت الحواف"
+                    },
+                    {
+                      "en": "Spot heat buildup inside a closed tunnel and vent safely on sunny mornings",
+                      "ar": "ملاحظة احتباس الحرارة داخل النفق المغلق وتهويته بأمان في الصباح المشمس"
+                    }
+                  ],
+                  "requires": ["agri-seedbed-preparation"],
+                  "minutes": 13
+                },
+                {
+                  "slug": "agri-greenhouse-structure-parts",
+                  "title": {
+                    "en": "Main Parts of a Plastic Greenhouse and Shade House",
+                    "ar": "الأجزاء الرئيسية للبيت البلاستيكي وبيت التظليل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify the frame, gutters, cladding, doors, vents, and shade screens from ground level",
+                      "ar": "تحديد الهيكل والمزاريب والغطاء والأبواب وفتحات التهوية وشباك التظليل من الأرض"
+                    },
+                    {
+                      "en": "Tell when a crop needs a closed plastic house versus an open shade net house",
+                      "ar": "التمييز بين حاجة المحصول إلى بيت بلاستيكي مغلق أو بيت تظليل مفتوح"
+                    },
+                    {
+                      "en": "Explain why roof repairs, tall frame work, and strong wind anchoring need experienced crews",
+                      "ar": "توضيح سبب حاجة إصلاح الأسقف والأعمال المرتفعة والتثبيت ضد الرياح إلى فنيين مختصين"
+                    }
+                  ],
+                  "requires": ["agri-low-tunnels-basics"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "agri-soilless-media-containers",
+                  "title": {
+                    "en": "Containers and Growing Media for Soilless Plants",
+                    "ar": "الأوعية وأوساط النمو للزراعة بدون تربة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare common soilless media such as coco coir, perlite, peat alternatives, and gravel",
+                      "ar": "مقارنة أوساط الزراعة الشائعة كألياف جوز الهند والبيرلايت وبدائل البيتموس والحصى"
+                    },
+                    {
+                      "en": "Explain why drainage holes and breathable media protect roots from drowning",
+                      "ar": "توضيح أهمية فتحات التصريف والوسط جيد التهوية في حماية الجذور من الاختناق"
+                    },
+                    {
+                      "en": "Keep growing bags and buckets off bare contaminated soil during setup",
+                      "ar": "رفع الأكياس والأوعية عن التربة المكشوفة الملوثة أثناء تجهيز المكان"
+                    }
+                  ],
+                  "requires": ["agri-soil-texture-hand-test"],
+                  "minutes": 13
+                },
+                {
+                  "slug": "agri-hydroponics-concepts-basics",
+                  "title": {
+                    "en": "How Basic Non-Circulating Hydroponics Works",
+                    "ar": "كيف تعمل الزراعة المائية البسيطة غير الدائرية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Describe how roots take up water, dissolved nutrients, and oxygen in a simple tub setup",
+                      "ar": "وصف كيفية حصول الجذور على الماء والمغذيات الذائبة والأكسجين في حوض بسيط"
+                    },
+                    {
+                      "en": "Explain why opaque light-blocking containers prevent algae growth in nutrient water",
+                      "ar": "توضيح سبب استخدام أوعية معتمة تمنع الضوء للحد من نمو الطحالب في محلول التغذية"
+                    },
+                    {
+                      "en": "Distinguish simple wick or floating-raft concepts from powered circulating systems",
+                      "ar": "التمييز بين فكرة الفتيل أو الطوافة البسيطة والأنظمة التي تعتمد على مضخات وتدوير"
+                    }
+                  ],
+                  "requires": ["agri-soilless-media-containers", "agri-water-sources-quality-basics"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "agri-greenhouse-hygiene-entry",
+                  "title": {
+                    "en": "Daily Hygiene and Entry Checks in Protected Houses",
+                    "ar": "النظافة اليومية وفحوصات الدخول في البيوت المحمية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Follow clean entry steps including closing double doors and checking insect screens",
+                      "ar": "اتباع خطوات الدخول النظيف كإغلاق الأبواب المزدوجة وفحص سلامة شبك الحشرات"
+                    },
+                    {
+                      "en": "Remove fallen leaves, weeds, and damaged fruit promptly to cut pest shelter",
+                      "ar": "إزالة الأوراق الساقطة والأعشاب والثمار التالفة فورًا لتقليل مخابئ الآفات"
+                    },
+                    {
+                      "en": "Check thermometers, drip wet spots, and vent closures during a short morning walk",
+                      "ar": "فحص موازين الحرارة ومناطق التسرب وإغلاق فتحات التهوية خلال جولة صباحية قصيرة"
+                    }
+                  ],
+                  "requires": ["agri-greenhouse-structure-parts", "agri-hand-tool-safety"],
+                  "minutes": 12
+                }
+              ]
+            },
+            {
+              "slug": "agri-l1-livestock-poultry",
+              "title": {
+                "en": "Livestock and Poultry Care Foundations",
+                "ar": "أساسيات رعاية المواشي والدواجن"
+              },
+              "summary": {
+                "en": "Respect safe behaviour around farm animals, provide clean water and shelter, store feed properly, set up basic poultry housing, and spot signs requiring a veterinarian.",
+                "ar": "مراعاة السلامة عند التعامل مع حيوانات المزرعة، وتوفير المياه النظيفة والمأوى، وتخزين الأعلاف بأمان، وتجهيز مسكن دواجن بسيط، وتمييز العلامات التي تستدعي طبيبًا بيطريًا."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-livestock-safety-boundaries",
+                  "title": {
+                    "en": "Safe Behaviour Around Livestock and Handling Boundaries",
+                    "ar": "السلوك الآمن حول المواشي وحدود التعامل معها"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise animal blind spots, flight zones, and warning body language from a safe distance",
+                      "ar": "تمييز النقاط العمياء ومسافة الهروب ولغة جسد التحذير عند الحيوان من مسافة آمنة"
+                    },
+                    {
+                      "en": "Keep escape paths clear and avoid surprising animals, mothers with newborns, or breeding males",
+                      "ar": "إبقاء مسارات الخروج مفتوحة وتجنب مفاجأة الحيوانات أو الأمهات المرضعات أو الذكور البالغة"
+                    },
+                    {
+                      "en": "Explain when restraining, hoof work, or movement needs trained handlers and proper yards",
+                      "ar": "توضيح متى يتطلب تقييد الحيوانات أو تقليم الحوافر أو نقلها فنيين مدربين وحظائر مجهزة"
+                    }
+                  ],
+                  "requires": [],
+                  "minutes": 13
+                },
+                {
+                  "slug": "agri-livestock-water-shelter",
+                  "title": {
+                    "en": "Clean Water, Shade, and Shelter for Small Herds",
+                    "ar": "المياه النظيفة والظل والمأوى للقطعان الصغيرة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify what healthy shade, wind protection, and dry bedding provide across seasons",
+                      "ar": "تحديد أهمية الظل ومصدات الرياح والفرشة الجافة لحماية القطيع على مدار الفصول"
+                    },
+                    {
+                      "en": "Inspect troughs and drinkers daily for algae, manure, sharp edges, and steady refill",
+                      "ar": "فحص المشارب يوميًا لرصد الطحالب أو المخلفات أو الحواف الحادة واستمرارية امتلائها"
+                    },
+                    {
+                      "en": "Keep fences, latches, and walkways free of wire scraps, nails, and slippery mud",
+                      "ar": "إبعاد الأسلاك والمسامير والطين الزلق عن الأسوار والمزاليج وممرات الحيوانات"
+                    }
+                  ],
+                  "requires": ["agri-livestock-safety-boundaries"],
+                  "minutes": 13
+                },
+                {
+                  "slug": "agri-animal-feed-storage-hygiene",
+                  "title": {
+                    "en": "Storing Hay, Grain, and Feed Cleanly and Safely",
+                    "ar": "تخزين التبن والحبوب والأعلاف بنظافة وأمان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Store dry hay and bagged grain off damp floors inside sealed, pest-resistant spaces",
+                      "ar": "تخزين التبن الجاف وأكياس الحبوب مرفوعة عن الرطوبة داخل أماكن محكمة ضد القوارض"
+                    },
+                    {
+                      "en": "Recognise mould, heating, clumping, or insect damage that make feed unsafe",
+                      "ar": "تمييز العفن أو السخونة أو التكتل أو تلف الحشرات الذي يجعل العلف غير آمن"
+                    },
+                    {
+                      "en": "Separate animal feeds completely from fuels, cleaners, medicines, and farm chemicals",
+                      "ar": "فصل أعلاف الحيوانات كليًا عن الوقود والمنظفات والأدوية والمواد الزراعية"
+                    }
+                  ],
+                  "requires": ["agri-livestock-water-shelter"],
+                  "minutes": 12
+                },
+                {
+                  "slug": "agri-poultry-coop-basics",
+                  "title": {
+                    "en": "Setting Up a Clean, Ventilated Backyard Poultry Coop",
+                    "ar": "تجهيز قن دواجن منزلي نظيف وجيد التهوية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Plan dry shelter, high draft-free airflow, predator-proof mesh, and shaded runs",
+                      "ar": "تخطيط مأوى جاف وتهوية علوية خالية من التيارات وشبك واقٍ من المفترسات ومساحة مظللة"
+                    },
+                    {
+                      "en": "Position roosts, nest boxes, feeders, and drinkers so droppings stay out of feed and water",
+                      "ar": "ترتيب المجاثم وصناديق البيض والمعالف والمشارب لمنع تلوث الماء والغذاء بالفضلات"
+                    },
+                    {
+                      "en": "Follow hand-washing and boot-cleanliness habits after tending any flock",
+                      "ar": "الالتزام بغسل اليدين ونظافة الأحذية بعد العناية بأي قطيع من الطيور"
+                    }
+                  ],
+                  "requires": ["agri-livestock-safety-boundaries"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "agri-flock-herd-health-signs",
+                  "title": {
+                    "en": "Spotting Healthy Animals Versus Signs to Call a Vet",
+                    "ar": "التمييز بين الحيوان السليم والعلامات التي تستدعي الطبيب البيطري"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Observe appetite, posture, eyes, coat or feathers, breathing, and droppings quietly",
+                      "ar": "ملاحظة الشهية والوقفة والعيون والصوف أو الريش والتنفس والفضلات بهدوء"
+                    },
+                    {
+                      "en": "Recognise urgent warning signs such as collapse, laboured breathing, or sudden group illness",
+                      "ar": "رصد علامات الخطر العاجلة كالانهيار أو صعوبة التنفس أو المرض الجماعي المفاجئ"
+                    },
+                    {
+                      "en": "Explain why diagnosis, medicines, and vaccinations belong only to a licensed veterinarian",
+                      "ar": "توضيح أن التشخيص ووصف الأدوية واللقاحات من اختصاص الطبيب البيطري المرخص فقط"
+                    }
+                  ],
+                  "requires": ["agri-livestock-water-shelter", "agri-poultry-coop-basics"],
+                  "minutes": 13
+                }
+              ]
+            },
+            {
+              "slug": "agri-l1-orchards-planning",
+              "title": {
+                "en": "Orchards, Farm Safety, and Simple Records",
+                "ar": "البساتين وسلامة المزرعة والسجلات البسيطة"
+              },
+              "summary": {
+                "en": "Site and water young fruit trees, protect harvested rainwater, keep a practical farm notebook, and recognise high-risk machinery and chemical boundaries.",
+                "ar": "اختيار موقع الأشجار المثمرة وسقايتها، وحماية مياه الأمطار المجموعة، وإمساك دفتر مزرعة عملي، وتمييز حدود خطورة الآلات والمواد الكيميائية."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-fruit-tree-site-spacing",
+                  "title": {
+                    "en": "Choosing a Site and Spacing for Young Fruit Trees",
+                    "ar": "اختيار الموقع ومسافات الغرس للأشجار المثمرة الصغيرة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Evaluate sunlight, drainage, wind exposure, and overhead or underground utilities before planting",
+                      "ar": "تقييم الشمس والتصريف والرياح والتمديدات العلوية أو الأرضية قبل غرس الأشجار"
+                    },
+                    {
+                      "en": "Use nursery tags and mature canopy width instead of planting saplings too close together",
+                      "ar": "الاعتماد على بطاقة المشتل وحجم التاج المستقبلي بدلاً من تقارب الأشجار عند الغرس"
+                    },
+                    {
+                      "en": "Check graft unions and root quality before accepting nursery trees",
+                      "ar": "فحص منطقة التطعيم وسلامة الجذور قبل استلام شتلات المشتل"
+                    }
+                  ],
+                  "requires": ["agri-soil-texture-hand-test"],
+                  "minutes": 13
+                },
+                {
+                  "slug": "agri-young-tree-watering-mulch",
+                  "title": {
+                    "en": "Watering Basins, Staking, and Trunk Care for Saplings",
+                    "ar": "أحواض الري والتدعيم وحماية جذع الشتلات المثمرة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Shape a gentle watering basin that wets the root edge without pooling against the trunk",
+                      "ar": "تشكيل حوض ري يروي محيط الجذور دون تجمع المياه مباشرة حول الساق"
+                    },
+                    {
+                      "en": "Stake wind-exposed saplings softly without rubbing bark or strangling the stem",
+                      "ar": "تدعيم الشتلات المعرضة للرياح بربط مرن لا يخدش اللحاء ولا يخنق الساق"
+                    },
+                    {
+                      "en": "Protect young bark from sunscald, strimmers, and browsing animals",
+                      "ar": "حماية لحاء الشتلات الصغيرة من لفحة الشمس ومقصات الأعشاب وقضم الحيوانات"
+                    }
+                  ],
+                  "requires": ["agri-fruit-tree-site-spacing", "agri-crop-water-signs"],
+                  "minutes": 13
+                },
+                {
+                  "slug": "agri-rainwater-harvesting-basics",
+                  "title": {
+                    "en": "Collecting and Protecting Rainwater on a Small Farm",
+                    "ar": "جمع مياه الأمطار وحمايتها في المزرعة الصغيرة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Follow rainwater from roof or catchment through leaf screens and first-flush diverters to a tank",
+                      "ar": "تتبع مسار مياه المطر من السطح عبر مصفاة الأوراق ومصرف الغسلة الأولى إلى الخزان"
+                    },
+                    {
+                      "en": "Keep storage tanks covered, opaque, mosquito-screened, and separate from drinking pipes",
+                      "ar": "إبقاء خزانات التجميع مغطاة ومعتمة ومحكمة ضد البعوض ومفصولة عن شبكة الشرب"
+                    },
+                    {
+                      "en": "Inspect gutters, overflow outlets, and tank bases safely from ground level",
+                      "ar": "فحص المزاريب ومخارج الفائض وقواعد الخزانات بأمان من مستوى الأرض"
+                    }
+                  ],
+                  "requires": ["agri-water-sources-quality-basics"],
+                  "minutes": 13
+                },
+                {
+                  "slug": "agri-farm-notebook-simple-costs",
+                  "title": {
+                    "en": "Keeping a Simple Farm Notebook and Basic Cost Log",
+                    "ar": "إمساك دفتر مزرعة بسيط وسجل تكاليف أساسي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Record dates, plots, seeds, water runs, weather events, and harvests consistently",
+                      "ar": "تدوين التواريخ والقطع والبذور ومواعيد الري وحالة الطقس والحصاد بانتظام"
+                    },
+                    {
+                      "en": "List cash spent on inputs and value sold or used at home so true profit stays visible",
+                      "ar": "تسجيل المصاريف النقدية وقيمة المبيعات أو الاستهلاك المنزلي لمعرفة الجدوى الفعلية"
+                    },
+                    {
+                      "en": "Keep receipts, nursery tags, and photos organised by season for later comparison",
+                      "ar": "حفظ الفواتير وبطاقات الشتلات والصور منظمة حسب الموسم للمقارنة لاحقًا"
+                    }
+                  ],
+                  "requires": [],
+                  "minutes": 12
+                },
+                {
+                  "slug": "agri-farm-chemical-machine-awareness",
+                  "title": {
+                    "en": "Recognising Machinery and Agrichemical Danger Zones",
+                    "ar": "تمييز مناطق الخطر في الآلات والمواد الكيميائية الزراعية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify tractor blind spots, moving shafts, hydraulic hazards, and rollover zones",
+                      "ar": "تحديد النقاط العمياء للجرار وأعمدة الإدارة الدوارة ومخاطر الهيدروليك والانقلاب"
+                    },
+                    {
+                      "en": "Recognise locked storage, original containers, and hazard symbols on agrichemicals",
+                      "ar": "تمييز التخزين المقفل والعبوات الأصلية ورموز الخطر على المواد الزراعية الكيميائية"
+                    },
+                    {
+                      "en": "Explain why operating heavy machinery or applying pesticides needs licensed training",
+                      "ar": "توضيح سبب تطلب تشغيل الآلات الثقيلة أو استخدام المبيدات تدريبًا وترخيصًا رسميًا"
+                    }
+                  ],
+                  "requires": ["agri-hand-tool-safety"],
+                  "minutes": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "modules": [
+            {
+              "slug": "agri-l2-irrigation-operations",
+              "title": {
+                "en": "Running and Maintaining Drip Networks",
+                "ar": "تشغيل وصيانة شبكات الري بالتنقيط"
+              },
+              "summary": {
+                "en": "Flush filters and lines, group crops into irrigation zones, choose mulches, check sprinkler coverage, and replace worn drip fittings.",
+                "ar": "غسل الفلاتر والخطوط، وتقسيم المحاصيل إلى مناطق ري، واختيار التغطية، وفحص توزيع الرشاشات، وتبديل وصلات التنقيط التالفة."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-filter-flushing-care",
+                  "title": {
+                    "en": "Cleaning Screen and Disc Filters and Flushing Laterals",
+                    "ar": "تنظيف الفلاتر الشبكية والقرصية وغسل خطوط التنقيط"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Shut off flow, release line pressure, and rinse filter cartridges without tearing screens",
+                      "ar": "إغلاق التدفق وتفريغ الضغط وشطف الفلاتر دون تمزيق الشبكة"
+                    },
+                    {
+                      "en": "Open lateral line ends periodically to flush out fine silt before it blocks emitters",
+                      "ar": "فتح نهايات الخطوط الفرعية دوريًا لطرد الطمي الناعم قبل انسداد النقاطات"
+                    }
+                  ],
+                  "requires": ["agri-drip-irrigation-basics"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "agri-hydrozoning-scheduling",
+                  "title": {
+                    "en": "Grouping Crops Into Irrigation Zones",
+                    "ar": "تقسيم المحاصيل إلى مناطق ري متجانسة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate deep-rooted trees from shallow vegetables on independent control valves",
+                      "ar": "فصل الأشجار عميقة الجذور عن الخضار سطحية الجذور على محابس مستقلة"
+                    },
+                    {
+                      "en": "Adjust irrigation timing for season, weather, and growth stage",
+                      "ar": "تعديل مواعيد الري تبعًا للموسم والطقس ومرحلة نمو المحصول"
+                    }
+                  ],
+                  "requires": ["agri-drip-irrigation-basics", "agri-crop-water-signs"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "agri-mulching-moisture",
+                  "title": {
+                    "en": "Reducing Evaporation With Organic and Plastic Mulch",
+                    "ar": "تقليل التبخر بالتغطية العضوية والبلاستيكية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare straw, compost, and plastic mulch for cooling soil, suppressing weeds, and saving water",
+                      "ar": "مقارنة القش والكمبوست والملش البلاستيكي في تبريد التربة ومكافحة الأعشاب وتوفير المياه"
+                    },
+                    {
+                      "en": "Keep mulch slightly away from tender stems to prevent collar rot",
+                      "ar": "إبعاد التغطية قليلاً عن سيقان النباتات الغضة لمنع تعفن الساق"
+                    }
+                  ],
+                  "requires": ["agri-seedbed-preparation"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "agri-sprinkler-nozzle-checks",
+                  "title": {
+                    "en": "Checking Sprinklers, Risers, and Coverage Patterns",
+                    "ar": "فحص الرشاشات والحوامل وأنماط التغطية المائية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Spot leaning risers, clogged nozzles, misting, and dry gaps while a zone runs",
+                      "ar": "رصد ميل الحوامل وانسداد الفوهات وتحول الماء إلى رذاذ والفجوات الجافة أثناء التشغيل"
+                    },
+                    {
+                      "en": "Schedule sprinkler runs during calmer hours to reduce wind drift and evaporation",
+                      "ar": "تحديد تشغيل الرشاشات في الساعات الهادئة لتقليل انجراف المياه بالرياح والتبخر"
+                    }
+                  ],
+                  "requires": ["agri-irrigation-methods-overview"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "agri-emitter-selection-maintenance",
+                  "title": {
+                    "en": "Matching Emitter Types and Replacing Damaged Fittings",
+                    "ar": "اختيار أنواع النقاطات وتبديل الوصلات التالفة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare inline drip tape, button drippers, and pressure-compensating emitters",
+                      "ar": "مقارنة أنابيب التنقيط المدمجة والنقاطات السطحية والنقاطات المعوضة للضغط"
+                    },
+                    {
+                      "en": "Replace split connectors, grommets, and popped end plugs cleanly after shutting off water",
+                      "ar": "استبدال الوصلات المشقوقة والجلد وأغطية النهاية المفكوكة بنظافة بعد إغلاق المياه"
+                    }
+                  ],
+                  "requires": ["agri-filter-flushing-care"],
+                  "minutes": 15
+                }
+              ]
+            },
+            {
+              "slug": "agri-l2-plant-health",
+              "title": {
+                "en": "Compost, Soil Fertility, and Gentle Pest Control",
+                "ar": "الكمبوست وخصوبة التربة والمكافحة الآمنة للآفات"
+              },
+              "summary": {
+                "en": "Make balanced compost, scout crops regularly, read nutrient signs, use cover crops, and apply integrated pest management.",
+                "ar": "إنتاج كمبوست متوازن، وتفقد المحاصيل بانتظام، وقراءة علامات نقص العناصر، وزراعة محاصيل التغطية، وتطبيق المكافحة المتكاملة."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-composting-fundamentals",
+                  "title": {
+                    "en": "Building Balanced Farm Compost Piles",
+                    "ar": "إعداد أكوام كمبوست زراعي متوازن"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Balance carbon-rich dry browns with nitrogen-rich green materials, moisture, and air",
+                      "ar": "موازنة المواد الجافة الغنية بالكربون مع المواد الخضراء الغنية بالنيتروجين والرطوبة والهواء"
+                    },
+                    {
+                      "en": "Recognise mature, earthy-smelling compost ready for the field",
+                      "ar": "تمييز الكمبوست الناضج ذي الرائحة الترابية الجاهز للاستخدام"
+                    }
+                  ],
+                  "requires": ["agri-soil-texture-hand-test"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "agri-scouting-pests-diseases",
+                  "title": {
+                    "en": "Weekly Crop Scouting and Symptom Observation",
+                    "ar": "التفقد الأسبوعي للمحاصيل وملاحظة الأعراض"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Inspect leaf undersides, new shoots, and stem bases before problems spread",
+                      "ar": "فحص السطح السفلي للأوراق والنموات الحديثة وقواعد السيقان قبل انتشار المشكلة"
+                    },
+                    {
+                      "en": "Distinguish insect feeding, fungal spots, nutrient deficiencies, and sunscald",
+                      "ar": "التمييز بين تغذية الحشرات والبقع الفطرية ونقص العناصر ولفحة الشمس"
+                    }
+                  ],
+                  "requires": ["agri-crop-water-signs"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "agri-ipm-principles",
+                  "title": {
+                    "en": "Integrated Pest Management Before Chemicals",
+                    "ar": "المكافحة المتكاملة للآفات قبل اللجوء للمبيدات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Use crop rotation, sanitation, physical nets, and beneficial insects as first lines of defence",
+                      "ar": "استخدام الدورة الزراعية والنظافة والشباك والحشرات النافعة كخطوط دفاع أولى"
+                    },
+                    {
+                      "en": "Follow product labels, protective gear, and local agronomy guidance whenever treatments are needed",
+                      "ar": "الالتزام بملصقات المنتجات ومعدات الوقاية وإرشادات المهندس الزراعي عند الحاجة لأي معاملة"
+                    }
+                  ],
+                  "requires": ["agri-scouting-pests-diseases"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "agri-soil-fertility-deficiencies",
+                  "title": {
+                    "en": "Reading Common Nutrient Deficiency Signs in Crops",
+                    "ar": "قراءة علامات نقص العناصر الغذائية الشائعة في المحاصيل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish yellowing on older leaves from yellowing on new shoots as a diagnostic clue",
+                      "ar": "التمييز بين اصفرار الأوراق القديمة واصفرار النموات الحديثة كمؤشر أولي"
+                    },
+                    {
+                      "en": "Rule out root waterlogging, cold soil, or pests before applying any fertiliser",
+                      "ar": "استبعاد تغدق الجذور أو برودة التربة أو الآفات قبل إضافة أي سماد"
+                    }
+                  ],
+                  "requires": ["agri-composting-fundamentals", "agri-scouting-pests-diseases"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "agri-cover-crops-green-manure",
+                  "title": {
+                    "en": "Using Cover Crops and Green Manure to Build Soil",
+                    "ar": "استخدام محاصيل التغطية والسماد الأخضر لتحسين التربة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Choose between legume and grass cover crops to protect bare soil between seasons",
+                      "ar": "الاختيار بين محاصيل التغطية البقولية والنجيلية لحماية التربة المكشوفة بين المواسم"
+                    },
+                    {
+                      "en": "Terminate cover crops before they set invasive seed or compete with the next cash crop",
+                      "ar": "إنهاء محاصيل التغطية قبل نضج بذورها أو منافستها للمحصول الرئيسي القادم"
+                    }
+                  ],
+                  "requires": ["agri-seasonal-crop-families", "agri-composting-fundamentals"],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "agri-l2-greenhouses-soilless",
+              "title": {
+                "en": "Greenhouse Care and Soilless Growing",
+                "ar": "العناية بالبيوت المحمية والزراعة بدون تربة"
+              },
+              "summary": {
+                "en": "Care for tunnel films and vents, manage soilless substrates, watch hydroponic water health, and raise uniform seedlings in trays.",
+                "ar": "العناية بأغطية البيوت المحمية وفتحاتها، وإدارة أوساط الزراعة بدون تربة، ومراقبة مياه الأنظمة المائية، وإنتاج أشتال متجانسة في الصواني."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-tunnel-film-shade-care",
+                  "title": {
+                    "en": "Inspecting Greenhouse Film, Nets, and Anchors",
+                    "ar": "فحص الغطاء البلاستيكي وشباك التظليل ونقاط التثبيت"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Spot small tears, UV brittleness, loose clips, and rubbing points from ground level",
+                      "ar": "رصد التمزقات الصغيرة وهشاشة البلاستيك والمشابك المفكوكة ونقاط الاحتكاك من الأرض"
+                    },
+                    {
+                      "en": "Know which minor low-height repairs use repair tape and which need specialist crews",
+                      "ar": "معرفة الإصلاحات البسيطة المنخفضة وتلك التي تتطلب فرق تركيب مختصة"
+                    }
+                  ],
+                  "requires": ["agri-greenhouse-structure-parts"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "agri-greenhouse-venting-routine",
+                  "title": {
+                    "en": "Daily Opening and Closing of Vents and Shade",
+                    "ar": "الروتين اليومي لفتح وإغلاق فتحات التهوية والتظليل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Time vent opening and closing around morning humidity, midday heat, and night chill",
+                      "ar": "توقيت فتح وإغلاق التهوية وفق رطوبة الصباح وحر الظهيرة وبرودة الليل"
+                    },
+                    {
+                      "en": "Secure roll-up curtains before gusts so sudden wind does not tear the house",
+                      "ar": "تثبيت الستائر قبل هبوب الرياح لمنع تمزق الغطاء البلاستيكي"
+                    }
+                  ],
+                  "requires": ["agri-greenhouse-hygiene-entry"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "agri-soilless-substrate-reuse",
+                  "title": {
+                    "en": "Managing Coco Coir, Perlite, and Container Drainage",
+                    "ar": "إدارة ألياف جوز الهند والبيرلايت وتصريف الأوعية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Wet and inspect compressed media evenly before filling bags or pots",
+                      "ar": "ترطيب وفحص الأوساط المضغوطة بالتساوي قبل تعبئة الأكياس أو الأصص"
+                    },
+                    {
+                      "en": "Decide when spent substrate can be composted outdoors instead of reused in place",
+                      "ar": "تحديد متى يُنقل الوسط المستهلك إلى الكمبوست بدلاً من إعادة استخدامه في مكانه"
+                    }
+                  ],
+                  "requires": ["agri-soilless-media-containers"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "agri-basic-hydroponic-water-checks",
+                  "title": {
+                    "en": "Observing Water Level, Clarity, and Algae in Soilless Trays",
+                    "ar": "مراقبة مستوى الماء وصفائه والطحالب في أحواض الزراعة المائية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Watch root colour, smell, water clarity, and reservoir level daily",
+                      "ar": "ملاحظة لون الجذور ورائحة الماء وصفائه ومستواه يوميًا"
+                    },
+                    {
+                      "en": "Shade light leaks and keep nutrient concentrates stored safely outside heat and reach",
+                      "ar": "حجب تسربات الضوء وحفظ مركزات التغذية بأمان بعيدًا عن الحرارة ومتناول اليد"
+                    }
+                  ],
+                  "requires": ["agri-hydroponics-concepts-basics"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "agri-seedling-tray-management",
+                  "title": {
+                    "en": "Starting Uniform Healthy Seedlings in Trays",
+                    "ar": "إنتاج أشتال سليمة ومتجانسة في الصواني"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Clean trays cleanly, fill cells evenly, and label varieties and sowing dates",
+                      "ar": "تنظيف الصواني وتعبئة العيون بانتظام وتدوين الصنف وتاريخ البذر"
+                    },
+                    {
+                      "en": "Prevent leggy stems and damping-off through bright light, airflow, and gentle watering",
+                      "ar": "الحد من استطالة الساق وتعفن البادرات بالإضاءة والتهوية والري اللطيف"
+                    }
+                  ],
+                  "requires": ["agri-transplanting-seedlings", "agri-soilless-media-containers"],
+                  "minutes": 15
+                }
+              ]
+            },
+            {
+              "slug": "agri-l2-livestock-poultry-care",
+              "title": {
+                "en": "Everyday Livestock and Poultry Management",
+                "ar": "الإدارة اليومية للمواشي والدواجن"
+              },
+              "summary": {
+                "en": "Organise daily care for small ruminants, calves, brooding chicks, and laying hens, and compost animal bedding safely.",
+                "ar": "تنظيم العناية اليومية بالأغنام والماعز والعجول والصيصان والدجاج البياض، وتخمير فرشة الحيوانات بأمان."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-small-ruminant-daily-care",
+                  "title": {
+                    "en": "Daily Routine Care for Sheep and Goats",
+                    "ar": "روتين العناية اليومي بالأغنام والماعز"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Follow a calm daily round of feeding checks, clean water refills, and pen observation",
+                      "ar": "اتباع جولة يومية هادئة لتفقد العلف وتجديد الماء النظيف ومراقبة الحظيرة"
+                    },
+                    {
+                      "en": "Spot limping, bloated bellies, or fence gaps early and record which animals need a vet",
+                      "ar": "رصد العرج أو الانتفاخ أو ثغرات السياج مبكرًا وتوثيق الحالات التي تستدعي طبيبًا بيطريًا"
+                    }
+                  ],
+                  "requires": ["agri-livestock-water-shelter", "agri-flock-herd-health-signs"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "agri-dairy-calf-hygiene-basics",
+                  "title": {
+                    "en": "Milking Parlour Cleanliness and Calf Pen Hygiene",
+                    "ar": "نظافة مكان الحلب وحظائر العجول الصغيرة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why clean dry bedding, washed hands, and rinsed utensils reduce udder and gut illness",
+                      "ar": "توضيح أثر الفرشة النظيفة الجافة وغسل اليدين وتنظيف الأدوات في تقليل أمراض الضرع والأمعاء"
+                    },
+                    {
+                      "en": "Follow veterinary advice strictly for colostrum timing and any milk-related illness",
+                      "ar": "الالتزام بتعليمات الطبيب البيطري بشأن توقيت اللبا وأي أمراض مرتبطة بالحليب"
+                    }
+                  ],
+                  "requires": ["agri-animal-feed-storage-hygiene", "agri-flock-herd-health-signs"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "agri-poultry-brooding-essentials",
+                  "title": {
+                    "en": "Warmth, Dry Litter, and Water Setup for Young Chicks",
+                    "ar": "التدفئة والفرشة الجافة والمياه للصيصان الصغيرة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Read chick spreading behaviour to tell whether a brooding zone feels too cold, hot, or drafty",
+                      "ar": "قراءة توزع الصيصان لمعرفة ما إذا كانت منطقة التحضين باردة أو حارة أو معرضة للتيارات"
+                    },
+                    {
+                      "en": "Use certified electrical heat equipment safely and keep bedding clear of hot guards",
+                      "ar": "استخدام معدات التدفئة المعتمدة بأمان وإبعاد الفرشة عن الحواجز الساخنة"
+                    }
+                  ],
+                  "requires": ["agri-poultry-coop-basics"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "agri-laying-hens-nest-care",
+                  "title": {
+                    "en": "Nest Boxes, Light Routines, and Clean Egg Collection",
+                    "ar": "صناديق البيض وبرامج الإضاءة وجمع البيض النظيف"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Keep nest litter clean and collect eggs frequently to limit breakage and soiling",
+                      "ar": "إبقاء فرشة الأعشاش نظيفة وجمع البيض باستمرار لتقليل الكسر والتلوث"
+                    },
+                    {
+                      "en": "Store eggs cool, intact, and separate from strong-smelling produce or chemicals",
+                      "ar": "حفظ البيض في مكان بارد وسليم بعيدًا عن المواد ذات الروائح القوية أو الكيماويات"
+                    }
+                  ],
+                  "requires": ["agri-poultry-coop-basics", "agri-animal-feed-storage-hygiene"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "agri-manure-bedding-composting",
+                  "title": {
+                    "en": "Safe Handling and Composting of Animal Bedding",
+                    "ar": "تداول فرشة الحيوانات والروث وتخميرها بأمان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Site manure piles downhill from wells, streams, and vegetable wash stations",
+                      "ar": "وضع أكوام السماد العضوي في موقع منخفض بعيدًا عن الآبار والمجاري وأماكن غسل الخضار"
+                    },
+                    {
+                      "en": "Compost raw manure fully before use on food crops to reduce pathogen and burn risks",
+                      "ar": "تخمير الروث الخام بالكامل قبل استخدامه للمحاصيل الغذائية لتقليل الجراثيم وحرق الجذور"
+                    }
+                  ],
+                  "requires": ["agri-composting-fundamentals", "agri-livestock-water-shelter"],
+                  "minutes": 15
+                }
+              ]
+            },
+            {
+              "slug": "agri-l2-orchards-economics",
+              "title": {
+                "en": "Orchard Care and Farm Budgeting Basics",
+                "ar": "رعاية البساتين وأساسيات اقتصاديات المزرعة"
+              },
+              "summary": {
+                "en": "Train young fruit trees, manage orchard weeds cleanly, judge crop maturity, track seasonal cash flow, and log purchased inputs.",
+                "ar": "تربية الأشجار المثمرة الصغيرة، وإدارة أعشاب البستان، وتحديد نضج المحصول، وتتبع التدفق النقدي الموسمي، وتوثيق المدخلات."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-young-tree-training-shape",
+                  "title": {
+                    "en": "Guiding Scaffold Branches on Young Fruit Trees",
+                    "ar": "توجيه الأفرع الهيكلية في الأشجار المثمرة الفتية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise strong wide branch angles versus narrow weak forks on saplings",
+                      "ar": "التمييز بين زوايا التفرع القوية الواسعة والتفرعات الضيقة الضعيفة"
+                    },
+                    {
+                      "en": "Keep the lower trunk clear of competing rootstock suckers early",
+                      "ar": "إزالة السرطانات النامية أسفل منطقة التطعيم مبكرًا"
+                    }
+                  ],
+                  "requires": ["agri-young-tree-watering-mulch", "agri-hand-tool-safety"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "agri-orchard-floor-weed-care",
+                  "title": {
+                    "en": "Orchard Floor Mulching and Safe Weed Control",
+                    "ar": "تغطية أرض البستان والمكافحة الآمنة للأعشاب"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Keep tree basins free of competing weeds while protecting shallow feeder roots",
+                      "ar": "إبقاء أحواض الأشجار خالية من الأعشاب المنافسة دون إتلاف الجذور السطحية"
+                    },
+                    {
+                      "en": "Compare mulching, hand weeding, and cover strips against bare eroded soil",
+                      "ar": "مقارنة التغطية والعزق اليدوي وشرائط الغطاء النباتي بالتربة العارية المعرضة للانجراف"
+                    }
+                  ],
+                  "requires": ["agri-young-tree-watering-mulch", "agri-mulching-moisture"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "agri-harvest-maturity-field-crops",
+                  "title": {
+                    "en": "Judging Harvest Maturity in Vegetables and Grains",
+                    "ar": "تقدير نضج الحصاد في محاصيل الخضار والحبوب"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Combine colour, firmness, stem separation, and seed feel rather than calendar guesses alone",
+                      "ar": "الجمع بين اللون والصلابة وسهولة القطف وحالة البذور بدلاً من الاعتماد على التقويم فقط"
+                    },
+                    {
+                      "en": "Harvest cleanly into shaded crates to keep bruising and field heat low",
+                      "ar": "القطف بنظافة داخل صناديق مظللة لتقليل الكدمات وحرارة الحقل"
+                    }
+                  ],
+                  "requires": ["agri-direct-sowing-field-crops", "agri-seasonal-crop-families"],
+                  "minutes": 14
+                },
+                {
+                  "slug": "agri-simple-cash-flow-sheet",
+                  "title": {
+                    "en": "Tracking Farm Expenses, Sales, and Seasonal Cash Flow",
+                    "ar": "تتبع مصاريف المزرعة والمبيعات والتدفق النقدي الموسمي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate upfront seasonal outlays from late harvest income across calendar months",
+                      "ar": "الفصل بين المصاريف المبكرة في بداية الموسم ودخل الحصاد المتأخر عبر الأشهر"
+                    },
+                    {
+                      "en": "Keep a cash reserve plan for water fees, repairs, and unexpected weather delays",
+                      "ar": "إعداد احتياطي نقدي لتغطية رسوم المياه والإصلاحات وتقلبات الطقس غير المتوقعة"
+                    }
+                  ],
+                  "requires": ["agri-farm-notebook-simple-costs"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "agri-input-buying-storage-logs",
+                  "title": {
+                    "en": "Comparing Farm Inputs and Recording Deliveries",
+                    "ar": "مقارنة المدخلات الزراعية وتوثيق التوريدات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Verify expiry dates, sealed packaging, and batch tags before accepting seeds or supplies",
+                      "ar": "التحقق من تاريخ الصلاحية وسلامة التغليف وبطاقة الدفعة قبل استلام البذور والمستلزمات"
+                    },
+                    {
+                      "en": "Log supplier names, quantities, and storage places to prevent waste and double buying",
+                      "ar": "تسجيل الموردين والكميات ومواقع التخزين لتقليل الهدر وتكرار الشراء"
+                    }
+                  ],
+                  "requires": ["agri-farm-notebook-simple-costs"],
+                  "minutes": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "modules": [
+            {
+              "slug": "agri-l3-water-infrastructure",
+              "title": {
+                "en": "Farm Water Storage, Pumps, and Salinity",
+                "ar": "تخزين المياه والمضخات والملوحة الزراعية"
+              },
+              "summary": {
+                "en": "Plan water storage and pump setups, match pump and filter types, manage salt buildup, and protect greenhouses from heat stress.",
+                "ar": "تخطيط تخزين المياه والمضخات، واختيار أنواع المضخات والفلاتر، وإدارة تراكم الأملاح، وحماية البيوت المحمية من الإجهاد الحراري."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-water-storage-pumps",
+                  "title": {
+                    "en": "Planning Farm Tanks, Ponds, and Pump Intake Protection",
+                    "ar": "تخطيط خزانات وبرك المزرعة وحماية سحب المضخات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Position suction screens, foot valves, and shade covers to reduce algae and pump wear",
+                      "ar": "تحديد مواقع مصافي السحب وصمامات القدم والتظليل لتقليل الطحالب وتآكل المضخة"
+                    },
+                    {
+                      "en": "Keep pump electrical installations protected and serviced by qualified electricians",
+                      "ar": "حماية التوصيلات الكهربائية للمضخات وإسناد صيانتها لكهربائي مؤهل"
+                    }
+                  ],
+                  "requires": ["agri-filter-flushing-care"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-salinity-drainage",
+                  "title": {
+                    "en": "Recognising Soil Salinity and Drainage Problems",
+                    "ar": "تمييز ملوحة التربة ومشاكل الصرف الزراعي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Spot white salt crusts, scorched leaf margins, and slow-draining low spots",
+                      "ar": "رصد القشور الملحية البيضاء واحتراق حواف الأوراق والمناطق المنخفضة بطيئة الصرف"
+                    },
+                    {
+                      "en": "Understand why lab water and soil tests guide leaching and crop selection",
+                      "ar": "فهم أهمية تحاليل المياه والتربة المخبرية في توجيه غسل الأملاح واختيار المحاصيل"
+                    }
+                  ],
+                  "requires": ["agri-soil-texture-hand-test", "agri-hydrozoning-scheduling"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-greenhouse-climate",
+                  "title": {
+                    "en": "Ventilation, Shading, and Humidity in Greenhouses",
+                    "ar": "التهوية والتظليل والرطوبة في البيوت المحمية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Manage side vents, shade nets, and morning watering to reduce fungal pressure",
+                      "ar": "إدارة فتحات التهوية وشباك التظليل والري الصباحي لتقليل الأمراض الفطرية"
+                    },
+                    {
+                      "en": "Prevent sudden heat spikes during bright midday periods",
+                      "ar": "منع الارتفاع المفاجئ للحرارة خلال ساعات الذروة المشمسة"
+                    }
+                  ],
+                  "requires": ["agri-scouting-pests-diseases"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "agri-pump-types-sizing-concepts",
+                  "title": {
+                    "en": "Matching Farm Pump Types to Lift and Flow Needs",
+                    "ar": "مواءمة أنواع المضخات الزراعية مع الرفع والتدفق المطلوب"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare centrifugal, submersible, and booster pumps in plain operational terms",
+                      "ar": "مقارنة المضخات الطاردة المركزية والغاطسة ومضخات الرفع بأسلوب عملي واضح"
+                    },
+                    {
+                      "en": "Explain why head, flow, and manufacturer pump curves govern safe professional sizing",
+                      "ar": "توضيح اعتماد الاختيار السليم على الرفع والتدفق ومنحنيات الشركة المصنعة"
+                    }
+                  ],
+                  "requires": ["agri-water-storage-pumps"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-filtration-selection-sand-disc",
+                  "title": {
+                    "en": "Choosing Sand, Disc, and Screen Filters for Water Sources",
+                    "ar": "اختيار الفلاتر الرملية والقرصية والشبكية حسب مصدر المياه"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Match organic algae loads, fine silt, and coarse grit to the right filter family",
+                      "ar": "ربط الطحالب العضوية والطمي الناعم والحصى الخشن بنوع الفلتر المناسب"
+                    },
+                    {
+                      "en": "Explain how pressure gauges before and after a filter signal cleaning time",
+                      "ar": "توضيح دلالة فرق القراءة بين مقياسي الضغط قبل الفلتر وبعده على موعد التنظيف"
+                    }
+                  ],
+                  "requires": ["agri-filter-flushing-care", "agri-water-sources-quality-basics"],
+                  "minutes": 17
+                }
+              ]
+            },
+            {
+              "slug": "agri-l3-orchards-fertigation",
+              "title": {
+                "en": "Orchard Pruning and Fertigation Principles",
+                "ar": "تقليم الأشجار المثمرة ومبادئ التسميد عبر الري"
+              },
+              "summary": {
+                "en": "Prune and balance fruit trees, deliver soluble nutrients safely through drip lines, rotate crops, and collect reliable lab samples.",
+                "ar": "تقليم الأشجار المثمرة وموازنة حملها، والتسميد الآمن عبر الري، وتطبيق الدورات الزراعية، وجمع عينات موثوقة للتحليل المخبري."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-orchard-pruning-basics",
+                  "title": {
+                    "en": "Making Clean Pruning Cuts for Healthy Tree Structure",
+                    "ar": "تنفيذ قصات تقليم نظيفة لبناء هيكل شجرة صحي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Remove dead, diseased, and crossing branches first to open light and airflow",
+                      "ar": "إزالة الأفرع اليابسة والمريضة والمتشابكة أولاً لفتح الضوء والتهوية"
+                    },
+                    {
+                      "en": "Cut just outside the branch collar rather than leaving long stubs or flush wounds",
+                      "ar": "القص خارج طوق الفرع مباشرة دون ترك أعقاب طويلة أو جروح غائرة"
+                    }
+                  ],
+                  "requires": ["agri-hand-tool-safety"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-fertigation-concepts",
+                  "title": {
+                    "en": "How Fertigation Works and Backflow Protection",
+                    "ar": "آلية التسميد عبر الري وحماية مصدر المياه من الارتداد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand why soluble nutrients are injected after pre-wetting and flushed with clean water afterwards",
+                      "ar": "فهم سبب حقن المغذيات الذائبة بعد الترطيب المبدئي ثم الغسل بماء نظيف"
+                    },
+                    {
+                      "en": "Explain why a backflow preventer is mandatory whenever injecting into a shared water supply",
+                      "ar": "توضيح إلزامية صمام منع الارتداد عند الحقن في مصدر مياه مشترك"
+                    }
+                  ],
+                  "requires": ["agri-drip-irrigation-basics", "agri-filter-flushing-care"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-crop-rotation-planning",
+                  "title": {
+                    "en": "Designing Multi-Season Crop Rotations",
+                    "ar": "تصميم الدورات الزراعية متعددة المواسم"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Rotate plant families to break soil-borne pest cycles and balance nutrient demand",
+                      "ar": "تبديل العائلات النباتية لكسر دورة آفات التربة وموازنة استهلاك العناصر"
+                    },
+                    {
+                      "en": "Include legumes or cover crops to protect bare soil between cash crops",
+                      "ar": "إدخال البقوليات أو محاصيل التغطية لحماية التربة المكشوفة بين المواسم"
+                    }
+                  ],
+                  "requires": ["agri-composting-fundamentals", "agri-ipm-principles"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "agri-orchard-pollination-thinning",
+                  "title": {
+                    "en": "Supporting Pollination and Fruit Thinning in Orchards",
+                    "ar": "دعم التلقيح وخف الثمار في البساتين المثمرة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise which trees need compatible cross-pollinators and protect visiting bees",
+                      "ar": "معرفة الأشجار التي تحتاج ملقحات متوافقة وحماية النحل أثناء التزهير"
+                    },
+                    {
+                      "en": "Explain how gentle fruit thinning improves fruit size and protects branches from breaking",
+                      "ar": "توضيح دور خف الثمار في تحسين الحجم وحماية الأغصان من الانكسار"
+                    }
+                  ],
+                  "requires": ["agri-orchard-pruning-basics"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "agri-soil-water-lab-sampling",
+                  "title": {
+                    "en": "Collecting Clean Soil and Water Samples for Lab Testing",
+                    "ar": "جمع عينات نظيفة من التربة والمياه للتحليل المخبري"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Collect composite soil samples using clean tools and avoid contaminated patches",
+                      "ar": "جمع عينات تربة مركبة بأدوات نظيفة وتجنب البقع الملوثة أو غير الممثلة"
+                    },
+                    {
+                      "en": "Keep sample labels, dates, and source details accurate when submitting to an accredited lab",
+                      "ar": "تدوين بيانات العينة والتاريخ والمصدر بدقة عند إرسالها إلى مختبر معتمد"
+                    }
+                  ],
+                  "requires": ["agri-soil-texture-hand-test", "agri-salinity-drainage"],
+                  "minutes": 16
+                }
+              ]
+            },
+            {
+              "slug": "agri-l3-drainage-greenhouse-tech",
+              "title": {
+                "en": "Drainage, Hydroponics, and Greenhouse Controls",
+                "ar": "الصرف الزراعي والزراعة المائية والتحكم بالبيوت المحمية"
+              },
+              "summary": {
+                "en": "Understand field drainage systems, compare recirculating hydroponic designs, read pH and conductivity roles, and inspect greenhouse climate controls.",
+                "ar": "فهم أنظمة الصرف الحقلي، ومقارنة أنظمة الزراعة المائية، وإدراك دور الحموضة والتوصيل الكهربائي، وفحص أنظمة التحكم بالبيت المحمي."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-surface-subsurface-drainage",
+                  "title": {
+                    "en": "Planning Open Channels and Subsurface Field Drainage",
+                    "ar": "تخطيط قنوات الصرف المكشوفة والصرف تحت السطحي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish surface runoff channels from perforated subsurface drainage lines",
+                      "ar": "التمييز بين قنوات الصرف السطحية وخطوط الصرف المثقبة تحت السطح"
+                    },
+                    {
+                      "en": "Check outlets for silt, roots, or animal blockages and consult surveyors on steep slopes",
+                      "ar": "تفقد المخارج لرصد الطمي أو الجذور أو الانسدادات واستشارة مسّاح للميول الحادة"
+                    }
+                  ],
+                  "requires": ["agri-salinity-drainage"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-nft-dwc-hydroponic-systems",
+                  "title": {
+                    "en": "Comparing NFT, Deep Water Culture, and Drip Substrate Systems",
+                    "ar": "مقارنة أنظمة القنوات المغذية والمائية العميقة والتنقيط في الأوساط"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Match leafy greens versus fruiting crops to suitable soilless system styles",
+                      "ar": "مواءمة الورقيات مقابل المحاصيل الثمرية مع نوع النظام المائي الأنسب"
+                    },
+                    {
+                      "en": "Identify failure risks when power stops or pump flow drops inside closed channels",
+                      "ar": "إدراك مخاطر انقطاع الكهرباء أو توقف المضخة داخل القنوات المغلقة"
+                    }
+                  ],
+                  "requires": ["agri-basic-hydroponic-water-checks"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-hydroponic-ec-ph-concepts",
+                  "title": {
+                    "en": "Understanding pH and Conductivity Roles in Soilless Nutrition",
+                    "ar": "فهم دور الحموضة والتوصيل الكهربائي في التغذية بدون تربة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain in plain terms how acidity affects nutrient uptake and conductivity reflects dissolved salts",
+                      "ar": "توضيح أثر الحموضة على امتصاص المغذيات ودلالة التوصيل الكهربائي على الأملاح الذائبة"
+                    },
+                    {
+                      "en": "Use crop extension tables and calibrated meters while keeping strong acids for trained staff",
+                      "ar": "الاعتماد على جداول الإرشاد وأجهزة القياس المعايرة وترك الأحماض القوية للمختصين"
+                    }
+                  ],
+                  "requires": ["agri-nft-dwc-hydroponic-systems"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-greenhouse-sensors-controllers",
+                  "title": {
+                    "en": "How Temperature, Humidity, and Timer Controllers Work",
+                    "ar": "آلية عمل حساسات الحرارة والرطوبة ووحدات التوقيت"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why sensor shade, height, and airflow placement change automated decisions",
+                      "ar": "توضيح تأثير تظليل الحساس وارتفاعه وتدفق الهواء حوله على قرارات التشغيل الآلي"
+                    },
+                    {
+                      "en": "Keep manual backup checks and leave mains wiring changes to a licensed electrician",
+                      "ar": "إبقاء الفحص اليدوي الاحتياطي وترك تعديلات الكهرباء الرئيسية لكهربائي مرخص"
+                    }
+                  ],
+                  "requires": ["agri-greenhouse-climate"],
+                  "minutes": 17
+                },
+                {
+                  "slug": "agri-cooling-pads-fan-basics",
+                  "title": {
+                    "en": "Evaporative Cooling Pads and Ventilation Fan Inspection",
+                    "ar": "فحص ألواح التبريد التبخيري ومراوح التهوية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Spot dry streaks, algae mats, and scale buildup on cooling pads from outside the guards",
+                      "ar": "رصد الخطوط الجافة والطحالب والتكلسات على ألواح التبريد من خارج الحواجز الواقية"
+                    },
+                    {
+                      "en": "Isolate power completely and refer belt, bearing, or motor faults to qualified technicians",
+                      "ar": "فصل الكهرباء بالكامل وإحالة أعطال السيور والمحامل والمحركات إلى فنيين مؤهلين"
+                    }
+                  ],
+                  "requires": ["agri-greenhouse-sensors-controllers"],
+                  "minutes": 17
+                }
+              ]
+            },
+            {
+              "slug": "agri-l3-livestock-poultry-systems",
+              "title": {
+                "en": "Herd Systems, Poultry Housing, and Biosecurity",
+                "ar": "أنظمة القطيع ومساكن الدواجن والأمن الحيوي"
+              },
+              "summary": {
+                "en": "Plan balanced feed concepts, seasonal breeding shelter, poultry airflow, farm biosecurity zones, and veterinary health records.",
+                "ar": "تخطيط مفاهيم العلائق المتوازنة، ومأوى المواسم والولادة، وتهوية مساكن الدواجن، ونطاقات الأمن الحيوي، وسجلات الطبيب البيطري."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-ration-planning-concepts",
+                  "title": {
+                    "en": "Balancing Roughage, Concentrates, and Minerals Conceptually",
+                    "ar": "مفاهيم موازنة الأعلاف الخشنة والمركزة والأملاح المعدنية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate forage, energy grains, protein sources, clean water, and mineral needs",
+                      "ar": "التفريق بين الأعلاف الخشنة وحبوب الطاقة ومصادر البروتين والماء النظيف والمعادن"
+                    },
+                    {
+                      "en": "Introduce any feed change gradually and ask a nutritionist or vet for exact formulas",
+                      "ar": "إدخال أي تغيير في العلف تدريجيًا والرجوع لأخصائي تغذية أو بيطري لتحديد النسب"
+                    }
+                  ],
+                  "requires": ["agri-small-ruminant-daily-care", "agri-animal-feed-storage-hygiene"],
+                  "minutes": 17
+                },
+                {
+                  "slug": "agri-breeding-shelter-seasons",
+                  "title": {
+                    "en": "Seasonal Housing and Safe Lambing or Kidding Prep",
+                    "ar": "تجهيز المأوى الموسمي والاستعداد الآمن للولادات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Prepare dry, draft-free, clean pens before expected births during wet or cold months",
+                      "ar": "تجهيز حظائر جافة ونظيفة وبعيدة عن التيارات قبل الولادات المتوقعة في المواسم الباردة"
+                    },
+                    {
+                      "en": "Recognise stalled labour or weak newborns and call a veterinarian promptly",
+                      "ar": "تمييز تعسر الولادة أو ضعف المواليد واستدعاء الطبيب البيطري دون تأخير"
+                    }
+                  ],
+                  "requires": ["agri-small-ruminant-daily-care"],
+                  "minutes": 17
+                },
+                {
+                  "slug": "agri-poultry-house-ventilation",
+                  "title": {
+                    "en": "Airflow, Litter Moisture, and Ammonia Control in Poultry Houses",
+                    "ar": "التهوية ورطوبة الفرشة والحد من الأمونيا في مساكن الدواجن"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Connect caked wet litter and sharp odour to poor airflow or leaking drinkers",
+                      "ar": "ربط تكتل الفرشة المبللة والرائحة النفاذة بضعف التهوية أو تسرب المشارب"
+                    },
+                    {
+                      "en": "Balance fresh air exchange against chilling younger birds during changing weather",
+                      "ar": "الموازنة بين تجديد الهواء وتجنب تعريض الطيور الصغيرة للبرد عند تقلب الطقس"
+                    }
+                  ],
+                  "requires": ["agri-poultry-brooding-essentials", "agri-laying-hens-nest-care"],
+                  "minutes": 17
+                },
+                {
+                  "slug": "agri-farm-biosecurity-protocols",
+                  "title": {
+                    "en": "Footbaths, Visitor Control, and Quarantine Zones",
+                    "ar": "أحواض التطهير وضبط الزوار ومناطق العزل الصحي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how new stock, shared crates, wild birds, and boots carry disease between farms",
+                      "ar": "توضيح كيفية انتقال الأمراض عبر الحيوانات الجديدة والأقفاص المشتركة والطيور البرية والأحذية"
+                    },
+                    {
+                      "en": "Keep newly arrived animals separated until cleared under local veterinary guidance",
+                      "ar": "عزل الحيوانات الجديدة مؤقتًا وفق توجيهات الطبيب البيطري قبل دمجها بالقطيع"
+                    }
+                  ],
+                  "requires": ["agri-flock-herd-health-signs"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "agri-animal-records-vet-handoff",
+                  "title": {
+                    "en": "Keeping Herd Health Records for Your Veterinarian",
+                    "ar": "إعداد سجلات صحة القطيع للطبيب البيطري"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Record animal tags, birth dates, symptoms, feed changes, and vet-prescribed withdrawal times",
+                      "ar": "توثيق أرقام الحيوانات وتواريخ الميلاد والأعراض وتعديلات العلف وفترات السحب المقررة بيطريًا"
+                    },
+                    {
+                      "en": "Prepare clear notes and photos before calling a veterinarian to speed diagnosis",
+                      "ar": "إعداد ملاحظات وصور واضحة قبل التواصل مع الطبيب البيطري لتسريع التشخيص"
+                    }
+                  ],
+                  "requires": ["agri-farm-biosecurity-protocols"],
+                  "minutes": 15
+                }
+              ]
+            },
+            {
+              "slug": "agri-l3-machinery-pest-decisions",
+              "title": {
+                "en": "Machinery Readiness and Disease Management Planning",
+                "ar": "جاهزية الآلات وتخطيط إدارة الأمراض والآفات"
+              },
+              "summary": {
+                "en": "Perform walk-around tractor inspections, understand implement setup checks, distinguish disease groups, use biological controls, and read safety labels.",
+                "ar": "إجراء الفحص البصري حول الجرار، وفهم مبادئ معايرة المعدات، والتمييز بين أنماط الأمراض، والمكافحة الحيوية، وقراءة بطاقات السلامة."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-tractor-pre-use-inspection",
+                  "title": {
+                    "en": "Daily Walk-Around Checks on Farm Tractors and Trailers",
+                    "ar": "الفحص اليومي حول الجرارات والمقطورات الزراعية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Inspect tyres, guards, lights, leaks, and hitch pins with the engine off and wheels chocked",
+                      "ar": "فحص الإطارات والحواجز والأنوار والتسربات ومسامير القطر والمحرك مطفأ والعجلات مؤمنة"
+                    },
+                    {
+                      "en": "Recognise why formal licensing and workshop mechanics govern operation and repairs",
+                      "ar": "إدراك أن التشغيل والإصلاح الميكانيكي يتطلبان ترخيصًا رسميًا وفنيي ورش مختصين"
+                    }
+                  ],
+                  "requires": ["agri-farm-chemical-machine-awareness"],
+                  "minutes": 17
+                },
+                {
+                  "slug": "agri-implements-calibration-concepts",
+                  "title": {
+                    "en": "Understanding Seed Drill and Implement Setup Checks",
+                    "ar": "فهم مبادئ ضبط البذارات والمعدات الزراعية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why checking spacing, wear parts, and hitch level prevents uneven stands",
+                      "ar": "توضيح أهمية فحص المسافات والقطع المستهلكة واستواء التوصيل لمنع تفاوت الإنبات"
+                    },
+                    {
+                      "en": "Keep clear of raised implements supported only by hydraulics and rely on the manual",
+                      "ar": "الابتعاد عن المعدات المرفوعة بالهيدروليك فقط والرجوع الدائم إلى كتيب التشغيل"
+                    }
+                  ],
+                  "requires": ["agri-tractor-pre-use-inspection"],
+                  "minutes": 17
+                },
+                {
+                  "slug": "agri-fungal-bacterial-viral-signs",
+                  "title": {
+                    "en": "Separating Fungal, Bacterial, and Viral Disease Patterns",
+                    "ar": "التمييز بين أنماط الأمراض الفطرية والبكتيرية والفيروسية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare common visual clues like powdery fuzz, water-soaked margins, and mottled mosaics",
+                      "ar": "مقارنة المؤشرات البصرية الشائعة كالبياض المسحوقي والبقع المائية وتبرقش الأوراق"
+                    },
+                    {
+                      "en": "Confirm unclear outbreaks through an agricultural lab before choosing treatments",
+                      "ar": "التثبت من الإصابات غير الواضحة عبر مختبر زراعي قبل اختيار أي معاملة"
+                    }
+                  ],
+                  "requires": ["agri-scouting-pests-diseases"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-biological-control-greenhouses",
+                  "title": {
+                    "en": "Working With Beneficial Insects and Sticky Traps",
+                    "ar": "العمل مع الحشرات النافعة والمصائد اللاصقة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Use sticky traps for monitoring trends rather than expecting them to solve heavy outbreaks alone",
+                      "ar": "استخدام المصائد اللاصقة لرصد تطور الآفات لا كحل وحيد للإصابات الشديدة"
+                    },
+                    {
+                      "en": "Coordinate beneficial releases with specialist advice and avoid harsh broad sprays",
+                      "ar": "تنسيق إطلاق الأعداء الحيوية بإشراف مختص وتجنب الرش العشوائي الواسع"
+                    }
+                  ],
+                  "requires": ["agri-ipm-principles", "agri-greenhouse-hygiene-entry"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "agri-pesticide-label-safety-framework",
+                  "title": {
+                    "en": "Reading Safety Labels, Re-Entry, and Pre-Harvest Windows",
+                    "ar": "قراءة بطاقات السلامة وفترات إعادة الدخول وما قبل الحصاد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Locate signal warnings, protective gear icons, re-entry delays, and harvest waiting windows",
+                      "ar": "تحديد إشارات التحذير ورموز الوقاية وفترات إعادة الدخول والانتظار قبل الحصاد"
+                    },
+                    {
+                      "en": "Explain why mixing, spraying, and disposal require certified applicators and legal compliance",
+                      "ar": "توضيح أن الخلط والرش والتخلص من العبوات يتطلب مطبقين مرخصين والتزامًا نظاميًا"
+                    }
+                  ],
+                  "requires": ["agri-ipm-principles", "agri-farm-chemical-machine-awareness"],
+                  "minutes": 17
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "modules": [
+            {
+              "slug": "agri-l4-farm-planning",
+              "title": {
+                "en": "Whole-Farm Layout and Water Budgeting",
+                "ar": "تخطيط المزرعة الشامل وميزانية المياه"
+              },
+              "summary": {
+                "en": "Map plots, slopes, and windbreaks, plan seasonal water budgets and harvesting catchments, grasp pipe hydraulics, and audit irrigation uniformity.",
+                "ar": "رسم مخططات القطع والميول ومصدات الرياح، وإعداد ميزانيات المياه وتجميع الأمطار، وفهم هيدروليك الأنابيب، وتقييم انتظام الري."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-site-mapping-layout",
+                  "title": {
+                    "en": "Mapping Land Slope, Access, Water, and Windbreaks",
+                    "ar": "تخطيط ميول الأرض والطرق ومصادر المياه ومصدات الرياح"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Lay out plots, service tracks, and water mainlines so maintenance stays efficient",
+                      "ar": "توزيع القطع وطرق الخدمة والخطوط الرئيسية لتسهيل الصيانة اليومية"
+                    },
+                    {
+                      "en": "Use windbreaks and contour rows to reduce soil erosion and wind stress",
+                      "ar": "استخدام مصدات الرياح والخطوط الكنتورية للحد من انجراف التربة وإجهاد الرياح"
+                    }
+                  ],
+                  "requires": ["agri-water-storage-pumps", "agri-crop-rotation-planning"],
+                  "minutes": 20
+                },
+                {
+                  "slug": "agri-water-budget-planning",
+                  "title": {
+                    "en": "Balancing Crop Area With Available Water Supply",
+                    "ar": "موازنة المساحة المزروعة مع الموارد المائية المتاحة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Match planted area to peak-summer water supply rather than spring abundance",
+                      "ar": "مواءمة المساحة المزروعة مع توفر المياه في ذروة الصيف لا في وفرة الربيع"
+                    },
+                    {
+                      "en": "Plan buffer storage and drought-priority zones for perennial orchards",
+                      "ar": "تخطيط خزانات احتياطية وأولويات الري للبساتين الدائمة في فترات الشح"
+                    }
+                  ],
+                  "requires": ["agri-hydrozoning-scheduling", "agri-water-storage-pumps"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-irrigation-uniformity-audit",
+                  "title": {
+                    "en": "Checking Distribution Uniformity Across a Block",
+                    "ar": "فحص انتظام توزيع المياه عبر قطاع الري"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Use simple catch-can comparisons along a lateral to spot uneven emitter output",
+                      "ar": "استخدام مقارنة الأكواب على طول الخط الفرعي لرصد تفاوت تدفق النقاطات"
+                    },
+                    {
+                      "en": "Diagnose whether uneven delivery comes from clogging, elevation change, or undersized lines",
+                      "ar": "تحديد ما إذا كان التفاوت ناتجًا عن انسداد أو فرق ارتفاع أو ضيق قطر الخط"
+                    }
+                  ],
+                  "requires": ["agri-filter-flushing-care", "agri-water-budget-planning"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-cistern-pond-water-harvesting",
+                  "title": {
+                    "en": "Sizing Concepts and Catchments for Farm Water Harvesting",
+                    "ar": "مفاهيم سعة الخزانات ومساحات التجميع لحصاد المياه"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Relate roof or land catchment area, rainfall patterns, and storage lining choices",
+                      "ar": "ربط مساحة التجميع وأنماط الأمطار بخيارات تبطين الخزانات والبرك"
+                    },
+                    {
+                      "en": "Involve civil engineers for excavations, earth dams, and deep structural cisterns",
+                      "ar": "إشراك مهندسين مدنيين عند الحفر أو السدود الترابية أو الصهاريج الإنشائية العميقة"
+                    }
+                  ],
+                  "requires": ["agri-rainwater-harvesting-basics", "agri-water-budget-planning"],
+                  "minutes": 19
+                },
+                {
+                  "slug": "agri-pipe-friction-zone-design",
+                  "title": {
+                    "en": "Understanding Pipe Sizing, Elevation, and Zone Hydraulics",
+                    "ar": "فهم أقطار الأنابيب وفروق الارتفاع وهيدروليك القطاعات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how pipe length, diameter, bends, and uphill rise reduce available flow",
+                      "ar": "توضيح أثر طول الأنبوب وقطره والانحناءات والارتفاع على فقد الضغط والتدفق"
+                    },
+                    {
+                      "en": "Work from verified design charts or an irrigation engineer rather than guessing sizes",
+                      "ar": "الاعتماد على جداول التصميم المعتمدة أو مهندس ري بدلاً من تخمين الأقطار"
+                    }
+                  ],
+                  "requires": ["agri-pump-types-sizing-concepts", "agri-irrigation-uniformity-audit"],
+                  "minutes": 19
+                }
+              ]
+            },
+            {
+              "slug": "agri-l4-records-safety",
+              "title": {
+                "en": "Farm Records, Harvest Handling, and Machinery Safety",
+                "ar": "سجلات المزرعة وتداول المحصول وسلامة الآلات"
+              },
+              "summary": {
+                "en": "Track costs and enterprise budgets, protect post-harvest quality and cold chains, and uphold heavy machinery and chemical safety boundaries.",
+                "ar": "تتبع التكاليف وميزانيات الأنشطة، وحماية جودة ما بعد الحصاد وسلسلة التبريد، والالتزام بحدود سلامة الآلات والمواد الكيميائية."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-farm-records-margins",
+                  "title": {
+                    "en": "Keeping Plot Logs, Input Costs, and Yield Records",
+                    "ar": "إدارة سجلات القطع وتكاليف المدخلات والإنتاجية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Track planting dates, irrigation changes, inputs, and harvest weights per block",
+                      "ar": "توثيق مواعيد الزراعة وتعديلات الري والمدخلات وأوزان الحصاد لكل قطعة"
+                    },
+                    {
+                      "en": "Compare seasonal margins to decide which crops justify water and labour",
+                      "ar": "مقارنة الهوامش الموسمية لتحديد المحاصيل الأكثر جدوى للمياه والعمل"
+                    }
+                  ],
+                  "requires": ["agri-site-mapping-layout"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "agri-post-harvest-handling",
+                  "title": {
+                    "en": "Cutting Post-Harvest Losses Through Shade and Gentle Handling",
+                    "ar": "تقليل فاقد ما بعد الحصاد بالتظليل والتداول اللطيف"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Harvest in cooler morning hours and move produce quickly out of direct sun",
+                      "ar": "الحصاد في ساعات الصباح الباردة ونقل المحصول سريعًا بعيدًا عن الشمس المباشرة"
+                    },
+                    {
+                      "en": "Sort damaged produce early and use clean, ventilated crates",
+                      "ar": "فرز الثمار المتضررة مبكرًا واستخدام صناديق نظيفة وجيدة التهوية"
+                    }
+                  ],
+                  "requires": ["agri-farm-records-margins"],
+                  "minutes": 15
+                },
+                {
+                  "slug": "agri-machinery-chemical-boundaries",
+                  "title": {
+                    "en": "Tractor, PTO, and Agrichemical Safety Boundaries",
+                    "ar": "حدود السلامة مع الجرارات وعمود الإدارة والمواد الزراعية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise rollover and power-take-off entanglement hazards and the need for formal operator training",
+                      "ar": "إدراك مخاطر انقلاب الجرارات والتفاف عمود الإدارة وأهمية التدريب الرسمي للمشغل"
+                    },
+                    {
+                      "en": "Store plant-protection products locked, labelled, and away from water sources and living areas",
+                      "ar": "تخزين منتجات وقاية النبات في مكان مقفل ومرقم بعيدًا عن مصادر المياه والسكن"
+                    }
+                  ],
+                  "requires": ["agri-hand-tool-safety", "agri-ipm-principles"],
+                  "minutes": 16
+                },
+                {
+                  "slug": "agri-enterprise-budgets-break-even",
+                  "title": {
+                    "en": "Comparing Crop and Livestock Enterprise Budgets",
+                    "ar": "مقارنة ميزانيات الأنشطة النباتية والحيوانية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate direct seasonal costs from shared fixed assets such as fences and pumps",
+                      "ar": "الفصل بين التكاليف الموسمية المباشرة والأصول الثابتة المشتركة كالأسوار والمضخات"
+                    },
+                    {
+                      "en": "Test realistic yield and price drops before expanding into a new enterprise",
+                      "ar": "اختبار أثر انخفاض الإنتاج أو الأسعار قبل التوسع في أي نشاط جديد"
+                    }
+                  ],
+                  "requires": ["agri-simple-cash-flow-sheet", "agri-farm-records-margins"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-market-quality-cold-chain",
+                  "title": {
+                    "en": "Grading, Packing, and Cold-Chain Concepts for Sales",
+                    "ar": "مفاهيم الفرز والتعبئة وسلسلة التبريد للتسويق"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Grade produce consistently by soundness and size to meet buyer expectations",
+                      "ar": "فرز المحصول بثبات حسب السلامة والحجم لتلبية متطلبات الأسواق والمشترين"
+                    },
+                    {
+                      "en": "Reduce transit spoilage through clean packaging, airflow, and minimal sun delay",
+                      "ar": "تقليل التلف أثناء النقل بالتعبئة النظيفة والتهوية وتقليل التعرض للشمس"
+                    }
+                  ],
+                  "requires": ["agri-post-harvest-handling"],
+                  "minutes": 17
+                }
+              ]
+            },
+            {
+              "slug": "agri-l4-precision-fertigation-automation",
+              "title": {
+                "en": "Fertigation Design, Filtration, and Automation",
+                "ar": "تصميم التسميد والفلترة وأتمتة البيوت المحمية"
+              },
+              "summary": {
+                "en": "Compare nutrient injectors, address tough water chemistry, integrate climate automation, manage soilless runoff responsibly, and plan pump maintenance.",
+                "ar": "مقارنة حاقنات التسميد، ومعالجة مشاكل المياه، وربط أتمتة البيوت المحمية، وإدارة مياه الصرف المائي، وتخطيط صيانة محطات الضخ."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-fertigation-injector-types",
+                  "title": {
+                    "en": "Venturi, Proportional, and Tank Injectors Compared",
+                    "ar": "مقارنة حاقنات الفنتوري والمضخات التناسبية وخزانات التسميد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare pressure requirements, injection consistency, and maintenance points across injectors",
+                      "ar": "مقارنة متطلبات الضغط وثبات الحقن ونقاط الصيانة بين أنواع الحاقنات"
+                    },
+                    {
+                      "en": "Always pair injection units with approved backflow prevention and clean water flushing",
+                      "ar": "اقتران وحدات الحقن دائمًا بصمام منع ارتداد معتمد وغسل بالماء النظيف"
+                    }
+                  ],
+                  "requires": ["agri-fertigation-concepts"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-advanced-water-treatment",
+                  "title": {
+                    "en": "Managing Algae, Iron, and Calcium Deposits in Irrigation",
+                    "ar": "معالجة الطحالب والحديد والترسبات الكلسية في شبكات الري"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify organic slime, rust-brown staining, and chalky scale from lab reports and emitters",
+                      "ar": "تمييز اللزوجة العضوية والرواسب الصدئية والتكلسات البيضاء من التحاليل والنقاطات"
+                    },
+                    {
+                      "en": "Keep acid or chlorination dosing designs strictly with certified irrigation specialists",
+                      "ar": "حصر تصاميم حقن الأحماض أو الكلور بمختصي الري المعتمدين فقط"
+                    }
+                  ],
+                  "requires": ["agri-filtration-selection-sand-disc", "agri-soil-water-lab-sampling"],
+                  "minutes": 19
+                },
+                {
+                  "slug": "agri-greenhouse-automation-integration",
+                  "title": {
+                    "en": "Integrating Climate, Shade, and Irrigation Controllers",
+                    "ar": "دمج وحدات التحكم بالمناخ والتظليل والري"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Map how vents, shade curtains, cooling pads, and irrigation schedules interact during peak heat",
+                      "ar": "توضيح تكامل فتحات التهوية وستائر التظليل وألواح التبريد وجداول الري وقت الذروة"
+                    },
+                    {
+                      "en": "Plan power-loss alarms, fail-safe vents, and licensed electrical commissioning",
+                      "ar": "تخطيط إنذارات انقطاع الكهرباء ووضع الأمان للتهوية والتشغيل عبر كهربائي مرخص"
+                    }
+                  ],
+                  "requires": ["agri-greenhouse-sensors-controllers", "agri-cooling-pads-fan-basics"],
+                  "minutes": 19
+                },
+                {
+                  "slug": "agri-soilless-runoff-recirculation",
+                  "title": {
+                    "en": "Drain Collection, Sanitation, and Runoff Environmental Rules",
+                    "ar": "جمع مياه الصرف المائي وتعقيمها وضوابطها البيئية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why open drainage must never pollute groundwater, ditches, or neighbouring fields",
+                      "ar": "توضيح سبب منع تلويث المياه الجوفية أو القنوات أو الحقول المجاورة بصرف المحاليل"
+                    },
+                    {
+                      "en": "Understand filtration and pathogen-control steps before recirculating nutrient drain water",
+                      "ar": "فهم خطوات الفلترة وضبط الممرضات قبل إعادة تدوير مياه الصرف المغذية"
+                    }
+                  ],
+                  "requires": ["agri-hydroponic-ec-ph-concepts"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-pump-station-maintenance-plan",
+                  "title": {
+                    "en": "Pump Station Service Logs and Specialist Boundaries",
+                    "ar": "سجلات صيانة محطة الضخ وحدود العمل المختص"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Track runtime clues, seal drips, unusual noise, and filter pressure trends in one station log",
+                      "ar": "توثيق مؤشرات التشغيل وتسربات الموانع والأصوات غير المعتادة واتجاهات الضغط في سجل واحد"
+                    },
+                    {
+                      "en": "Leave electrical panels, pressure vessels, and motor overhauls strictly to licensed technicians",
+                      "ar": "إبقاء اللوحات الكهربائية وأوعية الضغط وعمرة المحركات لدى الفنيين المرخصين فقط"
+                    }
+                  ],
+                  "requires": ["agri-pump-types-sizing-concepts"],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "agri-l4-integrated-animal-orchard",
+              "title": {
+                "en": "Commercial Orchards, Livestock, and Poultry Planning",
+                "ar": "تخطيط البساتين والمواشي والدواجن التجارية"
+              },
+              "summary": {
+                "en": "Design multi-year orchards, evaluate renewal options, plan rotational grazing, manage poultry batch cycles, and respect animal welfare standards.",
+                "ar": "تخطيط البساتين طويلة الأمد، وتقييم تجديدها، وتنظيم الرعي التداوري، وإدارة دورات الدواجن، والالتزام بمعايير الرفق بالحيوان."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-orchard-establishment-plan",
+                  "title": {
+                    "en": "Planning Multi-Year Orchard Planting and Irrigation Blocks",
+                    "ar": "تخطيط غرس البساتين وقطاعات الري على مدى عدة مواسم"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Coordinate rootstock choice, soil prep, windbreaks, and growing water demand over orchard years",
+                      "ar": "تنسيق اختيار الأصل وتجهيز التربة ومصدات الرياح ونمو احتياج المياه مع عمر البستان"
+                    },
+                    {
+                      "en": "Phase capital outlay carefully across establishment seasons with no early harvest income",
+                      "ar": "توزيع النفقات الرأسمالية بحكمة خلال سنوات التأسيس قبل بدء الإثمار التجاري"
+                    }
+                  ],
+                  "requires": ["agri-fruit-tree-site-spacing", "agri-site-mapping-layout"],
+                  "minutes": 19
+                },
+                {
+                  "slug": "agri-orchard-rehabilitation-grafting",
+                  "title": {
+                    "en": "Evaluating Older Orchards for Renewal or Replanting",
+                    "ar": "تقييم البساتين القديمة للتجديد أو إعادة الغرس"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare tree vigour, disease burden, water cost, and cultivar demand before keeping a block",
+                      "ar": "مقارنة حيوية الأشجار وعبء الأمراض وتكلفة المياه وطلب الصنف قبل قرار الإبقاء أو الاستبدال"
+                    },
+                    {
+                      "en": "Involve orchard specialists for major top-working or soil-replant disease risks",
+                      "ar": "الاستعانة بمختصي البساتين عند التطعيم العلوي الكبير أو مخاطر أمراض إعادة الغرس"
+                    }
+                  ],
+                  "requires": ["agri-orchard-pruning-basics", "agri-orchard-establishment-plan"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-pasture-forage-grazing-plan",
+                  "title": {
+                    "en": "Rotational Grazing and Forage Preservation Concepts",
+                    "ar": "مفاهيم الرعي التداوري وحفظ الأعلاف الخضراء"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Rest grazed paddocks so plant roots recover and soil avoids bare compaction",
+                      "ar": "إراحة المراعي بالتناوب لاستعادة قوة الجذور ومنع تعرية التربة وانضغاطها"
+                    },
+                    {
+                      "en": "Protect baled hay and conserved forage from moisture, mould, and combustion heating",
+                      "ar": "حماية بالات التبن والأعلاف المحفوظة من الرطوبة والعفن والسخونة الذاتية"
+                    }
+                  ],
+                  "requires": ["agri-ration-planning-concepts"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-poultry-batch-cycle-economics",
+                  "title": {
+                    "en": "Planning All-In, All-Out Poultry Cycles and Downtime",
+                    "ar": "تخطيط دورات الدواجن الشاملة وفترات التطهير الفاصلة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Schedule clean-out, washing, disinfection, and drying downtime between consecutive flocks",
+                      "ar": "جدولة التنظيف والغسيل والتطهير والتجفيف بين كل فوج والذي يليه"
+                    },
+                    {
+                      "en": "Compare feed conversion trends, mortality logs, and utility bills across batches",
+                      "ar": "مقارنة اتجاهات استهلاك العلف وسجلات النفوق وفواتير الطاقة بين الدورات"
+                    }
+                  ],
+                  "requires": ["agri-poultry-house-ventilation", "agri-farm-biosecurity-protocols"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-animal-welfare-regulatory-checks",
+                  "title": {
+                    "en": "Animal Welfare Standards and Licensed Vet Boundaries",
+                    "ar": "معايير الرفق بالحيوان وحدود الصلاحية البيطرية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Audit space, shade, clean water access, shelter safety, and calm handling routines",
+                      "ar": "مراجعة المساحة والظل والماء النظيف وسلامة المأوى وأسلوب التعامل الهادئ"
+                    },
+                    {
+                      "en": "Respect national transport, slaughter, medication, and veterinary reporting rules",
+                      "ar": "الالتزام بقواعد النقل والذبح والأدوية والإبلاغ البيطري الرسمية"
+                    }
+                  ],
+                  "requires": ["agri-animal-records-vet-handoff"],
+                  "minutes": 17
+                }
+              ]
+            },
+            {
+              "slug": "agri-l4-compliance-risk-management",
+              "title": {
+                "en": "Farm Risk, Compliance, and Continuous Improvement",
+                "ar": "إدارة المخاطر والامتثال والتطوير المستمر"
+              },
+              "summary": {
+                "en": "Prevent pest resistance, maintain machinery safety records, follow food safety practices, plan for climate shocks, and build a realistic multi-year operating plan.",
+                "ar": "الحد من مقاومة الآفات، وحفظ سجلات سلامة الآلات، وتطبيق سلامة الغذاء، والتخطيط لمخاطر المناخ، وإعداد خطة تشغيل متعددة المواسم."
+              },
+              "lessons": [
+                {
+                  "slug": "agri-integrated-pest-resistance-plan",
+                  "title": {
+                    "en": "Preventing Pest Resistance and Planning Seasonal Audits",
+                    "ar": "الحد من مقاومة الآفات وتخطيط المراجعات الموسمية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand why rotating cultural methods and approved mode-of-action groups slows resistance",
+                      "ar": "فهم دور تنويع الوسائل الزراعية ومجموعات التأثير المعتمدة في إبطاء المقاومة"
+                    },
+                    {
+                      "en": "Review scouting logs each season with an agronomist to spot recurring weak spots",
+                      "ar": "مراجعة سجلات التفقد كل موسم مع مهندس زراعي لكشف نقاط الضعف المتكررة"
+                    }
+                  ],
+                  "requires": ["agri-pesticide-label-safety-framework", "agri-biological-control-greenhouses"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-machinery-maintenance-records",
+                  "title": {
+                    "en": "Servicing Schedules, Guard Audits, and Workshop Referrals",
+                    "ar": "جداول الصيانة ومراجعة الحواجز وإحالات الورش"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Maintain one service log per machine covering guards, tyres, leaks, and operator sign-offs",
+                      "ar": "حفظ سجل صيانة لكل آلة يشمل الحواجز والإطارات والتسربات وملاحظات المشغل"
+                    },
+                    {
+                      "en": "Tag faulty equipment out of service immediately and refer repairs to certified workshops",
+                      "ar": "إخراج الآلة المعيبة من الخدمة فورًا وإحالة إصلاحها إلى ورشة معتمدة"
+                    }
+                  ],
+                  "requires": ["agri-machinery-chemical-boundaries", "agri-tractor-pre-use-inspection"],
+                  "minutes": 17
+                },
+                {
+                  "slug": "agri-food-safety-gap-basics",
+                  "title": {
+                    "en": "Good Agricultural Practices and Traceability Logs",
+                    "ar": "الممارسات الزراعية الجيدة وسجلات التتبع"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Trace harvest crates back to plot, water source, manure timing, and worker hygiene steps",
+                      "ar": "تتبع صناديق الحصاد إلى القطعة ومصدر الماء وتوقيت السماد وعادات نظافة العاملين"
+                    },
+                    {
+                      "en": "Keep wash-water areas clean and separate raw compost and chemicals from packing zones",
+                      "ar": "إبقاء مناطق الغسل نظيفة وفصل السماد الخام والكيماويات عن أماكن التعبئة"
+                    }
+                  ],
+                  "requires": ["agri-market-quality-cold-chain", "agri-manure-bedding-composting"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-climate-risk-diversification",
+                  "title": {
+                    "en": "Planning for Drought, Frost, Heat Waves, and Hail",
+                    "ar": "التخطيط للجفاف والصقيع وموجات الحر والبرد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Spread seasonal risk across planting dates, hardy varieties, shade, and crop diversity",
+                      "ar": "توزيع المخاطر الموسمية عبر تنويع المواعيد والأصناف المتحملة والتظليل وتنوع المحاصيل"
+                    },
+                    {
+                      "en": "Prepare calm emergency routines for protecting water, livestock, and fragile covers",
+                      "ar": "إعداد إجراءات طوارئ هادئة لحماية المياه والمواشي والأغطية الزراعية الحساسة"
+                    }
+                  ],
+                  "requires": ["agri-water-budget-planning", "agri-enterprise-budgets-break-even"],
+                  "minutes": 18
+                },
+                {
+                  "slug": "agri-multi-year-farm-business-plan",
+                  "title": {
+                    "en": "Building a Realistic Multi-Year Farm Operating Plan",
+                    "ar": "إعداد خطة تشغيل زراعية واقعية متعددة المواسم"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Combine soil, water, labour, market access, and maintenance budgets into one clear calendar",
+                      "ar": "جمع التربة والمياه والعمالة والتسويق وميزانية الصيانة في تقويم عمل واحد واضح"
+                    },
+                    {
+                      "en": "Review results yearly to scale strengths slowly and pause unprofitable blocks",
+                      "ar": "مراجعة النتائج سنويًا للتوسع التدريجي في الأنشطة الناجحة وإيقاف القطع غير المجدية"
+                    }
+                  ],
+                  "requires": ["agri-enterprise-budgets-break-even", "agri-climate-risk-diversification"],
+                  "minutes": 20
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

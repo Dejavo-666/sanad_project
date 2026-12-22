@@ -1,8 +1,8 @@
 import 'server-only';
 import crypto from 'node:crypto';
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
-import arAssistantMessages from '../../../messages/ar/assistant.json';
-import enAssistantMessages from '../../../messages/en/assistant.json';
+import arAssistantMessages from '../../../messages/ar/assistant.json' with { type: 'json' };
+import enAssistantMessages from '../../../messages/en/assistant.json' with { type: 'json' };
 import { getDb, type Db } from '@/db/client';
 import {
   conversations,

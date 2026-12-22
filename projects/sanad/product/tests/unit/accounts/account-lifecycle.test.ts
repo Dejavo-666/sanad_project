@@ -338,6 +338,15 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
       // Seed one row of each kind of regional data and the regional rate-limit rows.
       const hashedRegionalKeys = await seedRegionalUserData(db, userId);
 
+      const communityPostId = crypto.randomUUID();
+      await db.insert(schema.communityProfiles).values({ userId, handle: 'delete-me-community', displayName: 'Delete Me', visibility: 'everyone' });
+      await db.insert(schema.posts).values({ id: communityPostId, userId, kind: 'tip', title: 'Community post to delete', body: 'Wrap thread tape clockwise.', audience: 'everyone', status: 'pending' });
+      await db.insert(schema.comments).values({ id: crypto.randomUUID(), postId: communityPostId, userId, body: 'A comment by the deleted user.' });
+      await db.insert(schema.reactions).values({ id: crypto.randomUUID(), postId: communityPostId, userId, kind: 'helpful' });
+      await db.insert(schema.bookmarks).values({ id: crypto.randomUUID(), userId, targetType: 'post', targetId: communityPostId });
+      await rateLimit(`community-post:${userId}`, 10, 86400, { db });
+      await rateLimit(`community-comment:${userId}`, 60, 86400, { db });
+
       // Seed an expert conversation, message, expert/voice rate limits, and cached TTS file.
       const conversationId = crypto.randomUUID();
       await db.insert(schema.conversations).values({

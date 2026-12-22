@@ -1,0 +1,206 @@
+{
+  "minutes": 14,
+  "recap": "From the hand tool safety lesson, you know how careful carrying, inspection, and storage prevent everyday workshop injuries. Heavy farm machinery and agricultural chemicals carry far higher, life-threatening risks—requiring strict distance, isolation, and formal licensing.",
+  "objectiveBlocks": [0, 2, 4],
+  "intro": "On modern and traditional farms alike, tractors, rotating power shafts, hydraulic arms, and plant-protection chemicals cause the most severe and fatal farm accidents. A beginner's job is never to run heavy machines or mix sprays—it is to recognise danger zones instantly, keep them isolated, and leave them strictly to trained licensed operators.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Tractor blind spots, rotating shafts, and rollover zones",
+      "body": "Tractor operators sit high above loud engines with wide trailers or implements blocking their view behind and beside rear wheels. Never assume a driver sees you—always stay well outside the working circle until the engine is shut off, brakes are set, and the driver waves you forward.\n\nThe power-take-off (PTO) shaft spins behind a tractor to drive mowers, pumps, or spreaders at tremendous speed. A missing or broken shaft shield leaves the spinning shaft bare, and it can catch loose clothing, scarves, or hair in an instant. Equally deadly are raised hydraulic loaders or mowers (which drop without warning if a hose bursts), steep slopes that tip narrow tractors sideways, and any attempt to ride on tractor fenders or drawbars."
+    },
+    {
+      "type": "image",
+      "heading": "Recognising a guarded stationary tractor and safe distance",
+      "picture": {
+        "brief": "Wide outdoor farmyard photo showing a parked stationary red farm tractor on flat dry gravel with its lower implement resting completely flat on the ground, intact yellow plastic guard shielding the rear PTO shaft, clear empty zone around the vehicle in daylight.",
+        "alt": "Parked tractor with implement lowered flat and intact yellow PTO guard visible."
+      },
+      "caption": "Safe parked machinery keeps engines off, heavy implements flat on the ground, and every moving-shaft guard intact."
+    },
+    {
+      "type": "order",
+      "heading": "Identifying safe locked storage and hazard symbols on agrichemicals",
+      "items": [
+        "Confirm plant-protection products stay locked inside a dry, shaded, well-ventilated cabinet or room completely separate from homes, wells, livestock feed, and food—never stored above or upslope of them.",
+        "Check from a safe glance that every bottle or bag sits inside its original sealed container—never poured into drinking bottles, juice jugs, or unmarked jars.",
+        "Notice printed hazard symbols, skull or corrosive warnings, signal words, and storage guidance on labels without opening any cap or sniffing fumes.",
+        "Keep a spill-response note and the emergency medical and poison-control contacts posted visibly outside the cabinet door."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium exterior photograph of a sturdy locked grey metal farm storage cabinet bolted against a dry shaded concrete wall away from water tanks and animal pens, clear dry gravel ground beneath.",
+            "alt": "Locked sturdy metal farm storage cabinet kept away from water and livestock."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view inside a shaded metal storage cabinet of a sealed bottle standing upright in a dry plastic spill tray, turned so its front faces the back of the cabinet, a gloved hand resting on the shelf edge without touching the cap.",
+            "alt": "Sealed original container placed upright on a spill tray inside storage."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keeping wide distance from moving tractors, never riding fenders, and ensuring guards stay unbroken.",
+        "Keeping all pesticides and plant-protection products locked in original containers away from wells and feed.",
+        "Leaving tractor driving, hydraulic repairs, pesticide mixing, spraying, and disposal to licensed specialists."
+      ],
+      "bad": [
+        "Walking underneath a raised loader bucket or stepping across a spinning rear tractor shaft.",
+        "Pouring leftover concentrated sprays into ordinary soda bottles or keeping jugs beside kitchen taps.",
+        "Entering a freshly sprayed greenhouse or borrowing a neighbour's sprayer without training or licence."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why heavy machinery and pesticides require licensed training",
+      "body": "Driving tractors on slopes or public roads, hitching implements, servicing hydraulic hoses, and repairing brake or electrical faults all demand formal certified training, proper guards, and workshop tools. Likewise, mixing, diluting, applying, storing bulk quantities, and disposing of agricultural pesticides involve toxic exposure, drift onto neighbours, water pollution, and legal rules.\n\nNever copy a spray recipe from memory or social media, and never rinse leftover spray buckets beside irrigation wells, streams, or house drains. If you spot a leaking drum, missing PTO shield, or unmarked chemical bottle, stop, keep children and animals away, and alert the farm supervisor or local agricultural authority."
+    },
+    {
+      "type": "warning",
+      "body": "Machinery entanglement, hydraulic crush, tractor rollover, and chemical poisoning can kill or cause permanent injury in seconds. Never step over a spinning shaft, never walk under a raised implement, never open or smell an unmarked chemical jug, and never enter a posted sprayed area early. Call emergency medical services or poison control immediately after any exposure or injury."
+    },
+    {
+      "type": "diagram",
+      "heading": "Main danger zones around farm machines and agrichemicals",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "blind", "label": "Tractor blind spots", "kind": "sensor" },
+          { "id": "pto", "label": "Spinning shaft and hitch", "kind": "sensor" },
+          { "id": "chem", "label": "Locked original containers", "kind": "control" },
+          { "id": "reentry", "label": "Posted re-entry signs", "kind": "control" },
+          { "id": "pro", "label": "Licensed operator only", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "blind", "to": "pro", "kind": "signal" },
+          { "from": "pto", "to": "pro", "kind": "signal" },
+          { "from": "chem", "to": "reentry", "kind": "signal" },
+          { "from": "reentry", "to": "pro", "kind": "signal" }
+        ],
+        "notes": {
+          "blind": "Never assume a driver sees you nearby.",
+          "pto": "Missing shaft shields are urgent stop hazards.",
+          "chem": "Never transfer sprays to drinking bottles.",
+          "reentry": "Respect waiting windows after every application.",
+          "pro": "Beginners observe and report hazards only."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "PTO shaft",
+          "original": "Power take-off (PTO) shaft",
+          "meaning": "The fast-spinning rear tractor drive shaft transferring engine power to mowers, pumps, or implements."
+        },
+        {
+          "term": "Hydraulic hazard",
+          "original": "Raised hydraulic crush zone",
+          "meaning": "The danger space beneath lifted loaders or implements that can drop instantly if a hose or seal fails."
+        },
+        {
+          "term": "Agrichemical",
+          "original": "Plant-protection product / pesticide",
+          "meaning": "Regulated farm substances used to control pests, weeds, or fungi that pose poisoning and water hazards."
+        },
+        {
+          "term": "Re-entry window",
+          "original": "Restricted re-entry interval",
+          "meaning": "The posted waiting period after chemical application during which unprotected entry is strictly barred."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Assume tractor operators cannot see you—wait until engines stop, brakes engage, and implements rest flat on the ground.",
+    "Never step near spinning PTO shafts, broken guards, steep rollover slopes, or beneath lifted hydraulic equipment.",
+    "Keep agrichemicals locked in original sealed containers away from homes, wells, food, and livestock feed.",
+    "Operating tractors, servicing hydraulics, and mixing or applying pesticides strictly require licensed, trained professionals."
+  ],
+  "exercise": {
+    "title": "Observe and explain farm danger zones",
+    "steps": [
+      "Draw a simple top-down map of a farmyard or imagined small farm showing a parked tractor zone, an entry gate, a water well, a feed shed, and a locked storage spot.",
+      "Shade the tractor blind spots, rear shaft zone, and raised-implement crush zone directly around the machine outline.",
+      "Explain in three short sentences why chemical jugs must stay locked, upright, and in original containers away from food, feed, and water, and never above or upslope of them.",
+      "Write down the emergency medical and poison-control contact lines plus who holds responsibility for licensing and machinery checks."
+    ],
+    "doneWhen": "You have completed a paper hazard map naming machinery zones, locked storage rules, and emergency contacts without touching machines or bottles.",
+    "safety": [
+      "This exercise is paper-based observation and explanation only—never start, climb onto, or inspect running farm machinery.",
+      "Never open, move, smell, mix, or dispose of any pesticide or unmarked farm bottle.",
+      "Alert a responsible supervisor immediately if you spot an unlocked cabinet, leaking drum, or missing shaft guard."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You spot a parked tractor whose heavy front loader bucket sits lifted high in the air while nobody is inside. What is safe?",
+      "options": [
+        "Pass under it quickly, since it only drops while the engine runs",
+        "Prop it with a wooden post first, then work underneath it",
+        "Stay completely out of the area beneath the raised bucket",
+        "Reach in and pull the control lever to lower it from the ground"
+      ],
+      "answer": 2,
+      "explanation": "Lifted hydraulic attachments can drop instantly, engine running or not, if a hose, valve, or seal fails; a wooden prop is not a safe support, and only the trained operator should lower it."
+    },
+    {
+      "id": "q2",
+      "question": "Why is pouring leftover farm spray concentrate into an ordinary clean drinking bottle strictly forbidden?",
+      "options": [
+        "Someone could mistake it for a drink and be badly poisoned",
+        "The chemical slowly loses strength in thin drink-bottle plastic",
+        "Drink bottles leak easily when they are kept in a hot shed",
+        "Small bottles tempt people to spray without wearing gloves"
+      ],
+      "answer": 0,
+      "explanation": "Unmarked drink bottles cause tragic accidental poisonings and lose the legally required hazard and safety instructions."
+    },
+    {
+      "id": "q3",
+      "question": "A rear tractor PTO shaft is turning a mower, and its yellow plastic shield looks cracked and partly missing. What must happen?",
+      "options": [
+        "Keep going, but tuck in loose clothing and stay well back",
+        "Stop work at once and have a mechanic fit a proper guard",
+        "Finish the row slowly, then report the guard at day's end",
+        "Tape the cracked shield together so it covers the shaft"
+      ],
+      "answer": 1,
+      "explanation": "An unguarded spinning PTO shaft wraps clothing or limbs instantly; tucking in clothes or taping the shield is not enough, so work must stop until a proper guard is fitted."
+    },
+    {
+      "id": "q4",
+      "question": "Where is the safest location for a locked cabinet storing regulated farm plant-protection products?",
+      "options": [
+        "On a high shelf in the feed store, out of children's reach",
+        "In a kitchen cupboard in the house, where it stays locked and dry",
+        "In a shed on higher ground above the well, so floods miss it",
+        "In a dry, vented, locked place away from wells, feed, and homes"
+      ],
+      "answer": 3,
+      "explanation": "Chemicals belong in a locked, dry, vented store away from homes, food, feed, and water, and never above or upslope of them, where a spill or leak could run down into them."
+    },
+    {
+      "id": "q5",
+      "question": "Who is permitted to mix, spray, and dispose of regulated agricultural pesticides or drive commercial tractors?",
+      "options": [
+        "Trained operators who hold the licence and wear proper gear",
+        "Any adult worker who has watched the job done a few times",
+        "Experienced farmers without training, as long as they wear gloves",
+        "Anyone at all, as long as they follow the dose on the label"
+      ],
+      "answer": 0,
+      "explanation": "Both heavy machinery and regulated agrichemicals require formal training, proper protective equipment, legal licensing, and safe disposal."
+    }
+  ]
+}

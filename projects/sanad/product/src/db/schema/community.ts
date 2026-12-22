@@ -1,18 +1,20 @@
 // Shared by server runtime and CLI scripts under scripts/, so this file intentionally omits 'server-only'.
 import {
   index,
+  integer,
   jsonb,
   pgTable,
   text,
   timestamp,
   uniqueIndex,
+  type AnyPgColumn,
 } from 'drizzle-orm/pg-core';
 import { user } from './accounts';
 import { projects } from './projects';
-import { categories } from './shared';
+import { categories, uploads } from './shared';
 import type { LocaleCode, TrustLevel } from './types';
 
-export type ProfileVisibility = 'private' | 'public';
+export type ProfileVisibility = 'everyone' | 'followers' | 'nobody';
 
 export const communityProfiles = pgTable('community_profiles', {
   userId: text('user_id')
@@ -24,7 +26,8 @@ export const communityProfiles = pgTable('community_profiles', {
   visibility: text('visibility')
     .$type<ProfileVisibility>()
     .notNull()
-    .default('private'),
+    .default('everyone'),
+  seenAt: timestamp('seen_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),
@@ -33,7 +36,9 @@ export const communityProfiles = pgTable('community_profiles', {
     .defaultNow(),
 });
 
-export type PostKind = 'project' | 'tip' | 'video' | 'question';
+export type PostKind = 'project' | 'video' | 'tip' | 'progress';
+
+export type PostAudience = 'everyone' | 'followers';
 
 export type PostStatus =
   | 'pending'
@@ -52,6 +57,9 @@ export const posts = pgTable(
     projectId: text('project_id').references(() => projects.id, {
       onDelete: 'set null',
     }),
+    parentPostId: text('parent_post_id').references((): AnyPgColumn => posts.id, {
+      onDelete: 'cascade',
+    }),
     kind: text('kind').$type<PostKind>().notNull().default('project'),
     title: text('title').notNull(),
     body: text('body').notNull(),
@@ -59,7 +67,13 @@ export const posts = pgTable(
       onDelete: 'set null',
     }),
     locale: text('locale').$type<LocaleCode>().notNull().default('en'),
+    audience: text('audience').$type<PostAudience>().notNull().default('everyone'),
     media: jsonb('media').$type<unknown[]>().notNull().default([]),
+    share: jsonb('share')
+      .$type<Record<string, unknown>>()
+      .notNull()
+      .default({}),
+    videoDescription: text('video_description'),
     status: text('status').$type<PostStatus>().notNull().default('pending'),
     trust: text('trust').$type<TrustLevel>().notNull().default('community'),
     publishedAt: timestamp('published_at', { withTimezone: true }),
@@ -73,6 +87,7 @@ export const posts = pgTable(
   (t) => [
     index('posts_user_id_idx').on(t.userId),
     index('posts_project_id_idx').on(t.projectId),
+    index('posts_parent_post_id_idx').on(t.parentPostId),
     index('posts_category_slug_idx').on(t.categorySlug),
     index('posts_status_published_at_idx').on(t.status, t.publishedAt.desc()),
   ],
@@ -90,6 +105,10 @@ export const comments = pgTable(
     userId: text('user_id')
       .notNull()
       .references(() => user.id, { onDelete: 'cascade' }),
+    parentCommentId: text('parent_comment_id').references(
+      (): AnyPgColumn => comments.id,
+      { onDelete: 'cascade' },
+    ),
     body: text('body').notNull(),
     status: text('status')
       .$type<CommentStatus>()
@@ -105,6 +124,7 @@ export const comments = pgTable(
   (t) => [
     index('comments_post_id_idx').on(t.postId),
     index('comments_user_id_idx').on(t.userId),
+    index('comments_parent_comment_id_idx').on(t.parentCommentId),
   ],
 );
 
@@ -222,7 +242,9 @@ export const moderationDecisions = pgTable(
     id: text('id').primaryKey(),
     target: text('target').notNull(),
     source: text('source').$type<ModerationSource>().notNull(),
-    decision: text('decision').$type<ModerationDecisionKind>().notNull(),
+    decision: text('decision')
+      .$type<ModerationDecisionKind>()
+      .notNull(),
     reasons: jsonb('reasons').$type<string[]>().notNull().default([]),
     reviewerId: text('reviewer_id').references(() => user.id, {
       onDelete: 'set null',
@@ -232,4 +254,53 @@ export const moderationDecisions = pgTable(
       .defaultNow(),
   },
   (t) => [index('moderation_decisions_reviewer_id_idx').on(t.reviewerId)],
+);
+
+export type CommunityMediaRole = 'before' | 'after' | 'video' | 'poster';
+
+export const communityPostMedia = pgTable(
+  'community_post_media',
+  {
+    id: text('id').primaryKey(),
+    postId: text('post_id')
+      .notNull()
+      .references(() => posts.id, { onDelete: 'cascade' }),
+    uploadId: text('upload_id')
+      .notNull()
+      .references(() => uploads.id, { onDelete: 'cascade' }),
+    role: text('role').$type<CommunityMediaRole>().notNull(),
+    position: integer('position').notNull().default(0),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('community_post_media_post_upload_uidx').on(
+      t.postId,
+      t.uploadId,
+    ),
+    index('community_post_media_upload_id_idx').on(t.uploadId),
+    index('community_post_media_post_id_idx').on(t.postId),
+  ],
+);
+
+export const blocks = pgTable(
+  'blocks',
+  {
+    id: text('id').primaryKey(),
+    blockerId: text('blocker_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    blockedId: text('blocked_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('blocks_blocker_blocked_uidx').on(t.blockerId, t.blockedId),
+    index('blocks_blocked_id_idx').on(t.blockedId),
+    index('blocks_blocker_id_idx').on(t.blockerId),
+  ],
 );

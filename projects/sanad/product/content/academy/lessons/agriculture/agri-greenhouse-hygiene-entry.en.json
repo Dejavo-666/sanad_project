@@ -1,0 +1,204 @@
+{
+  "minutes": 12,
+  "recap": "From earlier lessons, you know how greenhouse cladding, vents, and double doors protect crops, and how clean sanitised blades stop plant disease from spreading between stems. Daily entry hygiene turns those structures into a real shield rather than an incubator for pests.",
+  "objectiveBlocks": [0, 1, 3],
+  "intro": "A greenhouse protects crops from cold rain and wind, yet pests and fungal spores thrive inside that same warm shelter once they sneak past the door. A calm short morning walk—closing doors cleanly, sweeping plant scraps, and spotting wet drips or temperature swings early—prevents far more loss than reacting after an outbreak.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Clean entry habits protect every protected crop",
+      "body": "Most greenhouse outbreaks arrive on boots, shared plastic crates, windblown doorway openings, or clothing brushed through outdoor weeds. That is why every entry needs simple routine discipline: shut the outer door fully behind you inside a vestibule before opening the inner door, brush loose mud off work boots, and inspect insect screens for small tears before whiteflies find an open gap.\n\nKeep a clean tray or rack right beside the entrance for sanitising hand tools, spare gloves, and clean harvest crates. Avoid carrying freshly pulled outdoor weeds through the aisle or stacking empty dirty bins straight next to young seedlings."
+    },
+    {
+      "type": "order",
+      "heading": "A short morning walk-through check",
+      "items": [
+        "Pass through the double door one leaf at a time, latching each door shut and glancing at door seals and insect screens for daylight gaps.",
+        "Read any hanging shaded thermometer or hygrometer at crop height and log morning conditions before opening side vents gently for airflow.",
+        "Walk the aisle collecting fallen yellow leaves, rotten fruit, and sprouting weeds inside a covered waste bucket rather than dropping them beneath drip lines.",
+        "Look along beds and pipes for wet puddles, loose drip connectors, condensation dripping onto leaves, and fresh insect clusters under tender shoots."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium interior view of a greenhouse double-door vestibule showing the outer door closed tightly, clean fine insect mesh intact above, clean concrete floor, and a closed lidded waste bin set neatly beside work boots.",
+            "alt": "Tidy greenhouse vestibule with closed door, intact mesh, and lidded bin."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close interior shot of a gloved hand dropping removed yellowed leaves and a bruised tomato into a clean lidded plastic bucket beside tidy raised vegetable beds inside a bright plastic greenhouse.",
+            "alt": "Gloved hand placing fallen yellow leaves into a lidded sanitation bucket."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Clean uncluttered greenhouse aisle",
+      "picture": {
+        "brief": "Wide interior view down a neat sunlit plastic greenhouse walkway lined with healthy staked vegetable rows, woven weed mat clean and swept free of fallen leaves, a small plain white louvred shade box hanging at plant height beside mid-row, dry path throughout.",
+        "alt": "Swept clean greenhouse walkway lined with healthy vegetable rows and a shaded gauge box."
+      },
+      "caption": "Clear swept aisles reduce pest hiding spots, prevent trips, and make dripping fittings immediately visible."
+    },
+    {
+      "type": "text",
+      "heading": "Why fallen debris and damp puddles fuel outbreaks",
+      "body": "Dropped soft fruit, yellowing leaves, and sprouting corner weeds look harmless, yet they shelter spider mites, thrips, aphids, and fungal spores right next to healthy stems. Carrying debris straight out of the house inside a covered bucket removes that breeding bridge immediately.\n\nWet puddles along concrete walkways or sagging drip hoses raise indoor humidity overnight, encouraging leaf mould and slippery falls. Spotting wet spots early lets you shut the zone valve, refit a loose connector safely, or note persistent drips before plants sit soggy."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Closing each vestibule door behind you and checking insect screens regularly for gaps.",
+        "Removing fallen leaves, rotten fruit, and weeds into a closed bucket every single walk.",
+        "Keeping thermometers shaded at crop height and noting drips, heat spikes, and sticky traps."
+      ],
+      "bad": [
+        "Propping the greenhouse door open with a brick during morning watering so pests fly straight in.",
+        "Tossing pruned yellow leaves into the corner beneath side vents where damp spores multiply.",
+        "Leaving old wooden crates, tangled string, and puddles scattered across narrow work aisles."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Greenhouses can become dangerously hot and humid fast—work early in cool hours, drink water, and step outdoors immediately if you feel dizzy or faint. Keep entry paths unobstructed for quick exit. Never re-enter a greenhouse posted with a treatment notice or waiting period until the certified applicator clears it in writing, and leave electrical fans and heaters strictly to licensed electricians."
+    },
+    {
+      "type": "diagram",
+      "heading": "Morning greenhouse hygiene routine",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "door", "label": "Shut doors, check mesh" },
+          { "id": "climate", "label": "Read shaded gauge, vent" },
+          { "id": "clean", "label": "Remove debris to bin" },
+          { "id": "drip", "label": "Spot leaks and puddles" },
+          { "id": "log", "label": "Record notes in logbook" }
+        ],
+        "notes": {
+          "door": "Keep one door closed inside double vestibules.",
+          "climate": "Open vents gently before midday spikes.",
+          "clean": "Bag sick material instead of composting inside.",
+          "drip": "Report wet floors to stop fungal humidity.",
+          "log": "Tracks trends before outbreaks explode."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Keeping the hygiene boundary around the outside too",
+      "body": "Clean habits stop working if tall wild weeds press straight against the outside insect screens. Grass and wild mallows touching the mesh act like waiting rooms for aphids and viruses ready to slip through the tiniest seam.\n\nKeep a neat clear border outside the greenhouse walls, dispose of removed sick plants away from vents and compost piles, and wash hands and tools whenever leaving an unhealthy house before entering a clean seedling bay. Small daily routines protect the entire season far better than emergency fixes."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Sanitation",
+          "original": "Greenhouse sanitation",
+          "meaning": "Removing fallen leaves, rotten fruit, weeds, and mud to eliminate pest and disease shelters."
+        },
+        {
+          "term": "Insect screen",
+          "original": "Anti-insect vent screen",
+          "meaning": "Fine mesh covering greenhouse doors and side vents to block flying pests while passing air."
+        },
+        {
+          "term": "Condensation",
+          "original": "Roof condensation drip",
+          "meaning": "Water droplets forming inside cool plastic cladding that fall onto foliage and encourage fungal spots."
+        },
+        {
+          "term": "Exclusion",
+          "original": "Pest exclusion",
+          "meaning": "Stopping pests from entering a protected space in the first place using intact seals, doors, and clean boots."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Close vestibule doors one at a time, clean muddy boots, and check insect screens regularly to exclude pests.",
+    "Sweep fallen leaves, bruised fruit, and weeds into a lidded bucket and remove them from the house promptly.",
+    "Read shaded gauges at crop height, vent early, and fix or report wet puddles along walkways quickly.",
+    "Keep a clear weed-free strip outside the vents, avoid hot midday work, and leave electrical repairs to licensed electricians."
+  ],
+  "exercise": {
+    "title": "Design a morning greenhouse checklist",
+    "steps": [
+      "Prepare a one-page pocket checklist suited to a small plastic house, shade house, or glazed balcony enclosure.",
+      "Include four clear sections: entry and screens, shaded temperature reading and venting, debris removal, and drip leak checks.",
+      "Add one note describing how you would handle a torn screen gap or wet puddle safely without risking injury.",
+      "Include one clear stop rule covering heat illness and posted treatment waiting periods."
+    ],
+    "doneWhen": "You have written a complete morning walk-through checklist with entry, climate, sanitation, leak, and safety stop checks.",
+    "safety": [
+      "Step outside into cool shade and drink water immediately if dizziness, headache, or heat exhaustion starts.",
+      "Keep walkways completely free of hoses, buckets, and broken crates so nobody trips.",
+      "Respect any posted treatment re-entry notice and never touch electrical panels or fan guards."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What is the right way to walk through a double-door greenhouse vestibule carrying empty harvest crates?",
+      "options": [
+        "Open both doors at once so you pass through in a single trip",
+        "Leave the outer door wide open while you carry the crates in and out",
+        "Close the outer door fully behind you before opening the inner door",
+        "Open the inner door first, then shut the outer one once inside"
+      ],
+      "answer": 2,
+      "explanation": "Shutting the outer door before opening the inner one keeps the airlock working so pests and wind gusts do not enter straight onto crops."
+    },
+    {
+      "id": "q2",
+      "question": "Why should fallen yellow leaves and bruised fruit be removed straight out of the greenhouse in a lidded bucket?",
+      "options": [
+        "Rotting leaves use up the oxygen the plants need at night",
+        "They shelter pests and fungal spores right next to healthy plants",
+        "Decaying leaves give off heat that makes the house too warm",
+        "Leaves lying on the floor block the drip lines from watering evenly"
+      ],
+      "answer": 1,
+      "explanation": "Decaying leaves and soft fruit act as breeding spots for fungi and insects that quickly spread back onto the living crop."
+    },
+    {
+      "id": "q3",
+      "question": "Where should a simple greenhouse thermometer be checked to give the most reliable reading?",
+      "options": [
+        "In full sun near the roof, where the heat reaches its highest",
+        "On the door frame, so you can read it as soon as you enter",
+        "Low on the floor beside the path, where the air stays steadiest",
+        "Shaded, in the middle of the house, at about crop leaf height"
+      ],
+      "answer": 3,
+      "explanation": "Direct sun or edge drafts skew readings; shading the gauge near crop height reflects what the plants actually feel."
+    },
+    {
+      "id": "q4",
+      "question": "Why is keeping a clear weed-free strip outside the greenhouse walls just as helpful as sweeping inside?",
+      "options": [
+        "Weeds touching the mesh shelter pests ready to slip inside",
+        "Tall weeds shade the walls and keep the house too cold inside",
+        "Weed roots creep under the walls and lift the frame anchors",
+        "Bare ground reflects heat and warms the crops more quickly"
+      ],
+      "answer": 0,
+      "explanation": "Weeds touching side vents host aphids, whiteflies, and viruses right outside the screen, making entry far easier."
+    },
+    {
+      "id": "q5",
+      "question": "You arrive at a greenhouse displaying a posted chemical treatment notice saying entry is restricted. What should you do?",
+      "options": [
+        "Go in for a moment wearing a cloth face mask to read the thermometer",
+        "Stay outside until the certified applicator clears safe re-entry",
+        "Open the doors and vents, wait a little, then go in to work",
+        "Go in only if you cannot smell any chemical in the air"
+      ],
+      "answer": 1,
+      "explanation": "Posted re-entry waiting periods protect health; a cloth mask, airing the house or the lack of a smell does not make entry safe, so wait for clearance from the certified applicator."
+    }
+  ]
+}

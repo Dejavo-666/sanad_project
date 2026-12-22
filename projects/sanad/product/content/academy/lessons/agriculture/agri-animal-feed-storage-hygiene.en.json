@@ -1,0 +1,206 @@
+{
+  "minutes": 12,
+  "recap": "From the water and shelter lesson, you know why clean dry yards and scrap-free fences protect small herds from injury and stress. Clean, dry, properly separated animal feed is the matching half of daily herd health.",
+  "objectiveBlocks": [0, 2, 5],
+  "intro": "Good hay, grain, and poultry pellets spoil quickly when stored on damp floors, open to rain, or accessible to mice and wild birds. Spoiled or contaminated feed does not just waste money—it can poison animals severely or taint eggs and milk. A simple raised, dry, pest-tight storage corner protects every sack.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why dry, raised, pest-resistant storage matters",
+      "body": "Moisture wicks upward straight through bare concrete and earth floors into stacked paper or woven grain sacks. Even small overnight dampness wakes dormant mould spores and heats tight stacks from the inside out.\n\nRaising bags and hay bales on wooden or plastic pallets creates breathing air space underneath and lets you sweep spilled grain cleanly. Airtight metal or thick plastic bins with tight latches stop rats, mice, beetles, and wild birds—all of which chew sacks, waste feed, and leave harmful droppings behind."
+    },
+    {
+      "type": "image",
+      "heading": "Tidy dry farm feed room layout",
+      "picture": {
+        "brief": "Medium interior photograph of a clean dry farm storage room showing sealed grain drums with clamped lids beside stacked plain unprinted burlap feed sacks lifted neatly onto a wooden pallet away from plaster walls, broom resting in dry corner, warm daylight from high screened window.",
+        "alt": "Sealed grain bins and stacked feed sacks raised on a pallet off a dry floor."
+      },
+      "caption": "Keeping sacks lifted on pallets and slightly off walls allows airflow, easy sweeping, and rapid rodent checks."
+    },
+    {
+      "type": "order",
+      "heading": "Inspecting and storing incoming hay and feed",
+      "items": [
+        "Before unloading, feel and sniff bales or sealed sacks: clean feed smells sweet and grassy or grainy, never sour, musty, smoky, or hot.",
+        "Check bags for torn seams, damp dark patches, insect webs, or rodent chew marks, setting any damaged sack apart right away.",
+        "Stack sound bags neatly on dry pallets slightly away from walls, placing older stock in front so it gets used first without sitting forgotten.",
+        "Sweep up every spilled handful promptly and wipe bin rims clean so stray crumbs do not draw rats or wild birds overnight."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of a gloved hand lifting the corner edge of a dry golden hay bale inside a ventilated shaded barn to check colour and freshness, clean dry wooden pallet underneath.",
+            "alt": "Gloved hand inspecting the inside colour of a dry golden hay bale."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close interior shot of sturdy stitched plain unprinted grain sacks arranged neatly atop a slatted wooden pallet with a narrow sweeping gap visible between the stack and a dry stone wall.",
+            "alt": "Feed sacks stacked on a wooden pallet with airflow gap from the wall."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using sealed pest-proof bins for loose grain and raising hay or sacks on dry pallets off walls.",
+        "Using older sound feed first and keeping scoops dedicated cleanly to animal feed only.",
+        "Storing fuels, cleaners, veterinary medicines, and farm chemicals in a completely separate locked room."
+      ],
+      "bad": [
+        "Stacking paper grain bags straight against damp exterior concrete walls where rain seeps inward.",
+        "Cutting off only the white mouldy edge of a wet hay bale and feeding the dusty centre anyway.",
+        "Parking petrol cans, oil jugs, or pesticide bottles on the exact same shelf above open feed drums."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Recognising mould, heating, and unsafe spoilage",
+      "body": "Always discard suspect feed rather than gambling with animal lives. Clumped rock-hard lumps inside a pellet sack, fuzzy grey, white, or green mould threads, slimy wet bottoms, sour vinegar smells, or dusty clouds rising from hay all warn that spoilage organisms are active.\n\nWarmth inside the core of a damp hay stack is doubly dangerous: moulds release toxins that hurt livers and pregnancies, and tightly stacked damp hay can even overheat until it catches fire on its own. If a stack feels hot inside or smells toasted, smoky, or burning, do not open, dig into, or move it: keep people and animals away and call the fire service from outside. Never go into the barn to check it."
+    },
+    {
+      "type": "warning",
+      "body": "Feed storage must stay strictly separate from fuels, engine oils, cleaning bleach, medicines, treated planting seeds, and all farm chemicals—spilled fumes or dust ruin entire rooms of feed invisibly. Wear a dust mask and gloves when moving dusty old bales, and if an animal ever eats mouldy feed, suspect hay, or contaminated grain, call a licensed veterinarian right away."
+    },
+    {
+      "type": "diagram",
+      "heading": "Safe separation zones inside a small farm store",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "hay", "label": "Dry vented hay on pallets", "kind": "source" },
+          { "id": "grain", "label": "Sealed rodent-tight bins", "kind": "part" },
+          { "id": "gap", "label": "Swept dry wall gap", "kind": "control" },
+          { "id": "sep", "label": "Separate locked chem room", "kind": "control" },
+          { "id": "vet", "label": "Discard mould, call vet", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "hay", "to": "gap", "kind": "signal" },
+          { "from": "grain", "to": "gap", "kind": "signal" },
+          { "from": "gap", "to": "sep", "kind": "signal" },
+          { "from": "sep", "to": "vet", "kind": "signal" }
+        ],
+        "notes": {
+          "hay": "Watch for warmth or a toasted smell in damp seasons.",
+          "grain": "Keep lids latched after every single scoop.",
+          "gap": "Reveals dampness or rodent tracks early.",
+          "sep": "Never place fuel or sprays above animal feed.",
+          "vet": "Cutting off visible mould does not clear toxins."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Pallet",
+          "original": "Storage pallet / dunnage",
+          "meaning": "A slatted wooden or plastic base that lifts sacks and bales off floors for dry airflow underneath."
+        },
+        {
+          "term": "Mould toxins",
+          "original": "Mycotoxins",
+          "meaning": "Invisible harmful poisons produced by moulds growing on damp grain, nuts, or hay that sicken animals."
+        },
+        {
+          "term": "First-in, first-out",
+          "original": "Stock rotation (FIFO)",
+          "meaning": "Placing older clean feed sacks at the front so they are always used before newer deliveries."
+        },
+        {
+          "term": "Hay heating",
+          "original": "Spontaneous hay heating",
+          "meaning": "Dangerous internal warmth caused by damp hay fermenting tightly inside stacks, risking toxic mould and fire."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Lift feed sacks and hay off bare concrete or earth onto dry pallets spaced slightly away from walls.",
+    "Seal loose grain and poultry feed inside latched rodent-tight bins and sweep up every spilled crumb.",
+    "Discard mouldy, clumped, dusty, or sour-smelling feed completely—cutting off visible edges does not remove toxins.",
+    "Keep fuels, cleaners, medicines, treated seeds, and farm chemicals strictly separated in another locked space."
+  ],
+  "exercise": {
+    "title": "Sketch a safe dry feed storage corner",
+    "steps": [
+      "Look at an existing shed, cupboard, or garage corner where animal or pet food is stored (or plan a future small farm store).",
+      "Sketch the floor plan showing raised pallets, sealed lidded bins, wall sweeping gaps, and the nearest roof or rain-leak risk.",
+      "Mark where fuels, garden cleaners, treated seeds, and medicines stay locked well away from feed.",
+      "Write a short inspection checklist naming four warning signs that tell you feed must be discarded rather than fed."
+    ],
+    "doneWhen": "You have sketched a raised, pest-tight, chemically separated feed storage plan with a four-point spoilage checklist.",
+    "safety": [
+      "Wear a simple dust mask and gloves if checking older dusty hay or opening musty bags.",
+      "Never place chemicals, fuels, or medicines near or above feed even temporarily.",
+      "Wash hands thoroughly after handling feed sacks, hay dust, or storage doors."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What should you do when you notice grey fuzzy mould and sour odour inside one corner of a grain sack?",
+      "options": [
+        "Cut off the mouldy corner and feed the clean-looking rest",
+        "Dry the grain in strong sun first, then feed it as usual",
+        "Throw the spoiled grain away instead of feeding any of it",
+        "Feed it only to strong adult animals, never to the young"
+      ],
+      "answer": 2,
+      "explanation": "Mould toxins spread far beyond the visible patch and are not removed by sun-drying; spoiled grain can make any animal, young or adult, seriously ill."
+    },
+    {
+      "id": "q2",
+      "question": "Why should feed sacks rest on slatted pallets slightly away from stone or concrete store walls?",
+      "options": [
+        "Rats and mice cannot climb up onto raised wooden pallets",
+        "Gaps keep damp from creeping in and show pest signs early",
+        "Pallets let you stack the sacks higher and save floor space",
+        "Raised sacks stay out of reach of animals that wander in"
+      ],
+      "answer": 1,
+      "explanation": "Raising and spacing sacks stops dampness wicking up from floors or walls and lets you sweep spills and spot pests; rodents climb pallets easily."
+    },
+    {
+      "id": "q3",
+      "question": "Which storage error poses a sudden hidden poisoning risk even when feed sacks look completely dry?",
+      "options": [
+        "Keeping fuel cans or chemicals on a shelf above open feed",
+        "Putting new deliveries in front of the older feed sacks",
+        "Leaving the grain bin lid open while you hand out feed",
+        "Stacking sacks so high that the bottom row gets squashed flat"
+      ],
+      "answer": 0,
+      "explanation": "Leaks, dust, or fumes from fuels, cleaners, or farm chemicals contaminate feed invisibly even when sacks look dry; the other habits cause waste or spoilage, not hidden poisoning."
+    },
+    {
+      "id": "q4",
+      "question": "What serious hazard can tightly stacked damp hay create besides dusty mould spoilage?",
+      "options": [
+        "Bales drying into hard blocks that animals refuse to eat",
+        "The stack sagging and slowly crushing the lower layers",
+        "The hay losing its green colour and slowly turning pale and dull",
+        "Inner heat that builds up until the hay stack catches fire"
+      ],
+      "answer": 3,
+      "explanation": "Damp hay packed tightly ferments and builds dangerous internal heat that can lead to spontaneous combustion."
+    },
+    {
+      "id": "q5",
+      "question": "What does rotating feed stock so older clean deliveries sit at the front help prevent?",
+      "options": [
+        "Mould spreading from one sack to the next along the stack",
+        "Animals getting sudden changes in the feed they are given",
+        "Older sacks sitting unused until pests or damp spoil them",
+        "Lower sacks splitting under the weight of newer stock"
+      ],
+      "answer": 2,
+      "explanation": "First-in, first-out rotation keeps feed fresh and avoids wasting aged bags left forgotten behind newer stacks."
+    }
+  ]
+}

@@ -102,8 +102,10 @@ export type {
 export type { PriceNoteStatus, SupplierStatus } from './regions';
 
 export {
+  blocks,
   bookmarks,
   comments,
+  communityPostMedia,
   communityProfiles,
   follows,
   moderationDecisions,
@@ -114,8 +116,10 @@ export {
 export type {
   BookmarkTargetType,
   CommentStatus,
+  CommunityMediaRole,
   ModerationDecisionKind,
   ModerationSource,
+  PostAudience,
   PostKind,
   PostStatus,
   ProfileVisibility,

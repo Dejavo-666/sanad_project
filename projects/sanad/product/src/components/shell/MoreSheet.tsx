@@ -13,6 +13,7 @@ export type MoreSheetProps = {
   onClose: () => void;
   items: readonly NavItem[];
   activeKey: NavItemKey | null;
+  communityActivityCount?: number;
 };
 
 export function MoreSheet({
@@ -20,8 +21,10 @@ export function MoreSheet({
   onClose,
   items,
   activeKey,
+  communityActivityCount = 0,
 }: MoreSheetProps) {
   const t = useTranslations('nav');
+  const tCommunity = useTranslations('community');
 
   return (
     <Sheet
@@ -52,6 +55,22 @@ export function MoreSheet({
                   <span className="flex-1 truncate">
                     {t(`items.${item.key}`)}
                   </span>
+                  {item.key === 'community' && communityActivityCount > 0 ? (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="rounded-full bg-action px-1.5 py-0.5 text-[11px] font-semibold text-on-solid"
+                        data-testid="community-activity-badge-more"
+                      >
+                        {communityActivityCount}
+                      </span>
+                      <span className="sr-only">
+                        {tCommunity('activity.badge', {
+                          count: communityActivityCount,
+                        })}
+                      </span>
+                    </>
+                  ) : null}
                   <ChevronRight
                     aria-hidden="true"
                     className="h-4 w-4 shrink-0 text-muted rtl:-scale-x-100"

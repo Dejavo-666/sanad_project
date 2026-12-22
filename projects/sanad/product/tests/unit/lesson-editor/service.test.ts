@@ -307,7 +307,7 @@ describe('lesson editor service', () => {
     const db = await createTestDb();
     const adminId = await seedAdmin(db);
     const editable = await getEditableLesson(SLUG, db);
-    const missing = await listMissingPictures({ db, locale: 'en' });
+    const missing = await listMissingPictures({ db, locale: 'en', field: 'automotive', pageSize: 200 });
     const item = missing.find((entry) => entry.lesson.slug === SLUG);
     expect(item).toBeDefined();
     if (!item) return;

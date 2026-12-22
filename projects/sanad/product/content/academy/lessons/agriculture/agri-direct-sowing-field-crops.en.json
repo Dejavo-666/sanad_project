@@ -1,0 +1,204 @@
+{
+  "minutes": 13,
+  "recap": "From the seedbed preparation lesson, you know how to clear weeds, blend mature compost into loose topsoil, and rake beds level before planting. A smooth crumbly bed gives tiny seeds the even moisture and shallow cover they need to sprout reliably.",
+  "objectiveBlocks": [0, 2, 5],
+  "intro": "Many field and vegetable crops grow strongest when started directly from seed right where they will mature, avoiding nursery tray costs and root disturbance. Success depends on matching the crop to direct sowing, reading the seed packet instead of guessing depth or spacing, and keeping the thin germination zone steadily damp without washing seeds away.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Which crops prefer direct sowing versus nursery trays",
+      "body": "Root crops such as carrots, radishes, turnips, and beets almost always do best sown straight into the bed because moving them bends or forks their tender taproot. Fast-growing leafy greens such as spinach, arugula, and coriander, plus large-seeded legumes like beans and peas and field grains such as wheat or barley, also establish cleanly from direct sowing.\n\nBy contrast, slow-starting warm-season crops with tiny costly seeds—such as tomatoes, peppers, and eggplants—usually repay nursery tray care so you protect delicate seedlings from weeds, crusting, and cold nights before setting them into the field. Check local crop guides when deciding between the two for cucumbers or squash, which can use either approach depending on season."
+    },
+    {
+      "type": "image",
+      "heading": "Clean shallow seed furrows in a crumbly bed",
+      "picture": {
+        "brief": "Medium close outdoor shot of a level crumbly brown garden bed marked with two neat straight shallow seed furrows along a taut garden string, a plain folded kraft seed packet resting on dry soil beside a gloved hand placing large bean seeds.",
+        "alt": "Straight shallow seed furrows in a prepared bed with a gloved hand placing bean seeds."
+      },
+      "caption": "A straight taut string guides even rows, while gentle shallow grooves keep seeds at uniform depth."
+    },
+    {
+      "type": "text",
+      "heading": "Reading the seed packet instead of guessing",
+      "body": "Every reliable seed packet carries practical answers you should read before opening the seal: the crop and variety name, the planting season, recommended sowing depth, row and plant spacing, typical germination window, and pack date or expiry date. Guessing depth causes the most common failure: burying tiny lettuce or carrot seeds too deep leaves them exhausted before sprouts reach light, while leaving large bean seeds on top of dry soil lets them dry out or be taken by birds.\n\nWhen a packet is worn or unclear, check a regional extension guide rather than trusting memory—and remember that soil texture matters too. Fine sandy soil lets sprouts push upward slightly more easily than crusting clay. Also verify whether seeds carry any protective seed coating; coated or treated seeds must be handled with gloves and never confused with kitchen food or livestock feed."
+    },
+    {
+      "type": "order",
+      "heading": "Direct sowing a row cleanly",
+      "items": [
+        "Stretch a plain guide string down your pre-raked bed and gently press a straight shallow furrow matched to the packet guidance—never dig a deep trench for tiny seeds.",
+        "Pre-moisten dry soil along the furrow gently before dropping seeds, so heavy watering afterward does not float light seeds into tangled clumps.",
+        "Drop seeds evenly along the groove, spacing them carefully to reduce overcrowding and wasted thinning later, then draw fine crumbly soil over them softly.",
+        "Pat the row lightly with the flat back of your rake for firm seed-to-soil contact, mark the variety and date on a plain wooden stake, and mist gently until sprouts emerge."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a garden watering can fitted with a fine rose nozzle dampening a shallow straight furrow in dark crumbly soil before sowing, calm morning light.",
+            "alt": "Watering can with a fine rose gently pre-wetting a shallow seed furrow."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of the flat back of a metal garden rake gently patting down fine loose soil along a freshly covered seed row beside a plain wooden marker stake.",
+            "alt": "Flat back of a rake lightly firming soil over a newly sown seed row."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Pre-wetting dry furrows lightly and using a fine rose nozzle so seeds stay evenly spaced.",
+        "Checking the seed packet for season, depth, and spacing before planting each variety.",
+        "Marking every sown row with crop name and date, then thinning crowded sprouts early while soil is damp."
+      ],
+      "bad": [
+        "Flooding newly sown dry rows with a strong open hose jet that washes light seeds into corners.",
+        "Burying tiny carrot or herb seeds deeply under heavy clods where weak sprouts cannot emerge.",
+        "Leaving dense clusters of young root crops unthinned so plants choke each other into tiny tubers."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Protecting germinating seeds from drying and crusts",
+      "body": "The thin upper layer holding a sprouting seed dries faster than any other part of the garden. Once a seed absorbs water and cracks open, even a short spell of bone-dry air kills the tiny root tip silently underground. Keep the surface gently damp with light, frequent misting rather than soaking the row into puddles.\n\nIn sunny hot spells or on clay soil that bakes into a hard crust, laying a breathable shade cover or very thin dusting of screened fine compost over the row slows drying and softens the surface until green loops appear. Check daily so covers come off promptly the moment sprouts lift upward—leaving shade tightly on too long makes stems pale and weak."
+    },
+    {
+      "type": "warning",
+      "body": "Some commercial field and vegetable seeds are treated with protective fungicides or dyes before sale. Always wear gloves when handling coated seeds, avoid touching your mouth or eyes, keep packets tightly sealed away from children, pets, food, and livestock feed, and wash your hands thoroughly after sowing."
+    },
+    {
+      "type": "diagram",
+      "heading": "From seed packet to emerging crop stand",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "packet", "label": "Read packet guidance" },
+          { "id": "furrow", "label": "Shallow pre-wet furrow" },
+          { "id": "sow", "label": "Space and cover lightly" },
+          { "id": "damp", "label": "Keep surface evenly damp" },
+          { "id": "thin", "label": "Thin crowded sprouts" }
+        ],
+        "notes": {
+          "packet": "Check season, depth, spacing, and expiry.",
+          "furrow": "Stops heavy splash from shifting seeds.",
+          "sow": "Light pat creates firm soil contact.",
+          "damp": "Lift temporary covers once green loops emerge.",
+          "thin": "Snip extras softly to protect neighbour roots."
+        }
+      }
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Direct sowing",
+          "original": "Direct seeding / sowing",
+          "meaning": "Planting seeds directly in the final growing bed or field instead of starting them in nursery trays."
+        },
+        {
+          "term": "Germination",
+          "original": "Germination",
+          "meaning": "The sprouting stage when a moist seed awakens and sends out its first root and shoot."
+        },
+        {
+          "term": "Thinning",
+          "original": "Thinning seedlings",
+          "meaning": "Removing crowded young sprouts early so remaining plants get enough light, water, and root space."
+        },
+        {
+          "term": "Soil crusting",
+          "original": "Surface crusting",
+          "meaning": "A hard dry skin that forms over fine clay or silt after splashing water and baking sun, blocking sprouts."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Direct sow taproot crops, fast leafy greens, legumes, and grains; reserve nursery trays mainly for slow, delicate warm crops.",
+    "Always read the seed packet for season, depth, spacing, and coated-seed safety before opening it.",
+    "Pre-moisten furrows and use gentle misting so fast hose streams do not wash seeds into clumps or bake a hard crust.",
+    "Keep the top layer softly damp until emergence, lift shade promptly, and thin crowded sprouts early."
+  ],
+  "exercise": {
+    "title": "Read and map a direct-sown row",
+    "steps": [
+      "Pick any ordinary seed packet from home or inspect one at a local garden shop (or read a crop card from an extension leaflet).",
+      "Write down the crop name, recommended season, sowing depth description, plant spacing, and whether the seeds are untreated or coated.",
+      "Sketch one short garden row showing where your guide string sits, how you would pre-moisten the furrow, and which watering head gives a gentle mist.",
+      "Note what you would watch each morning to decide when to lift any light shade cover and when to thin crowded seedlings."
+    ],
+    "doneWhen": "You have logged key packet details, drawn a direct-sowing row sketch, and written a morning germination check note.",
+    "safety": [
+      "Wear gloves when handling coated or treated seeds and keep packets sealed away from children, kitchen food, and animal feed.",
+      "Avoid breathing dust shaken out of dry seed bags.",
+      "Wash hands thoroughly with soap and clean water after sowing or handling garden soil."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which group of crops almost always performs best when sown directly into the final bed instead of transplanted?",
+      "options": [
+        "Warm-season crops such as tomatoes, peppers, and eggplants",
+        "Root crops such as carrots, radishes, turnips, and beets",
+        "Cabbage-family crops such as cauliflower and broccoli",
+        "Onions and leeks grown for large, mature bulbs"
+      ],
+      "answer": 1,
+      "explanation": "Moving taproot crops disturbs and bends their primary root, causing forked or stunted roots, so direct sowing works far better."
+    },
+    {
+      "id": "q2",
+      "question": "Why is pre-moistening a dry seed furrow helpful before dropping tiny seeds in?",
+      "options": [
+        "It softens the seed coats so they sprout almost at once",
+        "It stops later watering from washing light seeds into clumps",
+        "It means the row needs no more water until sprouts appear",
+        "It cools the furrow so the seeds do not cook in the strong sun"
+      ],
+      "answer": 1,
+      "explanation": "Wet furrow walls hold light seeds in place so subsequent light misting keeps rows even instead of floating seeds into corners."
+    },
+    {
+      "id": "q3",
+      "question": "You laid light shade over a newly sown row to keep the crust soft. When should you remove it?",
+      "options": [
+        "Once the seedlings have grown their first true leaves",
+        "Not until the hot season ends, to save on watering",
+        "As soon as the green sprouts push up through the soil",
+        "When the seedlings grow tall enough to touch the cover"
+      ],
+      "answer": 2,
+      "explanation": "Once green shoots emerge they need strong daylight immediately; leaving covers on too long stretches them pale, thin, and weak."
+    },
+    {
+      "id": "q4",
+      "question": "A newly sown carrot row comes up thick with crowded seedlings touching tightly. What should you do?",
+      "options": [
+        "Water more often so all the crowded carrots get enough water",
+        "Leave them, since crowded carrots grow long and straight",
+        "Lift the whole clump and replant each seedling on its own",
+        "Gently thin out extra seedlings early so the rest can grow"
+      ],
+      "answer": 3,
+      "explanation": "Overcrowded root crops compete for space and light, and replanting carrots bends their taproots; early gentle thinning gives each remaining plant room to size up properly."
+    },
+    {
+      "id": "q5",
+      "question": "What is the safest way to handle commercial field seeds coated with a protective dye?",
+      "options": [
+        "Wear gloves, keep packets sealed away from food, wash hands",
+        "Rinse the coloured coating off under the tap before sowing",
+        "Give leftover coated seed to the chickens rather than waste it",
+        "Handle them bare-handed, since the dye is only there for colour"
+      ],
+      "answer": 0,
+      "explanation": "The coating may contain protective chemicals; gloves, sealed storage away from food or feed, and thorough handwashing prevent exposure. Never rinse it off in a kitchen sink or feed it to animals."
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "minutes": 14,
+  "recap": "From earlier lessons, you know how soil texture governs water intake and holding capacity, and how a drip network moves filtered water slowly through mainlines, laterals, and emitters. Now you can compare drip side by side with sprinkler and surface irrigation so you pick the approach that wastes the least water on your land.",
+  "objectiveBlocks": [0, 3, 5],
+  "intro": "There is no single watering system that fits every farm, crop, and budget. Growers mainly choose between three families—drip, sprinkler, and surface irrigation—each delivering water in a different way. Knowing how each method behaves in wind, heat, slopes, and varied soils prevents wasted water and uneven crop growth.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Three ways to deliver water to crops",
+      "body": "Drip irrigation sends slow, steady drops straight onto the soil beside plant roots, keeping the walkways between rows dry. It uses water efficiently, limits weed sprouting in dry gaps, and keeps leaves dry so fungal leaf spots spread less easily. Its trade-off is that emitters need clean filtration, regular checks for clogging, and protection from animals or sun damage.\n\nSprinkler irrigation throws water through the air as fine streams or droplets to imitate gentle rain over a wide area. It works well for densely sown pastures, lawns, cereals, and frost protection or germination misting on flat ground. However, strong wind blows spray off target, hot dry air evaporates droplets before they land, and constantly wet foliage raises disease pressure in sensitive vegetables.\n\nSurface irrigation guides water across the ground by gravity along furrows, flooded basins, or borders. It needs little specialised hardware or high water pressure and handles silty water without tiny nozzles clogging. Yet heavy evaporation from open water sheets, uneven soaking between the top and bottom of a long furrow, and rapid loss on sandy soil often waste much more water unless fields are carefully levelled."
+    },
+    {
+      "type": "image",
+      "heading": "Comparing wet patterns on soil",
+      "picture": {
+        "brief": "Wide outdoor farm view showing three distinct adjacent sections in dry sunny terrain: black drip lines watering vegetable rows with dry paths, a rotating brass sprinkler arcing water over green fodder, and a shallow earthen irrigation furrow holding calm water beside tree bases.",
+        "alt": "Side-by-side comparison of drip tubing, an overhead sprinkler, and a shallow surface furrow."
+      },
+      "caption": "Drip wets only the root zone, sprinklers wet the whole canopy and surface, and surface furrows rely on gravity across shaped soil."
+    },
+    {
+      "type": "text",
+      "heading": "Where water goes missing in each system",
+      "body": "To compare methods honestly, follow the paths water takes without feeding the crop. Evaporation takes water straight back into dry air whenever droplets fly through heat or puddles sit wide open on hot soil. Wind drift carries sprinkler spray onto roads, fences, and bare paths instead of the root zone.\n\nSurface runoff happens when water arrives faster than clay or sloped ground can absorb it, carrying valuable topsoil downhill. Deep percolation happens on coarse sand when long furrow runs push water below shallow roots before the far end of the row even gets wet. Matching the delivery style to your field cuts these hidden losses before you ever buy extra pumps or pipes."
+    },
+    {
+      "type": "order",
+      "heading": "Choosing a method for a specific plot",
+      "items": [
+        "Walk the plot and note whether the ground is level, gently sloped, or steeply terraced, because gravity furrows fail on uneven slopes.",
+        "Check your crop layout: widely spaced trees and row vegetables suit drip, while tight carpets of grain or fodder suit sprinklers better.",
+        "Note typical wind speed and afternoon heat, since breezy dry locations quickly steal water from overhead sprays.",
+        "Match the method to your water cleanliness and maintenance habit, remembering that clean drip water needs working filters and routine flushing."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium view of a grower standing on a gently sloped terraced plot holding a plain notebook, dry stone walls lining beds, looking along soil rows in clear daylight.",
+            "alt": "Grower surveying plot slope and row layout with a notebook."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Outdoor farm view of a sprinkler jet being pushed noticeably sideways by dry wind gusts across a dusty edge beside a green crop patch, clear sunlit sky.",
+            "alt": "Overhead sprinkler spray drifting sideways across a plot edge in wind."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using drip lines on windy, dry sites for row vegetables and spaced fruit trees to keep paths dry.",
+        "Running sprinklers during calmer cooler hours when watering dense fodder, lawn, or seed germination beds.",
+        "Keeping surface basins short and level around clay-soil trees only where the gravity supply is steady and controlled."
+      ],
+      "bad": [
+        "Running overhead sprinklers during hot windy afternoons over blight-prone crops such as tomatoes.",
+        "Flooding long unlevelled furrows across coarse sandy ground where the head end drains too deep before the tail wets.",
+        "Installing drip tubing on silty pond water with no filtration plan simply to copy a neighbour's field."
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Main water loss paths across irrigation methods",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "r_drip", "label": "Filtered drip line", "kind": "source" },
+            { "id": "r_soil", "label": "Wetted root zone", "kind": "part" },
+            { "id": "r_crop", "label": "Healthy crop uptake", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "r_drip", "to": "r_soil", "kind": "water" },
+            { "from": "r_soil", "to": "r_crop", "kind": "water" }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            { "id": "w_spray", "label": "Hot windy spray or flood", "kind": "source" },
+            { "id": "w_loss", "label": "Drift and evaporation", "kind": "control" },
+            { "id": "w_run", "label": "Runoff past crop roots", "kind": "outlet" }
+          ],
+          "edges": [
+            { "from": "w_spray", "to": "w_loss", "kind": "water" },
+            { "from": "w_loss", "to": "w_run", "kind": "water" }
+          ]
+        },
+        "reason": "Targeted drip delivery keeps water near roots and leaves paths dry, while windy sprays and unlevelled flooding lose water to air, drift, and runoff.",
+        "notes": {
+          "r_soil": "Mulch on top cuts evaporation even further.",
+          "w_loss": "Schedule overhead sprays in calm hours to reduce waste."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Never run overhead sprinklers where spray can hit mains electrical pumps, sockets, lighting, or passing pedestrians on roads, and never assume surface runoff flowing onto a neighbour's land or road is harmless. Keep every spray arc inside your boundary, turn the water off before adjusting any fitting, and leave pump wiring to a licensed electrician."
+    },
+    {
+      "type": "text",
+      "heading": "When farms mix more than one method",
+      "body": "Many practical farms combine methods on separate blocks instead of forcing one choice everywhere. A grower might use drip lines on tomatoes, eggplants, and olives where water savings matter most, a short sprinkler block to start dense leafy herbs or cover crops evenly, and carefully shaped basins around mature shade trees on clay soil during occasional winter watering.\n\nBefore switching a field from surface irrigation to drip or sprinklers, check the source elevation, available water volume, filtration plan, and cleaning time with a local irrigation specialist or extension office. Simple field observation—watching where water drifts, pools, or disappears fast—always beats buying equipment blindly."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Sprinkler irrigation",
+          "original": "Sprinkler irrigation",
+          "meaning": "A pressurised system spraying water above the ground like gentle rain across an entire growing area."
+        },
+        {
+          "term": "Surface irrigation",
+          "original": "Surface / Furrow irrigation",
+          "meaning": "Guiding water across soil by gravity inside levelled furrows, borders, or basins without emitters."
+        },
+        {
+          "term": "Wind drift",
+          "original": "Wind drift",
+          "meaning": "Fine spray carried away from the crop area by moving air before droplets reach the soil."
+        },
+        {
+          "term": "Deep percolation",
+          "original": "Deep percolation",
+          "meaning": "Irrigation water draining downward below the active root zone where plants can no longer absorb it."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Drip irrigation delivers water straight to roots, keeping paths and leaves dry, but needs clean filtration and checks.",
+    "Sprinklers suit dense low crops and flat areas, yet lose water easily to wind drift and heat evaporation.",
+    "Surface furrows need little hardware or filtration, but level ground and careful flow are vital to limit runoff and deep loss.",
+    "Matching the method to crop spacing, slope, wind, soil texture, and water quality matters more than copying another farm."
+  ],
+  "exercise": {
+    "title": "Match three plots to an irrigation method",
+    "steps": [
+      "Think of three contrasting growing areas near you: a row of potted or bedded vegetables, a dense patch of grass or grain, and a spaced fruit tree.",
+      "For each one, write down the crop layout, whether the ground slopes, how windy it gets, and how clean your water source appears.",
+      "Choose drip, sprinkler, or shaped surface basin for each area and explain in two sentences which water loss path your choice prevents.",
+      "If any irrigation is already running there, observe from a dry spot for a short moment to note any spray drifting onto paths or puddles running downhill."
+    ],
+    "doneWhen": "You have matched all three plots to suitable irrigation methods with clear reasons tied to crop layout, slope, wind, and water loss.",
+    "safety": [
+      "Stand clear of outdoor electrical sockets, junction boxes, and pump motors while observing wet irrigation zones.",
+      "Do not adjust rotating sprinkler heads while water pressure is driving them at close face height.",
+      "Watch for slippery wet mud along furrow banks and terraces."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which situation is the strongest reason to choose drip irrigation instead of overhead sprinklers?",
+      "options": [
+        "A thick carpet of fodder sown edge to edge across a flat field",
+        "Spaced tomato rows on a hot, windy slope prone to leaf spots",
+        "Muddy canal water that you plan to use without any filters",
+        "A flat, sheltered seedbed sown thickly with tiny seeds"
+      ],
+      "answer": 1,
+      "explanation": "Drip avoids wind drift and hot-air evaporation while keeping tomato leaves dry to limit foliar disease, especially on windy dry sites."
+    },
+    {
+      "id": "q2",
+      "question": "What is a major water loss risk when using long surface furrows on coarse sandy soil?",
+      "options": [
+        "Runoff spills off the far end because sand cannot soak up water",
+        "Wind blowing over the open furrow carries most of the water off",
+        "Sand holds the water near the surface, where the sun dries it",
+        "Water sinks below the roots near the inlet before the end wets"
+      ],
+      "answer": 3,
+      "explanation": "Sand takes in water so quickly that the start of a long furrow absorbs water far below root depth before gravity carries flow to the far end."
+    },
+    {
+      "id": "q3",
+      "question": "Why does a grower sometimes pick surface basin irrigation around mature trees despite higher evaporation?",
+      "options": [
+        "It copes with silty gravity water, with no fine nozzles to clog",
+        "It wets only the root zone, so it loses less water than drip",
+        "It is the method that suits steep, uneven terraces the best",
+        "Water standing around the trunk keeps the bark cool and healthy"
+      ],
+      "answer": 0,
+      "explanation": "Surface basins need minimal pressurised hardware and tolerate silt that would quickly plug unfiltered emitters; they still need level ground, lose more water than drip, and water should not stand against the trunk."
+    },
+    {
+      "id": "q4",
+      "question": "When are overhead sprinklers generally the most practical choice among the three main methods?",
+      "options": [
+        "Over tomatoes and peppers during the hottest part of the afternoon",
+        "On widely spaced fruit trees in places where the water supply is scarce",
+        "Over dense low crops like fodder or seedbeds in calm, cool hours",
+        "On windy sites, because the wind spreads the water further"
+      ],
+      "answer": 2,
+      "explanation": "Sprinklers distribute water broadly over closely spaced crops like fodder, grains, or germination beds, especially when calm cool timing limits drift and evaporation."
+    },
+    {
+      "id": "q5",
+      "question": "What happens when water reaches clay soil on a slope faster than the ground can soak it in?",
+      "options": [
+        "Surface runoff flows downhill, carrying topsoil and nutrients",
+        "The slope pushes the water deeper into the ground, so less is lost",
+        "Clay soaks up the extra water quickly and stores it for later",
+        "Deep percolation carries the water below the crop's roots"
+      ],
+      "answer": 0,
+      "explanation": "Clay absorbs slowly, so delivering water too fast on sloped land causes runoff that wastes water and erodes topsoil; deep percolation is the problem of coarse sand, not slow clay."
+    }
+  ]
+}
