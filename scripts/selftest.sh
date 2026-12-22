@@ -445,6 +445,16 @@ ok "updates log: a note is listed with what, why and link; app code and scripted
 ( cd "$U" && sed -i "s/It was out of date/Corrected by hand/" projects/p/UPDATES.md && uc "Agent Workflow" "log" && echo x > projects/p/CLAUDE-RUNS.csv && uc sanad-bot "[p] cost log: one row" && upd && upd ) > "$T/u2" 2>&1
 ok "updates log: newest first, nothing twice, earlier entries untouched" 'grep "^- " "$U/projects/p/UPDATES.md" | sed -n 1p | grep -q "(Cost log): Cost log: one row\." && grep -q "Corrected by hand" "$U/projects/p/UPDATES.md" && [ "$(grep -c "^- " "$U/projects/p/UPDATES.md")" = 2 ]'
 ok "merge by script: approvals, forged approvals, clashes and the next task's start" 'bash "$SRC/scripts/merge-gate.test.sh" > "$T/mg.out" 2>&1 || { grep -A6 "^FAIL" "$T/mg.out" >&2; false; }'
+# No personal email address reaches the public repository (22 December 2026).
+em="$T/.wt/emails"; git init -q --bare "$em.git"; git clone -q "$em.git" "$em" 2>/dev/null
+mkdir -p "$em/scripts" "$em/.githooks"; cp "$SRC/scripts/check-emails.sh" "$em/scripts/"; cp "$SRC/.githooks/pre-push" "$em/.githooks/"
+emc() { git -C "$em" -c core.hooksPath=/dev/null commit -q --allow-empty -m "$1"; }
+git -C "$em" config core.hooksPath .githooks
+ok "emails: a push of noreply commits goes through" 'git -C "$em" add -A && emc "ok" && git -C "$em" push -q origin HEAD:refs/heads/main && git -C "$em" fetch -q'
+( export GIT_AUTHOR_EMAIL=someone@example.com; emc "merge" )
+ok "emails: a personal address is refused, on any branch, without printing it" '! git -C "$em" push origin HEAD:refs/heads/other > "$T/em.out" 2>&1 && grep -q "author address is not a noreply" "$T/em.out" && ! grep -q someone "$T/em.out" && ! git --git-dir="$em.git" rev-parse -q --verify refs/heads/other'
+git -C "$em" reset -q --hard HEAD^; emc "$(printf "x\n\nCo-Authored-By: A <someone@example.com>")"
+no "emails: also in a Co-Authored-By line" 'git -C "$em" push -q origin HEAD:refs/heads/main'
 # Every bash step of every workflow parses (a stray quote once stopped a step halfway on GitHub, 20 December 2026).
 ok "workflows: every bash step has valid shell syntax" 'python3 -I scripts/check-workflow-scripts.py . > "$T/wfs.out" 2>&1 || { cat "$T/wfs.out" >&2; false; }'
 
