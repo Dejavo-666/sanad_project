@@ -9,8 +9,8 @@ import {
   categories,
   manufacturerDomains,
   plans,
-  type LocalizedText,
 } from './schema';
+import { loadPlanTexts, loadPlansConfig } from '../modules/plans/limits';
 
 const localizedTextSchema = z.object({
   en: z.string().min(1),
@@ -35,32 +35,6 @@ const manufacturerDomainSeedSchema = z.array(
   }),
 );
 
-const DEFAULT_PLANS: readonly {
-  id: string;
-  name: LocalizedText;
-  limits: Record<string, unknown>;
-  sort: number;
-}[] = [
-  {
-    id: 'free',
-    name: { en: 'Free', ar: 'مجاني' },
-    limits: {},
-    sort: 1,
-  },
-  {
-    id: 'premium',
-    name: { en: 'Premium', ar: 'مميز' },
-    limits: {},
-    sort: 2,
-  },
-  {
-    id: 'business',
-    name: { en: 'Business', ar: 'أعمال' },
-    limits: {},
-    sort: 3,
-  },
-];
-
 function readJsonFile(filePath: string): unknown {
   const raw = fs.readFileSync(filePath, 'utf8');
   return JSON.parse(raw) as unknown;
@@ -80,6 +54,18 @@ export async function seedDatabase(db: Db): Promise<void> {
     readJsonFile(domainsPath),
   );
 
+  const plansConfig = loadPlansConfig();
+  const planTextsEn = loadPlanTexts('en');
+  const planTextsAr = loadPlanTexts('ar');
+  const seedPlans = plansConfig.plans.map((plan) => ({
+    id: plan.id,
+    name: {
+      en: planTextsEn.plans[plan.id].name,
+      ar: planTextsAr.plans[plan.id].name,
+    },
+    limits: plan.limits,
+    sort: plan.sort,
+  }));
   const topCategories = parsedCategories.filter((c) => c.parentSlug === null);
   const childCategories = parsedCategories.filter((c) => c.parentSlug !== null);
   const now = new Date();
@@ -88,7 +74,7 @@ export async function seedDatabase(db: Db): Promise<void> {
     await tx
       .insert(plans)
       .values(
-        DEFAULT_PLANS.map((plan) => ({
+        seedPlans.map((plan) => ({
           id: plan.id,
           name: plan.name,
           limits: plan.limits,
@@ -100,6 +86,7 @@ export async function seedDatabase(db: Db): Promise<void> {
         target: plans.id,
         set: {
           name: sql`excluded.name`,
+          limits: sql`excluded.limits`,
           sort: sql`excluded.sort`,
           updatedAt: now,
         },

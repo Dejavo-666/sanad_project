@@ -18,6 +18,11 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button, IconButton, Progress, Tech } from '@/components/ui';
+import {
+  LimitNotice,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
+import { limitErrorFromPayload } from '@/modules/plans/limit-error';
 import { cn } from '@/lib/cn';
 import {
   ALL_UPLOAD_KINDS,
@@ -241,9 +246,10 @@ async function extractVideoPoster(
 
 function parseUploadResponse(
   rawText: string,
-): { upload?: Upload; errorMessage?: string } {
+): { upload?: Upload; errorMessage?: string; limit?: LimitErrorInfo | null } {
   try {
     const parsed: unknown = JSON.parse(rawText);
+    const limit = limitErrorFromPayload(parsed);
     if (typeof parsed !== 'object' || parsed === null) {
       return {};
     }
@@ -256,6 +262,7 @@ function parseUploadResponse(
     return {
       upload: obj.upload,
       errorMessage,
+      limit,
     };
   } catch {
     return {};
@@ -286,6 +293,7 @@ export function UploadButton({
 
   const [items, setItems] = useState<QueueItem[]>([]);
   const [dragging, setDragging] = useState(false);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
 
   const itemsRef = useRef<QueueItem[]>([]);
   const activeIdsRef = useRef<Set<string>>(new Set());
@@ -436,12 +444,16 @@ export function UploadButton({
           const parsed = parseUploadResponse(xhr.responseText);
           if (xhr.status >= 200 && xhr.status < 300 && parsed.upload) {
             updateItems((prev) => prev.filter((entry) => entry.id !== itemId));
+            setLimitError(null);
             onUploadedRef.current(parsed.upload);
             resolve();
             pumpRef.current();
             return;
           }
 
+          if (parsed.limit) {
+            setLimitError(parsed.limit);
+          }
           const message = parsed.errorMessage ?? t('errors.uploadFailed');
           updateItems((prev) =>
             prev.map((entry) =>
@@ -662,6 +674,8 @@ export function UploadButton({
         {dragging ? t('button.dropActive') : t('button.dropHint')}
       </p>
       <p className="text-xs text-muted">{t('button.limitsHint')}</p>
+
+      {limitError ? <LimitNotice {...limitError} /> : null}
 
       {items.length > 0 ? (
         <ul className="flex flex-col gap-2.5 border-t border-line pt-3">

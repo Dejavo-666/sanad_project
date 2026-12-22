@@ -27,6 +27,11 @@ import type {
   UserConversationMessageView,
 } from '../types';
 import { Composer, type ComposerSendPayload } from './Composer';
+import {
+  LimitNotice,
+  readLimitError,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
 import { ConversationList } from './ConversationList';
 import { MessageList } from './MessageList';
 
@@ -93,6 +98,7 @@ export function ExpertWorkspace({
 
   const [sending, setSending] = useState(false);
   const [retrying, setRetrying] = useState(false);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
   const [makingProject, setMakingProject] = useState(false);
   const [draftText, setDraftText] = useState(initialText);
   const [measurementPrompt, setMeasurementPrompt] =
@@ -208,6 +214,7 @@ export function ExpertWorkspace({
 
     setSending(true);
     setFailedState(null);
+    setLimitError(null);
 
     try {
       let targetConversationId = conversationId;
@@ -259,6 +266,12 @@ export function ExpertWorkspace({
       );
 
       if (!sendResponse.ok) {
+        const limit = await readLimitError(sendResponse);
+        if (limit) {
+          setLimitError(limit);
+          setSending(false);
+          return false;
+        }
         toast({
           tone: 'danger',
           title: await readErrorMessage(sendResponse, t('composer.sendError')),
@@ -300,6 +313,7 @@ export function ExpertWorkspace({
     }
 
     setRetrying(true);
+    setLimitError(null);
     try {
       const response = await fetch(`/api/conversations/${conversationId}/retry`, {
         method: 'POST',
@@ -311,6 +325,12 @@ export function ExpertWorkspace({
       });
 
       if (!response.ok) {
+        const limit = await readLimitError(response);
+        if (limit) {
+          setLimitError(limit);
+          setRetrying(false);
+          return;
+        }
         toast({
           tone: 'danger',
           title: await readErrorMessage(response, t('failed.fallback')),
@@ -548,6 +568,10 @@ export function ExpertWorkspace({
               detail={t('waiting.detail')}
             />
           </div>
+        ) : null}
+
+        {limitError ? (
+          <LimitNotice {...limitError} showTextKept />
         ) : null}
 
         {failedState && !isWaiting ? (

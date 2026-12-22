@@ -35,6 +35,12 @@ CREATE INDEX fix_library_source_guide_id_idx ON fix_library(source_guide_id);
 CREATE INDEX fix_library_search_gin_idx ON fix_library USING gin (search);
 CREATE INDEX fix_library_embedding_hnsw_idx ON fix_library USING hnsw (embedding vector_cosine_ops);
 
+-- Task 27's fix_library_versions table is created in 0027_studio_plans.sql,
+-- before fix_library exists; attach its cascade foreign key now.
+ALTER TABLE fix_library_versions
+  ADD CONSTRAINT fix_library_versions_fix_id_fk
+  FOREIGN KEY (fix_id) REFERENCES fix_library(id) ON DELETE CASCADE;
+
 CREATE TABLE fix_library_uses (
   id text PRIMARY KEY,
   fix_id text NOT NULL REFERENCES fix_library(id) ON DELETE CASCADE,

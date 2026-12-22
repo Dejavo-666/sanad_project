@@ -225,7 +225,13 @@ export const follows = pgTable(
   ],
 );
 
-export type ReportTargetType = 'post' | 'comment' | 'profile' | 'fix' | 'lesson';
+export type ReportTargetType =
+  | 'post'
+  | 'comment'
+  | 'profile'
+  | 'fix'
+  | 'lesson'
+  | 'piece';
 
 export type ReportStatus = 'open' | 'reviewing' | 'resolved' | 'dismissed';
 

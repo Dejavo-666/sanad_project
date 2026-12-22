@@ -48,6 +48,7 @@ type RegisteredJob = {
 type JobRegistryState = {
   handlers: Map<string, RegisteredJob>;
   enqueueListeners: Set<() => void>;
+  failedListeners: Set<(jobId: string) => void | Promise<void>>;
 };
 
 const GLOBAL_JOBS_REGISTRY_KEY = '__sanadJobsRegistryState__' as const;
@@ -62,6 +63,7 @@ function getRegistryState(): JobRegistryState {
     store[GLOBAL_JOBS_REGISTRY_KEY] = {
       handlers: new Map<string, RegisteredJob>(),
       enqueueListeners: new Set<() => void>(),
+      failedListeners: new Set<(jobId: string) => void | Promise<void>>(),
     };
   }
   return store[GLOBAL_JOBS_REGISTRY_KEY];
@@ -90,6 +92,29 @@ export function isJobRegistered(type: string): boolean {
 
 export function clearJobsRegistryForTests(): void {
   getRegistryState().handlers.clear();
+}
+
+export function onJobFailed(
+  listener: (jobId: string) => void | Promise<void>,
+): () => void {
+  const listeners = getRegistryState().failedListeners;
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+async function notifyJobFailed(jobId: string): Promise<void> {
+  for (const listener of Array.from(getRegistryState().failedListeners)) {
+    try {
+      await listener(jobId);
+    } catch (error) {
+      logEvent('error', 'job.failed_listener_error', {
+        jobId,
+        reason: error instanceof Error ? error.name : 'unknown',
+      });
+    }
+  }
 }
 
 export function onJobEnqueued(listener: () => void): () => void {
@@ -394,6 +419,7 @@ export async function reclaimStaleJobs(
       jobId: job.id,
       type: job.type,
     });
+    await notifyJobFailed(job.id);
   }
 
   return {
@@ -409,7 +435,7 @@ export async function executeClaimedJob(
 ): Promise<void> {
   const registered = getRegistryState().handlers.get(job.type);
   if (!registered) {
-    await db
+    const failed = await db
       .update(jobs)
       .set({
         status: 'failed',
@@ -417,18 +443,20 @@ export async function executeClaimedJob(
         lockedAt: null,
         updatedAt: new Date(),
       })
-      .where(and(eq(jobs.id, job.id), eq(jobs.status, 'running')));
+      .where(and(eq(jobs.id, job.id), eq(jobs.status, 'running')))
+      .returning({ id: jobs.id });
 
     logEvent('error', 'job.unregistered_type', {
       jobId: job.id,
       type: job.type,
     });
+    if (failed.length > 0) await notifyJobFailed(job.id);
     return;
   }
 
   const parsedPayload = registered.payloadSchema.safeParse(job.payload);
   if (!parsedPayload.success) {
-    await db
+    const failed = await db
       .update(jobs)
       .set({
         status: 'failed',
@@ -436,12 +464,14 @@ export async function executeClaimedJob(
         lockedAt: null,
         updatedAt: new Date(),
       })
-      .where(and(eq(jobs.id, job.id), eq(jobs.status, 'running')));
+      .where(and(eq(jobs.id, job.id), eq(jobs.status, 'running')))
+      .returning({ id: jobs.id });
 
     logEvent('error', 'job.invalid_payload', {
       jobId: job.id,
       type: job.type,
     });
+    if (failed.length > 0) await notifyJobFailed(job.id);
     return;
   }
 
@@ -510,7 +540,7 @@ export async function executeClaimedJob(
     finished = true;
     const errorCode = isAppError(error) ? error.code : 'internal';
 
-    await db
+    const failed = await db
       .update(jobs)
       .set({
         status: 'failed',
@@ -518,7 +548,8 @@ export async function executeClaimedJob(
         lockedAt: null,
         updatedAt: new Date(),
       })
-      .where(and(eq(jobs.id, job.id), eq(jobs.status, 'running')));
+      .where(and(eq(jobs.id, job.id), eq(jobs.status, 'running')))
+      .returning({ id: jobs.id });
 
     logEvent('error', 'job.failed', {
       jobId: job.id,
@@ -527,6 +558,7 @@ export async function executeClaimedJob(
       errorCode,
       ms: Date.now() - startedAt,
     });
+    if (failed.length > 0) await notifyJobFailed(job.id);
   } finally {
     finished = true;
     clearInterval(heartbeatTimer);

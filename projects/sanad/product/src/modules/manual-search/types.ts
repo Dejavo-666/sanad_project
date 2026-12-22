@@ -12,7 +12,6 @@ export const MANUAL_SEARCH_CLEANUP_JOB_TYPE =
 export const MANUAL_SEARCH_PURPOSE = 'manual.search';
 
 export const MANUAL_SEARCH_MAX_QUERIES = 3;
-export const MANUAL_SEARCH_RATE_LIMIT = 5;
 export const MANUAL_SEARCH_RATE_WINDOW_SECONDS = 24 * 60 * 60;
 export const MANUAL_SEARCH_TTL_DAYS = 90;
 export const MANUAL_SEARCH_REUSE_DAYS = 7;

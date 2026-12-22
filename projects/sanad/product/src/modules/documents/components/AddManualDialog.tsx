@@ -18,6 +18,11 @@ import { useJob } from '@/lib/use-job';
 import { UploadButton } from '@/modules/uploads/components/UploadButton';
 import type { Upload } from '@/modules/uploads/types';
 import {
+  LimitNotice,
+  readLimitError,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
+import {
   parseModelsCsv,
   type DocumentView,
   type IngestDocumentResult,
@@ -72,6 +77,8 @@ export function AddManualDialog({
   const [uploadedFile, setUploadedFile] = useState<Upload | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
+  const [limitValue, setLimitValue] = useState<number | null>(null);
   const [activeIngest, setActiveIngest] = useState<ActiveIngest | null>(null);
   const [finishedDoc, setFinishedDoc] = useState<DocumentView | null>(null);
   const [failedDocError, setFailedDocError] = useState<string | null>(null);
@@ -86,7 +93,9 @@ export function AddManualDialog({
         return t('errors.too_many_pages', { maxPages: 1500 });
       }
       if (code === 'document_limit_reached') {
-        return t('errors.document_limit_reached', { maxDocuments: 50 });
+        return t('errors.document_limit_reached', {
+          maxDocuments: limitValue ?? limitError?.limit ?? '',
+        });
       }
       return t(`errors.${code as 'internal'}`);
     }
@@ -153,6 +162,7 @@ export function AddManualDialog({
     setUploadedFile(null);
     setSubmitting(false);
     setErrorMessage(null);
+    setLimitError(null);
     setActiveIngest(null);
     setFinishedDoc(null);
     setFailedDocError(null);
@@ -180,6 +190,7 @@ export function AddManualDialog({
 
   const startIngest = async (body: Record<string, unknown>) => {
     setErrorMessage(null);
+    setLimitError(null);
     setFailedDocError(null);
     setFinishedDoc(null);
     notifiedDocIdRef.current = null;
@@ -196,6 +207,13 @@ export function AddManualDialog({
       });
 
       if (!response.ok) {
+        const limit = await readLimitError(response);
+        if (limit) {
+          setLimitError(limit);
+          setLimitValue(limit.limit);
+          setSubmitting(false);
+          return;
+        }
         setErrorMessage(await readApiError(response));
         setSubmitting(false);
         return;
@@ -306,6 +324,8 @@ export function AddManualDialog({
         <Notice tone="info" title={t('add.privacyTitle')}>
           {t('add.privacyText')}
         </Notice>
+
+        {limitError ? <LimitNotice {...limitError} /> : null}
 
         {errorMessage ? (
           <Notice tone="danger" live>

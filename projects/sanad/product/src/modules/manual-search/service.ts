@@ -30,14 +30,13 @@ import { aiStatus, getAi, type Ai } from '@/server/ai';
 import type { JobHandle } from '@/server/jobs';
 import { enqueueJob, registerJob } from '@/server/jobs';
 import { logEvent } from '@/server/log';
-import { enforceRateLimit } from '@/server/rate-limit';
+import { consume } from '@/modules/plans/service';
 import {
   MANUAL_SEARCH_CLEANUP_JOB_TYPE,
   MANUAL_SEARCH_JOB_TYPE,
   manualSearchCleanupJobPayloadSchema,
   MANUAL_SEARCH_MAX_QUERIES,
   MANUAL_SEARCH_PURPOSE,
-  MANUAL_SEARCH_RATE_LIMIT,
   MANUAL_SEARCH_RATE_WINDOW_SECONDS,
   MANUAL_SEARCH_REUSE_DAYS,
   MANUAL_SEARCH_TTL_DAYS,
@@ -400,13 +399,6 @@ async function enqueueManualSearchLocked(
     }
   }
 
-  await enforceRateLimit(
-    getManualSearchRateLimitKey(userId),
-    MANUAL_SEARCH_RATE_LIMIT,
-    MANUAL_SEARCH_RATE_WINDOW_SECONDS,
-    { db, now },
-  );
-
   ensureManualSearchJobsRegistered();
   const jobId = await enqueueJob(
     MANUAL_SEARCH_JOB_TYPE,
@@ -418,6 +410,7 @@ async function enqueueManualSearchLocked(
       db,
     },
   );
+  await consume(userId, 'manual_searches', 1, { db, jobId, now });
   return { jobId, cached: false };
 }
 
@@ -887,7 +880,6 @@ export {
   MANUAL_SEARCH_CLEANUP_JOB_TYPE,
   MANUAL_SEARCH_JOB_TYPE,
   MANUAL_SEARCH_PURPOSE,
-  MANUAL_SEARCH_RATE_LIMIT,
   MANUAL_SEARCH_RATE_WINDOW_SECONDS,
   MANUAL_SEARCH_REUSE_DAYS,
   MANUAL_SEARCH_TTL_DAYS,

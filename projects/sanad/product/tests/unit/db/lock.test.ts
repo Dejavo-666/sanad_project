@@ -101,7 +101,7 @@ describe('PGlite lockfile and client lifecycle', () => {
       expect(fs.existsSync(lockPath)).toBe(true);
 
       const seededPlans = await db.select().from(plans);
-      expect(seededPlans.length).toBe(3);
+      expect(seededPlans.length).toBe(5);
 
       await closeDb();
       expect(fs.existsSync(lockPath)).toBe(false);

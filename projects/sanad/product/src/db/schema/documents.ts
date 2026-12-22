@@ -25,6 +25,11 @@ import {
 export const manufacturerDomains = pgTable('manufacturer_domains', {
   domain: text('domain').primaryKey(),
   manufacturer: text('manufacturer').notNull(),
+  note: text('note'),
+  addedBy: text('added_by').references(() => user.id, {
+    onDelete: 'set null',
+  }),
+  addedAt: timestamp('added_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),

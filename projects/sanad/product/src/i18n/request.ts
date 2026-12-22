@@ -3,8 +3,9 @@ import path from 'node:path';
 import { hasLocale, type Formats } from 'next-intl';
 import { getRequestConfig } from 'next-intl/server';
 import { routing, type AppLocale } from './routing';
+import { DEFAULT_TIME_ZONE } from './time-zone';
 
-export const DEFAULT_TIME_ZONE = 'Asia/Amman';
+export { DEFAULT_TIME_ZONE };
 
 export const i18nFormats: Formats = {
   dateTime: {

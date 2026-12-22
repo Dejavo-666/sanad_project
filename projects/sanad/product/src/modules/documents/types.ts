@@ -25,7 +25,6 @@ export const DOCUMENT_STATUSES = [
 
 export const DOCUMENTS_INGEST_JOB_TYPE = 'documents.ingest';
 
-export const MAX_DOCUMENTS_FREE_PLAN = 50;
 export const MAX_DOCUMENT_PAGES = 1_500;
 export const MAX_DOCUMENT_BYTES = 50 * 1024 * 1024; // 50 MB
 export const MAX_QUOTE_CHARS = 400;
