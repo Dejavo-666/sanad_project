@@ -1,0 +1,202 @@
+{
+  "minutes": 14,
+  "recap": "In the safe-isolation lesson you learned that pulling a plug disconnects wall power immediately on most appliances, yet certain machines still hold stored energy or dangerous hazards inside. You also learned that microwave ovens and gas appliances must never be opened by beginners.",
+  "objectiveBlocks": [0, 2],
+  "intro": "A countertop microwave looks smaller and simpler than a washing machine, yet **inside its metal shell sits one of the most lethal electrical circuits in any home**. Knowing why it stays dangerous even unplugged—and sticking strictly to safe outside checks—keeps curiosity from turning fatal.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why unplugging a microwave does not make its interior safe",
+      "body": "Inside a microwave oven, a heavy transformer and rectifier feed a **high-voltage capacitor** that stores electrical energy to drive the magnetron tube (which generates microwave radiation). Unlike an ordinary capacitor that drains immediately on a small circuit board, a **microwave high-voltage capacitor can hold a lethal electrical charge for hours or days even after the wall plug is completely removed**.\n\nAlthough manufacturers fit an internal bleeder resistor designed to discharge it slowly, **those tiny resistors can fail silently**. You cannot tell by looking whether the capacitor is empty or still fully charged. Touching a terminal, dropping a screwdriver across a bracket, or resting a forearm against the metal casing inside can deliver a fatal shock instantly.\n\nAdded to that electrical danger are three more specialist hazards: **triple-interlock door switches** carefully calibrated to stop radiation instantly upon opening (never adjusted or bypassed), the **magnetron's beryllium-oxide ceramic insulator** (toxic dust if cracked or crushed), and **sharp stamped sheet-metal edges** inside the cabinet. Opening a microwave outer cover belongs solely to trained, equipped technicians—never homeowners or learners."
+    },
+    {
+      "type": "diagram",
+      "heading": "External owner checks versus sealed specialist hazards inside a microwave",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "ext", "label": "Door, plate & cord outside", "kind": "source" },
+          { "id": "lock", "label": "Triple door interlocks", "kind": "control" },
+          { "id": "cap", "label": "Stored-charge capacitor", "kind": "part" },
+          { "id": "mag", "label": "Magnetron & wave guide", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "ext", "to": "lock", "kind": "signal" },
+          { "from": "lock", "to": "cap", "kind": "power" },
+          { "from": "cap", "to": "mag", "kind": "power" }
+        ],
+        "notes": {
+          "ext": "Clean glass tray, wipe mesh gently, inspect cord.",
+          "lock": "Precision radiation switches—never adjust.",
+          "cap": "Can stay lethal even when completely unplugged.",
+          "mag": "High-voltage and ceramic hazards—specialist only."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Safe external microwave checks without removing the cover",
+      "items": [
+        "Switch off and unplug the microwave from the wall outlet and let the interior cavity cool before wiping or looking closely.",
+        "Lift out the glass turntable plate, roller ring, and central plastic drive coupler to wash away grease spills in warm soapy water and confirm no cracks or chipped teeth stop rotation.",
+        "Wipe the interior walls, door rim, and flat perforated metal **viewing mesh** gently with a soft damp cloth and mild soap—never steel wool, harsh abrasives, or bent pins poking through the holes.",
+        "Check the **waveguide cover** (the small flat mica-like shield on the inner side wall) visually only: if it looks burnt, scorched, or greasy, stop using the microwave until a technician cleans or replaces it.",
+        "Check door closure and the outside power cord: doors must sit flat and latch cleanly without wobble, and cords must be free of cuts or warm plugs—if anything looks loose, sparked, or damaged, retire or hand the oven straight to a qualified technician."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a gloved hand lifting a clean round glass turntable tray and small plastic roller ring gently out of an unplugged domestic microwave resting on a tidy dry kitchen counter in natural daylight.",
+            "alt": "Removing the glass turntable and roller ring from an unplugged microwave."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a gloved hand wiping the flat clean door frame and perforated inner door mesh of an unplugged microwave gently with a soft folded damp microfibre cloth, bright daylight, no tools.",
+            "alt": "Wiping the inner door seal and viewing mesh gently with a soft cloth."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium view of a closed intact household microwave oven resting flat on a clear dry kitchen counter beside its unplugged neatly coiled cord and intact wall plug, clean exterior casing, no people.",
+            "alt": "Checking microwave door alignment and power cord condition externally."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Reading microwave warning signs early",
+      "body": "Two everyday symptoms trick owners into shrugging off serious trouble. **Arcing sparks inside the cooking cavity** often happen because hardened food splatter sits on the side waveguide cover or metallic foil accidentally went inside; wiping clean when unplugged resolves ordinary food residue on metal walls, **but a scorched or flaking waveguide cover must be replaced by service**. Second, if a microwave hums loudly yet **stops heating food altogether**, refuses to stop when the door opens slightly, blows the household fuse, or smells sharply acrid, unplug it immediately and keep it out of service. Replacing a modestly priced countertop microwave often costs less and stays safer than opening an aging high-voltage chassis."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Limiting owner care strictly to cleaning the glass tray, roller ring, cavity walls, door mesh, and cord check.",
+        "Stopping use immediately if the door feels bent, fails to latch flat, or shows scorched waveguide damage.",
+        "Letting only trained technicians with proper discharge gear and leak meters service microwave interiors."
+      ],
+      "bad": [
+        "Removing the outer metal cover after unplugging because \"it cannot shock me with the plug pulled.\"",
+        "Probing door interlock switches or adjusting crooked latches with pliers to keep the oven running.",
+        "Crushing or discarding broken internal ceramic magnetron parts loosely outside authorised e-waste."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "DANGER: Never remove the outer casing of a microwave oven. The internal high-voltage capacitor can hold a lethal electrical charge even when completely unplugged, and door interlock damage can leak hazardous microwave energy. If a microwave sparks with an empty clean interior, smells burnt, fails to latch squarely, or stops heating, unplug it immediately and call a qualified technician or replace it."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "High-voltage capacitor",
+          "original": "Microwave HV capacitor",
+          "meaning": "A large metal electrical storage cylinder inside a microwave that can retain a lethal charge after unplugging."
+        },
+        {
+          "term": "Bleeder resistor",
+          "original": "Internal discharge resistor",
+          "meaning": "A tiny built-in resistor intended to drain stored charge slowly, which can fail silently without outward signs."
+        },
+        {
+          "term": "Waveguide cover",
+          "original": "Mica waveguide shield",
+          "meaning": "The thin flat protective panel on an inner cavity wall keeping food splashes out of the microwave channel."
+        },
+        {
+          "term": "Magnetron",
+          "original": "Microwave magnetron tube",
+          "meaning": "The specialist high-voltage emitter containing ceramic insulators that must never be handled or cracked by non-specialists."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Microwave high-voltage capacitors can stay fatally charged even long after the wall plug is pulled because bleeder resistors can fail.",
+    "Triple-interlock door switches, magnetron ceramic insulators, and internal radiation shielding require trained technicians.",
+    "Safe owner care stops strictly at the turntable, roller ring, coupler, interior wipe-down, door alignment check, and cord inspection.",
+    "Unplug and retire or refer any microwave with a scorched waveguide cover, loose door, arcing empty cavity, or burning odour."
+  ],
+  "exercise": {
+    "title": "List safe exterior microwave checks and explain stored-charge hazards",
+    "steps": [
+      "Look at the outside of a closed, idle household microwave and note the door alignment, exterior grilles, and visible cord area.",
+      "List four completely external checks an owner may observe safely: turntable/coupler cleanliness, soft cloth wipe of door mesh, flat door latching, and cord integrity.",
+      "Write three concise sentences explaining why unplugging a microwave does not make its inner cavity components safe, naming the high-voltage capacitor and bleeder resistor.",
+      "Add two symptoms (such as a darkened side waveguide shield or loose latch) that mean stopping use of the unit immediately."
+    ],
+    "doneWhen": "You have documented safe exterior observation checks and clearly explained the stored-charge and interlock dangers inside microwaves.",
+    "safety": [
+      "Observation and explanation only: NEVER remove microwave covers, touch internal wiring, or disturb door interlock latches.",
+      "If a microwave door feels crooked, loose, or fails to latch evenly, stop using it immediately and unplug safely.",
+      "Always pass retired microwaves intact to authorised e-waste recycling."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Someone claims removing the metal cover of a microwave is safe once the wall plug sits visibly on the table. Why is that dangerously wrong?",
+      "options": [
+        "Because the interior cavity lamp stores bright rays behind the metal door",
+        "Because the glass tray gear keeps spinning from inertia",
+        "Because its high-voltage capacitor can hold a lethal charge inside",
+        "Because dust builds static pressure inside the rear flap"
+      ],
+      "answer": 2,
+      "explanation": "A microwave high-voltage capacitor can stay fatally charged long after power is removed—especially if its internal bleeder resistor silently failed."
+    },
+    {
+      "id": "q2",
+      "question": "Why should an owner never rely solely on a microwave's built-in bleeder resistor to make the interior safe?",
+      "options": [
+        "Because the tiny discharge resistor can fail silently at any time",
+        "Because bleeder resistors work only when the door stays slightly ajar",
+        "Because makers fit bleeder resistors in commercial units",
+        "Because bleeder resistors recharge when the tray lifts"
+      ],
+      "answer": 0,
+      "explanation": "Internal discharge resistors can break or go open-circuit silently; there is zero visual clue showing whether dangerous stored voltage remains."
+    },
+    {
+      "id": "q3",
+      "question": "Which microwave care task is completely safe for an ordinary homeowner to perform while unplugged and cool?",
+      "options": [
+        "Tightening loose internal door-interlock switch arms behind the front bezel",
+        "Washing the glass tray, roller ring, and gently wiping door mesh",
+        "Prying off the metal outer shell to blow grey dust off the rear cooling fan",
+        "Replacing a faulty magnetron tube ceramic cap ordered from a parts website"
+      ],
+      "answer": 1,
+      "explanation": "Removable turntable parts, gentle cleaning of the cavity and door mesh, and exterior cord checks never expose internal high voltage or radiation switches."
+    },
+    {
+      "id": "q4",
+      "question": "Inside a clean empty microwave, you notice the flat protective mica shield on the side wall looks blackened and scorched. What should you do?",
+      "options": [
+        "Scrape the burnt layer off cleanly with steel wool and keep cooking food",
+        "Cover the dark spot smoothly with kitchen aluminium foil to stop sparks",
+        "Unplug it briefly so the electronic board resets the wall shield warning",
+        "Stop using the oven until a qualified technician inspects and replaces it"
+      ],
+      "answer": 3,
+      "explanation": "A scorched waveguide cover lets arcing damage the channel and cavity; stop using the unit until qualified service replaces it safely."
+    },
+    {
+      "id": "q5",
+      "question": "What additional hazard lies inside a microwave oven's magnetron ceramic insulator if it is cracked or mishandled?",
+      "options": [
+        "Pressurised hydrocarbon cooling gas leaks slowly across the room floor",
+        "Toxic ceramic dust hazard alongside specialist high-voltage exposure",
+        "Corrosive dishwasher salt brine sprays outward from behind the lamp",
+        "Hot soapy drain water collects behind the bottom turntable coupling"
+      ],
+      "answer": 1,
+      "explanation": "Magnetron tubes can contain beryllium-oxide ceramic insulators that create severe dust hazards if cracked, reinforcing why only specialists open microwave housings."
+    }
+  ]
+}

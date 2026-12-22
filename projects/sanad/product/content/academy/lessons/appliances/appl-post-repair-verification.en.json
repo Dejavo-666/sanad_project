@@ -1,0 +1,196 @@
+{
+  "minutes": 15,
+  "recap": "In the exploded-diagrams lesson you matched your rating plate's full revision code to the right parts sheet, read callout rows and footnotes, and added companion single-use seals and clamps. Now you will verify safely after any approved service or user-level maintenance that the machine runs steadily without leaks, wobble, or recurring faults.",
+  "objectiveBlocks": [0, 3],
+  "intro": "A repair or maintenance job is not complete the moment the last screw goes back in or a hose clicks into place. Running an **attended first test cycle** while watching hoses, seals, stability, and normal sounds catches tiny drips and loose feet immediately—long before a flood or repeat breakdown can occur.",
+  "blocks": [
+    {
+      "type": "order",
+      "heading": "Running a safe attended first test cycle after service",
+      "items": [
+        "Before restoring power or opening water taps, verify no loose tools, cloths, or leftover screws sit around the machine, and confirm every accessible cover, filter cap, and guard is securely seated.",
+        "Confirm cabinet stability on all four corners: push diagonally across the top frame gently while unplugged to verify zero rocking, then confirm hoses behind the unit curve smoothly without pinching.",
+        "Open water supply taps slowly (for water-using appliances) while watching visible hose unions and the dry floor below with a paper towel—spot any dampness before even pressing Start.",
+        "Plug in with dry hands, run a short **attended** test cycle (such as rinse-and-drain or light empty cycle as the manual advises), and remain nearby listening for unusual knocking, grinding, arcing, or burning smells.",
+        "At completion, stop and check the floor underneath, drain spigot, front door seal, and power plug for unexpected warmth or drips; wipe any test moisture and wait calmly before returning to unattended normal use."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a gloved hand wiping a dry folded white paper towel gently beneath a braided washing machine inlet hose nut behind an idle appliance to check for hidden slow weeping on a clean dry floor.",
+            "alt": "Checking a hose union with a dry paper towel for slow weeping leaks."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium view of a clean home utility area with a front-loading washing machine running an empty test check on a calm dry tiled floor while a closed notebook and torch rest nearby on a dry counter, bright daylight, no people.",
+            "alt": "Attended test check setup beside a washing machine in a dry utility room."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close view of a dry white paper towel placed flat beneath a closed lower washing machine filter flap right after a test run, confirming zero damp marks across clean tiles.",
+            "alt": "Confirming the lower filter area stayed completely dry after testing."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Post-repair sign-off sequence before normal household use",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "fit", "label": "Covers & tools cleared" },
+          { "id": "dry", "label": "Static leak & wobble" },
+          { "id": "run", "label": "Attended short cycle" },
+          { "id": "log", "label": "Record parts & date" }
+        ],
+        "notes": {
+          "fit": "Check no spare screws or towels remain.",
+          "dry": "Open water slowly; dab unions with dry paper.",
+          "run": "Stay nearby listening and watching for drips.",
+          "log": "File exact part numbers and receipts safely."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "What to watch for—and when to shut down during testing",
+      "body": "Use a **dry paper towel** rather than bare fingers around hose joints when checking for tiny weeping leaks: paper darkens instantaneously on the smallest droplet, whereas cold damp metal hides moisture easily. On washers and dishwashers, check three distinct spots at once—the **inlet hose nut** behind the wall tap, the **lower coin-trap or filter gasket**, and the **drain spigot clamp** beneath the sink.\n\nKeep the test **short, empty or lightly loaded, and strictly attended**. Never start a repaired appliance and immediately leave for work or go to sleep. Stop straight away and isolate power and water safely if you spot steady dripping, severe cabinet rocking, harsh metallic grinding, electrical crackling, a warm plug, burnt smells, or repeated error codes. On appliances repaired internally by a technician, ask what safety checks (such as earth-continuity or leak verification) were completed and keep the written service receipt."
+    },
+    {
+      "type": "text",
+      "heading": "Keeping a simple repair and maintenance log",
+      "body": "Five minutes spent writing down what happened saves hours a year later. Keep one shared notebook page or digital note folder per household appliance—or clip a plastic sleeve inside a nearby utility cupboard. Record five core lines after every maintenance job or technician visit:\n\n- **Appliance identity:** exact rating-plate model, revision code, and purchase or install year.\n- **Date and original symptom:** including any exact error code or blink group observed.\n- **Action taken:** cleaning completed, user-serviceable filter or hose changed, or technician work performed.\n- **Exact part numbers and source:** manufacturer part code, supplier name, companion seals used, and warranty period.\n- **First test outcome:** confirmation that leaks, stability, and normal sounds passed, plus any next scheduled check.\n\nThat log immediately reveals recurring trouble—such as a thermal cut-out tripping twice in a season or a drain hose clogging repeatedly—and proves maintenance history clearly if you later claim a parts warranty or sell the home."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Opening water taps slowly and dabbing every accessible hose nut with a dry paper towel before starting.",
+        "Running a short attended test cycle while staying within sight and hearing for drips or strange noise.",
+        "Recording date, exact symptom, part number, companion seals, and test result in a household log."
+      ],
+      "bad": [
+        "Starting a freshly serviced washer and leaving the house immediately while unattended.",
+        "Trusting a quick glance in dim light behind the machine instead of checking unions with dry paper.",
+        "Throwing away part packaging and receipts so exact codes vanish before the next fault arrives."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never inspect behind a running appliance by squeezing near live sockets, and never reach inside a moving drum or touch wet electrical plugs. If a leak sprays near mains power, switch off the household circuit breaker before approaching the puddle—and call a qualified technician for any electrical or persistent leak fault."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Attended test cycle",
+          "original": "Supervised test run",
+          "meaning": "A short first operating run watched continuously from nearby so leaks, wobble, or faults are caught immediately."
+        },
+        {
+          "term": "Weeping leak",
+          "original": "Slow weeping union",
+          "meaning": "A barely visible trickle at a hose joint or gasket best detected by dabbing with dry paper towel."
+        },
+        {
+          "term": "Static check",
+          "original": "Pre-start static inspection",
+          "meaning": "Checking stability, clearance, hose bends, and closed covers before restoring power or starting water flow."
+        },
+        {
+          "term": "Repair log",
+          "original": "Appliance service record",
+          "meaning": "A dated history capturing exact part numbers, symptoms, receipts, and post-repair test outcomes."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Clear tools, check cabinet stability, and open water slowly while testing hose joints with dry paper towel before starting.",
+    "Always run a short attended first test cycle—never leave a freshly serviced appliance running unattended.",
+    "Stop and isolate power and water immediately upon drips, harsh grinding, warm plugs, burning smells, or repeat codes.",
+    "Record date, model revision, symptom, exact part numbers, companion seals, and test results in a simple repair log."
+  ],
+  "exercise": {
+    "title": "Design a post-repair check sheet and household appliance log page",
+    "steps": [
+      "Pick one water-using appliance at home (washer or dishwasher) and create a single-page checklist on paper or in a note file.",
+      "Include four short test sections: pre-start stability and tool check, static water-joint paper-towel check, attended short-cycle observations, and final plug/floor check.",
+      "Add five blank log fields at the bottom: model/revision, date and symptom, action taken, exact part numbers and receipts, and outcome/next check.",
+      "Explain aloud in two sentences why dabbing joints with dry paper towel and staying present for the first run stops small errors from becoming major water damage."
+    ],
+    "doneWhen": "You have built a reusable attended-test checklist and five-field service log template for one appliance.",
+    "safety": [
+      "This is a planning and documentation exercise; do not loosen hoses or run open-panel live tests.",
+      "If any real leak reaches near an outlet or extension lead, turn off the household breaker before stepping onto wet tiles.",
+      "Ask qualified technicians for written notes showing completed safety checks after internal electrical or gas service."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What is the most reliable way to check a cold braided inlet hose union for a tiny weeping leak right after refitting?",
+      "options": [
+        "Pressing bare fingertips firmly into the back corner while the spin runs",
+        "Waiting until the next morning to check whether floor tiles look shiny",
+        "Checking the outer cabinet top panel for faint cold condensation spots",
+        "Dabbing the underside of the joint gently with a dry folded paper towel"
+      ],
+      "answer": 3,
+      "explanation": "Dry paper towel darkens instantly on even a single microscopic droplet that bare fingers or dim lighting behind a cabinet often miss."
+    },
+    {
+      "id": "q2",
+      "question": "Which step belongs in an attended first test cycle right after maintenance on a washing machine?",
+      "options": [
+        "Running the longest hot heavy-bedding wash while stepping out to shop",
+        "Running a short watched cycle checking joints, sound, and tilt",
+        "Skipping straight to fast spin mode without opening the cold water tap",
+        "Removing the side metal cabinet panels so you can watch the belt turn"
+      ],
+      "answer": 1,
+      "explanation": "A short attended cycle catches weeping seals, pinch noises, or wobble immediately while you remain right there to pause or isolate safely."
+    },
+    {
+      "id": "q3",
+      "question": "During a post-repair check, water begins dripping near a wall power outlet behind the machine. What comes first?",
+      "options": [
+        "Switch off power at the household breaker before touching the wet area",
+        "Reach straight behind the cabinet with a bare hand to yank out the plug",
+        "Press pause on the front panel and mop water while power stays live",
+        "Tighten the leaking water union firmly using an uninsulated metal wrench"
+      ],
+      "answer": 0,
+      "explanation": "Water near mains sockets creates an immediate electrocution hazard; cut power safely at the dry household breaker before approaching the puddle."
+    },
+    {
+      "id": "q4",
+      "question": "Why is recording exact part numbers and dates in a household repair log worth five minutes?",
+      "options": [
+        "It raises the maximum load limit allowed inside the washing machine drum",
+        "It prevents inlet water mesh screens from catching fine municipal sand",
+        "It reveals repeat faults and supports warranty or re-orders",
+        "It replaces the requirement to read the model rating plate before service"
+      ],
+      "answer": 2,
+      "explanation": "A concise service log makes repeat failures obvious (such as repeat cut-out trips), simplifies future re-orders, and preserves proof for warranty claims."
+    },
+    {
+      "id": "q5",
+      "question": "Before restoring power after simple external filter or hose care, what static check comes first?",
+      "options": [
+        "Confirm covers and guards are secure, tools are cleared, and feet sit solid",
+        "Leave the rear drain hose flat on the tiles to speed up the initial fill",
+        "Start a full detergent wash immediately to lubricate the new rubber seal",
+        "Tape the front door lock light over so minor blink codes stay hidden"
+      ],
+      "answer": 0,
+      "explanation": "Verifying that guards and filter caps are properly seated, no tools remain behind, and all four feet sit solidly prevents accidents before the first run."
+    }
+  ]
+}

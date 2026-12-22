@@ -1,0 +1,207 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you traced a washing machine drain path from the outside standpipe inward to the coin trap and pump impeller while checking the matching fault code. You also practised reading the rating plate to identify the exact model and factory revision before searching manuals or ordering parts.",
+  "objectiveBlocks": [1, 3],
+  "intro": "Opening an appliance cabinet before narrowing down the faulty area wastes time, risks broken plastic clips, and invites unnecessary exposure to live parts. Experienced technicians think in subsystems—grouping every home machine into a few clear jobs—and read what the machine tells them from the outside first.",
+  "blocks": [
+    {
+      "type": "image",
+      "heading": "Observing a whole appliance from the outside before disassembly",
+      "picture": {
+        "brief": "Medium view of an ordinary front-loading washing machine in a clean utility corner with its door closed, a notebook and pencil resting nearby on the dry counter, and bright natural light across the front panel and hose area, no people.",
+        "alt": "Washing machine in a utility room prepared for external symptom observation."
+      },
+      "caption": "Start every diagnosis from the outside with a dry area, good light, and a notebook to record cycle stages, sounds, and indicators."
+    },
+    {
+      "type": "text",
+      "heading": "Five subsystems found inside almost every household appliance",
+      "body": "Whether you stand in front of a washing machine, dishwasher, refrigerator, oven, or tumble dryer, the same five functional groups repeat beneath the casing. Breaking a complex machine into subsystems turns a vague complaint like \"it is broken\" into a targeted question you can answer logically.\n\n**Power supply** brings mains electricity from the wall outlet, cord, plug, and internal noise filter to the appliance. **Control** acts as the brain: buttons, dials, electronic boards, timers, sensors, and safety interlocks decide what happens next and stop the cycle when something looks wrong. **Water or airflow** moves liquid or air through inlet valves, hoses, traps, pumps, fans, ducts, and filters. **Mechanical drive** turns electrical energy into movement using motors, belts, pulleys, gears, bearings, clutches, and drum supports. **Heating or cooling** changes temperature with elements, burners, thermostats, compressors, coils, and thermal safety cut-outs.\n\nMost appliances connect these subsystems in a chain. A washing machine will not spin simply because the motor works if the control board refuses to leave the drain stage, or if a blocked pump keeps the water-level sensor reporting a full drum. Separating the five jobs keeps you from blaming the last noisy part instead of the earlier link that stopped it."
+    },
+    {
+      "type": "diagram",
+      "heading": "How the five appliance subsystems depend on each other",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "pwr", "label": "Power supply", "kind": "source" },
+          { "id": "ctrl", "label": "Control & sensors", "kind": "control" },
+          { "id": "flow", "label": "Water or airflow", "kind": "part" },
+          { "id": "mech", "label": "Mechanical drive", "kind": "part" },
+          { "id": "temp", "label": "Heating or cooling", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "pwr", "to": "ctrl", "kind": "power" },
+          { "from": "ctrl", "to": "flow", "kind": "signal" },
+          { "from": "ctrl", "to": "mech", "kind": "signal" },
+          { "from": "ctrl", "to": "temp", "kind": "signal" }
+        ],
+        "notes": {
+          "pwr": "Outlet, plug, cord and entry filter feed everything.",
+          "ctrl": "Decides sequence using switches and sensor feedback.",
+          "flow": "Blocked hoses, traps or filters mimic motor faults.",
+          "mech": "Moves drums, fans, arms and turntable drives.",
+          "temp": "Usually enabled only after flow and safety checks pass."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Narrowing a fault without opening a single panel",
+      "items": [
+        "Note the exact rating-plate model and revision so every manual page or fault chart you read applies to this machine.",
+        "Confirm which symptom appears first: completely dead panel, lights on but no start, starts then stops mid-cycle, runs poorly, or unusual noise and smell.",
+        "Pin down the cycle stage when trouble begins—for example fill, heat, wash agitation, drain, spin, defrost, or cool-down—because each stage uses different subsystems.",
+        "Use senses safely from outside: listen for humming pumps, clicking relays, screeching belts, or whistling fans, and look for leaks, damp marks, frost, or dust.",
+        "Check external utilities before blaming internal parts: confirm the wall outlet works with a known safe lamp, the water tap is open, the drain hose is un-kinked, and intake vents are clear."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close view of a gloved hand holding a smartphone to photograph the small silver specification plate inside an open washing machine door rim with gentle natural lighting, markings deliberately unreadable and out of focus.",
+            "alt": "Recording appliance details from the door-rim specification plate."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "View beside an appliance showing a cold-water supply tap behind the machine checked visually by hand with a dry floor and a neat loop in the braided inlet hose, clean wall tiles, no visible water.",
+            "alt": "Checking the external cold-water supply tap and inlet hose path."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Reading clues from overlapping symptoms",
+      "body": "Two different subsystems can produce the same outward complaint, so a careful map looks for the **distinguishing clue**. A washer that leaves clothes soaking wet might have a mechanical drive fault where the drum never spins fast, or a water-flow fault where the drum never drained first so the board skipped spinning to prevent imbalance.\n\nListening closely separates those paths in seconds. If the pump hums loudly with soapy water visible behind the glass and no spin attempts ever begin, check the water subsystem first. If the water empties completely yet the motor revs freely while the drum stays still, suspect the drive belt or coupling. If the panel goes completely dark, stop checking pumps and elements—start with the wall outlet, household breaker, and power cord before thinking about internal electronics.\n\nAlways capture a short timeline before clearing an error or switching off power. Did the problem arrive suddenly after a power surge or dropped coin, or worsen slowly over months like a clogged lint path? Sudden stops point to jams, tripped limiters, or failed switches; gradual decline points to scale, dust, worn seals, or stretching belts."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Grouping every clue under power, control, water or airflow, drive, or heating and cooling before picking up tools.",
+        "Testing external utilities—outlet, water tap, drain path, and air vents—before suspecting internal failures.",
+        "Recording the exact cycle stage, error indicator, and whether the fault arrived suddenly or gradually."
+      ],
+      "bad": [
+        "Removing rear or bottom service covers at random to look around before observing a single symptom.",
+        "Ordering a replacement control board simply because lights blink without checking the drain or door switch.",
+        "Assuming a noisy machine always needs new bearings without checking for loose items, level feet, or airflow."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never open panels while an appliance is plugged in, and stop external testing immediately if you see scorch marks, smell burning insulation, hear sharp electrical arcing, or trip the household breaker. Fixed wiring, gas feeds, sealed cooling circuits, and microwave cabinets require a licensed technician."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Subsystem",
+          "original": "Appliance subsystem",
+          "meaning": "A functional group of parts sharing one job, such as water flow, control, power, mechanical drive, or heating and cooling."
+        },
+        {
+          "term": "Distinguishing clue",
+          "original": "Distinguishing symptom",
+          "meaning": "An observable difference—such as whether water actually drained—that separates two otherwise similar fault causes."
+        },
+        {
+          "term": "Cycle stage",
+          "original": "Cycle stage / Phase",
+          "meaning": "The specific step an appliance is performing, such as fill, heat, wash, drain, spin, or defrost, used to narrow active parts."
+        },
+        {
+          "term": "Non-invasive check",
+          "original": "Non-invasive observation",
+          "meaning": "Inspecting sounds, indicators, hoses, vents, and utilities from outside the cabinet without dismantling panels."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Every household appliance breaks cleanly into power, control, water or airflow, mechanical drive, and heating or cooling.",
+    "Non-invasive checks—cycle stage, sounds, external utilities, and error indicators—eliminate most easy causes before any panel moves.",
+    "Distinguishing clues separate overlapping symptoms, such as whether a wet load failed to drain or failed to spin.",
+    "Sudden failure points toward jams, switches, or tripped limits, whereas slow decline suggests dust, scale, seals, or wear."
+  ],
+  "exercise": {
+    "title": "Build a five-subsystem symptom map for a household appliance",
+    "steps": [
+      "Choose one accessible appliance at home (such as a washing machine, dishwasher, or fridge) while it is closed and untouched internally.",
+      "Write five headings on paper: power, control, water or airflow, mechanical drive, and heating or cooling, and list two visible external parts or signs for each heading.",
+      "Pick a hypothetical fault—for example, the appliance stays quiet with lights on after pressing start—and write down two non-invasive observations that would point to control versus water or airflow.",
+      "Note whether you would check external utilities first and explain in two sentences why recording the cycle stage helps before consulting a manual or technician."
+    ],
+    "doneWhen": "You have completed a written five-subsystem sheet for one appliance and separated two overlapping causes using external observations alone.",
+    "safety": [
+      "Keep the appliance closed, dry, and unchanged during this observation exercise; do not pull out heavy machines alone.",
+      "Never probe wall outlets, electrical cords with cracked insulation, or rear wiring compartments.",
+      "Stop and seek a qualified professional if the appliance shows warm plugs, burning odours, leaks near power points, or breaker trips."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A washing machine finishes with soaking clothes and grey water still visible behind the door glass. Which subsystem check separates the likeliest causes first?",
+      "options": [
+        "Confirming whether the heating element warmed the wash cycle earlier",
+        "Checking whether the wall outlet voltage matches the rating plate",
+        "Checking whether the tub actually drained before blaming the spin",
+        "Testing whether the detergent drawer lid clicks shut without rubbing"
+      ],
+      "answer": 2,
+      "explanation": "A control board cancels high-speed spin when water remains inside the drum, so verifying drainage separates a water-flow fault from a mechanical drive fault."
+    },
+    {
+      "id": "q2",
+      "question": "An appliance has a completely dark control panel and makes no sound at all when buttons are pressed. Which subsystem should be ruled out first from the outside?",
+      "options": [
+        "Power supply at the outlet, breaker, plug, and cord outside",
+        "Mechanical drive including belts, pulleys, and motor bearings",
+        "Water or airflow hoses, external filters, and condensate drains",
+        "Heating or cooling components such as elements and thermostats"
+      ],
+      "answer": 0,
+      "explanation": "A dead panel with zero sounds or lights points immediately to power supply; checking the wall outlet and breaker externally comes before any internal inspection."
+    },
+    {
+      "id": "q3",
+      "question": "Why does noticing whether a fault started suddenly or developed slowly over several months help narrow the subsystem?",
+      "options": [
+        "Sudden faults usually affect only outer trim panels",
+        "Slow faults occur only on cold wash programmes",
+        "Timing decides whether a spare part must ship from overseas",
+        "Sudden stops hint at jams; slow loss hints at wear or clogs"
+      ],
+      "answer": 3,
+      "explanation": "Abrupt failures typically come from tripped limits, broken switches, or foreign-object jams, whereas gradual decline reflects scale, lint, dust, or wearing seals and belts."
+    },
+    {
+      "id": "q4",
+      "question": "A dishwasher turns on, fills with water, and shows lights, yet refuses to heat or dry at the end. Why does mapping subsystems stop premature part swapping?",
+      "options": [
+        "Because dishwashers only power elements during the final rinse cycle",
+        "Because control, flow, or sensor faults can block power to the heater",
+        "Because elements wear out right after a latch swap",
+        "Because blocked floor drains erase wash programmes"
+      ],
+      "answer": 1,
+      "explanation": "Control boards only energise heaters after flow, level, and sensor checks pass, so replacing an element blindly can miss an upstream control or circulation problem."
+    },
+    {
+      "id": "q5",
+      "question": "Which observation counts as a safe non-invasive check before removing any service panel?",
+      "options": [
+        "Touching internal heating terminals quickly to check for residual warmth",
+        "Bypassing the door latch with a screwdriver to watch the drum begin turning",
+        "Recording the exact cycle stage, error indicator, sounds, and external tap position",
+        "Removing the rear sheet-metal cover while plugged in to watch the belt move"
+      ],
+      "answer": 2,
+      "explanation": "Non-invasive observation relies purely on external indicators, sounds, cycle stages, and utility checks—keeping panels closed and avoiding exposure to live or moving parts."
+    }
+  ]
+}

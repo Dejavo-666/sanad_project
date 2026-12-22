@@ -1,0 +1,202 @@
+{
+  "minutes": 16,
+  "recap": "In earlier lessons you cleared blocked fridge defrost drains gently, washed split air conditioner mesh filters safely, and learned to defrost freezers patiently without sharp tools or heat guns. Those steps cover the ordinary air, moisture, and gasket faults owners can spot and manage—before ever blaming the sealed refrigerant circuit.",
+  "objectiveBlocks": [1, 3],
+  "intro": "When a refrigerator turns warm or a split air conditioner blows room-temperature air, people often jump straight to \"it needs gas.\" In truth, sealed refrigeration loops rarely lose gas simply from age—so learning to separate everyday airflow, gasket, and defrost troubles from genuine sealed-system faults protects both your wallet and your safety.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why sealed refrigeration systems do not consume gas",
+      "body": "Inside a fridge, freezer, heat-pump dryer, or split air conditioner, **refrigerant circulates inside a permanently sealed copper loop** joining the compressor, condenser coil, metering tube, and evaporator coil. It never burns up or gets used up like fuel. If a cooling appliance truly becomes low on refrigerant, there is **a leak** in that sealed metal loop—never normal consumption—and simply topping it up without finding and repairing the leak guarantees the fault returns.\n\nJust as importantly, several household issues look exactly like lost refrigerant from the outside: dust-blanketed condenser coils underneath or behind a fridge, blocked internal air vents crammed with food containers, twisted door gaskets letting warm humid air rush in, or a failed **defrost heater or fan** letting solid ice choke the hidden evaporator coil. Ruling out those accessible causes first prevents unnecessary service calls and stops premature condemnation of healthy cooling hardware."
+    },
+    {
+      "type": "order",
+      "heading": "Separating external cooling issues from sealed-system symptoms",
+      "items": [
+        "Verify visible power and settings first: confirm the appliance runs on the normal cooling mode, the plug is secure, and interior lights or control settings were not bumped warmer.",
+        "Check door gaskets and cabinet clearance: run a thin paper check around fridge or freezer seals, confirm doors close fully without food packages propping them open, and verify air space around exterior vents.",
+        "Check indoor airflow and cleanliness: on fridges, look for heavy frost blocking interior vents and confirm dust-free accessible condenser grilles; on split ACs, confirm clean dry indoor mesh filters.",
+        "Listen and observe from outside without opening sealed compartments: check whether the fridge compressor hums steadily, clicks off repeatedly every few minutes, or stays silent while the cabinet warms up.",
+        "Watch for classic sealed-system warning clues—partial uneven frost confined to one corner of an evaporator plate, frosted copper lines outside a split AC, oil residue near pipe joints, or continuous running with zero real cooling—and call a certified technician."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of a clean home refrigerator exterior showing a generous open airflow gap between the back-side cabinet vents and a pale kitchen wall above a dry tiled floor, natural daylight, no people.",
+            "alt": "Airflow clearance around the exterior vents of a refrigerator."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view inside an open clean refrigerator showing neat spaced food containers arranged away from the rear cold-air vent slots on the white interior liner, bright interior lighting, no frost buildup.",
+            "alt": "Clear unobstructed interior air vents inside a refrigerator."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Exterior ground-level observation view of a split air conditioner outdoor metal unit mounted cleanly on a shaded exterior wall with dry copper insulated lines visible neatly behind a protective sleeve, no frost, no ladders, no people.",
+            "alt": "Dry insulated copper lines on an outdoor split air conditioner unit."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Owner-visible checks versus sealed refrigeration boundary",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "air", "label": "Filters, vents & airflow", "kind": "source" },
+          { "id": "seal", "label": "Door gaskets & frost", "kind": "part" },
+          { "id": "defrost", "label": "Defrost drain & fan", "kind": "sensor" },
+          { "id": "sealed", "label": "Compressor & refrigerant", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "air", "to": "seal", "kind": "air" },
+          { "from": "seal", "to": "defrost", "kind": "air" },
+          { "from": "defrost", "to": "sealed", "kind": "signal" }
+        ],
+        "notes": {
+          "air": "Dust and blocked vents mimic lost cooling.",
+          "seal": "Torn gaskets pull humid warm air inward.",
+          "defrost": "Stuck defrost coats coils in blocking ice.",
+          "sealed": "Pressurised loop—certified technician only."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "When a certified refrigeration technician is strictly required",
+      "body": "Any task involving refrigerant, sealed copper lines, flare nuts, service valves, or compressor electrics belongs exclusively to a **certified refrigeration and air conditioning technician**. Modern domestic appliances often use **flammable hydrocarbon refrigerants** or high-pressure synthetic blends that pose fire, frostbite, suffocation, and serious environmental harm if released or punctured. Never scrape evaporator ice with knives, never attach hoses or piercing taps to sealed tubing, and never ask an unlicensed handyman to \"top up gas\" without a proper leak test and recovery machine.\n\nPrepare a helpful note before calling the technician: exact rating-plate model and revision, whether the compressor hums continuously or clicks on and off repeatedly, whether the freezer still freezes while the fresh-food section warms (often a defrost or fan-damper issue rather than gas loss), and whether you noticed oily residue, hissing, or frosting along visible tubing. Clear observations speed up honest diagnosis and save repeat visits."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Ruling out blocked interior vents, dusty accessible condenser grilles, and torn door gaskets first.",
+        "Noting whether the compressor runs constantly, clicks repeatedly, or stays silent before calling service.",
+        "Hiring a certified refrigeration technician who recovers refrigerant properly and locates leaks."
+      ],
+      "bad": [
+        "Assuming every warm fridge or AC simply \"ran out of gas\" and needs a quick top-up.",
+        "Chipping solid freezer ice with metal knives or screwdrivers right beside hidden cooling tubing.",
+        "Letting anyone vent refrigerant into the open air or pierce a sealed copper service line."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Refrigerant loops are pressurised and may contain flammable gases. Never cut, pierce, braze, loosen flare nuts, or attempt to charge or vent refrigerant yourself. Never use sharp tools inside freezers or climb ladders toward outdoor AC units. Call a certified refrigeration technician for any sealed-system, electrical, or compressor fault."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Sealed system",
+          "original": "Sealed refrigeration circuit",
+          "meaning": "The permanently closed copper loop containing pressurised refrigerant moved by the compressor."
+        },
+        {
+          "term": "Evaporator coil",
+          "original": "Evaporator coil / Cold plate",
+          "meaning": "The cold finned section inside a fridge, freezer, or AC that absorbs heat from room or cabinet air."
+        },
+        {
+          "term": "Defrost fault",
+          "original": "Defrost-system failure",
+          "meaning": "A failed heater, sensor, or drain causing thick ice to choke airflow even though refrigerant is normal."
+        },
+        {
+          "term": "Refrigerant recovery",
+          "original": "Authorised refrigerant recovery",
+          "meaning": "Capturing refrigerant safely into approved cylinders with specialist machines before repair or disposal."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Sealed refrigeration systems never burn up gas during normal use; true low refrigerant always signals a leak.",
+    "Dusty condenser grilles, blocked vents, torn gaskets, and failed defrost cycles commonly mimic lost refrigerant.",
+    "Continuous running with partial uneven frost, frosted outdoor AC pipes, or oily line joints suggest a certified-tech fault.",
+    "Never puncture, vent, charge, or loosen fittings on a sealed cooling loop—certified technicians must handle refrigerant safely."
+  ],
+  "exercise": {
+    "title": "Observe cooling signs and explain sealed-system boundaries",
+    "steps": [
+      "Stand at safe floor level near a household refrigerator (without moving heavy cabinets or touching rear tubing) and note whether exterior vents have open breathing room.",
+      "Glance inside briefly to describe whether interior vent slots look clear of food packages and free of heavy snow-like frost buildup.",
+      "Listen for one quiet moment outside the closed door to note whether the compressor sounds steady, silent, or clicking on and off repeatedly.",
+      "Explain aloud or on paper in three sentences why a warm fridge often stems from airflow or defrost faults rather than \"running out of gas,\" and why refrigerant work needs a certified technician."
+    ],
+    "doneWhen": "You have recorded safe outside cooling observations and explained both non-refrigerant causes and the boundary requiring certified service.",
+    "safety": [
+      "Observation and explanation only: do not touch rear copper pipes, service valves, compressor relays, or outdoor AC condensers.",
+      "Do not chip frost with metal utensils or open electrical wiring covers.",
+      "Stop and seek a certified technician if you hear hissing, smell unusual chemical odours, see scorch marks, or notice tripped breakers."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A friend insists that refrigerators naturally use up refrigerant gas every few years and need routine topping up. What is actually true?",
+      "options": [
+        "Sealed loops never consume gas; true low refrigerant always means a leak",
+        "Compressor motors burn small amounts of refrigerant gas during hot weather",
+        "Door gaskets release trace gas slowly every time a freezer door opens",
+        "Defrost heaters evaporate extra refrigerant gas into the rear drip tray"
+      ],
+      "answer": 0,
+      "explanation": "A healthy cooling loop is permanently sealed and never burns refrigerant; low charge proves a leak that must be found and repaired by a certified technician."
+    },
+    {
+      "id": "q2",
+      "question": "The freezer still freezes hard while the fresh-food compartment below turns warm. Which non-refrigerant fault should be suspected early?",
+      "options": [
+        "All refrigerant has evaporated out of the lower wall drip tray overnight",
+        "The external wall socket polarity flipped silently after a power cut",
+        "A blocked interior air vent, stuck defrost cycle, or stopped fan damper",
+        "The outer cabinet door handle loosened slightly along its top mounting pin"
+      ],
+      "answer": 2,
+      "explanation": "When the freezer stays cold but the fridge warms, sealed refrigerant is usually intact; choked air ducts, heavy defrost frost, or a failed evaporator fan stop cold air flowing down."
+    },
+    {
+      "id": "q3",
+      "question": "Which observation from safe ground level points most clearly toward a sealed-system fault requiring a certified technician?",
+      "options": [
+        "Dust clinging softly across the washable indoor AC mesh screen after summer",
+        "Frosted outdoor copper lines or continuous running with zero real cooling",
+        "Light condensation drops forming around a cool jar inside the door rack",
+        "Soft humming heard once while a refrigerator finishes its routine cooling run"
+      ],
+      "answer": 1,
+      "explanation": "Frosted copper tubing, oil stains near pipe joints, and constant running with no cooling after ruling out vents and filters strongly indicate a sealed-system issue."
+    },
+    {
+      "id": "q4",
+      "question": "Why must only a certified refrigeration technician handle domestic appliance refrigerant tubing?",
+      "options": [
+        "Because copper tubes require ordinary kitchen vinegar flushes before sealing",
+        "Because unsealed plastic fridge walls collapse inward during fan cleanings",
+        "Because thermostat dials reset permanently whenever power cords are unplugged",
+        "Because pressurised gases may be flammable, toxic, and environmentally harmful"
+      ],
+      "answer": 3,
+      "explanation": "Sealed cooling loops hold pressurised and often flammable refrigerants that cause frostbite, fire risk, and environmental harm if improperly opened or vented."
+    },
+    {
+      "id": "q5",
+      "question": "Before calling a technician about a warm fridge, which helpful clue narrows the visit fastest?",
+      "options": [
+        "Exact rating-plate details plus compressor sound and frost location notes",
+        "Chipping the evaporator frost loose yourself with a flat steel scraper",
+        "Buying a universal charging hose online to save on workshop parts costs",
+        "Taping every exterior rear grille shut to trap cold air inside the room"
+      ],
+      "answer": 0,
+      "explanation": "Providing the exact model revision, whether the compressor hums steadily or clicks, and where frost sits helps the technician diagnose accurately without risking damage."
+    }
+  ]
+}

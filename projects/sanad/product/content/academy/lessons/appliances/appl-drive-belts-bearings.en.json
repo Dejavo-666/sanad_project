@@ -1,0 +1,192 @@
+{
+  "minutes": 18,
+  "recap": "In the levelling and vibration lesson you learned to adjust appliance feet and lock nuts solidly on all four corners so cabinets do not rock. You also practised telling apart unbalanced laundry loads, leftover transit bolts, and worn drum suspension before assuming a major mechanical failure.",
+  "objectiveBlocks": [1, 3],
+  "intro": "A washing machine or tumble dryer that screeches during spin, roars like a jet taking off, or leaves the motor whirring while the drum refuses to move almost always points to the mechanical drive path. Separating a simple slipped belt from failing drum bearings saves money and stops you from stripping a heavy machine that may not even be economical to rebuild.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How the drive belt, pulley, and drum bearings work together",
+      "body": "Inside most belt-driven washers and tumble dryers, an electric motor hangs below the tub and carries a small ribbed shaft pulley. A thin flat **multi-ribbed drive belt** wraps tightly around that motor pulley and a large spoked wheel—the **drum pulley**—bolted straight onto the rear drum shaft. (Direct-drive machines skip the belt completely and mount a flat magnetic motor directly onto the back of the drum.)\n\nTwo heavy **drum bearings** tucked inside a watertight seal support that central drum shaft so it turns smoothly under wet heavy loads and rapid spin forces. As long as the rubber lip seal stays intact, water stays inside the tub and bearing grease stays dry. Once detergent water seeps past a tired seal, rust attacks the steel balls and races inside the bearings, turning smooth quiet rotation into a deep rumble."
+    },
+    {
+      "type": "diagram",
+      "heading": "Parts of a typical belt-driven drum drive assembly",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          { "id": "motor", "label": "Motor & small pulley", "shape": "cylinder", "note": "Turns fast and drives the belt." },
+          { "id": "belt", "label": "Multi-ribbed belt", "shape": "ring", "note": "Transfers motion; stretches or slips with age." },
+          { "id": "pulley", "label": "Large drum pulley", "shape": "ring", "note": "Bolted to the rear drum shaft." },
+          { "id": "seal", "label": "Shaft lip seal", "shape": "seal", "note": "Keeps soapy water out of bearing grease." },
+          { "id": "bearing", "label": "Drum bearings", "shape": "cylinder", "note": "Supports spin load; roars when rusted." }
+        ]
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Separating belt symptoms from bearing wear safely from outside",
+      "items": [
+        "Switch off and unplug the appliance visibly so the drum cannot turn unexpectedly while your hands are near it.",
+        "Open the empty door and listen carefully as you turn the stainless drum slowly by hand: smooth silent turning points away from rough bearing damage, whereas a low gritty rumble or knocking suggests worn bearings.",
+        "Test for radial play by holding the top rim of the empty inner drum and lifting gently upward toward the outer rubber gasket: virtually zero clunk is normal, while noticeable vertical movement or clunking indicates bearing or shaft-spider wear.",
+        "Look at the inner door glass edge and rear rubber fold for rusty-brown grease streaks or tiny black rubber dust underneath the machine: brown oily drips suggest a leaking bearing seal, while fine black rubber fluff hints at a slipping belt.",
+        "Note what happens during normal use: a motor humming loudly with zero drum movement or a sharp rubber squeal on start-up points to a slipped or worn belt, whereas a roar that rises steadily with spin speed points to drum bearings."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium close view of an empty front-loading washing machine with its door wide open and a hand wearing a thin work glove resting gently inside on the metal drum rim to rotate it slowly in natural daylight.",
+            "alt": "Rotating an empty washing machine drum gently by hand to feel for roughness."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view inside an open empty washer door showing two gloved fingers testing lightly for upward play at the top metal lip of the inner drum beside the grey rubber door gasket, appliance visibly idle.",
+            "alt": "Checking for upward drum play beside the door gasket."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Workshop comparison showing a clean intact ribbed black appliance drive belt laid straight beside a frayed cracked glazed drive belt on a pale neutral mat, bright even lighting, no hands, no markings.",
+            "alt": "Intact ribbed drive belt beside a worn frayed and cracked belt."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Weighing repair effort, parts cost, and appliance age before teardown",
+      "body": "Diagnosing correctly matters most when deciding whether to repair at all. Replacing a snapped belt on an accessible rear-panel machine is usually straightforward for a competent technician or experienced owner following the exact service manual—once the pulley alignment and belt tracking are checked. In contrast, replacing rusted **drum bearings and seals** is a major strip-down: the heavy concrete counterweights, hoses, springs, and entire tub must come out of the cabinet.\n\nOn many modern budget washers, the plastic outer tub halves are **heat-welded permanently shut** rather than bolted together. That means a worn bearing cannot be pressed out cleanly—the entire outer tub and drum assembly must be swapped together, often costing close to a replacement machine. Before investing in a heavy teardown, answer four practical questions using the rating plate and exploded parts diagram:\n\n- **Is the outer tub split-bolted or sealed-welded?** Check the parts drawing before assuming bearings are sold separately.\n- **How old is the appliance, and what else is tired?** Old pumps, door gaskets, cracked spiders, and tired shocks add up quickly alongside bearing work.\n- **Are genuine parts still available at sensible cost?** Compare total parts and labour against a new unit's warranty and lower water and energy use.\n- **Do you have proper lifting help and safe workspace?** Concrete-weighted tubs are heavy and can trap hands or tip cabinets if tackled alone."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Feeling for upward drum play and listening while spinning slowly by hand before calling any fault confirmed.",
+        "Checking whether the outer tub is bolted or heat-welded in the parts drawing before pricing bearing work.",
+        "Checking belt tracking and pulley wobble so a fresh belt does not shred straight off again."
+      ],
+      "bad": [
+        "Assuming every loud spin roar is just loose feet and ignoring brown grease drips or heavy drum clunks.",
+        "Tilting a full heavy washer or lifting a concrete-weighted tub out of the cabinet completely alone.",
+        "Replacing a slipped belt blindly without finding out whether a seized bearing threw it off the pulley."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Always unplug visibly before placing hands inside a drum or near pulleys and belts. Keep fingers clear of pinch points between moving belts and spoked pulleys, never reach behind a machine while running, and get two-person help before moving or tilting heavy weighted cabinets."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Multi-ribbed belt",
+          "original": "Poly-V / Multi-ribbed drive belt",
+          "meaning": "A flat rubber belt with lengthwise grooves that links the small motor pulley to the large drum wheel."
+        },
+        {
+          "term": "Drum bearing",
+          "original": "Drum ball bearing",
+          "meaning": "A precision steel race-and-ball unit carrying the spinning drum shaft inside a sealed rear housing."
+        },
+        {
+          "term": "Drum spider",
+          "original": "Spider arm / Drum flange",
+          "meaning": "The three-armed rear metal bracket bolted to the back of a front-load drum that joins it to the shaft."
+        },
+        {
+          "term": "Heat-welded tub",
+          "original": "Sealed outer tub assembly",
+          "meaning": "A plastic outer drum whose halves are permanently fused together, preventing separate bearing replacement."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A squealing belt or motor humming with no drum movement differs sharply from a deep bearing roar that rises with spin speed.",
+    "Hand-turning an unplugged empty drum checks for grinding roughness, upward play, and rusty water-seal leakage.",
+    "A snapped belt can sometimes be knocked off by a failing bearing or loose pulley—always verify both before ordering parts.",
+    "Check whether the outer tub is bolted or heat-welded and weigh age, parts cost, and lifting effort before major teardown."
+  ],
+  "exercise": {
+    "title": "Perform a safe hand-check and repair-value review on a drum appliance",
+    "steps": [
+      "Wait until a front-loading washing machine is completely empty, idle, switched off, and visibly unplugged (or keep the door open only for observation if built-in).",
+      "Rotate the empty drum slowly by hand and listen carefully, then gently check the top rim for upward play against the door gasket—record whether motion feels silent, gritty, or loose.",
+      "Inspect the inside door seal lip externally with a small torch for any rusty-brown drips or dark grease traces.",
+      "Write down three facts you would verify—outer tub design, appliance age, and replacement part availability—before recommending bearing replacement over replacing the whole machine."
+    ],
+    "doneWhen": "You have completed the hand-rotation and play observation safely and written a short repair-versus-replace checklist for drum bearings.",
+    "safety": [
+      "Only check empty, cool, unplugged machines; keep hands strictly out of rear panels and pulley pinch points.",
+      "Never tip, lift, or pull a heavy washer from its alcove by yourself.",
+      "Stop and call a qualified technician if a drum feels completely jammed, emits burnt rubber smoke, or trips the breaker."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A washing machine motor revs smoothly and empties water, yet the drum never turns and you smell faint hot rubber. Which cause is most likely?",
+      "options": [
+        "A slipped, glazed, or snapped drive belt between motor and pulley",
+        "Rusted rear drum bearings that always stop the motor from humming",
+        "An over-tightened plastic coin trap cover behind the bottom flap",
+        "A clogged detergent drawer channel keeping rinse water behind soap"
+      ],
+      "answer": 0,
+      "explanation": "A motor spinning freely without moving the drum—often accompanied by rubber smell or dust—points directly to a slipped, worn, or broken drive belt."
+    },
+    {
+      "id": "q2",
+      "question": "Which combination of clues points strongly toward failing drum bearings rather than a simple belt slip?",
+      "options": [
+        "Mild magnetic clicks when turning the lower coin-trap pump impeller",
+        "Soft humming at the inlet valve while cold water trickles into the tray",
+        "A deep roar rising with spin speed, upward drum play, and rusty streaks",
+        "A cabinet rocking side to side because one front foot lock nut came loose"
+      ],
+      "answer": 2,
+      "explanation": "Water leaking past the shaft seal rusts the bearings, producing a rising roar at spin speed, vertical drum play, and rusty-brown streaks."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you always spin the empty drum by hand after finding a belt lying off its pulley?",
+      "options": [
+        "To wind leftover rinse water backward through the inlet solenoid valve",
+        "To rule out a seized bearing or wobbly pulley that threw the belt off",
+        "To re-magnetise the motor shaft before pressing a fresh belt back on",
+        "To confirm the front door lock clicks shut before calling a helper"
+      ],
+      "answer": 1,
+      "explanation": "Belts rarely jump off without a reason; a rough seized bearing, loose pulley bolt, or cracked spider can knock even a brand-new belt straight off again."
+    },
+    {
+      "id": "q4",
+      "question": "What design detail on many budget front-load washers sharply raises the cost of repairing failed drum bearings?",
+      "options": [
+        "Thin painted side panels that bend inward once removed from the back",
+        "Braided stainless inlet hoses fixed behind the cold tap permanently",
+        "Electronic control dials sealed against splashing inside the fascia",
+        "Heat-welded plastic outer tubs requiring whole-tub assembly replacement"
+      ],
+      "answer": 3,
+      "explanation": "When plastic outer tub halves are permanently heat-welded together, separate bearings cannot be pressed in, forcing replacement of the whole drum-and-tub assembly."
+    },
+    {
+      "id": "q5",
+      "question": "You check an unplugged washer's empty drum by lifting lightly on its top metal edge. What does noticeable upward clunking tell you?",
+      "options": [
+        "The floor under the machine slopes downward toward the back utility wall",
+        "The drum bearings or supporting shaft spider have worn and developed play",
+        "The drive belt has stretched gently and needs tighter rear pulley tension",
+        "The transit shipping bolts are still locked tightly inside the rear frame"
+      ],
+      "answer": 1,
+      "explanation": "Healthy drum bearings hold the inner drum centred with virtually zero radial movement; noticeable upward clunking indicates worn bearings or a damaged shaft spider."
+    }
+  ]
+}

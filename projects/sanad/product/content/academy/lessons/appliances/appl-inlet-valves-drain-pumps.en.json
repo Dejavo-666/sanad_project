@@ -1,0 +1,206 @@
+{
+  "minutes": 17,
+  "recap": "Earlier you learned how to clear washing machine coin traps and trace drain hoses from the standpipe inward, how to improve dishwasher cleaning by clearing sumps and spray arms, and how to map symptoms across five subsystems before opening panels. Understanding how inlet valves and drain pumps behave completes that water-flow picture.",
+  "objectiveBlocks": [0, 3],
+  "intro": "Every washer and dishwasher relies on two compact electromechanical gatekeepers: the **inlet solenoid valve** letting clean water enter, and the **drain pump** pushing grey water back out. External hose kinks and clogged inlet screens mimic both failures closely, so checking outside clues first prevents replacing healthy parts unnecessarily.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How inlet solenoid valves and drain pumps fail differently",
+      "body": "An **inlet solenoid valve** sits directly behind the rear wall where the threaded supply hose attaches. Inside its small plastic body, a spring-loaded rubber diaphragm blocks mains water pressure until the control board energises an electromagnetic coil, lifting the diaphragm to let water fill the machine. When a solenoid valve wears out, it fails in one of three classic ways: **stuck closed** (coil open or diaphragm jammed—no water enters even though the tap is open and a faint hum or total silence follows), **slow fill** (fine sand or rust chokes its mesh screen or rubber jet), or **weeping open** (grit or hardened rubber stops it sealing tightly, causing a silent slow trickle into an **unplugged, switched-off** washer drum or dishwasher tub overnight).\n\nA **drain pump** works at the far end of the cycle: an impeller wheel tucked inside the lower housing spins to push dirty water upward through the drain hose. When it fails, either an object locks the impeller (causing humming with zero water drop), worn shaft play jams it intermittently under hot soapy loads, or its winding fails silently so the timer simply stalls mid-cycle with standing water inside."
+    },
+    {
+      "type": "diagram",
+      "heading": "Water-flow path from supply tap through inlet valve to drain pump",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "tap", "label": "Wall tap & mesh screen", "kind": "source" },
+          { "id": "valve", "label": "Inlet solenoid valve", "kind": "control" },
+          { "id": "tub", "label": "Drum or wash sump", "kind": "part" },
+          { "id": "trap", "label": "Coin trap / sump filter", "kind": "sensor" },
+          { "id": "pump", "label": "Drain pump impeller", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "tap", "to": "valve", "kind": "water" },
+          { "from": "valve", "to": "tub", "kind": "water" },
+          { "from": "tub", "to": "trap", "kind": "water" },
+          { "from": "trap", "to": "pump", "kind": "water" }
+        ],
+        "notes": {
+          "tap": "Owner checks tap open and sand on mesh screen.",
+          "valve": "Stuck closed = no fill; weeping = fills when off.",
+          "trap": "Coins, glass or grease mimic pump failure.",
+          "pump": "Hums without moving water when jammed or worn."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Sand and grit blocking a supply hose inlet mesh screen",
+      "picture": {
+        "brief": "Close view of a gloved hand holding a disconnected braided washing machine water inlet hose end near a clean white bowl, showing the small circular fine mesh filter screen coated lightly with tiny sandy rust specks in natural light.",
+        "alt": "Fine mesh inlet screen coated with sandy sediment inside a supply hose."
+      },
+      "caption": "Fine grit caught on the inlet hose screen slows filling sharply and can stop a solenoid valve from seating shut."
+    },
+    {
+      "type": "order",
+      "heading": "Separating external clogs from internal valve or pump failures",
+      "items": [
+        "Note whether the fault shows during **fill** (no water, slow fill, or water appearing while unplugged), during **drain** (standing water or drain timeout code), or both.",
+        "If water seeps inside a switched-off, unplugged machine, **close the wall water tap straight away**—a weeping inlet valve cannot wait until morning or it may flood the floor.",
+        "For fill faults, confirm the wall tap is fully open, the hose is un-kinked, and (after shutting off the tap, unplugging, and catching drips in a bowl) inspect the fine inlet mesh screen for sand or scale.",
+        "For drain faults, follow the earlier outside-in check: un-kink the corrugated hose, verify standpipe or spigot mouth is clear, drain carefully via the lower tray, clean the coin trap or dishwasher sump, and inspect the impeller gently with a plastic rod.",
+        "Once external taps, screens, hoses, traps, and impeller clearance are verified clean—yet the valve still refuses to open or seal, or the pump still hums or stays dead—stop and arrange specialist testing and exact-part replacement."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a dry utility room wall supply valve turned gently off by a gloved hand with a small shallow plastic bowl resting on a towel underneath the braided inlet hose connection, no spraying water.",
+            "alt": "Shutting the supply tap with a bowl underneath before inspecting the screen."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a clean small white dishwasher bottom sump area with the cylindrical mesh filter lifted onto a clean kitchen counter beside a soft brush, showing the unobstructed drain opening clearly.",
+            "alt": "Removed dishwasher sump mesh filter resting beside the clean drain opening."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why internal valve and pump swaps call for careful service",
+      "body": "Replacing an internal inlet solenoid or drain pump involves both **mains electrical connectors** and **pressurised household water connections** tucked closely together inside a tight cabinet. Even a tiny leak from an improperly seated clamp or mismatched rubber seal can drip onto live terminals underneath during a spin cycle.\n\nIf you suspect a failed valve coil or dead pump after completing all external checks, write down whether water flowed with the appliance **unplugged** (pointing strongly to a leaking valve diaphragm rather than a control board) or stayed dry only during active fill steps, and hand that clear record to a qualified appliance technician. Note also that multi-way valves on front-load washers carry separate coils for pre-wash, main wash, and fabric softener—so a clogged or dead softener coil can leave softener behind while main wash fills normally."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Shutting the wall tap immediately if clean water slowly pools inside an unplugged washer or dishwasher.",
+        "Checking supply mesh screens, kinked hoses, spigots, and sump filters before blaming internal coils.",
+        "Noting which compartment stays dry (pre-wash, main, or softener) to narrow multi-way valve faults."
+      ],
+      "bad": [
+        "Leaving a weeping inlet valve under full tap pressure overnight because the machine is switched off.",
+        "Replacing the electronic control board for slow filling before checking the gritty inlet mesh screen.",
+        "Reusing stretched wire clamps or probing live valve terminals with wet hands near open hoses."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never test or touch inlet solenoid valves or drain pumps while the appliance is plugged in and hoses carry water. Close the supply tap and pull the plug into plain sight before checking screens or filters, and call a qualified technician for internal valve or pump replacement and leak testing."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Solenoid valve",
+          "original": "Inlet solenoid water valve",
+          "meaning": "An electrically operated shut-off valve controlled by the board that opens to fill the appliance and snaps shut afterward."
+        },
+        {
+          "term": "Weeping valve",
+          "original": "Leaking / Weeping inlet valve",
+          "meaning": "A worn or grit-jammed valve diaphragm that allows water to trickle in continuously even when power is disconnected."
+        },
+        {
+          "term": "Multi-way valve",
+          "original": "Multi-coil inlet valve",
+          "meaning": "One valve block housing separate electromagnetic coils to direct water into pre-wash, main wash, or softener channels."
+        },
+        {
+          "term": "Drain pump",
+          "original": "Centrifugal drain pump",
+          "meaning": "The lower electric impeller pump that moves soapy grey water out through the drain hose at the end of each stage."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Water slowly pooling inside a switched-off, unplugged washer points directly to a weeping inlet solenoid valve—close the wall tap immediately.",
+    "Clogged inlet mesh screens and kinked hoses mimic stuck-closed valves; clogged spigots and jammed traps mimic failed pumps.",
+    "A multi-way inlet valve can fail on just one coil, leaving softener untouched while main wash fills normally.",
+    "Because water lines and mains wiring sit together inside the chassis, hand internal valve and pump replacement to a qualified technician."
+  ],
+  "exercise": {
+    "title": "Compare weeping valve symptoms against clogged screen and pump faults",
+    "steps": [
+      "Identify the external cold-water supply tap behind your home washer or dishwasher without moving heavy cabinets alone.",
+      "Draw a clean two-column comparison chart on paper: column one lists inlet valve symptoms (no water entry, slow entry, or water entering while unplugged); column two lists emptying-pump symptoms (standing water, humming with no drop, or jammed impeller).",
+      "Under each column, write two simple external checks you complete before suspecting the internal part itself.",
+      "Explain aloud in two sentences why water entering an unplugged washing machine rules out the control board and means closing the wall tap at once."
+    ],
+    "doneWhen": "You have spotted the wall water valve safely and finished the written inlet-and-pump chart.",
+    "safety": [
+      "Do not loosen hoses under pressure or remove rear and lower panels during this planning exercise.",
+      "Never work near electrical plugs with wet hands or standing puddles.",
+      "If you see unexplained puddles behind an appliance or breaker trips during filling or draining, shut off the tap and power safely and call a technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A washing machine is switched off and completely unplugged overnight, yet clean water slowly fills the drum by morning. What is the likeliest fault?",
+      "options": [
+        "A kinked grey corrugated drain hose pushing dirty water back into the tub",
+        "A worn main control board sending stray start signals while powered down",
+        "A jammed plastic drain pump impeller holding soap residue at the bottom",
+        "A weeping inlet valve stuck open slightly under wall tap water pressure"
+      ],
+      "answer": 3,
+      "explanation": "With power unplugged, no electronic command can open the valve; only a leaking or grit-jammed inlet solenoid diaphragm lets clean supply water seep in continuously."
+    },
+    {
+      "id": "q2",
+      "question": "Main wash fills briskly inside a front-load washer, yet the fabric softener compartment stays completely dry after every cycle. What fits best?",
+      "options": [
+        "The household wall supply tap is turned slightly too far closed behind",
+        "One coil or jet in a multi-way inlet valve failed or choked with grit",
+        "The rear drain standpipe sits too low and syphons softener water out",
+        "The front door safety interlock is not locking properly during rinses"
+      ],
+      "answer": 1,
+      "explanation": "Washers use multi-way inlet valves with separate coils for main wash, pre-wash, and softener; failure or grit in one section affects only that drawer channel."
+    },
+    {
+      "id": "q3",
+      "question": "Which external check comes first when a dishwasher suddenly fills very slowly despite a fully open wall tap?",
+      "options": [
+        "Inspect the fine mesh screen in the inlet hose connection for sand",
+        "Unscrew the lower door trim panel to replace the heater limit switch",
+        "Order a replacement drain pump assembly to clear standing basin water",
+        "Hold down two front buttons to erase the stored cycle error memory"
+      ],
+      "answer": 0,
+      "explanation": "Fine grit, rust flakes, and scale trapped in the supply-hose mesh screen restrict flow severely and should always be checked after confirming the tap is open."
+    },
+    {
+      "id": "q4",
+      "question": "You find clean water collecting inside an unplugged washer drum. What immediate action comes first before arranging service?",
+      "options": [
+        "Leave the tap open and start a fast spin programme to clear the water",
+        "Remove the rear steel panel right away to dry off the solenoid coils",
+        "Close the wall water supply tap fully to stop any risk of flooding",
+        "Pour concentrated descaling liquid down the empty fabric softener slot"
+      ],
+      "answer": 2,
+      "explanation": "A weeping inlet valve stays under constant household water pressure; closing the wall shut-off tap stops flooding immediately until a technician replaces the valve."
+    },
+    {
+      "id": "q5",
+      "question": "Why should internal drain pump or inlet valve replacement generally be left to a qualified technician?",
+      "options": [
+        "Because plastic pump impellers require laser alignment inside the chassis",
+        "Because mains electrical leads and pressurised water lines share tight space",
+        "Because new valves arrive sealed with flammable hydrocarbon cooling gas",
+        "Because replacing a valve always deletes stored wash programmes permanently"
+      ],
+      "answer": 1,
+      "explanation": "Internal valves and pumps sit tightly alongside mains wiring connectors; even a small leak from an improper clamp creates shock risk during testing and normal use."
+    }
+  ]
+}
