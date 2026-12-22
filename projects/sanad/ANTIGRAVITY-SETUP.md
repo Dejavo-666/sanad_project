@@ -210,7 +210,7 @@ One review per pull request, in Claude Duet (Duet credit).
    (`git fetch origin pull/<N>/head`; the very commit whose checks are green), then the rejection commit, then
    `git push origin HEAD:main` (GitHub marks the pull request merged). So a rejected picture is never on main on its
    own. Not on the branch: "Agent change log" would then fail on your commit, because a deleted picture no longer
-   matches the agent's run log. With no rejections, merge it on GitHub. Report:
+   matches the agent's run log. With no rejections, do the same without the second commit. Report:
    pictures made, approved, rejected (each with its reason), and the Run usage line with `started=<UTC>`, as for
    every Opus review. Rough cost: about 30,000-50,000 Claude tokens per 30-picture batch (3 sheets, a few full-size
    pictures, reading and merging); about 90 batches for the whole academy.
