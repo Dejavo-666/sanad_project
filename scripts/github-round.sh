@@ -13,7 +13,7 @@
 #       (the owner's rule, 20 December 2026): failed checks or tester tests after the one build go to the senior tester's
 #       fix step, then to the review whatever its result. Older rounds: up to ESCALATE_AFTER worker attempts (2 from
 #       18 Dec 2026; 3 before), plus one by the stronger model only if the round has ESCALATE. A worker that stopped or
-#       never reported is restarted up to 3 times. Prints "continued" after pushing and dispatching the next start, or
+#       never reported is restarted up to 3 times (twice when it ran into the time limit). Prints "continued" after pushing and dispatching the next start, or
 #       "final" when the result should be published.
 #       A builder's part of a split task (PART in job.env, scripts/split-build.sh): restarts as above; when it is done or
 #       stopped for good, "continued" while another builder works or the joining builder starts, "stopped" when the round failed.
@@ -348,7 +348,10 @@ run_next() { # worker copy, artifacts folder
       [ "$grs" -lt 2 ] || { echo final; return; }
       mode=restart; grs=$((grs + 1)); why="MISTAKES-CHECK.md did not pass the mistakes gate"
     else
-      [ "$rs" -lt 3 ] || { echo final; return; }
+      # A run stopped by the time limit (exit code 124) is restarted at most twice, so that with 150 minutes a run the
+      # whole build stays at 7.5 hours (22 December 2026); a run that stopped for another reason, 3 times.
+      local most=3; [ "$(tr -dc 0-9 < "$in/worker/EXIT" 2>/dev/null)" != 124 ] || most=2
+      [ "$rs" -lt "$most" ] || { echo final; return; }
       mode=restart; rs=$((rs + 1)); why="The run stopped or did not report back"
     fi
     parent="${work:-$(git rev-parse HEAD~1)}"
