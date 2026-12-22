@@ -1,0 +1,201 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you learned why end grain soaks up glue and holds screws weakly compared with face grain. You also learned to choose between wood screws, fluted dowels, and indoor or exterior adhesives.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Every sturdy table, bookcase, or cabinet stays tight because its joints resist pulling, twisting, and sliding forces at wood-to-wood corners. Knowing how common joints work inside a piece lets you repair loose furniture intelligently instead of guessing or smearing extra glue on weak butt seams. Let us compare the five workhorse joints you will meet most often in home carpentry.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why plain end-grain glue fails without reinforcement",
+      "body": "When you stick the cut tip of one board straight against the flat side of another—a plain butt joint—you rely heavily on porous end grain drinking up glue like dry paper. Once dry, the joint looks neat yet snaps cleanly with a single knock because little adhesive remains interlocked across the fibres.\n\nStrong woodworking joints solve that weakness in two ways: they increase long-grain to long-grain contact area where glue bonds tenaciously, or they add mechanical locks—dowels, angled screws, overlapping wood shoulders, or side grooves—that carry stress even if glue weakens over decades."
+    },
+    {
+      "type": "text",
+      "heading": "Five everyday joints: butt, dowel, pocket-screw, lap, and dado",
+      "body": "A reinforced butt joint holds two square faces together with screws or brackets; it works quickly for painted shelving and boxes though visible screw heads may show unless plugged. A dowel joint hides fluted hardwood pegs inside matching drilled holes between two boards, aligning corners neatly and resisting sideways shear without external metal.\n\nA pocket-screw joint drives angled screws out of a sloped hidden pocket cut on the back face into the adjacent board—fast for cabinet face frames and indoor repairs, though alignment shifts easily if parts are not clamped tight first. A half-lap joint removes matching thickness from both crossing pieces so they nest flush with generous flat face-to-face glue contact. Finally, a housing dado joint cuts a shallow flat trench across a cabinet side wall so a shelf rests physically on solid timber rather than dangling from screws alone."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting joints inside real furniture before disassembly",
+      "body": "Before pulling a loose joint apart, examine visible clues carefully. Small flat plastic caps or visible countersunk plugs signal screwed butt joints or pocket screws hidden behind drawer frames. Clean tight seams with zero visible metal often hide dowels or traditional mortise-and-tenon legs—wiggle gently to feel whether pegs sit loose inside. On bookcases and kitchen carcasses, look along the shelf ends for a recessed channel gripping the board thickness cleanly: that is a housing dado supporting the load downward.\n\nIn knockdown flat-pack furniture, cam-lock discs turn to grab threaded metal pins; twisting them blindly with force strips particleboard instantly instead of repairing the corner."
+    },
+    {
+      "type": "warning",
+      "body": "Never pry glued wooden joints violently apart with a steel crowbar or chisel edge—forcing bonded fibres rips whole chunks off solid legs and destroys alignment. Warm stubborn failed hide glue gently only if experienced, or consult a furniture repairer before forcing antique or heirloom frames."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Pair butt joints with dowels, angled pocket screws, or metal brackets instead of glue alone.",
+        "Support heavy bookcase shelves physically inside housing dados or solid side cleats.",
+        "Clamp faces flush before driving pocket screws so mating edges do not shift sideways.",
+        "Identify cam locks, dowels, or screws before loosening any flat-pack furniture corner."
+      ],
+      "bad": [
+        "Expecting plain unreinforced end-grain glue to carry a dining chair seat rail safely.",
+        "Turning flat-pack cam locks backwards past their stop until the housing shatters inside.",
+        "Prying a partially stuck wooden dowel joint open sideways with a sharp screwdriver tip.",
+        "Hanging wide bookcases on light unreinforced glued corners carrying heavy stacked volumes."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Identifying an unknown joint before repairing it",
+      "items": [
+        "Inspect the hidden underside or inside corner for metal cam locks, angled pocket slots, or wood screw plugs.",
+        "Check whether the horizontal shelf or rail overlaps flush (lap), rests in a trench (dado), or meets flat (butt).",
+        "Gently flex the joint by hand to observe whether looseness sits in metal fasteners or inside a sliding wooden socket.",
+        "Plan whether to retighten matching hardware, re-glue bare clean wood, or ask a repairer to rebuild broken sockets."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Clear overhead close-up of four clean pale pine wood joint sample pairs neatly spaced on a light bench: a simple butt joint with fluted dowels beside it, a half-lap joint, a shallow dado shelf trench, and a sloped pocket-screw hole, bright daylight.",
+            "alt": "Sample wood joints comparing dowel, half-lap, housing dado, and pocket-screw shapes."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Comparing joint strength paths under load",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "butt", "label": "Plain butt: weak end-grain glue", "kind": "source" },
+          { "id": "dowel", "label": "Dowel or pocket: mechanical lock", "kind": "part" },
+          { "id": "lap", "label": "Half-lap: broad face glue area", "kind": "control" },
+          { "id": "dado", "label": "Dado trench: physical shelf ledge", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "butt", "to": "dowel", "kind": "mechanical" },
+          { "from": "dowel", "to": "lap", "kind": "mechanical" },
+          { "from": "lap", "to": "dado", "kind": "mechanical" }
+        ],
+        "notes": {
+          "lap": "Face-to-face wood contact makes glue far stronger than end grain.",
+          "dado": "Supports shelf weight down onto timber shoulders directly."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "A housing dado shelf trench carrying weight directly",
+      "picture": {
+        "brief": "Close angled view inside the unfinished side corner of a plywood bookcase showing a horizontal shelf board seated snugly inside a clean shallow rectangular groove cut across the vertical side wall, soft even daylight.",
+        "alt": "Bookcase shelf resting securely inside a shallow dado groove cut across a side panel."
+      },
+      "caption": "A housing dado rests downward shelf weight on solid timber instead of relying solely on screws."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Butt joint",
+          "original": "Plain butt joint",
+          "meaning": "Two boards meeting squarely end-to-face; simple to fit yet weak unless reinforced with screws, dowels, or brackets."
+        },
+        {
+          "term": "Pocket-screw joint",
+          "original": "Pocket-hole joinery",
+          "meaning": "Joining boards with screws driven cleanly through an angled recessed pocket hidden on the concealed rear face."
+        },
+        {
+          "term": "Half-lap joint",
+          "original": "Half-lap joint",
+          "meaning": "Two overlapping boards each notched halfway through so faces sit flush with large strong face-to-face glue contact."
+        },
+        {
+          "term": "Dado / housing joint",
+          "original": "Housing dado groove",
+          "meaning": "A shallow trench across a cabinet side wall that catches and physically supports a shelf board from underneath."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Plain end-grain butt joints snap easily with glue alone; reinforce mechanically or expand long-grain contact area.",
+    "Dowels hide alignment pegs cleanly, pocket screws fasten rear faces fast, and half-laps add generous face glue area.",
+    "Housing dados physically carry downward shelf weight inside a wooden ledge instead of hanging on screws alone.",
+    "Identify hidden cam locks, pocket screws, or wooden tenons carefully before forcing any loose corner apart."
+  ],
+  "exercise": {
+    "title": "Spot three joint types on household furniture",
+    "steps": [
+      "Examine three everyday pieces at home such as a bookshelf, a dining chair, and a small flat-pack nightstand or kitchen frame.",
+      "Look underneath corners, inside drawer boxes, and along shelf ends to classify each visible corner as butt, dowel, pocket-screw, lap, dado, or cam-lock.",
+      "Sketch one corner briefly showing which piece carries downward weight and whether glue, screws, or metal brackets reinforce it.",
+      "Note whether any loose seam relies solely on end-grain contact that would explain early failure."
+    ],
+    "doneWhen": "You have identified at least three distinct joint types around your home with simple notes on how each carries load.",
+    "safety": [
+      "Observe finished furniture gently by sight without prying caps, loosening load-bearing frames, or turning stuck cam locks.",
+      "Keep fingers out of pinching shelf gaps when peering under cabinets.",
+      "Support loose shelves carefully if shifting items to view side walls."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a plain unreinforced butt joint glued only end-grain-to-face snap so easily under light stress?",
+      "options": [
+        "Not enough glue was used; a thicker layer would hold it fine",
+        "Porous end grain drinks glue away, leaving weak fibre contact",
+        "Glue needs screws to dry, so a joint without screws stays soft",
+        "Wood glue only works on softwood, and furniture is mostly hardwood"
+      ],
+      "answer": 1,
+      "explanation": "Open end grain absorbs adhesive deeply like a sponge, starving the seam unless reinforced mechanically or reshaped for face contact."
+    },
+    {
+      "id": "q2",
+      "question": "Which joint cuts a shallow trench across a bookcase side wall so a shelf rests physically on solid timber?",
+      "options": [
+        "A half-lap joint notched halfway into both the shelf and the side",
+        "A pocket-screw joint driven up from under the shelf into the side",
+        "A dowel joint with pegs glued into holes in the shelf end",
+        "A housing dado groove machined straight across the side panel"
+      ],
+      "answer": 3,
+      "explanation": "A housing dado carries downward shelf weight directly onto the timber shoulder of the vertical cabinet side."
+    },
+    {
+      "id": "q3",
+      "question": "What makes a half-lap joint significantly stronger under glue than a plain end-grain butt joint?",
+      "options": [
+        "Broad face-to-face long grain creates generous strong glue area",
+        "The notches trap extra glue in pockets that harden like a plug",
+        "Removing half the thickness makes the wood lighter and less stressed",
+        "The notches let the screws go in deeper than in a butt joint"
+      ],
+      "answer": 0,
+      "explanation": "Overlapping half-thickness notches let wide flat long-grain faces bond cleanly together under even clamp pressure."
+    },
+    {
+      "id": "q4",
+      "question": "What happens easily if you drive a pocket screw while the two clamped boards are left slightly loose?",
+      "options": [
+        "Nothing; the angled screw pulls the boards flush by itself",
+        "The screw cannot bite, so it spins without pulling anything",
+        "The angled screw pulls one board slightly sideways out of flush",
+        "The glue squeezes out and the joint ends up too tight to align"
+      ],
+      "answer": 2,
+      "explanation": "Because pocket screws enter at a steep angle, parts shift sideways immediately unless clamped flush first."
+    },
+    {
+      "id": "q5",
+      "question": "You inspect a flat-pack wooden cabinet corner and notice a round slotted metal disc inside the side panel. What is it?",
+      "options": [
+        "A screw cover cap that pops off to reach a normal wood screw",
+        "A knockdown cam-lock fastener that locks onto a metal pin",
+        "A shelf-pin socket that holds a removable shelf support",
+        "A hinge cup for a concealed hinge on the cabinet door"
+      ],
+      "answer": 1,
+      "explanation": "Cam-lock discs rotate slightly to pull a mating threaded stud tight; forcing them past their stop cracks weak particleboard."
+    }
+  ]
+}

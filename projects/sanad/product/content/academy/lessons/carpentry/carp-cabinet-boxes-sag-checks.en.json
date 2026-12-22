@@ -1,0 +1,202 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you learned to identify wall types and shelf supports, and to test boards and boxes for bow, twist, and diagonal squareness. Checking the structure first prevents blaming hinges for warped or racked panels.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A cabinet box—often called the carcass—looks plain from the front, yet it behaves like a rigid tower holding heavy plates, books, and moving doors. When its thin rear panel loosens, moisture swells a base edge near the sink, or wide shelves droop under stacked weight, every door and drawer front drifts out of line. Inspecting the box calmly saves endless wasted hinge tweaks.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why thin back panels stop cabinets from leaning sideways",
+      "body": "Without a back panel, four wooden sides nailed at the corners fold sideways almost like a cardboard shoebox with its lid removed. That thin hardboard or plywood back panel fastened tightly all around the rear perimeter acts like a diagonal brace across the entire rectangle, locking opposite corners square against everyday leaning forces.\n\nWhen flat-pack back nails pull loose or a homeowner removes the back panel behind a kitchen sink to reach a pipe, the cabinet carcass quietly racks into a slight diamond. Doors suddenly rub diagonally at one corner even when hinges sit brand new and tight."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting shelf sag, swollen edges, and overloaded spans",
+      "body": "Lay a straightedge across the front edge of a loaded bookcase or cupboard shelf and look for a dipping belly in the middle. Thin particleboard spans sag permanently over time under heavy books or dense dishes—flipping a bowed shelf upside down temporarily rarely cures permanent creep. Adding a front solid-wood edge lip, shortening span width with a central divider, or stepping up to thicker plywood dramatically raises stiffness.\n\nUnder kitchen and bathroom sinks, inspect bottom corners closely for dark wavy swelling, crumbling chipboard flakes, or peeling foil edging. Water leaks creep straight into unsealed particleboard, stripping fastener strength inside cabinet walls far faster than ordinary wear."
+    },
+    {
+      "type": "text",
+      "heading": "Checking carcass plumb and level before touching door hardware",
+      "body": "Always confirm a standing cabinet sits level side-to-side, flat front-to-back, and upright (plumb) along its vertical sides using a long spirit level. Floors often slope gently toward drains or walls, twisting freestanding wardrobes subtly so doors swing shut awkwardly by themselves.\n\nShim gently beneath low cabinet feet or threaded adjustable legs rather than twisting door hinges to mask a leaning frame. Once the box stands dead level, plumb, and square across both diagonals, door and drawer alignment suddenly takes just minutes."
+    },
+    {
+      "type": "warning",
+      "body": "Tall freestanding bookcases and wardrobes can tip forward and crush someone—especially children—when loaded or when upper doors open together. Always secure tall cabinets safely into solid wall studs or masonry anchors using proper anti-tip straps, and call a qualified installer if wall-hung kitchen cabinets pull free from the wall."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keep rear back panels fastened snugly around all four perimeter edges to stop sideways racking.",
+        "Check level, plumb, and opposite diagonals on the carcass before adjusting a single hinge.",
+        "Anchor tall freestanding bookcases and wardrobes securely to the wall with anti-tip straps.",
+        "Investigate swollen sink-cabinet edges right away and stop plumbing leaks before replacing wood."
+      ],
+      "bad": [
+        "Cutting out the entire cabinet back panel behind a cupboard without adding corner bracing.",
+        "Packing heavy ceramic stacks onto wide unsupported particleboard spans that visibly dip.",
+        "Turning door hinge screws endlessly to hide a wardrobe sitting on a sloping floor corner.",
+        "Painting over dark crumbling wet chipboard beneath a leaking kitchen trap to hide decay."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Evaluating a cabinet box before aligning its doors",
+      "items": [
+        "Clear fragile items from sagging shelves and confirm the rear back panel sits firmly nailed or screwed along every edge.",
+        "Check both horizontal level across the base and vertical plumb along the hinge side wall with a spirit level.",
+        "Compare both front corner-to-corner diagonals to rule out subtle diamond-shaped racking.",
+        "Scan bottom edges near kitchens or baths for swollen foil, flaking chipboard, or persistent damp stains."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of an open pale wooden cupboard carcass showing a long metal spirit level held vertically against the clean inner side wall to verify plumb, flat shelves inside, and crisp square rear panel edges in bright daylight.",
+            "alt": "Spirit level held vertically inside an open cabinet frame to verify plumb alignment."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How a fastened back panel locks a cabinet square",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "assembly",
+          "axis": "horizontal",
+          "parts": [
+            { "id": "sides_ok", "label": "Square box sides and base", "shape": "box" },
+            { "id": "back_ok", "label": "Full nailed rear panel brace", "shape": "plate" }
+          ]
+        },
+        "wrong": {
+          "type": "assembly",
+          "axis": "horizontal",
+          "parts": [
+            { "id": "sides_bad", "label": "Missing rear bracing panel", "shape": "box" },
+            { "id": "rack_bad", "label": "Frame leans into a diamond", "shape": "seal" }
+          ]
+        },
+        "reason": "The rear sheet resists diagonal shift so doors stay square and reveal gaps stay even."
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Spotting shelf sag and moisture swelling",
+      "picture": {
+        "brief": "Close low-angle view inside an open white laminated kitchen sink cabinet showing the bottom corner edge noticeably swollen and puffed up with peeling plastic trim beside a dry pipe area, clear natural indoor light.",
+        "alt": "Swollen laminated cabinet bottom corner showing moisture damage and peeling edge strip."
+      },
+      "caption": "Moisture-swollen particleboard loses screw grip rapidly and calls for drying and proper repair."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Carcass",
+          "original": "Cabinet carcass / box",
+          "meaning": "The main structural shell of a cabinet—sides, top, bottom, and back panel—excluding doors, drawers, and trim."
+        },
+        {
+          "term": "Plumb",
+          "original": "Plumb (true vertical)",
+          "meaning": "Standing straight vertically at a right angle to a level floor, verified with a spirit level or plumb line."
+        },
+        {
+          "term": "Shelf creep / sag",
+          "original": "Long-term shelf sag",
+          "meaning": "Permanent downward bending caused when wide, thin, or moisture-weakened shelves carry heavy loads for months."
+        },
+        {
+          "term": "Anti-tip strap",
+          "original": "Wall anti-tip restraint",
+          "meaning": "A metal bracket or heavy strap anchoring tall furniture into a wall so it cannot fall forward."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A cabinet's thin rear panel acts as the structural brace stopping the whole box from leaning sideways.",
+    "Check horizontal level, vertical plumb, and front diagonals before adjusting any hinge screw.",
+    "Prevent permanent shelf sag by shortening spans, adding front stiffening lips, or using thicker stiffer panels.",
+    "Anchor tall freestanding cabinets to walls and treat moisture-swollen sink bottoms as plumbing-plus-timber issues."
+  ],
+  "exercise": {
+    "title": "Inspect a household bookcase or kitchen cabinet box",
+    "steps": [
+      "Pick one open bookcase, wardrobe, or accessible floor cabinet in your home.",
+      "Look at the rear panel edges to verify whether nails, screws, or grooves hold the back tight with zero gaps.",
+      "Hold a straightedge or spirit level along the front lip of the most heavily loaded shelf to check for downward sag.",
+      "Inspect whether tall units are secured to the wall with anti-tip straps and look for any moisture swelling near kitchens or baths."
+    ],
+    "doneWhen": "You have logged rear-panel stability, shelf straightness, plumb/level notes, and anti-tip safety status for one unit.",
+    "safety": [
+      "Unload heavy items slowly before peering inside sagging shelves or testing slight frame lean.",
+      "Keep children away from tall unanchored cabinets during inspection.",
+      "Do not loosen wall-hung kitchen cabinet brackets or plumbing traps."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does removing the thin rear panel of a wardrobe make its doors suddenly rub unevenly?",
+      "options": [
+        "Without the back, the hinges carry more weight and work loose",
+        "The thin back panel acts as the brace stopping sideways racking",
+        "The shelves now sag, and their weight pulls the doors downward",
+        "Removing the back lets the side panels swell with room humidity"
+      ],
+      "answer": 1,
+      "explanation": "Fastened around all four edges, the back sheet locks diagonals square so the carcass cannot fold into a diamond."
+    },
+    {
+      "id": "q2",
+      "question": "Before adjusting concealed door hinges on a leaning freestanding cabinet, what should you fix first?",
+      "options": [
+        "Level and plumb the cabinet box with shims or adjustable feet",
+        "Turn each hinge's height screw until the doors line up again",
+        "Plane the edge of whichever door rubs until it clears the frame",
+        "Swap the hinges for heavier ones that can hold the doors straight"
+      ],
+      "answer": 0,
+      "explanation": "Twist in the cabinet carcass throws every door off line; levelling and squaring the box solves the root cause first."
+    },
+    {
+      "id": "q3",
+      "question": "Which step best prevents a wide heavily loaded bookshelf from sagging permanently over time?",
+      "options": [
+        "Flip the shelf upside down every few months to straighten it",
+        "Push the shelf pins in harder so the ends grip more tightly",
+        "Seal the shelf with varnish so it becomes stiffer and harder",
+        "Shortening the span with a divider or adding a stiff front edge"
+      ],
+      "answer": 3,
+      "explanation": "Reducing span length or reinforcing the front edge raises bending stiffness dramatically against permanent creep."
+    },
+    {
+      "id": "q4",
+      "question": "What does dark puffed-up particleboard with peeling edge trim beneath a kitchen sink signal?",
+      "options": [
+        "Normal ageing of the laminate that only needs new edge tape",
+        "Heat from the hot-water pipe has dried and puffed the board",
+        "Moisture damage weakening the board structure and screw grip",
+        "The cabinet was overloaded and the base is crushing under weight"
+      ],
+      "answer": 2,
+      "explanation": "Water swells resin-bound chips apart permanently; fix the leak first and assess replacement or reinforcement."
+    },
+    {
+      "id": "q5",
+      "question": "Why should tall freestanding bookcases and wardrobes always carry wall anti-tip straps?",
+      "options": [
+        "Only to stop the unit sliding on smooth floors when pushed",
+        "To stop tall units tipping forward dangerously if pulled or climbed",
+        "Only needed for units on carpet; on hard floors they stay put",
+        "To keep the doors from swinging open when the floor is uneven"
+      ],
+      "answer": 1,
+      "explanation": "Open doors or shifting weight move the centre of gravity forward, letting tall unanchored units topple quickly."
+    }
+  ]
+}

@@ -4200,6 +4200,806 @@
           "ملاحظة الشهر القادم مبنية على ما تُظهره الورقة."
         ]
       }
+    },
+    {
+      "id": "carp-l1-safety-and-wood-ppe-zone-record",
+      "field": "carpentry",
+      "level": 1,
+      "moduleSlug": "carp-l1-safety-and-wood",
+      "title": {
+        "en": "Photograph your safe work spot and protective gear",
+        "ar": "صوّر مكان العمل الآمن ومعدات الوقاية الخاصة بك"
+      },
+      "description": {
+        "en": "I want to prepare a safe area for simple home woodworking before starting. I will photograph my planned table space, airflow, floor clearance, and the safety gear I have ready, and write notes on anything still missing.",
+        "ar": "أريد تجهيز مكان آمن لأعمال النجارة المنزلية البسيطة قبل البدء. سأصوّر مساحة الطاولة المخططة والتهوية وخلو الأرضية ومعدات الوقاية الجاهزة، وأكتب ملاحظات عن أي عنصر لا يزال ناقصًا."
+      },
+      "instructions": {
+        "en": [
+          "Stand back and photograph the full table area showing lighting direction, nearby windows, and the clear floor around your standing spot.",
+          "Place any safety glasses, dust respirator, earmuffs, and work gloves together on the dry table and take one clear photo.",
+          "Write brief notes naming trip hazards to keep away, how dust stays out of living rooms, and which safety item is still missing."
+        ],
+        "ar": [
+          "قف بعيدًا وصوّر مساحة الطاولة كاملة لإظهار اتجاه الإضاءة والنوافذ القريبة وخلو الأرضية حول موضع وقوفك.",
+          "ضع نظارات السلامة وكمامة الغبار وواقيات الأذن وقفازات العمل معًا فوق الطاولة الجافة والتقط صورة واضحة.",
+          "اكتب ملاحظات موجزة تذكر أي عوائق تعثر يجب إبعادها وكيفية إبقاء الغبار بعيدًا عن غرف المعيشة وأي معدة سلامة ناقصة."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A wide photo of the planned work spot, floor, and lighting",
+          "A clear photo of available protective gear laid on the dry table"
+        ],
+        "ar": [
+          "صورة واسعة لمكان العمل المخطط والأرضية والإضاءة",
+          "صورة واضحة لمعدات الوقاية المتوفرة فوق الطاولة الجافة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The work spot photo shows lighting, floor footing, and airflow context.",
+          "Available eye, lung, ear, or hand protection items are visible in the photo.",
+          "The notes clearly list missing gear or floor hazards to address first.",
+          "The record focuses strictly on observation and planning."
+        ],
+        "ar": [
+          "تُظهر صورة مكان العمل الإضاءة والأرضية وسياق التهوية.",
+          "تظهر في الصورة معدات حماية العين أو التنفس أو السمع أو اليدين المتوفرة.",
+          "تسرد الملاحظات بوضوح أي معدات ناقصة أو عوائق أرضية يلزم ترتيبها أولًا.",
+          "يركّز السجل حصرًا على الملاحظة والتخطيط."
+        ]
+      }
+    },
+    {
+      "id": "carp-l1-safety-and-wood-board-grain-log",
+      "field": "carpentry",
+      "level": 1,
+      "moduleSlug": "carp-l1-safety-and-wood",
+      "title": {
+        "en": "Classify three wooden items and map grain direction",
+        "ar": "صنّف ثلاث قطع خشبية وحدد اتجاه الألياف"
+      },
+      "description": {
+        "en": "I want to tell solid timber apart from manufactured panels around my home. I will inspect unfinished edges on three existing household items, photograph each edge, and record material type and grain direction safely.",
+        "ar": "أريد التمييز بين الخشب الصلب والألواح المصنّعة في بيتي. سأفحص الحواف غير المطلية لثلاث قطع منزلية قائمة، وأصوّر كل حافة، وأسجّل نوع المادة واتجاه الألياف بأمان."
+      },
+      "instructions": {
+        "en": [
+          "Select three existing household pieces such as a cupboard door, a drawer side, and a solid wooden table leg or shelf edge.",
+          "Photograph an unfinished edge or underside area of each item in bright daylight where layers, chips, or wood rings show clearly.",
+          "Write a short card for each photo naming the material type, visible grain direction, and any nearby moisture risk."
+        ],
+        "ar": [
+          "اختر ثلاث قطع منزلية قائمة مثل باب خزانة وجانب درج ورجل طاولة خشبية أو حافة رف.",
+          "صوّر حافة غير مطلية أو جانبًا سفليًا لكل قطعة في ضوء النهار حيث تظهر الطبقات أو النشارة أو الحلقات بوضوح.",
+          "اكتب بطاقة قصيرة لكل صورة تذكر نوع المادة واتجاه الألياف الظاهر وأي خطر رطوبة قريب."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "Close photos of unfinished edges on all three chosen items",
+          "A photo of the short material and moisture note cards"
+        ],
+        "ar": [
+          "صور قريبة لحواف غير مطلية للقطع الثلاث المختارة",
+          "صورة لبطاقات الملاحظات القصيرة للمادة والرطوبة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Three distinct wooden items are photographed at an exposed edge or underside.",
+          "Each material label matches the core visible in the close photo.",
+          "Grain direction is described clearly on any solid wood item.",
+          "The written notes mention local moisture, sunlight, or everyday wear exposure."
+        ],
+        "ar": [
+          "صُوّرت ثلاث قطع خشبية مختلفة عند حافة مكشوفة أو جانب سفلي.",
+          "يطابق اسم كل مادة البنية الظاهرة في الصورة القريبة.",
+          "وُصف اتجاه الألياف بوضوح في أي قطعة من الخشب الصلب.",
+          "تذكر الملاحظات المكتوبة تعرض كل قطعة للرطوبة أو الشمس أو الاستخدام اليومي."
+        ]
+      }
+    },
+    {
+      "id": "carp-l1-hand-tools-fasteners-tool-audit",
+      "field": "carpentry",
+      "level": 1,
+      "moduleSlug": "carp-l1-hand-tools-fasteners",
+      "title": {
+        "en": "Photograph and catalogue home woodworking hand tools",
+        "ar": "صوّر وصنّف أدوات النجارة اليدوية في منزلك"
+      },
+      "description": {
+        "en": "I want to know what woodworking hand tools I already own and whether they are stored safely. I will lay them out neatly with blade guards on, photograph the group, and record each tool's job and condition.",
+        "ar": "أريد معرفة أدوات النجارة اليدوية التي أملكها بالفعل وهل تُخزَّن بأمان. سأرتبها بنظام مع إبقاء أغطية الشفرات مثبّتة، وأصوّر المجموعة، وأسجّل وظيفة كل أداة وحالتها."
+      },
+      "instructions": {
+        "en": [
+          "Place any hand tools you own—such as a tape measure, square, clamp, mallet, or guarded hand saw—flat on a dry table.",
+          "Photograph the whole layout plus a close photo of handle condition and protective covers without touching sharp teeth.",
+          "Write each tool's name, main job, visible wear or rust spots, and where it belongs in safe dry storage."
+        ],
+        "ar": [
+          "ضع الأدوات اليدوية المتوفرة لديك مثل شريط القياس وميزان الزاوية والمشبك والمطرقة والمنشار المغطى مسطحة على طاولة جافة.",
+          "صوّر المجموعة كاملة مع صورة قريبة لحالة المقابض والأغطية الواقية دون لمس الأسنان الحادة.",
+          "اكتب اسم كل أداة ووظيفتها الأساسية وأي آثار تآكل أو صدأ وموضع تخزينها الجاف الآمن."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "An overhead photo of all laid-out hand tools together",
+          "A close photo showing handles and blade covers clearly"
+        ],
+        "ar": [
+          "صورة علوية لجميع الأدوات اليدوية مرتبة معًا",
+          "صورة قريبة تُظهر المقابض وأغطية الشفرات بوضوح"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Every tool is shown flat and unobstructed with sharp parts covered or turned safely.",
+          "The written list correctly matches each visible tool to its woodworking job.",
+          "Handle tightness, rust, or missing guards are noted honestly.",
+          "A dry, child-safe storage location is stated for the tools."
+        ],
+        "ar": [
+          "تظهر كل أداة مسطحة وواضحة مع تغطية الأجزاء الحادة أو توجيهها بأمان.",
+          "تطابق القائمة المكتوبة كل أداة ظاهرة مع وظيفتها الصحيحة.",
+          "ذُكرت حالة ثبات المقابض والصدأ والأغطية الناقصة بصدق.",
+          "حُدّد مكان تخزين جاف وآمن بعيدًا عن الأطفال للأدوات."
+        ]
+      }
+    },
+    {
+      "id": "carp-l1-hand-tools-fasteners-fixing-chart",
+      "field": "carpentry",
+      "level": 1,
+      "moduleSlug": "carp-l1-hand-tools-fasteners",
+      "title": {
+        "en": "Sort and label household screws, anchors, and wood glue",
+        "ar": "افرز وسمِّ البراغي ومثبتات الجدران وغراء الخشب المنزلي"
+      },
+      "description": {
+        "en": "I want to avoid mixing up indoor and outdoor fasteners or wrong wall plugs. I will photograph sealed glue bottles and small fastener samples beside handwritten notes naming the material each suits.",
+        "ar": "أريد تجنّب الخلط بين المثبتات الداخلية والخارجية أو خوابير الجدران غير المناسبة. سأصوّر عبوات الغراء المغلقة وعينات صغيرة من المثبتات بجانب ملاحظات مكتوبة تحدد المادة التي تناسب كلًا منها."
+      },
+      "instructions": {
+        "en": [
+          "Collect a few existing screws, wall plugs, and sealed wood glue bottles from your toolbox onto a plain dry mat.",
+          "Photograph screw heads and threads close up alongside any intact packaging showing indoor or outdoor suitability.",
+          "Write beside each sample whether it suits dry indoor wood, solid masonry, hollow drywall, or outdoor weather."
+        ],
+        "ar": [
+          "اجمع عددًا قليلًا من البراغي وخوابير الجدران وعبوات الغراء المغلقة من صندوق عدتك فوق مفرش جاف سادة.",
+          "صوّر رؤوس البراغي وأسنانها عن قرب مع أي عبوات سليمة توضح الاستخدام الداخلي أو الخارجي.",
+          "اكتب بجانب كل عينة إن كانت تناسب الخشب الداخلي الجاف أم الطوب الصلب أم الجبس المجوف أم الخارج."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "Close photos of fastener drive heads, thread shapes, and wall plugs",
+          "A photo showing sealed adhesive containers with visible rating notes"
+        ],
+        "ar": [
+          "صور قريبة لرؤوس البراغي وأشكال الأسنان وخوابير الجدران",
+          "صورة لعلب أو عبوات الغراء المغلقة مع ملاحظات التصنيف الظاهرة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Screw drive shapes and thread profiles are sharp enough to verify in the photo.",
+          "Each fastener and plug is matched accurately to wood, masonry, cavity wall, or outdoor use.",
+          "Adhesive containers remain sealed and are classified correctly by moisture exposure.",
+          "The notes mention checking for hidden cables or pipes before drilling any wall."
+        ],
+        "ar": [
+          "أشكال رؤوس البراغي وأسنانها واضحة بما يكفي للتحقق منها في الصورة.",
+          "كل برغي وخابور مربوط بدقة بالخشب أو الطوب أو الجدار المجوف أو الخارج.",
+          "بقيت عبوات الغراء مغلقة وصُنّفت بدقة حسب تحملها للرطوبة.",
+          "تذكر الملاحظات التحقق من الكابلات والأنابيب المخفية قبل ثقب أي جدار."
+        ]
+      }
+    },
+    {
+      "id": "carp-l1-furniture-shelving-intro-chair-map",
+      "field": "carpentry",
+      "level": 1,
+      "moduleSlug": "carp-l1-furniture-shelving-intro",
+      "title": {
+        "en": "Map the frame and underside joints of a wooden chair",
+        "ar": "ارسم خريطة هيكل ووصلات أسفل كرسي خشبي"
+      },
+      "description": {
+        "en": "I want to learn to recognise aprons, stretchers, corner blocks, and looseness underneath everyday seating. I will photograph the side and underside of a light chair and record whether bolts, glue seams, and legs look sound.",
+        "ar": "أريد تعلّم تمييز العوارض والدعامات السفلية وكتل الزوايا والارتخاء أسفل الكراسي اليومية. سأصوّر جانب وأسفل كرسي خفيف وأسجّل مدى سلامة البراغي وفواصل الغراء والأرجل."
+      },
+      "instructions": {
+        "en": [
+          "Place a light wooden chair gently upside down on a clean rug or blanket with good daylight.",
+          "Take one wide photo showing legs, rails, and stretchers, plus one close photo of an inside corner block or glue joint.",
+          "Write down each named part visible in your photos and flag any loose hardware, dry glue flakes, or hairline cracks."
+        ],
+        "ar": [
+          "ضع كرسيًا خشبيًا خفيفًا مقلوبًا برفق فوق سجادة أو بطانية نظيفة في ضوء نهاري واضح.",
+          "التقط صورة واسعة تُظهر الأرجل والعوارض والدعامات، وصورة قريبة لكتلة زاوية داخلية أو وصلة غراء.",
+          "سجّل اسم كل جزء ظاهر في الصور وأشر لأي مثبت مرتخٍ أو فتات غراء جاف أو شقوق شعرية."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A full photo of the chair underside resting on a soft mat",
+          "A close photo of one inside corner joint or stretcher connection"
+        ],
+        "ar": [
+          "صورة كاملة لأسفل الكرسي فوق مفرش ناعم",
+          "صورة قريبة لإحدى وصلات الزوايا الداخلية أو اتصال الدعامة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The underside photos clearly show legs, rails, and at least one corner joint.",
+          "Written labels correctly identify legs, aprons, stretchers, or corner blocks.",
+          "The notes distinguish loose bolts from open glue seams or wood cracks.",
+          "The record states clearly whether the chair is safe to keep using."
+        ],
+        "ar": [
+          "تُظهر صور الأسفل الأرجل والعوارض ووصلة زاوية واحدة على الأقل بوضوح.",
+          "التسميات المكتوبة تحدد الأرجل والعوارض والدعامات أو كتل الزوايا بشكل صحيح.",
+          "تفرّق الملاحظات بين ارتخاء البراغي وفجوات الغراء وتشققات الخشب.",
+          "يوضح السجل بصراحة هل الكرسي آمن لمواصلة الاستخدام أم لا."
+        ]
+      }
+    },
+    {
+      "id": "carp-l1-furniture-shelving-intro-door-wall-record",
+      "field": "carpentry",
+      "level": 1,
+      "moduleSlug": "carp-l1-furniture-shelving-intro",
+      "title": {
+        "en": "Record the parts and margins of one interior door",
+        "ar": "سجّل أجزاء وفراغات باب داخلي واحد"
+      },
+      "description": {
+        "en": "I want to read door alignment clearly before ever thinking about adjustments. I will photograph a closed interior door, its latch meeting the strike plate, and write notes on reveal evenness and door core type.",
+        "ar": "أريد قراءة محاذاة الباب بوضوح قبل التفكير في أي تعديل. سأصوّر بابًا داخليًا مغلقًا وموضع التقاء اللسان بصفيحة القفل وأكتب ملاحظات حول تساوي الفراغات ونوع قلب الباب."
+      },
+      "instructions": {
+        "en": [
+          "Close an ordinary interior bedroom or hallway door gently and take one straight-on photo showing the frame, casing, and top and side margins.",
+          "Open the door partway and photograph the latch bolt beside its strike plate with fingers clear of the hinge gap.",
+          "Write notes naming the leaf, jambs, head, stop, casing, and baseboard, plus whether margins look even and whether the core sounds hollow or solid."
+        ],
+        "ar": [
+          "أغلق باب غرفة أو ممر داخلي عادي برفق والتقط صورة أمامية مستقيمة تُظهر الحلق والبرواز والفراغات العلوية والجانبية.",
+          "افتح الباب جزئيًا وصوّر لسان القفل بجانب صفيحة القفل مع إبعاد الأصابع عن فجوة المفصلات.",
+          "اكتب ملاحظات تسمّي الضلفة والقائمين والعتب والمصد والبرواز والنعل، وتوضح تساوي الفراغات وما إذا كان القلب مجوفًا أم ممتلئًا."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A straight-on photo of the closed interior door and surrounding trim",
+          "A close photo of the latch bolt aligned beside the strike plate"
+        ],
+        "ar": [
+          "صورة أمامية مستقيمة للباب الداخلي المغلق والبرواز المحيط",
+          "صورة قريبة للسان القفل بمحاذاة صفيحة القفل"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The closed-door photo reveals top and side margin gaps cleanly.",
+          "The latch and strike plate are clearly shown in the close photo.",
+          "All key door and trim names match the parts visible in the photos.",
+          "The notes report reveal evenness and core type accurately."
+        ],
+        "ar": [
+          "تكشف صورة الباب المغلق الفراغات العلوية والجانبية بوضوح.",
+          "يظهر اللسان وصفيحة القفل بوضوح في الصورة القريبة.",
+          "تطابق جميع أسماء أجزاء الباب والبرواز ما يظهر في الصور.",
+          "تذكر الملاحظات تساوي الفراغات ونوع قلب الباب بدقة."
+        ]
+      }
+    },
+    {
+      "id": "carp-l1-finishing-outdoor-intro-finish-label-log",
+      "field": "carpentry",
+      "level": 1,
+      "moduleSlug": "carp-l1-finishing-outdoor-intro",
+      "title": {
+        "en": "Compare sandpaper grades and sealed finish labels",
+        "ar": "قارن درجات ورق الصنفرة وملصقات مواد التشطيب المغلقة"
+      },
+      "description": {
+        "en": "I want to choose the right surface prep and coating before starting a project. I will photograph available sandpaper backs alongside sealed household wood finish tins and note their proper order and oily-rag safety rules.",
+        "ar": "أريد اختيار التجهيز والطلاء الصحيحين قبل بدء أي مشروع. سأصوّر ظهر أوراق الصنفرة المتوفرة بجانب عبوات تشطيب الخشب المغلقة وأدوّن ترتيبها الصحيح وقواعد سلامة الخرق الزيتية."
+      },
+      "instructions": {
+        "en": [
+          "Arrange any sandpaper sheets you have from coarsest to finest showing the backing marks facing the camera.",
+          "Place one or two sealed wood oil, stain, varnish, or paint tins beside them without opening any lid, and photograph their information side clearly.",
+          "Write brief notes ordering the sanding progression and listing indoor or outdoor rating, cleanup liquid, and safe oily-rag drying."
+        ],
+        "ar": [
+          "رتّب أوراق الصنفرة المتوفرة لديك من الأخشن إلى الأنعم بحيث تواجه علامات الظهر الكاميرا.",
+          "ضع عبوة أو عبوتين مغلقتين من زيت أو صبغة أو ورنيش أو دهان خشب بجانبها دون فتح الأغطية وصوّر جهة التعليمات بوضوح.",
+          "اكتب ملاحظات موجزة تحدد تسلسل الصنفرة والتصنيف الداخلي أو الخارجي وسائل التنظيف وتجفيف الخرق الزيتية بأمان."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo of sandpaper backing grades ordered coarse to fine",
+          "A readable photo of sealed finish tin label guidance"
+        ],
+        "ar": [
+          "صورة لدرجات ظهر ورق الصنفرة مرتبة من الخشن إلى الناعم",
+          "صورة واضحة لتعليمات ملصق عبوة التشطيب المغلقة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Sandpaper grades are arranged cleanly from coarse through medium to fine.",
+          "Finish tins remain sealed with legible base and exposure guidance in the photo.",
+          "The written notes classify each finish type accurately (oil, stain, varnish, or paint).",
+          "Oily-rag flat outdoor drying is stated clearly when oil-based products appear."
+        ],
+        "ar": [
+          "رتبت درجات ورق الصنفرة بنظام من الخشن إلى المتوسط فالناعم.",
+          "بقيت عبوات التشطيب مغلقة مع وضوح تعليمات الأساس والاستخدام في الصورة.",
+          "تصنّف الملاحظات المكتوبة كل منتج بدقة (زيت أم صبغة أم ورنيش أم دهان).",
+          "تُذكر قاعدة تجفيف الخرق الزيتية مسطحة بالخارج عند وجود منتجات زيتية."
+        ]
+      }
+    },
+    {
+      "id": "carp-l1-finishing-outdoor-intro-planter-moisture-check",
+      "field": "carpentry",
+      "level": 1,
+      "moduleSlug": "carp-l1-finishing-outdoor-intro",
+      "title": {
+        "en": "Inspect an outdoor wooden planter or bench for water risk",
+        "ar": "افحص حوض زراعة أو مقعدًا خشبيًا خارجيًا لمخاطر الرطوبة"
+      },
+      "description": {
+        "en": "I want to spot early weather and drainage hazards on outdoor wood. I will photograph the base contact, fasteners, and surface finish of an outdoor wooden item and record ways to keep it drier.",
+        "ar": "أريد رصد مخاطر الطقس والتصريف المبكرة في الخشب الخارجي. سأصوّر تلامس القاعدة والمثبتات وحالة سطح قطعة خشبية خارجية وأسجّل طرق إبقائها أكثر جفافًا."
+      },
+      "instructions": {
+        "en": [
+          "Find one wooden planter, balcony box, bench, or threshold outdoors in dry daylight.",
+          "Take one photo showing whether bottom timber sits lifted on raised feet or flush on tiles, and one close photo of visible screw heads or weathered grain.",
+          "Write notes covering drainage clearance, rust streaks, sun greying, and whether edible plants sit near unlabelled treated wood."
+        ],
+        "ar": [
+          "اختر حوض زراعة خشبيًا أو صندوق شرفة أو مقعدًا أو عتبة خارجية في ضوء نهار جاف.",
+          "التقط صورة توضح هل الخشب السفلي مرفوع بقواعد أم ملاصق للبلاط، وصورة قريبة لرؤوس البراغي الظاهرة أو الألياف المتأثرة بالطقس.",
+          "اكتب ملاحظات تغطي خلوص التصريف وآثار الصدأ واللون الرمادي وما إذا كانت النباتات الغذائية قرب خشب معالج مجهول."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A low photo showing bottom ground contact and drainage clearance",
+          "A close photo of fasteners and exposed weathered wood grain"
+        ],
+        "ar": [
+          "صورة منخفضة تُظهر تلامس القاعدة بالأرض وخلوص التصريف",
+          "صورة قريبة للمثبتات وألياف الخشب المكشوفة للطقس"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Ground contact or stand-off feet are clearly visible beneath the piece.",
+          "Fastener condition and surface weathering show cleanly in the close photo.",
+          "The written suggestions correctly address water traps, drainage, or rust prevention.",
+          "Edible-plant safety around treated timber is noted appropriately."
+        ],
+        "ar": [
+          "يظهر تلامس الأرض أو القواعد المرفوعة بوضوح أسفل القطعة.",
+          "تظهر حالة المثبتات وتأثر السطح بالطقس بوضوح في الصورة القريبة.",
+          "تعالج المقترحات المكتوبة بدقة مصائد الماء والتصريف ومنع الصدأ.",
+          "ذُكرت سلامة النباتات الغذائية قرب الخشب المعالج بشكل مناسب."
+        ]
+      }
+    },
+    {
+      "id": "carp-l2-layout-joinery-repair-warp-joint-log",
+      "field": "carpentry",
+      "level": 2,
+      "moduleSlug": "carp-l2-layout-joinery-repair",
+      "title": {
+        "en": "Check a board for cupping and identify two furniture joints",
+        "ar": "افحص لوحًا بحثًا عن الانحناء وحدد وصلتي أثاث"
+      },
+      "description": {
+        "en": "I want to spot wood distortion and recognise hidden joint types before planning repairs. I will photograph a straightedge resting across a wide wooden surface plus two different furniture corners, and record my observations.",
+        "ar": "أريد رصد تشوهات الخشب وتمييز أنواع الوصلات المخفية قبل تخطيط الإصلاح. سأصوّر مسطرة مستقيمة موضوعة عبر سطح خشبي عريض إضافة لزاويتي أثاث مختلفتين وأسجّل ملاحظاتي."
+      },
+      "instructions": {
+        "en": [
+          "Lay a straight rigid level or straightedge across a wide wooden shelf or tabletop face and photograph any light gap underneath.",
+          "Look under or inside two separate pieces of furniture to photograph two different visible joint styles (such as dowel, dado, butt with screws, or cam-lock).",
+          "Write notes stating whether the wide surface sits flat or cupped, naming both joint types, and explaining how each carries load."
+        ],
+        "ar": [
+          "ضع ميزان ماء أو مسطرة مستقيمة عبر عرض رف خشبي عريض أو سطح طاولة وصوّر أي فجوة ضوء أسفلها.",
+          "انظر أسفل أو داخل قطعتي أثاث مختلفتين لتصوير نوعين مختلفين من الوصلات الظاهرة (مثل خابور أو مجرى أو تناكب ببراغٍ أو كام لوك).",
+          "اكتب ملاحظات تبيّن استواء السطح أو انحناءه العرضي مع تسمية الوصلتين وشرح كيف تحمل كل منهما الوزن."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A low photo showing a straightedge resting across a wide wood panel",
+          "Close photos of two different visible furniture corner joints"
+        ],
+        "ar": [
+          "صورة منخفضة تُظهر مسطرة مستقيمة موضوعة عبر لوح خشبي عريض",
+          "صور قريبة لزاويتين مختلفتين من وصلات الأثاث الظاهرة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The straightedge sits flat across the grain with surface gap or flatness clearly visible.",
+          "Two distinct joint constructions appear clearly in the corner photos.",
+          "The written joint names match the evidence shown in the images.",
+          "Notes explain load transfer or weak end-grain limits accurately."
+        ],
+        "ar": [
+          "تستقر المسطرة المستقيمة عبر الألياف مع وضوح الفجوة أو الاستواء تمامًا.",
+          "يظهر نوعان مختلفان من الوصلات بوضوح في صورتي الزاويتين.",
+          "تطابق أسماء الوصلات المكتوبة الأدلة الظاهرة في الصور.",
+          "تشرح الملاحظات انتقال الحمل أو ضعف طرف الألياف بدقة."
+        ]
+      }
+    },
+    {
+      "id": "carp-l2-layout-joinery-repair-drawer-check",
+      "field": "carpentry",
+      "level": 2,
+      "moduleSlug": "carp-l2-layout-joinery-repair",
+      "title": {
+        "en": "Inspect an empty drawer track and bottom panel",
+        "ar": "افحص سكة درج فارغ ولوح قاعه"
+      },
+      "description": {
+        "en": "I want to diagnose drawer friction or sag calmly without forcing hardware. I will empty one light drawer, photograph its slide rail and underside bottom panel, and write a maintenance note matched to its track type.",
+        "ar": "أريد تشخيص احتكاك الدرج أو هبوطه بهدوء دون إجبار الإكسسوارات. سأفرغ درجًا خفيفًا وأصوّر سكة انزلاقه وأسفل لوح قاعه وأكتب ملاحظة صيانة تناسب نوع المجرى."
+      },
+      "instructions": {
+        "en": [
+          "Empty one light bedroom, desk, or kitchen drawer carefully and open it smoothly to photograph the side runner or metal slide rail.",
+          "If safely removable without force, set the drawer upside down on a soft mat and photograph the bottom panel seated in its grooves.",
+          "Write notes naming the track style (wood runner, roller, or ball-bearing), any dust or sag seen, and the right care step such as dry wax or checking stripped screws."
+        ],
+        "ar": [
+          "أفرغ درجًا خفيفًا من مكتب أو غرفة نوم أو مطبخ بعناية وافتحه بسلاسة لتصوير المجرى الجانبي أو السكة المعدنية.",
+          "إذا أمكن إخراجه بلطف دون إجبار، ضعه مقلوبًا فوق مفرش ناعم وصوّر استقرار لوح القاع داخل مجاريه.",
+          "اكتب ملاحظات تسمّي نوع السكة (خشبية أم عجلات أم كرات) وأي غبار أو هبوط والخطوة المناسبة كالشمع الجاف أو فحص البراغي."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A clear photo of the drawer runner or side metal slide",
+          "A photo of the empty drawer bottom panel and corner seating"
+        ],
+        "ar": [
+          "صورة واضحة لمجرى الدرج أو السكة المعدنية الجانبية",
+          "صورة لقاع الدرج الفارغ واستقرار زواياه داخل المجاري"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The runner or metal slide type is clearly identifiable from the photo.",
+          "Bottom panel flatness and groove seating show cleanly in the second photo.",
+          "Written notes accurately identify dust, sag, swelling, or screw wear.",
+          "Recommended care avoids wet oil on bare wood and avoids forcing tracks."
+        ],
+        "ar": [
+          "يمكن تمييز نوع المجرى أو السكة المعدنية بوضوح من الصورة.",
+          "يظهر استواء القاع ودخوله في المجاري بنظافة في الصورة الثانية.",
+          "تحدد الملاحظات الغبار أو الهبوط أو الانتفاخ أو تآكل البراغي بدقة.",
+          "تتجنب العناية المقترحة الزيت السائل على الخشب الخام أو إجبار السكك."
+        ]
+      }
+    },
+    {
+      "id": "carp-l2-cabinets-shelving-care-carcass-check",
+      "field": "carpentry",
+      "level": 2,
+      "moduleSlug": "carp-l2-cabinets-shelving-care",
+      "title": {
+        "en": "Check a cabinet carcass for sag, plumb, and wall safety",
+        "ar": "افحص هيكل خزانة بحثًا عن الهبوط والاستقامة وأمان الجدار"
+      },
+      "description": {
+        "en": "I want to evaluate whether a bookcase or floor cupboard stands sound before aligning doors. I will photograph its shelf edge, rear panel fastening, and vertical plumb check, and record any anti-tip or moisture findings.",
+        "ar": "أريد تقييم متانة خزانة كتب أو خزانة سفلية قبل ضبط الأبواب. سأصوّر حافة الرف وتثبيت اللوح الخلفي وفحص الاستقامة الرأسية وأدوّن أي ملاحظات حول منع الانقلاب أو الرطوبة."
+      },
+      "instructions": {
+        "en": [
+          "Clear breakables from one loaded shelf and place a straightedge or spirit level along its front edge to photograph any sag.",
+          "Hold the level vertically against one accessible side wall and take a second photo alongside a glance at rear-panel edges and any anti-tip strap.",
+          "Record shelf flatness, back-panel firmness, moisture signs near sinks, and whether tall units are secured to the wall."
+        ],
+        "ar": [
+          "أبعد الأغراض القابلة للكسر عن أحد الأرفف المحمّلة وضع مسطرة مستقيمة أو ميزان ماء على حافته الأمامية لتصوير أي هبوط.",
+          "ضع ميزان الماء رأسيًا على أحد الجوانب المتاحة والتقط صورة ثانية مع معاينة حواف اللوح الخلفي وحزام منع الانقلاب.",
+          "سجّل استواء الرف وثبات اللوح الخلفي وعلامات الرطوبة قرب المغاسل وهل الوحدات الطويلة مثبتة بالجدار."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A photo checking shelf sag with a straightedge or level",
+          "A photo showing vertical plumb alignment on the cabinet side wall"
+        ],
+        "ar": [
+          "صورة لفحص هبوط الرف بمسطرة مستقيمة أو ميزان ماء",
+          "صورة تُظهر فحص الاستقامة الرأسية على جدار جانب الخزانة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Shelf straightness or sagging gap is clearly legible beside the level.",
+          "The side-wall plumb check appears straight and unobstructed.",
+          "Written notes cover rear-panel bracing and any moisture swelling accurately.",
+          "Anti-tip wall securing is assessed honestly for tall furniture."
+        ],
+        "ar": [
+          "استقامة الرف أو فجوة الهبوط واضحة تمامًا بجانب ميزان الماء.",
+          "يظهر فحص الاستقامة الرأسية على الجانب بوضوح ودون عوائق.",
+          "تغطي الملاحظات تثبيت اللوح الخلفي وأي تورم رطوبة بدقة.",
+          "يقيَّم وجود تثبيت مانع للانقلاب بصدق للأثاث الطويل."
+        ]
+      }
+    },
+    {
+      "id": "carp-l2-cabinets-shelving-care-cup-hinge-map",
+      "field": "carpentry",
+      "level": 2,
+      "moduleSlug": "carp-l2-cabinets-shelving-care",
+      "title": {
+        "en": "Map the three adjusters on a concealed cabinet hinge",
+        "ar": "حدّد براغي الضبط الثلاثة في مفصلة خزانة مخفية"
+      },
+      "description": {
+        "en": "I want to identify each adjustment screw on a European cup hinge confidently before tuning uneven cabinet doors. I will photograph the closed door gaps and an open cup hinge close up, and label side, height, and depth screws.",
+        "ar": "أريد معرفة وظيفة كل برغي ضبط في مفصلة الكوب الأوروبية بثقة قبل تعديل أبواب الخزائن غير المتساوية. سأصوّر فواصل الباب المغلق ومفصلة مفتوحة عن قرب وأسمّي براغي الجانبي والارتفاع والعمق."
+      },
+      "instructions": {
+        "en": [
+          "Close one paired kitchen or bedroom cupboard door and photograph the vertical centre gap and top door alignment straight on.",
+          "Open the door fully and take a sharp close-up of one concealed cup hinge showing the door cup, arm, and wall mounting plate.",
+          "Write brief notes matching each visible screw to side-to-side, height, or depth adjustment and note which small tweak would even the closed gap."
+        ],
+        "ar": [
+          "أغلق بابَي خزانة مطبخ أو غرفة نوم متجاورين وصوّر الفاصل الرأسي الوسطي ومحاذاة الحافتين العلويتين من الأمام مباشرة.",
+          "افتح الباب بالكامل والتقط صورة قريبة حادة لمفصلة كوب مخفية تُظهر الكوب والذراع وقاعدة التثبيت.",
+          "اكتب ملاحظات موجزة تربط كل برغي ظاهر بالضبط الجانبي أو الارتفاع أو العمق وحدّد أي تعديل بسيط يوحّد الفاصل."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A straight-on photo of closed cabinet door gaps",
+          "A crisp close photo of the open concealed cup hinge and screws"
+        ],
+        "ar": [
+          "صورة أمامية مستقيمة لفواصل أبواب الخزانة المغلقة",
+          "صورة قريبة واضحة لمفصلة الكوب المخفية وبراغيها"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Closed reveal alignment and any tilt or droop show clearly in the front photo.",
+          "The mounting plate and adjuster screws are sharp enough to verify in the hinge photo.",
+          "Written notes assign side, height, and depth roles to the right visible screws.",
+          "The record states checking board damage or carcass level before turning screws."
+        ],
+        "ar": [
+          "يظهر انتظام الفواصل المغلقة أو أي ميلان وهبوط بوضوح في الصورة الأمامية.",
+          "تظهر القاعدة وبراغي الضبط بحدة كافية للتحقق منها في صورة المفصلة.",
+          "تربط الملاحظات المكتوبة مهام الجانبي والارتفاع والعمق بالبراغي الصحيحة.",
+          "يذكر السجل فحص سلامة الخشب واستواء الهيكل قبل تدوير البراغي."
+        ]
+      }
+    },
+    {
+      "id": "carp-l2-doors-trim-maintenance-door-triage-log",
+      "field": "carpentry",
+      "level": 2,
+      "moduleSlug": "carp-l2-doors-trim-maintenance",
+      "title": {
+        "en": "Run a reveal and latch triage on one interior door",
+        "ar": "أجرِ فرزًا لفراغات ولسان باب داخلي واحد"
+      },
+      "description": {
+        "en": "I want to find the real reason an interior door sticks or fails to latch cleanly before touching any tool. I will photograph its top gap, upper hinge, and latch strike contact, and write the likeliest cause.",
+        "ar": "أريد تحديد السبب الحقيقي لاحتكاك باب داخلي أو عدم انغلاق لسانه بنظافة قبل لمس أي أداة. سأصوّر فراغه العلوي والمفصلة العلوية وتلامس صفيحة القفل وأسجّل السبب الأرجح."
+      },
+      "instructions": {
+        "en": [
+          "Close a non-fire interior door gently and photograph the upper latch corner gap where wedges or rubs appear first.",
+          "Open the door partway and photograph the top hinge screws and the strike plate edge cleanly with fingers clear of crevices.",
+          "Write notes separating hinge sag, paint build-up, seasonal swell, or loose strike plate—and flag any wall cracks above the frame for a specialist."
+        ],
+        "ar": [
+          "أغلق بابًا داخليًا عاديًا (غير باب حريق) برفق وصوّر زاوية القفل العلوية حيث يظهر الإسفين أو الاحتكاك أولًا.",
+          "افتح الباب جزئيًا وصوّر براغي المفصلة العلوية وحافة صفيحة القفل بوضوح مع إبعاد الأصابع عن الفجوات.",
+          "اكتب ملاحظات تفصل بين هبوط المفصلة وتراكم الدهان والانتفاخ الموسمي أو ارتخاء الصفيحة وأشر لأي شقوق حول الحلق لمختص."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A close photo of the closed door top latch-corner gap",
+          "A photo of the top hinge screws and jamb strike plate"
+        ],
+        "ar": [
+          "صورة قريبة لفراغ الزاوية العلوية للباب المغلق جهة القفل",
+          "صورة لبراغي المفصلة العلوية وصفيحة القفل على القائم"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "The top corner reveal width shows cleanly while the door sits closed.",
+          "Top hinge screws and strike plate condition are readable in the photo.",
+          "The likeliest cause in the notes matches the photographic evidence.",
+          "Notes explicitly respect fire doors and concealed switch wiring hazards."
+        ],
+        "ar": [
+          "يظهر عرض فراغ الزاوية العلوية بوضوح والباب مغلق.",
+          "تظهر حالة براغي المفصلة العلوية وصفيحة القفل بوضوح في الصورة.",
+          "يطابق السبب الأرجح في الملاحظات الأدلة الموجودة في الصور.",
+          "تحترم الملاحظات صراحةً أبواب الحريق ومخاطر الأسلاك المخفية قرب المفاتيح."
+        ]
+      }
+    },
+    {
+      "id": "carp-l2-doors-trim-maintenance-baseboard-audit",
+      "field": "carpentry",
+      "level": 2,
+      "moduleSlug": "carp-l2-doors-trim-maintenance",
+      "title": {
+        "en": "Audit baseboards and casings for caulk, filler, or damp",
+        "ar": "افحص النعلات والبراويز للمعجون المرن أو الخشب أو الرطوبة"
+      },
+      "description": {
+        "en": "I want to pick the right trim repair product and catch damp warnings early. I will photograph two baseboard or casing spots in my home and record whether flexible caulk, wood filler, or leak inspection fits each one.",
+        "ar": "أريد اختيار مادة إصلاح البراويز الصحيحة ورصد تحذيرات الرطوبة مبكرًا. سأصوّر موضعين من النعلات أو البراويز في منزلي وأسجّل هل يناسب كلًا منهما معجون مرن أم معجون خشب أم فحص تسرب."
+      },
+      "instructions": {
+        "en": [
+          "Pick one dry bedroom or hallway baseboard junction and one trim stretch near a bathroom, kitchen, or outer doorway.",
+          "Take clear close photos of any hairline seam gap, small scuff dent, paint blister, or swollen edge.",
+          "Write beside each photo the exact product or action needed—flexible caulk, sandable wood filler, or leak investigation—and note nearby wall sockets or pipes."
+        ],
+        "ar": [
+          "اختر التقاء نعل في غرفة نوم أو ممر جاف، وجزء برواز أو نعل قرب حمام أو مطبخ أو مدخل خارجي.",
+          "التقط صورًا قريبة واضحة لأي فاصل شعري أو خدش صغير أو فقاعات دهان أو حافة منتفخة.",
+          "اكتب بجانب كل صورة المادة أو الإجراء الصحيح (معجون مرن أم معجون خشب أم فحص تسرب) وحدّد أي مقابس أو أنابيب قريبة."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A close photo of a dry wall-to-trim seam or surface dent",
+          "A close photo of trim near a wet area showing intact or swollen state"
+        ],
+        "ar": [
+          "صورة قريبة لفاصل جاف بين الجدار والنعل أو خدش سطحي",
+          "صورة قريبة لبرواز قرب منطقة رطبة توضح سلامته أو انتفاخه"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Both trim locations are clearly photographed close enough to judge seam condition.",
+          "Flexible caulk and rigid wood filler are matched accurately to moving versus fixed spots.",
+          "Any damp swelling or bubbling is flagged for leak investigation first.",
+          "Nearby electrical sockets or plumbing lines are recorded as no-nail zones."
+        ],
+        "ar": [
+          "الموضعان مصوّران عن قرب بما يكفي لتقييم حالة الفاصل.",
+          "مطابقة المعجون المرن ومعجون الخشب الصلب دقيقة للمواضع المتحركة مقابل الثابتة.",
+          "أُشير لأي انتفاخ رطوبة أو فقاعات دهان لفحص التسرب أولًا.",
+          "سُجلت المقابس الكهربائية أو الأنابيب القريبة كمناطق يُمنع فيها دق المسامير."
+        ]
+      }
+    },
+    {
+      "id": "carp-l2-finishing-outdoor-care-surface-patch-plan",
+      "field": "carpentry",
+      "level": 2,
+      "moduleSlug": "carp-l2-finishing-outdoor-care",
+      "title": {
+        "en": "Record two furniture flaws and match a patch and finish",
+        "ar": "سجّل عيبين في أثاث خشبي وطابق مادة المعالجة والتشطيب"
+      },
+      "description": {
+        "en": "I want to plan honest cosmetic repairs without ruining clear coats or hiding structural cracks. I will photograph two small surface marks under angled daylight and record the substrate, patch type, and coating sequence.",
+        "ar": "أريد تخطيط إصلاحات تجميلية سليمة دون إتلاف الورنيش أو إخفاء الشقوق الإنشائية. سأصوّر علامتين سطحيتين تحت إضاءة مائلة وأسجّل نوع السطح ومادة المعالجة وتسلسل التشطيب."
+      },
+      "instructions": {
+        "en": [
+          "Inspect one used wooden table, cupboard, or door under low sideways daylight from a window to reveal small dents, scratches, or lifted veneer corners.",
+          "Take sharp close photos of two separate marks so surrounding wood grain or veneer thickness is visible.",
+          "Write each mark's substrate, matching cosmetic patch (filler, stainable filler, wax stick, or glued veneer press), and thin-coat finishing plan."
+        ],
+        "ar": [
+          "افحص طاولة أو خزانة أو بابًا خشبيًا مستعملًا تحت إضاءة نافذة مائلة لإبراز الطعجات الصغيرة أو الخدوش أو أطراف القشرة المنفصلة.",
+          "التقط صورًا قريبة واضحة لعلامتين منفصلتين بحيث تظهر الألياف أو سماكة القشرة المحيطة.",
+          "اكتب نوع السطح ومادة المعالجة المناسبة (معجون أم قابل للصبغ أم قلم شمع أم كبس قشرة) وخطة الطبقات الرقيقة."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "Sharp close photo of the first surface dent, scratch, or veneer mark",
+          "Sharp close photo of the second flaw under sideways daylight"
+        ],
+        "ar": [
+          "صورة قريبة واضحة للطعجة أو الخدش أو علامة القشرة الأولى",
+          "صورة قريبة واضحة للعيب الثاني تحت إضاءة نهارية مائلة"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Both surface flaws and surrounding wood or veneer textures are clearly legible.",
+          "The chosen patch type fits painted, stained, finished, or lifted-veneer surfaces correctly.",
+          "Notes separate cosmetic filler cleanly from structural cracks that need real repair.",
+          "The finishing plan mentions thin even coats, label drying time, and oily-rag safety."
+        ],
+        "ar": [
+          "كلا العيبين السطحيين وملمس الخشب أو القشرة المحيط واضحان تمامًا.",
+          "تناسب مادة الإصلاح المختارة السطح المدهون أو المصبوغ أو المشطب أو القشرة المنفصلة.",
+          "تفصل الملاحظات بوضوح المعجون التجميلي عن الشقوق الإنشائية الحقيقية.",
+          "تذكر خطة التشطيب الطبقات الرقيقة وأزمنة العبوة وسلامة الخرق الزيتية."
+        ]
+      }
+    },
+    {
+      "id": "carp-l2-finishing-outdoor-care-outdoor-structure-log",
+      "field": "carpentry",
+      "level": 2,
+      "moduleSlug": "carp-l2-finishing-outdoor-care",
+      "title": {
+        "en": "Log weather wear on an outdoor deck, pergola, or fence",
+        "ar": "سجّل تأثر الطقس على سطح خشبي أو برجولة أو سور خارجي"
+      },
+      "description": {
+        "en": "I want to distinguish harmless UV greying from structural rot from safe ground level. I will photograph exposed timber slats, post bases, and metal brackets outdoors and note routine care versus specialist items.",
+        "ar": "أريد التمييز بين التحول الرمادي غير الضار بفعل الشمس وبين التعفن الإنشائي من مستوى الأرض الآمن. سأصوّر الألواح المكشوفة وقواعد الأعمدة والدعامات المعدنية وأسجّل ما يخص العناية الدورية مقابل المختص."
+      },
+      "instructions": {
+        "en": [
+          "Stand firmly on ground level in dry daylight beside an outdoor wooden deck, pergola, garden fence, or large timber gate.",
+          "Photograph one sun-facing weathered area showing board gaps or greyed grain, plus one lower post base or metal bracket joint.",
+          "Write notes classifying debris traps, fastener rust, UV oil needs, and any soft timber or sway requiring a licensed builder or engineer."
+        ],
+        "ar": [
+          "قف بثبات على مستوى الأرض في ضوء نهار جاف بجانب سطح خشبي أو برجولة أو سور حديقة أو بوابة خشبية كبيرة.",
+          "صوّر منطقة مشمسة متأثرة بالطقس تُظهر فواصل الألواح أو اللون الرمادي، إضافة إلى قاعدة عمود سفلية أو وصلة دعامة معدنية.",
+          "اكتب ملاحظات تصنّف مصائد الأوراق وصدأ المثبتات والحاجة للزيت الخارجي وأي خشب طري أو حركة تستلزم مقاولًا مرخّصًا أو مهندسًا."
+        ]
+      },
+      "requiredPhotos": {
+        "en": [
+          "A daylight photo of weathered outdoor slats and spacing gaps",
+          "A close ground-level photo of a post base or metal corner bracket"
+        ],
+        "ar": [
+          "صورة نهارية للألواح الخارجية المتأثرة بالطقس وفواصلها",
+          "صورة قريبة من مستوى الأرض لقاعدة عمود أو دعامة زاوية معدنية"
+        ]
+      },
+      "markingList": {
+        "en": [
+          "Both photos are taken safely from ground level and show clear timber and metal detail.",
+          "Notes accurately distinguish surface UV greying from deeper moisture decay.",
+          "Debris clearance and breathable exterior UV oil are addressed properly.",
+          "Any post rot, rusted wall ledger, or structural sway is escalated to a professional."
+        ],
+        "ar": [
+          "التُقطت الصورتان بأمان من مستوى الأرض وتُظهران تفاصيل الخشب والمعدن بوضوح.",
+          "تفصل الملاحظات بدقة بين البهتان الرمادي السطحي والتعفن العميق بالرطوبة.",
+          "تعالج الملاحظات تنظيف الفواصل والزيت الخارجي المتنفس بشكل سليم.",
+          "يُحال أي تعفن في الأعمدة أو صدأ في عارضة الجدار أو حركة إنشائية إلى مختص."
+        ]
+      }
     }
   ]
 }

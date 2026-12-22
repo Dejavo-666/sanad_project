@@ -1,0 +1,201 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you learned how trapped water, sunlight, soil contact, and rust shorten outdoor planter life, and how to check timber for cupping, bowing, and twist. Spotting early outdoor wear saves major rebuilding later.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Decks, pergolas, fences, and outdoor planters weather quietly season after season—first losing their honey colour to silver-grey, then holding damp debris inside board gaps, and eventually loosening fasteners or softening post bases. A calm yearly visual walk from ground level catches small maintenance jobs early while clearly showing when structural movement demands an engineer or licensed builder.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Spotting rot, greyed fibres, raised screws, and rusted brackets",
+      "body": "Scan outdoor wood in dry daylight, starting closest to ground level and water traps where rot strikes first. Silver-grey raised grain across horizontal sun-facing slats is mainly UV weathering—usually cosmetic and refreshable with gentle cleaning and exterior oil. By contrast, darkened spongy patches at post bases, pergola beam notches, stair stringers, or wall attachments demand close caution: if a wooden skewer or plastic probe presses softly straight into fibres, decay has moved inside.\n\nWatch for popped screw heads rising proud of deck boards (a trip and snag hazard), loose railing balusters that sway under gentle hand pressure, and crusty orange rust blooming across steel joist hangers or post brackets. Plain steel fixings in contact with modern treated timber corrode quickly, so use only screws, hangers, and brackets rated for exterior use with treated wood."
+    },
+    {
+      "type": "text",
+      "heading": "Clearing trapped debris and refreshing water-shedding coats",
+      "body": "Wet leaves, potting mud, and pine needles packed tightly between deck boards act like damp sponges keeping timber saturated long after rain stops. Sweep gaps cleanly with a stiff brush or blunt wooden stick—avoid forcing high-pressure washers tightly up against soft wood fibres, which shreds grain into fuzzy splinters that soak even more rain later.\n\nWhen clean dry boards no longer bead rainwater droplets and look chalky or checked, refresh them with an exterior penetrating UV oil or breathable deck stain following the product label's cleaning and dry-time steps. Avoid rigid indoor varnish or thick plastic-like exterior paints on horizontal walking decks, which trap moisture underneath and peel painfully."
+    },
+    {
+      "type": "text",
+      "heading": "When posts, beams, or elevated decks call for a professional",
+      "body": "Surface cleaning and coating belong comfortably in home care. Swaying pergolas, sagging overhead rafters, rusted ledger plates where a deck meets a house wall, wobbly elevated handrails, and rotten timber posts carrying roof or walking loads cross squarely into structural safety territory.\n\nNever patch a rotten load-bearing post with surface wood filler or tack small flat steel straps over soft crumbling timber. Stop use of the deck or pergola zone right away and call a qualified structural carpenter, licensed builder, or engineer to inspect footings, ledgers, and framing safely."
+    },
+    {
+      "type": "warning",
+      "body": "Never walk onto, lean heavily against, or allow gatherings on an elevated wooden deck, balcony stair, or pergola platform showing swaying rails, soft spongy boards, rusted wall ledgers, or sagging joists. Keep all inspection strictly at safe ground level without climbing unstable ladders—call a licensed builder or structural engineer immediately."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Inspect post bases, horizontal ledges, and rusted brackets calmly from safe ground level.",
+        "Sweep wet leaves and mud cleanly out of board gaps so airflow dries decking after rain.",
+        "Refresh weathered walking decks with breathable UV-rated exterior oil once water stops beading.",
+        "Stop using elevated decks or pergolas immediately if posts, ledgers, or rails show movement."
+      ],
+      "bad": [
+        "Blasting soft outdoor decking up close with a fierce pressure washer until fibres shred.",
+        "Packing wet rotted pergola post bases tightly with cosmetic filler and glossy exterior paint.",
+        "Climbing shaky ladders alone to inspect high sagging pergola rafters overhead.",
+        "Leaving thick wet leaf piles packed tight between planter rims and railing posts year-round."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Yearly ground-level walk for outdoor wood structures",
+      "items": [
+        "Look along posts, steps, and planter feet from ground level for dark wet staining, moss, or softening decay.",
+        "Check visible bolts, brackets, and steel hangers for heavy flaking rust, missing fixings, or raised screw heads.",
+        "Verify handrails sit rigid with gentle light hand testing and watch board gaps for packed mud or leaves.",
+        "Test whether rainwater beads lightly on sunny timber, or note sections needing gentle cleaning and UV oil."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Low daylight outdoor view of weathered pale wooden garden deck boards with narrow drainage gaps partly filled with dry fallen leaves beside a steel corner post bracket showing light surface rust, clean patio stone below.",
+            "alt": "Outdoor wooden deck boards showing leaf debris in gaps beside a weathering steel post bracket."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Weather wear severity on outdoor timber",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "uv", "label": "Grey surface: cosmetic UV wear", "kind": "source" },
+          { "id": "debris", "label": "Packed leaves: trapped moisture", "kind": "part" },
+          { "id": "rust", "label": "Raised screws and rusted brackets", "kind": "control" },
+          { "id": "rot", "label": "Soft posts or sway -> engineer", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "uv", "to": "debris", "kind": "signal" },
+          { "from": "debris", "to": "rust", "kind": "signal" },
+          { "from": "rust", "to": "rot", "kind": "signal" }
+        ],
+        "notes": {
+          "uv": "Refresh gently with breathable exterior UV oil once clean and dry.",
+          "rot": "Never mask soft structural decay with filler or straps."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Spotting grey UV weathering versus deeper rot",
+      "picture": {
+        "brief": "Close outdoor view comparing weathered silver-grey dry wooden slats alongside one darkened cracked end-grain post corner resting close to damp garden soil with soft crumbling fibres, bright overcast daylight.",
+        "alt": "Dry weathered silver-grey slats contrasted with a darkened rotting wooden corner near soil."
+      },
+      "caption": "Surface greying responds to gentle oil refreshing; dark spongy rot signals deep moisture decay."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "UV weathering",
+          "original": "Sunlight silvering",
+          "meaning": "Fading and mild surface roughening caused by sunlight breaking down surface lignin—mostly cosmetic unless wet rot enters."
+        },
+        {
+          "term": "Ledger board",
+          "original": "Wall ledger connection",
+          "meaning": "The critical timber beam bolted to a house wall supporting deck joists; rust or looseness here requires professional review."
+        },
+        {
+          "term": "Post base bracket",
+          "original": "Metal post stand-off",
+          "meaning": "A steel shoe holding wooden pergola or deck posts above ground moisture so end grain stays drier."
+        },
+        {
+          "term": "Water beading",
+          "original": "Water-repellency check",
+          "meaning": "Seeing water drops sit cleanly atop oiled timber rather than soaking rapidly in, signalling intact protection."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Silver-grey dry fibres mean UV weathering; dark spongy timber, loose rails, and swaying posts mean structural hazard.",
+    "Clear trapped wet leaves out of deck gaps gently—avoid fierce close-range pressure washing that shreds grain.",
+    "Refresh dry horizontal decks with breathable UV exterior oils rather than thick peeling indoor varnishes.",
+    "Inspect strictly from ground level and call a licensed builder or engineer for any soft posts, ledgers, or elevated framing."
+  ],
+  "exercise": {
+    "title": "Conduct a ground-level outdoor wood inspection log",
+    "steps": [
+      "Stand at ground level near one outdoor wooden deck, pergola, garden bench, fence, or balcony planter in dry daylight.",
+      "Note where sun exposure faded surfaces grey versus shaded damp areas where leaves or water collect.",
+      "Inspect visible brackets, bolt heads, and screw lines for rust streaks, popping heads, or gaps near soil contact.",
+      "Categorise every note cleanly as cosmetic UV care, debris cleaning, fastener alert, or professional structural inspection."
+    ],
+    "doneWhen": "You have a concise ground-level inspection log separating routine oil care from hazards needing a professional.",
+    "safety": [
+      "Stay firmly on ground level during this visual walk—do not climb ladders or test swaying elevated railings with body weight.",
+      "Wear gloves when clearing damp leaf debris or sharp rusty areas.",
+      "Stop using any deck, stair, or pergola showing movement or spongy load-bearing posts."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "How does ordinary silver-grey UV weathering differ from fungal wood rot on outdoor deck slats?",
+      "options": [
+        "Grey wood is already rotting on the surface and must be replaced",
+        "Grey weathering fades surface fibres, while rot turns wood soft",
+        "Rot also turns wood silver-grey first, so the two look the same",
+        "Grey weathering is mould that spreads inward unless bleached"
+      ],
+      "answer": 1,
+      "explanation": "Sunlight fades dry top fibres cosmetically, whereas persistent damp rot softens and weakens timber deep inside."
+    },
+    {
+      "id": "q2",
+      "question": "Why should fierce close-range pressure washing be avoided on soft wooden garden decking?",
+      "options": [
+        "It is safe on any deck; the only drawback is the water it uses",
+        "It strips the oil coat, but the bare wood underneath is unharmed",
+        "It only harms painted decks; bare timber cannot be damaged by it",
+        "High pressure shreds wood fibres into fuzzy splinters that trap rain"
+      ],
+      "answer": 3,
+      "explanation": "Blasting soft grain lifts fuzzy fibres that shorten coating life and soak up more moisture during later storms."
+    },
+    {
+      "id": "q3",
+      "question": "Why do horizontal outdoor walking decks fare better with breathable penetrating UV oil than thick rigid indoor varnish?",
+      "options": [
+        "Oil soaks in, so no film peels off as the wood moves",
+        "Indoor varnish is fine outside if you add one extra thick coat",
+        "Varnish blocks UV fully, so a deck needs no recoating for years",
+        "Oil makes the boards waterproof, so rain never reaches the wood"
+      ],
+      "answer": 0,
+      "explanation": "Thick rigid films trap moisture and crack/peel painfully under sun and foot traffic, whereas breathable oils wear and refresh evenly."
+    },
+    {
+      "id": "q4",
+      "question": "Which finding during a ground-level walk requires stopping use and calling a licensed builder or structural engineer?",
+      "options": [
+        "Grey, rough boards across the whole sunny side of the deck",
+        "A few screw heads standing slightly proud of the deck boards",
+        "Soft spongy pergola post bases or swaying deck ledger attachments",
+        "Light orange surface rust on one bracket that is still solid"
+      ],
+      "answer": 2,
+      "explanation": "Load-bearing post rot or loose house-wall ledger beams threaten sudden structural collapse and need qualified professionals."
+    },
+    {
+      "id": "q5",
+      "question": "Why does clearing packed wet leaves out of deck board gaps slow down outdoor wood decay so effectively?",
+      "options": [
+        "Leaves are acidic and eat through the board's protective oil",
+        "It breaks the damp sponge trap so boards dry quickly after rain",
+        "Leaves attract termites, which are the main cause of deck rot",
+        "Clearing gaps lets the boards expand without cupping in the sun"
+      ],
+      "answer": 1,
+      "explanation": "Packed organic debris holds constant moisture against timber edges—clearing gaps lets airflow starve decay fungi."
+    }
+  ]
+}

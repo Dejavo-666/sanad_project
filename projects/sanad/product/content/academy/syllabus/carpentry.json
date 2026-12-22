@@ -1,0 +1,1318 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "slug": "carpentry",
+      "levels": [
+        {
+          "level": 1,
+          "modules": [
+            {
+              "slug": "carp-l1-safety-and-wood",
+              "title": {
+                "en": "Workshop Safety, Wood Basics, and Measuring",
+                "ar": "السلامة في الورشة وأساسيات الخشب والقياس"
+              },
+              "summary": {
+                "en": "Protect your eyes, lungs, and ears around timber, tell common wood products apart, measure and mark accurately, and understand power saw hazards before touching a tool.",
+                "ar": "احمِ عينيك ورئتيك وأذنيك أثناء التعامل مع الخشب، وميّز أنواع الأخشاب الشائعة، وتعلّم القياس والتخطيط بدقة، وافهم مخاطر المناشير الآلية قبل استخدام أي أداة."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-workshop-safety-ppe",
+                  "title": {
+                    "en": "Workshop Safety, Dust Control, and Protective Gear",
+                    "ar": "السلامة في الورشة والتحكم بالغبار ومعدات الوقاية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Choose eye, ear, lung, and hand protection suited to ordinary woodworking tasks",
+                      "ar": "اختيار واقيات العين والأذن والجهاز التنفسي واليدين المناسبة لأعمال النجارة المعتادة"
+                    },
+                    {
+                      "en": "Recognise why fine wood dust, loose clothing, and clutter create serious workshop hazards",
+                      "ar": "إدراك سبب تشكّل مخاطر جدية من غبار الخشب الناعم والملابس الفضفاضة والفوضى في الورشة"
+                    },
+                    {
+                      "en": "Set up a bright, stable, ventilated work area and know when to stop immediately",
+                      "ar": "تجهيز مكان عمل مضاء وثابت وجيد التهوية ومعرفة متى يجب التوقف فورًا"
+                    }
+                  ],
+                  "requires": [],
+                  "minutes": 12
+                },
+                {
+                  "slug": "carp-wood-types-and-grain",
+                  "title": {
+                    "en": "Softwood, Hardwood, Manufactured Boards, and Grain",
+                    "ar": "الخشب اللين والصلب والألواح المصنّعة واتجاه الألياف"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish solid softwood, solid hardwood, plywood, particleboard, and fibreboard visually",
+                      "ar": "التمييز بصريًا بين الخشب اللين الصلب والخشب الصلب والأبلاكاش والخشب المضغوط وألواح الألياف"
+                    },
+                    {
+                      "en": "Read grain direction and end grain to predict splitting, tear-out, and strength",
+                      "ar": "قراءة اتجاه الألياف ومقطع طرف الخشب لتوقع التشقق والنتف ومناطق القوة"
+                    },
+                    {
+                      "en": "Match everyday household projects to the board or timber suited to moisture and load",
+                      "ar": "اختيار نوع الخشب أو اللوح المناسب لمشروعات المنزل اليومية حسب الرطوبة والحمل"
+                    }
+                  ],
+                  "requires": [
+                    "carp-workshop-safety-ppe"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "carp-measuring-marking-basics",
+                  "title": {
+                    "en": "Measuring, Marking, and Checking for Square",
+                    "ar": "القياس والتخطيط والتحقق من استواء الزاوية القائمة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Use a tape measure hook, steel rule, and pencil accurately without drifting off the mark",
+                      "ar": "استخدام خطاف شريط القياس والمسطرة الفولاذية وقلم الرصاص بدقة دون انحراف عن العلامة"
+                    },
+                    {
+                      "en": "Check a right angle with a try square and compare diagonals across a frame",
+                      "ar": "فحص الزاوية القائمة بميزان الزاوية ومقارنة القطرين في الإطار"
+                    },
+                    {
+                      "en": "Transfer measurements consistently and label waste sides before any work starts",
+                      "ar": "نقل القياسات بشكل متسق وتمييز جهة الفضلات قبل بدء أي عمل"
+                    }
+                  ],
+                  "requires": [
+                    "carp-wood-types-and-grain"
+                  ],
+                  "minutes": 13
+                },
+                {
+                  "slug": "carp-power-saw-awareness",
+                  "title": {
+                    "en": "Power Saw Hazards, Isolation, and When to Stop",
+                    "ar": "مخاطر المناشير الآلية والعزل الآمن ومتى تتوقف"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify guards, riving knives, push sticks, and emergency stops on common power saws",
+                      "ar": "تمييز الأغطية الواقية وسكين الشق وعصا الدفع وأزرار الإيقاف في المناشير الآلية الشائعة"
+                    },
+                    {
+                      "en": "Explain kickback, blade binding, power isolation, and why damaged cords end use immediately",
+                      "ar": "توضيح ظاهرة الارتداد المفاجئ وانحشار الشفرة وعزل الكهرباء ولماذا توجب الأسلاك التالفة التوقف فورًا"
+                    },
+                    {
+                      "en": "Recognise which cuts require a trained carpenter, workshop setup, or licensed professional",
+                      "ar": "معرفة أنواع القطع التي تستدعي نجارًا مدرّبًا أو تجهيزًا خاصًا أو مختصًا مرخّصًا"
+                    }
+                  ],
+                  "requires": [
+                    "carp-workshop-safety-ppe"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "carp-l1-hand-tools-fasteners",
+              "title": {
+                "en": "Essential Hand Tools, Clamps, and Fasteners",
+                "ar": "الأدوات اليدوية الأساسية والمشابك والمثبتات"
+              },
+              "summary": {
+                "en": "Learn to recognise core woodworking hand tools, hold workpieces securely without using your fingers as clamps, and choose the right screws, nails, wall anchors, and glue.",
+                "ar": "تعرّف على أدوات النجارة اليدوية الأساسية، وتعلّم تثبيت القطع بأمان دون الاعتماد على الأصابع، واختيار البراغي والمسامير ومثبتات الجدران والغراء المناسب."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-hand-saws-chisels-planes",
+                  "title": {
+                    "en": "Recognising Hand Saws, Chisels, Planes, and Mallets",
+                    "ar": "تمييز المناشير اليدوية والأزاميل والفارات والمطارق"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell crosscut, rip, and fine back saws apart by tooth shape and back stiffener",
+                      "ar": "التمييز بين المنشار العرضي والطولي ومنشار الظهر الدقيق عبر شكل الأسنان والدعامة العلوية"
+                    },
+                    {
+                      "en": "Identify the safe uses and cutting edges of bevel-edge chisels, block planes, and wooden mallets",
+                      "ar": "تحديد الاستخدام الآمن وحواف القطع للأزميل وفارة التنعيم والمطرقة الخشبية"
+                    },
+                    {
+                      "en": "Store, carry, and inspect blades safely so dull or chipped tools do not slip",
+                      "ar": "حفظ وحمل وفحص الشفرات بأمان لمنع انزلاق الأدوات المثلمة أو المتشظية"
+                    }
+                  ],
+                  "requires": [
+                    "carp-workshop-safety-ppe",
+                    "carp-wood-types-and-grain"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "carp-holding-clamping-work",
+                  "title": {
+                    "en": "Holding Work Safely with Clamps, Vises, and Supports",
+                    "ar": "تثبيت القطع بأمان باستخدام المشابك والملزمة والدعامات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish trigger clamps, screw clamps, bench vises, and corner clamps by job",
+                      "ar": "التمييز بين مشابك الزناد ومشابك اللولب وملزمة الطاولة ومشابك الزوايا حسب المهمة"
+                    },
+                    {
+                      "en": "Protect timber faces with scrap pads and position clamps so work stays steady without overtightening",
+                      "ar": "حماية أسطح الخشب بقطع عازلة وتوزيع المشابك لثبات القطعة دون شد مفرط"
+                    }
+                  ],
+                  "requires": [
+                    "carp-hand-saws-chisels-planes"
+                  ],
+                  "minutes": 12
+                },
+                {
+                  "slug": "carp-screws-nails-anchors-glue",
+                  "title": {
+                    "en": "Choosing Wood Screws, Nails, Wall Fixings, and Glue",
+                    "ar": "اختيار براغي الخشب والمسامير ومثبتات الجدران والغراء"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Compare wood screws, chipboard screws, nails, dowels, and common drive heads",
+                      "ar": "المقارنة بين براغي الخشب وبراغي الألواح المضغوطة والمسامير والخوابير الخشبية ورؤوس الربط"
+                    },
+                    {
+                      "en": "Explain why pilot holes, clearance holes, and matching wall anchors prevent splitting and pull-out",
+                      "ar": "توضيح دور الثقوب التمهيدية وثقوب التمرير ومثبتات الجدران المناسبة في منع التشقق والانفلات"
+                    },
+                    {
+                      "en": "Choose between indoor white wood glue, water-resistant glue, and exterior adhesives",
+                      "ar": "الاختيار بين غراء الخشب الداخلي والغراء المقاوم للرطوبة واللواصق الخارجية"
+                    }
+                  ],
+                  "requires": [
+                    "carp-wood-types-and-grain"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "carp-l1-furniture-shelving-intro",
+              "title": {
+                "en": "Furniture Anatomy, Shelving, and Door Basics",
+                "ar": "أجزاء الأثاث والأرفف وأساسيات الأبواب"
+              },
+              "summary": {
+                "en": "Name the main parts of everyday chairs, tables, drawers, wall shelves, and interior doors so you can inspect movement and wear accurately.",
+                "ar": "تعرّف على الأجزاء الرئيسية للكراسي والطاولات والأدراج والأرفف الجدارية والأبواب الداخلية لتتمكن من فحص الحركة والتآكل بدقة."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-furniture-anatomy-checks",
+                  "title": {
+                    "en": "Inspecting Chairs, Tables, and Drawers for Looseness",
+                    "ar": "فحص الكراسي والطاولات والأدراج بحثًا عن الارتخاء"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Locate legs, rails, aprons, stretchers, corner blocks, and drawer runners on common furniture",
+                      "ar": "تحديد الأرجل والعوارض والفرندات والزوايا الداعمة ومجاري الأدراج في الأثاث الشائع"
+                    },
+                    {
+                      "en": "Distinguish loose hardware from failed glue joints and cracked solid timber",
+                      "ar": "التمييز بين ارتخاء البراغي وبين تفكك وصلات الغراء وتشقق الخشب الصلب"
+                    },
+                    {
+                      "en": "Stop using unstable seating or heavily loaded frames until safely repaired",
+                      "ar": "التوقف عن استخدام المقاعد غير الثابتة أو الهياكل المحمّلة حتى تُصلح بأمان"
+                    }
+                  ],
+                  "requires": [
+                    "carp-wood-types-and-grain",
+                    "carp-screws-nails-anchors-glue"
+                  ],
+                  "minutes": 13
+                },
+                {
+                  "slug": "carp-wall-types-shelving-basics",
+                  "title": {
+                    "en": "Understanding Wall Types and Simple Shelf Supports",
+                    "ar": "فهم أنواع الجدران ودعامات الأرفف البسيطة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell masonry, solid concrete, hollow block, and drywall partitions apart safely",
+                      "ar": "التمييز بأمان بين جدران الطوب والخرسانة الصلبة والطوب المجوف والقواطع الجبسية"
+                    },
+                    {
+                      "en": "Explain how brackets, cleats, shelf pins, and hidden cables affect mounting decisions",
+                      "ar": "توضيح أثر الزوايا والعوارض ودبابيس الأرفف والتمديدات المخفية على قرارات التثبيت"
+                    },
+                    {
+                      "en": "Recognise when concealed pipes, wiring, or heavy loads demand professional checking",
+                      "ar": "معرفة متى تستدعي الأنابيب أو الأسلاك المخفية أو الأحمال الثقيلة فحصًا من مختص"
+                    }
+                  ],
+                  "requires": [
+                    "carp-measuring-marking-basics",
+                    "carp-screws-nails-anchors-glue"
+                  ],
+                  "minutes": 13
+                },
+                {
+                  "slug": "carp-doors-frames-trim-anatomy",
+                  "title": {
+                    "en": "Parts of an Interior Door, Frame, Hinge, and Trim",
+                    "ar": "أجزاء الباب الداخلي والحلق والمفصلات والبراويز"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify the leaf, jamb, head, stop, hinge, latch, strike plate, casing, and baseboard",
+                      "ar": "تمييز ضلفة الباب والقائم والعتب والمصد والمفصلة واللسان وصفيحة القفل والبرواز والنعل"
+                    },
+                    {
+                      "en": "Tell hollow-core interior doors apart from solid-core and panel timber doors",
+                      "ar": "التمييز بين الأبواب المجوفة الخفيفة والأبواب الممتلئة والأبواب الخشبية ذات الحشوات"
+                    },
+                    {
+                      "en": "Observe even margins and smooth latch engagement to judge a door before any adjustment",
+                      "ar": "ملاحظة تساوي الفراغات وسلاسة إغلاق اللسان لتقييم حالة الباب قبل أي تعديل"
+                    }
+                  ],
+                  "requires": [
+                    "carp-measuring-marking-basics"
+                  ],
+                  "minutes": 12
+                }
+              ]
+            },
+            {
+              "slug": "carp-l1-finishing-outdoor-intro",
+              "title": {
+                "en": "Surface Prep, Wood Finishes, and Outdoor Timber",
+                "ar": "تجهيز السطح والتشطيب والخشب الخارجي"
+              },
+              "summary": {
+                "en": "Prepare wood surfaces safely without burning through veneer, compare common oils, waxes, stains, and paints, and understand how weather attacks outdoor wood.",
+                "ar": "جهّز أسطح الخشب بأمان دون إتلاف القشرة، وقارن بين الزيوت والشموع والأصباغ والدهانات، وافهم كيف يؤثر الطقس على الخشب الخارجي."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-sanding-prep-basics",
+                  "title": {
+                    "en": "Sandpaper Grades, Sanding with the Grain, and Dust Safety",
+                    "ar": "درجات ورق الصنفرة والصنفرة مع الألياف وسلامة الغبار"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Progress cleanly from coarse to medium and fine sanding grades without skipping steps",
+                      "ar": "التدرج الصحيح من الخشن إلى المتوسط فالناعم دون القفز عن الدرجات"
+                    },
+                    {
+                      "en": "Sand with the grain using a sanding block and avoid rounding crisp edges or cutting through veneer",
+                      "ar": "الصنفرة باتجاه الألياف باستخدام كتلة صنفرة وتجنب تدوير الحواف أو اختراق القشرة الرقيقة"
+                    },
+                    {
+                      "en": "Protect your lungs and remove fine dust before applying any finish",
+                      "ar": "حماية الجهاز التنفسي وإزالة الغبار الناعم قبل وضع أي مادة تشطيب"
+                    }
+                  ],
+                  "requires": [
+                    "carp-workshop-safety-ppe",
+                    "carp-wood-types-and-grain"
+                  ],
+                  "minutes": 13
+                },
+                {
+                  "slug": "carp-wood-finishes-overview",
+                  "title": {
+                    "en": "Oils, Waxes, Stains, Varnishes, and Paint Compared",
+                    "ar": "المقارنة بين الزيوت والشموع والصبغات والورنيش والدهان"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish penetrating finishes, film-forming clear coats, stains, and opaque paints",
+                      "ar": "التمييز بين التشطيبات المتشربة والطبقات الشفافة الواقية والصبغات والدهانات الساترة"
+                    },
+                    {
+                      "en": "Handle ventilation, product labels, and spontaneous-ignition risks of oil-soaked rags safely",
+                      "ar": "إدارة التهوية وقراءة عبوات المنتجات ومنع خطر اشتعال الخرق المشبعة بالزيت ذاتيًا"
+                    },
+                    {
+                      "en": "Select a finish type that matches indoor wear, kitchen contact, or sunny outdoor use",
+                      "ar": "اختيار نوع التشطيب الملائم للاستخدام الداخلي أو المطبخ أو الأماكن المشمسة الخارجية"
+                    }
+                  ],
+                  "requires": [
+                    "carp-sanding-prep-basics"
+                  ],
+                  "minutes": 13
+                },
+                {
+                  "slug": "carp-outdoor-wood-planters-intro",
+                  "title": {
+                    "en": "Outdoor Timber Decay, Moisture, and Simple Planters",
+                    "ar": "تلف الخشب الخارجي والرطوبة والأحواض البسيطة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how trapped water, sun exposure, soil contact, and insects shorten outdoor wood life",
+                      "ar": "توضيح كيف يقصر الماء المحتبس والشمس والملامسة المباشرة للتربة والحشرات عمر الخشب الخارجي"
+                    },
+                    {
+                      "en": "Identify drainage gaps, raised feet, liners, and corrosion-resistant fasteners in planter boxes",
+                      "ar": "تمييز فتحات التصريف والقواعد المرفوعة والبطانات والمثبتات المقاومة للصدأ في أحواض الزراعة"
+                    },
+                    {
+                      "en": "Keep edible-plant beds away from chemically treated timber unless rated safe by the label",
+                      "ar": "إبعاد أحواض النباتات الغذائية عن الخشب المعالج كيميائيًا ما لم تسمح البطاقة بذلك صراحةً"
+                    }
+                  ],
+                  "requires": [
+                    "carp-wood-types-and-grain",
+                    "carp-wood-finishes-overview"
+                  ],
+                  "minutes": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "modules": [
+            {
+              "slug": "carp-l2-layout-joinery-repair",
+              "title": {
+                "en": "Accurate Layout, Basic Joints, and Furniture Repair",
+                "ar": "التخطيط الدقيق والوصلات الأساسية وإصلاح الأثاث"
+              },
+              "summary": {
+                "en": "Spot wood distortion before assembly, understand core woodworking joints, stabilise wobbly chairs and tables, and service sticking drawers cleanly.",
+                "ar": "اكتشف التواءات الخشب قبل التجميع، وافهم الوصلات الأساسية، وعالج اهتزاز الكراسي والطاولات، وأصلح التصاق الأدراج ومقابضها."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-flat-square-straight-checks",
+                  "title": {
+                    "en": "Reading Warps, Cups, Bows, and Squareness in Timber",
+                    "ar": "قراءة التقوّس والالتواء والاستقامة في الأخشاب"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell bow, crook, cup, and twist apart along a board using sightlines and a straightedge",
+                      "ar": "التمييز بين التقوس الطولي والجانبي والانحناء العرضي والالتواء بالعين والمسطرة المستقيمة"
+                    },
+                    {
+                      "en": "Check panel flatness and box squareness with diagonal measurements before blaming hardware",
+                      "ar": "فحص استواء الألواح وتربيع الصناديق بمقارنة القطرين قبل لوم المفصلات أو البراغي"
+                    },
+                    {
+                      "en": "Decide when mild movement is manageable and when twisted timber should be set aside",
+                      "ar": "تحديد متى يمكن التعامل مع انحناء بسيط ومتى يجب استبعاد اللوح الملتوي"
+                    }
+                  ],
+                  "requires": [
+                    "carp-wood-types-and-grain",
+                    "carp-measuring-marking-basics"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "carp-basic-wood-joints",
+                  "title": {
+                    "en": "Butt, Pocket, Dowel, Dado, and Lap Joints Explained",
+                    "ar": "شرح وصلات التناكب والجيوب والخوابير والمجاري والتراكب"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Recognise why plain end-grain glue fails and how mechanical reinforcement adds strength",
+                      "ar": "إدراك سبب ضعف لصق طرف الألياف وحده وكيف تعزز الوصلات الميكانيكية المتانة"
+                    },
+                    {
+                      "en": "Compare butt, dowel, pocket-screw, lap, and housing dado joints in everyday furniture",
+                      "ar": "المقارنة بين وصلات التناكب والخوابير وبراغي الجيوب والتراكب والمجرى في الأثاث اليومي"
+                    },
+                    {
+                      "en": "Identify the joint type inside a shelf, table, or frame before taking it apart",
+                      "ar": "تمييز نوع الوصلة داخل الرف أو الطاولة أو الإطار قبل تفكيكها"
+                    }
+                  ],
+                  "requires": [
+                    "carp-wood-types-and-grain",
+                    "carp-screws-nails-anchors-glue"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "carp-chair-table-wobble-repair",
+                  "title": {
+                    "en": "Tightening Wobbly Chairs, Tables, and Loose Joints",
+                    "ar": "معالجة اهتزاز الكراسي والطاولات والوصلات المرتخية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell uneven floor levels apart from racked frames, loose bolts, and dried glue joints",
+                      "ar": "التمييز بين عدم استواء الأرضية وبين ارتخاء الإطار أو البراغي أو جفاف الغراء"
+                    },
+                    {
+                      "en": "Follow a safe clean, dry-fit, glue, clamp, and check sequence for loose wooden joints",
+                      "ar": "اتباع تسلسل آمن للتنظيف والتجربة الجافة والغراء والشد والفحص في الوصلات المرتخية"
+                    },
+                    {
+                      "en": "Recognise cracked structural rails or split legs that need proper replacement or a furniture repairer",
+                      "ar": "تمييز العوارض المشقوقة أو الأرجل المكسورة التي تحتاج لاستبدال سليم أو مختص أثاث"
+                    }
+                  ],
+                  "requires": [
+                    "carp-furniture-anatomy-checks",
+                    "carp-basic-wood-joints",
+                    "carp-holding-clamping-work"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "carp-drawer-slides-hardware-care",
+                  "title": {
+                    "en": "Fixing Sticking Drawers, Loose Pulls, and Damaged Tracks",
+                    "ar": "إصلاح الأدراج الملتصقة والمقابض المرتخية والمجاري التالفة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Distinguish traditional wooden runners from side-mount roller and ball-bearing metal slides",
+                      "ar": "التمييز بين المجاري الخشبية التقليدية ومجاري العجلات المعدنية وسكك الكرات"
+                    },
+                    {
+                      "en": "Diagnose sagging bottoms, stripped handle screws, humidity swelling, and out-of-square tracks",
+                      "ar": "تشخيص هبوط قاع الدرج وتآكل ثقوب المقابض وانتفاخ الرطوبة وميلان السكك"
+                    },
+                    {
+                      "en": "Reinforce stripped screw holes and free sticking drawers safely without forcing hardware",
+                      "ar": "تقوية ثقوب البراغي المتآكلة وتحرير الأدراج العالقة بأمان دون إجبارها"
+                    }
+                  ],
+                  "requires": [
+                    "carp-furniture-anatomy-checks",
+                    "carp-screws-nails-anchors-glue"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "carp-l2-cabinets-shelving-care",
+              "title": {
+                "en": "Cabinet Alignment, Shelving Load, and Hinges",
+                "ar": "ضبط الخزائن وحمل الأرفف والمفصلات"
+              },
+              "summary": {
+                "en": "Evaluate sagging shelves and racked cabinet boxes, adjust European cup hinges for even door gaps, and plan safe, level, load-appropriate wall shelving.",
+                "ar": "قيّم هبوط الأرفف وميلان هياكل الخزائن، واضبط مفصلات الكوب الأوروبية لتساوي الفجوات، وخطّط لتثبيت أرفف مستوية وآمنة للأحمال."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-cabinet-boxes-sag-checks",
+                  "title": {
+                    "en": "Assessing Shelf Sag, Back Panels, and Carcass Squareness",
+                    "ar": "فحص هبوط الأرفف والألواح الخلفية وتربيع الخزائن"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how thin back panels prevent cabinets from leaning sideways under everyday weight",
+                      "ar": "توضيح دور اللوح الخلفي الرقيق في منع ميلان الخزانة جانبيًا تحت الوزن المعتاد"
+                    },
+                    {
+                      "en": "Spot excessive shelf sag, swollen moisture-damaged edges, and overloaded spans early",
+                      "ar": "رصد هبوط الأرفف الزائد وتورّم الحواف المتضررة بالرطوبة وزيادة الأحمال مبكرًا"
+                    },
+                    {
+                      "en": "Verify carcass plumb and level before adjusting doors, hinges, or drawer fronts",
+                      "ar": "التحقق من استقامة الهيكل رأسيًا وأفقيًا قبل ضبط الأبواب أو المفصلات أو واجهات الأدراج"
+                    }
+                  ],
+                  "requires": [
+                    "carp-wall-types-shelving-basics",
+                    "carp-flat-square-straight-checks"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "carp-concealed-hinge-adjustment",
+                  "title": {
+                    "en": "Adjusting European Cup Hinges for Even Door Gaps",
+                    "ar": "ضبط مفصلات الكوب الأوروبية لتوحيد فراغات الأبواب"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify the three adjustments on a concealed cup hinge: side-to-side, height, and depth",
+                      "ar": "تمييز مواضع الضبط الثلاثة في المفصلة المخفية: الجانبي والرأسي والعمق"
+                    },
+                    {
+                      "en": "Follow a calm small-turn sequence to align drooping, rubbing, or uneven cabinet doors",
+                      "ar": "اتباع خطوات بسيطة بلفّات صغيرة لتعديل الأبواب المائلة أو المتلامسة أو غير المتساوية"
+                    },
+                    {
+                      "en": "Know when torn-out particleboard screw holes need repair plates or professional rebuilding",
+                      "ar": "معرفة متى تحتاج الثقوب المتفتتة في الخشب المضغوط إلى صفائح تثبيت أو إصلاح مختص"
+                    }
+                  ],
+                  "requires": [
+                    "carp-cabinet-boxes-sag-checks",
+                    "carp-doors-frames-trim-anatomy"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "carp-safe-shelf-mounting-planning",
+                  "title": {
+                    "en": "Planning Level, Stud-Supported Shelving and Load Limits",
+                    "ar": "تخطيط الأرفف المستوية والمدعومة بالهيكل وحدود الأحمال"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Plan bracket spacing, wall stud or masonry locations, and hidden-service checks before drilling",
+                      "ar": "تخطيط توزيع الدعامات ومواقع العوارض أو الجدران الصلبة وفحص التمديدات المخفية قبل الثقب"
+                    },
+                    {
+                      "en": "Use a spirit level and laser or chalk reference line cleanly across multiple brackets",
+                      "ar": "استخدام ميزان الماء وخط الاستقامة لضبط عدة دعامات على مستوى واحد"
+                    },
+                    {
+                      "en": "Recognise heavy wall cabinets, glass loads, and uncertain hollow walls that call for a professional",
+                      "ar": "تمييز الخزائن الثقيلة والأحمال الزجاجية والجدران المجوفة المجهولة التي تستدعي مختصًا"
+                    }
+                  ],
+                  "requires": [
+                    "carp-wall-types-shelving-basics",
+                    "carp-measuring-marking-basics"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "carp-l2-doors-trim-maintenance",
+              "title": {
+                "en": "Interior Door Problems, Locks, and Trim Care",
+                "ar": "مشكلات الأبواب الداخلية والأقفال والبراويز"
+              },
+              "summary": {
+                "en": "Trace why interior doors stick or drag, service loose hinges, latches, and strike plates safely, and keep baseboards and door casings tidy.",
+                "ar": "تتبّع أسباب تعليق الأبواب الداخلية أو احتكاكها، وعالج ارتخاء المفصلات والألسنة وصفائح القفل بأمان، وحافظ على سلامة النعلات وبراويز الأبواب."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-sticking-rubbing-door-triage",
+                  "title": {
+                    "en": "Finding Why an Interior Door Sticks, Rubs, or Drags",
+                    "ar": "تحديد سبب احتكاك الباب الداخلي أو تعليقه أو هبوطه"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Read uneven reveals around the door leaf to distinguish sagging hinges from seasonal swelling",
+                      "ar": "قراءة تفاوت الفراغات حول الضلفة للتمييز بين هبوط المفصلات وانتفاخ الرطوبة الموسمي"
+                    },
+                    {
+                      "en": "Check paint build-up, loose frame screws, and settling floors before altering any timber",
+                      "ar": "فحص تراكم الدهان وارتخاء براغي الإطار وهبوط الأرضية قبل تعديل أي خشب"
+                    },
+                    {
+                      "en": "Respect fire-rated and exterior security doors as specialist items rather than casual shaving jobs",
+                      "ar": "التعامل مع الأبواب المقاومة للحريق والأبواب الأمنية الخارجية كمكوّنات متخصصة لا تُقشط عشوائيًا"
+                    }
+                  ],
+                  "requires": [
+                    "carp-doors-frames-trim-anatomy",
+                    "carp-flat-square-straight-checks"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "carp-hinges-latches-strike-plates",
+                  "title": {
+                    "en": "Aligning Hinges, Latches, and Loose Strike Plates",
+                    "ar": "ضبط المفصلات والألسنة وصفائح القفل المرتخية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tighten hinge leaves carefully, use longer framing screws where appropriate, and repair stripped holes",
+                      "ar": "شدّ أوراق المفصلات بعناية واستخدام براغي أطول عند الحاجة ومعالجة الثقوب المتآكلة"
+                    },
+                    {
+                      "en": "Spot a misaligned latch bolt versus a loose strike plate or stiff spindle handle",
+                      "ar": "التمييز بين عدم محاذاة اللسان وبين ارتخاء صفيحة القفل أو تيبس محور المقبض"
+                    },
+                    {
+                      "en": "Lubricate noisy hinges and latches neatly without staining surrounding timber or paint",
+                      "ar": "تشحيم المفصلات والألسنة المزعجة بنظافة دون تلطيخ الخشب أو الدهان المحيط"
+                    }
+                  ],
+                  "requires": [
+                    "carp-sticking-rubbing-door-triage",
+                    "carp-screws-nails-anchors-glue"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "carp-baseboards-casing-repair",
+                  "title": {
+                    "en": "Patching Gaps, Loose Trim, and Scuffed Mouldings",
+                    "ar": "معالجة الفراغات والبراويز المرتخية والحواف المخدوشة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Tell flexible caulk gaps along painted walls apart from joints that need wood filler or refastening",
+                      "ar": "التمييز بين الفواصل المناسبة للمعجون المرن وبين الوصلات التي تحتاج معجون خشب أو إعادة تثبيت"
+                    },
+                    {
+                      "en": "Re-secure loose skirting boards and casings carefully while watching for hidden pipes or wires",
+                      "ar": "إعادة تثبيت النعلات والبراويز المرتخية بعناية مع الانتباه للأنابيب والأسلاك المخفية"
+                    },
+                    {
+                      "en": "Spot water staining, crumbling plaster, or swelling trim that signals a plumbing or damp leak",
+                      "ar": "رصد آثار الماء وتفتت اللياسة وانتفاخ الخشب كدليل على تسريب رطوبة أو سباكة"
+                    }
+                  ],
+                  "requires": [
+                    "carp-doors-frames-trim-anatomy",
+                    "carp-wood-finishes-overview"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            },
+            {
+              "slug": "carp-l2-finishing-outdoor-care",
+              "title": {
+                "en": "Refinishing, Patching, and Outdoor Wood Care",
+                "ar": "إعادة التشطيب والمعالجة وصيانة الخشب الخارجي"
+              },
+              "summary": {
+                "en": "Repair minor dents, cracks, and lifting veneer, apply wood finishes smoothly without drips or dust nibs, and inspect decks, pergolas, and planters for weather wear.",
+                "ar": "عالج الخدوش والشقوق وانفصال القشرة، وطبّق مواد التشطيب بسلاسة دون تسييل أو حبيبات غبار، وافحص الأسطح والبرجولات والأحواض بحثًا عن تلف الطقس."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-wood-filling-veneer-repair",
+                  "title": {
+                    "en": "Filling Dents, Scratches, Cracks, and Lifting Veneer",
+                    "ar": "معالجة الخدوش والطعجات والشقوق وانفصال القشرة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Match wood filler, stainable putty, and colour wax sticks to visible versus painted surfaces",
+                      "ar": "مطابقة معجون الخشب العادي والقابل للصبغ وأقلام الشمع مع الأسطح الطبيعية أو المدهونة"
+                    },
+                    {
+                      "en": "Stabilise small bubbling or lifting edges of veneer with gentle glue and even clamping pressure",
+                      "ar": "تثبيت الحواف الصغيرة المنتفخة أو المنفصلة من القشرة بلصق خفيف وضغط متساوٍ"
+                    },
+                    {
+                      "en": "Recognise deep structural cracks or moisture damage that surface filler cannot hide safely",
+                      "ar": "تمييز الشقوق الإنشائية العميقة أو تلف الرطوبة الذي لا يصلحه المعجون السطحي"
+                    }
+                  ],
+                  "requires": [
+                    "carp-sanding-prep-basics",
+                    "carp-wood-types-and-grain"
+                  ],
+                  "minutes": 14
+                },
+                {
+                  "slug": "carp-applying-finishes-evenly",
+                  "title": {
+                    "en": "Preparing, Brushing, Wiping, and Avoiding Finish Faults",
+                    "ar": "تجهيز السطح ووضع التشطيب وتفادي عيوب الطلاء"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Control dust, airflow, humidity, and lighting before opening a tin of finish",
+                      "ar": "التحكم بالغبار والتهوية والرطوبة والإضاءة قبل فتح عبوة التشطيب"
+                    },
+                    {
+                      "en": "Apply thin, even coats with brushes, pads, or lint-free cloths and follow label drying guides",
+                      "ar": "وضع طبقات رقيقة متساوية بالفرشاة أو القماش الخالي من الوبر والالتزام بتعليمات العبوة"
+                    },
+                    {
+                      "en": "Prevent and fix common runs, brush marks, orange peel, bubbles, and tacky uncured coats",
+                      "ar": "تجنّب ومعالجة التسييل وآثار الفرشاة والفقاعات وبقاء السطح لزجًا دون جفاف"
+                    }
+                  ],
+                  "requires": [
+                    "carp-sanding-prep-basics",
+                    "carp-wood-finishes-overview"
+                  ],
+                  "minutes": 15
+                },
+                {
+                  "slug": "carp-deck-pergola-visual-care",
+                  "title": {
+                    "en": "Inspecting Decks, Pergolas, and Planters for Weather Wear",
+                    "ar": "فحص الأسطح الخشبية والبرجولات والأحواض بحثًا عن تلف الطقس"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Spot soft rot, greyed fibres, raised screw heads, loose rails, and corroded brackets from ground level",
+                      "ar": "رصد التعفن الطري وتلف الألياف وبروز البراغي وارتخاء الدرابزين وصدأ الدعامات من مستوى الأرض"
+                    },
+                    {
+                      "en": "Keep debris cleared from board gaps and refresh water-shedding coatings safely",
+                      "ar": "تنظيف الفواصل من الأوراق والأتربة وتجديد الطلاءات الواقية من الماء بأمان"
+                    },
+                    {
+                      "en": "Stop and call a structural carpenter or engineer if posts, beams, or elevated decks show movement or rot",
+                      "ar": "التوقف واستدعاء مختص إنشائي أو مهندس عند وجود حركة أو تعفن في الأعمدة أو الجسور أو الأسطح المرتفعة"
+                    }
+                  ],
+                  "requires": [
+                    "carp-outdoor-wood-planters-intro",
+                    "carp-flat-square-straight-checks"
+                  ],
+                  "minutes": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "modules": [
+            {
+              "slug": "carp-l3-power-tools-joinery",
+              "title": {
+                "en": "Power Saw Selection, Safety Systems, and Fine Joinery",
+                "ar": "اختيار المناشير الآلية وأنظمة السلامة والوصلات المتقدمة"
+              },
+              "summary": {
+                "en": "Deepen understanding of saw blade geometry, traditional interlocking joints, seasonal wood movement, and edge-shaping concepts before supervised practice.",
+                "ar": "تعميق الفهم في هندسة شفرات المناشير والوصلات الخشبية التقليدية وحركة الخشب الموسمية ومفاهيم تشكيل الحواف."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-l3-saw-blade-geometry",
+                  "title": {
+                    "en": "Understanding Saw Blade Teeth, Guards, and Kickback Physics",
+                    "ar": "فهم أسنان شفرات المناشير والأغطية الواقية وفيزياء الارتداد"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain how rip, crosscut, and combination tooth shapes affect cut quality and binding risk",
+                      "ar": "توضيح أثر أشكال الأسنان الطولية والعرضية والمشتركة على نظافة القطع وخطر الانحشار"
+                    },
+                    {
+                      "en": "Describe how riving knives, anti-kickback pawls, and blade guards prevent thrown workpieces",
+                      "ar": "وصف دور سكين الشق وأقفال منع الارتداد والأغطية الواقية في منع قذف القطع"
+                    },
+                    {
+                      "en": "Recognise why formal hands-on training precedes using stationary table or mitre saws",
+                      "ar": "إدراك أهمية التدريب العملي المعتمد قبل استخدام المناشير الثابتة أو مناشير الزوايا"
+                    }
+                  ],
+                  "requires": [
+                    "carp-power-saw-awareness",
+                    "carp-hand-saws-chisels-planes"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "carp-l3-mortise-tenon-dovetails",
+                  "title": {
+                    "en": "Designing Mortise-and-Tenon, Dovetail, and Bridle Joints",
+                    "ar": "تصميم وصلات النقر واللسان وذيل الحمامة واللجام"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand load directions resisted by mortise-and-tenon, dovetail, and bridle geometry",
+                      "ar": "فهم اتجاهات القوى التي تقاومها وصلات النقر واللسان وذيل الحمامة واللجام"
+                    },
+                    {
+                      "en": "Plan shoulder alignment, glue surface area, and dry-assembly sequences clearly",
+                      "ar": "تخطيط محاذاة الأكتاف ومساحة التماس الغراء وتسلسل التجربة الجافة بوضوح"
+                    }
+                  ],
+                  "requires": [
+                    "carp-basic-wood-joints",
+                    "carp-flat-square-straight-checks"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "carp-l3-wood-movement-moisture",
+                  "title": {
+                    "en": "Seasonal Wood Movement, Expansion Gaps, and Acclimation",
+                    "ar": "حركة الخشب الموسمية وفواصل التمدد والتأقلم البيئي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why solid boards expand mostly across the grain rather than along their length",
+                      "ar": "توضيح سبب تمدد الألواح الصلبة عرضيًا عبر الألياف أكثر بكثير من تمددها طوليًا"
+                    },
+                    {
+                      "en": "Plan floating panels, slotted tabletop fasteners, and indoor acclimation before assembly",
+                      "ar": "تخطيط الحشوات العائمة ومثبتات أسطح الطاولات ذات الفتحات البيضاوية وتأقلم الخشب قبل التجميع"
+                    }
+                  ],
+                  "requires": [
+                    "carp-wood-types-and-grain",
+                    "carp-outdoor-wood-planters-intro"
+                  ],
+                  "minutes": 17
+                },
+                {
+                  "slug": "carp-l3-routing-shaping-concepts",
+                  "title": {
+                    "en": "Edge Profiles, Grooves, Dust Extraction, and Safe Feed Direction",
+                    "ar": "تشكيل الحواف والمجاري وشفط الغبار واتجاه التغذية الآمن"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand how bit rotation dictates safe feed direction to avoid runaway climb cuts",
+                      "ar": "فهم كيفية تحديد اتجاه دوران الريشة لاتجاه التغذية الآمن لتجنب السحب المفاجئ"
+                    },
+                    {
+                      "en": "Select shallow incremental pass planning and strong dust extraction for fine hardwood dust",
+                      "ar": "تخطيط التمريرات التدريجية الخفيفة وشفط الغبار القوي لغبار الخشب الصلب الناعم"
+                    }
+                  ],
+                  "requires": [
+                    "carp-power-saw-awareness",
+                    "carp-basic-wood-joints"
+                  ],
+                  "minutes": 17
+                }
+              ]
+            },
+            {
+              "slug": "carp-l3-built-ins-doors-design",
+              "title": {
+                "en": "Built-In Cabinetry, Casework, and Exterior Doors",
+                "ar": "تصميم الخزائن المدمجة والأعمال الصندوقية والأبواب الخارجية"
+              },
+              "summary": {
+                "en": "Plan built-in cabinet runs with realistic tolerances, understand exterior door weatherproofing, and recognise stair and railing rules requiring licensed builders.",
+                "ar": "خطّط لصفوف الخزائن المدمجة بتفاوتات واقعية، وافهم عزل الأبواب الخارجية عن الطقس، وتعرّف على اشتراطات السلالم والدرابزين."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-l3-kitchen-cabinet-layout",
+                  "title": {
+                    "en": "Planning Kitchen Cabinet Runs, Reveals, and Appliance Clearances",
+                    "ar": "تخطيط صفوف خزائن المطبخ والفراغات وخلوصات الأجهزة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Account for out-of-plumb walls, scribe fillers, level datum lines, and consistent reveals",
+                      "ar": "مراعاة ميلان الجدران وقطع الملاءمة وخطوط الميزان المرجعية وانتظام الفواصل"
+                    },
+                    {
+                      "en": "Coordinate appliance manual clearances, plumbing lines, and electrical access with licensed trades",
+                      "ar": "تنسيق خلوصات الأجهزة وخطوط السباكة ومنافذ الكهرباء مع الفنيين المرخّصين"
+                    }
+                  ],
+                  "requires": [
+                    "carp-cabinet-boxes-sag-checks",
+                    "carp-safe-shelf-mounting-planning"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "carp-l3-exterior-door-weathering",
+                  "title": {
+                    "en": "Exterior Door Thresholds, Weatherstrips, and Frame Flashing",
+                    "ar": "عتبات الأبواب الخارجية وشرائط العزل وحماية الإطار من المطر"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify sill pan protection, drip caps, perimeter seals, and corrosion-resistant exterior hinges",
+                      "ar": "تمييز حماية العتبة السفلية ومانع التسرب العلوي والحشوات المحيطية والمفصلات المقاومة للصدأ"
+                    },
+                    {
+                      "en": "Spot rot at jamb bottoms and water ingress paths around exterior frames before repairs",
+                      "ar": "رصد التعفن أسفل القوائم ومسارات تسرب الماء حول الإطارات الخارجية قبل الإصلاح"
+                    }
+                  ],
+                  "requires": [
+                    "carp-sticking-rubbing-door-triage",
+                    "carp-hinges-latches-strike-plates"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "carp-l3-stairs-railing-awareness",
+                  "title": {
+                    "en": "Stair Parts, Handrail Safety, and When Licensed Builders Lead",
+                    "ar": "أجزاء الدرج وسلامة الدرابزين ومتى يتولى المقاول المرخّص العمل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify treads, risers, stringers, nosings, newel posts, balusters, and handrails clearly",
+                      "ar": "تمييز درجات الدوس والقوائم والجسور الحاملة والأنوف وأعمدة البداية والدرابزينات"
+                    },
+                    {
+                      "en": "Explain why fall-protection geometry and structural stair alterations require licensed professionals",
+                      "ar": "توضيح سبب اقتصار تعديلات السلالم والدرابزين الحاملة على المختصين المرخّصين"
+                    }
+                  ],
+                  "requires": [
+                    "carp-doors-frames-trim-anatomy",
+                    "carp-l3-wood-movement-moisture"
+                  ],
+                  "minutes": 17
+                }
+              ]
+            },
+            {
+              "slug": "carp-l3-finishing-outdoor-build",
+              "title": {
+                "en": "Colour Matching, Fine Finishes, and Outdoor Framing",
+                "ar": "مطابقة الألوان والتشطيب الدقيق وهياكل الخشب الخارجي"
+              },
+              "summary": {
+                "en": "Control stain blotching and layered topcoats, plan drainage and airflow beneath decks, and understand shade and bracing principles for outdoor pergolas.",
+                "ar": "تحكم في تبقّع الصبغات والطبقات المتعددة، وخطّط للتصريف والتهوية أسفل الأسطح، وافهم مبادئ التظليل والتدعيم في البرجولات."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-l3-stain-matching-topcoats",
+                  "title": {
+                    "en": "Matching Stains, Blotch Control, and Multi-Coat Finishes",
+                    "ar": "مطابقة الصبغات ومنع التبقّع والتشطيب متعدد الطبقات"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Test colour sequences on matching offcuts and control uneven uptake on porous softwoods",
+                      "ar": "اختبار تدرّج الألوان على فضلات مطابقة والتحكم في الامتصاص غير المتجانس في الأخشاب اللينة"
+                    },
+                    {
+                      "en": "Plan light de-nibbing between coats and safe cure timing before placing items on finished tops",
+                      "ar": "تخطيط التنعيم الخفيف بين الطبقات ومراعاة زمن الجفاف الكامل قبل استخدام السطح"
+                    }
+                  ],
+                  "requires": [
+                    "carp-applying-finishes-evenly",
+                    "carp-wood-filling-veneer-repair"
+                  ],
+                  "minutes": 17
+                },
+                {
+                  "slug": "carp-l3-deck-ledger-drainage",
+                  "title": {
+                    "en": "Planning Deck Airflow, Drainage, Fastener Corrosion, and Support",
+                    "ar": "تخطيط تهوية الأسطح الخشبية وتصريفها ومقاومة التآكل والدعم"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Understand why board spacing, under-deck airflow, flashing, and compatible metals prevent early rot",
+                      "ar": "فهم دور الفواصل والتهوية السفلية وموانع التسرب وتوافق المعادن في منع التعفن المبكر"
+                    },
+                    {
+                      "en": "Recognise elevated decks and wall-attached ledgers as structural work needing permits and engineers",
+                      "ar": "إدراك أن الأسطح المرتفعة والعوارض المثبتة بالجدران أعمال إنشائية تحتاج تراخيص ومهندسين"
+                    }
+                  ],
+                  "requires": [
+                    "carp-deck-pergola-visual-care",
+                    "carp-l3-wood-movement-moisture"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "carp-l3-pergola-shade-planning",
+                  "title": {
+                    "en": "Pergola Shade Orientation, Bracing Concepts, and Wind Loads",
+                    "ar": "تخطيط تظليل البرجولات ومفاهيم التدعيم وأحمال الرياح"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Orient rafters and shade slats conceptually to suit sun direction and rain runoff",
+                      "ar": "توجيه العوارض وشرائح الظل نظريًا بما يناسب حركة الشمس وتصريف مياه الأمطار"
+                    },
+                    {
+                      "en": "Explain how diagonal bracing, post bases, and professional anchoring resist sideways wind loads",
+                      "ar": "توضيح كيف تقاوم الدعامات المائلة وقواعد الأعمدة والتثبيت المختص قوى الرياح الجانبية"
+                    }
+                  ],
+                  "requires": [
+                    "carp-deck-pergola-visual-care",
+                    "carp-l3-deck-ledger-drainage"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "modules": [
+            {
+              "slug": "carp-l4-estimating-specs",
+              "title": {
+                "en": "Drawings, Cut Lists, Estimating, and Building Codes",
+                "ar": "المخططات وقوائم القص والتسعير واشتراطات البناء"
+              },
+              "summary": {
+                "en": "Interpret millwork elevations and sections, compile structured cut lists with realistic waste allowances, estimate scope clearly, and respect permit boundaries.",
+                "ar": "اقرأ المساقط والمقاطع التفصيلية للنجارة، وأعدّ قوائم القص مع هوامش الهدر، وقدّر النطاق والتكلفة بوضوح، والتزم بحدود التراخيص."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-l4-reading-joinery-drawings",
+                  "title": {
+                    "en": "Reading Millwork Elevations, Sections, and Assembly Details",
+                    "ar": "قراءة الواجهات والمقاطع وتفاصيل تجميع الأعمال الخشبية"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Read plan, elevation, and section views together to verify door swings, clearances, and finishes",
+                      "ar": "ربط المسقط الأفقي والواجهة والمقطع للتحقق من اتجاه الفتح والخلوصات والتشطيبات"
+                    },
+                    {
+                      "en": "Spot missing site dimensions, conflicting hinge sides, and unclear wall notes before ordering timber",
+                      "ar": "اكتشاف الأبعاد الناقصة وتعارض جهات المفصلات وغموض ملاحظات الجدران قبل طلب الخشب"
+                    }
+                  ],
+                  "requires": [
+                    "carp-l3-kitchen-cabinet-layout",
+                    "carp-l3-mortise-tenon-dovetails"
+                  ],
+                  "minutes": 20
+                },
+                {
+                  "slug": "carp-l4-cut-lists-waste-factors",
+                  "title": {
+                    "en": "Preparing Cut Lists, Grain Matching, and Waste Allowances",
+                    "ar": "إعداد قوائم القص ومطابقة الألياف وهوامش الهدر"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Organise rough parts, finished parts, board orientation, and saw-kerf allowance systematically",
+                      "ar": "تنظيم القطع الأولية والنهائية واتجاه الألياف وهامش عرض شفرة المنشار بانتظام"
+                    },
+                    {
+                      "en": "Plan sheet nesting and defect allowances to reduce warped offcuts and mismatched visible grain",
+                      "ar": "تخطيط توزيع الألواح وهوامش العيوب لتقليل الفضلات واختلاف شكل الألياف الظاهرة"
+                    }
+                  ],
+                  "requires": [
+                    "carp-l4-reading-joinery-drawings",
+                    "carp-l3-wood-movement-moisture"
+                  ],
+                  "minutes": 19
+                },
+                {
+                  "slug": "carp-l4-estimating-time-materials",
+                  "title": {
+                    "en": "Estimating Timber, Hardware, Consumables, and Labour Scope",
+                    "ar": "تقدير الخشب والإكسسوارات والمواد المستهلكة ونطاق العمل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Include fasteners, adhesives, abrasives, finishes, delivery, and contingency alongside raw timber",
+                      "ar": "إدراج المثبتات واللواصق ومواد الصنفرة والتشطيب والتوصيل والاحتياطي مع الخشب الخام"
+                    },
+                    {
+                      "en": "Separate fabrication, finishing, curing, site prep, and installation time transparently",
+                      "ar": "فصل أوقات التصنيع والتشطيب والجفاف وتجهيز الموقع والتركيب بشفافية"
+                    }
+                  ],
+                  "requires": [
+                    "carp-l4-cut-lists-waste-factors"
+                  ],
+                  "minutes": 19
+                },
+                {
+                  "slug": "carp-l4-codes-permits-boundaries",
+                  "title": {
+                    "en": "Structural Boundaries, Fire Doors, Permits, and Engineer Sign-Off",
+                    "ar": "الحدود الإنشائية وأبواب الحريق والتراخيص واعتماد المهندس"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Identify when structural framing, roofs, balconies, or fire-rated doors require local approvals",
+                      "ar": "تحديد الحالات التي تتطلب موافقات رسمية مثل الهياكل الحاملة والأسقف والشرفات وأبواب الحريق"
+                    },
+                    {
+                      "en": "Document scope exclusions plainly so non-structural carpentry never crosses into licensed engineering",
+                      "ar": "توثيق حدود العمل بوضوح لمنع تجاوز النجارة غير الإنشائية نحو اختصاصات الهندسة المرخّصة"
+                    }
+                  ],
+                  "requires": [
+                    "carp-l3-stairs-railing-awareness",
+                    "carp-l3-deck-ledger-drainage"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "carp-l4-restoration-diagnostics",
+              "title": {
+                "en": "Diagnosing Damage, Restoration, and Quality Control",
+                "ar": "تشخيص التلف والترميم وضبط الجودة"
+              },
+              "summary": {
+                "en": "Differentiate moisture decay from insect attack, respect reversible conservation on valued furniture, and run disciplined installation handover checks.",
+                "ar": "ميّز تلف الرطوبة عن إصابات الحشرات، والتزم بالترميم القابل للعكس للأثاث القيّم، وأجرِ فحوص تسليم دقيقة للمشاريع."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-l4-rot-pest-structural-triage",
+                  "title": {
+                    "en": "Assessing Rot, Woodworm, Moisture Paths, and Repair Limits",
+                    "ar": "تقييم التعفن وسوس الخشب ومسارات الرطوبة وحدود الإصلاح"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate surface staining from active wet rot, dry rot concerns, and exit holes from boring insects",
+                      "ar": "التمييز بين التبقع السطحي والتعفن النشط وثقوب خروج الحشرات الحافرة للخشب"
+                    },
+                    {
+                      "en": "Know when to involve moisture investigators, licensed pest specialists, or structural engineers",
+                      "ar": "معرفة متى يجب إشراك مختصي الرطوبة أو مكافحة الآفات المرخّصين أو المهندسين الإنشائيين"
+                    }
+                  ],
+                  "requires": [
+                    "carp-deck-pergola-visual-care",
+                    "carp-l4-codes-permits-boundaries"
+                  ],
+                  "minutes": 19
+                },
+                {
+                  "slug": "carp-l4-historic-furniture-care",
+                  "title": {
+                    "en": "Reversible Repairs, Veneer Preservation, and Finish Conservation",
+                    "ar": "الإصلاحات القابلة للعكس وحفظ القشرة وصون التشطيب الأصلي"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Explain why cleaning, consolidation, and reversible adhesives protect heritage pieces better than stripping",
+                      "ar": "توضيح سبب حماية التنظيف المدروس واللواصق القابلة للعكس للقطع التراثية أكثر من التقشير الكامل"
+                    },
+                    {
+                      "en": "Recognise high-value antiques and historic joinery best referred to trained conservators",
+                      "ar": "تمييز القطع الأثرية عالية القيمة التي يُستحسن إحالتها إلى مرمّمين متخصصين"
+                    }
+                  ],
+                  "requires": [
+                    "carp-wood-filling-veneer-repair",
+                    "carp-l3-stain-matching-topcoats"
+                  ],
+                  "minutes": 19
+                },
+                {
+                  "slug": "carp-l4-installation-snagging",
+                  "title": {
+                    "en": "Pre-Handover Snagging, Tolerances, and Client Care Guides",
+                    "ar": "فحص الملاحظات قبل التسليم والتفاوتات وأدلة عناية العميل"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Verify reveal evenness, smooth closure, secure fixings, and clean surfaces methodically",
+                      "ar": "التحقق المنظم من تساوي الفواصل وسلاسة الإغلاق وثبات التثبيت ونظافة الأسطح"
+                    },
+                    {
+                      "en": "Record realistic seasonal adjustments and surface care instructions for the owner",
+                      "ar": "توثيق تعليمات العناية بالأسطح وتوضيح التغيرات الموسمية الطبيعية لصاحب المكان"
+                    }
+                  ],
+                  "requires": [
+                    "carp-l3-kitchen-cabinet-layout",
+                    "carp-l3-exterior-door-weathering"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            },
+            {
+              "slug": "carp-l4-workshop-professionalism",
+              "title": {
+                "en": "Workshop Workflow, Health Standards, and Client Handover",
+                "ar": "سير العمل في الورشة ومعايير الصحة المهنية وتسليم المشاريع"
+              },
+              "summary": {
+                "en": "Organise safe workshop flow and dust extraction, keep clear machine safety and maintenance logs, and manage professional quotes and client handovers.",
+                "ar": "نظّم تدفق العمل الآمن وشفط الغبار في الورشة، واحتفظ بسجلات سلامة وصيانة المعدات، وأدر عروض الأسعار وتسليم المشاريع باحتراف."
+              },
+              "lessons": [
+                {
+                  "slug": "carp-l4-workshop-layout-dust",
+                  "title": {
+                    "en": "Planning Safe Workshop Zones, Extraction, and Fire Prevention",
+                    "ar": "تخطيط مناطق الورشة الآمنة وشفط الغبار والوقاية من الحريق"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Separate dusty machining zones, clean assembly benches, and ventilated finishing areas clearly",
+                      "ar": "الفصل الواضح بين مناطق القطع المغبرة وطاولات التجميع النظيفة ومناطق التشطيب جيدة التهوية"
+                    },
+                    {
+                      "en": "Manage combustible dust buildup, flammable storage cabinets, and clear emergency egress",
+                      "ar": "إدارة تراكم الغبار القابل للاشتعال وخزائن المواد القابلة للالتهاب ومسارات الخروج الآمنة"
+                    }
+                  ],
+                  "requires": [
+                    "carp-workshop-safety-ppe",
+                    "carp-l3-saw-blade-geometry"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "carp-l4-machine-maintenance-records",
+                  "title": {
+                    "en": "Guard Checks, Isolation Routines, Sharpness, and Service Logs",
+                    "ar": "فحص الأغطية الواقية وروتين العزل والحدّة وسجلات الصيانة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Structure routine visual checks for guards, cords, fences, extraction hoses, and blade wear",
+                      "ar": "تنظيم الفحوص البصرية الدورية للأغطية الواقية والأسلاك والمصدات وخراطيم الشفط وتآكل الشفرات"
+                    },
+                    {
+                      "en": "Log isolation faults and hand electrical or mechanical repairs to qualified service technicians",
+                      "ar": "توثيق أعطال العزل وإحالة الإصلاحات الكهربائية أو الميكانيكية إلى فنيي صيانة مؤهلين"
+                    }
+                  ],
+                  "requires": [
+                    "carp-l3-saw-blade-geometry",
+                    "carp-l4-workshop-layout-dust"
+                  ],
+                  "minutes": 18
+                },
+                {
+                  "slug": "carp-l4-quoting-client-handover",
+                  "title": {
+                    "en": "Clear Scope Quotes, Variation Control, and Maintenance Handover",
+                    "ar": "عروض الأسعار الواضحة وإدارة التعديلات وتسليم إرشادات الصيانة"
+                  },
+                  "objectives": [
+                    {
+                      "en": "Write clear written scopes stating timber species, hardware grades, finish sheen, and exclusions",
+                      "ar": "كتابة نطاق عمل واضح يحدد نوع الخشب وجودة الإكسسوارات ولمعة التشطيب وما هو خارج النطاق"
+                    },
+                    {
+                      "en": "Document requested changes in writing and hand over finish labels, warranties, and care notes",
+                      "ar": "توثيق التعديلات المطلوبة كتابيًا وتسليم بيانات مواد التشطيب والضمانات وملاحظات العناية"
+                    }
+                  ],
+                  "requires": [
+                    "carp-l4-estimating-time-materials",
+                    "carp-l4-installation-snagging"
+                  ],
+                  "minutes": 18
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

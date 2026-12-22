@@ -1,0 +1,192 @@
+{
+  "minutes": 12,
+  "recap": "In the previous lesson you learned to tell crosscut, rip, and back saws apart, and how to handle chisels, block planes, and wooden mallets safely. You also learned why sharp blades kept guarded are safer than dull unprotected tools.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A beginner's free hand is the weakest and least reliable clamp in the workshop. Whenever a board slides while you drive a screw, sand an edge, or glue a chair rail, you waste accuracy and put fingers straight into danger. Choosing the right clamp, vise, or support frees both hands for calm control and leaves clean, dent-free wood behind.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Trigger clamps, screw clamps, bench vises, and corner clamps",
+      "body": "Each style of holding tool fits a specific everyday task. One-handed trigger clamps squeeze quickly into place, making them handy for holding a board still while you check alignment or reach for a second clamp; their lighter clamping force suits assembly positioning rather than pulling stubborn warped timber tight. Screw clamps—such as bar clamps or classic F-clamps—use a threaded spindle that builds strong, steady pressure across wide glued panels and heavy chair joints.\n\nA bench vise bolts squarely to a solid workbench and acts like an immovable steel or wood jaw holding boards upright for edge sanding or planing. Corner clamps hold two boards at a right angle so frames, drawer fronts, or simple boxes stay aligned while glue cures or pilot holes are made. For long boards that droop off the end of a bench, add matching sawhorses or a roller stand so overhanging weight never levers the workpiece loose."
+    },
+    {
+      "type": "text",
+      "heading": "Protecting timber faces and avoiding overtightening",
+      "body": "Bare steel jaws leave deep grey dents on soft pine and crush delicate veneers easily. Always slip thin flat scrap wood pads—often called cauls—between hard jaws and finished timber so pressure spreads across a wider area without scarring the surface. Keep pads clean of grit and old glue dots, because trapped lumps press straight into the workpiece.\n\nMore force is not always better. Overtightening glued joints squeezes almost all the adhesive out, leaving a starved joint that snaps cleanly later, while twisting a wide board off square or snapping plastic clamp pads. Tighten until the joint closes evenly with a small, uniform bead of squeeze-out along the seam, then pause and check diagonals before setting the piece aside to cure. Alternate clamp bars above and below wide panels so pressure stays balanced without bowing the board into a shallow curve."
+    },
+    {
+      "type": "warning",
+      "body": "Never rely on your knee, foot, or bare free hand to steady a board while cutting, drilling, or chiselling—and do not stack clamps clumsily over your head where a slipped bar can fall onto your face. Check clamp threads, jaws, and bench bolts before applying pressure, and stop if a warped board begins bowing a clamp bar."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Slip clean flat scrap wood pads between clamp jaws and softwood or veneered surfaces.",
+        "Alternate bar clamps above and below glued panels so squeezing pressure pulls squarely.",
+        "Support overhanging long boards with level sawhorses or matching height stands.",
+        "Stop tightening once seams close evenly with a neat thin bead of glue squeeze-out."
+      ],
+      "bad": [
+        "Using bare metal jaws directly on polished tabletops or soft decorative trim edges.",
+        "Forcing warped boards together until glue vanishes completely out of a starved joint.",
+        "Holding small loose parts on your lap or between knees while driving screws or chisels.",
+        "Hanging long heavy planks far past a bench edge with no outer support beneath."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Clamping a glued frame or repair joint cleanly",
+      "items": [
+        "Dry-fit the parts with no glue first to confirm joints close neatly and plan where each clamp will sit.",
+        "Lay clean scrap pads on every finished face and stage clamps open to roughly the needed width.",
+        "Apply even glue, fit the joint together, and tighten clamps gradually—alternating sides so nothing shifts.",
+        "Check corners and diagonals with a try square and tape measure, wiping damp glue drips before leaving it to cure."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view of two flat pale timber boards joined flat on a sturdy wooden workbench with two steel F-clamps tightening across them, thin scrap protective wood blocks placed neatly between each clamp jaw and the board edges, bright daylight.",
+            "alt": "Two timber boards held together by bar clamps with thin scrap protective pads beneath each jaw."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Balanced clamping across a panel joint",
+      "spec": {
+        "type": "assembly",
+        "axis": "vertical",
+        "parts": [
+          { "id": "top_clamp", "label": "Top clamp pulls upper face", "shape": "bolt" },
+          { "id": "pad_a", "label": "Flat scrap pad spreads load", "shape": "plate" },
+          { "id": "panel", "label": "Aligned boards with glue seam", "shape": "box" },
+          { "id": "pad_b", "label": "Lower scrap pad stops dents", "shape": "plate" },
+          { "id": "bot_clamp", "label": "Lower clamp balances bowing", "shape": "bolt" }
+        ],
+        "notes": {
+          "pad_a": "Stops metal jaws from marking soft or veneered wood.",
+          "bot_clamp": "Alternating top and bottom keeps panels dead flat."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "One-handed trigger clamps versus heavy bar clamps",
+      "picture": {
+        "brief": "Clear overhead view on a light wooden workbench comparing a black one-handed trigger clamp, a sturdy steel screw bar clamp, and a right-angle metal corner clamp neatly spaced apart with no overlapping hands or tools.",
+        "alt": "One-handed trigger clamp, screw bar clamp, and corner clamp arranged side by side on a bench."
+      },
+      "caption": "Trigger clamps speed up temporary holds; screw bar clamps provide strong steady pressure for gluing."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Caul / scrap pad",
+          "original": "Protective clamping pad",
+          "meaning": "A clean scrap piece of flat timber placed under clamp jaws to spread force and prevent dents on finished wood."
+        },
+        {
+          "term": "Dry fit",
+          "original": "Dry assembly test",
+          "meaning": "Clamping parts together without glue first to verify alignment, reach, and clamping order before glue starts setting."
+        },
+        {
+          "term": "Starved joint",
+          "original": "Starved glue joint",
+          "meaning": "A weak joint caused when excessive clamping pressure squeezes almost all the adhesive out from between mating faces."
+        },
+        {
+          "term": "Bench vise",
+          "original": "Woodworking bench vise",
+          "meaning": "A sturdy jaw mounted flush along a workbench edge to hold boards rock-steady for sanding, planing, or paring."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Match trigger clamps to quick holds, screw bar clamps to strong glue joints, and corner clamps to square frames.",
+    "Always slip clean scrap pads between hard jaws and timber faces to prevent ugly dents and crushing.",
+    "Dry-fit before gluing, stop tightening once seams show light even squeeze-out, and re-check frame diagonals.",
+    "Support long overhanging boards solidly so gravity never pulls work loose mid-task."
+  ],
+  "exercise": {
+    "title": "Practice safe positioning and clamping plan",
+    "steps": [
+      "Choose two clean offcuts or sturdy wooden books simulating a frame corner on a steady flat table.",
+      "Inspect any clamps or a vise you have available—checking handles, threads, rubber jaw pads, and bench stability.",
+      "Sketch or arrange how scrap protective pads, clamp placement, and outer table support would hold the piece without blocking your work line.",
+      "Note one quick way you would test squareness before walking away from a curing glue-up."
+    ],
+    "doneWhen": "You have mapped out balanced clamp spots, pad locations, and squareness checks without leaving marks on household items.",
+    "safety": [
+      "Tighten gently when practising on soft scrap wood and never pinch fingertips inside closing clamp jaws.",
+      "Place long clamps flat across the bench so heavy metal bars cannot tip over the edge onto toes.",
+      "Keep children clear of tensioned spring or trigger clamps."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you always place thin flat scrap pads between metal clamp jaws and a softwood panel?",
+      "options": [
+        "They make the clamp grip harder, so fewer clamps are needed",
+        "They spread the force so the jaws do not dent the wood",
+        "They soak up glue squeeze-out so no wiping is needed later",
+        "They stop the clamp from sliding off a smooth painted face"
+      ],
+      "answer": 1,
+      "explanation": "Protective pads distribute concentrated pressure across a wider wood area, stopping ugly jaw marks and crushed veneers."
+    },
+    {
+      "id": "q2",
+      "question": "What happens when a glued joint is tightened far harder than needed?",
+      "options": [
+        "Too much adhesive squeezes out, leaving a weak starved joint",
+        "The joint gets stronger, since more pressure means a better bond",
+        "Nothing much; extra force just makes the glue dry faster",
+        "The clamp threads strip, but the joint itself is unharmed"
+      ],
+      "answer": 0,
+      "explanation": "Overtightening forces nearly all glue out of the mating seam, creating a starved, brittle joint prone to failure later."
+    },
+    {
+      "id": "q3",
+      "question": "Why do woodworkers perform a dry fit before spreading glue across a chair or frame joint?",
+      "options": [
+        "To check the glue colour matches the wood before using it",
+        "To press the joint tight so less glue is needed later",
+        "To warm up the joint so the glue grabs faster",
+        "To test fit, clamp spacing, and sequence before glue starts drying"
+      ],
+      "answer": 3,
+      "explanation": "Once wet glue hits wood, working time ticks down; dry-fitting catches mismatched joints and awkward clamp positions calmly."
+    },
+    {
+      "id": "q4",
+      "question": "Why should heavy bar clamps alternate above and below a wide edge-glued panel?",
+      "options": [
+        "So the clamps can be removed sooner than usual",
+        "So the glue spreads to both faces of the boards",
+        "So clamping force balances evenly and keeps the panel flat",
+        "So you need fewer clamps across the whole panel"
+      ],
+      "answer": 2,
+      "explanation": "Putting all clamps on one side curves the panel gently toward that face; alternating top and bottom keeps forces balanced."
+    },
+    {
+      "id": "q5",
+      "question": "Which holding tool is designed specifically for fast one-handed positioning while lining up a lightweight shelf cleat?",
+      "options": [
+        "A bench vise, opened by hand and closed with one turn",
+        "A quick one-handed trigger clamp",
+        "A long bar clamp, tightened slowly with its screw handle",
+        "A corner clamp, set to hold the cleat at a right angle"
+      ],
+      "answer": 1,
+      "explanation": "Trigger clamps close swiftly with one hand so you can align light parts accurately before adding permanent fixings or stronger clamps."
+    }
+  ]
+}

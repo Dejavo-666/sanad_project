@@ -1,0 +1,201 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you learned the anatomy of drawers, runners, and cabinet frames, and how wood screws hold in different panel materials. You also learned why forcing stuck hardware damages weak particleboard edges.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A drawer that scrapes, sags, or drops off its track is tempting to slam harder until it clears—and that single slam usually snaps thin plastic rollers or tears screws straight out of particleboard. Most drawer faults trace back to four quiet causes: worn wooden runners, bent metal slides, sagging thin bottoms, or stripped screw holes. Learning which system sits inside helps you fix it calmly.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Wooden runners, roller slides, and ball-bearing metal tracks",
+      "body": "Traditional solid-wood chests glide directly on bare wooden rails or a centre wooden guide strip beneath the drawer bottom. Friction builds over time as wax wears thin, dust cakes the rail, or seasonal humidity swells side panels tight.\n\nModern flat-pack and kitchen cabinets usually fit side-mount metal roller slides (an L-shaped rail holding small nylon wheels) or telescoping ball-bearing steel slides that glide smoothly under heavier loads and open fully. Check the tiny plastic release lever hidden along each side of ball-bearing tracks—pressing gently lets the inner rail unclip safely without yanking or bending thin steel."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting sagging bottoms, humidity swell, and stripped screws",
+      "body": "Flip a removed drawer upside down to check its thin hardboard or plywood bottom panel. Heavy jars or stacked clothing bow thin bottoms downward until the middle catches the drawer frame below, while corners pull free of the shallow side grooves. Adding small corner glue blocks underneath or re-seating the panel square fixes mild sag cleanly.\n\nIf a drawer binds suddenly only during humid months and glides freely in dry winter, suspect wood swelling rather than crooked tracks. By contrast, a loose metal pull or drooping track screw spinning endlessly means the hole itself is stripped—especially common in weak particleboard or soft pine."
+    },
+    {
+      "type": "text",
+      "heading": "Reinforcing stripped holes and freeing sticking drawers safely",
+      "body": "Never force a sticking drawer shut with a hip bump. Empty it calmly, look inside with a torch for dropped utensils catching the rear edge, and inspect both left and right track screws for tilt. On wooden runners, brush away packed dust and rub dry solid paraffin wax or candle wax thinly along contact edges—avoid wet oils that attract thick lint and stain clothing.\n\nFor a stripped screw hole in solid wood, fill it cleanly with glued hardwood matchsticks or wooden toothpicks trimmed flush once dry, then re-drill a proper pilot hole before returning the screw. Stripped particleboard screw holes respond far better to dedicated flat repair plates or slightly shifted mounting slots than soft wooden splinters alone. Replace bent steel tracks or cracked ball cages with matching hardware sets."
+    },
+    {
+      "type": "warning",
+      "body": "Keep fingertips clear of sharp stamped sheet-metal slide edges and collapsing telescoping rails when removing loaded drawers. Empty heavy kitchen cookware or glassware before lifting a drawer out—a tilted loaded box can slip abruptly onto feet or shatter."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Empty drawers before removal and release tiny side clip levers cleanly on ball-bearing slides.",
+        "Lubricate bare wooden runners lightly with dry paraffin wax after brushing away built-up dust.",
+        "Pack stripped solid-wood screw holes with glued hardwood slivers, dry flush, and pilot-drill.",
+        "Check behind and beneath sticking drawers for dropped cutlery or sagging thin bottom panels."
+      ],
+      "bad": [
+        "Slamming a stubborn swollen drawer inward until plastic roller wheels snap off inside.",
+        "Pouring liquid cooking oil or thick grease onto bare wooden dressers storing clean linens.",
+        "Replacing a stripped screw with a giant oversized bolt straight through a thin cabinet side.",
+        "Yanking telescoping ball-bearing rails sideways without finding the small release tab first."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Troubleshooting a sticking or drooping drawer",
+      "items": [
+        "Empty contents completely and shine a torch along the top and sides to confirm nothing blocks travel.",
+        "Inspect slide type—bare wooden runner, nylon roller track, or ball-bearing rail—and remove gently if clear.",
+        "Check bottom panel flatness, side-groove seating, track alignment screws, and handle bolts for stripping.",
+        "Vacuum rail dust, lubricate bare wood with dry wax only, tighten sound fixings, or repair stripped holes properly."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close angled view inside a clean empty kitchen cabinet frame showing a silver telescoping metal ball-bearing drawer slide screwed flush along the pale timber side wall with its small black release tab visible, bright daylight.",
+            "alt": "Metal ball-bearing drawer slide mounted straight inside a cabinet wall showing its release tab."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Common causes of drawer sticking",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "block", "label": "Blocked rear or dropped item", "kind": "source" },
+          { "id": "swell", "label": "Humidity swells wooden runner", "kind": "part" },
+          { "id": "sag", "label": "Heavy load bows thin bottom", "kind": "control" },
+          { "id": "strip", "label": "Stripped track or pull screw", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "block", "to": "swell", "kind": "mechanical" },
+          { "from": "swell", "to": "sag", "kind": "mechanical" },
+          { "from": "sag", "to": "strip", "kind": "mechanical" }
+        ],
+        "notes": {
+          "swell": "Rub dry wax on clean bare wooden rails—never wet oil.",
+          "strip": "Use glued hardwood plugs in solid wood; repair plates in chipboard."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Inspecting a sagging drawer bottom from underneath",
+      "picture": {
+        "brief": "Angled view of an empty wooden drawer resting upside down on a clean padded table showing its thin recessed bottom panel bowing slightly free of one narrow side groove with small corner glue blocks visible at the corners, bright light.",
+        "alt": "Underside of a wooden drawer showing a slightly bowed bottom panel slipping free of its groove."
+      },
+      "caption": "Heavy contents push thin bottoms downward out of shallow side grooves until drawers drag."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Ball-bearing slide",
+          "original": "Full-extension ball-bearing slide",
+          "meaning": "A telescoping steel drawer rail gliding smoothly on rows of small metal spheres for heavy kitchen and desk drawers."
+        },
+        {
+          "term": "Release lever",
+          "original": "Slide disconnect tab",
+          "meaning": "A small plastic or metal latch along a steel slide rail letting you separate and remove a drawer without forcing it."
+        },
+        {
+          "term": "Stripped hole",
+          "original": "Stripped screw hole",
+          "meaning": "An enlarged wooden screw hole where threads spin loosely without biting or pulling the hardware tight."
+        },
+        {
+          "term": "Paraffin wax",
+          "original": "Dry rubbing wax",
+          "meaning": "Solid candle or block wax rubbed sparingly on bare wood rails to cut friction without attracting oily dust."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Identify bare wood runners, nylon roller slides, or ball-bearing rails before removing or servicing a drawer.",
+    "Empty contents first, inspect for dropped rear items or sagging bottoms, and press side clip levers gently.",
+    "Use dry paraffin wax on bare wooden runners—never wet cooking oil that gathers dust and stains clothes.",
+    "Repair stripped solid-wood holes with glued hardwood slivers and pilot-drill; use repair plates on weak particleboard."
+  ],
+  "exercise": {
+    "title": "Inspect one drawer track and pull safely",
+    "steps": [
+      "Choose one light desk, bedroom, or kitchen drawer and set loose items aside carefully first.",
+      "Open the drawer smoothly and shine a torch along both sides to identify wooden runners, nylon rollers, or ball-bearing slides.",
+      "Check the handle or pull softly for wobble, and peek underneath to see whether the bottom panel stays flat inside its grooves.",
+      "Note any packed dust, loose track screw, or seasonal rubbing—plus the safe cleanup or wax step suited to that rail type."
+    ],
+    "doneWhen": "You have identified the drawer slide style, checked bottom panel seating, and logged any looseness or friction safely.",
+    "safety": [
+      "Empty heavy objects before checking tracks and never yank drawers out forcefully.",
+      "Watch fingertips carefully around sharp stamped metal edges on steel rails.",
+      "Keep dry wax shavings cleared from kitchen food-prep counters."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is dry solid paraffin wax preferred over liquid cooking oil for easing friction on bare wooden drawer runners?",
+      "options": [
+        "Dry wax glides cleanly without soaking dust or staining linens",
+        "Oil soaks into the runners and makes the drawer swell tighter",
+        "Oil works better but smells, so wax is chosen only for comfort",
+        "Wax fills worn grooves and makes the runner like new again"
+      ],
+      "answer": 0,
+      "explanation": "Liquid oils stay tacky, collect thick lint, stain clothes, and turn rancid—solid dry wax stays slick and clean."
+    },
+    {
+      "id": "q2",
+      "question": "A kitchen drawer on telescoping metal tracks feels stuck when you try to lift it all the way out. What should you look for?",
+      "options": [
+        "A screw at the back of the slide that must be removed first",
+        "A drawer stop that needs a firm jerk upward to clear the track",
+        "Small plastic release levers hidden along each steel side rail",
+        "Dried grease in the bearings, which needs oil before it moves"
+      ],
+      "answer": 2,
+      "explanation": "Full-extension ball-bearing slides lock against pull-out; gently pressing the small release tabs disengages the inner rails safely."
+    },
+    {
+      "id": "q3",
+      "question": "How can you cleanly restore a stripped handle screw hole inside a solid pine drawer front?",
+      "options": [
+        "Fill the hole with wood filler and drive the screw in while wet",
+        "Pack the hole with tissue paper and screw the handle back tight",
+        "Wrap the screw thread with tape so it grips the loose hole",
+        "Glue hardwood slivers flush, let dry, then re-drill a pilot hole"
+      ],
+      "answer": 3,
+      "explanation": "Glued hardwood pegs replace missing fibres solidly so fresh threads bite securely once trimmed flush and pilot-drilled."
+    },
+    {
+      "id": "q4",
+      "question": "Which sign suggests humid summer swelling rather than a crooked metal slide is binding a wooden chest drawer?",
+      "options": [
+        "It sticks only at one point, where a track screw is loose",
+        "It rubs tightly in damp months yet glides smoothly in dry winter",
+        "It sticks all year round at the same spot, whatever the weather",
+        "One side of the drawer front sits visibly lower than the other"
+      ],
+      "answer": 1,
+      "explanation": "Solid wood expands noticeably across the grain during high humidity and shrinks back once indoor air dries out."
+    },
+    {
+      "id": "q5",
+      "question": "What commonly happens when heavy cookware overloads a thin unreinforced drawer bottom panel?",
+      "options": [
+        "It bows downward free of its side grooves and scrapes below",
+        "Nothing; drawer bottoms carry no weight, the sides take it all",
+        "The weight pulls the drawer front off its screws first of all",
+        "The slides bend before the bottom, so the panel itself is safe"
+      ],
+      "answer": 0,
+      "explanation": "Sagging bottom panels slip out of shallow grooves and drag heavily across the drawer frame underneath."
+    }
+  ]
+}

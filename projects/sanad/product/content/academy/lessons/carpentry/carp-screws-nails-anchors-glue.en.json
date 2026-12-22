@@ -1,0 +1,196 @@
+{
+  "minutes": 14,
+  "recap": "In the previous lesson you learned to distinguish solid timber, plywood, particleboard, and MDF and read grain direction. You also learned that screws pull out easily from bare end grain and weak particleboard edges.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "Even perfectly square joints fail quickly when held with the wrong fastener or adhesive. Driving a smooth screw straight into oak splits the wood in seconds, hanging a bookshelf on hollow drywall with an indoor nail drops everything overnight, and using indoor white glue outside washes away in the first rain. Learning the core differences between screws, nails, anchors, and wood glues prevents costly rework.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Wood screws, chipboard screws, nails, dowels, and drive heads",
+      "body": "Screws resist pulling apart far better than nails because helical threads bite into wood fibres; nails flex more easily under sideways shear, making them common on trim, backing panels, and framing where loads push sideways rather than pull apart. Traditional wood screws often feature a smooth shank beneath the head so the top board pulls tightly down against the bottom board. Chipboard and multipurpose screws run coarse sharp threads almost to the head to bite aggressively into plywood and particleboard—though you must clamp parts tight before driving so a thread does not jack a gap open.\n\nDrive heads matter too. Pozidriv, Torx star, and square-drive recesses transfer turning force cleanly without slipping out, whereas shallow slot or worn Phillips heads cam out and strip quickly under strain. Wooden dowels—short fluted pegs dipped in glue—align two boards cleanly and add hidden strength across joints without showing metal heads."
+    },
+    {
+      "type": "text",
+      "heading": "Pilot holes, clearance holes, and matching wall anchors",
+      "body": "A screw without a pilot hole acts like a splitting wedge, especially near board ends or inside dense hardwoods. A pilot hole is a narrower starter hole matched to the screw's solid inner core (follow the chart printed on the fastener box) so threads still bite deeply without forcing wood fibres apart. A clearance hole in the top piece lets the screw shank glide smoothly through so the head clamps both layers flush together instead of leaving a gap.\n\nWall fixings must match the wall itself, never just the shelf bracket. Solid concrete and dense brick take rated masonry plugs or expansion anchors; hollow block walls need anchors shaped to bridge or lock inside internal cavities; plasterboard drywall demands dedicated cavity toggles or direct fixing into structural studs behind the sheet. Always check the load rating printed on the anchor packet and verify what hides inside the wall before drilling."
+    },
+    {
+      "type": "text",
+      "heading": "Choosing indoor white glue, water-resistant glue, and exterior adhesives",
+      "body": "Most wood glue bonds strongly only on bare, clean, oil-free wood faces held tightly together—not over old varnish, paint, or thick gaps. Standard indoor white PVA wood glue cures clear, cleans with damp cloth while wet, and excels on dry indoor furniture and cabinets. Yellow or water-resistant wood glue resists occasional kitchen splashes and damp humidity better, though it still does not belong submerged outdoors.\n\nFor garden planters, exterior doors, or rain-exposed timber, look specifically at exterior waterproof adhesive rated on the bottle for outdoor weather and UV exposure, such as waterproof resin or polyurethane wood adhesives. Read the label carefully for open working time, curing time, and hand protection—some exterior adhesives foam slightly and stain bare skin stubbornly."
+    },
+    {
+      "type": "warning",
+      "body": "Before drilling any wall for anchors, stop and check for hidden electrical cables, water pipes, and gas lines behind the surface using safe site plans and a wall detector—knowing detectors are only aids, not guarantees. Avoid drilling straight above or below wall outlets, switches, taps, or boiler lines, and wear safety glasses and a dust respirator whenever drilling masonry or overhead plaster."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Match pilot and clearance hole sizes to the chart printed on the fastener packet before driving into hardwood.",
+        "Select anchors matched precisely to solid masonry, hollow block, drywall cavities, or internal timber studs.",
+        "Use clean bare wood-to-wood contact with moisture-rated adhesive suited to indoor or outdoor exposure.",
+        "Choose coated exterior or stainless fasteners outdoors so rain and timber tannins do not corrode them."
+      ],
+      "bad": [
+        "Forcing thick screws straight into narrow dry board ends without drilling any pilot hole first.",
+        "Pushing standard smooth wall plugs into crumbling hollow drywall to hold a heavy bookcase shelf.",
+        "Gluing straight on top of glossy varnish or dusty old glue crusts expecting a permanent hold.",
+        "Using bright indoor zinc screws on wet outdoor planters where rust weakens heads within months."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Choosing the right fixing before reaching for a tool",
+      "items": [
+        "Identify both materials being joined—such as hardwood to plywood, or timber bracket to hollow masonry wall.",
+        "Check exposure conditions: dry bedroom, steamy kitchen, or open outdoor rain and sunlight.",
+        "Match fastener material, length, drive head, and wall anchor rating printed directly on the packaging.",
+        "Plan pilot holes, clearance holes, and hidden pipe or cable checks before starting any assembly."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Overhead flat-lay on a clean wooden bench showing four neatly separated small piles: wood screws with smooth shanks, coarse chipboard screws, fluted wooden dowel pegs, and hollow-wall anchor plugs with matching masonry plugs, bright daylight.",
+            "alt": "Wood screws, chipboard screws, wooden dowels, and wall anchors neatly arranged on a bench."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Clearance hole versus pilot hole in a wood joint",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "head", "label": "Countersunk screw head sits flush", "thickness": "thin" },
+          { "id": "top", "label": "Top board: wider clearance hole", "thickness": "medium" },
+          { "id": "seam", "label": "Clean tight glue seam", "thickness": "thin" },
+          { "id": "base", "label": "Lower board: narrow pilot hole", "thickness": "thick" }
+        ],
+        "notes": {
+          "top": "Lets threads slip past so the screw clamps both boards tight.",
+          "base": "Matches inner screw core to stop hardwood from splitting."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Indoor versus exterior wood glue preparation",
+      "picture": {
+        "brief": "Medium view of two bare freshly fitted timber strips resting on a clean workbench beside a plain unprinted squeeze bottle of pale wood glue, a damp wiping cloth, and a clean scrap brush ready for assembly, crisp natural light.",
+        "alt": "Bare wood strips beside a plain wood glue bottle and damp cloth on a workbench."
+      },
+      "caption": "Bare, dust-free wood faces bonded tightly give wood glue far more strength than coated or dusty joints."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Pilot hole",
+          "original": "Pilot hole",
+          "meaning": "A narrow guide hole sized to a screw's inner core that stops dense wood or board ends from splitting apart."
+        },
+        {
+          "term": "Clearance hole",
+          "original": "Clearance hole",
+          "meaning": "A slightly wider hole in the upper board letting screw threads slip freely so the head pulls both parts flush."
+        },
+        {
+          "term": "Cam-out",
+          "original": "Driver cam-out",
+          "meaning": "The frustrating slip when a screwdriver bit rides up out of a shallow head recess and strips the metal."
+        },
+        {
+          "term": "Wall anchor",
+          "original": "Wall plug / cavity anchor",
+          "meaning": "An expanding or toggling sleeve fitted into masonry, block, or drywall so a screw gains secure holding strength."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Screws resist pulling forces better; use star or square drives where possible to reduce frustrating driver slip.",
+    "Always pair clearance holes in the top board with narrow pilot holes in the lower board to stop splitting and gaps.",
+    "Match wall anchors strictly to the wall structure and load rating on the packet after checking for hidden services.",
+    "Use indoor PVA glue only in dry rooms, and switch to rated waterproof adhesives and coated fixings outdoors."
+  ],
+  "exercise": {
+    "title": "Build a small household fixing reference chart",
+    "steps": [
+      "Collect three small packets, jars, or loose samples of fasteners and glue you already have at home without opening sealed bottles.",
+      "Read the packaging carefully to record which material each item is rated for—indoor wood, masonry, hollow wall, or outdoor weather.",
+      "Inspect screw heads to identify their drive shape and check whether threads run all the way up or leave a smooth upper shank.",
+      "Write one short warning beside your wall anchor notes reminding you where hidden wires and pipes commonly run."
+    ],
+    "doneWhen": "You have a tidy reference sheet matching existing fasteners and glue to the right material, room moisture, and hidden-service caution.",
+    "safety": [
+      "Wear gloves if sorting sharp rusty fasteners and keep loose screws well away from small children.",
+      "Keep adhesive bottles sealed while reading labels in a ventilated area.",
+      "Do not drill into any wall during this identification exercise."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a wood screw with a full coarse thread sometimes hold two boards slightly apart instead of clamping them tight?",
+      "options": [
+        "The screw is too short to reach far into the bottom board",
+        "The driver bit cams out before the steel shank reaches deep enough inside",
+        "Upper wood fibres split open quietly and push outward against the screw head",
+        "Threads grip the top board too, stopping it from pulling tight to the bottom"
+      ],
+      "answer": 3,
+      "explanation": "Without a smooth shank or clearance hole in the top piece, the threads lock both boards at whatever gap existed when they engaged."
+    },
+    {
+      "id": "q2",
+      "question": "What is the main purpose of drilling a narrow pilot hole before driving a screw near the end of a hardwood rail?",
+      "options": [
+        "To make the screw easier to remove later without damage",
+        "To let the screw go in straight; strength is not affected",
+        "To stop the screw wedging the wood apart and splitting it",
+        "To sink the screw head below the surface for filling"
+      ],
+      "answer": 2,
+      "explanation": "Removing wood equal to the screw's core prevents sideways wedging pressure that cracks dense timber and narrow board ends."
+    },
+    {
+      "id": "q3",
+      "question": "Which surface condition allows ordinary white PVA wood glue to create its strongest lasting bond?",
+      "options": [
+        "Clean, bare, dust-free wood faces held closely under even clamp force",
+        "Over the old varnish, lightly cleaned, so the glue has more to grip",
+        "A thick layer of glue that fills any gaps between the parts",
+        "Slightly damp wood, so the water-based glue soaks in deeper"
+      ],
+      "answer": 0,
+      "explanation": "Wood glue needs direct contact with clean porous wood fibres and snug clamping; varnish, oil, and old crusts block bonding."
+    },
+    {
+      "id": "q4",
+      "question": "You want to hang a moderately heavy wooden shelf onto a hollow plasterboard partition. Which fixing choice fits safely?",
+      "options": [
+        "Long smooth finishing nails driven cleanly downward at a steep angle",
+        "Direct screws into timber studs or rated hollow-wall cavity anchors",
+        "Standard solid-masonry plastic plugs tapped gently into the plaster",
+        "Bright indoor wood screws turned straight through the thin paper face"
+      ],
+      "answer": 1,
+      "explanation": "Ordinary nails and solid-brick plugs pull easily from plasterboard; loads require studs behind the sheet or rated cavity anchors."
+    },
+    {
+      "id": "q5",
+      "question": "Why should bright indoor zinc screws be avoided on uncovered outdoor wooden planters?",
+      "options": [
+        "Zinc screws are too soft for the hard woods used outdoors",
+        "Outdoor wood moves so much that only nails stay put",
+        "They are fine outdoors if the heads are painted over",
+        "Moisture corrodes unprotected metal quickly, weakening heads and staining wood"
+      ],
+      "answer": 3,
+      "explanation": "Outdoor dampness and timber acids corrode indoor screws quickly; exterior coated or stainless fasteners resist rust far longer."
+    }
+  ]
+}
