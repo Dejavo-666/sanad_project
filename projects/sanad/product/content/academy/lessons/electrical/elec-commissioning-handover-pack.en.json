@@ -1,0 +1,244 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned how to read an electrician's safety inspection report and why formal licensing and utility approvals protect buildings long after installation. This lesson pulls every key document together into one complete handover pack you should verify after any major electrical project.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "When the dust settles after a major renovation, villa build, or panel upgrade, owners are often eager to pay the final invoice and move furniture back in. Yet missing drawings, vague breaker labels, or unsigned test sheets turn small future additions or faults into expensive guesswork years later. This lesson lists the core handover documents every professional electrical job should deliver and shows how to store them cleanly.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Core handover documents expected after any major electrical project",
+      "body": "A complete professional handover pack acts like your building's permanent medical record for electricity. Five core items belong inside almost every major job file. First, as-built drawings record what was actually installed—not merely the early draft sketch—showing final socket locations, lighting groups, sub-panels, outdoor cable routes, and hidden junction points so future installers avoid blind drilling.\n\nSecond, a clear typed circuit schedule and panel legend maps every numbered breaker, RCD, or RCBO to its exact rooms and fixed appliances, leaving marked spare slots ready for growth. Third, signed test and inspection certificates contain real measured readings covering continuity, insulation resistance, earth-loop performance, polarity, and residual current tripping—dated, signed, and linked to the licensed electrician's credentials. Fourth, equipment manuals and warranty sheets gather data for smart switches, inverters, transfer switches, surge modules, exhaust timers, and ventilation fans. Fifth, permit and utility approval paperwork documents legal sign-off wherever service capacity, meters, solar arrays, or backup generators were involved. Never release final retention payment until every promised document arrives completed."
+    },
+    {
+      "type": "diagram",
+      "heading": "Five pillars of a complete electrical handover pack",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "ab",
+            "label": "As-built route drawings",
+            "kind": "source"
+          },
+          {
+            "id": "sc",
+            "label": "Circuit legends and schedules",
+            "kind": "part"
+          },
+          {
+            "id": "tr",
+            "label": "Signed measured test sheets",
+            "kind": "sensor"
+          },
+          {
+            "id": "mn",
+            "label": "Manuals and warranties",
+            "kind": "part"
+          },
+          {
+            "id": "pm",
+            "label": "Permits and utility approvals",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "ab",
+            "to": "sc",
+            "kind": "signal"
+          },
+          {
+            "from": "sc",
+            "to": "tr",
+            "kind": "signal"
+          },
+          {
+            "from": "tr",
+            "to": "mn",
+            "kind": "signal"
+          },
+          {
+            "from": "mn",
+            "to": "pm",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "ab": "Reflects real installed changes, not outdated early design drafts.",
+          "tr": "Verify signatures, dates, licence details, and zero blank result rows."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "If a contractor hesitates to provide signed measured test records, final as-built edits, or utility sign-offs, pause final handover approval immediately. Missing compliance documents leave hidden safety defects unchecked and create major legal barriers during insurance claims or property resale."
+    },
+    {
+      "type": "text",
+      "heading": "Checking completeness and storing records together for future work",
+      "body": "Handover paperwork helps only when it matches physical reality and stays easy to find years later. Walk calmly through the finished rooms with the contractor before signing off: flip labelled test items only if the electrician demonstrates them, compare room names printed inside the breaker cabinet against real hallways, and confirm any hidden outdoor conduit photo records or buried-cable depth notes appear clearly on the as-built plan.\n\nKeep both a physical binder stored safely indoors near (never blocking) the utility room and a digital backup folder scanned to cloud storage or a home drive—named simply by property and year. Include high-resolution photos taken before plaster closed over wall chases whenever renovations allow: those photographs become priceless maps showing exact conduit paths, box positions, and earth-bonding straps. Storing certificates, legends, manuals, and pre-plaster photos together lets future licensed electricians diagnose faults rapidly, quote fairly, and protect hidden wiring from accidental damage."
+    },
+    {
+      "type": "order",
+      "heading": "Verifying and archiving your electrical handover pack",
+      "items": [
+        "Compare the contractor's final as-built drawing against actual installed rooms, switches, outdoor lights, and hidden yard cable routes.",
+        "Confirm durable typed circuit schedules inside every panel door match room names and mark spare unused slots cleanly.",
+        "Check every test certificate carries dates, property address, measured values, contractor licence details, and full signatures.",
+        "Store the physical binder beside manuals and save scanned PDF backups plus any pre-plaster wall photos in one clearly named digital folder."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Top-down view of a tidy wooden desk holding a neat grey ring binder opened beside stacked blank white certificate-style sheets, a compact USB flash drive, and a pen, calm bright daylight, zero readable printing.",
+            "alt": "Organised physical handover binder beside blank document sheets and digital backup drive."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a clean home smartphone screen displaying a simple plain brick wall grid photo beside a dry interior shelf holding a plain unmarked folder spine, soft natural daylight, zero legible symbols or marks.",
+            "alt": "Digital backup folder concept combining a stored wall photo beside a physical home binder."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Require updated as-built drawings showing real field changes before signing final handover.",
+        "Check typed durable panel legends match actual rooms and circuits accurately.",
+        "Store signed test sheets, permits, manuals, and pre-plaster photos together physically and digitally.",
+        "Keep a copy of the latest pack ready when selling, leasing, or hiring future electricians."
+      ],
+      "bad": [
+        "Accepting outdated first-draft plans that ignore relocated sockets and outdoor cables.",
+        "Paying the final invoice on a verbal assurance while test certificates remain promised 'next week'.",
+        "Stuffing unsigned appliance booklets loosely into random kitchen drawers until lost.",
+        "Closing up plastered wall chases during renovation without keeping simple progress photos."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Pre-plaster wall photos become priceless future safety maps",
+      "picture": {
+        "brief": "Medium view of a dry unplastered stone renovation wall showing neat vertical plastic electrical conduits running straight down to recessed wall boxes before plastering, clean dry site, natural daylight, no exposed live copper or people.",
+        "alt": "Clean vertical electrical conduits inside a stone wall photographed before plastering."
+      },
+      "caption": "Archiving simple photos before plaster covers conduits lets future occupants spot hidden routes accurately."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "As-built drawings",
+          "original": "As-built electrical drawings",
+          "meaning": "Final updated plans showing exact installed sockets, circuits, conduits, and panels after all site adjustments."
+        },
+        {
+          "term": "Pre-plaster photo record",
+          "original": "First-fix photographic record",
+          "meaning": "Simple room photographs taken before walls close up, documenting exact hidden conduit and pipe paths forever."
+        },
+        {
+          "term": "Retention payment",
+          "original": "Final completion holdback",
+          "meaning": "The agreed final invoice portion held back until agreed handover documents, labels, and certificates arrive complete."
+        },
+        {
+          "term": "Digital handover backup",
+          "original": "Electronic archive copy",
+          "meaning": "Scanned copies of certificates, manuals, and drawings saved safely offline and online against loss or water damage."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Five items anchor a complete handover pack: as-built drawings, typed circuit schedules, signed test certificates, manuals, and permits.",
+    "Original design drafts quickly grow outdated—only as-built drawings and pre-plaster photos reveal real hidden routes.",
+    "Pause final payment until signed test sheets, licence references, and utility approvals arrive complete without blank rows.",
+    "Store physical and scanned digital copies together so future licensed electricians and buyers always hold accurate records."
+  ],
+  "exercise": {
+    "title": "Assembling a starter home electrical binder",
+    "steps": [
+      "Create five clear tab labels on paper for a household electrical folder: Drawings and Photos, Panel Schedules, Test Certificates, Manuals and Warranties, and Permits.",
+      "Collect any existing paper bills, appliance guides, or past inspection sheets already inside your home without touching electrical equipment.",
+      "List which of the five tabs currently sit empty so you know what to request during your next licensed inspection or renovation.",
+      "Write one short note naming where a scanned digital copy of the folder will live securely."
+    ],
+    "doneWhen": "Your five binder tabs are drafted, existing papers are inventoried, missing gaps are listed, and a digital backup plan is named.",
+    "safety": [
+      "Gather household paper records only—keep all sockets, breaker covers, and meter doors completely closed.",
+      "Store binders inside a dry room away from the main panel, never piled against switches or ventilation slots.",
+      "Always demand complete compliance records from licensed contractors after any future electrical project."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a homeowner insist on final 'as-built' drawings rather than keeping only the initial pre-work renovation draft?",
+      "options": [
+        "Initial drafts list extra sockets that electricians forgot to price earlier",
+        "As-built plans waive local utility approvals whenever remodels wrap early",
+        "Site changes often shift conduits and boxes away from original draft spots",
+        "Updated drawings replace signed earth-loop measurement sheets afterward"
+      ],
+      "answer": 2,
+      "explanation": "Field adjustments routinely shift outlet locations and cable runs; only as-built drawings reflect what really hides behind walls."
+    },
+    {
+      "id": "q2",
+      "question": "Which handover item directly proves measured insulation, continuity, and residual current testing passed after work finished?",
+      "options": [
+        "A stamped hardware store invoice listing every coil of cable purchased",
+        "Signed test certificates tied to the licensed electrician's details",
+        "A folded installation leaflet taken out of the empty distribution cabinet",
+        "Pre-plaster photos showing straight plastic conduit before wall covering"
+      ],
+      "answer": 1,
+      "explanation": "Signed test certificates record actual electrical measurements linking safety compliance to the licensed contractor."
+    },
+    {
+      "id": "q3",
+      "question": "Why are simple photographs taken before plaster covers renovated wall chases valuable years later?",
+      "options": [
+        "They preserve an unmistakable map of exact hidden conduit and box routes",
+        "They let homeowners skip wall scanning before cutting brick walls later",
+        "They prove installed breakers carry double their printed thermal ratings",
+        "They replace utility approval seals inside sealed meter cupboards"
+      ],
+      "answer": 0,
+      "explanation": "First-fix photographs capture real hidden wire and pipe paths directly, helping future electricians plan safely."
+    },
+    {
+      "id": "q4",
+      "question": "Why is holding back final completion payment until handover documents arrive considered practical protection?",
+      "options": [
+        "It reduces the number of sockets required under national wiring rules",
+        "It automatically extends appliance manufacturer warranties by five years",
+        "It allows contractors to skip adding typed panel door circuit schedules",
+        "It ensures promised certificates, legends, and permits are delivered fully"
+      ],
+      "answer": 3,
+      "explanation": "Once paid in full, missing drawings and test sheets are frequently delayed or forgotten; retention motivates complete handover."
+    },
+    {
+      "id": "q5",
+      "question": "What is the safest way to keep a complete electrical handover pack accessible across decades?",
+      "options": [
+        "Tape paper sheets across vents inside the breaker panel door",
+        "Keep a dry indoor binder paired with scanned digital backup copies",
+        "Discard old inspection reports once a new certificate arrives",
+        "Store original manuals inside an outdoor waterproof meter box"
+      ],
+      "answer": 1,
+      "explanation": "Pairing a dry indoor binder with scanned digital backups protects priceless records from water, fire, misplacement, and fading."
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "minutes": 15,
+  "recap": "Earlier you learned how electric shock, burns, and hidden-wire fires occur inside ordinary homes. You also learned that damaged cords and hidden cables behind plaster dramatically raise danger whenever work proceeds blindly.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A single misplaced screw or masonry drill bit behind plaster can pierce a live mains cable, energise a metal shelf bracket, or damage a water pipe invisibly. Many serious household faults start months before anyone notices—right after hanging a mirror, cabinet, or television mount. This lesson explains typical hidden cable routes inside walls and shows how visual clues and wall detectors guide safe planning—plus when to stop immediately.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Common vertical and horizontal cable zones inside walls",
+      "body": "Modern wiring standards in many countries encourage electricians to run concealed cables inside predictable straight bands called prescribed or safe zones so later occupants can anticipate likely routes. Most commonly, vertical runs drop straight downward from a ceiling rose or rise straight upward and downward directly in line with each visible wall switch, socket outlet, isolator plate, or wall light. Horizontal runs often travel directly across from one socket or switch plate to a neighbouring accessory along the same line, or inside narrow bands just below the ceiling and along wall-to-wall corners.\n\nCrucial warning: these zones describe good modern practice, never an ironclad guarantee. Older houses, hurried renovations, relocated doorways, concealed diagonal cuts, and cables feeding the room on the opposite side of the wall frequently break the pattern completely. Even a bathroom extract fan or outdoor lamp can send a live feed straight across the back of a hallway partition. Never treat a spot outside a visible vertical or horizontal band as automatically empty."
+    },
+    {
+      "type": "diagram",
+      "heading": "Typical concealed cable zones around a wall accessory",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "ceil",
+            "label": "Narrow band below ceiling line",
+            "thickness": "thin"
+          },
+          {
+            "id": "vert",
+            "label": "Vertical zone aligned with plate",
+            "thickness": "medium"
+          },
+          {
+            "id": "horiz",
+            "label": "Horizontal line through socket",
+            "thickness": "medium"
+          },
+          {
+            "id": "low",
+            "label": "Lower vertical drop to floor",
+            "thickness": "thin"
+          }
+        ],
+        "notes": {
+          "ceil": "Common horizontal transit band connecting ceiling feeds across rooms.",
+          "vert": "Inspect straight above and below every switch, socket, and fixed heater.",
+          "horiz": "Cables frequently link adjacent sockets at matching height along a wall.",
+          "low": "Older buildings may also hide diagonal or unrecorded wiring routes."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "This lesson teaches route awareness only—not permission to drill near live circuits. If you suspect hidden cables or water pipes behind plaster, if the detector flashes uncertainly, or if work sits near a breaker panel, bathroom wall, or kitchen splashback, stop immediately and hire a licensed electrician or trained installer."
+    },
+    {
+      "type": "text",
+      "heading": "Using wall detectors and visual clues—and knowing their limits",
+      "body": "Before planning a shelf, mirror, or heavy bracket with a qualified fitter, combine careful visual inspection with a multi-function wall detector. Look on both sides of the wall—not just the room you are facing—because a socket, boiler switch, or breaker cabinet on the back face sits inches from your planned fixing. Notice freshly patched plaster lines, diagonal mortar cracks, conduit stubs entering ceiling slabs, and wall-mounted units like intercoms, thermostats, or extractor fans.\n\nElectronic stud, metal, and live-voltage detectors help flag likely obstacles beneath plaster, yet every detector has real blind spots. Deep masonry, damp walls, foil-backed insulation boards, steel mesh, plastic conduit shielding, or dead switched-off lighting cables can all hide a live conductor from a simple live-wire alert. Always read the detector manual, check that it detects known cables along a clear dry area first, and sweep slowly across both axes with your free hand flat on dry wall only when recommended by the instructions—never trusting a silent beep alone. Whenever a reading stays inconsistent, or the wall hides a panel back, wet zone, or masonry chasing scar, pause all fixing plans and consult a licensed electrician who can trace and verify routes safely."
+    },
+    {
+      "type": "order",
+      "heading": "Planning safely around likely hidden wall services",
+      "items": [
+        "Walk into the room behind the target wall too, noting switches, sockets, heaters, pipes, or the main breaker cabinet mounted on the reverse face.",
+        "Scan the wall surface visually for vertical or horizontal accessory lines, patched plaster stripes, dampness, and nearby ceiling or corner fixtures.",
+        "Mark likely no-go cable zones lightly with masking tape on dry plaster so a professional or installer sees potential hazards right away.",
+        "Pause immediately if markings conflict with detector hints, older renovation patches, or wet-zone walls—calling a licensed electrician to trace before any fixing."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium view of a plain dry hallway plaster wall with a crisp white light switch directly below a ceiling corner and a matching wall socket near the baseboard, straight clean alignment, natural indoor daylight, no people or tools.",
+            "alt": "Wall switch and lower socket aligned vertically on a dry hallway wall."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a dry painted interior wall with a neat adult hand holding a compact unmarked handheld electronic wall detector flat against smooth plaster beside a soft strip of blank blue masking tape, bright natural daylight, no drill present.",
+            "alt": "Adult hand holding a plain electronic wall detector against a painted dry wall."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Inspect both sides of a partition wall before planning heavy brackets, mirrors, or cabinets.",
+        "Treat vertical and horizontal bands aligned with switches and sockets as likely hidden cable paths.",
+        "Remember that handheld live detectors can miss deep, damp, shielded, or temporarily switched-off cables.",
+        "Use adhesive hooks or freestanding storage when hidden service routes cannot be ruled out safely."
+      ],
+      "bad": [
+        "Assuming wires never travel diagonally or unexpectedly inside older homes or past renovations.",
+        "Checking only the front face of a bedroom wall while ignoring the breaker panel behind it.",
+        "Trusting a single quiet pass of a low-battery wall scanner as complete proof a wall is empty.",
+        "Continuing to push past sudden resistance when something metallic or spark-like lies inside plaster."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Back-to-back walls often conceal busy electrical risers",
+      "picture": {
+        "brief": "Medium interior view of a clean home doorway showing the painted plaster hallway wall on one side connecting around to the edge of a closed utility wall holding a white breaker cabinet door, bright calm daylight, ordinary apartment.",
+        "alt": "Corner doorway view showing how a hallway wall backs directly onto a utility wall panel."
+      },
+      "caption": "Always check what sits on the opposite side of a partition—hidden feeds frequently enter rooms straight through shared walls."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Prescribed cable zone",
+          "original": "Safe / prescribed cable zone",
+          "meaning": "Predictable vertical and horizontal bands aligned with switches, sockets, and wall edges where standards expect hidden cables."
+        },
+        {
+          "term": "Partition wall",
+          "original": "Shared partition wall",
+          "meaning": "An internal wall separating two rooms whose services on the back side may sit close behind the front plaster."
+        },
+        {
+          "term": "Multi-function wall detector",
+          "original": "Stud, metal and voltage scanner",
+          "meaning": "A handheld screening tool giving approximate clues about framing, pipes, and energised lines beneath dry wall finishes."
+        },
+        {
+          "term": "Foil-backed board",
+          "original": "Foil-backed insulation board",
+          "meaning": "Wall lining containing a thin metallic layer that can confuse or shield electronic cable detectors during scanning."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Expect hidden cables vertically and horizontally aligned with visible switches, sockets, heaters, and ceiling corners—yet never assume old walls obey the rule.",
+    "Always inspect the opposite face of any partition wall before planning wall-mounted shelves, cabinets, or television brackets.",
+    "Electronic wall detectors assist planning only; deep masonry, damp plaster, foil linings, and switched-off wires create real blind spots.",
+    "When clues conflict or work approaches panels, bathrooms, or plastered chases, stop and involve a licensed electrician."
+  ],
+  "exercise": {
+    "title": "Mapping likely cable zones on one interior wall",
+    "steps": [
+      "Choose one dry interior wall with at least one light switch or socket, and note what room and fixtures occupy the opposite side of that wall.",
+      "Stand back and sketch the wall rectangle on paper, marking every visible switch, socket, wall light, ceiling corner, and skirting edge.",
+      "Shade likely vertical and horizontal cable bands extending from each visible accessory, plus any suspicious plaster patch lines.",
+      "Circle one spot where you would avoid wall fixings entirely unless a licensed electrician first traced the route, and write down why."
+    ],
+    "doneWhen": "Your sketch marks both front and reverse-side fixtures, shades likely cable zones, and flags an uncertain area requiring professional tracing.",
+    "safety": [
+      "Complete this exercise purely by sight and paper sketching—never mark walls with nails, pins, or drills.",
+      "Keep dry distance from breaker enclosures, damp bathroom partitions, and cracked outlets.",
+      "If any old patch or reverse-side appliance looks uncertain, leave mounting plans to a qualified tradesperson."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you always inspect the opposite side of a partition wall before planning a heavy wall-mounted cabinet?",
+      "options": [
+        "Paint layers on the back wall show which breaker feeds the ceiling light",
+        "Wall thickness changes the brightness of dimmers mounted across the room",
+        "Sockets, heaters, or a breaker cabinet behind it place cables close beneath",
+        "Moisture behind a cabinet always flows upward into upstairs sockets first"
+      ],
+      "answer": 2,
+      "explanation": "Shared walls carry feeds for fixtures mounted on both faces, so hidden cables behind the opposite room sit very close."
+    },
+    {
+      "id": "q2",
+      "question": "Where are concealed cables most commonly expected to run inside modern code-compliant walls?",
+      "options": [
+        "Vertically and horizontally aligned with visible switches, sockets, and edges",
+        "Diagonally from the lowest skirting corner straight to the central ceiling rose",
+        "Curved in gentle wide loops across the centre of bare painted plaster walls",
+        "Strictly along the bottom baseboard leaving upper wall surfaces completely empty"
+      ],
+      "answer": 0,
+      "explanation": "Standards group concealed cables in straight vertical and horizontal zones aligned with accessories, corners, and ceiling lines."
+    },
+    {
+      "id": "q3",
+      "question": "Why can a silent reading from a handheld live-voltage wall detector still miss a real hidden mains cable?",
+      "options": [
+        "Detectors only scan horizontal cables and cannot register vertical conduits",
+        "Deep masonry, dampness, foil backing, or switched-off wires hide the signal",
+        "Modern breakers automatically switch off voltage whenever a scanner passes near",
+        "Plastic socket plates emit signals that completely cancel out copper wire fields"
+      ],
+      "answer": 1,
+      "explanation": "Shielding, moisture, depth, and unenergised conductors (like switched-off lighting feeds) can all mask cables from simple scanners."
+    },
+    {
+      "id": "q4",
+      "question": "You plan to hang a mirror far from any visible socket, yet spot a narrow freshly plastered diagonal stripe across the wall. What is safest?",
+      "options": [
+        "Treat the stripe as decorative settlement and carry on with your original spot",
+        "Rely strictly on a horizontal zone rule because standards forbid diagonal cuts",
+        "Tap the plaster lightly with a metal hammer to listen for soft plastic conduit",
+        "Stop planning a wall fixing there until a licensed pro verifies what lies inside"
+      ],
+      "answer": 3,
+      "explanation": "Older or hurried renovations often violate standard cable zones; patched plaster stripes are strong clues to stop and verify."
+    },
+    {
+      "id": "q5",
+      "question": "Which practical option completely avoids hidden-cable danger when a renter cannot confirm wall routes safely?",
+      "options": [
+        "Using freestanding shelves or non-piercing adhesive mounts instead of fixings",
+        "Switching off the main room light plate while placing shallow mounting screws",
+        "Choosing only wall spots halfway between the ceiling line and visible sockets",
+        "Scanning once quickly with a borrowed detector running on low battery power"
+      ],
+      "answer": 0,
+      "explanation": "Freestanding furniture or non-invasive mounts avoid penetrating plaster altogether whenever hidden services remain uncertain."
+    }
+  ]
+}
