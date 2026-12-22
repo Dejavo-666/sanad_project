@@ -1,0 +1,138 @@
+{
+  "hub": {
+    "title": "Administration",
+    "description": "Review content, manage people and plans, and follow how Sanad is used.",
+    "openLink": "Administration",
+    "waiting": "{count, plural, =0 {0 waiting} one {# waiting} other {# waiting}}",
+    "cards": {
+      "moderation": {
+        "title": "Moderation",
+        "text": "Posts, comments and reports"
+      },
+      "content": {
+        "title": "Content",
+        "text": "New pieces, lessons and shared fixes"
+      },
+      "reviews": {
+        "title": "Practical tasks",
+        "text": "Learners' work waiting for a reviewer"
+      },
+      "users": {
+        "title": "People",
+        "text": "Roles, plans and sharing"
+      },
+      "usage": {
+        "title": "AI use",
+        "text": "Cost, failures and budget"
+      },
+      "regional": {
+        "title": "Suppliers and prices",
+        "text": "Suggestions waiting for approval"
+      },
+      "pictures": {
+        "title": "Lesson pictures",
+        "text": "Lessons that still need pictures"
+      },
+      "domains": {
+        "title": "Manufacturer websites",
+        "text": "Sites that count as official"
+      },
+      "sources": {
+        "title": "Document sources",
+        "text": "Manuals found on the web, to confirm"
+      },
+      "settings": {
+        "title": "Settings",
+        "text": "Arabic font and automatic publishing"
+      }
+    }
+  },
+  "users": {
+    "title": "People",
+    "privacy": "Private projects, conversations, photos and documents cannot be opened here. Every change is recorded in the log.",
+    "search": "Name or email address",
+    "searchButton": "Search",
+    "noResults": "Nobody found.",
+    "joined": "Joined on {date}",
+    "projects": "{count, plural, =0 {0 projects} one {# project} other {# projects}}",
+    "conversations": "{count, plural, =0 {0 conversations} one {# conversation} other {# conversations}}",
+    "role": "Role",
+    "roles": {
+      "user": "User",
+      "reviewer": "Reviewer",
+      "admin": "Administrator"
+    },
+    "roleHelp": "A reviewer approves content and practical tasks. An administrator can also manage people, plans and settings.",
+    "roleConfirm": "Change {name}'s role to {role}?",
+    "plan": "Plan",
+    "save": "Save",
+    "saved": "Saved",
+    "lastAdmin": "This is the last administrator. Make somebody else an administrator first.",
+    "sharingPaused": "Sharing paused until {date}",
+    "pauseSharing": "Pause sharing",
+    "pauseDays": "{count, plural, =0 {for 0 days} one {for # day} other {for # days}}",
+    "pauseReason": "Reason (shown to the person)",
+    "resumeSharing": "Allow sharing"
+  },
+  "usage": {
+    "title": "AI use",
+    "period": "The last 30 days",
+    "dayNote": "Days follow the clock of the computer Sanad runs on, just like the daily budget.",
+    "budgetToday": "Today: {spent} of {budget}",
+    "byDay": "Cost by day",
+    "byPurpose": "By purpose",
+    "byModel": "By model",
+    "day": "Day",
+    "purpose": "Purpose",
+    "model": "Model",
+    "calls": "Calls",
+    "failures": "Failed",
+    "tokens": "Tokens",
+    "tokensHelp": "Tokens are the small pieces of text the AI reads and writes; the cost is counted by them.",
+    "cost": "Cost",
+    "chartLabel": "Cost by day, highest {cost} on {date}",
+    "empty": "No AI use during this period.",
+    "projectsTitle": "Projects",
+    "projectsRunning": "Running",
+    "projectsFinished": "Finished",
+    "outcomesTitle": "Final checks",
+    "outcomeSolved": "Solved",
+    "outcomePartly": "Partly solved",
+    "outcomeNotSolved": "Not solved",
+    "maskedTitle": "Values left out",
+    "maskedHelp": "How often a guide told the reader to look up a value because no source had it."
+  },
+  "domains": {
+    "title": "Manufacturer websites",
+    "help": "Manuals from these websites count as official. Add a website only after checking that it belongs to the manufacturer.",
+    "domain": "Website",
+    "domainPlaceholder": "bosch-home.com",
+    "manufacturer": "Manufacturer",
+    "note": "How did you check it?",
+    "notePlaceholder": "The address is printed in the washing machine's manual.",
+    "add": "Add",
+    "added": "Added",
+    "remove": "Remove",
+    "removeConfirm": "Remove {domain}? Manuals from this website will no longer count as official.",
+    "invalid": "Type only the website name, without https and without a page path.",
+    "tooBroad": "This name is shared by many websites. Type the manufacturer's own website instead.",
+    "exists": "This website is already in the list."
+  },
+  "sources": {
+    "title": "Document sources",
+    "help": "Manuals the app found on the web. Confirm each one only after checking that it really belongs to this manufacturer and model.",
+    "foundAt": "Found at",
+    "model": "Model",
+    "confirm": "Confirm",
+    "confirmed": "Confirmed",
+    "empty": "Nothing to confirm."
+  },
+  "settings": {
+    "title": "Settings",
+    "font": "Arabic font",
+    "fontHelp": "Used as the default for everybody who has not chosen a font for themselves.",
+    "autoPublish": "Publish low-risk pieces automatically",
+    "autoPublishHelp": "Applies only to low-risk pieces where both automatic checks and the second reading found no problem; they carry the label for unreviewed AI text. Leaving this off means a person publishes every piece.",
+    "saved": "Saved"
+  }
+}

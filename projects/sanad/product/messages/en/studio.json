@@ -1,0 +1,179 @@
+{
+  "list": {
+    "title": "Content",
+    "description": "Write new pieces, review drafts, and look after academy lessons and shared fixes.",
+    "new": "New piece",
+    "tabs": {
+      "review": "Waiting",
+      "pieces": "Pieces",
+      "lessons": "Lessons",
+      "fixes": "Shared fixes"
+    },
+    "filters": {
+      "kind": "Kind",
+      "field": "Field",
+      "status": "State",
+      "reportedOnly": "Reported only",
+      "all": "All"
+    },
+    "empty": {
+      "review": "Nothing is waiting for review.",
+      "pieces": "No pieces yet.",
+      "lessons": "No lessons match these filters.",
+      "fixes": "No shared fixes match these filters."
+    },
+    "reports": "{count, plural, =0 {0 reports} one {# report} other {# reports}}",
+    "uses": "{count, plural, =0 {Used 0 times} one {Used # time} other {Used # times}}",
+    "solved": "Solved {count}",
+    "notSolved": "Not solved {count}",
+    "outdated": "Check again",
+    "updated": "Changed on {date}"
+  },
+  "kinds": {
+    "lesson": "Lesson",
+    "tool_guide": "Tool guide",
+    "component": "How a part works",
+    "troubleshooting": "Finding a fault",
+    "project_guide": "Project guide"
+  },
+  "status": {
+    "draft": "Draft",
+    "checking": "Being written and checked",
+    "review": "Waiting for review",
+    "published": "Published",
+    "returned": "Sent back",
+    "hidden": "Hidden"
+  },
+  "trust": {
+    "general_ai": "General AI explanation",
+    "expert": "Expert reviewed"
+  },
+  "form": {
+    "title": "New piece",
+    "kind": "Kind",
+    "field": "Field",
+    "level": "Level",
+    "module": "Module (for a lesson)",
+    "replaceLesson": "Improve an existing lesson instead (optional)",
+    "replaceHelp": "The result opens as a draft in the lesson editor while readers keep seeing the current lesson.",
+    "titleEn": "Title in English",
+    "titleAr": "Title in Arabic",
+    "titlePlaceholder": "Clean the filter of a split air conditioner",
+    "firstLanguage": "Write first in",
+    "firstLanguageHelp": "Every piece is made in both languages, with the second language written from the first.",
+    "objectives": "What the reader can do afterwards",
+    "objectivesHelp": "2 to 6 points, one on each line.",
+    "sources": "Your documents to use as sources",
+    "sourcesHelp": "Choose up to 5 ready documents. Exact values such as torque, pressure or electrical ratings are included only when a chosen source states them.",
+    "add": "Add to list",
+    "batch": "{count, plural, =0 {0 of 10 in the list} one {# of 10 in the list} other {# of 10 in the list}}",
+    "remove": "Remove",
+    "costTitle": "Expected cost",
+    "costAverage": "About {cost} for this list, based on the average of earlier pieces.",
+    "costRough": "About {cost} for this list. This is a rough estimate because there are few earlier pieces.",
+    "budgetLeft": "{amount} of today's AI budget is left.",
+    "budgetOver": "This list may cost more than what is left today. Any pieces that do not fit wait as drafts until tomorrow.",
+    "start": "Start writing",
+    "started": "Writing has started. You can leave this page."
+  },
+  "review": {
+    "preview": "As readers see it",
+    "english": "English",
+    "arabic": "Arabic",
+    "checksTitle": "Automatic checks",
+    "checksClean": "The automatic checks found no problem. They do not prove that the text is right.",
+    "checksIssues": "{count, plural, =0 {0 points to look at} one {# point to look at} other {# points to look at}}",
+    "criticTitle": "Second reading by AI",
+    "criticClean": "The second reading found no problem. Read the piece yourself before you publish.",
+    "criticFailed": "The second reading could not run, so read this piece with extra care.",
+    "quote": "In the text",
+    "severity": {
+      "low": "Small",
+      "medium": "Medium",
+      "high": "Serious",
+      "critical": "Dangerous"
+    },
+    "sourcesTitle": "Sources",
+    "noSources": "Written without a document as a source",
+    "reportsTitle": "Reports from readers",
+    "risk": "Risk",
+    "raiseRisk": "Raise risk",
+    "publish": "Publish",
+    "publishHelp": "This piece will be published with the label \"{label}\".",
+    "approveTitle": "Approve as an expert",
+    "approveHelp": "Tick all five points only after you have checked each one yourself.",
+    "checklist": {
+      "correct": "The content is correct",
+      "complete": "No step or tool is missing",
+      "safe": "The safety steps are right and complete",
+      "sources": "I checked the values against the sources",
+      "language": "The language is natural in English and Arabic"
+    },
+    "approve": "Approve",
+    "sendBack": "Send back",
+    "reason": "What needs to change",
+    "reasonPlaceholder": "The step about the capacitor must say to wait five minutes after unplugging.",
+    "hide": "Hide",
+    "show": "Show again",
+    "hideConfirm": "Hide this piece? Readers will no longer be able to open it.",
+    "retry": "Write again",
+    "failed": "Writing did not finish. Nothing was published.",
+    "changedByOther": "Somebody else has already changed this. Reload to see the newest version.",
+    "done": {
+      "published": "Published",
+      "approved": "Approved",
+      "returned": "Sent back",
+      "hidden": "Hidden",
+      "saved": "New version saved; it is waiting for review."
+    }
+  },
+  "versions": {
+    "title": "Versions",
+    "version": "Version {number}",
+    "by": "{name}, {date}",
+    "byDeleted": "Deleted account, {date}",
+    "compare": "Compare",
+    "changed": "Changed",
+    "added": "Added",
+    "removed": "Removed",
+    "same": "No difference",
+    "restore": "Use this version",
+    "restoreConfirm": "Use this version again? It will be saved as a new version and will need to be reviewed again.",
+    "note": "What changed (optional)",
+    "edit": "Edit",
+    "editLosesExpert": "After you save, this piece loses its expert review and waits for a new one. Readers keep seeing the published version until then."
+  },
+  "outdated": {
+    "label": "Check again after",
+    "help": "On this date the piece returns to the waiting list for a fresh look.",
+    "stillCorrect": "Still correct",
+    "marked": "Checked. It returns to the list on {date}."
+  },
+  "lessons": {
+    "openEditor": "Edit lesson",
+    "openHistory": "Versions",
+    "approve": "Approve {language}"
+  },
+  "fixes": {
+    "overview": "Overview",
+    "preparation": "Preparation",
+    "steps": "Steps",
+    "troubleshooting": "If something goes wrong",
+    "finalCheck": "Final check",
+    "toQueue": "Send for review",
+    "checkFailed": "This change was not saved because the automatic checks found a problem."
+  },
+  "reports": {
+    "looked": "Looked at",
+    "openCase": "Decide in moderation",
+    "noName": "Names of people who send reports are never shown."
+  },
+  "library": {
+    "eyebrow": "Guide",
+    "sectionTitle": "Guides for this field",
+    "showAll": "Show all",
+    "sources": "Sources",
+    "sourcesNote": "Only the titles and publishers are listed here; the documents themselves are not part of this page.",
+    "updated": "Last changed on {date}"
+  }
+}
