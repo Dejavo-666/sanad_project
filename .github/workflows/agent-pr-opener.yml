@@ -69,3 +69,16 @@ jobs:
           t="$(openssl rand -hex 16)"; echo "::stop-commands::$t"
           python3 -I scripts/agent-pr-opener.py; code=$?
           echo "::$t::"; exit "$code"
+
+  # Starts the stall alert: a run started by a workflow does not set off its workflow_run trigger (22 December 2026).
+  stall-watch:
+    needs: open
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run stall-watch.yml --repo "$GITHUB_REPOSITORY" --ref main || echo "Stall watch not started."

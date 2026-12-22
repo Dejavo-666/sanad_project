@@ -10,7 +10,9 @@ on:
   workflow_run:
     workflows: ["Records", "OpenCode round", "Agent PR opener", "Agent change log", "Agent lesson tester"]
     types: [completed]
-  workflow_dispatch:
+  push:
+    branches: [main]
+  workflow_dispatch:       # by hand, and by Records, Costs (after every build attempt) and the PR opener when they end
     inputs:
       simulate:
         description: "Test: pretend this stalled (opener, build, loop or records); empty = real check"

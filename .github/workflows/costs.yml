@@ -54,3 +54,16 @@ jobs:
             git reset -q --hard HEAD~1; sleep $((i * 5))
           done
           echo "Could not push; the next run or the Records workflow rebuilds it."
+
+  # Starts the stall alert: a run started by a workflow does not set off its workflow_run trigger (22 December 2026).
+  stall-watch:
+    needs: costs
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run stall-watch.yml --repo "$GITHUB_REPOSITORY" --ref main || echo "Stall watch not started."

@@ -2,8 +2,8 @@
 
     python3 scripts/stall-watch.py <project>
 
-Run by .github/workflows/stall-watch.yml about once an hour, and also after Records, OpenCode round and the agent
-workflows finish, so it does not depend on GitHub's schedule alone (the schedule is what went quiet on 21 December).
+Run by .github/workflows/stall-watch.yml about once an hour, and also on every push to main and whenever Records, Costs
+(after every build attempt) or the PR opener ends, so it does not depend on GitHub's schedule alone (the schedule is what went quiet on 21 December).
 It uses no model. It posts one comment on the review-queue pull request (REVIEW_QUEUE_PR in workflow.conf) per
 problem, never the same problem twice (a failing opener or Records run: once a day), and nothing while everything runs. The project's Claude thread follows that
 pull request, so the comment wakes it.

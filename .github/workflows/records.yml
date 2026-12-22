@@ -59,3 +59,16 @@ jobs:
           read -r -a tasks <<< "${IN_START:-}"
           for t in "${tasks[@]}"; do [[ "$t" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || { echo "Bad task name: $t"; exit 1; }; done
           bash scripts/wf.sh gh-records "$p" ${IN_MODEL:+--model "$IN_MODEL"} "${tasks[@]}"
+
+  # Starts the stall alert: a run started by a workflow does not set off its workflow_run trigger (22 December 2026).
+  stall-watch:
+    needs: records
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run stall-watch.yml --repo "$GITHUB_REPOSITORY" --ref main || echo "Stall watch not started."
