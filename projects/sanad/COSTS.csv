@@ -300,6 +300,7 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 26-moderation,2,,Opus reviewer's own fix,claude-opus-5-5,2026-12-22 09:50,,,,,,on the review's row,,"the round 1 review's own fix, recorded as this round",RUN.log,,20
 26-moderation,2,,Opus reviewer,claude-opus-5-6,2026-12-22 09:52 UTC,86,~3000000,~45000,~2700000,,Claude plan (Project Sanad thread),~3.84,APPROVED,REVIEW.md,1,
 26-moderation,3,,Opus reviewer's own fix,claude-opus-5-5,2026-12-22 11:18,,,,,,on the review's row,,"the round 2 review's own fix, recorded as this round",RUN.log,,1
+26-moderation,3,,Opus reviewer,claude-opus-5-6,2026-12-22 11:20 UTC,~9,~600000,~17000,~480000,,Claude plan (Project Sanad thread),~1.40,APPROVED,REVIEW.md,2,
 27-studio-plans,0,,brief sharpening,claude-opus-5-6,2026-12-22 05:11 UTC (logged),~7,~2800000,~38000,~2500000,,Claude plan (Project Sanad thread),~3.66,"builder notes and content brief added; estimate (steps x conversation size, no usage data in this session); the first reads ran on Opus 5.5",CLAUDE-RUNS.csv,,
 28-hardening,0,,brief sharpening,claude-opus-5-6,2026-12-22 05:12 UTC (logged),~5,~1700000,~24000,~1500000,,Claude plan (Project Sanad thread),~2.38,builder notes and content brief added; estimate (steps x conversation size),CLAUDE-RUNS.csv,,
 29-fix-library,1,,Opus reviewer,claude-opus-5-5,,~12,~250000,~6000,,,Duet credit,~1.12,CHANGES REQUIRED,REVIEW.md,~194,
