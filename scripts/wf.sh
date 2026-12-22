@@ -973,17 +973,17 @@ cmd_cost() {
   [ $# -ge 1 ] || die "Usage: cost <project> [--fetch] | cost <project> add <task> <round> <role> <model> <tokens_in> <tokens_out> <paid_by> <minutes> <result> [cost_usd]"
   set_paths "$1"; shift
   if [ "${1:-}" = add ]; then
-    shift; [ $# -ge 9 ] || die "cost add needs: <task> <round> <role> <model> <tokens_in> <tokens_out> <paid_by> <minutes> <result> [cost_usd]"
+    shift; [ $# -ge 9 ] || die "cost add needs: <task> <round> <role> <model> <tokens_in> <tokens_out> <paid_by> <minutes> <result> [cost_usd] [cache_read]"
     local py; py="$(command -v python3 || command -v python)" || die "Python is needed."
     "$py" -I - "$PDIR/CLAUDE-RUNS.csv" "$@" <<'PY'
 import csv, sys
 from datetime import datetime, timezone
-f, a = sys.argv[1], sys.argv[2:] + [""]
+f, a = sys.argv[1], sys.argv[2:] + ["", ""]
 cols = ["task", "round", "attempt", "role", "model", "started", "minutes", "tokens_in", "tokens_out", "cache_read",
         "cost_usd", "paid_by", "list_price_usd", "result", "source"]
 row = dict.fromkeys(cols, "")
 row.update(task=a[0], round=a[1], role=a[2], model=a[3], tokens_in=a[4], tokens_out=a[5], paid_by=a[6], minutes=a[7],
-           result=a[8], cost_usd=a[9], started=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC (logged)"),
+           result=a[8], cost_usd=a[9], cache_read=a[10], started=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC (logged)"),
            source="CLAUDE-RUNS.csv")
 import os
 new = not os.path.exists(f)
