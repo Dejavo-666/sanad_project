@@ -50,7 +50,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 23-regional | 11 | 161,708,874 | 764,287 | 1.02 | 32.14 | 310 | 37 | 2116 | 21 | 74 | 3 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 24-global-search | 14 | 195,566,038 | 906,394 | 1.31 | 21.63 | 383 | 45 | 3 | 32 | 43 | 4 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo), on the review's row |
 | 25-community | 10 | 189,368,610 | 842,379 | 0.00 | 33.92 | 513 | 84 | 2 | 12 | 47 | 1 | Duet credit, GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
-| 26-moderation | 10 | 326,439,854 | 1,283,257 | 0.00 | -105.95 | 557 | 87 | 184 | 19 | 51 | 20 | Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
+| 26-moderation | 11 | 365,439,854 | 1,378,257 | 0.00 | 30.11 | 662 | 87 | 141 | 19 | 51 | 20 | Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
 | 27-studio-plans | 1 | 2,800,000 | 38,000 | 0.00 | 3.66 | 7 | 0 | 0 | 0 | 0 | 0 | Claude plan (Project Sanad thread) |
 | 28-hardening | 1 | 1,700,000 | 24,000 | 0.00 | 2.38 | 5 | 0 | 0 | 0 | 0 | 0 | Claude plan (Project Sanad thread) |
 | 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 7.46 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
@@ -70,7 +70,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 63-lesson-editor | 12 | 0 | 0 | 0.00 | 0.00 | 302 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 64-lesson-pictures | 12 | 107,973,372 | 646,493 | 0.79 | 12.28 | 340 | 38 | 6 | 24 | 38 | 16 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 65-lesson-picture-slots | 9 | 39,151,158 | 328,871 | 0.46 | 11.02 | 138 | 41 | 0 | 0 | 51 | 0 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
-| _orchestration | 1 | 61,123,359 | 175,537 | 0.00 | 32.04 | 0 | 0 | 0 | 0 | 0 | 0 | Claude plan (Project Sanad thread) |
+| _orchestration | 2 | 73,723,359 | 215,537 | 0.00 | 40.04 | 40 | 0 | 0 | 0 | 0 | 0 | Claude plan (Project Sanad thread) |
 | canada-911-note | 2 | 1,650,000 | 28,000 | 0.00 | 7.16 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | codespaces-setup | 2 | 2,810,000 | 40,000 | 0.00 | 12.04 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | emergency-links-fix | 2 | 2,160,000 | 35,000 | 0.00 | 9.34 | 42 | 0 | 0 | 0 | 0 | 0 | Duet credit |
@@ -383,7 +383,8 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 26-moderation | 1 | 1 | checks |  | 2026-12-22 03:30 UTC | 40 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
 | 26-moderation | 1 | 2 (tester fix) | tester (fixing) | opencode-go/deepseek-v4.1-flash | 2026-12-22 04:13 UTC | 45 | 0.4 | 51 | 25543281 | 86193 |  | OpenCode Go plan | 0.3622 | finished |
 | 26-moderation | 1 | 2 (tester fix) | checks |  | 2026-12-22 04:58 UTC | 47 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
-| 26-moderation | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-22 08:06 UTC (logged) | ~61 | ~183 |  | ~500000 | ~130000 |  | Claude plan (Project Sanad thread) | ~-110.40 | stopped at the Claude 5-hour limit before its verdict; fixes made and full checks passed (run 50986259859); on 5.5 by mistake; its tool showed only 242,867 tokens of conversation size, 121 steps; full usage is in this thread's running total |
+| 26-moderation | 1 |  | Opus reviewer (stopped) | claude-opus-5-5 | 2026-12-22 05:49 UTC | ~61 |  |  | ~24000000 | ~95000 |  | Claude plan (Project Sanad thread) | ~16.06 | stopped at the Claude 5-hour limit before its verdict; made the first fixes, full checks passed (run 50986259859); on 5.5 by mistake. Its share of a measured difference (36.6M in, 34.8M cached, 134,799 out, USD 21.17 with the next row) is an estimate |
+| 26-moderation | 1 |  | Opus reviewer | claude-opus-5-6 | 2026-12-22 08:07 UTC | ~105 | 140 |  | ~15500000 | ~130000 |  | Claude plan (Project Sanad thread) | ~9.60 | APPROVED; the reviewer's own estimate, tokens in with the cached part added |
 | 26-moderation | 2 |  | Opus reviewer's own fix | claude-opus-5-5 | 2026-12-22 09:50 |  |  | 20 |  |  |  | on the review's row |  | the round 1 review's own fix, recorded as this round |
 | 27-studio-plans | 0 |  | brief sharpening | claude-opus-5-6 | 2026-12-22 05:11 UTC (logged) | ~7 |  |  | ~2800000 | ~38000 |  | Claude plan (Project Sanad thread) | ~3.66 | builder notes and content brief added; estimate (steps x conversation size, no usage data in this session); the first reads ran on Opus 5.5 |
 | 28-hardening | 0 |  | brief sharpening | claude-opus-5-6 | 2026-12-22 05:12 UTC (logged) | ~5 |  |  | ~1700000 | ~24000 |  | Claude plan (Project Sanad thread) | ~2.38 | builder notes and content brief added; estimate (steps x conversation size) |
@@ -498,6 +499,7 @@ fixer's in a round made by the reviewer. Empty for rounds still running or older
 | 65-lesson-picture-slots | 1 | 2 | checks |  | 2026-12-17 16:23 UTC | 16 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
 | 65-lesson-picture-slots | 1 | 2 (fresh pass) | tester | deepseek/deepseek-flash | 2026-12-17 16:41 UTC | 13 | 0.1 | 51 | 7414628 | 74808 | 0.1007 | DeepSeek API | 0.2013 | finished |
 | 65-lesson-picture-slots | 1 | 2 (fresh pass) | checks |  | 2026-12-17 16:54 UTC | 13 | 0.0 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
+| _orchestration | 0 |  | orchestrator | claude-opus-5-6 | 2026-12-22 05:12 UTC | ~40 |  |  | ~12600000 | ~40000 |  | Claude plan (Project Sanad thread) | ~8.00 | lesson tests with stand-in lessons, stall alert, cost log prices, start of the 26 review; share of the same measured difference |
 | _orchestration | 0 |  | orchestrator | claude-opus-5-5 + 5-6 | 2026-12-22 05:12 UTC (logged) |  |  |  | 61123359 | 175537 |  | Claude plan (Project Sanad thread) | 32.04 | measured: this thread's own running total at 22 Dec 05:12 UTC (USD 31.84 at API prices). It covers the work since 03:08 UTC (lock taken back, task 26 checks, PR #11, stall watch, cost log, lesson tests) and maybe earlier work too: the total does not say when it starts. Later rows add only what came after |
 | canada-911-note | 1 |  | Opus helper (Canada note, checks, merge) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~45 |  |  | ~1500000 | ~25000 |  | Duet credit | ~6.50 | Canada 9-1-1 note merged; Jordan 199 held (no source that opens from GitHub) |
 | canada-911-note | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~1 |  |  | ~150000 | ~3000 |  | Duet credit | ~0.66 | approved, 2 wording fixes |
