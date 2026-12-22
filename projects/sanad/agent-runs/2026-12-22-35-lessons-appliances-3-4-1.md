@@ -21,7 +21,13 @@
 - Checks:
   - `npx tsx scripts/academy/check.ts appliances --levels 3-4`: `PASS: 0 error(s), 0 warning(s).`, `Not written yet: 0 lesson(s).`, `pictures: 0 of 59 slots, 0 stale`.
   - `npx tsx scripts/academy/check.ts appliances`: `PASS: 0 error(s), 15 warning(s).` (all 15 warnings are pre-existing legacy task 09 warnings on `appl-rating-plate` and `appl-safe-isolation` — untouched as out of scope; 0 errors across the whole field, `pictures: 0 of 137 slots, 0 stale`).
-  - `bash scripts/agent-quick-check.sh lessons appliances --levels 3-4`: pending run after commit.
+  - `npx tsx scripts/academy/check.ts`: `PASS: 0 error(s), 68 warning(s).`, `Not written yet: 137 lesson(s).` (took ~10s across all 7 written fields; appliances: `pictures: 0 of 137 slots, 0 stale`).
+  - `bash scripts/agent-quick-check.sh lessons appliances --levels 3-4`:
+    - `== lesson checker` -> `- lesson checker: passed`
+    - `== academy unit tests` -> `- academy unit tests: FAILED.` (`Test Files  7 failed | 4 passed (11)`, `Tests  25 failed | 81 passed (106)`, `Duration  97.48s`). The last 40 lines retained by the script show `TestTimeoutError: Test timed out in 5000ms.` on `tests/unit/academy/service.test.ts:415`, `tests/unit/academy/service.test.ts:490`, and `tests/unit/academy/service.test.ts:521`. Earlier failure details were not retained because `agent-quick-check.sh` removes `.quick-check.log`; not ours to fix in the lessons lane (only `content/academy/` may change, and note task 41's run log already flagged the hardcoded category count and `5000ms` PGlite loader timeouts as the academy grows).
+    - `== practice task count` -> `- practice task count: FAILED.` (`Test Files  1 failed (1)`, `Tests  1 failed | 8 passed (9)`, `Duration  8.85s`). All 8 fast checks passed (including `covers every level 1-2 module in every field with two practicals`). The 1 failure was `TestTimeoutError: Test timed out in 5000ms.` on `passes on the actual practicals file with no errors and only legacy exercise warnings` (`tests/unit/senior/21-academy-full/content-checks-practicals.edge.test.ts:403`, which took `7659ms` running `checkAcademyContent` over all fields). Not ours to fix in the lessons lane; GitHub CI runs the full checks.
+    - `== change log` -> `Change log: PASSED. 42 file(s) compared with the run log.` / `- change log: passed`
+    - `RESULT: FAILED` (due solely to the out-of-scope Vitest `academy unit tests` and `5000ms` timeout in `practice task count` above).
 - Choices and notes:
   - Left `content/academy/syllabus/appliances.json` and `content/academy/practicals.json` untouched, as the brief specifies only level 3 and 4 lesson files under `content/academy/lessons/appliances/`.
   - Note on `appl-l3-water-air-small-diagnostics`: its Arabic module title contains `التكييف`, which matches `refrigerant` in `dangerous-topics.json`, so all three lessons in that module enforce watch/explain-only exercise verbs. Reworded `appl-small-motor-brush-awareness.en.json` exercise wording cleanly (`airflow slots` / `closed` / `workshop service`) while keeping every safety rule intact.
@@ -33,7 +39,7 @@
 ## Usage
 
 - started: 2026-12-22 14:04
-- ended: 2026-12-22 14:20
+- ended: 2026-12-22 14:23
 - lane: lessons
 - lessons written: 40
 - pictures made: 0
