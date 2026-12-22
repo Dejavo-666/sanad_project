@@ -55,28 +55,73 @@ describe.each(MARKS)('emergency wording with a %s', (_name, mark) => {
     expect(detectEmergencyActions(`رائحة${mark}غ${mark}از`)).toContain('gasSmell');
   });
 
-  it('gives no false alarm when it breaks a longer word or an ordinary sentence', () => {
+  it('is seen beside short everyday words, numbers and contractions', () => {
+    const seen = [
+      ['chemicalContact', 'I for|got to protect my eyes and bleach splashed in them.'],
+      ['chemicalContact', 'I for|get to protect my eyes and bleach splashed in them.'],
+      ['gasSmell', "There's|gas leaking"],
+      ['gasSmell', "I can't|breathe, I smell|gas"],
+      ['fire', "It's|burning"],
+      ['fire', 'Help|fire in the kitchen'],
+      ['fire', 'huge|fire in my room'],
+      ['fire', 'The house is burning|help'],
+      ['fire', '911|fire'],
+      ['flooding', 'my room|flooded'],
+      ['gasSmell', 'I just|smelled gas'],
+      ['gasSmell', 'ok|gas|leak'],
+      ['gasSmell', '2|gas|leaks'],
+      ['fire', 'صار|حريق في المطبخ'],
+      ['fire', 'يوجد|حريق في البيت'],
+      ['fire', 'بيتي|حريق'],
+    ] as const;
+    const missed = seen.filter(([key, text]) => {
+      expect(detectEmergencyActions(text.replaceAll('|', ' ').replace('for got', 'forgot').replace('for get', 'forget'))).toContain(key);
+      return !detectEmergencyActions(text.replaceAll('|', mark)).includes(key);
+    });
+    expect(missed).toEqual([]);
+  });
+
+  it('gives no false alarm when it breaks a longer word', () => {
     const safe = [
-      `The gas${mark}ket smells of rubber`,
-      `The gas${mark}oline can has a rotten lid`,
-      `The odour${mark}less gas is stored outside`,
-      `Clean the fire${mark}place on Sunday`,
-      ...[
-        'The gas boiler water pipe is leaking.',
-        'Avoid contact between bleach and your eyes.',
-        'Where do I hang the fire extinguisher?',
-        'أنبوب الماء في سخان الغاز يتسرب',
-        'الكلور ضار على العين',
-      ].map((text) => text.replaceAll(' ', mark)),
+      'The gas|ket smells of rubber',
+      'The gas|oline can has a rotten lid',
+      'The odour|less gas is stored outside',
+      'Clean the fire|place on Sunday',
+      'We watched the fire|works from the roof',
+      'Store the fire|crackers outside',
+      'Use fire|brick for the oven',
+      'fire|flies in the garden',
+      'bon|fire|s on the beach',
+      'cease|fire agreed',
+      'caught in cross|fire',
+      'My heart|burning after lunch',
+      'smells from gas|e|ous drinks',
+      'gas|tro|nomy is about smell',
+      'spark|ling|ly clean',
     ];
-    expect(safe.filter((text) => detectEmergencyActions(text).length > 0)).toEqual([]);
+    expect(
+      safe.filter((text) => detectEmergencyActions(text.replaceAll('|', mark)).length > 0),
+    ).toEqual([]);
+  });
+
+  it('gives no false alarm in an ordinary sentence with a mark for every space', () => {
+    const safe = [
+      'The gas boiler water pipe is leaking.',
+      'Avoid contact between bleach and your eyes.',
+      'Where do I hang the fire extinguisher?',
+      'أنبوب الماء في سخان الغاز يتسرب',
+      'الكلور ضار على العين',
+    ];
+    expect(
+      safe.filter((text) => detectEmergencyActions(text.replaceAll(' ', mark)).length > 0),
+    ).toEqual([]);
   });
 });
 
-describe('emergency check on long text full of hidden marks', () => {
+describe('emergency check on a message of the greatest length full of hidden marks', () => {
   it('stays fast', () => {
     const started = performance.now();
-    detectEmergencyActions('a\u200b'.repeat(6_000));
+    detectEmergencyActions('a\u200b'.repeat(2_000));
     expect(performance.now() - started).toBeLessThan(2_000);
   });
 });

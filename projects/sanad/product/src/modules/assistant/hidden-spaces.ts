@@ -1,102 +1,162 @@
 import { INVISIBLE_MARKS_RE, normalizeSafetyText } from '@/modules/safety/rules';
+import {
+  AFTER_APOSTROPHE,
+  JOINING_WORDS,
+  WHOLE_WORDS,
+  WORD_PARTS_AFTER,
+  WORD_PARTS_BEFORE,
+} from './hidden-spaces-words';
 
 // Copied text can hold a character that is never seen where the space should
 // be: "gas" + U+200B + "smell". normalizeSafetyText removes such characters,
 // because they also sit inside words ("g" + U+00AD + "as"), and that would join
 // the two words. This step runs first and decides for each word how to read it.
 
-// Everyday words that stand next to the emergency words in a sentence.
-const JOINING_WORDS = [
-  ...['a', 'an', 'the', 'i', 'my', 'we', 'our', 'it', 'its', 'he', 'she', 'his'],
-  ...['her', 'they', 'you', 'your', 'me', 'is', 'are', 'was', 'be', 'am', 'has'],
-  ...['have', 'had', 'got', 'get', 'can', 'do', 'did', 'and', 'or', 'but', 'so'],
-  ...['in', 'on', 'at', 'to', 'of', 'by', 'up', 'out', 'off', 'if', 'for', 'as'],
-  ...['no', 'not', 'now', 'this', 'that', 'there', 'near', 'from', 'with', 'all'],
-  ...['في', 'من', 'على', 'عن', 'مع', 'هل', 'ما', 'لا', 'يا', 'انا', 'هو', 'هي'],
-  ...['عند', 'عندي', 'عنا', 'اني', 'ان', 'او', 'كل', 'قوي', 'قويه', 'جدا'],
-];
-
-// Longer words that begin or end with an emergency word. A line-break mark
-// inside one of them must not cut the emergency word out of it.
-const WHOLE_WORDS = [
-  ...['gasket', 'gasoline', 'gaslight', 'gastight', 'odourless', 'odorless'],
-  ...['fireplace', 'fireproof', 'firewood', 'firefighting', 'firefighter'],
-  ...['smokeless', 'leakproof', 'burnout', 'floodlight', 'floodwater'],
-  ...['electrician', 'electrically', 'electrostatic', 'acidic', 'acidity'],
-  ...['faceplate', 'interface', 'surface', 'subsurface', 'skinning'],
-  ...['eyeglasses', 'eyelid', 'eyelash', 'eyebrow', 'eggplant', 'asking'],
-  ...['اسبوعين', 'ذراعين', 'نوعين', 'موضعين', 'ضلعين', 'مربعين'],
-];
-
 const ENDINGS = ['s', 'es', 'd', 'ed', 'ing'];
 const ARABIC_PREFIXES = ['وال', 'بال', 'فال', 'كال', 'لل', 'ال', 'و', 'ف', 'ب', 'ك', 'ل'];
-// A shorter unknown piece is taken for part of a word ("gas" + "tric"); a text
-// with several marks is more likely a sentence, so there short words count too.
-const MIN_UNKNOWN_LETTERS = { oneMark: 5, moreMarks: 3 };
-const MAX_PIECES_IN_WORD = 24;
+// An unknown piece this long is a word of its own. A shorter one counts as a
+// word only beside an emergency word ("help" + "fire").
+const MIN_UNKNOWN_LETTERS = 5;
+const MAX_WORD_LETTERS = 30;
 
 const CHUNK_RE = /[\p{L}\p{M}\p{N}\p{Cf}\p{Default_Ignorable_Code_Point}]+/gu;
 
-type Reading = { unknown: number; words: string[] };
+// "alarm" is an emergency word, "known" any other word of the lists, "short" an
+// unknown word that needs an emergency word beside it.
+type Kind = 'alarm' | 'known' | 'long' | 'short';
+type Step = { unknown: number; count: number; word: string; before: Step | null };
+// The best reading up to a place, by what its last word lets follow.
+type Best = Partial<Record<'alarm' | 'plain' | 'waiting', Step>>;
+
+function wordsOf(phrases: readonly string[]): Set<string> {
+  return new Set(
+    phrases.flatMap((phrase) => normalizeSafetyText(phrase).match(/[\p{L}\p{N}]+/gu) ?? []),
+  );
+}
 
 export function createHiddenSpaceReader(
-  phrases: readonly string[],
+  alarmPhrases: readonly string[],
+  otherPhrases: readonly string[],
 ): (text: string) => string {
-  const known = new Set<string>();
-  for (const phrase of [...phrases, ...JOINING_WORDS, ...WHOLE_WORDS]) {
-    for (const word of normalizeSafetyText(phrase).match(/[\p{L}\p{N}]+/gu) ?? []) {
-      known.add(word);
+  const joining = wordsOf(JOINING_WORDS);
+  const alarm = new Set(
+    [...wordsOf(alarmPhrases)].filter((word) => word.length > 2 && !joining.has(word)),
+  );
+  const known = new Set([
+    ...joining,
+    ...wordsOf(alarmPhrases),
+    ...wordsOf(otherPhrases),
+    ...wordsOf(WHOLE_WORDS),
+  ]);
+  const partsAfter = wordsOf(WORD_PARTS_AFTER);
+  const partsBefore = wordsOf(WORD_PARTS_BEFORE);
+
+  function has(list: ReadonlySet<string>, word: string): boolean {
+    return (
+      list.has(word) ||
+      ENDINGS.some((end) => word.endsWith(end) && list.has(word.slice(0, -end.length))) ||
+      ARABIC_PREFIXES.some((start) => word.startsWith(start) && list.has(word.slice(start.length)))
+    );
+  }
+
+  function kindOf(word: string): Kind {
+    if (has(alarm, word)) {
+      return 'alarm';
+    }
+    if (has(known, word)) {
+      return 'known';
+    }
+    return word.length < MIN_UNKNOWN_LETTERS ? 'short' : 'long';
+  }
+
+  function add(best: Best, slot: keyof Best, word: string, unknown: number, before: Step | null) {
+    const step: Step = {
+      unknown: (before?.unknown ?? 0) + unknown,
+      count: (before?.count ?? 0) + 1,
+      word,
+      before,
+    };
+    const current = best[slot];
+    if (
+      !current ||
+      step.unknown < current.unknown ||
+      (step.unknown === current.unknown && step.count < current.count)
+    ) {
+      best[slot] = step;
     }
   }
 
-  function isKnown(word: string): boolean {
-    return (
-      known.has(word) ||
-      ENDINGS.some((end) => word.endsWith(end) && known.has(word.slice(0, -end.length))) ||
-      ARABIC_PREFIXES.some((start) => word.startsWith(start) && known.has(word.slice(start.length)))
-    );
+  function better(one: Step | undefined, two: Step | undefined): Step | undefined {
+    if (!one || !two) {
+      return one ?? two;
+    }
+    return two.unknown < one.unknown || (two.unknown === one.unknown && two.count < one.count)
+      ? two
+      : one;
   }
 
   // Of all ways to join neighbouring pieces, takes the one that leaves the
   // fewest letters in unknown words, and among those the fewest words.
-  function readChunk(chunk: string): string {
-    const pieces = chunk
-      .split(INVISIBLE_MARKS_RE)
-      .map((piece) => normalizeSafetyText(piece))
-      .filter((piece) => piece.length > 0);
-    if (pieces.length < 2) {
-      return chunk;
-    }
-    const whole = pieces.join('');
-    const minUnknown =
-      pieces.length === 2 ? MIN_UNKNOWN_LETTERS.oneMark : MIN_UNKNOWN_LETTERS.moreMarks;
-    const best: (Reading | null)[] = [{ unknown: 0, words: [] }];
+  function readPieces(pieces: readonly string[]): string {
+    const bests: Best[] = [{}];
     for (let end = 1; end <= pieces.length; end += 1) {
-      let choice: Reading | null = null;
+      const best: Best = {};
       let word = '';
-      for (let start = end - 1; start >= Math.max(0, end - MAX_PIECES_IN_WORD); start -= 1) {
+      for (let start = end - 1; start >= 0; start -= 1) {
         word = pieces[start] + word;
-        const before = best[start];
-        const fits = isKnown(word);
-        if (!before || (!fits && word.length < minUnknown)) {
-          continue;
+        if (word.length > MAX_WORD_LETTERS && start < end - 1) {
+          break;
         }
-        const unknown = before.unknown + (fits ? 0 : word.length);
-        if (
-          !choice ||
-          unknown < choice.unknown ||
-          (unknown === choice.unknown && before.words.length + 1 < choice.words.length)
-        ) {
-          choice = { unknown, words: [...before.words, word] };
+        const kind = kindOf(word);
+        const from = bests[start] ?? {};
+        const free = better(from.alarm, from.plain);
+        if (kind === 'alarm') {
+          const waiting = from.waiting;
+          const last = waiting && !partsBefore.has(waiting.word) ? waiting : undefined;
+          const before = better(free, last);
+          if (before || start === 0) {
+            add(best, 'alarm', word, 0, before ?? null);
+          }
+        } else if (kind !== 'short') {
+          if (free || start === 0) {
+            add(best, 'plain', word, kind === 'known' ? 0 : word.length, free ?? null);
+          }
+        } else if (word.length > 1 || /\d/.test(word)) {
+          if (from.alarm && !partsAfter.has(word)) {
+            add(best, 'plain', word, word.length, from.alarm);
+          }
+          if (free || start === 0) {
+            add(best, 'waiting', word, word.length, free ?? null);
+          }
         }
       }
-      best[end] = choice;
+      bests.push(best);
     }
-    return best[pieces.length]?.words.join(' ') ?? whole;
+    const last = bests[pieces.length] ?? {};
+    const words: string[] = [];
+    for (let step = better(last.alarm, last.plain) ?? null; step; step = step.before) {
+      words.push(step.word);
+    }
+    return words.length > 0 ? words.reverse().join(' ') : pieces.join('');
   }
 
   return (text) =>
-    text.replace(CHUNK_RE, (chunk) =>
-      chunk.search(INVISIBLE_MARKS_RE) < 0 ? chunk : readChunk(chunk),
-    );
+    text.replace(CHUNK_RE, (chunk, offset: number) => {
+      if (chunk.search(INVISIBLE_MARKS_RE) < 0) {
+        return chunk;
+      }
+      const pieces = chunk
+        .split(INVISIBLE_MARKS_RE)
+        .map((piece) => normalizeSafetyText(piece))
+        .filter((piece) => piece.length > 0);
+      if (pieces.length < 2) {
+        return chunk;
+      }
+      // "There's" + mark + "gas": the "s" ends the word before the mark.
+      const [first = '', ...rest] = pieces;
+      if (/['’]/.test(text[offset - 1] ?? '') && AFTER_APOSTROPHE.includes(first)) {
+        return `${first} ${readPieces(rest)}`;
+      }
+      return readPieces(pieces);
+    });
 }

@@ -2299,13 +2299,20 @@ function gasTriggerBelongsToOtherConduit(
   );
 }
 
-const readHiddenSpaces = createHiddenSpaceReader([
-  ...Object.values(EMERGENCY_TRIGGERS).flatMap(({ en, ar }) => [...en, ...ar]),
-  ...Object.values(EMERGENCY_EXCEPTIONS).flat(),
-  ...Object.values(EMERGENCY_PROXIMITY)
-    .flat()
-    .flatMap((rule) => Object.values(rule).filter(Array.isArray).flat()),
-]);
+const proximityRules = Object.values(EMERGENCY_PROXIMITY).flat();
+const readHiddenSpaces = createHiddenSpaceReader(
+  [
+    ...Object.values(EMERGENCY_TRIGGERS).flatMap(({ en, ar }) => [...en, ...ar]),
+    ...proximityRules.flatMap((rule) => [...rule.anchors, ...rule.nearby]),
+  ],
+  [
+    ...Object.values(EMERGENCY_EXCEPTIONS).flat(),
+    ...proximityRules.flatMap((rule) => Object.values(rule).filter(Array.isArray).flat()),
+    ...PROXIMITY_NEGATIONS, ...PROXIMITY_PROTECTIVE_VERBS, ...PROXIMITY_PROTECTIVE_GAP_WORDS,
+    ...PROXIMITY_CONTRAST_WORDS, ...CHEMICAL_INCIDENT_WORDS, ...PROXIMITY_PROTECTION_FAILED,
+    ...PROXIMITY_CLAUSE_BREAKERS, ...PROXIMITY_COMMAND_VERBS,
+  ],
+);
 
 export function detectEmergencyActions(text: string): EmergencyActionKey[] {
   if (!text || !text.trim()) {
