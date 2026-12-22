@@ -136,6 +136,7 @@ rm projects/demo/tasks/11-k/round-1/TESTER-GUARD.md
 ok "no tester fix: no guard check wording" '! bash scripts/cloud-review.sh send demo 11-k | grep -q "GUARD CHECK"'
 # The owner's rule of 20 December 2026: the review of an app task fixes its own findings; OLD-REVIEW-FLOW keeps the old flow.
 ok "app task: the reviewer is told to fix its own findings and run the full checks once" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "^5\. REVIEWER FIXES ITS OWN FINDINGS" <<< "$out" && grep -q "fix what you find yourself" <<< "$out" && grep -q "run the FULL checks once" <<< "$out" && ! grep -q "use VERDICT: CHANGES REQUIRED and turn each" <<< "$out"'
+ok "small reads: the review gets its reading list and the diff to read" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "^   READ LEAN" <<< "$out" && grep -qE "every changed line, .*git diff [0-9a-f]{7,} HEAD" <<< "$out" && grep -qE "The work \([1-9][0-9]* files\)" <<< "$out"'
 touch projects/demo/tasks/11-k/OLD-REVIEW-FLOW
 ok "app task with OLD-REVIEW-FLOW: the review still hands larger problems to the fixer" 'out="$(bash scripts/cloud-review.sh send demo 11-k)"; grep -q "use VERDICT: CHANGES REQUIRED and turn each" <<< "$out" && ! grep -q "REVIEWER FIXES ITS OWN" <<< "$out"'
 rm projects/demo/tasks/11-k/OLD-REVIEW-FLOW
@@ -336,7 +337,7 @@ printf 'Reviewer fix commit: %s\n\nRun usage: model=claude-opus-5-5 tokens_in=9 
 ok "own larger fix: becomes round 2 by the reviewer, waiting for a review" '$W verdict demo 12-l; grep -q "STATUS=\"review\"" projects/demo/tasks/12-l/state && grep -q "^ROUND=2" projects/demo/tasks/12-l/state && test -f projects/demo/tasks/12-l/round-2/BY-REVIEWER'
 ok "own larger fix: logged as the review's own fix, with its commit message for the lean re-review" 'r=projects/demo/tasks/12-l/round-2; grep -q "the review'"'"'s own fix" $r/RUN.log && ! grep -q "^Run usage" $r/RUN.log && grep -q "^## Fix commit message" $r/REPORT.md && grep -q "npm run check: passed" $r/REPORT.md'
 git init -q --bare "$T/.wt/remote2.git" && git remote add origin "$T/.wt/remote2.git"   # send uploads; main's remote is gone by now
-ok "own larger fix: the next review is a lean re-review of the fix" 'out="$(bash scripts/cloud-review.sh send demo 12-l)"; grep -q "LEAN RE-REVIEW" <<< "$out" && grep -q "git diff $(git rev-parse --short "$fx^") HEAD" <<< "$out" && ! grep -q "REVIEWER FIXES ITS OWN" <<< "$out"'
+ok "own larger fix: the next review is a lean re-review of the fix" 'out="$(bash scripts/cloud-review.sh send demo 12-l)"; grep -q "LEAN RE-REVIEW" <<< "$out" && grep -q "git diff $(git rev-parse --short "$fx^") HEAD" <<< "$out" && ! grep -q "REVIEWER FIXES ITS OWN" <<< "$out" && ! grep -q "READ LEAN" <<< "$out"'
 git remote remove origin
 ok "own larger fix: the cost log shows it with no tokens of its own" 'python3 scripts/costs.py projects/demo >/dev/null && grep "^12-l,2," projects/demo/COSTS.csv | grep -q "Opus reviewer'"'"'s own fix"'
 
@@ -414,6 +415,14 @@ ok "one job: release prints the next conversation's message" '$O release --name 
 no "one job: an approved job cannot be taken again" '$O take --name S3 --job 01-x'
 printf "NAME=Old\nSINCE=2026-01-01 00:00\nBEAT=%s\n" "$(date -u "+%Y-%m-%d %H:%M")" > projects/hand/ORCHESTRATOR.lock; rm projects/hand/HANDOFF.md; git add -A; git commit -qm oldlock
 ok "one job: a lock from before the rule still beats and releases, with a note" '$O beat --name Old && ! grep -q JOB= projects/hand/ORCHESTRATOR.lock && $O release --name Old > "$T/o5"; grep -q "Note for the next" "$T/o5" && test ! -f projects/hand/ORCHESTRATOR.lock'
+# Small reads (owner, 22 December 2026).
+ok "small reads: take lists what to read, with sizes" 'grep -q "^## Now" "$T/o1" && grep -q "01-x/BRIEF.md ([0-9]* KB)" "$T/o1" && grep -q "Search, never read whole" "$T/o1"'
+ok "small reads: CLAUDE.md, loaded at every step, stays under 8,000 bytes" 'test "$(wc -c < "$SRC/CLAUDE.md")" -le 8000'
+Q="bash scripts/quiet.sh"; export QUIET_DIR="$T/quiet"
+ok "quiet: a passing command shows its end and keeps the whole log" '$Q long seq 1 5000 > "$T/q1" && [ "$(wc -l < "$T/q1")" -le 12 ] && grep -qx 5000 "$T/q1" && [ "$(cat "$T"/quiet/long-*.log | wc -l)" = 5000 ]'
+ok "quiet: a failing command shows its failures and keeps its exit code" '$Q bad bash -c "echo \"FAIL tests/a.test.ts > adds\"; seq 1 5000; exit 3" > "$T/q2"; [ $? = 3 ] && grep -q "FAIL tests/a.test.ts > adds" "$T/q2" && [ "$(wc -l < "$T/q2")" -le 40 ]'
+no "quiet: a name without a command is refused" '$Q only'
+unset QUIET_DIR
 # The cost log, split by what the usage was for (owner, 22 December 2026).
 M="$W cost hand meter"
 ok "cost meter: the first reading logs all of it, the next only the difference" '$M "chat 1" 02-y "task start" 10 1000 200 50 1.50 "started" && $M "chat 1" 02-y review 10 4000 300 90 2.25 "reviewed" && grep -q "^02-y,0,,task start,claude-opus-5-6,.*,,1210,50,1000,,Claude plan,1.50," projects/hand/CLAUDE-RUNS.csv && grep -q "^02-y,0,,review,.*,,3100,40,3000,,Claude plan,0.75," projects/hand/CLAUDE-RUNS.csv'

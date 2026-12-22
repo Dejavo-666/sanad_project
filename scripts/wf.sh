@@ -1630,11 +1630,28 @@ handoff_problem() { # start of this session (UTC); prints why the next conversat
 
 job_done() { [ -n "$1" ] && [ -f "$PDIR/tasks/$1/state" ] && grep -q '^STATUS="approved"' "$PDIR/tasks/$1/state"; }
 
+# What a task's conversation reads, with sizes (the owner's request of 22 December 2026).
+reading_list() { # job
+  local d="$PDIR/tasks/$1"
+  kb() { [ -f "$1" ] && echo "$(( ($(wc -c < "$1") + 1023) / 1024 )) KB" || echo "not there"; }
+  echo "What to read (every step sends all you have read again):"
+  echo "  - $PDIR/HANDOFF.md ($(kb "$PDIR/HANDOFF.md")), whole. The status is above: do not open STATUS.md."
+  [ ! -f "$d/BRIEF.md" ] || echo "  - $d/BRIEF.md ($(kb "$d/BRIEF.md")): only the parts HANDOFF.md names (grep -n '^#' lists them). The builder and the reviewer read it whole, you do not."
+  [ ! -f "$PDIR/REVIEW-HELPERS.md" ] || echo "  - $PDIR/REVIEW-HELPERS.md, when a review is due or usage is logged: the part you need (section 1 app tasks, section 2 lessons)."
+  echo "  - Not: the diff, the code, test logs, FINDINGS.md or PRECHECK.md of a round. Its review helper reads them and reports in a few lines."
+  echo "  - Search, never read whole: HANDOFF-HISTORY.md, PLAN.md, COSTS.md, USAGE.md, docs/WORKFLOW-RULES.md, RUN.log."
+  echo "  - Long commands: bash scripts/quiet.sh <name> <command>."
+}
+
 session_steps() { # job
   cat <<EOF
-This conversation is for one job: $1. Its steps:
-  1. Read $PDIR/STATUS.md ("Now") and $PDIR/HANDOFF.md, then only the files this job needs. Do not read
-     HANDOFF-HISTORY.md, COSTS.md or USAGE.md whole: search them.
+This conversation is for one job: $1.
+
+$(now_section)
+$(reading_list "$1")
+
+Its steps:
+  1. Read what is listed above, and nothing else until a step needs it.
   2. Do the job. Reviews and fixes run in fresh helpers (REVIEW-HELPERS.md). While GitHub works, end your turn: the
      review queue wakes you, and the stall watch reports a build that stops. No checking in between.
      Follow only the review queue (draft pull request ${REVIEW_QUEUE_PR:-of the project}); set no reminders for yourself.

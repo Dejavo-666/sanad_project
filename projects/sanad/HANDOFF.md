@@ -2,9 +2,9 @@
 
 What a fresh conversation needs to go on, and nothing else (limit 8,000 bytes, checked by `wf.sh orchestrator sanad
 release`). Replace what changed; move finished things to [HANDOFF-HISTORY.md](HANDOFF-HISTORY.md) (search it, do not read
-it whole). What is running, what is approved and who holds the lock: [STATUS.md](STATUS.md), "Now". Rules: `CLAUDE.md`.
+it whole). What is running, what is approved and who holds the lock: [STATUS.md](STATUS.md), "Now". Rules: `CLAUDE.md` (full text, to search: `docs/WORKFLOW-RULES.md`).
 
-Last updated: 2026-12-22 12:45 UTC by "Cut Claude usage per Sanad task".
+Last updated: 2026-12-22 12:55 UTC by "Cut Claude usage per Sanad task".
 
 ## Now
 - **27-studio-plans** round 1 is building on GitHub, run by the conversation "Build Sanad phase 3 tasks". Its text comes

@@ -91,6 +91,9 @@ one-line helper which model id it runs on. If it is not `claude-opus-5-6`, tell 
 3. These working rules, word for word:
    - Work in few steps: read the request, the round's check summary and the diff in a few large reads; put several
      independent commands in one step; make related edits together.
+   - Follow the READ LEAN list in the request: every changed line and the whole brief once, no logs, nothing twice.
+     Run checks through `bash scripts/quiet.sh <name> <command>`. Report back in at most 15 lines; the details are in
+     REVIEW.md, and the conversation that started you does not read it again.
    - Do not subscribe to pull request activity and do not watch the review queue.
    - To wait for a GitHub run, use one blocking command per step of up to 10 minutes (a loop with sleep inside one
      command), never many short polls, and never a gap of an hour or more between steps.
