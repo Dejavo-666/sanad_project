@@ -4,6 +4,10 @@ Everything HANDOFF.md no longer needs: what happened, and the owner's decisions 
 Search it (`grep -n "<task or word>"`), do not read it whole. HANDOFF.md holds the present; if the two differ, HANDOFF.md
 and CLAUDE.md win. New entries go right below this line.
 
+- **22 Dec 2026, 14:05 UTC: emergency check, pull request 13 merged** (owner: "Yes, fix it here", then "Yes" to merging).
+  A hidden character in place of a space no longer hides "gas smell". Two independent reviews; full checks with browser
+  tests passed (run 51061206530). Conversation "Fix missed gas smell emergencies".
+
 ## The handoff note as it was until 22 Dec 2026 (unchanged)
 
 
