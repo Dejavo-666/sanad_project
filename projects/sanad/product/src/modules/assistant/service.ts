@@ -35,6 +35,7 @@ import {
 } from '@/modules/guides/types';
 import { addProjectUploads } from '@/modules/projects/service';
 import { EMERGENCY_DATA } from '@/modules/safety/rules';
+import { createHiddenSpaceReader } from './hidden-spaces';
 import {
   evaluateRules,
   maxRiskLevel,
@@ -2298,11 +2299,19 @@ function gasTriggerBelongsToOtherConduit(
   );
 }
 
+const readHiddenSpaces = createHiddenSpaceReader([
+  ...Object.values(EMERGENCY_TRIGGERS).flatMap(({ en, ar }) => [...en, ...ar]),
+  ...Object.values(EMERGENCY_EXCEPTIONS).flat(),
+  ...Object.values(EMERGENCY_PROXIMITY)
+    .flat()
+    .flatMap((rule) => Object.values(rule).filter(Array.isArray).flat()),
+]);
+
 export function detectEmergencyActions(text: string): EmergencyActionKey[] {
   if (!text || !text.trim()) {
     return [];
   }
-  const normalized = normalizeSafetyText(text);
+  const normalized = normalizeSafetyText(readHiddenSpaces(text));
   const expanded = normalized
     .replace(/\bcan['’]t\b/g, 'can not')
     .replace(/\bwon['’]t\b/g, 'will not')

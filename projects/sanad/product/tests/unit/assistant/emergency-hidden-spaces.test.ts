@@ -1,0 +1,82 @@
+import { describe, expect, it } from 'vitest';
+import { detectEmergencyActions } from '@/modules/assistant/service';
+
+const MARKS = [
+  ['zero-width space', '\u200b'],
+  ['zero-width non-joiner', '\u200c'],
+  ['direction mark', '\u200e'],
+  ['byte order mark', '\ufeff'],
+  ['soft hyphen', '\u00ad'],
+  ['Arabic letter mark', '\u061c'],
+  ['word joiner', '\u2060'],
+] as const;
+
+const REAL = [
+  ['gasSmell', 'There is a gas smell in the kitchen'],
+  ['gasSmell', 'I smell gas near the cooker'],
+  ['gasSmell', 'the gas pipe is leaking'],
+  ['gasSmell', 'في رائحة غاز قوية في المطبخ'],
+  ['gasSmell', 'الغاز يتسرب من الأنبوب'],
+  ['fire', 'the house is on fire'],
+  ['electricShock', 'I got an electric shock'],
+  ['carbonMonoxide', 'the carbon monoxide alarm is beeping'],
+  ['chemicalContact', 'I got bleach in my eyes'],
+  ['chemicalContact', 'دخل الكلور في عيني'],
+] as const;
+
+describe.each(MARKS)('emergency wording with a %s', (_name, mark) => {
+  it('is seen when the mark stands in place of every space', () => {
+    const missed = REAL.filter(
+      ([key, text]) => !detectEmergencyActions(text.replaceAll(' ', mark)).includes(key),
+    );
+    expect(missed).toEqual([]);
+  });
+
+  it('is seen when the mark stands in place of one space', () => {
+    const missed = REAL.flatMap(([key, text]) =>
+      [...text.matchAll(/ /g)]
+        .map(({ index }) => text.slice(0, index) + mark + text.slice(index + 1))
+        .filter((changed) => !detectEmergencyActions(changed).includes(key)),
+    );
+    expect(missed).toEqual([]);
+  });
+
+  it('is seen when the mark sits anywhere inside a word', () => {
+    const missed = REAL.flatMap(([key, text]) =>
+      [...text.matchAll(/(?<=\p{L})(?=\p{L})/gu)]
+        .map(({ index }) => text.slice(0, index) + mark + text.slice(index))
+        .filter((changed) => !detectEmergencyActions(changed).includes(key)),
+    );
+    expect(missed).toEqual([]);
+  });
+
+  it('is seen with one mark inside a word and another in place of a space', () => {
+    expect(detectEmergencyActions(`a g${mark}as${mark}smell`)).toContain('gasSmell');
+    expect(detectEmergencyActions(`رائحة${mark}غ${mark}از`)).toContain('gasSmell');
+  });
+
+  it('gives no false alarm when it breaks a longer word or an ordinary sentence', () => {
+    const safe = [
+      `The gas${mark}ket smells of rubber`,
+      `The gas${mark}oline can has a rotten lid`,
+      `The odour${mark}less gas is stored outside`,
+      `Clean the fire${mark}place on Sunday`,
+      ...[
+        'The gas boiler water pipe is leaking.',
+        'Avoid contact between bleach and your eyes.',
+        'Where do I hang the fire extinguisher?',
+        'أنبوب الماء في سخان الغاز يتسرب',
+        'الكلور ضار على العين',
+      ].map((text) => text.replaceAll(' ', mark)),
+    ];
+    expect(safe.filter((text) => detectEmergencyActions(text).length > 0)).toEqual([]);
+  });
+});
+
+describe('emergency check on long text full of hidden marks', () => {
+  it('stays fast', () => {
+    const started = performance.now();
+    detectEmergencyActions('a\u200b'.repeat(6_000));
+    expect(performance.now() - started).toBeLessThan(2_000);
+  });
+});
