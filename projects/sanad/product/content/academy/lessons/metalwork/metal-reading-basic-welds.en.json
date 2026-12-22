@@ -132,10 +132,10 @@
       "id": "q1",
       "question": "Which visual feature best describes a healthy weld toe on cooled mild steel?",
       "options": [
-        "A steep shiny overhanging lip that sits loosely above the flat painted base edge",
+        "A bead that stands proud above the plates with a rounded overhanging edge",
         "A smooth seamless transition where bead metal blends cleanly into base steel",
-        "A sharp narrow trench melted beside the bead deep into the parent corner wall",
-        "A thick dark crust of brittle black slag left permanently over the joint seam"
+        "A line of tiny pinholes along the edge where the bead meets the plate",
+        "A bright rippled bead covered with a thin glassy layer of slag"
       ],
       "answer": 1,
       "explanation": "Smooth toes show good fusion with no stress-concentrating groove or unmelted cold lap."
@@ -144,10 +144,10 @@
       "id": "q2",
       "question": "What does a cluster of tiny pinholes on top of a cooled bead tell an inspector?",
       "options": [
-        "The painter forgot to apply anti-rust primer before the final gloss layer dried",
-        "Heavy rain fell across the bare mild steel plate earlier that same dry week",
+        "The welder used too much current and burned the paint off the surface",
+        "Rain fell on the plate during the week before welding and left pinholes",
         "Porosity caused by trapped gas bubbles from contamination or lost shielding",
-        "Extra-strong deep fusion formed between thick hollow square tube wall edges"
+        "Extra-strong deep fusion between two thick square tube walls"
       ],
       "answer": 2,
       "explanation": "Porosity occurs when moisture, oil, rust, or wind lets gas bubbles trap inside the solidifying puddle."
@@ -156,10 +156,10 @@
       "id": "q3",
       "question": "Why is undercut along the edge of a weld bead considered a serious structural flaw?",
       "options": [
-        "It carves away base steel right where bending stress concentrates the most",
-        "It prevents magnet tests from reading magnetic pull on plain steel brackets",
-        "It forces ordinary gloss paint to dry darker along the outer frame corners",
-        "It widens flat tube stock beyond standard hinge mounting bracket dimensions"
+        "It cuts into base steel where bending stress is highest",
+        "It only shows the welder moved slowly, which adds extra strength",
+        "It makes the bead look narrower and ruins the finish appearance only",
+        "It leaves a small raised ridge that stiffens the joint without harm"
       ],
       "answer": 0,
       "explanation": "Undercut reduces parent plate thickness along the toe, creating a notch where cracks easily start."
@@ -168,9 +168,9 @@
       "id": "q4",
       "question": "You spot a faint dark hairline crack running along a loaded stair handrail weld. What should you do?",
       "options": [
-        "Cover it neatly with thick outdoor epoxy filler and gloss paint to seal out rain",
-        "Hang extra weight temporarily below the rail to verify whether the gap spreads",
-        "Wait until bright orange rust spreads evenly across the whole vertical stair post",
+        "Cover the crack neatly with thick outdoor epoxy filler and gloss paint to seal out rain",
+        "Hang a small weight below the rail to see whether the crack opens",
+        "Mark the crack with chalk and check it again after the next rain",
         "Restrict access immediately and call a qualified welder to inspect the joint"
       ],
       "answer": 3,
@@ -180,10 +180,10 @@
       "id": "q5",
       "question": "What does a careful visual check on a neat-looking steel bead still NOT guarantee?",
       "options": [
-        "Whether any visible pinholes or heavy round spatter sit across the top face",
+        "Whether any visible pinholes or heavy round spatter sit across the top face of the bead",
         "Whether hidden internal lack of fusion or deep cracks exist below the surface",
-        "Whether thick paint chips are peeling loose along the outer edge of the frame",
-        "Whether the outer gate latch pin drops smoothly inside its matching catch ring"
+        "Whether thick paint chips are peeling along the outer edge",
+        "Whether the bead's width and ripples look even along the joint"
       ],
       "answer": 1,
       "explanation": "Visual checks reveal only surface flaws; critical load-bearing steel needs formal procedures and non-destructive inspection."

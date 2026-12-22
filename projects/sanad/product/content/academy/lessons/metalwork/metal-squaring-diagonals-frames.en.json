@@ -147,10 +147,10 @@
       "id": "q1",
       "question": "A dry-fitted steel gate frame has matching top/bottom lengths and matching side lengths, yet still leans visibly. Why?",
       "options": [
-        "Thick mill scale changed the tape measure hook tension between measurements",
+        "One rail was cut slightly too long, so the frame cannot close square",
         "Matching opposite sides alone still permits a leaning parallelogram shape",
-        "Hollow box tubing naturally shrinks shorter along its lower horizontal edge",
-        "Short corner welds pull steel straight inward only on sunny warm days"
+        "The tape was read from the hook end on one side only",
+        "The bench underneath is not level, which tilts the frame sideways"
       ],
       "answer": 1,
       "explanation": "Four-sided frames need equal opposite sides AND equal diagonals to lock all corners at true right angles."
@@ -159,22 +159,22 @@
       "id": "q2",
       "question": "What proves that a flat rectangular frame sits truly square across its full width and height?",
       "options": [
-        "All four corner edges feel smooth and free of sharp sawing burrs",
-        "A short try square touches nicely inside the bottom left corner alone",
+        "Each side measures exactly the same as the side opposite it",
+        "A short try square fits neatly inside the bottom left corner alone",
         "Both corner-to-corner diagonal readings match each other cleanly",
-        "Each rail sits coated evenly in matte grey anti-rust primer paint"
+        "The frame looks square when you stand back and view it"
       ],
       "answer": 2,
       "explanation": "When opposite sides match and both full diagonals read identically, the rectangle is truly square."
     },
     {
       "id": "q3",
-      "question": "If one diagonal across a dry-fitted gate frame measures longer than the other, what should you check?",
+      "question": "If one diagonal across a dry-fitted gate frame measures longer than the other, what should you do?",
       "options": [
         "Nudge the longer-diagonal corners slightly inward until both match",
-        "Trim one long steel side shorter straight away before checking twist",
-        "Flip the entire frame upside down so gravity levels both sides evenly",
-        "Paint the shorter corner first so thicker coats even out the length"
+        "Trim one long steel side shorter straight away before you check for any twist",
+        "Leave it, since a small difference disappears once the frame is joined",
+        "Push the shorter-diagonal corners inward until both match"
       ],
       "answer": 0,
       "explanation": "Compressing the longer diagonal opens the shorter diagonal symmetrically until both equalise at square."
@@ -183,9 +183,9 @@
       "id": "q4",
       "question": "Which problem can still hide inside a frame even when both corner-to-corner diagonals match perfectly?",
       "options": [
-        "Wrong hook thickness on the sliding tip of a standard tape measure",
-        "Mismatched coarse versus fine pitch inside solid threaded bolts",
-        "Pinched kerf loss inside an unfinished hacksaw cut along flat bar",
+        "A corner that is still not quite at a right angle",
+        "A leaning parallelogram shape across the whole frame",
+        "Racking caused by one loose corner joint",
         "Frame twist or bowed rails where one corner lifts off a flat plane"
       ],
       "answer": 3,
@@ -195,10 +195,10 @@
       "id": "q5",
       "question": "Why should you always check the real masonry opening alongside building a square metal gate frame?",
       "options": [
-        "Outdoor sunlight shifts straight brick piers wider during cool evenings",
-        "Older concrete walls and piers are often slightly out of plumb or square",
-        "Standard hinge bolts expand faster against painted brick mortar lines",
-        "Masonry walls always mirror exact factory rectangular steel dimensions"
+        "The opening only matters for the latch, not for the frame size",
+        "Older walls and piers are often slightly out of plumb",
+        "A square frame corrects any lean in the walls once it is hung",
+        "Masonry walls always mirror exact factory rectangular steel sizes"
       ],
       "answer": 1,
       "explanation": "Building a dead-square frame without checking a tilted wall opening can leave unsightly or jamming latch gaps."

@@ -131,10 +131,10 @@
       "id": "q1",
       "question": "Why must gloves stay off when standing at a running bench drill press?",
       "options": [
-        "Thick leather hides warm motor housing heat signals behind the belt box",
+        "Thick leather gloves hide heat coming from the motor housing behind the belt box",
         "Spinning bits and chucks can snag glove fabric and pull hands straight in",
-        "Glove stitching leaves light oily smears that block coolant flow smoothly",
-        "Bare hands grip steel brackets safer than bolted table vises can manage"
+        "Gloves make it harder to feel when the drill bit becomes blunt",
+        "Gloves are fine as long as they are tight-fitting leather ones"
       ],
       "answer": 1,
       "explanation": "A powerful drill-press spindle grabs gloves instantaneously; workholding clamps keep hands out of reach altogether."
@@ -143,10 +143,10 @@
       "id": "q2",
       "question": "What dangerous hazard occurs if a steel chuck key stays left inside the drill-press chuck at start-up?",
       "options": [
-        "The top pulley belt slips quietly downward and shuts off motor power",
-        "Sharp metal chips reverse downward directly onto dry wooden floor mats",
+        "The bit is held loosely and drills an oversize hole",
+        "Nothing much, because the key drops out on its own",
         "It launches violently across the room like a spinning metal projectile",
-        "The drill chuck loosens gently so flat drill bits slide safely downward"
+        "The chuck loosens gently and the drill bit slides down safely"
       ],
       "answer": 2,
       "explanation": "Forgetting the chuck key turns it into a flying steel hazard the moment the spindle begins spinning."
@@ -156,9 +156,9 @@
       "question": "What should happen straight away when a shared chop saw shows a frayed power cord or cracked blade guard?",
       "options": [
         "Unplug it, tag it out of service, and report it straight away",
-        "Wrap ordinary adhesive tape around the cord and finish light cuts slowly",
-        "Keep the guard tilted upward safely out of sight beside the wall bench",
-        "Wait until the red stop button stops responding before halting shop use"
+        "Wrap ordinary adhesive tape around the frayed cord and finish light cuts very slowly",
+        "Keep using it carefully and mention the fault at the end of the day",
+        "Ask the next user to check it over before they start"
       ],
       "answer": 0,
       "explanation": "Damaged guards and frayed cords risk fatal shock or shatter injury; isolating and tagging out stops anyone else using it."
@@ -167,9 +167,9 @@
       "id": "q4",
       "question": "Why do stationary horizontal band saws and chop saws rely on roller support stands for long steel lengths?",
       "options": [
-        "Roller wheels polish dark factory mill scale cleanly off the underside",
-        "Stands replace the bolted built-in saw vise when holding short flat bar",
-        "Extra rollers double motor speed while keeping fine teeth evenly spaced",
+        "They let the vise be left slightly loose for faster cutting",
+        "Stands replace the bolted vise when holding short flat bar",
+        "They keep the bar cooler so the saw blade lasts longer",
         "Level support prevents sagging offcuts from pinching the moving saw blade"
       ],
       "answer": 3,
@@ -179,10 +179,10 @@
       "id": "q5",
       "question": "How do horizontal metal band saws compare with abrasive chop saws for cutting everyday mild steel tube?",
       "options": [
-        "Band saws spray heavy glowing spark showers farther across dry concrete",
+        "Band saws spray heavier glowing spark showers much farther across the dry concrete floor",
         "Band saws slice slower and cooler with a continuous thin toothed loop",
-        "Chop saws require zero protective guards because discs spin very slowly",
-        "Both machines rely on hammering carbide masonry wings straight downward"
+        "Chop saws leave cleaner, burr-free ends on tube",
+        "Both cut the same way; only the motor size differs"
       ],
       "answer": 1,
       "explanation": "Metal band saws shear steadily with teeth and coolant, creating far less spark hazard and cleaner square cuts."

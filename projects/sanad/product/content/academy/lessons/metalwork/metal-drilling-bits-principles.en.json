@@ -17,7 +17,7 @@
     {
       "type": "text",
       "heading": "Overheating signs, lubrication, and speed rules",
-      "body": "Steel builds friction heat rapidly. In general, thicker holes and harder metals need much slower drill speeds and steady moderate pressure—never guess speed or feed numbers from memory, always consult the drill manual or bit chart printed on the case. You want continuous curling chips lifting out of the hole, not fine dusty powder or high-pitched shrieking.\n\nA drop of dedicated cutting fluid or light cutting oil on mild steel reduces friction, protects the cutting edge, and extends bit life dramatically. Stop immediately if the metal smells burnt, smoke rises from the hole, the tip changes colour to straw or dark blue, or the bit grabs violently. Let hot bits and fresh burred holes cool naturally before touching them."
+      "body": "Steel builds friction heat rapidly. In general, larger holes and harder metals need much slower drill speeds and steady moderate pressure—never guess speed or feed numbers from memory, always consult the drill manual or bit chart printed on the case. You want continuous curling chips lifting out of the hole, not fine dusty powder or high-pitched shrieking.\n\nA drop of dedicated cutting fluid or light cutting oil on mild steel reduces friction, protects the cutting edge, and extends bit life dramatically. Stop immediately if the metal smells burnt, smoke rises from the hole, the tip changes colour to straw or dark blue, or the bit grabs violently. Let hot bits and fresh burred holes cool naturally before touching them."
     },
     {
       "type": "warning",
@@ -144,10 +144,10 @@
       "id": "q1",
       "question": "Why should you stamp a dimple with a centre punch before positioning a twist drill bit on smooth mild steel?",
       "options": [
-        "It softens top oxide scale so cordless batteries last longer",
+        "It cleans oily residue away so the spinning bit can grip the steel better",
         "A starter seat stops the spinning bit tip from skating sideways",
-        "It cleans oily residue away without wiping the flat plate beforehand",
-        "It widens the final hole so smaller pilot bits are not required"
+        "It marks the drill size so the right bit is easier to choose",
+        "It starts the hole wide enough to skip a smaller pilot bit"
       ],
       "answer": 1,
       "explanation": "On slick flat metal a drill tip wanders easily; a crisp centre-punch dimple anchors the point squarely on the layout cross."
@@ -156,10 +156,10 @@
       "id": "q2",
       "question": "Which warning sign during drilling shows the bit is overheating, dull, or running too fast?",
       "options": [
-        "Continuous smooth curled ribbons lifting out along the flutes",
-        "A calm steady cutting hum while oil pools lightly at the rim",
+        "Long continuous curled silver ribbons climbing steadily up out of the hole",
+        "A low steady hum while cutting oil stays pooled at the hole rim",
         "Shrieking, fine dusty powder, and blue heat colour at the tip",
-        "Clean burr rings forming along the bottom face inside backing"
+        "Fine bright burr rings forming on the underside of the plate"
       ],
       "answer": 2,
       "explanation": "Shrieking, fine dust instead of curled chips, smoke, and blue tempering marks warn of friction heat ruining the bit edge."
@@ -169,9 +169,9 @@
       "question": "What happens if hammer-drill mode is accidentally left switched on when using a drill bit against steel?",
       "options": [
         "Repeated pounding impact chips brittle edges instead of cutting",
-        "The chuck spins backward and gently polishes the upper steel face",
-        "Hammer vibration cools steel faster by shaking trapped dust loose",
-        "It locks flat plates down so external bench clamps are optional"
+        "The hammer action breaks up long chips and makes the bit cut faster",
+        "The extra vibration cools the bit so cutting oil is not needed",
+        "The chuck grips the bit tighter so fewer clamps are needed"
       ],
       "answer": 0,
       "explanation": "Hammer mode belongs strictly to masonry; pounding on steel ruins metal and carbide tips without producing clean cuts."
@@ -180,9 +180,9 @@
       "id": "q4",
       "question": "What is the safest rule regarding gloves and power isolation when working with a rotating drill?",
       "options": [
-        "Wear loose welding gloves and leave the battery docked for quick swaps",
-        "Keep one leather glove on to guide hot curled chips off straight",
-        "Switch to thin cloth gloves to feel bit wobble much earlier",
+        "Wear thin leather gloves and leave the battery on for quick bit swaps",
+        "Keep one glove on while guiding hot chips away from the hole",
+        "Unplug only when clearing chips, but leave gloves on while drilling",
         "Remove gloves near spinning bits and unplug before bit swaps"
       ],
       "answer": 3,
@@ -192,10 +192,10 @@
       "id": "q5",
       "question": "Why does drilling a smaller pilot hole first help when planning a wider finished hole in steel?",
       "options": [
-        "Pilot holes soften mild steel for dull wood bits",
+        "Pilot holes soften mild steel so wood bits can finish the cut",
         "It eases push on the larger bit web and centres the hole",
-        "It replaces backing boards and bench clamping below",
-        "It seals the outer rim against rust without applying primer"
+        "It replaces the wood backing and clamps",
+        "It keeps the finished hole from needing deburring afterwards"
       ],
       "answer": 1,
       "explanation": "A pilot hole clears the thick centre web of a larger twist bit, lowering resistance and preventing wandering."

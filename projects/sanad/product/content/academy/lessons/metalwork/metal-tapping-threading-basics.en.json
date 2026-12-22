@@ -21,7 +21,7 @@
     },
     {
       "type": "warning",
-      "body": "Never hammer or pry on a jammed tap, and wear safety glasses when cutting or reversing threads—broken hardened tap flutes shatter into sharp flying chips. Do not alter threads on load-bearing suspension, steering, brake, or structural bolts; those require certified OEM hardware and inspection."
+      "body": "Never hammer or pry on a jammed tap, and wear safety glasses when cutting or reversing threads—broken hardened tap flutes shatter into sharp flying chips. If a hardened tap breaks in a hole, do not try to drill or pick it out yourself; take the part to a machinist or workshop. Do not alter threads on load-bearing suspension, steering, brake, or structural bolts; those require certified OEM hardware and inspection."
     },
     {
       "type": "order",
@@ -148,10 +148,10 @@
       "id": "q1",
       "question": "What happens when you try to tap internal threads inside a hole drilled slightly too small for the tap chart size?",
       "options": [
-        "The hole produces stronger coarse crests that resist vibration permanently",
+        "The hole forms stronger, tighter threads that resist vibration better in service",
         "Cutting resistance spikes sharply and risks snapping the brittle tap inside",
-        "The cutting fluid turns thicker and lifts chips out twice as cleanly",
-        "The finished bolt spins freely without gripping the steel side walls"
+        "Nothing much, because the tap simply removes a little more metal",
+        "The threads come out too shallow and strip easily"
       ],
       "answer": 1,
       "explanation": "An undersized pilot hole leaves excess solid metal for the tap teeth to carve, spiking torque until the hard tap shatters."
@@ -160,10 +160,10 @@
       "id": "q2",
       "question": "Why do machinists periodically reverse a tap slightly backward during hand tapping?",
       "options": [
-        "To enlarge the pilot mouth so thick gloss paint fits smoothly inside",
-        "To cool the hardened shank down with fresh dry shop air between turns",
+        "To check the thread depth after every single turn",
+        "To cool the hardened tap shank with fresh shop air between turns",
         "To snap brittle curled metal chips clear before they jam the flutes",
-        "To convert a coarse metric profile gently into a fine pitch groove"
+        "To let the cutting oil drain back out of the hole"
       ],
       "answer": 2,
       "explanation": "Continuous forward cutting packs long curls tightly inside narrow flutes; a gentle reverse snaps chips loose safely."
@@ -173,9 +173,9 @@
       "question": "What is the main advantage of fine threads compared with coarse threads on matching steel shafts?",
       "options": [
         "Stronger resistance against loosening vibration and thinner wall engagement",
-        "Faster assembly by hand when threads hold thick coats of outdoor dirt",
-        "Wider gap tolerances that let imperial nuts fit straight on metric bolts",
-        "Deeper grooves that prevent brittle tool-steel taps from ever snapping"
+        "Faster assembly by hand even when the threads are clogged with thick outdoor dirt",
+        "Wider tolerances that let imperial nuts fit onto metric bolts",
+        "They need no pilot chart because they suit any hole size"
       ],
       "answer": 0,
       "explanation": "Fine pitches pack more thread engagement into shallow walls and grip firmly against shaking vibration."
@@ -184,9 +184,9 @@
       "id": "q4",
       "question": "A bolt starts easily for half a turn into a steel bracket, then suddenly binds tightly. What should you do first?",
       "options": [
-        "Switch to a longer lever wrench and push steadily past the tight spot",
-        "Strike the bolt head squarely with a hammer to clear paint dust away",
-        "Apply extra thread-locking glue so the fastener holds despite the drag",
+        "Switch to a longer lever wrench and push steadily past the tight, binding spot",
+        "Tap the bolt head with a hammer to knock loose paint dust away",
+        "Add extra thread-locking glue so the bolt holds despite the drag",
         "Back it out immediately and inspect pitch, alignment, and hole debris"
       ],
       "answer": 3,
@@ -196,10 +196,10 @@
       "id": "q5",
       "question": "Where is the most reliable place to confirm the correct pilot drill size before tapping a bracket?",
       "options": [
-        "Comparing the bare bolt shaft roughly beside random loose drill bits",
+        "Comparing the bare bolt shaft roughly beside loose drill bits on the bench",
         "In a printed tap-drill chart matched to the exact diameter and pitch",
-        "Estimating the width from a nearby finished hole holding painted wood",
-        "Asking a hardware shop counter clerk to guess without measuring pitch"
+        "From the size printed on the drill bit closest to the bolt's width",
+        "Asking a shop clerk to guess without measuring the thread pitch"
       ],
       "answer": 1,
       "explanation": "Even slight pilot errors either strip threads or break taps, so always consult the matching printed chart."

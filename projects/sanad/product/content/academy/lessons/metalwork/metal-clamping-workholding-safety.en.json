@@ -137,10 +137,10 @@
       "id": "q1",
       "question": "Why does using only one clamp on a flat metal bracket remain unsafe during drilling?",
       "options": [
-        "One clamp concentrates heat near the hole and softens mild steel fast",
+        "One clamp concentrates drilling heat near the hole and softens the steel there",
         "A caught bit can pivot the bracket around one clamp like a blade",
         "One clamp lets soft aluminium jaw covers slide sideways off the vise",
-        "Single clamps bend flat steel upward before the drill tip contacts it"
+        "One clamp lets the bracket chatter and drill an oversize hole"
       ],
       "answer": 1,
       "explanation": "One clamp acts like a hinge pivot; two spaced clamps prevent rotation if a drill bit binds."
@@ -149,10 +149,10 @@
       "id": "q2",
       "question": "Why should you position your work area close to the jaws of a bench vise rather than far out on the bar?",
       "options": [
-        "Keeping work close stops the need for eye protection when filing",
-        "Longer overhang lowers steel hardness and wears out blades faster",
+        "Keeping work close to the vise jaws removes the need for safety glasses while filing",
+        "A long overhang softens the steel and lets a file remove metal faster",
         "Short overhang stops vibration that snaps blades and skates files",
-        "Vise jaws grip securely only when equal steel hangs on both sides"
+        "Vise jaws grip tightly only when equal lengths of steel hang on both sides"
       ],
       "answer": 2,
       "explanation": "Long unsupported overhangs flex and vibrate under tool force, ruining accuracy and risking snapped blades."
@@ -162,9 +162,9 @@
       "question": "When is fitting soft jaw covers over serrated steel vise jaws the right choice?",
       "options": [
         "When gripping soft aluminium, stainless, or painted rails safely",
-        "When levelling a wobbling bench leg across an uneven concrete floor",
-        "When cooling freshly sawn mild steel pieces with cold tap water",
-        "When clamping thick rusty bars purely to boost jaw squeezing force"
+        "When holding thick mild steel bar for heavy sawing",
+        "Whenever you want the vise to grip harder than usual",
+        "When holding a rusty bar tightly to crush loose scale"
       ],
       "answer": 0,
       "explanation": "Soft covers protect finished or softer metals from being dented or scratched by hardened steel vise serrations."
@@ -173,9 +173,9 @@
       "id": "q4",
       "question": "What happens if you ignore supporting the long free end of a heavy steel angle hanging past a bench?",
       "options": [
-        "The tape measure end hook locks tighter during final checking",
-        "The steel bar springs back toward the opposite bench side fast",
-        "Extra overhang weight anchors the bench and stops blade chatter",
+        "The bar stays level because its own weight anchors the bench and stops chatter",
+        "The bar springs upward and lifts the vise off the bench at the end of the cut",
+        "The blade cuts faster because the free end hangs down",
         "It drops at breakthrough, pinching tools and throwing sharp steel"
       ],
       "answer": 3,
@@ -185,10 +185,10 @@
       "id": "q5",
       "question": "Why should locking pliers not replace a bench vise during heavy cutting or drilling?",
       "options": [
-        "They lose magnetic force when steel filings settle in the pivot",
+        "They slowly lose grip when fine steel filings settle inside the pivot joint",
         "They are temporary holds lacking rigid mass to resist kickback",
         "They leave oily marks that wipe scribed lines off dull steel bars",
-        "Their steel handles bend inward if clamped on hollow square tube"
+        "Their steel handles bend inward when clamped hard on hollow square tube"
       ],
       "answer": 1,
       "explanation": "Locking pliers help position tabs or hold light edges briefly, but a bolted vise or paired bench clamps supply safe rigid resistance."

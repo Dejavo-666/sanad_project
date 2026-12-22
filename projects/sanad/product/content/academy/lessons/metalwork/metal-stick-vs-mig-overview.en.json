@@ -131,10 +131,10 @@
       "id": "q1",
       "question": "Why does every arc welding process need either flux coating or shielding gas around the molten pool?",
       "options": [
-        "Open air weakens the electrical switch inside the wall distribution panel quickly",
+        "Open air cools the arc too quickly and makes the machine trip",
         "Liquid steel absorbs air gases, leaving brittle porous holes inside the joint",
-        "Shielding gas cools the steel bar immediately so bare hands lift it sooner",
-        "Flux layers polish mild steel bright enough to skip primer before rain exposure"
+        "The flux or gas mainly stops sparks from flying onto the welder",
+        "Flux and gas mostly reduce the smoke reaching the welder's lungs"
       ],
       "answer": 1,
       "explanation": "Unprotected molten steel reacts with oxygen and nitrogen in air, creating porosity and weak brittle welds."
@@ -143,10 +143,10 @@
       "id": "q2",
       "question": "Which process generally handles thick outdoor gate repairs in light breeze without blowing away shielding gas?",
       "options": [
-        "Solid-wire MIG using a small bottle positioned along an open courtyard edge",
-        "Bare TIG torch work relying on low gas flow beside an open garage roller door",
+        "Solid-wire MIG with a small gas bottle placed along the open courtyard edge",
+        "TIG torch work relying on a low gas flow setting beside a wide open garage roller door",
         "Stick welding (MMA) with a flux-coated consumable rod producing its own shield",
-        "Standard bright oxy-heating tips without any protective screen or cylinder strap"
+        "Solid-wire MIG with the gas flow turned up as high as it goes"
       ],
       "answer": 2,
       "explanation": "Stick rods generate gas and slag right at the arc, resisting light outdoor wind far better than bottle-fed gas shrouds."
@@ -156,9 +156,9 @@
       "question": "How does TIG welding deliver filler metal differently from standard MIG welding?",
       "options": [
         "TIG uses a non-melting tungsten tip and a separate hand-fed filler rod",
-        "MIG feeds bare tungsten coils steadily through a heavy brass spring nozzle",
-        "TIG pushes flux-coated rods forward automatically using electric drive rollers",
-        "MIG melts two separate bare steel bars purely by rubbing them rapidly together"
+        "MIG feeds bare tungsten rod steadily through a heavy brass nozzle",
+        "TIG pushes flux-coated rods automatically using electric drive rollers",
+        "Both feed filler from a spool; TIG simply uses a thinner wire"
       ],
       "answer": 0,
       "explanation": "Unlike MIG's self-feeding wire spool, TIG holds a separate tungsten arc tip while feeding filler rod by hand."
@@ -167,10 +167,10 @@
       "id": "q4",
       "question": "Why must compressed shielding gas cylinders remain chained upright even when thought to be nearly empty?",
       "options": [
-        "Horizontal cylinders absorb workshop humidity straight into heavy steel walls",
-        "Upright chains keep pressure gauges aligned straight with the nearest wall lamp",
-        "Empty cylinders rust immediately from bottom up unless lifted off cold concrete",
-        "A tipped bottle can snap its valve and launch like a violent high-speed projectile"
+        "So the leftover gas settles at the bottom and is not wasted",
+        "Upright chains keep the gauges straight and easy to read from the wall",
+        "Empty cylinders rust from the bottom up unless lifted off cold concrete",
+        "A tipped bottle can snap its valve and shoot off like a rocket"
       ],
       "answer": 3,
       "explanation": "Even residual cylinder pressure carries tremendous force; shearing the valve off releases thrust violently."
@@ -179,10 +179,10 @@
       "id": "q5",
       "question": "Why does solid-wire MIG welding lose bead quality rapidly when used inside a windy driveway?",
       "options": [
-        "Cool wind hardens the soft copper contact tip until wire stops sliding forward",
+        "Wind cools the bead too fast, so it looks rough but stays strong",
         "Moving air blows shielding gas away, letting outside oxygen contaminate the pool",
-        "Outdoor gusts pull the heavy earth clamp loose off the clean steel plate edge",
-        "Sunlight fades the tinted plastic screen on the dark auto-darkening helmet fast"
+        "Outdoor gusts pull the heavy earth clamp off the edge of the clean plate",
+        "Wind pushes the thin wire sideways so it misses the joint"
       ],
       "answer": 1,
       "explanation": "Gas-shielded MIG needs calm air around the nozzle; wind strips the protective gas envelope and causes porosity."

@@ -124,7 +124,7 @@
     "steps": [
       "Take a clean strip of stiff cardboard (or a clean, burr-free flat piece of scrap aluminium if wearing gloves) and lay it flat on a dry table.",
       "Choose one straight edge as your datum edge, mark an arrow on it, and test both ends with a square to see which end sits truly square.",
-      "Mark three equal spaced intervals using a rule from the fixed datum end, then mark a fourth interval using the end-to-end hopping method on the back side.",
+      "Mark three equal spaced intervals using a rule from the fixed datum end, then mark the same three intervals on the back side by hopping the rule from mark to mark.",
       "Compare the two rows of marks visually, mark a clear waste X beside one line, and draw two neat crossing marks for a mock hole centre."
     ],
     "doneWhen": "You can explain why the datum row matches more accurately than hopping marks and where the blade kerf goes.",
@@ -139,10 +139,10 @@
       "id": "q1",
       "question": "Why does the metal hook at the end of a tape measure slide slightly back and forth on its rivets?",
       "options": [
-        "Constant rolling against the spring slowly wears down the rivets inside the case",
-        "It stops the tape blade from snapping back too hard against the plastic housing",
+        "It lets the hook fold flat so the tape fits inside a tool pocket",
+        "It allows for small printing errors along the steel tape scale when measuring long spans",
         "It compensates for the thickness of the hook on inside pushes and outside pulls",
-        "It lets the user switch between reading metric centimetres and imperial inches"
+        "It lets the user switch between reading metric centimetres and imperial inches on the blade"
       ],
       "answer": 2,
       "explanation": "The hook travels by its own thickness so the zero mark stays accurate whether pushed against a wall or hooked over a bar end."
@@ -151,10 +151,10 @@
       "id": "q2",
       "question": "When laying out a cut line on a steel bar, where should the saw kerf fall?",
       "options": [
-        "Directly along the centre of the thick chalk mark on both sides equally",
+        "Directly down the middle of the scribed line so half the line remains",
         "Fully on the marked waste side beside the scribed line left on the keeper",
-        "Inside the keeper piece so the final bar ends up slightly shorter and tighter",
-        "Half inside the keeper piece and half across the reference edge corner"
+        "Inside the keeper piece so the finished bar ends up slightly shorter but tighter",
+        "Across the waste side and the reference corner so filing can remove any extra length"
       ],
       "answer": 1,
       "explanation": "Keeping the kerf on the waste side ensures the keeper retains its full intended length without losing the width of the blade."
@@ -163,10 +163,10 @@
       "id": "q3",
       "question": "What problem occurs when you mark five equal brackets along one bar by shifting your rule from each new mark to the next?",
       "options": [
-        "The scribed line fades too quickly on bare steel once the rule slides",
-        "The factory-cut mill end gradually loses its square angle between marks",
+        "The scribed layout line fades too quickly on bare steel once the rule slides along it",
+        "Nothing much, as long as each single step is measured carefully",
         "Every small reading mistake compounds into a larger cumulative error at the end",
-        "The steel rule flexes downward under the weight of the hollow square tube"
+        "The tape measure hook gradually wears loose and adds length at every mark"
       ],
       "answer": 2,
       "explanation": "Measuring sequentially adds each tiny placement or thickness mistake to the next, whereas measuring from one datum keeps errors independent."
@@ -176,9 +176,9 @@
       "question": "You wrap a square line around all four faces of a square hollow tube, but the final line misses its starting point. What does that show?",
       "options": [
         "Either the square slipped during marking or the tube surface is slightly twisted",
-        "The scriber tip was held at an angle too steep to scratch flat mild steel",
-        "Hollow box section always shrinks slightly along the side facing the floor",
-        "Two opposite sides of a square tube never share the same factory width"
+        "The scriber was held too steeply to scratch the steel",
+        "The tube was cut slightly long so the line stretched unevenly around all four faces",
+        "A slight dent from the centre punch pulled the line away from its starting point"
       ],
       "answer": 0,
       "explanation": "On a true straight tube with firm square seating, a line traced around four faces closes cleanly back on itself."
@@ -187,10 +187,10 @@
       "id": "q5",
       "question": "Why is marking a future hole centre with two crossed scribe lines better than a single felt-tip dot?",
       "options": [
-        "Ink dots react chemically with bare mild steel and trigger rapid surface pitting",
+        "A single dot lets the centre punch make a deeper starting dent",
         "Crossing lines stay crisp and show the exact centre even after chalk rubs away",
-        "Felt marker tips bend the thin corner edge of soft aluminium angle stock",
-        "A single dot prevents a hardened centre punch from leaving a visible dent"
+        "A marker dot can be placed faster and needs no measuring",
+        "Scribed lines rub off quickly with oil, whereas marker ink stays permanent on steel"
       ],
       "answer": 1,
       "explanation": "A fine scribed cross remains sharp under oil or wiping and gives a precise target point for centre punching."

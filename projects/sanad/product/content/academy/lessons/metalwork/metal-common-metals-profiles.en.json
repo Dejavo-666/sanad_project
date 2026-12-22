@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Four common metals and safe ways to tell them apart",
-      "body": "The safest beginner identification tools are your eyes, a clean corner, relative weight, and an ordinary fridge magnet. Mild steel, often called black steel or ordinary iron in local yards, is heavy, dark grey or coated with dark mill scale, develops orange-brown rust easily when exposed to moisture, and attracts a magnet strongly.\n\nGalvanised steel is mild steel coated in a protective zinc layer. It looks dull silvery or mottled with small crystalline patches called spangle, resists rust well until cut or scratched, and still pulls a magnet firmly. Never heat or weld galvanised steel without professional controls because zinc creates dangerous fumes.\n\nStainless steel looks brighter, stays clean outdoors, feels heavy like mild steel, and resists ordinary orange rust. Many common household grades attract a magnet weakly or not at all, though certain harder grades remain slightly magnetic, so treat the magnet as a helpful clue rather than absolute proof.\n\nAluminium is noticeably lighter than steel of the same size, has a soft matte silver surface that never forms orange rust (instead forming a thin pale oxide), scratches easily, and does not attract a magnet at all."
+      "body": "The safest beginner identification tools are your eyes, a clean corner, relative weight, and an ordinary fridge magnet. Mild steel, often called black steel or ordinary iron in local yards, is heavy, dark grey or coated with dark mill scale, develops orange-brown rust easily when exposed to moisture, and attracts a magnet strongly.\n\nGalvanised steel is mild steel coated in a protective zinc layer. It looks dull silvery or mottled with small crystalline patches called spangle, resists rust well until cut or scratched, and still pulls a magnet firmly. Never heat or weld galvanised steel without professional controls because zinc creates dangerous fumes.\n\nStainless steel looks brighter, stays clean outdoors, feels heavy like mild steel, and resists ordinary orange rust. Many common household grades attract a magnet weakly or not at all, though some grades, such as those used in many knives and cheaper sinks, are clearly magnetic, so treat the magnet as a helpful clue rather than absolute proof.\n\nAluminium is noticeably lighter than steel of the same size, has a soft matte silver surface that never forms orange rust (instead forming a thin pale oxide), scratches easily, and does not attract a magnet at all."
     },
     {
       "type": "text",
@@ -143,9 +143,9 @@
       "id": "q2",
       "question": "Why should a magnet test be paired with visual and weight clues rather than used as final proof of stainless steel?",
       "options": [
-        "Magnets lose pull near the seams of hollow tube",
-        "Mill scale blocks magnets on all bare mild steel",
-        "Paint makes galvanised rails repel test magnets",
+        "Magnets only work on round bar and cannot pull on hollow sections",
+        "Thick mill scale always stops a magnet from pulling on bare steel",
+        "Stainless steel always pulls a magnet as strongly as mild steel",
         "Some stainless pulls weakly and coated aluminium ignores magnets"
       ],
       "answer": 3,
@@ -167,10 +167,10 @@
       "id": "q4",
       "question": "Why is identifying galvanised steel critical before any workshop cutting or heating task?",
       "options": [
-        "Zinc coatings crack straight through inside a vise",
-        "Galvanised frames soften fast in humid weather",
+        "Zinc coating chips easily and rusts the steel underneath",
+        "Galvanised steel is too hard for ordinary hacksaw blades",
         "Heating zinc produces toxic fumes harming lungs",
-        "Magnets magnetise zinc and ruin nearby layout tools"
+        "Grinding zinc only gives off harmless white dust"
       ],
       "answer": 2,
       "explanation": "When galvanised steel is heated or welded, the zinc layer vaporises into hazardous fumes requiring professional extraction and controls."

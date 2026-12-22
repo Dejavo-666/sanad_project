@@ -297,7 +297,8 @@ describe('academy loader, service, quiz security, and progress isolation', () =>
     expect(recommended[1]?.inUserInterests).toBe(false);
 
     const categories = await listAcademyCategories(user.id, db);
-    expect(categories).toHaveLength(5);
+    // One category per field syllabus, so a new field's lesson set does not break this test.
+    expect(categories).toHaveLength(discoverDefaultAcademyFiles().syllabusFiles.length);
 
     const autoCourses = await listCourses('automotive', user.id, db);
     expect(autoCourses.length).toBeGreaterThan(0);

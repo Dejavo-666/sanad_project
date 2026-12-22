@@ -21,7 +21,7 @@
     },
     {
       "type": "warning",
-      "body": "Never use a file with a missing or split wooden handle, and never strike a hardened file like a pry bar or hammer—files are extremely brittle and shatter into dangerous flying shards. Clear filings with a hand brush rather than blowing them with your mouth or bare hand."
+      "body": "Never use a file with a missing or split wooden handle, and never strike a hardened file like a pry bar or hammer—files are extremely brittle and shatter into dangerous flying shards. Wear safety glasses when filing, because fine chips and snapped pins can fly. Clear filings with a hand brush rather than blowing them with your mouth or bare hand."
     },
     {
       "type": "order",
@@ -148,10 +148,10 @@
       "id": "q1",
       "question": "Why is operating a hand metal file without a fitted handle on its tang dangerous?",
       "options": [
-        "Missing handles change tooth spacing so grooves clog with dust",
+        "A file without a handle cuts more slowly and clogs with dust",
         "If it snags, the pointed tang can drive straight into your palm",
-        "Bare metal tangs pull hot shavings directly toward bare eyes",
-        "Without a wooden grip, flat blades flex and round corners"
+        "The bare metal tang bends sideways and rounds off the corners of the work",
+        "A bare tang heats up quickly and burns the palm"
       ],
       "answer": 1,
       "explanation": "A file tang is a sharp tapered spike; if the tip catches during a push stroke, it can pierce the unprotected hand."
@@ -160,8 +160,8 @@
       "id": "q2",
       "question": "What happens when you press hard downward during the backward return stroke with a hand file?",
       "options": [
-        "Grooves self-clean and push trapped chips onto the bench mat",
-        "The surface hardens so outdoor primer sticks twice as strongly",
+        "The teeth clean themselves and push trapped chips onto the bench mat",
+        "It cuts on both strokes, so the job goes twice as fast",
         "Dragging back dulls cutting teeth quickly without cutting metal",
         "It evens out chatter marks left by a coarse hacksaw blade"
       ],
@@ -173,9 +173,9 @@
       "question": "Which file shape is best suited for smoothing a sharp inside ridge inside a round drilled hole?",
       "options": [
         "A round file narrower than the hole opening itself",
-        "A wide flat bastard file across the top outer face",
-        "A coarse triangular file wedged into the corner slot",
-        "An ordinary dull wood rasp from a light carpentry box"
+        "A wide flat file drawn across the outer face of the hole",
+        "A square file pressed into one corner of the round hole",
+        "A half-round file wider than the hole opening"
       ],
       "answer": 0,
       "explanation": "A slim round file matches the curved interior surface of a drilled hole without flattening opposite walls."
@@ -184,9 +184,9 @@
       "id": "q4",
       "question": "What does 'pinning' mean when using a metal file on mild steel or soft aluminium?",
       "options": [
-        "Bolting soft liners tightly across serrated vise jaws",
-        "Using two clamps on a flat plate before marking lines",
-        "Breaking the hardened tip by tapping a pin sideways",
+        "Holding the work with pins so it cannot move while filing",
+        "Hammering a small pin sideways through the file tang",
+        "Using a coarse file that leaves long scratches on finished work",
         "Chips jammed in teeth that scratch finished surfaces"
       ],
       "answer": 3,
@@ -196,10 +196,10 @@
       "id": "q5",
       "question": "Why should you never tap stuck parts loose or pry brackets open using a metal file?",
       "options": [
-        "Tapping demagnetises teeth so steel dust stops clinging",
+        "A file is too light to free a stuck part properly",
         "Files are brittle steel and shatter into sharp shards",
-        "Rounded plastic handles unscrew from any sideways knock",
-        "Bending a file softens bevels and peels paint off bars"
+        "A sideways knock unscrews the plastic handle from the file",
+        "It only scratches the file's coating, which is cosmetic"
       ],
       "answer": 1,
       "explanation": "Files are heat-treated to stay extremely hard, making them brittle under impact or levering loads."

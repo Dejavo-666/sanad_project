@@ -17,7 +17,7 @@
     {
       "type": "text",
       "heading": "Checking walls and documentation before anchoring loads",
-      "body": "Wall failures almost never happen inside the metal bracket—they happen inside weak mortar, hollow block cavities, or crumbling plaster. Always identify the wall material first (solid concrete, hollow block, fired brick, or thin board), check for hidden electrical conduits and water pipes using proper detectors and building plans, and read the anchor manufacturer's sheet for edge distance and load rating before fixing anything overhead or load-bearing."
+      "body": "Wall failures almost never happen inside the metal bracket—they happen inside weak mortar, hollow block cavities, or crumbling plaster. Always identify the wall material first (solid concrete, hollow block, fired brick, or thin board), check for hidden electrical conduits and water pipes using proper detectors and building plans, and read the anchor manufacturer's sheet for edge distance and load rating before fixing anything overhead or load-bearing. Chemical resin anchors also need the manufacturer's safety-data-sheet precautions (skin and eye protection, clean dust-free holes) and are not a do-it-yourself substitute for engineered overhead fixing."
     },
     {
       "type": "warning",
@@ -131,10 +131,10 @@
       "id": "q1",
       "question": "Which fastener suits joining two thin overlapping aluminium trim panels when only the front side can be reached?",
       "options": [
-        "A heavy masonry wedge expansion anchor driven into the hollow seam",
+        "A bead of strong glue run along the overlapping edges",
         "A blind pop rivet pulled tightly from the accessible front side",
-        "A loose through-bolt tightened without rear wrench access behind",
-        "An uncoated coarse wood screw driven straight through thin sheet"
+        "A through-bolt tightened from the front without rear access",
+        "An uncoated wood screw driven straight through the thin sheets"
       ],
       "answer": 1,
       "explanation": "Blind rivets lock thin overlapping plates neatly from one side, though they suit shear loads rather than heavy pull-out loads."
@@ -143,10 +143,10 @@
       "id": "q2",
       "question": "Why should flat washers be placed beneath bolt heads and nuts on soft aluminium or slotted brackets?",
       "options": [
-        "They convert standard coarse bolts smoothly into fine-pitch joints",
-        "They block stray electrical currents completely inside steel frames",
+        "They let the bolt be tightened without a second spanner",
+        "They stop stray electrical currents from flowing through steel frames",
         "They spread clamping load wider and prevent metal from biting in",
-        "They seal hollow tube tops firmly against winter rainwater leaks"
+        "They stop the nut from ever loosening under vibration"
       ],
       "answer": 2,
       "explanation": "Washers distribute pressure over a wider ring, stopping soft aluminium galling and bridging slotted holes safely."
@@ -156,9 +156,9 @@
       "question": "What risk builds up silently when bare steel bolts fasten bare aluminium panels outdoors in damp coastal air?",
       "options": [
         "Galvanic corrosion that eats away the aluminium around the bolt",
-        "Thermal softening that shrinks hex nuts until bolts spin loose",
-        "Rapid cracking inside the plastic collar of blind rivet tools",
-        "Magnetisation that pulls fine metal dust straight onto the bolt"
+        "Heat from sunlight softens the nuts until the bolts spin loose",
+        "The aluminium rusts orange and stains the steel bolts",
+        "The steel bolts rust while the aluminium stays untouched"
       ],
       "answer": 0,
       "explanation": "Wet dissimilar metals form a galvanic cell that accelerates corrosion on the aluminium around the steel fastener."
@@ -167,10 +167,10 @@
       "id": "q4",
       "question": "Why is driving a heavy expansion wedge anchor into a crumbly brick mortar seam unreliable?",
       "options": [
-        "Mortar joints repel stainless steel washers during wet winter months",
-        "Expansion sleeves bend sideways and permanently strip metric thread pitch",
-        "Wedge anchors only expand inside hollow thin-walled box tubing",
-        "Weak mortar cracks and gives way under expansion force or real load"
+        "Mortar is too hard for the anchor sleeve to bite into",
+        "Expansion sleeves bend sideways and strip the anchor's thread",
+        "Wedge anchors only open properly inside hollow thin-walled tube",
+        "Weak mortar cracks and gives way under expansion or load"
       ],
       "answer": 3,
       "explanation": "Anchors require solid verified substrate with safe edge distance; weak mortar splits outward under expansion."
@@ -179,10 +179,10 @@
       "id": "q5",
       "question": "What makes a nylon-insert lock nut a smart choice on a lightweight swinging garden gate hinge?",
       "options": [
-        "It seals the entire hollow post interior firmly against rainwater",
-        "It grips bolt threads to resist loosening from repeated movement",
-        "It doubles the shear strength of an ordinary thin blind pop rivet",
-        "It removes the need to match thread pitch before finger tightening"
+        "It never needs replacing, however often it is removed",
+        "It grips the bolt threads so movement cannot loosen it",
+        "It doubles the shear strength of a thin pop rivet",
+        "It removes the need to match thread pitch before tightening"
       ],
       "answer": 1,
       "explanation": "The nylon collar adds controlled friction resisting vibration and repeated opening cycles—replace it once worn loose."

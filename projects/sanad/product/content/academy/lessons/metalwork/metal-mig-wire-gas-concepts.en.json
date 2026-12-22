@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Following the wire-feed path and shielding gas nozzle",
-      "body": "Open the side cover of an unplugged MIG unit conceptually and six parts form one neat sequence. First sits the wire spool hub holding coiled steel, stainless, or aluminium wire kept clean and rust-free. Next sit the drive rollers—matched specifically to the wire shape (smooth V-grooves for solid steel, knurled grooves for soft flux-cored wire)—pushing wire smoothly forward under balanced spring tension.\n\nFrom there, wire travels through a slim guide tube called the torch liner inside the flexible umbilical cable, passes through the screwed copper contact tip (where electrical current transfers into the moving wire), and exits inside the outer brass or copper gas nozzle that focuses shielding gas evenly around the molten pool."
+      "body": "Open the side cover of an unplugged MIG unit conceptually and five parts form one neat sequence. First sits the wire spool hub holding coiled steel, stainless, or aluminium wire kept clean and rust-free. Next sit the drive rollers—matched specifically to the wire shape (smooth V-grooves for solid steel, knurled grooves for soft flux-cored wire)—pushing wire smoothly forward under balanced spring tension.\n\nFrom there, wire travels through a slim guide tube called the torch liner inside the flexible umbilical cable, passes through the screwed copper contact tip (where electrical current transfers into the moving wire), and exits inside the outer brass or copper gas nozzle that focuses shielding gas evenly around the molten pool."
     },
     {
       "type": "text",
@@ -127,10 +127,10 @@
       "id": "q1",
       "question": "Which small replaceable part inside the end of a MIG torch transfers electrical current into the moving wire?",
       "options": [
-        "The outer steel wire spool brake hub inside the hinged side door",
+        "The outer steel wire spool brake hub inside the machine's hinged side door",
         "The screwed copper contact tip sitting inside the outer gas nozzle",
-        "The brass regulator pressure dial attached to the upright cylinder",
-        "The flexible coiled rubber outer sheath surrounding the power cable"
+        "The brass regulator dial attached to the upright cylinder",
+        "The rubber outer sheath surrounding the power cable"
       ],
       "answer": 1,
       "explanation": "Wire slides straight through the bore of the copper contact tip where current passes into it right behind the arc."
@@ -139,10 +139,10 @@
       "id": "q2",
       "question": "How does self-shielded flux-cored wire differ from solid bare wire in typical outdoor jobs?",
       "options": [
-        "Solid wire requires zero voltage dial setting inside sheltered bays",
-        "Flux-cored wire runs cleanly without creating any smoke or slag crust",
+        "Solid wire copes with outdoor wind better because it carries no flux",
+        "Flux-cored wire runs cleanly without smoke or slag crust",
         "Flux-cored wire shields itself without gas bottles in light breezes",
-        "Solid wire pushes backward away from the rollers toward the gas valve"
+        "Flux-cored wire still needs a gas bottle in any breeze"
       ],
       "answer": 2,
       "explanation": "Flux powder inside the hollow wire generates protective gas and slag directly at the pool, tolerating outdoor breeze."
@@ -152,9 +152,9 @@
       "question": "Why can a leaking shielding gas bottle pose a silent danger inside a small closed garage or pit?",
       "options": [
         "Odourless inert gas displaces breathable oxygen without giving warning",
-        "Thick rust mist turns floor concrete slippery under heavy leather boots",
-        "Compressed argon freezes steel hinges solid until latches snap cleanly",
-        "Leaking gas reverses polarity plugs mounted across front machine boxes"
+        "The gas is flammable and can explode from a single spark",
+        "Cold escaping gas can cause frostbite to anyone in the room",
+        "Only the hissing noise is a danger, because it can harm hearing"
       ],
       "answer": 0,
       "explanation": "Most shielding gases have no smell or colour; pooling in tight spaces lowers oxygen dangerously."
@@ -163,9 +163,9 @@
       "id": "q4",
       "question": "What is the safest way for trained staff to inspect a suspected tiny hose leak on a gas regulator?",
       "options": [
-        "Sweeping an open lighter flame quickly along brass fitting threads",
-        "Wrapping damp cotton rags loosely over the hissing steel nut collar",
-        "Turning the main cylinder valve wider open until the whistle stops",
+        "Sweeping an open lighter flame slowly along the brass fitting threads and nut",
+        "Wrapping damp rags loosely over the hissing steel nut",
+        "Turning the main valve wider open until the whistle stops",
         "Applying approved leak-detection solution to watch for growing bubbles"
       ],
       "answer": 3,
@@ -175,10 +175,10 @@
       "id": "q5",
       "question": "When must the heavy steel valve protection cap stay screwed firmly onto a shielding gas bottle?",
       "options": [
-        "Only after outdoor paint finishes drying across the side trolley wheels",
+        "Only when the bottle is empty and waiting for a refill",
         "Whenever the bottle is stored disconnected or moved without a regulator",
-        "Only while pressure gauges stay fully open during active shop sessions",
-        "Never, because steel caps trap dust inside the inner bottle cylinder"
+        "Only while pressure gauges stay open during active work sessions",
+        "Never, because caps trap dust inside the cylinder"
       ],
       "answer": 1,
       "explanation": "A protective cap shields the vulnerable brass valve neck from shearing off if a bottle bumps or tips."

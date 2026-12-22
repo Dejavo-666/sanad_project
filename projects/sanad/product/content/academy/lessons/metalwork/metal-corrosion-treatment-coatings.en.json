@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Rust converters, zinc-rich primers, alkyd enamels, and epoxies",
-      "body": "Four common outdoor coating families appear on hardware shelves. A rust converter reacts chemically with firmly bonded light residual rust left inside fine pores after brushing, changing flaky iron oxide into a dark stable compound ready for priming—it never repairs thick crumbling scale or deep pits.\n\nZinc-rich cold galvanising sprays and primers contain high zinc dust meant to touch up cut ends, scratched welds, or worn galvanised gates, offering cathodic sacrificial protection near minor bare spots. Alkyd metal enamels stay easy to brush, flexible, and widely available for ordinary home gates and railings over matching primer.\n\nTwo-pack epoxy primers and coatings form intensely hard chemical-resistant barriers used on coastal frames, wet utility rooms, and heavy workshop benches—though many epoxies chalk outdoors unless topped with UV-stable polyurethane or weather enamel as specified on their data sheet."
+      "body": "Four common outdoor coating families appear on hardware shelves. A rust converter reacts chemically with firmly bonded light residual rust left inside fine pores after brushing, changing that iron oxide into a dark stable compound ready for priming—it never repairs thick crumbling scale or deep pits.\n\nZinc-rich cold galvanising sprays and primers contain high zinc dust meant to touch up cut ends, scratched welds, or worn galvanised gates, offering cathodic sacrificial protection near minor bare spots. Alkyd metal enamels stay easy to brush, flexible, and widely available for ordinary home gates and railings over matching primer.\n\nTwo-pack epoxy primers and coatings form intensely hard chemical-resistant barriers used on coastal frames, wet utility rooms, and heavy workshop benches—though many epoxies chalk outdoors unless topped with UV-stable polyurethane or weather enamel as specified on their data sheet."
     },
     {
       "type": "text",
@@ -132,10 +132,10 @@
       "id": "q1",
       "question": "What is the realistic limit of a chemical rust converter during outdoor steel preparation?",
       "options": [
-        "It rebuilds perforated hollow square tube walls back to full strength",
-        "It converts tight light pore rust only after loose scale is cleaned",
-        "It replaces the need for UV-resistant topcoats under desert sunlight",
-        "It dissolves thick flaking oil grease off brand-new flat bar stock"
+        "It stops rust under loose flaking scale without any brushing first",
+        "It treats light pore rust only after loose scale is cleaned",
+        "It replaces primer and topcoat as a complete finish on its own",
+        "It also fills deep pits and small holes left in the steel"
       ],
       "answer": 1,
       "explanation": "Rust converters stabilise thin bonded residue in surface pores; heavy scale, grease, and holes still need removal or repair."
@@ -144,10 +144,10 @@
       "id": "q2",
       "question": "Why are zinc-rich cold galvanising primers helpful on freshly cut ends of galvanised fence rails?",
       "options": [
-        "They thicken soft aluminium hinges against heavy sliding gate impact",
-        "They allow plain gloss enamel to dry rapidly during rain showers",
+        "They make the cut end look grey to match the rest of the rail",
+        "They work best brushed on thickly over the rust on the edge",
         "High zinc content offers sacrificial rust protection on bare edges",
-        "They seal open square hollow tube tops without installing plastic caps"
+        "They harden the cut edge so it resists later scratches"
       ],
       "answer": 2,
       "explanation": "Zinc-rich coats must touch bare clean steel directly to protect exposed edges sacrificially."
@@ -156,10 +156,10 @@
       "id": "q3",
       "question": "Why do many tough two-pack epoxy primers still require a compatible weatherproof topcoat outdoors?",
       "options": [
-        "Sunlight UV rays chalk and degrade exposed epoxy surfaces over time",
-        "Rain washes hard cured epoxy coats straight off dry mild steel rails",
-        "Unsealed epoxy makes ordinary steel bolts unthread under cool breeze",
-        "Bare epoxy primers attract static iron dust across bright garden gates"
+        "Sunlight chalks and breaks down exposed epoxy over time",
+        "Epoxy stays soft outdoors unless it is sealed from rain",
+        "Epoxy cannot stick to steel without a topcoat holding it on",
+        "Epoxy primers come only in grey, so the topcoat adds colour"
       ],
       "answer": 0,
       "explanation": "Epoxies excel at chemical and moisture barriers, while UV-stable topcoats protect them against outdoor sun."
@@ -168,10 +168,10 @@
       "id": "q4",
       "question": "Which hidden area on an outdoor painted metal gate often develops repeat rust blisters first?",
       "options": [
-        "The bright sunny flat middle face checked cleanly each afternoon",
-        "The smooth upper edge of a plastic cap closing vertical square posts",
-        "Clean stainless hinge washers greased lightly inside dry shade",
-        "Shaded underside horizontal rails and bare wrench-nicked bolt heads"
+        "The sunny top rail, because it takes the most direct weather",
+        "The middle of the flat panel that faces the street",
+        "The painted face near the handle where hands touch it",
+        "Shaded lower rails and wrench-nicked bolt heads"
       ],
       "answer": 3,
       "explanation": "Shaded bottom edges stay damp longest and small wrench nicks break protective paint rings around fasteners."
@@ -180,10 +180,10 @@
       "id": "q5",
       "question": "Why must you never pour leftover epoxy hardener from one brand into half-used paint from another?",
       "options": [
-        "Different lids shrink slightly once warm garage air hits wet threads",
+        "Nothing goes wrong as long as both products are the same colour",
         "Mismatched chemicals can fume, fail to cure, or react unpredictably",
-        "Mixing colours permanently lowers magnet attraction on gate latches",
-        "Combined brands block light plastic end caps from fitting square tubes"
+        "The mix only dries a little slower but still cures normally",
+        "Brands differ only in price, so mixing just wastes money"
       ],
       "answer": 1,
       "explanation": "Each coating system is chemically engineered for its own ratio; mixing brands creates hazardous fumes or failed soft coats."

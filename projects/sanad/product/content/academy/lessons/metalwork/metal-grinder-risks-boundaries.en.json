@@ -12,7 +12,7 @@
     {
       "type": "text",
       "heading": "Mandatory guard, handle, disc, and isolation rules",
-      "body": "From a safe distance with the tool unplugged, trained users check five non-negotiable items every single time. First, the solid metal guard stays firmly bolted in place angled between the spinning disc and the operator—never removed to reach a tight corner or fit an oversized wheel.\n\nSecond, the side auxiliary handle stays screwed in so both hands control sudden torque. Third, the disc matches the tool type, rated speed limit printed on the disc ring, and metal family, with zero chips, cracks, dampness, or expired date codes—and a ring check or careful visual check never uses a questionable wheel.\n\nFourth, the power cord and plug look intact with zero taped splices or dampness, and the switch starts cleanly without being jammed on. Fifth, power is disconnected completely before inspecting, fitting, or changing any wheel."
+      "body": "From a safe distance with the tool unplugged, trained users check five non-negotiable items every single time. First, the solid metal guard stays firmly bolted in place angled between the spinning disc and the operator—never removed to reach a tight corner or fit an oversized wheel.\n\nSecond, the side auxiliary handle stays screwed in so both hands control sudden torque. Third, the disc matches the tool type, rated speed limit printed on the disc ring, and metal family, with zero chips, cracks, dampness, or expired date codes where the wheel carries one—and any questionable wheel is discarded rather than used.\n\nFourth, the power cord and plug look intact with zero taped splices or dampness, and the switch starts cleanly without being jammed on. Fifth, power is disconnected completely before inspecting, fitting, or changing any wheel."
     },
     {
       "type": "text",
@@ -103,7 +103,7 @@
         {
           "term": "Disc expiry",
           "original": "Wheel expiry date",
-          "meaning": "The shelf-life limit printed on a bonded abrasive wheel ring after which resin glue weakens dangerously."
+          "meaning": "The shelf-life limit printed on many resin-bonded abrasive wheel rings after which resin glue weakens dangerously."
         },
         {
           "term": "Entanglement",
@@ -148,10 +148,10 @@
       "id": "q1",
       "question": "Why must the bolted metal wheel guard stay installed on an angle grinder at all times?",
       "options": [
-        "It helps cool the electric motor windings evenly during long outdoor runs",
+        "It helps cool the electric motor windings during long outdoor grinding runs",
         "It catches shattered disc shards and directs sparks away from the body",
-        "It keeps lightweight aluminium frames pressed flat against wooden benches",
-        "It lowers noise enough that ear protection becomes optional outdoors"
+        "It stops the disc from spinning faster than its rated speed",
+        "It keeps dust out of the motor so ear protection is optional"
       ],
       "answer": 1,
       "explanation": "If a spinning wheel breaks or throws fragments, the heavy metal guard shields the operator's face, hands, and torso."
@@ -160,22 +160,22 @@
       "id": "q2",
       "question": "What happens when a thin abrasive disc pinches sideways inside a sagging steel slot?",
       "options": [
-        "The disc glides cleanly onward and leaves a smooth bevelled chamfer edge",
-        "Motor speed drops quietly until the operator taps the rear release button",
+        "The disc simply stalls and stops without much danger",
+        "The motor speed drops until the operator presses the spindle lock",
         "Severe kickback or violent wheel shatter sends sharp fragments flying out",
-        "The locking nut loosens softly so the wheel slips free without danger"
+        "The locking nut loosens so the disc slips free harmlessly"
       ],
       "answer": 2,
       "explanation": "Side forces and pinching overload brittle bonded abrasive wheels, triggering sudden kickback or catastrophic shattering."
     },
     {
       "id": "q3",
-      "question": "Why do bonded abrasive discs carry an expiry date printed on their metal centre ring?",
+      "question": "Why do many resin-bonded abrasive discs carry an expiry date printed on their metal centre ring?",
       "options": [
         "Aging resin weakens over time, raising the chance of shattering at speed",
-        "Older discs rust slowly along the steel core and stain dark mild steel bars",
-        "Outdated abrasives turn magnetic and pull fine dust toward the side handle",
-        "Expired wheels fit only older power cords with narrow insulated plug pins"
+        "Old discs lose their printed markings, so the date helps identify them",
+        "Old resin soaks up water and makes the disc heavier to spin",
+        "Expired wheels are too worn down to fit standard guards"
       ],
       "answer": 0,
       "explanation": "Organic bonding resin degrades with age and humidity, so expired abrasive discs can disintegrate under high rotational speed."
@@ -184,9 +184,9 @@
       "id": "q4",
       "question": "Which combination creates an immediate fire hazard in a grinder work area?",
       "options": [
-        "Dry concrete flooring beside a solid bolted steel workbench away from doorways",
-        "Bright natural sunlight entering an open garage with closed metal tool trays",
-        "A damp cloth hanging neatly inside a separate sealed laundry cupboard room",
+        "A steel bench on a concrete floor swept clear of offcuts",
+        "A closed metal paint tin standing upright on a dry shelf inside a locked cabinet",
+        "A fire extinguisher kept a few steps from the bench",
         "Sparks travelling into cardboard, oily rags, fuel cans, or dry weeds nearby"
       ],
       "answer": 3,
@@ -196,10 +196,10 @@
       "id": "q5",
       "question": "Why must beginners never place a toothed wood-cutting blade onto a standard angle grinder?",
       "options": [
-        "Wood blades turn backwards inside angle grinder gears and scratch paint coats",
+        "Wood-cutting blades are made for slower saws and simply overheat and burn the wood",
         "Extreme grinder speed causes aggressive uncontrolled grab and lethal kickback",
-        "Small steel mounting flanges bend flat wood teeth inward without slicing anything",
-        "Toothed discs drain tool batteries far faster than thin bonded abrasive wheels"
+        "The small flanges bend the wood teeth inward so they cannot cut",
+        "Toothed discs drain batteries much faster than bonded abrasive wheels"
       ],
       "answer": 1,
       "explanation": "Angle grinders spin far faster than circular saws and lack pivoting lower guards; toothed blades grab violently and cause severe injuries."

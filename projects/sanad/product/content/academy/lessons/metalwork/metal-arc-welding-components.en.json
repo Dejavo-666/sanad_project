@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Controls, lead sockets, electrode holder, and earth clamp",
-      "body": "Looking at the front panel of an unplugged stick welder, you will see five main elements. First is the mains power switch and cooling indicator lights, usually paired with an overheat warning lamp showing when the machine paused to cool. Second is the adjustment dial setting output level for the exact electrode being used.\n\nThird are the two front DINSE sockets marked positive and negative. Heavy insulated copper cables plug tightly into them: one leads to the spring-jawed electrode holder (stinger) gripping the bare stub end of the coated rod, and the other leads to the work/earth return clamp closing the circuit on the workpiece."
+      "body": "Looking at the front panel of an unplugged stick welder, you will see these main elements. First is the mains power switch and cooling indicator lights, usually paired with an overheat warning lamp showing when the machine paused to cool. Second is the adjustment dial setting output level for the exact electrode being used.\n\nThird are the two front DINSE sockets marked positive and negative. Heavy insulated copper cables plug tightly into them: one leads to the spring-jawed electrode holder (stinger) gripping the bare stub end of the coated rod, and the other leads to the work/earth return clamp closing the circuit on the workpiece."
     },
     {
       "type": "text",
@@ -78,7 +78,7 @@
         {
           "term": "Duty cycle",
           "original": "Machine duty cycle",
-          "meaning": "The share of running time a welder may stay active before needing cooling rest."
+          "meaning": "The share of a set period, usually ten minutes, that a welder may run at a given current before needing cooling rest."
         },
         {
           "term": "DINSE connector",
@@ -132,10 +132,10 @@
       "id": "q1",
       "question": "Why must the earth return clamp bite firmly onto clean bare steel rather than thick gloss paint or rust?",
       "options": [
-        "Paint weakens the magnetic field inside dry inverter cooling fans quickly",
-        "Poor contact causes hot arcing and unstable current right at the clamp jaw",
-        "Thick gloss enamel melts the copper lead sockets on the front box panel",
-        "Rusty frames push current straight backward toward the wall outlet cord"
+        "Paint scratches the clamp jaws so they slowly lose their grip",
+        "Poor contact causes hot arcing and unstable current at the jaw",
+        "Paint makes the arc far too strong so it burns through the joint",
+        "The clamp only matters for safety earthing, not for the weld itself"
       ],
       "answer": 1,
       "explanation": "Paint and rust insulate against current flow, overheating the clamp and starving the arc of smooth power."
@@ -144,10 +144,10 @@
       "id": "q2",
       "question": "What problem appears when coated stick electrodes are stored unsealed in damp garage air?",
       "options": [
-        "Steel rod cores shrink too narrow to stay seated in twist-lock sockets",
-        "Outer rubber cable insulation splits along the front panel connectors",
+        "The flux coating hardens, which makes the arc easier to strike",
+        "The outer cable insulation splits along the front connectors",
         "Absorbed moisture causes wild sputtering, porosity, and cracking risk",
-        "The output dial spins upward automatically during warm morning runs"
+        "The rods rust on the outside but still weld exactly the same"
       ],
       "answer": 2,
       "explanation": "Flux absorbs humidity readily, turning into gas and hydrogen inside the puddle unless kept dry and sealed."
@@ -157,9 +157,9 @@
       "question": "Where should a trained user read the approved polarity and output range for a stick rod?",
       "options": [
         "Printed on the electrode packet alongside the machine rating plate",
-        "Estimated from the outer thickness of the cardboard workshop storage box",
-        "Copied blindly from a completely different brand of shielding gas bottle",
-        "Guessed halfway around the front knob on every job regardless of metal"
+        "Taken from the setting a friend used on a similar job",
+        "Read from a general online chart for any rod of that size",
+        "Guessed from the midpoint of the front knob on every job"
       ],
       "answer": 0,
       "explanation": "Each electrode type specifies its exact current range and polarity—guessing risks poor beads or tripped circuits."
@@ -168,9 +168,9 @@
       "id": "q4",
       "question": "What does the 'duty cycle' figure printed on a machine's rating plate tell an operator?",
       "options": [
-        "How tightly the insulated twist-lock front plugs turn inside sockets",
-        "How many bare mild steel rods fit dry inside an ordinary shop cabinet",
-        "The maximum outdoor wind speed allowed around solid wire spools",
+        "How tightly the insulated twist-lock plugs seat inside their front sockets",
+        "The highest current setting the machine can ever reach",
+        "The share of mains power that becomes welding heat",
         "How long the machine may run safely before needing cooling rest time"
       ],
       "answer": 3,
@@ -180,10 +180,10 @@
       "id": "q5",
       "question": "Why should no beginner open the outer cover of an unplugged inverter machine to inspect an odd smell?",
       "options": [
-        "Opening the latch erases printed settings along the electrode holder",
-        "Internal capacitors can store dangerous voltage even after unplugging",
-        "Dust inside the cooling fan vents voids warranty on leather work gloves",
-        "Side screws seal compressed shielding gas stored behind the front knob"
+        "Opening it voids the warranty, which is the main reason to wait",
+        "Internal capacitors can hold dangerous voltage after unplugging",
+        "The cooling fan can start by itself and cut fingers",
+        "Odd smells are normal in new machines, so there is nothing to check"
       ],
       "answer": 1,
       "explanation": "Power electronics hold stored charge briefly after disconnection; internal servicing belongs solely to qualified technicians."

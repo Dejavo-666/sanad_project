@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "The five everyday hazards in metalwork",
-      "body": "Most metalwork injuries come from five predictable sources rather than freak accidents. First are sharp edges and swarf. A freshly sawn tube, drilled hole, or stamped bracket leaves razor-thin metal fins called burrs and curled chips called swarf. Brushing them off with bare fingers drives splinters deep under the skin.\n\nSecond are flying fragments and sparks. Grinding, chiselling, hammering hard steel, and wire brushing throw tiny chips and hot embers straight toward the eyes and face. Ordinary eyeglasses leave the sides wide open and shatter easily.\n\nThird is noise and vibration. Steel rings sharply when hammered, sawn, or ground inside a small garage or walled courtyard. Repeated loud ringing wears down hearing permanently without causing pain while it happens.\n\nFourth are dust, oil mists, and fumes. Rust dust, peeling paint, cutting oils, and welding smoke irritate lungs and sometimes carry hidden toxins such as old lead coatings or zinc vapor from galvanised steel.\n\nFifth are heat, heavy loads, and fire. Hot metal looks identical to cold metal long after work ends, and glowing sparks can slip into rags, sawdust, cardboard, or cracked concrete corners and smoulder quietly into a fire later."
+      "body": "Most metalwork injuries come from five predictable sources rather than freak accidents. First are sharp edges and swarf. A freshly sawn tube, drilled hole, or stamped bracket leaves razor-thin metal fins called burrs and curled chips called swarf. Brushing them off with bare fingers drives splinters deep under the skin.\n\nSecond are flying fragments and sparks. Grinding, chiselling, hammering hard steel, and wire brushing throw tiny chips and hot embers straight toward the eyes and face. Ordinary eyeglasses leave the sides wide open and shatter easily.\n\nThird is noise and vibration. Steel rings sharply when hammered, sawn, or ground inside a small garage or walled courtyard. Repeated loud ringing wears down hearing permanently without causing pain while it happens.\n\nFourth are dust, oil mists, and fumes. Rust dust, peeling paint, cutting oils, and welding smoke irritate lungs and sometimes carry hidden toxins such as old lead coatings or zinc fumes from galvanised steel.\n\nFifth are heat, heavy loads, and fire. Hot metal looks identical to cold metal long after work ends, and glowing sparks can slip into rags, sawdust, cardboard, or cracked concrete corners and smoulder quietly into a fire later."
     },
     {
       "type": "text",
@@ -145,10 +145,10 @@
       "id": "q1",
       "question": "Why must you wear safety glasses underneath a full face shield during wire brushing or spark-producing work?",
       "options": [
-        "Face shields cloud up too quickly without tinted lenses underneath",
-        "Safety glasses stop stray sparks melting the plastic shield edge",
+        "Glasses mainly keep fine dust off the inside of the shield",
+        "Safety glasses are fitted under a shield mainly to stop it fogging up",
         "Glasses guard the eyes from chips bouncing up beneath the shield",
-        "Wearing both prevents loud metallic ringing noise in the ear canal"
+        "Wearing both stops sparks reflecting off the shield's inner surface"
       ],
       "answer": 2,
       "explanation": "A face shield guards the wider face, but fragments and sparks can bounce upward or sideways underneath it; safety glasses seal the area around the eyes."
@@ -158,9 +158,9 @@
       "question": "When is it safer to take your sturdy leather gloves off during metalwork?",
       "options": [
         "Near a spinning drill bit or shaft that can pull a glove in",
-        "When sweeping sharp metal chips off a bench with your palm",
-        "When carrying freshly sheared steel angle across a courtyard",
-        "When loosening rusted bolts on an outdoor gate with a spanner"
+        "When steadying a small bracket by hand beside a drill turning slowly",
+        "When guiding a drill bit into a hole in smooth burr-free metal",
+        "When clearing chips from a chuck that is still coasting to a stop"
       ],
       "answer": 0,
       "explanation": "Rotating parts can catch glove fabric and pull a hand straight into the bit or shaft; rely on clamps and keep bare hands clear when spinning tools run."
@@ -169,9 +169,9 @@
       "id": "q3",
       "question": "Why is fitted cotton clothing recommended over a loose polyester jacket in a metal workshop?",
       "options": [
-        "Cotton blocks ultraviolet arc rays without leather jackets",
-        "Polyester absorbs dust and carries shock through seams",
-        "Loose sleeves improve airflow while filing",
+        "Cotton is cheaper to wash after oily work",
+        "Cotton stays cooler than polyester in hot sunlight",
+        "Polyester cannot catch fire because it is synthetic",
         "Loose synthetic sleeves can snag and melt onto skin"
       ],
       "answer": 3,
@@ -181,10 +181,10 @@
       "id": "q4",
       "question": "A steel bar was cut and ground a few minutes ago and no longer glows red. What should you assume?",
       "options": [
-        "It is safe to hold once metallic ringing stops",
+        "It is cold once the red glow disappears",
         "It can still burn skin because steel holds heat",
-        "Only painted corners stay warm while bare steel cools",
-        "Spraying cold water once cools the entire steel bar"
+        "Only thick sections stay hot while thin edges cool right away",
+        "It is safe to touch once the surface feels dry to the hand"
       ],
       "answer": 1,
       "explanation": "Steel radiates little visible colour well below glowing red yet easily burns skin on contact; always test heat cautiously without touching or use pliers."
@@ -193,10 +193,10 @@
       "id": "q5",
       "question": "Which situation is a clear stop sign that requires halting work and getting professional advice?",
       "options": [
-        "A flat file leaves fine shiny dust inside its grooves",
-        "A steel gate post shows dry orange dust after rain",
+        "A file handle loosens slightly after a long filing session",
+        "A gate post shows light orange dust after a rain shower",
         "Unknown old paint gives off sharp smoke and odours",
-        "A new tape measure hook shifts slightly on its rivets"
+        "A wrench slips once on a rusted bolt head"
       ],
       "answer": 2,
       "explanation": "Smoke or sharp odours from unknown coatings signal potentially hazardous fumes such as lead or chemical residues, so work must stop immediately."

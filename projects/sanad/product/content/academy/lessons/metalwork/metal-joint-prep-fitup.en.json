@@ -131,10 +131,10 @@
       "id": "q1",
       "question": "Which joint shape connects the end of a vertical gate picket squarely onto the flat side of a horizontal rail?",
       "options": [
-        "An end-to-end butt joint sitting inside one continuous straight line",
+        "An end-to-end butt joint sitting inside one continuous straight flat line of rail",
         "A T-joint formed where one end lands flat against another rail face",
-        "A parallel edge joint stacked tightly side by side on sheet flanges",
-        "An overlapping lap joint hidden behind two wide bent steel gussets"
+        "A parallel edge joint stacked side by side on sheet flanges",
+        "An overlapping lap joint hidden behind two wide gussets"
       ],
       "answer": 1,
       "explanation": "A T-joint joins a member end perpendicularly onto the middle face of the crossing rail."
@@ -143,10 +143,10 @@
       "id": "q2",
       "question": "What extra corrosion risk hides inside an unsealed outdoor steel lap joint?",
       "options": [
-        "Sunlight shrinks the outer overlapping edge until corner bolts snap loose",
-        "Air movement inside tight plates melts anti-rust zinc primer away fast",
-        "Capillary water pulls between touching plates where paint cannot reach",
-        "Two flat overlapping surfaces lose all magnetic pull across damp winters"
+        "Rain runs off the top edge quickly and washes the paint away",
+        "Bolts through the overlap loosen from summer heat",
+        "Water creeps in between plates where paint cannot reach",
+        "Paint on the exposed face blisters in the sun first"
       ],
       "answer": 2,
       "explanation": "Hidden moisture sits trapped between overlapped steel faces, causing rust to swell and pry the seam open."
@@ -156,9 +156,9 @@
       "question": "Why should grease, old paint, and heavy scale be cleared from a joint contact zone before joining?",
       "options": [
         "Contaminants block clean fusion and trap gas bubbles or slip layers",
-        "Bare bright steel corners keep measuring tapes reading half a scale lighter",
-        "Removing scale widens hollow square tubes to accept larger lock nuts",
-        "Clean edges allow workers to skip eye protection during finishing tasks"
+        "Clean metal only matters for looks once it is painted over",
+        "Scale and paint help the weld, so only grease must go",
+        "It only speeds up the work; the joint ends up just as strong"
       ],
       "answer": 0,
       "explanation": "Surface dirt, oil, and coatings break weld fusion and create porosity, fumes, and unreliable bolt friction."
@@ -167,10 +167,10 @@
       "id": "q4",
       "question": "What happens when a fabricator tries to force a crooked wide gap closed using heavy clamps or thick filler?",
       "options": [
-        "Joint strength increases steadily because thicker filler cools slower",
-        "Frame diagonals square up automatically without measuring corner spans",
-        "Thin mill scale fuses neatly into bright rust-proof stainless edges",
-        "Locked-in stress, distortion, and weak thin spots weaken the whole frame"
+        "The joint gets stronger because thick filler adds extra metal",
+        "The clamps square the frame, so the gap stops mattering",
+        "Nothing, as long as the joint is painted afterwards",
+        "Locked-in stress, distortion, and weak spots in the frame"
       ],
       "answer": 3,
       "explanation": "Bridging uneven gaps heats or stresses metal unevenly, causing twist, burn-through, and weak joints."
@@ -179,10 +179,10 @@
       "id": "q5",
       "question": "Which visible clue during dry fitting shows a corner joint needs adjustment before permanent joining?",
       "options": [
-        "Both outer tube faces sit cleanly flush along one dry wooden trestle",
+        "Both tube faces sit flush and level across the corner",
         "A tapered daylight wedge gap shows between the two cut tube faces",
-        "Matched diagonals measure identically from identical outer corners",
-        "Light chamfer bevels ease sharp burrs neatly along safe outer rims"
+        "Matched diagonals measure the same from identical outer corners",
+        "Light chamfer bevels ease sharp burrs along the outer rims"
       ],
       "answer": 1,
       "explanation": "An uneven tapered gap indicates a crooked cut angle that should be squared before clamping permanently."

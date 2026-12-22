@@ -131,10 +131,10 @@
       "id": "q1",
       "question": "What causes the painful gritty feeling known as arc flash hours after unprotected exposure to a welding arc?",
       "options": [
-        "Fine metal sawdust drifting into open eyelids while standing beside the workshop door",
+        "Fine metal dust drifting into the eyes while standing near the workshop door",
         "Intense ultraviolet arc rays burning the clear front surface of both eyes",
-        "Bright orange reflected light heating up the dry air inside an enclosed steel garage",
-        "Warm exhaust heat rising upward from the metal cooling fan inside the power box"
+        "Bright orange reflected light drying the eyes inside the garage",
+        "Heat from the welding machine exhaust fan drying the eyelids"
       ],
       "answer": 1,
       "explanation": "Welding arcs emit strong UV radiation that sunburns the cornea; pain often peaks hours after exposure."
@@ -143,10 +143,10 @@
       "id": "q2",
       "question": "Why are empty old fuel drums or paint tins still extremely dangerous near hot sparks or flames?",
       "options": [
-        "Thin sheet drum walls melt faster than thick flat bars and collapse onto toes",
-        "Old factory decals peel loose and block visibility through shaded glass shields",
+        "The paint on the outside can catch fire and spread to the bench",
+        "Old drums are usually rusty and give off harmful rust dust",
         "Trapped leftover vapour inside can ignite and explode violently when heated",
-        "Rusty inner seams conduct higher household shock voltage toward the floor"
+        "Old drum walls are too thin to weld, so they burn through"
       ],
       "answer": 2,
       "explanation": "Even drums left open for years can retain flammable vapours or residue that explode rapidly under heat."
@@ -156,9 +156,9 @@
       "question": "Which health risk comes directly from applying extreme heat to zinc-coated galvanised steel without extraction?",
       "options": [
         "Metal fume fever from breathing toxic zinc oxide smoke and gases inside",
-        "Instant loss of hearing caused by zinc cracking loudly during cooling",
-        "Permanent darkening of protective cotton sleeves under normal daylight",
-        "Sudden magnetic pull drawing loose wrenches across the steel worktable"
+        "Mild eye irritation that clears once the smoke is gone",
+        "A weaker weld, but no real risk to health",
+        "Only an unpleasant smell, since zinc fumes are harmless"
       ],
       "answer": 0,
       "explanation": "Vaporised zinc oxide causes acute chills, fever, and lung irritation, requiring dedicated source extraction and professional safeguards."
@@ -167,9 +167,9 @@
       "id": "q4",
       "question": "Why should ordinary dark sunglasses never be worn to watch a nearby demonstration of live arc work?",
       "options": [
-        "Sunglass lenses rattle loose inside plastic frames whenever steel cools down",
-        "Dark glass blocks ordinary indoor lamps too strongly to view clear benches",
-        "Tinted sunglasses concentrate warm dry air straight against the bare cheeks",
+        "Ordinary sunglasses are darkened for sunlight and make the arc look too bright",
+        "Sunglasses are fine if you only look for a second or two",
+        "Sunglasses work only with polarised lenses, which most lack",
         "They lack proper UV shade ratings and leave sides open to arc rays"
       ],
       "answer": 3,
@@ -179,10 +179,10 @@
       "id": "q5",
       "question": "Which type of metalwork must always go to a certified professional rather than an amateur home project?",
       "options": [
-        "Sketching layout marks on clean cardboard strips for a future storage shelf",
+        "Welding a simple garden plant stand from clean mild steel angle in a home garage",
         "Safety-critical steel like balcony guards, chassis rails, or sealed tanks",
-        "Checking whether an accessible outdoor gate post pulls a fridge magnet",
-        "Listing nearby dry leaves and paint tins around a sunny courtyard wall"
+        "Drilling a bracket for a light wooden shelf in a home garage",
+        "Checking an accessible gate post for rust with a small magnet"
       ],
       "answer": 1,
       "explanation": "Structural frames, vehicles, railings, lifting gear, and pressurised vessels carry life-safety loads demanding coded certified work."

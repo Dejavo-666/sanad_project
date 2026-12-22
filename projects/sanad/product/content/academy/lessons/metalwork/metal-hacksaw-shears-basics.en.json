@@ -25,7 +25,7 @@
     },
     {
       "type": "order",
-      "heading": "Observing a safe hand hacksaw cut",
+      "heading": "Safe sequence for a hand hacksaw cut",
       "items": [
         "Verify the stock is clamped close to the vise jaws with the scribed waste mark clearly visible beside the jaw edge.",
         "Check that the hacksaw blade teeth point forward away from the handle and that frame tension feels firm with no sideways wobble.",
@@ -134,7 +134,7 @@
       "Stay hands-off from sharp scrap and review five typical jobs on paper: soft wire mesh, thin flashing sheet, hollow square tube, solid flat bar, and hardened padlock shackle.",
       "Assign the suitable hand cutter (or mark professional/specialist boundary) for each of the five jobs and write one sentence explaining why.",
       "Sketch a simple side view of a hacksaw frame and draw angled arrow teeth pointing correctly toward the front nose.",
-      "List three checks you would perform before beginning any future hand cut—clamping, blade direction, tension, and protective gear."
+      "List four checks you would perform before beginning any future hand cut—clamping, blade direction, tension, and protective gear."
     ],
     "doneWhen": "Your written sheet matches all five jobs correctly, flags hardened steel as unsafe for bolt cutters, and shows correct tooth direction.",
     "safety": [
@@ -148,10 +148,10 @@
       "id": "q1",
       "question": "Which way should the teeth point when fitting a replacement blade into a standard hand hacksaw frame?",
       "options": [
-        "Backward toward the grip so effort happens on the pull stroke",
+        "Backward toward the grip so the blade cuts on the pull stroke",
         "Forward away from the handle for clean push cutting",
-        "Alternating directions across each side to cut equally both ways",
-        "Angled sideways to widen the cut groove"
+        "Alternating directions so the blade cuts equally on push and pull",
+        "Sideways to keep the cut groove wider"
       ],
       "answer": 1,
       "explanation": "Standard hacksaw frames are designed to push through metal cleanly; forward-facing teeth engage on the outward push stroke."
@@ -160,10 +160,10 @@
       "id": "q2",
       "question": "What happens when a coarse blade with widely spaced teeth is forced through thin-walled square hollow tube?",
       "options": [
-        "Teeth polish the cut face and remove burrs inside",
-        "Tube walls tighten together and cool friction heat fast",
+        "The blade clogs with chips and the cut simply slows down",
+        "The cut is rougher, but the blade itself is not harmed",
         "Thin tube walls catch between teeth and snap them",
-        "The blade flexes upward to curve the square end gently"
+        "The blade cuts faster and smoother on thin wall"
       ],
       "answer": 2,
       "explanation": "When fewer teeth touch the thin wall at once, the metal drops into the deep gullets between teeth, catching and breaking them."
@@ -173,7 +173,7 @@
       "question": "Which hand cutter is unsafe to force across a hardened steel padlock shackle or spring coil?",
       "options": [
         "Bolt cutters, because jaws can chip and fly off",
-        "Fine hacksaws clamped inside a bench vise",
+        "A worn fine hacksaw clamped in a vise",
         "Left-curve aviation snips held upright against a bench corner",
         "Straight-cut tin snips squeezed slowly with both gloved hands"
       ],
@@ -184,9 +184,9 @@
       "id": "q4",
       "question": "Which habit most often causes a hand hacksaw blade to wander sideways off the scribed line and snap?",
       "options": [
-        "Taking long calm push strokes after clamping close to the vise",
-        "Easing hand weight slightly as the final narrow web separates",
-        "Supporting both ends of a heavy bar on a matched stand",
+        "Using a coarse blade with fewer teeth than the thin wall needs",
+        "Clamping the bar with a little overhang beyond the vise jaws",
+        "Using a blade with more teeth than the wall thickness needs",
         "Slack blade tension paired with twisting the frame sideways"
       ],
       "answer": 3,
@@ -196,10 +196,10 @@
       "id": "q5",
       "question": "Why should you ease downward force near the end of a hacksaw cut on a hollow steel bar?",
       "options": [
-        "It keeps the tape measure hook anchored along the far factory edge",
+        "It lets the last teeth make a finer finishing cut",
         "It stops sudden drop-through that pinches blades or knocks hands",
-        "It makes rough mill scale bond back along the outer corner seam",
-        "It lets bare fingers catch the falling offcut before reaching the floor"
+        "It keeps the blade from overheating during the last strokes",
+        "It lets bare fingers catch the offcut before it lands"
       ],
       "answer": 1,
       "explanation": "Lightening pressure at breakthrough keeps control, saves blade teeth, and prevents bruised knuckles or dropped steel."

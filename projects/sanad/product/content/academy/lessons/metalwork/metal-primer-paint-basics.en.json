@@ -69,7 +69,7 @@
         {
           "step": 1,
           "picture": {
-            "brief": "Close view of a gloved hand wiping a clean dry bare steel flat bar with a folded white lint-free cotton cloth outdoors on a dry wooden trestle, open unbranded tin lid closed nearby, daylight.",
+            "brief": "Close view of a gloved hand wiping a clean dry bare steel flat bar with a folded white lint-free cotton cloth outdoors on a dry wooden trestle, closed unbranded tin standing nearby, daylight.",
             "alt": "Gloved hand degreasing bare flat steel bar with a white cloth."
           }
         },
@@ -143,10 +143,10 @@
       "id": "q1",
       "question": "Why does painting bare new steel straight from the supplier without degreasing often peel early?",
       "options": [
-        "New factory steel stays slightly softer until sunlight warms its surface up",
+        "New steel is too smooth for paint until it rusts a little first",
         "Thin mill preservative oil and fingerprints stop primer gripping tightly",
-        "Mill scale absorbs ordinary gloss pigments too deeply into solid walls",
-        "Bare grey surfaces need a thick coat of sand mixed underneath fresh primer"
+        "Mill scale absorbs gloss pigments so deeply that the coat looks patchy",
+        "The primer was not thick enough to cover the steel's shine"
       ],
       "answer": 1,
       "explanation": "Protective storage oil and hand grease block adhesion so paint lifts away in sheets or blisters."
@@ -155,10 +155,10 @@
       "id": "q2",
       "question": "Which primer mistake commonly causes paint to peel cleanly off bare aluminium or smooth galvanised steel?",
       "options": [
-        "Brushing topcoat steadily across vertical rails during calm shaded weather",
-        "Wiping clean grease marks away gently with a dry lint-free cotton rag first",
+        "Sanding the smooth surface lightly before any primer goes on",
+        "Applying two thin coats instead of one thick coat",
         "Applying ordinary steel primer instead of a dedicated etch or adhesion primer",
-        "Allowing wet morning condensation to evaporate completely before coating starts"
+        "Letting morning condensation evaporate completely before coating starts"
       ],
       "answer": 2,
       "explanation": "Slick zinc and aluminium surfaces shed standard steel primers; dedicated etch or adhesion primers bond properly."
@@ -167,10 +167,10 @@
       "id": "q3",
       "question": "Why shouldn't a standard metal primer be left outdoors permanently without a weather-resistant topcoat?",
       "options": [
-        "Many primers lack UV resistance and chalk or admit water when uncovered",
-        "Exposed primer turns strongly magnetic and pulls iron filings toward gates",
-        "Sunlight shrinks dried primer violently until hollow square tubes buckle in",
-        "Primer only cures properly once coated underneath heavy dark rust scale"
+        "Many primers lack UV resistance and chalk when left bare",
+        "Primer stays sticky outdoors and collects dirt until painted",
+        "Primer is made for indoor use only and washes off in rain",
+        "Primer has no colour pigments, so it only looks unfinished"
       ],
       "answer": 0,
       "explanation": "Primer protects against corrosion and bonds layers, while the topcoat provides sunlight UV and abrasion protection."
@@ -179,9 +179,9 @@
       "id": "q4",
       "question": "What is the safest way to handle cotton rags dampened with oil-based coatings or solvents after work?",
       "options": [
-        "Stuff them tightly together inside a sealed plastic bag beside the bench",
-        "Tuck them neatly beneath wooden stairs inside a dry indoor broom cupboard",
-        "Stack them inside an open cardboard box directly under the workshop lights",
+        "Fold them tightly together inside a sealed plastic bag right beside the workbench",
+        "Tuck them under wooden stairs in a dry indoor cupboard",
+        "Pile them in an open cardboard box under the workshop lights",
         "Spread them flat outdoors away from ignition sources until completely dry"
       ],
       "answer": 3,
@@ -191,10 +191,10 @@
       "id": "q5",
       "question": "Where should you always find exact humidity limits, ventilation rules, and recoat wait times for a metal paint?",
       "options": [
-        "By guessing that all outdoor paints dry uniformly after brief warm breezes",
+        "By assuming all outdoor paints dry at the same rate in a warm breeze",
         "On the manufacturer's printed tin label and technical data sheet",
-        "By smelling whether the sealed metal lid feels cool under morning shade",
-        "From leftover dried paint drips along the outer lip of an old workshop brush"
+        "From a friend's advice about the paint they used last year",
+        "From a general chart that applies to all metal paints"
       ],
       "answer": 1,
       "explanation": "Every coating formulation differs sharply; the tin label and data sheet state exact compatibility, recoat, and safety rules."
