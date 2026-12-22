@@ -126,8 +126,8 @@ export async function editPost(
     );
     if (
       row.kind === 'video' &&
-      text !== null &&
-      Array.from(text).length < MIN_VIDEO_DESCRIPTION_CHARS
+      (text === null ||
+        Array.from(text).length < MIN_VIDEO_DESCRIPTION_CHARS)
     ) {
       throw new AppError('bad_request', 400, {
         detail: 'video_description_needed',
@@ -137,7 +137,7 @@ export async function editPost(
   }
 
   const snapshot: Record<string, unknown> = { ...recordOf(row.share) };
-  if (input.title !== undefined) {
+  if (input.title !== undefined && 'title' in snapshot) {
     snapshot.title = nextTitle;
   }
   if (input.share) {
@@ -235,6 +235,15 @@ export async function editPost(
     'description' in snapshot
   ) {
     snapshot.description = nextBody;
+  }
+  if (
+    (row.kind === 'tip' || row.kind === 'progress') &&
+    (input.body !== undefined || input.share?.description !== undefined) &&
+    nextBody.trim().length === 0
+  ) {
+    throw new AppError('bad_request', 400, {
+      detail: row.kind === 'tip' ? 'tip_required' : 'update_required',
+    });
   }
 
   const nextVersion = row.version + 1;

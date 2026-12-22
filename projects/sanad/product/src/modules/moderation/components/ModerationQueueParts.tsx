@@ -144,7 +144,7 @@ export function QueueEvidence({ item }: { item: ModerationCaseQueueItem }) {
         <p className="text-xs text-muted">{t('queue.aiHintsNote')}</p>
         {item.aiError ? (
           <p className="mt-1 text-sm text-muted" dir="auto">
-            {item.aiError}
+            {t('reasons.ai_unavailable')}
           </p>
         ) : null}
         {item.ai ? (

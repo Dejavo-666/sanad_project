@@ -1,6 +1,6 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { and, eq, isNull, ne, or } from 'drizzle-orm';
+import { and, eq, isNotNull, isNull, ne, or } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import { moderationDecisions, posts, userProfiles, type UserRole } from '@/db/schema';
 import { AppError } from '@/lib/errors';
@@ -166,9 +166,28 @@ export async function unverifyPost(
       trust: 'community',
       updatedAt: now,
     })
-    .where(and(eq(posts.id, postId), eq(posts.version, row.version)))
+    .where(
+      and(
+        eq(posts.id, postId),
+        eq(posts.version, row.version),
+        or(isNotNull(posts.verifiedAt), isNotNull(posts.verifiedHash)),
+      ),
+    )
     .returning();
   if (!updated) {
+    const [again] = await db
+      .select()
+      .from(posts)
+      .where(eq(posts.id, postId))
+      .limit(1);
+    if (
+      again &&
+      again.verifiedAt === null &&
+      again.verifiedHash === null &&
+      again.verifiedBy === null
+    ) {
+      return again;
+    }
     throw new AppError('conflict', 409, { detail: 'already_decided' });
   }
   await db.insert(moderationDecisions).values({

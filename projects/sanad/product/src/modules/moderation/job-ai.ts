@@ -128,7 +128,7 @@ export async function runAiModerationCheck(args: {
     return { aiResult: null, aiError };
   }
   try {
-    aiResult = await aiClient.generate(
+    const rawResult = await aiClient.generate(
       { userId: args.authorId, purpose: MODERATION_CHECK_PURPOSE },
       {
         schema: moderationAiResultSchema,
@@ -139,6 +139,17 @@ export async function runAiModerationCheck(args: {
         timeoutMs: 30_000,
       },
     );
+    const parsed = moderationAiResultSchema.safeParse(rawResult);
+    if (parsed.success) {
+      aiResult = parsed.data;
+    } else {
+      aiError = 'invalid_result';
+      aiResult = null;
+      logEvent('warn', 'moderation.ai_result_invalid', {
+        targetType: args.targetType,
+        targetId: args.targetId,
+      });
+    }
   } catch (error) {
     aiError = aiErrorLabel(error);
     aiResult = null;

@@ -153,6 +153,7 @@ export async function recentTextsForUser(
   for (const row of postRows) {
     if (exclude?.targetType === 'post' && row.id === exclude.targetId) continue;
     texts.push(postTextForModeration(row));
+    if (row.body.trim().length > 0) texts.push(row.body);
   }
   for (const row of commentRows) {
     if (exclude?.targetType === 'comment' && row.id === exclude.targetId) {

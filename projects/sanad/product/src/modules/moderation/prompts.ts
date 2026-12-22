@@ -79,8 +79,8 @@ export function buildModerationUserText(input: {
   return [
     `Target type: ${input.targetType}`,
     `Locale: ${input.locale ?? 'en'}`,
-    input.title ? `Title: ${input.title}` : '',
     MODERATION_TEXT_START,
+    input.title ? `Title: ${input.title}` : '',
     input.text,
     MODERATION_TEXT_END,
   ]

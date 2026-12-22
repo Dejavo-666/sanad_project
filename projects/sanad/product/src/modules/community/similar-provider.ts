@@ -267,6 +267,7 @@ export async function findVerifiedCommunitySolutions(
         providerKey: 'verified-community',
         title: post.title,
         fault,
+        score,
         cause: values.causes.length > 0 ? values.causes.join('\n') : null,
         solution: values.solutions.length > 0 ? values.solutions.join('\n') : null,
         symptoms: values.problems,
