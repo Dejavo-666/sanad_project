@@ -7,7 +7,7 @@ import { lessonContentSchema, type LessonContent } from '@/modules/academy/types
 import { diffLessonContents } from '@/modules/lesson-editor/diff';
 import { audit } from '@/server/audit';
 import { loadStudioDocumentContext } from './context';
-import { runStudioChecks } from './checks';
+import { combineRiskLevel, runStudioChecks } from './checks';
 import { studioBriefSchema, type StudioBrief, type StudioChecks } from './types';
 import {
   normalizeStudioServiceOptions,
@@ -151,6 +151,7 @@ export async function saveStudioVersion(
         latestVersion: version,
         status: 'review',
         trust: 'general_ai',
+        riskLevel: combineRiskLevel(piece.riskLevel, checks.safetyLevel ?? 'low'),
         returnReason: null,
         reviewedBy: null,
         reviewedAt: null,

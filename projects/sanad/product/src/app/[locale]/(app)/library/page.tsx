@@ -1,6 +1,7 @@
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { FileText } from 'lucide-react';
 import { Card, EmptyState, PageHeader } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { Link } from '@/i18n/navigation';
@@ -30,7 +31,7 @@ export default async function LibraryListPage({ params, searchParams }: LibraryL
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6" data-testid="library-list-page">
       <PageHeader title={t('library.sectionTitle')} />
       {pieces.length === 0 ? (
-        <EmptyState title={t('list.empty.pieces')} text={t('list.description')} />
+        <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.pieces')} text={t('list.description')} />
       ) : (
         <ul className="flex flex-col gap-3">
           {pieces.map((piece) => (

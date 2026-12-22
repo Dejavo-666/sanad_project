@@ -126,7 +126,7 @@ export function GroupJoinPanel({
             >
               {t('group.join')}
             </Button>
-            <Button type="button" variant="ghost" onClick={() => setPreview(null)}>
+            <Button type="button" variant="quiet" onClick={() => setPreview(null)}>
               {tUi('actions.cancel')}
             </Button>
           </div>

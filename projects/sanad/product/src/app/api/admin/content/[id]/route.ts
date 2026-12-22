@@ -5,6 +5,7 @@ import {
   approvePiece,
   hidePiece,
   listStudioVersions,
+  markPieceStillCorrect,
   publishPiece,
   raisePieceRisk,
   restoreStudioVersion,
@@ -84,6 +85,14 @@ export const POST = apiRoute(
         }
         const result = await restoreStudioVersion(pieceId, body.version, user.id);
         return NextResponse.json(result);
+      }
+      case 'still_correct': {
+        const piece = await markPieceStillCorrect(
+          pieceId,
+          user.id,
+          body.outdatedAfter,
+        );
+        return NextResponse.json({ piece });
       }
       default:
         throw new AppError('bad_request', 400, { detail: 'action_invalid' });

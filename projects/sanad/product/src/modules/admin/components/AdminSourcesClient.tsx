@@ -67,7 +67,7 @@ export function AdminSourcesClient({ initial }: { initial: PendingSourceView[] }
                   <Button
                     type="button"
                     variant="primary"
-                    size="sm"
+                    size="md"
                     loading={busyId === source.id}
                     onClick={() => void confirm(source.id)}
                   >

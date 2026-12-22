@@ -1,7 +1,7 @@
 import 'server-only';
 import { and, eq } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
-import { studioPieces, studioVersions, type StudioPiece } from '@/db/schema';
+import { lessons, studioPieces, studioVersions, type StudioPiece } from '@/db/schema';
 import { AppError } from '@/lib/errors';
 import { lessonContentSchema } from '@/modules/academy/types';
 import { saveLessonDraft } from '@/modules/lesson-editor/service';
@@ -165,7 +165,12 @@ async function syncLessonAfterPublish(
       );
       return;
     }
-    if (piece.publishedVersion !== null) return;
+    const [existingLesson] = await db
+      .select({ id: lessons.id })
+      .from(lessons)
+      .where(eq(lessons.slug, piece.slug))
+      .limit(1);
+    if (existingLesson) return;
     await createLessonForStudio(
       {
         slug: piece.slug,
@@ -203,6 +208,68 @@ export async function approvePiece(...args: unknown[]): Promise<StudioPiece> {
   const db = parsed.options.db ?? (await getDb());
   await syncLessonAfterPublish(parsed, result, 'expert', db);
   return result;
+}
+
+export async function markPieceStillCorrect(
+  pieceId: string,
+  actorId: string,
+  outdatedAfter?: string,
+  optionsInput?: { db?: Db; now?: Date } | Db | null,
+): Promise<StudioPiece> {
+  const options =
+    optionsInput && typeof optionsInput === 'object' && 'select' in optionsInput
+      ? { db: optionsInput as Db }
+      : (optionsInput ?? {});
+  const db = options.db ?? (await getDb());
+  const now = options.now ?? new Date();
+  const actor = await resolveStudioActor(db, actorId);
+  const [piece] = await db
+    .select()
+    .from(studioPieces)
+    .where(eq(studioPieces.id, pieceId))
+    .limit(1);
+  if (!piece) throw new AppError('not_found', 404);
+  let nextDate: string;
+  if (outdatedAfter !== undefined) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(outdatedAfter)) {
+      throw new AppError('bad_request', 400, { detail: 'invalid_date' });
+    }
+    const parsedDate = new Date(`${outdatedAfter}T00:00:00.000Z`);
+    if (
+      Number.isNaN(parsedDate.getTime()) ||
+      parsedDate.toISOString().slice(0, 10) !== outdatedAfter
+    ) {
+      throw new AppError('bad_request', 400, { detail: 'invalid_date' });
+    }
+    nextDate = outdatedAfter;
+  } else {
+    const date = new Date(
+      Date.UTC(now.getUTCFullYear() + 1, now.getUTCMonth(), now.getUTCDate()),
+    );
+    nextDate = date.toISOString().slice(0, 10);
+  }
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    const [updated] = await txDb
+      .update(studioPieces)
+      .set({ outdatedAfter: nextDate, updatedAt: now })
+      .where(eq(studioPieces.id, piece.id))
+      .returning();
+    if (!updated) throw new AppError('internal', 500);
+    await audit(
+      {
+        actorId: actor.id,
+        action: 'studio.piece_still_correct',
+        target: `piece:${piece.id}`,
+        data: {
+          oldDate: piece.outdatedAfter ? String(piece.outdatedAfter) : null,
+          newDate: nextDate,
+        },
+      },
+      txDb,
+    );
+    return updated;
+  });
 }
 
 export async function sendBackPieceChecked(...args: unknown[]): Promise<StudioPiece> {

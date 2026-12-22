@@ -1,4 +1,4 @@
-import type { Entitlements, UsageItem } from './types';
+import type { Entitlements, UsageItem } from '../types';
 
 export type LocalizedTextView = { en: string; ar: string };
 

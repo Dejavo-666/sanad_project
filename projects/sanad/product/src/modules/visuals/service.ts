@@ -32,6 +32,7 @@ import { parseStoredGuideContent } from '@/modules/guides/compose';
 import { guideReadyListeners } from '@/modules/guides/reuse';
 import type { GuideContent, GuideStep } from '@/modules/guides/types';
 import { consume, refundJobCharges } from '@/modules/plans/service';
+import { enqueueIllustrationRow } from './plan-charges';
 import { listMeasurements } from '@/modules/identification/service';
 import type { MeasurementView } from '@/modules/identification/types';
 import {
@@ -1995,35 +1996,6 @@ async function ensureStepIllustration(
   return inserted;
 }
 
-async function enqueueIllustrationRow(
-  db: Db,
-  userId: string,
-  row: typeof visuals.$inferSelect,
-  now?: Date,
-): Promise<string> {
-  registerVisualJobs();
-  return db.transaction(async (tx) => {
-    const txDb = tx as unknown as Db;
-    const jobId = await enqueueJob(
-      VISUAL_ILLUSTRATE_JOB_TYPE,
-      userId,
-      {
-        projectId: row.projectId ?? undefined,
-        guideId: row.guideId ?? undefined,
-        stepKey: row.stepKey ?? undefined,
-        visualId: row.id,
-      },
-      {
-        dedupeKey: `visuals.illustrate:${row.id}`,
-        ...(row.projectId ? { projectId: row.projectId } : {}),
-        db: txDb,
-      },
-    );
-    await consume(userId, 'illustrations', 1, { db: txDb, jobId, now });
-    return jobId;
-  });
-}
-
 export async function requestIllustration(
   ...args: unknown[]
 ): Promise<RequestIllustrationResult> {
@@ -2349,7 +2321,13 @@ export async function requestIllustration(
     mergeVisualsJobDeps(options);
     let jobId: string;
     try {
-      jobId = await enqueueIllustrationRow(db, ownerId, row, options.now);
+      jobId = await enqueueIllustrationRow(
+        db,
+        ownerId,
+        row,
+        registerVisualJobs,
+        options.now,
+      );
     } catch (error) {
       if (isNewRow) {
         await db.delete(visuals).where(eq(visuals.id, row.id)).catch((deleteError) => {

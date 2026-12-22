@@ -73,15 +73,14 @@ export type PlanServiceOptions = { db?: Db };
 function normalizePlanOptions(
   optionsInput?: PlanServiceOptions | Db | null,
 ): PlanServiceOptions {
+  if (!optionsInput) return {};
   if (
-    optionsInput &&
-    typeof optionsInput === 'object' &&
     'select' in optionsInput &&
     typeof (optionsInput as { select?: unknown }).select === 'function'
   ) {
     return { db: optionsInput as Db };
   }
-  return optionsInput ?? {};
+  return optionsInput as PlanServiceOptions;
 }
 
 export async function getEntitlements(

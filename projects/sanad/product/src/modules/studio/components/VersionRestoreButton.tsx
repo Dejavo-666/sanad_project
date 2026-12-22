@@ -40,7 +40,7 @@ export function VersionRestoreButton({
   return (
     <div className="flex flex-col gap-1">
       {error ? <Notice tone="danger" live>{error}</Notice> : null}
-      <Button type="button" variant="secondary" size="sm" loading={busy} onClick={() => void restore()}>
+      <Button type="button" variant="secondary" size="md" loading={busy} onClick={() => void restore()}>
         {t('versions.restore')}
       </Button>
     </div>

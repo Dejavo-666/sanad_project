@@ -145,9 +145,7 @@ export default async function StudioPieceDetailPage({
           <div className="flex flex-col gap-2" dir="rtl">
             <h3 className="text-base font-semibold text-ink">{t('review.arabic')}</h3>
             {arContent ? (
-              <div dir="ltr">
-                <LessonBody content={arContent} />
-              </div>
+              <LessonBody content={arContent} />
             ) : (
               <p className="text-sm text-muted">{t('review.failed')}</p>
             )}
@@ -163,6 +161,7 @@ export default async function StudioPieceDetailPage({
               riskLevel: piece.riskLevel,
               returnReason: piece.returnReason,
               publishedVersion: piece.publishedVersion,
+              outdatedAfter: piece.outdatedAfter ? String(piece.outdatedAfter) : null,
             }}
             version={version?.version ?? piece.latestVersion}
           />
@@ -265,7 +264,7 @@ export default async function StudioPieceDetailPage({
             {t('versions.compareTitle')}: {t('versions.version', { number: compareFrom })} →{' '}
             {t('versions.version', { number: compareTo })}
           </h2>
-          <LinkButton href={`/admin/content/${piece.id}`} variant="ghost" size="sm">
+          <LinkButton href={`/admin/content/${piece.id}`} variant="quiet" size="md">
             {t('versions.compare')}
           </LinkButton>
           {(['en', 'ar'] as const).map((loc) => {
@@ -350,8 +349,8 @@ export default async function StudioPieceDetailPage({
                   {previous ? (
                     <LinkButton
                       href={`/admin/content/${piece.id}?compareFrom=${previous.version}&compareTo=${row.version}`}
-                      variant="ghost"
-                      size="sm"
+                      variant="quiet"
+                      size="md"
                     >
                       {t('versions.compare')}
                     </LinkButton>

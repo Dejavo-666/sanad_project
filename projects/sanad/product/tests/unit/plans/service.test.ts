@@ -39,7 +39,10 @@ async function seedUser(
 
 function planWithManualLimit(): { planId: PlanId; limit: number } {
   const config = loadPlansConfig();
-  const chosen = config.plans.find((plan) => plan.limits.manual_searches_per_day >= 10) ?? config.plans[0];
+  const candidates = config.plans
+    .filter((plan) => plan.limits.manual_searches_per_day >= 10)
+    .sort((a, b) => a.limits.manual_searches_per_day - b.limits.manual_searches_per_day);
+  const chosen = candidates[0] ?? config.plans[0];
   if (!chosen) throw new Error('No plans');
   return {
     planId: chosen.id,
@@ -48,7 +51,7 @@ function planWithManualLimit(): { planId: PlanId; limit: number } {
 }
 
 describe('plan limits, counters and refunds', () => {
-  it('lets exactly the limit pass when many requests run at once', async () => {
+  it('lets exactly the limit pass when 20 requests run at once against a limit of 10', async () => {
     const db = await createTestDb();
     const { planId, limit } = planWithManualLimit();
     const userId = await seedUser(db, planId);

@@ -13,6 +13,7 @@ type ReviewPiece = {
   riskLevel: string;
   returnReason: string | null;
   publishedVersion: number | null;
+  outdatedAfter?: string | null;
 };
 
 const RISK_KEYS = ['low', 'caution', 'high', 'professional_only'] as const;
@@ -106,6 +107,21 @@ export function StudioReviewActions({
             {t('review.hide')}
           </Button>
         )}
+        {piece.publishedVersion !== null ? (
+          <Button
+            type="button"
+            variant="secondary"
+            loading={busy}
+            onClick={() =>
+              void run(
+                { action: 'still_correct', version: versionNumber },
+                'saved',
+              )
+            }
+          >
+            {t('outdated.stillCorrect')}
+          </Button>
+        ) : null}
         {canRetry ? (
           <Button
             type="button"
@@ -136,7 +152,7 @@ export function StudioReviewActions({
         <Button
           type="button"
           variant="secondary"
-          size="sm"
+          size="md"
           loading={busy}
           disabled={RISK_KEYS.indexOf(risk as (typeof RISK_KEYS)[number]) <= currentRank}
           onClick={() => void run({ action: 'raise_risk', riskLevel: risk }, 'saved')}

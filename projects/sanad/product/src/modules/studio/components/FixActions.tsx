@@ -36,18 +36,18 @@ export function FixActions({
   return (
     <div className="flex flex-wrap items-center gap-2">
       {error ? <Notice tone="danger" live>{error}</Notice> : null}
-      <Button type="button" variant="primary" size="sm" loading={busy} onClick={() => void act('approve')}>
+      <Button type="button" variant="primary" size="md" loading={busy} onClick={() => void act('approve')}>
         {t('review.approve')}
       </Button>
-      <Button type="button" variant="secondary" size="sm" loading={busy} onClick={() => void act('queue')}>
+      <Button type="button" variant="secondary" size="md" loading={busy} onClick={() => void act('queue')}>
         {t('fixes.toQueue')}
       </Button>
       {status === 'hidden' ? (
-        <Button type="button" variant="secondary" size="sm" loading={busy} onClick={() => void act('queue')}>
+        <Button type="button" variant="secondary" size="md" loading={busy} onClick={() => void act('queue')}>
           {t('review.show')}
         </Button>
       ) : (
-        <Button type="button" variant="danger" size="sm" loading={busy} onClick={() => void act('hide')}>
+        <Button type="button" variant="danger" size="md" loading={busy} onClick={() => void act('hide')}>
           {t('review.hide')}
         </Button>
       )}

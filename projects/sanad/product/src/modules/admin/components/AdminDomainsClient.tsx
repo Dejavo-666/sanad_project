@@ -126,15 +126,15 @@ export function AdminDomainsClient({ initial }: { initial: AdminDomainView[] }) 
                     <span className="text-sm text-muted">
                       {t('domains.removeConfirm', { domain: item.domain })}
                     </span>
-                    <Button type="button" variant="danger" size="sm" loading={busy} onClick={() => remove(item.domain)}>
+                    <Button type="button" variant="danger" size="md" loading={busy} onClick={() => remove(item.domain)}>
                       {t('domains.remove')}
                     </Button>
-                    <Button type="button" variant="ghost" size="sm" onClick={() => setConfirmRemove(null)}>
+                    <Button type="button" variant="quiet" size="md" onClick={() => setConfirmRemove(null)}>
                       {tUi('actions.cancel')}
                     </Button>
                   </div>
                 ) : (
-                  <Button type="button" variant="ghost" size="sm" onClick={() => setConfirmRemove(item.domain)}>
+                  <Button type="button" variant="quiet" size="md" onClick={() => setConfirmRemove(item.domain)}>
                     {t('domains.remove')}
                   </Button>
                 )}

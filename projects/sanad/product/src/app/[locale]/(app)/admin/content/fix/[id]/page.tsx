@@ -82,7 +82,7 @@ export default async function FixDetailPage({ params }: FixDetailPageProps) {
         )}
         {fix.status === 'review' ? (
           <div>
-            <LinkButton href="/moderation" variant="secondary" size="sm">
+            <LinkButton href="/moderation" variant="secondary" size="md">
               {t('reports.openCase')}
             </LinkButton>
           </div>

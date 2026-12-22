@@ -181,11 +181,11 @@ export function cleanFilterLesson(
       title: english ? 'Describe the filter check' : 'صف فحص الفلتر',
       steps: english
         ? [
-            'Watch an adult clean a filter and write down each safety step they take.',
+            'Watch an experienced technician clean a filter and write down each safety step they take.',
             'Point to the frame guides and explain how to tell the filter is seated.',
           ]
         : [
-            'شاهد شخصًا بالغًا ينظف فلترًا واكتب كل خطوة سلامة يقوم بها.',
+            'شاهد فنيًا ذا خبرة ينظف فلترًا واكتب كل خطوة سلامة يقوم بها.',
             'أشر إلى مجاري الإطار واشرح كيف تعرف أن الفلتر مستقر.',
           ],
       doneWhen: english

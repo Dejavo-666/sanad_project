@@ -54,15 +54,14 @@ function slugify(text: string): string {
 function normalizeOptions(
   value?: StudioLessonPublishOptions | Db | null,
 ): StudioLessonPublishOptions {
+  if (!value) return {};
   if (
-    value &&
-    typeof value === 'object' &&
     'insert' in value &&
     typeof (value as { insert?: unknown }).insert === 'function'
   ) {
     return { db: value as Db };
   }
-  return value ?? {};
+  return value as StudioLessonPublishOptions;
 }
 
 export async function createLessonForStudio(

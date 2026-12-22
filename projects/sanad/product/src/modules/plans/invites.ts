@@ -45,15 +45,14 @@ export type GroupInvitePreview = {
 };
 
 function normalizeOptions(value?: GroupInviteOptions | Db | null): GroupOptions {
+  if (!value) return {};
   if (
-    value &&
-    typeof value === 'object' &&
     'select' in value &&
     typeof (value as { select?: unknown }).select === 'function'
   ) {
     return { db: value as Db };
   }
-  return value ?? {};
+  return value as GroupOptions;
 }
 
 export function normalizeEmail(raw: string): string {

@@ -1,7 +1,7 @@
 import 'server-only';
 import { z } from 'zod';
 import { getDb } from '@/db/client';
-import { studioPieces, type StudioPiece } from '@/db/schema';
+import type { StudioPiece } from '@/db/schema';
 import { AppError, isAppError } from '@/lib/errors';
 import { lessonContentSchema } from '@/modules/academy/types';
 import { aiStatus, getAi } from '@/server/ai';
@@ -209,9 +209,10 @@ export async function generateStudioPiece(
     };
   } catch (error) {
     if (piece) {
-      await markDraftAfterFailure(db, piece.id, error, now).catch((markError) => {
+      const failedPieceId = piece.id;
+      await markDraftAfterFailure(db, failedPieceId, error, now).catch((markError) => {
         logEvent('warn', 'studio.failure_mark_failed', {
-          pieceId: piece.id,
+          pieceId: failedPieceId,
           reason: markError instanceof Error ? markError.name : 'unknown',
         });
       });

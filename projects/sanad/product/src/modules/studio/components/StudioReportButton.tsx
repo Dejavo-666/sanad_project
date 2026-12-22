@@ -11,7 +11,7 @@ export function StudioReportButton({ pieceId }: { pieceId: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button type="button" variant="secondary" size="sm" onClick={() => setOpen(true)}>
+      <Button type="button" variant="secondary" size="md" onClick={() => setOpen(true)}>
         <Flag aria-hidden="true" className="h-4 w-4" />
         <span>{t('reportMistake')}</span>
       </Button>

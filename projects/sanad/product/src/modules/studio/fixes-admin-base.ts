@@ -40,15 +40,14 @@ export type FixCheckIssue = {
 export function normalizeFixAdminOptions(
   value?: AdminFixOptions | Db | null,
 ): AdminFixOptions {
+  if (!value) return {};
   if (
-    value &&
-    typeof value === 'object' &&
     'select' in value &&
     typeof (value as { select?: unknown }).select === 'function'
   ) {
     return { db: value as Db };
   }
-  return value ?? {};
+  return value as AdminFixOptions;
 }
 
 export function parseFixContent(raw: unknown): GuideContent {

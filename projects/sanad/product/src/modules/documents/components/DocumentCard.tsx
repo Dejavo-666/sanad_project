@@ -58,7 +58,9 @@ export function DocumentCard({
         const item = payload?.usage?.find((entry) => entry.metric === 'documents');
         if (active && item) setMaxDocuments(item.limit);
       })
-      .catch(() => undefined);
+      .catch((error: unknown) => {
+        console.warn('[documents] max documents request failed', error);
+      });
     return () => {
       active = false;
     };

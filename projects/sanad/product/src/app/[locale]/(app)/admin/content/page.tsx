@@ -1,6 +1,7 @@
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { FileText } from 'lucide-react';
 import { Badge, Card, EmptyState, LinkButton, PageHeader } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { Link } from '@/i18n/navigation';
@@ -66,7 +67,7 @@ export default async function AdminContentPage({ params, searchParams }: Content
   ]);
 
   const reviewPieces =
-    tab === 'review' ? await listStudioPieces({ status: 'review', page: 1 }) : null;
+    tab === 'review' ? await listStudioPieces({ includeOutdated: true, page: 1 }) : null;
   const reviewLessons =
     tab === 'review' ? await listAdminLessons({ pageSize: 50 }) : null;
   const pieces =
@@ -118,6 +119,10 @@ export default async function AdminContentPage({ params, searchParams }: Content
                 <Badge tone={piece.status === 'published' ? 'success' : piece.status === 'hidden' ? 'danger' : 'warning'}>
                   {t(`status.${piece.status}`)}
                 </Badge>
+                {piece.outdatedAfter &&
+                String(piece.outdatedAfter) <= new Date().toISOString().slice(0, 10) ? (
+                  <Badge tone="warning">{t('list.outdated')}</Badge>
+                ) : null}
                 {reportCount > 0 ? (
                   <Badge tone="warning">{t('list.reports', { count: reportCount })}</Badge>
                 ) : null}
@@ -249,7 +254,7 @@ export default async function AdminContentPage({ params, searchParams }: Content
           {reviewPieces && reviewPieces.items.length > 0 ? renderPieceRows(reviewPieces.items) : null}
           {waitingLessons.length > 0 ? renderLessonRows(waitingLessons) : null}
           {(!reviewPieces || reviewPieces.items.length === 0) && waitingLessons.length === 0 ? (
-            <EmptyState title={t('list.empty.review')} text={t('list.description')} />
+            <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.review')} text={t('list.description')} />
           ) : null}
         </div>
       ) : null}
@@ -257,14 +262,14 @@ export default async function AdminContentPage({ params, searchParams }: Content
         pieces && pieces.items.length > 0 ? (
           renderPieceRows(pieces.items)
         ) : (
-          <EmptyState title={t('list.empty.pieces')} text={t('list.description')} />
+          <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.pieces')} text={t('list.description')} />
         )
       ) : null}
       {tab === 'lessons' ? (
         lessons && lessons.items.length > 0 ? (
           renderLessonRows(lessons.items)
         ) : (
-          <EmptyState title={t('list.empty.lessons')} text={t('list.description')} />
+          <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.lessons')} text={t('list.description')} />
         )
       ) : null}
       {tab === 'fixes' ? (
@@ -295,7 +300,7 @@ export default async function AdminContentPage({ params, searchParams }: Content
             ))}
           </ul>
         ) : (
-          <EmptyState title={t('list.empty.fixes')} text={t('list.description')} />
+          <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.fixes')} text={t('list.description')} />
         )
       ) : null}
     </div>

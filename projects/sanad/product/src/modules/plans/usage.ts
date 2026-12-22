@@ -213,11 +213,10 @@ export async function refundJobCharges(
 ): Promise<RefundedCharge[]> {
   if (!jobId) return [];
   const now = options?.now ?? new Date();
-  if (options?.db) {
-    return runRefund(options.db, jobId, now);
-  }
-  const root = await resolveDefaultDb();
-  return root.transaction(async (tx) => runRefund(tx as unknown as Db, jobId, now));
+  const db = options?.db ?? (await resolveDefaultDb());
+  return db.transaction(async (tx) =>
+    runRefund(tx as unknown as Db, jobId, now),
+  );
 }
 
 export async function sweepFailedJobCharges(options?: { db?: Db }): Promise<number> {
@@ -253,8 +252,17 @@ export async function getUsage(
 
   for (const metric of USAGE_METRICS) {
     const limit = limitForMetric(entitlements, metric);
-    const rule = METRIC_RESTART_RULE[metric];
-    if (rule) {
+    if (metric === 'documents' || metric === 'storage' || metric === 'members') {
+      const used = await liveUsed(db, userId, metric, { now });
+      items.push({
+        metric,
+        used,
+        limit,
+        resetsAt: null,
+        unlimited: entitlements.unlimited,
+      });
+    } else {
+      const rule = METRIC_RESTART_RULE[metric] as 'month' | 'day';
       const period = periodFor(rule, timeZone, now);
       const [counter] = await db
         .select({ used: usageCounters.used })
@@ -272,15 +280,6 @@ export async function getUsage(
         used: Number(counter?.used ?? 0),
         limit,
         resetsAt: period.resetsAt.toISOString(),
-        unlimited: entitlements.unlimited,
-      });
-    } else {
-      const used = await liveUsed(db, userId, metric, { now });
-      items.push({
-        metric,
-        used,
-        limit,
-        resetsAt: null,
         unlimited: entitlements.unlimited,
       });
     }

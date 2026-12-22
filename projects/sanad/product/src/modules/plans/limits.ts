@@ -2,7 +2,7 @@
 // No database import so it can be tested and shared by server code.
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_TIME_ZONE } from '@/i18n/request';
+import { DEFAULT_TIME_ZONE } from '@/i18n/time-zone';
 import {
   PLAN_IDS,
   plansFileSchema,
@@ -109,13 +109,15 @@ export function timeZoneForCountry(country: string | null | undefined): string {
     return mapped;
   }
   try {
-    const locale = new Intl.Locale(`und-${raw}`);
+    const locale = new Intl.Locale(`und-${raw}`) as Intl.Locale & {
+      getTimeZones?: () => string[] | undefined;
+    };
     const zones = locale.getTimeZones?.();
     if (Array.isArray(zones) && zones[0]) {
       return zones[0];
     }
   } catch {
-    // Unknown or malformed country codes fall through to UTC.
+    // wf-ok: unknown country codes intentionally fall back to UTC
   }
   return 'UTC';
 }

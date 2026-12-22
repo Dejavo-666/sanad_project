@@ -493,6 +493,10 @@ describe('expert service, claim checking, isolation, and voice', () => {
   });
 
   it('enforces 30 messages/hour rate limit, 4000-char limit, and 6-file limit', async () => {
+    await db
+      .update(schema.userProfiles)
+      .set({ planId: 'premium' })
+      .where(eq(schema.userProfiles.userId, userA));
     const conv = await createConversation(userA, {}, { db });
 
     await expect(

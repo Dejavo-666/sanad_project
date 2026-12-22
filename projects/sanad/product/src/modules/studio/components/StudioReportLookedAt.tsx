@@ -37,7 +37,7 @@ export function StudioReportLookedAt({
   return (
     <div className="flex flex-col gap-1">
       {error ? <Notice tone="danger" live>{error}</Notice> : null}
-      <Button type="button" variant="secondary" size="sm" loading={busy} onClick={() => void mark()}>
+      <Button type="button" variant="secondary" size="md" loading={busy} onClick={() => void mark()}>
         {t('reports.looked')}
       </Button>
     </div>

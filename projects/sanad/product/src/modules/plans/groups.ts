@@ -59,15 +59,14 @@ export type GroupInviteView = {
 };
 
 function normalizeOptions(value?: GroupOptions | Db | null): GroupOptions {
+  if (!value) return {};
   if (
-    value &&
-    typeof value === 'object' &&
     'select' in value &&
     typeof (value as { select?: unknown }).select === 'function'
   ) {
     return { db: value as Db };
   }
-  return value ?? {};
+  return value as GroupOptions;
 }
 
 export function normalizeGroupName(raw: string): string {
@@ -277,12 +276,12 @@ export async function getGroupProgress(
     const approvedPracticalTasks: GroupProgressTask[] = [];
     const seenTasks = new Set<string>();
     for (const category of profile.categories) {
-      for (const module of category.finishedModules) {
-        if (seenCourses.has(module.courseId)) continue;
-        seenCourses.add(module.courseId);
+      for (const course of category.finishedModules) {
+        if (seenCourses.has(course.courseId)) continue;
+        seenCourses.add(course.courseId);
         finishedCourses.push({
-          title: module.title,
-          completedAt: module.completedAt ?? null,
+          title: course.title,
+          completedAt: course.completedAt ?? null,
         });
       }
       for (const task of category.approvedTasks) {

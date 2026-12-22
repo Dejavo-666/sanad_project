@@ -48,7 +48,7 @@ export function LessonRowActions({ lesson }: { lesson: LessonActionRow }) {
             key={content.id}
             type="button"
             variant="secondary"
-            size="sm"
+            size="md"
             loading={busy}
             disabled={content.trust === 'expert'}
             onClick={() => void act({ action: 'approve', contentId: content.id })}
@@ -64,7 +64,7 @@ export function LessonRowActions({ lesson }: { lesson: LessonActionRow }) {
         <Button
           type="button"
           variant="secondary"
-          size="sm"
+          size="md"
           loading={busy}
           onClick={() => void act({ action: 'still_correct' })}
         >
@@ -74,7 +74,7 @@ export function LessonRowActions({ lesson }: { lesson: LessonActionRow }) {
           <Button
             type="button"
             variant="secondary"
-            size="sm"
+            size="md"
             loading={busy}
             onClick={() => void act({ action: 'show' })}
           >
@@ -83,18 +83,18 @@ export function LessonRowActions({ lesson }: { lesson: LessonActionRow }) {
         ) : (
           <Button
             type="button"
-            variant="ghost"
-            size="sm"
+            variant="quiet"
+            size="md"
             loading={busy}
             onClick={() => void act({ action: 'hide' })}
           >
             {t('lessons.hide')}
           </Button>
         )}
-        <LinkButton href={`/academy/lesson/${lesson.slug}/edit`} variant="ghost" size="sm">
+        <LinkButton href={`/academy/lesson/${lesson.slug}/edit`} variant="quiet" size="md">
           {t('lessons.openEditor')}
         </LinkButton>
-        <LinkButton href={`/academy/lesson/${lesson.slug}/history`} variant="ghost" size="sm">
+        <LinkButton href={`/academy/lesson/${lesson.slug}/history`} variant="quiet" size="md">
           {t('lessons.openHistory')}
         </LinkButton>
       </div>

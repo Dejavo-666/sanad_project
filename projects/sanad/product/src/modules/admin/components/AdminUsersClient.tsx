@@ -246,13 +246,13 @@ export function AdminUsersClient({ initial }: { initial: AdminUsersPageView }) {
                       <Button
                         type="button"
                         variant="primary"
-                        size="sm"
+                        size="md"
                         loading={busyId === row.id}
                         onClick={() => changeRole(row, pendingRole.role)}
                       >
                         {t('users.save')}
                       </Button>
-                      <Button type="button" variant="ghost" size="sm" onClick={() => setPendingRole(null)}>
+                      <Button type="button" variant="quiet" size="md" onClick={() => setPendingRole(null)}>
                         {tUi('actions.cancel')}
                       </Button>
                     </div>
@@ -266,7 +266,7 @@ export function AdminUsersClient({ initial }: { initial: AdminUsersPageView }) {
                             date: formatDate(row.sharingPausedUntil, locale),
                           })}
                         </span>
-                        <Button type="button" variant="secondary" size="sm" loading={busyId === row.id} onClick={() => resumeSharing(row)}>
+                        <Button type="button" variant="secondary" size="md" loading={busyId === row.id} onClick={() => resumeSharing(row)}>
                           {t('users.resumeSharing')}
                         </Button>
                       </div>
@@ -288,16 +288,16 @@ export function AdminUsersClient({ initial }: { initial: AdminUsersPageView }) {
                           </Field>
                         </div>
                         <div className="flex flex-wrap gap-2">
-                          <Button type="submit" variant="primary" size="sm" loading={busyId === row.id}>
+                          <Button type="submit" variant="primary" size="md" loading={busyId === row.id}>
                             {t('users.pauseSharing')}
                           </Button>
-                          <Button type="button" variant="ghost" size="sm" onClick={() => setSharingTarget(null)}>
+                          <Button type="button" variant="quiet" size="md" onClick={() => setSharingTarget(null)}>
                             {tUi('actions.cancel')}
                           </Button>
                         </div>
                       </form>
                     ) : (
-                      <Button type="button" variant="secondary" size="sm" onClick={() => setSharingTarget(row.id)}>
+                      <Button type="button" variant="secondary" size="md" onClick={() => setSharingTarget(row.id)}>
                         {t('users.pauseSharing')}
                       </Button>
                     )}

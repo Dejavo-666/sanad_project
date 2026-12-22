@@ -1,6 +1,6 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { and, desc, eq, inArray, sql, type SQL } from 'drizzle-orm';
+import { and, desc, eq, inArray } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import {
   categories,
@@ -24,8 +24,6 @@ import {
   studioCreateInputSchema,
   type StudioBrief,
   type StudioCreateInput,
-  type StudioKind,
-  type StudioStatus,
 } from './types';
 
 export type StudioServiceOptions = { db?: Db };
@@ -33,15 +31,14 @@ export type StudioServiceOptions = { db?: Db };
 export function normalizeStudioServiceOptions(
   value?: StudioServiceOptions | Db | null,
 ): StudioServiceOptions {
+  if (!value) return {};
   if (
-    value &&
-    typeof value === 'object' &&
     'select' in value &&
     typeof (value as { select?: unknown }).select === 'function'
   ) {
     return { db: value as Db };
   }
-  return value ?? {};
+  return value as StudioServiceOptions;
 }
 
 function slugBase(text: string): string {
@@ -227,68 +224,6 @@ export async function createStudioPiece(
   return first;
 }
 
-export type StudioPieceListFilters = {
-  kind?: StudioKind;
-  categorySlug?: string;
-  status?: StudioStatus;
-  reportedOnly?: boolean;
-  page?: number;
-  pageSize?: number;
-};
-
-export type StudioPieceListRow = {
-  piece: StudioPiece;
-  reportCount: number;
-};
-
-export async function listStudioPieces(
-  filters: StudioPieceListFilters = {},
-  optionsInput?: StudioServiceOptions | Db | null,
-): Promise<{ items: StudioPieceListRow[]; total: number; page: number; pageSize: number }> {
-  const options = normalizeStudioServiceOptions(optionsInput);
-  const db = options.db ?? (await getDb());
-  const pageSize = Math.max(1, Math.min(50, filters.pageSize ?? 20));
-  const page = Math.max(1, filters.page ?? 1);
-  const conditions: SQL[] = [];
-  if (filters.kind) conditions.push(eq(studioPieces.kind, filters.kind));
-  if (filters.categorySlug) conditions.push(eq(studioPieces.categorySlug, filters.categorySlug));
-  if (filters.status) conditions.push(eq(studioPieces.status, filters.status));
-  if (filters.reportedOnly) {
-    conditions.push(
-      sql`exists (select 1 from reports r where r.target_type = 'piece' and r.target_id = ${studioPieces.id} and r.status in ('open', 'reviewing'))`,
-    );
-  }
-  const where = conditions.length > 0 ? and(...conditions) : undefined;
-  const rows = await db
-    .select({
-      piece: studioPieces,
-      reportCount: sql<number>`(select count(*)::int from reports r where r.target_type = 'piece' and r.target_id = ${studioPieces.id} and r.status in ('open', 'reviewing'))`,
-      total: sql<number>`count(*) over()::int`,
-    })
-    .from(studioPieces)
-    .where(where)
-    .orderBy(desc(studioPieces.updatedAt), desc(studioPieces.id))
-    .limit(pageSize)
-    .offset((page - 1) * pageSize);
-  let total = Number(rows[0]?.total ?? 0);
-  if (rows.length === 0 && page > 1) {
-    const [countRow] = await db
-      .select({ count: sql<number>`count(*)::int` })
-      .from(studioPieces)
-      .where(where);
-    total = Number(countRow?.count ?? 0);
-  }
-  return {
-    items: rows.map((row) => ({
-      piece: row.piece,
-      reportCount: Number(row.reportCount ?? 0),
-    })),
-    total,
-    page,
-    pageSize,
-  };
-}
-
 export type StudioReportView = {
   id: string;
   reason: string;
@@ -387,5 +322,6 @@ export async function getStudioPieceRow(
   return piece ?? null;
 }
 
+export * from './list-pieces';
 export * from './versions';
 export * from './reviews';

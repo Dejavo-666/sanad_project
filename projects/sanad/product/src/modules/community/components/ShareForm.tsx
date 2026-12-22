@@ -26,6 +26,10 @@ import {
   type ShareProjectOption,
   type SharePhotoOption,
 } from './share-form-utils';
+import {
+  uploadCommunityVideo,
+  type ShareApiError,
+} from './share-video';
 
 export type { ShareProjectOption, SharePhotoOption };
 
@@ -36,10 +40,6 @@ export type ShareFormProps = {
   initialKind: 'project' | 'video' | 'tip' | 'progress';
   initialProjectId: string;
   initialParentId: string;
-};
-
-type ApiError = {
-  error?: { code?: string; message?: string; details?: { detail?: string } };
 };
 
 export function ShareForm({
@@ -91,7 +91,7 @@ export function ShareForm({
     }
   };
 
-  const mapError = (payload: ApiError | null, fallback: string): string =>
+  const mapError = (payload: ShareApiError | null, fallback: string): string =>
     mapShareError(payload, {
       locale: locale === 'ar' ? 'ar' : 'en',
       t: (key, values) => t(key as never, values as never),
@@ -112,33 +112,23 @@ export function ShareForm({
       setError(t('share.video.posterNeeded'));
       return null;
     }
-    const formData = new FormData();
-    formData.append('file', videoFile);
-    formData.append('poster', posterFile);
-    const response = await fetch('/api/community/videos', {
-      method: 'POST',
-      headers: { 'x-locale': locale },
-      body: formData,
-    });
-    const payload = await readJsonSafe<
-      ApiError & { videoUploadId?: string; posterUploadId?: string }
-    >(response);
-    if (!response.ok) {
-      const limit = limitErrorFromPayload(payload);
+    const result = await uploadCommunityVideo({ videoFile, posterFile, locale });
+    if (!result.ok) {
+      const limit = limitErrorFromPayload(result.payload);
       if (limit) {
         setLimitError(limit);
         return null;
       }
-      setError(mapError(payload, t('errors.generic')));
-      return null;
-    }
-    if (!payload?.videoUploadId || !payload?.posterUploadId) {
-      setError(t('errors.generic'));
+      setError(
+        result.payload
+          ? mapError(result.payload, t('errors.generic'))
+          : t('errors.generic'),
+      );
       return null;
     }
     const ids = {
-      videoUploadId: payload.videoUploadId,
-      posterUploadId: payload.posterUploadId,
+      videoUploadId: result.videoUploadId,
+      posterUploadId: result.posterUploadId,
     };
     setUploadedVideo(ids);
     return ids;
@@ -212,9 +202,9 @@ export function ShareForm({
         headers: { 'Content-Type': 'application/json', 'x-locale': locale },
         body: JSON.stringify(body),
       });
-      const payload = await readJsonSafe<
-        ApiError & { post?: { id: string } }
-      >(response);
+      const payload = await readJsonSafe<ShareApiError & { post?: { id: string } }>(
+        response,
+      );
       if (
         response.status === 409 &&
         payload?.error?.details?.detail === 'profile_required'

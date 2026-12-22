@@ -30,7 +30,14 @@ export type StudioCheckInput = {
   documentTexts?: readonly string[];
 };
 
-function collectStrings(value: unknown, path = ''): Array<{ path: string; text: string }> {
+const STRUCTURE_KEYS = new Set([
+  'type', 'id', 'from', 'to', 'kind', 'shape', 'direction', 'axis', 'thickness', 'icon', 'uploadId', 'unit',
+]);
+
+function collectStrings(value: unknown, path = '', key?: string): Array<{ path: string; text: string }> {
+  if (key && STRUCTURE_KEYS.has(key)) {
+    return [];
+  }
   if (typeof value === 'string') {
     return [{ path, text: value }];
   }
@@ -40,8 +47,8 @@ function collectStrings(value: unknown, path = ''): Array<{ path: string; text: 
     );
   }
   if (typeof value === 'object' && value !== null) {
-    return Object.entries(value as Record<string, unknown>).flatMap(([key, item]) =>
-      collectStrings(item, path ? `${path}.${key}` : key),
+    return Object.entries(value as Record<string, unknown>).flatMap(([entryKey, item]) =>
+      collectStrings(item, path ? `${path}.${entryKey}` : entryKey, entryKey),
     );
   }
   return [];
@@ -139,7 +146,7 @@ function checkClaimsAndSafety(
   let evaluation: ReturnType<typeof evaluateRules> | null = null;
   const entries = collectStrings(content);
   for (const entry of entries) {
-    for (const hit of scanClaims(entry.text, allowed)) {
+    for (const hit of scanClaims(entry.text, [...allowed])) {
       issues.push(
         makeIssue(
           'error',
@@ -227,6 +234,12 @@ export function runStudioChecks(input: StudioCheckInput): StudioChecks {
           makeIssue('error', `${locale}.blocks`, 'Add a terms block.', locale, 'terms_required'),
         );
       }
+      if (!content.blocks.some((block) => block.type === 'diagram')) {
+        issues.push(
+          makeIssue('error', `${locale}.blocks`, 'Add a diagram block.', locale, 'diagram_required'),
+        );
+      }
+
     }
 
     checkRawCodes(content, locale, issues);

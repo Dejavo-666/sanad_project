@@ -15,16 +15,6 @@ type GroupPanelProps = {
   onReload: () => Promise<void>;
 };
 
-type ErrorShape = { error?: { code?: string; details?: { detail?: string } } };
-
-function errorInfo(data: unknown): { code: string; detail: string } {
-  const payload = data as ErrorShape | null;
-  return {
-    code: payload?.error?.code ?? '',
-    detail: payload?.error?.details?.detail ?? '',
-  };
-}
-
 export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
   const t = useTranslations('plans');
   const tUi = useTranslations('ui');
@@ -191,15 +181,15 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
                         <span className="text-sm text-muted">
                           {t('group.removeConfirm', { name: member.displayName })}
                         </span>
-                        <Button type="button" variant="danger" size="sm" loading={busy} onClick={() => removeMember(member.id)}>
+                        <Button type="button" variant="danger" size="md" loading={busy} onClick={() => removeMember(member.id)}>
                           {t('group.removeMember')}
                         </Button>
-                        <Button type="button" variant="ghost" size="sm" onClick={() => setConfirmAction(null)}>
+                        <Button type="button" variant="quiet" size="md" onClick={() => setConfirmAction(null)}>
                           {tUi('actions.cancel')}
                         </Button>
                       </span>
                     ) : (
-                      <Button type="button" variant="ghost" size="sm" onClick={() => setConfirmAction(`member:${member.id}`)}>
+                      <Button type="button" variant="quiet" size="md" onClick={() => setConfirmAction(`member:${member.id}`)}>
                         {t('group.removeMember')}
                       </Button>
                     )}
@@ -253,7 +243,7 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
                 <p>{t('group.codeOnce', { email: createdCode.email })}</p>
                 <p>{t('group.noEmail')}</p>
                 <div>
-                  <Button type="button" variant="secondary" size="sm" onClick={copyCode}>
+                  <Button type="button" variant="secondary" size="md" onClick={copyCode}>
                     {copied ? t('group.copied') : t('group.copyCode')}
                   </Button>
                 </div>
@@ -270,7 +260,7 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
                     <span className="text-sm text-muted">
                       {t('group.inviteExpires', { date: formatDate(item.expiresAt, locale) })}
                     </span>
-                    <Button type="button" variant="ghost" size="sm" loading={busy} onClick={() => cancelInvite(item.id)}>
+                    <Button type="button" variant="quiet" size="md" loading={busy} onClick={() => cancelInvite(item.id)}>
                       {t('group.cancelInvite')}
                     </Button>
                   </li>
@@ -289,7 +279,7 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
               <Button type="button" variant="danger" loading={busy} onClick={deleteGroup}>
                 {t('group.delete')}
               </Button>
-              <Button type="button" variant="ghost" onClick={() => setConfirmAction(null)}>
+              <Button type="button" variant="quiet" onClick={() => setConfirmAction(null)}>
                 {tUi('actions.cancel')}
               </Button>
             </div>
@@ -319,7 +309,7 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
             <Button type="button" variant="danger" loading={busy} onClick={leave}>
               {t('group.leave')}
             </Button>
-            <Button type="button" variant="ghost" onClick={() => setConfirmAction(null)}>
+            <Button type="button" variant="quiet" onClick={() => setConfirmAction(null)}>
               {tUi('actions.cancel')}
             </Button>
           </div>

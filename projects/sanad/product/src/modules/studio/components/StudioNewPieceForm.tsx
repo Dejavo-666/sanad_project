@@ -87,7 +87,6 @@ export function StudioNewPieceForm({
 
   useEffect(() => {
     if (items.length === 0) {
-      setCost(null);
       return;
     }
     let active = true;
@@ -100,11 +99,18 @@ export function StudioNewPieceForm({
       .then((data) => {
         if (active && data) setCost(data);
       })
-      .catch(() => undefined);
+      .catch((error: unknown) => {
+        console.warn('[studio] cost estimate request failed', error);
+      });
     return () => {
       active = false;
     };
   }, [items.length]);
+
+  const removeItem = (index: number) => {
+    setItems((current) => current.filter((_, i) => i !== index));
+    if (items.length <= 1) setCost(null);
+  };
 
   const categoryOptions = useMemo(
     () => categories.map((item) => ({ value: item.slug, label: item.name[loc] })),
@@ -190,6 +196,7 @@ export function StudioNewPieceForm({
       }
       setStarted(true);
       setItems([]);
+      setCost(null);
     } catch {
       setError(t('form.required'));
     } finally {
@@ -354,9 +361,9 @@ export function StudioNewPieceForm({
                 </span>
                 <Button
                   type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setItems((current) => current.filter((_, i) => i !== index))}
+                  variant="quiet"
+                  size="md"
+                  onClick={() => removeItem(index)}
                 >
                   {t('form.remove')}
                 </Button>

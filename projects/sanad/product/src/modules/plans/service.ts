@@ -12,10 +12,7 @@ import {
   limitForMetric,
   limitReachedError,
   periodAndTimezone,
-  getUsage,
-  refundJobCharges,
   sweepFailedJobCharges,
-  refundFailedJobCharges,
 } from './usage';
 import {
   TOTAL_METRICS,

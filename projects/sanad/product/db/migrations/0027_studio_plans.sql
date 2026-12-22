@@ -98,7 +98,7 @@ CREATE TABLE studio_versions (
 );
 
 CREATE TABLE fix_library_versions (
-  fix_id text NOT NULL REFERENCES fix_library(id) ON DELETE CASCADE,
+  fix_id text NOT NULL,
   version integer NOT NULL,
   content jsonb NOT NULL,
   note text,
