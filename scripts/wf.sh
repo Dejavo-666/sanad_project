@@ -310,6 +310,9 @@ ring() { # message
   gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$pr/comments" -f body="$1" >/dev/null 2>&1 || say "Could not post to the review queue: $1"
 }
 
+# The stall watch sends a notice again when nobody shows a sign of life within about 30 minutes (owner, 23 Dec 2026).
+beat_first() { echo "First run: bash scripts/wf.sh orchestrator $P beat --name \"<this conversation's title>\"; without it this is sent again after about 30 minutes."; }
+
 # A report-only (lesson) round back from GitHub: failed checks or TESTER-VERDICT: FAIL send it back to the worker by
 # itself, up to 3 times since the last review. Returns 0 when it sent the round back, 1 when it is ready for review.
 # Call without the lock. Used by "auto" on the computer and by "gh-records" on GitHub.
@@ -1089,7 +1092,7 @@ stuck() { # message
   local rd="$TDIR/round-$ROUND"
   echo "$STATUS $ROUND: $1" > "$rd/STUCK"
   lock; commit_records "[$P/$T] round $ROUND: needs a decision"; unlock
-  ring "$P/$T round $ROUND: $1"
+  ring "$P/$T round $ROUND: $1 $(beat_first)"
 }
 
 gh_step() { # task; returns 0 when it moved the task on
@@ -1140,7 +1143,7 @@ gh_step() { # task; returns 0 when it moved the task on
       fi
       bash "$ROOT/scripts/cloud-review.sh" send "$P" "$T" > "$rd/REVIEW-REQUEST.md" || { rm -f "$rd/REVIEW-REQUEST.md"; return 1; }
       lock; commit_records "[$P/$T] round $ROUND: sent for the cloud review"; unlock
-      ring "Review due: $P/$T round $ROUND. Instructions: $PDIR/tasks/$T/round-$ROUND/REVIEW-REQUEST.md$(grep -qs '^   LEAN RE-REVIEW' "$rd/REVIEW-REQUEST.md" && echo " Lean re-review of one fix: it reads only the earlier review, the fix's diff and its test summary (the owner's rule, 20 December 2026).")$(grep -qs '^5\. REVIEWER FIXES ITS OWN FINDINGS' "$rd/REVIEW-REQUEST.md" && echo " The reviewer fixes what it finds itself, runs the full checks once, and a lean re-review checks a larger fix (the owner's rule, 20 December 2026).")$(grep -qs '^QUICK CHECK AFTER THE FRESH PASS' "$rd/PRECHECK.md" && echo " GitHub ran only a quick check after the fresh tester pass (it added only tests), so the review runs the full checks once, browser tests included, before it approves (the owner's rule, 20 December 2026).")"
+      ring "Review due: $P/$T round $ROUND. Instructions: $PDIR/tasks/$T/round-$ROUND/REVIEW-REQUEST.md$(grep -qs '^   LEAN RE-REVIEW' "$rd/REVIEW-REQUEST.md" && echo " Lean re-review of one fix: it reads only the earlier review, the fix's diff and its test summary (the owner's rule, 20 December 2026).")$(grep -qs '^5\. REVIEWER FIXES ITS OWN FINDINGS' "$rd/REVIEW-REQUEST.md" && echo " The reviewer fixes what it finds itself, runs the full checks once, and a lean re-review checks a larger fix (the owner's rule, 20 December 2026).")$(grep -qs '^QUICK CHECK AFTER THE FRESH PASS' "$rd/PRECHECK.md" && echo " GitHub ran only a quick check after the fresh tester pass (it added only tests), so the review runs the full checks once, browser tests included, before it approves (the owner's rule, 20 December 2026).") $(beat_first)"
       return 0 ;;
     changes|conflict)
       # The fixer's commit is back: it becomes the next round, for a fresh review.
@@ -1685,6 +1688,7 @@ Its steps:
   1. Read what is listed above, and nothing else until a step needs it.
   2. Do the job. Reviews and fixes run in fresh helpers (REVIEW-HELPERS.md). While GitHub works, end your turn: the
      review queue wakes you, and the stall watch reports a build that stops. No checking in between.
+     When a review or fix is due, run "beat" first: without a sign of life the notice is sent again after 30 minutes.
      Follow only the review queue (draft pull request ${REVIEW_QUEUE_PR:-of the project}); set no reminders for yourself.
      Each time you begin a new part of the job, first log what the part before it used (wf.sh cost $P meter).
   3. A new request that is not part of this job gets its own conversation.
