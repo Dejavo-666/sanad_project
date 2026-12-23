@@ -212,10 +212,10 @@ try:
   a,b=(datetime.fromisoformat(x.replace("Z","+00:00")) for x in sys.argv[1:3]); print(max(0,round((b-a).total_seconds()/60)))
 except Exception: print("")' "$queued" "$jstart")"
   usage="$(grep '^OpenCode usage:' "$tout/TESTER.log" 2>/dev/null | tail -n 1 | tr -cd 'A-Za-z0-9 =:._()-')"
-  # Why it stopped, in our own words (the log can quote the model): an empty balance needs the owner, not a new run.
+  # Why it stopped, in our own words (the log can quote the model): a spent account needs the owner, not a new run.
   why="The tester wrote no findings (exit code ${code:-unknown}). See the run's TESTER.log on GitHub."
-  if [ ! -s "$tout/FINDINGS.md" ] && grep -q '^{"type":"error".*Insufficient Balance' "$tout/TESTER.log" 2>/dev/null; then
-    why="NOT TESTED: the prepaid balance of the model's account ($model) is empty (error 402). The owner needs to add credit; then start \"Agent lesson tester\" again for this pull request."
+  if [ ! -s "$tout/FINDINGS.md" ] && grep -q '^{"type":"error".*"type":"provider\.quota"' "$tout/TESTER.log" 2>/dev/null; then
+    why="NOT TESTED: the account behind the model ($model) has no balance or allowance left. The owner needs to add credit, or wait until the plan's allowance renews; then start \"Agent lesson tester\" again for this pull request."
   fi
   mkdir -p "$pdir/agent-tester"; file="$pdir/agent-tester/pr-$PR-$TASK.md"
   {

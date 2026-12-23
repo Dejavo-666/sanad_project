@@ -58,18 +58,23 @@ O
 chmod +x "$T/bin/opencode"
 TL="$T/tools"; mkdir -p "$TL/projects/sanad/tasks/31-lessons-auto"
 cp -r "$SRC/scripts" "$SRC/templates" "$SRC/workflow.conf" "$TL/"; cp "$R/projects/sanad/tasks/31-lessons-auto/BRIEF.md" "$TL/projects/sanad/tasks/31-lessons-auto/"
+# These tests use the DeepSeek key, whichever model workflow.conf names today; the last one uses the OpenCode Go key.
+sed -i 's|^AGENT_LESSON_TESTER=.*|AGENT_LESSON_TESTER="deepseek/deepseek-flash"|' "$TL/workflow.conf"
 rm -rf "$G/data/.handoff"  # an artifact keeps no empty folder
 ok "run: the tester runs in its folder and finishes" 'PATH="$T/bin:$PATH" DEEPSEEK_API_KEY=sk-test-key-0123456789 bash "$S" run "$TL" "$G" "$T/o" && grep -q "^OpenCode usage:" "$T/o/TESTER.log"'
 ok "run: the key is removed from what the job hands on" '! grep -rq sk-test-key-0123456789 "$T/o" && grep -q "key removed" "$T/o/FINDINGS.md"'
 ok "run: the prompt has the brief and the lesson tester rules" 'grep -q "Brief 31" "$T/o/TESTER-PROMPT.md" && grep -q "You are the lesson tester" "$T/o/TESTER-PROMPT.md"'
 ok "run: with no key the tester does not start, and says so" 'PATH="$T/bin:$PATH" DEEPSEEK_API_KEY= OPENCODE_API_KEY= bash "$S" run "$TL" "$G" "$T/o2" && grep -q "could not start" "$T/o2/TESTER.log"'
+cp -r "$G" "$T/g-go"; cp -r "$TL" "$T/tools-go"; rm -rf "$T/g-go/data/.git" "$T/g-go/data/.handoff"
+sed -i 's|^AGENT_LESSON_TESTER=.*|AGENT_LESSON_TESTER="opencode-go/deepseek-v4.1-flash"|' "$T/tools-go/workflow.conf"
+ok "run: on the OpenCode Go plan it needs only that plan's key" 'PATH="$T/bin:$PATH" DEEPSEEK_API_KEY= OPENCODE_API_KEY=sk-go-key-0123456789 bash "$S" run "$T/tools-go" "$T/g-go" "$T/o4" && grep -q "Model: opencode-go/deepseek-v4.1-flash" "$T/o4/TESTER.log" && [ -s "$T/o4/FINDINGS.md" ]'
 echo '{"jobs":[{"name":"tester","created_at":"2026-12-20T11:00:00Z","started_at":"2026-12-20T11:04:00Z","completed_at":"2026-12-20T11:30:00Z"}]}' > "$T/jobs.json"
 mkdir -p "$T/proj/tasks"
 ok "record: the findings file is written for the review" 'bash "$S" record "$G" "$T/o" "$T/jobs.json" "$T/proj" && grep -q "^Tester run: pr=5 task=31-lessons-auto .*queue_min=4 .*verdict=FAIL" "$T/proj/agent-tester/pr-5-31-lessons-auto.md"'
 ok "record: the comment names the verdict" 'grep -q "verdict \*\*FAIL\*\*" "$T/o/COMMENT.md"'
 no "record: model text in the comment mentions nobody" 'grep -q "@someone" "$T/o/COMMENT.md"'
-mkdir -p "$T/o3"; cp "$T/o/run.env" "$T/o3/"; echo '{"type":"error","error":{"message":"Insufficient Balance","status":402}}' > "$T/o3/TESTER.log"
-ok "record: an empty model account is named in the findings and the comment" 'bash "$S" record "$G" "$T/o3" "$T/jobs.json" "$T/proj3" && grep -q "NOT TESTED: the prepaid balance" "$T/proj3/agent-tester/pr-5-31-lessons-auto.md" && grep -q "NOT TESTED: the prepaid balance" "$T/o3/COMMENT.md"'
+mkdir -p "$T/o3"; cp "$T/o/run.env" "$T/o3/"; echo '{"type":"error","error":{"type":"provider.quota","message":"Insufficient Balance","status":402}}' > "$T/o3/TESTER.log"
+ok "record: an empty model account is named in the findings and the comment" 'bash "$S" record "$G" "$T/o3" "$T/jobs.json" "$T/proj3" && grep -q "NOT TESTED: the account behind the model" "$T/proj3/agent-tester/pr-5-31-lessons-auto.md" && grep -q "NOT TESTED: the account behind the model" "$T/o3/COMMENT.md"'
 ok "costs: the tester run becomes a cost row with its wait" 'python3 -I "$SRC/scripts/costs.py" "$T/proj" && grep -q "^31-lessons-auto,,PR 5,lesson tester (agent PR),deepseek/deepseek-flash,.*,4," "$T/proj/COSTS.csv"'
 ok "costs: the model's text cannot set its own cost" 'grep "lesson tester" "$T/proj/COSTS.csv" | grep -q ",1000,100," && ! grep -q 999999999 "$T/proj/COSTS.csv"'
 # The workflow's publish step itself (its shell taken from the workflow), with a real git remote and a stand-in gh:
