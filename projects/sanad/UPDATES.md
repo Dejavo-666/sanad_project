@@ -4,6 +4,7 @@ Notes, the cost log and the way the work is organised. App code is never in this
 review. A script on GitHub fills it (`scripts/updates-log.py`), newest first, times in UTC.
 
 <!-- new updates go below this line -->
+- **23 Dec 2026, 23:32** (Cost log): The usage of the review of the 50 advanced agriculture lessons (set 40) is in the cost log. **Why:** You asked for all Claude use to be recorded. [See the change](https://github.com/Dejavo-666/sanad_project/commit/1970357bc7f362a7b678c05f309d08ce3cfbedd4)
 - **23 Dec 2026, 22:31** (Cost log): The Claude usage of the project chat of 23 December (14:07 to 22:12 UTC) was added to the cost log. **Why:** the owner wants every Claude use in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/632e0188bfb1348c3a0bf2a7dc0b8af83948f661)
 - **23 Dec 2026, 22:12** (Notes): Lesson tester findings for agent pull request #25. [See the change](https://github.com/Dejavo-666/sanad_project/commit/9f34928c7b642107c58a038208bb69551c7b770e)
 - **23 Dec 2026, 18:52** (Task files): The review of the 20 advanced carpentry lessons is written down and the set is approved. **Why:** GitHub's scripts need this record to run the full checks and add the lessons to the app. [See the change](https://github.com/Dejavo-666/sanad_project/commit/201d9dcea1c81aaa9cff91ae3613bc067ab36e2b)
