@@ -1,0 +1,212 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you identified blade guards, riving knives, push sticks, and emergency stops on common power saws, and you learned why physical power isolation is mandatory before inspection. You also learned to distinguish rip, crosscut, and fine back hand saws by their tooth shape.",
+  "objectiveBlocks": [0, 1, 2],
+  "intro": "A saw blade is not a generic spinning disc: its tooth count, rake angle, bevel grind, and gullet size decide whether timber parts cleanly or catches and kicks back. Choosing the wrong blade for the grain direction forces the operator to push harder, heats the steel, leaves scorch marks, and raises the risk of blade binding. This theory lesson covers blade geometry, explains how built-in safety hardware controls kickback forces, and shows why structured in-person coaching comes before any stationary saw work.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How rip, crosscut, and combination teeth interact with wood fibres",
+      "body": "Rip cuts travel along the grain, slicing wood fibres lengthwise. A rip blade carries fewer, larger flat-top teeth with deep curved gullets between them that scoop out long stringy shavings quickly so the saw avoids choking, overheating, or dragging timber backward.\n\nCrosscutting slices straight across tough wood fibres. A crosscut blade carries far more teeth filed with alternating left and right bevels—alternate top bevel—so pointed tips shear fibres cleanly before clearing waste. A combination blade blends groups of bevel-ground teeth with a flat raker tooth and deeper gullet, trading peak finish for convenience when switching occasionally between grain directions.\n\nTooth angle, called hook or rake angle, shapes how aggressively a blade pulls into timber. Positive hook bites eagerly on table saws, while neutral or negative hook reduces grabbing on sliding mitre saws and sheet goods. Always match blade diameter, arbor bore, rated speed, and material type to the saw manual and stamped marking, and never exceed the size the guard allows."
+    },
+    {
+      "type": "text",
+      "heading": "Physics of kickback and how guards, riving knives, and pawls interrupt it",
+      "body": "Kickback happens when trapped board stress, an uneven fence, or a twisting feed pinches the back edge of a spinning blade. Unlike front teeth that drive timber down onto the table, rear teeth travel upward and toward the operator. If wood grips those rising teeth, the board accelerates violently backward faster than human hands can release.\n\nThree barriers interrupt that chain. First, the riving knife sits behind the blade at matching thickness and holds the kerf slightly open so released tension cannot pinch rising teeth. Second, anti-kickback pawls carry spring-loaded fingers pointing away from the operator; wood slides forward beneath them, yet any reverse snap digs the points in to stall travel. Third, the transparent guard shields hands and blocks light splinters. On handheld circular saws, the lower retractable guard snaps shut after finishing. Removing any single part compromises the entire safety system."
+    },
+    {
+      "type": "text",
+      "heading": "Why supervised hands-on training precedes stationary saw use",
+      "body": "Reading about tooth geometry builds judgment, never safe muscle memory around spinning cutters. Table saws, sliding mitre saws, and band saws demand steady stance, smooth feed pressure, infeed and outfeed support, and calm reactions when timber shifts. Only a qualified instructor watching hand placement and motor strain can verify those habits safely.\n\nRecognise stop signs immediately: scorched kerfs showing a dull or resin-caked blade, a missing riving knife, a sticky guard, a wobbling arbor, a cracked cord, or warped reclaimed timber hiding nails. When wide sheets, narrow strips, compound trim, or structural framing exceed your training, use a timber-yard panel-sizing service or a trained carpenter. Wear impact-rated eye protection, hearing protection, and a fitted dust respirator whenever power saws operate nearby."
+    },
+    {
+      "type": "warning",
+      "body": "Stationary table saws and mitre saws cause severe amputations and high-speed projectile injuries in a fraction of a second. Never stand directly behind the blade path, never reach behind a spinning or coasting blade, never remove a riving knife or wedge a guard open, and stop immediately for burning smells, unusual vibration, or damaged cords. Call a qualified instructor, electrician, or service centre whenever a machine needs repair or alignment beyond basic visual inspection."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Match rip, crosscut, or combination tooth style to the grain direction and read the manual for blade ratings.",
+        "Keep the riving knife, anti-kickback pawls, and retractable guard fitted and moving freely before any trained use.",
+        "Stand slightly to one side of the blade line and use push sticks once hands near the cutting zone.",
+        "Take formal in-person instruction before operating stationary table saws or sliding mitre saws."
+      ],
+      "bad": [
+        "Using a low-tooth rip blade across fragile veneered plywood and forcing it faster to hide tear-out.",
+        "Removing the riving knife permanently so non-through cuts feel quicker to set up.",
+        "Pulling a jammed board backward over a spinning or coasting blade to free a pinch.",
+        "Wearing loose sleeves, dangling jewellery, or thick cloth gloves near exposed rotating saw teeth."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Conceptual pre-use safety review sequence for an unplugged saw",
+      "items": [
+        "Confirm physical power isolation by seeing the unplugged power cord or detached battery pack clearly separated from the tool.",
+        "Check from a safe distance that the fitted blade matches the intended grain direction, has clean sharp teeth, and carries intact guards.",
+        "Verify the riving knife sits centred directly behind the blade and that anti-kickback pawls and hoods pivot without sticking.",
+        "Stage stable outfeed support, push sticks, dust extraction, eye protection, hearing protection, and a clear stance beside the blade path."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Side-angled daylight photograph of three clean circular saw blades laid flat side by side on a pale workbench: a coarse wide-gullet rip blade, a high-tooth crosscut blade, and a grouped combination blade, showing tooth shapes clearly with no hands.",
+            "alt": "Three circular saw blades side by side comparing rip, crosscut, and combination tooth shapes."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Kickback path and safety barriers behind a blade",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "pinch", "label": "Stressed board pinches kerf", "kind": "source" },
+          { "id": "rear", "label": "Rising rear teeth catch wood", "kind": "part" },
+          { "id": "knife", "label": "Riving knife holds gap open", "kind": "control" },
+          { "id": "pawl", "label": "Pawls resist rearward throw", "kind": "control" },
+          { "id": "safe", "label": "Board exits forward cleanly", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "pinch", "to": "rear", "kind": "mechanical" },
+          { "from": "rear", "to": "knife", "kind": "mechanical" },
+          { "from": "knife", "to": "pawl", "kind": "mechanical" },
+          { "from": "pawl", "to": "safe", "kind": "mechanical" }
+        ],
+        "notes": {
+          "knife": "Aligned behind the blade so released timber cannot squeeze the rising teeth.",
+          "pawl": "Spring-loaded teeth allow forward feed but catch sudden backward movement."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Riving knife and anti-kickback pawls mounted behind the blade",
+      "picture": {
+        "brief": "Close side view of an idle, unplugged workshop table saw arbor with the table insert removed, showing the steel riving knife aligned directly behind the circular blade and spring-loaded metal anti-kickback pawls mounted cleanly in bright workshop daylight.",
+        "alt": "Steel riving knife and anti-kickback pawls aligned behind an unplugged table saw blade."
+      },
+      "caption": "The riving knife and pawls work together behind the rising teeth to keep the cut open and arrest sudden backward throws."
+    },
+    {
+      "type": "image",
+      "heading": "Safe posture beside the kickback line on an idle saw",
+      "picture": {
+        "brief": "Rear three-quarter daylight view of an adult carpenter wearing safety glasses and earmuffs standing beside an idle table saw out of the direct line behind the blade, holding a yellow push stick over a pine board on the table, face out of frame.",
+        "alt": "Adult standing beside the blade path wearing glasses and earmuffs, holding a push stick over a board."
+      },
+      "caption": "Trained operators stand out of the direct rear blade line, wear PPE, and rely on push sticks to guide stock."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Gullet",
+          "original": "Gullet",
+          "meaning": "The curved recessed valley between saw teeth that holds and clears sawdust out of the cut kerf."
+        },
+        {
+          "term": "Alternate top bevel",
+          "original": "Alternate top bevel (ATB)",
+          "meaning": "A tooth grind whose top edges slant left and right in turn to slice cross-grain fibres cleanly with minimal tear-out."
+        },
+        {
+          "term": "Hook angle",
+          "original": "Hook / rake angle",
+          "meaning": "The forward or backward tilt of a tooth face that controls how aggressively a blade pulls into timber."
+        },
+        {
+          "term": "Anti-kickback pawls",
+          "original": "Anti-kickback pawls",
+          "meaning": "Spring-loaded toothed metal fingers behind the blade that let timber feed forward yet dig in if it snaps backward."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Rip blades use fewer flat-top teeth with deep gullets for sawdust clearance; crosscut blades use finer bevel-ground teeth to shear fibres cleanly.",
+    "Combination blades balance occasional rip and crosscut tasks, while neutral or negative hook angles tame aggressive self-feeding on mitre saws.",
+    "Kickback occurs when pinched timber catches the rising rear teeth; riving knives, pawls, and guards work as a combined barrier.",
+    "Formal supervised training precedes stationary saw use; stop immediately for damaged cords, missing guards, scorched cuts, or warped nail-risk wood."
+  ],
+  "exercise": {
+    "title": "Observe blade types and explain kickback barriers",
+    "steps": [
+      "View the blade comparison photograph in this lesson or observe unplugged display blades on a hardware shop rack strictly by sight without touching sharp teeth.",
+      "Sketch three quick tooth profiles showing wide flat rip teeth, angled crosscut teeth, and grouped combination teeth, noting which grain direction suits each.",
+      "Write a short paragraph explaining how the rising rear teeth, riving knife, and anti-kickback pawls interact if a pinched board starts to close behind a saw kerf.",
+      "List three reasons you would pause a project and choose a trained carpenter or timber-yard panel-sizing service instead of a stationary power saw."
+    ],
+    "doneWhen": "You have sketched the three tooth families, explained kickback protection in your own words, and listed three clear stop-and-refer scenarios.",
+    "safety": [
+      "This exercise is strictly visual observation, sketching, and written explanation only.",
+      "Never touch saw teeth, reach near mounted blades, adjust guards, or energise any workshop machine during this exercise.",
+      "Ask a store or workshop attendant before approaching idle display equipment, and report any missing guard or damaged cord immediately."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a dedicated rip blade feature fewer teeth and deeper curved gullets than a crosscut blade?",
+      "options": [
+        "Deep gullets carry away long shavings, so the blade does not choke",
+        "Fewer teeth leave a smoother edge that needs little sanding",
+        "Deep gullets make the blade lighter, so it stops sooner after a cut",
+        "Deep gullets let the same blade cut much thicker boards in one pass"
+      ],
+      "answer": 0,
+      "explanation": "Ripping creates long stringy shavings along the grain; deep gullets prevent sawdust packing that causes heat, friction, and pinching."
+    },
+    {
+      "id": "q2",
+      "question": "Which tooth geometry is typically selected for a sliding compound mitre saw to reduce the risk of grabbing the board forward?",
+      "options": [
+        "A high positive hook angle that pulls the wood in quickly",
+        "A rip-blade shape with few teeth and deep curved gullets",
+        "A neutral or negative hook angle that gives a gentler bite",
+        "A flat-top shape on a thick plate that cuts a very wide kerf"
+      ],
+      "answer": 2,
+      "explanation": "Because a mitre saw enters from the front toward the fence, a neutral or negative hook angle stops teeth from climbing into and pulling the timber."
+    },
+    {
+      "id": "q3",
+      "question": "During kickback on a table saw, which part of the spinning blade actually launches the pinched workpiece back toward the operator?",
+      "options": [
+        "The front teeth, which press the board down onto the table",
+        "The flat sides of the blade, which push the board to the fence",
+        "The riving knife, which springs back against the closing kerf",
+        "The rising rear teeth catching the squeezed edge of the kerf"
+      ],
+      "answer": 3,
+      "explanation": "Rear teeth travel upward and forward toward the user; when internal wood stress closes the kerf onto those teeth, the board shoots backward rapidly."
+    },
+    {
+      "id": "q4",
+      "question": "How do spring-loaded anti-kickback pawls protect an operator while timber passes through a saw cut?",
+      "options": [
+        "They hold the board tight against the fence so it cannot drift",
+        "They let the board go forward, but dig in hard if it reverses",
+        "They keep the kerf open so that it cannot close on the blade",
+        "They switch the motor off as soon as the board moves backward"
+      ],
+      "answer": 1,
+      "explanation": "Pawls angle away from the operator so stock slides easily forward, while any sudden backward snap drives the points into the timber."
+    },
+    {
+      "id": "q5",
+      "question": "You inspect a workshop saw before a trained carpenter arrives and notice scorched kerf samples and a missing riving knife. What should happen next?",
+      "options": [
+        "Clean the blade, then make a few careful shallow cuts to test it",
+        "Use the saw, but feed the boards more slowly than usual",
+        "Keep the saw unplugged and flag both faults for proper service first",
+        "Fit a finer crosscut blade so it burns less without the knife"
+      ],
+      "answer": 2,
+      "explanation": "Scorch marks point to dullness, resin build-up, or misalignment, and a missing riving knife defeats primary kickback protection—never energise the machine."
+    }
+  ]
+}

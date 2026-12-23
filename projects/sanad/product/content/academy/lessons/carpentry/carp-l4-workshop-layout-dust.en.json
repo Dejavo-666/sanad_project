@@ -1,0 +1,232 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you practised workshop dust and PPE basics and studied how saw blade geometry, riving knives, and dust extraction protect operators around fine wood dust. You also learned about spontaneous-ignition hazards from oil-soaked rags.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "A cluttered, poorly zoned workshop creates hazards even when nobody touches a saw trigger. Wood dust turns slippery underfoot, ruins wet varnish films, harms lungs over years, and fuels rapid fires when paired with sparks or oily rags. Separating dusty machining, clean assembly, and ventilated finishing zones—while keeping emergency exits wide open—turns any small or large workspace into a calm, safer place to learn.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Separating dusty machining, clean assembly, and ventilated finishing zones",
+      "body": "Good workshop layout groups tasks by risk instead of squeezing every activity onto one bench. Keep stationary sawing and routing—the dustiest, loudest operations—nearest your active dust collector and solid power supply, with ample unobstructed infeed and outfeed clearance so long boards never bump walls or walkways. Keep cords overhead or taped flat clear of tripping lines.\n\nPlace clean assembly benches away from airborne chips so glue-ups, dry-fits, and delicate veneering stay flat and grit-free. Dedicate a separate well-ventilated finishing area—ideally isolated by clean curtains or separate rooms—away from sparks, hot motors, water heaters, and sawdust clouds. Even a compact home garage benefits from finishing at a different time after vacuuming dust thoroughly and airing the space completely."
+    },
+    {
+      "type": "text",
+      "heading": "Combustible dust buildup, flammable storage cabinets, and clear emergency egress",
+      "body": "Fine wood dust settles quietly on high beams, light fixtures, motor vents, and power strips—not just the floor. Thick airborne dust clouds can ignite explosively near electrical sparks, while packed dust layers smoulder unnoticed inside blocked motor housings. Vacuum fine dust regularly with a properly filtered shop extractor instead of blowing clouds back into the air with dry brooms or compressed air.\n\nStore oil stains, varnishes, shellac, mineral spirits, denatured alcohol, and spray aerosols inside a labelled, closed, approved metal flammable-storage cabinet away from heaters and sunlight. Keep oil-soaked rags inside a self-closing metal oily-waste can—or spread flat outdoors to dry—never piled near timber scraps. Finally, maintain at least one wide, unobstructed emergency egress path straight to an exit door, alongside a reachable fire extinguisher suited to wood, liquid, and electrical hazards checked regularly."
+    },
+    {
+      "type": "text",
+      "heading": "Lighting, ventilation, and knowing when professional electrical or fire reviews apply",
+      "body": "Bright shadow-free task lighting prevents eye fatigue and lets users read pencil marks, cracks, and blade guards effortlessly. Pair local source dust collection with general cross-ventilation whenever solvent vapours appear, while avoiding open gas flames or unshielded space heaters near finishing benches.\n\nAdding extra wall sockets, high-load dust extractor circuits, fixed sprinkler systems, or commercial spray booths requires licensed electricians and local fire-safety inspectors—never daisy-chain lightweight household extension cords across busy workshop floors."
+    },
+    {
+      "type": "warning",
+      "body": "Fine wood dust, solvent vapours, and oil-soaked rags combine into severe fire and explosion risks. Never smoke, weld, grind metal, or run unshielded heaters near finishing areas or sawdust piles. Never block exit doors, overload extension leads, or mix oily cloths with general waste—call licensed electricians or fire-safety professionals for fixed electrical and ventilation setups."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Separate dusty machining, clean glue-up benches, and ventilated finishing areas clearly.",
+        "With machines unplugged, vacuum fine dust off floors, motor vents, and ledges using a filtered extractor regularly.",
+        "Store solvents and finishes closed inside metal flammable cabinets and oily rags in safe metal cans.",
+        "Keep emergency exit paths, extinguishers, and electrical panels unobstructed at all times."
+      ],
+      "bad": [
+        "Brushing varnish right beside a running table saw or sparking metal grinder bench.",
+        "Sweeping thick clouds of fine fibreboard dust dry into the air with stiff brooms.",
+        "Stacking open mineral spirit tins and crumpled oil rags next to an electric space heater.",
+        "Piling long offcut timber stacks across the doorway leading out of the garage."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Safe layout and fire-prevention walkthrough checklist",
+      "items": [
+        "Trace three clear zones on a floor sketch: machining with extraction, clean assembly, and ventilated finishing.",
+        "Check every walkway and exit door remains wide open with zero leaning timber or trailing power cords.",
+        "Inspect solvent storage, oily-rag disposal cans, and dust accumulation around motor vents and power boards.",
+        "Confirm reachable fire extinguishers and note any overloaded extension cords for a licensed electrician."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Wide daylight photograph of a tidy small woodworking workshop divided cleanly into a bright assembly bench side and an organised wall-mounted dust-extraction hose and rack zone across clean concrete flooring with clear open aisle to a closed exit door, no people.",
+            "alt": "Organised woodworking workshop showing separate assembly, extraction, and clear exit aisle."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Three-zone workshop layout protecting lungs and emergency exits",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "mach",
+            "label": "Dusty zone + extraction",
+            "kind": "source"
+          },
+          {
+            "id": "assy",
+            "label": "Clean assembly bench",
+            "kind": "part"
+          },
+          {
+            "id": "fin",
+            "label": "Ventilated finishing area",
+            "kind": "control"
+          },
+          {
+            "id": "exit",
+            "label": "Clear fire egress door",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "mach",
+            "to": "assy",
+            "kind": "mechanical"
+          },
+          {
+            "from": "assy",
+            "to": "fin",
+            "kind": "mechanical"
+          },
+          {
+            "from": "fin",
+            "to": "exit",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "mach": "Keep sparks and solvent tins completely away from sawdust clouds.",
+          "exit": "Never lean offcuts across exit doors, extinguishers, or breaker panels."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Safe metal storage for flammable tins and oily workshop rags",
+      "picture": {
+        "brief": "Close daylight workshop corner view showing a closed yellow steel safety cabinet beside a small red foot-pedal metal oily-waste can resting neatly on bare concrete flooring clear of wood shavings and sockets, clean uncluttered wall behind.",
+        "alt": "Closed metal flammable-storage cabinet beside a self-closing metal oily-waste can."
+      },
+      "caption": "Keeping solvents inside a closed metal cabinet and rags in a self-closing metal can removes major fire triggers."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Combustible dust",
+          "original": "Combustible wood dust",
+          "meaning": "Fine airborne or settled wood particles able to ignite rapidly when thick dust meets electrical sparks, heat, or flames."
+        },
+        {
+          "term": "Flammable cabinet",
+          "original": "Flammable storage cabinet",
+          "meaning": "A closed steel cabinet designed to shield paints, oils, and solvents from fire heat and isolate leaks safely."
+        },
+        {
+          "term": "Oily-waste can",
+          "original": "Self-closing oily-waste can",
+          "meaning": "A ventilated raised-base metal bin with a self-closing lid that contains spontaneous-ignition heat safely."
+        },
+        {
+          "term": "Emergency egress",
+          "original": "Emergency egress route",
+          "meaning": "A permanently clear exit walkway straight to an outer door free of timber stacks, benches, or extension cords."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Separate dusty machining, clean assembly benches, and ventilated finishing zones by space—or by time and cleanup in small garages.",
+    "Vacuum fine dust off floors, beams, and motor vents regularly rather than blowing clouds airborne with brooms or compressed air.",
+    "Keep solvents closed inside metal flammable cabinets and dispose of oily cloths in self-closing metal cans or flat outdoors.",
+    "Preserve unobstructed exit doors, panels, and fire extinguishers, leaving fixed electrical or spray-booth upgrades to licensed trades."
+  ],
+  "exercise": {
+    "title": "Draw a zoned workshop safety and fire-prevention map",
+    "steps": [
+      "Sketch the floor outline of an ordinary small home garage or spare room workshop on paper, showing doors, windows, and electrical panel.",
+      "Divide the drawing into three zones: Dusty Work with Extraction, Clean Assembly Bench, and Ventilated Finishing Area (or scheduled timing note).",
+      "Mark exact locations for metal solvent storage, an oily-waste disposal bin, a reachable fire extinguisher, and a clear exit path.",
+      "List three everyday clutter or dust habits you would stop right away to lower fire and tripping risk."
+    ],
+    "doneWhen": "You have sketched a three-zone safety plan marking extraction, storage, exit clearance, and three risk-reduction actions.",
+    "safety": [
+      "Keep this layout planning exercise strictly on paper without moving heavy machinery or rewiring power strips.",
+      "Never store flammable tins near water heaters, gas appliances, or electrical breaker panels.",
+      "Consult a licensed electrician for any new workshop circuits, sockets, or fixed ventilation equipment."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is vacuuming fine wood dust with a filtered extractor safer than blowing it off benches with compressed air?",
+      "options": [
+        "Compressed air scratches the surface of the bench",
+        "Blowing fills the air with dust that can ignite",
+        "Compressed air makes the dust damp and sticky",
+        "Vacuuming means that no dust mask is ever needed"
+      ],
+      "answer": 1,
+      "explanation": "Blowing fine dust turns settled particles back into hazardous breathable clouds capable of igniting near sparks or heat."
+    },
+    {
+      "id": "q2",
+      "question": "Where should open tins of mineral spirits, oil stains, and shellac be stored once a workshop task ends?",
+      "options": [
+        "Left open on a shelf so that the vapour can escape",
+        "On a sunny window sill, where they will stay warm",
+        "Closed, in a steel cabinet for flammable liquids",
+        "Under the workbench, close to where they are used"
+      ],
+      "answer": 2,
+      "explanation": "Approved closed metal cabinets keep ignitable vapours contained and shielded from heat sources or accidental leaks."
+    },
+    {
+      "id": "q3",
+      "question": "What safe layout rule protects a clean home workshop even inside a compact single-car garage?",
+      "options": [
+        "Separate the zones by area, or by time and cleanup",
+        "Do the varnishing beside the saw to save walking",
+        "Run extension leads across the aisle to every bench",
+        "Stand long boards against the exit door when not in use"
+      ],
+      "answer": 0,
+      "explanation": "Separating dust, sparks, glue-ups, and solvent vapours by distinct zones—or scheduled cleanup between tasks—cuts fire and quality risks."
+    },
+    {
+      "id": "q4",
+      "question": "Which item must never be blocked by stored boards, clamps, or rolling tool carts inside a workshop?",
+      "options": [
+        "The shelf where clean cotton rags are kept",
+        "The window that lights the clean assembly bench",
+        "The rack where veneer sheets are stored flat",
+        "The emergency exit door, fire extinguisher, and panel"
+      ],
+      "answer": 3,
+      "explanation": "Unobstructed egress routes, reachable extinguishers, and accessible breaker panels save lives in emergencies."
+    },
+    {
+      "id": "q5",
+      "question": "How should you add permanent extra wall sockets or dedicated circuits for heavy workshop dust extractors?",
+      "options": [
+        "Link two household power strips under the bench",
+        "Hire a licensed electrician to install rated circuits",
+        "Run a thicker cable from the light switch yourself",
+        "Fix one long extension lead along the wall for good"
+      ],
+      "answer": 1,
+      "explanation": "Overloaded extension leads overheat and spark in dusty rooms; permanent wiring always requires a licensed electrician."
+    }
+  ]
+}

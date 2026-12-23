@@ -1,0 +1,203 @@
+{
+  "minutes": 17,
+  "recap": "In earlier lessons you learned the main parts of interior doors, frames, and trim and how solid timber moves seasonally across its width with indoor humidity shifts. You also learned to recognise structural elements that demand qualified professionals instead of casual alteration.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Staircases and guardrails are among the most heavily regulated parts of any building because a single uneven step, loose baluster, or wobbly handrail can cause a fatal fall. Every carpenter should know the proper names for stair components so inspections and conversations with builders stay crystal clear—while understanding firmly why structural stair framing and handrail geometry belong to licensed builders and engineers.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Naming stair treads, risers, stringers, nosings, newel posts, and rails",
+      "body": "Each part of a wooden staircase carries a distinct job. The tread is the horizontal board you step onto, while the vertical board beneath it closing the gap is the riser. Often the front edge of the tread projects slightly beyond the riser to form a rounded lip called the nosing, giving feet slightly more depth when climbing. Supporting both treads and risers from underneath or along the sides are angled structural beams called stringers.\n\nAlong the open edge stands the fall-protection barrier. Heavy anchor posts at the bottom, top, and landings are newel posts, tied firmly into floor structure. Running between those posts are closely spaced vertical spindles called balusters (or solid panels) topped by the continuous graspable handrail where a hand slides smoothly without hitting obstructions. Spotting the exact component lets you report creaks, loose spindles, or chipped edges accurately without guessing at fixes."
+    },
+    {
+      "type": "text",
+      "heading": "Why fall-protection geometry and structural stairs require licensed builders",
+      "body": "Human balance depends on subconscious rhythm: once a foot climbs two steps, the body expects every remaining step along the flight to match almost identically. Even a slight change in step height or tread depth trips walkers repeatedly—which is why building codes control riser-to-tread consistency, minimum headroom, continuous handrails, safe baluster spacing (preventing children's heads or limbs slipping through), and lateral load resistance on guards.\n\nAltering stringers, relocating stair openings, trimming nosings unevenly, rebuilding loose newel posts, or adding thick overlays onto one step without adjusting the rest disrupts both structural strength and safe geometry. Always involve a licensed builder, structural engineer, or code inspector for any framing repair, railing anchor failure, or stair modification. Check local building authorities whenever checking legal stair or guard requirements."
+    },
+    {
+      "type": "text",
+      "heading": "Early visual warning signs on home staircases and guardrails",
+      "body": "Homeowners can check stair safety calmly by looking and listening without dismantling anything. Warning signs include a handrail that flexes sideways when gripped firmly, a loose newel post shifting at its base, wide gaps where balusters wobble out of shoes, cracked or split stringers visible from underneath in a basement, cupped or slippery worn nosings, and loose carpet runners.\n\nTemporary creaking alone sometimes comes from seasonal wood movement between treads and risers—still worth having a carpenter assess calmly from underneath if accessible—whereas structural flex, movement in a guard, or splitting timber calls for restricted use and prompt professional repair. Keep stairways evenly lit, free of clutter, and wiped dry of dust or polish."
+    },
+    {
+      "type": "warning",
+      "body": "Loose guardrails, broken balusters, wobbly newel posts, and uneven treads create severe fall hazards. Never lean on an unstable railing, never add thick floor coverings over individual steps that alter riser rhythm, and never alter structural stringers yourself. Block safe access and call a licensed builder or structural engineer when any stair or railing feels unsafe."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Use accurate names—tread, riser, nosing, stringer, newel, baluster, and handrail—when reporting wear.",
+        "Keep stairs well lit, clutter-free, and free of slippery wax or loose rugs.",
+        "Treat flexing handrails, split stringers, or loose balusters as urgent professional repairs.",
+        "Follow local building code oversight through licensed builders for any stair or guard alteration."
+      ],
+      "bad": [
+        "Notching a supporting stringer casually to pass a pipe or tidy a storage cupboard underneath.",
+        "Covering treads unevenly with thick boards or mats that throw off step-to-step rhythm.",
+        "Gluing a snapped wooden baluster back into its rail without securing proper mechanical seating.",
+        "Ignoring sideways wobble in a landing newel post because the handrail still looks straight."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Safe ground-and-landing visual safety check of a staircase",
+      "items": [
+        "Observe overall lighting, slip hazards, and loose floor mats from the flat landing before ascending.",
+        "Check visually that every visible nosing sits intact, solid, and free of splits or peeling strips.",
+        "Look along balusters and newel bases for gaps, cracked trim, or missing fasteners from a safe stance.",
+        "Note any flexing rail, soft step bounce, or uneven transition to report promptly to a licensed builder."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium daylight interior view of a tidy domestic hardwood staircase seen from the side showing flat treads, vertical risers, rounded nosing edges, a sturdy bottom newel post, vertical balusters, and a smooth continuous handrail, clean pale wall beside it, no people.",
+            "alt": "Side view of a wooden staircase showing treads, risers, newel post, balusters, and handrail."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Core structural and fall-protection parts of a wooden stair",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "handrail", "label": "Continuous graspable handrail", "kind": "control" },
+          { "id": "baluster", "label": "Closely spaced balusters", "kind": "part" },
+          { "id": "newel", "label": "Anchored newel post", "kind": "control" },
+          { "id": "tread", "label": "Horizontal tread & rounded nosing", "kind": "part" },
+          { "id": "stringer", "label": "Inclined load-bearing stringer", "kind": "source" }
+        ],
+        "edges": [
+          { "from": "stringer", "to": "tread", "kind": "mechanical" },
+          { "from": "tread", "to": "newel", "kind": "mechanical" },
+          { "from": "newel", "to": "baluster", "kind": "mechanical" },
+          { "from": "baluster", "to": "handrail", "kind": "mechanical" }
+        ],
+        "notes": {
+          "stringer": "Carries stair loads; never notch or alter without an engineer.",
+          "newel": "Transfers sideways guardrail force into the floor framing."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Close view of a newel post anchored cleanly beside a stair stringer",
+      "picture": {
+        "brief": "Close three-quarter daylight view at the base of a wooden indoor staircase showing a heavy square newel post meeting the side stringer and first tread cleanly with neat vertical balusters and smooth rail above, quiet clean setting, no people.",
+        "alt": "Stair base newel post joined tightly beside the stringer and bottom tread."
+      },
+      "caption": "Newel posts anchor the whole guardrail system; any wobble at the base calls for a licensed builder."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Stringer",
+          "original": "Stair stringer",
+          "meaning": "The sloped structural beam running under or beside a stair flight that supports the treads and risers."
+        },
+        {
+          "term": "Nosing",
+          "original": "Tread nosing",
+          "meaning": "The rounded front edge of a stair tread overhanging slightly past the vertical riser below it."
+        },
+        {
+          "term": "Newel post",
+          "original": "Newel post",
+          "meaning": "The main sturdy vertical anchor post at stair ends or landings that carries handrail and guard loads."
+        },
+        {
+          "term": "Baluster",
+          "original": "Baluster / spindle",
+          "meaning": "One of the closely spaced vertical members filling the guard beneath a handrail to prevent falls."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Learn exact names—tread, riser, nosing, stringer, newel post, baluster, and handrail—to describe stair conditions clearly.",
+    "Consistent riser and tread rhythm prevents tripping; building codes regulate step geometry, spacing, and guard strength.",
+    "Seasonal squeaks differ from structural hazards like flexing rails, shifting newel posts, or cracked stringers.",
+    "Leave all stair framing, stringer, guard, and handrail repairs or modifications to licensed builders and structural engineers."
+  ],
+  "exercise": {
+    "title": "Identify stair parts and safety boundaries by sight only",
+    "steps": [
+      "Look at the staircase photograph in this lesson or observe an accessible domestic staircase from a flat safe landing strictly by sight.",
+      "Sketch a simple side profile and name seven parts: tread, riser, nosing, stringer, newel post, baluster, and handrail.",
+      "Note two visible safety conditions worth checking—even lighting, clear steps, and intact edges—without leaning over open drops.",
+      "Write two sentences explaining why uneven overlays or home stringer modifications require a licensed builder instead."
+    ],
+    "doneWhen": "You have sketched and named the seven stair parts and explained clearly why structural stair work stays with licensed professionals.",
+    "safety": [
+      "This exercise is strictly visual observation and sketching on paper from stable flat flooring.",
+      "Never lean over open railings, pry loose treads, shake wobbly guards forcefully, or modify any stair component.",
+      "If any real staircase shows loose rails, split wood, or cracked steps, warn household members and call a licensed builder."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which inclined structural beam carries the weight of treads and risers along a wooden staircase?",
+      "options": [
+        "The newel post standing at the foot of the flight",
+        "The stringer running beneath or beside the flight",
+        "The riser standing upright between two treads",
+        "The handrail fixed along the open side of the stairs"
+      ],
+      "answer": 1,
+      "explanation": "Stringers act as the primary sloped beams supporting the steps; notching or altering them weakens the entire flight."
+    },
+    {
+      "id": "q2",
+      "question": "Why do building codes insist that all risers and treads along one stair flight stay nearly identical?",
+      "options": [
+        "So that all the treads can be cut from one standard board",
+        "So that the balusters stay evenly spaced along the flight",
+        "To keep natural walking rhythm steady and prevent trips",
+        "So that the wood swells by the same amount at each step"
+      ],
+      "answer": 2,
+      "explanation": "Walkers subconsciously expect every step to match the first two; even a minor mismatch causes frequent stumbles and falls."
+    },
+    {
+      "id": "q3",
+      "question": "Which component serves as the heavy vertical anchor carrying handrail and guardrail loads into the floor framing?",
+      "options": [
+        "The balusters spaced closely together under the handrail",
+        "The nosing that sticks out along the front of each tread",
+        "The lowest riser, fixed upright behind the bottom step",
+        "The main newel post bolted at the ends or landings"
+      ],
+      "answer": 3,
+      "explanation": "Newel posts bear the main lateral pushing force applied to handrails and guards; a loose newel destabilises the barrier."
+    },
+    {
+      "id": "q4",
+      "question": "A homeowner wants to notch an exposed wooden stringer underneath a staircase to tuck away a water pipe. What is the correct guidance?",
+      "options": [
+        "Stop and consult a licensed builder or structural engineer",
+        "Cut only a shallow notch near the middle of the stringer",
+        "Cut the notch, then glue a plywood patch over the face",
+        "Drill a hole instead, since a hole does not weaken it"
+      ],
+      "answer": 0,
+      "explanation": "Removing timber from load-bearing stair stringers jeopardises the whole flight and requires structural engineering review."
+    },
+    {
+      "id": "q5",
+      "question": "How should you distinguish harmless seasonal creaking from an urgent stair safety problem?",
+      "options": [
+        "A staircase is safe as long as it makes no noise at all",
+        "Movement in rails, split stringers, or soft bounce require action",
+        "Any problem that comes and goes with the seasons is harmless",
+        "A loose handrail is only cosmetic if the steps feel solid"
+      ],
+      "answer": 1,
+      "explanation": "Seasonal rubbing makes light noise, whereas wobbly rails, loose posts, cracked beams, or spongy steps indicate serious fall risk."
+    }
+  ]
+}
