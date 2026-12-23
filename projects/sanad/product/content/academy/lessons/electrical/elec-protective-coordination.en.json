@@ -1,0 +1,261 @@
+{
+  "minutes": 17,
+  "recap": "Earlier you learned how overloads, short circuits, and earth faults differ and what to expect inside a modern distribution board upgrade. This lesson shows how miniature circuit breakers, residual current devices, RCBOs, and surge protection work together cleanly.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A single damp outdoor lamp should never leave the freezer, hallway stairs, and smoke alarms dark overnight. Nor should one nuisance trip tempt anyone to weaken protection. Good electrical panels coordinate four distinct devices—MCBs, RCDs, RCBOs, and surge protection—so only the faulty circuit drops out swiftly while the rest of the home stays safe and lit.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Grouped RCD layouts versus individual RCBO protection conceptually",
+      "body": "Inside modern panels, miniature circuit breakers (MCBs) guard each cable against overload and short circuit, while residual current devices (RCDs) monitor earth-leakage imbalances to prevent fatal shock. Designers arrange those two duties in two main ways.\n\nIn a grouped RCD layout (often called split-load), one shared RCD protects a bank of several separate MCB circuits—for example, kitchen sockets, living room outlets, and outdoor lights together. While cost-effective, a grouped layout suffers one clear inconvenience: if rain seeps into a single garden lamp, the shared RCD trips and switches off every healthy circuit inside that bank at once, potentially thawing a freezer while making fault finding harder. By contrast, an RCBO combines both jobs—overcurrent and earth-leakage protection—inside one compact device dedicated to a single circuit. When that same outdoor light develops a fault, only the outdoor RCBO trips while kitchen appliances, freezers, and indoor lights stay powered normally. Surge protection devices (SPDs) sit alongside them inside the board to divert brief high-voltage spikes from lightning or utility switching safely toward earth—protecting delicate appliances and smart controls without replacing breakers or RCDs."
+    },
+    {
+      "type": "diagram",
+      "heading": "Comparing grouped RCD banks with individual RCBO circuits",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "r-m",
+              "label": "Main switch + SPD",
+              "kind": "source"
+            },
+            {
+              "id": "r-o1",
+              "label": "RCBO: outdoor light trips",
+              "kind": "control"
+            },
+            {
+              "id": "r-o2",
+              "label": "RCBO: fridge stays ON",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "r-m",
+              "to": "r-o1",
+              "kind": "power"
+            },
+            {
+              "from": "r-m",
+              "to": "r-o2",
+              "kind": "power"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "w-m",
+              "label": "Grouped RCD trips off",
+              "kind": "source"
+            },
+            {
+              "id": "w-o1",
+              "label": "Garden lamp fault",
+              "kind": "sensor"
+            },
+            {
+              "id": "w-o2",
+              "label": "Healthy freezer goes dark",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "w-m",
+              "to": "w-o1",
+              "kind": "power"
+            },
+            {
+              "from": "w-m",
+              "to": "w-o2",
+              "kind": "power"
+            }
+          ]
+        },
+        "reason": "Individual RCBOs isolate earth faults strictly to the affected circuit, minimising whole-home outage disruption and speeding diagnosis.",
+        "notes": {
+          "r-m": "SPD diverts brief voltage surges to earth while breakers guard current.",
+          "w-o2": "Even grouped split-load boards should separate lighting from sockets."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Never bypass an RCD, swap an RCBO for a plain breaker, or raise sensitivity thresholds to stop nuisance trips. Nuisance tripping reveals real cumulative leakage, moisture, or poor coordination—and silencing protection turns hidden faults into lethal shock or fire risks."
+    },
+    {
+      "type": "text",
+      "heading": "Selectivity and solving nuisance trips through sound design",
+      "body": "Selectivity (also called discrimination) means arranging protective devices along a chain—say a main building board feeding a garage or garden sub-panel—so a fault on one garage socket trips only the garage breaker nearest the fault, leaving the main house board firmly on. When an upstream main device trips at the same instant as—or before—a small downstream breaker, selectivity failed, creating confusing wide blackouts.\n\nModern electronics add another nuance called cumulative leakage: computers, LED drivers, inverters, and washing-machine filters each pass tiny harmless background leakage currents to earth. Grouping too many appliances onto one shared RCD lets those small currents add up right near the trip point, so one extra fridge click triggers nuisance tripping. Solving nuisance trips never means removing or weakening earth-leakage protection. Instead, licensed electricians fix the root cause: tracking down damp outdoor fixtures, spreading high-leakage circuits across individual RCBOs, selecting appropriate RCD waveform types for modern inverters and EV chargers as codes require, and maintaining proper SPD surge coordination. That delivers calm reliability without lowering safety for a single person."
+    },
+    {
+      "type": "order",
+      "heading": "Questions to confirm protective coordination when reviewing a panel quote",
+      "items": [
+        "Ask whether the design uses grouped RCD banks or individual RCBOs—and confirm essential lighting, freezers, and smoke alarms never all go dark together.",
+        "Check whether outdoor sockets, wet rooms, solar inverters, or EV chargers need dedicated RCBO or specialised earth-leakage types under local code.",
+        "Confirm whether a surge protection device (SPD) and visible status indicator sit inside the panel plan to guard electronics from grid spikes.",
+        "Ask how upstream main boards and any garden or workshop sub-boards coordinate selectivity so local faults trip locally first."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close eye-level view of the tidy front row of switches inside an open outer white distribution panel door showing identical slim modern white breakers neatly aligned side by side beside a coloured status module, inner cover sealed, crisp daylight.",
+            "alt": "Neat row of modern aligned breakers and protective devices behind a closed inner cover."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a clean dry workshop shelf holding a compact unmarked white panel-mount surge protection module beside a tiny clear green status window indicator, calm natural indoor light, no wires attached or writing visible.",
+            "alt": "Panel-mount surge protection module showing a clear green healthy status window."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Use individual RCBOs or thoughtfully split lighting and socket banks so one fault never darkens everything.",
+        "Resolve nuisance tripping through proper circuit splitting, moisture repair, and matched RCD waveform types.",
+        "Include surge protection devices inside upgraded boards to handle brief grid and lightning spikes.",
+        "Plan selectivity between main boards and outbuilding sub-panels with a licensed designer."
+      ],
+      "bad": [
+        "Putting outdoor lamps, indoor sockets, fridges, and stair lighting behind one single shared RCD.",
+        "Swapping a tripping RCD for a plain non-RCD breaker simply to keep appliances running quietly.",
+        "Assuming a plug-in socket surge strip provides the same coordinated protection as panel SPDs.",
+        "Letting a main house breaker trip every time one small workshop socket experiences a fault."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Outdoor sub-panels benefit from coordinated local protection",
+      "picture": {
+        "brief": "Medium view of a dry neat residential garage corner showing a small closed grey wall sub-panel mounted cleanly beside a blank yellow conduit running along painted masonry, natural side light, completely unobstructed floor below.",
+        "alt": "Closed sub-panel mounted neatly on a dry garage wall with clear floor space."
+      },
+      "caption": "Proper selectivity keeps a local garage fault confined to the sub-panel instead of cutting power inside the main home."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Selectivity",
+          "original": "Discrimination / selectivity",
+          "meaning": "Coordinating upstream and downstream devices so only the protective switch nearest a fault trips off."
+        },
+        {
+          "term": "RCBO",
+          "original": "Combined MCB and RCD",
+          "meaning": "One compact protective unit guarding a single circuit against overload, short circuit, and earth leakage."
+        },
+        {
+          "term": "Surge protection device",
+          "original": "Panel SPD",
+          "meaning": "A protective module inside the board diverting brief voltage spikes from switching or lightning safely to earth."
+        },
+        {
+          "term": "Cumulative leakage",
+          "original": "Standing background leakage",
+          "meaning": "Tiny harmless earth currents from many electronic appliances adding up on one shared RCD until nuisance trips occur."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Grouped RCDs lower upfront cost yet shut down several healthy rooms when one circuit leaks; individual RCBOs isolate only the fault.",
+    "Surge protection devices guard equipment from brief voltage spikes without replacing MCBs or earth-leakage protection.",
+    "Selectivity keeps local garage or workshop faults from cutting power to the upstream main distribution board.",
+    "Cure nuisance trips with moisture checks, circuit splitting, and correct device types—never by removing safety protection."
+  ],
+  "exercise": {
+    "title": "Evaluating trip impact across your existing panel layout",
+    "steps": [
+      "Read the existing printed circuit legend inside the outer door of your closed distribution panel by sight only.",
+      "Note on paper whether one single grouped RCD appears to protect both indoor essentials (fridge, stairs, sockets) and outdoor lights.",
+      "Write down two benefits of switching future upgrades to individual RCBOs plus one role served by a panel surge protection device.",
+      "List two questions for a licensed electrician covering selectivity to any outbuilding sub-board and RCD compatibility for modern appliances."
+    ],
+    "doneWhen": "Your notes map shared versus isolated circuits, state RCBO and SPD roles clearly, and record two coordination questions.",
+    "safety": [
+      "Read only outer printed door legends with the inner cover firmly shut and untouched.",
+      "Never touch or press switching devices to investigate grouping during this reading exercise.",
+      "Refer every nuisance trip, RCD upgrade, and selectivity study strictly to a licensed electrician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What key operational advantage do individual RCBOs hold over a single shared RCD protecting six household circuits?",
+      "options": [
+        "One circuit fault trips only its own switch while healthy rooms stay powered",
+        "RCBOs wait until a damp fitting has dried before they cut the supply",
+        "RCBOs protect against shock, while a shared RCD protects only the cables",
+        "RCBOs work without protective earthing, so the earth rod can be left out"
+      ],
+      "answer": 0,
+      "explanation": "Giving each circuit its own RCBO confines earth-leakage outages strictly to the affected circuit and speeds fault tracing."
+    },
+    {
+      "id": "q2",
+      "question": "What does 'selectivity' describe when a house main board feeds a separate garage or workshop sub-panel?",
+      "options": [
+        "Allowing owners to choose which rooms skip residual current protection",
+        "Fitting breakers of the same size everywhere, so that they all trip together",
+        "Ensuring only the local device nearest a fault trips before upstream boards",
+        "Making the main board trip first, so that the garage is cut off sooner"
+      ],
+      "answer": 2,
+      "explanation": "Good selectivity prevents a small fault inside a garage socket from blacking out the entire main residence."
+    },
+    {
+      "id": "q3",
+      "question": "Why can many healthy computers, inverters, and LED drivers sharing one RCD trigger occasional nuisance tripping?",
+      "options": [
+        "Together they use too much power, which overloads the shared RCD",
+        "At least one of them must be faulty, as healthy devices never leak",
+        "They raise the voltage, which the RCD mistakes for a short circuit",
+        "Tiny normal background leaks add together near the shared RCD trip point"
+      ],
+      "answer": 3,
+      "explanation": "Cumulative standing leakage across too many electronic loads pushes a single shared RCD close to tripping."
+    },
+    {
+      "id": "q4",
+      "question": "What is the proper engineering response when cumulative leakage causes nuisance tripping on a shared RCD?",
+      "options": [
+        "Swap the shared RCD for a plain breaker lacking earth-leakage sensing",
+        "Fix damp faults and split loads across RCBOs or properly matched RCDs",
+        "Fit a less sensitive RCD so that the same circuits can stay together",
+        "Unplug the panel surge protection device so background current drops"
+      ],
+      "answer": 1,
+      "explanation": "Nuisance trips are resolved by removing leaks, separating circuits onto RCBOs, and matching device types—never cutting safety."
+    },
+    {
+      "id": "q5",
+      "question": "What specific job does a panel-mounted surge protection device (SPD) perform inside a modern distribution board?",
+      "options": [
+        "It replaces miniature circuit breakers during slow thermal kitchen overloads",
+        "It compares live and neutral current continuously against bathroom shocks",
+        "It diverts brief lightning or grid voltage spikes safely down toward earth",
+        "It keeps home freezers running automatically during prolonged grid blackouts"
+      ],
+      "answer": 2,
+      "explanation": "SPDs clamp transient high-voltage spikes safely to earth; they complement rather than replace overcurrent or RCD protection."
+    }
+  ]
+}

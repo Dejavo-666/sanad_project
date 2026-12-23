@@ -1,0 +1,260 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned how to pick replacement lamps safely with the fixture off and cooled while matching base style and rating limits. You also learned why flipping a wall light switch never proves that fixed wiring behind the plate or ceiling rose is dead.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Hallway lights that operate from two doorways, bedrooms with matching bedside switches, and modern dimmers all look simple from the outside. Inside the wall, however, each style routes live feeds, traveller wires, and return paths very differently. Understanding those concepts lets you recognise normal behaviour, avoid buying mismatched LED lamps or smart switches, and plan room controls clearly before hiring a licensed electrician.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "One-way and two-way switching explained conceptually",
+      "body": "A one-way switch is the simplest household light control: a single doorway operates one lamp or group of lamps. Conceptually it acts like a simple drawbridge on the switched-live conductor. Flip the rocker one way and the bridge closes so current flows to the lamp; flip it the other way and the bridge opens, breaking that path.\n\nA two-way switching pair—common at the top and bottom of a stairwell or both ends of a long hallway—works differently. Each switch does not simply turn the path on or off; instead, each acts like a track changer moving the connection between two linking conductors called strappers or travellers running inside the wall between both switch boxes. When both switches select the same traveller wire, the circuit completes and the light glows. Flipping either switch shifts its internal tongue onto the opposite traveller, breaking the path immediately—until someone flips either switch again, which restores a matching path. That explains why there is no permanent up-is-off position on two-way hallway plates: the lamp depends on whether both switches agree, not on which way one rocker leans. Larger rooms with three or more control points add an intermediate switch in between that crosses or passes the two travellers straight through."
+    },
+    {
+      "type": "diagram",
+      "heading": "Two-way switching path using two travellers",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "feed",
+            "label": "Permanent live feed",
+            "kind": "source"
+          },
+          {
+            "id": "sw1",
+            "label": "First two-way switch",
+            "kind": "control"
+          },
+          {
+            "id": "tr1",
+            "label": "Traveller wire one",
+            "kind": "part"
+          },
+          {
+            "id": "tr2",
+            "label": "Traveller wire two",
+            "kind": "part"
+          },
+          {
+            "id": "sw2",
+            "label": "Second two-way switch",
+            "kind": "control"
+          },
+          {
+            "id": "lamp",
+            "label": "Stairwell light fixture",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "feed",
+            "to": "sw1",
+            "kind": "power"
+          },
+          {
+            "from": "sw1",
+            "to": "tr1",
+            "kind": "power"
+          },
+          {
+            "from": "sw1",
+            "to": "tr2",
+            "kind": "power"
+          },
+          {
+            "from": "tr1",
+            "to": "sw2",
+            "kind": "power"
+          },
+          {
+            "from": "tr2",
+            "to": "sw2",
+            "kind": "power"
+          },
+          {
+            "from": "sw2",
+            "to": "lamp",
+            "kind": "power"
+          }
+        ],
+        "notes": {
+          "sw1": "Both switches always link one traveller at a time.",
+          "tr1": "When both switches pick the same traveller, the lamp glows.",
+          "tr2": "Flipping either switch moves to the opposite traveller and breaks or completes the loop."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Two-way and multi-way switch boxes contain permanent live conductors and linked travellers fed from the panel. Never pry off a switch plate to inspect colours, swap a rocker, or add a dimmer yourself. Fixed switching changes require isolation, prove-test-prove verification, and a licensed electrician."
+    },
+    {
+      "type": "text",
+      "heading": "Dimmer switches, LED loads, and smart-switch compatibility",
+      "body": "Traditional filament bulbs behaved like simple heaters that accepted older rotary dimmers effortlessly. LED lamps behave very differently because each bulb contains a tiny electronic driver board converting supply power to match the LED chips inside. That driver expects clean switching waveforms and a minimum load stated on the dimmer rating sheet.\n\nIf you place a non-dimmable LED lamp on a dimmer circuit, or pair a dimmable LED with an older dimmer built for heavy filament loads, symptoms appear quickly: strobing flicker, audible buzzing from the wall plate or bulb, sudden dropout near the bottom of the dial, or faint ghostly glowing when switched off. Modern trailing-edge dimmers rated specifically for LED loads control current smoothly and stay silent when paired with matching dimmable LED bulbs within the dimmer's minimum and maximum rating published by the manufacturer. Smart wall controls add another consideration: many connected dimmers and timers draw a tiny standby power continuously. Depending on the model, they either need a neutral wire brought to the switch box or a compatible minimum load and bypass module installed by a licensed electrician. Checking bulb packaging and dimmer data sheets before asking an electrician to quote prevents wasted hardware and repeat visits."
+    },
+    {
+      "type": "order",
+      "heading": "Checking lighting control needs before asking for an installation quote",
+      "items": [
+        "Walk every room or hallway and note how many doors should control each ceiling or wall light group (one-way, two-way, or three or more points).",
+        "Identify which light groups genuinely benefit from dimming, and list the lamp style, base type, and dimmable marking shown on the bulb packaging.",
+        "Check whether any existing control causes flicker, buzz, or poor low-end range so you can ask the electrician to review dimmer compatibility.",
+        "Tell the electrician upfront if you plan smart switches or sensors so they check whether existing switch boxes provide neutral conductors and sufficient physical depth."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium view of an ordinary dry home hallway showing a doorway wall switch plate at one end and a matching wall switch plate at the far stair landing, ceiling pendant overhead, calm natural daylight, intact unmarked white switches.",
+            "alt": "Hallway showing matching wall switches at both ends controlling one overhead light."
+          }
+        },
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a clean wooden table holding a switched-off white LED lamp bulb beside a simple smooth white rotary wall dimmer plate in plain daylight, unmarked housings, dry indoor setting, no exposed rear wiring.",
+            "alt": "LED bulb resting beside a plain rotary wall dimmer plate on a wooden table."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Expect two-way hallway switch rockers to change direction depending on which end toggled last.",
+        "Pair explicitly dimmable LED bulbs with a dimmer designed for LED driver loads within the published load range.",
+        "Verify whether smart controls require a neutral conductor inside the box before purchasing hardware.",
+        "Hire a licensed electrician to alter switching circuits or fit dimmers safely."
+      ],
+      "bad": [
+        "Reporting a healthy hallway switch as faulty simply because both switches point downward while the lamp stays on.",
+        "Putting ordinary non-dimmable LED bulbs onto an old rotary dimmer dial and assuming flicker fades over time.",
+        "Ordering online smart switches without checking box depth, neutral availability, or manual override options.",
+        "Mixing dimmable and non-dimmable bulbs inside one chandelier controlled by a single dimmer."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Matched dimming groups keep illumination steady and quiet",
+      "picture": {
+        "brief": "Eye-level view of a calm living room ceiling with a row of recessed downlights glowing evenly at a soft warm level, clean smooth plaster ceiling, plain wall dimmer visible on the side wall in soft afternoon light, no people.",
+        "alt": "Evenly dimmed recessed ceiling lights across a smooth living room ceiling."
+      },
+      "caption": "Uniform brightness without flicker comes from pairing matching dimmable LED fixtures with the right dimmer technology."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Traveller conductors",
+          "original": "Strappers / travellers",
+          "meaning": "The pair of linking wires running between two-way switches so either switch can flip the light's state."
+        },
+        {
+          "term": "Intermediate switch",
+          "original": "Intermediate switch",
+          "meaning": "A third control placed between two-way switches that crosses or passes travellers so three or more doors control one light."
+        },
+        {
+          "term": "Trailing-edge dimmer",
+          "original": "Trailing-edge dimmer",
+          "meaning": "A modern electronic dimmer suited to most dimmable LED drivers for smoother, quieter control than older filament dimmers."
+        },
+        {
+          "term": "Minimum load",
+          "original": "Minimum dimmer load",
+          "meaning": "The lowest total lamp demand a dimmer needs to regulate cleanly without flicker, buzzing, or ghost glow."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "One-way switches simply break one feed; two-way pairs route live between two traveller conductors so either end flips the lamp.",
+    "With two-way switching, rocker direction varies naturally depending on whether both switches select the same traveller.",
+    "LED bulbs use electronic drivers that need compatible dimmable markings and matching dimmers rated for the group's total load.",
+    "Always confirm box depth, neutral availability, and licensed installation before buying smart wall switches or dimmers."
+  ],
+  "exercise": {
+    "title": "Sketching a hallway switching plan on paper",
+    "steps": [
+      "Observe a stairwell, hallway, or living room doorway from a dry standing spot without disturbing any switch plate.",
+      "Draw a simple block sketch showing the permanent feed, each doorway switch box, the two linking travellers for any two-way pair, and the ceiling light fixture.",
+      "Mark one switch position where both tongues select the same traveller (lamp on) and one flipped position where they select opposite travellers (lamp off).",
+      "Add a short note listing whether the fixtures use LED lamps and what questions you would ask an electrician before choosing a dimmer or smart switch."
+    ],
+    "doneWhen": "Your sketch correctly traces a two-way lighting path and lists dimmer compatibility questions for a licensed electrician.",
+    "safety": [
+      "Observe switch fronts only; leave all wall plates firmly secured and untouched.",
+      "Never judge dead conductors by switch position in a hallway or stairwell.",
+      "Leave all switching alterations, dimmer fitting, and lamp-box inspection to licensed electricians."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a healthy two-way stairwell switch sometimes show the lamp turned on while the bottom rocker points downward?",
+      "options": [
+        "The bottom switch was fitted upside down, so its on and off are reversed",
+        "Whether the lamp lights depends on both switches choosing the same traveller wire",
+        "On stairs, down always means on, while in rooms down always means off",
+        "The upper switch is the main one, and the lower switch only dims the lamp"
+      ],
+      "answer": 1,
+      "explanation": "Two-way switching depends on agreement between two switches selecting the same traveller, not on a fixed up-or-down position."
+    },
+    {
+      "id": "q2",
+      "question": "Which extra control allows three or more doorways along a corridor to switch the same ceiling light group independently?",
+      "options": [
+        "A trailing-edge dimmer wired beside the doorway closest to the panel",
+        "A shared residual current device linking the corridor lighting breakers",
+        "A spare neutral bridge linking both traveller conductors at the lamp",
+        "An intermediate switch seated between the pair of two-way end switches"
+      ],
+      "answer": 3,
+      "explanation": "Intermediate switches sit between two-way switches and cross or pass the two traveller wires straight through."
+    },
+    {
+      "id": "q3",
+      "question": "What most often causes audible buzzing and flickering when LED lamps are controlled by an older rotary dimmer?",
+      "options": [
+        "The dimmer cannot match the electronic LED driver and low total demand",
+        "LED bulbs burn hotter inside ceiling roses than older filament glass lamps",
+        "Two-way traveller cables block dimming signals across long hallways",
+        "LED lamps need more power than the old bulbs, so the dimmer is overloaded"
+      ],
+      "answer": 0,
+      "explanation": "Older filament dimmers need heavier resistive loads and different waveforms than electronic LED drivers provide."
+    },
+    {
+      "id": "q4",
+      "question": "Why is it unwise to mix dimmable and non-dimmable LED bulbs in one chandelier connected to a dimmer?",
+      "options": [
+        "Ordinary bulbs stay at full brightness, so uneven light is the only problem",
+        "The mixed bulbs use more power than the chandelier's cable can carry",
+        "Non-dimmable drivers can flicker, overheat, fail early, or destabilise the dimmer",
+        "The dimmable bulbs lose their dimming for good after the first evening"
+      ],
+      "answer": 2,
+      "explanation": "Every lamp on a dimmed channel must share compatible dimming design; non-dimmable drivers distort load and can fail or flicker."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you verify smart-switch requirements with a licensed electrician before ordering hardware?",
+      "options": [
+        "Many smart switches require a neutral wire and enough depth inside the switch box",
+        "Smart switches need a larger breaker in the panel before they can work",
+        "Smart wall switches cannot operate any ceiling lights that use standard earth wires",
+        "Smart switches work only with lamps made by the same brand as the switch"
+      ],
+      "answer": 0,
+      "explanation": "Connected switches often draw continuous standby power and house bulkier electronics requiring neutral conductors and box depth."
+    }
+  ]
+}

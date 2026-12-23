@@ -1,0 +1,261 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned how the breaker panel isolates home circuits from the outside and why utility approvals and licensing govern all fixed supply connections. Those rules become lifesaving whenever backup generators enter a property during grid outages.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "During long winter storms or grid outages, people understandably look for a quick way to power fridges and lights using a portable generator. Unfortunately, two improvised shortcuts kill families and utility crews every year: feeding power backwards through a wall socket using a double-ended plug cord, and running exhaust-producing engines near doors, windows, or garages. This lesson explains backfeed danger, approved transfer switches, and safe outdoor placement.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why backfeeding a wall socket endangers line workers and wiring",
+      "body": "Backfeeding happens when someone connects a running portable generator straight into a household wall socket using a homemade male-to-male cord (often called a suicide lead). Not only does that exposed plug carry lethal voltage on bare metal prongs before insertion, it also sends electricity flowing backwards from the socket through the breaker panel and straight out along the service wire onto the street.\n\nAt the street pole transformer—which normally steps high utility voltage down to domestic level—that reverse current runs backwards through the coils and steps right back up to lethal overhead distribution voltage. Utility workers repairing a fallen line miles away, trusting the street feeder was dead, can be electrocuted without warning. Inside your own home, backfeeding bypasses intended circuit protection, overloads light socket cables never designed to carry whole-house demand, and can ignite a fire or destroy the generator the instant utility power snaps back out of phase. Relying on memory alone to switch off the main breaker before plugging in is never safe because human error is inevitable during stressful dark outages."
+    },
+    {
+      "type": "diagram",
+      "heading": "Why backfeed kills versus how a transfer switch isolates sources",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "g-ok",
+              "label": "Outdoor generator inlet",
+              "kind": "source"
+            },
+            {
+              "id": "ts-ok",
+              "label": "Interlocked transfer switch",
+              "kind": "control"
+            },
+            {
+              "id": "bd-ok",
+              "label": "Selected home circuits",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "g-ok",
+              "to": "ts-ok",
+              "kind": "power"
+            },
+            {
+              "from": "ts-ok",
+              "to": "bd-ok",
+              "kind": "power"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "g-bad",
+              "label": "Male-to-male wall cord",
+              "kind": "source"
+            },
+            {
+              "id": "bd-bad",
+              "label": "Unisolated breaker panel",
+              "kind": "part"
+            },
+            {
+              "id": "st-bad",
+              "label": "Street lines energised",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "g-bad",
+              "to": "bd-bad",
+              "kind": "power"
+            },
+            {
+              "from": "bd-bad",
+              "to": "st-bad",
+              "kind": "power"
+            }
+          ]
+        },
+        "reason": "A proper mechanical transfer switch physically prevents utility and generator power from ever meeting or feeding street lines backwards.",
+        "notes": {
+          "ts-ok": "Connects home circuits to utility OR generator—never both together.",
+          "st-bad": "Street transformers step backfed voltage back up to lethal overhead levels."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Never build or use a double-ended male plug cord, never run a fuel generator indoors, inside a garage, balcony, or cellar, and never refuel a hot engine. Backfeeding can electrocute line workers and carbon monoxide gas is invisible, odourless, and fatal within minutes."
+    },
+    {
+      "type": "text",
+      "heading": "Approved transfer switches and safe outdoor placement against carbon monoxide",
+      "body": "The only safe way to connect a backup generator to household circuits is an approved mechanical transfer switch (or certified panel interlock) installed by a licensed electrician alongside a dedicated outdoor weatherproof inlet box. A transfer switch breaks the incoming utility connection completely before linking selected backup circuits to the generator—making simultaneous connection physically impossible even if someone panics in the dark. Always follow the manufacturer's manual and national code regarding generator earthing, residual current protection, and utility notification.\n\nPlacement outside is just as critical as electrical isolation. Portable petrol or diesel generators produce deadly carbon monoxide exhaust gas that spreads invisibly through open windows, stairwells, garage doors, vents, and even brick walls with gaps. Stand generators strictly outdoors on a dry, firm, level surface far clear of doors, windows, eaves, and air-conditioning intakes, with exhaust directed away from every building entrance. Shield running generators from rain using open-sided weather covers recommended by the manual—never sealed sheds or tents—and fit working battery-powered carbon monoxide alarms inside sleeping areas. When using extension leads temporarily without a transfer switch, keep heavy outdoor-rated leads dry, uncoiled, and clear of walkways, feeding only essential plug-in items directly."
+    },
+    {
+      "type": "order",
+      "heading": "Safe readiness checklist before a backup generator is ever needed",
+      "items": [
+        "Decide whether you only need a few portable appliances fed directly by outdoor-rated extension leads or selected fixed circuits powered via a licensed transfer switch.",
+        "Mark one firm, level, well-ventilated outdoor generator spot well clear of doors, windows, air intakes, and flammable storage.",
+        "Confirm working carbon monoxide alarms inside the home and read the generator's manual covering weather shelter, oil checks, and cool-down refuelling.",
+        "Ask a licensed electrician to verify any fixed inlet, mechanical interlock, earthing arrangement, and residual current protection before the next storm season."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Wide daylight exterior view of an ordinary stone courtyard showing a small yellow portable backup generator sitting outdoors on dry level concrete paving well away from the house wall, closed windows, and doorway, clear open sky above, no people.",
+            "alt": "Portable backup generator parked outdoors on dry paving far from house openings."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close exterior wall view beside a dry utility doorway showing a neat closed grey weatherproof mechanical changeover transfer switch box and adjacent covered round generator inlet socket, crisp natural daylight, intact unmarked covers.",
+            "alt": "Closed weatherproof transfer switch and generator inlet box mounted on an exterior wall."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Power fixed home circuits solely through a licensed mechanical transfer switch and proper exterior inlet.",
+        "Place running generators strictly outdoors far from windows, doors, balconies, and vents.",
+        "Wait for engines to switch off and cool before refuelling, and keep CO alarms working indoors.",
+        "Unplug or isolate sensitive electronics cleanly before switching between backup power and utility supply."
+      ],
+      "bad": [
+        "Connecting a generator into a wall socket with a double-ended male plug cord during an outage.",
+        "Running a generator inside an open-door garage, basement, porch, or stairwell during heavy rain.",
+        "Relying on remembering to flip the main breaker off instead of using a mechanical transfer switch.",
+        "Coiling a heavy loaded generator cord tightly beneath a damp mat right beside a puddle."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Keep outdoor generator leads weatherproof and fully uncoiled",
+      "picture": {
+        "brief": "Medium view of a dry shaded stone patio showing an intact thick orange outdoor extension cable running straight along the outer wall away from a closed garden doorway without kinks or coils, calm daylight, ordinary home.",
+        "alt": "Heavy outdoor-rated power lead laid flat and straight across a dry stone patio."
+      },
+      "caption": "Uncoiled heavy outdoor leads prevent overheating and keep temporary plug-in setups dry and clear of foot traffic."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Backfeeding",
+          "original": "Reverse grid backfeed",
+          "meaning": "Electricity pushed backwards from a generator into household panels and street lines, endangering utility crews and equipment."
+        },
+        {
+          "term": "Transfer switch",
+          "original": "Mechanical changeover switch",
+          "meaning": "An approved switch isolating utility power completely before connecting selected building circuits to a backup generator."
+        },
+        {
+          "term": "Carbon monoxide",
+          "original": "Carbon monoxide (CO) gas",
+          "meaning": "An invisible, odourless, deadly exhaust gas released by fuel generators that accumulates rapidly indoors or near openings."
+        },
+        {
+          "term": "Interlock",
+          "original": "Panel mechanical interlock",
+          "meaning": "A rigid physical bracket ensuring utility and generator breaker handles can never stay switched on simultaneously."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Backfeeding through a wall socket energises street transformers backwards and risks electrocuting utility crews and burning home wiring.",
+    "Never use a male-to-male cord; only a licensed mechanical transfer switch or interlock may feed fixed household circuits.",
+    "Fuel generators release deadly carbon monoxide—run strictly outdoors far from windows, doors, balconies, and vents.",
+    "Allow engines to cool before refuelling, maintain indoor CO alarms, and follow the manual's weather-shelter guidance."
+  ],
+  "exercise": {
+    "title": "Planning a safe household backup-power sheet",
+    "steps": [
+      "Draw a simple top-down sketch of your home exterior on blank paper showing doors, windows, balconies, air-conditioning intakes, and uncovered paving.",
+      "Mark one clearly ventilated outdoor spot far from every opening where a portable generator could sit safely during an outage—note why garages and stairwells fail.",
+      "List three essential plug-in items (such as a fridge or phone chargers) versus any fixed circuits that would justify asking a licensed electrician about a transfer switch.",
+      "Write two household rules on the sheet: zero double-ended plug cords ever, and working carbon monoxide alarms inside sleeping areas."
+    ],
+    "doneWhen": "Your sketch flags a safe outdoor generator spot, separates essential plug-in loads from transfer-switch circuits, and states both safety rules.",
+    "safety": [
+      "Plan solely on paper using ordinary outdoor sightlines—never touch supply inlets, cords, or fuel cans during this exercise.",
+      "If anyone ever feels dizzy, sick, or sleepy near a running generator, step into fresh air immediately and seek emergency medical help.",
+      "Leave all transfer switches, interlocks, and earthing provisions exclusively to licensed electricians."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does feeding a portable generator into a home wall socket endanger utility line workers miles down the street?",
+      "options": [
+        "Transformers step reverse current back up to lethal overhead line voltage",
+        "Generator voltage runs along the line unchanged and is higher than the grid's",
+        "The generator adds its current to a grid supply that is still flowing there",
+        "The home breaker trips and sends one strong pulse of current to the street"
+      ],
+      "answer": 0,
+      "explanation": "Utility transformers work both ways: domestic power fed backwards turns into lethal high voltage on supposedly dead street lines."
+    },
+    {
+      "id": "q2",
+      "question": "Why is relying on human memory to flip the main breaker off before plugging in a generator never an acceptable substitute for a transfer switch?",
+      "options": [
+        "A main breaker that is off still lets some of the generator's current through",
+        "Switching off the main breaker also disconnects the home's protective earth",
+        "Stressful outages make errors likely, whereas interlocks physically block overlap",
+        "The main breaker opens too slowly once a generator is already running"
+      ],
+      "answer": 2,
+      "explanation": "A mechanical transfer switch or interlock makes utility-and-generator overlap physically impossible regardless of human panic."
+    },
+    {
+      "id": "q3",
+      "question": "What immediate physical hazard makes even an open-door garage or semi-enclosed balcony dangerous for running a fuel generator?",
+      "options": [
+        "The engine gets too little cooling air, and overheating is the main danger",
+        "Invisible, odourless carbon monoxide gas pools rapidly and enters living rooms",
+        "Engine vibration on a hard floor loosens the wires in a nearby breaker panel",
+        "Exhaust leaves a smell indoors that always warns people before it harms them"
+      ],
+      "answer": 1,
+      "explanation": "Carbon monoxide spreads invisibly inside semi-enclosed spaces and seeps through vents and doors with fatal speed."
+    },
+    {
+      "id": "q4",
+      "question": "Which electrical hazard already exists on a homemade male-to-male generator cord the moment the generator starts?",
+      "options": [
+        "The cord overheats at once, because two plugs double the current in it",
+        "Nothing is live until both ends are plugged in, so tripping is the only risk",
+        "Only the cord's earth wire becomes live, while the prongs stay safe to touch",
+        "Bare exposed prongs on the loose plug end carry lethal shock voltage"
+      ],
+      "answer": 3,
+      "explanation": "A male-to-male cord leaves live energised metal prongs exposed in the open air whenever unplugged at one end."
+    },
+    {
+      "id": "q5",
+      "question": "What is the approved way to feed selected fixed circuits safely inside a house during an extended utility outage?",
+      "options": [
+        "Plug the generator into the cooker socket, as that has the thickest cable",
+        "Use a licensed mechanical transfer switch with a proper exterior inlet box",
+        "Wire the generator directly onto an empty breaker slot during the outage",
+        "Switch off the main breaker by hand, then plug the generator into any socket"
+      ],
+      "answer": 1,
+      "explanation": "An approved transfer switch and weatherproof exterior inlet isolate the utility supply safely before backup power connects."
+    }
+  ]
+}

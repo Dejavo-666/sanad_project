@@ -1,0 +1,235 @@
+{
+  "minutes": 16,
+  "recap": "Earlier you learned why licensed electricians verify circuits dead using the prove-test-prove routine with an approved voltage indicator rather than trusting a wall switch. You also learned how overloads, short circuits, and earth faults differ in cause and protection.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Electricians arrive with several distinct meters in their tool bags—yet beginners often assume one cheap handheld multimeter does every job safely. Each instrument measures a different electrical property and belongs at a different stage of diagnosis, with strict safety ratings matched to the supply energy. This lesson explains conceptually what multimeters, clamp meters, and insulation resistance testers do, and why live diagnostic measurements require licensed training.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What multimeters, clamp meters, and insulation testers actually measure",
+      "body": "A digital multimeter is the familiar all-rounder used on benches and small electronics. Using two test leads pressed gently across points, it can measure voltage (electrical pressure), continuity or low resistance on completely dead circuits, and very small currents when placed directly inside a path. Because inserting leads inside a circuit breaks the path and creates dangerous fault risk on building supplies, multimeters alone are never the right shortcut for heavy household load currents or proving mains circuits dead.\n\nA clamp meter solves the load-current problem without breaking any wire. Its hinged jaws encircle one single insulated conductor—live alone, never both live and neutral bundled together, because opposing fields cancel out—and read the magnetic field surrounding that wire to estimate alternating current safely. An insulation resistance tester serves a completely different diagnostic job: on a confirmed isolated circuit with delicate electronics disconnected, it applies a high controlled test voltage between conductors and earth to detect brittle, damp, or damaged insulation invisible to an ordinary low-voltage continuity check. Each instrument answers a separate question: a multimeter inspects electronics and voltage, a clamp meter monitors active single-conductor load, and an insulation tester exposes hidden wiring weakness."
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching each diagnostic instrument to its measurement job",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "mm",
+            "label": "Multimeter: voltage, low ohms",
+            "kind": "sensor"
+          },
+          {
+            "id": "cl",
+            "label": "Clamp meter: single-wire load",
+            "kind": "sensor"
+          },
+          {
+            "id": "ir",
+            "label": "Insulation tester: dead cable",
+            "kind": "sensor"
+          },
+          {
+            "id": "use",
+            "label": "Licensed safety diagnosis",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "mm",
+            "to": "use",
+            "kind": "signal"
+          },
+          {
+            "from": "cl",
+            "to": "use",
+            "kind": "signal"
+          },
+          {
+            "from": "ir",
+            "to": "use",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "mm": "Requires matched safety category and fused leads on mains circuits.",
+          "cl": "Jaws go around one conductor only; clamping a whole cord cancels readings.",
+          "ir": "Used strictly on dead, isolated wiring with electronics protected."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Live electrical measurements inside sockets, panels, or fixed appliances carry lethal shock and arc-flash risk—a single wrong dial setting on a cheap meter can explode in the user's hand. This lesson teaches concepts only. Never open enclosures or perform live probing without formal licensing, approved test gear, and protective equipment."
+    },
+    {
+      "type": "text",
+      "heading": "Safety category markings and why live testing demands licensed training",
+      "body": "Every reputable test meter carries an overvoltage safety category marking—often written as CAT followed by a Roman numeral—matching how close the instrument may safely stand to high-energy supply sources. Lower category ratings suit protected plug-in electronics and laboratory benches far from the grid. Higher category ratings are required inside building distribution panels and near incoming service equipment, where lightning or utility switching surges release far greater energy. Using an unrated or low-category bargain meter directly on a breaker panel can trigger a violent internal arc blast even if the screen shows normal readings beforehand.\n\nBeyond the meter's plastic shell, licensed electricians check insulated test probes for intact shrouds, high-rupturing-capacity internal fuses, lead cracking, and current calibration stickers. They also know exactly which dial range prevents accidental short circuits and when to apply lock-off isolation instead of testing live. Remember why two-pole voltage indicators—not multi-range hobby multimeters—are used for prove-test-prove safety checks: fewer dial choices prevent fatal setting mistakes. Knowing these differences lets you understand why professional electrical testing takes years of supervised training and certified equipment rather than one inexpensive kit bought online."
+    },
+    {
+      "type": "order",
+      "heading": "How to evaluate whether a test job belongs to a licensed professional",
+      "items": [
+        "Ask what exact question needs answering—battery or plug-in continuity versus fixed mains fault, current balance, or hidden insulation breakdown.",
+        "Confirm that any diagnostic work requiring exposed panels, live terminals, or high-voltage insulation checks is assigned straight to a licensed electrician.",
+        "Expect the electrician to carry calibrated instruments showing clear overvoltage category markings, undamaged shrouded probes, and a separate proving unit.",
+        "Keep the test area dry, quiet, and clear of children or pets while the technician records results on the official circuit test sheet."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium overhead view of a dry wooden workbench holding three neatly spaced unmarked electrical test instruments side by side: a compact handheld multimeter, a hinged jaw clamp meter, and a sturdy yellow insulation tester case, clean daylight, no hands.",
+            "alt": "Multimeter, clamp meter, and insulation tester laid neatly on a dry workbench."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a clean dry workshop mat showing a pair of sturdy red and black insulated test probes with intact finger guards and clean tips resting beside a closed yellow protective case, calm natural daylight, no live sockets.",
+            "alt": "Intact shrouded red and black insulated test leads beside a protective instrument case."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Match each diagnostic question to the proper instrument: voltage, single-conductor clamp, or dead insulation check.",
+        "Understand that safety category markings reflect surge energy at the point of connection, not just everyday voltage.",
+        "Recognise that a clamp meter encircling both live and neutral together reads zero because fields cancel.",
+        "Leave all panel, socket, and live diagnostic testing to licensed electricians with calibrated tools."
+      ],
+      "bad": [
+        "Assuming a low-cost unrated bench multimeter is safe to probe inside an incoming distribution board.",
+        "Clamping a clamp meter around an intact multi-core appliance power cord expecting total running current.",
+        "Running an insulation resistance tester on an energised circuit or with sensitive electronics still linked.",
+        "Trusting a multi-range hobby meter dial alone to confirm safe isolation before touching fixed wiring."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Clamp jaws measure one conductor's magnetic field at a time",
+      "picture": {
+        "brief": "Close technical scene on a dry workbench showing a plain handheld clamp meter with its jaws positioned neatly around a single isolated grey insulated wire while a separate wire rests outside the jaws, soft daylight, no faces or live supply.",
+        "alt": "Clamp meter jaws encircling one single insulated wire on a dry bench."
+      },
+      "caption": "Wrapping the jaws around both live and neutral cancels the magnetic fields; proper clamping isolates one conductor alone."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Clamp meter",
+          "original": "Clamp meter",
+          "meaning": "A hinged-jaw instrument sensing the magnetic field around one single conductor to measure load current without cutting wiring."
+        },
+        {
+          "term": "Insulation resistance tester",
+          "original": "Insulation resistance tester",
+          "meaning": "A diagnostic meter applying controlled high test voltage to isolated cables to reveal hidden damp or damaged insulation."
+        },
+        {
+          "term": "Safety category rating",
+          "original": "Overvoltage CAT rating",
+          "meaning": "The marking defining which energy zone—electronics, outlets, panels, or utility supply—a meter can survive safely."
+        },
+        {
+          "term": "Arc flash",
+          "original": "Arc-flash hazard",
+          "meaning": "An explosive burst of intense heat, light, and molten metal released when a fault or wrong meter setting bridges live parts."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Multimeters suit voltage and low-resistance bench checks; clamp meters measure one wire's current; insulation testers check dead cable integrity.",
+    "Safety category markings define how much transient surge energy a meter withstands—not merely its screen limit.",
+    "Encircling both live and neutral together inside a clamp meter cancels the opposing fields and hides the real load.",
+    "Every live diagnostic measurement inside fixed building wiring requires calibrated tools, PPE, and formal licensed training."
+  ],
+  "exercise": {
+    "title": "Matching diagnostic questions to the right instrument",
+    "steps": [
+      "Draw a simple three-row reference card on paper labelled Multimeter, Clamp Meter, and Insulation Tester.",
+      "Beside each instrument name, write what electrical quantity it measures and whether the circuit stays dead or energised when a licensed electrician uses it.",
+      "Add one short note explaining why a clamp meter around a complete appliance flex fails to show load current.",
+      "Write two safety-check points a homeowner can spot visually from a distance when a licensed technician sets up—such as shrouded intact probes and dry flooring."
+    ],
+    "doneWhen": "Your reference card matches each meter to its proper task, explains single-conductor clamping, and lists two visual safety points.",
+    "safety": [
+      "Complete this reference card purely on paper with no meters, leads, or electrical enclosures nearby.",
+      "Keep all household sockets, appliances, and breaker covers completely undisturbed.",
+      "Refer every live voltage, load-current, or insulation check directly to a licensed electrician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a clamp meter display practically nothing when closed around a complete undamaged two-core appliance cord?",
+      "options": [
+        "Thick rubber outer sheathing blocks magnetic fields from escaping the cord wall",
+        "Outgoing live and returning neutral currents cancel inside the jaws",
+        "Clamp meters register only direct-current battery supplies rather than mains",
+        "The hinged jaws need metal-to-metal contact with bare copper to sense current"
+      ],
+      "answer": 1,
+      "explanation": "Equal and opposite currents in live and neutral produce cancelling magnetic fields; jaws must encircle one conductor alone."
+    },
+    {
+      "id": "q2",
+      "question": "What does an overvoltage safety category marking (CAT rating) on a test instrument tell a trained electrician?",
+      "options": [
+        "How accurate the readings are compared with a laboratory instrument",
+        "The highest current the meter can measure before its fuse will blow",
+        "How well the case keeps out dust and water during outdoor work",
+        "The level of surge energy safely tolerated near outlets, panels, or supply"
+      ],
+      "answer": 3,
+      "explanation": "Higher CAT ratings protect against stronger transient surge energies closer to incoming building panels and utility feeds."
+    },
+    {
+      "id": "q3",
+      "question": "Which instrument is specifically designed to detect damp or brittle insulation inside confirmed dead, isolated fixed cables?",
+      "options": [
+        "An insulation resistance tester using controlled high voltage",
+        "A clamp meter wrapped around the main incoming supply cable box",
+        "A basic pocket voltage pen swept across the dry painted wall",
+        "A standard continuity buzzer built inside a small hobby meter"
+      ],
+      "answer": 0,
+      "explanation": "Ordinary low-voltage continuity checks miss weak insulation; dedicated insulation testers stress isolated cables safely."
+    },
+    {
+      "id": "q4",
+      "question": "Why do licensed electricians favour a dedicated two-pole voltage indicator over a hobby multimeter during prove-test-prove checks?",
+      "options": [
+        "Two-pole indicators work without touching any metallic conductor terminals",
+        "Hobby multimeters cannot display alternating voltage on ordinary sockets",
+        "Fewer range settings sharply reduce the chance of a dangerous dial error",
+        "Two-pole indicators never fail, so they do not need to be proved first"
+      ],
+      "answer": 2,
+      "explanation": "Simple dedicated voltage indicators eliminate wrong dial selections (such as leaving a meter on current) that trigger arc blasts."
+    },
+    {
+      "id": "q5",
+      "question": "What critical precaution must a licensed electrician apply before using an insulation resistance tester on a house circuit?",
+      "options": [
+        "Leave lamps switched on to absorb extra voltage during the reading",
+        "Confirm the circuit is isolated and unlink delicate electronics",
+        "Keep the circuit live, so that the tester can compare both voltages",
+        "Switch off only the lamps, because the wiring itself may stay live"
+      ],
+      "answer": 1,
+      "explanation": "Insulation testers apply high test voltage that requires a dead circuit and disconnection of sensitive electronics to avoid damage."
+    }
+  ]
+}

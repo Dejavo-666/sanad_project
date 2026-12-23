@@ -1,0 +1,235 @@
+{
+  "minutes": 17,
+  "recap": "Earlier you learned how to list present and future heavy loads when planning a panel upgrade and why larger buildings use three-phase supply feeds. This lesson connects both ideas so you can read an electrician's load schedule and understand demand diversity.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Adding up the maximum rating plate on every appliance inside a building almost always yields a huge total far beyond what anyone uses at the same moment. Electricians use demand diversity and phase balancing to size supplies practically without risking nuisance trips or wasted hardware. Knowing how load schedules work lets you review a contractor's plan and spot missing future allowances early.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How simultaneous loads and demand diversity shape panel planning",
+      "body": "If you added together every lamp, bedroom socket, oven element, hair dryer, washing machine, microwave, and air conditioner at full output, you would treat the building as if every occupant ran every machine simultaneously during the exact same minute. In reality, people rarely run every circuit at peak output at once—a cooker cycles off once hot, kettles boil briefly, and lighting varies across rooms. Electrical engineers call this realistic reduction demand diversity.\n\nAt the same time, certain loads truly do overlap for long stretches—such as evening cooking, water heating, air conditioning during a heat wave, or an overnight electric-vehicle charger running alongside a heat pump. Those continuous simultaneous loads receive little diversity discount and heavily drive incoming service sizing. Inside a three-phase building, the electrician distributes heavy single-phase loads and room circuits evenly across all three live phases so one phase does not trip continuously while the other two sit nearly idle. Balanced phases lower neutral return current, steady voltage across rooms, and keep main isolators cooler."
+    },
+    {
+      "type": "diagram",
+      "heading": "Spreading simultaneous loads evenly across three phases",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "src",
+            "label": "Three-phase incoming supply",
+            "kind": "source"
+          },
+          {
+            "id": "p1",
+            "label": "Phase one: oven and floor one",
+            "kind": "part"
+          },
+          {
+            "id": "p2",
+            "label": "Phase two: AC and sockets",
+            "kind": "part"
+          },
+          {
+            "id": "p3",
+            "label": "Phase three: water heater, EV",
+            "kind": "part"
+          }
+        ],
+        "edges": [
+          {
+            "from": "src",
+            "to": "p1",
+            "kind": "power"
+          },
+          {
+            "from": "src",
+            "to": "p2",
+            "kind": "power"
+          },
+          {
+            "from": "src",
+            "to": "p3",
+            "kind": "power"
+          }
+        ],
+        "notes": {
+          "src": "Exact diversity factors come strictly from national codes and licensed calculations.",
+          "p1": "Avoid stacking all heavy kitchen and laundry loads onto one single phase.",
+          "p3": "Continuous overnight EV charging shapes diversity far more than brief kettles."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Never calculate your own main breaker rating, cable cross-section, or supply size from rough household estimates or online tables. Diversity rules differ across national wiring codes and appliance types; load-schedule calculations and phase rearrangements belong strictly to licensed electrical designers and electricians."
+    },
+    {
+      "type": "text",
+      "heading": "Reviewing an electrician's load schedule for missing allowances",
+      "body": "Before work begins on a large renovation, workshop, or villa, ask the licensed electrician to walk through the proposed load schedule row by row. You do not need to redo the maths—your job as the owner is verifying completeness against real life. Check first that every existing heavy appliance appears clearly rather than lumped silently under vague 'general sockets' labels: ovens, hobs, water heaters, well pumps, tumble dryers, air conditioners, and workshop machines all belong on named lines.\n\nNext, look at two easily missed realities: seasonal overlap and future growth. A summer schedule that overlooks winter electric heaters—or forgets a guest suite, electric vehicle charger, solar export interface, or backup generator—quickly leaves one phase cramped within a year. Ask whether spare capacity and blank breaker slots remain balanced across phases, and confirm how the contractor plans to document final circuit assignments once installation wraps up. Catching one omitted load on paper costs nothing; moving a loaded sub-board later costs far more."
+    },
+    {
+      "type": "order",
+      "heading": "Checking a proposed load schedule before signing off",
+      "items": [
+        "Confirm every major fixed appliance from your inventory appears by name rather than hidden inside generic socket lines.",
+        "Check realistic timing—telling the electrician which machines actually run together during busy evenings, summer heat, or cold winter nights.",
+        "Verify planned future allowances such as EV charging, solar inverters, workshop additions, or outbuilding feeds appear as reserved spare capacity.",
+        "Ask the licensed electrician to explain how heavy loads balance across phases (on three-phase supplies) and leave signed documentation inside the handover pack."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Top-down view of a clean dry office desk displaying a blank printed-grid worksheet beside a pencil, ruler, and neat wooden clipboard, soft bright daylight, ordinary home workspace, no legible printing or marks.",
+            "alt": "Blank structured worksheet grid on a desk beside a pencil and ruler."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium view of two adults at a dry dining table calmly reviewing a tidy open folder holding blank colour-coded schedule tabs beside a laptop closed flat, soft afternoon daylight, faces out of focus, no readable writing.",
+            "alt": "Building owner and licensed electrician reviewing a colour-coded load folder together."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Match demand diversity realistically to how the household or workshop actually runs heavy equipment.",
+        "Verify continuous loads like EV chargers and heat pumps receive proper dedicated allowances.",
+        "Spread heavy single-phase appliances evenly across all three phases to keep balance steady.",
+        "Keep a clear row-by-row load schedule with spare reserved slots before construction begins."
+      ],
+      "bad": [
+        "Assuming every room socket and heater can run at peak demand forever on an undersized supply.",
+        "Stacking kitchen ovens, water heaters, and air conditioners onto one phase while two stay light.",
+        "Leaving planned workshop tools or EV chargers off the load schedule to simplify paperwork.",
+        "Using copied internet diversity ratios without national-code review by a licensed designer."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Workshops rely on phase balance across concurrent machines",
+      "picture": {
+        "brief": "Medium interior view of a clean tidy dry carpentry workshop showing a stationary table saw and dust collector standing neatly spaced beside a closed grey wall distribution enclosure, bright natural daylight, safe empty room, no people.",
+        "alt": "Clean carpentry workshop machines spaced neatly near a closed distribution panel."
+      },
+      "caption": "Running dust extraction, compressors, and saws together demands planned diversity and balanced phase allocation."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Demand diversity",
+          "original": "Diversity factor",
+          "meaning": "The realistic engineering allowance recognising that most appliances do not draw peak output at the exact same instant."
+        },
+        {
+          "term": "Load schedule",
+          "original": "Electrical load schedule",
+          "meaning": "A structured list mapping every circuit, major appliance, phase assignment, and spare allowance inside a panel."
+        },
+        {
+          "term": "Phase balance",
+          "original": "Three-phase load balancing",
+          "meaning": "Spreading heavy single-phase circuits evenly across all three phases so one line does not overheat or trip alone."
+        },
+        {
+          "term": "Continuous load",
+          "original": "Sustained simultaneous load",
+          "meaning": "Equipment running steadily for long intervals—such as EV chargers or pumps—receiving minimal diversity reduction."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Demand diversity accounts for intermittent equipment not peaking simultaneously, while continuous loads require full careful sizing.",
+    "Balanced phase assignment across three-phase panels prevents one overloaded line from tripping beside idle phases.",
+    "Owners review load schedules for completeness—naming heavy appliances, seasonal overlap, and planned future additions.",
+    "Official diversity calculations, breaker selection, and supply sizing always stay with licensed electrical designers."
+  ],
+  "exercise": {
+    "title": "Checking evening load overlap for your home",
+    "steps": [
+      "Draw a simple timeline across one weekday evening on paper showing peak cooking, laundry, bathing, heating or cooling, and charging hours.",
+      "Note which heavy appliances genuinely overlap at the same time versus brief intermittent devices like kettles or microwaves.",
+      "List two future loads you might add later and write where a contractor should reserve spare space on a load schedule.",
+      "Write two plain questions you would raise when reviewing a licensed electrician's proposed load schedule."
+    ],
+    "doneWhen": "Your timeline clearly identifies simultaneous versus brief loads, lists two future reserves, and records two review questions.",
+    "safety": [
+      "Keep this entire planning check on paper using appliance manuals and household routines.",
+      "Leave all distribution doors, breakers, and phase equipment closed and untouched.",
+      "Always rely on licensed electricians to calculate diversity, phase balance, and official supply capacity."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why do electrical designers apply demand diversity instead of simply adding every single appliance rating at maximum output?",
+      "options": [
+        "Appliances use less than their plate says, even when running at full power",
+        "Intermittent household loads rarely draw peak output at the exact same minute",
+        "The utility meter limits the total, so the exact sum is not important",
+        "New copper cables handle double their stamped rating during evening peaks"
+      ],
+      "answer": 1,
+      "explanation": "Diversity reflects realistic usage because lamps, kettles, and room sockets rarely operate at maximum load simultaneously."
+    },
+    {
+      "id": "q2",
+      "question": "Why do continuous loads like overnight EV charging or heat pumps receive far less diversity reduction than a kitchen kettle?",
+      "options": [
+        "They run at night, when the utility supplies a much lower voltage to homes",
+        "Kettles are connected by a plug, and plug-in loads are never counted",
+        "Chargers and pumps always draw a higher current than any kettle does",
+        "They run steadily for long periods, leaving little spare cooling margin"
+      ],
+      "answer": 3,
+      "explanation": "Sustained loads keep cables and breakers warm for hours together, so designers allow far less overlap discount."
+    },
+    {
+      "id": "q3",
+      "question": "What happens inside a three-phase building if ovens, water heaters, and air conditioners all sit accidentally on one single phase?",
+      "options": [
+        "All three phases divide the surplus demand evenly through neutral automatically",
+        "Nothing changes, as long as the total stays below the limit of the supply",
+        "That crowded phase trips and heats while the other two phases sit underused",
+        "The utility meter moves part of the load to the other phases after a while"
+      ],
+      "answer": 2,
+      "explanation": "Poor phase balance overloads one live conductor and raises neutral return demand even though total supply capacity exists."
+    },
+    {
+      "id": "q4",
+      "question": "When reviewing a contractor's draft load schedule before renovation, what is the owner's most valuable check?",
+      "options": [
+        "Confirming heavy loads, seasonal overlap, and future plans are all listed",
+        "Recalculating exact cable cross-sections using a general web spreadsheet",
+        "Removing the spare rows so that the quotation for the panel becomes cheaper",
+        "Grouping ovens, heaters, and pumps together under one generic socket label"
+      ],
+      "answer": 0,
+      "explanation": "Owners know real household habits and future plans best; checking completeness catches omitted loads early."
+    },
+    {
+      "id": "q5",
+      "question": "Why should a summer-built load schedule still account for winter electric heaters or water-heating overlap?",
+      "options": [
+        "Cold air lowers the current at which breakers trip during the winter",
+        "Seasonal demand shifts can overload phases that looked light during summer",
+        "Heaters must always have a phase of their own, so one has to be kept free",
+        "The utility lowers the supply limit of every home during the winter"
+      ],
+      "answer": 1,
+      "explanation": "Seasonal equipment peaks dramatically change simultaneous demand, so sizing must cover the heaviest realistic season."
+    }
+  ]
+}

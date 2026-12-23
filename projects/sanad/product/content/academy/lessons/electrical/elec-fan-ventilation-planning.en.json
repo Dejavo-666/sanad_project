@@ -1,0 +1,245 @@
+{
+  "minutes": 15,
+  "recap": "Earlier you learned how dust buildup, stuck flaps, and normal overrun timers differ from grinding fan motor faults. You also learned why moisture lowers skin resistance and makes bathroom and kitchen electrical fixtures strictly licensed work.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A bathroom or kitchen fan that spins loudly while steam still coats the mirror usually suffers from poor layout planning rather than a weak motor. Duct route, outside flap style, humidity control, and room airflow path decide whether moist air actually leaves the building or traps mould behind ceilings. This lesson compares extraction layouts and controls so you can prepare a clear brief for a licensed electrician and ventilation fitter.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Ducted outside extraction, backdraft dampers, and fan controls",
+      "body": "The single most important ventilation rule is straightforward: always extract damp air straight to the outdoors, never into an attic, wall cavity, or ceiling void where moisture condenses onto timber and cables. Smooth rigid ducting carried over a short straight run with gentle bends moves far more air—and collects less grease and lint—than long, sagging flexible hose crammed behind joists.\n\nA backdraft damper (a lightweight hinged shutter or flap inside the duct or wall grille) stops wind, cold drafts, insects, and outdoor odours from blowing back through a quiet fan. Kitchen hoods and bathroom fans also rely on smart control options to run long enough without relying on human memory. A plain light-linked fan stops too early the instant someone leaves the shower. Adding a timer overrun keeps the fan running for a preset adjustable interval after the room light clicks off, clearing lingering steam. A humidity-sensor fan monitors moisture levels directly and starts automatically whenever shower steam builds—even when daylight lets people bathe with the lights off. Some homes pair both options or add a gentle continuous low-speed background trickle with a boost mode, matching manufacturer guidance and local building codes."
+    },
+    {
+      "type": "diagram",
+      "heading": "Pathway of a properly planned outside extraction system",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "gap",
+            "label": "Door undercut supply air",
+            "kind": "source"
+          },
+          {
+            "id": "fan",
+            "label": "Wet-rated exhaust fan",
+            "kind": "part"
+          },
+          {
+            "id": "duct",
+            "label": "Short smooth rigid duct",
+            "kind": "part"
+          },
+          {
+            "id": "flap",
+            "label": "Backdraft damper and cowl",
+            "kind": "control"
+          },
+          {
+            "id": "out",
+            "label": "Outdoor discharge point",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "gap",
+            "to": "fan",
+            "kind": "air"
+          },
+          {
+            "from": "fan",
+            "to": "duct",
+            "kind": "air"
+          },
+          {
+            "from": "duct",
+            "to": "flap",
+            "kind": "air"
+          },
+          {
+            "from": "flap",
+            "to": "out",
+            "kind": "air"
+          }
+        ],
+        "notes": {
+          "gap": "No fan can pull air out of a tightly sealed room without replacement air.",
+          "fan": "Selected for moisture-zone protection and quiet continuous reliability.",
+          "flap": "Prevents reverse cold wind, dust, and insects when the fan sits idle."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Bathrooms combine water, bare skin, and mains wiring. Never install or rewire an exhaust fan, alter a timer dial inside a live enclosure, or drill exterior walls near hidden cables yourself. If a gas or other fuel-burning appliance shares the space, a strong fan can pull its fumes back indoors, so have that checked too. Select fan moisture ratings, local isolators, and duct penetrations jointly with a licensed electrician and qualified ventilation installer."
+    },
+    {
+      "type": "text",
+      "heading": "Gathering room details so professionals can size the scheme properly",
+      "body": "Professionals calculate ventilation rate and duct layout using room facts rather than guesswork. Before inviting quotes, note the room length, width, and ceiling height in metres (with feet in brackets if convenient), what creates moisture or fumes (shower, bath, tumble dryer, or gas cooker), and whether windows open easily for cross-airing. Measure the approximate distance from the planned ceiling or wall fan position to the nearest outside wall, and note any beams or cold roof spaces the duct must cross—insulating ducts through unheated lofts helps stop warm steam condensing back into dripping water.\n\nAlso inspect how replacement air enters: a tightly sealed bathroom door with rubber draught strips starves the fan, causing loud straining noise and weak extraction. Note where the room's doorway sits relative to the shower or stove, because placing the fan straight above the steam source across from the doorway pulls vapour across the room cleanly instead of short-circuiting clean hallway air. Finally, confirm whether your bathroom uses a local three-pole isolator switch outside the wet area so licensed technicians can maintain the fan safely, and verify grease-filter accessibility for kitchens."
+    },
+    {
+      "type": "order",
+      "heading": "Preparing a clear ventilation brief before requesting quotes",
+      "items": [
+        "Sketch the bathroom or kitchen layout noting room dimensions, shower or hob location, doorway undercut, and windows.",
+        "Measure the shortest path toward an exterior wall or roof terminal while avoiding attics, shafts, or neighbouring windows.",
+        "Choose preferred control style—manual boost, timer overrun, humidity sensor, or continuous trickle—matching how the household actually uses the room.",
+        "Ask both the licensed electrician and ventilation fitter to confirm moisture-zone ingress ratings, backdraft flap access, duct insulation, and local isolator placement."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium interior view of a clean dry bathroom ceiling corner showing a modern plain white ceiling exhaust grille mounted across from the doorway above a tiled shower area, natural window daylight, intact dry plaster, no steam or people.",
+            "alt": "White bathroom ceiling exhaust grille positioned across from the doorway."
+          }
+        },
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Exterior medium view of a clean pale stone house wall showing a tidy weather-hooded round exhaust vent outlet with closed horizontal louvre flaps mounted high above head height, bright calm daylight, ordinary residential building.",
+            "alt": "Exterior weather-hooded exhaust vent outlet with closed backdraft flaps on a stone wall."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Vent moist bathroom and kitchen air directly outdoors through short, smooth rigid ducting.",
+        "Pair overrun timers or humidity sensors with replacement airflow under the doorway for effective clearing.",
+        "Insulate ducts passing through cold unheated ceiling spaces so vapour does not condense inside pipes.",
+        "Specify an accessible exterior damper cowl and appropriate wet-zone electrical protection."
+      ],
+      "bad": [
+        "Terminating a bathroom exhaust duct inside an enclosed roof void or above ceiling plaster.",
+        "Choosing long sagging flexible duct packed with sharp bends to dodge one timber joist.",
+        "Installing a strong fan inside a completely airtight doorway with zero undercut or air vent.",
+        "Placing the exhaust fan right beside the doorway where clean air loops out before reaching shower steam."
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Insulated rigid ducting reduces noise and condensation",
+      "picture": {
+        "brief": "Medium view of a dry neat roof utility space showing a short straight smooth rigid round ventilation duct wrapped neatly in plain silver-foil thermal wrap leading cleanly toward an exterior wall sleeve, calm workshop lighting, no people.",
+        "alt": "Short insulated rigid ventilation duct running straight toward an exterior wall outlet."
+      },
+      "caption": "Short, straight, insulated ducts move air quietly and keep warm steam from turning into water dripping back indoors."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Backdraft damper",
+          "original": "Backdraft damper / shutter",
+          "meaning": "A lightweight flap that opens during extraction and closes when off to block wind, dust, odours, and insects."
+        },
+        {
+          "term": "Timer overrun",
+          "original": "Overrun timer fan",
+          "meaning": "A control feature keeping the exhaust fan spinning briefly after the light turns off so lingering steam clears completely."
+        },
+        {
+          "term": "Humidity sensor",
+          "original": "Humidistat control",
+          "meaning": "A built-in sensor triggering extraction automatically whenever room moisture rises, even without switching room lights on."
+        },
+        {
+          "term": "Makeup air",
+          "original": "Replacement / undercut air",
+          "meaning": "Clean air entering a room under a doorway or vent to replace the humid air pulled out by the fan."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always discharge moist air outside through short, smooth, properly sloped or insulated rigid ducting—never into an attic void.",
+    "Backdraft dampers block reverse drafts and insects, while timers and humidity sensors clear steam long after lights go out.",
+    "Position fans across from doorways to sweep vapour out, and confirm makeup air can enter under the door cleanly.",
+    "Provide room dimensions, duct distance, and control goals so licensed electricians and ventilation fitters size the scheme properly."
+  ],
+  "exercise": {
+    "title": "Auditing one bathroom or kitchen ventilation path on paper",
+    "steps": [
+      "Stand inside a dry bathroom or kitchen without touching any fixture and locate where steam originates, where the doorway sits, and where the fan sits today.",
+      "Note on paper whether a small air gap exists beneath the closed door to let clean replacement air enter.",
+      "Trace mentally the likely route to the outside wall and walk outdoors to inspect whether an exterior vent hood shows intact flaps or cobweb blockage from the ground.",
+      "Write a short four-line planning note stating which control option—timer overrun, humidity sensor, or continuous trickle—would suit your household best and why."
+    ],
+    "doneWhen": "Your notes map steam source to vent position, confirm doorway makeup air, observe the exterior outlet, and justify one control type.",
+    "safety": [
+      "Observe purely from dry floors and ground level—never climb onto chairs, roofs, or near electrical grilles.",
+      "Leave all fan covers, isolator switches, and bathroom wiring completely untouched.",
+      "Arrange any fan upgrade, electrical connection, or wall duct work solely through licensed professionals."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a bathroom exhaust duct never stop inside an unventilated attic or ceiling void instead of going straight outdoors?",
+      "options": [
+        "The fan motor would overheat, because attic air is always too warm for it",
+        "The smell comes back into the room, which is the only real drawback",
+        "The attic fills up with air, so the fan stops moving any after a while",
+        "Warm damp air condenses on cool timber and wiring, causing rot and mould"
+      ],
+      "answer": 3,
+      "explanation": "Dumping humid air into enclosed spaces traps condensation against framing, insulation, and electrical junctions."
+    },
+    {
+      "id": "q2",
+      "question": "What advantage does a humidity-sensor exhaust fan hold over a basic fan wired only to the bathroom light switch?",
+      "options": [
+        "It clears steam automatically even when daylight lets people bathe with lights off",
+        "It removes the requirement for any exterior backdraft flap on windy building walls",
+        "It pulls stale air outward cleanly without needing a gap beneath the room door",
+        "It eliminates the need for a wet-area electrical isolator outside the bathroom"
+      ],
+      "answer": 0,
+      "explanation": "A humidity sensor monitors moisture directly so extraction starts and finishes whenever steam rises, regardless of the light switch."
+    },
+    {
+      "id": "q3",
+      "question": "What happens when a strong exhaust fan operates inside a bathroom whose door seals airtight with rubber strips all round?",
+      "options": [
+        "The fan clears steam faster, because no warm air can escape by the door",
+        "Nothing changes, because the fan pulls its air back through the duct",
+        "Lack of replacement air starves the fan, raising noise and weakening extraction",
+        "The room cools down, but the steam still clears at the normal speed"
+      ],
+      "answer": 2,
+      "explanation": "Every cubic metre of air blown out must be replaced; starving a room of makeup air chokes airflow and increases motor strain."
+    },
+    {
+      "id": "q4",
+      "question": "Where is the most effective placement for a bathroom exhaust fan relative to the doorway and steam source?",
+      "options": [
+        "Directly above the doorway hinge so entering hallway air exits first",
+        "Across from the doorway near the steam source to pull vapour through",
+        "Low near the floor skirting board beside the cold water supply pipe",
+        "Inside an enclosed cupboard directly opposite the bathroom window"
+      ],
+      "answer": 1,
+      "explanation": "Opposite the doorway puts replacement air and extraction at opposite ends, sweeping steam across the room rather than short-circuiting."
+    },
+    {
+      "id": "q5",
+      "question": "Why do installers favour short smooth rigid ducting over long sagging flexible hose wherever building layout allows?",
+      "options": [
+        "Rigid duct can be left without an outside flap, as wind cannot enter it",
+        "Flexible hose is not allowed anywhere in a home, even for short links",
+        "Rigid duct eliminates condensation inside freezing attics with zero insulation",
+        "Smooth straight runs cut airflow friction, noise, dust buildup, and sagging"
+      ],
+      "answer": 3,
+      "explanation": "Corrugated sagging hose traps grease, water, and turbulence, dramatically reducing actual extraction performance."
+    }
+  ]
+}
