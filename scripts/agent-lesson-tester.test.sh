@@ -40,6 +40,14 @@ no "gather: a pictures-lane branch is refused (task 64 Part B: no lesson tester 
 no "gather: a branch outside agent/ is refused" 'bash "$S" gather "$R" 5 "$H" feature/31-lessons-auto "$T/g3"'
 no "gather: a task without REMOTE-AGENT on main is refused" 'bash "$S" gather "$R" 5 "$H" agent/32-not-agent "$T/g4"'
 no "gather: a bad commit id is refused" 'bash "$S" gather "$R" 5 "zz$H" agent/31-lessons-auto "$T/g5"'
+no "gather: a closed pull request that was not merged is refused" 'bash "$S" gather "$R" 5 "$H" agent/31-lessons-auto "$T/g7" closed'
+# A merged one: main has the lessons, with a fix made by the review; the tester must read main's copy.
+git worktree add -q "$T/wm" main && ( cd "$T/wm" && echo x > other.txt && git add -A && git commit -qm "main moves on" &&
+  git merge -q --no-ff -m "[sanad/31-lessons-auto] approved lessons merged into the product (agent pull request #5)" "$H" && echo '{"t":"fixed"}' > "$A/lessons/auto/new.en.json" && git add -A &&
+  git commit -q --amend --no-edit && echo y > other.txt && git add -A && git commit -qm "later work" )
+git update-ref refs/remotes/origin/main main
+ok "gather: a merged pull request's lessons are read as they are on main now" 'bash "$S" gather "$R" 5 "$H" agent/31-lessons-auto "$T/g8" closed && grep -q fixed "$T/g8/data/$A/lessons/auto/new.en.json"'
+ok "gather: a merged pull request lists only its own files" 'grep -q "new.en.json (added)" "$T/g8/CHANGED.txt" && ! grep -q "old.en.json\|other.txt" "$T/g8/CHANGED.txt"'
 # The tester with a stand-in OpenCode that leaks the key into its report.
 mkdir -p "$T/bin"; cat > "$T/bin/opencode" <<'O'
 #!/bin/bash
@@ -60,6 +68,8 @@ mkdir -p "$T/proj/tasks"
 ok "record: the findings file is written for the review" 'bash "$S" record "$G" "$T/o" "$T/jobs.json" "$T/proj" && grep -q "^Tester run: pr=5 task=31-lessons-auto .*queue_min=4 .*verdict=FAIL" "$T/proj/agent-tester/pr-5-31-lessons-auto.md"'
 ok "record: the comment names the verdict" 'grep -q "verdict \*\*FAIL\*\*" "$T/o/COMMENT.md"'
 no "record: model text in the comment mentions nobody" 'grep -q "@someone" "$T/o/COMMENT.md"'
+mkdir -p "$T/o3"; cp "$T/o/run.env" "$T/o3/"; echo '{"type":"error","error":{"message":"Insufficient Balance","status":402}}' > "$T/o3/TESTER.log"
+ok "record: an empty model account is named in the findings and the comment" 'bash "$S" record "$G" "$T/o3" "$T/jobs.json" "$T/proj3" && grep -q "NOT TESTED: the prepaid balance" "$T/proj3/agent-tester/pr-5-31-lessons-auto.md" && grep -q "NOT TESTED: the prepaid balance" "$T/o3/COMMENT.md"'
 ok "costs: the tester run becomes a cost row with its wait" 'python3 -I "$SRC/scripts/costs.py" "$T/proj" && grep -q "^31-lessons-auto,,PR 5,lesson tester (agent PR),deepseek/deepseek-flash,.*,4," "$T/proj/COSTS.csv"'
 ok "costs: the model's text cannot set its own cost" 'grep "lesson tester" "$T/proj/COSTS.csv" | grep -q ",1000,100," && ! grep -q 999999999 "$T/proj/COSTS.csv"'
 # The workflow's publish step itself (its shell taken from the workflow), with a real git remote and a stand-in gh:

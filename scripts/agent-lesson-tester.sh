@@ -36,14 +36,23 @@ safe_path() { # path: relative, plain characters, no dot-folders or dot-files, n
 }
 
 gather() {
-  local repo="$1" pr="$2" head="$3" branch="$4" out="$5" task base n=0 total=0 st path mode type size
+  local repo="$1" pr="$2" head="$3" branch="$4" out="$5" state="${6:-open}" src="$3" to="$3" merged task base n=0 total=0 st path mode type size
   [[ "$pr" =~ ^[0-9]+$ && "$head" =~ ^[0-9a-f]{40}$ ]] || die "Bad pull request number or commit."
   task="$(task_of "$branch")" || die "Not a lessons-lane agent branch: $branch"
   cd "$repo" || exit 1
   [ -f "projects/$P/tasks/$task/REMOTE-AGENT" ] ||
     die "Task $task is not one of the agent's lesson tasks on main (no REMOTE-AGENT file)."
   git cat-file -e "$head^{commit}" 2>/dev/null || die "The pull request's commit is not here."
-  base="$(git merge-base origin/main "$head")" || die "No common commit with main."
+  if [ "$state" = open ]; then
+    base="$(git merge-base origin/main "$head")" || die "No common commit with main."
+  else
+    # Already merged: take the lessons its merge brought in, and read them as they are on main now (with the review's
+    # fixes). The merge is found by its message, not by commit id: rewriting the history (23 December 2026) changed those.
+    merged="$(git log --first-parent -n 1 --format=%H --fixed-strings \
+      --grep="[$P/$task] approved lessons merged into the product (agent pull request #$pr)" origin/main)"
+    [ -n "$merged" ] || die "Pull request #$pr is closed, and main has no merge of it."
+    base="$merged^1"; to="$merged"; src="$(git rev-parse origin/main)"
+  fi
   rm -rf "$out"; mkdir -p "$out/data/.handoff"
   # Main's lessons first (trusted context: format, the lessons a new one requires), as files from main's tree.
   git archive origin/main "$ACADEMY" | tar -x -C "$out/data" || die "Could not copy main's lessons."
@@ -58,18 +67,18 @@ gather() {
     fi
     safe_path "$path" || { echo "$path (skipped: unusual name)" >> "$out/CHANGED.txt"; continue; }
     if [ "$st" = D ]; then echo "$path (deleted)" >> "$out/CHANGED.txt"; rm -f "$out/data/$path"; continue; fi
-    read -r mode type _ < <(git ls-tree "$head" -- "$path")
+    read -r mode type _ < <(git ls-tree "$src" -- "$path")
     [[ "$type" = blob && ( "$mode" = 100644 || "$mode" = 100755 ) ]] || { echo "$path (skipped: not a plain file)" >> "$out/CHANGED.txt"; continue; }
     # Lessons are .json files; the run log is the only .md (so no AGENTS.md or similar reaches the tester's folder).
     case "$path" in "$ACADEMY"/*.json|"$RUNLOGS"/*.md) ;; *) echo "$path (skipped: not a lesson .json or a run log)" >> "$out/CHANGED.txt"; continue ;; esac
-    size="$(git cat-file -s "$head:$path")" || continue
+    size="$(git cat-file -s "$src:$path")" || continue
     [ "$size" -le "$MAX_BYTES" ] || { echo "$path (skipped: larger than 1 MB)" >> "$out/CHANGED.txt"; continue; }
     n=$((n + 1)); total=$((total + size))
     [ "$n" -le "$MAX_FILES" ] && [ "$total" -le "$MAX_TOTAL" ] || die "Too many or too large changed files for one tester run."
     mkdir -p "$out/data/$(dirname "$path")"
-    rm -f "$out/data/$path"; git cat-file blob "$head:$path" > "$out/data/$path" || die "Could not read $path."
+    rm -f "$out/data/$path"; git cat-file blob "$src:$path" > "$out/data/$path" || die "Could not read $path."
     echo "$path ($([ "$st" = A ] && echo added || echo changed))" >> "$out/CHANGED.txt"
-  done < <(git diff --name-status --no-renames -z "$base" "$head")
+  done < <(git diff --name-status --no-renames -z "$base" "$to")
   # Nothing in the folder may be a link or a special file, whatever happened above.
   find "$out/data" ! -type f ! -type d -delete
   [ "$n" -gt 0 ] || die "The pull request changes no lesson file."
@@ -182,7 +191,7 @@ if k in t: open(p,"w",encoding="utf-8").write(t.replace(k,"[key removed]"))' "$f
 }
 
 record() {
-  local in="$1" tout="$2" jobs="$3" pdir="$4" PR TASK HEAD model start end code verdict file queued jstart jend qmin usage
+  local in="$1" tout="$2" jobs="$3" pdir="$4" PR TASK HEAD model start end code verdict file queued jstart jend qmin usage why
   PR="$(meta "$in/meta.env" PR)" && TASK="$(meta "$in/meta.env" TASK)" && HEAD="$(meta "$in/meta.env" HEAD)" || exit 1
   model="$(sed -n 's/^MODEL=//p' "$tout/run.env" 2>/dev/null | head -n 1)"; [[ "$model" =~ ^[A-Za-z0-9._/:-]+$ ]] || model="unknown"
   start="$(sed -n 's/^START=//p' "$tout/run.env" 2>/dev/null | head -n 1)"; [[ "$start" =~ ^[0-9-]+\ [0-9:]+$ ]] || start=""
@@ -203,6 +212,11 @@ try:
   a,b=(datetime.fromisoformat(x.replace("Z","+00:00")) for x in sys.argv[1:3]); print(max(0,round((b-a).total_seconds()/60)))
 except Exception: print("")' "$queued" "$jstart")"
   usage="$(grep '^OpenCode usage:' "$tout/TESTER.log" 2>/dev/null | tail -n 1 | tr -cd 'A-Za-z0-9 =:._()-')"
+  # Why it stopped, in our own words (the log can quote the model): an empty balance needs the owner, not a new run.
+  why="The tester wrote no findings (exit code ${code:-unknown}). See the run's TESTER.log on GitHub."
+  if [ ! -s "$tout/FINDINGS.md" ] && grep -q '^{"type":"error".*Insufficient Balance' "$tout/TESTER.log" 2>/dev/null; then
+    why="NOT TESTED: the prepaid balance of the model's account ($model) is empty (error 402). The owner needs to add credit; then start \"Agent lesson tester\" again for this pull request."
+  fi
   mkdir -p "$pdir/agent-tester"; file="$pdir/agent-tester/pr-$PR-$TASK.md"
   {
     echo "# Lesson tester findings, $TASK, agent pull request #$PR"
@@ -220,7 +234,7 @@ except Exception: print("")' "$queued" "$jstart")"
     echo
     echo "## Findings"
     echo
-    if [ -s "$tout/FINDINGS.md" ]; then sed 's/^\(Tester run:\|OpenCode usage:\)/> \1/' "$tout/FINDINGS.md"; else echo "The tester wrote no findings (exit code ${code:-unknown}). See the run's TESTER.log on GitHub."; fi
+    if [ -s "$tout/FINDINGS.md" ]; then sed 's/^\(Tester run:\|OpenCode usage:\)/> \1/' "$tout/FINDINGS.md"; else echo "$why"; fi
     echo
     echo "## Suggested changes (drafts)"
     echo
@@ -231,6 +245,7 @@ except Exception: print("")' "$queued" "$jstart")"
     echo "<!-- sanad-lesson-tester -->"
     echo "**Lesson tester (DeepSeek, report-only):** verdict **$verdict**, model \`$model\`, commit \`${HEAD:0:12}\`."
     echo
+    [ -s "$tout/FINDINGS.md" ] || { echo "$why"; echo; }
     echo "Saved on main for the Opus review: \`$file\`. The lessons are not sent back to the agent: the one Opus review judges these findings, fixes or approves, and merges."
     echo
     echo "<details><summary>Findings</summary>"
@@ -243,7 +258,7 @@ except Exception: print("")' "$queued" "$jstart")"
 }
 
 case "${1:-}" in
-  gather) [ $# -eq 6 ] || die "Usage: gather <repo> <pr> <head sha> <branch> <out>"; gather "${@:2}" ;;
+  gather) [ $# -eq 6 ] || [ $# -eq 7 ] || die "Usage: gather <repo> <pr> <head sha> <branch> <out> [open|closed]"; gather "${@:2}" ;;
   run) [ $# -eq 4 ] || die "Usage: run <tools> <in> <out>"; run "${@:2}" ;;
   record) [ $# -eq 5 ] || die "Usage: record <in> <tout> <jobs.json> <project folder>"; record "${@:2}" ;;
   task) task_of "${2:-}" ;;
