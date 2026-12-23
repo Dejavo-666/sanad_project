@@ -33,7 +33,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | Claude | task start | 5 | 0 | 13,500,000 | 4,000,000 | 105,000 | 42.90 | 6% |
 | OpenCode models | building | 94 | 37 | 2,188,922,212 | 2,168,757,504 | 8,163,639 | 29.80 | 4% |
 | Claude | workflow change | 8 | 0 | 29,411,826 | 27,766,465 | 335,640 | 24.89 | 3% |
-| OpenCode models | testing | 77 | 23 | 820,263,574 | 806,506,876 | 5,436,349 | 15.49 | 2% |
+| OpenCode models | testing | 78 | 23 | 894,213,283 | 880,016,764 | 5,587,400 | 16.24 | 2% |
 | Claude | project chat | 2 | 0 | 16,697,683 | 16,007,986 | 43,074 | 9.97 | 1% |
 | Claude | following a build | 1 | 0 | 609,945 | 606,951 | 490 | 0.16 | 0% |
 | Claude | wake-up | 1 | 0 | 614,182 | 612,235 | 372 | 0.14 | 0% |
@@ -73,7 +73,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 24-global-search | 14 | 195,566,038 | 906,394 | 1.31 | 21.63 | 383 | 45 | 3 | 32 | 43 | 4 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo), on the review's row |
 | 25-community | 10 | 189,368,610 | 842,379 | 0.00 | 33.92 | 513 | 84 | 2 | 12 | 47 | 1 | Duet credit, GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
 | 26-moderation | 14 | 361,539,854 | 1,390,257 | 0.00 | 50.79 | 757 | 87 | 144 | 19 | 51 | 21 | Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
-| 27-studio-plans | 10 | 680,841,809 | 1,488,899 | 0.00 | 11.05 | 564 | 130 | 1 | 0 | 0 | 0 | Claude plan, Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan |
+| 27-studio-plans | 11 | 754,791,518 | 1,639,950 | 0.00 | 11.80 | 654 | 130 | 1 | 44 | 54 | 0 | Claude plan, Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan |
 | 28-hardening | 2 | 7,871,573 | 80,498 | 0.00 | 6.89 | 5 | 0 | 0 | 0 | 0 | 0 | Claude plan, Claude plan (Project Sanad thread) |
 | 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 7.46 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
@@ -421,9 +421,10 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 27-studio-plans | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 11:30 UTC | 90 | 0.1 |  | 184090236 | 489955 |  | OpenCode Go plan | 1.9962 | stopped (exit code 124) |
 | 27-studio-plans | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 13:01 UTC | 90 | 0.1 |  | 128513852 | 262846 |  | OpenCode Go plan | 1.3914 | stopped (exit code 124) |
 | 27-studio-plans | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 14:32 UTC | 91 | 0.1 |  | 152368957 | 255775 |  | OpenCode Go plan | 1.4874 | stopped (exit code 124) |
-| 27-studio-plans | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 16:04 UTC | 71 | 0.1 |  | 90898901 | 172116 |  | OpenCode Go plan | 0.9436 | finished; checks FAILED |
+| 27-studio-plans | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 16:04 UTC | 71 | 0.1 | 44 | 90898901 | 172116 |  | OpenCode Go plan | 0.9436 | finished; checks FAILED |
 | 27-studio-plans | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-22 17:16 UTC | 85 | 0.3 |  | 120945736 | 269345 |  | OpenCode Go plan | 1.2714 | finished; checks FAILED |
 | 27-studio-plans | 1 | 1 | checks |  | 2026-12-22 18:41 UTC | 68 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
+| 27-studio-plans | 1 | 2 (tester fix) | tester (fixing) | opencode-go/deepseek-v4.1-flash | 2026-12-22 19:50 UTC | 90 | 0.1 | 54 | 73949709 | 151051 |  | OpenCode Go plan | 0.7543 | stopped (exit code 124) |
 | 27-studio-plans | 1 | 2 (tester fix) | checks |  | 2026-12-22 21:21 UTC | 62 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
 | 28-hardening | 0 |  | brief sharpening | claude-opus-5-6 | 2026-12-22 05:12 UTC (logged) | ~5 |  |  | ~1700000 | ~24000 |  | Claude plan (Project Sanad thread) | ~2.38 | builder notes and content brief added; estimate (steps x conversation size) |
 | 28-hardening | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 15:54 UTC (logged) |  |  |  | 6171573 | 56498 |  | Claude plan | 4.51 | Two builders for task 28: role files, scripts, tests, pull request 16 (measured; conversation: Split Sanad task 28 between builders) |
