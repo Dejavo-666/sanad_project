@@ -91,7 +91,7 @@
     },
     {
       "type": "warning",
-      "body": "Concentrated pH-down acids and caustic cleaners cause instant permanent eye injury, deep skin burns, and toxic fumes if poured onto water incorrectly or mixed with chlorine products. Never open, pour, dilute, or mix strong acids without formal training, splash goggles, chemical gloves, an eye-wash station, and the printed safety sheet. Call poison control or emergency medical care immediately after any splash."
+      "body": "Concentrated pH-down acids and caustic cleaners cause instant permanent eye injury, deep skin burns, and toxic fumes if diluted the wrong way or mixed with chlorine products. Never open, pour, dilute, or mix strong acids without formal training, splash goggles, chemical gloves, an eye-wash station, and the printed safety sheet. After any splash, rinse with plenty of running water at once and call emergency medical care or poison control."
     },
     {
       "type": "compare",
@@ -103,7 +103,7 @@
       "bad": [
         "Trusting an old dry uncalibrated probe for months and blaming leaf yellowing on poor lighting.",
         "Pouring extra concentrated fertiliser into a falling hot reservoir where EC is already climbing.",
-        "Opening strong acid jugs bare-handed near faces or mixing acid adjustments with chlorine water."
+        "Opening strong acid jugs bare-handed near faces or mixing acid with chlorine products."
       ]
     },
     {
@@ -150,7 +150,7 @@
     "safety": [
       "This exercise is paper planning and learning only—never open, pour, dilute, or sniff strong pH acids or concentrated stock jugs.",
       "Always keep eye-wash access, splash goggles, and chemical gloves in place where trained staff handle concentrates.",
-      "Call emergency medical services or poison control immediately after any chemical splash onto skin or eyes."
+      "After any chemical splash onto skin or eyes, rinse with running water at once and call emergency medical services or poison control."
     ]
   },
   "quiz": [
@@ -158,10 +158,10 @@
       "id": "q1",
       "question": "Why can plants develop pale yellow deficiency leaves even when a hydroponic reservoir holds plenty of fertiliser?",
       "options": [
-        "Drifted pH locks dissolved nutrients out of root uptake",
-        "Dark opaque tanks absorb dissolved iron out of solution",
-        "Moving air stones blow mineral dust straight off leaves",
-        "Low EC readings block roots from drinking plain water"
+        "The pH has drifted, so roots cannot take the nutrients up",
+        "Plenty of fertiliser always turns leaves yellow at first",
+        "The tank is too dark, and the nutrients need light to work",
+        "The fertiliser is still too weak, so more should be added"
       ],
       "answer": 0,
       "explanation": "If pH drifts outside a crop's preferred band, nutrients chemically precipitate or become unavailable, triggering deficiency signs called lockout."
@@ -170,10 +170,10 @@
       "id": "q2",
       "question": "What does an electrical conductivity (EC) meter tell a grower—and what important detail does it leave hidden?",
       "options": [
-        "It lists exact nitrogen levels but hides calcium balance",
-        "It measures water acidity but hides dissolved salt load",
-        "It shows total dissolved salts but hides which ions exist",
-        "It detects root fungus early but hides tank temperature"
+        "It shows how much of each nutrient there is, but not the pH",
+        "It shows how acidic the water is, but not how salty it is",
+        "It shows the total dissolved salts, but not which ones",
+        "It shows that the water is clean, but not how warm it is"
       ],
       "answer": 2,
       "explanation": "EC reflects overall mineral concentration only; an EC meter cannot distinguish helpful fertiliser ions from unwanted sodium or chloride."
@@ -182,10 +182,10 @@
       "id": "q3",
       "question": "During a bright hot week, reservoir water level drops fast while the EC reading climbs noticeably higher. What is happening?",
       "options": [
-        "Plants absorb salts faster than they drink plain water",
-        "Plants drink more water, leaving salts more concentrated",
-        "Calibration drift always pushes readings higher in heat",
-        "Air stones evaporate pure nitrate ions into tank foam"
+        "The plants are feeding fast and need a stronger mix",
+        "The plants drink water faster than they take up salts",
+        "The meter is wrong, as heat always makes it read high",
+        "The heat is making new salts form inside the tank"
       ],
       "answer": 1,
       "explanation": "Rapid transpiration removes water faster than minerals, concentrating remaining salts upward and calling for calm fresh top-up water."
@@ -194,10 +194,10 @@
       "id": "q4",
       "question": "Why must handheld pH and EC meters be verified regularly with fresh calibration solutions?",
       "options": [
-        "Dirty uncalibrated probes drift and mislead tank decisions",
-        "Reference pouches sterilise reservoir tanks before refills",
-        "Calibration resets pump timers after sudden power cuts",
-        "Dipping dry probes builds harmless algae along tank rims"
+        "Probes drift with time, and false readings mislead you",
+        "The solution cleans the probe, which is all it needs",
+        "A new meter needs it once, and after that it stays right",
+        "The solution recharges the battery inside the meter"
       ],
       "answer": 0,
       "explanation": "Probes drift naturally over time and storage; unverified readings cause needless over-adjusting that harms healthy roots quickly."
@@ -206,10 +206,10 @@
       "id": "q5",
       "question": "Who should open, dilute, or apply concentrated strong acids when a commercial hydroponic tank requires major pH adjustment?",
       "options": [
-        "Any greenhouse helper using kitchen gloves beside a hose",
-        "Whoever spots the drifted number first during morning rounds",
-        "Trained staff with full splash gear and safety procedures",
-        "Any worker pouring acid fast while vents stay shut tight"
+        "Any worker who has put on household rubber gloves",
+        "Whoever sees the wrong reading first, to save time",
+        "Trained staff with splash gear and written procedures",
+        "Anyone, if the acid is added slowly in small amounts"
       ],
       "answer": 2,
       "explanation": "Concentrated acids cause blinding burns and toxic fumes; only trained equipped staff with splash goggles, gloves, and eye-wash access should handle them."

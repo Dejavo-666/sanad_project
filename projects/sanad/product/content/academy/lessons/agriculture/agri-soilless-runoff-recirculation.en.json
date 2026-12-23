@@ -168,10 +168,10 @@
       "id": "q1",
       "question": "What environmental harm occurs when excess nutrient runoff from soilless bags soaks directly into bare soil year after year?",
       "options": [
-        "Excess nitrates and salts pollute groundwater and nearby ditches",
-        "Pure rain turns underground gravel layers into fertile loam fast",
-        "Nutrients sterilise soil bacteria evenly across deep wells",
-        "Runoff evaporates harmlessly leaving clean dry sand behind"
+        "Nitrates and salts pollute groundwater and nearby ditches",
+        "None, because soil cleans all the water that sinks into it",
+        "None, because plant food can only make the soil richer",
+        "Only a bad smell, which goes away after the next rain"
       ],
       "answer": 0,
       "explanation": "Uncollected hydroponic runoff holds concentrated nitrates and phosphates that leach into aquifers and trigger severe algae blooms in ditches."
@@ -180,22 +180,22 @@
       "id": "q2",
       "question": "Why is pumping raw un-sanitised drain water straight back onto healthy greenhouse rows risky?",
       "options": [
-        "Raw drain water turns clear plastic hoses brittle overnight",
-        "It spreads root-rot pathogens quickly across every single bay",
-        "Raw water dissolves solid coconut fibre into thick mud fast",
-        "It cools warm reservoir water far below safe root ranges"
+        "It holds no nutrients at all, so the healthy plants starve",
+        "It can carry root rot from one sick plant to the whole house",
+        "It has lost its oxygen, and that can never be put back",
+        "It is always too cold for the roots to take up any food"
       ],
       "answer": 1,
-      "explanation": "Water-borne fungi like Pythium travel silently through collected drain water—sanitation stops one sick plant infecting the whole house."
+      "explanation": "Water-borne root diseases like Pythium travel silently through collected drain water—sanitation stops one sick plant infecting the whole house."
     },
     {
       "id": "q3",
       "question": "Why MUST fine physical filtration sit BEFORE an engineered UV lamp unit in a recirculating drain loop?",
       "options": [
-        "UV glass breaks easily when clear water moves gently past",
-        "Cloudy particles raise water oxygen above healthy root limits",
-        "Particles shield hidden pathogens from the UV light rays",
-        "Fine filters cool warm UV bulbs down inside dry cabinets"
+        "UV light heats up the water, and hot water clogs filters",
+        "The filter kills most germs, and UV only clears the colour",
+        "Particles in cloudy water shield pathogens from the UV",
+        "The filter slows down the water so that the pump can rest"
       ],
       "answer": 2,
       "explanation": "Suspended roots, coir dust, and silt cast tiny shadows blocking UV rays—clean clarified water is mandatory for effective disinfestation."
@@ -204,10 +204,10 @@
       "id": "q4",
       "question": "Even with perfect filtration and UV sanitation, what hidden chemical change eventually forces a controlled refresh in closed loops?",
       "options": [
-        "Beneficial nitrogen turns straight into clear rain overnight",
-        "Plastic drain gutters absorb calcium out of moving liquid",
-        "UV rays convert dissolved potassium straight into pure air",
-        "Unwanted salts like sodium accumulate slowly week after week"
+        "The water slowly loses its salts and becomes too pure",
+        "UV light breaks down all of the nutrients in the water",
+        "The water thickens, until the drippers cannot pass it",
+        "Unused salts such as sodium slowly build up in the water"
       ],
       "answer": 3,
       "explanation": "Plants absorb nutrients selectively while leaving ballast salts like sodium behind, requiring lab checks and lawful partial refreshes."
@@ -216,10 +216,10 @@
       "id": "q5",
       "question": "What is the right rule when a greenhouse UV sanitation lamp needs inspection or bulb replacement?",
       "options": [
-        "Unplug the box calmly and glance into the glowing end",
-        "Keep hands away and call a certified trained technician",
-        "Add extra household bleach instead of servicing the bulb",
-        "Swap lamps quickly while pumps keep circulating water"
+        "Switch it off at the wall, then change the bulb yourself",
+        "Keep it closed and call a certified, trained technician",
+        "Look at it briefly from a distance to see if it glows",
+        "Put on sunglasses and gloves, then lift off the cover"
       ],
       "answer": 1,
       "explanation": "Active UV radiation causes severe eye burns, and water-adjacent enclosures pose shock risk—only certified technicians should service them."

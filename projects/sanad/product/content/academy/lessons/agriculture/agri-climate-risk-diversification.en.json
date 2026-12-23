@@ -93,7 +93,7 @@
     {
       "type": "text",
       "heading": "Matching specific responses to drought, frost, heat waves, and hail",
-      "body": "Each weather shock calls for calm preparation—not frantic last-minute scrambling in the dark. For drought, trim low-value thirsty blocks early based on your water budget, keep soil mulched, verify drip lines stay leak-free, and store livestock drinking reserves safely. For frost, remember cold air pools downhill in low basins: keep sensitive early crops off frost hollows, listen to official forecasts, maintain gentle dry barriers or row covers where practical, and avoid stepping onto frozen fragile leaves.\n\nFor extreme heat waves, prioritise livestock shade and cool clean water troughs checked repeatedly, shift heavy physical work and harvesting to cool dawn hours to prevent human heatstroke, keep greenhouse vents and backup alarms tested ahead of hot spells, and delay transplanting until temperatures ease. For hail and severe windstorms, secure loose doors, crates, and irrigation tanks safely BEFORE the sky turns dark—and move every person indoors straight away once thunder, lightning, or high gusts begin."
+      "body": "Each weather shock calls for calm preparation—not frantic last-minute scrambling in the dark. For drought, trim low-value thirsty blocks early based on your water budget, keep soil mulched, verify drip lines stay leak-free, and store livestock drinking reserves safely. For frost, remember cold air pools downhill in low basins: keep sensitive early crops off frost hollows, listen to official forecasts, use light row covers where practical, and avoid stepping onto frozen fragile leaves.\n\nFor extreme heat waves, prioritise livestock shade and cool clean water troughs checked repeatedly, shift heavy physical work and harvesting to cool dawn hours to prevent human heatstroke, keep greenhouse vents and backup alarms tested ahead of hot spells, and delay transplanting until temperatures ease. For hail and severe windstorms, secure loose doors, crates, and irrigation tanks safely BEFORE the sky turns dark—and move every person indoors straight away once thunder, lightning, or high gusts begin."
     },
     {
       "type": "steps",
@@ -190,10 +190,10 @@
       "id": "q1",
       "question": "Why does staggering planting dates across several weeks protect income during sudden frost or heat waves?",
       "options": [
-        "Different stages avoid failing in one bad week",
-        "Later beds grow completely immune to dry wind",
-        "Staggered seeds cool summer soils permanently",
-        "Split dates eliminate every hailstorm forecast"
+        "One bad week hits only the beds at the sensitive stage",
+        "Later beds grow tougher because they meet the frost young",
+        "Smaller beds hold more warmth in the soil than one large one",
+        "Later beds need no cover, since bad weather comes only once"
       ],
       "answer": 0,
       "explanation": "If every block flowers together, one harsh night ruins the whole harvest; staggered blocks keep other stages safe and bearing."
@@ -202,10 +202,10 @@
       "id": "q2",
       "question": "High gusts and hail begin whipping a loose greenhouse roof plastic sheet during a thunderstorm. What must workers do?",
       "options": [
-        "Climb wooden ladders quickly to nail loose edges",
-        "Stay indoors away from glass, frames, and wires",
-        "Stand beneath tall metal poles holding plastic down",
-        "Open electrical boxes outside to inspect relays"
+        "Fix the loose edge from a ladder before the tear spreads",
+        "Get into a solid building, away from frames and wires",
+        "Hold the sheet down from inside by its metal posts",
+        "Shelter under the nearest tall tree until the hail stops"
       ],
       "answer": 1,
       "explanation": "No plastic sheet outweighs human life—falls from slick roofs, flying debris, and lightning kill rapidly during active storms."
@@ -214,10 +214,10 @@
       "id": "q3",
       "question": "Which site feature traps heavy cold air overnight and freezes tender spring crops first during radiation frost?",
       "options": [
-        "Breezy upper ridges facing mild morning sun",
-        "Raised gravel walkways beside clean fences",
-        "Low enclosed valleys and downhill frost pockets",
-        "Dry timber pallets parked inside hay shelters"
+        "The top of a ridge, because height makes the air colder",
+        "The middle of a slope, because cold air slows down there",
+        "A low hollow, because cold air flows down and pools there",
+        "The strip beside a stone wall, as stone gives off cold"
       ],
       "answer": 2,
       "explanation": "Cold air flows downhill like water and collects inside low basins, damaging tender blossoms there long before upper slopes."
@@ -226,10 +226,10 @@
       "id": "q4",
       "question": "Which practical routine protects BOTH livestock and farm workers when an extreme summer heat wave approaches?",
       "options": [
-        "Moving heavy digging jobs strictly to bright noon",
-        "Shutting barn vents tight to keep hot air outside",
-        "Cutting drinking trough checks during dry spells",
-        "Adding shade, water reserves, and dawn shifts"
+        "Starting field work at noon, once the dew has dried off",
+        "Shutting the barn vents so that hot air stays outside",
+        "Filling the troughs once in the evening for the next day",
+        "Shade, troughs checked often, and heavy work at dawn"
       ],
       "answer": 3,
       "explanation": "Full shaded clean troughs protect stock, while shifting manual labour to cool early mornings prevents fatal human heatstroke."
@@ -238,10 +238,10 @@
       "id": "q5",
       "question": "When preparing for potential drought years, which water-budget habit is wisest before planting?",
       "options": [
-        "Sizing thirsty crops to realistic dry-year supply",
-        "Planting peak wet-year area on borrowed cash",
-        "Removing surface mulch across exposed rows",
-        "Ignoring pump efficiency logs until mid-August"
+        "Size thirsty crops to the water of a realistic dry year",
+        "Plant for an average year and buy water in if it runs short",
+        "Plant the full area early, before the water runs down",
+        "Water less often from the start so that crops get used to it"
       ],
       "answer": 0,
       "explanation": "Right-sizing planted area to reliable water limits keeps drought stress manageable and saves crops already in the ground."

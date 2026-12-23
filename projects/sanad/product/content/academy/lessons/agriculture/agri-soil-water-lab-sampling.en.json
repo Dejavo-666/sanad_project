@@ -92,7 +92,7 @@
         "Contact the accredited lab first for clean sample containers, depth guidelines, turnaround expectations, and whether biological water tests need chilled insulated transport.",
         "Use a clean plastic bucket and clean stainless or plastic trowel (never galvanised, rusty, or fertiliser-dusted tools); scrape dry surface mulch aside first before pulling each uniform soil slice.",
         "Blend the sub-samples thoroughly inside the clean bucket, discard pebbles and raw twigs, and transfer the required portion into a clean sealed bag with zero air gaps.",
-        "For irrigation water, let the pump or tap run cleanly to clear stagnant pipe water, rinse the clean sampling bottle with the source water itself, fill gently to reduce air bubbles, and cap tightly.",
+        "For irrigation water, let the pump or tap run cleanly to clear stagnant pipe water, rinse a plain clean bottle with the source water itself (never rinse a sterile or treated bottle from the lab; follow its instructions), fill gently to reduce air bubbles, and cap tightly.",
         "Write block name, source type (well, cistern, pond), crop, depth, date, and contact details on waterproof tags outside the bag or bottle, keep cool out of direct sun, and deliver immediately."
       ],
       "pictures": [
@@ -125,7 +125,7 @@
       "type": "compare",
       "good": [
         "Blending clean zigzag sub-samples from one uniform zone inside a clean plastic bucket.",
-        "Flushing stagnant pipes first, rinsing bottles with source water, and delivering samples cool and fast.",
+        "Flushing stagnant pipes first, rinsing plain bottles with source water, and delivering samples cool and fast.",
         "Attaching clear waterproof block, depth, date, and crop notes outside every sealed sample."
       ],
       "bad": [
@@ -163,7 +163,7 @@
   "keyPoints": [
     "Keep visibly different soil types, slopes, and struggling versus healthy patches in separate composite samples.",
     "Use clean plastic and stainless gear, skip manure piles, gates, and fresh fertiliser bands, and avoid bare dirty hands.",
-    "Flush stagnant pipes, rinse bottles with the test water itself, keep samples cool out of sun, and deliver promptly.",
+    "Flush stagnant pipes, rinse plain bottles with the test water itself (not sterile lab bottles), keep samples cool out of sun, and deliver promptly.",
     "Record permanent block, depth, date, and source tags outside every bag, and never lean into deep wells or cisterns for water."
   ],
   "exercise": {
@@ -186,10 +186,10 @@
       "id": "q1",
       "question": "A grower collects soil from one healthy sandy ridge and mixes it straight together with soil from a struggling soggy clay hollow into a single lab bag. Why is this a mistake?",
       "options": [
-        "Clay clumps hide moisture so sand dries too slowly in transit",
-        "Blending different zones blurs both extremes into useless averages",
-        "Lab meters reject bags holding more than one soil colour",
-        "Sandy grains absorb clay sodium before the lab opens the bag"
+        "Nothing is wrong, since a mix covers more of the farm",
+        "Blending different zones hides both in one false average",
+        "Lab tests need at least three soil types in each bag",
+        "Only the healthy ridge soil is worth sending to a lab"
       ],
       "answer": 1,
       "explanation": "Composite samples work only within one uniform zone; blending distinct soils masks the exact problem inside the struggling low hollow."
@@ -198,10 +198,10 @@
       "id": "q2",
       "question": "Which spot inside a uniform drip-irrigated vegetable block should you skip when taking representative soil sub-samples?",
       "options": [
-        "Clean mid-row beds between healthy uniform mature plants",
-        "Quiet outer rows far from vehicle turning tracks and gates",
-        "A fresh fertiliser band, compost edge, or busy gate track",
-        "Representative spots spaced evenly across the zigzag trail"
+        "The middle of a bed between healthy, even plants",
+        "Quiet outer rows well away from tracks and gates",
+        "A fresh fertiliser band, compost edge or gate track",
+        "Any spot where the soil feels a little damp to the touch"
       ],
       "answer": 2,
       "explanation": "Concentrated fertiliser bands, compost heaps, and compacted gate tracks skew nutrient and salinity readings sharply above the real block."
@@ -210,22 +210,22 @@
       "id": "q3",
       "question": "Why are a clean plastic bucket and stainless trowel preferred over a rusty spade and galvanised metal pail during soil sampling?",
       "options": [
-        "Metal pails cool moist soil cores down too quickly outdoors",
-        "Plastic buckets keep earthworms alive during long trips",
-        "Rusty tools seal clay particles closed against water tests",
-        "Rust and zinc dust contaminate lab trace-element readings"
+        "Metal tools press the soil and squeeze its water out",
+        "Plastic tools keep the soil moist, and labs need it wet",
+        "A rusty spade is heavier and so cuts the sample too deep",
+        "Rust and zinc from the tools distort trace-element results"
       ],
       "answer": 3,
       "explanation": "Soil holds trace minerals like zinc and iron in tiny levels, so residue flaking off rusty or galvanised gear distorts lab results significantly."
     },
     {
       "id": "q4",
-      "question": "Before capping an irrigation water sample from a field standpipe tap, which sequence yields the cleanest honest reading?",
+      "question": "You take a water sample from a field tap in a plain, non-sterile bottle. Which sequence yields the cleanest honest reading?",
       "options": [
-        "Flush stagnant water, rinse bottle with source, fill calmly",
-        "Wash bottle with scented soap, catch first burst, shake hard",
-        "Fill half full straight away so air bubbles mix minerals well",
-        "Leave bottle uncapped in direct sun until delivery day arrives"
+        "Flush the stale water, rinse the bottle, fill it calmly",
+        "Wash the bottle with dish soap, then catch the first flow",
+        "Fill it at once from the first flow, so nothing is lost",
+        "Half fill it, so the water can breathe on the way there"
       ],
       "answer": 0,
       "explanation": "Flushing clears stale pipe water, rinsing removes bottle dust, and filling calmly keeps dissolved gases and salts accurate for testing."
@@ -234,10 +234,10 @@
       "id": "q5",
       "question": "Why should you record recent heavy rain or recent fertigation dates on the lab submission sheet alongside each sample?",
       "options": [
-        "Labs charge extra fees for samples taken on wet mornings",
-        "Temporary spikes or washout help explain unusual readings",
-        "Rainwater neutralises sample bag ink during cold storage",
-        "Lab staff dry wet bags differently to measure total clay"
+        "The lab will refuse any sample taken after recent rain",
+        "A short-lived spike or washout may explain odd readings",
+        "The lab subtracts the rain and fertiliser from the results",
+        "The dates tell the lab how long to dry out each sample"
       ],
       "answer": 1,
       "explanation": "Sampling right after rain or nutrient injection shows short-term shifts, so context helps the agronomist interpret results accurately."

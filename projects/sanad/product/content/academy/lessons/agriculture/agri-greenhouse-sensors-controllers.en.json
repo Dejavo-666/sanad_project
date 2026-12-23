@@ -186,10 +186,10 @@
       "id": "q1",
       "question": "A greenhouse climate sensor is accidentally left hanging directly in front of the main entry door. How does that distort automated decisions?",
       "options": [
-        "Incoming drafts trigger false heating or closed-vent cycles",
-        "Door light stops humidity controllers opening roof curtains",
-        "Door dust forces irrigation solenoid valves wide open",
-        "Shaded door frames cool night timers behind schedule"
+        "Door drafts set off heating or venting the crop does not need",
+        "None: air is the same everywhere inside a closed house",
+        "It improves them, since the door air is the freshest",
+        "It only slows the readings down, and they stay correct"
       ],
       "answer": 0,
       "explanation": "Brief gusts of cold or hot outside air around a doorway do not match the main canopy, pushing automated vents or fans into wrong actions."
@@ -198,10 +198,10 @@
       "id": "q2",
       "question": "Why should a temperature and humidity sensor sit inside a white slatted ventilated shield?",
       "options": [
-        "To keep water pressure steady inside nearby drip lines",
-        "To block direct sunlight while allowing true air to pass",
-        "To trap warm midday air so fans run earlier each morning",
-        "To seal out ambient air humidity during rainy weeks"
+        "To keep the air around the probe still and steady",
+        "To block direct sun while real air still passes",
+        "To warm the probe a little, so that it does not get damp",
+        "To make it easy to see from the greenhouse door"
       ],
       "answer": 1,
       "explanation": "A white louvered shield reflects radiant sunlight off the probe yet keeps ambient air moving freely across the sensing element."
@@ -210,10 +210,10 @@
       "id": "q3",
       "question": "After a brief overnight power cut, a greenhouse timer resumes watering at bright midday instead of early morning. What happened?",
       "options": [
-        "The solenoid valve reversed direction during restart",
-        "A dry canopy sensor doubled morning valve duration",
-        "The timer clock reset without an active backup battery",
-        "Humidity drifted low and locked out dawn schedules"
+        "The power cut made the valve stick and delay itself",
+        "The soil was still damp at dawn, so the timer waited",
+        "The clock lost the time, with no working backup battery",
+        "The controller chose noon because the crop was hotter"
       ],
       "answer": 2,
       "explanation": "Power interruptions shift or reset timer clocks unless a healthy backup battery holds time—making morning clock checks essential."
@@ -222,10 +222,10 @@
       "id": "q4",
       "question": "During a morning backup walk, the controller display shows everything closed and calm, yet one vegetable bed sits flooded. What should you inspect?",
       "options": [
-        "Whether the white radiation shield sits near the ridge",
-        "Whether the solenoid valve stayed stuck open physically",
-        "Whether outside wind blew dust past the entry latch",
-        "Whether the handheld backup thermometer fell off its hook"
+        "Nothing: the display would show it if a valve had failed",
+        "Whether the solenoid valve has stuck open",
+        "Whether the timer screen needs a new battery",
+        "Whether the sensor is hanging too close to the crop"
       ],
       "answer": 1,
       "explanation": "Automation displays show commands sent, not always physical reality; debris or worn seals can jam a solenoid valve open continuously."
@@ -234,10 +234,10 @@
       "id": "q5",
       "question": "A controller box lid looks cracked and damp after a windy storm. What is the safest immediate action?",
       "options": [
-        "Tape plastic across the crack while motors stay powered",
-        "Open the panel gently to blot water away with a towel",
-        "Keep running schedules manually from inside the wet box",
-        "Keep hands away and call a licensed electrician straight away"
+        "Tape plastic over the crack and call someone next week",
+        "Open the box and dry the inside with a clean towel",
+        "Leave it running, since the box is made for wet places",
+        "Keep away from it and call a licensed electrician now"
       ],
       "answer": 3,
       "explanation": "Moisture inside a live mains enclosure creates severe shock and fire risk; keep clear and call a licensed electrician to isolate and repair."

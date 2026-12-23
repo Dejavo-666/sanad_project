@@ -85,7 +85,7 @@
           }
         ],
         "notes": {
-          "walk": "Check shields, tyres, leaks, brakes, and hitches off.",
+          "walk": "Engine off: check shields, tyres, leaks, and hitches.",
           "ok": "Only sound machines enter field duty.",
           "fault": "Never drive around missing guards or hose leaks.",
           "shop": "Log invoice and clearance before resuming use."
@@ -104,7 +104,7 @@
     {
       "type": "text",
       "heading": "Boundaries reserved strictly for certified workshops",
-      "body": "Knowing your safe stop line prevents life-changing injuries. High-pressure hydraulic leaks inject oil silently beneath skin—never sweep a bare hand across a suspect hose or damp coupling; pass a scrap of stiff cardboard from safe distance only or leave diagnosis entirely to mechanics. Tyre bead seating and multi-piece rim work can explode with lethal force; hydraulic jack failures crush underneath heavy implements; and brake, steering, axle, ROPS frame welding, or electrical starter faults demand certified workshop tooling and trained technicians.\n\nKeep the manufacturer operator manual and parts booklet paired beside each machine's log so workshops receive exact model context and drivers never improvise shortcuts. A clear red-tagged unit parked safely beside the shed costs one quiet delay—an injured operator or rolled machine costs far more than any harvest deadline."
+      "body": "Knowing your safe stop line prevents life-changing injuries. High-pressure hydraulic leaks inject oil silently beneath skin—never sweep a hand, bare or gloved, across a suspect hose or damp coupling; leave diagnosis entirely to mechanics. Tyre bead seating and multi-piece rim work can explode with lethal force; hydraulic jack failures crush underneath heavy implements; and brake, steering, axle, ROPS frame welding, or electrical starter faults demand certified workshop tooling and trained technicians.\n\nKeep the manufacturer operator manual and parts booklet paired beside each machine's log so workshops receive exact model context and drivers never improvise shortcuts. A clear red-tagged unit parked safely beside the shed costs one quiet delay—an injured operator or rolled machine costs far more than any harvest deadline."
     },
     {
       "type": "warning",
@@ -175,10 +175,10 @@
       "id": "q1",
       "question": "Why should every tractor or implement keep its own separate service log instead of one shared yard note?",
       "options": [
-        "Individual logs reveal repeat faults per machine",
-        "Paper folders stop steel shields rusting outdoors",
-        "Separate binders make hydraulic hoses last forever",
-        "One shared scrap removes need for workshop visits"
+        "Its own log shows faults that keep coming back on it",
+        "It is only needed for machines that are under warranty",
+        "With its own log, a machine needs no workshop service",
+        "It lets each driver skip the check done by the last one"
       ],
       "answer": 0,
       "explanation": "One folder per machine keeps full history across drivers so repeating leaks, tyre wear, and pending services are never lost."
@@ -187,10 +187,10 @@
       "id": "q2",
       "question": "A morning driver finds a cracked spinning-shaft shield on a mower. What must happen right away?",
       "options": [
-        "Finish the short afternoon row before mentioning it",
-        "Attach a red out-of-service tag and lock the key",
-        "Tie loose baling wire around the cracked shield",
-        "Leave keys in place and write nothing anywhere"
+        "Finish the row slowly and report it in the evening",
+        "Hang a red out-of-service tag and lock the key away",
+        "Wrap the crack in strong tape and check it every hour",
+        "Write it in the log and let the next driver decide"
       ],
       "answer": 1,
       "explanation": "Missing or broken PTO guards are fatal entanglement hazards; tagging out and securing keys prevents anyone starting it accidentally."
@@ -199,10 +199,10 @@
       "id": "q3",
       "question": "Why must nobody ever run a bare finger across a damp high-pressure hydraulic hose looking for a pinhole leak?",
       "options": [
-        "Clean fingers transfer rust straight onto rubber",
-        "Cold oil permanently stains tractor door handles",
-        "High-pressure oil can pierce skin and injure badly",
-        "Hose paint peels away rapidly under warm hands"
+        "The oil is always boiling hot and scalds at a touch",
+        "A finger can push dirt into the hole and block the hose",
+        "A fine jet can shoot oil through the skin into the hand",
+        "The skin oils wear the rubber down and widen the hole"
       ],
       "answer": 2,
       "explanation": "Fine invisible hydraulic jets carry immense pressure capable of injecting fluid deep under skin, creating a medical emergency."
@@ -211,10 +211,10 @@
       "id": "q4",
       "question": "Which set of tasks belongs strictly to a certified repair workshop rather than improvised farm tools?",
       "options": [
-        "Sweeping dry concrete beneath parked trailers",
-        "Writing the date on a clean clipboard log page",
-        "Storing bright orange lock keys inside an office",
-        "Servicing brakes, hydraulics, rims, and ROPS"
+        "Walk-around checks and notes in the machine's log",
+        "Wiping mud off the lights, mirrors and number plates",
+        "Hanging red tags and locking away the machine's keys",
+        "Work on brakes, hydraulics, split rims and the ROPS"
       ],
       "answer": 3,
       "explanation": "Brake systems, high-pressure hydraulics, split-rim tyres, steering, and safety frames require certified tools and specialist training."
@@ -223,10 +223,10 @@
       "id": "q5",
       "question": "What belongs back inside the machine folder right after a certified workshop completes a repair?",
       "options": [
-        "The signed dated repair invoice clearing use",
-        "Old oily rags wiped across steering levers",
-        "Loose rusty hitch pins saved from broken bars",
-        "A blank sheet erasing all earlier leak entries"
+        "The signed, dated repair note that clears it for use",
+        "Nothing, since the workshop keeps its own records",
+        "A clean new log, and the old fault pages thrown out",
+        "The red tag, still hanging there as a reminder"
       ],
       "answer": 0,
       "explanation": "Keeping dated repair records beside previous defects confirms safe clearance and builds an accurate lifetime maintenance history."

@@ -88,7 +88,7 @@
     },
     {
       "type": "image",
-      "heading": "Distinct symptom contrast: powdery fuzz versus viral leaf mosaic",
+      "heading": "A clear fungal sign: white powdery mildew on a leaf surface",
       "picture": {
         "brief": "Close outdoor natural-light photograph of a green squash leaf showing crisp patchy white powdery fungal coating across the upper leaf surface beside healthy green stems, clean garden background, zero hands or insects blocking view.",
         "alt": "Powdery white fungal coating visible across an affected crop leaf."
@@ -196,10 +196,10 @@
       "id": "q1",
       "question": "A row of squash leaves develops white flour-like powdery dust across upper surfaces after cool humid nights. Which disease group matches best?",
       "options": [
-        "A fungal infection such as powdery mildew",
-        "A sap-transmitted viral mosaic infection",
-        "A bacterial soft rot oozing sour liquid",
-        "A soil sodium crust rising from drip rims"
+        "A fungal infection, such as powdery mildew",
+        "A viral infection, such as leaf mosaic",
+        "A bacterial infection, such as leaf spot",
+        "Salt left on the leaf by drying water"
       ],
       "answer": 0,
       "explanation": "Powdery white surface coatings, fuzzy underside growth, and concentric dry rings are classic visual indicators of fungal disease."
@@ -208,10 +208,10 @@
       "id": "q2",
       "question": "Green tomato leaves show dark greasy water-soaked spots bounded sharply by small leaf veins, with yellow outer haloes and no fuzzy spores. What does that point toward?",
       "options": [
-        "Mild midday sunscald from bright cladding",
-        "Typical powdery fungal mildew spreading fast",
-        "A probable bacterial leaf-spot infection",
-        "Simple water scarcity beneath dry drip lines"
+        "Sunscald, which bleaches the areas between the veins",
+        "A powdery mildew at an early stage, before it turns white",
+        "A bacterial leaf spot, most probably, to confirm in a lab",
+        "A lack of water, which shows up first beside the veins"
       ],
       "answer": 2,
       "explanation": "Translucent water-soaked lesions edged sharply by veins and lacking fuzzy fungal growth strongly suggest bacterial infection."
@@ -220,10 +220,10 @@
       "id": "q3",
       "question": "Young pepper plants show light-and-dark mottled mosaic leaves, curling tips, and severe stunting while whiteflies swarm underneath. Why will a fungicide fail?",
       "options": [
-        "Whiteflies chew dried fungicide straight off stems",
-        "Viruses live inside cells and cannot be cured by sprays",
-        "Mosaic stains wash off leaves once rain arrives",
-        "Fungicides turn viral rings straight into soft rot"
+        "It would work, but only if sprayed under the leaves as well",
+        "A virus lives inside the cells, where no spray can cure it",
+        "It would work, but only if the dose is raised a little",
+        "The whiteflies have made the fungus resistant to it"
       ],
       "answer": 1,
       "explanation": "No field spray cures a viral infection; management relies on confirming via a lab, removing infected plants, and controlling insect vectors."
@@ -232,10 +232,10 @@
       "id": "q4",
       "question": "How should a freshly cut suspicious shoot be packed for short delivery to a plant-health diagnostic laboratory?",
       "options": [
-        "Soaked thoroughly in tap water inside an open glass jar",
-        "Baked dry inside a warm sunny dashboard bag overnight",
-        "Packed loose beside dusty fertiliser scoops in a crate",
-        "Sealed cleanly with dry paper towel and kept shaded cool"
+        "In a jar of tap water, so that it does not wilt on the way",
+        "Dried in the sun first, so that no mould can grow on it",
+        "In a sealed bag with a wet towel, kept warm",
+        "In a clean sealed bag with a dry towel, shaded and cool"
       ],
       "answer": 3,
       "explanation": "Adding free water breeds secondary mould in transit; a dry towel absorbs condensation while shade keeps symptoms fresh for accurate diagnosis."
@@ -244,10 +244,10 @@
       "id": "q5",
       "question": "In what order should you walk through rows when checking a block containing one suspected bacterial-blight corner?",
       "options": [
-        "Healthy outer rows first, then suspected corner last",
-        "Suspected corner first while blades stay cool and wet",
-        "Back and forth across both areas to compare wet sap",
-        "Walk sick rows barefoot to avoid carrying mud on boots"
+        "Healthy rows first, and the suspected corner last",
+        "The suspected corner first, while the signs are fresh",
+        "Back and forth, to compare sick and healthy leaves",
+        "Any order, as long as gloves are worn all the way"
       ],
       "answer": 0,
       "explanation": "Moving from clean healthy plants toward infected patches last prevents carrying bacteria on wet clothes, hands, gloves, or blades."

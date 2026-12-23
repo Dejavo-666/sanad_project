@@ -19,7 +19,7 @@
         "brief": "Close outdoor photograph of a dark dry soil ridge beside a black drip irrigation lateral showing a distinct powdery white salt crust ring outlining the outer edge of the moist wetting zone, healthy green crop leaf edge nearby showing mild brown scorch.",
         "alt": "White salt crust ring along the dry outer rim of a drip wetting strip."
       },
-      "caption": "Salts migrate outward with soil water and concentrate right where evaporation stops along the rim of a wetting strip."
+      "caption": "Salts migrate outward with soil water and concentrate where that water evaporates along the rim of a wetting strip."
     },
     {
       "type": "diagram",
@@ -76,7 +76,7 @@
       "heading": "Checking a suspected salty or waterlogged block step by step",
       "items": [
         "Walk the block after an ordinary irrigation run and mark every low basin where puddles linger or surface crust forms pale rings.",
-        "Dig a narrow inspection pit beside stressed plants to check root-depth moisture, smell for sour waterlogged odour, and feel for a dense compacted layer blocking downward flow.",
+        "Dig a narrow, shallow inspection pit beside stressed plants to check root-depth moisture, smell for sour waterlogged odour, and feel for a dense compacted layer blocking downward flow.",
         "Check leaf margins on older leaves and compare affected plants with higher, better-drained rows fed by the exact same valve and emitters.",
         "Photograph soil crusts, root appearance, and leaf symptoms alongside the water source and recent irrigation history before planning any change.",
         "Stop guessing home remedies—collect clean soil and water samples for an accredited lab test and review the written report with an agronomist."
@@ -172,10 +172,10 @@
       "id": "q1",
       "question": "Older lower leaves show dry brown scorched margins and pale powdery rings outline a wet drip bed. What is the likeliest explanation?",
       "options": [
-        "Excess dissolved salts rising around the roots and edge",
-        "Deep shade from neighbouring rows stopping midday drying",
-        "Mild cool-night chilling slowing early morning leaf opening",
-        "Too much fresh compost mulch releasing rapid nitrogen gas"
+        "Excess dissolved salts gathering around roots and edge",
+        "Too little water, so the bed needs longer daily runs",
+        "A white leaf fungus that has spread down onto the soil",
+        "Leftover fertiliser powder that will wash in by itself"
       ],
       "answer": 0,
       "explanation": "Powdery pale crusts at wetting edges paired with brown scorched older leaf margins while soil stays damp are classic clues of salt accumulation."
@@ -184,10 +184,10 @@
       "id": "q2",
       "question": "Why does trying to flush white crusts with heavy extra water fail on a low clay block that has a dense compacted hardpan underneath?",
       "options": [
-        "Heavy water turns harmless potassium directly into sodium",
-        "White surface crusts repel fresh irrigation water permanently",
-        "Trapped water cannot carry salts downward past the hardpan",
-        "Extra water cools the topsoil until roots stop transpiring"
+        "The extra water is too fresh to dissolve any salt",
+        "White crust seals the surface, so no water gets in",
+        "Trapped water cannot carry salts below the hardpan",
+        "Clay holds no salt, so there is nothing to wash out"
       ],
       "answer": 2,
       "explanation": "Leaching requires open downward drainage; a blocked hardpan holds soggy salty water around the roots and makes both drowning and salt stress worse."
@@ -196,10 +196,10 @@
       "id": "q3",
       "question": "Where do dissolved irrigation salts concentrate most visibly along a drip-irrigated vegetable ridge?",
       "options": [
-        "Directly inside the clear wet puddle beneath each emitter",
+        "In the wettest soil, right underneath each emitter",
         "Along the outer drier edge where soil water evaporates",
-        "Deep below the wetting ball inside open sandy gravel",
-        "Along the shaded stem collar beneath heavy organic mulch"
+        "Deep under the wet zone, below the reach of roots",
+        "Spread evenly over the whole surface of the ridge"
       ],
       "answer": 1,
       "explanation": "Water travels outward from emitters carrying dissolved salts, and as moisture evaporates at the outer drier rim, those salts crystallise visibly there."
@@ -208,10 +208,10 @@
       "id": "q4",
       "question": "Before buying gypsum or changing a crop plan to tackle crusty sticky clay, what should you rely on first?",
       "options": [
-        "A second hand-ribbon texture check after the next heavy rain",
-        "The exact amendment plan a neighbour used on sandy land",
-        "Visual comparison of leaf greenness at bright midday hours",
-        "Accredited lab tests of both the soil and irrigation water"
+        "A hand texture test, which also shows the salt level",
+        "The amount of gypsum that worked for a neighbour",
+        "A trial with a double dose of gypsum in one corner",
+        "Accredited lab tests of both the soil and the water"
       ],
       "answer": 3,
       "explanation": "Only lab results reveal whether poor structure comes from excess sodium, salinity, bicarbonate, or simple compaction—guiding safe, targeted remedies."
@@ -220,10 +220,10 @@
       "id": "q5",
       "question": "Why does a thick organic mulch help limit surface salt crusting on a moderately saline drip-irrigated bed?",
       "options": [
-        "Mulch absorbs sodium ions out of incoming mains water",
-        "Mulch slows surface evaporation that pulls salts upward",
-        "Mulch converts dissolved chloride into gentle plant sugar",
-        "Mulch raises clay soil into loose gravel within one season"
+        "Mulch soaks up the salt and holds it out of the soil",
+        "Mulch slows the evaporation that pulls salts upward",
+        "Mulch stops salty irrigation water from getting in",
+        "Mulch rots into a feed that cancels out the salt"
       ],
       "answer": 1,
       "explanation": "By shading bare soil and cutting direct evaporation from the bed top, mulch reduces the upward wicking of water that deposits salts at the surface."

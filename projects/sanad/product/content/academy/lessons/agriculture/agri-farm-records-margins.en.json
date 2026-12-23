@@ -52,7 +52,7 @@
       "type": "image",
       "heading": "Weighing harvested crates cleanly beside a dry block logbook",
       "picture": {
-        "brief": "Medium outdoor photo inside a shaded farm packing porch showing a green plastic crate of fresh ripe tomatoes sitting on a clean sturdy platform scale beside a blank open ledger notebook and pen, blank unreadable dial face.",
+        "brief": "Medium outdoor photo inside a shaded farm packing porch showing a green plastic crate of fresh ripe tomatoes sitting on a clean sturdy platform scale, its dial turned away from view, beside a blank open ledger notebook and pen.",
         "alt": "Weighing harvested produce crates cleanly beside a farm logbook."
       },
       "caption": "Weighing real crates—and separating damaged culls—turns guesses about bumper blocks into trustworthy yield records."
@@ -158,10 +158,10 @@
       "id": "q1",
       "question": "Why should receipts, water changes, and harvest crates be logged under permanent block names instead of one shared farm envelope?",
       "options": [
-        "One shared envelope hides losing crops behind profitable ones",
-        "Tax offices reject receipts unless printed on coloured folders",
-        "Named blocks cut irrigation electricity rates automatically",
-        "Separate folders stop seeds losing germination during storage"
+        "One envelope lets a profitable crop hide a losing one",
+        "One envelope is not accepted when the tax is worked out",
+        "Separate names lower the direct costs of every block",
+        "Separate names make weighing the harvest unnecessary"
       ],
       "answer": 0,
       "explanation": "Block-level tracking shows exactly which crop covers its real water, labour, and input costs—and which silently drains cash."
@@ -170,10 +170,10 @@
       "id": "q2",
       "question": "Why does weighing unsold damaged culls separately from sold crates matter in a seasonal block log?",
       "options": [
-        "It speeds up drying harvest boxes inside shaded sheds",
-        "It shows whether low sales stem from quality or yield",
-        "It removes the need to store supplier seed receipts",
-        "It boosts market price automatically on remaining crates"
+        "The culls count as sold crates, so the yield looks right",
+        "It shows whether quality or yield is holding sales back",
+        "Buyers ask for the cull weight before they agree a price",
+        "The cull weight is subtracted from the direct costs"
       ],
       "answer": 1,
       "explanation": "High cull losses point to bruising, pest timing, sunscald, or weak grading rather than poor crop genetics—guiding targeted fixes."
@@ -182,10 +182,10 @@
       "id": "q3",
       "question": "When comparing two profitable vegetable blocks during a dry summer, which extra lens keeps decisions honest?",
       "options": [
-        "Which crop grew the tallest green stems in mid-April",
-        "Which seed packet displayed brighter glossy pictures",
-        "Margin earned per peak water and labour hour",
-        "Which row sat closest to the public shaded roadside"
+        "Which block brought in the most cash in total",
+        "Which block had the best price on a single day",
+        "Which earned more per unit of water and labour",
+        "Which block had the lowest cost for seedlings"
       ],
       "answer": 2,
       "explanation": "A crop earning high total cash while consuming triple the scarce water and harvest labour can underperform a steadier low-input crop."
@@ -194,10 +194,10 @@
       "id": "q4",
       "question": "Which common habit makes a seasonal cost log quietly inaccurate right before winter review?",
       "options": [
-        "Filing every input receipt on the same day it was paid",
-        "Recording both sold crates and honest home-use share",
-        "Using steady block names matching irrigation valves",
-        "Waiting months to guess costs and prices from memory"
+        "Filing each receipt on the day that it is paid",
+        "Giving a fair value to the produce eaten at home",
+        "Weighing the culls apart from the crates sold",
+        "Filling in the empty months later from memory"
       ],
       "answer": 3,
       "explanation": "Memory favours extreme best-price days and drops small recurring fuel, box, or repair purchases—weekly logging keeps data truthful."
@@ -206,10 +206,10 @@
       "id": "q5",
       "question": "What belongs in a block's direct input costs when calculating simple gross margin?",
       "options": [
-        "Seeds, inputs, boxes, harvest labour, and fuel used",
-        "Family house rent and personal vehicle weekend trips",
-        "Guesses based strictly on last spring's highest price",
-        "Only cash spent on seedlings with water treated as free"
+        "Seed, fertiliser, boxes, water, fuel and harvest labour",
+        "The yearly land lease and wear on the shared fences",
+        "Seedlings and boxes only, as family labour costs nothing",
+        "Everything the family spent in that season, house included"
       ],
       "answer": 0,
       "explanation": "Direct variable costs capture everything consumed to produce and move that specific block's harvest to market."

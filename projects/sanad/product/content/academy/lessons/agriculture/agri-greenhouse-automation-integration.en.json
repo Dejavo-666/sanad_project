@@ -102,7 +102,7 @@
       ],
       "bad": [
         "Running separate uncoordinated thermostats so exhaust fans blast while roof vents stay rolled wide open.",
-        "Powering the heat-loss alarm strictly from the same mains circuit whose outage it is meant to report.",
+        "Powering the power-loss alarm only from the same mains circuit whose outage it is meant to report.",
         "Wiring backup generator cords straight into panel breakers or climbing beside active motorised vents."
       ]
     },
@@ -158,10 +158,10 @@
       "id": "q1",
       "question": "Why should a greenhouse controller close roof and side vents BEFORE starting pad-and-fan evaporative cooling?",
       "options": [
-        "So exhaust fans pull incoming air right across wet pads",
-        "To let shade screens slide faster against calm still wind",
-        "To keep dry dust settled neatly onto lower gravel walkways",
-        "So morning drip lines drain warmer air toward outer walls"
+        "So the fans draw the incoming air through the wet pads",
+        "So the damp air stays inside and cools the leaves longer",
+        "So the pads stay dry until the house has reached its peak",
+        "So the vent motors are not strained by the wind of the fans"
       ],
       "answer": 0,
       "explanation": "Open vents bypass the wet cooling wall completely; closing them first forces hot air cleanly through damp cellulose flutes."
@@ -170,10 +170,10 @@
       "id": "q2",
       "question": "Why must a greenhouse power-loss alarm carry its own independent battery backup power supply?",
       "options": [
-        "Battery power stops humid dew wetting main wall switches",
-        "Mains-only alarms die silently at the moment power fails",
-        "Batteries double fan blade airflow speed during midday heat",
-        "Separate batteries remove the need for licensed electricians"
+        "A battery makes the alarm louder than mains power can",
+        "An alarm fed by the mains goes silent when the mains fail",
+        "A battery can also keep the fans and pads running",
+        "An alarm with a battery never needs to be tested"
       ],
       "answer": 1,
       "explanation": "An alarm fed only by the monitored mains circuit goes completely dark right when an outage traps heat inside the greenhouse."
@@ -182,10 +182,10 @@
       "id": "q3",
       "question": "What is the main purpose of an electrical control interlock inside an integrated greenhouse panel?",
       "options": [
-        "To raise irrigation tank water pressure during short runs",
-        "To dim indoor lamps softly before evening sunset arrives",
-        "To stop opposing gear like open vents and fans fighting",
-        "To replace manual thermometer verification permanently"
+        "To lock the panel door so that only staff can get in",
+        "To start all the equipment together and save time",
+        "To stop opposing equipment from running together",
+        "To cut the power whenever the house gets too humid"
       ],
       "answer": 2,
       "explanation": "Interlocks enforce clear priority rules so conflicting outputs cannot waste energy, damage motors, or wreck crop climate."
@@ -194,10 +194,10 @@
       "id": "q4",
       "question": "Why is plugging a portable backup generator straight into a panel breaker without a licensed transfer switch dangerous?",
       "options": [
-        "It bends copper conduit fittings along shaded concrete walls",
-        "It reverses sprinkler rotation across outer garden rows",
-        "It turns battery alarms quieter during midday storms",
-        "Back-fed power can electrocute utility crews working outside"
+        "The generator would use far more fuel than it should",
+        "The alarm batteries would lose their charge at once",
+        "The controller would lose its saved daily schedule",
+        "Power fed back into the grid can kill repair crews"
       ],
       "answer": 3,
       "explanation": "Back-feeding energises dead public utility lines outside the farm, putting repair crews in fatal danger—licensed transfer switches isolate safely."
@@ -206,10 +206,10 @@
       "id": "q5",
       "question": "In what staged order should passive and active cooling tools normally respond as a dry sunny day heats up?",
       "options": [
-        "Natural venting, then shade net, then sealed pad-and-fan",
-        "Pad-and-fan first, then wide vents, then folded shade",
-        "Close all vents tight, pause fans, then run late watering",
-        "Turn every motor on at dawn before checking shaded probes"
+        "Natural venting, then shading, then sealed pad-and-fan",
+        "Pads and fans, then shading, then natural venting",
+        "Shading, then pads and fans, with the vents left wide",
+        "All of them together, as soon as the sun comes up"
       ],
       "answer": 0,
       "explanation": "Stepping from free natural airflow to shading and finally active sealed cooling protects crops efficiently while saving energy."

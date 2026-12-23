@@ -82,7 +82,7 @@
     {
       "type": "text",
       "heading": "Using legumes, cover crops, and realistic farm constraints",
-      "body": "Legumes partner naturally with soil bacteria (Rhizobium) to capture nitrogen from air trapped inside soil pores, leaving useful organic nitrogen behind when shoots and roots break down cleanly—especially when sown before leafy greens or demanding fruiting crops. Cereal cover crops such as barley, oats, or rye grow dense fibrous root mats that catch leftover soluble nutrients before winter rains wash them out of reach, shade out weeds, and add lasting humus.\n\nTerminate cover crops before they set mature weed seeds, usually around early flowering, using clean ground-level mowing or shallow incorporation suited to your soil moisture; never bury wet heavy soil or leave living diseased crop residues standing over winter. On very small farms or high-value greenhouses where market demand pulls toward one crop, strict family rotation can feel tight: combine longer fallow breaks, clean compost, resistant grafted rootstocks, and advice from an agronomist before relying on risky repeat planting. Remember too that rotation reduces—but does not instantly erase—long-lived soil diseases once established; confirm persistent wilt outbreaks with a plant-health lab."
+      "body": "Legumes partner naturally with soil bacteria (Rhizobium) to capture nitrogen from air trapped inside soil pores, leaving useful organic nitrogen behind when shoots and roots break down cleanly—especially when sown before leafy greens or demanding fruiting crops. Cereal cover crops such as barley, oats, or rye grow dense fibrous root mats that catch leftover soluble nutrients before winter rains wash them out of reach, shade out weeds, and add lasting humus.\n\nTerminate cover crops before their seeds ripen, usually around early flowering, using clean ground-level mowing or shallow incorporation suited to your soil moisture; never bury wet heavy soil or leave living diseased crop residues standing over winter. On very small farms or high-value greenhouses where market demand pulls toward one crop, strict family rotation can feel tight: combine longer fallow breaks, clean compost, resistant grafted rootstocks, and advice from an agronomist before relying on risky repeat planting. Remember too that rotation reduces—but does not instantly erase—long-lived soil diseases once established; confirm persistent wilt outbreaks with a plant-health lab."
     },
     {
       "type": "warning",
@@ -153,10 +153,10 @@
       "id": "q1",
       "question": "A grower harvests tomatoes from Bed A and plans to plant eggplants there immediately next season. Why does this fail as crop rotation?",
       "options": [
-        "Eggplants need deeper shade than tomatoes leave behind",
-        "Both share the nightshade family and soil-borne pests",
-        "Eggplants fix too much nitrogen for the following crop",
-        "Tomato roots turn winter soil too sandy for transplants"
+        "Eggplant needs more water than the tomato bed can hold",
+        "Both are nightshades and share the same soil pests",
+        "Rotation only counts once the bed has rested for a year",
+        "Tomatoes leave no nitrogen, and eggplant cannot be fed"
       ],
       "answer": 1,
       "explanation": "Tomatoes, peppers, eggplants, and potatoes belong to the nightshade family, so planting them back-to-back feeds the same soil-borne wilts and pests."
@@ -165,10 +165,10 @@
       "id": "q2",
       "question": "What key soil benefit do legume cover crops such as vetch, peas, or beans provide ahead of leafy greens?",
       "options": [
-        "They draw heavy salts permanently into lower gravel layers",
-        "They sterilise the soil surface against all fungal spores",
-        "They harden sandy topsoils into firm tractor tracks fast",
-        "They work with bacteria to add organic nitrogen reserves"
+        "They draw salt out of the soil, so greens taste milder",
+        "Their roots give off a substance that kills soil fungi",
+        "They need no nitrogen, so the old store is left untouched",
+        "With soil bacteria, they add nitrogen the greens can use"
       ],
       "answer": 3,
       "explanation": "Legume root nodules house friendly bacteria that fix atmospheric nitrogen into organic reserves useful to following nutrient-demanding crops."
@@ -177,10 +177,10 @@
       "id": "q3",
       "question": "Why should stray volunteer potato or tomato seedlings be pulled out of a resting cover-crop block promptly?",
       "options": [
-        "They drain winter rainfall straight down into deep clay",
-        "They shade out weeds before cereal cover crops finish",
-        "They keep host-specific pests and diseases alive in the bed",
-        "They block bacteria from fixing potassium inside nodules"
+        "They take up the nitrogen that the cover crop has fixed",
+        "They cross with the cover crop and spoil its seed",
+        "They keep pests and diseases of their family alive",
+        "They ripen late and delay the next sowing by weeks"
       ],
       "answer": 2,
       "explanation": "Volunteers act as a living bridge, feeding the exact pathogens and insects that rotation is meant to starve between host seasons."
@@ -189,10 +189,10 @@
       "id": "q4",
       "question": "When is it generally best to terminate a cereal or legume cover crop sown between cash harvests?",
       "options": [
-        "Around early flowering before mature weed seeds form",
-        "Only after seeds scatter widely to save seed costs next year",
-        "Two weeks after sprouting while shoots remain under an inch",
-        "Mid-winter while soil stays muddy and heavy under tyres"
+        "Around early flowering, before its seeds ripen",
+        "After the seeds ripen, so that it sows itself again",
+        "As soon as it sprouts, before it uses up any water",
+        "After it has dried out and fallen over by itself"
       ],
       "answer": 0,
       "explanation": "Terminating around early flowering captures peak biomass and nitrogen before seeds drop and turn the cover crop into next season's weed."

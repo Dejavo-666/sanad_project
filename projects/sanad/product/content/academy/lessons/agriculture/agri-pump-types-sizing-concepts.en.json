@@ -197,9 +197,9 @@
       "question": "Which pump type is designed to push water upward reliably from deep inside a narrow farm borehole?",
       "options": [
         "A sealed submersible pump lowered below water level",
-        "A dry centrifugal pump bolted above the wellhead",
-        "A shallow booster pump placed beside the field valve",
-        "An unprimed trash pump mounted on a hillside tank"
+        "A surface centrifugal pump with a long suction pipe",
+        "A booster pump fitted on the pipe at the wellhead",
+        "Two surface pumps joined together side by side"
       ],
       "answer": 0,
       "explanation": "A submersible pump operates beneath water level and pushes water upward without losing prime to deep suction limits or air leaks."
@@ -208,10 +208,10 @@
       "id": "q2",
       "question": "Besides vertical elevation rise between water source and highest crop row, what else makes up total dynamic head?",
       "options": [
-        "Total daily sun hours and soil clay content in the bed",
-        "Total water tank width and thickness of the shade roof",
+        "The full volume of water held in the storage tank",
+        "The number of hours the pump will run every day",
         "Pipe friction, fitting bends, filter drag, and outlet need",
-        "Motor frame paint colour and length of the power cord"
+        "The motor's horsepower as printed on its rating plate"
       ],
       "answer": 2,
       "explanation": "A pump must overcome elevation rise plus friction along pipes, bends, valves, and filters, along with the operating pressure needed at emitters."
@@ -220,10 +220,10 @@
       "id": "q3",
       "question": "What does a manufacturer pump curve normally show as total head climbs higher on a steeper hillside?",
       "options": [
-        "Delivered water flow climbs higher to keep pace",
-        "Delivered water flow drops lower against resistance",
-        "Delivered water flow stays identical at all heights",
-        "Suction priming turns automatic inside dry hoses"
+        "The water flow rises, as the pump works harder",
+        "The water flow drops, as resistance is greater",
+        "The water flow stays the same at every height",
+        "The flow stays full, then stops at the hilltop"
       ],
       "answer": 1,
       "explanation": "Head and flow trade off inversely along a pump curve: pushing water higher or through tighter resistance reduces how much flow moves."
@@ -232,10 +232,10 @@
       "id": "q4",
       "question": "A farmer plans to replace a failed pump by buying any motor whose pipe thread matches the old flange and slightly exceeds its size. What risk stands out?",
       "options": [
-        "Matched threads automatically guarantee balanced emitter flow",
-        "Slightly bigger motors always cool better inside tight sheds",
-        "Plastic valves automatically lower any excess pressure spike",
-        "Mismatch with the curve can burst pipes or overload the motor"
+        "None, because a matching thread means a matching pump",
+        "Only a higher price, as a bigger pump always works better",
+        "Only a small leak, which thread tape at the joint will stop",
+        "A poor match can burst pipes or overload the motor"
       ],
       "answer": 3,
       "explanation": "Sizing without head, flow, and curve checks risks excessive pressure damaging headers and filters, noisy cavitation, or rapid motor overheating."
@@ -244,10 +244,10 @@
       "id": "q5",
       "question": "When is a small inline booster pump typically selected on a farm irrigation layout?",
       "options": [
-        "To pull muddy water up from the floor of a deep open well",
-        "To replace filter cartridges inside sandy surface streams",
+        "To lift water from a deep well when the old pump is weak",
+        "To push water through filters too clogged to clean",
         "To raise weak pressure along a gravity-fed tank pipeline",
-        "To mix soluble fertilisers inside a shared drinking line"
+        "To make a tank refill faster when the source runs low"
       ],
       "answer": 2,
       "explanation": "Booster pumps sit inline on an existing pressurised or gravity line to lift weak head up to what filters, sprinklers, or emitters need."

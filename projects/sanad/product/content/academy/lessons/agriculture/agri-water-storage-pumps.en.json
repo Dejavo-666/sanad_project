@@ -115,11 +115,11 @@
     {
       "type": "text",
       "heading": "Electrical protection and professional service boundaries",
-      "body": "Water and mains electricity are a lethal combination on every farm. Every surface or submersible pump installation needs a weather-rated enclosure, residual-current earth-leakage protection, proper earthing, correctly sized motor overload protection, and a dedicated lockable isolation switch mounted out of splash reach. Your daily role is strictly visual and dry: listen from outside the guard for unusual rattling or humming, check that cabinet doors stay latched and seals look intact, note tripped breakers in your log, and verify vents are clear of dust, spider webs, and straw.\n\nNever open a live control box, touch bare wires, reset a repeatedly tripping breaker by forcing it, splice wet extension cords across mud, or pull a submersible pump cable out of a deep well by yourself. If a motor hums without turning, trips earth-leakage protection, smells burnt, feels hot to a cautious back-of-hand check near the housing, or shows frayed insulation, shut off power only via the marked dry disconnect if safe to do so—otherwise keep everyone back—and call a licensed electrician or certified pump technician. Consult the manufacturer manual for rating-plate details, dry-run protection options, and recommended inspection intervals."
+      "body": "Water and mains electricity are a lethal combination on every farm. Every surface or submersible pump installation needs a weather-rated enclosure, residual-current earth-leakage protection, proper earthing, correctly sized motor overload protection, and a dedicated lockable isolation switch mounted out of splash reach. Your daily role is strictly visual and dry: listen from outside the guard for unusual rattling or humming, check that cabinet doors stay latched and seals look intact, note tripped breakers in your log, and verify vents are clear of dust, spider webs, and straw.\n\nNever open a live control box, touch bare wires, reset a repeatedly tripping breaker by forcing it, splice wet extension cords across mud, or pull a submersible pump cable out of a deep well by yourself. If a motor hums without turning, trips earth-leakage protection, smells burnt, gives off unusual heat or smoke that you notice without touching it, or shows frayed insulation, shut off power only via the marked dry disconnect if safe to do so—otherwise keep everyone back—and call a licensed electrician or certified pump technician. Consult the manufacturer manual for rating-plate details, dry-run protection options, and recommended inspection intervals."
     },
     {
       "type": "warning",
-      "body": "Pump electricity can kill instantly in damp farm yards, and deep tanks, cisterns, and steep lined ponds carry severe drowning and confined-space gas risks. Never enter a storage tank or cistern alone, never work inside an energised pump panel, and never splice wet cables or defeat earth-leakage protection. Lock out power through a qualified electrician before any mechanical opening or submersible retrieval."
+      "body": "Pump electricity can kill instantly in damp farm yards, and deep tanks, cisterns, and steep lined ponds carry severe drowning and confined-space gas risks. Never enter a storage tank or cistern (that is work for licensed confined-space crews only), never work inside an energised pump panel, and never splice wet cables or defeat earth-leakage protection. Lock out power through a qualified electrician before any mechanical opening or submersible retrieval."
     },
     {
       "type": "compare",
@@ -186,10 +186,10 @@
       "id": "q1",
       "question": "A suction hose in an irrigation pond is lowered until its strainer rests directly on the liner floor. What problem starts first?",
       "options": [
-        "Settled grit and sludge get pulled into the pump and filters",
-        "Floating leaves seal the mesh tight during midday winds",
-        "Sunlight heats the strainer faster and softens the pipe wall",
-        "Warm water pushes the check valve open and drains back fast"
+        "Settled grit and sludge get pulled into pump and filters",
+        "The pump sucks in air, since the hose lies too deep",
+        "The water at the bottom is too heavy to be pumped up",
+        "The pump delivers too much, as the pressure is higher"
       ],
       "answer": 0,
       "explanation": "Bottom sludge holds sand, silt, and decaying debris that quickly erode the pump impeller and choke downstream irrigation filters."
@@ -198,10 +198,10 @@
       "id": "q2",
       "question": "Why should a suction pipe leading to an above-water pump slope gently upward toward the pump with no high humps?",
       "options": [
-        "Upward slope increases water weight to cool the motor housing",
-        "High humps slow incoming water and trap floating pond algae",
-        "High humps trap air pockets that break prime and starve flow",
-        "Upward slope stops the foot valve flap from closing tightly"
+        "So that rainwater runs off the outside of the pipe",
+        "So that water runs down into the pump by its weight",
+        "High humps trap air, which breaks prime and starves flow",
+        "High humps push the pressure up until the pipe bursts"
       ],
       "answer": 2,
       "explanation": "Air collects at the top of any high loop in a suction line, reducing flow, causing noisy cavitation, or making the pump lose prime completely."
@@ -210,10 +210,10 @@
       "id": "q3",
       "question": "A pump keeps losing prime overnight after shutting off, even though the suction hose joints look dry and tight. Which part should you check first?",
       "options": [
-        "The shade roof angle above the pump concrete mounting pad",
-        "The foot valve flap for grit preventing a tight closed seal",
-        "The screen mesh on the tank overflow pipe near the roof rim",
-        "The main filter cartridge for fine silt from yesterday's run"
+        "The main filter, which may be holding too much silt",
+        "The foot valve flap, which grit may be keeping open",
+        "The motor, which may be turning more slowly at night",
+        "The drip lines, which may be drawing the water back"
       ],
       "answer": 1,
       "explanation": "A small piece of debris wedged in the foot valve lets water drain silently back into the tank or pond overnight, emptying the suction pipe."
@@ -222,10 +222,10 @@
       "id": "q4",
       "question": "A shaded irrigation pump suddenly trips its earth-leakage protection twice in one morning. What is the correct response?",
       "options": [
-        "Wait until the concrete pad dries, then wedge the switch up",
-        "Plug the motor into a plain socket that skips that protection",
-        "Open the dry panel door and tighten any loose terminal screws",
-        "Leave power off and call a licensed electrician to find the fault"
+        "Wait until the concrete pad dries, then switch it back on",
+        "Run it from another socket that does not have this device",
+        "Open the panel and tighten any screws that look loose",
+        "Leave the power off and call a licensed electrician"
       ],
       "answer": 3,
       "explanation": "Repeated earth-leakage trips warn of dangerous stray current or moisture inside wiring or windings; forcing power back on risks fatal electric shock."
@@ -234,10 +234,10 @@
       "id": "q5",
       "question": "Why is a floating intake rig preferred over a fixed floor-mounted standpipe inside an open lined pond whose water level swings widely?",
       "options": [
-        "It blocks pond algae from growing around the shaded deep edges",
-        "It stays suspended inside cleaner water clear of mud and air",
-        "It raises static delivery pressure before water hits the pump",
-        "It removes the need for a suction strainer screen on the hose"
+        "It draws the warm top water, which crops like better",
+        "It stays in cleaner water, clear of both mud and air",
+        "It lets the pump run even after the pond has emptied",
+        "It needs no strainer, since mud cannot float up to it"
       ],
       "answer": 1,
       "explanation": "A buoyant float tracks changing water heights automatically so the screened intake stays below surface scum and vortexes yet well above bottom sludge."

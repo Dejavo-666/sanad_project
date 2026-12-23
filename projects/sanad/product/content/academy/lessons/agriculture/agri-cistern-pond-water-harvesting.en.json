@@ -101,7 +101,7 @@
     },
     {
       "type": "warning",
-      "body": "Deep cisterns pose fatal confined-space gas, oxygen-loss, and drowning hazards—never climb inside alone or without licensed rescue equipment. Poorly built earth dams and deep unshored excavations collapse violently during flash floods and bury workers or neighbours downstream. Engage licensed civil engineers for every structural cistern, pond berm, and excavation, and keep harvested non-potable water strictly separate from drinking taps."
+      "body": "Deep cisterns pose fatal confined-space gas, oxygen-loss, and drowning hazards—never climb inside, not even with a helper watching; only licensed confined-space crews may enter. Poorly built earth dams and deep unshored excavations collapse violently during flash floods and bury workers or neighbours downstream. Engage licensed civil engineers for every structural cistern, pond berm, and excavation, and keep harvested non-potable water strictly separate from drinking taps."
     },
     {
       "type": "compare",
@@ -146,7 +146,7 @@
     "Harvested supply depends on clean catchment surface, local seasonal rainfall, dry gaps, and realistic storage losses.",
     "Above-ground tanks shield cleanliness simply; lined ponds fit larger reserves where soil seals; cisterns save land underground.",
     "Always add leaf screens, first-flush diverters, mosquito mesh, locked hatches, stock fencing, and armoured overflow spillways.",
-    "Civil engineers govern all excavations, earth dams, and deep cisterns—never enter confined underground tanks alone."
+    "Civil engineers govern all excavations, earth dams, and deep cisterns—only licensed confined-space crews may enter underground tanks."
   ],
   "exercise": {
     "title": "Plan a safe rainwater-harvesting catchment sketch on paper",
@@ -168,10 +168,10 @@
       "id": "q1",
       "question": "Why does a smooth clean metal or greenhouse roof yield more usable rainwater than a rough stony hillside of equal footprint?",
       "options": [
-        "Smooth roofs shed rain cleanly while stony soil absorbs loss",
-        "Metal roofs pull extra evening fog straight into gutter pipes",
-        "Stony slopes turn winter storms directly into thick hail ice",
-        "Greenhouse covers filter dissolved salts cleanly out of clouds"
+        "A smooth roof sheds most of the rain; rough ground soaks it up",
+        "A roof stands higher, so more rain falls on each square metre of it",
+        "A roof is warmer, so less of the rain evaporates from it",
+        "A stony hillside sheds rain too fast for a ditch to catch it"
       ],
       "answer": 0,
       "explanation": "Smooth impermeable surfaces generate high runoff efficiency, whereas rough soil and cracks absorb and slow much of each storm."
@@ -180,10 +180,10 @@
       "id": "q2",
       "question": "What is the primary purpose of an armoured rock-lined overflow spillway built beside a hillside harvesting pond?",
       "options": [
-        "To let livestock walk straight into deep pond edges safely",
-        "To cool warm summer irrigation water beneath shady stones",
-        "To exit excess storm water cleanly without eroding the bank",
-        "To trap algae blooms naturally before pumping to fields"
+        "To give livestock a firm, gentle path down to the water",
+        "To let the pond be filled higher than its bank allows",
+        "To let extra storm water out without eroding the bank",
+        "To filter silt out of the storm water as it flows in"
       ],
       "answer": 2,
       "explanation": "When a full pond meets a heavy cloudburst, overflowing water quickly cuts through bare earth berms—an armoured spillway prevents sudden collapse."
@@ -192,10 +192,10 @@
       "id": "q3",
       "question": "Which runoff source must be kept strictly OUTSIDE any clean farm rainwater catchment boundary?",
       "options": [
-        "A clean swept steel barn roof rinsed by early storms",
-        "Livestock yards, manure pads, septic zones, and fuel sheds",
-        "A clean concrete terrace screened from drifting leaves",
-        "Plastic greenhouse gutters fitted with leaf-mesh baskets"
+        "A steel barn roof that the first autumn rain has rinsed",
+        "Livestock yards, manure pads, septic areas and fuel sheds",
+        "A clean, swept concrete terrace with a leaf screen at its drain",
+        "Greenhouse gutters that carry leaf-mesh baskets"
       ],
       "answer": 1,
       "explanation": "Manure, fuel, grease, and septic runoff carry pathogens and toxins that contaminate harvested water and endanger crops and soils."
@@ -204,10 +204,10 @@
       "id": "q4",
       "question": "Why must an unlined pond excavated into fractured rocky subsoil fail to hold winter reserves through summer?",
       "options": [
-        "Sunlit rock reflects heat that boils calm surface water",
-        "Wind pulls clean rain straight upward out of stone walls",
-        "Rocky bottoms attract thick algae that consumes water fast",
-        "Stored water seeps rapidly away without clay seal or liner"
+        "Rock warms up in summer, so all the water evaporates",
+        "Rock makes the water salty, so it cannot be used by summer",
+        "Rock keeps silt out, and only silt can hold water in place",
+        "The water seeps away because no clay or liner seals the bed"
       ],
       "answer": 3,
       "explanation": "Permeable or cracked subsoil drains ponds quickly; tight clay compaction verified by engineers or a geomembrane liner seals reserves."
@@ -216,10 +216,10 @@
       "id": "q5",
       "question": "Why should a farmer NEVER climb down inside an underground concrete cistern to inspect walls or scoop settled silt?",
       "options": [
-        "Low oxygen and trapped gases can kill silently inside tanks",
-        "Rubber boots scrape waterproofing paint straight off floors",
-        "Bright torches crack cool underground concrete roof slabs",
-        "Moving silt releases harmless bubbles that smell slightly"
+        "Too little oxygen and trapped gases can kill within minutes",
+        "The silt is harmless, but boots carry germs into the water",
+        "It is safe only if the hatch has stood wide for an hour",
+        "It is safe only once the cistern has been pumped dry"
       ],
       "answer": 0,
       "explanation": "Underground cisterns are hazardous confined spaces; only licensed trained crews using gas monitors and rescue gear may ever enter."

@@ -186,10 +186,10 @@
       "id": "q1",
       "question": "Which irrigation sequence protects both crop roots and drip emitters best during a fertigation run?",
       "options": [
-        "Inject first into empty pipes, then run plain water last",
+        "Inject into dry pipes first, then run plain water at the end",
         "Pre-wet with clean water, inject mid-run, then flush clean",
-        "Pre-wet briefly, inject continuously, then shut water off",
-        "Inject into the tank overnight so morning water clears it"
+        "Pre-wet briefly, inject to the end, then shut the water off",
+        "Flush first, pre-wet next, then inject in the last minutes"
       ],
       "answer": 1,
       "explanation": "Pre-wetting clears air and fills soil evenly, mid-run injection feeds active roots, and clean flushing clears salt residue out of emitters."
@@ -198,10 +198,10 @@
       "id": "q2",
       "question": "Where must an approved backflow preventer sit relative to the nutrient injection point on a shared water line?",
       "options": [
-        "Right downstream of the fine filter before the field valve",
-        "Directly between the main source and the injection point",
-        "At the far flush cap along the last irrigation lateral row",
-        "Inside the stock tank outlet hose above the strainer cap"
+        "Just after the injection point and before the fine filter",
+        "Between the water source and the injection point",
+        "Just after the fine filter and before the zone valve",
+        "On the hose that leads out of the nutrient stock tank"
       ],
       "answer": 1,
       "explanation": "The backflow preventer guards the clean water source upstream, stopping any pressure drop from siphoning nutrient tank water backwards."
@@ -210,10 +210,10 @@
       "id": "q3",
       "question": "Why should nutrient solution enter the irrigation manifold BEFORE the fine control filter rather than after it?",
       "options": [
-        "So the filter traps stray flakes before emitters plug up",
-        "So incoming water cools concentrated fertiliser instantly",
-        "So fertiliser salts coat and seal rubber filter O-rings",
-        "So the tank can operate safely with zero backflow valve"
+        "So the filter catches undissolved bits before the emitters",
+        "So the filter holds the nutrients back and evens out the dose",
+        "So the filter keeps nutrients from flowing back to the source",
+        "So the salts in the solution keep the filter free of algae"
       ],
       "answer": 0,
       "explanation": "Placing the fine control filter downstream of injection catches any undissolved grit or precipitates before they reach narrow emitter paths."
@@ -222,10 +222,10 @@
       "id": "q4",
       "question": "What happens if concentrated calcium fertiliser and phosphate fertiliser are mixed together inside one stock tank without checking compatibility?",
       "options": [
-        "The solution turns brighter blue and feeds leaves twice faster",
-        "The mixture neutralises itself and drains safely through valves",
-        "They can react into solid chalky scale that clogs emitters",
-        "Nitrogen evaporates cleanly while calcium remains soluble"
+        "They stay clear, as both are sold as water-soluble",
+        "They cancel each other out, so the crop gets no benefit",
+        "They can react into chalky solids that clog the emitters",
+        "They join into one stronger feed, so half the dose is enough"
       ],
       "answer": 2,
       "explanation": "Incompatible concentrates precipitate into insoluble solids inside tanks and manifolds, quickly plugging filters and drip emitters permanently."
@@ -234,10 +234,10 @@
       "id": "q5",
       "question": "A farm helper wants to link a portable fertiliser injector to a yard hose fed by a shared village supply using only a normal shut-off valve. What is required?",
       "options": [
-        "Open the tap wider so forward pressure keeps flow steady",
-        "Add a second plastic ball valve beside the mixing bucket",
-        "Run the injector only during dry morning hours off-peak",
-        "Stop and have a licensed pro fit approved backflow protection"
+        "Open the tap fully so the flow can only go forwards",
+        "Add a second shut-off valve and close it after each run",
+        "Keep the injector higher than the tap at all times",
+        "Stop until a licensed pro fits approved backflow protection"
       ],
       "answer": 3,
       "explanation": "A normal shut-off or ball valve cannot stop back-siphonage during an upstream break; approved backflow prevention fitted by a licensed pro is mandatory."

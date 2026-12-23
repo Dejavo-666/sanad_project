@@ -72,7 +72,7 @@
     },
     {
       "type": "image",
-      "heading": "Visible contrast between rested green pasture and heavily grazed bare turf",
+      "heading": "Visible contrast between a rested green pasture and a moderately grazed paddock",
       "picture": {
         "brief": "Wide outdoor photo in gentle afternoon sunlight showing a clean straight fence dividing a lush leafy rested green pasture on the left from a shorter grazed paddock on the right that still keeps protective stubble cover without muddy bare dirt, open clear sky above.",
         "alt": "Fence line dividing lush rested forage from moderately grazed paddock."
@@ -157,7 +157,7 @@
     "steps": [
       "Sketch one pasture divided into four neat paddocks showing shade spots, gate connections, and clean water access in every section.",
       "Number the paddocks in grazing order and write a short arrow note reminding you to shift stock before bare dirt shows.",
-      "Draw a separate shaded hay-store box downhill/apart from fuel cans, motors, and livestock stalls, noting raised pallets and roof gutter checks.",
+      "Draw a separate shaded hay-store box well apart from fuel cans, motors, and livestock stalls, noting raised pallets and roof gutter checks.",
       "Write a short safety card listing three warning smells or sights (mould, caramel sweetness, wispy steam) that require immediate action."
     ],
     "doneWhen": "You have a clear four-paddock grazing plan, separated dry hay-store sketch, and forage warning card on one sheet.",
@@ -172,10 +172,10 @@
       "id": "q1",
       "question": "What happens to pasture grasses when livestock stay continuously inside one big undivided field all year?",
       "options": [
-        "Sweet grasses lose root depth and weeds spread",
-        "Deep roots grow twice as thick under heavy hooves",
-        "Rain soaks smoothly into compacted hard bare dirt",
-        "Parasite cycles vanish completely from wet turf"
+        "The best grasses lose their roots, and weeds take over",
+        "The grass thickens, since grazing always makes it grow",
+        "The manure feeds the field, so no part ever wears out",
+        "The animals share out the field and rest parts of it"
       ],
       "answer": 0,
       "explanation": "Repeated nipping prevents leaves from rebuilding root energy, leaving bare compacted patches where erosion and tough weeds flourish."
@@ -184,10 +184,10 @@
       "id": "q2",
       "question": "Why should dry baled hay rest on raised pallets or gravel inside an airy shed rather than directly on bare soil?",
       "options": [
-        "Bare soil cools bales too quickly during hot summers",
-        "Raised storage stops ground dampness creating mould",
-        "Wooden pallets make damp hay dry completely overnight",
-        "Airy walls add extra mineral protein to dry straw"
+        "Bare soil draws the food value out of the lower bales",
+        "Ground damp would soak into the hay and turn it mouldy",
+        "Pallets dry out hay that was baled while still damp",
+        "Raised bales weigh less on the stack and never slide"
       ],
       "answer": 1,
       "explanation": "Moisture wicking from bare ground breeds fuzzy mould, respiratory dust, and mycotoxins while weakening stacked bottom tiers."
@@ -196,10 +196,10 @@
       "id": "q3",
       "question": "You open a hay barn door and notice a sweet burnt-caramel smell plus faint steam rising from the centre of a tight bale stack. What must you do?",
       "options": [
-        "Spray garden water gently on top of the warm stack",
-        "Climb up alone and yank out the steaming centre bales",
-        "Keep everyone clear and call fire services right away",
-        "Shut every barn door tight to starve warm summer air"
+        "Pull out the hot bales in the middle to let them cool",
+        "Wait until morning to see if the stack cools by itself",
+        "Keep everyone away and call the fire service at once",
+        "Climb up and feel the bales, to find the hottest spot"
       ],
       "answer": 2,
       "explanation": "Caramel odour and steam warn of spontaneous combustion heating with hidden hollow cavities that can ignite or collapse fatally."
@@ -208,10 +208,10 @@
       "id": "q4",
       "question": "Why is it unsafe to toss visibly mouldy hay into troughs assuming animals will simply leave the bad parts?",
       "options": [
-        "Mould turns dry straw too slick for gates to latch",
-        "Animals eat mould dust faster during cool mornings",
-        "Mouldy stalks permanently clog clean metal troughs",
-        "Mould spores and mycotoxins seriously sicken livestock"
+        "It is only unsafe for young animals, not for adults",
+        "Mould only lowers the taste, so they eat less of it",
+        "It is safe once it has been shaken out and sun-dried",
+        "Spores and toxins spread unseen and can make them ill"
       ],
       "answer": 3,
       "explanation": "Hidden fungal toxins and respiratory dust harm lungs, digestion, and herd fertility even when only scattered clumps look spoiled."
@@ -220,10 +220,10 @@
       "id": "q5",
       "question": "What should you do with grazing rotations during unusually wet muddy weather?",
       "options": [
-        "Move stock off fragile soggy paddocks earlier",
-        "Keep all stock crowded onto one muddy corner",
-        "Wait until grass disappears into bare slick mud",
-        "Stop checking clean water troughs until rain ends"
+        "Move the animals off the soaked paddocks earlier",
+        "Keep them longer, since wet grass grows back fast",
+        "Keep to the planned dates, whatever the weather is",
+        "Put the whole herd in one corner to spare the rest"
       ],
       "answer": 0,
       "explanation": "Shifting hooves off soaked topsoil early prevents deep pugging compaction that stunts grass recovery for months afterwards."

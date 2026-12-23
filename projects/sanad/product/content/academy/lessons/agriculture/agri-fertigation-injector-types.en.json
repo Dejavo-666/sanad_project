@@ -186,10 +186,10 @@
       "id": "q1",
       "question": "Which fertigation injector maintains steady consistent dosing across multi-zone greenhouses even when irrigation flow shifts slightly?",
       "options": [
-        "A sealed steel bypass batch tank filled with granular blend",
-        "A proportional dosing pump matching actual line flow rate",
-        "An open gravity hose dipped loosely inside a plastic bucket",
-        "A Venturi tube installed on a zero-pressure hilltop tank"
+        "A bypass tank, because it holds the whole dose from the start",
+        "A proportional pump, because it doses in step with the flow",
+        "A Venturi, because it has no moving parts that could wear",
+        "Any of the three, as long as the stock tank stays covered"
       ],
       "answer": 1,
       "explanation": "Proportional injectors meter a fixed ratio relative to flowing water, avoiding the fading curve of batch tanks or weak Venturi suction."
@@ -198,10 +198,10 @@
       "id": "q2",
       "question": "What main drawback appears when a grower fits a Venturi bypass injector onto an irrigation line with weak baseline pressure?",
       "options": [
-        "The pressure drop needed starves already weak uphill rows",
-        "It adds extra dissolved iron directly inside clear water",
-        "Moving internal gears snap rapidly inside gentle low flow",
-        "It forces clean water to bypass the main sand media tank"
+        "It uses up pressure that the uphill rows already lack",
+        "It draws in too much fertiliser when the pressure is low",
+        "Its internal seals wear out faster when flow is slow",
+        "It needs mains electricity to make up for low pressure"
       ],
       "answer": 0,
       "explanation": "Venturis create suction by consuming a pressure differential; low-head lines lose flow unless assisted by a properly sized booster."
@@ -210,10 +210,10 @@
       "id": "q3",
       "question": "How does fertiliser concentration change from start to finish during one run of a sealed bypass batch tank?",
       "options": [
-        "It stays identical right until the last minute of flushing",
-        "It starts weak early and doubles strength during shutdown",
-        "It starts strong early and gradually weakens during runs",
-        "It stops completely halfway until a second valve resets"
+        "It stays the same, because the tank is sealed",
+        "It starts weak and gets stronger as more dissolves",
+        "It starts strong and fades as clean water replaces it",
+        "It rises and falls each time a zone valve changes"
       ],
       "answer": 2,
       "explanation": "Clean incoming water steadily replaces solution inside a batch tank, making concentration fade exponentially across the cycle."
@@ -222,10 +222,10 @@
       "id": "q4",
       "question": "Clean main water suddenly backs upward out of a Venturi suction hose and overflows an open blue stock drum. Which small part failed?",
       "options": [
-        "The rubber gasket sealing the main concrete pump roof",
-        "The shade cloth covering the distant vegetable nursery",
-        "The figure-eight clamp closing the final drip row tail",
-        "The injector suction check valve jammed open with grit"
+        "The backflow preventer upstream, which has closed too early",
+        "The fine control filter downstream, which is full of grit",
+        "The narrow throat of the Venturi, which has worn too wide",
+        "The suction check valve, which grit is holding open"
       ],
       "answer": 3,
       "explanation": "A stuck or torn suction check valve lets pressurised mainline water reverse back into the nutrient barrel instead of pulling liquid out."
@@ -234,10 +234,10 @@
       "id": "q5",
       "question": "Which safety pairing MUST accompany EVERY type of fertigation injector connected to a shared water supply?",
       "options": [
-        "Approved backflow prevention with clean final water flush",
-        "An ordinary garden tap valve with wider plastic row caps",
-        "Unfiltered tank drawing directly after the final row filter",
-        "A steel vessel opened immediately before stopping the pump"
+        "Approved backflow prevention, and a clean flush after each run",
+        "A fine filter upstream, and a cover over the stock tank",
+        "A shut-off valve on both sides, closed at night",
+        "A booster pump, and a pressure gauge on every zone"
       ],
       "answer": 0,
       "explanation": "Certified backflow prevention protects clean supplies upstream, while plain water flushing clears corrosive salts out afterwards."

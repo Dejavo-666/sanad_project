@@ -143,7 +143,7 @@
     "steps": [
       "Create a plain table listing four seasons (winter, spring, summer, autumn) with two qualitative rows: likely water supply (high, steady, tight, scarce) and likely crop demand.",
       "Circle the peak bottleneck season and write down every non-crop demand that must be protected first (people, animals, cooling, packing wash).",
-      "Assign four sample farm blocks (olive grove, main tomatoes, herbs, experimental melons) into Priority Tiers 1 through 4 with a one-line reason for each.",
+      "Assign four sample farm blocks (olive grove, main tomatoes, herbs, experimental melons) into Priority Tiers 2 to 4 (Tier 1 is always people and livestock; two blocks may share a tier), with a one-line reason for each.",
       "List three practical water-saving choices you would trigger before peak summer heat hits instead of reacting mid-drought."
     ],
     "doneWhen": "You have a neat seasonal supply-demand table, ranked priority list, and proactive summer water-saving checklist.",
@@ -158,10 +158,10 @@
       "id": "q1",
       "question": "Why should a grower size total planted summer area around peak midsummer supply rather than spring tank levels?",
       "options": [
-        "Cool spring water holds fewer dissolved minerals for trees",
-        "Crop demand climbs highest right when dry-season supply dips",
-        "Spring rain fills drainage ditches faster than summer wells",
-        "Winter crops use more drip emitters than hot-weather crops"
+        "Tanks lose most of their water in spring, not in summer",
+        "Crops need most water just when the supply is lowest",
+        "Full spring tanks last all summer if they are covered",
+        "Crops use the same amount of water in every season"
       ],
       "answer": 1,
       "explanation": "Sizing to abundant spring flow invites sudden crop failure mid-summer when heat peaks and water deliveries or wells tighten."
@@ -170,10 +170,10 @@
       "id": "q2",
       "question": "During a severe sudden drought, which water demand holds top priority on a mixed family farm?",
       "options": [
-        "Late-planted annual salad beds near the outer fence",
-        "Ornamental lawn edges shading front packing tracks",
-        "Clean water for household people and livestock troughs",
-        "Green cover crops growing between mature olive rows"
+        "The summer vegetables, which wilt before anything else",
+        "The old fruit trees, which cost the most to replace",
+        "Clean water for the household and the farm animals",
+        "The crop already sold, because the buyer has paid"
       ],
       "answer": 2,
       "explanation": "Human drinking, hygiene, and animal welfare come first—followed by multi-year perennial orchards before flexible annual crops."
@@ -182,10 +182,10 @@
       "id": "q3",
       "question": "Why do mature fruit orchards sit above short-cycle annual vegetables in a written drought-priority plan?",
       "options": [
-        "Lost orchards take many years and large cost to regrow",
-        "Annual vegetables survive dry weeks without soil water",
-        "Orchard leaves evaporate less than young herb seedlings",
-        "Annual seed packets cost far more than nursery saplings"
+        "Lost trees take many years and high costs to replace",
+        "Vegetables can go for weeks with no water in the soil",
+        "Fruit trees need less water than any vegetable bed",
+        "Fruit always sells for a higher price than vegetables"
       ],
       "answer": 0,
       "explanation": "Skipping an annual bed costs one season; losing established perennial trees erases years of establishment, water, and future income."
@@ -194,10 +194,10 @@
       "id": "q4",
       "question": "What happens when a farmer facing severe water shortage spreads limited water thinly across EVERY single planted bed?",
       "options": [
-        "Roots grow evenly upward to catch passing morning dew",
-        "Every crop matures slightly smaller with zero long loss",
-        "Salts wash deeper faster across lightly moistened ridges",
-        "Too little water risks losing both orchards and annuals"
+        "It is fair to all, so every crop gives a small harvest",
+        "Roots grow deeper everywhere and find their own water",
+        "The trees suffer, but the vegetables come through well",
+        "No crop gets enough, so trees and annuals may both die"
       ],
       "answer": 3,
       "explanation": "Prioritising survival zones keeps valuable trees alive, whereas under-watering everything equally can kill both orchards and annual crops."
@@ -206,10 +206,10 @@
       "id": "q5",
       "question": "Which combination of proactive steps stretches a tight summer buffer reserve cleanly before drought hits?",
       "options": [
-        "Watering midday, leaving bare soil, and delaying leak checks",
-        "Mulching beds, watering mornings, and fixing leaks promptly",
-        "Planting every spare corner while spring rain fills cisterns",
-        "Connecting unapproved hoses straight onto shared village mains"
+        "Watering at midday, when the plants look most thirsty",
+        "Mulching beds, watering mornings and fixing leaks fast",
+        "Planting more early on, while the spring tanks are full",
+        "Watering a little every hour so the soil never dries"
       ],
       "answer": 1,
       "explanation": "Mulch curbs evaporation, morning drip lowers heat loss, and fixing leaks stops silent waste while sizing area honestly."
