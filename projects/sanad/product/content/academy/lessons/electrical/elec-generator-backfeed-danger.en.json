@@ -201,10 +201,10 @@
       "id": "q1",
       "question": "Why does feeding a portable generator into a home wall socket endanger utility line workers miles down the street?",
       "options": [
-        "Transformers step reverse current back up to lethal overhead line voltage",
+        "Transformers step the reverse-fed voltage back up to a lethal overhead level",
         "Generator voltage runs along the line unchanged and is higher than the grid's",
         "The generator adds its current to a grid supply that is still flowing there",
-        "The home breaker trips and sends one strong pulse of current to the street"
+        "The generator's current leaks into the ground and spreads along the street"
       ],
       "answer": 0,
       "explanation": "Utility transformers work both ways: domestic power fed backwards turns into lethal high voltage on supposedly dead street lines."

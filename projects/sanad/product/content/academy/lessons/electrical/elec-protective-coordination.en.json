@@ -249,10 +249,10 @@
       "id": "q5",
       "question": "What specific job does a panel-mounted surge protection device (SPD) perform inside a modern distribution board?",
       "options": [
-        "It replaces miniature circuit breakers during slow thermal kitchen overloads",
-        "It compares live and neutral current continuously against bathroom shocks",
+        "It disconnects the whole board whenever voltage rises slightly too high",
+        "It compares live and neutral current and trips when some of it leaks away",
         "It diverts brief lightning or grid voltage spikes safely down toward earth",
-        "It keeps home freezers running automatically during prolonged grid blackouts"
+        "It stores spare energy from the grid to carry the circuits through voltage dips"
       ],
       "answer": 2,
       "explanation": "SPDs clamp transient high-voltage spikes safely to earth; they complement rather than replace overcurrent or RCD protection."

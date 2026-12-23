@@ -200,9 +200,9 @@
       "question": "Which instrument is specifically designed to detect damp or brittle insulation inside confirmed dead, isolated fixed cables?",
       "options": [
         "An insulation resistance tester using controlled high voltage",
-        "A clamp meter wrapped around the main incoming supply cable box",
-        "A basic pocket voltage pen swept across the dry painted wall",
-        "A standard continuity buzzer built inside a small hobby meter"
+        "A clamp meter closed around live and neutral wires together",
+        "A multimeter set to its lowest resistance range",
+        "A plug-in socket tester used on the same circuit"
       ],
       "answer": 0,
       "explanation": "Ordinary low-voltage continuity checks miss weak insulation; dedicated insulation testers stress isolated cables safely."

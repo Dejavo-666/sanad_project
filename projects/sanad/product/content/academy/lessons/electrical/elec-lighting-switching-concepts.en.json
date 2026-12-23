@@ -239,7 +239,7 @@
         "Ordinary bulbs stay at full brightness, so uneven light is the only problem",
         "The mixed bulbs use more power than the chandelier's cable can carry",
         "Non-dimmable drivers can flicker, overheat, fail early, or destabilise the dimmer",
-        "The dimmable bulbs lose their dimming for good after the first evening"
+        "The dimmer detects the plain bulbs and safely switches its dimming off"
       ],
       "answer": 2,
       "explanation": "Every lamp on a dimmed channel must share compatible dimming design; non-dimmable drivers distort load and can fail or flicker."

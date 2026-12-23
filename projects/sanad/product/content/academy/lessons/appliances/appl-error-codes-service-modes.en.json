@@ -156,9 +156,9 @@
       "id": "q2",
       "question": "A friend sends you a code table from another appliance maker that uses similar letters and digits. Why should you skip it?",
       "options": [
-        "Because only authorised dealers are allowed to read code tables",
+        "Because the table works only in the country that printed it",
         "Because appliance codes vary across brands and model revisions",
-        "Because codes on older tables are always shorter than new ones",
+        "Because code tables expire once the appliance is out of guarantee",
         "Because the letters match everywhere and only the digits differ"
       ],
       "answer": 1,
@@ -192,8 +192,8 @@
       "id": "q5",
       "question": "What is the main drawback of running a factory reset to clear fault history before writing anything down?",
       "options": [
-        "It switches off the door lock and other protection until serviced",
-        "It repairs the fault but hides it from the technician afterwards",
+        "It restores the factory language and times, which is the only loss",
+        "It makes the fault return sooner, because the board forgets past repairs",
         "It cancels the guarantee, which is the only real disadvantage",
         "It erases stored diagnostic clues without fixing the underlying fault"
       ],

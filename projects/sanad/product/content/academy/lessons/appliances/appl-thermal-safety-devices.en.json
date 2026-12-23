@@ -185,7 +185,7 @@
         "Solder never sticks to the leads, so the fuse would fall off in use",
         "Soldering heat can damage the fuse link or shift its melting point",
         "A soldered joint carries less current, so the dryer would heat slowly",
-        "A crimped joint lets the fuse reset by itself after it has cooled"
+        "Crimping is only quicker; a soldered joint would protect just as well"
       ],
       "answer": 1,
       "explanation": "Heat from a soldering iron conducts straight into the thermal fuse element, risking premature melting or altering its calibrated trip temperature."

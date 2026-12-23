@@ -154,10 +154,10 @@
       "id": "q1",
       "question": "Why can a casual switch-on check right after renovation fail to reveal a dangerous hidden wiring mistake?",
       "options": [
-        "The breakers are set to ignore faults during the first weeks of use",
-        "New copper carries current so well that a loose screw does no harm",
+        "New breakers need a few weeks of use before they can react to faults",
+        "A wiring mistake shows up only at night, when the grid voltage is higher",
         "Loose joints and missing earths look normal until heavy load or faults occur",
-        "Switches are tested without power, so no current reaches the joints"
+        "Damp new plaster hides the fault until the walls have dried out fully"
       ],
       "answer": 2,
       "explanation": "Latent defects like loose terminals, undersized wire, or missing earth stay silent under light testing yet fail later under load or fault."

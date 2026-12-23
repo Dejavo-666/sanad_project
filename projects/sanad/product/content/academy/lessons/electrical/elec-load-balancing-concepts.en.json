@@ -202,7 +202,7 @@
         "All three phases divide the surplus demand evenly through neutral automatically",
         "Nothing changes, as long as the total stays below the limit of the supply",
         "That crowded phase trips and heats while the other two phases sit underused",
-        "The utility meter moves part of the load to the other phases after a while"
+        "That phase carries the load safely, because the other two cool its cable"
       ],
       "answer": 2,
       "explanation": "Poor phase balance overloads one live conductor and raises neutral return demand even though total supply capacity exists."
