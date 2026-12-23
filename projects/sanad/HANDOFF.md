@@ -4,23 +4,20 @@ What a fresh conversation needs to go on, and nothing else (limit 8,000 bytes, c
 release`). Replace what changed; move finished things to [HANDOFF-HISTORY.md](HANDOFF-HISTORY.md) (search it, do not read
 it whole). What is running, what is approved and who holds the lock: [STATUS.md](STATUS.md), "Now". Rules: `CLAUDE.md` (full text, to search: `docs/WORKFLOW-RULES.md`).
 
-Last updated: 2026-12-23 09:25 UTC by "Build Sanad phase 3 tasks".
+Last updated: 2026-12-23 14:20 UTC by "Build Sanad hardening and user guides".
 
 ## Now
-- **27-studio-plans** is approved and merged (23 Dec, 09:19 UTC). No app task is running.
+- **27-studio-plans** is approved and merged (23 Dec, 09:19 UTC). 28-hardening follows (see Next).
 - Main's history was cleaned on 23 Dec 2026 (one commit held a personal address). A copy from before that day must not
   be used or pushed: clone afresh. Every commit since 22 Dec 13:58 UTC has a new id.
 
 ## Next
-1. **28-hardening**, in a fresh conversation. Two builders at once, then a
-   joining builder (the owner, 22 Dec 15:32 UTC): the roles are the PART-*.md files in its folder; it starts like any task.
-   If a builder stops at a limit, start the task again after the reset: finished parts are kept. Approved by the owner (21 Dec: "Okay,
-   start them", one at a time). First compare section 14 of its BRIEF.md with 27's code and add its SENIOR-TESTER file (as
-   in 27), then `wf.sh ready sanad 28-hardening --after 27-studio-plans --owner "Okay, start them (21 Dec)"`: it starts by
-   itself when 27 is merged. Its content lane writes only the user guides and must not start before 27 is merged (the
-   agent checks that itself and stops if it is too early); give the owner this prompt for Antigravity: `Read
-   .agents/REMOTE-AGENT.md in the sanad_project repository and follow it exactly. Lane:
-   content. Task: 28-hardening.` `start-sanad.cmd` needs a try on the owner's PC after 28.
+1. **28-hardening** is under way in "Build Sanad hardening and user guides" (since 23 Dec, 14:12 UTC). Its brief was compared
+   with 27's code (section 14); round 1 was started on GitHub at 14:14 UTC: two builders at once, then a joining builder, one tester, the full
+   checks, one Opus review (the PART-*.md files in its folder give the roles). If a builder stops at a limit, start the task
+   again after the reset: finished parts are kept. Its first split run on GitHub is also the first real one: look at it once.
+   The user guides come from Antigravity as a pull request (the owner has the prompt); 28's review takes them in, and cannot
+   approve without them. `start-sanad.cmd` needs a try on the owner's PC after 28.
 2. Lessons: the Antigravity agent writes them, at most 2 open pull requests; STATUS.md lists the free sets. Each finished
    set gets its own conversation for the review (REVIEW-HELPERS.md, section 2). Pull requests #17 (35) and #18 (37) were
    made on the old history: review them on the branch `cloud/sanad/<task>/r1/agent` (same files, clean history; listed in
