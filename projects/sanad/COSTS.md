@@ -26,7 +26,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 
 | Who | What for | Runs | No numbers | Tokens in | of which cached | Tokens out | List price ($) | Share |
 |---|---|---|---|---|---|---|---|---|
-| Claude | review | 125 | 64 | 174,532,035 | 100,633,936 | 1,952,324 | 386.39 | 45% |
+| Claude | review | 126 | 64 | 180,470,021 | 106,030,041 | 2,025,770 | 393.27 | 45% |
 | Claude | one-off jobs (older rows, not split) | 12 | 0 | 36,400,000 | 0 | 622,000 | 158.04 | 18% |
 | Claude | fixes | 48 | 33 | 18,370,000 | 0 | 414,000 | 81.76 | 9% |
 | Claude | orchestrating (older rows, not split) | 3 | 0 | 75,813,359 | 72,573,601 | 226,037 | 44.96 | 5% |
@@ -35,7 +35,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | Claude | workflow change | 9 | 0 | 42,411,852 | 40,046,369 | 374,517 | 33.88 | 4% |
 | OpenCode models | building | 94 | 37 | 2,188,922,212 | 2,168,757,504 | 8,163,639 | 29.80 | 3% |
 | Claude | project chat | 5 | 0 | 51,388,519 | 49,091,518 | 126,293 | 28.10 | 3% |
-| OpenCode models | testing | 79 | 21 | 917,300,639 | 902,144,124 | 5,944,763 | 17.09 | 2% |
+| OpenCode models | testing | 80 | 21 | 929,062,557 | 913,580,668 | 6,097,545 | 17.44 | 2% |
 | Claude | following a build | 1 | 0 | 609,945 | 606,951 | 490 | 0.16 | 0% |
 | Claude | wake-up | 1 | 0 | 614,182 | 612,235 | 372 | 0.14 | 0% |
 | Gemini | writing | 39 | 39 | 0 | 0 | 0 | 0.00 | 0% |
@@ -86,8 +86,9 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 36-lessons-electrical-1-2 | 3 | 21,663,860 | 322,572 | 0.21 | 35.21 | 93 | 0 | 37 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
 | 37-lessons-electrical-3-4 | 4 | 9,210,028 | 160,461 | 0.00 | 5.83 | 31 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Claude plan, Google AI plan (Antigravity), OpenCode Go plan |
 | 38-lessons-agriculture-1 | 3 | 19,606,855 | 366,899 | 0.24 | 21.48 | 144 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
-| 39-lessons-agriculture-2 | 1 | 10,149,231 | 132,707 | 0.00 | 0.32 | 19 | 0 | 0 | 0 | 0 | 0 | OpenCode Go plan |
+| 39-lessons-agriculture-2 | 2 | 16,087,217 | 206,153 | 0.00 | 7.20 | 19 | 0 | 0 | 0 | 0 | 0 | Claude plan, OpenCode Go plan |
 | 41-lessons-carpentry-1-2 | 4 | 34,735,590 | 244,266 | 0.17 | 13.66 | 59 | 0 | 201 | 0 | 0 | 0 | Claude plan, DeepSeek API, Google AI plan (Antigravity) |
+| 42-lessons-carpentry-3-4 | 1 | 11,761,918 | 152,782 | 0.00 | 0.35 | 20 | 0 | 0 | 0 | 0 | 0 | OpenCode Go plan |
 | 43-lessons-metalwork-1-2 | 4 | 39,765,670 | 257,442 | 0.17 | 14.55 | 55 | 0 | 212 | 0 | 0 | 0 | Claude plan, DeepSeek API, Google AI plan (Antigravity) |
 | 59-lesson-kit | 8 | 0 | 0 | 0.00 | 0.00 | 41 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
 | 60-arabic-font | 2 | 0 | 0 | 0.00 | 0.00 | 1 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), OpenCode Go plan |
@@ -491,10 +492,12 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 38-lessons-agriculture-1 |  | PR 7 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 17:17 UTC | 12 | 0 |  | 15106855 | 216899 | 0.2410 | DeepSeek API | 0.4820 | verdict FAIL (exit code 1) |
 | 38-lessons-agriculture-1 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-21 18:05 UTC | ~110 |  |  | ~4500000 | ~150000 |  | Duet credit | ~21.00 | APPROVED |
 | 39-lessons-agriculture-2 |  | PR 20 | lesson tester (agent PR) | opencode-go/deepseek-v4.1-flash | 2026-12-23 17:27 UTC | 19 | 0 |  | 10149231 | 132707 |  | OpenCode Go plan | 0.3221 | verdict FAIL (exit code 1) |
+| 39-lessons-agriculture-2 | 0 |  | review | claude-opus-5-6 | 2026-12-23 18:14 UTC (logged) |  |  |  | 5937986 | 73446 |  | Claude plan | 6.88 | Opus review of the agriculture lessons, level 2: 25 lessons in English and Arabic; last short turn not included (measured; conversation: Review Sanad agriculture level 2 lessons) |
 | 41-lessons-carpentry-1-2 |  | 2026-12-21-41-lessons-carpentry-1-2-1 | Gemini agent (lessons) | Gemini (Google Antigravity) | 2026-12-21 19:30 UTC | 24 | n/a |  |  |  |  | Google AI plan (Antigravity) |  | lessons written 52; quota not visible (read Antigravity Settings > Models) |
 | 41-lessons-carpentry-1-2 |  | PR 9 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 23:39 UTC | 8 | 0 |  | 10035590 | 137266 | 0.1690 | DeepSeek API | 0.3381 | verdict FAIL (exit code 1) |
 | 41-lessons-carpentry-1-2 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-22 03:09 UTC | ~18 | 201 |  | ~21500000 | ~80000 |  | Claude plan | ~10.58 | APPROVED |
 | 41-lessons-carpentry-1-2 | 1 |  | lesson review | claude-opus-5-6 | 2026-12-22 05:05 UTC (logged) | ~9 |  |  | ~3200000 | ~27000 |  | Claude plan | ~2.74 | merged; last read, waiting on checks, records and merge; estimate (steps x conversation size). The session's measured total up to 04:50 UTC, almost all Opus 5.5 and logged as the two review rows of 41 and 43: 48.66M in (47.30M cached), 178k out, 23.75 USD at API prices, paid by the plan |
+| 42-lessons-carpentry-3-4 |  | PR 22 | lesson tester (agent PR) | opencode-go/deepseek-v4.1-flash | 2026-12-23 17:45 UTC | 20 | 0 |  | 11761918 | 152782 |  | OpenCode Go plan | 0.3496 | verdict FAIL (exit code 1) |
 | 43-lessons-metalwork-1-2 |  | 2026-12-21-43-lessons-metalwork-1-2-1 | Gemini agent (lessons) | Gemini (Google Antigravity) | 2026-12-21 20:16 UTC | 24 | n/a |  |  |  |  | Google AI plan (Antigravity) |  | lessons written 52; quota not visible (read Antigravity Settings > Models) |
 | 43-lessons-metalwork-1-2 |  | PR 10 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 23:38 UTC | 9 | 0 |  | 11165670 | 145442 | 0.1750 | DeepSeek API | 0.3499 | verdict FAIL (exit code 1) |
 | 43-lessons-metalwork-1-2 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-22 03:20 UTC | ~15 | 212 |  | ~26600000 | ~97000 |  | Claude plan | ~12.72 | APPROVED |
