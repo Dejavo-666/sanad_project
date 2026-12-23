@@ -201,3 +201,6 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - When an action is refused for one state ("waiting"), list every other state of the same content (turned down, removed, hidden by reports) and test the action in each. [26]
 - A test about two actions at once must require the exact number that may succeed, never compare the result with itself. [26]
 - An action that leaves the content in the same state must not delete the reason for that state or use up the author's only review request. [26]
+- Never edit a migration file that was already applied, not even to repair its order; add a new file, and test it on a database that already holds data. [27]
+- Test a job that calls the AI through the real AI wrapper with the scripted provider; a hand-made AI object in a test hides a schema that cannot be sent. [27]
+- A Playwright `.first()` can pick an element inside a closed dialog; start from the visible section. [27]
