@@ -215,3 +215,8 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - Never advise a wind-sheltered place for a generator: still air holds carbon monoxide. [37]
 - An emergency lesson about electric shock must say to check breathing and start CPR once the power is off. [37]
 - A panel slot without its cover is a danger, never a harmless quiz option. [37]
+- Long metal pipes near overhead wires are carried low and level, never upright. [39]
+- Growing medium or plants with root disease never go to a small compost pile: bag them and take them away. [39]
+- "Never mix bleach with other cleaners" holds everywhere, not only indoors. [39]
+- Spider mites are الحلم (العنكبوت الأحمر) in Arabic; العناكب are helpful spiders. [39]
+- A hoe is معزقة, not فأس; a rubber grommet is حلقة إحكام, not جلدة; sorghum is سورغم, not ذرة علفية. [39]
