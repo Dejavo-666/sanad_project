@@ -8,11 +8,11 @@ Last updated: 2026-12-23 09:25 UTC by "Build Sanad phase 3 tasks".
 
 ## Now
 - **27-studio-plans** is approved and merged (23 Dec, 09:19 UTC). No app task is running.
-- **Hold:** before 28 or a lesson review starts, "Automate Sanad merges and task starts" cleans main's public history
-  (the owner's request, 22 Dec 14:32 UTC). Start only after it says it is done, and in a new clone. Then delete this line.
+- Main's history was cleaned on 23 Dec 2026 (one commit held a personal address). A copy from before that day must not
+  be used or pushed: clone afresh. Every commit since 22 Dec 13:58 UTC has a new id.
 
 ## Next
-1. **28-hardening**, in a fresh conversation, after the hold above. Two builders at once, then a
+1. **28-hardening**, in a fresh conversation. Two builders at once, then a
    joining builder (the owner, 22 Dec 15:32 UTC): the roles are the PART-*.md files in its folder; it starts like any task.
    If a builder stops at a limit, start the task again after the reset: finished parts are kept. Approved by the owner (21 Dec: "Okay,
    start them", one at a time). First compare section 14 of its BRIEF.md with 27's code and add its SENIOR-TESTER file (as
@@ -22,7 +22,9 @@ Last updated: 2026-12-23 09:25 UTC by "Build Sanad phase 3 tasks".
    .agents/REMOTE-AGENT.md in the sanad_project repository and follow it exactly. Lane:
    content. Task: 28-hardening.` `start-sanad.cmd` needs a try on the owner's PC after 28.
 2. Lessons: the Antigravity agent writes them, at most 2 open pull requests; STATUS.md lists the free sets. Each finished
-   set gets its own conversation for the review (REVIEW-HELPERS.md, section 2).
+   set gets its own conversation for the review (REVIEW-HELPERS.md, section 2). Pull requests #17 (35) and #18 (37) were
+   made on the old history: review them on the branch `cloud/sanad/<task>/r1/agent` (same files, clean history; listed in
+   REWRITTEN-HEADS), never on the pull request's own commits. The script merges them and closes the pull request.
 3. After all tasks: the final review (CLAUDE.md, step 10), with the open points in each task's last REVIEW.md. First for 27: "Show again" on a hidden
    guide with a newer unpublished version brings the old text back (all three of its reviews list open points).
 

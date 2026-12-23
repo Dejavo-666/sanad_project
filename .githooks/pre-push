@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Stops a push whose new commits carry a personal email address (scripts/check-emails.sh). wf.sh switches this on.
+# Stops a push whose commits carry a personal email address (scripts/check-emails.sh). wf.sh switches this on.
 # A pushed branch is public at once, so every branch is checked, not only main.
 top="$(git rev-parse --show-toplevel)"; bad=0
 [ -f "$top/scripts/check-emails.sh" ] || exit 0
 while read -r _ new _ _; do
   [[ "$new" =~ ^0*$ ]] && continue
-  bash "$top/scripts/check-emails.sh" "$new" --not "--remotes=${1:-origin}" || bad=1
+  bash "$top/scripts/check-emails.sh" "$new" || bad=1
 done
 [ "$bad" -eq 0 ] || echo "Nothing was pushed." >&2
 exit "$bad"

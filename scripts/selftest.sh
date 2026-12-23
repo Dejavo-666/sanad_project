@@ -476,6 +476,9 @@ ok "emails: a push of noreply commits goes through" 'git -C "$em" add -A && emc 
 ( export GIT_AUTHOR_EMAIL=someone@example.com; emc "merge" )
 ok "emails: a personal address is refused, on any branch, without printing it" '! git -C "$em" push origin HEAD:refs/heads/other > "$T/em.out" 2>&1 && grep -q "author address is not a noreply" "$T/em.out" && ! grep -q someone "$T/em.out" && ! git --git-dir="$em.git" rev-parse -q --verify refs/heads/other'
 git -C "$em" reset -q --hard HEAD^; emc "$(printf "x\n\nCo-Authored-By: A <someone@example.com>")"
+emc "a clean one on top"; git -C "$em" update-ref refs/remotes/origin/old HEAD^
+no "emails: an old copy that still holds the address further back is refused too" 'git -C "$em" push -q origin HEAD:refs/heads/main'
+git -C "$em" reset -q --hard HEAD^
 no "emails: also in a Co-Authored-By line" 'git -C "$em" push -q origin HEAD:refs/heads/main'
 # Every bash step of every workflow parses (a stray quote once stopped a step halfway on GitHub, 20 December 2026).
 ok "workflows: every bash step has valid shell syntax" 'python3 -I scripts/check-workflow-scripts.py . > "$T/wfs.out" 2>&1 || { cat "$T/wfs.out" >&2; false; }'
