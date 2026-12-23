@@ -51,7 +51,7 @@ test('returns ok from /api/health', async ({ request }) => {
   const response = await request.get('/api/health');
 
   expect(response.status()).toBe(200);
-  await expect(response.json()).resolves.toEqual({ ok: true });
+  await expect(response.json()).resolves.toEqual({ ok: true, app: 'sanad' });
 });
 
 test('applies 1.6 line height on /en and 1.8 on /ar', async ({ page }) => {

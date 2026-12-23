@@ -63,6 +63,7 @@ import {
 } from '@/server/ai';
 import { ensureUserProfile } from '@/server/auth';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
+import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
 import { logEvent } from '@/server/log';
 import { getStorage, type Storage } from '@/server/storage';
 import {
@@ -2423,6 +2424,10 @@ function emergencyStoredContent(
   };
 }
 
+export function getAssistantMessageRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('assistant-messages', userId);
+}
+
 export async function sendAssistantMessage(
   userId: string,
   projectId: string,
@@ -2474,6 +2479,14 @@ export async function sendAssistantMessage(
   }
 
   const now = opts.now ?? new Date();
+  if (emergencyActionKeys.length === 0) {
+    await enforceRateLimit(
+      getAssistantMessageRateLimitKey(userId),
+      30,
+      60 * 60,
+      { db, now },
+    );
+  }
   const stepKey =
     typeof input.stepKey === 'string' && input.stepKey.trim().length > 0
       ? input.stepKey.trim().slice(0, 200)

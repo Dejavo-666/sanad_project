@@ -29,6 +29,7 @@ import {
 import { notFound } from 'next/navigation';
 import { ToastProvider } from '@/components/ui/toast';
 import { getBrandName } from '@/config/brand';
+import { selectClientMessages } from '@/i18n/client-messages';
 import { getLocaleDirection, routing } from '@/i18n/routing';
 import {
   ARABIC_FONT_COOKIE,
@@ -72,7 +73,10 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const messages = await getMessages();
+  const allMessages = await getMessages();
+  const messages = selectClientMessages(
+    allMessages as Record<string, unknown>,
+  );
   const dir = getLocaleDirection(locale);
   const cookieStore = await cookies();
   const defaultArabicFont = await getDefaultArabicFont();

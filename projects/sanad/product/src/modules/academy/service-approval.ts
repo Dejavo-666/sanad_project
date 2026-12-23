@@ -9,6 +9,7 @@ import {
   userProfiles,
 } from '@/db/schema';
 import { AppError } from '@/lib/errors';
+import { enforceReportRateLimit } from '@/server/rate-limit';
 import type { LessonReportInput } from './types';
 
 export async function approveLesson(
@@ -64,6 +65,7 @@ export async function reportLesson(
   createdAt: string;
 }> {
   const db = dbOverride ?? (await getDb());
+  await enforceReportRateLimit(userId, { db });
   const key = typeof lessonIdOrSlug === 'string' ? lessonIdOrSlug.trim() : '';
   if (!key) throw new AppError('not_found', 404);
   const [lessonRow] = await db

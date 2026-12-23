@@ -461,6 +461,9 @@ export function PhotoViewer({
                 data-testid="photo-viewer-image"
                 src={currentImage.src}
                 alt={currentImage.alt}
+                width={1200}
+                height={900}
+                loading="lazy"
                 draggable={false}
                 className="block max-h-[60dvh] max-w-full object-contain select-none"
               />

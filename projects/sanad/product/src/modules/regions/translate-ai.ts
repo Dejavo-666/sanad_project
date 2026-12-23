@@ -195,7 +195,7 @@ export async function translateGuideContentWithAi(
         logEvent('warn', 'regions.translation_field_kept', {
           projectId: input.projectId,
           path: field.path,
-          errors: validation.errors,
+          errorCount: validation.errors.length,
         });
       }
     }
@@ -209,7 +209,7 @@ export async function translateGuideContentWithAi(
   if (!structure.ok || !structure.content) {
     logEvent('error', 'regions.translation_structure_invalid', {
       projectId: input.projectId,
-      issues: structure.issues,
+      issueCount: structure.issues.length,
     });
     throw new AppError('ai_failed', 502, {
       reason: 'translation_structure_invalid',

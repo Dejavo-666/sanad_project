@@ -1,5 +1,4 @@
 import crypto from 'node:crypto';
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { eq, sql } from 'drizzle-orm';
@@ -10,6 +9,7 @@ import {
   userProfiles,
   type UserRole,
 } from '../src/db/schema';
+import { loadLocalEnv } from './lib/env';
 
 const VALID_ROLES = new Set<UserRole>(['user', 'reviewer', 'admin']);
 
@@ -96,13 +96,6 @@ export async function setUserRoleByEmail(
     previousRole,
     role,
   };
-}
-
-function loadLocalEnv(): void {
-  const envPath = path.join(process.cwd(), '.env');
-  if (fs.existsSync(envPath)) {
-    process.loadEnvFile(envPath);
-  }
 }
 
 async function main(): Promise<void> {

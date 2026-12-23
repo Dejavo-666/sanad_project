@@ -22,6 +22,8 @@ export type PhotoRole = (typeof PHOTO_ROLES)[number];
 
 export const RECORDS_SUMMARISE_JOB = 'records.summarise';
 export const RECORDS_SUMMARISE_PURPOSE = 'records.summarise';
+export const RECORD_SUMMARY_RATE_LIMIT = 30;
+export const RECORD_SUMMARY_RATE_WINDOW_SECONDS = 60 * 60;
 export const RECORDS_SEARCH_PURPOSE = 'records.search';
 export const RECORDS_MAINTENANCE_EVENT = 'maintenance_reminder';
 export const RECORDS_HIDDEN_EVENT = 'records.hidden';

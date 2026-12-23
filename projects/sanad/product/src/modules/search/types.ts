@@ -227,6 +227,7 @@ export type PhotoUnderstanding = z.infer<typeof photoUnderstandingSchema>;
 export const searchPhotoJobPayloadSchema = z
   .object({
     uploadId: z.string().trim().min(1).max(200),
+    locale: z.enum(['en', 'ar']).optional(),
   })
   .strict();
 

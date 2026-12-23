@@ -17,6 +17,8 @@ export type {
 };
 
 export const GUIDE_JOB_TYPE = 'guides.generate';
+export const GUIDE_RATE_LIMIT = 30;
+export const GUIDE_RATE_WINDOW_SECONDS = 60 * 60;
 export const GUIDE_PLAN_PURPOSE = 'guide.plan';
 export const GUIDE_WRITE_PURPOSE = 'guide.write';
 export const GUIDE_REPAIR_PURPOSE = 'guide.repair';
