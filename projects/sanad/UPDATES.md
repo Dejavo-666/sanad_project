@@ -4,6 +4,11 @@ Notes, the cost log and the way the work is organised. App code is never in this
 review. A script on GitHub fills it (`scripts/updates-log.py`), newest first, times in UTC.
 
 <!-- new updates go below this line -->
+- **23 Dec 2026, 18:15** (Cost log): Logged what Claude used to review the agriculture level 2 lessons. **Why:** Every use of Claude is kept in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/0df057521361266fb82b0dcbc4a17f242bf7aab8)
+- **23 Dec 2026, 18:05** (Notes): Lesson tester findings for agent pull request #22. [See the change](https://github.com/Dejavo-666/sanad_project/commit/55d4b912311d1bf0ae33be9418417dd136741657)
+- **23 Dec 2026, 17:46** (Notes): Lesson tester findings for agent pull request #20. [See the change](https://github.com/Dejavo-666/sanad_project/commit/32de28e945389eba83083585cdde869974fa981b)
+- **23 Dec 2026, 17:44** (Notes): Lesson tester findings for agent pull request #17. [See the change](https://github.com/Dejavo-666/sanad_project/commit/55c2dd33397c251f5a27642db3e5016871061b44)
+- **23 Dec 2026, 17:39** (Notes): Lesson tester findings for agent pull request #18. [See the change](https://github.com/Dejavo-666/sanad_project/commit/ea15bf61d0b52f9c512cc8558acc69dac4048887)
 - **23 Dec 2026, 17:22** (Workflow): Lesson tester runs on the OpenCode Go plan (the owner's choice, 23 December 2026). [See the change](https://github.com/Dejavo-666/sanad_project/commit/d562b8c26aaa6591f567d89628091828355d16f6)
 - **23 Dec 2026, 16:43** (Workflow): Lesson tester: names an empty model balance, and can test merged lesson sets. [See the change](https://github.com/Dejavo-666/sanad_project/commit/ed413a7fe98bf0fc4c0784b7d2c8144894167c17)
 - **23 Dec 2026, 16:39** (Notes): Lesson tester findings for agent pull request #20. [See the change](https://github.com/Dejavo-666/sanad_project/commit/8e4aed9d8e8f2f8826bd1cfb6eb212aa1fb9fdb0)
