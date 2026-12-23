@@ -207,3 +207,7 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - A hidden item must stay hidden through every action that changes its state (edit, restore, write again): test after each one what a reader can open, not only the status. [27]
 - When an action is allowed only in some states, compare that list with the states in which readers can see the item; hiding must work in all of them. [27]
 - When a fix changes who can see something, read every sentence and message on that screen again: a note such as "readers keep seeing the published version" must follow what readers can really open, not only the status. [27]
+- Inverter and power-board capacitors can stay dangerously charged for many minutes; never write "briefly". [35]
+- In Arabic appliance lessons a door gasket is جلدة, plural جلدات; "جلد" means leather. [35]
+- "Flammable" is قابل للاشتعال; "مشتعل" means already burning. [35]
+- Advice to note a fault code before switching off needs its exception: smoke, sparks or water, cut the power first. [35]

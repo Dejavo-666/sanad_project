@@ -386,5 +386,5 @@ run_id,branch,job,created,started,completed,result,variant
 51153701234,cloud/sanad/27-studio-plans/r1-a2t/start,(run),2026-12-22T19:49:38Z,2026-12-22T19:49:38Z,2026-12-22T22:24:00Z,success,
 51353321845,cloud/sanad/28-hardening/r1-p1/start,worker,2026-12-23T14:14:50Z,2026-12-23T14:14:55Z,,in_progress,
 51353321845,cloud/sanad/28-hardening/r1-p1/start,(run),2026-12-23T14:14:48Z,2026-12-23T14:14:48Z,,in_progress,
-51353332597,cloud/sanad/28-hardening/r1-p2/start,worker,2026-12-23T14:14:53Z,2026-12-23T14:14:53Z,,queued,
-51353332597,cloud/sanad/28-hardening/r1-p2/start,(run),2026-12-23T14:14:51Z,2026-12-23T14:14:51Z,,queued,
+51353332597,cloud/sanad/28-hardening/r1-p2/start,worker,2026-12-23T14:14:53Z,2026-12-23T14:15:10Z,,in_progress,
+51353332597,cloud/sanad/28-hardening/r1-p2/start,(run),2026-12-23T14:14:51Z,2026-12-23T14:14:51Z,,in_progress,
