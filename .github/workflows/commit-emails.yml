@@ -27,11 +27,9 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
-          FROM: ${{ github.event_name == 'push' && github.event.before || github.event.pull_request.base.sha }}
           TO: ${{ github.event_name == 'push' && github.sha || github.event.pull_request.head.sha }}
         run: |
-          git cat-file -e "$FROM^{commit}" 2>/dev/null || FROM="$TO^"
-          bash scripts/check-emails.sh "$TO" --not "$FROM" && { echo "No personal address."; exit 0; }
+          bash scripts/check-emails.sh "$TO" && { echo "No personal address."; exit 0; }
           if [ "$EVENT" = push ]; then
             source workflow.conf
             gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$REVIEW_QUEUE_PR/comments" -f body="Problem: a commit that just reached main carries a personal email address ($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). Do not rewrite history; tell the owner." > /dev/null
