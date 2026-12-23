@@ -55,3 +55,5 @@ Last updated: 2026-12-23 14:20 UTC by "Build Sanad hardening and user guides".
 - **Cost log:** every Claude step gets a row (REVIEW-HELPERS.md). A conversation that ran one task logs its whole total
   under that task. Rebuild the log only in a full clone, or the test counts are lost.
 - **Limits:** OpenCode Go and the Claude plan both have weekly limits; when one stops work, write it here and tell the owner.
+- "Agent PR checks" do not start on an agent's pull request that conflicts with main (GitHub skips them, and nobody is
+  told; seen on pull request 20). The merge script still runs the full checks before anything reaches main.
