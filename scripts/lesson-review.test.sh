@@ -100,4 +100,44 @@ echo '[{"file": "lessons/x/one.en.json", "path": "quiz/1/answer", "old": 3, "new
 no "apply refuses a value whose old value does not match" "$LR apply $P/old.json"
 echo '[{"draft": "S1-S2"}]' > "$P/range.json"
 no "a draft range includes the stale draft and fails as a whole" "$LR apply $P/range.json --dry-run"
+# The other forms the tester's models write (23 December 2026: none of set 39's 82 drafts were found): text right after
+# the label, code blocks without a language, paths from content/, and a bare file name.
+git checkout -q -- . && cat > projects/demo/agent-tester/pr-9-31-lessons-x.md <<'EOF'
+## Suggested changes (drafts)
+
+### S1: content/academy/lessons/x/one.en.json, text block body
+Problem: P1
+Old text: "with uphill storage."
+New text: "with storage away from water."
+Why: unsafe wording.
+
+### S2: one.ar.json, text block body
+Problem: P1
+Old text: "body": "Body Arabic with uphill storage."
+New text: "body": "Body Arabic, fixed."
+Why: the JSON quotes stay.
+
+### S3: `content/academy/lessons/x/one.en.json`, key points
+Problem: P2
+Old text:
+```
+"Point two English"
+```
+New text:
+```
+"Point 2 English"
+```
+Why: code block.
+
+### S4: content/academy/practicals.json, x
+Problem: P3
+Old text: "x": 2
+New text: "x": 3
+Why: another file.
+EOF
+git add -A && git commit -qm forms
+ok "pack finds drafts in every form, each matching its file once" "$LR pack 31-lessons-x --base HEAD~2 --out $P && python3 -c \"
+import json;d=json.load(open('$P/drafts.json'));assert [x['id'] for x in d]==['S1','S2','S3','S4'];assert all(x['matches']==1 for x in d),d\" && grep -q 'DRAFT S1 (EN' $P/part-01.md && grep -q 'DRAFT S2 (AR' $P/part-01.md"
+echo '[{"draft": "S1-S4"}]' > "$P/forms.json"
+ok "...and apply takes them" "$LR apply $P/forms.json && grep -q 'with storage away from water' $L/one.en.json && grep -q 'Point 2 English' $L/one.en.json && grep -q '\"body\": \"Body Arabic, fixed.\"' $L/one.ar.json && grep -q '\"x\": 3' $A/practicals.json"
 echo "lesson-review: $pass passed, $fail failed"; [ "$fail" = 0 ]

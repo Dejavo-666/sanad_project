@@ -161,18 +161,42 @@ def draft_change(d):
     return "OLD %s => NEW %s" % (one_line(d["old_text"]), one_line(d["new_text"]))
 
 
+def draft_value(raw):
+    """The text of an "Old text:" / "New text:" field: a code block, or written right after the label, maybe quoted."""
+    fence = re.search(r"^```[a-z]*\n(.*?)\n?^```", raw, re.S | re.M)
+    if fence:
+        return fence.group(1)
+    v = raw.strip()
+    # Quotes around the whole text are the tester's; quotes inside mean it may be JSON ("body": "...") and stay.
+    for q in ('"', "`"):
+        if len(v) > 1 and v[0] == v[-1] == q and not re.search(r"(?<!\\)" + q, v[1:-1]):
+            return v[1:-1]
+    return v
+
+
 def parse_drafts(md):
-    """The tester's "### S<n>: <file>, <where>" drafts with Old text / New text code blocks."""
+    """The tester's "### S<n>: <file>, <where>" drafts, in every form its models write them (see draft_value)."""
     out = []
-    for m in re.finditer(r"^### (S\d+): (\S+?\.json),? ?(.*?)\n(.*?)(?=^### S\d+:|^## |\Z)", md, re.M | re.S):
+    for m in re.finditer(r"^### (S\d+): `?(\S+?\.json)`?,? ?(.*?)\n(.*?)(?=^### S\d+:|^## |\Z)", md, re.M | re.S):
         sid, f, where, body = m.groups()
-        blocks = re.findall(r"```[a-z]*\n(.*?)\n```", body, re.S)
+        t = re.search(r"^Old text:(.*?)^New text:(.*?)(?=^Why:|\Z)", body, re.M | re.S)
         why = re.search(r"^Why:\s*(.*)$", body, re.M)
         prob = re.search(r"^Problem:\s*(.*)$", body, re.M)
-        if len(blocks) >= 2 and re.search(r"Old text", body) and re.search(r"New text", body):
-            out.append({"id": sid, "file": f, "where": where.strip(), "old_text": blocks[0], "new_text": blocks[1],
+        if t:
+            out.append({"id": sid, "file": f, "where": where.strip(), "old_text": draft_value(t.group(1)),
+                        "new_text": draft_value(t.group(2)),
                         "why": why.group(1).strip() if why else "", "problem": prob.group(1).strip() if prob else ""})
     return out
+
+
+def draft_file(f, acad, lessons):
+    """A draft's file as a path from the repository root: the tester also writes content/academy/... or a bare name."""
+    if "content/academy/" in f:
+        return acad + f.split("content/academy/", 1)[1]
+    if "/" not in f:
+        hits = [b for b in lessons if os.path.basename(b) == re.sub(r"\.(en|ar)\.json$", "", f)]
+        return os.path.dirname(hits[0]) + "/" + f if len(hits) == 1 else acad + f
+    return acad + f if f.startswith("lessons/") else f
 
 
 def cmd_pack(a):
@@ -198,6 +222,7 @@ def cmd_pack(a):
     drafts = parse_drafts(md)
     by_file = {}
     for d in drafts:
+        d["file"] = draft_file(d["file"], acad, lessons)
         by_file.setdefault(re.sub(r"^.*?content/academy/", "", d["file"]), []).append(d)
 
     head = ["# Review pack: %s" % a.task, "",
@@ -225,7 +250,7 @@ def cmd_pack(a):
             return None
 
     for d in drafts:  # does the draft's old text still occur exactly once in its file?
-        t = read(re.sub(r"^.*?(projects/)", r"\1", d["file"])) if d["file"].startswith("projects/") else None
+        t = read(d["file"]) if d["file"].startswith("projects/") else None
         n = len(list(flex(d["old_text"]).finditer(t))) if t is not None else 0
         d["matches"] = n
     for base in lessons:
