@@ -33,7 +33,7 @@
       ],
       "bad": [
         "Building tall pergola posts straight into damp garden soil without concrete footings or raised shoes.",
-        "Leaving tall frames unbraced horizontally with nothing resisting sideways racking gusts.",
+        "Leaving tall frames without diagonal braces, with nothing resisting sideways racking gusts.",
         "Stretching tight waterproof sail cloths across a light open pergola before checking wind uplift.",
         "Attaching heavy overhead beams straight to exterior siding render without engineered flashing or anchors."
       ]
@@ -67,7 +67,7 @@
           { "id": "wind", "label": "Wind hits slats & shade cloth", "kind": "source" },
           { "id": "beam", "label": "Beams shift sideways (racking)", "kind": "part" },
           { "id": "brace", "label": "Diagonal knee braces lock angles", "kind": "control" },
-          { "id": "shoe", "label": "Raised steel post bases hold dry", "kind": "control" },
+          { "id": "shoe", "label": "Raised bases keep wood dry", "kind": "control" },
           { "id": "foot", "label": "Engineered concrete footings", "kind": "outlet" }
         ],
         "edges": [
@@ -86,7 +86,7 @@
       "type": "image",
       "heading": "Elevated metal post base protecting timber end grain from water",
       "picture": {
-        "brief": "Close daylight exterior photograph at ground level of a thick outdoor wooden pergola post seated cleanly inside a heavy galvanised steel standoff shoe bolted onto a dry concrete plinth above patio pavers, keeping wood end grain dry and clear, no writing.",
+        "brief": "Close daylight exterior photograph at ground level of a thick outdoor wooden pergola post seated cleanly inside a heavy galvanised steel standoff shoe bolted onto a dry concrete plinth above patio pavers, keeping wood end grain dry and clear.",
         "alt": "Outdoor wooden post held above concrete on a raised galvanised steel standoff base."
       },
       "caption": "Raised steel post bases keep end grain above puddles while transferring loads securely into engineered footings."
@@ -143,10 +143,10 @@
       "id": "q1",
       "question": "Why are diagonal knee braces placed between tall vertical pergola posts and overhead beams?",
       "options": [
-        "They support thin light strips evenly along overhead purlins",
-        "They resist sideways racking by forming rigid corner triangles",
-        "They keep rainwater dripping outward past stone patio tiles",
-        "They raise post end grain above wet soil and standing puddles"
+        "They carry most of the weight of the slats to the ground",
+        "They resist sideways racking by forming rigid triangles",
+        "They hold the shade slats at the right angle to the sun",
+        "They make concrete footings unnecessary under thinner posts"
       ],
       "answer": 1,
       "explanation": "Without diagonal bracing, wind pressure racks a rectangular timber frame sideways into a leaning parallelogram."
@@ -155,10 +155,10 @@
       "id": "q2",
       "question": "What major problem arises if untreated timber pergola posts are set directly into damp garden soil?",
       "options": [
-        "Shade slats warp downward toward the sun within days",
-        "Upper bolt heads shrink and slide loose during summer",
+        "The posts swell and push the beams out of level",
+        "The wood turns grey, and the grey colour makes it weak",
         "Hidden ground-line rot weakens the frame from below",
-        "Rain runoff reverses uphill along the outer rafters"
+        "The bases of the posts dry out and crack in the sun"
       ],
       "answer": 2,
       "explanation": "Constant soil contact and moisture decay buried wood out of sight; raised corrosion-resistant post bases protect end grain."
@@ -168,9 +168,9 @@
       "question": "A homeowner decides to bolt solid roof sheets across an open slatted pergola before winter rain. What must happen first?",
       "options": [
         "Have a qualified engineer verify wind uplift and footing loads",
-        "Remove the lower knee braces to lighten the vertical frame",
-        "Paint the upper flat beam faces dark brown to absorb rain",
-        "Space purlin strips closer together using indoor dry nails"
+        "Check that the new sheets slope enough to shed water",
+        "Drive a second row of screws through every slat",
+        "Protect the beams with two coats of exterior paint"
       ],
       "answer": 0,
       "explanation": "Solid sheets or tight canopies act like sails in strong wind, drastically increasing uplift and sideways forces on footings."
@@ -179,10 +179,10 @@
       "id": "q4",
       "question": "How does slat orientation affect comfort beneath an open outdoor pergola?",
       "options": [
-        "Slats stop all rain completely once spaced evenly overhead",
-        "Thicker bottom posts create deeper midday roof shadows",
-        "Only horizontal wall ledgers control afternoon sun angles",
-        "Aligning slats against the sun arc deepens angled shade"
+        "Slats give the same shade whichever way they run",
+        "Slats shade best when they run along the sun's path",
+        "Only the gap between slats matters, not their direction",
+        "Slats set across the sun's path give deeper shade"
       ],
       "answer": 3,
       "explanation": "Positioning purlins perpendicular to low morning or afternoon sunlight intercepts slanted rays effectively without closing airflow."
@@ -191,10 +191,10 @@
       "id": "q5",
       "question": "Before digging any outdoor pergola footing in a residential yard, what safety check comes first?",
       "options": [
-        "Testing soil softness by pushing loose timber scraps down",
-        "Applying exterior stain to every buried bottom post corner",
-        "Locating underground cables, gas lines, and water pipes",
-        "Choosing the lightest indoor brackets to speed concrete work"
+        "Checking that the soil is soft enough to dig by hand",
+        "Coating the bottom of each post with exterior stain",
+        "Locating buried cables, gas lines and water pipes",
+        "Marking the post positions with string and pegs"
       ],
       "answer": 2,
       "explanation": "Buried electricity, gas, and water services pose lethal risks during digging and must be verified before excavation starts."

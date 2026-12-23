@@ -182,10 +182,10 @@
       "id": "q1",
       "question": "Which cost group is most commonly forgotten by beginners pricing furniture solely from raw sheet counts?",
       "options": [
-        "Fasteners, glue, abrasives, finishes, and delivery fees",
-        "Rough lengths of the main solid tabletop planks",
-        "The total number of large doors shown on the elevation",
-        "Visible plywood carcass panels listed in the cut list"
+        "Fasteners, glue, abrasives, finish and delivery",
+        "Solid boards for the table top and the four legs",
+        "Plywood sheets for the cabinet sides and shelves",
+        "Panels for the doors and the visible drawer fronts"
       ],
       "answer": 0,
       "explanation": "Consumables—screws, sandpaper, adhesives, rags, coatings, packaging, and transport—add substantially to real build costs."
@@ -194,10 +194,10 @@
       "id": "q2",
       "question": "Why should an estimate separate active finishing labour hours from passive curing calendar days?",
       "options": [
-        "Active hours ignore drying conditions inside warm rooms",
-        "Coatings cure fast while waiting inside closed vans",
-        "Handover waits on cure days even without active work",
-        "Suppliers charge extra fees for each passive cure day"
+        "Curing days are billed at the full hourly rate",
+        "Curing can be skipped when the job is running late",
+        "Handover must wait for the coating to cure",
+        "Curing time is already part of the brushing hours"
       ],
       "answer": 2,
       "explanation": "Rushing delivery before coatings harden ruins surfaces; separating active hours and calendar cure days protects quality and expectations."
@@ -206,10 +206,10 @@
       "id": "q3",
       "question": "What is the proper role of a stated contingency line inside a home cabinet renovation estimate?",
       "options": [
-        "Covering extra personal profit above the written quote",
-        "Paying for optional upgraded brass pulls added by request",
-        "Replacing dated supplier board quotes with rough guesses",
-        "Handling hidden site faults like crumbling old plaster"
+        "Adding extra profit without telling the client",
+        "Paying for better handles the client asks for later",
+        "Replacing the site visit and the measurements",
+        "Handling hidden site faults such as loose plaster"
       ],
       "answer": 3,
       "explanation": "Renovations often expose out-of-square walls, weak plaster, or damaged floors behind removed units; contingency handles those transparently."
@@ -218,10 +218,10 @@
       "id": "q4",
       "question": "How should electrical socket relocation uncovered behind a new kitchen run appear inside a carpentry estimate?",
       "options": [
-        "Included casually inside cabinet installation labour",
+        "Included in the cabinet labour, since it is a small job",
         "Listed clearly as an exclusion for a licensed electrician",
-        "Added silently under hardware consumables for convenience",
-        "Postponed until after wall units are screwed shut"
+        "Added under consumables, so the client is not worried",
+        "Left out, and mentioned once the cabinets are fitted"
       ],
       "answer": 1,
       "explanation": "Fixed mains wiring belongs exclusively to licensed electricians and must never hide inside an informal carpentry allowance."
@@ -231,9 +231,9 @@
       "question": "Why should material estimates rely on dated written supplier quotes rather than older remembered board prices?",
       "options": [
         "Timber and hardware prices and stock availability shift",
-        "Old quotes automatically apply exterior stainless ratings",
-        "Suppliers waive panel-sizing fees only for old receipts",
-        "Dated sheets remove the need for saw-kerf allowances"
+        "A written quote guarantees that prices never change",
+        "A dated quote makes a waste allowance unnecessary",
+        "A supplier's quote already includes the labour cost"
       ],
       "answer": 0,
       "explanation": "Species availability, sheet costs, and hinge grades fluctuate regularly, so dated written quotes keep budgets accurate."

@@ -54,7 +54,7 @@
         {
           "step": 1,
           "picture": {
-            "brief": "Medium daylight interior corridor view of a neat solid apartment fire-rated entry door fitted tightly inside its metal-lined frame with a mounted overhead hydraulic self-closer and clear unobstructed tiled hallway floor, no writing or signage.",
+            "brief": "Medium daylight interior corridor view of a neat solid apartment fire-rated entry door fitted tightly inside its metal-lined frame with a mounted overhead hydraulic self-closer and clear unobstructed tiled hallway floor.",
             "alt": "Fire-rated entry door fitted with an overhead self-closer along a clear hallway exit."
           }
         }
@@ -175,9 +175,9 @@
       "question": "Which request stays safely within ordinary non-structural carpentry without engineering approval?",
       "options": [
         "Building a freestanding pine bookshelf in a dry bedroom",
-        "Cutting a roof truss chord to fit a narrow attic hatch",
-        "Replacing a corroded balcony ledger beam above a garden",
-        "Notching a stair stringer to tuck away a laundry pipe"
+        "Trimming a roof truss to make a loft hatch wider",
+        "Replacing a rusted balcony beam with a new one of the same size",
+        "Cutting a small notch in a stair stringer for a pipe"
       ],
       "answer": 0,
       "explanation": "Movable non-structural furniture carries no building, roof, or fall-protection load, unlike trusses, decks, or stair beams."
@@ -186,10 +186,10 @@
       "id": "q2",
       "question": "Why must a homeowner avoid hiring a general handyman to shave down and refit a certified fire-rated door leaf?",
       "options": [
-        "Fire doors use softwood veneer that peels quickly under planes",
-        "Standard wood glue softens inside humid communal corridors",
+        "Planing makes the leaf too light to close by itself",
+        "The new paint will not match the other corridor doors",
         "Altering rated gaps or seals voids certified smoke protection",
-        "Painted door edges reflect hallway emergency lights unevenly"
+        "A thinner edge lets more noise in from the corridor"
       ],
       "answer": 2,
       "explanation": "Fire doors pass safety tests only as complete intact assemblies with exact clearances, seals, hinges, and closers."
@@ -198,10 +198,10 @@
       "id": "q3",
       "question": "What is the right immediate step if you are unsure whether an interior wall carries load from a roof or upper floor?",
       "options": [
-        "Remove the bottom skirting to check nail colours inside",
+        "Tap the wall and treat it as safe if it sounds hollow",
         "Pause work and request structural engineer inspection",
-        "Cut one narrow vertical strip to listen for ceiling movement",
-        "Shift adjacent cabinets inward to share vertical force"
+        "Take out one stud and watch whether the ceiling moves",
+        "Treat it as safe if it is thin or covered in plasterboard"
       ],
       "answer": 1,
       "explanation": "Assumptions inside load-bearing walls risk slab cracking or collapse; only an engineer or builder can confirm load paths."
@@ -210,10 +210,10 @@
       "id": "q4",
       "question": "When planning built-in cupboards along an apartment corridor, what life-safety constraint must remain protected?",
       "options": [
-        "Matching satin lacquer sheen across opposite walls",
-        "Keeping hidden internet cables flush behind baseboards",
-        "Aligning drawer pulls strictly at waist height",
-        "Preserving clear emergency exit width and swings"
+        "Shelves low enough for everyone in the home to reach",
+        "Enough lamps in the corridor to see inside the cupboards",
+        "Cupboard doors that match those on the opposite wall",
+        "A clear escape route with room for doors to swing"
       ],
       "answer": 3,
       "explanation": "Unobstructed egress routes save lives during fire or evacuation; cupboards must never narrow exit paths or block doors."
@@ -223,9 +223,9 @@
       "question": "Why should a written quote list regulated exclusions plainly instead of leaving them unmentioned?",
       "options": [
         "It prevents verbal site requests sliding into unsafe work",
-        "It lets carpenters waive municipal inspections legally",
-        "It removes the need for measuring finished door reveals",
-        "It lowers delivery charges billed by timber suppliers"
+        "It lets the carpenter skip the permit for that work",
+        "It makes the total look lower than other quotes",
+        "It means nobody has to arrange that work at all"
       ],
       "answer": 0,
       "explanation": "Clear written scope exclusions protect both client and worker by marking exact legal and specialist boundaries up front."

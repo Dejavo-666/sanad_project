@@ -30,7 +30,7 @@
       "type": "compare",
       "good": [
         "Separate dusty machining, clean glue-up benches, and ventilated finishing areas clearly.",
-        "Vacuum fine dust off floors, motor vents, and ledges using a filtered extractor regularly.",
+        "With machines unplugged, vacuum fine dust off floors, motor vents, and ledges using a filtered extractor regularly.",
         "Store solvents and finishes closed inside metal flammable cabinets and oily rags in safe metal cans.",
         "Keep emergency exit paths, extinguishers, and electrical panels unobstructed at all times."
       ],
@@ -172,10 +172,10 @@
       "id": "q1",
       "question": "Why is vacuuming fine wood dust with a filtered extractor safer than blowing it off benches with compressed air?",
       "options": [
-        "Compressed air packs sawdust deeper inside steel hinges",
-        "Blowing creates explosive breathable dust clouds in air",
-        "Vacuum hoses cool wet solvent tins before lids close",
-        "Dry air leaves glue bottles open across flat benches"
+        "Compressed air scratches the surface of the bench",
+        "Blowing fills the air with dust that can ignite",
+        "Compressed air makes the dust damp and sticky",
+        "Vacuuming means that no dust mask is ever needed"
       ],
       "answer": 1,
       "explanation": "Blowing fine dust turns settled particles back into hazardous breathable clouds capable of igniting near sparks or heat."
@@ -184,10 +184,10 @@
       "id": "q2",
       "question": "Where should open tins of mineral spirits, oil stains, and shellac be stored once a workshop task ends?",
       "options": [
-        "Stacked tightly beneath an electric space heater corner",
-        "Lined openly along a sunny exterior timber window sill",
-        "Closed inside a steel flammable-storage cabinet away from heat",
-        "Stored loosely beside stacked dry scrap pine offcuts"
+        "Left open on a shelf so that the vapour can escape",
+        "On a sunny window sill, where they will stay warm",
+        "Closed, in a steel cabinet for flammable liquids",
+        "Under the workbench, close to where they are used"
       ],
       "answer": 2,
       "explanation": "Approved closed metal cabinets keep ignitable vapours contained and shielded from heat sources or accidental leaks."
@@ -196,10 +196,10 @@
       "id": "q3",
       "question": "What safe layout rule protects a clean home workshop even inside a compact single-car garage?",
       "options": [
-        "Separate machining, assembly, and finishing by area or time",
-        "Place oil-finishing benches right beside running grinders",
-        "Daisy-chain household extension cords across central aisles",
-        "Stack timber panels across the exit door to save floor space"
+        "Separate the zones by area, or by time and cleanup",
+        "Do the varnishing beside the saw to save walking",
+        "Run extension leads across the aisle to every bench",
+        "Stand long boards against the exit door when not in use"
       ],
       "answer": 0,
       "explanation": "Separating dust, sparks, glue-ups, and solvent vapours by distinct zones—or scheduled cleanup between tasks—cuts fire and quality risks."
@@ -208,9 +208,9 @@
       "id": "q4",
       "question": "Which item must never be blocked by stored boards, clamps, or rolling tool carts inside a workshop?",
       "options": [
-        "A low sunny garden planter resting outside the fence",
-        "Spare decorative veneer sheets wrapped in dry card",
-        "The back shelf storing extra clean cotton rags",
+        "The shelf where clean cotton rags are kept",
+        "The window that lights the clean assembly bench",
+        "The rack where veneer sheets are stored flat",
         "The emergency exit door, fire extinguisher, and panel"
       ],
       "answer": 3,
@@ -220,10 +220,10 @@
       "id": "q5",
       "question": "How should you add permanent extra wall sockets or dedicated circuits for heavy workshop dust extractors?",
       "options": [
-        "Chain two standard household power strips under benches",
+        "Link two household power strips under the bench",
         "Hire a licensed electrician to install rated circuits",
-        "Splice thicker cord wires directly beside the wall switch",
-        "Tape indoor extension plugs together along concrete walls"
+        "Run a thicker cable from the light switch yourself",
+        "Fix one long extension lead along the wall for good"
       ],
       "answer": 1,
       "explanation": "Overloaded extension leads overheat and spark in dusty rooms; permanent wiring always requires a licensed electrician."

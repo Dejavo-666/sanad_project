@@ -89,7 +89,7 @@
           },
           {
             "id": "services",
-            "label": "Keep valves & switches open",
+            "label": "Keep shut-offs within reach",
             "kind": "outlet"
           }
         ],
@@ -183,9 +183,9 @@
       "question": "Why should you locate the highest spot on a kitchen floor before drawing a continuous level datum line?",
       "options": [
         "So every cabinet can be adjusted upward to stay flat",
-        "So water drains beneath the lowest kickboard panel",
-        "So wall cabinets rest directly on the counter top",
-        "So the corner box sits lower than the rest of the run"
+        "So the kickboards can all be cut to one height",
+        "So the tallest cabinet can stand on the highest spot",
+        "So the high spot can be ground down before fitting"
       ],
       "answer": 0,
       "explanation": "Building up from the highest floor point avoids cutting cabinet carcasses shorter and keeps worktops and drawer slides dead level."
@@ -194,10 +194,10 @@
       "id": "q2",
       "question": "What problem does a narrow scribe filler strip solve next to an uneven corner wall?",
       "options": [
-        "It supports heavy granite worktops without base legs",
-        "It vents trapped heat behind built-in ovens and fridges",
+        "It holds the end cabinet, so no wall screws are needed",
+        "It hides a cabinet run that was cut too long for the wall",
         "It fits wall lean and clears doors past handles or frames",
-        "It locks overhead wall cabinets across soft drywall"
+        "It straightens the wall so the cabinet can sit flush"
       ],
       "answer": 2,
       "explanation": "A scribed filler absorbs wall irregularities cleanly and keeps hinges and pulls from colliding with adjacent walls or handles."
@@ -206,10 +206,10 @@
       "id": "q3",
       "question": "Where should opening widths, side cooling spaces, and ventilation gaps for a new built-in oven come from?",
       "options": [
-        "Measurements taken from the older appliance cabinet next door",
-        "Standard cupboard guesses scaled from photos of similar kitchens",
-        "The cabinet shop's quickest default cutout template on hand",
-        "The exact installation manual published for that oven model"
+        "From the old oven's opening, since widths are standard",
+        "From the oven's own outer size, with no extra room added",
+        "From the cabinet supplier's usual oven housing size",
+        "From the installation manual for that exact oven model"
       ],
       "answer": 3,
       "explanation": "Ventilation and clearance requirements vary by appliance design; ignoring the manual risks overheating, fire hazards, or voided warranties."
@@ -218,10 +218,10 @@
       "id": "q4",
       "question": "During planning, where should shut-off valves, sink traps, and appliance isolation switches be positioned?",
       "options": [
-        "Sealed tightly behind permanent glued back panels for neatness",
-        "Accessible inside open reaches without removing heavy appliances",
-        "Hidden behind the built-in dishwasher chassis next to the drain",
-        "Moved freely by cutting adjacent wall studs during box fitting"
+        "Behind a fixed back panel, so the cabinet looks neat",
+        "Within easy reach, without moving heavy appliances",
+        "Behind the dishwasher, close to its drain hose",
+        "At the back of a deep corner cabinet, out of the way"
       ],
       "answer": 1,
       "explanation": "Shut-off valves and isolators must stay easy to reach during emergencies or servicing, and service moves belong to licensed trades."
@@ -230,10 +230,10 @@
       "id": "q5",
       "question": "Which step keeps door shadow gaps (reveals) uniform along a finished run of base cabinets?",
       "options": [
-        "Forcing doors straight using only the concealed hinge depth turn",
-        "Screwing cabinets to a leaning wall before levelling each carcass",
-        "Squaring and plumbing clamped boxes before final hinge tuning",
-        "Tightening the wall anchors slightly more on the lowest cabinet"
+        "Turning the hinge screws until each door looks straight",
+        "Screwing each box to the wall first, then levelling it",
+        "Getting all the clamped boxes square and level first",
+        "Planing the door edges until every gap looks equal"
       ],
       "answer": 2,
       "explanation": "Hinges only fine-tune small gaps; consistent reveals depend on starting with plumb, level, square boxes aligned face-to-face."

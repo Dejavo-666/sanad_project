@@ -20,11 +20,11 @@
     {
       "type": "text",
       "heading": "Writing practical client care guides for surfaces and seasons",
-      "body": "Handover is incomplete without plain care instructions tailored to the exact materials installed. Record product names and finish sheen for future touch-ups, cleaning guidance (damp soft microfibre cloth wiped dry—avoid standing water near particleboard seams and harsh abrasive pads), and honest notes about seasonal wood movement: solid doors may tighten slightly in humid weather and open marginally wider in dry heated winters.\n\nInclude clear safety boundaries: never overload hanging cabinets past rated shelf limits, keep extraction fans running during steamy cooking, wipe spills off oiled tops immediately, and call licensed trades for any plumbing or electrical issue inside fitted units."
+      "body": "Handover is incomplete without plain care instructions tailored to the exact materials installed. Record product names and finish sheen for future touch-ups, cleaning guidance (damp soft microfibre cloth wiped dry—avoid standing water near particleboard seams and harsh abrasive pads), and honest notes about seasonal wood movement: solid doors may tighten slightly in humid weather and show slightly wider gaps in dry heated winters.\n\nInclude clear safety boundaries: never overload hanging cabinets past rated shelf limits, keep extraction fans running during steamy cooking, wipe spills off oiled tops immediately, and call licensed trades for any plumbing or electrical issue inside fitted units."
     },
     {
       "type": "warning",
-      "body": "Never hand over an installation with missing structural wall screws, loose overhead cabinets, rubbing fire-rated doors, unguarded appliance vents, or wet live-socket zones. Resolve every safety-critical item before declaring the space ready for everyday use."
+      "body": "Never hand over an installation with missing structural wall screws, loose overhead cabinets, rubbing fire-rated doors, blocked appliance vents, or wet live-socket zones. Resolve every safety-critical item before declaring the space ready for everyday use."
     },
     {
       "type": "compare",
@@ -100,7 +100,7 @@
         "brief": "Close angled daylight view of an open pale birch kitchen drawer showing clean steel ball-bearing side runners free of sawdust, tidy dovetail side corners, and a gloved hand wiping lightly inside with a clean soft microfibre cloth, face out of frame.",
         "alt": "Gloved hand wiping an open wooden drawer with clean side runners free of sawdust."
       },
-      "caption": "Vacuuming sawdust out of slides and checking full smooth travel avoids crunchy callbacks right after move-in."
+      "caption": "Vacuuming sawdust out of slides and checking full smooth travel avoids gritty drawers and complaints right after move-in."
     },
     {
       "type": "terms",
@@ -154,10 +154,10 @@
       "id": "q1",
       "question": "Why should a pre-handover surface inspection look across doors from a low side angle (raking light)?",
       "options": [
-        "It reveals faint drips, marks, and ripples missed head-on",
-        "It bends concealed steel hinges straight before final test",
-        "It cools freshly applied matte lacquer evenly across seams",
-        "It measures exact moisture levels inside deep oak corners"
+        "It reveals drips and marks not seen head-on",
+        "It shows whether the doors are level and square",
+        "It makes the finish look glossier to the client",
+        "It shows how much moisture is left in the wood"
       ],
       "answer": 0,
       "explanation": "Low angled light casts crisp shadows across tiny paint nibs, glue smudges, pencil traces, or scratches invisible straight on."
@@ -166,10 +166,10 @@
       "id": "q2",
       "question": "Which item belongs first on a safety-critical block preventing handover sign-off?",
       "options": [
-        "Natural colour variation between two adjacent oak planks",
-        "Slightly tighter seasonal clearance on a dry wood door",
+        "A slight colour difference between two oak doors",
+        "A solid door that fits a little tightly in humid weather",
         "Missing wall mounting screws on an overhead kitchen unit",
-        "A faint wipe mark on a stainless steel brushed handle"
+        "A drawer that closes a little more slowly than the others"
       ],
       "answer": 2,
       "explanation": "Unsecured hanging cabinets pose immediate falling hazards and must be corrected before the room enters use."
@@ -178,10 +178,10 @@
       "id": "q3",
       "question": "Why should sawdust and grit be vacuumed out of ball-bearing drawer slides during final snagging?",
       "options": [
-        "Dust turns clear oil finish glossy along bottom aprons",
-        "Grit ruins smooth rolling feel and jams tracks early",
-        "Sawdust pushes concealed wall brackets out of square",
-        "Dry wood powder swells solid cabinet fronts in winter"
+        "Dust slowly scratches the finish on the drawer front",
+        "Grit jams the slides and wears them out early",
+        "Sawdust adds weight and makes the drawer sag",
+        "Dust hides the screws that hold the slides in place"
       ],
       "answer": 1,
       "explanation": "Fine chips pack inside greased runner bearings, causing gritty noise, stiffness, and premature wear right after move-in."
@@ -190,9 +190,9 @@
       "id": "q4",
       "question": "What honest expectation should a client care guide include regarding solid wooden cabinet doors?",
       "options": [
-        "Wet mopping keeps joints tight against dry indoor heat",
-        "Scouring pads restore satin sheen across painted trims",
-        "Heavy dishes belong stacked on unsupported middle spans",
+        "They stop moving once they have been varnished",
+        "They need a wet wipe each week to prevent cracks",
+        "They must be planed each winter to keep gaps even",
         "Seasonal humidity causes slight natural width movement"
       ],
       "answer": 3,
@@ -203,9 +203,9 @@
       "question": "How should minor handover punch-list defects be recorded for clean resolution?",
       "options": [
         "With exact room, clear issue, photo, and agreed fix date",
-        "Mentioned quickly aloud while packing tools into the van",
-        "Grouped as one vague sentence asking for general touch-ups",
-        "Left unrecorded until the client calls back next season"
+        "Told to the installer aloud during the walk-through",
+        "Written as a single line asking for general touch-ups",
+        "Left until the client reports them after moving in"
       ],
       "answer": 0,
       "explanation": "Specific written items with photos prevent forgotten details and allow tidy resolution in one coordinated visit."

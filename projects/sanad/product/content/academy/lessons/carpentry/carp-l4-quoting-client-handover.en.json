@@ -10,7 +10,7 @@
     {
       "type": "text",
       "heading": "Writing unambiguous scope quotes with specs and exclusions",
-      "body": "A dependable quote reads like a short blueprint in plain words. Identify the exact approved drawing revision, then specify core materials (solid oak versus oak-veneered plywood), sheet core type, interior versus exterior hardware ratings (such as soft-close ball-bearing slides or stainless hinges), edge-banding style, and finish system including sheen (matte, satin, or semi-gloss). Name who prepares, delivers, protects floors, and removes old dismantled units.\n\nPair inclusions with crisp exclusions: electrical moves, plumbing hooks, plaster patching, wall painting, structural alterations, and municipal permit fees unless formally managed by licensed partners. State quote validity dates, payment stages tied to clear milestones (ordering, completion, handover), and realistic schedule bands reflecting passive curing time."
+      "body": "A dependable quote reads like a short blueprint in plain words. Identify the exact approved drawing revision, then specify core materials (solid oak versus oak-veneered plywood), sheet core type, interior versus exterior hardware ratings (such as soft-close ball-bearing slides or stainless hinges), edge-banding style, and finish system including sheen (matte, satin, or semi-gloss). Name who prepares, delivers, protects floors, and removes old dismantled units.\n\nPair inclusions with crisp exclusions: electrical moves, plumbing connections, plaster patching, wall painting, structural alterations, and municipal permit fees unless formally managed by licensed partners. State quote validity dates, payment stages tied to clear milestones (ordering, completion, handover), and realistic schedule bands reflecting passive curing time."
     },
     {
       "type": "text",
@@ -154,10 +154,10 @@
       "id": "q1",
       "question": "Why should a written carpentry quote state board core type, hardware grade, and finish sheen instead of a brief project title?",
       "options": [
-        "Detailed specs prevent costly disputes over quality",
-        "Short titles legally eliminate all consumer warranty rules",
-        "Detailed sheets reduce drying time on clear oil finishes",
-        "Suppliers waive waste allowances for fully named quotes"
+        "Detailed specs prevent disputes over quality",
+        "They let the carpenter raise the price later on",
+        "They mean that no drawing has to be approved",
+        "They remove the need to list any exclusions"
       ],
       "answer": 0,
       "explanation": "Naming solid oak versus veneer, hinge ratings, and matte versus gloss ensures both sides agree on exact quality before work starts."
@@ -166,10 +166,10 @@
       "id": "q2",
       "question": "A client asks verbally mid-build to add two pull-out pantry trays. What is the best professional step?",
       "options": [
-        "Build them quietly and mention the cost at final handover",
-        "Ignore the request until next year's maintenance visit",
+        "Build them now and add the cost to the final invoice",
+        "Refuse, because an agreed quote can never be changed",
         "Issue a brief written variation note for confirmation",
-        "Swap cheaper indoor drawer slides to keep prices flat"
+        "Agree, and use cheaper slides to keep the price the same"
       ],
       "answer": 2,
       "explanation": "Documenting extra scope, cost, and schedule shifts in writing prevents awkward billing surprises and protects goodwill."
@@ -178,10 +178,10 @@
       "id": "q3",
       "question": "Which item belongs inside a complete client handover pack alongside the signed snagging checklist?",
       "options": [
-        "Unlabelled workshop chemical tins kept under the sink",
-        "Used sanding discs left over from raw cabinet prep",
-        "Superseded old draft drawings marked with old sizes",
-        "Finish product details, warranties, and care notes"
+        "Supplier invoices that show your own trade prices",
+        "Every draft drawing made during the project",
+        "A price list for cabinets the client did not order",
+        "Product names, warranties and care notes"
       ],
       "answer": 3,
       "explanation": "Owners need finish names, hardware warranties, and wipe-dry care notes to keep surfaces looking right and claim manufacturer support."
@@ -190,10 +190,10 @@
       "id": "q4",
       "question": "Why should a written quote explain exclusions like electrical moves or wall painting plainly?",
       "options": [
-        "It forces licensed electricians to discount future work",
+        "It lets the carpenter do that work without a licence",
         "It clarifies exact boundaries and prevents assumptions",
-        "It speeds up curing time on painted skirting trims",
-        "It lets carpenters skip checking room wall widths"
+        "It shows that the carpenter will manage those trades",
+        "It makes the total look lower than other quotes"
       ],
       "answer": 1,
       "explanation": "Stating what is excluded ensures homeowners arrange licensed trades cleanly without assuming carpentry covers everything."
@@ -203,9 +203,9 @@
       "question": "What honest note should a handover guide share about real wood placed near sunny windows?",
       "options": [
         "Natural sunlight gradually deepens or mellows wood tone",
-        "Satin clear coats freeze timber colour forever unchanged",
-        "Direct sunlight removes minor seasonal cross-grain drift",
-        "Wet window condensation polishes oak oil evenly"
+        "A satin varnish keeps the colour exactly as it was",
+        "Sunlight dries the wood, so it stops moving for good",
+        "Any change in colour is a fault under the guarantee"
       ],
       "answer": 0,
       "explanation": "UV light naturally shifts timber hues over time; explaining this early sets realistic expectations and prevents unfounded claims."

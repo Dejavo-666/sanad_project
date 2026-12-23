@@ -51,7 +51,7 @@
         {
           "step": 3,
           "picture": {
-            "brief": "Overhead daylight studio photograph of a blank pale grid sheet showing neat pencil-drawn rectangular cabinet panel outlines nested across a sheet border, laid beside a small plywood sample block and mechanical pencil on a wooden bench, no readable writing.",
+            "brief": "Overhead daylight studio photograph of a blank pale grid sheet showing neat pencil-drawn rectangular cabinet panel outlines nested across a sheet border, laid beside a small plywood sample block and mechanical pencil on a wooden bench.",
             "alt": "Pencilled sheet nesting layout beside a plywood sample and mechanical pencil."
           }
         }
@@ -136,10 +136,10 @@
       "id": "q1",
       "question": "Why do cabinetmakers list rough dimensions larger than finished sizes before starting milling?",
       "options": [
-        "To let hinges seat deeper inside soft pine corners later",
-        "To provide margin for flattening, checks, and truing edges",
-        "To make boards heavier so glue sets tightly overnight",
-        "To prevent stain from soaking through outer end grain"
+        "To allow for the thickness of the coats of finish",
+        "To leave a margin for flattening and truing edges",
+        "To give the boards room to swell after they are cut",
+        "To let the same cut list be used for other projects"
       ],
       "answer": 1,
       "explanation": "Oversized rough pieces leave room to remove end splits, cup, twist, and saw-kerf losses while hitting accurate final sizes."
@@ -148,10 +148,10 @@
       "id": "q2",
       "question": "What common mistake happens when listing framed rail lengths purely shoulder-to-shoulder on a cut list?",
       "options": [
-        "The finished rails leave zero extra wood for tenon tongues",
-        "The drawer fronts rotate sideways against side panel grain",
-        "The veneer tape peels off before clear coat dries completely",
-        "The back panel becomes too thick to slide inside the dado"
+        "The rails come out too short to form their tenons",
+        "The rails come out too long to fit between the stiles",
+        "The shoulders no longer sit square against the stiles",
+        "The groove ends up too shallow to hold the panel"
       ],
       "answer": 0,
       "explanation": "Mortise-and-tenon rails must include both protruding tenons in total finished length, or the assembled frame turns out narrow."
@@ -160,10 +160,10 @@
       "id": "q3",
       "question": "What does saw-kerf allowance account for when nesting multiple panels tightly inside one plywood sheet?",
       "options": [
-        "The thickness of thin decorative veneer tape along edges",
-        "The room left behind wall cabinets for pipe risers",
+        "The small gap that lets panels swell in damp weather",
+        "The spare strip kept along the edge for clamping",
         "The narrow wood turned to sawdust by each blade pass",
-        "The seasonal expansion gap floating beneath door frames"
+        "The chipped veneer that is sanded off each cut edge"
       ],
       "answer": 2,
       "explanation": "Every saw pass removes a slice of material equal to tooth width; omitting kerf leaves the last nested panels undersized."
@@ -172,22 +172,22 @@
       "id": "q4",
       "question": "Why should you avoid rotating one visible veneered cabinet door sideways during sheet nesting solely to fit an extra piece?",
       "options": [
-        "Sideways grain cannot hold concealed European cup hinges",
-        "Horizontal doors swell faster inside dry winter kitchens",
-        "Veneer glue stops curing cleanly across sideways offcuts",
-        "It breaks uniform grain harmony across adjacent fronts"
+        "A sideways door swells more and jams in its opening",
+        "The hinges do not hold in a panel turned sideways",
+        "The veneer peels because it was glued across the sheet",
+        "Its grain no longer matches the doors next to it"
       ],
       "answer": 3,
-      "explanation": "Mismatched grain direction stands out starkly in finished rooms even when painted slightly or stained evenly."
+      "explanation": "Mismatched grain direction stands out starkly in finished rooms even when the stain colour is even."
     },
     {
       "id": "q5",
       "question": "Which item belongs under defect and waste allowance when estimating solid hardwood boards?",
       "options": [
         "Natural knots, end splits, sapwood streaks, and warp",
-        "The total number of cabinet hinges and drawer handles",
-        "Daily drying wait intervals between varnish topcoats",
-        "The electrical plug socket height shown on room plans"
+        "The screws, glue and sandpaper used up on the job",
+        "The drying time needed between coats of varnish",
+        "The delivery charge and the supplier's cutting fee"
       ],
       "answer": 0,
       "explanation": "Solid boards rarely run clear and straight end to end, so extra timber covers natural flaws safely."

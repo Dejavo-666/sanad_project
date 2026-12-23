@@ -54,7 +54,7 @@
         {
           "step": 1,
           "picture": {
-            "brief": "Overhead daylight photograph of a tidy carpenter workbench holding rolled white architectural millwork drawing sheets laid flat with clean geometric cabinet line sketches, a pencil, and a metal ruler beside a wood offcut, unbranded and unreadable fine strokes.",
+            "brief": "Overhead daylight photograph of a tidy carpenter workbench holding rolled white architectural millwork drawing sheets laid flat with clean geometric cabinet line sketches, a pencil, and a metal ruler beside a wood offcut.",
             "alt": "Millwork drawing sheets laid flat on a bench with a pencil, steel rule, and wood sample."
           }
         }
@@ -195,9 +195,9 @@
       "question": "What does a dashed triangle drawn across a hinged cabinet door on an elevation signify?",
       "options": [
         "The hinge location and opening side per the legend",
-        "A hollow lightweight door panel with glass inserts",
-        "A structural diagonal brace built inside the frame",
-        "A sliding pocket track hidden behind the side wall"
+        "That the door has a glass panel set into it",
+        "That a diagonal brace is fixed behind the door",
+        "That the door slides sideways instead of swinging"
       ],
       "answer": 0,
       "explanation": "Door-swing triangles identify the hinge side and opening direction, though you should always confirm the sheet's own legend."
@@ -206,10 +206,10 @@
       "id": "q3",
       "question": "Why must every note marked 'verify on site' be checked physically before cutting timber?",
       "options": [
-        "Workshop pencils wear down differently than site markers",
-        "Digital printers shrink elevation widths randomly overnight",
-        "Real masonry walls and corners drift from drawn sizes",
-        "Clients always swap door styles after boards are ordered"
+        "The designer drew these parts without using a scale",
+        "These sizes are only for the client, not the workshop",
+        "Real walls and corners often differ from the drawn sizes",
+        "The timber shrinks on the way from workshop to site"
       ],
       "answer": 2,
       "explanation": "Plaster ripples, leaning corners, and existing pipes rarely match nominal plans; real site measurements avoid costly misfits."
@@ -218,9 +218,9 @@
       "id": "q4",
       "question": "An elevation shows clean equal cupboard doors, yet you still must inspect the plan view. What issue does the plan catch best?",
       "options": [
-        "Whether stain colour matches adjacent wooden skirting",
-        "Whether recessed shelves carry heavy ceramic dishes",
-        "Whether hidden screws match stainless exterior grades",
+        "Whether the shelves are thick enough for heavy dishes",
+        "Whether the door fronts line up at the same height",
+        "Whether the back panel sits in a groove inside the box",
         "Whether open doors or handles hit walls and islands"
       ],
       "answer": 3,
@@ -230,10 +230,10 @@
       "id": "q5",
       "question": "What should you do when an updated revision drawing arrives in the workshop during a cabinet build?",
       "options": [
-        "Keep both versions pinned up to compare panel heights later",
-        "Remove superseded sheets right away and keep only the latest",
-        "Wait until final handover snagging before opening new sheets",
-        "Apply changes only to doors while leaving carcass widths old"
+        "Keep both versions on the bench so they can be compared",
+        "Take the old sheets away and work only from the new one",
+        "Finish the cabinet from the old sheet, then read the new one",
+        "Write the new sizes by hand on the old sheet and carry on"
       ],
       "answer": 1,
       "explanation": "Leaving old prints beside current revisions invites accidental cuts to retired dimensions; archive old sheets clearly."

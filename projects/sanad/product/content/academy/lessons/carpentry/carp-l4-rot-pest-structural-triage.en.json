@@ -54,7 +54,7 @@
         {
           "step": 1,
           "picture": {
-            "brief": "Close daylight photograph of an unfinished weathered wooden beam corner sitting dry on a table showing several small clean round woodworm exit holes alongside a tiny mound of pale fine powdery wood dust beside the timber, crisp realistic texture, no writing.",
+            "brief": "Close daylight photograph of an unfinished weathered wooden beam corner sitting dry on a table showing several small clean round woodworm exit holes alongside a tiny mound of pale fine powdery wood dust beside the timber, crisp realistic texture.",
             "alt": "Weathered timber beam showing small round exit holes and pale powdery frass dust."
           }
         }
@@ -146,7 +146,7 @@
         {
           "term": "Frass",
           "original": "Woodworm frass",
-          "meaning": "Fine powdery sawdust pushed out of tiny exit holes by boring beetle larvae; fresh pale powder suggests active attack."
+          "meaning": "Fine powdery wood dust left by boring beetle larvae that falls from the exit holes; fresh pale powder suggests active attack."
         },
         {
           "term": "Wet rot",
@@ -184,7 +184,7 @@
     "safety": [
       "Keep this triage exercise strictly on paper and visual observation from safe solid flooring.",
       "Never climb weak joists, break open fungal growths that disperse irritating spores, or apply unlabelled chemical preservatives.",
-      "Wear a fitted dust respirator if viewing dusty crawl spaces briefly with owner permission, and leave testing to licensed investigators."
+      "Do not enter crawl spaces, lofts, or voids under floors for this exercise; leave those areas to licensed investigators."
     ]
   },
   "quiz": [
@@ -193,21 +193,21 @@
       "question": "What visual clue beside tiny round woodworm exit holes most strongly suggests an active infestation rather than old historic damage?",
       "options": [
         "Fresh pale powdery frass dust beneath crisp holes",
-        "Dark painted edges sealed smoothly decades earlier",
-        "Dry silver-grey weathering along sunny board tops",
-        "Shallow hairline checking near exposed end grain"
+        "Dark, empty holes with worn or painted-over edges",
+        "A silver-grey colour across the whole surface",
+        "Fine cracks along the grain near the end of the board"
       ],
       "answer": 0,
-      "explanation": "Fresh bright powdery frass pushed out onto nearby shelves indicates live larvae emerging now, unlike old empty darkened holes."
+      "explanation": "Fresh bright powdery frass pushed out onto nearby shelves suggests that insects are active now, unlike old empty darkened holes."
     },
     {
       "id": "q2",
       "question": "Why is patching a soft wet-rotted window sill or deck joist with thick wood filler alone unsafe?",
       "options": [
-        "Filler stops dry indoor sun from whitening painted wood",
+        "Filler shrinks a little and shows through new paint",
         "It traps moisture and leaves decayed structure weak",
-        "Filler turns copper-treated timber grey within days",
-        "Topcoats peel off bright white filler before drying"
+        "Filler dries the wood too fast and makes it crack",
+        "Filler is too heavy for a weakened sill or joist"
       ],
       "answer": 1,
       "explanation": "Cosmetic putty never restores strength or fixes the water path; hidden decay continues weakening the member out of sight."
@@ -216,10 +216,10 @@
       "id": "q3",
       "question": "Which characteristic makes suspected true dry rot inside a building especially urgent to refer?",
       "options": [
-        "It appears only as harmless grey tinting on outdoor slats",
-        "It clears away completely with one dry indoor brush pass",
+        "It makes the wood swell until doors and windows jam",
+        "It is mould on the surface that stains nearby clothes",
         "It spreads across damp masonry into nearby dry wood",
-        "It stays confined strictly to loose painted drawer pulls"
+        "It attacks only new wood, so recent repairs fail first"
       ],
       "answer": 2,
       "explanation": "Dry-rot fungi bridge damp brick or plaster with strands that transport water to distant dry structural timbers."
@@ -228,9 +228,9 @@
       "id": "q4",
       "question": "When damp decay hits a floor joist or roof beam, which specialist assesses whether the timber can still safely carry load?",
       "options": [
-        "A decorative wood finisher matching clear satin sheen",
-        "A cabinet supplier preparing rough sheet nesting maps",
-        "A store clerk supplying indoor acrylic wood putty",
+        "A pest-control specialist who treats the timber",
+        "A damp specialist who finds the source of the water",
+        "A carpenter who has fitted many similar beams",
         "A qualified structural engineer inspecting the member"
       ],
       "answer": 3,
@@ -240,10 +240,10 @@
       "id": "q5",
       "question": "What is the safest approach when facing active boring insects inside occupied household timber?",
       "options": [
-        "Apply unlabelled outdoor chemical mixtures indoors fast",
-        "Call a licensed pest specialist for identification",
-        "Cover every tiny exit hole tightly with indoor tape",
-        "Wash the affected beam repeatedly with warm soapy water"
+        "Spray garden insecticide into each hole yourself",
+        "Call a licensed pest specialist to identify them",
+        "Fill every hole so that the insects cannot get out",
+        "Wait a year to see whether more holes appear"
       ],
       "answer": 1,
       "explanation": "Licensed pest controllers confirm species activity accurately and apply safe approved treatments without indoor toxicity risks."

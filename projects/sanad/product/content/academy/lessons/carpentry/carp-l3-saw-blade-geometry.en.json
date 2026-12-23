@@ -2,12 +2,12 @@
   "minutes": 18,
   "recap": "In earlier lessons you identified blade guards, riving knives, push sticks, and emergency stops on common power saws, and you learned why physical power isolation is mandatory before inspection. You also learned to distinguish rip, crosscut, and fine back hand saws by their tooth shape.",
   "objectiveBlocks": [0, 1, 2],
-  "intro": "A saw blade is not a generic spinning disc: its tooth count, rake angle, bevel grind, and gullet size decide whether timber parts cleanly or catches and kicks back. Choosing the wrong blade for the grain direction forces the operator to push harder, heats the steel, leaves scorch marks, and raises the risk of blade binding. This theory lesson explains blade geometry, explains how built-in safety hardware controls kickback forces, and shows why structured in-person coaching comes before any stationary saw work.",
+  "intro": "A saw blade is not a generic spinning disc: its tooth count, rake angle, bevel grind, and gullet size decide whether timber parts cleanly or catches and kicks back. Choosing the wrong blade for the grain direction forces the operator to push harder, heats the steel, leaves scorch marks, and raises the risk of blade binding. This theory lesson covers blade geometry, explains how built-in safety hardware controls kickback forces, and shows why structured in-person coaching comes before any stationary saw work.",
   "blocks": [
     {
       "type": "text",
       "heading": "How rip, crosscut, and combination teeth interact with wood fibres",
-      "body": "Rip cuts travel along the grain, slicing wood fibres lengthwise. A rip blade carries fewer, larger flat-top teeth with deep curved gullets between them that scoop out long stringy shavings quickly so the saw avoids choking, overheating, or dragging timber backward.\n\nCrosscutting slices straight across tough wood fibres. A crosscut blade carries far more teeth filed with alternating left and right bevels—alternate top bevel—so pointed tips shear fibres cleanly before clearing waste. A combination blade blends groups of bevel-ground teeth with a flat raker tooth and deeper gullet, trading peak finish for convenience when switching occasionally between grain directions.\n\nTooth angle, called hook or rake angle, shapes how aggressively a blade pulls into timber. Positive hook bites eagerly on table saws, while neutral or negative hook reduces grabbing on sliding mitre saws and sheet goods. Always match blade diameter, arbor bore, rated speed, and material type to the saw manual and stamped marking."
+      "body": "Rip cuts travel along the grain, slicing wood fibres lengthwise. A rip blade carries fewer, larger flat-top teeth with deep curved gullets between them that scoop out long stringy shavings quickly so the saw avoids choking, overheating, or dragging timber backward.\n\nCrosscutting slices straight across tough wood fibres. A crosscut blade carries far more teeth filed with alternating left and right bevels—alternate top bevel—so pointed tips shear fibres cleanly before clearing waste. A combination blade blends groups of bevel-ground teeth with a flat raker tooth and deeper gullet, trading peak finish for convenience when switching occasionally between grain directions.\n\nTooth angle, called hook or rake angle, shapes how aggressively a blade pulls into timber. Positive hook bites eagerly on table saws, while neutral or negative hook reduces grabbing on sliding mitre saws and sheet goods. Always match blade diameter, arbor bore, rated speed, and material type to the saw manual and stamped marking, and never exceed the size the guard allows."
     },
     {
       "type": "text",
@@ -152,10 +152,10 @@
       "id": "q1",
       "question": "Why does a dedicated rip blade feature fewer teeth and deeper curved gullets than a crosscut blade?",
       "options": [
-        "Deep gullets clear coarse lengthwise shavings so the blade avoids choking",
-        "Fewer teeth keep the steel cooler so crosscut edges polish smoothly",
-        "Wide valleys let the blade bend slightly around tight curved cuts",
-        "Large spacing lets the saw run faster over hard knots without burning"
+        "Deep gullets carry away long shavings, so the blade does not choke",
+        "Fewer teeth leave a smoother edge that needs little sanding",
+        "Deep gullets make the blade lighter, so it stops sooner after a cut",
+        "Deep gullets let the same blade cut much thicker boards in one pass"
       ],
       "answer": 0,
       "explanation": "Ripping creates long stringy shavings along the grain; deep gullets prevent sawdust packing that causes heat, friction, and pinching."
@@ -164,10 +164,10 @@
       "id": "q2",
       "question": "Which tooth geometry is typically selected for a sliding compound mitre saw to reduce the risk of grabbing the board forward?",
       "options": [
-        "A steep positive hook angle built for fast lengthwise ripping",
-        "A high flat-top raker profile with zero bevel on any teeth",
-        "A neutral or negative hook angle that tempers aggressive biting",
-        "An extra-wide kerf blade normally fitted on heavy framing saws"
+        "A high positive hook angle that pulls the wood in quickly",
+        "A rip-blade shape with few teeth and deep curved gullets",
+        "A neutral or negative hook angle that gives a gentler bite",
+        "A flat-top shape on a thick plate that cuts a very wide kerf"
       ],
       "answer": 2,
       "explanation": "Because a mitre saw enters from the front toward the fence, a neutral or negative hook angle stops teeth from climbing into and pulling the timber."
@@ -176,9 +176,9 @@
       "id": "q3",
       "question": "During kickback on a table saw, which part of the spinning blade actually launches the pinched workpiece back toward the operator?",
       "options": [
-        "The front teeth pushing downward onto the flat saw table",
-        "The centre arbor flange transmitting vibration into the fence",
-        "The riving knife flexing sideways against the released fibres",
+        "The front teeth, which press the board down onto the table",
+        "The flat sides of the blade, which push the board to the fence",
+        "The riving knife, which springs back against the closing kerf",
         "The rising rear teeth catching the squeezed edge of the kerf"
       ],
       "answer": 3,
@@ -188,10 +188,10 @@
       "id": "q4",
       "question": "How do spring-loaded anti-kickback pawls protect an operator while timber passes through a saw cut?",
       "options": [
-        "They clamp the board flat to stop any vertical vibration during feeding",
-        "They allow smooth forward feeding yet dig in to resist sudden reversal",
-        "They spread the cut kerf wide apart directly behind the front teeth",
-        "They shut off the electrical motor automatically when load increases"
+        "They hold the board tight against the fence so it cannot drift",
+        "They let the board go forward, but dig in hard if it reverses",
+        "They keep the kerf open so that it cannot close on the blade",
+        "They switch the motor off as soon as the board moves backward"
       ],
       "answer": 1,
       "explanation": "Pawls angle away from the operator so stock slides easily forward, while any sudden backward snap drives the points into the timber."
@@ -200,10 +200,10 @@
       "id": "q5",
       "question": "You inspect a workshop saw before a trained carpenter arrives and notice scorched kerf samples and a missing riving knife. What should happen next?",
       "options": [
-        "Clean the blade resin with soap and proceed with shallow careful cuts",
-        "Stand directly behind the fence and feed boards slower than normal",
+        "Clean the blade, then make a few careful shallow cuts to test it",
+        "Use the saw, but feed the boards more slowly than usual",
         "Keep the saw unplugged and flag both faults for proper service first",
-        "Swap to a finer crosscut blade so friction drops without the knife"
+        "Fit a finer crosscut blade so it burns less without the knife"
       ],
       "answer": 2,
       "explanation": "Scorch marks point to dullness, resin build-up, or misalignment, and a missing riving knife defeats primary kickback protection—never energise the machine."

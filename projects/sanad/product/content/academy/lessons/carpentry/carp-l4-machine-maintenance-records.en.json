@@ -51,7 +51,7 @@
         {
           "step": 2,
           "picture": {
-            "brief": "Medium daylight photograph of a tidy workshop clipboard resting on a pale wooden bench holding a blank inspection grid page beside a clean unplugged cordless saw with battery detached, a yellow lock-out tag, and safety glasses, no readable writing.",
+            "brief": "Medium daylight photograph of a tidy workshop clipboard resting on a pale wooden bench holding a blank inspection grid page beside a clean unplugged cordless saw with battery detached, a yellow lock-out tag, and safety glasses.",
             "alt": "Service clipboard, yellow tag, and safety glasses beside an unplugged saw with battery detached."
           }
         }
@@ -86,7 +86,7 @@
       "type": "image",
       "heading": "Clear out-of-service tag fitted directly on an unplugged power cord",
       "picture": {
-        "brief": "Close daylight view of a thick black power tool plug lying completely disconnected on a dry wooden workbench with a bright blank yellow plastic out-of-service lockout tag looped tightly around the plug prongs, clean tidy workshop behind, no writing.",
+        "brief": "Close daylight view of a thick black power tool plug lying completely disconnected on a dry wooden workbench with a bright blank yellow plastic out-of-service lockout tag looped tightly around the plug prongs, clean tidy workshop behind.",
         "alt": "Disconnected tool plug carrying a bright yellow out-of-service safety tag on a dry bench."
       },
       "caption": "Attaching a visible tag directly to the isolated plug prevents accidental startup until qualified service clears the fault."
@@ -143,10 +143,10 @@
       "id": "q1",
       "question": "Why should a bright out-of-service tag be tied directly onto a faulty saw's disconnected plug rather than relying on a verbal warning?",
       "options": [
-        "Tags repair minor split insulation on cords overnight",
-        "Physical tags prevent anyone plugging it in by mistake",
-        "Verbal notes only work on battery-powered cordless tools",
-        "Tags alert timber yards to deliver replacement saw blades"
+        "The tag shows that the fault has already been repaired",
+        "Someone who missed the warning could plug it in",
+        "The tag lets careful users decide whether to run it",
+        "The tag means the fault need not go in the log"
       ],
       "answer": 1,
       "explanation": "Anyone entering a shared space later can miss a spoken warning; a tag on the isolated plug blocks accidental restart clearly."
@@ -155,10 +155,10 @@
       "id": "q2",
       "question": "What does sudden scorching along sawn edges paired with heavier feed effort signal to a trained operator?",
       "options": [
-        "The workshop dust bag needs emptying before afternoon work",
-        "The overhead room lights are creating uneven timber shadows",
+        "The wood is harder than usual and needs a firmer push",
+        "The board is too dry and should be dampened first",
         "The blade is dull or resin-caked and needs servicing",
-        "The wooden board needs more exterior stain before finishing"
+        "The dust bag is full and is slowing the motor down"
       ],
       "answer": 2,
       "explanation": "Pitch build-up or dull teeth rub instead of shearing cleanly, spiking heat, motor strain, and kickback danger."
@@ -168,9 +168,9 @@
       "question": "Which action is the right response after discovering a split outer power-cord jacket exposing inner insulation?",
       "options": [
         "Keep it unplugged, tag it out, and refer to a technician",
-        "Wrap two layers of black electrical tape tightly around it",
-        "Keep the split section off damp floors while finishing fast",
-        "Swap the cord plug yourself using spare household wire"
+        "Wrap the split tightly in two layers of electrical tape",
+        "Keep using it, but keep the split away from damp floors",
+        "Cut out the split part and join the wires yourself"
       ],
       "answer": 0,
       "explanation": "Taping damaged cords hides shock and short-circuit risks; qualified technicians must inspect and replace the cord properly."
@@ -179,9 +179,9 @@
       "id": "q4",
       "question": "What key purpose does a dated machine service log serve in a tidy home or shared woodworking shop?",
       "options": [
-        "It replaces the safety glasses required near running tools",
-        "It eliminates the need to disconnect plugs before checking",
-        "It lets beginners safely open electric motor housings",
+        "It shows which machines no longer need inspection",
+        "It lets users skip unplugging before a quick check",
+        "It proves that anyone may repair the machines",
         "It tracks checks, sharpening, faults, and approved repairs"
       ],
       "answer": 3,
@@ -191,10 +191,10 @@
       "id": "q5",
       "question": "Which repair belongs strictly with a licensed electrician or approved workshop service centre?",
       "options": [
-        "Brushing dry sawdust safely off an unplugged outer table",
-        "Intermittent switch faults or bypassed safety interlocks",
-        "Writing today's inspection date into a paper logbook",
-        "Storing clean push sticks neatly on a side wall peg"
+        "Brushing sawdust off the table of an unplugged saw",
+        "Repairing a switch that keeps cutting in and out",
+        "Writing the inspection date in the service log",
+        "Emptying the bag of an unplugged dust extractor"
       ],
       "answer": 1,
       "explanation": "Internal switches, wiring, interlocks, and motors require qualified servicing to preserve shock and startup protection."
