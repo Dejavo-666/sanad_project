@@ -11,6 +11,11 @@ import type { LocaleCode } from '@/db/schema';
 import { useJob } from '@/lib/use-job';
 import type { DocumentView, IngestDocumentResult } from '@/modules/documents/types';
 import {
+  LimitNotice,
+  readLimitError,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
+import {
   assessManualFit,
   documentModelList,
   type ManualFitAssessment,
@@ -100,6 +105,7 @@ export function ManualSearchResult({
   const [submitting, setSubmitting] = useState(false);
   const [activeJob, setActiveJob] = useState<ActiveAddJob | null>(null);
   const [outcome, setOutcome] = useState<AddOutcome | null>(null);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
   const handledJobRef = useRef<string | null>(null);
   const addJob = useJob<{ documentId?: string }>(activeJob?.jobId ?? null);
 
@@ -224,6 +230,7 @@ export function ManualSearchResult({
     }
     setSubmitting(true);
     setOutcome(null);
+    setLimitError(null);
     try {
       const body: Record<string, unknown> = {
         url: link.url,
@@ -241,6 +248,12 @@ export function ManualSearchResult({
         body: JSON.stringify(body),
       });
       if (!response.ok) {
+        const limit = await readLimitError(response);
+        if (limit) {
+          setLimitError(limit);
+          setSubmitting(false);
+          return;
+        }
         let message = t('add.errorGeneric');
         try {
           const payload = (await response.json()) as {
@@ -335,6 +348,7 @@ export function ManualSearchResult({
                 setForModel(false);
                 setMayUse(false);
                 setOutcome(null);
+                setLimitError(null);
               }}
               data-testid="manual-search-add-button"
             >
@@ -401,6 +415,8 @@ export function ManualSearchResult({
           </div>
         </div>
       ) : null}
+
+      {limitError ? <LimitNotice {...limitError} /> : null}
 
       {outcome ? (
         <div data-testid="manual-search-add-outcome">

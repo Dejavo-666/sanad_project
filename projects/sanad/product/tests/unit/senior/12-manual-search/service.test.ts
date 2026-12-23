@@ -697,7 +697,7 @@ describe('manual search service senior edge cases', () => {
     });
     await expect(
       startManualSearch(userId, projectId, { db, ai, now }),
-    ).rejects.toMatchObject({ code: 'rate_limited', status: 429 });
+    ).rejects.toMatchObject({ code: 'limit_reached', status: 429 });
 
     const projectB = await seedProject(db, userB);
     await setConfirmedProduct(db, projectB, {

@@ -21,6 +21,7 @@ import {
   type SearchAnswer,
 } from './types';
 import { readTranslateFixtureForInput } from './scripted-regions';
+import { readStudioScriptedValue } from './scripted-studio';
 
 export type ScriptInput = {
   kind: 'generate' | 'search' | 'embed' | 'image' | 'speak';
@@ -621,6 +622,10 @@ async function resolveScriptValue(
   );
   if (translateFixture.found) {
     return translateFixture;
+  }
+  const studioValue = readStudioScriptedValue(input, purpose);
+  if (studioValue.found) {
+    return studioValue;
   }
   const moderationFixture = readModerationFixtureForInput(input, purpose);
   if (moderationFixture.found) {

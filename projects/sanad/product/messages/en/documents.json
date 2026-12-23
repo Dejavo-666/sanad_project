@@ -127,7 +127,8 @@
     "pdf_password_protected": "This PDF is password-protected. Remove the password and upload an unlocked copy.",
     "pdf_corrupt": "This PDF appears broken or unreadable and could not be processed.",
     "empty_document": "No readable content was found in this document.",
-    "document_limit_reached": "You have reached the limit of {maxDocuments} saved documents on the free plan. Delete an older manual to add a new one.",
-    "internal": "Could not process this document right now. Please try again."
+    "document_limit_reached": "You have reached your plan's limit of {maxDocuments} saved documents. Delete an older manual to make room for a new one.",
+    "internal": "Could not process this document right now. Please try again.",
+    "storage_limit_reached": "Your storage is full, so this document could not be saved. Delete files you no longer need, then try again."
   }
 }

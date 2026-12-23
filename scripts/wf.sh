@@ -15,11 +15,14 @@ die() { echo "ERROR: $*" >&2; exit 1; }
 say() { echo "[workflow] $*"; }
 now() { date '+%Y-%m-%d %H:%M'; }
 
-# Commits work even when the computer has no git name set up.
-if [ -z "$(git config user.email 2>/dev/null)" ]; then
-  export GIT_AUTHOR_NAME="Agent Workflow" GIT_AUTHOR_EMAIL="agent-workflow@localhost"
-  export GIT_COMMITTER_NAME="Agent Workflow" GIT_COMMITTER_EMAIL="agent-workflow@localhost"
-fi
+# Commits never carry a personal address (the repository is public) and work even when no git name is set up.
+case "$(git config user.email 2>/dev/null)" in
+  *@users.noreply.github.com|noreply@anthropic.com|*@localhost) ;;
+  *) export GIT_AUTHOR_NAME="sanad-bot" GIT_AUTHOR_EMAIL="sanad-bot@users.noreply.github.com"
+     export GIT_COMMITTER_NAME="sanad-bot" GIT_COMMITTER_EMAIL="sanad-bot@users.noreply.github.com" ;;
+esac
+# Every push is checked for personal addresses (.githooks/pre-push), unless this copy already has hooks of its own.
+[ ! -f "$ROOT/.githooks/pre-push" ] || [ -n "$(git config core.hooksPath)" ] || git config core.hooksPath .githooks
 
 # ---------- lock: parallel workers take turns writing to the main folder ----------
 lock() {
@@ -241,8 +244,9 @@ sync_main() {
   fi
   if ! git merge -q --no-edit FETCH_HEAD >/dev/null 2>&1; then
     c="$(git diff --name-only --diff-filter=U)"
-    if [ -n "$c" ] && ! grep -qvE '(^|/)(STATUS|USAGE)\.md$' <<< "$c"; then
-      # Only the summary pages differ: they are rebuilt below.
+    if [ -n "$c" ] && ! grep -qvE '(^|/)(STATUS\.md|USAGE\.md|COSTS\.md|COSTS\.csv)$' <<< "$c"; then
+      # Only generated pages differ: STATUS.md is rebuilt below, the cost pages at the next cost run (task 27's round 1
+      # never reached main on 22 December, because Costs had pushed COSTS.csv a few seconds earlier).
       # shellcheck disable=SC2086
       git checkout -q --theirs -- $c && git add -- $c && git commit -q --no-edit || { git merge --abort; return 1; }
     else git merge --abort 2>/dev/null; say "main on GitHub and here changed the same records: $c"; return 1; fi
@@ -305,6 +309,9 @@ ring() { # message
   [[ "$pr" =~ ^[0-9]+$ ]] && on_runner && command -v gh >/dev/null || { say "$1"; return 0; }
   gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$pr/comments" -f body="$1" >/dev/null 2>&1 || say "Could not post to the review queue: $1"
 }
+
+# The stall watch sends a notice again when nobody shows a sign of life within about 30 minutes (owner, 23 Dec 2026).
+beat_first() { echo "First run: bash scripts/wf.sh orchestrator $P beat --name \"<this conversation's title>\"; without it this is sent again after about 30 minutes."; }
 
 # A report-only (lesson) round back from GitHub: failed checks or TESTER-VERDICT: FAIL send it back to the worker by
 # itself, up to 3 times since the last review. Returns 0 when it sent the round back, 1 when it is ready for review.
@@ -411,6 +418,8 @@ build_prompt() { # round, conflicted files
   if [ -z "$mlist" ] && ! tester_report_only && [ -s "$PDIR/MISTAKES-TO-AVOID.md" ]; then
     echo; echo "---"; echo "# MISTAKES EARLIER TASKS MADE: AVOID THEM"; echo; sed '1,/^$/d' "$PDIR/MISTAKES-TO-AVOID.md"
   fi
+  # A split task: scripts/split-build.sh puts each builder's role between these two lines.
+  ! split_round || { echo; echo "<!-- part:begin -->"; echo "<!-- part:end -->"; }
   echo; echo "---"; echo "# YOUR TASK"; echo; cat "$TDIR/BRIEF.md"
   # Reviews and errors come before the long plan: some workers read only the first part of a long file at once.
   local s
@@ -447,6 +456,12 @@ build_prompt() { # round, conflicted files
   fi
   echo; echo "---"; echo "# PROJECT PLAN (for context only; do only your own task)"; echo; cat "$PDIR/PLAN.md"
   [ -z "$mlist" ] || mistakes_end "$mlist"
+}
+
+# True when this round is built by several builders at once and a joining builder (scripts/split-build.sh): the task has
+# their role files, runs on GitHub, and was never reviewed. Uses the variables of cmd_work.
+split_round() {
+  [ -n "${github:-}" ] && [ -s "$TDIR/PART-1.md" ] && ! compgen -G "$TDIR/round-*/REVIEW.md" >/dev/null
 }
 
 # The end of an app task's prompt: the whole list again and how to fill in MISTAKES-CHECK.md (the owner's rule, 18 December 2026).
@@ -721,6 +736,10 @@ start_on_github() { # optional: "done" when the worker already ran on this compu
     echo "AUTO=$([ -n "$fromhere" ] && echo no || echo yes)"
   } > "$WT/.handoff/job.env"
   [ -z "$fromhere" ] || files="$files REPORT.md LOGBOOK.md CHANGED.txt"
+  if [ -z "$fromhere" ] && split_round; then
+    DISPATCH="$(on_runner && echo yes)" bash "$ROOT/scripts/split-build.sh" start "$WT" "$TDIR" "$ROUND" >> "$RDIR/RUN.log" 2>&1 || "$oops" "The builders could not be started."
+    sent_to_github "$b/start (after the builders' parts, $b-p1 and so on)"; return
+  fi
   # The start commit is the worker's copy plus its two hand-off files. The task branch itself does not move.
   idx="$WT_ROOT/github-index-$$"; rm -f "$idx"
   GIT_INDEX_FILE="$idx" git -C "$WT" read-tree HEAD || "$oops" "Could not prepare the upload."
@@ -744,11 +763,14 @@ start_on_github() { # optional: "done" when the worker already ran on this compu
     "$oops" "Could not prepare the upload."
   git -C "$WT" push -q origin ":refs/heads/$b/result" 2>/dev/null
   git -C "$WT" push -q --force origin "$start:refs/heads/$b/start" || "$oops" "Upload to GitHub failed."
-  { echo "BASE=$base"; echo "BEFORE=$before"; echo "START=$START"; echo "SENT=\"$(now)\""; echo "AUTO=$([ -n "$fromhere" ] && echo no || echo yes)"; } > "$(notes_file)"
-  push_task
   # Pushes made on GitHub with its own token start no workflow, so start this one by hand.
   if on_runner; then gh workflow run opencode-round.yml --ref "$b/start" >/dev/null 2>&1 || ring "Could not start $P/$T round $ROUND on GitHub."; fi
-  echo "Sent to GitHub: $(now). Branch: $b/start" >> "$RDIR/RUN.log"
+  sent_to_github "$b/start"
+}
+sent_to_github() { # branch; the records of a round that was just sent. Uses the variables of start_on_github
+  { echo "BASE=$base"; echo "BEFORE=$before"; echo "START=$START"; echo "SENT=\"$(now)\""; echo "AUTO=$([ -n "$fromhere" ] && echo no || echo yes)"; } > "$(notes_file)"
+  push_task
+  echo "Sent to GitHub: $(now). Branch: $1" >> "$RDIR/RUN.log"
   lock; STATUS="github"; PID=""; save_state
   commit_records "[$P/$T] round $ROUND: sent to GitHub"; unlock
   say "$P/$T round $ROUND is running on GitHub ($(git remote get-url origin | sed 's/\.git$//')/actions)."
@@ -1070,7 +1092,7 @@ stuck() { # message
   local rd="$TDIR/round-$ROUND"
   echo "$STATUS $ROUND: $1" > "$rd/STUCK"
   lock; commit_records "[$P/$T] round $ROUND: needs a decision"; unlock
-  ring "$P/$T round $ROUND: $1"
+  ring "$P/$T round $ROUND: $1 $(beat_first)"
 }
 
 gh_step() { # task; returns 0 when it moved the task on
@@ -1087,7 +1109,7 @@ gh_step() { # task; returns 0 when it moved the task on
   case "$STATUS" in
     github)
       remote_has "$b/result" || return 1
-      bash "$wf" collect "$P" "$T" || { load_state "$TDIR"; stuck "the worker run failed on GitHub after its restarts. It needs the supervisor."; }
+      bash "$wf" collect "$P" "$T" || { load_state "$TDIR"; v="$(grep -h '^SPLIT: ' "$rd/RUN.log" 2>/dev/null | tail -n 1)"; stuck "the worker run failed on GitHub after its restarts. ${v:-It needs the supervisor.}"; }
       return 0 ;;
     review)
       if [ -f "$rd/REVIEW.md" ]; then
@@ -1121,7 +1143,7 @@ gh_step() { # task; returns 0 when it moved the task on
       fi
       bash "$ROOT/scripts/cloud-review.sh" send "$P" "$T" > "$rd/REVIEW-REQUEST.md" || { rm -f "$rd/REVIEW-REQUEST.md"; return 1; }
       lock; commit_records "[$P/$T] round $ROUND: sent for the cloud review"; unlock
-      ring "Review due: $P/$T round $ROUND. Instructions: $PDIR/tasks/$T/round-$ROUND/REVIEW-REQUEST.md$(grep -qs '^   LEAN RE-REVIEW' "$rd/REVIEW-REQUEST.md" && echo " Lean re-review of one fix: it reads only the earlier review, the fix's diff and its test summary (the owner's rule, 20 December 2026).")$(grep -qs '^5\. REVIEWER FIXES ITS OWN FINDINGS' "$rd/REVIEW-REQUEST.md" && echo " The reviewer fixes what it finds itself, runs the full checks once, and a lean re-review checks a larger fix (the owner's rule, 20 December 2026).")$(grep -qs '^QUICK CHECK AFTER THE FRESH PASS' "$rd/PRECHECK.md" && echo " GitHub ran only a quick check after the fresh tester pass (it added only tests), so the review runs the full checks once, browser tests included, before it approves (the owner's rule, 20 December 2026).")"
+      ring "Review due: $P/$T round $ROUND. Instructions: $PDIR/tasks/$T/round-$ROUND/REVIEW-REQUEST.md$(grep -qs '^   LEAN RE-REVIEW' "$rd/REVIEW-REQUEST.md" && echo " Lean re-review of one fix: it reads only the earlier review, the fix's diff and its test summary (the owner's rule, 20 December 2026).")$(grep -qs '^5\. REVIEWER FIXES ITS OWN FINDINGS' "$rd/REVIEW-REQUEST.md" && echo " The reviewer fixes what it finds itself, runs the full checks once, and a lean re-review checks a larger fix (the owner's rule, 20 December 2026).")$(grep -qs '^QUICK CHECK AFTER THE FRESH PASS' "$rd/PRECHECK.md" && echo " GitHub ran only a quick check after the fresh tester pass (it added only tests), so the review runs the full checks once, browser tests included, before it approves (the owner's rule, 20 December 2026).") $(beat_first)"
       return 0 ;;
     changes|conflict)
       # The fixer's commit is back: it becomes the next round, for a fresh review.
@@ -1666,6 +1688,7 @@ Its steps:
   1. Read what is listed above, and nothing else until a step needs it.
   2. Do the job. Reviews and fixes run in fresh helpers (REVIEW-HELPERS.md). While GitHub works, end your turn: the
      review queue wakes you, and the stall watch reports a build that stops. No checking in between.
+     When a review or fix is due, run "beat" first: without a sign of life the notice is sent again after 30 minutes.
      Follow only the review queue (draft pull request ${REVIEW_QUEUE_PR:-of the project}); set no reminders for yourself.
      Each time you begin a new part of the job, first log what the part before it used (wf.sh cost $P meter).
   3. A new request that is not part of this job gets its own conversation.

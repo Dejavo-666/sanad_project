@@ -26,19 +26,20 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 
 | Who | What for | Runs | No numbers | Tokens in | of which cached | Tokens out | List price ($) | Share |
 |---|---|---|---|---|---|---|---|---|
-| Claude | review | 118 | 62 | 154,820,000 | 82,880,000 | 1,600,000 | 360.42 | 48% |
-| Claude | one-off jobs (older rows, not split) | 12 | 0 | 36,400,000 | 0 | 622,000 | 158.04 | 21% |
-| Claude | fixes | 46 | 31 | 18,370,000 | 0 | 414,000 | 81.76 | 11% |
-| Claude | orchestrating (older rows, not split) | 3 | 0 | 75,813,359 | 72,573,601 | 226,037 | 44.96 | 6% |
-| Claude | task start | 5 | 0 | 13,500,000 | 4,000,000 | 105,000 | 42.90 | 6% |
-| OpenCode models | building | 91 | 37 | 1,817,140,502 | 1,799,570,688 | 7,472,902 | 25.97 | 3% |
-| Claude | workflow change | 6 | 0 | 17,383,592 | 16,391,928 | 195,820 | 15.15 | 2% |
-| OpenCode models | testing | 74 | 21 | 699,317,838 | 686,317,948 | 5,167,004 | 14.22 | 2% |
+| Claude | review | 121 | 62 | 167,220,000 | 94,250,000 | 1,814,000 | 375.21 | 45% |
+| Claude | one-off jobs (older rows, not split) | 12 | 0 | 36,400,000 | 0 | 622,000 | 158.04 | 19% |
+| Claude | fixes | 48 | 33 | 18,370,000 | 0 | 414,000 | 81.76 | 10% |
+| Claude | orchestrating (older rows, not split) | 3 | 0 | 75,813,359 | 72,573,601 | 226,037 | 44.96 | 5% |
+| Claude | task start | 5 | 0 | 13,500,000 | 4,000,000 | 105,000 | 42.90 | 5% |
+| Claude | records and merge | 1 | 0 | 18,300,000 | 14,030,000 | 85,500 | 38.68 | 5% |
+| Claude | workflow change | 9 | 0 | 42,411,852 | 40,046,369 | 374,517 | 33.88 | 4% |
+| OpenCode models | building | 94 | 37 | 2,188,922,212 | 2,168,757,504 | 8,163,639 | 29.80 | 4% |
+| OpenCode models | testing | 78 | 23 | 894,213,283 | 880,016,764 | 5,587,400 | 16.24 | 2% |
 | Claude | project chat | 2 | 0 | 16,697,683 | 16,007,986 | 43,074 | 9.97 | 1% |
 | Claude | following a build | 1 | 0 | 609,945 | 606,951 | 490 | 0.16 | 0% |
 | Claude | wake-up | 1 | 0 | 614,182 | 612,235 | 372 | 0.14 | 0% |
 | Gemini | writing | 37 | 37 | 0 | 0 | 0 | 0.00 | 0% |
-| GitHub | checks | 47 | 0 | 0 | 0 | 0 | 0.00 | 0% |
+| GitHub | checks | 49 | 0 | 0 | 0 | 0 | 0.00 | 0% |
 
 ## Totals per task
 
@@ -73,15 +74,17 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 24-global-search | 14 | 195,566,038 | 906,394 | 1.31 | 21.63 | 383 | 45 | 3 | 32 | 43 | 4 | Claude (plan not recorded), DeepSeek API, Duet credit, GitHub Actions (free, public repo), on the review's row |
 | 25-community | 10 | 189,368,610 | 842,379 | 0.00 | 33.92 | 513 | 84 | 2 | 12 | 47 | 1 | Duet credit, GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
 | 26-moderation | 14 | 361,539,854 | 1,390,257 | 0.00 | 50.79 | 757 | 87 | 144 | 19 | 51 | 21 | Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
-| 27-studio-plans | 4 | 188,114,363 | 528,817 | 0.00 | 5.96 | 97 | 0 | 0 | 0 | 0 | 0 | Claude plan, Claude plan (Project Sanad thread), OpenCode Go plan |
-| 28-hardening | 1 | 1,700,000 | 24,000 | 0.00 | 2.38 | 5 | 0 | 0 | 0 | 0 | 0 | Claude plan (Project Sanad thread) |
+| 27-studio-plans | 17 | 785,491,518 | 1,939,450 | 0.00 | 65.27 | 898 | 130 | 1 | 44 | 54 | 26 | Claude plan, Claude plan (Project Sanad thread), GitHub Actions (free, public repo), OpenCode Go plan, on the review's row |
+| 28-hardening | 2 | 7,871,573 | 80,498 | 0.00 | 6.89 | 5 | 0 | 0 | 0 | 0 | 0 | Claude plan, Claude plan (Project Sanad thread) |
 | 29-fix-library | 15 | 169,060,532 | 878,171 | 1.26 | 7.46 | 391 | 81 | 200 | 6 | 93 | 11 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | 30-lessons-automotive-1-2 | 8 | 0 | 0 | 0.00 | 0.00 | 89 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 31-lessons-automotive-3-4 | 2 | 18,042,436 | 143,389 | 0.13 | 37.65 | 56 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit |
 | 32-lessons-plumbing-1-2 | 10 | 0 | 0 | 0.00 | 0.00 | 95 | 0 | 0 | 0 | 0 | 0 | Claude (plan not recorded), Gemini plan, OpenCode Go plan |
 | 33-lessons-plumbing-3-4 | 2 | 14,458,231 | 180,181 | 0.13 | 33.66 | 72 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit |
 | 34-lessons-appliances-1-2 | 3 | 14,361,601 | 255,322 | 0.16 | 30.52 | 81 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
+| 35-lessons-appliances-3-4 | 1 | 0 | 0 | 0.00 | 0.00 | 0 | 0 | 0 | 0 | 0 | 0 | DeepSeek API |
 | 36-lessons-electrical-1-2 | 3 | 21,663,860 | 322,572 | 0.21 | 35.21 | 93 | 0 | 37 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
+| 37-lessons-electrical-3-4 | 1 | 0 | 0 | 0.00 | 0.00 | 0 | 0 | 0 | 0 | 0 | 0 | DeepSeek API |
 | 38-lessons-agriculture-1 | 3 | 19,606,855 | 366,899 | 0.24 | 21.48 | 144 | 0 | 0 | 0 | 0 | 0 | DeepSeek API, Duet credit, Google AI plan (Antigravity) |
 | 41-lessons-carpentry-1-2 | 4 | 34,735,590 | 244,266 | 0.17 | 13.66 | 59 | 0 | 201 | 0 | 0 | 0 | Claude plan, DeepSeek API, Google AI plan (Antigravity) |
 | 43-lessons-metalwork-1-2 | 4 | 39,765,670 | 257,442 | 0.17 | 14.55 | 55 | 0 | 212 | 0 | 0 | 0 | Claude plan, DeepSeek API, Google AI plan (Antigravity) |
@@ -94,7 +97,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 65-lesson-picture-slots | 9 | 39,151,158 | 328,871 | 0.46 | 11.02 | 138 | 41 | 0 | 0 | 51 | 0 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | _orchestration | 3 | 75,813,359 | 226,037 | 0.00 | 44.96 | 65 | 0 | 0 | 0 | 0 | 0 | Claude plan (Project Sanad thread) |
 | _project-chat | 2 | 16,697,683 | 43,074 | 0.00 | 9.97 | 0 | 0 | 0 | 0 | 0 | 0 | Claude plan |
-| _workflow | 5 | 14,783,592 | 145,820 | 0.00 | 11.29 | 14 | 0 | 0 | 0 | 0 | 0 | Claude plan, Claude plan (Project Sanad thread) |
+| _workflow | 7 | 33,640,279 | 268,019 | 0.00 | 25.51 | 18 | 0 | 0 | 0 | 0 | 0 | Claude plan |
 | canada-911-note | 2 | 1,650,000 | 28,000 | 0.00 | 7.16 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | codespaces-setup | 2 | 2,810,000 | 40,000 | 0.00 | 12.04 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | emergency-links-fix | 2 | 2,160,000 | 35,000 | 0.00 | 9.34 | 42 | 0 | 0 | 0 | 0 | 0 | Duet credit |
@@ -416,8 +419,22 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 27-studio-plans | 0 |  | brief sharpening | claude-opus-5-6 | 2026-12-22 05:11 UTC (logged) | ~7 |  |  | ~2800000 | ~38000 |  | Claude plan (Project Sanad thread) | ~3.66 | builder notes and content brief added; estimate (steps x conversation size, no usage data in this session); the first reads ran on Opus 5.5 |
 | 27-studio-plans | 0 |  | following a build | claude-opus-5-6 | 2026-12-22 12:32 UTC (logged) |  |  |  | 609945 | 490 |  | Claude plan | 0.16 | owner's note that the text was started, 12:06 UTC (measured; conversation: Build Sanad phase 3 tasks) |
 | 27-studio-plans | 0 |  | wake-up | claude-opus-5-6 | 2026-12-22 12:33 UTC (logged) |  |  |  | 614182 | 372 |  | Claude plan | 0.14 | 2 messages from other conversations, 12:19 and 12:22 UTC, one short answer each, with 307,000 tokens of history (still in the cache) (measured; conversation: Build Sanad phase 3 tasks) |
+| 27-studio-plans | 0 |  | records and merge | claude-opus-5-6 | 2026-12-23 09:19 UTC (logged) |  |  |  | 18300000 | 85500 |  | Claude plan | 38.68 | 22 Dec 12:33 to 23 Dec 09:19 UTC: cost page clash fixed, reviews prepared and followed, merge; measured total less the three reviews' own estimates; last turn not included (conversation: Build Sanad phase 3 tasks) |
 | 27-studio-plans | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 11:30 UTC | 90 | 0.1 |  | 184090236 | 489955 |  | OpenCode Go plan | 1.9962 | stopped (exit code 124) |
+| 27-studio-plans | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 13:01 UTC | 90 | 0.1 |  | 128513852 | 262846 |  | OpenCode Go plan | 1.3914 | stopped (exit code 124) |
+| 27-studio-plans | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 14:32 UTC | 91 | 0.1 |  | 152368957 | 255775 |  | OpenCode Go plan | 1.4874 | stopped (exit code 124) |
+| 27-studio-plans | 1 | 1 | worker | opencode-go/deepseek-v4.1-flash | 2026-12-22 16:04 UTC | 71 | 0.1 | 44 | 90898901 | 172116 |  | OpenCode Go plan | 0.9436 | finished; checks FAILED |
+| 27-studio-plans | 1 | 1 | tester | opencode-go/deepseek-v4.1-flash | 2026-12-22 17:16 UTC | 85 | 0.3 |  | 120945736 | 269345 |  | OpenCode Go plan | 1.2714 | finished; checks FAILED |
+| 27-studio-plans | 1 | 1 | checks |  | 2026-12-22 18:41 UTC | 68 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
+| 27-studio-plans | 1 | 2 (tester fix) | tester (fixing) | opencode-go/deepseek-v4.1-flash | 2026-12-22 19:50 UTC | 90 | 0.1 | 54 | 73949709 | 151051 |  | OpenCode Go plan | 0.7543 | stopped (exit code 124) |
+| 27-studio-plans | 1 | 2 (tester fix) | checks |  | 2026-12-22 21:21 UTC | 62 | 0.1 |  |  |  |  | GitHub Actions (free, public repo) |  | checks success (full) |
+| 27-studio-plans | 1 |  | Opus reviewer | claude-opus-5-6 | 2026-12-23 04:18 UTC | 163 | 0 |  | ~7800000 | ~160000 |  | Claude plan (Project Sanad thread) | ~8.66 | APPROVED |
+| 27-studio-plans | 2 |  | Opus reviewer's own fix | claude-opus-5-5 | 2026-12-23 07:02 |  |  | 24 |  |  |  | on the review's row |  | the round 1 review's own fix, recorded as this round |
+| 27-studio-plans | 2 |  | Opus reviewer | claude-opus-5-6 | 2026-12-23 07:03 UTC | 75 | 0 |  | ~4000000 | ~40000 |  | Claude plan (Project Sanad thread) | ~4.72 | APPROVED |
+| 27-studio-plans | 3 |  | Opus reviewer's own fix | claude-opus-5-5 | 2026-12-23 08:14 |  |  | 2 |  |  |  | on the review's row |  | the round 2 review's own fix, recorded as this round |
+| 27-studio-plans | 3 |  | Opus reviewer | claude-opus-5-6 | 2026-12-23 08:14 UTC | 6 | 0 |  | ~600000 | ~14000 |  | Claude plan (Project Sanad thread) | ~1.41 | APPROVED |
 | 28-hardening | 0 |  | brief sharpening | claude-opus-5-6 | 2026-12-22 05:12 UTC (logged) | ~5 |  |  | ~1700000 | ~24000 |  | Claude plan (Project Sanad thread) | ~2.38 | builder notes and content brief added; estimate (steps x conversation size) |
+| 28-hardening | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 15:54 UTC (logged) |  |  |  | 6171573 | 56498 |  | Claude plan | 4.51 | Two builders for task 28: role files, scripts, tests, pull request 16 (measured; conversation: Split Sanad task 28 between builders) |
 | 29-fix-library | 1 |  | Opus reviewer | claude-opus-5-5 |  | ~12 | ~194 |  | ~250000 | ~6000 |  | Duet credit | ~1.12 | CHANGES REQUIRED |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 19:47 UTC | 90 | 0.1 |  | 86799898 | 264513 | 0.4868 | DeepSeek API | 0.9736 | stopped (exit code 124) |
 | 29-fix-library | 1 | 1 | worker | deepseek/deepseek-flash | 2026-12-17 21:18 UTC | 30 | 0.1 |  | 24014851 | 130899 | 0.1852 | DeepSeek API | 0.3704 | finished; checks FAILED |
@@ -458,9 +475,11 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 34-lessons-appliances-1-2 |  | 2026-12-20-34-lessons-appliances-1-2-1 | Gemini agent (lessons) | Gemini (Google Antigravity) | 2026-12-20 20:20 UTC | 24 | n/a |  |  |  |  | Google AI plan (Antigravity) |  | lessons written 48; quota not visible (read Antigravity Settings > Models) |
 | 34-lessons-appliances-1-2 |  | PR 4 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-20 22:44 UTC | 7 | 0 |  | 7361601 | 145322 | 0.1585 | DeepSeek API | 0.3171 | verdict FAIL (exit code 1) |
 | 34-lessons-appliances-1-2 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-20 23:09 UTC | ~50 |  |  | ~7000000 | ~110000 |  | Duet credit | ~30.20 | APPROVED |
+| 35-lessons-appliances-3-4 |  | PR 17 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-22 15:56 UTC | 0 | 0 |  | 0 | 0 |  | DeepSeek API | 0.0000 | verdict none (exit code 1) |
 | 36-lessons-electrical-1-2 |  | 2026-12-21-36-lessons-electrical-1-2-1 | Gemini agent (lessons) | Gemini (Antigravity) | 2026-12-21 14:11 UTC | 22 | n/a |  |  |  |  | Google AI plan (Antigravity) |  | lessons written 48; quota not visible (read Antigravity Settings > Models) |
 | 36-lessons-electrical-1-2 |  | PR 6 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 17:17 UTC | 11 | 0 |  | 13663860 | 182572 | 0.2066 | DeepSeek API | 0.4133 | verdict FAIL (exit code 1) |
 | 36-lessons-electrical-1-2 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-21 18:05 UTC | ~60 | 37 |  | ~8000000 | ~140000 |  | Duet credit | ~34.80 | APPROVED |
+| 37-lessons-electrical-3-4 |  | PR 18 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-22 15:56 UTC | 0 | 0 |  | 0 | 0 |  | DeepSeek API | 0.0000 | verdict none (exit code 1) |
 | 38-lessons-agriculture-1 |  | 2026-12-21-38-lessons-agriculture-1-1 | Gemini agent (lessons) | Gemini (Google Antigravity) | 2026-12-21 14:12 UTC | 22 | n/a |  |  |  |  | Google AI plan (Antigravity) |  | lessons written 46; quota not visible (read Antigravity Settings > Models) |
 | 38-lessons-agriculture-1 |  | PR 7 | lesson tester (agent PR) | deepseek/deepseek-flash | 2026-12-21 17:17 UTC | 12 | 0 |  | 15106855 | 216899 | 0.2410 | DeepSeek API | 0.4820 | verdict FAIL (exit code 1) |
 | 38-lessons-agriculture-1 | 1 |  | Opus reviewer | claude-opus-5-5 | 2026-12-21 18:05 UTC | ~110 |  |  | ~4500000 | ~150000 |  | Duet credit | ~21.00 | APPROVED |
@@ -534,11 +553,13 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | _orchestration | 0 |  | orchestrator | claude-opus-5-6 | 2026-12-22 08:05 UTC | ~25 |  |  | ~2090000 | ~10500 |  | Claude plan (Project Sanad thread) | ~4.92 | 26 merged, 27 brief checked and started; share of a measured total for the three reviews and this thread, 08:05-11:30 UTC: 13.69M in, 9.92M cached, 152,521 out, USD 25.88 at API prices; the split is an estimate |
 | _project-chat | 0 |  | project chat | claude-opus-5-6 | 2026-12-22 12:30 UTC (logged) |  |  |  | 13191077 | 32605 |  | Claude plan | 7.89 | 22 Dec 03:08 to 08:06 UTC, whole conversation (measured; conversation: project chat, from 22 Dec 03:08 UTC) |
 | _project-chat | 0 |  | project chat | claude-opus-5-6 | 2026-12-22 12:30 UTC (logged) |  |  |  | 3506606 | 10469 |  | Claude plan | 2.08 | 22 Dec 11:32 to 12:24 UTC (measured; conversation: project chat, from 22 Dec 11:32 UTC) |
-| _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 12:14 UTC (logged) | ~6 |  |  | ~650000 | ~11000 |  | Claude plan (Project Sanad thread) | ~1.05 | emergency check (gas smell with hidden characters): already fixed by 26, verified; notes corrected |
 | _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 12:48 UTC (logged) |  |  |  | 3378708 | 35039 |  | Claude plan | 3.19 | one fresh conversation per task, short handoff note, cost log split by activity, fewer wake-ups (measured; conversation: Cut Claude usage per Sanad task) |
 | _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 12:56 UTC (logged) |  |  |  | 2721874 | 18148 |  | Claude plan | 1.34 | small reads: short CLAUDE.md, reading lists for tasks and reviews, quiet logs (measured; conversation: Cut Claude usage per Sanad task) |
 | _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 12:57 UTC (logged) | ~8 |  |  | ~2300000 | ~14000 |  | Claude plan | ~1.13 | log of small updates (UPDATES.md); estimate (steps x conversation size), not in the meter |
 | _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 13:59 UTC (logged) |  |  |  | 5733010 | 67633 |  | Claude plan | 4.58 | scripts that merge approved work, combine lesson clashes and start the next app task; last turn not included (measured; conversation: Automate Sanad merges and task starts) |
+| _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 14:02 UTC (logged) |  |  |  | 5506661 | 69322 |  | Claude plan | 4.80 | emergency check sees words joined by a hidden character (pull request 13): built, two independent reviews, merged; replaces the estimate logged at 12:14 UTC; last turn not included (measured; conversation: Fix missed gas smell emergencies) |
+| _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 16:10 UTC (logged) | ~10 |  |  | ~1000000 | ~25000 |  | Claude plan | ~1.48 | time limit of a run raised from 90 to 150 minutes; estimate (steps x conversation size), not in the meter |
+| _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-23 14:09 UTC (logged) |  |  |  | 13000026 | 38877 |  | Claude plan | 8.99 | removed the owner's email address from the public history, check that keeps it out, lesson sets 35 and 37 moved to the cleaned history; last turn not included (measured; conversation: Automate Sanad merges and task starts) |
 | canada-911-note | 1 |  | Opus helper (Canada note, checks, merge) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~45 |  |  | ~1500000 | ~25000 |  | Duet credit | ~6.50 | Canada 9-1-1 note merged; Jordan 199 held (no source that opens from GitHub) |
 | canada-911-note | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~1 |  |  | ~150000 | ~3000 |  | Duet credit | ~0.66 | approved, 2 wording fixes |
 | codespaces-setup | 1 |  | Opus helper (setup, tests, merge) | claude-opus-5-5 | 2026-12-18 16:50 UTC (logged) | ~40 |  |  | ~2500000 | ~30000 |  | Duet credit | ~10.60 | Codespaces auto setup merged; real dev container ready in ~70 s; full checks incl. all browser tests passed |

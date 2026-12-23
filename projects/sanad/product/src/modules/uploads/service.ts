@@ -22,6 +22,7 @@ import {
 } from '@/db/schema';
 import { getEnv } from '@/lib/env';
 import { AppError, isAppError, type ErrorCode } from '@/lib/errors';
+import { assertWithinTotal, checkStorageRoom } from '@/modules/plans/service';
 import type { AiPart } from '@/server/ai';
 import type { SessionUser } from '@/server/auth';
 import { logEvent } from '@/server/log';
@@ -115,6 +116,8 @@ export async function canReadUpload(
 export type UploadServiceOptions = {
   db?: Db;
   storage?: Storage;
+  /** Pictures made by the app are counted in storage use but never refused. */
+  skipStorageLimit?: boolean;
 };
 
 export type CreateUploadInput = {
@@ -496,6 +499,11 @@ export async function createUpload(
     throw new AppError('bad_request', 400, { detail: 'missing_file' });
   }
 
+  const storage = opts.storage ?? getStorage();
+  const db = opts.db ?? (await getDb());
+  if (!opts.skipStorageLimit) {
+    await checkStorageRoom(db, input.userId, input.data.byteLength, { storage });
+  }
   const sniffed = sniffFileTypeOrThrow(input.data, { intent: input.intent });
 
   if (sniffed.format === 'heic') {
@@ -558,9 +566,6 @@ export async function createUpload(
     : null;
   const sha256 = crypto.createHash('sha256').update(finalData).digest('hex');
 
-  const storage = opts.storage ?? getStorage();
-  const db = opts.db ?? (await getDb());
-
   const writtenKeys: string[] = [];
   try {
     await storage.put(storageKey, finalData, finalMime);
@@ -572,26 +577,35 @@ export async function createUpload(
     }
 
     const now = new Date();
-    const [inserted] = await db
-      .insert(uploads)
-      .values({
-        id: uploadId,
-        userId: input.userId,
-        kind: sniffed.kind,
-        mime: finalMime,
-        size: finalData.byteLength,
-        storageKey,
-        thumbKey,
-        originalName,
-        width,
-        height,
-        durationS,
-        pages,
-        sha256,
-        createdAt: now,
-        updatedAt: now,
-      })
-      .returning();
+    const inserted = await db.transaction(async (tx) => {
+      const txDb = tx as unknown as Db;
+      if (!opts.skipStorageLimit) {
+        await assertWithinTotal(txDb, input.userId, 'storage', finalData.byteLength, {
+          storage,
+        });
+      }
+      const [row] = await txDb
+        .insert(uploads)
+        .values({
+          id: uploadId,
+          userId: input.userId,
+          kind: sniffed.kind,
+          mime: finalMime,
+          size: finalData.byteLength,
+          storageKey,
+          thumbKey,
+          originalName,
+          width,
+          height,
+          durationS,
+          pages,
+          sha256,
+          createdAt: now,
+          updatedAt: now,
+        })
+        .returning();
+      return row;
+    });
 
     if (!inserted) {
       throw new AppError('internal', 500);
@@ -609,7 +623,11 @@ export async function createUpload(
     return toUploadDto(inserted);
   } catch (error) {
     for (const key of writtenKeys) {
-      await storage.delete(key).catch(() => {});
+      await storage.delete(key).catch((deleteError) => {
+        logEvent('warn', 'upload.cleanup_failed', {
+          reason: deleteError instanceof Error ? deleteError.name : 'unknown',
+        });
+      });
     }
     throw error;
   }
@@ -633,7 +651,7 @@ export async function saveGeneratedImage(
       data,
       originalName: name,
     },
-    opts,
+    { ...opts, skipStorageLimit: true },
   );
 }
 

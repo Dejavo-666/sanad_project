@@ -111,6 +111,13 @@ ok "merge: a stopped set is passed over, the next one goes on" 'job1 && [ "$(o t
 ok "merge: it is tried again when asked" 'job1 41-wood && [ "$(o task)" = 41-wood ]'
 ok "merge: a checks job without a result merges nothing" 'job3 success FAILED; [ "$(git --git-dir="$D/o.git" rev-parse main)" = "$before" ]'
 clear_gh; job1 41-wood
+# A pull request whose commits were made again on the cleaned history.
+git checkout -q --detach "$wtip"; h2="$(git commit-tree "$w^{tree}" -p "$start" -m "agent again")"
+pulls "9,41-wood,$h2,sanad-agents" "10,43-metal,$m,sanad-agents"; cp "$GH_STATE/st-$w.json" "$GH_STATE/st-$h2.json"
+ok "rewritten: without the list on main the other commit is refused" '! send 41-wood && grep -q "a commit that the review did not include" "$D/log"'
+git clone -q "$D/o.git" "$D/rw" 2>/dev/null; ( cd "$D/rw" && echo "$h2 $w" > $L/REWRITTEN-HEADS && git add -A && git commit -qm list && git push -q origin HEAD:main )
+ok "rewritten: with the list it is taken" 'send 41-wood'
+pulls "9,41-wood,$w,sanad-agents" "10,43-metal,$m,sanad-agents"; job1 41-wood
 ok "merge: passed checks merge it, with its records" 'job3 success PASSED && gh_main $L/tasks/41-wood/state | grep -q "STATUS=\"approved\"" && gh_main $A/lessons/wood/one.en.json && gh_main $L/tasks/41-wood/round-1/MERGE-CHECK.md && gh_main $L/MISTAKES-TO-AVOID.md | grep -q "never do 41-wood again" && git --git-dir="$D/o.git" merge-base --is-ancestor "$w" main'
 ok "merge: a merge posts nothing; the status page has it with its time" '[ -z "$(posts)" ] && gh_main $L/STATUS.md | grep -qE "^- \*\*Approved and merged last\*\* \(UTC\): 41-wood \(20[0-9-]+ [0-9:]+\)"'
 ok "clash: the second set keeps both rows and both practicals" 'job1 && [ "$(o task)" = 43-metal ] && job3 success PASSED && [ "$(gh_main $L/AGENT-RUNS.md | tail -n 3 | tr "\n" " ")" = "| d0 | old | | d1 | 41-wood | | d1 | 43-metal | " ] && [ "$(gh_main $A/practicals.json | jq -r ".practicals[].id" | tr "\n" " ")" = "a b wood-1 metal-1 " ]'

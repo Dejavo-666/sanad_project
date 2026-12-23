@@ -7,6 +7,11 @@ import { Button, Notice } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { useRouter } from '@/i18n/navigation';
 import { useJob } from '@/lib/use-job';
+import {
+  LimitNotice,
+  readLimitError,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
 import type { VisualView } from '../types';
 import { VisualCard } from './VisualCard';
 
@@ -43,6 +48,7 @@ export function VisualsPanel({
   const [jobId, setJobId] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
   const handledJobRef = useRef<string | null>(null);
   const autoRequestedRef = useRef(false);
   const job = useJob<VisualJobResult>(jobId);
@@ -80,6 +86,7 @@ export function VisualsPanel({
       return;
     }
     setError(null);
+    setLimitError(null);
     setStarting(true);
     try {
       const response = await fetch(
@@ -93,6 +100,12 @@ export function VisualsPanel({
           body: JSON.stringify(body),
         },
       );
+      const limit = response.ok ? null : await readLimitError(response);
+      if (limit) {
+        setLimitError(limit);
+        setStarting(false);
+        return;
+      }
       let payload: {
         jobId?: string;
         error?: { code?: string; message?: string };
@@ -201,6 +214,8 @@ export function VisualsPanel({
             : t('aiUnavailable')}
         </Notice>
       ) : null}
+
+      {limitError ? <LimitNotice {...limitError} /> : null}
 
       {error ? (
         <Notice tone="danger" live>

@@ -34,6 +34,7 @@ import {
   ARABIC_FONT_COOKIE,
   parseArabicFont,
 } from '@/modules/preferences/fonts';
+import { getDefaultArabicFont } from '@/modules/settings/service';
 
 type LocaleLayoutProps = {
   children: React.ReactNode;
@@ -74,8 +75,10 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const dir = getLocaleDirection(locale);
   const cookieStore = await cookies();
+  const defaultArabicFont = await getDefaultArabicFont();
   const arabicFont = parseArabicFont(
     cookieStore.get(ARABIC_FONT_COOKIE)?.value,
+    defaultArabicFont,
   );
 
   return (

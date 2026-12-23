@@ -423,9 +423,12 @@ test('with scripted AI: complete all five example journeys, live help and repair
 }) => {
   test.setTimeout(600_000);
 
-  await signUp(page, { locale: 'en' });
   for (let index = 0; index < ENGLISH_SCENARIOS.length; index += 1) {
     const scenario = ENGLISH_SCENARIOS[index]!;
+    if (index > 0) {
+      await page.context().clearCookies();
+    }
+    await signUp(page, { locale: 'en' });
     await runJourney(page, scenario, index === 0);
   }
 

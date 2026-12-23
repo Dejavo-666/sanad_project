@@ -61,6 +61,12 @@ import {
   type MissingPicturesResult,
 } from './types';
 
+export { createLessonForStudio } from './studio';
+export type {
+  CreateLessonForStudioInput,
+  CreateLessonForStudioResult,
+} from './studio';
+
 const LOCALES: readonly LessonEditorLocale[] = ['en', 'ar'];
 
 const dangerSchema = z

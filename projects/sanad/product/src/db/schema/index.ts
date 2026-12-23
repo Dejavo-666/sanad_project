@@ -141,6 +141,24 @@ export type {
   ModerationSource,
 } from './moderation';
 
+export {
+  appSettings,
+  fixLibraryVersions,
+  organizationInvites,
+  organizationMembers,
+  organizations,
+  studioPieces,
+  studioVersions,
+  usageCharges,
+} from './studio';
+export type {
+  StudioContent,
+  StudioPiece,
+  StudioPieceKind,
+  StudioPieceStatus,
+  StudioTrust,
+} from './studio';
+
 export type {
   ExperienceLevel,
   LocaleCode,

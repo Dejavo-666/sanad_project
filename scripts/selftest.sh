@@ -92,6 +92,22 @@ loopnext() { ( cd "$lp/wt" && mkdir -p .handoff && echo "# prompt" > .handoff/PR
 ok "loop: a failed 1st attempt gets a 2nd" '[ "$(loopnext 1 "ESCALATE_AFTER=2\n")" = continued ]'
 ok "loop: a failed 2nd attempt goes to the review" '[ "$(loopnext 2 "ESCALATE_AFTER=2\n")" = final ]'
 ok "loop: with ESCALATE the 3rd try is the stronger model" '[ "$(loopnext 2 "ESCALATE_AFTER=2\nESCALATE=opencode-go/grok-4.7\n")" = continued ] && git --git-dir="$lp/o.git" show cloud/demo/09-i/r1-a3/start:.handoff/job.env | grep -qx MODEL=opencode-go/grok-4.7'
+# A run cut by the time limit is restarted at most twice (3 runs of 150 minutes); one that stopped otherwise, 3 times.
+echo false > "$lp/in/worker/FINISHED"; echo 124 > "$lp/in/worker/EXIT"
+ok "loop: a run cut by the time limit is restarted a 2nd time" '[ "$(loopnext 1 "RESTARTS=1\n")" = continued ]'
+ok "loop: after 2 restarts a run cut by the time limit ends the build" '[ "$(loopnext 1 "RESTARTS=2\n")" = final ]'
+echo 1 > "$lp/in/worker/EXIT"
+ok "loop: a run that stopped for another reason keeps its 3rd restart" '[ "$(loopnext 1 "RESTARTS=2\n")" = continued ] && [ "$(loopnext 1 "RESTARTS=3\n")" = final ]'
+echo true > "$lp/in/worker/FINISHED"; rm -f "$lp/in/worker/EXIT"
+# A run that writes no new step for WORKER_SILENCE minutes is stopped; one that works, and any run off GitHub, is not.
+hg="$T/.wt/hung"; mkdir -p "$hg/root/scripts/workers" "$hg/bin" "$hg/wt/.handoff"; cp scripts/workers/opencode*.json "$hg/root/scripts/workers/"
+echo 'WORKER_SILENCE="30"   # note' > "$hg/root/workflow.conf"; echo "# prompt" > "$hg/wt/.handoff/PROMPT.md"
+printf '#!/bin/bash\necho "{}"; [ -z "${OLD:-}" ] || touch -d "2 hours ago" "$WF_ROOT"/.wt/logs/*.jsonl; sleep "$NAP"; exit "${CODE:-0}"\n' > "$hg/bin/opencode"; chmod +x "$hg/bin/opencode"
+hung() { ( cd "$hg/wt" && rm -rf "$hg/root/.wt" && env "$@" PATH="$hg/bin:$PATH" WF_ROOT="$hg/root" WF_SILENCE_CHECK=1 bash "$SRC/scripts/workers/opencode.sh" ) > "$hg/log" 2>&1; }
+ok "hung run: stopped on GitHub, and the log says why" 's=$SECONDS; hung GITHUB_ACTIONS=true OLD=1 NAP=30; c=$?; [ $c -ne 0 ] && [ $c -ne 124 ] && [ $((SECONDS - s)) -lt 20 ] && grep -q "no new step for 30 minutes" "$hg/log"'
+ok "hung run: a working run keeps going, with its own exit code" 'hung GITHUB_ACTIONS=true NAP=3 CODE=7; [ $? -eq 7 ] && ! grep -q "Stopped" "$hg/log"'
+ok "hung run: nothing is stopped off GitHub" 'hung GITHUB_ACTIONS= OLD=1 NAP=3'
+ok "time limit: still exit code 124" 'hung GITHUB_ACTIONS=true NAP=30 WORKER_TIMEOUT=2s; [ $? -eq 124 ] && grep -q "took longer than 2s" "$hg/log"'
 ok "loop: older rounds keep 3 attempts" '[ "$(loopnext 2 "")" = continued ]'
 # The owner's rule of 20 December 2026: one build; if it fails, the senior tester fixes the code (PHASE=testerfix,
 # branch rN-a2t, no worker run), then the review whatever the result. No fresh tester pass any more.
@@ -146,8 +162,13 @@ ok "report-only lesson: no self-fix wording (lessons keep their own flow)" 'out=
 rv="$T/.wt/rv"; git clone -q --branch cloud/demo/11-k/r1/records "$T/.wt/remote.git" "$rv" 2>/dev/null
 ( cd "$rv" && printf 'ok\n\nVERDICT: APPROVED\n' > projects/demo/tasks/11-k/round-1/REVIEW.md && git add -A && git commit -qm review && git push -q origin HEAD:refs/heads/cloud/demo/11-k/r1/review ) >/dev/null 2>&1
 run="$T/.wt/run"; git clone -q --branch main "$T/.wt/remote.git" "$run" 2>/dev/null
+# Costs pushed its cost pages in the meantime: a clash in generated pages only must not keep the round's records from main.
+cc="$T/.wt/cc"; git clone -q --branch main "$T/.wt/remote.git" "$cc" 2>/dev/null
+( cd "$cc" && echo "from Costs" > projects/demo/COSTS.csv && git add -A && git commit -qm costs && git push -q origin HEAD:main ) >/dev/null 2>&1
+( cd "$run" && echo "from Records" > projects/demo/COSTS.csv && git add -A && git commit -qm records ) >/dev/null 2>&1
 ( cd "$run" && GITHUB_ACTIONS=true bash scripts/wf.sh gh-records demo ) > "$T/ghr.log" 2>&1
 ok "records on GitHub: the review is received and approved there, and main is pushed" 'git --git-dir="$T/.wt/remote.git" show main:projects/demo/tasks/11-k/state | grep -q "STATUS=\"approved\"" && git --git-dir="$T/.wt/remote.git" show main:projects/demo/tasks/11-k/round-1/REVIEW.md | grep -q APPROVED' 
+ok "records on GitHub: a clash in the cost pages does not keep records from main" '! grep -q "changed the same records" "$T/ghr.log" && [ -n "$(git --git-dir="$T/.wt/remote.git" log --format=%H --grep="^records$" main)" ]'
 ok "records on GitHub: upload notes are kept in git, and gone once collected" '! git --git-dir="$T/.wt/remote.git" show main:projects/demo/tasks/11-k/github.env && [ -n "$(git --git-dir="$T/.wt/remote.git" log --format=%H main -- projects/demo/tasks/11-k/github.env)" ]'
 ok "lesson tester rules exist" 'grep -q "You change nothing" templates/LESSON-TESTER-RULES.md'
 ok "only the lesson tester may use the web" 'grep -q "\"webfetch\": \"deny\"" scripts/workers/opencode.json && grep -q "\"webfetch\": \"deny\"" scripts/workers/opencode-checks.json && grep -q "\"webfetch\": \"allow\"" scripts/workers/opencode-research.json && grep -q "\"bash\": {" scripts/workers/opencode-research.json && [ "$(diff scripts/workers/opencode.json scripts/workers/opencode-research.json | grep "^[<>]" | grep -cv -e webfetch -e websearch)" = 0 ]'
@@ -377,6 +398,7 @@ ok "OLD-LOOP: the task keeps 2 worker attempts and no tester fix" 'grep -qx ESCA
 ok "change log: scripts/change-log-check.test.sh passes" 'bash scripts/change-log-check.test.sh > "$T/clc.out" 2>&1 || { cat "$T/clc.out" >&2; false; }'
 # The agent's pictures lane (task 64 Part B): the converter, slot hashes like pictures.ts, the opener, the quick check.
 # The Agent PR opener keeps watching a branch that is still being written (GitHub skips many timed runs).
+ok "several builders on one task: scripts/split-build.test.sh passes" 'bash "$SRC/scripts/split-build.test.sh" > "$T/spl.out" 2>&1 || { grep -A5 "^FAIL" "$T/spl.out" >&2; false; }'
 ok "agent PR opener: scripts/agent-pr-opener.test.sh passes" 'bash scripts/agent-pr-opener.test.sh > "$T/apo.out" 2>&1 || { cat "$T/apo.out" >&2; false; }'
 ok "pictures lane: scripts/agent-pictures.test.sh passes" 'SANAD_PRODUCT_DIR="$SRC/projects/sanad/product" bash scripts/agent-pictures.test.sh > "$T/apt.out" 2>&1 || { cat "$T/apt.out" >&2; false; }'
 no "pictures lane: no task may be named pictures-..." '$W task demo pictures-20261221-1'
@@ -445,6 +467,19 @@ ok "updates log: a note is listed with what, why and link; app code and scripted
 ( cd "$U" && sed -i "s/It was out of date/Corrected by hand/" projects/p/UPDATES.md && uc "Agent Workflow" "log" && echo x > projects/p/CLAUDE-RUNS.csv && uc sanad-bot "[p] cost log: one row" && upd && upd ) > "$T/u2" 2>&1
 ok "updates log: newest first, nothing twice, earlier entries untouched" 'grep "^- " "$U/projects/p/UPDATES.md" | sed -n 1p | grep -q "(Cost log): Cost log: one row\." && grep -q "Corrected by hand" "$U/projects/p/UPDATES.md" && [ "$(grep -c "^- " "$U/projects/p/UPDATES.md")" = 2 ]'
 ok "merge by script: approvals, forged approvals, clashes and the next task's start" 'bash "$SRC/scripts/merge-gate.test.sh" > "$T/mg.out" 2>&1 || { grep -A6 "^FAIL" "$T/mg.out" >&2; false; }'
+# No personal email address reaches the public repository (22 December 2026).
+em="$T/.wt/emails"; git init -q --bare "$em.git"; git clone -q "$em.git" "$em" 2>/dev/null
+mkdir -p "$em/scripts" "$em/.githooks"; cp "$SRC/scripts/check-emails.sh" "$em/scripts/"; cp "$SRC/.githooks/pre-push" "$em/.githooks/"
+emc() { git -C "$em" -c core.hooksPath=/dev/null commit -q --allow-empty -m "$1"; }
+git -C "$em" config core.hooksPath .githooks
+ok "emails: a push of noreply commits goes through" 'git -C "$em" add -A && emc "ok" && git -C "$em" push -q origin HEAD:refs/heads/main && git -C "$em" fetch -q'
+( export GIT_AUTHOR_EMAIL=someone@example.com; emc "merge" )
+ok "emails: a personal address is refused, on any branch, without printing it" '! git -C "$em" push origin HEAD:refs/heads/other > "$T/em.out" 2>&1 && grep -q "author address is not a noreply" "$T/em.out" && ! grep -q someone "$T/em.out" && ! git --git-dir="$em.git" rev-parse -q --verify refs/heads/other'
+git -C "$em" reset -q --hard HEAD^; emc "$(printf "x\n\nCo-Authored-By: A <someone@example.com>")"
+emc "a clean one on top"; git -C "$em" update-ref refs/remotes/origin/old HEAD^
+no "emails: an old copy that still holds the address further back is refused too" 'git -C "$em" push -q origin HEAD:refs/heads/main'
+git -C "$em" reset -q --hard HEAD^
+no "emails: also in a Co-Authored-By line" 'git -C "$em" push -q origin HEAD:refs/heads/main'
 # Every bash step of every workflow parses (a stray quote once stopped a step halfway on GitHub, 20 December 2026).
 ok "workflows: every bash step has valid shell syntax" 'python3 -I scripts/check-workflow-scripts.py . > "$T/wfs.out" 2>&1 || { cat "$T/wfs.out" >&2; false; }'
 

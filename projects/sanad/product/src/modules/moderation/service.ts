@@ -93,3 +93,9 @@ export {
   isVerifiedHashValid,
 } from './verify-hash';
 export type { VerifiablePostFields } from './verify-hash';
+export {
+  setSharingSuspendedUntil,
+  pauseUserSharing,
+  resumeUserSharing,
+  SHARING_PAUSE_DAYS,
+} from './sharing';

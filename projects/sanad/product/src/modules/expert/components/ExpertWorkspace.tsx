@@ -27,7 +27,13 @@ import type {
   UserConversationMessageView,
 } from '../types';
 import { Composer, type ComposerSendPayload } from './Composer';
+import {
+  LimitNotice,
+  readLimitError,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
 import { ConversationList } from './ConversationList';
+import { ExpertEmergency, useExpertEmergency } from './ExpertEmergency';
 import { MessageList } from './MessageList';
 
 export type ExpertWorkspaceProps = {
@@ -36,6 +42,8 @@ export type ExpertWorkspaceProps = {
   initialConversations: readonly ConversationListItemView[];
   initialConversation: ConversationDetailView | null;
   initialText?: string;
+  country?: string | null;
+  initialEmergency?: boolean;
 };
 
 const KNOWN_STAGES = new Set([
@@ -52,10 +60,13 @@ export function ExpertWorkspace({
   initialConversations,
   initialConversation,
   initialText = '',
+  country = null,
+  initialEmergency = false,
 }: ExpertWorkspaceProps) {
   const t = useTranslations('expert');
   const router = useRouter();
   const { toast } = useToast();
+  const { shown: emergencyShown, readEmergency } = useExpertEmergency(initialEmergency);
 
   const [deletedIds, setDeletedIds] = useState<Set<string>>(() => new Set());
   const visibleConversations = initialConversations.filter(
@@ -93,6 +104,7 @@ export function ExpertWorkspace({
 
   const [sending, setSending] = useState(false);
   const [retrying, setRetrying] = useState(false);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
   const [makingProject, setMakingProject] = useState(false);
   const [draftText, setDraftText] = useState(initialText);
   const [measurementPrompt, setMeasurementPrompt] =
@@ -208,6 +220,7 @@ export function ExpertWorkspace({
 
     setSending(true);
     setFailedState(null);
+    setLimitError(null);
 
     try {
       let targetConversationId = conversationId;
@@ -258,7 +271,14 @@ export function ExpertWorkspace({
         },
       );
 
+      await readEmergency(sendResponse);
       if (!sendResponse.ok) {
+        const limit = await readLimitError(sendResponse);
+        if (limit) {
+          setLimitError(limit);
+          setSending(false);
+          return false;
+        }
         toast({
           tone: 'danger',
           title: await readErrorMessage(sendResponse, t('composer.sendError')),
@@ -300,6 +320,7 @@ export function ExpertWorkspace({
     }
 
     setRetrying(true);
+    setLimitError(null);
     try {
       const response = await fetch(`/api/conversations/${conversationId}/retry`, {
         method: 'POST',
@@ -310,7 +331,14 @@ export function ExpertWorkspace({
         body: JSON.stringify({ messageId: failedState.messageId }),
       });
 
+      await readEmergency(response);
       if (!response.ok) {
+        const limit = await readLimitError(response);
+        if (limit) {
+          setLimitError(limit);
+          setRetrying(false);
+          return;
+        }
         toast({
           tone: 'danger',
           title: await readErrorMessage(response, t('failed.fallback')),
@@ -548,6 +576,12 @@ export function ExpertWorkspace({
               detail={t('waiting.detail')}
             />
           </div>
+        ) : null}
+
+        <ExpertEmergency shown={emergencyShown} country={country} locale={locale} />
+
+        {limitError ? (
+          <LimitNotice {...limitError} showTextKept />
         ) : null}
 
         {failedState && !isWaiting ? (

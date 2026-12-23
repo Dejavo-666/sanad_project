@@ -13,8 +13,10 @@
 #       (the owner's rule, 20 December 2026): failed checks or tester tests after the one build go to the senior tester's
 #       fix step, then to the review whatever its result. Older rounds: up to ESCALATE_AFTER worker attempts (2 from
 #       18 Dec 2026; 3 before), plus one by the stronger model only if the round has ESCALATE. A worker that stopped or
-#       never reported is restarted up to 3 times. Prints "continued" after pushing and dispatching the next start, or
+#       never reported is restarted up to 3 times (twice when it ran into the time limit). Prints "continued" after pushing and dispatching the next start, or
 #       "final" when the result should be published.
+#       A builder's part of a split task (PART in job.env, scripts/split-build.sh): restarts as above; when it is done or
+#       stopped for good, "continued" while another builder works or the joining builder starts, "stopped" when the round failed.
 #   github-round.sh job <worker copy> <name>
 #       prints one value from the round's job.env (P, T, ROUND, PRODUCT, MODEL, VARIANT, TIMEOUT, TESTER, TESTER_DIR, CHECKS, TESTER_CHECKS).
 set -uo pipefail
@@ -27,8 +29,8 @@ job_value() { # worker copy, name
     ROUND) [[ "$v" =~ ^[0-9]+$ ]] ;;
     PRODUCT) [[ "$v" =~ ^projects/[a-z0-9][a-z0-9-]{0,40}/product$ ]] ;;
     TESTER_DIR) [[ "$v" =~ ^[A-Za-z0-9._/-]*$ && "$v" != *..* && "$v" != /* ]] ;;
-    ATTEMPT|RESTARTS|GATE_RESTARTS) [[ "$v" =~ ^[0-9]*$ ]] ;;
-    BASE) [[ "$v" =~ ^[0-9a-f]*$ ]] ;;
+    ATTEMPT|RESTARTS|GATE_RESTARTS|PART|PARTS) [[ "$v" =~ ^[0-9]*$ ]] ;;
+    BASE|GUARD_BASE) [[ "$v" =~ ^[0-9a-f]*$ ]] ;;
     *) [[ "$v" =~ ^[A-Za-z0-9._/:-]*$ ]] ;;
   esac || die "Bad $2 in job.env: '$v'"
   printf '%s\n' "$v"
@@ -61,6 +63,11 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
   if [ "$TMODE" != report ] && [ "$(job_value "$wt" PHASE 2>/dev/null)" = testerfix ]; then
     TFIX=1; FIXMODE=""; locked="$(git ls-tree -r --name-only "$work" -- "$TDIR")"
     [ ! -s .handoff/LAST-FINDINGS.md ] || cp .handoff/LAST-FINDINGS.md "$out/FINDINGS-BEFORE-FIX.md"
+  fi
+  # A split task (scripts/split-build.sh): the round's changes start at its base, before the builders' parts.
+  local since="$before" split=""
+  if [ "$(job_value "$wt" JOIN 2>/dev/null)" = yes ]; then
+    split=1; since="$(job_value "$wt" GUARD_BASE)"; git cat-file -e "$since^{commit}" 2>/dev/null || since="$before"
   fi
   # Whatever happens below, the checks still run on the worker's own commit.
   echo "$work" > "$out/WORK"; [ ! -f "$win/work.bundle" ] || cp "$win/work.bundle" "$out/work.bundle"
@@ -127,6 +134,11 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
     echo "Save your report at exactly: $wt/.handoff/FINDINGS.md"
     [ "$TMODE" != report ] || echo "Save your draft edits at exactly: $wt/.handoff/SUGGESTED-CHANGES.md"
     echo "Task: $P/$T, round $ROUND."
+    if [ -n "$split" ]; then
+      echo; echo "---"; echo "# THIS TASK WAS BUILT IN PARTS: YOU TEST THE WHOLE TASK"
+      echo "Several builders each did a part and a joining builder put them together. The files listed below are those of all of them. Each builder's report is in .handoff/ (PART-1-REPORT.md and so on). The worker's prompt at the end of this file is the joining builder's; the limits it names are not yours."
+      echo; cat .handoff/PART-TESTER.md 2>/dev/null
+    fi
     echo "Any later line that asks for REPORT.md, LOGBOOK.md or MISTAKES-CHECK.md is not for you: write FINDINGS.md instead."
     [ -z "$TFIX" ] || echo "The full output of the build's checks and your earlier findings: $wt/.handoff/LAST-CHECKS.md and $wt/.handoff/LAST-FINDINGS.md."
     if [ "$TMODE" = report ]; then
@@ -143,7 +155,7 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
       echo; echo "---"; echo "# MISTAKES EARLIER TASKS MADE (test for each one that fits this task)"; echo; sed '1,/^$/d' "projects/$P/MISTAKES-TO-AVOID.md"
     fi
     echo; echo "---"; echo "# FILES THE WORKER CHANGED IN THIS $([ -n "$FIXMODE" ] && echo "FIX ATTEMPT (read only these)" || echo ROUND)"
-    if [ -s .handoff/CHANGED.txt ]; then cat .handoff/CHANGED.txt; else git diff --name-only "$before" "$work" -- "$PRODUCT"; fi
+    if [ -s .handoff/CHANGED.txt ]; then cat .handoff/CHANGED.txt; else git diff --name-only "$since" "$work" -- "$PRODUCT"; fi
     echo; echo "---"; echo "# THE WORKER'S REPORT"
     cat "$win/REPORT.md" 2>/dev/null
     echo; echo "---"; echo "# WHAT THE WORKER WAS ASKED TO DO (its brief, earlier reviews and the plan)"
@@ -151,6 +163,7 @@ run_tester() { # tools folder, worker copy, worker output folder, output folder
     cat .handoff/PROMPT.md
   } > "$out/TESTER-PROMPT.md"
   local keep; keep="$(mktemp -d)"; for f in LAST-CHECKS.md LAST-FINDINGS.md; do [ -z "$TFIX" ] || [ ! -f ".handoff/$f" ] || cp ".handoff/$f" "$keep/"; done
+  [ -z "$split" ] || cp .handoff/PART-*-REPORT.md "$keep/" 2>/dev/null
   rm -rf .handoff; mkdir -p .handoff; cp "$out/TESTER-PROMPT.md" .handoff/PROMPT.md; cp "$keep"/* .handoff/ 2>/dev/null; rm -rf "$keep"
   export GIT_AUTHOR_NAME="Agent Workflow" GIT_AUTHOR_EMAIL="agent-workflow@localhost"
   export GIT_COMMITTER_NAME="Agent Workflow" GIT_COMMITTER_EMAIL="agent-workflow@localhost"
@@ -320,6 +333,7 @@ run_next() { # worker copy, artifacts folder
   [ "$(job_value "$wt" WORKER 2>/dev/null)" != done ] || { echo final; return; }
   p="$(job_value "$wt" P)" && t="$(job_value "$wt" T)" && round="$(job_value "$wt" ROUND)" || { echo final; return; }
   att="$(job_value "$wt" ATTEMPT)"; att="${att:-1}"; rs="$(job_value "$wt" RESTARTS)"; rs="${rs:-0}"
+  local part; part="$(job_value "$wt" PART 2>/dev/null)"
   local grs; grs="$(job_value "$wt" GATE_RESTARTS 2>/dev/null)"; grs="${grs:-0}"
   base="$(job_value "$wt" BASE)"; [ -n "$base" ] || base="$(git rev-parse HEAD~1)"
   # Which commit holds this attempt's work: the tester's (work plus its tests), else the worker's, else none.
@@ -334,11 +348,15 @@ run_next() { # worker copy, artifacts folder
       [ "$grs" -lt 2 ] || { echo final; return; }
       mode=restart; grs=$((grs + 1)); why="MISTAKES-CHECK.md did not pass the mistakes gate"
     else
-      [ "$rs" -lt 3 ] || { echo final; return; }
+      # A run stopped by the time limit (exit code 124) is restarted at most twice, so that with 150 minutes a run the
+      # whole build stays at 7.5 hours (22 December 2026); a run that stopped for another reason, 3 times.
+      local most=3; [ "$(tr -dc 0-9 < "$in/worker/EXIT" 2>/dev/null)" != 124 ] || most=2
+      [ "$rs" -lt "$most" ] || { echo final; return; }
       mode=restart; rs=$((rs + 1)); why="The run stopped or did not report back"
     fi
     parent="${work:-$(git rev-parse HEAD~1)}"
   else
+    [ -z "$part" ] || { echo final; return; }   # a finished part has no tester and no checks of its own
     local failed=""
     [ -f "$in/checks/PRECHECK.md" ] || failed=1
     grep -qs '^RESULT: FAILED' "$in/checks/PRECHECK.md" && failed=1
@@ -367,7 +385,7 @@ run_next() { # worker copy, artifacts folder
     mode=attempt; att=$((att + 1)); parent="$work"; why="The automatic checks or the tester's tests failed"
   fi
   git cat-file -e "$parent^{commit}" 2>/dev/null || { echo final; return; }
-  local tmp; tmp="$(mktemp -d)"
+  local tmp parts=(); tmp="$(mktemp -d)"
   # History of the attempts, for the final RUN.log.
   { git show HEAD:.handoff/HISTORY.md 2>/dev/null
     echo "## Round $round, attempt $([ "$mode" = restart ] && echo "$att" || echo $((att - 1))) (restarts before it: $([ "$mode" = restart ] && echo $((rs - 1)) || echo "$rs")): $why. Next: $mode."
@@ -446,14 +464,16 @@ run_next() { # worker copy, artifacts folder
     cp "$in/worker/MISTAKES-CHECK.md" "$tmp/" 2>/dev/null || git show HEAD:.handoff/MISTAKES-CHECK.md > "$tmp/MISTAKES-CHECK.md" 2>/dev/null || rm -f "$tmp/MISTAKES-CHECK.md"
     [ "$mode" = restart ] && [ -s "$in/worker/GATE.md" ] && for f in REPORT.md LOGBOOK.md; do cp "$in/worker/$f" "$tmp/" 2>/dev/null || true; done
   fi
-  for f in PROMPT.md job.env HISTORY.md FIX-NOTE.md LAST-CHECKS.md LAST-FINDINGS.md REPORT.md LOGBOOK.md CHANGED.txt MISTAKES-LIST.md MISTAKES-CHECK.md; do
+  # The role files and builders' reports of a split task go with every attempt.
+  while IFS= read -r f; do git show "HEAD:$f" > "$tmp/$(basename "$f")"; parts+=("$(basename "$f")"); done < <(git ls-tree --name-only HEAD .handoff/ | grep '/PART-')
+  for f in "${parts[@]}" PROMPT.md job.env HISTORY.md FIX-NOTE.md LAST-CHECKS.md LAST-FINDINGS.md REPORT.md LOGBOOK.md CHANGED.txt MISTAKES-LIST.md MISTAKES-CHECK.md; do
     [ -f "$tmp/$f" ] || continue
     blob="$(git hash-object -w "$tmp/$f")" && GIT_INDEX_FILE="$idx" git update-index --add --cacheinfo "100644,$blob,.handoff/$f"
   done
   tree="$(GIT_INDEX_FILE="$idx" git write-tree)" &&
     new="$(git -c user.name="Agent Workflow" -c user.email="agent-workflow@localhost" commit-tree "$tree" -p "$parent" -m "[$p/$t] round $round, attempt $att: start on GitHub ($mode)")" ||
     { echo final; return; }
-  branch="cloud/$p/$t/r$round-a$att$([ "$mode" != testerfix ] || echo t)/start"   # the tester's fix step: r1-a2t
+  branch="cloud/$p/$t/r$round${part:+-p$part}-a$att$([ "$mode" != testerfix ] || echo t)/start"   # the tester's fix step: r1-a2t
   git push -q --force origin "$new:refs/heads/$branch" >&2 || { echo final; return; }
   gh workflow run opencode-round.yml --ref "$branch" >&2 || { echo final; return; }
   echo "Started $branch ($mode)." >&2
@@ -464,7 +484,11 @@ case "${1:-}" in
   job) job_value "$2" "$3"; exit ;;
   worker) ;;
   tester) run_tester "${@:2}"; exit ;;
-  next) run_next "${@:2}"; exit ;;
+  next)
+    d="$(run_next "${@:2}")"
+    # A builder's part that is done, or stopped for good: keep its work and join the parts when all are done.
+    if [ "$d" = final ] && [ -n "$(job_value "$2" PART 2>/dev/null)" ]; then d="$(bash "$(dirname "${BASH_SOURCE[0]}")/split-build.sh" part-end "${@:2}")"; fi
+    [ -n "$d" ] && echo "$d"; exit ;;
   *) sed -n '2,17p' "$0"; exit 1 ;;
 esac
 
@@ -509,7 +533,8 @@ cfgname=opencode.json
 if [ "$CHECKS" = yes ]; then
   # In a fix attempt, a full wf-check also runs the browser tests (the owner's rule, 17 December 2026).
   att="$(job_value "$wt" ATTEMPT 2>/dev/null)"
-  if bash "$tools/scripts/worker-checks.sh" setup "$tools" "$wt" "$PRODUCT" "$ROUND" $([ "${att:-1}" -gt 1 ] && echo e2e) >> "$out/RUN.log" 2>&1; then cfgname=opencode-checks.json
+  # So they do for the joining builder of a split task: it writes the browser tests of the whole.
+  if bash "$tools/scripts/worker-checks.sh" setup "$tools" "$wt" "$PRODUCT" "$ROUND" $({ [ "${att:-1}" -gt 1 ] || [ "$(job_value "$wt" JOIN 2>/dev/null)" = yes ]; } && echo e2e) >> "$out/RUN.log" 2>&1; then cfgname=opencode-checks.json
   else
     echo "wf-check could not be set up, so the worker cannot run the checks this round." >> "$out/RUN.log"
     { echo; echo "---"; echo "# CHANGE: wf-check IS NOT AVAILABLE IN THIS RUN"
@@ -545,6 +570,10 @@ git diff --cached --quiet || git commit -q --author="opencode worker <opencode@a
 git rev-parse HEAD > "$out/WORK"
 # The checks run only on a finished round.
 if [ "$code" -eq 0 ] && [ -s "$out/REPORT.md" ] && [ -s "$out/LOGBOOK.md" ]; then echo true; else echo false; fi > "$out/FINISHED"
+# The joining builder must leave no marker of a clash between the parts.
+if [ "$(git show "$start_commit:.handoff/job.env" | sed -n 's/^JOIN=//p' | tr -d '\r')" = yes ] && left="$(git grep -lE '^(<<<<<<< |>>>>>>> )' HEAD -- "$PRODUCT" | cut -d: -f2-)" && [ -n "$left" ]; then
+  { echo "Clash markers are left in:"; echo "$left"; } >> "$out/RUN.log"; echo false > "$out/FINISHED"
+fi
 # The mistakes gate (the owner's rule, 18 December 2026): a round whose prompt listed the mistakes to avoid must answer
 # every item in MISTAKES-CHECK.md. Missing, skipped or vague answers fail the round here, before the tester and the
 # checks; the automatic loop restarts the worker with the gate's problems (run_next).

@@ -252,7 +252,7 @@ const videoBlockSchema = z
   })
   .strict();
 
-const rawBlockSchema = z.discriminatedUnion('type', [
+export const rawBlockSchema = z.discriminatedUnion('type', [
   textBlockSchema,
   stepsBlockSchema,
   orderBlockSchema,

@@ -7,6 +7,7 @@ import type { SessionUser } from '@/server/auth';
 import { apiRoute, resolveRequestLocale } from '@/server/http';
 import type { Storage } from '@/server/storage';
 import './jobs';
+import { messageTextIn, withEmergencyFlag } from './emergency';
 import {
   createConversation,
   deleteConversation,
@@ -138,16 +139,18 @@ export function createConversationMessagesPostRoute(
     },
     async ({ user, params, body, req }) => {
       const locale = resolveRequestLocale(req, user);
-      const result = await sendMessage(
-        user.id,
-        requireId(params),
-        {
-          text: body.text ?? '',
-          uploadIds: body.uploadIds ?? [],
-          stepKey: body.stepKey ?? null,
-          locale,
-        },
-        { db: deps.db, storage: deps.storage, ai: deps.ai },
+      const result = await withEmergencyFlag(body.text, () =>
+        sendMessage(
+          user.id,
+          requireId(params),
+          {
+            text: body.text ?? '',
+            uploadIds: body.uploadIds ?? [],
+            stepKey: body.stepKey ?? null,
+            locale,
+          },
+          { db: deps.db, storage: deps.storage, ai: deps.ai },
+        ),
       );
       return NextResponse.json(result, { status: 202 });
     },
@@ -163,12 +166,16 @@ export function createConversationRetryPostRoute(deps: ExpertRouteDeps = {}) {
     },
     async ({ user, params, body, req }) => {
       const locale = resolveRequestLocale(req, user);
-      const result = await retryMessage(
-        user.id,
-        requireId(params),
-        body.messageId,
-        locale,
-        { db: deps.db, storage: deps.storage, ai: deps.ai },
+      const conversationId = requireId(params);
+      const conversation = await getConversation(user.id, conversationId, { db: deps.db });
+      const result = await withEmergencyFlag(
+        messageTextIn(conversation, body.messageId),
+        () =>
+          retryMessage(user.id, conversationId, body.messageId, locale, {
+            db: deps.db,
+            storage: deps.storage,
+            ai: deps.ai,
+          }),
       );
       return NextResponse.json(result, { status: 202 });
     },

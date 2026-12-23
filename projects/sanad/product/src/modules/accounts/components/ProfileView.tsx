@@ -56,6 +56,8 @@ export function ProfileView({ initialProfile, categories }: ProfileViewProps) {
   const tPreferences = useTranslations('preferences');
   const tFixes = useTranslations('fixes');
   const tRegions = useTranslations('regions');
+  const tPlans = useTranslations('plans');
+  const tAdmin = useTranslations('admin');
   const { toast } = useToast();
 
   // Profile form state
@@ -481,6 +483,33 @@ export function ProfileView({ initialProfile, categories }: ProfileViewProps) {
               </Button>
             </CardFooter>
           </form>
+        </Card>
+      </Section>
+
+      <Section
+        id="profile-links"
+        title={tPlans('page.title')}
+        description={tPlans('page.description')}
+      >
+        <Card padding="lg">
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/plans"
+              className={getButtonClasses({ variant: 'secondary' })}
+              data-testid="profile-plans-link"
+            >
+              {tPlans('page.openLink')}
+            </Link>
+            {initialProfile.role === 'reviewer' || initialProfile.role === 'admin' ? (
+              <Link
+                href="/admin"
+                className={getButtonClasses({ variant: 'secondary' })}
+                data-testid="profile-admin-link"
+              >
+                {tAdmin('hub.openLink')}
+              </Link>
+            ) : null}
+          </div>
         </Card>
       </Section>
 

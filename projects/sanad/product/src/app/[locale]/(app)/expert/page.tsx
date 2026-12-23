@@ -56,6 +56,7 @@ export default async function ExpertPage({
         initialConversations={conversations}
         initialConversation={null}
         initialText={firstParam(query.text) ?? ''}
+        country={user.profile?.country ?? null}
       />
     </div>
   );
