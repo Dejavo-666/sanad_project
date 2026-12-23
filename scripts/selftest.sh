@@ -162,8 +162,13 @@ ok "report-only lesson: no self-fix wording (lessons keep their own flow)" 'out=
 rv="$T/.wt/rv"; git clone -q --branch cloud/demo/11-k/r1/records "$T/.wt/remote.git" "$rv" 2>/dev/null
 ( cd "$rv" && printf 'ok\n\nVERDICT: APPROVED\n' > projects/demo/tasks/11-k/round-1/REVIEW.md && git add -A && git commit -qm review && git push -q origin HEAD:refs/heads/cloud/demo/11-k/r1/review ) >/dev/null 2>&1
 run="$T/.wt/run"; git clone -q --branch main "$T/.wt/remote.git" "$run" 2>/dev/null
+# Costs pushed its cost pages in the meantime: a clash in generated pages only must not keep the round's records from main.
+cc="$T/.wt/cc"; git clone -q --branch main "$T/.wt/remote.git" "$cc" 2>/dev/null
+( cd "$cc" && echo "from Costs" > projects/demo/COSTS.csv && git add -A && git commit -qm costs && git push -q origin HEAD:main ) >/dev/null 2>&1
+( cd "$run" && echo "from Records" > projects/demo/COSTS.csv && git add -A && git commit -qm records ) >/dev/null 2>&1
 ( cd "$run" && GITHUB_ACTIONS=true bash scripts/wf.sh gh-records demo ) > "$T/ghr.log" 2>&1
 ok "records on GitHub: the review is received and approved there, and main is pushed" 'git --git-dir="$T/.wt/remote.git" show main:projects/demo/tasks/11-k/state | grep -q "STATUS=\"approved\"" && git --git-dir="$T/.wt/remote.git" show main:projects/demo/tasks/11-k/round-1/REVIEW.md | grep -q APPROVED' 
+ok "records on GitHub: a clash in the cost pages does not keep records from main" '! grep -q "changed the same records" "$T/ghr.log" && [ -n "$(git --git-dir="$T/.wt/remote.git" log --format=%H --grep="^records$" main)" ]'
 ok "records on GitHub: upload notes are kept in git, and gone once collected" '! git --git-dir="$T/.wt/remote.git" show main:projects/demo/tasks/11-k/github.env && [ -n "$(git --git-dir="$T/.wt/remote.git" log --format=%H main -- projects/demo/tasks/11-k/github.env)" ]'
 ok "lesson tester rules exist" 'grep -q "You change nothing" templates/LESSON-TESTER-RULES.md'
 ok "only the lesson tester may use the web" 'grep -q "\"webfetch\": \"deny\"" scripts/workers/opencode.json && grep -q "\"webfetch\": \"deny\"" scripts/workers/opencode-checks.json && grep -q "\"webfetch\": \"allow\"" scripts/workers/opencode-research.json && grep -q "\"bash\": {" scripts/workers/opencode-research.json && [ "$(diff scripts/workers/opencode.json scripts/workers/opencode-research.json | grep "^[<>]" | grep -cv -e webfetch -e websearch)" = 0 ]'
