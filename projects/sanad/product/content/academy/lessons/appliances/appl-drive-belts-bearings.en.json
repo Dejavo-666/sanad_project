@@ -29,8 +29,8 @@
       "heading": "Separating belt symptoms from bearing wear safely from outside",
       "items": [
         "Switch off and unplug the appliance visibly so the drum cannot turn unexpectedly while your hands are near it.",
-        "Open the empty door and listen carefully as you turn the stainless drum slowly by hand: smooth silent turning points away from rough bearing damage, whereas a low gritty rumble or knocking suggests worn bearings.",
-        "Test for radial play by holding the top rim of the empty inner drum and lifting gently upward toward the outer rubber gasket: virtually zero clunk is normal, while noticeable vertical movement or clunking indicates bearing or shaft-spider wear.",
+        "Open the door of the empty machine and listen carefully as you turn the stainless drum slowly by hand: smooth silent turning points away from rough bearing damage, whereas a low gritty rumble or knocking suggests worn bearings.",
+        "Test for radial play by holding the top rim of the empty inner drum and lifting gently upward toward the outer rubber gasket: the whole tub bouncing softly on its springs is normal, while the drum moving or clunking inside the tub indicates bearing or shaft-spider wear.",
         "Look at the inner door glass edge and rear rubber fold for rusty-brown grease streaks or tiny black rubber dust underneath the machine: brown oily drips suggest a leaking bearing seal, while fine black rubber fluff hints at a slipping belt.",
         "Note what happens during normal use: a motor humming loudly with zero drum movement or a sharp rubber squeal on start-up points to a slipped or worn belt, whereas a roar that rises steadily with spin speed points to drum bearings."
       ],
@@ -133,9 +133,9 @@
       "question": "A washing machine motor revs smoothly and empties water, yet the drum never turns and you smell faint hot rubber. Which cause is most likely?",
       "options": [
         "A slipped, glazed, or snapped drive belt between motor and pulley",
-        "Rusted rear drum bearings that always stop the motor from humming",
-        "An over-tightened plastic coin trap cover behind the bottom flap",
-        "A clogged detergent drawer channel keeping rinse water behind soap"
+        "Rusted drum bearings that have locked the motor shaft in place",
+        "A clogged coin trap that keeps the drum stopped until it is cleaned",
+        "A failed door lock that lets the motor run but holds the drum still"
       ],
       "answer": 0,
       "explanation": "A motor spinning freely without moving the drum—often accompanied by rubber smell or dust—points directly to a slipped, worn, or broken drive belt."
@@ -144,10 +144,10 @@
       "id": "q2",
       "question": "Which combination of clues points strongly toward failing drum bearings rather than a simple belt slip?",
       "options": [
-        "Mild magnetic clicks when turning the lower coin-trap pump impeller",
-        "Soft humming at the inlet valve while cold water trickles into the tray",
+        "A sharp squeal on start-up, black rubber dust, and a drum that stalls",
+        "A loud hum with the drum not moving and a faint smell of hot rubber",
         "A deep roar rising with spin speed, upward drum play, and rusty streaks",
-        "A cabinet rocking side to side because one front foot lock nut came loose"
+        "A cabinet that walks across the floor and bangs, but only with large loads"
       ],
       "answer": 2,
       "explanation": "Water leaking past the shaft seal rusts the bearings, producing a rising roar at spin speed, vertical drum play, and rusty-brown streaks."
@@ -156,10 +156,10 @@
       "id": "q3",
       "question": "Why should you always spin the empty drum by hand after finding a belt lying off its pulley?",
       "options": [
-        "To wind leftover rinse water backward through the inlet solenoid valve",
+        "To stretch the old belt evenly so that it can be fitted once more",
         "To rule out a seized bearing or wobbly pulley that threw the belt off",
-        "To re-magnetise the motor shaft before pressing a fresh belt back on",
-        "To confirm the front door lock clicks shut before calling a helper"
+        "To spread the grease inside the bearings before fitting a new belt",
+        "To check that the motor still has enough power to turn a full load"
       ],
       "answer": 1,
       "explanation": "Belts rarely jump off without a reason; a rough seized bearing, loose pulley bolt, or cracked spider can knock even a brand-new belt straight off again."
@@ -168,9 +168,9 @@
       "id": "q4",
       "question": "What design detail on many budget front-load washers sharply raises the cost of repairing failed drum bearings?",
       "options": [
-        "Thin painted side panels that bend inward once removed from the back",
-        "Braided stainless inlet hoses fixed behind the cold tap permanently",
-        "Electronic control dials sealed against splashing inside the fascia",
+        "Direct-drive motors whose magnets must be replaced with the bearings",
+        "Concrete weights that are glued to the tub and break when removed",
+        "Ribbed drive belts that have to be cut off and renewed every time",
         "Heat-welded plastic outer tubs requiring whole-tub assembly replacement"
       ],
       "answer": 3,
@@ -180,7 +180,7 @@
       "id": "q5",
       "question": "You check an unplugged washer's empty drum by lifting lightly on its top metal edge. What does noticeable upward clunking tell you?",
       "options": [
-        "The floor under the machine slopes downward toward the back utility wall",
+        "The machine is standing on a sloping floor and its feet need setting",
         "The drum bearings or supporting shaft spider have worn and developed play",
         "The drive belt has stretched gently and needs tighter rear pulley tension",
         "The transit shipping bolts are still locked tightly inside the rear frame"

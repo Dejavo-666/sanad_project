@@ -150,7 +150,7 @@
         "Confirming whether the heating element warmed the wash cycle earlier",
         "Checking whether the wall outlet voltage matches the rating plate",
         "Checking whether the tub actually drained before blaming the spin",
-        "Testing whether the detergent drawer lid clicks shut without rubbing"
+        "Checking whether too much detergent was used in the drawer"
       ],
       "answer": 2,
       "explanation": "A control board cancels high-speed spin when water remains inside the drum, so verifying drainage separates a water-flow fault from a mechanical drive fault."
@@ -171,9 +171,9 @@
       "id": "q3",
       "question": "Why does noticing whether a fault started suddenly or developed slowly over several months help narrow the subsystem?",
       "options": [
-        "Sudden faults usually affect only outer trim panels",
-        "Slow faults occur only on cold wash programmes",
-        "Timing decides whether a spare part must ship from overseas",
+        "Sudden faults are always electrical; slow ones are not",
+        "Slow faults repair themselves once the machine has rested",
+        "The timing shows whether the guarantee covers the repair",
         "Sudden stops hint at jams; slow loss hints at wear or clogs"
       ],
       "answer": 3,
@@ -183,10 +183,10 @@
       "id": "q4",
       "question": "A dishwasher turns on, fills with water, and shows lights, yet refuses to heat or dry at the end. Why does mapping subsystems stop premature part swapping?",
       "options": [
-        "Because dishwashers only power elements during the final rinse cycle",
+        "Because a dishwasher without heat always has a burnt-out heating element",
         "Because control, flow, or sensor faults can block power to the heater",
-        "Because elements wear out right after a latch swap",
-        "Because blocked floor drains erase wash programmes"
+        "Because a new heater works only if the pump is replaced with it",
+        "Because heating faults always begin in the household wiring"
       ],
       "answer": 1,
       "explanation": "Control boards only energise heaters after flow, level, and sensor checks pass, so replacing an element blindly can miss an upstream control or circulation problem."

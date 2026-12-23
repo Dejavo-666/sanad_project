@@ -19,7 +19,7 @@
           "boxes": [
             { "id": "r1", "label": "Frost builds outside" },
             { "id": "r2", "label": "Indoor fan pauses" },
-            { "id": "r3", "label": "Steam melts frost off" },
+            { "id": "r3", "label": "Frost melts to steam" },
             { "id": "r4", "label": "Warm air resumes" }
           ]
         },
@@ -29,7 +29,7 @@
             { "id": "w1", "label": "Filters choked shut" },
             { "id": "w2", "label": "Indoor coil freezes" },
             { "id": "w3", "label": "Wall leaks water" },
-            { "id": "w4", "label": "Warm air stays weak" }
+            { "id": "w4", "label": "Airflow stays weak" }
           ]
         },
         "reason": "A normal heating defrost pause is brief and ends with warm airflow; continuous icing with weak airflow or indoor leaks signals a fault."
@@ -136,7 +136,7 @@
     "doneWhen": "You have distinguished normal AC modes from faults and documented safe heater placement and protective cut-outs.",
     "safety": [
       "Observation and explanation only: do not dismantle heaters, probe tip-over switches, or climb toward outdoor AC units.",
-      "Always leave portable heaters plugged directly into a wall outlet only when attended and clear of soft items.",
+      "Plug portable heaters straight into a wall outlet, only while someone is in the room, and well clear of soft items.",
       "Stop immediately and call a licensed technician if an AC shows breaker trips, indoor water near sockets, or iced copper pipes."
     ]
   },
@@ -145,10 +145,10 @@
       "id": "q1",
       "question": "On a cold damp evening a split AC in heating mode pauses its indoor fan quietly while light steam rises briefly outside, then warm air returns. What happened?",
       "options": [
-        "Pressurised refrigerant escaped slowly from an outdoor brass flare nut",
+        "Refrigerant leaked outside as vapour and the unit paused to protect itself",
         "A normal defrost cycle melted frost off the outdoor coil automatically",
-        "The indoor dust mesh screen warped out of shape under normal room heat",
-        "The room remote switched silently into dry dehumidification on its own"
+        "The indoor fan motor overheated and restarted once it had cooled down",
+        "The room reached its set temperature, so the unit rested and vented heat"
       ],
       "answer": 1,
       "explanation": "Heat-pump split units briefly reverse during cold damp weather to melt frost off the outdoor coil, pausing the indoor fan and releasing harmless steam before resuming heat."
@@ -157,9 +157,9 @@
       "id": "q2",
       "question": "Someone complains their split AC suddenly blows weakly with cool mild air even though the filters are spotless. Which setting should be checked first?",
       "options": [
-        "Whether the outdoor exhaust flap louver jammed completely shut behind",
-        "Whether the household breaker panel tripped onto backup winter reserve",
-        "Whether the indoor wall isolator switch vibrated halfway open overnight",
+        "Whether the outdoor unit has lost refrigerant and needs a gas top-up",
+        "Whether the indoor fan motor is worn out and needs to be replaced",
+        "Whether the compressor outdoors has stopped and its capacitor failed",
         "Whether the remote is set to dry dehumidify mode instead of normal cool"
       ],
       "answer": 3,
@@ -170,9 +170,9 @@
       "question": "Why does a portable electric heater refuse to turn on when placed on deep thick carpet?",
       "options": [
         "Soft pile keeps the underside tip-over plunger unpressed",
-        "Thick carpet fibres block electrical polarity inside the wall plug",
-        "Carpet dust triggers the optical air-quality sensor behind the handle",
-        "Soft flooring cools the heating coils too quickly for startup warmth"
+        "Carpet insulates the heater from the floor, so it has no earth",
+        "Static from the carpet makes the control switch lock itself off",
+        "The thermostat reads the warm carpet and thinks the room is hot"
       ],
       "answer": 0,
       "explanation": "The underside tip-over plunger needs a firm flat hard surface to stay pressed; sinking into soft thick rugs leaves the safety switch open to prevent scorching fires."
@@ -182,9 +182,9 @@
       "question": "A portable heater sitting on a clean hard tiled floor well away from curtains still shuts off repeatedly from overheating. What is the right action?",
       "options": [
         "Tape the underside tip-over plunger flush to hold steady heater power",
-        "Aim a small desk fan straight into the outlet grille to push heat back",
+        "Lower the heat setting and keep using it until it trips less often",
         "Stop using it for service or replacement instead of bypassing it",
-        "Switch the wall outlet plug upside down to reset the internal limiter"
+        "Let it cool fully after each trip and then switch it on again"
       ],
       "answer": 2,
       "explanation": "Repeated overheat trips on a clear hard floor point to a stalled internal fan, clogged inner path, or failing limiter—never bypass protection; retire or service the heater."
@@ -193,9 +193,9 @@
       "id": "q5",
       "question": "Why does a split AC sometimes pause briefly before restarting right after you change modes rapidly on the remote?",
       "options": [
-        "Because the indoor plastic cover must cool before its hinge unlocks",
-        "Because the condensate hose needs extra time to pump water back upward",
-        "Because the mesh filter static charge clears itself between every run",
+        "Because the indoor fan must cool down before it may change speed",
+        "Because the drain pan has to empty before cooling can start again",
+        "Because the remote needs time to send each new setting to the unit",
         "Because a restart delay protects the compressor from pressure shock"
       ],
       "answer": 3,

@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Common hidden causes of appliance energy and water waste",
-      "body": "Electricity and water waste across a home usually hides in four everyday areas rather than dramatic breakdowns:\n\n- **Cooling appliances (fridges and freezers):** dusty condenser vents underneath or behind the cabinet, tight alcoves blocking warm exhaust air, flattened door gaskets leaking humid room air inward, warm food put straight inside, and unnecessarily cold dial settings keep the compressor running nonstop.\n- **Laundry (washers and dryers):** washing lightly soiled clothes on hot cycles when modern cold or eco programmes clean thoroughly, running half-empty loads repeatedly, overdosing detergent (causing extra rinses to flush suds), leaving dryer lint screens waxy, or spinning slowly before tumble drying.\n- **Dishwashers:** pre-rinsing dishes heavily under running hot taps wastes water before the machine even starts; clogged sump filters, blocked spray arms, or worn salt caps force repeat washes and poor drying.\n- **Heating and air (kettles, water heaters, and split ACs):** thick limescale insulates kettle elements, dusty AC mesh filters starve coils and lengthen run times, and open windows or sunlit rooms force air conditioners to fight steady heat gain."
+      "body": "Electricity and water waste across a home usually hides in four everyday areas rather than dramatic breakdowns:\n\n- **Cooling appliances (fridges and freezers):** dusty condenser vents underneath or behind the cabinet, tight alcoves blocking warm exhaust air, flattened door gaskets leaking humid room air inward, warm food put straight inside, and unnecessarily cold dial settings keep the compressor running nonstop.\n- **Laundry (washers and dryers):** washing lightly soiled clothes on hot cycles when modern cold or eco programmes clean thoroughly, running half-empty loads repeatedly, overdosing detergent (causing extra rinses to flush suds), leaving dryer lint screens waxy, or spinning slowly before tumble drying.\n- **Dishwashers:** pre-rinsing dishes heavily under running hot taps wastes water before the machine even starts; clogged sump filters, blocked spray arms, or an empty salt container force repeat washes and poor drying.\n- **Heating and air (kettles, water heaters, and split ACs):** thick limescale insulates kettle elements, dusty AC mesh filters starve coils and lengthen run times, and open windows or sunlit rooms force air conditioners to fight steady heat gain."
     },
     {
       "type": "diagram",
@@ -143,9 +143,9 @@
       "question": "Why does an eco wash cycle take noticeably longer yet still use less electricity than a short hot wash?",
       "options": [
         "It uses lower water warmth and longer soaking over peak heating",
-        "It bypasses the rinse pump entirely so dirty water stays inside the basin",
-        "It disconnects the main motor midway through washing to cool down quietly",
-        "It raises detergent foam levels sharply to wash fabrics without agitation"
+        "It skips the rinse stages, so far less water has to be pumped out",
+        "It uses a weaker motor speed, and the motor draws most of the power",
+        "It turns the drum faster, so the clothes need no heating at all"
       ],
       "answer": 0,
       "explanation": "Heating water consumes most of a washer or dishwasher's electricity; eco cycles trade a little extra soaking time for far less heating energy."
@@ -154,22 +154,22 @@
       "id": "q2",
       "question": "Which everyday kitchen habit quietly wastes substantial hot water before a modern dishwasher even begins?",
       "options": [
-        "Topping up the dishwasher salt funnel once the indicator light glows",
-        "Wiping hard grease stains gently off the rubber lower door edge",
+        "Filling the salt container before the reminder light has come on",
+        "Scraping leftover food into the bin before loading the racks",
         "Pre-rinsing plates thoroughly under a running hot kitchen sink tap",
-        "Spacing bowls cleanly so lower spray arms spin freely without hitting"
+        "Waiting for a full load instead of washing after every meal"
       ],
       "answer": 2,
-      "explanation": "Modern dishwashers are built to handle scraped plates without pre-rinsing; running hot taps beforehand wastes gallons of water and energy—and can fool soil sensors."
+      "explanation": "Modern dishwashers are built to handle scraped plates without pre-rinsing; running hot taps beforehand wastes litres of water and energy—and can fool soil sensors."
     },
     {
       "id": "q3",
       "question": "Why must you be careful when comparing an old appliance's efficiency letter grade directly against a brand-new machine's label?",
       "options": [
-        "Because older efficiency stickers print only summer cooling power",
-        "Because grading scales rescale letter grades under stricter rules",
-        "Because new labels omit electricity use and display water use alone",
-        "Because letter grades shrink automatically after the warranty period ends"
+        "Because an appliance drops one letter for every few years of use",
+        "Because regulators rescale the letter grades under stricter limits",
+        "Because new labels count only water use and leave out electricity",
+        "Because each maker chooses its own letters, so none can be compared"
       ],
       "answer": 1,
       "explanation": "Energy regulators periodically tighten rating scales, so comparing raw estimated usage alongside your real habits avoids misleading letter comparisons."
@@ -178,9 +178,9 @@
       "id": "q4",
       "question": "Which combination makes a cooling appliance run far more often than needed and quietly inflate electricity bills?",
       "options": [
-        "Clean exterior rear vents and a door gasket that grips paper tightly",
-        "A quiet shaded wall spot away from kitchen ovens and midday sun",
-        "Leaving fresh water bottles resting cleanly on the middle shelf rack",
+        "Clear rear vents, a tight door seal, and a half-full middle shelf",
+        "A shaded spot, a middling dial setting, and food cooled beforehand",
+        "A full freezer, short door openings, and a cool, airy kitchen",
         "Dusty condenser grilles, worn gaskets, and storing hot food"
       ],
       "answer": 3,
@@ -190,10 +190,10 @@
       "id": "q5",
       "question": "Before spending money replacing a five-year-old appliance purely to chase better efficiency, what should come first?",
       "options": [
-        "Removing exterior safety guards permanently to let cooler air enter",
-        "Switching permanently to quick wash programmes with double detergent dose",
+        "Taking off the rear covers so that the motor and coils run cooler",
+        "Using only quick programmes, because a shorter cycle always costs less",
         "Fixing simple maintenance waste like filters, coils, scale, and cycle habits",
-        "Turning the refrigerator dial all the way colder during humid summer weeks"
+        "Checking only the label letter, since a newer letter always saves money"
       ],
       "answer": 2,
       "explanation": "Simple maintenance and smarter cycle choices capture the biggest savings immediately—preserving healthy modern machines and avoiding needless e-waste."

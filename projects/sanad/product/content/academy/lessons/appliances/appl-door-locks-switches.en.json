@@ -49,7 +49,7 @@
         {
           "step": 3,
           "picture": {
-            "brief": "Close view of a gloved hand gently wiping fine grey lint and dry soap residue away from the recessed rim of a closed-circuit appliance door latch area with a dry soft cloth, machine clearly idle and door open.",
+            "brief": "Close view of a gloved hand gently wiping fine grey lint and dry soap residue away from the recessed rim of an appliance door latch with a dry soft cloth, machine clearly idle and door open.",
             "alt": "Clearing lint and residue around an appliance door latch recess."
           }
         }
@@ -140,8 +140,8 @@
       "options": [
         "The inlet hose screen is clogged with fine sand from the supply pipe",
         "The door lock or interlock switch fails to confirm a shut door",
-        "The drum drive belt slipped slightly off the rear pulley overnight",
-        "The coin trap gasket is leaking dampness onto the lower drip sensor"
+        "The drive belt has slipped off, so the board cancels the programme",
+        "The drain pump is jammed, so the machine refuses to take in water"
       ],
       "answer": 1,
       "explanation": "A blinking door icon with zero fill or spin points straight to the safety interlock failing to register closed—blocking hazardous water flow and motion."
@@ -150,9 +150,9 @@
       "id": "q2",
       "question": "Why does a washing machine door often remain locked briefly right after a wash finishes and clicks open only after a short wait?",
       "options": [
-        "Because residual water pressure keeps holding the rubber seal glued inward",
-        "Because the control board runs an invisible rinse pump check during pause",
-        "Because the main bearing needs time to expand before the frame releases",
+        "Because water left in the drum holds the door seal under suction",
+        "Because the drum is still turning slowly behind the glass until then",
+        "Because the lock waits for the power button to be pressed once more",
         "Because a thermal PTC door lock cools slightly before unlocking"
       ],
       "answer": 3,
@@ -163,9 +163,9 @@
       "question": "What external mechanical problem can stop a perfectly good door switch from signalling closed?",
       "options": [
         "A sagging door hinge or lint packed inside the frame latch recess",
-        "Too much rinse aid left standing inside the detergent dispenser drawer",
-        "Low hot-water supply pressure at the rear cold-water hose valve",
-        "A slightly tilted floor corner under the rear adjustable stabilising foot"
+        "Too much detergent foam pressing against the inside of the door",
+        "Low water pressure, so the machine cannot tell the door is shut",
+        "A cabinet standing slightly off level on its adjustable rear feet"
       ],
       "answer": 0,
       "explanation": "A drooping hinge misaligns the striker hook, and packed lint or soap crust stops it from travelling deep enough to trigger the internal switch."
@@ -174,17 +174,17 @@
       "id": "q4",
       "question": "A look-alike door lock from another model shares the same plastic shell shape. Why must you still insist on the exact manufacturer part number?",
       "options": [
-        "Generic shells usually come only in grey instead of matching white plastic",
-        "Matching parts run slightly quieter only on high-speed delicate programmes",
+        "Other locks are refused only because they cancel the maker's guarantee",
+        "Locks from other models always have a weaker plastic shell and hook",
         "Contact layout, plug keys, unlock delay, and thermal rating can still differ",
-        "Aftermarket door hooks always melt immediately on normal cold rinse cycles"
+        "The control board reads the part number and rejects every other lock"
       ],
       "answer": 2,
       "explanation": "Identical-looking locks can differ internally in wiring layout, connector keying, unlock timing, and electrical rating, causing faults or overheating."
     },
     {
       "id": "q5",
-      "question": "Someone suggests wedging a small piece of plastic into a dryer lid switch just to check whether the drum still turns. What should you do?",
+      "question": "Someone suggests wedging a small piece of plastic into a dryer door switch just to check whether the drum still turns. What should you do?",
       "options": [
         "Refuse completely—never bypass a safety interlock even for a quick test",
         "Try it once quickly while standing close to unplug it if the heater glows",

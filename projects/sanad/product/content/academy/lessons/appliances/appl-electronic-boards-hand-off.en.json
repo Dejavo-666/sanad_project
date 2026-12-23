@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Why live control-board and inverter probing requires specialists",
-      "body": "Older appliances ran simple rotary timers; newer energy-saving machines pack **switch-mode power supplies, microcontrollers, and variable-speed inverter drives** onto dense circuit boards often coated in protective clear silicone resin. Several hidden dangers sit right beside those tiny chips.\n\nFirst, **non-isolated mains voltage runs directly across the board**—even the small metal heatsinks and display ribbon headers that look \"low voltage\" can sit directly at dangerous wall potential. Touching a probe tip carelessly or slipping across two closely spaced pins creates a bright short-circuit arc, destroys the board instantly, and risks serious shock. Second, **large DC filter capacitors on inverter boards hold dangerous stored charge even after unplugging**, just like miniature versions of power-stage storage banks. Third, trained technicians use **insulated diagnostic instruments, isolation transformers, and exact manufacturer wiring diagrams** to confirm whether a board actually failed—or whether a short-circuited drain pump, heater, or pinched door harness blew the board instead. Installing a pricey fresh board without testing the external loads ruins the replacement immediately."
+      "body": "Older appliances ran simple rotary timers; newer energy-saving machines pack **switch-mode power supplies, microcontrollers, and variable-speed inverter drives** onto dense circuit boards often coated in protective clear silicone resin. Several hidden dangers sit right beside those tiny chips.\n\nFirst, **non-isolated mains voltage runs directly across the board**—even the small metal heatsinks and display ribbon headers that look \"low voltage\" can sit directly at dangerous wall potential. Touching a probe tip carelessly or slipping across two closely spaced pins creates a bright short-circuit arc, destroys the board instantly, and risks serious shock. Second, **large DC filter capacitors on inverter boards hold dangerous stored charge even after unplugging**, sometimes for many minutes. Third, trained technicians use **insulated diagnostic instruments, isolation transformers, and exact manufacturer wiring diagrams** to confirm whether a board actually failed—or whether a short-circuited drain pump, heater, or pinched door harness blew the board instead. Installing a pricey fresh board without testing the external loads ruins the replacement immediately."
     },
     {
       "type": "diagram",
@@ -81,7 +81,7 @@
     },
     {
       "type": "warning",
-      "body": "Control and inverter boards carry non-isolated mains voltage across heatsinks and ribbon cables—and inverter filter capacitors can stay dangerously charged briefly after unplugging. Never probe live boards, never touch exposed tracks, and leave the appliance unplugged if you see scorch marks, smoke, or breaker trips."
+      "body": "Control and inverter boards carry non-isolated mains voltage across heatsinks and ribbon cables—and inverter filter capacitors can stay dangerously charged long after unplugging. Never probe live boards, never touch exposed tracks, and leave the appliance unplugged if you see scorch marks, smoke, or breaker trips."
     },
     {
       "type": "terms",
@@ -135,9 +135,9 @@
       "id": "q1",
       "question": "Why can touching small heatsinks or ribbon connectors inside an appliance's control box deliver a serious shock?",
       "options": [
-        "Because protective clear silicone resin turns conductive in dry room air",
-        "Because small heatsinks run purely off the tiny coin-cell backup battery",
-        "Because front display lights amplify wall socket power during spin mode",
+        "Because static electricity builds up on the metal parts while the drum turns",
+        "Because the heatsinks are wired to the earth pin, which is always live",
+        "Because the display battery keeps the low-voltage side charged for days",
         "Because non-isolated mains voltage runs directly across parts of the board"
       ],
       "answer": 3,
@@ -147,10 +147,10 @@
       "id": "q2",
       "question": "A technician refuses to swap a visibly burnt control board until testing the drain pump and heater first. Why is that smart?",
       "options": [
-        "Because new control boards need old pumps warm before booting properly",
+        "Because the new board must learn the pump and heater before it is fitted",
         "Because a shorted downstream load can instantly destroy the fresh board",
-        "Because heaters supply electricity backward into the front wall outlet",
-        "Because drain pumps erase the board's model software during cold rinses"
+        "Because boards almost never fail, so the burn mark can be ignored",
+        "Because the guarantee only covers boards sold with a new pump and heater"
       ],
       "answer": 1,
       "explanation": "If a failed pump, valve, or heater caused the original burn, installing a new board without fixing that shorted load ruins the replacement immediately."
@@ -160,9 +160,9 @@
       "question": "Which bundle of details helps a specialist technician prepare parts and diagnose fastest on the very first visit?",
       "options": [
         "Rating-plate photo, error clip, symptom timeline, and external checks done",
-        "A front-door kitchen photo plus the brand name remembered from purchase",
-        "A reset cleared board memory and a quick guess from an online forum",
-        "Removing every rear cover before calling so the board sits fully exposed"
+        "The brand name, the colour, and roughly when the appliance was bought",
+        "A code already cleared by a reset, plus a likely cause from a forum",
+        "The rear covers already removed, so the board can be seen straight away"
       ],
       "answer": 0,
       "explanation": "Giving the exact revision plate, un-cleared error evidence, symptom timing, and confirmed utilities lets the technician check schematics and bring accurate candidate parts."
@@ -171,10 +171,10 @@
       "id": "q4",
       "question": "Why might a brand-new blank control board fail to work properly even if every wire plug clicks straight in?",
       "options": [
-        "Because clean fresh boards require soaking gently inside descaling fluid",
-        "Because rubber door gaskets must wear down slightly before sensors match",
+        "Because a new board has to charge overnight before its first start",
+        "Because the old board's fault codes stay stored in the wiring harness",
         "Because it may require exact model-revision firmware programming first",
-        "Because unused ribbon cables block mains voltage until trimmed shorter"
+        "Because new boards only work once every pump and valve is renewed too"
       ],
       "answer": 2,
       "explanation": "Manufacturers frequently ship generic hardware boards that must be programmed with your exact revision's firmware profile using specialist tools."
@@ -183,13 +183,13 @@
       "id": "q5",
       "question": "What stored-energy hazard can remain inside a modern variable-speed inverter board right after unplugging?",
       "options": [
-        "Pressurised rinse water stored inside the flat copper heatsink plates",
-        "Residual refrigerant gas vented softly beneath the LED display ribbon",
-        "Hot oil trapped inside the front plastic rotary programme dial spring",
-        "Dangerous DC voltage held briefly inside the large filter capacitors"
+        "Mains voltage that stays in the power cable until it is plugged in again",
+        "Heat in the heatsinks, which is the only risk once the plug is out",
+        "A motor that keeps feeding full mains power back through the plug",
+        "Dangerous DC voltage still held inside the large filter capacitors"
       ],
       "answer": 3,
-      "explanation": "Inverter drives contain large DC link capacitors that retain dangerous voltage briefly after unplugging, reinforcing why specialist gear and waiting procedures apply."
+      "explanation": "Inverter drives contain large DC link capacitors that can retain dangerous voltage long after unplugging, reinforcing why specialist gear and waiting procedures apply."
     }
   ]
 }

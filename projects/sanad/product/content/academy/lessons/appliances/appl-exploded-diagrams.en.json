@@ -143,9 +143,9 @@
       "question": "Two washing machines in different homes share the exact same marketing name on the front panel. Why can they require different internal spare parts?",
       "options": [
         "Makers change suppliers or plugs mid-run under updated revisions",
-        "Front marketing badges fade over time so doors need much larger bolts",
-        "Supply taps force makers to ship different outer panels",
-        "Older machines lose compatibility after a filter rinse"
+        "One of the two must be a copy that is sold under the brand's borrowed name",
+        "Parts wear to the shape of each home's water and washing habits",
+        "The newer machine always takes larger parts than the older one"
       ],
       "answer": 0,
       "explanation": "Factories regularly change valves, locks, or harnesses during a model's life under updated revision or serial codes without changing the visible front name."
@@ -154,10 +154,10 @@
       "id": "q2",
       "question": "On an exploded parts diagram, what does a dashed rectangle drawn around three connected pieces usually indicate?",
       "options": [
-        "That those pieces remain optional and stay off once assembly finishes",
-        "That they ship together only as one dealer-only tool",
+        "That those pieces are optional and that the machine runs without them",
+        "That those pieces may be fitted only with a special dealer tool",
         "That those pieces are sold together as a matched sub-assembly kit",
-        "That the three parts fit across every brand worldwide"
+        "That those pieces are hidden behind a cover and cannot be seen"
       ],
       "answer": 2,
       "explanation": "Dashed boxes group components sold under one combined sub-assembly part number—preventing buyers from hunting for an individual unorderable screw or bracket."
@@ -168,8 +168,8 @@
       "options": [
         "Reject the new code and seek older stock on auction sites",
         "Read the footnote for the updated code and any bracket needed",
-        "Assume the new code fits an unrelated dishwasher chassis",
-        "Ignore the footnote and order the older number twice"
+        "Assume the pump is no longer made and replace the appliance",
+        "Order the old number, because the new one fits newer models"
       ],
       "answer": 1,
       "explanation": "Superseded codes mark official factory updates or improvements, and footnotes explain whether an extra lead, clip, or gasket is needed to fit the revised part."
@@ -178,9 +178,9 @@
       "id": "q4",
       "question": "Why check for single-use O-rings, gaskets, and hose clamps right next to a faulty part before ordering?",
       "options": [
-        "Because suppliers cancel warranty coverage unless you buy plastic packaging",
-        "Because metal hose clamps dissolve completely after every single wash cycle",
-        "Because new parts arrive dry and cannot fit unless extra clamps are stacked",
+        "Because a supplier's guarantee is valid only when the whole kit is bought",
+        "Because the new part will not start until the board detects a new seal",
+        "Because a second clamp must be stacked on each joint to hold the pressure",
         "Because reusing flattened seals or stretched clamps often leaks straight away"
       ],
       "answer": 3,
@@ -190,10 +190,10 @@
       "id": "q5",
       "question": "How do callout position numbers on an exploded view help avoid buying the wrong component?",
       "options": [
-        "They display the electrical power rating for checking circuit breaker size",
+        "They are the part numbers themselves, ready to be typed into an order",
         "They link each drawn shape directly to its exact row in the parts list",
-        "They tell buyers the exact tightening order for exterior plastic cabinet screws",
-        "They indicate the age limit after which an appliance must be recycled immediately"
+        "They show the order in which the screws must be taken out and refitted",
+        "They show how many of each part the appliance needs when it is built"
       ],
       "answer": 1,
       "explanation": "Each callout number points unambiguously to a specific drawing shape and corresponds to its table row, showing the exact part number, quantity, and footnotes."

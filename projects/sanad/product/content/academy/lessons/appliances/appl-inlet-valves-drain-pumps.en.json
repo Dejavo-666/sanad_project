@@ -148,7 +148,7 @@
       "options": [
         "A kinked grey corrugated drain hose pushing dirty water back into the tub",
         "A worn main control board sending stray start signals while powered down",
-        "A jammed plastic drain pump impeller holding soap residue at the bottom",
+        "A jammed drain pump that lets water from the waste pipe flow back in",
         "A weeping inlet valve stuck open slightly under wall tap water pressure"
       ],
       "answer": 3,
@@ -185,7 +185,7 @@
         "Leave the tap open and start a fast spin programme to clear the water",
         "Remove the rear steel panel right away to dry off the solenoid coils",
         "Close the wall water supply tap fully to stop any risk of flooding",
-        "Pour concentrated descaling liquid down the empty fabric softener slot"
+        "Turn the programme dial to drain and leave the machine switched on"
       ],
       "answer": 2,
       "explanation": "A weeping inlet valve stays under constant household water pressure; closing the wall shut-off tap stops flooding immediately until a technician replaces the valve."
@@ -194,10 +194,10 @@
       "id": "q5",
       "question": "Why should internal drain pump or inlet valve replacement generally be left to a qualified technician?",
       "options": [
-        "Because plastic pump impellers require laser alignment inside the chassis",
+        "Because a new pump has to be programmed before the board will run it",
         "Because mains electrical leads and pressurised water lines share tight space",
-        "Because new valves arrive sealed with flammable hydrocarbon cooling gas",
-        "Because replacing a valve always deletes stored wash programmes permanently"
+        "Because opening the cabinet always breaks the seal around the drum",
+        "Because only technicians are allowed to buy these parts from the maker"
       ],
       "answer": 1,
       "explanation": "Internal valves and pumps sit tightly alongside mains wiring connectors; even a small leak from an improper clamp creates shock risk during testing and normal use."

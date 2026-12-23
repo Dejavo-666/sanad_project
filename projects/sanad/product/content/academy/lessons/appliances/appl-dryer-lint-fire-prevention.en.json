@@ -1,6 +1,6 @@
 {
   "minutes": 16,
-  "recap": "In earlier lessons you learned to clean tumble dryer lint screens and slide-out condenser boxes routinely, and you saw how thermal fuses and high-limit switches cut off power permanently when overheating begins. Combining routine lint care with full vent-path awareness stops dryer fires before heat ever builds up.",
+  "recap": "In earlier lessons you learned to clean tumble dryer lint screens and slide-out condenser boxes routinely, and you saw how thermal fuses and high-limit switches cut the heater off when overheating begins. Combining routine lint care with full vent-path awareness stops dryer fires before heat ever builds up.",
   "objectiveBlocks": [1, 3],
   "intro": "Tumble dryers combine high heating power, tumbling fabric fibres, and strong airflow inside a tight metal box. Every year preventable dryer fires begin simply because trapped lint—one of the easiest domestic materials to ignite—quietly starves the airway until duct temperatures spike beyond safe limits.",
   "blocks": [
@@ -124,7 +124,7 @@
   "exercise": {
     "title": "Audit a dryer's accessible airflow and safety boundaries",
     "steps": [
-      "Wait until a household tumble dryer is cool, empty, and switched off (or observe a dryer diagram if you do not own one).",
+      "Wait until a household tumble dryer is cool, empty, switched off, and visibly unplugged (or observe a dryer diagram if you do not own one).",
       "Inspect the door lint screen for trapped fluff and test a drop of clean tap water on the dry mesh outside the machine to see whether water passes through cleanly or beads on waxy film.",
       "Locate the next accessible trap along the path—either the lower condenser drawer or the exterior vent flap viewed from safe ground level—and note its condition.",
       "Write down three immediate stop signs that mean shutting the dryer off and calling a technician or emergency services rather than starting another load."
@@ -141,10 +141,10 @@
       "id": "q1",
       "question": "A dryer lint screen looks spotless yet loads suddenly take twice as long and feel overly hot. What hidden screen issue commonly causes this?",
       "options": [
-        "Tiny holes ripped inside the screen frame pulling damp air back out",
+        "Tiny holes in the mesh that let lint through to the heater each load",
         "An invisible waxy coating left by fabric softeners or dryer sheets",
-        "Static electricity gluing fresh cotton clothes tightly to the drum ribs",
-        "Cold water condensation sealing the metal exhaust hood shut indoors"
+        "A worn door seal that lets the warm air out before clothes can dry",
+        "A moisture sensor that has gone dull and ends each cycle too early"
       ],
       "answer": 1,
       "explanation": "Dryer sheets and heavy softeners leave a waxy film that blocks air invisibly even when lint is wiped away; rinsing with lukewarm soapy water restores flow."
@@ -153,9 +153,9 @@
       "id": "q2",
       "question": "Which exhaust duct choice lowers lint build-up and fire risk the most on a vented tumble dryer?",
       "options": [
-        "Coiled thin plastic foil hose looped tightly behind the rear cabinet",
-        "A long narrow fabric sleeve vented indoors to save winter room warmth",
-        "Ribbed aluminium tape wrapped tightly across cracked older vent hose",
+        "Flexible plastic foil hose, because it bends easily behind the cabinet",
+        "A long ribbed hose with spare length, so the dryer can be pulled out",
+        "A fine mesh fixed over the outside outlet to catch lint as it leaves",
         "Short smooth-wall metal ducting routed cleanly with gentle open bends"
       ],
       "answer": 3,
@@ -165,10 +165,10 @@
       "id": "q3",
       "question": "Why should rags stained with cooking oil or petrol never be placed inside a tumble dryer even after a normal wash?",
       "options": [
-        "They dissolve the waxy coating along the exterior vent damper hinge",
-        "They jam the door safety switch so the lock refuses to click closed",
-        "Residual oil fumes can self-heat and ignite during warm tumbling cycles",
-        "They block the water-level sensor tucked behind the coin filter housing"
+        "Oil stains spread to the drum and mark every later load of clean clothes",
+        "Oil makes the fabric so heavy that it overloads the drum motor and belt",
+        "Leftover oil residue can self-heat and ignite during warm tumbling cycles",
+        "Oil hardens on the lint screen, which is the only danger with such rags"
       ],
       "answer": 2,
       "explanation": "Volatile residues and drying oils left in fabric can generate chemical heat inside warm tumbling loads and ignite spontaneously even after washing."
@@ -178,9 +178,9 @@
       "question": "Even when an owner cleans the door screen after every load, why do older dryers still benefit from periodic professional internal cleaning?",
       "options": [
         "Fine lint still escapes past the screen into hidden heater and fan bays",
-        "The plastic door latch bends outward steadily under normal drying heat",
-        "Thermal fuses need fresh coating brushed across them every winter season",
-        "Drum drive belts slowly shed oil onto the indoor condenser drain tray"
+        "Thermal fuses wear out with age and must be renewed at every yearly service",
+        "The screen mesh widens with use and only a workshop can tighten it",
+        "Softener wax builds up in the drum bearings and slows the drum down"
       ],
       "answer": 0,
       "explanation": "Trace lint bypasses the door screen over years and settles around the heater housing, motor, and blower fan—areas only qualified technicians should open."

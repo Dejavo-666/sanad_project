@@ -48,7 +48,7 @@
     {
       "type": "text",
       "heading": "Why replacing a blown thermal fuse alone is unsafe",
-      "body": "A blown thermal fuse is almost never the original fault—it is the **fire alarm that just saved your house**. Whenever an appliance suddenly stops heating altogether, or goes completely dead after smelling extra warm, replacing the fuse blindly without finding what triggered the overheating turns a symptom into a serious fire hazard.\n\nBefore anyone replaces a one-time thermal fuse, a thorough inspection must rule out every root cause behind excess heat: matted lint screens, choked condenser boxes, crushed or lint-packed exhaust ducts, stalled blower fans, seized drum belts, stuck heater relays on the control board, or heavy limescale blanketing a kettle or washer heating element. Even when a technician replaces a genuine thermal fuse, the manufacturer's exact temperature rating and mounting position matter strictly—never solder near a thermal fuse body (soldering heat destroys it internally or shifts its trip point), never bridge it with wire, and never fit a higher-rated cut-out to stop nuisance trips."
+      "body": "A blown thermal fuse is almost never the original fault—it is the **fire alarm that just saved your house**. Whenever an appliance suddenly stops heating altogether, or goes completely dead after smelling extra warm, replacing the fuse blindly without finding what triggered the overheating turns a symptom into a serious fire hazard.\n\nBefore anyone replaces a one-time thermal fuse, a thorough inspection must rule out every root cause behind excess heat: matted lint screens, choked condenser boxes, crushed or lint-packed exhaust ducts, stalled blower fans, broken drum belts, stuck heater relays on the control board, or heavy limescale blanketing a kettle or washer heating element. Even when a technician replaces a genuine thermal fuse, the manufacturer's exact temperature rating and mounting position matter strictly—never solder near a thermal fuse body (soldering heat destroys it internally or shifts its trip point), never bridge it with wire, and never fit a higher-rated cut-out to stop nuisance trips."
     },
     {
       "type": "order",
@@ -146,10 +146,10 @@
       "id": "q1",
       "question": "How does a one-time thermal fuse differ from a normal cycling regulating thermostat inside a clothes dryer?",
       "options": [
-        "The thermal fuse adjusts cycle warmth gently during delicate loads",
-        "The regulating thermostat stays open forever after one hot wash cycle",
+        "The thermal fuse sets the drying temperature that the user selects",
+        "The thermostat works only once, while the fuse resets after cooling",
         "The thermal fuse melts open permanently as last-resort overheat protection",
-        "The regulating thermostat measures exhaust humidity instead of duct warmth"
+        "The thermostat protects the motor, while the fuse protects the plug"
       ],
       "answer": 2,
       "explanation": "A regulating thermostat cycles on and off repeatedly to hold normal temperature, while a one-time thermal fuse opens permanently only if temperature rises dangerously high."
@@ -159,9 +159,9 @@
       "question": "What does an NTC thermistor tell an appliance's electronic control board as water or air heats up?",
       "options": [
         "Continuous temperature feedback via resistance that falls as heat rises",
-        "A fixed emergency signal only after the drum stops turning completely",
-        "Whether lint build-up has choked the outdoor wall vent damper shut",
-        "The exact moment to lock the front safety switch after filling finishes"
+        "A single alarm signal that is sent only when overheating has started",
+        "How fast the air is moving, so that the board can adjust the fan",
+        "Steady temperature feedback through a resistance that rises with heat"
       ],
       "answer": 0,
       "explanation": "An NTC (Negative Temperature Coefficient) sensor lowers its electrical resistance smoothly as temperature rises, giving the control board continuous live readings."
@@ -182,10 +182,10 @@
       "id": "q4",
       "question": "Why must technicians crimp a replacement one-time thermal fuse rather than soldering directly close to its body?",
       "options": [
-        "Solder flux corrodes the plastic front control fascia inside the door",
+        "Solder never sticks to the leads, so the fuse would fall off in use",
         "Soldering heat can damage the fuse link or shift its melting point",
-        "Solder joints cannot pass normal household AC electricity safely",
-        "Crimps let the thermal fuse reset automatically after cooling down"
+        "A soldered joint carries less current, so the dryer would heat slowly",
+        "A crimped joint lets the fuse reset by itself after it has cooled"
       ],
       "answer": 1,
       "explanation": "Heat from a soldering iron conducts straight into the thermal fuse element, risking premature melting or altering its calibrated trip temperature."

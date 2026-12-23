@@ -39,7 +39,7 @@
     {
       "type": "text",
       "heading": "Warning flames, ignition delays, and gas odour emergency steps",
-      "body": "Learn to read healthy combustion from a safe distance. A properly tuned domestic natural-gas or LPG burner produces a **steady, quiet, crisp blue flame** curving neatly around the burner ring (with occasional tiny brief yellow flecks from passing kitchen dust). **Sustained yellow, orange, or smoky flames that leave black soot underneath pots** warn of incomplete combustion and dangerous **carbon monoxide**—an invisible, odourless killer gas. **Delayed noisy lighting (a late whoosh or pop)**, flames lifting off the ring, or a burner failing to stay lit when you release the knob likewise signal trouble needing licensed service.\n\nIf you **smell gas** (added rotten-egg odourant), act calmly and swiftly: **do not flip light switches, do not unplug or touch appliances, and do not light matches or phones indoors.** Extinguish open flames only if already beside you, turn off the gas shut-off valve or cylinder regulator only if safe to reach, open doors and windows wide, leave the building immediately, and call emergency services or the gas utility from outside. Never try to locate a gas leak with a lighter, candle, or homemade guesswork."
+      "body": "Learn to read healthy combustion from a safe distance. A properly tuned domestic natural-gas or LPG burner produces a **steady, quiet, crisp blue flame** curving neatly around the burner ring (with occasional tiny brief yellow flecks from passing kitchen dust). **Sustained yellow, orange, or smoky flames that leave black soot underneath pots** warn of incomplete combustion and dangerous **carbon monoxide**—an invisible, odourless killer gas. **Delayed noisy lighting (a late whoosh or pop)**, flames lifting off the ring, or a burner failing to stay lit when you release the knob likewise signal trouble needing licensed service.\n\nIf you **smell gas** (added rotten-egg odourant), act calmly and swiftly: **do not flip light switches, do not unplug or touch appliances, and do not strike matches or use a phone indoors.** Extinguish open flames only if already beside you, turn off the gas shut-off valve or cylinder regulator only if safe to reach, open doors and windows wide, leave the building immediately, and call emergency services or the gas utility from outside. Never try to locate a gas leak with a lighter, candle, or homemade guesswork."
     },
     {
       "type": "order",
@@ -138,9 +138,9 @@
       "question": "A kitchen gas burner stays lit with a steady yellow, smoky flame that leaves black soot on pan bottoms. What does this warn about?",
       "options": [
         "Incomplete combustion risking carbon monoxide—call a licensed technician",
-        "Normal extra warmth designed for boiling large cast-iron pots rapidly",
-        "Harmless trace soap film remaining on the outside enamel stovetop frame",
-        "Low mains battery power inside the wall-mounted kitchen extractor switch"
+        "A hotter flame than usual, which only means that the pans will heat up faster",
+        "Grease on the pans burning off, which stops once they are scrubbed",
+        "Gas pressure that is a little low and will recover later in the day"
       ],
       "answer": 0,
       "explanation": "Healthy gas burners burn with a crisp steady blue flame; sustained yellow smoky flames and black soot warn of incomplete burning and carbon monoxide risk."
@@ -151,7 +151,7 @@
       "options": [
         "Clearing recessed brass gas jets with a fine steel sewing needle",
         "Turning hidden brass calibration screws tucked inside control shafts",
-        "Swapping the rear flexible gas supply hose with a universal clamp",
+        "Swapping the rear flexible gas hose for a new one with a hose clamp",
         "Washing cool removable caps gently and drying them fully before seating"
       ],
       "answer": 3,
@@ -173,10 +173,10 @@
       "id": "q4",
       "question": "After wiping down a cool cooktop, a burner pops late during lighting and shows an uneven flame on one side. What simple external mistake often causes this?",
       "options": [
-        "A nearby wall tile cooling the outdoor gas bottle regulator silently",
+        "A gas bottle that is nearly empty and gives an uneven supply to one side",
         "A wet or slightly crooked removable burner cap sitting off its groove",
-        "Excess rinse aid pooled inside the neighbouring kitchen dishwasher tub",
-        "A worn oven-door hinge rubber gasket losing warmth behind the door"
+        "Cleaning that made the jet hole wider, so too much gas now comes out",
+        "A control knob put back on its shaft one notch away from its old place"
       ],
       "answer": 1,
       "explanation": "If a burner cap stays damp or slightly misaligned on its head, air and gas mix unevenly—dry and re-seat it flat when cool; if trouble remains, call a licensed technician."
@@ -186,9 +186,9 @@
       "question": "What vital safety job does the slender brass thermocouple rod standing beside a gas burner perform?",
       "options": [
         "It cuts off gas flow automatically if the burner flame goes out unexpectedly",
-        "It measures boiling pot temperature to adjust pan simmering speed automatically",
-        "It injects extra fresh room air beneath ceramic grates for brighter blue glow",
-        "It cleans soot deposits away from the recessed brass jet after each meal"
+        "It measures the pan temperature and lowers the flame when the food boils",
+        "It makes the spark that lights the burner when the knob is pressed in",
+        "It detects gas leaking into the room and sounds a warning at the stove"
       ],
       "answer": 0,
       "explanation": "The thermocouple senses flame heat and shuts the valve promptly if wind or spills extinguish the burner, preventing unburnt gas from filling the room."

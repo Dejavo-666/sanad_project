@@ -88,7 +88,7 @@
     },
     {
       "type": "warning",
-      "body": "Refrigerant loops are pressurised and may contain flammable gases. Never cut, pierce, braze, loosen flare nuts, or attempt to charge or vent refrigerant yourself. Never use sharp tools inside freezers or climb ladders toward outdoor AC units. Call a certified refrigeration technician for any sealed-system, electrical, or compressor fault."
+      "body": "Refrigerant loops are pressurised and may contain flammable gases. Never cut, pierce, braze, loosen flare nuts, or attempt to charge or vent refrigerant yourself. Never use sharp tools inside freezers or climb ladders toward outdoor AC units. If a cooling pipe is hissing or damaged, keep flames and switches away, open the windows and leave the room. Call a certified refrigeration technician for any sealed-system, electrical, or compressor fault."
     },
     {
       "type": "terms",
@@ -144,8 +144,8 @@
       "options": [
         "Sealed loops never consume gas; true low refrigerant always means a leak",
         "Compressor motors burn small amounts of refrigerant gas during hot weather",
-        "Door gaskets release trace gas slowly every time a freezer door opens",
-        "Defrost heaters evaporate extra refrigerant gas into the rear drip tray"
+        "Gas slowly escapes past the door gaskets each time a door is opened",
+        "Each defrost cycle boils off a little gas, so a yearly top-up is normal"
       ],
       "answer": 0,
       "explanation": "A healthy cooling loop is permanently sealed and never burns refrigerant; low charge proves a leak that must be found and repaired by a certified technician."
@@ -154,10 +154,10 @@
       "id": "q2",
       "question": "The freezer still freezes hard while the fresh-food compartment below turns warm. Which non-refrigerant fault should be suspected early?",
       "options": [
-        "All refrigerant has evaporated out of the lower wall drip tray overnight",
-        "The external wall socket polarity flipped silently after a power cut",
+        "Refrigerant that has run low, because the fridge section always warms first",
+        "A wall socket that supplies too little power for both compartments",
         "A blocked interior air vent, stuck defrost cycle, or stopped fan damper",
-        "The outer cabinet door handle loosened slightly along its top mounting pin"
+        "A compressor that is too small for the amount of food being stored"
       ],
       "answer": 2,
       "explanation": "When the freezer stays cold but the fridge warms, sealed refrigerant is usually intact; choked air ducts, heavy defrost frost, or a failed evaporator fan stop cold air flowing down."
@@ -178,10 +178,10 @@
       "id": "q4",
       "question": "Why must only a certified refrigeration technician handle domestic appliance refrigerant tubing?",
       "options": [
-        "Because copper tubes require ordinary kitchen vinegar flushes before sealing",
-        "Because unsealed plastic fridge walls collapse inward during fan cleanings",
-        "Because thermostat dials reset permanently whenever power cords are unplugged",
-        "Because pressurised gases may be flammable, toxic, and environmentally harmful"
+        "Because copper tubing can be bought only with a technician's card",
+        "Because the tubing carries mains voltage while the compressor runs",
+        "Because the thermostat must be recalibrated whenever a tube is touched",
+        "Because the pressurised gas may be flammable and can injure people and the environment"
       ],
       "answer": 3,
       "explanation": "Sealed cooling loops hold pressurised and often flammable refrigerants that cause frostbite, fire risk, and environmental harm if improperly opened or vented."
@@ -191,9 +191,9 @@
       "question": "Before calling a technician about a warm fridge, which helpful clue narrows the visit fastest?",
       "options": [
         "Exact rating-plate details plus compressor sound and frost location notes",
-        "Chipping the evaporator frost loose yourself with a flat steel scraper",
-        "Buying a universal charging hose online to save on workshop parts costs",
-        "Taping every exterior rear grille shut to trap cold air inside the room"
+        "The age of the fridge and the price of a comparable new model",
+        "How many years ago the refrigerant gas was last topped up",
+        "What a neighbour paid when a similar fridge was last repaired"
       ],
       "answer": 0,
       "explanation": "Providing the exact model revision, whether the compressor hums steadily or clicks, and where frost sits helps the technician diagnose accurately without risking damage."

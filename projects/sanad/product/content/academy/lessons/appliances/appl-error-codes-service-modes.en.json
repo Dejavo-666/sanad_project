@@ -22,7 +22,7 @@
       "type": "order",
       "heading": "Capturing and interpreting a fault code accurately",
       "items": [
-        "Before touching Power or unplugging, write down the exact alphanumeric code or film a short clip of blinking lights—note colour, count per group, and pause length between groups.",
+        "Unless you see smoke, sparks or leaking water (then cut the power first), before touching Power or unplugging, write down the exact alphanumeric code or film a short clip of blinking lights—note colour, count per group, and pause length between groups.",
         "Record the operating context beside the code: selected programme, rough load size or type, temperature choice, and the exact cycle stage where the machine stopped.",
         "Check repeatability carefully: does the code return instantly at start, only when heating, only during spin, or only after heavy loads or long cycles?",
         "Open the user manual or service handbook matching the exact model and factory revision code on the rating plate—do not rely on look-alike model summaries from another year.",
@@ -156,10 +156,10 @@
       "id": "q2",
       "question": "A friend sends you a code table from another appliance maker that uses similar letters and digits. Why should you skip it?",
       "options": [
-        "Because other brands print their tables only for commercial units",
+        "Because only authorised dealers are allowed to read code tables",
         "Because appliance codes vary across brands and model revisions",
-        "Because older tables always swap wash errors with spin errors",
-        "Because letters indicate voltage errors only on gas appliances"
+        "Because codes on older tables are always shorter than new ones",
+        "Because the letters match everywhere and only the digits differ"
       ],
       "answer": 1,
       "explanation": "There is no universal appliance code standard; identical letters or digits routinely mean completely different faults across brands and even factory revisions."
@@ -180,10 +180,10 @@
       "id": "q4",
       "question": "Why is recording load conditions and repeatability helpful alongside an appliance error code?",
       "options": [
-        "It tells parts suppliers which colour trim matches your door frame",
-        "It confirms whether the guarantee covers normal outdoor weather",
+        "It lets the board correct the code by itself on the next cycle",
+        "It shows which part is broken, so no further checks are needed",
         "It separates intermittent triggers from consistent hard failures",
-        "It lets you run heaters safely without checking clogged filters first"
+        "It is only needed so that the maker will honour the guarantee"
       ],
       "answer": 2,
       "explanation": "Knowing whether a fault happens every time or only during heavy loads, high heat, or certain stages narrows the subsystem far faster than a bare code."
@@ -192,9 +192,9 @@
       "id": "q5",
       "question": "What is the main drawback of running a factory reset to clear fault history before writing anything down?",
       "options": [
-        "It permanently weakens the motor's internal insulation coating",
-        "It forces the appliance to lock its inlet water valve shut forever",
-        "It lowers the energy efficiency rating printed on the side frame",
+        "It switches off the door lock and other protection until serviced",
+        "It repairs the fault but hides it from the technician afterwards",
+        "It cancels the guarantee, which is the only real disadvantage",
         "It erases stored diagnostic clues without fixing the underlying fault"
       ],
       "answer": 3,

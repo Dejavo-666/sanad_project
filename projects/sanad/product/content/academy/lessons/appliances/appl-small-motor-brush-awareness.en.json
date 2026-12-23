@@ -133,10 +133,10 @@
       "id": "q1",
       "question": "A clean-filtered vacuum starts only after being nudged, smells sharply of ozone, and throws bright orange sparks inside its vents. What is most likely happening?",
       "options": [
-        "Normal soft static electricity passing harmlessly down the floor hose",
-        "Mild suction blockage inside the clean reusable plastic dust bin lid",
+        "Static electricity from the carpet discharging through the metal hose",
+        "A partly blocked hose that makes the motor spin faster than normal",
         "Worn carbon brushes arcing heavily against the spinning motor commutator",
-        "Cold outdoor humidity drying out the flexible rubber bumper seal ring"
+        "A loose dust bin that lets fine dust burn against the warm motor"
       ],
       "answer": 2,
       "explanation": "Intermittent starts combined with sharp ozone odours and bright heavy arcing through cooling vents are classic symptoms of worn carbon brushes or damaged commutators."
@@ -157,9 +157,9 @@
       "id": "q3",
       "question": "Why is tapping a spluttering vacuum casing to keep it running risky?",
       "options": [
-        "It bends the stainless suction wand slightly out of square alignment",
-        "It cracks the sealed glass water tank inside dry carpet cleaners",
-        "It shifts the power cord rating printed on the moulded wall plug",
+        "It shakes dust loose from the filter and lets it blow into the room",
+        "It cancels the guarantee, although the motor itself is not harmed",
+        "It can crack the plastic shell, which is the only real danger here",
         "Heavy arcing chews grooves into the commutator and overheats windings"
       ],
       "answer": 3,
@@ -169,10 +169,10 @@
       "id": "q4",
       "question": "Why should worn brushed universal motors go to a qualified repair shop rather than receiving trimmed generic brushes?",
       "options": [
-        "Generic graphite blocks turn non-conductive inside normal room air",
+        "Any generic brush is softer than the original and stops the motor at once",
         "Workshops check bearings, commutator wear, and post-repair safety tests",
-        "Double-insulated shells lock permanently after their first factory shut",
-        "Repair shops re-charge internal refrigerant gas beside the brush arms"
+        "A motor casing can be opened only once before it must be replaced",
+        "Workshops always replace the whole motor, so brushes are never needed"
       ],
       "answer": 1,
       "explanation": "Safe motor repair verifies commutator smoothness, shaft bearings, exact brush grade, and electrical insulation integrity after reassembling the shell."
@@ -184,7 +184,7 @@
         "Switch off and unplug safely straight away—do not restart to recheck",
         "Keep running on low suction until the smell fades with cooler room air",
         "Empty the dust bin and immediately resume vacuuming the remaining rug",
-        "Insert a screwdriver through the rear vent slot to spin the fan faster"
+        "Let it cool for a few minutes, then switch on again to see if it returns"
       ],
       "answer": 0,
       "explanation": "Burnt-varnish odour and extreme casing heat warn of failing winding insulation or severe friction; stop and unplug immediately to prevent fire or shock hazards."

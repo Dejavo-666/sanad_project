@@ -7,7 +7,7 @@
     {
       "type": "text",
       "heading": "Three tiers of replacement appliance parts compared",
-      "body": "Spare parts for household appliances fall cleanly into three sourcing tiers—and mixing them up explains why bargain replacements often fail twice as fast.\n\n**Genuine (manufacturer-branded) parts** are distributed directly through the appliance maker's official supply network in sealed packaging matching the exact exploded-diagram code. They carry verified material ratings, matching connector keys, updated design revisions (superseded improvements), and full manufacturer warranty traceability. **OEM (Original Equipment Manufacturer) parts** come straight from the **same specialist factory** that built the pump, valve, bearing, or switch for the appliance brand, sold under the component maker's own box without the appliance badge. When sourced from a reputable authorised distributor using the exact cross-referenced code, a genuine OEM component matches factory quality—often at a gentler price.\n\n**Unverified aftermarket or counterfeit parts** are reverse-engineered copies built to hit the lowest possible price. They often reuse cheaper plastics that soften under hot wash cycles, thinner copper coils that overheat, softer rubber seals that swell in detergent, or inaccurate temperature ratings on thermostats. Worse still, **counterfeit copies** sometimes mimic official boxes closely while skipping internal safety fuses or certified flame-retardant plastics."
+      "body": "Spare parts for household appliances fall cleanly into three sourcing tiers—and mixing them up explains why bargain replacements often fail early.\n\n**Genuine (manufacturer-branded) parts** are distributed directly through the appliance maker's official supply network in sealed packaging matching the exact exploded-diagram code. They carry verified material ratings, matching connector keys, updated design revisions (superseded improvements), and full manufacturer warranty traceability. **OEM (Original Equipment Manufacturer) parts** come straight from the **same specialist factory** that built the pump, valve, bearing, or switch for the appliance brand, sold under the component maker's own box without the appliance badge. When sourced from a reputable authorised distributor using the exact cross-referenced code, a genuine OEM component matches factory quality—often at a gentler price.\n\n**Unverified aftermarket or counterfeit parts** are reverse-engineered copies built to hit the lowest possible price. They often reuse cheaper plastics that soften under hot wash cycles, thinner copper coils that overheat, softer rubber seals that swell in detergent, or inaccurate temperature ratings on thermostats. Worse still, **counterfeit copies** sometimes mimic official boxes closely while skipping internal safety fuses or certified flame-retardant plastics."
     },
     {
       "type": "diagram",
@@ -140,7 +140,7 @@
         "OEM parts are always reverse-engineered copies sold without safety testing",
         "OEM parts come from the same supplier factory without the appliance badge",
         "OEM parts fit universally across all brands without matching model codes",
-        "OEM parts are strictly used parts stripped out of recycled warranty units"
+        "OEM parts are used parts that have been cleaned, tested and resold"
       ],
       "answer": 1,
       "explanation": "An OEM component is built by the exact specialist factory that supplied the appliance maker originally, often sold in the component maker's own packaging through authorised dealers."
@@ -161,10 +161,10 @@
       "id": "q3",
       "question": "What is a major hidden risk of an unverified counterfeit thermal cut-out bought purely for the lowest price?",
       "options": [
-        "It forces the household water softener salt tank to empty prematurely",
-        "It switches the control panel display language permanently to symbols",
+        "It wears out sooner, but it fails safely and is cheap to replace",
+        "It may look slightly different, although it protects just as well as the old one",
         "It may trip at the wrong heat level or lack flame-retardant housing",
-        "It leaves harmless white detergent streaks across clean glassware"
+        "It may heat the machine more slowly and make each cycle longer"
       ],
       "answer": 2,
       "explanation": "Poorly calibrated or counterfeit thermal fuses fail to open at the safe temperature or use inferior plastic, eliminating fire protection when overheating strikes."
@@ -185,9 +185,9 @@
       "id": "q5",
       "question": "Why should you inspect a newly delivered replacement hose seal or switch side by side against the old part without forcing it?",
       "options": [
-        "To stretch soft rubber seals permanently before pushing them into place",
-        "To prove the original appliance manufacturer built older units poorly",
-        "To remove manufacturer safety tags so the plastic cools faster in use",
+        "To see whether the old part can be cleaned and kept as a spare",
+        "To check that the new part is heavier, which proves it is genuine",
+        "To copy the wear marks of the old part onto the new one by hand",
         "To verify pin layout, seal profile, and mounting tabs match accurately"
       ],
       "answer": 3,

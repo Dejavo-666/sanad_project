@@ -142,10 +142,10 @@
       "id": "q1",
       "question": "Someone claims removing the metal cover of a microwave is safe once the wall plug sits visibly on the table. Why is that dangerously wrong?",
       "options": [
-        "Because the interior cavity lamp stores bright rays behind the metal door",
-        "Because the glass tray gear keeps spinning from inertia",
+        "Because the microwaves themselves stay trapped in the cavity for some hours",
+        "Because the door switches feed mains power back into the casing",
         "Because its high-voltage capacitor can hold a lethal charge inside",
-        "Because dust builds static pressure inside the rear flap"
+        "Because the clock battery keeps the whole circuit running inside"
       ],
       "answer": 2,
       "explanation": "A microwave high-voltage capacitor can stay fatally charged long after power is removed—especially if its internal bleeder resistor silently failed."
@@ -155,9 +155,9 @@
       "question": "Why should an owner never rely solely on a microwave's built-in bleeder resistor to make the interior safe?",
       "options": [
         "Because the tiny discharge resistor can fail silently at any time",
-        "Because bleeder resistors work only when the door stays slightly ajar",
-        "Because makers fit bleeder resistors in commercial units",
-        "Because bleeder resistors recharge when the tray lifts"
+        "Because the resistor works only while the oven is still plugged in",
+        "Because bleeder resistors are fitted only in commercial ovens",
+        "Because the resistor empties the capacitor only after a full day"
       ],
       "answer": 0,
       "explanation": "Internal discharge resistors can break or go open-circuit silently; there is zero visual clue showing whether dangerous stored voltage remains."
@@ -190,10 +190,10 @@
       "id": "q5",
       "question": "What additional hazard lies inside a microwave oven's magnetron ceramic insulator if it is cracked or mishandled?",
       "options": [
-        "Pressurised hydrocarbon cooling gas leaks slowly across the room floor",
+        "Radiation that goes on leaking from the broken ceramic for weeks",
         "Toxic ceramic dust hazard alongside specialist high-voltage exposure",
-        "Corrosive dishwasher salt brine sprays outward from behind the lamp",
-        "Hot soapy drain water collects behind the bottom turntable coupling"
+        "Flammable gas that escapes from the tube and can catch fire",
+        "Sharp edges only, which ordinary work gloves protect against fully"
       ],
       "answer": 1,
       "explanation": "Magnetron tubes can contain beryllium-oxide ceramic insulators that create severe dust hazards if cracked, reinforcing why only specialists open microwave housings."
