@@ -4,7 +4,7 @@
 
 ## Now
 
-- **28-hardening**: worker busy on the computer; round 1; Opus fixes used 0 of 3; last change 2026-12-23 14:14
+- **28-hardening**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-23 14:14
 - **Approved and merged last** (UTC): 27-studio-plans (2026-12-23 09:19), 26-moderation (2026-12-22 11:28), 43-lessons-metalwork-1-2 (2026-12-22 05:05), 41-lessons-carpentry-1-2 (2026-12-22 05:01), 25-community (2026-12-21 21:14)
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
@@ -46,7 +46,7 @@
 | [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/25-community/round-2/REPORT.md) | [round 2](tasks/25-community/round-2/REVIEW.md) | `29e441a` |
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/26-moderation/round-3/REPORT.md) | [round 3](tasks/26-moderation/round-3/REVIEW.md) | `a17479d` |
 | [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/27-studio-plans/round-3/REPORT.md) | [round 3](tasks/27-studio-plans/round-3/REVIEW.md) | `6c10fd0` |
-| [28-hardening](tasks/28-hardening/BRIEF.md) Security, accessibility, backup and easy start | Worker busy | opencode (opencode-go/deepseek-v4.1-flash) | 1 | - | - |  |
+| [28-hardening](tasks/28-hardening/BRIEF.md) Security, accessibility, backup and easy start | Worker busy on GitHub | opencode (opencode-go/deepseek-v4.1-flash) | 1 | - | - |  |
 | [29-fix-library](tasks/29-fix-library/BRIEF.md) Shared fix library: save fixes, use them first next time | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/29-fix-library/round-2/REPORT.md) | [round 2](tasks/29-fix-library/round-2/REVIEW.md) | `8830b83` |
 | [30-lessons-automotive-1-2](tasks/30-lessons-automotive-1-2/BRIEF.md) Academy lessons: Automotive, level 1 and 2 | **Approved** | agy | 4 | [round 4](tasks/30-lessons-automotive-1-2/round-4/REPORT.md) | [round 4](tasks/30-lessons-automotive-1-2/round-4/REVIEW.md) | `5547b03` |
 | [31-lessons-automotive-3-4](tasks/31-lessons-automotive-3-4/BRIEF.md) Academy lessons: Automotive, level 3 and 4 | **Approved** | agent (Gemini 4 Neon (Antigravity)) | 1 | - | [round 1](tasks/31-lessons-automotive-3-4/round-1/REVIEW.md) | `1ab2ab3` |
