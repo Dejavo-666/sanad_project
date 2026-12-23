@@ -1,0 +1,214 @@
+{
+  "minutes": 19,
+  "recap": "In earlier lessons you stabilised dents, scratches, and lifting veneer gently and tested stain and multi-coat finishes on matched offcuts. You also learned to identify wood species, grain direction, and exact cleanup solvents for oils, varnishes, and shellac.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "On ordinary modern furniture, sanding off an old finish and spraying a fresh coat may restore tidy appearance. On historic, antique, or heirloom woodwork, aggressive stripping erases original tool marks, rich age patina, thin antique veneer, and market or family value permanently. Conservation carpentry follows a calmer principle: clean lightly, consolidate fragile fibres, use reversible repairs, and know when a museum-trained conservator should take the lead.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why cleaning, consolidation, and reversible adhesives outperform full stripping",
+      "body": "Decades of gentle light, wax, and air deepen timber into a subtle warm patina impossible to fake with modern harsh stains. Before reaching for sandpaper or chemical stripper, inspect whether dull cloudiness is merely surface grime, smoke film, or old wax build-up sitting over a sound shellac or oil finish. Gentle cleaning with matched mild methods preserves history while restoring clarity—never test cleaners on prominent front faces.\n\nReversibility means a future restorer can undo today's repair safely without tearing antique timber apart. Traditional hide glue softens cleanly with controlled warmth and gentle moisture, allowing loose mortise-and-tenon legs to be repaired decades from now without snapping fibres. By contrast, permanent construction adhesives, epoxy blobs, or extra steel nails destroy joints, trap wood movement, and devalue cherished pieces permanently. Similarly, matching shellac can often revive an aged French-polished surface without stripping down to pale bare wood—cleaned up using denatured alcohol rather than water or oil solvents."
+    },
+    {
+      "type": "text",
+      "heading": "Preserving thin veneer and matching losses calmly",
+      "body": "Antique veneers—often hand-sawn or thin decorative marquetry—cannot tolerate heavy machine sanding; one brisk pass burns straight through into the dark substrate below. Save loose detached fragments inside labelled envelopes rather than sweeping them away, because even a tiny sliver fits back seamlessly like a puzzle piece. Stabilise gentle bubbling edges using reversible glue worked sparingly beneath the lifted lip, protected by waxed paper and flat cauls under light even clamping.\n\nNever hide missing antique veneer beneath painted wood filler streaks or modern glossy lacquer. For intricate floral inlays, brass stringing, warped curved panels, or heirloom structural breaks, pause completely before touching glue or blades."
+    },
+    {
+      "type": "text",
+      "heading": "Recognising when to refer pieces to trained conservators",
+      "body": "Seek a trained furniture conservator whenever a piece carries documented historic age, signature maker stamps, fine marquetry, lacquered gilding, fragile ivory or shell inlay, active woodworm tunnels inside carved legs, or uncertain financial or cultural significance. Conservators inspect wood under magnification, test historic coatings gently on tiny hidden edges, document every intervention photographically, and protect long-term stability without erasing craftsmanship."
+    },
+    {
+      "type": "warning",
+      "body": "Aggressive chemical paint strippers emit hazardous fumes, dissolve delicate hide-glue joints, and ruin historic value permanently. Never sand thin antique veneer with coarse paper, never soak antique joints in water, and refer valued heirlooms or museum-grade pieces directly to trained furniture conservators before attempting any repair."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Clean surface grime gently and assess whether existing shellac or patina can be revived intact.",
+        "Save every loose veneer sliver and use reversible hide glue with padded cauls when authorised.",
+        "Keep careful written notes and photographs of original construction before touching a joint.",
+        "Refer marquetry, gilding, signed antiques, and structural heirloom breaks to trained conservators."
+      ],
+      "bad": [
+        "Stripping and power-sanding an antique table down to bright pale bare wood to look brand new.",
+        "Driving shiny drywall screws or pouring rigid epoxy straight into loose antique chair legs.",
+        "Sweeping chipped curls of matching veneer into the bin and filling patches with dark putty.",
+        "Applying harsh household bleach or heavy alkaline oven cleaners across aged wood veneers."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Conservation-minded assessment sequence for aged wooden furniture",
+      "items": [
+        "Photograph the piece from every angle and collect any loose splinters, brass pulls, or veneer flakes inside clean envelopes.",
+        "Check whether historic age, signed stamps, fine inlay, or structural damage call directly for a trained conservator.",
+        "Examine the existing finish gently to separate removable surface dust or haze from genuine worn-through timber.",
+        "Document any reversible cleaning, paste-wax surface buffing, or hide-glue stabilisation plan before touching the piece."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Soft daylight studio photograph of an aged carved dark walnut chair corner resting gently on a padded pale linen sheet beside small blank white paper envelopes holding tiny detached veneer slivers and a soft natural bristle dusting brush.",
+            "alt": "Antique chair corner on protective cloth with paper envelopes for loose fragments and a soft brush."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Minimum-intervention conservation workflow for historic woodwork",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "doc",
+            "label": "Photograph & save loose chips"
+          },
+          {
+            "id": "val",
+            "label": "Check heritage or inlay value"
+          },
+          {
+            "id": "clean",
+            "label": "Gentle clean & finish check"
+          },
+          {
+            "id": "rev",
+            "label": "Reversible repair if simple"
+          },
+          {
+            "id": "ref",
+            "label": "Refer rare work to conservator"
+          }
+        ],
+        "notes": {
+          "clean": "Avoid stripping intact patina or old shellac needlessly.",
+          "rev": "Reversible hide glue protects future safe disassembly."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Gentle dry-brush dusting along delicate historic carving",
+      "picture": {
+        "brief": "Close daylight view of an adult wearing thin cotton conservation gloves holding a very soft clean bristle brush to dust gently across delicate carved antique wood relief without scratching patina, face out of frame, uncluttered neutral studio.",
+        "alt": "Cotton-gloved hand gently dusting carved antique wood detail with a soft bristle brush."
+      },
+      "caption": "Soft dry brushing and documentation always come before solvents, adhesives, or any mechanical intervention."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Patina",
+          "original": "Age patina",
+          "meaning": "The subtle depth, colour warmth, and sheen built slowly over decades of light, handling, and gentle care on old timber."
+        },
+        {
+          "term": "Reversible adhesive",
+          "original": "Reversible adhesive",
+          "meaning": "A repair glue such as hide glue that future conservators can gently soften and undo without breaking original wood fibres."
+        },
+        {
+          "term": "Consolidation",
+          "original": "Wood consolidation",
+          "meaning": "Strengthening fragile decayed or powdery fibres internally with compatible conservation media rather than carving original wood away."
+        },
+        {
+          "term": "Marquetry",
+          "original": "Marquetry inlay",
+          "meaning": "Decorative patterns fitted cleanly from tiny cut pieces of contrasting thin wood veneers, metal, or shell."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Preserving aged patina through gentle cleaning beats full stripping and aggressive power sanding on valued old woodwork.",
+    "Reversible hide glue protects future safe servicing; permanent epoxy and extra screws destroy antique joints and value.",
+    "Save loose antique veneer flakes carefully and never cut through thin veneers with coarse abrasives.",
+    "Refer signed pieces, fine marquetry, gilded frames, and uncertain cultural heirlooms straight to trained conservators."
+  ],
+  "exercise": {
+    "title": "Draft a conservation care note for a family wooden heirloom",
+    "steps": [
+      "Choose an old wooden household object—or imagine a grandfather's veneered side table with loose edge veneer and dusty carving.",
+      "Write a calm inspection log describing patina, any loose fragments to save, surface grime, and joint wobble strictly by sight.",
+      "Decide which gentle reversible actions belong at home (soft dry brushing, saving flakes, keeping steady humidity) versus which belong with a conservator.",
+      "Explain in two sentences why stripping an old shellac finish or injecting rigid epoxy harms future care."
+    ],
+    "doneWhen": "You have drafted a non-invasive inspection log separating safe care from specialist conservation work.",
+    "safety": [
+      "Observe gently by sight and soft dry dusting only—do not apply chemical strippers, household bleach, or epoxy.",
+      "Support fragile antique legs and loose drawers carefully from underneath so pieces do not drop.",
+      "Refer potentially valuable, gilded, or heavily damaged pieces to trained furniture conservators before any intervention."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why do furniture conservators prefer traditional reversible hide glue over rigid epoxy on loose antique chair joints?",
+      "options": [
+        "Future restorers can undo hide glue cleanly with warmth",
+        "Hide glue fills deep gaps like a rigid hard plastic block",
+        "Epoxy cracks loose easily across dry winter joints",
+        "Hide glue stays waterproof on rainy patios"
+      ],
+      "answer": 0,
+      "explanation": "Reversibility ensures future specialists can re-open and service heirloom joints without tearing apart original timber."
+    },
+    {
+      "id": "q2",
+      "question": "What should you do right away when you notice a small detached sliver of antique veneer lying on a tabletop?",
+      "options": [
+        "Fill the pale recess immediately with dark wax putty",
+        "Brush the loose flake away and sand flat",
+        "Save the fragment safely inside a dry clean envelope",
+        "Seal the bare patch with glossy spray coat"
+      ],
+      "answer": 2,
+      "explanation": "Original matching flakes fit seamlessly back into their exact grain pattern during conservation repair."
+    },
+    {
+      "id": "q3",
+      "question": "Why can aggressive power sanding ruin historic veneered chests in seconds?",
+      "options": [
+        "Power sanders soften old hide glue inside leg joints",
+        "Antique veneers are very thin and wear through rapidly",
+        "Power sanders expand dry glue lines across carved legs",
+        "Sanding cools old shellac until it cracks straight down"
+      ],
+      "answer": 1,
+      "explanation": "Decorative hand-cut veneers are often remarkably thin; machine sanding quickly punches through into the dark core beneath."
+    },
+    {
+      "id": "q4",
+      "question": "Which characteristic makes an old wooden piece best referred immediately to a trained furniture conservator?",
+      "options": [
+        "Light household dust resting along flat lower stretchers",
+        "One plain dry wooden knob needing a gentle cloth wipe",
+        "Minor surface scuffs on a recent flat-pack pine shelf",
+        "Fine marquetry inlay or documented historic maker marks"
+      ],
+      "answer": 3,
+      "explanation": "Rare inlays, gilding, signed historic makers, and high-value cultural items demand specialist testing and documentation."
+    },
+    {
+      "id": "q5",
+      "question": "Which solvent matches a historic shellac finish when a specialist tests gentle surface revival?",
+      "options": [
+        "Warm soapy water rubbed over raw end grain",
+        "Denatured alcohol matched specifically to shellac film",
+        "Oil-based mineral spirits used for varnish",
+        "Raw linseed oil applied thick over dust"
+      ],
+      "answer": 1,
+      "explanation": "Shellac dissolves in denatured alcohol, allowing specialists to assess or amalgamate aged coats without stripping bare wood."
+    }
+  ]
+}

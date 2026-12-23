@@ -1,0 +1,252 @@
+{
+  "minutes": 19,
+  "recap": "In earlier lessons you walked around outdoor decks and pergolas checking for ground-level rot and hardware rust, and mapped structural approval boundaries for roofs, balconies, and load-bearing walls. You also learned how moisture absorption weakens timber end grain.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Not every dark stain on old wood means ruin, and not every crisp coat of paint hides solid timber underneath. Being able to separate harmless surface discolouration from active wet rot, serious dry-rot concerns, and boring insect activity lets you stop cosmetic patchwork before structural timber fails silently. Equally critical is knowing when to hand an investigation straight to moisture specialists, licensed pest controllers, or structural engineers.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Separating surface staining from active wet rot, dry rot, and woodworm",
+      "body": "Outdoor silver-grey weathering and faint black surface mildew often sit paper-thin on intact timber; brushing cleanly reveals firm solid wood underneath. Active wet rot behaves very differently: sustained liquid moisture feeds fungi inside dark, softened, fibrous wood that crumbles easily along the grain, shrinking and cracking in long lines once dried. Fixing the water source—leaking gutters, splash-back, broken flashing—stops wet rot from advancing.\n\nTrue dry rot is far more alarming inside buildings: specialised fungi travel across damp masonry behind plaster and spread cotton-like sheets or thick strands carrying moisture into nearby timbers, leaving deep cubical cracking across dry-looking wood. Boring insect attack (woodworm) shows neat tiny round or oval exit holes scattered on faces, sometimes with piles of fresh pale powdery dust—called frass—directly below. Old darkened empty holes with zero fresh frass may reflect historic inactive attack, whereas crisp bright powder signals active larvae inside."
+    },
+    {
+      "type": "text",
+      "heading": "Moisture paths and knowing who leads the investigation",
+      "body": "Timber decay rarely appears randomly—it traces a physical water path such as bridged damp-proof courses, leaking roof valleys, cracked exterior render, condensation inside sealed unvented voids, or failed bath traps above ceiling joists. Painting, filling, or spraying timber hardener over wet decaying beams hides the symptom while the hidden water path destroys neighbouring structure.\n\nThree specialists handle problems beyond visual carpentry checks: qualified moisture or building-envelope investigators trace hidden leaks and humidity safely; licensed pest-control specialists confirm active insect species and carry out regulated treatments (avoid unlabelled chemical mixing indoors); and structural engineers verify residual load capacity of any floor joist, stair beam, roof truss, or wall plate touched by decay or tunnels."
+    },
+    {
+      "type": "text",
+      "heading": "Safe documentation and clear repair limits",
+      "body": "Before calling specialists, photograph affected zones in bright daylight alongside a pencil or neutral scale marker (without prying out structural wood), record whether surfaces smell musty or feel cool and damp, and note nearby water pipes, exterior drains, or cracked tiles. Mark loose floorboards or soft deck areas visibly so family members stay clear until professionals inspect the framing."
+    },
+    {
+      "type": "warning",
+      "body": "Do not apply over-the-counter toxic wood preservatives or insect pesticides indoors without proper licensing and ventilation—many products are hazardous to lungs, pets, and groundwater. Never rely on filler or paint to disguise soft structural rot in beams, stairs, or balconies; isolate unsafe areas and summon licensed pest, moisture, or structural specialists."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Distinguish firm weathered grey surfaces from softened fibrous rot or cubical dry-rot cracking.",
+        "Watch for fresh pale powdery frass below crisp holes as a clue of possible active insect attack.",
+        "Trace leaking roofs, flashing, pipes, or blocked vents before planning any timber repair.",
+        "Engage licensed pest specialists, moisture investigators, and structural engineers for active or structural decay."
+      ],
+      "bad": [
+        "Scooping epoxy wood filler into a soft rotting deck joist to make the surface look firm.",
+        "Spraying unlabelled chemical pest poisons liberally inside closed living spaces.",
+        "Assuming every old darkened exit hole proves live infestation without checking for fresh dust.",
+        "Blaming timber decay solely on bad paint without repairing the leak soaking the wall behind."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Calm visual triage sequence for suspect wooden damage",
+      "items": [
+        "Keep weight off suspect floors or stairs and observe safely from solid dry ground in bright light.",
+        "Note visual clues: greying versus dark soft crumbling fibres, cubical cracks, cottony fungal growth, or fresh powdery frass.",
+        "Scan nearby ceilings, gutters, skirting, and pipe lines to trace possible active moisture paths feeding decay.",
+        "Photograph findings clearly and refer active rot, suspect dry rot, fresh frass, or structural wood to qualified specialists."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close daylight photograph of an unfinished weathered wooden beam corner sitting dry on a table showing several small clean round woodworm exit holes alongside a tiny mound of pale fine powdery wood dust beside the timber, crisp realistic texture, no writing.",
+            "alt": "Weathered timber beam showing small round exit holes and pale powdery frass dust."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Diagnostic triage from visual clue to specialist referral",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "clue",
+            "label": "Inspect stain, softness & holes",
+            "kind": "source"
+          },
+          {
+            "id": "wet",
+            "label": "Soft fibres / leak -> Wet rot",
+            "kind": "part"
+          },
+          {
+            "id": "dry",
+            "label": "Cubical crack -> Dry rot check",
+            "kind": "part"
+          },
+          {
+            "id": "pest",
+            "label": "Fresh frass -> Pest check",
+            "kind": "part"
+          },
+          {
+            "id": "pro",
+            "label": "Refer to moisture/pest/engineer",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "clue",
+            "to": "wet",
+            "kind": "signal"
+          },
+          {
+            "from": "clue",
+            "to": "dry",
+            "kind": "signal"
+          },
+          {
+            "from": "clue",
+            "to": "pest",
+            "kind": "signal"
+          },
+          {
+            "from": "wet",
+            "to": "pro",
+            "kind": "signal"
+          },
+          {
+            "from": "dry",
+            "to": "pro",
+            "kind": "signal"
+          },
+          {
+            "from": "pest",
+            "to": "pro",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "dry": "Suspect dry rot spreads beyond the wet spot and needs urgent review.",
+          "pro": "Never hide soft structural timber beneath paint or cosmetic filler."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Cubical shrinkage cracking and darkened soft rot at a damp joint",
+      "picture": {
+        "brief": "Close daylight exterior photograph of a damp darkened bottom end of a painted wooden window sill showing flaking paint, fibrous crumbling soft brown rot, and deep square cross-cracks right above wet stone masonry, crisp natural detail.",
+        "alt": "Flaking painted window sill corner showing darkened soft rot and deep shrinkage cracks."
+      },
+      "caption": "Deep cross-cracking and soft crumbling fibres signal advanced decay requiring moisture elimination and proper timber renewal."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Frass",
+          "original": "Woodworm frass",
+          "meaning": "Fine powdery sawdust pushed out of tiny exit holes by boring beetle larvae; fresh pale powder suggests active attack."
+        },
+        {
+          "term": "Wet rot",
+          "original": "Wet rot decay",
+          "meaning": "Localised fungal breakdown inside persistently soaked timber that softens fibres and stops once the water source dries."
+        },
+        {
+          "term": "Dry rot",
+          "original": "True dry rot",
+          "meaning": "Aggressive indoor fungal decay able to cross damp masonry toward nearby dry timber, causing deep cubical cracking."
+        },
+        {
+          "term": "Moisture path",
+          "original": "Moisture ingress path",
+          "meaning": "The physical route—leak, flashing gap, condensation, or ground contact—supplying sustained water that drives timber decay."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Surface silvering or mild mildew leaves timber solid underneath, whereas wet rot softens fibres and dry rot triggers deep cubical cracking.",
+    "Small round exit holes need frass inspection: fresh pale powdery dust points to active boring insects rather than historic inactive holes.",
+    "Always find and fix the moisture path feeding rot; filler and paint alone trap dampness and accelerate structural failure.",
+    "Refer suspected dry rot, active pest attack, indoor chemical treatments, and decayed beams to moisture, pest, or structural specialists."
+  ],
+  "exercise": {
+    "title": "Build a visual rot and pest triage card on paper",
+    "steps": [
+      "Create a four-row observation table on paper: Surface Weathering, Active Wet Rot, Dry Rot Concern, and Boring Insect Holes.",
+      "Under each row write the main visual clues you look for by sight alone—colour, crack pattern, fungal growth, or fresh powdery frass.",
+      "Next to each row write the likely moisture path or cause and the exact specialist you would contact when structural wood is affected.",
+      "Write two safety rules explaining why you never probe deeply into weak beams or spray unlabelled poisons indoors."
+    ],
+    "doneWhen": "You have completed a clear four-row diagnostic reference card pairing visual clues with appropriate licensed specialists.",
+    "safety": [
+      "Keep this triage exercise strictly on paper and visual observation from safe solid flooring.",
+      "Never climb weak joists, break open fungal growths that disperse irritating spores, or apply unlabelled chemical preservatives.",
+      "Wear a fitted dust respirator if viewing dusty crawl spaces briefly with owner permission, and leave testing to licensed investigators."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What visual clue beside tiny round woodworm exit holes most strongly suggests an active infestation rather than old historic damage?",
+      "options": [
+        "Fresh pale powdery frass dust beneath crisp holes",
+        "Dark painted edges sealed smoothly decades earlier",
+        "Dry silver-grey weathering along sunny board tops",
+        "Shallow hairline checking near exposed end grain"
+      ],
+      "answer": 0,
+      "explanation": "Fresh bright powdery frass pushed out onto nearby shelves indicates live larvae emerging now, unlike old empty darkened holes."
+    },
+    {
+      "id": "q2",
+      "question": "Why is patching a soft wet-rotted window sill or deck joist with thick wood filler alone unsafe?",
+      "options": [
+        "Filler stops dry indoor sun from whitening painted wood",
+        "It traps moisture and leaves decayed structure weak",
+        "Filler turns copper-treated timber grey within days",
+        "Topcoats peel off bright white filler before drying"
+      ],
+      "answer": 1,
+      "explanation": "Cosmetic putty never restores strength or fixes the water path; hidden decay continues weakening the member out of sight."
+    },
+    {
+      "id": "q3",
+      "question": "Which characteristic makes suspected true dry rot inside a building especially urgent to refer?",
+      "options": [
+        "It appears only as harmless grey tinting on outdoor slats",
+        "It clears away completely with one dry indoor brush pass",
+        "It spreads across damp masonry into nearby dry wood",
+        "It stays confined strictly to loose painted drawer pulls"
+      ],
+      "answer": 2,
+      "explanation": "Dry-rot fungi bridge damp brick or plaster with strands that transport water to distant dry structural timbers."
+    },
+    {
+      "id": "q4",
+      "question": "When damp decay hits a floor joist or roof beam, which specialist assesses whether the timber can still safely carry load?",
+      "options": [
+        "A decorative wood finisher matching clear satin sheen",
+        "A cabinet supplier preparing rough sheet nesting maps",
+        "A store clerk supplying indoor acrylic wood putty",
+        "A qualified structural engineer inspecting the member"
+      ],
+      "answer": 3,
+      "explanation": "Only a structural engineer can determine remaining safe capacity and specify compliant repair or replacement."
+    },
+    {
+      "id": "q5",
+      "question": "What is the safest approach when facing active boring insects inside occupied household timber?",
+      "options": [
+        "Apply unlabelled outdoor chemical mixtures indoors fast",
+        "Call a licensed pest specialist for identification",
+        "Cover every tiny exit hole tightly with indoor tape",
+        "Wash the affected beam repeatedly with warm soapy water"
+      ],
+      "answer": 1,
+      "explanation": "Licensed pest controllers confirm species activity accurately and apply safe approved treatments without indoor toxicity risks."
+    }
+  ]
+}

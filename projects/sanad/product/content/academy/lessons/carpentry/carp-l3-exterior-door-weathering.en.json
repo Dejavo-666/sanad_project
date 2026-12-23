@@ -1,0 +1,215 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you traced why interior doors stick or rub and aligned hinges, latches, and strike plates safely. You also saw how uneven reveals distinguish hinge sag from humidity swelling and why security or fire-rated doors need specialist care.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Unlike interior doors shielded from rain and sun, exterior doors sit at the front line of water leakage, wind pressure, dust, and wide outdoor temperature swings. A crisp weatherstrip alone never saves a doorway if rain runs behind the outer trim or pools beneath the wooden jamb ends. Understanding sill pans, drip caps, perimeter seals, and exterior hardware lets you spot water paths early and decide calmly between simple seal upkeep and professional frame replacement.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Sill pans, drip caps, weatherstrips, and exterior-grade hardware",
+      "body": "Good exterior door weatherproofing sheds water outward at every horizontal ledge before it can migrate behind timber or masonry. At the top edge above the outer casing, a sloped metal or moulded drip cap directs running wall water away from the head seam instead of letting drops slip behind the architrave. Down at the very bottom beneath the threshold, a sloped waterproof sill pan acts like a shallow tray directing any wind-driven water back outside rather than soaking the subfloor or masonry ledge.\n\nAround both jambs and the head stop, compressible perimeter weatherstrips seal against drafts, dust, and blowing rain while still allowing the latch to close comfortably without slamming. Beneath the door leaf, a threshold sweep bridges the bottom gap cleanly. Exterior hinges, strike plates, and exposed screws must use corrosion-resistant finishes—such as stainless steel or exterior-rated coatings—because ordinary indoor plated steel rusts, stains painted timber, and seizes rapidly outdoors."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting rot at jamb bottoms and tracing hidden water ingress paths",
+      "body": "Water damage usually starts quietly where end grain sits closest to wet concrete, mop water, or splash-back from rain steps. Inspect the bottom few inches of both outer wooden jambs and the outer trim regularly for flaking dark paint, spongy soft wood, hairline cracks that stay damp after drying weather, or rusty stains weeping from lower hinge pins. Gently press a blunt wooden pencil tip against suspect paint—never gouge solid trim with a sharp blade. Softness or crumbling beneath intact paint indicates concealed decay.\n\nFollow moisture clues upward as well: peeling interior baseboard paint beside a door frame, dark halos across tile grout, or damp plaster on the reveal inside often trace back to a missing head drip cap, failed exterior perimeter sealant, or a flat threshold sloping inward. Never paint over damp soft rot or caulk an active drip path closed at the bottom edge—sealing moisture inside traps decay and accelerates damage out of sight."
+    },
+    {
+      "type": "text",
+      "heading": "Simple maintenance versus specialist exterior or fire-door work",
+      "body": "Homeowners can safely brush grit from threshold drainage channels, replace worn push-in perimeter weatherstrips of matching profile, tighten loose exterior screws, and renew cracked exterior flexible caulk along dry upper and side trim joints while leaving the bottom edge able to drain. Always verify the door manufacturer's care sheet before altering seal profiles so latches do not jam.\n\nCall a qualified exterior door installer or carpenter whenever you discover rotten structural jambs, daylight under a sagging frame, standing water leaking inside the threshold, warped multi-point security locks, or damaged fire-rated entry doors. Fire-rated doors rely on certified frames, intumescent seals, and hardware clearances that only licensed specialists may repair or replace."
+    },
+    {
+      "type": "warning",
+      "body": "Never modify, trim, or swap seals on a fire-rated apartment entry door or multi-point security door using generic hardware strips—it can compromise fire containment or emergency escape. Stop and consult a licensed carpenter or building-envelope specialist if damp reaches wall electrics, masonry lintels crack, or frame rot weakens entry security."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Direct rain outward with a sloped head drip cap, waterproof sill pan, and intact perimeter seals.",
+        "Keep threshold weep channels swept clear and inspect jamb end grain after heavy rain.",
+        "Use stainless steel or exterior-rated corrosion-resistant hinges and fasteners outdoors.",
+        "Refer rotten frames, leaking thresholds, and fire-rated entry doors to qualified installers."
+      ],
+      "bad": [
+        "Caulking across the very bottom exterior drain gap and trapping wind-driven water inside.",
+        "Painting thick glossy coats straight over soft, damp, rotting jamb bottom fibres.",
+        "Fitting unrated indoor plated hinges on a rain-exposed exterior timber door frame.",
+        "Replacing a fire-rated door's special intumescent seal with ordinary foam draft tape."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Water-path inspection sequence around an exterior doorway",
+      "items": [
+        "Inspect the outer wall above the door head for a sloped drip cap and sound side-trim sealant with no cracked gaps.",
+        "Check the perimeter weatherstrips and lower door sweep evenly for daylight leaks, tears, or flattened hard sections.",
+        "Examine the threshold slope and sweep grit from drainage grooves so rain moves outward away from the floor.",
+        "Check both lower jamb bottoms gently with a blunt tool for soft rot, bubbling paint, or rust weeping from hinges."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Low close daylight photograph of an exterior home doorway showing a brushed metal threshold sloped outward, clean weatherstrip sweep meeting the sill evenly, and pale tiled landing clear of puddles or dirt.",
+            "alt": "Exterior door threshold sloped outward beneath an even door sweep seal."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How exterior doorway layers shed water outward",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "cap",
+            "label": "Head drip cap sheds wall rain",
+            "thickness": "thin"
+          },
+          {
+            "id": "strip",
+            "label": "Perimeter weatherstrip blocks wind",
+            "thickness": "medium"
+          },
+          {
+            "id": "sweep",
+            "label": "Door sweep bridges bottom gap",
+            "thickness": "thin"
+          },
+          {
+            "id": "pan",
+            "label": "Sloped sill pan drains outside",
+            "thickness": "thick"
+          }
+        ],
+        "notes": {
+          "cap": "Stops water from running behind the top outer casing.",
+          "pan": "Protects subfloor and jamb end grain from wind-driven rain."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Checking the bottom of an exterior jamb for early rot clues",
+      "picture": {
+        "brief": "Close daylight view of the bottom corner of a painted exterior wooden door jamb beside a concrete sill showing peeling paint and slightly darkened wood right above the masonry step, inspected carefully with the blunt eraser end of a pencil, hand slightly in frame.",
+        "alt": "Peeling paint at the base of an exterior wooden jamb checked gently with a pencil eraser."
+      },
+      "caption": "Peeling, darkening, or soft wood at the base of a jamb signals moisture absorption from end grain or splash-back."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Sill pan",
+          "original": "Sill pan flashing",
+          "meaning": "A waterproof sloped tray installed beneath an exterior threshold to catch leaking water and direct it back outdoors."
+        },
+        {
+          "term": "Drip cap",
+          "original": "Head drip cap",
+          "meaning": "A sloped metal or moulded lip fitted above exterior trim to kick running wall rain clear of the top frame joint."
+        },
+        {
+          "term": "Door sweep",
+          "original": "Threshold door sweep",
+          "meaning": "A flexible strip along the bottom edge of a door leaf that bridges the gap above the threshold against drafts and dust."
+        },
+        {
+          "term": "Intumescent seal",
+          "original": "Intumescent fire seal",
+          "meaning": "A specialist fire-door strip that expands when heated to block smoke and flames; never swap it for standard weatherstrip."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Exterior frames shed water outward using head drip caps, perimeter weatherstrips, bottom sweeps, and waterproof sill pans.",
+    "Match exterior hinges and fasteners to stainless or corrosion-resistant grades so outdoor exposure does not seize hardware.",
+    "Check lower jamb bottoms, peeling trim paint, and indoor baseboard moisture regularly without trapping active water behind caulk.",
+    "Leave frame rot, threshold leaks, multi-point lock alignment, and fire-rated entry doors to qualified professionals."
+  ],
+  "exercise": {
+    "title": "Walk around an exterior door and log weatherproofing clues",
+    "steps": [
+      "Observe the outside and inside of one residential exterior doorway (skip communal apartment lobby doors beyond brief viewing).",
+      "Record whether a head drip cap sits above the outer trim, whether perimeter seals show gaps or flattening, and whether threshold weep grooves are free of grit and leaves.",
+      "Press gently with a blunt pencil eraser near the lower outer jamb corners and note any peeling paint, dark damp patches, or hinge rust.",
+      "List which items are simple housekeeping upkeep versus which findings would call for a qualified carpenter."
+    ],
+    "doneWhen": "You have logged upper drip protection, seal condition, threshold drainage, and jamb-base condition with clear referral boundaries.",
+    "safety": [
+      "Inspect visually and gently without forcing locks, removing exterior trims, or probing near light switches or doorbell wires.",
+      "Stay balanced on dry landing steps clear of uneven tiles or wet threshold ramps.",
+      "Never adjust or replace seals on fire-rated entry doors yourself."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What is the main protective role of a waterproof sill pan positioned underneath an exterior door threshold?",
+      "options": [
+        "It raises the door leaf to clear thick indoor carpets",
+        "It catches water beneath the sill and drains it outside",
+        "It stiffens the top head casing against strong wind slams",
+        "It prevents stainless hinge pins from squeaking in summer"
+      ],
+      "answer": 1,
+      "explanation": "A sloped sill pan protects the subfloor and lower jambs by directing any wind-driven water back out toward the exterior."
+    },
+    {
+      "id": "q2",
+      "question": "Why should you avoid running a solid bead of exterior caulk across a doorway's bottom exterior drainage gap?",
+      "options": [
+        "Trapped water stays inside and speeds rot behind trim",
+        "Caulk hardens too stiffly to let the door sweep clear",
+        "Lower beads block sunlight needed to dry wooden jambs",
+        "Fresh sealant washes paint away from the outer casing"
+      ],
+      "answer": 0,
+      "explanation": "Weep channels and bottom drain paths let accidental moisture escape; sealing them locks damp wood and accelerates hidden decay."
+    },
+    {
+      "id": "q3",
+      "question": "Which hardware grade belongs on a rain-exposed exterior timber entry door?",
+      "options": [
+        "Indoor brass-plated hinges coated lightly with wax",
+        "Bright zinc cabinet cup hinges recessed in shallow holes",
+        "Thin painted iron hinges paired with indoor drywall screws",
+        "Stainless or exterior-rated corrosion-resistant hinges"
+      ],
+      "answer": 3,
+      "explanation": "Standard indoor plating rusts rapidly outdoors, stains painted wood, and weakens screw holding power around the exposed jamb."
+    },
+    {
+      "id": "q4",
+      "question": "Why is checking peeling paint gently at the base of an exterior wooden jamb worth doing before repainting?",
+      "options": [
+        "Loose paint hides dry dust that keeps primer sticky",
+        "Outer layers always peel first simply from bright shade",
+        "Soft crumbling wood beneath signals hidden moisture rot",
+        "Scraping gently checks whether interior baseboards fit"
+      ],
+      "answer": 2,
+      "explanation": "Dark soft fibres beneath bubbling paint reveal water absorbed by end grain; painting over wet rot only hides worsening structural decay."
+    },
+    {
+      "id": "q5",
+      "question": "What must you do if a fire-rated apartment entry door has a damaged perimeter strip?",
+      "options": [
+        "Swap the strip for ordinary soft self-adhesive foam tape",
+        "Call a qualified specialist to fit certified fire seals",
+        "Fill the torn section smoothly with flexible bathroom caulk",
+        "Leave the frame gap wider so smoke vents out cleanly"
+      ],
+      "answer": 1,
+      "explanation": "Fire-rated doors require certified intumescent seals and clearances to slow smoke and flame spread; generic foam tape defeats that safety rating."
+    }
+  ]
+}

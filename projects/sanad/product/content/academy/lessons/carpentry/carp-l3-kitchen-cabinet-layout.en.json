@@ -1,0 +1,242 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you checked cabinet boxes for carcass squareness, sagging shelves, and moisture swelling, and learned to adjust concealed cup hinges for even door gaps. You also planned stud- or masonry-supported wall shelving while checking for hidden services.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Real kitchen walls are rarely dead flat, truly plumb, or perfectly square at the corners, and kitchen floors routinely slope toward drains or settle across old joists. A professional-looking run of cabinets succeeds long before a single door hinge is tweaked—it starts with finding the high point on the floor, striking one level datum line across every wall, leaving realistic scribe fillers, and checking every appliance manual before fixing box positions.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Level datum lines, out-of-plumb walls, scribe fillers, and reveals",
+      "body": "Never stack a base cabinet run blindly from a corner and expect the floor to carry it level. First sweep a long spirit level or laser level around the room to locate the highest floor spot along the wall line, then strike a continuous level datum line across every wall where cabinet tops and wall-unit bottoms will sit. Shimming or adjusting cabinet legs up to that datum keeps worktops dead flat and drawer runners tracking smoothly without binding.\n\nBecause masonry and plaster corners drift out of plumb, leave narrow matching scribe filler strips at wall ends and tight corners. A scribe strip absorbs wall ripples neatly and gives adjacent drawer pulls and hinged doors clearance to swing wide past deep architraves, handles, or side walls. Consistent shadow gaps—called reveals—between doors and drawer fronts depend on square, plumb boxes clamped flush face-to-face before any wall fixing goes in."
+    },
+    {
+      "type": "text",
+      "heading": "Coordinating appliance clearances, plumbing, and electrical access",
+      "body": "Ovens, dishwashers, extractors, and refrigerators require exact ventilation gaps, door-swing clearances, and dedicated utility zones stated in each manufacturer's installation manual—never guess opening widths or reuse an older appliance's bay without reading the current sheet. Heat trapped behind a built-in oven or fridge shortens compressor life and creates fire or finish damage over time.\n\nPlan plumbing and electrical access panels clearly before locking boxes in place. Under-sink cabinets must leave easy reach to shut-off angle valves and trap unions, while dishwashers and ovens need adjacent accessible isolation switches or sockets—not buried behind a heavy screwed-in appliance chassis. Any alteration to fixed mains wiring, breaker panels, water supply pipes, gas lines, or vented exhaust ducts belongs strictly to licensed electricians, plumbers, or gas technicians. Confirm service maps with those trades before drilling or fastening into walls."
+    },
+    {
+      "type": "text",
+      "heading": "Practical workflow checks before fixing a built-in run",
+      "body": "Dry-check room geometry from three directions before ordering boxes: wall widths at floor, counter, and upper-cabinet height; diagonal corner angles; and projections such as window sills, radiators, and socket plates. Even a minor corner bulge can stop a standard dishwasher door from clearing an adjacent handle across an L-shaped run.\n\nVerify wall structure behind every hanger rail or wall-cabinet bracket: solid concrete, hollow block, and stud partitions demand matched anchors rated for full loaded cabinet weight plus dishes. When a wall feels hollow, rings inconsistently, or hides stacked bathroom pipes above, pause immediately and verify framing and service paths before installing anything overhead."
+    },
+    {
+      "type": "warning",
+      "body": "Overhead wall cabinets fall with devastating weight if hung into weak plasterboard or mismatched hollow anchors. Never drill near socket lines or plumbing risers without checking for concealed services, never trap gas connections behind sealed panels without shut-off access, and call licensed electrical, plumbing, or gas professionals for any service rerouting."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Find the highest floor spot first and level the entire cabinet run to one shared wall datum line.",
+        "Include scribe filler strips at walls so hinged doors and handles clear adjacent corners fully.",
+        "Read every appliance installation manual for opening width, ventilation, and door-swing clearances.",
+        "Keep angle valves, traps, and appliance isolation switches accessible and coordinate trades early."
+      ],
+      "bad": [
+        "Starting base cabinets tight against a bowed corner and letting the floor tilt every worktop.",
+        "Pushing a hinged cabinet door flush against a rough wall so pulls bang and doors stop half-open.",
+        "Building an oven or fridge enclosure tighter than its manual allows with zero ventilation path.",
+        "Sealing shut-off valves or gas supply connectors behind permanent fixed back panels."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Disciplined layout sequence before fixing a kitchen cabinet run",
+      "items": [
+        "Measure walls at multiple heights, note out-of-square corners, and map sockets, pipes, valves, windows, and vents.",
+        "Locate the highest floor point and mark one continuous level datum line around all walls receiving cabinets.",
+        "Confirm exact bay openings, ventilation routes, and swing clearances from each appliance manufacturer's manual.",
+        "Plan corner scribe fillers, verify wall-fixing structure behind brackets, and align boxes square before securing doors."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Wide daylight photograph of an empty plastered kitchen wall during renovation showing a faint pencil horizontal reference line across the wall, a long yellow spirit level resting horizontally along a wooden cleat, and exposed capped water stubs low on the wall, no people.",
+            "alt": "Kitchen wall with a marked level datum line, spirit level, and stubbed service outlets."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Key datum, filler, and clearance checkpoints in a cabinet run",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "high",
+            "label": "Find highest floor point",
+            "kind": "source"
+          },
+          {
+            "id": "datum",
+            "label": "Mark level wall datum line",
+            "kind": "control"
+          },
+          {
+            "id": "scribe",
+            "label": "Add fillers & check reveals",
+            "kind": "part"
+          },
+          {
+            "id": "appliances",
+            "label": "Verify appliance manual gaps",
+            "kind": "sensor"
+          },
+          {
+            "id": "services",
+            "label": "Keep valves & switches open",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "high",
+            "to": "datum",
+            "kind": "mechanical"
+          },
+          {
+            "from": "datum",
+            "to": "scribe",
+            "kind": "mechanical"
+          },
+          {
+            "from": "scribe",
+            "to": "appliances",
+            "kind": "mechanical"
+          },
+          {
+            "from": "appliances",
+            "to": "services",
+            "kind": "mechanical"
+          }
+        ],
+        "notes": {
+          "scribe": "Fillers compensate for leaning walls so doors swing freely.",
+          "appliances": "Always follow manufacturer sheets for heat and ventilation gaps."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Scribe filler strip keeping a corner cabinet door clear of handles",
+      "picture": {
+        "brief": "Close eye-level daylight photograph of a neat painted wooden kitchen corner cabinet showing a slim vertical scribe filler strip fitted cleanly against an uneven pale tiled wall so the adjacent door opens smoothly past the corner.",
+        "alt": "Vertical scribe filler strip between a corner kitchen cabinet and an adjacent wall."
+      },
+      "caption": "A narrow filler strip absorbs wall lean and gives hinged doors and handles room to open cleanly."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Datum line",
+          "original": "Level datum line",
+          "meaning": "A single continuous horizontal reference mark across walls from which cabinet heights and worktop levels are set consistently."
+        },
+        {
+          "term": "Scribe filler",
+          "original": "Scribe filler strip",
+          "meaning": "A trim piece shaped along one edge to match an uneven wall while maintaining square cabinet spacing and handle clearance."
+        },
+        {
+          "term": "Reveal",
+          "original": "Door reveal",
+          "meaning": "The uniform narrow shadow gap visible between adjacent cabinet doors, drawer fronts, and frame edges."
+        },
+        {
+          "term": "Appliance clearance",
+          "original": "Appliance clearance",
+          "meaning": "The ventilation, opening-width, and door-swing space mandated in an appliance manual for safe cooling and operation."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Locate the highest floor point and establish one continuous level datum line so base and wall runs stay flat and plumb.",
+    "Use scribe filler strips at uneven walls and corners so doors and handles open cleanly with even reveals.",
+    "Always take oven, fridge, hood, and dishwasher openings and cooling gaps straight from manufacturer manuals.",
+    "Maintain open access to shut-off valves, traps, and electrical isolators, leaving service alterations to licensed trades."
+  ],
+  "exercise": {
+    "title": "Sketch a kitchen wall layout with datum line and clearances",
+    "steps": [
+      "Pick one kitchen wall or cupboard alcove in your home and measure its width visually or with a tape at floor level and upper height, noting any sockets, pipes, or handles.",
+      "Draw a simple front elevation on paper showing one horizontal level datum line, box divisions, and a narrow corner scribe filler where a door swings near a wall.",
+      "Mark where water shut-off valves and electrical sockets remain accessible without sliding out heavy appliances.",
+      "Write two questions you would verify in an appliance manual or with a licensed electrician or plumber before ordering new cabinets."
+    ],
+    "doneWhen": "You have produced a clean wall elevation sketch noting datum line, fillers, service access, and manual checks.",
+    "safety": [
+      "This is a measuring and planning exercise only—do not drill walls, pull out heavy appliances, or touch electrical sockets or gas fittings.",
+      "Keep ladders steady or measure from floor level without leaning over sinks or hobs.",
+      "If you spot scorched sockets, damp walls under sinks, or gas smells, stop and contact the relevant licensed professional."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you locate the highest spot on a kitchen floor before drawing a continuous level datum line?",
+      "options": [
+        "So every cabinet can be adjusted upward to stay flat",
+        "So water drains beneath the lowest kickboard panel",
+        "So wall cabinets rest directly on the counter top",
+        "So the corner box sits lower than the rest of the run"
+      ],
+      "answer": 0,
+      "explanation": "Building up from the highest floor point avoids cutting cabinet carcasses shorter and keeps worktops and drawer slides dead level."
+    },
+    {
+      "id": "q2",
+      "question": "What problem does a narrow scribe filler strip solve next to an uneven corner wall?",
+      "options": [
+        "It supports heavy granite worktops without base legs",
+        "It vents trapped heat behind built-in ovens and fridges",
+        "It fits wall lean and clears doors past handles or frames",
+        "It locks overhead wall cabinets across soft drywall"
+      ],
+      "answer": 2,
+      "explanation": "A scribed filler absorbs wall irregularities cleanly and keeps hinges and pulls from colliding with adjacent walls or handles."
+    },
+    {
+      "id": "q3",
+      "question": "Where should opening widths, side cooling spaces, and ventilation gaps for a new built-in oven come from?",
+      "options": [
+        "Measurements taken from the older appliance cabinet next door",
+        "Standard cupboard guesses scaled from photos of similar kitchens",
+        "The cabinet shop's quickest default cutout template on hand",
+        "The exact installation manual published for that oven model"
+      ],
+      "answer": 3,
+      "explanation": "Ventilation and clearance requirements vary by appliance design; ignoring the manual risks overheating, fire hazards, or voided warranties."
+    },
+    {
+      "id": "q4",
+      "question": "During planning, where should shut-off valves, sink traps, and appliance isolation switches be positioned?",
+      "options": [
+        "Sealed tightly behind permanent glued back panels for neatness",
+        "Accessible inside open reaches without removing heavy appliances",
+        "Hidden behind the built-in dishwasher chassis next to the drain",
+        "Moved freely by cutting adjacent wall studs during box fitting"
+      ],
+      "answer": 1,
+      "explanation": "Shut-off valves and isolators must stay easy to reach during emergencies or servicing, and service moves belong to licensed trades."
+    },
+    {
+      "id": "q5",
+      "question": "Which step keeps door shadow gaps (reveals) uniform along a finished run of base cabinets?",
+      "options": [
+        "Forcing doors straight using only the concealed hinge depth turn",
+        "Screwing cabinets to a leaning wall before levelling each carcass",
+        "Squaring and plumbing clamped boxes before final hinge tuning",
+        "Tightening the wall anchors slightly more on the lowest cabinet"
+      ],
+      "answer": 2,
+      "explanation": "Hinges only fine-tune small gaps; consistent reveals depend on starting with plumb, level, square boxes aligned face-to-face."
+    }
+  ]
+}

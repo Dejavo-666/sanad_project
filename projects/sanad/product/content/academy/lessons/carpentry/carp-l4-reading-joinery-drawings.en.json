@@ -1,0 +1,242 @@
+{
+  "minutes": 20,
+  "recap": "In earlier lessons you planned kitchen cabinet runs with datum lines, fillers, and appliance clearances, and designed interlocking mortise-and-tenon, dovetail, and bridle joints. You also saw why matching reference faces keeps finished corners flush.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Before a single board leaves the rack on professional cabinetry or furniture work, drawings carry every answer between designer, client, workshop, and site installer. Learning to read plan views, elevations, and cross-sections together saves expensive timber mistakes, catches conflicting hinge swings early, and flags missing site measurements before ordering materials.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading plan, elevation, and section views together",
+      "body": "One drawing angle rarely tells the whole story, so millwork packs combine three linked views. A plan view slices horizontally looking straight down from above—ideal for verifying room footprints, corner fillers, island walkways, drawer pull-out space, and door-swing arcs. An elevation view looks straight at the front wall face, revealing cabinet widths, shelf rhythm, kickboard alignment, handles, finish callouts, and appliance openings.\n\nA section view slices vertically right through a cabinet or door frame to expose hidden construction inside: back-panel thickness, recessed grooves, carcass depth, hinge clearances, wall scribe margins, and mounting cleats. Cross-reading all three matters constantly—an elevation may show two handsome equal doors while the plan exposes a handle colliding with an adjacent wall, and the section reveals a deep plumbing pipe crowding the drawer box behind."
+    },
+    {
+      "type": "text",
+      "heading": "Conventions, swing arcs, and spotting conflicts before ordering timber",
+      "body": "Workshop drawings use clean standard line symbols: solid bold lines show visible front edges, dashed hidden lines show shelves, drawers, or pipes behind doors, and thin diagonal triangle lines point toward the hinge side on hinged doors—always double-check the legend box because regional studios sometimes flip that apex convention. Finish notes, wood species, edge-banding sides, and grain orientation (vertical versus horizontal matching) sit alongside dimension lines.\n\nNever assume a printed drawing matches a real room automatically. Compare every key run length, ceiling height, and socket location directly against real site dimensions marked 'verify on site'. Look deliberately for missing filler widths, mismatched hinge swings on tall pantries, unspecified appliance manuals, and conflicting symbols between plan and elevation. Raising one quiet question before cutting timber costs minutes; discovering it during installation costs entire cabinets."
+    },
+    {
+      "type": "text",
+      "heading": "Drawing revisions and coordinating with builders and clients",
+      "body": "Keep one current stamped or dated drawing revision on the bench and retire superseded sheets immediately so nobody works off an old cabinet width. Written approval from the client or designer on finish sheen, handle positions, and swing direction protects both sides from misunderstandings.\n\nWhenever structural beams, fire-rated walls, electrical panels, or plumbing risers appear on a millwork plan, pause and verify exact site locations with the responsible builder, electrician, or plumber rather than guessing around dashed lines."
+    },
+    {
+      "type": "warning",
+      "body": "Ordering sheets or cutting joinery from an outdated, unverified, or conflicting drawing wastes timber and risks piercing concealed building services or obstructing emergency doors. Always confirm 'verify on site' measurements physically and resolve missing fire-door or structural notes with licensed builders before work starts."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Cross-read plan, elevation, and section views together before approving any material order.",
+        "Confirm the drawing legend for door-swing triangles, dashed hidden lines, and finish schedules.",
+        "Physically verify every 'verify on site' wall width, corner angle, and service outlet location.",
+        "Work solely from the latest dated revision and log resolved discrepancies in writing."
+      ],
+      "bad": [
+        "Ordering custom panels from a front elevation alone without checking plan swing arcs.",
+        "Guessing which side hinges mount on without reading the sheet's own symbol legend.",
+        "Leaving outdated draft printouts mixed beside current drawings on the workshop bench.",
+        "Treating blank unlabelled gaps beside walls as guaranteed room for thick doors."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Disciplined pre-order drawing review sequence",
+      "items": [
+        "Confirm revision date, project title, scale note, and legend symbols on every sheet in the drawing pack.",
+        "Trace door swings and drawer clearances on the plan view alongside widths and heights on the elevation.",
+        "Inspect section details for hidden grooves, carcass depths, wall scribes, backing rails, and service voids.",
+        "Highlight every conflict or 'verify on site' note and confirm real wall checks before ordering timber."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Overhead daylight photograph of a tidy carpenter workbench holding rolled white architectural millwork drawing sheets laid flat with clean geometric cabinet line sketches, a pencil, and a metal ruler beside a wood offcut, unbranded and unreadable fine strokes.",
+            "alt": "Millwork drawing sheets laid flat on a bench with a pencil, steel rule, and wood sample."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How plan, elevation, and section views cross-check one cabinet",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "plan",
+            "label": "Plan: swings & room depth",
+            "kind": "source"
+          },
+          {
+            "id": "elev",
+            "label": "Elevation: widths & faces",
+            "kind": "part"
+          },
+          {
+            "id": "sect",
+            "label": "Section: joints & hidden gaps",
+            "kind": "part"
+          },
+          {
+            "id": "site",
+            "label": "Site check & clear conflicts",
+            "kind": "control"
+          },
+          {
+            "id": "ok",
+            "label": "Approved timber order sheet",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "plan",
+            "to": "elev",
+            "kind": "signal"
+          },
+          {
+            "from": "elev",
+            "to": "sect",
+            "kind": "signal"
+          },
+          {
+            "from": "sect",
+            "to": "site",
+            "kind": "signal"
+          },
+          {
+            "from": "site",
+            "to": "ok",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "sect": "Exposes recessed backs, pipes, and internal clearances unseen outside.",
+          "site": "Never build off superseded prints or unverified wall notes."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Matching wood grain sample beside a cabinet elevation sheet",
+      "picture": {
+        "brief": "Close angled daylight view of two pale oak veneer wood swatches placed beside blank cabinet outline drawings and brass sample hinge hardware on a wooden desk, clean uncluttered studio light.",
+        "alt": "Wood grain swatch samples and a hinge beside outline cabinet drawing sheets."
+      },
+      "caption": "Confirming grain direction, finish swatches, and hinge sides with the drawing prevents costly workshop errors."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Plan view",
+          "original": "Plan view",
+          "meaning": "A top-down horizontal slice showing footprints, cabinet depth, fillers, walkways, and door-swing arcs."
+        },
+        {
+          "term": "Elevation",
+          "original": "Elevation view",
+          "meaning": "A straight-on front drawing revealing exterior widths, door styles, handle heights, and finish alignments."
+        },
+        {
+          "term": "Section view",
+          "original": "Cross-section detail",
+          "meaning": "A vertical cutaway slice exposing hidden internal grooves, backs, cleats, depths, and service spaces."
+        },
+        {
+          "term": "Verify on site",
+          "original": "Verify on site (VOS)",
+          "meaning": "A drawing note warning that an assumed dimension must be measured physically in the real room before ordering or building."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Combine plan (swings, depth), elevation (widths, faces), and section (hidden joinery, backs, pipes) to read one unit accurately.",
+    "Always read each sheet's legend for door-swing triangles and dashed hidden lines rather than assuming regional defaults.",
+    "Catch missing fillers, conflicting hinge swings, and unverified wall sizes before ordering timber or sheets.",
+    "Remove outdated revisions from the bench immediately and resolve service or structural questions with licensed builders."
+  ],
+  "exercise": {
+    "title": "Audit a simple wardrobe sketch for missing details",
+    "steps": [
+      "Draw a quick three-view sketch of a simple two-door hallway cupboard: a plan from above, a front elevation, and a vertical side section.",
+      "Mark door-swing dashed arcs on the plan, shelf positions as dashed lines on the elevation, and back-panel seating inside the section.",
+      "Add a tiny legend box explaining what solid lines, dashed lines, and swing triangles mean on your sheet.",
+      "List three 'verify on site' checks a builder would measure in a real hallway before ordering boards."
+    ],
+    "doneWhen": "You have produced linked plan, elevation, and section sketches with a clear legend and three site-check notes.",
+    "safety": [
+      "Keep this exercise entirely on paper at a desk with pencil and rule.",
+      "If measuring a real hallway, keep clear of electrical panels and avoid blocking doorways or stairs with ladders.",
+      "Never drill into walls to check for hidden pipes or framing behind a drawing's dashed lines."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which drawing view exposes hidden internal cabinet parts such as back-panel grooves, mounting cleats, and rear pipe voids?",
+      "options": [
+        "The straight-on front elevation drawing",
+        "The vertical cross-section detail slice",
+        "The horizontal overhead floor plan view",
+        "The written finish and hardware schedule"
+      ],
+      "answer": 1,
+      "explanation": "A section view slices vertically through the cabinet carcass, revealing hidden internal thickness, grooves, and rear clearances."
+    },
+    {
+      "id": "q2",
+      "question": "What does a dashed triangle drawn across a hinged cabinet door on an elevation signify?",
+      "options": [
+        "The hinge location and opening side per the legend",
+        "A hollow lightweight door panel with glass inserts",
+        "A structural diagonal brace built inside the frame",
+        "A sliding pocket track hidden behind the side wall"
+      ],
+      "answer": 0,
+      "explanation": "Door-swing triangles identify the hinge side and opening direction, though you should always confirm the sheet's own legend."
+    },
+    {
+      "id": "q3",
+      "question": "Why must every note marked 'verify on site' be checked physically before cutting timber?",
+      "options": [
+        "Workshop pencils wear down differently than site markers",
+        "Digital printers shrink elevation widths randomly overnight",
+        "Real masonry walls and corners drift from drawn sizes",
+        "Clients always swap door styles after boards are ordered"
+      ],
+      "answer": 2,
+      "explanation": "Plaster ripples, leaning corners, and existing pipes rarely match nominal plans; real site measurements avoid costly misfits."
+    },
+    {
+      "id": "q4",
+      "question": "An elevation shows clean equal cupboard doors, yet you still must inspect the plan view. What issue does the plan catch best?",
+      "options": [
+        "Whether stain colour matches adjacent wooden skirting",
+        "Whether recessed shelves carry heavy ceramic dishes",
+        "Whether hidden screws match stainless exterior grades",
+        "Whether open doors or handles hit walls and islands"
+      ],
+      "answer": 3,
+      "explanation": "The overhead plan reveals swing arcs, pull-out drawer depths, walkways, and handle clashes invisible in a flat front view."
+    },
+    {
+      "id": "q5",
+      "question": "What should you do when an updated revision drawing arrives in the workshop during a cabinet build?",
+      "options": [
+        "Keep both versions pinned up to compare panel heights later",
+        "Remove superseded sheets right away and keep only the latest",
+        "Wait until final handover snagging before opening new sheets",
+        "Apply changes only to doors while leaving carcass widths old"
+      ],
+      "answer": 1,
+      "explanation": "Leaving old prints beside current revisions invites accidental cuts to retired dimensions; archive old sheets clearly."
+    }
+  ]
+}

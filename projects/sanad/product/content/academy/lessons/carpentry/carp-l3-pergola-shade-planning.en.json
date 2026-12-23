@@ -1,0 +1,203 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you examined decks, pergolas, and planters from ground level for decay and corrosion, and learned why elevated frames and wall ledgers require engineered attachments and clear drainage paths. You also studied how fasteners and moisture protection preserve outdoor timber.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A pergola looks simple from a patio chair—just tall posts, horizontal beams, and slender slats casting stripes of welcome shade. Yet outdoor wind pressure, heavy climbing vines, intense summer sun, and shifting garden soil turn a pergola into a real structural frame. Planning slat orientation, rain runoff, diagonal bracing, and proper post bases conceptually helps you understand safe outdoor shade structures and recognise where structural anchoring belongs to qualified builders.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Orienting rafters and shade slats for sun angle and rain runoff",
+      "body": "Shade depends on how slat spacing and direction intercept the sun across the day rather than simply stacking more timber overhead. Rafters run parallel to the main viewing angle or perpendicular to the house wall, while thinner shade slats—called purlins or battens—cross above them. Turning slats to run broadly north-to-south blocks harsh low afternoon glare effectively as the sun arcs overhead, whereas spacing slats tightly overhead creates cooler midday shade yet adds weight and catches more wind.\n\nEven open pergolas must shed water cleanly. Slightly pitched solid roof panels or slatted covers with clear runoff slope prevent rainwater from dripping back toward exterior house doors or pooling on top of horizontal beams. Leaving exposed timber ends cleanly sealed and spaced prevents trapped leaves from turning flat joints into soggy pockets of rot after winter storms."
+    },
+    {
+      "type": "text",
+      "heading": "Diagonal bracing, post bases, and lateral wind resistance",
+      "body": "Without triangles, a tall square timber frame wants to lean sideways like a cardboard box—a movement called racking. Gusty seasonal winds, climbing plants, and suspended fabric canopies turn overhead beams into broad sails pulling sideways against tall posts. Diagonal knee braces tucked cleanly between vertical posts and horizontal beams create rigid triangles that resist swaying and keep bolts from tearing sideways through softened timber.\n\nPost bases deserve equal attention. Burying untreated wooden posts straight into soil invites rapid ground-line rot that stays hidden until the whole frame shifts in a storm. Elevated galvanised or stainless steel post bases keep timber end grain lifted clear of wet stone and standing puddles while transferring wind uplift forces down into properly sized concrete footings designed by a structural engineer or licensed builder."
+    },
+    {
+      "type": "text",
+      "heading": "Planning boundaries between visual design and licensed anchoring",
+      "body": "Homeowners can safely sketch sun paths, measure patio footprints loosely on paper, choose durable exterior timber species, and inspect existing pergolas from ground level for leaning posts, cracked diagonal braces, loose fabric sails, or rusting steel shoes. Taking down loose fabric canopies before high-wind warnings reduces sudden uplift loads immediately.\n\nAny freestanding heavy timber frame, roofed pergola, tall shade structure near property lines, or wall-attached beam needs local permit checks, wind-load calculations, footing depth plans, and licensed professional anchoring. Always confirm underground electrical, gas, or irrigation lines with qualified locators before any digging begins."
+    },
+    {
+      "type": "warning",
+      "body": "A poorly braced or shallow-anchored pergola can topple or tear away from a house wall during high winds, crushing people or glass doors underneath. Never add solid roof sheets or heavy shade sails to an existing open pergola without a structural engineer confirming wind uplift capacity, and never dig near unverified underground cables or pipes."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Orient shade slats to match actual sun paths and slope covered frames slightly away from house walls.",
+        "Include diagonal knee braces so posts and beams form rigid wind-resistant triangles.",
+        "Lift timber posts off soil and puddles using approved elevated corrosion-resistant steel post bases.",
+        "Verify wind uplift loads, footing sizing, and permits with a licensed builder or structural engineer."
+      ],
+      "bad": [
+        "Building tall pergola posts straight into damp garden soil without concrete footings or raised shoes.",
+        "Leaving tall frames unbraced horizontally with nothing resisting sideways racking gusts.",
+        "Stretching tight waterproof sail cloths across a light open pergola before checking wind uplift.",
+        "Attaching heavy overhead beams straight to exterior siding render without engineered flashing or anchors."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Conceptual planning review for a safe outdoor shade pergola",
+      "items": [
+        "Track morning, midday, and afternoon sun direction across the patio on paper before picking slat direction.",
+        "Decide whether open slats or sloped weather cover suit the space—and keep runoff directed away from doors.",
+        "Show diagonal knee braces at every tall post-to-beam corner and elevated steel shoes clear of ground water.",
+        "Confirm local permit rules, underground utility checks, wind loads, and footing design with licensed builders."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium daylight outdoor view of a well-built timber pergola over a pale stone patio showing sturdy vertical posts seated in raised steel post bases, clear diagonal knee braces joining posts to main beams, and neatly spaced overhead shade slats casting crisp shadows, no people.",
+            "alt": "Timber pergola with raised steel post bases, diagonal knee braces, and overhead shade slats."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How bracing and post anchors carry sideways wind loads",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          { "id": "wind", "label": "Wind hits slats & shade cloth", "kind": "source" },
+          { "id": "beam", "label": "Beams shift sideways (racking)", "kind": "part" },
+          { "id": "brace", "label": "Diagonal knee braces lock angles", "kind": "control" },
+          { "id": "shoe", "label": "Raised steel post bases hold dry", "kind": "control" },
+          { "id": "foot", "label": "Engineered concrete footings", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "wind", "to": "beam", "kind": "mechanical" },
+          { "from": "beam", "to": "brace", "kind": "mechanical" },
+          { "from": "brace", "to": "shoe", "kind": "mechanical" },
+          { "from": "shoe", "to": "foot", "kind": "mechanical" }
+        ],
+        "notes": {
+          "brace": "Triangular bracing stops square frames from leaning in gusts.",
+          "foot": "Sized professionally for local wind uplift and soil conditions."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Elevated metal post base protecting timber end grain from water",
+      "picture": {
+        "brief": "Close daylight exterior photograph at ground level of a thick outdoor wooden pergola post seated cleanly inside a heavy galvanised steel standoff shoe bolted onto a dry concrete plinth above patio pavers, keeping wood end grain dry and clear, no writing.",
+        "alt": "Outdoor wooden post held above concrete on a raised galvanised steel standoff base."
+      },
+      "caption": "Raised steel post bases keep end grain above puddles while transferring loads securely into engineered footings."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Knee brace",
+          "original": "Diagonal knee brace",
+          "meaning": "An angled timber member fixed between a vertical post and overhead beam to create a rigid triangle resisting wind sway."
+        },
+        {
+          "term": "Racking",
+          "original": "Frame racking",
+          "meaning": "Sideways leaning distortion of a rectangular frame caused by wind pressure or lack of diagonal bracing."
+        },
+        {
+          "term": "Purlin / shade slat",
+          "original": "Shade purlin",
+          "meaning": "Light upper horizontal timber strips laid across rafters to filter sunlight and create timed outdoor shadow."
+        },
+        {
+          "term": "Standoff post base",
+          "original": "Elevated post base",
+          "meaning": "A corrosion-resistant metal shoe that lifts wooden post bottoms clear of wet concrete and ties them to footings."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Slat direction and spacing govern shade across the day; sloped covers must steer rainwater away from house walls and beams.",
+    "Diagonal knee braces lock rectangular frames into rigid triangles that resist sideways racking during strong wind gusts.",
+    "Elevated corrosion-resistant post bases keep timber end grain dry and transfer uplift forces into engineered concrete footings.",
+    "Adding solid roofs, sails, or heavy wall attachments needs permits, utility checks, and wind-load approval from qualified professionals."
+  ],
+  "exercise": {
+    "title": "Sketch a wind-braced pergola plan on paper",
+    "steps": [
+      "Choose an outdoor patio or imaginary courtyard and mark compass directions (north, south, east, west) on a sheet of paper.",
+      "Sketch overhead rafters and purlins angled to block harsh afternoon sun, adding an arrow showing which way rainwater sheds away from the building.",
+      "Draw a side view showing posts seated on elevated standoff bases, diagonal knee braces at every corner, and footings labelled for professional sizing.",
+      "Write two reasons why adding a solid roof sheet or tight sail fabric changes wind uplift loads and needs professional review."
+    ],
+    "doneWhen": "You have sketched overhead shade orientation, side bracing, raised bases, and explained wind uplift review boundaries.",
+    "safety": [
+      "Keep this design exercise strictly on paper without digging, climbing ladders, or attaching canopies to existing frames.",
+      "Inspect any real pergola solely from dry flat ground, keeping clear during windy storms.",
+      "Always involve qualified utility locators and licensed builders before any outdoor excavation or anchoring work."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why are diagonal knee braces placed between tall vertical pergola posts and overhead beams?",
+      "options": [
+        "They support thin light strips evenly along overhead purlins",
+        "They resist sideways racking by forming rigid corner triangles",
+        "They keep rainwater dripping outward past stone patio tiles",
+        "They raise post end grain above wet soil and standing puddles"
+      ],
+      "answer": 1,
+      "explanation": "Without diagonal bracing, wind pressure racks a rectangular timber frame sideways into a leaning parallelogram."
+    },
+    {
+      "id": "q2",
+      "question": "What major problem arises if untreated timber pergola posts are set directly into damp garden soil?",
+      "options": [
+        "Shade slats warp downward toward the sun within days",
+        "Upper bolt heads shrink and slide loose during summer",
+        "Hidden ground-line rot weakens the frame from below",
+        "Rain runoff reverses uphill along the outer rafters"
+      ],
+      "answer": 2,
+      "explanation": "Constant soil contact and moisture decay buried wood out of sight; raised corrosion-resistant post bases protect end grain."
+    },
+    {
+      "id": "q3",
+      "question": "A homeowner decides to bolt solid roof sheets across an open slatted pergola before winter rain. What must happen first?",
+      "options": [
+        "Have a qualified engineer verify wind uplift and footing loads",
+        "Remove the lower knee braces to lighten the vertical frame",
+        "Paint the upper flat beam faces dark brown to absorb rain",
+        "Space purlin strips closer together using indoor dry nails"
+      ],
+      "answer": 0,
+      "explanation": "Solid sheets or tight canopies act like sails in strong wind, drastically increasing uplift and sideways forces on footings."
+    },
+    {
+      "id": "q4",
+      "question": "How does slat orientation affect comfort beneath an open outdoor pergola?",
+      "options": [
+        "Slats stop all rain completely once spaced evenly overhead",
+        "Thicker bottom posts create deeper midday roof shadows",
+        "Only horizontal wall ledgers control afternoon sun angles",
+        "Aligning slats against the sun arc deepens angled shade"
+      ],
+      "answer": 3,
+      "explanation": "Positioning purlins perpendicular to low morning or afternoon sunlight intercepts slanted rays effectively without closing airflow."
+    },
+    {
+      "id": "q5",
+      "question": "Before digging any outdoor pergola footing in a residential yard, what safety check comes first?",
+      "options": [
+        "Testing soil softness by pushing loose timber scraps down",
+        "Applying exterior stain to every buried bottom post corner",
+        "Locating underground cables, gas lines, and water pipes",
+        "Choosing the lightest indoor brackets to speed concrete work"
+      ],
+      "answer": 2,
+      "explanation": "Buried electricity, gas, and water services pose lethal risks during digging and must be verified before excavation starts."
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you built transparent line-item estimates separating materials, consumables, active hours, and passive curing days, and ran structured pre-handover snagging walks with written care cards. You also documented structural and licensed-trade exclusions plainly.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Most disputes in custom carpentry never happen over woodworking skill—they happen over vague verbal promises. Writing clear scope quotes that name timber species, hardware grades, finish sheen, and explicit exclusions, documenting client change requests before doing extra work, and handing over product labels, warranties, and care notes build lasting reputation and protect both sides fairly.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Writing unambiguous scope quotes with specs and exclusions",
+      "body": "A dependable quote reads like a short blueprint in plain words. Identify the exact approved drawing revision, then specify core materials (solid oak versus oak-veneered plywood), sheet core type, interior versus exterior hardware ratings (such as soft-close ball-bearing slides or stainless hinges), edge-banding style, and finish system including sheen (matte, satin, or semi-gloss). Name who prepares, delivers, protects floors, and removes old dismantled units.\n\nPair inclusions with crisp exclusions: electrical moves, plumbing hooks, plaster patching, wall painting, structural alterations, and municipal permit fees unless formally managed by licensed partners. State quote validity dates, payment stages tied to clear milestones (ordering, completion, handover), and realistic schedule bands reflecting passive curing time."
+    },
+    {
+      "type": "text",
+      "heading": "Managing variations in writing before extra work starts",
+      "body": "Homeowners naturally refine ideas mid-project—swapping handle finishes, adding pull-out pantry trays, or requesting an extra wall shelf. Accepting verbal extras 'we will sort it at the end' creates sticker shock and awkward arguments at handover. Instead, pause politely and write a short numbered variation note describing the exact change, revised drawing reference, added material and labour impact, and any schedule shift caused by ordering or curing.\n\nWait for a simple written confirmation (signed note or message reply) before ordering altered stock or making extra cuts. Keeping a clean paper trail keeps goodwill intact even when projects evolve sensibly."
+    },
+    {
+      "type": "text",
+      "heading": "Complete handover packs with labels, warranties, and care notes",
+      "body": "Deliver one tidy handover folder—paper or digital—gathering everything the owner needs years from now: product and colour names for stains, paints, and touch-up wax; hardware manufacturer warranty sheets for slides, hinges, and locks; any licensed-trade compliance certificates supplied separately; updated final snagging sign-off; and the concise seasonal care guide.\n\nClearly explain what natural timber ageing, UV darkening, and gentle household wear look like versus defects covered under workmanship promises. Thoughtful documentation turns a finished job into trusted referrals."
+    },
+    {
+      "type": "warning",
+      "body": "Never leave safety exclusions, unapproved variations, or missing licensed-trade certificates unspoken. Verbal agreements cannot prove who approved altered fire doors, electrical shifts, or structural modifications—document every scope boundary, change confirmation, and warranty handover in writing."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Specify species, board core, hardware rating, finish sheen, drawing revision, and exclusions clearly.",
+        "Issue a brief written variation note stating cost and schedule impact before changing scope.",
+        "Bundle finish names, hardware warranties, snag sign-off, and care guides in one handover pack.",
+        "Clarify workmanship guarantees honestly alongside normal seasonal wood ageing and UV shifts."
+      ],
+      "bad": [
+        "Sending a one-line quote reading only 'build kitchen cabinets' with zero species or hardware specs.",
+        "Saying yes verbally to extra drawers and presenting a surprise invoice on delivery day.",
+        "Throwing away empty paint tins and hinge paperwork before handing over new cabinets.",
+        "Promising solid wood colours will never darken near sunlit south-facing windows."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Professional quote, variation, and handover lifecycle",
+      "items": [
+        "Issue a written quote naming exact specs, drawing revision, milestones, validity date, and licensed exclusions.",
+        "Pause for a written variation confirmation describing cost and timing changes whenever scope shifts mid-job.",
+        "Finish final snagging checks and verify every safety-critical item clears before client sign-off.",
+        "Deliver the handover pack with finish records, hardware warranties, certificates, and seasonal care notes."
+      ],
+      "pictures": [
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Overhead daylight desk photograph of a clean handover folder resting beside two small wood finish swatch blocks, a spare cabinet hinge packet, and a blank cream care card on a light oak table, calm organised presentation.",
+            "alt": "Client handover folder beside finish swatch blocks, spare hinge packet, and care card."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Written controls protecting scope, changes, and handover",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "quote",
+            "label": "Written quote + exclusions"
+          },
+          {
+            "id": "var",
+            "label": "Written variation approval"
+          },
+          {
+            "id": "snag",
+            "label": "Final snagging & safety check"
+          },
+          {
+            "id": "pack",
+            "label": "Warranties, labels & care pack"
+          },
+          {
+            "id": "sign",
+            "label": "Signed handover completion"
+          }
+        ],
+        "notes": {
+          "var": "Pause and confirm cost and schedule shifts before extra work.",
+          "pack": "Helps future touch-ups match sheen and hardware specs accurately."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Reviewing finish swatches and scope notes cleanly at handover",
+      "picture": {
+        "brief": "Medium eye-level daylight photograph of a pale finished wooden sideboard next to two matching sample tiles and a neat closed linen folder laid flat on top, uncluttered domestic dining space, no people.",
+        "alt": "Finished wooden sideboard holding sample swatches and a closed client handover folder."
+      },
+      "caption": "Leaving sample swatches and care records together helps owners preserve finishes and source matching touch-ups later."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Scope quote",
+          "original": "Written scope quote",
+          "meaning": "A dated document specifying materials, hardware grades, finish sheen, schedule, milestones, and explicit exclusions."
+        },
+        {
+          "term": "Variation order",
+          "original": "Variation / change order",
+          "meaning": "A written approval recording any mid-project scope change along with its cost and timeline impact before work begins."
+        },
+        {
+          "term": "Handover pack",
+          "original": "Client handover pack",
+          "meaning": "A tidy bundle of finish records, hardware warranties, certificates, snag sign-off, and care instructions given at completion."
+        },
+        {
+          "term": "UV darkening",
+          "original": "Natural UV colour shift",
+          "meaning": "The gradual natural tone deepening or mellowing of real timber exposed to daylight over months and years."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Clear quotes specify exact species, core boards, hardware grades, finish sheen, drawing revisions, milestones, and exclusions.",
+    "Always confirm mid-project client requests through brief written variation notes covering cost and schedule impact before starting.",
+    "Handover packs store finish details, touch-up swatches, hardware warranties, trade certificates, and seasonal care guides together.",
+    "Honest communication about natural UV ageing and seasonal movement prevents misunderstandings and earns lasting trust."
+  ],
+  "exercise": {
+    "title": "Draft a one-page scope quote and variation note on paper",
+    "steps": [
+      "Choose an imaginary small oak wall desk project and write five exact specification bullets (material core, species, hardware grade, finish sheen, and drawing revision).",
+      "Add two explicit Exclusions lines clarifying work left outside your quote (such as power socket relocation and wall repainting).",
+      "Write one sample Variation Note for a client requesting an extra under-desk cable tray—showing description, blank price line, and schedule note.",
+      "List four items you will place inside the final Handover Pack upon completion."
+    ],
+    "doneWhen": "You have drafted a clear spec quote, two exclusions, one sample variation note, and a four-item handover checklist.",
+    "safety": [
+      "Keep this administrative exercise strictly on paper with zero real site alterations.",
+      "Never sign off or describe uncertified electrical, plumbing, gas, or structural work as covered under carpentry warranties.",
+      "Confirm local consumer contract or licensing requirements before offering commercial quotes to clients."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a written carpentry quote state board core type, hardware grade, and finish sheen instead of a brief project title?",
+      "options": [
+        "Detailed specs prevent costly disputes over quality",
+        "Short titles legally eliminate all consumer warranty rules",
+        "Detailed sheets reduce drying time on clear oil finishes",
+        "Suppliers waive waste allowances for fully named quotes"
+      ],
+      "answer": 0,
+      "explanation": "Naming solid oak versus veneer, hinge ratings, and matte versus gloss ensures both sides agree on exact quality before work starts."
+    },
+    {
+      "id": "q2",
+      "question": "A client asks verbally mid-build to add two pull-out pantry trays. What is the best professional step?",
+      "options": [
+        "Build them quietly and mention the cost at final handover",
+        "Ignore the request until next year's maintenance visit",
+        "Issue a brief written variation note for confirmation",
+        "Swap cheaper indoor drawer slides to keep prices flat"
+      ],
+      "answer": 2,
+      "explanation": "Documenting extra scope, cost, and schedule shifts in writing prevents awkward billing surprises and protects goodwill."
+    },
+    {
+      "id": "q3",
+      "question": "Which item belongs inside a complete client handover pack alongside the signed snagging checklist?",
+      "options": [
+        "Unlabelled workshop chemical tins kept under the sink",
+        "Used sanding discs left over from raw cabinet prep",
+        "Superseded old draft drawings marked with old sizes",
+        "Finish product details, warranties, and care notes"
+      ],
+      "answer": 3,
+      "explanation": "Owners need finish names, hardware warranties, and wipe-dry care notes to keep surfaces looking right and claim manufacturer support."
+    },
+    {
+      "id": "q4",
+      "question": "Why should a written quote explain exclusions like electrical moves or wall painting plainly?",
+      "options": [
+        "It forces licensed electricians to discount future work",
+        "It clarifies exact boundaries and prevents assumptions",
+        "It speeds up curing time on painted skirting trims",
+        "It lets carpenters skip checking room wall widths"
+      ],
+      "answer": 1,
+      "explanation": "Stating what is excluded ensures homeowners arrange licensed trades cleanly without assuming carpentry covers everything."
+    },
+    {
+      "id": "q5",
+      "question": "What honest note should a handover guide share about real wood placed near sunny windows?",
+      "options": [
+        "Natural sunlight gradually deepens or mellows wood tone",
+        "Satin clear coats freeze timber colour forever unchanged",
+        "Direct sunlight removes minor seasonal cross-grain drift",
+        "Wet window condensation polishes oak oil evenly"
+      ],
+      "answer": 0,
+      "explanation": "UV light naturally shifts timber hues over time; explaining this early sets realistic expectations and prevents unfounded claims."
+    }
+  ]
+}

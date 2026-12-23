@@ -1,0 +1,201 @@
+{
+  "minutes": 17,
+  "recap": "In earlier lessons you learned how grain direction and end grain govern splitting, strength, and moisture uptake in solid timber versus manufactured panels. You also learned how trapped water, sun exposure, and outdoor conditions shorten timber life if drainage and airflow fail.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Solid wood never completely stops moving, even decades after a tree is felled and dried. As indoor air dries in heated winters and turns humid in summer, timber sheds and absorbs moisture, changing width noticeably while barely changing length. Experienced builders never try to overpower that force with extra screws or glue—they design floating panels, slotted fasteners, and proper acclimation periods so furniture stays flat, quiet, and crack-free across every season.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why solid wood moves across the grain far more than along its length",
+      "body": "Picture timber fibres as a tight bundle of microscopic hollow drinking straws running lengthwise along the board. When humidity changes, water enters and leaves the straw walls rather than stretching them end to end. Each straw swells or shrinks across its diameter, so multiplying that tiny sideways change across a wide plank produces visible movement—often several millimetres on a solid tabletop—while length along the straws remains virtually stable.\n\nGrain orientation shapes how that movement looks. Flatsawn boards, showing curved cathedral arches on the face, expand more in width and tend to cup toward the bark side if one face dries faster than the other. Quartersawn boards, showing straight parallel stripes, move less across width and stay flatter, making them prized for doors and fine tabletops. Manufactured boards such as plywood, particleboard, and fibreboard cross-layer veneers or bond fibres in mixed directions, so their panels stay far more stable across seasons than wide glued solid planks."
+    },
+    {
+      "type": "text",
+      "heading": "Designing floating panels, slotted tabletop clips, and cross-grain allowances",
+      "body": "Every time wide solid wood meets a perpendicular rail or metal frame, the joint must allow cross-grain breathing room. In a classic frame-and-panel cabinet door, the outer rails and stiles enclose a wide central panel inside recessed grooves. The panel sits completely unglued—or held centred by tiny flexible rubber spacers—so it can slide quietly deeper into or slightly out of the groove during humidity swings without pushing the corner joints apart.\n\nTabletops follow the same rule. Gluing or tightly screwing a wide solid oak top straight down onto fixed cross-aprons traps the top rigidly; come winter, the shrinking top splits cleanly down the middle or wrenches the legs crooked. Instead, cabinetmakers attach tabletops using wooden buttons, figure-eight steel clips, or brackets fitted with oval elongated slots. Tighten the screw snugly enough to pull the top flat, yet leave slot clearance across the grain so the wood slides smoothly past the fastener shaft as seasons shift. Never run a bead of rigid glue along both edges of an unframed breadboard end or steel C-channel hole."
+    },
+    {
+      "type": "text",
+      "heading": "Acclimating timber indoors and balancing both faces before finishing",
+      "body": "Bringing boards directly from a damp warehouse or cold timber yard straight into a heated workshop and milling them immediately invites twisting and cupping within days. Acclimation lets timber reach equilibrium with the indoor environment where the finished piece will live. Stack loose boards flat on matching narrow cross-sticks called stickers so air moves evenly over both top and bottom faces; laying fresh timber flat against concrete traps moisture underneath and bows it rapidly.\n\nLeave extra width or thickness for final flattening once wood stabilises, and check moisture content with a wood moisture meter against manufacturer or workshop guidelines—never guess from surface touch alone. Finally, always seal both the top face and the hidden underside of tabletops, doors, and shelving with the same balanced finish system. Leaving an underside raw allows moisture to rush in and out of one face faster than the other, warping even well-built panels overnight."
+    },
+    {
+      "type": "warning",
+      "body": "Trapped solid wood expansion can split thick boards unexpectedly, snap brittle steel screws, or warp cabinet doors until they jam shut. Never rigidly bolt wide solid planks across fixed steel frames or unslotted wooden aprons, and never stack timber directly on damp masonry floors without airflow spacers."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Mount solid tabletops with figure-eight clips, wooden buttons, or oval slotted brackets oriented across the grain.",
+        "Keep solid cabinet door panels floating freely inside frame grooves with no perimeter glue.",
+        "Sticker timber flat off concrete floors so indoor air dries top and bottom faces evenly.",
+        "Apply balanced finish coats to both visible tops and hidden undersides to slow uneven moisture exchange."
+      ],
+      "bad": [
+        "Driving rigid screws through snug round holes across the full width of a solid wooden tabletop.",
+        "Gluing all four edges of a wide solid centre panel firmly inside a mortise-and-tenon door frame.",
+        "Piling freshly delivered boards flat against a cold garage floor right before machining joints.",
+        "Varnishing only the show side of a dining tabletop while leaving the bottom raw bare timber."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Planning solid wood acclimation and cross-grain movement control",
+      "items": [
+        "Bring timber into the intended indoor space and stack boards flat on evenly spaced stickers clear of the floor.",
+        "Allow time for moisture balance, checking readings against published indoor wood-moisture guidelines before final sizing.",
+        "Orient panel grooves, elongated fastener slots, and floating clips so expansion travels freely across the grain.",
+        "Finish both faces and end grain evenly so seasonal humidity shifts enter and leave at the same gradual rate."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium daylight view inside a dry workshop showing light hardwood boards stacked horizontally in neat layers separated by uniform thin wooden sticker strips on raised supports clear of the tiled floor, allowing open airflow between layers, no people.",
+            "alt": "Hardwood boards stacked flat on thin sticker strips above the floor for even indoor acclimation."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How solid wood swells sideways inside a floating frame",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "air", "label": "Seasonal humidity rises or drops", "kind": "source" },
+          { "id": "straw", "label": "Fibre walls swell across width", "kind": "part" },
+          { "id": "slot", "label": "Slotted clip or groove permits slide", "kind": "control" },
+          { "id": "flat", "label": "Joints stay tight and panel flat", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "air", "to": "straw", "kind": "mechanical" },
+          { "from": "straw", "to": "slot", "kind": "mechanical" },
+          { "from": "slot", "to": "flat", "kind": "mechanical" }
+        ],
+        "notes": {
+          "straw": "Length stays nearly unchanged while width across the grain shifts clearly.",
+          "slot": "Never trap a wide solid board rigidly with glue or tight round holes."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Figure-eight clip and wooden button beneath a solid tabletop",
+      "picture": {
+        "brief": "Close upward view underneath the corner of an unfinished solid oak table showing an apron rail joined to the tabletop with a wooden L-shaped button riding smoothly inside a shallow horizontal groove, leaving small side clearance, bright soft daylight.",
+        "alt": "Wooden tabletop button sitting inside an apron groove with space for seasonal expansion."
+      },
+      "caption": "Tabletop buttons and slotted steel clips hold the top down firmly while allowing sideways seasonal movement."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Stickering",
+          "original": "Stickering",
+          "meaning": "Stacking boards flat with thin evenly spaced cross-strips between layers so air circulates equally over both faces."
+        },
+        {
+          "term": "Quartersawn timber",
+          "original": "Quartersawn timber",
+          "meaning": "Boards cut roughly perpendicular to growth rings so movement across the width stays smaller and flatter than flatsawn wood."
+        },
+        {
+          "term": "Floating panel",
+          "original": "Floating panel",
+          "meaning": "A solid wood panel seated inside frame grooves without glue so it expands and contracts freely without cracking the frame."
+        },
+        {
+          "term": "Equilibrium moisture",
+          "original": "Equilibrium moisture content",
+          "meaning": "The balanced state where wood neither gains nor loses moisture relative to the surrounding room temperature and humidity."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Solid wood swells and shrinks mostly across the grain width while remaining nearly stable along its fibre length.",
+    "Plywood and fibreboard stay far more dimensionally stable than wide glued solid planks; quartersawn wood cups less than flatsawn.",
+    "Always allow expansion via unglued floating door panels and elongated slots, figure-eight clips, or wooden buttons under tabletops.",
+    "Acclimate boards flat on stickers and finish both top and underside evenly to prevent cupping and splits."
+  ],
+  "exercise": {
+    "title": "Inspect movement allowances on household doors and tables",
+    "steps": [
+      "Look closely at one solid-wood cabinet door with a framed centre panel and one dining table or wooden desk underside.",
+      "Record whether you see tiny shadow gaps inside door grooves, wooden buttons, slotted metal plates, or figure-eight tabletop fasteners.",
+      "Sketch a cross-section of a floating panel sitting inside a rail groove, marking arrows showing which direction seasonal expansion travels.",
+      "Explain in two sentences why sealing only the top surface of a solid table increases cupping when room humidity changes."
+    ],
+    "doneWhen": "You have inspected movement-control hardware, sketched a floating groove cross-section, and explained balanced finishing clearly.",
+    "safety": [
+      "Perform this observation gently without loosening structural screws or crawling beneath unstable heavy furniture.",
+      "Support yourself carefully when peering underneath tables and watch for sharp bracket edges.",
+      "Never remove tabletop clips from heavy slabs without trained help holding the top safely."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "As indoor air shifts between humid summers and dry winters, in which direction does a solid oak plank move the most?",
+      "options": [
+        "Lengthwise along the direction of the main grain fibres",
+        "Equally in both length and thickness with little width change",
+        "Diagonally from opposite corners regardless of grain cut",
+        "Crosswise across the width perpendicular to the grain fibres"
+      ],
+      "answer": 3,
+      "explanation": "Wood cells expand and shrink across their diameter, so solid timber changes width substantially across the grain while length stays nearly fixed."
+    },
+    {
+      "id": "q2",
+      "question": "Why does gluing all four edges of a wide solid cabinet panel tightly inside a rigid wooden frame cause trouble later?",
+      "options": [
+        "Seasonal width change pushes joints open or splits the trapped panel",
+        "Wood glue dissolves inside enclosed grooves during warm dry summers",
+        "Dry air causes the outer rails to stretch longer than the centre panel",
+        "Glue prevents stain from penetrating evenly into the visible front face"
+      ],
+      "answer": 0,
+      "explanation": "A trapped solid panel exerts enormous cross-grain force when humidity shifts, cracking the panel itself or blowing apart the frame corners."
+    },
+    {
+      "id": "q3",
+      "question": "Which attachment method safely secures a wide solid tabletop while allowing seasonal movement across an apron?",
+      "options": [
+        "Pocket screws driven snugly through unslotted holes near every edge",
+        "Wooden buttons riding inside shallow grooves or slotted steel clips",
+        "A continuous bead of exterior wood glue along all four aprons",
+        "Short steel nails hammered straight through the apron corner blocks"
+      ],
+      "answer": 1,
+      "explanation": "Buttons, figure-eight fasteners, and elongated slots hold the top flat while permitting sideways sliding as width changes."
+    },
+    {
+      "id": "q4",
+      "question": "What is the main reason cabinetmakers stack freshly delivered hardwood on thin stickers before machining it?",
+      "options": [
+        "To let gravity bend warped boards dead flat before sawing begins",
+        "To keep sunlight shining evenly across every stacked upper board",
+        "To let room air reach both faces evenly as moisture equilibrates",
+        "To trap protective dust between boards so surfaces stay scratch-free"
+      ],
+      "answer": 2,
+      "explanation": "Stickering circulates air across top and bottom faces equally, preventing one-sided drying that creates rapid cupping and bow."
+    },
+    {
+      "id": "q5",
+      "question": "Why must both the top face and the hidden underside of a solid dining table receive balanced coats of finish?",
+      "options": [
+        "To double the surface hardness against scratches and hot mugs",
+        "To slow moisture exchange equally on both faces and resist cupping",
+        "To stop glue joints beneath the aprons from absorbing indoor light",
+        "To let the underside expand faster than the painted outer edges"
+      ],
+      "answer": 1,
+      "explanation": "Leaving the bottom raw allows moisture to enter or exit one side much faster than the sealed face, causing uneven swelling and cupping."
+    }
+  ]
+}

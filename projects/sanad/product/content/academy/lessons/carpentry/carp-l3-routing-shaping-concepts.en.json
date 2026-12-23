@@ -1,0 +1,201 @@
+{
+  "minutes": 17,
+  "recap": "In earlier lessons you studied power saw safety systems, kickback physics, and the mandatory role of physical power isolation before inspection. You also learned how housing dados, half-laps, and basic joints shape wood to carry furniture loads.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A router shapes decorative edge profiles, cuts crisp housing dados, and trims veneer flush using a small cutter spinning at remarkably high speed. That same speed makes a router unforgiving if the workpiece moves with the spinning bit instead of against it, or if someone tries to carve a deep slot in one single heavy pass. This conceptual lesson teaches safe feed direction, incremental depth planning, and fine-dust extraction so you understand every safeguard before any supervised workshop training.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How bit rotation dictates safe feed direction and avoids climb cuts",
+      "body": "Always picture the cutting edge of a spinning router bit entering the wood like the tyre of a car gripping the road. When you feed correctly—called a conventional cut—the advancing cutter rotates directly against the direction of travel, pushing the tool firmly toward the guide fence or bearing and resisting self-pulling. You stay in control of the pace while the wood presses smoothly against your reference edge.\n\nFeeding in the opposite direction creates a climb cut. Now the spinning bit grabs the fibres like a driven wheel racing forward: it tries to jerk a handheld router out of your grip or snatch a loose board out of your hands on a router table. Climb cuts also increase chip-out injuries because the cutter yanks ahead unpredictably. On a handheld router shaping an outside edge, travel counter-clockwise around the board so the cutter opposes movement; on a router table, feed from the right toward the left across the front of the fence, matching the machine manual arrows every time."
+    },
+    {
+      "type": "text",
+      "heading": "Shallow incremental passes, clamps, and isolation before bit changes",
+      "body": "Trying to hog out a deep dado or heavy decorative profile in a single pass overloads the motor, bakes pitch onto the bit, causes rough splintering, and increases violent kickback grab. Trained woodworkers plan several shallow passes instead: taking light progressive bites allows the sharp flutes to slice cleanly, eject chips, and stay cool until reaching final depth. Finish passes are lighter still so final edges come off smooth without burn streaks.\n\nWorkpiece security is non-negotiable. Handheld routing requires rigid clamping well clear of the cutter path so both hands stay on the tool handles rather than holding loose wood. Table routing uses sturdy fences, featherboards, push pads, and zero-clearance rings, and tiny loose scraps are never shaped freehand. Before any trained user checks bit sharpness, changes a collet, or clears jammed shavings, the plug must be visibly pulled from wall power—or battery removed—and the cutter must come to a complete quiet stop. Read the tool and bit manuals for maximum rated speed, collet fit, and depth limits."
+    },
+    {
+      "type": "text",
+      "heading": "Dust extraction and respiratory protection for fine hardwood dust",
+      "body": "Routers turn wood into clouds of ultra-fine airborne powder far finer than hand-saw curls. Hardwood dust, plywood adhesives, and medium-density fibreboard dust linger invisibly in workshop air for hours and irritate eyes, skin, and deep lung tissue over repeated exposure. Relying on an open window alone leaves breathing zones heavily loaded right around the operator's face.\n\nA dedicated dust-extraction hose connected directly to the router hood or table fence captures fine dust at the exact point of creation before it escapes into the room. Pair active extraction with a well-fitted dust respirator rated for fine particulates, sealed side-shield safety glasses, and hearing protection—router motors run especially shrill and sharp. Keep hair tied back, sleeves rolled cleanly, and cords routed behind your shoulder so nothing drops near spinning metal. As with stationary saws, obtain formal supervised instruction before powering up a router or router table."
+    },
+    {
+      "type": "warning",
+      "body": "Routers spin cutters fast enough to cause severe lacerations or launch narrow stock in an instant. Never perform a freehand climb cut, never change a bit or clear chips without physically unplugging the tool first, never use a loose or mismatched collet, and stop immediately for shrill vibration, burning smells, or chipped carbide edges. Seek supervised training before operating any router or router table."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Feed against bit rotation so the cutter resists runaway pulling and hugs the fence smoothly.",
+        "Take several shallow progressive passes with firm clamping and a light final skim pass.",
+        "Connect active dust extraction and wear eye, hearing, and fine-dust respiratory protection.",
+        "Physically unplug the router or detach its battery before any trained collet or bit inspection."
+      ],
+      "bad": [
+        "Feeding with bit rotation on a narrow board so the cutter snatches control forward.",
+        "Cutting a deep housing groove in one heavy forced pass that burns and overloads the bit.",
+        "Routing medium-density fibreboard indoors with zero extraction and only a loose cloth cover.",
+        "Leaving the tool plugged in while reaching beneath the base to clear jammed shavings."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Conceptual planning sequence for a supervised edge-profile cut",
+      "items": [
+        "Confirm the router is visibly unplugged, inspect the bit and fence visually for cracks or resin, and review the manual rotation arrow.",
+        "Plan the safe conventional feed arrow directly on paper or masking tape so movement pushes against bit rotation.",
+        "Break the total groove or edge profile into light progressive depth passes with clamps, push pads, and extraction staged.",
+        "Stage eye protection, hearing protection, and a fitted fine-dust respirator before a trained operator energises the tool."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Overhead daylight photograph of a pale unfinished wood board resting flat on a dry bench beside a small unplugged wood router placed off to the side with cord detached, clear wooden arrows sketched softly in pencil showing feed direction beside the edge, no hands.",
+            "alt": "Unplugged router beside a wood board with pencil direction arrows on the bench edge."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Comparing conventional feed against runaway climb cuts",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "arrow", "label": "Check cutter rotation arrow", "kind": "source" },
+          { "id": "oppose", "label": "Feed opposing spinning edge", "kind": "control" },
+          { "id": "shallow", "label": "Take shallow multi-pass cuts", "kind": "part" },
+          { "id": "extract", "label": "Extract fine dust at source", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "arrow", "to": "oppose", "kind": "mechanical" },
+          { "from": "oppose", "to": "shallow", "kind": "mechanical" },
+          { "from": "shallow", "to": "extract", "kind": "mechanical" }
+        ],
+        "notes": {
+          "oppose": "Opposing rotation keeps the cutter pressing stock against the fence.",
+          "shallow": "Multiple light passes prevent heat, motor strain, and grabbing."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Dust extraction hose connected at a workshop router fence",
+      "picture": {
+        "brief": "Side three-quarter view of an idle, unplugged workshop router table with its clear plastic guard lowered over the fence opening and a corrugated dust-extraction hose tightly attached to the rear port, featherboard clamped beside it, crisp daylight, no person.",
+        "alt": "Idle router table with clear guard, featherboard, and connected dust-extraction hose."
+      },
+      "caption": "Capturing fine dust right at the fence port paired with a fitted respirator protects your lungs from airborne fibreboard and hardwood dust."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Climb cut",
+          "original": "Climb cut",
+          "meaning": "Feeding wood in the same direction the spinning cutter travels, risking sudden grabbing and loss of tool control."
+        },
+        {
+          "term": "Conventional cut",
+          "original": "Conventional cut",
+          "meaning": "Feeding wood opposite to bit rotation so the cutter pushes steadily against the guide fence without pulling away."
+        },
+        {
+          "term": "Collet",
+          "original": "Collet",
+          "meaning": "The precision split metal sleeve inside a router shaft that grips the bit shank firmly and concentrically when tightened properly."
+        },
+        {
+          "term": "Featherboard",
+          "original": "Featherboard",
+          "meaning": "A slotted comb-like safety guide clamped to a table or fence to hold stock gently against the guide away from fingers."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always feed opposite to bit rotation (conventional cut) so the cutter presses safely toward the fence instead of snatching control.",
+    "Plan deep profiles or dados as several light progressive passes with rigid clamps, featherboards, or push pads.",
+    "Physical power isolation precedes every bit change, collet inspection, or chip clearance by a trained operator.",
+    "Routers throw extreme fine dust from hardwoods and fibreboard—pair source dust extraction with a fitted respirator, glasses, and hearing gear."
+  ],
+  "exercise": {
+    "title": "Sketch safe router feed directions and pass plans on paper",
+    "steps": [
+      "Draw a top-down rectangle representing a wooden serving board resting on a workbench, showing a circular bit rotating counter-clockwise as viewed from above.",
+      "Draw directional arrows around all four outside edges showing the safe counter-clockwise travel of a handheld router, and write one sentence explaining why.",
+      "Sketch a second simple view of a router table fence and draw the right-to-left safe feed arrow opposing bit rotation.",
+      "Write a short three-line plan explaining how shallow passes, source dust extraction, and physical unplugging work together to keep a supervised session safe."
+    ],
+    "doneWhen": "You have drawn safe feed arrows for both handheld and table setups and summarised passes, dust control, and isolation on paper.",
+    "safety": [
+      "This exercise is strictly sketching and planning on paper only.",
+      "Do not handle, mount bits in, adjust, or power on any router or router table during this exercise.",
+      "Formal hands-on workshop supervision is required before powering up any high-speed shaping tool."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What happens mechanically when a board is fed in the same direction as the spinning router bit (a climb cut)?",
+      "options": [
+        "The cutter pushes gently away from the fence",
+        "The bit grabs fibres and pulls the tool or stock rapidly",
+        "The wood cools the flutes and prevents scorch on timber",
+        "The dust port collects shavings better as airflow flips"
+      ],
+      "answer": 1,
+      "explanation": "During a climb cut the rotating edge catches timber like a wheel gripping pavement, jerking the router forward or throwing the board."
+    },
+    {
+      "id": "q2",
+      "question": "Which feed pattern keeps a handheld router under safe conventional control when profiling all outside edges of a flat board?",
+      "options": [
+        "Feeding counter-clockwise around the outer perimeter against bit spin",
+        "Feeding clockwise around the outer edge so dust ejects toward the centre",
+        "Alternating direction on each side so the grain faces stay aligned",
+        "Pushing straight backward along corners while pausing over end grain"
+      ],
+      "answer": 0,
+      "explanation": "Because standard bits spin clockwise viewed from above, counter-clockwise travel around outer edges opposes the teeth safely."
+    },
+    {
+      "id": "q3",
+      "question": "Why do trained woodworkers cut a deep groove across several shallow passes rather than one full-depth pass?",
+      "options": [
+        "Shallow passes let you skip clamping onto the bench",
+        "Multiple passes keep the collet nut loose for quick swaps",
+        "Light bites reduce heat, overload, tear-out, and grabbing",
+        "Single passes always leave grooves wider than the bit"
+      ],
+      "answer": 2,
+      "explanation": "Incremental depth keeps chip clearance smooth, stops overheating and pitch burn, and drastically lowers kickback energy."
+    },
+    {
+      "id": "q4",
+      "question": "Why is connecting a dust-extraction hose plus wearing a fitted respirator so important when shaping fibreboard or hardwood?",
+      "options": [
+        "The hose keeps the power cord clear behind the operator",
+        "Routers make ultra-fine dust that irritates eyes and lungs",
+        "Suction clamps loose timber flat against the guide fence",
+        "An open window removes fine resin dust faster than a hose"
+      ],
+      "answer": 1,
+      "explanation": "High-speed cutters atomise wood and board adhesives into breathable fine dust that hangs in workshop air long after cutting stops."
+    },
+    {
+      "id": "q5",
+      "question": "What must a trained user confirm before inspecting a collet, clearing packed shavings, or swapping a router bit?",
+      "options": [
+        "That the power switch is snapped off while the plug stays reachable",
+        "That the featherboard is tightened firmly over the cutter opening",
+        "That the dust extractor runs alone to draw heat off the hot shaft",
+        "That the plug is visibly pulled out and the bit is still"
+      ],
+      "answer": 3,
+      "explanation": "Only physical disconnection from electricity (or battery removal) plus a completely stopped cutter prevents sudden accidental startup."
+    }
+  ]
+}
