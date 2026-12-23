@@ -225,9 +225,9 @@
       "id": "q3",
       "question": "How does a residual current device recognise an earth fault inside a faulty water heater or outdoor lamp?",
       "options": [
-        "It measures how hot the incoming cable jacket becomes inside the breaker box",
-        "It waits for the metal appliance casing to build up static voltage against earth",
-        "It measures the resistance of the earth rod each time an appliance starts",
+        "It measures the voltage rise on the earth wire when a metal casing goes live",
+        "It compares the total load current with the rating printed on the breaker",
+        "It waits until the earth wire current passes the breaker's magnetic trip point",
         "It compares outgoing live current against returning neutral current imbalance"
       ],
       "answer": 3,

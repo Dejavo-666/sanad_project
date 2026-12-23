@@ -160,9 +160,9 @@
       "question": "An appliance has a completely dark control panel and makes no sound at all when buttons are pressed. Which subsystem should be ruled out first from the outside?",
       "options": [
         "Power supply at the outlet, breaker, plug, and cord outside",
-        "Mechanical drive including belts, pulleys, and motor bearings",
-        "Water or airflow hoses, external filters, and condensate drains",
-        "Heating or cooling components such as elements and thermostats"
+        "Control panel buttons or a display circuit that has failed",
+        "Door lock or lid switch that is holding the machine idle",
+        "Main control board or low-voltage supply behind the panel"
       ],
       "answer": 0,
       "explanation": "A dead panel with zero sounds or lights points immediately to power supply; checking the wall outlet and breaker externally comes before any internal inspection."
@@ -171,9 +171,9 @@
       "id": "q3",
       "question": "Why does noticing whether a fault started suddenly or developed slowly over several months help narrow the subsystem?",
       "options": [
-        "Sudden faults are always electrical; slow ones are not",
-        "Slow faults repair themselves once the machine has rested",
-        "The timing shows whether the guarantee covers the repair",
+        "Sudden faults are always electrical; slow ones are mechanical",
+        "Slow loss hints at a tripped limit; sudden stops hint at scale",
+        "Sudden stops hint at worn seals; slow loss hints at a jammed part",
         "Sudden stops hint at jams; slow loss hints at wear or clogs"
       ],
       "answer": 3,

@@ -143,9 +143,9 @@
       "question": "Someone claims removing the metal cover of a microwave is safe once the wall plug sits visibly on the table. Why is that dangerously wrong?",
       "options": [
         "Because the microwaves themselves stay trapped in the cavity for some hours",
-        "Because the door switches feed mains power back into the casing",
+        "Because the metal cover itself stores a charge that shocks on contact",
         "Because its high-voltage capacitor can hold a lethal charge inside",
-        "Because the clock battery keeps the whole circuit running inside"
+        "Because the turntable motor can restart and catch the fingers"
       ],
       "answer": 2,
       "explanation": "A microwave high-voltage capacitor can stay fatally charged long after power is removed—especially if its internal bleeder resistor silently failed."
@@ -192,7 +192,7 @@
       "options": [
         "Radiation that goes on leaking from the broken ceramic for weeks",
         "Toxic ceramic dust hazard alongside specialist high-voltage exposure",
-        "Flammable gas that escapes from the tube and can catch fire",
+        "Mercury vapour, as in old lamps, which clears after airing the room",
         "Sharp edges only, which ordinary work gloves protect against fully"
       ],
       "answer": 1,

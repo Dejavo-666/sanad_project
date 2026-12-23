@@ -171,10 +171,10 @@
       "id": "q4",
       "question": "Why might a brand-new blank control board fail to work properly even if every wire plug clicks straight in?",
       "options": [
-        "Because a new board has to charge overnight before its first start",
-        "Because the old board's fault codes stay stored in the wiring harness",
+        "Because a new board needs several hours plugged in before its first start",
+        "Because the old board's settings stay in the motor and block the new one",
         "Because it may require exact model-revision firmware programming first",
-        "Because new boards only work once every pump and valve is renewed too"
+        "Because a new board works only with new sensors bought in the same kit"
       ],
       "answer": 2,
       "explanation": "Manufacturers frequently ship generic hardware boards that must be programmed with your exact revision's firmware profile using specialist tools."
@@ -183,9 +183,9 @@
       "id": "q5",
       "question": "What stored-energy hazard can remain inside a modern variable-speed inverter board right after unplugging?",
       "options": [
-        "Mains voltage that stays in the power cable until it is plugged in again",
+        "Only a faint charge that the display uses up within a few seconds",
         "Heat in the heatsinks, which is the only risk once the plug is out",
-        "A motor that keeps feeding full mains power back through the plug",
+        "Voltage made by the motor, which stays until the drum is turned by hand",
         "Dangerous DC voltage still held inside the large filter capacitors"
       ],
       "answer": 3,

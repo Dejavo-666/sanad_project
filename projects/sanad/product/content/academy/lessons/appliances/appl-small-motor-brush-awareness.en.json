@@ -159,7 +159,7 @@
       "options": [
         "It shakes dust loose from the filter and lets it blow into the room",
         "It cancels the guarantee, although the motor itself is not harmed",
-        "It can crack the plastic shell, which is the only real danger here",
+        "It knocks the fan off balance, although the brushes settle in better",
         "Heavy arcing chews grooves into the commutator and overheats windings"
       ],
       "answer": 3,
@@ -169,10 +169,10 @@
       "id": "q4",
       "question": "Why should worn brushed universal motors go to a qualified repair shop rather than receiving trimmed generic brushes?",
       "options": [
-        "Any generic brush is softer than the original and stops the motor at once",
+        "Trimmed generic brushes spark less, but they make the vacuum noticeably louder",
         "Workshops check bearings, commutator wear, and post-repair safety tests",
-        "A motor casing can be opened only once before it must be replaced",
-        "Workshops always replace the whole motor, so brushes are never needed"
+        "Only a repair shop may legally buy brushes for a brushed motor",
+        "Brushes must always be changed together with the armature windings"
       ],
       "answer": 1,
       "explanation": "Safe motor repair verifies commutator smoothness, shaft bearings, exact brush grade, and electrical insulation integrity after reassembling the shell."
