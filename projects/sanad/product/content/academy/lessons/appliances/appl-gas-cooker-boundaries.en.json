@@ -1,0 +1,197 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you learned safe isolation for power, water, and gas feeds, and how to clean cool oven interiors and hob surfaces carefully without soaking switches or disturbing burners. Here you draw the clear legal and safety boundary between daily kitchen care and licensed gas appliance service.",
+  "objectiveBlocks": [0, 3],
+  "intro": "Gas ovens and cooktops serve millions of kitchens safely every day because their burners, valves, flame-failure sensors, and gas lines stay properly sealed and balanced. Crossing the boundary from simple surface cleaning into adjusting jets, valves, or gas hoses creates immediate fire, explosion, and carbon monoxide hazards.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Everyday care owners may do safely—and parts never to disturb",
+      "body": "Once every knob sits firmly off and all pan supports, caps, and oven racks are **completely cool**, homeowners may lift off removable cast-iron or enamel grates, burner **caps**, and flat spill trays to wash away grease in warm soapy water. Rinse clean and **dry every burner cap thoroughly**—shaking out moisture trapped underneath—before placing each cap back flat and centred on its matching burner head. A crooked or wet cap disrupts air-gas mixing, causing delayed popping or uneven orange flames.\n\n**That is strictly where owner care stops.** Never poke needles or metal wire down tiny brass **gas jets (orifices/injectors)**, never turn adjustment screws hidden inside control shafts or valves, never pull out a built-in cooker or flexible gas connector hose, and never spray oven cleaner directly onto **spark igniters** (white ceramic pins) or **thermocouple flame-failure probes** (slender brass rods beside the burner). Those parts belong strictly to a licensed gas technician."
+    },
+    {
+      "type": "image",
+      "heading": "Clean dry removable burner cap seated squarely beside fixed parts",
+      "picture": {
+        "brief": "Close view of a clean cool household stovetop burner in natural daylight with the dark round burner cap lifted slightly aside showing the clean metallic slotted ring, white ceramic igniter tip, and slender brass safety probe untouched on dry stainless steel, no flame, no people.",
+        "alt": "Cool gas cooktop burner cap beside untouched igniter and safety probe."
+      },
+      "caption": "Keep removable caps dry and squarely seated; leave fixed brass probes, ceramic igniters, and recessed jets strictly undisturbed."
+    },
+    {
+      "type": "diagram",
+      "heading": "Owner surface care boundary versus licensed gas-train components",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "user", "label": "Cool grates, caps & exterior wipe", "thickness": "thin" },
+          { "id": "sense", "label": "Ceramic igniter & flame probe", "thickness": "medium" },
+          { "id": "gas", "label": "Jets, manifold valves & hoses", "thickness": "thick" }
+        ],
+        "notes": {
+          "user": "Wash gently when cold; dry caps fully before refitting.",
+          "sense": "Keep dry and aligned; never scrub or bend.",
+          "gas": "Licensed gas technician only—never open or adjust."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Warning flames, ignition delays, and gas odour emergency steps",
+      "body": "Learn to read healthy combustion from a safe distance. A properly tuned domestic natural-gas or LPG burner produces a **steady, quiet, crisp blue flame** curving neatly around the burner ring (with occasional tiny brief yellow flecks from passing kitchen dust). **Sustained yellow, orange, or smoky flames that leave black soot underneath pots** warn of incomplete combustion and dangerous **carbon monoxide**—an invisible, odourless killer gas. **Delayed noisy lighting (a late whoosh or pop)**, flames lifting off the ring, or a burner failing to stay lit when you release the knob likewise signal trouble needing licensed service.\n\nIf you **smell gas** (added rotten-egg odourant), act calmly and swiftly: **do not flip light switches, do not unplug or touch appliances, and do not strike matches or use a phone indoors.** Extinguish open flames only if already beside you, turn off the gas shut-off valve or cylinder regulator only if safe to reach, open doors and windows wide, leave the building immediately, and call emergency services or the gas utility from outside. Never try to locate a gas leak with a lighter, candle, or homemade guesswork."
+    },
+    {
+      "type": "order",
+      "heading": "Safe response sequence when spotting gas warning signs",
+      "items": [
+        "Notice the warning sign clearly: sustained yellow smoky flame, soot on cookware, delayed noisy ignition, burner going out unexpectedly, or gas odour.",
+        "For yellow flames or delayed lighting with **no gas smell**, turn the knob off, wait until cool, ensure the removable burner cap is dry and sitting completely flat, and if trouble persists stop using that burner and call a licensed gas technician.",
+        "For **any gas smell**, avoid all switches, plugs, flames, and sparks; turn off the accessible isolation valve or bottle regulator only if safely reachable.",
+        "Open exterior windows and doors for ventilation and walk everyone outside into fresh air without pausing indoors.",
+        "From safely outdoors, contact emergency services or your licensed gas provider—and never turn the supply back on until a licensed technician tests and clears the installation."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Clean kitchen countertop view showing a completely cold switched-off stovetop burner with all control knobs turned off and a clear view beside the stove, bright natural daylight, no flame, no people.",
+            "alt": "Cold switched-off gas stovetop with all knobs off after observing a fault."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Bright ordinary kitchen scene showing a wide-open window and balcony door letting daylight and fresh air cross an empty clean kitchen room with no people and clear exit path.",
+            "alt": "Open kitchen window and door ventilating a room into fresh air."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Drying cooled burner caps completely and seating them flat and centred on their burner rings.",
+        "Calling a licensed gas technician immediately for sustained yellow flames, black soot, or late popping ignition.",
+        "Avoiding all light switches and electrical plugs during a gas odour and evacuating to fresh air."
+      ],
+      "bad": [
+        "Poking needles, toothpicks, or thin wires into recessed brass gas jets to chase bigger flames.",
+        "Flipping on the kitchen extractor fan or flicking light switches when smelling gas indoors.",
+        "Fitting unverified generic gas hoses or testing threaded fittings using a flame or lighter."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "DANGER: Gas leaks can explode and incomplete burning creates deadly invisible carbon monoxide. Never adjust gas valves, jets, regulators, or flexible gas hoses yourself, and never turn on switches or use flames when smelling gas. Evacuate immediately and call emergency services or a licensed gas technician from outside."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Gas jet / Injector",
+          "original": "Brass gas orifice / Jet",
+          "meaning": "The tiny calibrated nozzle beneath a burner that meters gas flow; licensed gas technicians only."
+        },
+        {
+          "term": "Thermocouple",
+          "original": "Flame-failure safety probe",
+          "meaning": "The slender brass sensor next to a burner that cuts off gas automatically if the flame blows out."
+        },
+        {
+          "term": "Carbon monoxide",
+          "original": "Carbon monoxide (CO)",
+          "meaning": "A poisonous invisible, odourless gas produced by incomplete burning—signalled by soot and yellow flames."
+        },
+        {
+          "term": "Spark igniter",
+          "original": "Ceramic ignition electrode",
+          "meaning": "The fragile white pin beside each burner that creates a spark; keep dry and avoid harsh cleaners."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Safe owner care stops strictly at washing cool grates and burner caps and drying caps completely before seating them flat.",
+    "Never poke needles into gas jets, disturb thermocouples or ceramic igniters, or disconnect gas hoses and valves.",
+    "Sustained yellow smoky flames, pot soot, and delayed noisy lighting signal combustion faults needing a licensed technician.",
+    "If you smell gas: no switches, no plugs, no flames—ventilate, evacuate everyone outside, and call help from outdoors."
+  ],
+  "exercise": {
+    "title": "Identify cooktop care boundaries and rehearse gas emergency steps",
+    "steps": [
+      "Observe a cold, completely switched-off gas cooktop (or a diagram if your kitchen uses electric heating) and identify the removable burner caps versus fixed ceramic igniters and brass safety probes.",
+      "Note clearly on paper which external parts stay strictly within gentle washing and drying—and which parts belong only to licensed gas specialists.",
+      "Write down three visual or sound signs of abnormal combustion (such as sustained yellow flame, soot underneath pans, or delayed noisy lighting).",
+      "Recite the exact four-step emergency sequence for a suspected gas odour: no sparks or switches, shut accessible valve only if safe, open doors and windows, and call for help from outside."
+    ],
+    "doneWhen": "You have mapped the care-versus-specialist boundary and recalled the gas odour emergency sequence without error.",
+    "safety": [
+      "Observation and explanation only: never dismantle valves, probe gas jets, turn gas connectors, or test for leaks.",
+      "Never light a stove merely for this exercise; observe strictly when cold and switched off.",
+      "If you smell gas at any time, touch no electrical switches or plugs, leave immediately, and call emergency services from outside."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A kitchen gas burner stays lit with a steady yellow, smoky flame that leaves black soot on pan bottoms. What does this warn about?",
+      "options": [
+        "Incomplete combustion risking carbon monoxide—call a licensed technician",
+        "A hotter flame than usual, which only means that the pans will heat up faster",
+        "Grease on the pans burning off, which stops once they are scrubbed",
+        "Gas pressure that is a little low and will recover later in the day"
+      ],
+      "answer": 0,
+      "explanation": "Healthy gas burners burn with a crisp steady blue flame; sustained yellow smoky flames and black soot warn of incomplete burning and carbon monoxide risk."
+    },
+    {
+      "id": "q2",
+      "question": "Which step belongs strictly to safe owner care once a gas cooktop is completely cool and turned off?",
+      "options": [
+        "Clearing recessed brass gas jets with a fine steel sewing needle",
+        "Turning hidden brass calibration screws tucked inside control shafts",
+        "Swapping the rear flexible gas hose for a new one with a hose clamp",
+        "Washing cool removable caps gently and drying them fully before seating"
+      ],
+      "answer": 3,
+      "explanation": "Removable grates and burner caps may be washed and dried thoroughly when cool; jets, valves, hoses, and internal adjustments require licensed gas technicians."
+    },
+    {
+      "id": "q3",
+      "question": "You enter the kitchen and notice a sharp rotten-egg gas smell. What must you avoid doing immediately?",
+      "options": [
+        "Walking calmly outdoors into fresh air and leaving interior doors wide open",
+        "Calling emergency services from safely outdoors away from the building",
+        "Flipping on the kitchen light switch or extractor fan to clear the air",
+        "Checking visually from safe distance whether stove knobs sit fully off"
+      ],
+      "answer": 2,
+      "explanation": "Even a tiny spark inside a wall switch, plug, or extractor motor can ignite accumulated gas instantly; touch zero electrical controls and evacuate."
+    },
+    {
+      "id": "q4",
+      "question": "After wiping down a cool cooktop, a burner pops late during lighting and shows an uneven flame on one side. What simple external mistake often causes this?",
+      "options": [
+        "A gas bottle that is nearly empty and gives an uneven supply to one side",
+        "A wet or slightly crooked removable burner cap sitting off its groove",
+        "Cleaning that made the jet hole wider, so too much gas now comes out",
+        "A control knob put back on its shaft one notch away from its old place"
+      ],
+      "answer": 1,
+      "explanation": "If a burner cap stays damp or slightly misaligned on its head, air and gas mix unevenly—dry and re-seat it flat when cool; if trouble remains, call a licensed technician."
+    },
+    {
+      "id": "q5",
+      "question": "What vital safety job does the slender brass thermocouple rod standing beside a gas burner perform?",
+      "options": [
+        "It cuts off gas flow automatically if the burner flame goes out unexpectedly",
+        "It measures the pan temperature and lowers the flame when the food boils",
+        "It makes the spark that lights the burner when the knob is pressed in",
+        "It detects gas leaking into the room and sounds a warning at the stove"
+      ],
+      "answer": 0,
+      "explanation": "The thermocouple senses flame heat and shuts the valve promptly if wind or spills extinguish the burner, preventing unburnt gas from filling the room."
+    }
+  ]
+}

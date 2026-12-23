@@ -1,0 +1,205 @@
+{
+  "minutes": 16,
+  "recap": "In earlier lessons you diagnosed weak airflow, rattling panels, and odour bursts in heaters and split AC indoor units while observing strict boundaries around refrigerant and wiring. You also saw how regulating thermostats and one-time thermal cut-outs protect heating appliances against dangerous overheating.",
+  "objectiveBlocks": [0, 3],
+  "intro": "Many avoidable service calls happen because a room air conditioner paused briefly to defrost itself in winter or sat on \"dry\" mode instead of \"cool\"—looking broken while working normally. At the same time, portable heaters hide vital safety switches that must shut the unit down immediately when tipped or blocked.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Normal split-unit operating modes versus genuine faults",
+      "body": "Modern split air conditioners and heat pumps shift automatically between tasks that can look alarming if you expect steady cold or hot air nonstop. Knowing three normal behaviours saves unnecessary worry.\n\nFirst, **winter defrost cycles** occur when a heat-pump split unit runs in heating mode during cold damp weather. The outdoor coil gradually collects white frost; periodically the system reverses briefly to melt that ice away. Indoors, the fan pauses silently (often showing a defrost icon or blinking warm indicator), faint hissing or ticking sounds occur as pressures balance, and steam rises briefly from the outdoor unit before warm air resumes automatically. Second, **dry (dehumidify) mode** slows the indoor fan intentionally to pull room humidity out over cold fins—producing gentle cool air with weak airflow by design, not because the fan broke. Third, **fan-only mode** moves room air with zero cooling or heating, and **compressor rest delays** prevent rapid restarts right after switching modes or after a brief power blink."
+    },
+    {
+      "type": "diagram",
+      "heading": "Normal climate-unit cycle pause versus a real fault",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "sequence",
+          "boxes": [
+            { "id": "r1", "label": "Frost builds outside" },
+            { "id": "r2", "label": "Indoor fan pauses" },
+            { "id": "r3", "label": "Frost melts to steam" },
+            { "id": "r4", "label": "Warm air resumes" }
+          ]
+        },
+        "wrong": {
+          "type": "sequence",
+          "boxes": [
+            { "id": "w1", "label": "Filters choked shut" },
+            { "id": "w2", "label": "Indoor coil freezes" },
+            { "id": "w3", "label": "Wall leaks water" },
+            { "id": "w4", "label": "Airflow stays weak" }
+          ]
+        },
+        "reason": "A normal heating defrost pause is brief and ends with warm airflow; continuous icing with weak airflow or indoor leaks signals a fault."
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Reading ordinary mode settings before suspecting failure",
+      "picture": {
+        "brief": "Close view of a plain white air conditioner remote control resting on a clean light wooden coffee table with simple geometric snowflake, droplet, and fan icons visible gently on an unmarked surface, no hands.",
+        "alt": "Split air conditioner remote showing basic mode icons on a table."
+      },
+      "caption": "Always confirm the unit sits on cool or heat mode rather than dry or fan-only before diagnosing weak temperature change."
+    },
+    {
+      "type": "text",
+      "heading": "How heater tip-over switches and overheat limiters protect homes",
+      "body": "Portable electric space heaters protect against accidental fires using two layered mechanical controls. Underneath the flat base sits a small spring-loaded **tip-over switch** (often a weighted plunger protruding slightly through the underside, or an internal pendulum tilt switch). The instant a heater gets knocked over, pushed onto soft thick carpet, or lifted off the floor, the plunger drops and cuts mains power to the heater immediately so glowing elements cannot scorch bedding or rugs.\n\nInside the airflow chamber sits an **overheat limiter** (either an automatic cycling cut-out or a one-time thermal fuse). If a curtain drapes over the intake grille, dust packs the mesh, or the internal fan stalls, trapped warmth trips the limiter before plastic melts or ignites. **Never tape a tip-over plunger down, prop a tilted heater on cushions, or bypass an overheat limiter.** If a heater clicks off repeatedly on a clean hard flat floor with open clearance all around, stop using it—an internal fan or sensor fault is tripping protection as designed."
+    },
+    {
+      "type": "order",
+      "heading": "Safe checks for room climate controls and safety cut-outs",
+      "items": [
+        "Check the remote or control dial mode first (cool, heat, dry, fan, or auto) and verify the fan-speed setting and room target match what you expect.",
+        "For split units in winter heating, wait calmly through a brief quiet pause while checking from ground level or window view (without leaning out) whether outdoor steam fades and warm airflow returns.",
+        "For portable heaters, switch off and unplug until cool, then place the unit squarely on a firm flat bare floor well clear of curtains, bedding, sofas, and wall sockets.",
+        "Inspect the accessible bottom plunger (visually only, without dismantling) and exterior intake grilles for dust blankets or warped grille slats.",
+        "If a split unit stays iced or blows warm air outside defrost, or a space heater trips repeatedly on a clear hard floor, stop use and call a licensed technician (or replace a low-cost faulty portable heater)."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view of a modern portable electric heater sitting squarely on a firm pale tiled floor with generous empty clearance away from curtains, furniture, and wall sockets in bright daylight, clean cord laid straight, no people.",
+            "alt": "Portable heater placed on a firm flat tiled floor clear of fabrics."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a gloved hand gently wiping fine dust off the exterior rear intake grille of a switched-off, cool, unplugged portable electric heater resting flat on a dry work surface.",
+            "alt": "Checking and dusting exterior intake grilles on an unplugged heater."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirming cool, heat, dry, or fan mode and compressor restart delay before assuming a breakdown.",
+        "Keeping portable heaters on firm flat bare floors so the base tip-over switch stays seated naturally.",
+        "Retiring or servicing any heater that trips its overheat limiter repeatedly despite clear grilles."
+      ],
+      "bad": [
+        "Shutting off a heat-pump split unit repeatedly the moment its quiet winter defrost pause starts.",
+        "Taping a heater's bottom tip-over plunger shut so it stays running on deep soft rugs.",
+        "Draping damp towels across a portable heater grille or plugging high-draw heaters into extension strips."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never bypass a heater tip-over switch or overheat limiter, never cover intake or outlet grilles, and never open a split air conditioner's wiring bay or touch refrigerant pipes. Unplug portable heaters directly at the wall before leaving the room or sleeping; stop immediately if plugs feel warm or emit burning odours."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Defrost cycle",
+          "original": "Heat-pump defrost cycle",
+          "meaning": "A brief normal pause in heating mode where a split AC melts frost off its outdoor coil before resuming warm airflow."
+        },
+        {
+          "term": "Dry mode",
+          "original": "Dehumidify / Dry mode",
+          "meaning": "A slow-fan setting built to remove room humidity gently rather than blast maximum cooling airflow."
+        },
+        {
+          "term": "Tip-over switch",
+          "original": "Anti-tip safety switch",
+          "meaning": "A bottom plunger or tilt sensor on portable heaters that cuts power immediately when lifted or knocked over."
+        },
+        {
+          "term": "Overheat limiter",
+          "original": "Thermal overheat limiter",
+          "meaning": "An internal safety cut-out that shuts down a heater if blocked grilles or a stalled fan trap dangerous warmth."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Quiet winter defrost pauses, gentle dry-mode airflow, and brief compressor restart delays are normal split-unit behaviours.",
+    "Always verify the remote mode icon before assuming a split AC lost cooling or airflow.",
+    "Portable heater tip-over switches and overheat limiters prevent fires when knocked onto rugs or choked by curtains.",
+    "Never tape or bypass heater safety switches, and stop using any unit that trips repeatedly on a clear hard floor."
+  ],
+  "exercise": {
+    "title": "Check climate modes and explain portable heater safety placement",
+    "steps": [
+      "Observe a household split AC remote (or sketch the common icons: cool, heat, dry, and fan) and write one short sentence describing what normal airflow looks like in each mode.",
+      "Note on paper two visible signs that separate a brief normal winter defrost pause from an ongoing coil-icing fault.",
+      "Inspect the intended floor spot for a portable heater (or describe a room spot) verifying it is hard, flat, dry, and well clear of fabrics and wall cords.",
+      "Explain aloud in two sentences how the underside tip-over switch and internal overheat limiter protect a home without ever being taped or bypassed."
+    ],
+    "doneWhen": "You have distinguished normal AC modes from faults and documented safe heater placement and protective cut-outs.",
+    "safety": [
+      "Observation and explanation only: do not dismantle heaters, probe tip-over switches, or climb toward outdoor AC units.",
+      "Plug portable heaters straight into a wall outlet, only while someone is in the room, and well clear of soft items.",
+      "Stop immediately and call a licensed technician if an AC shows breaker trips, indoor water near sockets, or iced copper pipes."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "On a cold damp evening a split AC in heating mode pauses its indoor fan quietly while light steam rises briefly outside, then warm air returns. What happened?",
+      "options": [
+        "Refrigerant leaked outside as vapour and the unit paused to protect itself",
+        "A normal defrost cycle melted frost off the outdoor coil automatically",
+        "The indoor fan motor overheated and restarted once it had cooled down",
+        "The room reached its set temperature, so the unit rested and vented heat"
+      ],
+      "answer": 1,
+      "explanation": "Heat-pump split units briefly reverse during cold damp weather to melt frost off the outdoor coil, pausing the indoor fan and releasing harmless steam before resuming heat."
+    },
+    {
+      "id": "q2",
+      "question": "Someone complains their split AC suddenly blows weakly with cool mild air even though the filters are spotless. Which setting should be checked first?",
+      "options": [
+        "Whether the outdoor unit has lost refrigerant and needs a gas top-up",
+        "Whether the indoor fan motor is worn out and needs to be replaced",
+        "Whether the compressor outdoors has stopped and its capacitor failed",
+        "Whether the remote is set to dry dehumidify mode instead of normal cool"
+      ],
+      "answer": 3,
+      "explanation": "Dry mode slows the indoor fan intentionally to condense humidity across cold fins, producing gentle airflow that beginners often mistake for a failing fan or low gas."
+    },
+    {
+      "id": "q3",
+      "question": "Why does a portable electric heater refuse to turn on when placed on deep thick carpet?",
+      "options": [
+        "Soft pile keeps the underside tip-over plunger unpressed",
+        "Carpet insulates the heater from the floor, so it has no earth",
+        "Static from the carpet makes the control switch lock itself off",
+        "The thermostat reads the warm carpet and thinks the room is hot"
+      ],
+      "answer": 0,
+      "explanation": "The underside tip-over plunger needs a firm flat hard surface to stay pressed; sinking into soft thick rugs leaves the safety switch open to prevent scorching fires."
+    },
+    {
+      "id": "q4",
+      "question": "A portable heater sitting on a clean hard tiled floor well away from curtains still shuts off repeatedly from overheating. What is the right action?",
+      "options": [
+        "Tape the underside tip-over plunger flush to hold steady heater power",
+        "Lower the heat setting and keep using it until it trips less often",
+        "Stop using it for service or replacement instead of bypassing it",
+        "Let it cool fully after each trip and then switch it on again"
+      ],
+      "answer": 2,
+      "explanation": "Repeated overheat trips on a clear hard floor point to a stalled internal fan, clogged inner path, or failing limiter—never bypass protection; retire or service the heater."
+    },
+    {
+      "id": "q5",
+      "question": "Why does a split AC sometimes pause briefly before restarting right after you change modes rapidly on the remote?",
+      "options": [
+        "Because the indoor fan must cool down before it may change speed",
+        "Because the drain pan has to empty before cooling can start again",
+        "Because the remote needs time to send each new setting to the unit",
+        "Because a restart delay protects the compressor from pressure shock"
+      ],
+      "answer": 3,
+      "explanation": "Split ACs include a short compressor rest delay so refrigerant pressures equalise safely before restarting, preventing excessive electrical and mechanical strain."
+    }
+  ]
+}

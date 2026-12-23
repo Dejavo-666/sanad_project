@@ -1,0 +1,193 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you traced vacuum airflow blockages and brush-roller jams while unplugged, and checked small kitchen blenders and mixers externally for jammed couplers, lid locks, and tripped thermal resets. Knowing how small universal motors show internal brush wear helps you retire or service them before a winding burns out.",
+  "objectiveBlocks": [0, 3],
+  "intro": "High-speed vacuums, handheld mixers, blenders, and food processors pack powerful spinning **universal motors** inside compact plastic shells. When their tiny carbon brushes wear down or bearings tighten, the appliance sends sharp early clues—long before sudden smoke or a dead motor.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How carbon brushes work and the early clues of wear",
+      "body": "Unlike sealed brushless motors found in newer inverter washers or purifiers, many vacuums and small kitchen appliances use **universal brushed motors**. Inside the motor casing, two small spring-pushed blocks of dark graphite—called **carbon brushes**—slide gently against a segmented copper cylinder called the **commutator** spinning at high speed to carry electrical current into the moving rotor.\n\nTiny faint blue sparks inside the dark ventilation slots during normal load are harmless on brushed motors. What signals real trouble is a sharp shift in behaviour: **intermittent starting** (runs only after being tapped or shifted, which is dangerous to keep doing), **heavy bright orange or thick sparking rings** flashing clearly through cooling vents, a sharp **ozone-like or acrid burnt-varnish smell**, **surging pitch or rattling**, or **rapid casing heat-up** even when filters, bags, hoses, and blades are completely clear and clean."
+    },
+    {
+      "type": "diagram",
+      "heading": "Key parts of a brushed universal appliance motor",
+      "spec": {
+        "type": "assembly",
+        "axis": "horizontal",
+        "parts": [
+          { "id": "spring", "label": "Brush spring", "shape": "cylinder", "note": "Presses the carbon block gently inward." },
+          { "id": "brush", "label": "Carbon brush", "shape": "box", "note": "Wears shorter over years of use." },
+          { "id": "comm", "label": "Copper commutator", "shape": "ring", "note": "Scores and sparks heavily if worn down." },
+          { "id": "rotor", "label": "Motor rotor & fan", "shape": "cylinder", "note": "Overheats quickly when vents clog or drag rises." }
+        ]
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Comparing a healthy carbon brush against a worn stub",
+      "picture": {
+        "brief": "Clean workshop macro view of two detached appliance carbon motor brushes resting on a neutral pale mat: one long unused graphite block with neat spring lead beside one worn short chipped stub with curved darkened end, even light, unmarked surfaces, no hands.",
+        "alt": "New long carbon motor brush beside a heavily worn short brush."
+      },
+      "caption": "Once a carbon brush wears short, spring pressure drops, causing arcing, ozone smells, and rapid commutator damage."
+    },
+    {
+      "type": "text",
+      "heading": "Why worn universal motors belong in qualified repair shops",
+      "body": "It is tempting to search online for cheap replacement brushes or tap the plastic casing to coax another week of life out of a spluttering vacuum or blender. Avoid improvised fixes. First, tapping a failing tool masks poor brush contact while heavy arcing eats grooves straight into the copper commutator and overheats the insulated wire windings nearby. Second, worn carbon brushes are often only **half the story**: moisture, flour dust, tangled carpet hair on the shaft, or dry bearings raise mechanical load and burn the replacement brushes right back down again—or leave insulation cracked and unsafe.\n\nThird, opening a double-insulated compact appliance casing exposes tight internal wiring paths, routing channels, and fine spring clips. Reassembling one wrongly can pinch a live cord against a metal screw, loosen protective insulation, or misalign brush holders so the rotor sparks dangerously upon restart. Handing a sparking or overheating motor to a qualified small-appliance repair shop lets them inspect the commutator surface, measure winding health, test safety insulation after closing, and tell you honestly whether repair costs less than replacement."
+    },
+    {
+      "type": "order",
+      "heading": "Safe external triage before retiring or servicing a brushed motor",
+      "items": [
+        "Switch off and unplug the appliance immediately if you notice bright arcing sparks, acrid varnish odours, sudden squealing, or an abnormally hot plastic shell.",
+        "Allow the motor shell to cool fully on a dry non-flammable surface before checking any accessible outside parts.",
+        "Rule out external load causes first: empty vacuum bins and wash approved dry filters, remove tangled hair from brush bars, or clear jammed food behind blender couplers (never inside sharp blades bare-handed).",
+        "Record the exact symptoms—intermittent start, ozone smell, vent sparks, pitch change, and rapid heat-up—along with the rating-plate model and age.",
+        "Take the unit to a qualified repair shop for internal brush, bearing, and safety testing—or plan responsible e-waste recycling if repair approaches replacement cost."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a gloved hand clearing dust from clean exterior cooling vent slots of an unplugged upright vacuum shell sitting dry on a utility table in bright daylight, no internal panels opened.",
+            "alt": "Checking exterior motor cooling vent slots on an unplugged vacuum."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium view of a tidy appliance repair bench showing a switched-off domestic vacuum cleaner resting beside its neatly coiled power cord and a blank note sheet ready for specialist hand-off, bright clean daylight, no people.",
+            "alt": "Unplugged vacuum and note sheet prepared for a repair shop hand-off."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Ruling out clogged vacuum filters, blocked hoses, or jammed rollers while completely unplugged.",
+        "Stopping use promptly at heavy bright vent sparking, ozone smells, or surging motor noise.",
+        "Sending worn universal motors to a qualified workshop for proper brush and insulation testing."
+      ],
+      "bad": [
+        "Thumping a spluttering mixer or vacuum casing repeatedly to make worn brushes briefly reconnect.",
+        "Sanding, trimming, or wedging mismatched brushes inside a home appliance motor holder.",
+        "Continuing to run a hot smoking blender hoping the acrid burnt smell will clear out."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Heavy sparking, smoke, burning varnish odours, or hot softened plastic housings mean internal electrical damage is underway. Unplug safely immediately, do not restart to \"check one more time,\" and never open mains-powered small-motor housings to poke at live brushes or commutators."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Universal motor",
+          "original": "Brushed universal motor",
+          "meaning": "A compact high-speed electric motor using sliding carbon brushes and a commutator, common in vacuums and mixers."
+        },
+        {
+          "term": "Carbon brush",
+          "original": "Graphite carbon brush",
+          "meaning": "A spring-loaded conductive block that rides on the spinning commutator and wears shorter gradually over time."
+        },
+        {
+          "term": "Commutator",
+          "original": "Segmented copper commutator",
+          "meaning": "The grooved copper cylinder on a motor shaft where brushes deliver electrical current to the spinning coils."
+        },
+        {
+          "term": "Ozone odour",
+          "original": "Sharp electrical ozone smell",
+          "meaning": "A crisp metallic or chlorine-like scent produced by heavy electrical arcing inside worn or dirty motors."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Intermittent starts, bright heavy sparking through vents, ozone smells, and rapid shell heating point to worn brushes or motor distress.",
+    "Always clear external vacuum filters, bags, hoses, and roller jams while unplugged before suspecting motor wear.",
+    "Tapping a failing unit or fitting unverified brushes worsens commutator damage and compromises internal insulation safety.",
+    "Qualified repair shops inspect commutators, bearings, and post-repair electrical safety—and help decide whether repair makes sense."
+  ],
+  "exercise": {
+    "title": "Observe exterior motor cooling grilles and write a workshop triage note",
+    "steps": [
+      "Pick one unplugged, cool household appliance that uses a universal motor (such as a vacuum cleaner, handheld mixer, or blender).",
+      "Examine its exterior cooling airflow openings from outside only—confirm they look free of packed dust or grease without poking any metal tool through the slots.",
+      "List four early motor warning signs on paper (intermittent start, bright heavy sparking at the slots, ozone or varnish smell, and rapid shell heat-up).",
+      "Explain in two sentences why you stop and consult a qualified shop rather than tapping the housing or trimming generic carbon brushes."
+    ],
+    "doneWhen": "You have observed exterior grille cleanliness safely and prepared a concise triage checklist for brushed motor wear.",
+    "safety": [
+      "Keep the appliance unplugged and cool; never look closely into running airflow slots or poke probes through them.",
+      "Leave double-insulated plastic motor shells closed and keep clear of brushes near mains electricity.",
+      "Stop using any motor appliance permanently or seek certified workshop service if smoke, melted plastic, or tripped breakers occur."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A clean-filtered vacuum starts only after being nudged, smells sharply of ozone, and throws bright orange sparks inside its vents. What is most likely happening?",
+      "options": [
+        "Static electricity from the carpet discharging through the metal hose",
+        "A partly blocked hose that makes the motor spin faster than normal",
+        "Worn carbon brushes arcing heavily against the spinning motor commutator",
+        "A loose dust bin that lets fine dust burn against the warm motor"
+      ],
+      "answer": 2,
+      "explanation": "Intermittent starts combined with sharp ozone odours and bright heavy arcing through cooling vents are classic symptoms of worn carbon brushes or damaged commutators."
+    },
+    {
+      "id": "q2",
+      "question": "Before assuming a handheld mixer or vacuum motor is wearing out, which safe external check should happen first while unplugged?",
+      "options": [
+        "Check filters, dust bins, hoses, and rollers or couplers for blockages",
+        "Spray light household oil directly through the side cooling vent slots",
+        "Run the appliance flat out for longer periods to burn off trapped dust",
+        "Tap both sides of the plastic housing briskly to seat loose springs"
+      ],
+      "answer": 0,
+      "explanation": "Choked filters, tangled brush bars, or jammed food couplers overload healthy motors rapidly; ruling those out while unplugged avoids unnecessary workshop visits."
+    },
+    {
+      "id": "q3",
+      "question": "Why is tapping a spluttering vacuum casing to keep it running risky?",
+      "options": [
+        "It shakes dust loose from the filter and lets it blow into the room",
+        "It cancels the guarantee, although the motor itself is not harmed",
+        "It can crack the plastic shell, which is the only real danger here",
+        "Heavy arcing chews grooves into the commutator and overheats windings"
+      ],
+      "answer": 3,
+      "explanation": "Forcing weak brush contact prolongs destructive electrical arcing, rapidly scarring the copper commutator and overheating nearby insulation—turning a simple service into a ruined motor."
+    },
+    {
+      "id": "q4",
+      "question": "Why should worn brushed universal motors go to a qualified repair shop rather than receiving trimmed generic brushes?",
+      "options": [
+        "Any generic brush is softer than the original and stops the motor at once",
+        "Workshops check bearings, commutator wear, and post-repair safety tests",
+        "A motor casing can be opened only once before it must be replaced",
+        "Workshops always replace the whole motor, so brushes are never needed"
+      ],
+      "answer": 1,
+      "explanation": "Safe motor repair verifies commutator smoothness, shaft bearings, exact brush grade, and electrical insulation integrity after reassembling the shell."
+    },
+    {
+      "id": "q5",
+      "question": "During normal vacuum use you notice a sudden acrid burnt-varnish smell and a casing that feels too hot to hold. What is the right step?",
+      "options": [
+        "Switch off and unplug safely straight away—do not restart to recheck",
+        "Keep running on low suction until the smell fades with cooler room air",
+        "Empty the dust bin and immediately resume vacuuming the remaining rug",
+        "Let it cool for a few minutes, then switch on again to see if it returns"
+      ],
+      "answer": 0,
+      "explanation": "Burnt-varnish odour and extreme casing heat warn of failing winding insulation or severe friction; stop and unplug immediately to prevent fire or shock hazards."
+    }
+  ]
+}

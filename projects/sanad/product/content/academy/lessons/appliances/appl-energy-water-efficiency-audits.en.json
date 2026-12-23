@@ -1,0 +1,202 @@
+{
+  "minutes": 15,
+  "recap": "In earlier lessons you checked fridge door gaskets and condenser vents, learned how dishwasher salt, filters, and loading drive wash quality, and weighed remaining life and efficiency in repair-or-replace decisions. Bringing those habits together in one household audit uncovers quiet energy and water waste.",
+  "objectiveBlocks": [0, 3],
+  "intro": "Appliances rarely jump from healthy to broken overnight—first they quietly run longer, pull more power, and waste extra water because of dusty coils, tired seals, limescale, or poor cycle habits. A structured home audit spots quick free wins immediately and reveals when an aging machine is quietly draining your bills.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Common hidden causes of appliance energy and water waste",
+      "body": "Electricity and water waste across a home usually hides in four everyday areas rather than dramatic breakdowns:\n\n- **Cooling appliances (fridges and freezers):** dusty condenser vents underneath or behind the cabinet, tight alcoves blocking warm exhaust air, flattened door gaskets leaking humid room air inward, warm food put straight inside, and unnecessarily cold dial settings keep the compressor running nonstop.\n- **Laundry (washers and dryers):** washing lightly soiled clothes on hot cycles when modern cold or eco programmes clean thoroughly, running half-empty loads repeatedly, overdosing detergent (causing extra rinses to flush suds), leaving dryer lint screens waxy, or spinning slowly before tumble drying.\n- **Dishwashers:** pre-rinsing dishes heavily under running hot taps wastes water before the machine even starts; clogged sump filters, blocked spray arms, or an empty salt container force repeat washes and poor drying.\n- **Heating and air (kettles, water heaters, and split ACs):** thick limescale insulates kettle elements, dusty AC mesh filters starve coils and lengthen run times, and open windows or sunlit rooms force air conditioners to fight steady heat gain."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four quiet leak points raising household utility bills",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "cool", "label": "Dusty coils & seals", "kind": "part" },
+          { "id": "water", "label": "Scale & pre-rinsing", "kind": "part" },
+          { "id": "air", "label": "Blocked lint & AC mesh", "kind": "part" },
+          { "id": "habit", "label": "Hot half-empty cycles", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "cool", "to": "water", "kind": "power" },
+          { "from": "water", "to": "air", "kind": "water" },
+          { "from": "air", "to": "habit", "kind": "air" }
+        ],
+        "notes": {
+          "cool": "Longer compressor runtime around the clock.",
+          "water": "Extra heating time and wasted tap water.",
+          "air": "Double dryer runs and weaker cooling output.",
+          "habit": "No repair cost—fixed by better cycle choice."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Running a quick room-by-room efficiency audit",
+      "items": [
+        "Walk calmly through kitchen and laundry with a notebook—leave panels shut and check one appliance group at a time.",
+        "Fridge and freezer: perform the paper check on door seals, confirm breathing clearance around vents, check dial settings are sensible, and look for excess interior frost.",
+        "Washer, dryer, and dishwasher: inspect accessible coin traps, door lint screens, dishwasher sump strainers, and spray-arm holes; note whether eco or full-load cycles are used regularly.",
+        "Split AC and small heating units: verify indoor mesh filters are dust-free, window/door seals stay shut during cooling, and kettles are free of heavy chalky limescale crusts.",
+        "Record each unit's rough age and **efficiency label** (note that newer grading scales often updated the letter thresholds—compare same-year labels fairly) to decide whether simple cleaning solves the waste or an aging machine deserves planned replacement."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a gloved hand testing a clean home refrigerator door gasket closure with a thin plain sheet of white paper tucked gently in the door edge in bright kitchen daylight, door frame intact.",
+            "alt": "Checking refrigerator door gasket seal tightness with a sheet of paper."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view inside an open clean kitchen dishwasher showing the bottom rack pulled back over tidy clean dishes arranged so the spray arm spins freely without blocking the dispenser flap, bright light.",
+            "alt": "Properly loaded dishwasher rack letting spray arms spin freely."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Overhead tidy view of a home efficiency notebook on a light wooden table beside a plain folded appliance manual corner and wooden pencil, calm daylight, completely blank unmarked pages.",
+            "alt": "Audit notebook and manual prepared for comparing appliance maintenance and age."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Weighing simple maintenance gains against appliance age and labels",
+      "body": "Always fix **free and low-cost maintenance waste first**: clearing dusty condenser vents, rinsing AC mesh filters, descaling kettles, running full eco loads, and replacing a torn fridge seal immediately cut wasted energy without sending a healthy machine to landfill.\n\nWhen evaluating an older machine's **energy or water efficiency label**, check **which label generation** you are comparing. Regulatory bodies periodically rescale letter grades so older top-rated labels appear less dramatic beside newer tightened standards. Look at the machine's **expected annual usage relative to your household habits** rather than relying solely on the letter colour—and weigh genuine annual savings against the cost and manufacturing footprint of buying new. A noisy, leaking fifteen-year-old freezer running constantly with hardened seals is a strong candidate for planned replacement; a clean five-year-old washer simply needing cold-cycle habits is not."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Scraping plates neatly instead of pre-rinsing under running hot water before loading a dishwasher.",
+        "Running full loads on cooler or eco cycles and keeping AC filters, coils, and lint screens spotless.",
+        "Comparing actual annual usage and rescaled efficiency labels fairly alongside appliance age."
+      ],
+      "bad": [
+        "Using heavy hot wash programmes daily for lightly worn clothes with excess detergent.",
+        "Replacing a healthy modern appliance purely for a minor label jump while ignoring dusty vents.",
+        "Putting steaming hot pots directly inside a fridge or running split ACs beside open windows."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never modify electrical wiring, bypass thermostats, or run split ACs and fridges with cabinet covers removed to \"improve cooling.\" Unplug visibly and allow hot kettles and appliances to cool completely before cleaning accessible grilles, traps, or exterior coils."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Efficiency label",
+          "original": "Appliance energy / water label",
+          "meaning": "A standardised card estimating an appliance's energy and water consumption under tested cycle conditions."
+        },
+        {
+          "term": "Rescaled label",
+          "original": "Updated grading scale",
+          "meaning": "A revised rating scheme tightening older letter grades so new high-efficiency units can be told apart fairly."
+        },
+        {
+          "term": "Eco programme",
+          "original": "Economy / Eco wash cycle",
+          "meaning": "A longer, lower-temperature cycle that uses less heating power and water to achieve the same cleaning result."
+        },
+        {
+          "term": "Standby draw",
+          "original": "Idle / Standby power use",
+          "meaning": "Small steady electricity pulled by lit clocks, smart boards, or idle power bricks when switched off at the panel."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Dusty coils, worn door seals, limescale, waxy lint screens, and poor cycle choices quietly raise utility bills long before breakdown.",
+    "Full loads, cooler eco programmes, scraping dishes instead of pre-rinsing, and clean filters give immediate zero-cost savings.",
+    "Always read efficiency labels fairly—rescaled label generations change letter thresholds, so compare actual usage and habits.",
+    "Fix simple maintenance waste first; plan replacement mainly when aging, inefficient machines stack wear and constant running."
+  ],
+  "exercise": {
+    "title": "Complete a three-appliance household efficiency audit sheet",
+    "steps": [
+      "Pick three everyday appliances at home (for example, refrigerator, washing machine or dishwasher, and split AC or kettle).",
+      "Inspect each safely from the outside only: check door seals or vents on cooling units, filter/strainer cleanliness on water or air units, and current cycle or dial habits.",
+      "Write one immediate zero-cost habit change and one routine maintenance item for each appliance.",
+      "Note the rough age of the oldest unit and write two sentences explaining whether maintenance restores its efficiency or whether planned replacement makes better sense."
+    ],
+    "doneWhen": "You have audited three appliances externally with concrete maintenance and habit improvements plus one replacement assessment.",
+    "safety": [
+      "External visual checks only; unplug and allow appliances to cool before wiping accessible exterior grilles or traps.",
+      "Do not move heavy refrigerators alone to reach rear coils or touch sealed copper pipes.",
+      "Never climb ladders toward outdoor AC condensers or use sharp scrapers inside freezers."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does an eco wash cycle take noticeably longer yet still use less electricity than a short hot wash?",
+      "options": [
+        "It uses lower water warmth and longer soaking over peak heating",
+        "It skips the rinse stages, so far less water has to be pumped out",
+        "It uses a weaker motor speed, and the motor draws most of the power",
+        "It turns the drum faster, so the clothes need no heating at all"
+      ],
+      "answer": 0,
+      "explanation": "Heating water consumes most of a washer or dishwasher's electricity; eco cycles trade a little extra soaking time for far less heating energy."
+    },
+    {
+      "id": "q2",
+      "question": "Which everyday kitchen habit quietly wastes substantial hot water before a modern dishwasher even begins?",
+      "options": [
+        "Filling the salt container before the reminder light has come on",
+        "Scraping leftover food into the bin before loading the racks",
+        "Pre-rinsing plates thoroughly under a running hot kitchen sink tap",
+        "Waiting for a full load instead of washing after every meal"
+      ],
+      "answer": 2,
+      "explanation": "Modern dishwashers are built to handle scraped plates without pre-rinsing; running hot taps beforehand wastes litres of water and energy—and can fool soil sensors."
+    },
+    {
+      "id": "q3",
+      "question": "Why must you be careful when comparing an old appliance's efficiency letter grade directly against a brand-new machine's label?",
+      "options": [
+        "Because an appliance drops one letter for every few years of use",
+        "Because regulators rescale the letter grades under stricter limits",
+        "Because new labels count only water use and leave out electricity",
+        "Because each maker chooses its own letters, so none can be compared"
+      ],
+      "answer": 1,
+      "explanation": "Energy regulators periodically tighten rating scales, so comparing raw estimated usage alongside your real habits avoids misleading letter comparisons."
+    },
+    {
+      "id": "q4",
+      "question": "Which combination makes a cooling appliance run far more often than needed and quietly inflate electricity bills?",
+      "options": [
+        "Clear rear vents, a tight door seal, and a half-full middle shelf",
+        "A shaded spot, a middling dial setting, and food cooled beforehand",
+        "A full freezer, short door openings, and a cool, airy kitchen",
+        "Dusty condenser grilles, worn gaskets, and storing hot food"
+      ],
+      "answer": 3,
+      "explanation": "Blocked heat rejection, warm air sneaking past torn gaskets, and steaming pots dump extra heat load inside, forcing nonstop compressor runtime."
+    },
+    {
+      "id": "q5",
+      "question": "Before spending money replacing a five-year-old appliance purely to chase better efficiency, what should come first?",
+      "options": [
+        "Taking off the rear covers so that the motor and coils run cooler",
+        "Using only quick programmes, because a shorter cycle always costs less",
+        "Fixing simple maintenance waste like filters, coils, scale, and cycle habits",
+        "Checking only the label letter, since a newer letter always saves money"
+      ],
+      "answer": 2,
+      "explanation": "Simple maintenance and smarter cycle choices capture the biggest savings immediately—preserving healthy modern machines and avoiding needless e-waste."
+    }
+  ]
+}

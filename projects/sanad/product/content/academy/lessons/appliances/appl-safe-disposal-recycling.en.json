@@ -1,0 +1,196 @@
+{
+  "minutes": 14,
+  "recap": "In earlier lessons you weighed safety, cost, remaining life, and efficiency to decide when retiring an appliance beats repairing it, and learned why sealed refrigeration loops hold pressurised and sometimes flammable gases requiring certified technicians. Those principles guide responsible decommissioning and safe e-waste recycling.",
+  "objectiveBlocks": [0, 2],
+  "intro": "An appliance's safety story does not end when it stops working for good. Cutting cooling pipes for scrap metal, dumping circuit boards beside household trash, or abandoning a latched fridge outdoors creates toxic leaks, fire hazards, and deadly entrapment risks—all easily prevented with proper decommissioning.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why cooling appliances require authorised refrigerant recovery",
+      "body": "Refrigerators, freezers, dehumidifiers, heat-pump dryers, and air conditioners all contain **pressurised refrigerant inside sealed copper tubing**, plus **insulating foam** blown inside cabinet walls that on older models can also trap harmful gases. Releasing refrigerant straight into the air—by snapping pipes, piercing evaporators, or letting informal scrap collectors dismantle units in a yard—harms the atmosphere dramatically, wastes recoverable chemicals, and exposes anyone nearby to **frostbite, eye injury, or flammable-gas ignition** on hydrocarbon models.\n\n**Authorised e-waste recycling facilities** use certified vacuum recovery stations to draw every trace of refrigerant safely into approved cylinders before metals and plastics are shredded. Older cooling units also contain compressor oils, mercury-style tilt switches in very old chest models, and dense electronic boards that must stay out of landfills and soil drains. Always ask whether the municipal pickup or retailer take-back programme handles cooling units through a licensed recovery partner."
+    },
+    {
+      "type": "diagram",
+      "heading": "Safe decommissioning pathway for retired household appliances",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "iso", "label": "Switch off & disconnect" },
+          { "id": "prep", "label": "Empty, drain & dry" },
+          { "id": "keep", "label": "Leave sealed pipes intact" },
+          { "id": "rec", "label": "Authorised e-waste drop" }
+        ],
+        "notes": {
+          "iso": "Pros disconnect fixed wiring, gas or split ACs.",
+          "prep": "Remove loose food, glass shelves and water.",
+          "keep": "Never cut copper tubes or smash internal shells.",
+          "rec": "Cooling gas recovered safely before shredding."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Preparing a retired appliance safely for authorised collection",
+      "items": [
+        "Arrange collection or take-back through your municipality, authorised e-waste drop-off centre, or retailer trade-in—do not leave dead appliances dumped beside bins or open waste ground.",
+        "Have **licensed professionals** disconnect fixed mains ovens, built-in hobs, gas cookers, or wall-mounted split air conditioners; only ordinary plug-in units may be unplugged by owners once switched off.",
+        "Empty all food, detergent, grease, and residual water completely (drain washers, dishwashers, and dryer tanks cleanly), lift out loose glass shelves, and leave the cabinet interior dry and odour-free.",
+        "Secure doors thoughtfully for transport and safe waiting: follow local safety guidance against child entrapment (never rely on leaving an unsafe broken catch outdoors in an unsupervised yard), and neatly coil and tape the power cord flush against the rear panel.",
+        "Keep **rear copper pipes, compressor housings, gas fittings, and microwave metal shells completely intact** during waiting and two-person trolley loading—never cut, pierce, or remove parts as scrap beforehand."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium view of an empty clean retired refrigerator standing open briefly on a dry garage floor with its removable glass shelves stacked safely beside it on a padded blanket ready to transport, bright daylight, no people.",
+            "alt": "Empty retired refrigerator with glass shelves neatly removed beside it."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium view of a retired unplugged washing machine standing squarely in a clean dry utility area with its neatly coiled power cord secured cleanly to the back metal panel by plain tape, clear path, natural light, no people.",
+            "alt": "Retired washing machine with cord coiled neatly for collection."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Wide clean daylight view of an authorised e-waste recycling bay showing intact retired household appliances parked neatly upright together on a smooth concrete pad awaiting safe sorting, no people, no signs, no writing.",
+            "alt": "Intact retired appliances lined neatly inside an authorised recycling bay."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Why small electronics, microwaves, and unsafe units stay out of regular trash",
+      "body": "Small retired appliances—toasters, blenders, kettles, vacuums, air purifiers, and microwaves—still contain copper windings, solder metals, circuit boards, and sometimes **hidden backup lithium batteries** inside smart vacuums or handheld cleaners. Tossing lithium-powered appliances into ordinary rubbish trucks causes crushing fires in compactors and landfills. Keep rechargeable batteries separated only if removable without tools as the manual directs; otherwise deliver the whole intact unit to an e-waste bin.\n\nFinally, never pass on or donate a retired appliance that carries an **unresolved safety fault** (such as frayed live cords, microwave door damage, repeated breaker trips, bypassed interlocks, or gas leaks). Mark it clearly as unsafe for use, unplug it, and route it straight to authorised recycling so nobody else brings a hazard into their kitchen."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using authorised e-waste take-back or municipal cooling-unit recovery services with pipes intact.",
+        "Leaving fixed mains, gas, and split AC decommissioning strictly to licensed technicians.",
+        "Emptying, draining, drying, and securing cords neatly while keeping metal shells unopened."
+      ],
+      "bad": [
+        "Snapping rear copper cooling tubes to sell scrap metal before a fridge gets collected.",
+        "Dumping cordless vacuums or old microwaves directly inside ordinary street rubbish bins.",
+        "Giving away an appliance with frayed cords, gas odours, or broken safety interlocks."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never cut or pierce refrigerant tubing, open microwave housings, disconnect fixed gas or mains-wired appliances yourself, or lift heavy cabinets without two-person help. Keep retired airtight fridges or chest freezers secured out of children's reach while awaiting collection to prevent entrapment hazards."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Decommissioning",
+          "original": "Safe appliance decommissioning",
+          "meaning": "Safely isolating, emptying, securing, and routing a retired appliance out of service before transport or recycling."
+        },
+        {
+          "term": "Refrigerant recovery",
+          "original": "Licensed refrigerant recovery",
+          "meaning": "Drawing sealed cooling gases into approved tanks with specialist pumps before dismantling a cooling unit."
+        },
+        {
+          "term": "Take-back scheme",
+          "original": "Retailer / Municipal take-back",
+          "meaning": "An authorised service where a seller or city collects old appliances directly for compliant recycling."
+        },
+        {
+          "term": "Entrapment hazard",
+          "original": "Door entrapment risk",
+          "meaning": "The danger of children climbing inside unused airtight refrigerators, freezers, or dryers awaiting collection."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Refrigerators, freezers, heat-pump dryers, and ACs require authorised refrigerant recovery to stop environmental, frostbite, and fire hazards.",
+    "Leave sealed copper pipes, compressor shells, and microwave casings completely intact—never scrap or vent parts at home.",
+    "Licensed professionals must disconnect fixed mains ovens, gas cookers, and wall-mounted split air conditioners.",
+    "Never toss small electronics or lithium-powered vacuums into regular bins, and never donate units with unresolved safety faults."
+  ],
+  "exercise": {
+    "title": "Plan safe decommissioning steps and locate authorised local recycling",
+    "steps": [
+      "Think of one cooling unit (fridge, freezer, or split AC) and one small electronic appliance (such as a microwave or cordless vacuum) to imagine retiring safely.",
+      "Look up (or note where to check) your municipality's or local appliance retailer's authorised e-waste take-back rules for cooling units and battery-powered cleaners.",
+      "Write a four-line preparation plan explaining: licensed specialist handling versus ordinary plug-in units, emptying/drying, leaving sealed shells and pipes intact, and child-safe door waiting.",
+      "Explain aloud in two sentences why harming copper pipes for scrap or donating a faulted microwave puts both workers and the environment in danger."
+    ],
+    "doneWhen": "You have documented an authorised recycling path and written a safe intact decommissioning plan for two different appliance types.",
+    "safety": [
+      "Planning and explanation only: never cut tubing, open microwave casings, detach fixed wiring, or disconnect gas hoses.",
+      "Always arrange licensed technicians for split AC refrigerant recovery and built-in gas or electrical disconnection.",
+      "Keep retired airtight cabinets safely attended, secured, or inside a locked area away from children until collection arrives."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must retired refrigerators, freezers, and air conditioners go through authorised refrigerant recovery before scrapping?",
+      "options": [
+        "Because the gas can be sold and the money pays for the machine's transport",
+        "Because escaping gas can cause fire and frostbite and harm the climate",
+        "Because the compressor cannot be lifted out while gas is still inside",
+        "Because the gas makes the copper rust before it can be melted down"
+      ],
+      "answer": 1,
+      "explanation": "Releasing pressurised and sometimes flammable refrigerants harms the environment badly and poses frostbite, eye, and ignition hazards."
+    },
+    {
+      "id": "q2",
+      "question": "Which step must an owner avoid completely while waiting for an old fridge or microwave to be collected?",
+      "options": [
+        "Wiping loose food crumbs out and stacking glass shelves safely beside it",
+        "Coiling and taping the detached power cord neatly against the rear panel",
+        "Checking local municipal or retailer take-back collection schedules first",
+        "Cutting copper pipes or opening the metal microwave casing"
+      ],
+      "answer": 3,
+      "explanation": "Pipes and microwave shells must stay completely intact so authorised facilities can recover refrigerant and manage high-voltage hazards safely."
+    },
+    {
+      "id": "q3",
+      "question": "Who should disconnect a built-in gas cooker or wall-mounted split air conditioner that is being retired?",
+      "options": [
+        "A licensed gas or HVAC technician trained to isolate and recover safely",
+        "Any careful helper, once the breaker and the gas tap have been closed",
+        "The collection driver, who disconnects it while loading the lorry",
+        "The owner, by following the installation steps in reverse order"
+      ],
+      "answer": 0,
+      "explanation": "Fixed gas feeds, permanent mains wiring, and pressurised split AC loops always require licensed professionals to isolate and recover safely."
+    },
+    {
+      "id": "q4",
+      "question": "Why should a broken cordless stick vacuum never be dropped inside an ordinary household rubbish bin?",
+      "options": [
+        "Because the fine dust left in the bin can harm the refuse workers",
+        "Because the metal tube can jam the sorting machines at the plant",
+        "Because hidden lithium batteries can crush and spark fires inside lorries",
+        "Because the maker must first cancel the guarantee on the machine"
+      ],
+      "answer": 2,
+      "explanation": "Cordless appliances hide lithium battery packs that catch fire violently when crushed inside waste compactors; always route them through e-waste collection."
+    },
+    {
+      "id": "q5",
+      "question": "A family wants to donate an old microwave whose door latch sits loose and sparks occasionally. What is the right choice?",
+      "options": [
+        "Donate it with a written note that asks the new owner to close the door gently",
+        "Keep it unplugged, mark it unsafe, and send it to authorised e-waste recycling",
+        "Bend the latch back into place and test it with a cup of water inside",
+        "Hand it to the charity and let its staff decide whether it is safe"
+      ],
+      "answer": 1,
+      "explanation": "Never donate or resell an appliance carrying an unresolved safety hazard—mark it clearly and route it intact to authorised recycling."
+    }
+  ]
+}

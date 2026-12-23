@@ -1,0 +1,206 @@
+{
+  "minutes": 18,
+  "recap": "In the subsystem-mapping lesson you learned to split every household appliance into power, control, water or airflow, mechanical drive, and heating or cooling before picking up tools. Knowing how those chains connect helps you understand why a heat-related cut-out often points to an airflow or sensor problem rather than a simple broken heater.",
+  "objectiveBlocks": [0, 3],
+  "intro": "Heating appliances—dryers, ovens, kettles, dishwashers, and space heaters—carry the highest fire risk in a home when airflow slows down or a controller sticks on. Every reputable machine layers regulating devices together with independent thermal cut-outs so that one failure stops heat before a fire can start.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Three devices that sense, regulate, and cut off heat",
+      "body": "Inside a heating appliance, three distinct parts often sit side by side on the heater housing, air duct, or tub wall—and confusing them causes dangerous mistakes.\n\nA **regulating thermostat** cycles the heating element on and off to hold a normal working temperature. Older mechanical versions use a curving **bimetal strip** or fluid-filled capillary bulb that opens contacts smoothly when warm and closes them again once cool. Electronic machines replace that job with an **NTC thermistor** (Negative Temperature Coefficient sensor): a tiny probe whose electrical resistance drops smoothly as it warms, letting the control board measure temperature continuously instead of waiting for a mechanical click.\n\nA **one-time thermal fuse** (also called a **thermal cut-out** or TCO) serves an entirely different role: last-resort emergency protection. It contains a sealed temperature-sensitive pellet or alloy link that melts open permanently once the duct or enclosure gets dangerously hot—typically because a thermostat welded shut, a fan stalled, or lint packed the airway. Some appliances also include a **manual-reset high-limit thermostat**, which pops open under overheating and stays open until deliberately reset—and only after the root cause is cleared by someone qualified."
+    },
+    {
+      "type": "diagram",
+      "heading": "Layered temperature control and emergency cut-out path",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "ntc", "label": "NTC / thermostat", "kind": "sensor" },
+          { "id": "ctrl", "label": "Control board", "kind": "control" },
+          { "id": "limit", "label": "High-limit cut-out", "kind": "part" },
+          { "id": "tco", "label": "One-time thermal fuse", "kind": "part" },
+          { "id": "heat", "label": "Heating element", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "ntc", "to": "ctrl", "kind": "signal" },
+          { "from": "ctrl", "to": "limit", "kind": "power" },
+          { "from": "limit", "to": "tco", "kind": "power" },
+          { "from": "tco", "to": "heat", "kind": "power" }
+        ],
+        "notes": {
+          "ntc": "Normal regulation during every cycle.",
+          "ctrl": "Cycles power off once target warmth is reached.",
+          "limit": "Backup trip if normal control sticks closed.",
+          "tco": "Melts open permanently in an overheat event."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "How regulating sensors and thermal fuses sit near ducts",
+      "picture": {
+        "brief": "Clean workshop view of three unmounted appliance thermal parts side by side on a pale mat: a small silver bullet-shaped thermal fuse, a round disc cycling thermostat, and a slender metal NTC probe with insulated leads, bright even light, plain unmarked surfaces.",
+        "alt": "Comparison of a one-time thermal fuse, disc thermostat, and NTC sensor probe."
+      },
+      "caption": "Thermal fuses, cycling thermostats, and NTC sensors look similar at a glance but do completely different safety jobs."
+    },
+    {
+      "type": "text",
+      "heading": "Why replacing a blown thermal fuse alone is unsafe",
+      "body": "A blown thermal fuse is almost never the original fault—it is the **fire alarm that just saved your house**. Whenever an appliance suddenly stops heating altogether, or goes completely dead after smelling extra warm, replacing the fuse blindly without finding what triggered the overheating turns a symptom into a serious fire hazard.\n\nBefore anyone replaces a one-time thermal fuse, a thorough inspection must rule out every root cause behind excess heat: matted lint screens, choked condenser boxes, crushed or lint-packed exhaust ducts, stalled blower fans, broken drum belts, stuck heater relays on the control board, or heavy limescale blanketing a kettle or washer heating element. Even when a technician replaces a genuine thermal fuse, the manufacturer's exact temperature rating and mounting position matter strictly—never solder near a thermal fuse body (soldering heat destroys it internally or shifts its trip point), never bridge it with wire, and never fit a higher-rated cut-out to stop nuisance trips."
+    },
+    {
+      "type": "order",
+      "heading": "External checks to explain and verify before calling a specialist",
+      "items": [
+        "Switch off and unplug the appliance visibly and allow hot cabinets, drums, and ducts to cool down completely.",
+        "Inspect every accessible airflow path—lint traps, condenser drawers, inlet grilles, and external vent hoods—for packed fluff, dust blankets, or crushed hose bends.",
+        "Note the exact symptom pattern: runs cold while air moves normally, turns off completely mid-cycle, cycles on and off too quickly, or smells hot or scorched.",
+        "Confirm whether the unit has a manufacturer-documented user-accessible reset point (such as a cool-down switch mentioned in the handbook) versus internal sealed cut-outs.",
+        "Stop and call a qualified appliance technician whenever heat loss repeats, burning smells appear, breakers trip, or internal thermal fuses need testing and exact-spec replacement."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a gloved hand pulling a clean lint screen gently out of an unplugged tumble dryer door frame while checking the open slot underneath with a small handheld torch in a bright home laundry area.",
+            "alt": "Inspecting a tumble dryer lint screen slot for packed airflow blockage."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium view of a dry ordinary utility room wall behind a closed switched-off dryer showing an intact crushed-free metal exhaust vent duct running smoothly to the exterior wall collar, clean floor, no people.",
+            "alt": "Checking an accessible tumble dryer exhaust duct path from outside."
+          }
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Treating a blown thermal fuse as evidence of overheating that demands root-cause investigation.",
+        "Checking lint screens, condenser boxes, and exterior vent ducts before suspecting heater parts.",
+        "Using qualified service and exact crimp-mounted manufacturer parts when cut-outs open."
+      ],
+      "bad": [
+        "Joining a blown thermal fuse's leads together temporarily to restore heat quickly.",
+        "Fitting a higher-temperature cut-out so the appliance stops tripping during heavy loads.",
+        "Soldering directly onto a thermal fuse lead where iron heat can ruin the sealed element."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Thermal fuses and high-limit switches are life-safety devices against electrical and lint fires. Never bypass, bridge, solder across, or substitute an unverified cut-out. Stop using any heating appliance that smells scorched, heats its outer cabinet abnormally, or trips its protective cut-out more than once, and call a licensed technician."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "NTC thermistor",
+          "original": "NTC temperature sensor",
+          "meaning": "A small electronic probe whose resistance falls smoothly as temperature rises, giving the control board live readings."
+        },
+        {
+          "term": "Bimetal thermostat",
+          "original": "Cycling bimetal thermostat",
+          "meaning": "A mechanical switch using two bonded metals that bend apart at normal operating warmth and reset when cool."
+        },
+        {
+          "term": "Thermal fuse",
+          "original": "One-time thermal cut-out (TCO)",
+          "meaning": "A non-resettable safety link that melts open permanently in an overheat event to halt power before a fire begins."
+        },
+        {
+          "term": "High-limit thermostat",
+          "original": "Manual-reset high-limit cut-out",
+          "meaning": "A backup switch positioned above normal cycling temperature that stays tripped until safely inspected and reset."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Regulating thermostats and NTC sensors control normal temperature, whereas one-time thermal fuses provide permanent last-resort protection.",
+    "A blown thermal fuse is a warning sign—blocked airflow, stuck relays, or stalled fans almost always caused the overheat.",
+    "Never bypass a thermal cut-out, install a higher-rated replacement, or solder onto its leads.",
+    "Always inspect accessible vents and filters first and hand internal thermal-safety repairs to a qualified technician."
+  ],
+  "exercise": {
+    "title": "Compare thermal safety roles and check airflow paths externally",
+    "steps": [
+      "Choose one household heating appliance (such as a tumble dryer, kettle, or electric oven) while it is completely cool, idle, and switched off.",
+      "Without removing any panel, look around the outside to locate every user-accessible air intake, exhaust vent, or removable lint filter.",
+      "On paper, make three short columns—regulating thermostat or NTC sensor, manual-reset high limit, and one-time thermal fuse—and write one sentence for each explaining what it does and whether it resets automatically.",
+      "Explain aloud in two sentences why swapping a blown thermal fuse without inspecting ducts and fans puts the home at risk."
+    ],
+    "doneWhen": "You have mapped accessible vents externally and explained clearly the difference between regulating controls and one-time thermal fuses.",
+    "safety": [
+      "Observation and explanation only: do not dismantle heater housings, touch internal terminals, or reset hidden switches.",
+      "Allow ovens, dryers, and kettles to cool completely before inspecting exterior grilles.",
+      "Stop using the appliance immediately and call a professional if you notice burnt smells, hot outer walls, or repeated shut-offs."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "How does a one-time thermal fuse differ from a normal cycling regulating thermostat inside a clothes dryer?",
+      "options": [
+        "The thermal fuse sets the drying temperature that the user selects",
+        "The thermostat works only once, while the fuse resets after cooling",
+        "The thermal fuse melts open permanently as last-resort overheat protection",
+        "The thermostat protects the motor, while the fuse protects the plug"
+      ],
+      "answer": 2,
+      "explanation": "A regulating thermostat cycles on and off repeatedly to hold normal temperature, while a one-time thermal fuse opens permanently only if temperature rises dangerously high."
+    },
+    {
+      "id": "q2",
+      "question": "What does an NTC thermistor tell an appliance's electronic control board as water or air heats up?",
+      "options": [
+        "Continuous temperature feedback via resistance that falls as heat rises",
+        "A single alarm signal that is sent only when overheating has started",
+        "How fast the air is moving, so that the board can adjust the fan",
+        "Steady temperature feedback through a resistance that rises with heat"
+      ],
+      "answer": 0,
+      "explanation": "An NTC (Negative Temperature Coefficient) sensor lowers its electrical resistance smoothly as temperature rises, giving the control board continuous live readings."
+    },
+    {
+      "id": "q3",
+      "question": "A tumble dryer suddenly blows cold after weeks of long drying times. A blown thermal fuse is confirmed—what is the critical next step?",
+      "options": [
+        "Install a higher-temperature fuse so heavy towels dry without trips",
+        "Bridge the fuse leads briefly with insulated copper wire to recheck heat",
+        "Solder the replacement fuse body tightly so vibration never loosens it",
+        "Find and clear the overheating root cause such as blocked lint or ducts"
+      ],
+      "answer": 3,
+      "explanation": "Replacing a thermal fuse without clearing restricted airflow, stalled fans, or stuck relays invites another dangerous overheat event—and bridging or uprating it defeats fire protection."
+    },
+    {
+      "id": "q4",
+      "question": "Why must technicians crimp a replacement one-time thermal fuse rather than soldering directly close to its body?",
+      "options": [
+        "Solder never sticks to the leads, so the fuse would fall off in use",
+        "Soldering heat can damage the fuse link or shift its melting point",
+        "A soldered joint carries less current, so the dryer would heat slowly",
+        "A crimped joint lets the fuse reset by itself after it has cooled"
+      ],
+      "answer": 1,
+      "explanation": "Heat from a soldering iron conducts straight into the thermal fuse element, risking premature melting or altering its calibrated trip temperature."
+    },
+    {
+      "id": "q5",
+      "question": "Which heating-appliance sign calls for stopping use immediately and calling a licensed technician rather than resetting?",
+      "options": [
+        "A kettle clicking off automatically once clean water reaches a boil",
+        "Cool gentle room air continuing briefly during a normal cool-down phase",
+        "Scorched odours, unusually hot outer cabinet walls, or repeated trips",
+        "A gentle click heard as an oven holds steady warmth during baking"
+      ],
+      "answer": 2,
+      "explanation": "Scorched smells, abnormally hot cabinets, and repeat thermal cut-out trips indicate active overheating or electrical faults requiring immediate professional inspection."
+    }
+  ]
+}

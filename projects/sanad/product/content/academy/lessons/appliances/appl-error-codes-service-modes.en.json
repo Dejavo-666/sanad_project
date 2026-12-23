@@ -1,0 +1,204 @@
+{
+  "minutes": 16,
+  "recap": "In earlier lessons you broke appliances down into five functional subsystems so you can locate problems logically without stripping panels. You also practised reading the rating plate to obtain the exact model number and factory revision code before opening any manual or parts chart.",
+  "objectiveBlocks": [0, 2],
+  "intro": "Flashing LED rows, coded chimes, and cryptic screen characters are not random glitches—they are the control board telling you which subsystem check timed out. Yet error codes mislead beginners every day when matched against generic internet lists instead of the exact model manual and real cycle behaviour.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why generic error-code lists misdiagnose appliances",
+      "body": "Unlike modern road vehicles that share standardised diagnostic codes across manufacturers, household appliances have **no universal code system**. Even inside a single brand, one platform revision may flash a drainage alert while another uses the exact same letters and digits for a water-inlet timeout, motor tachometer loss, or door-lock feedback error.\n\nA displayed fault code also reports the **symptom detected by a sensor**, not automatically the broken part. A drainage code means the pressure switch did not see the tub empty before the timer expired. That happens when a pump fails—but far more often it happens because a coin blocks the filter, a sink spigot is choked, or the drain hose is pinched behind the cabinet. Matching the code against your exact **rating-plate model and revision manual** gives the maker's tested check list in safe order."
+    },
+    {
+      "type": "image",
+      "heading": "Matching indicator light patterns alongside rating-plate details",
+      "picture": {
+        "brief": "Close view of a clean home appliance front fascia with glowing small round indicator dots beside blank geometric dial symbols and a calm dry utility counter, no legible characters, no writing, no hands.",
+        "alt": "Appliance front panel indicator dots used to observe fault blink patterns."
+      },
+      "caption": "On display-free appliances, count repeated blink groups and pauses calmly before powering the unit down."
+    },
+    {
+      "type": "order",
+      "heading": "Capturing and interpreting a fault code accurately",
+      "items": [
+        "Unless you see smoke, sparks or leaking water (then cut the power first), before touching Power or unplugging, write down the exact alphanumeric code or film a short clip of blinking lights—note colour, count per group, and pause length between groups.",
+        "Record the operating context beside the code: selected programme, rough load size or type, temperature choice, and the exact cycle stage where the machine stopped.",
+        "Check repeatability carefully: does the code return instantly at start, only when heating, only during spin, or only after heavy loads or long cycles?",
+        "Open the user manual or service handbook matching the exact model and factory revision code on the rating plate—do not rely on look-alike model summaries from another year.",
+        "Map the manual's definition back to your five subsystems and inspect external items first (taps, hoses, screens, vents, door latch) before suspecting internal boards or sensors."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Side angle of a person holding a smartphone steady to film flashing indicator lights on an idle household appliance fascia while keeping a written notebook nearby on a dry kitchen counter, bright natural light, screens blurred and unreadable.",
+            "alt": "Recording flashing appliance indicators beside a notebook."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Overhead neat view of an open blank notebook page with pencil sketches of simple cycle boxes, a folded printed manual corner without readable marks, and a clean torch resting on a dry wooden table.",
+            "alt": "Diagnostic notes and manual ready to cross-check an appliance fault."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Using service and test modes cautiously—and knowing when to stop",
+      "body": "Many washers, dishwashers, and dryers include a hidden **diagnostic or service mode** described in technical service sheets. Technicians use it to read stored fault history, verify which LEDs light, or step briefly through valves, pumps, and fans individually. Some owners look up button combinations online hoping a reset will fix a breakdown.\n\n**Never clear stored error history or trigger blind factory resets before recording every code and cycle symptom.** Wiping the board erases clues a technician needs later—and resetting never repairs a pinched hose, burned winding, or clogged lint duct. Remember too that service modes sometimes bypass normal user pauses or energise heaters and motors rapidly; running them without the exact manual for your revision risks confusion, water spills, or thermal stress. If a code points to mains electronics, heater leakage, inverter boards, gas ignition, or sealed refrigeration, stop at documenting the code and hand your notes directly to a qualified technician."
+    },
+    {
+      "type": "diagram",
+      "heading": "Turning a raw code into a reliable fault note",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "code", "label": "Raw code / blink count", "kind": "sensor" },
+          { "id": "plate", "label": "Exact revision manual", "kind": "source" },
+          { "id": "ctx", "label": "Stage, load & repeat", "kind": "control" },
+          { "id": "sub", "label": "Check external subsystem", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "code", "to": "plate", "kind": "signal" },
+          { "from": "plate", "to": "ctx", "kind": "signal" },
+          { "from": "ctx", "to": "sub", "kind": "signal" }
+        ],
+        "notes": {
+          "code": "Capture before unplugging or clearing memory.",
+          "plate": "Ignore generic multi-brand charts.",
+          "ctx": "Helps separate intermittent loads from hard failures.",
+          "sub": "Start with external checks before blaming boards."
+        }
+      }
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Filming blink groups and pauses before switching off power, so no intermittent clue is lost.",
+        "Pairing every error code with cycle stage, load condition, and repeatability in a written log.",
+        "Cross-checking strictly with the manual matching the rating plate's full model and revision."
+      ],
+      "bad": [
+        "Trusting a random forum code table for a different brand that merely looks similar.",
+        "Pressing random button combinations to clear fault memory before writing the code down.",
+        "Replacing the sensor named in a code immediately without checking hoses, vents, or wiring paths."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never enter hidden service or forced-test modes using guessed button sequences from another model. Clearing stored codes does not fix the underlying fault—and repeated forced resets on a heating, water-leak, or electrical fault can worsen damage or create a fire hazard."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Alphanumeric code",
+          "original": "Alphanumeric fault code",
+          "meaning": "A short combination of letters and digits shown on a screen to identify a detected subsystem timeout or fault."
+        },
+        {
+          "term": "Blink pattern",
+          "original": "LED blink code",
+          "meaning": "Repeated light flashes grouped by pauses on appliances without text screens, encoding a specific fault notice."
+        },
+        {
+          "term": "Fault history",
+          "original": "Stored error log",
+          "meaning": "Recent fault events saved inside the control board's memory to help technicians trace intermittent issues."
+        },
+        {
+          "term": "Service mode",
+          "original": "Diagnostic / Service mode",
+          "meaning": "A technical test sequence intended for trained readers with the exact model service sheet to isolate functions."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Household appliance fault codes are not universal—always look them up by exact rating-plate model and revision.",
+    "An error code reports what a sensor failed to see, not automatically that the sensor or board itself broke.",
+    "Recording blink counts, cycle stage, load condition, and repeatability before unplugging turns codes into real clues.",
+    "Never erase fault history or run unverified service-mode sequences found on generic websites."
+  ],
+  "exercise": {
+    "title": "Build a complete error-code observation card for one appliance",
+    "steps": [
+      "Locate the user manual (printed or official PDF) for one household appliance using its exact rating-plate model and revision code.",
+      "Find one example fault code or blinking indicator pattern listed inside that manual and note its official description.",
+      "Prepare a short observation card with blank fields for: exact code or blink group, cycle stage, load condition, repeatability, and external checks completed.",
+      "Explain in two sentences why pressing a reset sequence before filling out that card makes diagnosis slower for both you and a technician."
+    ],
+    "doneWhen": "You have matched one real manual fault code to its exact model revision and created a reusable symptom-recording card.",
+    "safety": [
+      "Do not enter hidden service or diagnostic test modes during this paperwork exercise.",
+      "Do not repeatedly restart an appliance showing water-leak, overheating, or electrical fault indicators.",
+      "Stop immediately and seek professional help for gas, electrical arcing, breaker trips, or burning smells."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A washing machine displays a drainage fault code at the end of a wash. What does that code actually confirm on its own?",
+      "options": [
+        "That the drain pump motor windings have burned out permanently",
+        "That the main electronic control board needs immediate replacement",
+        "That a generic replacement hose will restore flow within one cycle",
+        "That the level check did not see the drum empty in time"
+      ],
+      "answer": 3,
+      "explanation": "Error codes report what the control board's sensor failed to detect—such as failing to empty in time—not automatically whether the pump, hose, or filter caused it."
+    },
+    {
+      "id": "q2",
+      "question": "A friend sends you a code table from another appliance maker that uses similar letters and digits. Why should you skip it?",
+      "options": [
+        "Because only authorised dealers are allowed to read code tables",
+        "Because appliance codes vary across brands and model revisions",
+        "Because codes on older tables are always shorter than new ones",
+        "Because the letters match everywhere and only the digits differ"
+      ],
+      "answer": 1,
+      "explanation": "There is no universal appliance code standard; identical letters or digits routinely mean completely different faults across brands and even factory revisions."
+    },
+    {
+      "id": "q3",
+      "question": "What should you do right away when an appliance without a display starts flashing its indicator lights after stopping mid-cycle?",
+      "options": [
+        "Film or count blink groups and pauses with the cycle stage",
+        "Unplug it straight away for half an hour so the lights reset cleanly",
+        "Hold down random pairs of buttons until a fresh test cycle begins",
+        "Run the shortest rinse cycle immediately to see if the drum drains"
+      ],
+      "answer": 0,
+      "explanation": "Capturing the exact blink count, pause pattern, and cycle stage before cutting power preserves intermittent clues needed to read the exact manual."
+    },
+    {
+      "id": "q4",
+      "question": "Why is recording load conditions and repeatability helpful alongside an appliance error code?",
+      "options": [
+        "It lets the board correct the code by itself on the next cycle",
+        "It shows which part is broken, so no further checks are needed",
+        "It separates intermittent triggers from consistent hard failures",
+        "It is only needed so that the maker will honour the guarantee"
+      ],
+      "answer": 2,
+      "explanation": "Knowing whether a fault happens every time or only during heavy loads, high heat, or certain stages narrows the subsystem far faster than a bare code."
+    },
+    {
+      "id": "q5",
+      "question": "What is the main drawback of running a factory reset to clear fault history before writing anything down?",
+      "options": [
+        "It switches off the door lock and other protection until serviced",
+        "It repairs the fault but hides it from the technician afterwards",
+        "It cancels the guarantee, which is the only real disadvantage",
+        "It erases stored diagnostic clues without fixing the underlying fault"
+      ],
+      "answer": 3,
+      "explanation": "Wiping stored fault memory removes clues a technician relies on—especially for intermittent errors—while leaving any real blockage or damaged part untouched."
+    }
+  ]
+}

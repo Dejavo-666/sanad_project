@@ -1,0 +1,193 @@
+{
+  "minutes": 15,
+  "recap": "In the previous lesson you used the rating plate's full revision code to navigate exploded parts diagrams, spot matched sub-assemblies, and include companion single-use seals. Those exact part costs and tub or frame designs give you the hard facts needed to decide honestly whether fixing a machine makes sense.",
+  "objectiveBlocks": [0, 2],
+  "intro": "Throwing away a repairable appliance wastes money and creates needless e-waste—yet pouring money into an unsafe, inefficient, or worn-out machine is just as poor a decision. A calm four-point review weighs **safety, total repair cost, expected remaining life, and efficiency** before a single spanner turns.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Four pillars of a sound repair-or-replace decision",
+      "body": "Avoid making repair decisions emotionally during a stressful breakdown. Instead, line up four practical factors side by side on one sheet.\n\n**1. Safety and structural integrity:** Never economise on a machine with repeated electrical trips, scorched internal harnesses, heat-damaged plastic cavities, cracked stainless pressure housings, compromised microwave doors, or corroded gas trains. If safe repair demands unavailable genuine safety parts—or exceeds what a certified technician deems sound—replacement wins immediately.\n\n**2. Total realistic repair cost and parts availability:** Add the verified genuine parts cost (including companion seals and shipping) **plus** realistic professional labour where specialist work is needed, and compare it against the price of a reliable comparable replacement carrying a fresh warranty. Check lead times too: waiting weeks for scarce discontinued parts for an aging daily washer carries real household cost.\n\n**3. Expected remaining life and overall wear:** Ask what else is likely next. Fitting a pricey main control board onto a washing machine that already has noisy drum bearings, a weeping door gasket, and tired shocks often delays another major bill by only months. A single easy wear item on an otherwise healthy appliance is usually well worth fixing.\n\n**4. Energy and water efficiency:** Very old refrigerators running constantly on hardened gaskets, worn insulation, or early inefficient compressors—and aging top-load washers guzzling hot water—may cost substantially more on utility bills over the next few years than a modern high-efficiency replacement. Conversely, a clean modern appliance rarely justifies scrapping purely for minor efficiency gains once embodied manufacturing waste is considered."
+    },
+    {
+      "type": "diagram",
+      "heading": "Decision flow: fix now, get a specialist quote, or retire safely",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "safe", "label": "Check safety first" },
+          { "id": "cost", "label": "Price parts & labour" },
+          { "id": "life", "label": "Weigh wear & efficiency" },
+          { "id": "act", "label": "Fix or recycle safely" }
+        ],
+        "notes": {
+          "safe": "Unsafe damage or missing certified parts stops repair.",
+          "cost": "Compare full quote + seals against new warranty.",
+          "life": "Watch for stacking faults and aging insulation.",
+          "act": "Keep good units running; recycle cooling units properly."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Preparing a retired appliance responsibly for recycling",
+      "items": [
+        "Decide clearly between selling or donating a safely working older appliance versus recycling a dead or unsafe one through an authorised e-waste drop-off or municipal pickup.",
+        "Switch off, disconnect power safely, shut water taps, and drain residual water completely from washers, dishwashers, or condenser tanks before moving (with two-person help for heavy units).",
+        "Remove loose food, detergent residues, glass shelves, and detachable accessories; wipe interiors dry to prevent mould or leaks during transport.",
+        "Tape or tie power cords neatly to the back cabinet, and **for cooling appliances leave rear copper refrigerant lines completely intact** so an authorised facility recovers the gas safely.",
+        "Secure doors gently for moving—or follow local safety rules if awaiting kerbside collection so children cannot climb inside unused cabinets, refrigerators, or tumble dryers."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium view of two adults wearing gloves carefully tilting an empty drained old washing machine onto a wheeled hand trolley inside a clean dry utility hallway, clear floor path, natural daylight.",
+            "alt": "Two people moving a drained retired washing machine safely on a trolley."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Rear view of an unplugged empty retired refrigerator standing in a dry garage corner with its power cord coiled neatly and strapped cleanly beside the intact undamaged copper cooling pipes, bright daylight, no people.",
+            "alt": "Retired refrigerator prepared for recycling with copper pipes intact."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Weighing repair notes against a simple decision checklist",
+      "picture": {
+        "brief": "Overhead neat view of a wooden kitchen table holding a blank lined paper pad, a simple pencil, an unbranded pocket calculator with blank screen, and a folded neutral pamphlet corner without readable marks, calm daylight.",
+        "alt": "Checklist pad and calculator ready for comparing repair versus replacement."
+      },
+      "caption": "Putting total repair cost, age, secondary wear, and efficiency side by side removes guesswork from big appliance decisions."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Fixing a single affordable wear item (like a hose, belt, or seal) on a clean, otherwise solid appliance.",
+        "Getting a verified exploded-drawing quote including labour and seals before approving costly board or tub repairs.",
+        "Arranging authorised e-waste recycling that recovers refrigerant safely from retired fridges, freezers, and ACs."
+      ],
+      "bad": [
+        "Pouring major repair money into an older unit showing scorched wiring, rusted frame, or noisy bearings simultaneously.",
+        "Buying a new washer just because a clean coin trap clogged or a simple drain hose kinked behind the wall.",
+        "Cutting copper pipes off a retired fridge for scrap metal or dumping electronics beside regular household bins."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never cut pipes or release refrigerant from retired fridges, freezers, or air conditioners before recycling, and never donate or resell an appliance with known electrical arcing, gas leaks, microwave door damage, or bypassed safety interlocks. Heavy units require two-person lifting and a stable hand trolley."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Embodied waste",
+          "original": "Environmental manufacturing footprint",
+          "meaning": "The energy, metal, and plastic already spent to build a machine, favouring repair whenever safe and sensible."
+        },
+        {
+          "term": "E-waste recycling",
+          "original": "Authorised WEEE / E-waste recycling",
+          "meaning": "Specialist dismantling that recovers metals, circuit materials, and sealed refrigerants safely instead of landfilling."
+        },
+        {
+          "term": "Stacking faults",
+          "original": "Multiple concurrent wear faults",
+          "meaning": "Two or more costly aging parts failing close together, rapidly tipping the balance toward replacement."
+        },
+        {
+          "term": "Parts lead time",
+          "original": "Replacement parts availability",
+          "meaning": "How reliably and quickly genuine components can still be sourced for an appliance's exact revision."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always pass the safety gate first: unsafe scorched wiring, damaged microwave doors, or unverified parts rule out repair.",
+    "Compare full genuine parts, companion seals, shipping, and labour against a comparable new appliance and its warranty.",
+    "Factor in overall wear and parts lead time—stacking faults on an aging unit quickly erase savings from fixing one part.",
+    "Recycle end-of-life appliances through authorised e-waste channels and keep sealed cooling pipes completely intact."
+  ],
+  "exercise": {
+    "title": "Run a four-pillar repair-or-replace score for a real household scenario",
+    "steps": [
+      "Think of an older appliance in your home (or imagine a ten-year-old front-load washer needing both a control board and noisy bearings).",
+      "Create a four-row worksheet: Safety and parts integrity, Total realistic repair cost vs replacement, Remaining life and stacking faults, and Energy/water efficiency.",
+      "Fill in honest observations for each row based on the machine's visible condition and rating-plate age or efficiency class.",
+      "Write a three-line conclusion stating whether you would repair, seek a technician quote, or recycle responsibly—and list one step needed before recycling."
+    ],
+    "doneWhen": "You have evaluated one appliance objectively across all four pillars and documented a clear disposal or repair decision.",
+    "safety": [
+      "Paperwork and observation exercise only; do not disconnect gas, refrigerant, or fixed mains-wired units yourself.",
+      "Never resell or pass on an appliance with known electrical, gas, or safety-interlock faults.",
+      "Never cut pipes, dismantle compressors, or move heavy cabinets alone when retiring a unit."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "An aging washer needs a pricey main control board while also showing rusty drum bearings and a torn door seal. What makes replacement smarter?",
+      "options": [
+        "A new board would not work together with bearings that are already worn",
+        "Control boards are no longer sold for any machine out of guarantee",
+        "Stacking faults push total near-term cost close to a new warranted unit",
+        "Any machine older than five years is unsafe, whatever its condition"
+      ],
+      "answer": 2,
+      "explanation": "Repairing one expensive part when two other major items are failing soon adds up rapidly—often costing near a new appliance with a fresh warranty."
+    },
+    {
+      "id": "q2",
+      "question": "Which situation almost always favours a straightforward repair over replacing the whole appliance?",
+      "options": [
+        "A healthy modern unit with one simple affordable wear item like a belt or seal",
+        "An old gas cooker showing yellow flames and rusted internal manifold valves",
+        "A damaged microwave oven whose door latch broke after repeated slamming",
+        "A corroded washing machine with scorched main wiring and leaking inner tub"
+      ],
+      "answer": 0,
+      "explanation": "Replacing a single accessible wear part on an otherwise safe, efficient machine extends service life far more cheaply and sustainably than scrapping it."
+    },
+    {
+      "id": "q3",
+      "question": "Which check acts as an absolute stop gate before comparing repair prices at all?",
+      "options": [
+        "Whether the machine is still covered by the maker's guarantee",
+        "Whether the spare part can be delivered within the same week",
+        "Whether a newer model would use less electricity and water",
+        "Whether safe repair is possible with certified parts and sound structure"
+      ],
+      "answer": 3,
+      "explanation": "Safety always outweighs price: scorched harnesses, damaged microwave doors, or unavailable genuine safety cut-outs rule out repair immediately."
+    },
+    {
+      "id": "q4",
+      "question": "How must you prepare an old fridge or freezer before an authorised recycling team collects it?",
+      "options": [
+        "Cut the rear copper lines cleanly so metal recyclers sort them faster",
+        "Drain and empty it cleanly while leaving copper refrigerant pipes intact",
+        "Loosen the pipe joints a little so that the gas escapes before transport",
+        "Leave the shelves and food inside, because the team empties it later"
+      ],
+      "answer": 1,
+      "explanation": "Cutting sealed pipes releases harmful pressurised refrigerant into the air; authorised e-waste facilities need pipes intact to recover gas safely."
+    },
+    {
+      "id": "q5",
+      "question": "Why does comparing parts lead time matter alongside the quoted price of a spare part?",
+      "options": [
+        "A part that takes longer to arrive is always of better quality",
+        "A long wait always means the part is a copy and not a genuine one",
+        "Waiting weeks without a vital daily appliance carries real hidden costs",
+        "A part that ships quickly is sure to fit, so the code need not be checked"
+      ],
+      "answer": 2,
+      "explanation": "Scarce discontinued parts can leave a household without a fridge or washer for weeks, adding real inconvenience and cost beyond the invoice price."
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "minutes": 16,
+  "recap": "In earlier lessons you learned to clean tumble dryer lint screens and slide-out condenser boxes routinely, and you saw how thermal fuses and high-limit switches cut the heater off when overheating begins. Combining routine lint care with full vent-path awareness stops dryer fires before heat ever builds up.",
+  "objectiveBlocks": [1, 3],
+  "intro": "Tumble dryers combine high heating power, tumbling fabric fibres, and strong airflow inside a tight metal box. Every year preventable dryer fires begin simply because trapped lint—one of the easiest domestic materials to ignite—quietly starves the airway until duct temperatures spike beyond safe limits.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Where hidden lint collects beyond the door screen",
+      "body": "Most households know to peel fluff off the door lint screen after each load, yet fine lint slips right past even a clean mesh every time fabric tumbles. Over months, that oily-feeling grey blanket coats three hidden zones you rarely see: the **deep lint-chute slot** directly beneath the door screen, the **heat-exchanger fins and seals** inside condenser and heat-pump dryers, and the **exhaust duct hose and wall hood** on vented dryers.\n\nDryer sheets and heavy fabric softeners make the problem worse by leaving a thin invisible waxy film across the nylon screen. Water beads on that film instead of running through, which means warm humid air struggles to leave the drum too—trapping heat inside the heater duct while extending drying times sharply. Whenever a single load starts needing two cycles to finish, stop blaming the timer and suspect restricted airflow first."
+    },
+    {
+      "type": "order",
+      "heading": "Inspecting the full accessible dryer airflow path safely",
+      "items": [
+        "Wait until the dryer is cool and empty, then unplug it visibly from the wall outlet (or switch off its dedicated isolator switch) before cleaning.",
+        "Remove the door lint screen and clean it by hand, rinsing occasionally with lukewarm soapy water if softener film blocks the mesh—dry completely before refitting.",
+        "Shine a small torch down into the recessed lint slot and vacuum gently using a narrow crevice nozzle to lift packed clumps sitting around the inner lip without bending metal grilles.",
+        "On condenser or heat-pump dryers, pull out the accessible lower condenser drawer (only if removable per your manual) and rinse fluff carefully away from its fine metal fins; dry thoroughly before refitting.",
+        "On vented dryers, inspect the rear flexible duct and outside wall exhaust flap from safe ground level: verify no sharp kinks, crushed sections, sagging loops, or stuck exterior louvers."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of a gloved hand holding a narrow vacuum crevice nozzle above an unplugged tumble dryer's open empty door-screen slot lit by a small torch in bright daylight, clean utility floor.",
+            "alt": "Vacuuming lint gently out of the recessed tumble dryer screen slot."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a clean hand-carried removable plastic condenser heat-exchanger box beside a laundry sink being rinsed gently with low-pressure cool tap water across its metal fins, no splashes on sockets.",
+            "alt": "Rinsing fluff gently from a removable dryer condenser box."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Exterior wall view from safe ground level showing a clean round metal dryer vent flap open and free of lint clumps on a smooth plastered home wall, natural daylight, no people.",
+            "alt": "Clear exterior dryer exhaust flap checked from ground level."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Three lint traps along a tumble dryer's airflow path",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "drum", "label": "Warm drum air", "kind": "source" },
+          { "id": "screen", "label": "Door lint screen", "kind": "part" },
+          { "id": "chute", "label": "Lower chute slot", "kind": "part" },
+          { "id": "exit", "label": "Condenser or vent duct", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "drum", "to": "screen", "kind": "air" },
+          { "from": "screen", "to": "chute", "kind": "air" },
+          { "from": "chute", "to": "exit", "kind": "air" }
+        ],
+        "notes": {
+          "screen": "Clean every load; wash off softener film periodically.",
+          "chute": "Vacuum gently with narrow nozzle—check with torch.",
+          "exit": "Keep ducts short, rigid where allowed, and unkinked."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Immediate stop signs and when internal cleaning needs a pro",
+      "body": "Pay close attention to how your dryer smells, sounds, and feels on the outside. **Burning smells, smoky haze, scorching-hot side or top panels, sparking, dark scorch marks near the outlet, or repeated breaker trips are immediate stop signs**—switch off and unplug safely if reachable without danger, keep the door shut to avoid feeding air if you suspect smouldering lint, and call emergency services immediately if you see smoke or flames.\n\nEven without active smoke, fine lint accumulates slowly inside the sealed lower chassis around the heater housing, motor windings, and rear blower fan—areas owners should never open. If your dryer is several years old, blows noticeably less air at the outdoor flap despite clean screens, has a stiff long concealed wall duct, or smells faintly toasted during heavy cycles, schedule a professional technician to disassemble, vacuum the inner cabinet safely, inspect the exhaust run, and verify thermal safety cut-outs. Never use thin unapproved plastic foil ducting, which crushes easily and burns quickly; follow the manual's exact duct material guidance."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Cleaning the lint screen every load and washing off waxy softener residue when water beads on it.",
+        "Checking the outdoor exhaust flap visually from ground level for steady airflow and clear louvers.",
+        "Stopping use immediately if laundry comes out scorching hot, smells toasted, or takes twice as long."
+      ],
+      "bad": [
+        "Using flexible crushed plastic foil ducting pinched tightly against the wall behind the dryer.",
+        "Ignoring damp steamy walls or lengthening dry times until a thermal fuse melts open.",
+        "Opening a dryer's rear heater compartment yourself or running the machine without its lint screen."
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Dryer lint ignites rapidly near hot elements. Never run a dryer with the lint screen removed, never dry items soiled with cooking oil, petrol, or solvents (which can self-heat even after washing), and never open internal heater bays. If you see smoke or fire, shut the door, cut power only if safe, evacuate, and call emergency services."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Softener film",
+          "original": "Waxy dryer-sheet buildup",
+          "meaning": "An invisible waxy coating left on mesh screens by fabric softeners that blocks airflow while looking clean."
+        },
+        {
+          "term": "Condenser drawer",
+          "original": "Heat-exchanger cassette",
+          "meaning": "The removable finned block on condenser dryers that cools damp air to turn steam into tank water."
+        },
+        {
+          "term": "Exterior hood flap",
+          "original": "Outdoor exhaust damper",
+          "meaning": "The hinged outdoor cover that opens under dryer exhaust airflow and closes to block rain, dust, and pests."
+        },
+        {
+          "term": "Rigid ducting",
+          "original": "Smooth-wall metal exhaust duct",
+          "meaning": "Hard smooth metal vent pipe recommended over ribbed foil hose because lint does not catch inside easily."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Lint collects beyond the door screen—inside the deep chute slot, condenser box, exhaust duct, and exterior flap.",
+    "Waxy residue from dryer sheets blocks airflow invisibly; wash mesh screens occasionally and check with a drop of water.",
+    "Lengthening dry times, steamy laundry rooms, and hot cabinet sides are early warnings before a fire or blown fuse.",
+    "Burning odours, toasted smells, scorching cabinets, or smoke demand shutting off immediately and calling professionals or emergency services."
+  ],
+  "exercise": {
+    "title": "Audit a dryer's accessible airflow and safety boundaries",
+    "steps": [
+      "Wait until a household tumble dryer is cool, empty, switched off, and visibly unplugged (or observe a dryer diagram if you do not own one).",
+      "Inspect the door lint screen for trapped fluff and test a drop of clean tap water on the dry mesh outside the machine to see whether water passes through cleanly or beads on waxy film.",
+      "Locate the next accessible trap along the path—either the lower condenser drawer or the exterior vent flap viewed from safe ground level—and note its condition.",
+      "Write down three immediate stop signs that mean shutting the dryer off and calling a technician or emergency services rather than starting another load."
+    ],
+    "doneWhen": "You have audited every user-accessible lint trap safely and listed clear stop signs for overheating and lint fire risks.",
+    "safety": [
+      "External care and observation only: never open rear panels, heater bays, or sealed heat-pump compartments.",
+      "Never climb ladders to inspect upper-floor outdoor exhaust vents; check only from safe ground level.",
+      "Do not restart a dryer that smells toasted or burnt, feels unusually hot outside, or trips its breaker."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A dryer lint screen looks spotless yet loads suddenly take twice as long and feel overly hot. What hidden screen issue commonly causes this?",
+      "options": [
+        "Tiny holes in the mesh that let lint through to the heater each load",
+        "An invisible waxy coating left by fabric softeners or dryer sheets",
+        "A worn door seal that lets the warm air out before clothes can dry",
+        "A moisture sensor that has gone dull and ends each cycle too early"
+      ],
+      "answer": 1,
+      "explanation": "Dryer sheets and heavy softeners leave a waxy film that blocks air invisibly even when lint is wiped away; rinsing with lukewarm soapy water restores flow."
+    },
+    {
+      "id": "q2",
+      "question": "Which exhaust duct choice lowers lint build-up and fire risk the most on a vented tumble dryer?",
+      "options": [
+        "Flexible plastic foil hose, because it bends easily behind the cabinet",
+        "A long ribbed hose with spare length, so the dryer can be pulled out",
+        "A fine mesh fixed over the outside outlet to catch lint as it leaves",
+        "Short smooth-wall metal ducting routed cleanly with gentle open bends"
+      ],
+      "answer": 3,
+      "explanation": "Smooth rigid metal ducting resists crushing, does not snag lint like ribbed plastic or foil hoses, and does not feed fuel to a potential duct fire."
+    },
+    {
+      "id": "q3",
+      "question": "Why should rags stained with cooking oil or petrol never be placed inside a tumble dryer even after a normal wash?",
+      "options": [
+        "Oil stains spread to the drum and mark every later load of clean clothes",
+        "Oil makes the fabric so heavy that it overloads the drum motor and belt",
+        "Leftover oil residue can self-heat and ignite during warm tumbling cycles",
+        "Oil hardens on the lint screen, which is the only danger with such rags"
+      ],
+      "answer": 2,
+      "explanation": "Volatile residues and drying oils left in fabric can generate chemical heat inside warm tumbling loads and ignite spontaneously even after washing."
+    },
+    {
+      "id": "q4",
+      "question": "Even when an owner cleans the door screen after every load, why do older dryers still benefit from periodic professional internal cleaning?",
+      "options": [
+        "Fine lint still escapes past the screen into hidden heater and fan bays",
+        "Thermal fuses wear out with age and must be renewed at every yearly service",
+        "The screen mesh widens with use and only a workshop can tighten it",
+        "Softener wax builds up in the drum bearings and slows the drum down"
+      ],
+      "answer": 0,
+      "explanation": "Trace lint bypasses the door screen over years and settles around the heater housing, motor, and blower fan—areas only qualified technicians should open."
+    },
+    {
+      "id": "q5",
+      "question": "You smell a faint toasted odour and notice the dryer top feels scorching hot during a cycle. What should you do immediately?",
+      "options": [
+        "Switch straight to the cool-air setting to keep the room from warming up",
+        "Stop the cycle, keep the door shut if smoke appears, isolate, and get help",
+        "Open the rear sheet-metal cover right away to blow dust off the heater",
+        "Run one shorter load with half the towels to verify if the smell fades"
+      ],
+      "answer": 1,
+      "explanation": "Scorching cabinets and toasted smells warn of overheating or smouldering lint; stopping, isolating safely, keeping the door shut if smoke appears, and calling help prevents fire spread."
+    }
+  ]
+}
