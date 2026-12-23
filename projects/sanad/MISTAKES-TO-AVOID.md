@@ -220,3 +220,7 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - "Never mix bleach with other cleaners" holds everywhere, not only indoors. [39]
 - Spider mites are الحلم (العنكبوت الأحمر) in Arabic; العناكب are helpful spiders. [39]
 - A hoe is معزقة, not فأس; a rubber grommet is حلقة إحكام, not جلدة; sorghum is سورغم, not ذرة علفية. [39]
+- A handheld router's bit turns clockwise seen from above; feed counter-clockwise around outside edges. [42]
+- Boards cup because their two faces shrink by different amounts, not because of which face dries first. [42]
+- Sapwood is الخشب النسغي in Arabic, never عصارة (sap); a steel post base is قاعدة, never حذاء (shoe). [42]
+- "Suspected dry rot" is ما يُشتبه بأنه تعفن جاف; never "suspected of dryness". [42]
