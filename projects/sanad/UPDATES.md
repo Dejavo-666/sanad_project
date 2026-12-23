@@ -4,6 +4,7 @@ Notes, the cost log and the way the work is organised. App code is never in this
 review. A script on GitHub fills it (`scripts/updates-log.py`), newest first, times in UTC.
 
 <!-- new updates go below this line -->
+- **23 Dec 2026, 14:13** (Notes, Task files): Ready: starts by itself once what it needs is merged. [See the change](https://github.com/Dejavo-666/sanad_project/commit/52f62541241928083f72f11e343096128a88b0de)
 - **23 Dec 2026, 14:11** (Cost log): The Claude usage for removing the email address from the public history was added to the cost log. **Why:** the owner wants every Claude use in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/50c1cfa50bb1ead66456d18bce082fc23eb76d0a)
 - **23 Dec 2026, 14:07** (Notes, Workflow): The email address was removed from the public history. Claude's side now refuses to send any copy that still holds it, and the two waiting lesson sets (35 and 37) can be reviewed and merged without bringing it back. **Why:** the owner asked for the address to be removed on 22 December 2026. [See the change](https://github.com/Dejavo-666/sanad_project/commit/f691f0031b26bd74347df77687dae9f7e3a004af)
 - **23 Dec 2026, 09:21** (Notes, Cost log): Handover after task 27: handoff note, history and usage. [See the change](https://github.com/Dejavo-666/sanad_project/commit/f50710ba475e77582d01b72c7ad22e43f2f3731b)
