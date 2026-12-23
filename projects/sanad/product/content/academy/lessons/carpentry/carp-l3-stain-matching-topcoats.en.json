@@ -1,0 +1,214 @@
+{
+  "minutes": 17,
+  "recap": "In earlier lessons you practised sanding smoothly with the grain, fixing dents and lifting veneer, and applying thin even coats of oil, varnish, or paint. You also learned to control dust, ventilation, and the spontaneous-ignition danger of oil-soaked rags.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Achieving a rich, blotch-free colour match and a calm multi-coat finish takes preparation long before opening the first tin. Porous softwoods and figured hardwoods drink stain unevenly, making carefully sanded boards look patchy overnight. By testing exact finish sequences on matching offcuts, controlling uneven absorption, de-nibbing gently between coats, and respecting full cure timing, you turn ordinary timber into consistent, durable furniture work.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Testing colour sequences on matching offcuts and preventing blotching",
+      "body": "Never test a stain colour on a visible piece of furniture—and never trust the printed swatch on a shop tin. Natural wood colour, final sanding grit, and grain cut shift every shade noticeably. Always cut test strips from the exact same board batch, sand them identically to your project, and label the back with every step used: bare wood, pre-stain conditioner, stain wipe time, and final clear topcoat.\n\nBlotching occurs when open earlywood pores soak deep pools of pigment while dense latewood sheds it—common on pine, cherry, alder, and birch. Two reliable tools tame uneven uptake: applying a pre-stain wood conditioner that partially fills soft pores before staining, or switching to a thicker gel stain that rides across the surface more evenly instead of diving into end grain. Keep wet edges active, wipe excess stain off cleanly with lint-free cloths, and always lay oily rags flat outdoors to dry, or keep them under water in a sealed metal can."
+    },
+    {
+      "type": "text",
+      "heading": "Layering topcoats, de-nibbing, cleanup solvents, and full cure timing",
+      "body": "Stain adds colour, not real protection—a compatible clear topcoat seals the colour beneath durable wear resistance. Read every product label to confirm compatibility and exact cleanup solvents: warm soapy water for water-based acrylics, mineral spirits for oil-based varnishes and oil stains, and denatured alcohol for shellac. Remember that paste wax is a protective surface finish rubbed onto cured coats, not a penetrating oil.\n\nLight dust specks—called nibs—settle into almost every home coat. Once a coat feels thoroughly dry to sand according to its tin instructions, lightly glide very fine sandpaper or a fine abrasive pad along the grain just enough to shear raised tips flat without cutting through corners or edges. Vacuum and wipe with a clean tack cloth before applying the next thin coat. Finally, separate touch-dry from fully cured: a cabinet top may stop feeling tacky quickly yet still dent softly under mugs or books until the label's full cure window passes."
+    },
+    {
+      "type": "text",
+      "heading": "Ventilation, compatibility, and knowing when professional spraying fits",
+      "body": "Solvent-borne stains, shellacs, and clear coats release vapours that irritate eyes, throat, and lungs and ignite easily near pilot lights, heaters, or sparks. Work with strong cross-ventilation, wear nitrile gloves, safety glasses, and a vapour-rated respirator matching the product sheet, and store sealed tins clear of heat sources.\n\nSmall flat items, chairs, and touch-ups suit brushed or wiped finishes well. Large multi-door kitchens, glossy lacquers, and two-part conversion finishes require dust-free spray booths and specialist extraction—hand those jobs to a professional finisher rather than risking health or patchy results indoors."
+    },
+    {
+      "type": "warning",
+      "body": "Oil-stained and varnish-soaked rags can ignite spontaneously if crumpled in a pile or tossed into household rubbish. Spread rags flat outdoors to dry completely or seal them underwater inside a metal safety can. Ensure strong ventilation, keep ignition sources away, and match your respirator and cleanup solvent directly to the tin instructions."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Test every sanding grit, conditioner, stain, and topcoat sequence on matching batch offcuts first.",
+        "Use pre-stain conditioner or gel stain to tame uneven blotching on pine, birch, or cherry.",
+        "Match cleanup solvents to the finish: water for water-based, mineral spirits for oil, alcohol for shellac.",
+        "Wait for full label cure time before setting heavy books, vases, or hot mugs on finished tops."
+      ],
+      "bad": [
+        "Opening a tin and brushing stain straight across visible tabletop edges based on a printed swatch.",
+        "Scrubbing corners aggressively during inter-coat de-nibbing until pale bare wood shows through.",
+        "Leaving oil-soaked wiping cloths crumpled inside a cardboard workshop box overnight.",
+        "Stacking heavy dishes onto a newly varnished shelf just because it stopped feeling sticky."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Repeatable sample-to-topcoat finishing sequence",
+      "items": [
+        "Prepare matching offcuts from the project timber sanded identically to the finished faces.",
+        "Test wood conditioner or gel stain timing, wipe cleanly, and seal the dry sample with the chosen topcoat.",
+        "Apply thin coats to the project, lightly de-nibbing along the grain once dry enough to sand per the tin.",
+        "Allow the full published cure window before putting finished surfaces into normal household load."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Overhead daylight studio photograph of three small matched pine wood sample blocks lined up on a clean drop cloth showing bare sanded timber, blotchy unconditioned dark stain, and smooth even conditioned stain, beside a nitrile-gloved hand holding a lint-free cloth.",
+            "alt": "Three pine offcut samples comparing bare wood, blotchy stain, and smooth conditioned stain."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Stain-to-cure layering sequence for consistent results",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "prep",
+            "label": "Uniform sanding & dust removal"
+          },
+          {
+            "id": "cond",
+            "label": "Pre-stain conditioner on softwood"
+          },
+          {
+            "id": "stain",
+            "label": "Even stain coat & clean wipe"
+          },
+          {
+            "id": "coat",
+            "label": "Thin clear coats & light de-nib"
+          },
+          {
+            "id": "cure",
+            "label": "Full label cure before loading"
+          }
+        ],
+        "notes": {
+          "cond": "Reduces patchy absorption in porous wood like pine or cherry.",
+          "cure": "Touch-dry is not strong enough to resist dents from heavy objects."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Light inter-coat de-nibbing along the grain with nitrile gloves",
+      "picture": {
+        "brief": "Close daylight side view of an adult wearing thin blue nitrile gloves, clear safety glasses and a dust respirator lightly wiping a fine sanding pad straight along the grain of a satin-coated wood panel on a clean bench, removing tiny specks without pressure, face out of frame.",
+        "alt": "Gloved hand lightly de-nibbing a cured wood coat along the grain with a fine pad."
+      },
+      "caption": "De-nib only after the coat is dry enough to sand as directed, gliding lightly so crisp corners never cut through."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Blotching",
+          "original": "Stain blotching",
+          "meaning": "Patchy dark and light areas caused when porous grain zones absorb more pigment than dense surrounding wood."
+        },
+        {
+          "term": "De-nibbing",
+          "original": "De-nibbing",
+          "meaning": "Very light sanding between dried finish coats purely to knock flat dust specks without thinning corners."
+        },
+        {
+          "term": "Gel stain",
+          "original": "Gel stain",
+          "meaning": "A thicker tinted finish that sits more evenly across porous surfaces rather than soaking deeply into soft grain."
+        },
+        {
+          "term": "Full cure",
+          "original": "Full cure time",
+          "meaning": "The longer period after touch-drying when a finish reaches full chemical hardness and dent resistance."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always test the exact sanding, conditioner, stain, and topcoat sequence on matching offcuts—never directly on visible furniture.",
+    "Pre-stain conditioner or gel stain reduces patchy blotching on porous softwoods and uneven-grained hardwoods.",
+    "Match cleanup solvents directly to product chemistry: water for water-based, mineral spirits for oil, alcohol for shellac.",
+    "Distinguish touch-dry from full cure before loading surfaces, and dispose of oil-soaked rags flat outdoors or submerged safely."
+  ],
+  "exercise": {
+    "title": "Plan a finish test strip and safety sheet on paper",
+    "steps": [
+      "Choose an imaginary project surface—such as a pine bookshelf or an oak side table—and identify whether the wood is prone to blotching.",
+      "Draw a four-step sample card on paper listing final sanding grit, optional conditioner, stain wipe timing, and chosen clear topcoat.",
+      "Write down the correct cleanup solvent and personal protective gear for either a water-based varnish, oil-based stain, or shellac finish.",
+      "Note two rag-disposal and full-cure reminders you will check before opening any tin."
+    ],
+    "doneWhen": "You have drafted a complete offcut test plan listing blotch control, cleanup solvent, PPE, rag safety, and cure reminders.",
+    "safety": [
+      "Keep this planning exercise on paper—no solvents or open finish tins are required indoors.",
+      "If practising later with real finishes, always test on scrap offcuts first in strong cross-ventilation with gloves, glasses, and a suitable respirator.",
+      "Never bunch or bin oily rags indoors; spread flat outdoors or submerge in a sealed metal water container."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Where should you verify a new stain and topcoat colour combination before applying it to a dining table?",
+      "options": [
+        "On matching scrap offcuts prepped to the same grit",
+        "On a hidden corner of the table, judged while still wet",
+        "Against the colour chart printed on the tin's label",
+        "On any spare board, whatever its species or sanding"
+      ],
+      "answer": 0,
+      "explanation": "Species, grain cut, and sanding grit shift colour sharply; only matched offcuts tested through topcoat show the true result."
+    },
+    {
+      "id": "q2",
+      "question": "Which cleanup solvent matches a traditional shellac finish listed on workshop product sheets?",
+      "options": [
+        "Warm water with a little soap",
+        "Mineral spirits (white spirit)",
+        "Denatured alcohol",
+        "Boiled linseed oil"
+      ],
+      "answer": 2,
+      "explanation": "Each finish dissolves in its own solvent: water for water-based finishes, mineral spirits for oil products, and alcohol for shellac."
+    },
+    {
+      "id": "q3",
+      "question": "What causes patchy dark blotching when ordinary penetrating oil stain is brushed onto raw pine or cherry?",
+      "options": [
+        "Stain drying too quickly in a warm, draughty room",
+        "Too much sanding with fine paper before the stain",
+        "Resting the board flat instead of upright to dry",
+        "Porous earlywood zones soaking extra pigment unevenly"
+      ],
+      "answer": 3,
+      "explanation": "Softer open grain drinks far more stain than dense bands; pre-stain conditioner or gel stain levels absorption cleanly."
+    },
+    {
+      "id": "q4",
+      "question": "Why must you wait past touch-dry until full cure before placing heavy books or hot mugs on a newly varnished shelf?",
+      "options": [
+        "The colour keeps darkening until the varnish has cured",
+        "Touch-dry layers stay soft inside and dent or imprint easily",
+        "The varnish cannot be cleaned until it has fully cured",
+        "The varnish keeps the glue in the joints soft until it cures"
+      ],
+      "answer": 1,
+      "explanation": "Surface dryness stops tackiness quickly, while full chemical curing takes longer before the film reaches real dent resistance."
+    },
+    {
+      "id": "q5",
+      "question": "How should you describe paste wax correctly when comparing common workshop wood finishes?",
+      "options": [
+        "A penetrating oil that protects outdoor wood from the rain",
+        "A surface buffing coat applied over sealed or cured finishes",
+        "A sealer brushed on before stain to prevent dark blotches",
+        "A hard film that protects a table top as well as varnish does"
+      ],
+      "answer": 1,
+      "explanation": "Paste wax builds a thin soft sheen on top of cured finishes; it does not penetrate like linseed or tung oil."
+    }
+  ]
+}

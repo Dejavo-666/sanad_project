@@ -1,0 +1,196 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you inspected outdoor decks, pergolas, and planters from ground level for soft rot, raised fasteners, and corroded hardware. You also learned how wood moves sideways with seasonal moisture changes and why trapped water destroys timber rapidly.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Outdoor wooden decks survive harsh rain, UV glare, trapped leaves, and humidity cycles—meaning poor drainage or mixed metals rot framing years before surface boards wear out. Understanding airflow spacing, flashing protection, and fastener corrosion helps you read outdoor structures intelligently. Equally important, elevated decks and wall-attached ledgers carry serious collapse hazards and legally require permits, structural engineers, and licensed builders.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why board gaps, under-deck airflow, flashing, and metal compatibility prevent rot",
+      "body": "Most deck failures start where wood cannot dry. Narrow gaps between surface decking boards let rainwater drain through and leaves fall free, while open skirting or raised ground clearance keeps air sweeping underneath joists so damp air never stagnates. Where joists sit exposed beneath wet deck seams, protective waterproof joist tape shields upward-facing edges and screw holes from pooling moisture.\n\nFastener compatibility matters just as much as timber species. Most modern pressure-treated outdoor timber contains copper-based preservatives that corrode ordinary indoor zinc-plated screws or unrated brackets surprisingly fast. Pairing treated wood with mismatched metals—such as aluminium flashing touching treated timber directly without a membrane barrier—triggers accelerated galvanic corrosion and staining. Always match stainless steel or exterior-rated hot-dip galvanised hardware specified by the timber supplier and fastener manufacturer."
+    },
+    {
+      "type": "text",
+      "heading": "Elevated decks and wall-attached ledgers require permits and structural engineers",
+      "body": "The ledger board—the heavy horizontal beam bolting a deck frame against a house wall—is the single most critical failure point in residential decks. If rain slips behind the siding and rots that wall joint, or if light nails replace engineered through-bolts, an entire crowd-loaded deck can detach from the house suddenly without warning.\n\nProper ledger flashing weaves behind the building weather barrier and slopes rain cleanly over the top face of the ledger before drops reach framing nails or wall sheathing. Because elevated decks, balconies, guardrails, footings, and house-attached ledgers carry live human loads at height, they are strictly structural work. Never build, extend, or re-bolt a ledger or elevated deck yourself: obtain municipal permits, stamped structural plans from an engineer, and licensed builders familiar with local soil and frost conditions."
+    },
+    {
+      "type": "text",
+      "heading": "Early visual inspection clues from ground level",
+      "body": "Even without touching tools, ground-level walks reveal early warning signs before decay spreads. Look for dark damp soil piled against posts, mossy clogged decking gaps holding wet debris, orange rust bleeding around steel joist hangers, white powdery corrosion on mismatched brackets, sagging mid-spans, and missing or flattened flashing strips where framing meets exterior walls.\n\nKeeping surface gaps brushed clean of leaves and pulling soil or planter pots back off timber edges slows rot safely. Whenever you observe loose posts, separated ledgers pulling off masonry, crumbling mortar joints, or bouncy underfoot decks, keep people off the structure and summon a structural engineer or licensed builder promptly."
+    },
+    {
+      "type": "warning",
+      "body": "Elevated deck collapses cause catastrophic injuries and fatalities. Never step onto a deck showing sagging frames, leaning posts, rusted hangers, or a ledger pulling away from the wall. Do not alter ledgers, footings, joists, or guardrails yourself—always engage a licensed builder and structural engineer with local permits."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Maintain clean board gaps, open under-deck ventilation, and clear ground clearance under joists.",
+        "Use stainless steel or manufacturer-approved exterior hot-dip galvanised fasteners with treated wood.",
+        "Separate aluminium flashing from treated timber using compatible waterproof barrier membranes.",
+        "Require permits, engineered drawings, and licensed builders for ledgers, footings, and elevated decks."
+      ],
+      "bad": [
+        "Wrapping deck skirting completely solid with zero vents, trapping wet soil air underneath.",
+        "Securing a wall-attached deck ledger with ordinary indoor nails or unrated drywall screws.",
+        "Letting leaves, bark mulch, and damp soil pack tight against untreated wooden post bases.",
+        "Painting heavy sealants across wet soft ledger joints instead of investigating behind siding."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Safe ground-level visual review of an outdoor deck",
+      "items": [
+        "Check from a safe distance whether surface gaps stay clear of leaves, moss, and standing puddles.",
+        "Inspect lower perimeter sides to see open vents or clearance allowing airflow underneath the frame.",
+        "Scan visible brackets and screw heads for rust streaks, white corrosion, or lifted heads.",
+        "Look along the wall seam for intact sloped flashing and zero separation gap before calling a specialist if doubtful."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Low exterior daylight photograph beneath a clean timber patio deck raised safely off dry gravel showing neat slatted joists, intact galvanised metal hangers, open airflow clearance around concrete post bases, and clean board gaps above, no people.",
+            "alt": "Under-deck view showing slatted joists, post bases on gravel, and open ventilation clearance."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Water-shedding and corrosion protection path at a deck ledger",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          { "id": "barrier", "label": "Wall weather barrier sheds rain", "thickness": "thin" },
+          { "id": "flash", "label": "Sloped ledger flashing lip", "thickness": "thin" },
+          { "id": "ledger", "label": "Engineer-bolted ledger beam", "thickness": "thick" },
+          { "id": "air", "label": "Open airflow & gravel drainage", "thickness": "medium" }
+        ],
+        "notes": {
+          "flash": "Prevents water from trapping behind the ledger against house framing.",
+          "ledger": "Structural attachment requiring permits and licensed installation."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Corroded mismatched bracket beside clean board-gap drainage",
+      "picture": {
+        "brief": "Close daylight exterior photograph of a weathered wooden deck corner showing slightly rusted steel fastener heads beside a damp dark leaf-clogged board seam next to a cleaner dry seam nearby, natural realistic garden texture.",
+        "alt": "Comparison of damp debris-packed deck gap with rusted fasteners beside a cleaner dry gap."
+      },
+      "caption": "Trapped wet leaves combined with unrated fasteners trigger rapid rust and early edge rot."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Ledger board",
+          "original": "Deck ledger board",
+          "meaning": "The primary horizontal framing beam anchoring one edge of a deck frame structurally to the adjacent building wall."
+        },
+        {
+          "term": "Flashing",
+          "original": "Ledger flashing",
+          "meaning": "A waterproof sloped barrier directing wall runoff over and away from the joint between a deck ledger and building siding."
+        },
+        {
+          "term": "Galvanic corrosion",
+          "original": "Galvanic corrosion",
+          "meaning": "Faster metal decay that starts when incompatible metals touch in damp conditions, or when the wrong metal touches copper-treated timber."
+        },
+        {
+          "term": "Joist tape",
+          "original": "Self-adhering joist tape",
+          "meaning": "A thin waterproof strip laid along top edges of outdoor joists to shield screw penetrations and grain from standing water."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Clear board gaps, open under-deck ventilation, gravel drainage, and joist tape keep outdoor timber dry enough to resist rot.",
+    "Match treated wood exclusively with stainless or approved exterior hot-dip galvanised hardware to prevent rapid corrosion.",
+    "Flashing redirects wall rain cleanly over deck ledgers so hidden house framing never decays silently.",
+    "Elevated decks, footings, railings, and wall-attached ledgers are structural work needing permits, engineers, and licensed builders."
+  ],
+  "exercise": {
+    "title": "Observe deck drainage and corrosion clues on paper",
+    "steps": [
+      "Look at the outdoor deck diagrams in this lesson or view a safe ground-level timber deck strictly from dry ground without stepping underneath unstable spans.",
+      "Sketch a simple side cross-section showing board gaps, joist airflow clearance above gravel, and sloped flashing over a ledger against a house wall.",
+      "List three visual signs of corrosion or trapped moisture that tell a homeowner to pause use and notify a qualified builder.",
+      "Write two sentences explaining why structural elevated decks and wall ledgers require permits and engineer-approved plans."
+    ],
+    "doneWhen": "You have sketched drainage and flashing paths, listed three red flags, and explained the permit and engineer boundary clearly.",
+    "safety": [
+      "Keep this observation strictly at ground level without climbing railings, crawling under sagging decks, or loosening bolts.",
+      "Do not probe damp house walls near exterior electrical outlets or lighting conduits.",
+      "If any deck feels bouncy, tilted, or separated from its wall, stay off it and contact a structural engineer or licensed builder."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should pressure-treated outdoor timber be fastened only with stainless or approved hot-dip galvanised hardware?",
+      "options": [
+        "Zinc-plated screws are too soft to drive into treated wood",
+        "Copper preservatives corrode ordinary indoor metals rapidly",
+        "Stainless steel reacts with the preservative and seals the hole",
+        "Indoor screws hold just as well, but their colour shows"
+      ],
+      "answer": 1,
+      "explanation": "Preservative chemicals inside outdoor treated timber trigger fast corrosion on indoor-grade fasteners and mismatched brackets."
+    },
+    {
+      "id": "q2",
+      "question": "What critical failure does sloped waterproof ledger flashing prevent where a deck meets a house wall?",
+      "options": [
+        "The ledger bolts working loose as the boards shrink",
+        "Deck boards cupping where they meet the house wall",
+        "Rain getting behind the ledger and rotting the wood",
+        "The ledger sagging under the weight of many people"
+      ],
+      "answer": 2,
+      "explanation": "Without proper flashing guiding runoff over the beam, trapped water decays the ledger and house wall framing invisibly."
+    },
+    {
+      "id": "q3",
+      "question": "Why does sealing the bottom perimeter of a deck solid with tight boards shorten its structural lifespan?",
+      "options": [
+        "Blocked airflow traps damp around the joists below",
+        "The extra boards overload the joists and the footings",
+        "The skirting pulls the outer joists out of level",
+        "The posts dry out too fast and crack in the shade"
+      ],
+      "answer": 0,
+      "explanation": "Joists stay wet far longer without ventilation, creating ideal conditions for fungal rot and accelerated bracket rust."
+    },
+    {
+      "id": "q4",
+      "question": "A homeowner notices the deck frame pulling slightly away from the exterior house wall. What is the right immediate action?",
+      "options": [
+        "Drive longer screws through the ledger into the wall",
+        "Fill the gap with exterior caulk and paint over it",
+        "Stop using it and call an engineer or licensed builder",
+        "Keep using it lightly and check the gap again in spring"
+      ],
+      "answer": 2,
+      "explanation": "Ledger separation signals imminent structural failure; caulk or casual screws hide a lethal collapse hazard."
+    },
+    {
+      "id": "q5",
+      "question": "What is the purpose of narrow spacing gaps between surface boards on an outdoor timber deck?",
+      "options": [
+        "To let rain drain away and debris clear off easily",
+        "To let a damaged board be lifted out quickly",
+        "To use fewer boards and save money on a wide deck",
+        "To give shoes a better grip when the boards are wet"
+      ],
+      "answer": 0,
+      "explanation": "Gaps let water run through and boards expand slightly with humidity without pooling water or cupping across seams."
+    }
+  ]
+}

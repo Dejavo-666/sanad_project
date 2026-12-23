@@ -1,0 +1,205 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you compared butt, dowel, pocket-screw, half-lap, and housing dado joints and learned why plain end-grain glue fails easily. You also learned to spot bow, crook, cup, and twist before laying out any joint or frame.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Once furniture must survive decades of rocking, lifting, pulling, and seasonal movement without metal brackets, cabinetmakers turn to interlocking traditional joinery. Mortise-and-tenon, dovetail, and bridle joints shape solid timber so wood shoulders carry the force mechanically while wide long-grain cheeks hold the glue. Understanding how each joint resists specific load directions lets you choose, design, dry-fit, and inspect heirloom-quality frames accurately.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Matching load directions to mortise-and-tenon, dovetail, and bridle geometry",
+      "body": "Every joint fails along a specific force unless shaped to resist it. A mortise-and-tenon joint joins a rail meeting a leg or stile at a corner or tee: the rectangular tongue (tenon) drops snugly inside a matching pocket (mortise). Its wide flat cheeks deliver massive long-grain glue area, while its crisp shoulders rest tightly against the leg face to resist twisting and downward racking—ideal for dining chairs, tables, and door frames.\n\nA dovetail joint excels against pure pulling force, such as the front of a heavily loaded drawer tugged open thousands of times. Alternating wedge-shaped tails and pins lock together mechanically in one direction: even if glue ages and weakens completely, the splayed wedges refuse to slide apart straight forward. Through-dovetails expose the crisp wedges on both outer faces for boxes and carcasses, whereas half-blind dovetails hide the end grain behind a neat drawer front.\n\nA bridle joint places an open slot across the end of one piece and a matching fork or tongue on the other, forming a visible long-grain sandwich. It suits light frames, table legs joined to wide stretchers, and decorative screens where generous face glue contact prevents racking without cutting a deep blind pocket."
+    },
+    {
+      "type": "text",
+      "heading": "Designing proportions, shoulder alignment, and glue surface area",
+      "body": "Good proportions prevent either half of a joint from becoming the weak link. In a mortise-and-tenon, check that the tenon sits thick enough to resist snapping while leaving sturdy mortise walls on both sides so cheeks do not split outward under stress or wedging. Always reference marking gauges from the exact same marked face—called the face side—on every mating part; measuring from opposite sides shifts the tenon off centre and forces twist into the entire frame.\n\nShoulder alignment makes or breaks structural strength. A crisp square shoulder sits dead tight against its mating face with zero wedge-shaped gap, transferring racking force across wood rather than shearing glue. Check whether a tiny chamfer on the tenon tip helps it slide into the pocket without scraping glue to the bottom. In dovetails, slightly sloped tails lock firmly without making delicate short-grain corners brittle and prone to snapping during assembly. Always leave room in a blind mortise slightly deeper than the tenon tip so trapped glue and air have space to escape instead of forcing the shoulder open."
+    },
+    {
+      "type": "text",
+      "heading": "Dry-assembly planning and troubleshooting tight or loose fits",
+      "body": "Never rush wet glue onto complex interlocking joinery. A disciplined dry-fit tests every joint together without adhesive, confirming that shoulders pull tight with firm hand or light clamp pressure, outer faces lie flush, and diagonal measurements across the assembled frame match evenly. A joint so loose it drops together without friction starves the glue bond; one requiring heavy mallet blows risks splitting the mortise walls open the moment wet glue swells the wood fibres.\n\nWhen tuning a stubborn fit, trace dark burnish marks left on the tenon cheeks or dovetail sides instead of paring blindly. Shave only tiny thin curls from the tight high spot with a sharp chisel, working away from your body and hands. Label mating corners with light pencil letters or matching triangles before dismantling, stage clamps, scrap caul pads, damp rags, and a flat assembly surface, and check the glue label's open time so you never run out of time halfway through clamping."
+    },
+    {
+      "type": "warning",
+      "body": "Forcing a tight tenon or dovetail home with heavy hammer blows splits wood cheeks abruptly and sends sharp chips flying. Always pare tight spots cautiously with clamps holding the workpiece steady, wear eye protection around chisels and mallet work, and ask a trained joiner before attempting structural joints inside load-bearing frames, stairs, or heavy timber doors."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Choose dovetails for drawer fronts pulled repeatedly, and mortise-and-tenon for chair rails resisting twisting.",
+        "Mark every mating mortise, tenon, and bridle face from one consistent marked reference side.",
+        "Run a complete dry-fit check with diagonal measurements and labelled corners before opening glue.",
+        "Relieve tight burnish spots with tiny thin chisel shavings while clamping the piece securely."
+      ],
+      "bad": [
+        "Using plain end-grain glue or a shallow butt seam on a heavily loaded dining chair leg.",
+        "Measuring tenon depth from opposing faces of uneven timber, leaving misaligned steps.",
+        "Driving an overly tight swollen tenon home with heavy steel hammer blows during glue-up.",
+        "Skipping the dry-fit and discovering open shoulder gaps after adhesive starts to skin over."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Disciplined design and dry-assembly sequence for traditional joinery",
+      "items": [
+        "Select straight, flat, acclimated timber and mark one reference face and reference edge clearly on every part.",
+        "Choose the joint geometry that opposes the main force—twisting, downward load, or direct pulling—and sketch shoulders and cheeks.",
+        "Mark mating joints from the same reference faces and label each paired corner lightly with matching letters.",
+        "Dry-fit the complete frame without glue, test diagonal squareness, ease tight burnished spots gently, and stage clamps before gluing."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Overhead daylight studio view of three unfinished light hardwood sample joints laid cleanly on a wooden bench: a fitted mortise-and-tenon corner, a crisp through-dovetail corner, and an open bridle tee joint slightly separated to reveal cheeks and shoulders, no hands.",
+            "alt": "Three hardwood sample joints showing mortise-and-tenon, dovetail, and bridle shapes."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching joint geometry to its primary resisted force",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "load", "label": "Identify dominant joint force", "kind": "source" },
+          { "id": "mt", "label": "Mortise-tenon: twist & rack", "kind": "part" },
+          { "id": "dt", "label": "Dovetail: direct pulling load", "kind": "part" },
+          { "id": "br", "label": "Bridle: open frame corner", "kind": "part" },
+          { "id": "fit", "label": "Dry-fit & confirm square", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "load", "to": "mt", "kind": "mechanical" },
+          { "from": "load", "to": "dt", "kind": "mechanical" },
+          { "from": "load", "to": "br", "kind": "mechanical" },
+          { "from": "mt", "to": "fit", "kind": "mechanical" },
+          { "from": "dt", "to": "fit", "kind": "mechanical" },
+          { "from": "br", "to": "fit", "kind": "mechanical" }
+        ],
+        "notes": {
+          "dt": "Splayed tails lock mechanically even if old glue weakens over time.",
+          "fit": "Check square shoulders and matching diagonals before wet adhesive."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "A crisp mortise-and-tenon cheek and square shoulder fit",
+      "picture": {
+        "brief": "Close angled workshop photograph of a pale beech wood chair rail with a clean rectangular tenon and flat square shoulders sliding gently beside its matching mortise pocket in a square leg post, faint pencil alignment marks, bright natural window light.",
+        "alt": "Hardwood tenon and square shoulders lined up beside its matching leg mortise."
+      },
+      "caption": "Tight shoulders sit flush against the post while wide flat tenon cheeks supply strong long-grain glue area."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Mortise and tenon",
+          "original": "Mortise-and-tenon joint",
+          "meaning": "A carved rectangular socket (mortise) holding a matching protruding tongue (tenon) with wide shoulders and long-grain glue cheeks."
+        },
+        {
+          "term": "Dovetail joint",
+          "original": "Dovetail joint",
+          "meaning": "An interlocking series of flared wedge tails and pins that physically resists straight pulling forces such as drawer fronts."
+        },
+        {
+          "term": "Bridle joint",
+          "original": "Bridle joint",
+          "meaning": "An open fork-and-tongue frame corner giving broad face-to-face glue contact without a deep enclosed pocket."
+        },
+        {
+          "term": "Dry-fit",
+          "original": "Dry-fit assembly",
+          "meaning": "A complete test assembly without glue used to inspect shoulder tightness, alignment, and diagonals before committing adhesive."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Mortise-and-tenon resists twisting and racking in chairs and doors; dovetails resist direct pulling in drawers; bridle joints stabilise open frames.",
+    "Always lay out mating joints from one consistent marked reference face so shoulders and cheeks line up flush.",
+    "Leave slight depth clearance inside blind mortises so excess glue and trapped air cannot wedge shoulders open.",
+    "Complete a calm dry-fit with corner labels and staged clamps first; never pound overly tight wet joints home with heavy blows."
+  ],
+  "exercise": {
+    "title": "Design a joint choice and dry-assembly checklist on paper",
+    "steps": [
+      "Choose three household items: a sturdy dining chair frame, a deep tool drawer front, and a lightweight wooden picture or screen frame.",
+      "Assign the best traditional joint (mortise-and-tenon, dovetail, or bridle) to each item and explain in two sentences which force each joint resists.",
+      "Sketch one mortise-and-tenon corner labelling the cheeks, shoulders, mortise walls, and slight bottom glue relief space.",
+      "Write a five-line dry-fit checklist listing what you verify before applying a single drop of wood glue."
+    ],
+    "doneWhen": "You have matched each piece to the right joint, sketched key joint parts, and prepared a practical dry-fit checklist.",
+    "safety": [
+      "Keep this design exercise strictly on paper using a pencil and notebook.",
+      "Do not pry apart existing household chairs or drawers to expose hidden joints.",
+      "If inspecting finished furniture visually, support loose drawers cleanly to avoid pinching fingers or dropping heavy boxes."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which traditional joint is specifically shaped to resist straight pulling force on a heavily loaded drawer front?",
+      "options": [
+        "A half-blind dovetail with flared tails in the drawer sides",
+        "A mortise-and-tenon with wide glued shoulders",
+        "An open bridle joint with a glued fork at each corner",
+        "A housing dado cut across the back of the drawer front"
+      ],
+      "answer": 0,
+      "explanation": "Splayed dovetail wedges interlock physically so pulling the drawer open pulls the tails tighter against the matching pins."
+    },
+    {
+      "id": "q2",
+      "question": "Why should every marking gauge line on a mortise-and-tenon frame be referenced from the same marked face side?",
+      "options": [
+        "So the tenon comes out exactly half as thick as the rail",
+        "So the pencil lines are hidden once the frame is glued",
+        "So shoulders and faces stay flush if thickness varies",
+        "So every piece ends up planed to the same final thickness"
+      ],
+      "answer": 2,
+      "explanation": "Referencing from opposite faces transfers any slight thickness difference straight into a step across the finished corner."
+    },
+    {
+      "id": "q3",
+      "question": "What problem occurs during clamping if a blind mortise is cut to the exact same depth as the tenon with no extra space?",
+      "options": [
+        "The tenon tip wears down until the joint starts to rattle",
+        "The tenon splits the rail as soon as glue is added",
+        "The glue sets too fast because there is no air inside",
+        "Trapped glue and air keep the shoulder from closing"
+      ],
+      "answer": 3,
+      "explanation": "A small extra pocket depth lets displaced adhesive and compressed air escape so shoulders pull dead tight against the leg."
+    },
+    {
+      "id": "q4",
+      "question": "During a dry-fit, a tenon refuses to slide in without forceful blows. What is the safest way to adjust it?",
+      "options": [
+        "Sand the shoulder so that less of the tenon goes in",
+        "Pare thin curls from the shiny spots on the cheeks",
+        "Add more glue so that the tight tenon slides in",
+        "Tap it home with a steel hammer and a scrap block"
+      ],
+      "answer": 1,
+      "explanation": "Shiny burnish streaks mark exact high spots; shaving them lightly achieves a snug hand-pressure fit without splitting the mortise."
+    },
+    {
+      "id": "q5",
+      "question": "Which structural benefit makes a bridle joint especially well suited to lightweight wooden frame corners?",
+      "options": [
+        "It hides all the end grain, so the corner looks seamless",
+        "It locks by its shape alone, so it needs no glue at all",
+        "It gives wide open long-grain cheeks without blind pockets",
+        "It lets the frame rails slide as the wood swells and shrinks"
+      ],
+      "answer": 2,
+      "explanation": "An open fork-and-tongue bridle exposes clean straight cuts on both parts while delivering broad face-to-face glue area."
+    }
+  ]
+}

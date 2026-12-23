@@ -1,0 +1,234 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you identified stair components and fall-protection boundaries, and examined why elevated decks and wall-attached ledgers require engineered attachments and flashing. You also learned to list licensed trade exclusions clearly inside estimates.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Knowing what carpentry you must not do is just as professional as crafting fine dovetails. Building codes draw strict safety lines around structural framing, roofs, balconies, elevated decks, stairs, and fire-rated doors because failures endanger human life—not just appearance. This lesson maps those approval boundaries clearly and shows how written scope exclusions protect both carpenter and homeowner.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Where permits, licensed builders, and structural engineers are mandatory",
+      "body": "Non-structural carpentry covers interior cabinetry, movable furniture, loose shelving, non-rated decorative trim, and surface touch-ups. Structural carpentry involves any timber or fixing carrying building, roof, floor, wind, or human fall-protection loads. Examples requiring municipal permits, stamped engineering calculations, or licensed contractors include load-bearing walls and lintels, roof trusses and rafters, elevated decks and wall ledgers, balconies, stair stringers and guardrails, and heavy structural pergolas.\n\nNever notch, cut, or remove a beam, joist, or load-bearing stud simply to tuck away a built-in wardrobe or pipe chase. Whenever you are uncertain whether an interior wall carries load from floors or roofs above, pause immediately and request a structural engineer's inspection—assumptions inside building frames can crack slabs or trigger sudden collapse."
+    },
+    {
+      "type": "text",
+      "heading": "Fire-rated doors, egress routes, and certified assemblies",
+      "body": "Fire-rated doors—common at apartment entries, stairwells, garages, and plant rooms—are tested as complete engineered assemblies: certified door leaf, rated frame, intumescent smoke-and-fire seals, approved self-closing arm, and fire-rated hinges and locks. Trimming a fire door too far, swapping rated hinges for ordinary hardware, drilling unrated peepholes, or wedging a self-closer open breaks its certified life-safety protection.\n\nEmergency escape routes, minimum hallway exit widths, and clear door swings must remain unobstructed by built-in benches, shoe cupboards, or added interior latches. Any adjustment, seal replacement, or repair on a fire-rated door or stairwell enclosure belongs to certified fire-door specialists under local code rules."
+    },
+    {
+      "type": "text",
+      "heading": "Documenting scope exclusions and referring cleanly in writing",
+      "body": "When homeowners ask for a tempting quick fix that crosses into regulated work, decline politely and write the boundary down plainly inside your quote or project note. State exactly what non-structural work you cover, what requires permits or engineer sign-off before starting, and which licensed specialists (structural engineer, licensed contractor, fire-door certifier, electrician, or plumber) must lead the regulated part.\n\nKeep copies of permits, engineer letters, and manufacturer certificates alongside handover records. Written clarity prevents informal verbal requests on site from drifting accidentally into uninsured, unsafe, or non-compliant building alterations."
+    },
+    {
+      "type": "warning",
+      "body": "Altering load-bearing walls, roof framing, elevated decks, balcony railings, or fire-rated doors without permits and licensed approval risks structural collapse, blocked escapes, lethal fire spread, and severe legal liability. Stop immediately and obtain structural engineer or building authority sign-off whenever a task touches building safety systems."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Separate decorative cabinetry and trim clearly from structural framing and roof or balcony work.",
+        "Stop and request engineer inspection before modifying any wall suspected of carrying load.",
+        "Leave fire-rated doors, self-closers, and intumescent seals strictly to certified specialists.",
+        "Write explicit permit and licensed-trade exclusions into every quote before work begins."
+      ],
+      "bad": [
+        "Removing a wooden wall stud or cutting a beam edge to recess a flush bookcase without checking.",
+        "Planing a swollen fire-rated apartment entry door casually until large bottom gaps appear.",
+        "Blocking a shared hallway exit path partially with built-in cabinetry or storage locks.",
+        "Proceeding with an unpermitted balcony ledger repair purely because the owner requested speed."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Permit and boundary check before agreeing to any carpentry job",
+      "items": [
+        "Classify every requested task as non-structural interior millwork or regulated structural, roof, balcony, or fire-rated work.",
+        "Check whether hallways, stairs, exits, or fire-rated assemblies are affected by any added cupboards or door changes.",
+        "Consult local building authorities or a structural engineer whenever load paths or permit thresholds feel uncertain.",
+        "Record exact scope boundaries and licensed-trade sign-offs in writing before ordering materials or starting site work."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium daylight interior corridor view of a neat solid apartment fire-rated entry door fitted tightly inside its metal-lined frame with a mounted overhead hydraulic self-closer and clear unobstructed tiled hallway floor.",
+            "alt": "Fire-rated entry door fitted with an overhead self-closer along a clear hallway exit."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Decision path separating non-structural carpentry from regulated work",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "ask",
+            "label": "Review proposed carpentry task",
+            "kind": "source"
+          },
+          {
+            "id": "check",
+            "label": "Load, height, or fire rating?",
+            "kind": "sensor"
+          },
+          {
+            "id": "pro",
+            "label": "Engineer, permit & licensed pro",
+            "kind": "control"
+          },
+          {
+            "id": "ok",
+            "label": "Standard millwork + clear scope",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "ask",
+            "to": "check",
+            "kind": "signal"
+          },
+          {
+            "from": "check",
+            "to": "pro",
+            "label": "Yes / unsure",
+            "kind": "signal"
+          },
+          {
+            "from": "check",
+            "to": "ok",
+            "label": "No",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "pro": "Never skip permits, engineer sign-off, or certified fire-door parts.",
+          "ok": "Still keep emergency exit widths and concealed services protected."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Overhead roof truss framing strictly inside structural engineering scope",
+      "picture": {
+        "brief": "Wide daylight interior view beneath an unfinished timber-framed attic roof showing angled structural roof trusses joined with metal nail plates resting squarely on masonry walls, dry tidy framing, no people.",
+        "alt": "Structural timber roof trusses joined with metal plates spanning an unfinished ceiling."
+      },
+      "caption": "Roof trusses, structural rafters, and load-bearing walls must never be notched or cut without an engineer's approval."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Load-bearing wall",
+          "original": "Load-bearing wall",
+          "meaning": "A wall carrying weight downward from floors, ceilings, or roofs above to the foundation; never cut without engineering approval."
+        },
+        {
+          "term": "Certified assembly",
+          "original": "Fire-rated door assembly",
+          "meaning": "A tested combination of leaf, frame, intumescent seals, hinges, and closer approved together to slow fire and smoke."
+        },
+        {
+          "term": "Egress route",
+          "original": "Emergency egress path",
+          "meaning": "A continuous clear hallway, doorway, or stair path reserved for safe occupant escape during emergencies."
+        },
+        {
+          "term": "Engineer sign-off",
+          "original": "Structural engineer sign-off",
+          "meaning": "Written stamped confirmation by a licensed engineer that a structural design or alteration meets safety load rules."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Non-structural millwork differs sharply from regulated work: load-bearing walls, roofs, balconies, elevated decks, and stairs.",
+    "Fire-rated doors work only as complete tested assemblies—never alter leaves, hinges, closers, or intumescent seals informally.",
+    "Always preserve unobstructed emergency egress widths and clear exit swings when planning built-in furniture.",
+    "Document scope exclusions and required permits or engineer sign-offs in writing before starting any job."
+  ],
+  "exercise": {
+    "title": "Classify real-world carpentry requests by approval boundary",
+    "steps": [
+      "Read four hypothetical requests: (a) a freestanding wooden bookcase, (b) a recessed wardrobe inside a bedroom wall, (c) a sticking garage fire-rated entry door, (d) a balcony shade roof addition.",
+      "Classify each request on paper as Non-Structural Carpentry or Regulated / Specialist Work.",
+      "Name the specific authority or licensed professional required for every regulated item.",
+      "Write one polite two-sentence scope exclusion clause stating what a carpenter will not perform without formal sign-off."
+    ],
+    "doneWhen": "You have sorted all four cases accurately, named required specialists, and drafted a clear written exclusion note.",
+    "safety": [
+      "This is a written judgement and compliance exercise only.",
+      "Never remove studs, alter fire doors, or touch roof trusses to test whether a frame feels structural.",
+      "Consult local building authorities or a licensed structural engineer whenever regulations remain unclear."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which request stays safely within ordinary non-structural carpentry without engineering approval?",
+      "options": [
+        "Building a freestanding pine bookshelf in a dry bedroom",
+        "Trimming a roof truss to make a loft hatch wider",
+        "Replacing a rusted balcony beam with a new one of the same size",
+        "Cutting a small notch in a stair stringer for a pipe"
+      ],
+      "answer": 0,
+      "explanation": "Movable non-structural furniture carries no building, roof, or fall-protection load, unlike trusses, decks, or stair beams."
+    },
+    {
+      "id": "q2",
+      "question": "Why must a homeowner avoid hiring a general handyman to shave down and refit a certified fire-rated door leaf?",
+      "options": [
+        "Planing makes the leaf too light to close by itself",
+        "The new paint will not match the other corridor doors",
+        "Altering rated gaps or seals voids certified smoke protection",
+        "A thinner edge lets more noise in from the corridor"
+      ],
+      "answer": 2,
+      "explanation": "Fire doors pass safety tests only as complete intact assemblies with exact clearances, seals, hinges, and closers."
+    },
+    {
+      "id": "q3",
+      "question": "What is the right immediate step if you are unsure whether an interior wall carries load from a roof or upper floor?",
+      "options": [
+        "Tap the wall and treat it as safe if it sounds hollow",
+        "Pause work and request structural engineer inspection",
+        "Take out one stud and watch whether the ceiling moves",
+        "Treat it as safe if it is thin or covered in plasterboard"
+      ],
+      "answer": 1,
+      "explanation": "Assumptions inside load-bearing walls risk slab cracking or collapse; only an engineer or builder can confirm load paths."
+    },
+    {
+      "id": "q4",
+      "question": "When planning built-in cupboards along an apartment corridor, what life-safety constraint must remain protected?",
+      "options": [
+        "Shelves low enough for everyone in the home to reach",
+        "Enough lamps in the corridor to see inside the cupboards",
+        "Cupboard doors that match those on the opposite wall",
+        "A clear escape route with room for doors to swing"
+      ],
+      "answer": 3,
+      "explanation": "Unobstructed egress routes save lives during fire or evacuation; cupboards must never narrow exit paths or block doors."
+    },
+    {
+      "id": "q5",
+      "question": "Why should a written quote list regulated exclusions plainly instead of leaving them unmentioned?",
+      "options": [
+        "It prevents verbal site requests sliding into unsafe work",
+        "It lets the carpenter skip the permit for that work",
+        "It makes the total look lower than other quotes",
+        "It means nobody has to arrange that work at all"
+      ],
+      "answer": 0,
+      "explanation": "Clear written scope exclusions protect both client and worker by marking exact legal and specialist boundaries up front."
+    }
+  ]
+}

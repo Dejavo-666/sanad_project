@@ -1,0 +1,242 @@
+{
+  "minutes": 19,
+  "recap": "In earlier lessons you compiled structured cut lists with rough allowances, saw-kerf losses, grain matching, and defect waste factors. You also reviewed millwork drawings to catch missing dimensions and conflicting hardware notes before placing orders.",
+  "objectiveBlocks": [
+    0,
+    1
+  ],
+  "intro": "Beginners routinely price a woodworking job from raw board totals alone—forgetting screws, hinges, sandpaper, glue, finish tins, delivery charges, and the long drying pauses that stretch a project across days. Accurate estimating protects trust between maker and client by pricing every real input transparently, separating active making time from curing delays, and building a calm contingency for surprises hidden behind old walls.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Accounting for hardware, consumables, delivery, and contingency beyond raw timber",
+      "body": "Raw lumber and plywood sheets often form only one portion of real project expense. Break material estimates into clean categories: primary timber (with waste allowance included), architectural hardware (hinges, drawer slides, handles, shelf pins, mounting rails, exterior brackets), and workshop consumables (screws, dowels, wood glue, abrasive discs, filler, painter's tape, conditioner, stain, topcoat, rags, and cleanup solvents).\n\nAlways include logistics and protective packing too: timber-yard delivery fees, panel-sizing service charges, foam blankets, corner guards, and safe disposal of offcuts or old removed cabinetry. Finally, include a modest stated contingency line on renovation jobs to handle surprises discovered after stripping old fittings—such as crumbling plaster, missing framing, or out-of-square masonry corners—so both sides understand how unforeseen site repairs are handled."
+    },
+    {
+      "type": "text",
+      "heading": "Separating fabrication, finishing, curing, site prep, and installation time",
+      "body": "Estimating labour solely as cutting and gluing time guarantees late delivery. Divide schedules cleanly into five distinct phases: workshop fabrication (milling, joinery, dry-fitting, sanding prep), surface finishing (conditioning, staining, sealing, inter-coat de-nibbing), passive curing time (waiting days for coatings and adhesives to harden safely before wrapping), site preparation (protecting floors, moving appliances, checking datum lines, confirming services), and final installation plus snagging.\n\nKeep active workshop hours separate from elapsed calendar days. Finishing a cabinet door takes light active brushing yet occupies several dry calendar days before wrapping for transport. Separating the two sets realistic handover expectations without tempting anyone to stack fresh wet panels inside a delivery van prematurely."
+    },
+    {
+      "type": "text",
+      "heading": "Confirming supplier quotes and avoiding hidden assumption traps",
+      "body": "Timber prices, sheet availability, and specialty hinge grades shift regularly, so request dated written supplier quotes before committing a price to a homeowner. Record exact species, core grade (particleboard versus plywood), hardware rating (interior versus stainless exterior), and finish sheen directly inside your estimating sheet.\n\nNever absorb electrical, plumbing, plastering, or structural framing work inside a vague carpentry allowance. Name licensed trade work explicitly as separate exclusions to be quoted directly by qualified electricians, plumbers, or builders."
+    },
+    {
+      "type": "warning",
+      "body": "Underpricing consumables or rushing curing and installation schedules leads to cut corners—such as skipping primers, using indoor screws outdoors, wrapping uncured finishes, or forcing brackets into weak plaster. Price proper safety materials, dust protection, and realistic timelines so safe work stays affordable."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Itemise timber, waste factor, hardware grades, consumables, delivery, and stated contingency separately.",
+        "Separate active labour hours from passive glue and coating cure days on the schedule.",
+        "Base estimates on current dated supplier quotes naming exact species and finish grades.",
+        "List licensed electrical, plumbing, and structural repairs plainly as outside carpentry scope."
+      ],
+      "bad": [
+        "Quoting a full kitchen build by multiplying raw plywood sheet prices by a rough guess.",
+        "Omitting drawer slides, specialty hinges, sandpaper, stain, and delivery charges entirely.",
+        "Promising immediate same-day delivery before clear topcoats finish curing safely.",
+        "Burying unpriced wall wiring or plumbing relocations quietly inside cabinet labour."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Repeatable estimating workflow before sending a project cost sheet",
+      "items": [
+        "Convert the approved cut list and hardware schedule into grouped timber, hardware, and consumable lists.",
+        "Confirm current dated quotes from suppliers including delivery, panel-sizing fees, and waste buffers.",
+        "Break time into fabrication, finishing, passive curing days, site protection, and final installation.",
+        "Add a transparent contingency note and list licensed trade exclusions clearly in writing."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Overhead daylight desk view showing a neat carpentry project kit beside a blank lined notepad: concealed steel hinges, wood screws in a tidy tray, a sanding block, small oak veneer chip, and a wooden pencil on pale timber.",
+            "alt": "Hardware hinges, screws, sanding block, wood chip, and notepad grouped for project estimating."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Separating cost lines and calendar phases inside an estimate",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "mat",
+            "label": "Timber + waste & hardware",
+            "kind": "source"
+          },
+          {
+            "id": "con",
+            "label": "Consumables & delivery",
+            "kind": "part"
+          },
+          {
+            "id": "make",
+            "label": "Active shop & site hours",
+            "kind": "part"
+          },
+          {
+            "id": "cure",
+            "label": "Passive cure calendar days",
+            "kind": "control"
+          },
+          {
+            "id": "quote",
+            "label": "Clear quote + exclusions",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "mat",
+            "to": "con",
+            "kind": "signal"
+          },
+          {
+            "from": "con",
+            "to": "make",
+            "kind": "signal"
+          },
+          {
+            "from": "make",
+            "to": "cure",
+            "kind": "signal"
+          },
+          {
+            "from": "cure",
+            "to": "quote",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "cure": "Curing takes real calendar days even when active labour pauses.",
+          "quote": "Keep electrical, plumbing, and structural trades clearly excluded."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Packing finished wooden parts safely for transport and site prep",
+      "picture": {
+        "brief": "Medium daylight workshop photograph of completed satin-finished wooden cabinet doors standing vertically on soft padded blankets separated by corrugated card corner guards inside a tidy staging corner ready for delivery.",
+        "alt": "Finished cabinet doors padded with blankets and card guards staged safely for delivery."
+      },
+      "caption": "Estimating must account for safe padding, transport protection, and site prep before hanging finished doors."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Consumables",
+          "original": "Workshop consumables",
+          "meaning": "Items used up during making—screws, glue, sandpaper, rags, masking tape, solvents, and finishes—not major furniture parts."
+        },
+        {
+          "term": "Contingency",
+          "original": "Contingency allowance",
+          "meaning": "A clearly stated reserve set aside to cover unexpected hidden conditions such as crumbling plaster or out-of-plumb walls."
+        },
+        {
+          "term": "Passive curing",
+          "original": "Passive cure time",
+          "meaning": "Calendar waiting time when coatings or adhesives harden undisturbed with minimal active labour yet cannot be packed."
+        },
+        {
+          "term": "Scope exclusion",
+          "original": "Scope exclusion",
+          "meaning": "Work intentionally left outside a carpentry estimate—such as mains wiring, plumbing changes, or structural repairs."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Include hardware grades, adhesives, fasteners, abrasives, finishes, delivery, and packaging alongside raw board costs.",
+    "Add a transparent contingency line for unexpected conditions uncovered behind old cabinets or walls.",
+    "Separate active workshop/installation hours from elapsed passive curing days so schedules remain honest and finishes stay safe.",
+    "Base costs on dated supplier quotes and exclude licensed electrical, plumbing, and structural work explicitly."
+  ],
+  "exercise": {
+    "title": "Build a complete line-item estimate framework on paper",
+    "steps": [
+      "Pick a small imaginary build—such as a painted hallway shoe bench with two hinged doors and interior shelf.",
+      "List every non-board item on paper under Hardware, Consumables, Delivery/Protection, and Contingency.",
+      "Build a simple five-row schedule separating Fabrication, Finishing, Passive Curing Days, Site Prep, and Installation.",
+      "Add one clear Scope Exclusions note naming two items that stay outside carpentry work (such as stone countertop fabrication or wall repainting)."
+    ],
+    "doneWhen": "You have organised timber, hardware, consumables, delivery, five-phase timing, and clear exclusions without inventing fake prices.",
+    "safety": [
+      "This is a desk-based planning exercise using paper and pencil only.",
+      "Never estimate or commit to modifying electrical circuits, gas pipes, or load-bearing walls inside a carpentry scope.",
+      "Request written licensed-trade quotes whenever site prep uncovers hidden damp, wiring, or structural damage."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which cost group is most commonly forgotten by beginners pricing furniture solely from raw sheet counts?",
+      "options": [
+        "Fasteners, glue, abrasives, finish and delivery",
+        "Solid boards for the table top and the four legs",
+        "Plywood sheets for the cabinet sides and shelves",
+        "Panels for the doors and the visible drawer fronts"
+      ],
+      "answer": 0,
+      "explanation": "Consumables—screws, sandpaper, adhesives, rags, coatings, packaging, and transport—add substantially to real build costs."
+    },
+    {
+      "id": "q2",
+      "question": "Why should an estimate separate active finishing labour hours from passive curing calendar days?",
+      "options": [
+        "Curing days are billed at the full hourly rate",
+        "Curing can be skipped when the job is running late",
+        "Handover must wait for the coating to cure",
+        "Curing time is already part of the brushing hours"
+      ],
+      "answer": 2,
+      "explanation": "Rushing delivery before coatings harden ruins surfaces; separating active hours and calendar cure days protects quality and expectations."
+    },
+    {
+      "id": "q3",
+      "question": "What is the proper role of a stated contingency line inside a home cabinet renovation estimate?",
+      "options": [
+        "Adding extra profit without telling the client",
+        "Paying for better handles the client asks for later",
+        "Replacing the site visit and the measurements",
+        "Handling hidden site faults such as loose plaster"
+      ],
+      "answer": 3,
+      "explanation": "Renovations often expose out-of-square walls, weak plaster, or damaged floors behind removed units; contingency handles those transparently."
+    },
+    {
+      "id": "q4",
+      "question": "How should electrical socket relocation uncovered behind a new kitchen run appear inside a carpentry estimate?",
+      "options": [
+        "Included in the cabinet labour, since it is a small job",
+        "Listed clearly as an exclusion for a licensed electrician",
+        "Added under consumables, so the client is not worried",
+        "Left out, and mentioned once the cabinets are fitted"
+      ],
+      "answer": 1,
+      "explanation": "Fixed mains wiring belongs exclusively to licensed electricians and must never hide inside an informal carpentry allowance."
+    },
+    {
+      "id": "q5",
+      "question": "Why should material estimates rely on dated written supplier quotes rather than older remembered board prices?",
+      "options": [
+        "Timber and hardware prices and stock availability shift",
+        "A written quote guarantees that prices never change",
+        "A dated quote makes a waste allowance unnecessary",
+        "A supplier's quote already includes the labour cost"
+      ],
+      "answer": 0,
+      "explanation": "Species availability, sheet costs, and hinge grades fluctuate regularly, so dated written quotes keep budgets accurate."
+    }
+  ]
+}

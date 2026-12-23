@@ -1,0 +1,196 @@
+{
+  "minutes": 19,
+  "recap": "In earlier lessons you read linked plan, elevation, and section drawings and studied how solid wood expands across the grain with seasonal humidity. You also saw how selecting flat, straight, acclimated timber prevents twisted frames later.",
+  "objectiveBlocks": [0, 1],
+  "intro": "A well-structured cut list bridges the gap between an approved drawing and real timber waiting in the rack. Listing parts casually on scraps of paper invites short lengths, flipped grain patterns on drawer fronts, and missing kerf allowances that shrink the final piece. Organising rough versus finished sizes, board orientation, sheet nesting, and defect allowances keeps material use economical and visible surfaces harmonious.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Organising rough sizes, finished sizes, grain orientation, and saw-kerf allowance",
+      "body": "Professional cut lists separate rough dimensions from finished dimensions clearly. Rough parts carry extra length, width, and thickness so you can trim off checks at board ends, flatten minor bows, and straighten crooked edges cleanly before cutting final joinery. Finished dimensions state the exact final size—including any protruding tenon lengths—so parts are never accidentally trimmed only to shoulder length.\n\nRecord four core columns for every line item: part name, quantity, finished length-by-width-by-thickness (with grain running along the stated length), and material species or board type. Remember to account for saw-kerf allowance—the thin ribbon of timber turned to dust by each blade pass—plus trimming off factory-damaged edges on sheet goods. Adding those allowances up front stops the final shelf or stile from coming up awkwardly narrow."
+    },
+    {
+      "type": "text",
+      "heading": "Sheet nesting, grain matching, and defect allowances",
+      "body": "Nesting arranges cabinet panels across full sheets of plywood or veneered board before cutting begins. Always respect veneer grain direction: rotating a cabinet door sideways just to squeeze one extra panel out of a sheet destroys continuous vertical grain harmony across a kitchen run. Mark edge-banded faces directly on the nesting sketch so visible edges receive matching tape and hidden rear sides remain clean.\n\nSolid hardwood carries natural knots, sapwood bands, splits, and warped sections that rarely yield straight usable volume end to end. Build realistic defect and waste allowances into material orders—ordering slightly more rough timber when matching figure continuously across sequential drawer fronts, wide glued tabletops, or paired doors. Consult your timber supplier for actual plank lengths and board yields in stock before locking panel layouts."
+    },
+    {
+      "type": "text",
+      "heading": "Labeling parts systematically to prevent assembly mix-ups",
+      "body": "Once panels are laid out conceptually, assign clear non-repeating part identifiers—such as Left Side, Right Side, Top Rail, Bottom Rail, and sequential drawer labels—along with a light orientation triangle marking top edges and show faces. Grouping parts by material batch (solid frames, carcass sheet, drawer sides, thin back panel) streamlines shopping, timber-yard panel cutting requests, and orderly workshop staging."
+    },
+    {
+      "type": "warning",
+      "body": "Never rush panel cutting requests or order tight exact quantities leaving zero defect allowance—forcing warped, split, or short offcuts near spinning tools increases pinching and kickback risks. Check grain direction, blade-kerf losses, and timber defects carefully before any supplier or trained carpenter saws material."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Separate rough allowance sizes from exact finished sizes—and include full tenon lengths.",
+        "State grain direction along the length column so adjacent doors and drawers stay visually matched.",
+        "Include saw-kerf waste, damaged factory sheet trims, and natural hardwood knot defects up front.",
+        "Keep parts grouped by thickness and material batch with clean show-face labels."
+      ],
+      "bad": [
+        "Listing only shoulder-to-shoulder rail lengths and forgetting protruding tenon material.",
+        "Rotating one veneered cupboard door sideways solely to save a small strip of sheet stock.",
+        "Buying exact finished board totals with zero room for end checks, knots, or saw kerf.",
+        "Mixing solid wood, thick carcass sheet, and thin back panels inside one ungrouped note."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Structured cut-list preparation workflow from approved drawings",
+      "items": [
+        "Group every project component by material type and finished thickness using the latest approved drawing.",
+        "Record exact finished lengths, widths, quantities, and grain direction—adding full tenon lengths for framed parts.",
+        "Create a rough buying sheet adding trimming allowances, saw-kerf spacing, factory-edge trims, and defect waste.",
+        "Sketch sheet nesting diagrams preserving matching grain across visible doors, drawers, and sequential fronts."
+      ],
+      "pictures": [
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Overhead daylight studio photograph of a blank pale grid sheet showing neat pencil-drawn rectangular cabinet panel outlines nested across a sheet border, laid beside a small plywood sample block and mechanical pencil on a wooden bench.",
+            "alt": "Pencilled sheet nesting layout beside a plywood sample and mechanical pencil."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Moving cleanly from drawing dimensions to a buying list",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          { "id": "dwg", "label": "Approved drawing & site dims" },
+          { "id": "fin", "label": "Finished cut list + tenons" },
+          { "id": "kerf", "label": "Add kerf, trim & rough margin" },
+          { "id": "nest", "label": "Nest sheets matching grain" },
+          { "id": "buy", "label": "Order timber with waste buffer" }
+        ],
+        "notes": {
+          "fin": "Record grain direction along the length column consistently.",
+          "nest": "Never rotate visible doors sideways just to save one offcut."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Matching consecutive wood grain across adjacent drawer fronts",
+      "picture": {
+        "brief": "Front daylight workshop view of three unfinished light oak drawer front boards lined up side by side edge-to-edge showing continuous matching grain flowing cleanly across all three pieces above faint pencil triangle alignment marks, clean neutral wall behind.",
+        "alt": "Three oak drawer fronts aligned edge-to-edge with continuous matching grain flow."
+      },
+      "caption": "Planning continuous grain layout inside the cut list keeps drawer banks and paired doors looking cohesive."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Saw kerf",
+          "original": "Saw kerf",
+          "meaning": "The narrow strip of wood removed as sawdust by a saw blade's teeth during each pass through timber or sheet stock."
+        },
+        {
+          "term": "Sheet nesting",
+          "original": "Sheet nesting diagram",
+          "meaning": "A scaled layout arranging rectangular panel cuts inside full manufactured boards to minimise waste while keeping grain aligned."
+        },
+        {
+          "term": "Rough dimension",
+          "original": "Rough cutting size",
+          "meaning": "An oversized starting piece allowing extra wood for flattening, straightening, end checks, and final precision trimming."
+        },
+        {
+          "term": "Defect allowance",
+          "original": "Defect and waste factor",
+          "meaning": "Extra timber ordered above net finished sizes to work around knots, splits, sapwood, and warped board sections."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Separate oversized rough dimensions from exact finished sizes—and include full tenon lengths on framed joinery.",
+    "Track material, thickness, quantity, and grain direction consistently along the length column for every component.",
+    "Add saw-kerf loss, factory-edge clean trims, and realistic hardwood defect allowances before placing orders.",
+    "Use sheet nesting layouts to reduce waste without rotating visible veneered doors or drawer fronts out of grain harmony."
+  ],
+  "exercise": {
+    "title": "Draft a paper parts list and sheet nest for a simple wall shelf",
+    "steps": [
+      "List the parts of an imaginary small open wooden bookcase: two sides, top, bottom, two interior shelves, and a thin back board.",
+      "Make a table on paper with columns for Part Name, Quantity, Material, Grain Direction, and Finished Size vs Rough Margin.",
+      "Draw a rectangular sheet border on paper and sketch how the cabinet parts nest neatly while keeping visible vertical grain running consistently.",
+      "Write two reasons why leaving zero blade-kerf or defect allowance leads to mismatched boards or unsafe use of warped offcuts."
+    ],
+    "doneWhen": "You have drafted a grouped parts list, drawn a grain-respecting sheet nest, and explained kerf and defect allowances.",
+    "safety": [
+      "Keep this planning exercise completely on paper with a pencil and ruler.",
+      "Do not cut boards or operate workshop machinery during this task.",
+      "Use a timber-yard panel-sizing service or qualified carpenter when turning finished cut lists into real sheet parts."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why do cabinetmakers list rough dimensions larger than finished sizes before starting milling?",
+      "options": [
+        "To allow for the thickness of the coats of finish",
+        "To leave a margin for flattening and truing edges",
+        "To give the boards room to swell after they are cut",
+        "To let the same cut list be used for other projects"
+      ],
+      "answer": 1,
+      "explanation": "Oversized rough pieces leave room to remove end splits, cup, twist, and saw-kerf losses while hitting accurate final sizes."
+    },
+    {
+      "id": "q2",
+      "question": "What common mistake happens when listing framed rail lengths purely shoulder-to-shoulder on a cut list?",
+      "options": [
+        "The rails come out too short to form their tenons",
+        "The rails come out too long to fit between the stiles",
+        "The shoulders no longer sit square against the stiles",
+        "The groove ends up too shallow to hold the panel"
+      ],
+      "answer": 0,
+      "explanation": "Mortise-and-tenon rails must include both protruding tenons in total finished length, or the assembled frame turns out narrow."
+    },
+    {
+      "id": "q3",
+      "question": "What does saw-kerf allowance account for when nesting multiple panels tightly inside one plywood sheet?",
+      "options": [
+        "The small gap that lets panels swell in damp weather",
+        "The spare strip kept along the edge for clamping",
+        "The narrow wood turned to sawdust by each blade pass",
+        "The chipped veneer that is sanded off each cut edge"
+      ],
+      "answer": 2,
+      "explanation": "Every saw pass removes a slice of material equal to tooth width; omitting kerf leaves the last nested panels undersized."
+    },
+    {
+      "id": "q4",
+      "question": "Why should you avoid rotating one visible veneered cabinet door sideways during sheet nesting solely to fit an extra piece?",
+      "options": [
+        "A sideways door swells more and jams in its opening",
+        "The hinges do not hold in a panel turned sideways",
+        "The veneer peels because it was glued across the sheet",
+        "Its grain no longer matches the doors next to it"
+      ],
+      "answer": 3,
+      "explanation": "Mismatched grain direction stands out starkly in finished rooms even when the stain colour is even."
+    },
+    {
+      "id": "q5",
+      "question": "Which item belongs under defect and waste allowance when estimating solid hardwood boards?",
+      "options": [
+        "Natural knots, end splits, sapwood streaks, and warp",
+        "The screws, glue and sandpaper used up on the job",
+        "The drying time needed between coats of varnish",
+        "The delivery charge and the supplier's cutting fee"
+      ],
+      "answer": 0,
+      "explanation": "Solid boards rarely run clear and straight end to end, so extra timber covers natural flaws safely."
+    }
+  ]
+}

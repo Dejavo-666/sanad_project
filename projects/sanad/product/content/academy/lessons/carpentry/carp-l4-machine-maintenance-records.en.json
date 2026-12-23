@@ -1,0 +1,203 @@
+{
+  "minutes": 18,
+  "recap": "In earlier lessons you studied saw blade tooth shapes, kickback barriers, physical power isolation, and workshop dust zoning and fire prevention. You also learned that worn blades, damaged cords, and missing guards are immediate stop signs.",
+  "objectiveBlocks": [0, 1],
+  "intro": "Machines rarely fail without leaving clues first: sticky guard springs, fine scorch streaks on wood, frayed outer cable jackets, cracked dust hoses, or rising motor vibration. A calm routine of visual guard checks, strict isolation before any inspection, and dated service logs catches faults before someone is hurt—while clearly separating everyday observation from repairs reserved for qualified electricians or service technicians.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Structuring routine visual checks for guards, cords, fences, hoses, and blades",
+      "body": "Build a repeatable visual inspection routine performed strictly while every machine is physically isolated—plug pulled clearly from wall power or battery pack removed. Begin with guards and safety parts: retractable hoods must move smoothly and close fully under spring tension, riving knives must stand upright and undamaged, and anti-kickback pawls must pivot freely without gummed resin.\n\nNext scan power cords, strain-relief boots, switches, and casings for cracks, flattened jackets, scorch marks, or loose plug pins. Check rip fences and mitre stops for rock-solid locking without sideways play, and inspect dust-extraction hoses and filter bags for splits, clogs, or collapsed cuffs that starve suction. Finally, view blade and cutter edges from a safe distance for dull rounded tips, missing carbide teeth, pitch build-up, or cracked plates. Never handle razor-sharp blades barehanded during authorised checks."
+    },
+    {
+      "type": "text",
+      "heading": "Isolation routines, lock-out tags, and sharpening cues",
+      "body": "Shared workshops run safely when isolation leaves zero room for guesswork. If a guard sticks, a fence fails to lock square, or a switch feels intermittent, never rely on verbal warnings alone ('do not use that saw'). Attach a bright clear out-of-service tag directly at the disconnected plug (or use a proper lock-out device following workplace rules) so nobody plugs the machine back in casually.\n\nRecognise sharpness cues early during authorised operation: burning smells, dark scorched edges, rising feed force, unusual pitch screech, and heavy splintering tell a trained operator the blade needs professional cleaning or resharpening—not harder pushing. Dull cutters heat steel, strain motors, and spike kickback risk sharply."
+    },
+    {
+      "type": "text",
+      "heading": "Maintaining service logs and referring electrical or mechanical repairs",
+      "body": "A simple dated workshop logbook turns scattered memory into dependable history. Record machine name, inspection date, visual status (pass or fault found), blade cleaning or sharpening dates, dust-filter replacements, isolation faults tagged, and the qualified service centre or technician who cleared the repair. Always store manufacturer manuals beside the logbook so parts lists and rated checks stay close at hand.\n\nNever open motor housings, bypass safety interlocks, splice damaged power cords with electrical tape, or swap bearings without proper training. Electrical faults belong to licensed electricians or approved service centres; mechanical alignment and arbor faults belong to qualified workshop technicians."
+    },
+    {
+      "type": "warning",
+      "body": "Never energise a workshop machine with a damaged power cord, sticky guard, missing riving knife, cracked blade, or erratic switch. Never wrap tape over split cable insulation or open motor enclosures yourself—tag the isolated plug out of service and refer electrical or mechanical repairs directly to qualified technicians or licensed electricians."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirm physical unplugging or battery removal before every routine visual guard and cord check.",
+        "Tag out faulty machines clearly at the disconnected plug so nobody energises them by mistake.",
+        "Log inspection dates, blade sharpenings, filter changes, and technician sign-offs cleanly.",
+        "Refer split cords, sticky switches, bearing noise, and guard failures to approved service centres."
+      ],
+      "bad": [
+        "Relying on a casual verbal note to warn others away from a saw with a sticking switch.",
+        "Patching a frayed power cable jacket with household insulating tape to finish a job.",
+        "Pushing harder through scorched cuts instead of stopping for blade cleaning or sharpening.",
+        "Opening an electric motor cover to check brushes or bypass an interlock switch at home."
+      ]
+    },
+    {
+      "type": "order",
+      "heading": "Disciplined visual machine-check and logging routine",
+      "items": [
+        "Verify physical isolation with the plug pulled clear of wall power or battery pack completely detached.",
+        "Scan blade guards, riving knife, cords, switches, fences, extraction hoses, and visible teeth for wear or damage.",
+        "Record pass status or exact fault details, date, and action required inside the machine service logbook.",
+        "Tag any faulty tool clearly out of service and assign electrical or mechanical repairs to qualified technicians."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium daylight photograph of a tidy workshop clipboard resting on a pale wooden bench holding a blank inspection grid page beside a clean unplugged cordless saw with battery detached, a yellow lock-out tag, and safety glasses.",
+            "alt": "Service clipboard, yellow tag, and safety glasses beside an unplugged saw with battery detached."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Fault detection to documented professional clearance",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "iso", "label": "Confirm power isolation", "kind": "control" },
+          { "id": "scan", "label": "Visual guard, cord & hose check", "kind": "sensor" },
+          { "id": "log", "label": "Record findings in service log", "kind": "part" },
+          { "id": "tag", "label": "Tag out & refer fault to pro", "kind": "control" },
+          { "id": "ok", "label": "Cleared for supervised use", "kind": "outlet" }
+        ],
+        "edges": [
+          { "from": "iso", "to": "scan", "kind": "signal" },
+          { "from": "scan", "to": "log", "kind": "signal" },
+          { "from": "log", "to": "tag", "label": "Fault", "kind": "signal" },
+          { "from": "log", "to": "ok", "label": "Pass", "kind": "signal" }
+        ],
+        "notes": {
+          "tag": "Tag right on the disconnected plug so nobody restarts it casually.",
+          "ok": "Only authorised technicians clear electrical or arbor faults."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Clear out-of-service tag fitted directly on an unplugged power cord",
+      "picture": {
+        "brief": "Close daylight view of a thick black power tool plug lying completely disconnected on a dry wooden workbench with a bright blank yellow plastic out-of-service lockout tag looped tightly around the plug prongs, clean tidy workshop behind.",
+        "alt": "Disconnected tool plug carrying a bright yellow out-of-service safety tag on a dry bench."
+      },
+      "caption": "Attaching a visible tag directly to the isolated plug prevents accidental startup until qualified service clears the fault."
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Lock-out / tag-out",
+          "original": "Isolation tagging",
+          "meaning": "Placing a clear warning tag or lock directly on an isolated plug or breaker so nobody energises a faulty machine."
+        },
+        {
+          "term": "Service log",
+          "original": "Machine service log",
+          "meaning": "A dated record tracking visual safety checks, blade sharpening, filter care, reported faults, and professional repairs."
+        },
+        {
+          "term": "Strain relief",
+          "original": "Cord strain-relief boot",
+          "meaning": "The flexible rubber collar where a power cord enters a tool housing, protecting inner conductors from bending damage."
+        },
+        {
+          "term": "Resin build-up",
+          "original": "Pitch / resin build-up",
+          "meaning": "Hardened sticky sap baked onto saw teeth that mimics dullness, raises friction heat, and increases scorch and binding."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Perform routine visual guard, cord, fence, hose, and blade checks strictly while machines are physically isolated.",
+    "Use clear out-of-service tags on disconnected plugs instead of verbal warnings whenever a guard, cord, or switch faults.",
+    "Treat scorched edges, rising feed effort, and harsh noise as cues for cleaning or sharpening—never push timber harder.",
+    "Keep dated service logs beside manuals and send electrical, interlock, or arbor repairs to licensed electricians or service centres."
+  ],
+  "exercise": {
+    "title": "Design a machine inspection and fault log sheet on paper",
+    "steps": [
+      "Draw a simple one-page Service Log table on paper with columns for Date, Machine, Guard & Fence, Cord & Hose, Blade Visual Status, Fault Found, and Technician Action.",
+      "Fill in two fictional rows: one normal visual pass and one fault entry (such as a cracked cord jacket) showing tag-out and referral notes.",
+      "Write two sentences explaining why a bright physical tag on the disconnected plug beats a verbal warning in a shared space.",
+      "List three signs that tell a trained operator to pause work and arrange professional blade cleaning or sharpening."
+    ],
+    "doneWhen": "You have built a practical log template with two example entries, explained plug tagging, and listed sharpening cues.",
+    "safety": [
+      "This is strictly a paper planning and documentation exercise only.",
+      "Do not handle blades, open motor covers, touch damaged cords, or energise workshop machines during this task.",
+      "Report any real faulty equipment in a shared workshop straight to the responsible supervisor or qualified technician."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a bright out-of-service tag be tied directly onto a faulty saw's disconnected plug rather than relying on a verbal warning?",
+      "options": [
+        "The tag shows that the fault has already been repaired",
+        "Someone who missed the warning could plug it in",
+        "The tag lets careful users decide whether to run it",
+        "The tag means the fault need not go in the log"
+      ],
+      "answer": 1,
+      "explanation": "Anyone entering a shared space later can miss a spoken warning; a tag on the isolated plug blocks accidental restart clearly."
+    },
+    {
+      "id": "q2",
+      "question": "What does sudden scorching along sawn edges paired with heavier feed effort signal to a trained operator?",
+      "options": [
+        "The wood is harder than usual and needs a firmer push",
+        "The board is too dry and should be dampened first",
+        "The blade is dull or resin-caked and needs servicing",
+        "The dust bag is full and is slowing the motor down"
+      ],
+      "answer": 2,
+      "explanation": "Pitch build-up or dull teeth rub instead of shearing cleanly, spiking heat, motor strain, and kickback danger."
+    },
+    {
+      "id": "q3",
+      "question": "Which action is the right response after discovering a split outer power-cord jacket exposing inner insulation?",
+      "options": [
+        "Keep it unplugged, tag it out, and refer to a technician",
+        "Wrap the split tightly in two layers of electrical tape",
+        "Keep using it, but keep the split away from damp floors",
+        "Cut out the split part and join the wires yourself"
+      ],
+      "answer": 0,
+      "explanation": "Taping damaged cords hides shock and short-circuit risks; qualified technicians must inspect and replace the cord properly."
+    },
+    {
+      "id": "q4",
+      "question": "What key purpose does a dated machine service log serve in a tidy home or shared woodworking shop?",
+      "options": [
+        "It shows which machines no longer need inspection",
+        "It lets users skip unplugging before a quick check",
+        "It proves that anyone may repair the machines",
+        "It tracks checks, sharpening, faults, and approved repairs"
+      ],
+      "answer": 3,
+      "explanation": "Written records reveal recurring issues early and confirm that qualified specialists cleared every tagged fault."
+    },
+    {
+      "id": "q5",
+      "question": "Which repair belongs strictly with a licensed electrician or approved workshop service centre?",
+      "options": [
+        "Brushing sawdust off the table of an unplugged saw",
+        "Repairing a switch that keeps cutting in and out",
+        "Writing the inspection date in the service log",
+        "Emptying the bag of an unplugged dust extractor"
+      ],
+      "answer": 1,
+      "explanation": "Internal switches, wiring, interlocks, and motors require qualified servicing to preserve shock and startup protection."
+    }
+  ]
+}

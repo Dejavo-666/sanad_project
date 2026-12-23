@@ -1,15 +1,15 @@
 # sanad: status
 
-**47 of 65 tasks approved.** Updated 2026-12-23 20:48.
+**48 of 65 tasks approved.** Updated 2026-12-23 21:40.
 
 ## Now
 
 - **28-hardening**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-23 14:14
-- **Approved and merged last** (UTC): 39-lessons-agriculture-2 (2026-12-23 20:48), 37-lessons-electrical-3-4 (2026-12-23 16:07), 35-lessons-appliances-3-4 (2026-12-23 15:16), 27-studio-plans (2026-12-23 09:19), 26-moderation (2026-12-22 11:28)
+- **Approved and merged last** (UTC): 42-lessons-carpentry-3-4 (2026-12-23 21:40), 39-lessons-agriculture-2 (2026-12-23 20:48), 37-lessons-electrical-3-4 (2026-12-23 16:07), 35-lessons-appliances-3-4 (2026-12-23 15:16), 27-studio-plans (2026-12-23 09:19)
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
-- **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them): 40-lessons-agriculture-3-4 42-lessons-carpentry-3-4 44-lessons-metalwork-3-4 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
-- **Pictures lane** (Antigravity agent, merged lessons only, 30 pictures a run, 12 in its first): 0 of 802 lesson picture slots have a picture on main; open pull request: #8 agent/pictures-20261221-1
+- **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them): 40-lessons-agriculture-3-4 44-lessons-metalwork-3-4 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
+- **Pictures lane** (Antigravity agent, merged lessons only, 30 pictures a run, 12 in its first): 0 of 843 lesson picture slots have a picture on main; open pull request: #8 agent/pictures-20261221-1
 - **GitHub loop (app tasks):** one build by the task's worker model; if its checks fail, the senior tester fixes them in one run (its earlier tests locked); then the full checks and the Opus review, which fixes what is left. Tasks with OLD-LOOP keep the old loop.
 - **Orchestrator session:** Build Sanad hardening and user guides since 2026-12-23 14:12 UTC, for 28-hardening
 
@@ -60,7 +60,7 @@
 | [39-lessons-agriculture-2](tasks/39-lessons-agriculture-2/BRIEF.md) Academy lessons: Agriculture & Farming, level 2 | **Approved** | agent (Gemini 4 Neon (Antigravity)) | 1 | - | [round 1](tasks/39-lessons-agriculture-2/round-1/REVIEW.md) | `22659de` |
 | [40-lessons-agriculture-3-4](tasks/40-lessons-agriculture-3-4/BRIEF.md) Academy lessons: Agriculture & Farming, level 3 and 4 | Not started | - | 0 | - | - |  |
 | [41-lessons-carpentry-1-2](tasks/41-lessons-carpentry-1-2/BRIEF.md) Academy lessons: Carpentry & Woodworking, level 1 and 2 | **Approved** | agent (Gemini 4 Neon (Antigravity)) | 1 | - | [round 1](tasks/41-lessons-carpentry-1-2/round-1/REVIEW.md) | `e7b8104` |
-| [42-lessons-carpentry-3-4](tasks/42-lessons-carpentry-3-4/BRIEF.md) Academy lessons: Carpentry & Woodworking, level 3 and 4 | Not started | - | 0 | - | - |  |
+| [42-lessons-carpentry-3-4](tasks/42-lessons-carpentry-3-4/BRIEF.md) Academy lessons: Carpentry & Woodworking, level 3 and 4 | **Approved** | agent (Gemini 4 Neon (Antigravity)) | 1 | - | [round 1](tasks/42-lessons-carpentry-3-4/round-1/REVIEW.md) | `201d9dc` |
 | [43-lessons-metalwork-1-2](tasks/43-lessons-metalwork-1-2/BRIEF.md) Academy lessons: Metalwork & Welding, level 1 and 2 | **Approved** | agent (Gemini 4 Neon (Antigravity)) | 1 | - | [round 1](tasks/43-lessons-metalwork-1-2/round-1/REVIEW.md) | `c659657` |
 | [44-lessons-metalwork-3-4](tasks/44-lessons-metalwork-3-4/BRIEF.md) Academy lessons: Metalwork & Welding, level 3 and 4 | Not started | - | 0 | - | - |  |
 | [45-lessons-construction-1-2](tasks/45-lessons-construction-1-2/BRIEF.md) Academy lessons: Construction & Masonry, level 1 and 2 | Not started | - | 0 | - | - |  |

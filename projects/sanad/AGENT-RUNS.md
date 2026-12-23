@@ -17,3 +17,4 @@ it changed. Each run log lists every file with what changed and why. How it work
 | 2026-12-22 | 37-lessons-electrical-3-4 | lessons | agent/37-lessons-electrical-3-4 | [2026-12-22-37-lessons-electrical-3-4-1.md](agent-runs/2026-12-22-37-lessons-electrical-3-4-1.md) | 44 |
 | 2026-12-23 | 39-lessons-agriculture-2 | lessons | agent/39-lessons-agriculture-2 | [2026-12-23-39-lessons-agriculture-2-1.md](agent-runs/2026-12-23-39-lessons-agriculture-2-1.md) | 50 |
 | 2026-12-23 | 40-lessons-agriculture-3-4 | lessons | agent/40-lessons-agriculture-3-4 | [2026-12-23-40-lessons-agriculture-3-4-1.md](agent-runs/2026-12-23-40-lessons-agriculture-3-4-1.md) | 100 |
+| 2026-12-23 | 42-lessons-carpentry-3-4 | lessons | agent/42-lessons-carpentry-3-4 | [2026-12-23-42-lessons-carpentry-3-4-1.md](agent-runs/2026-12-23-42-lessons-carpentry-3-4-1.md) | 40 |
