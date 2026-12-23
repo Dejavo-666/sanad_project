@@ -4,6 +4,8 @@ Notes, the cost log and the way the work is organised. App code is never in this
 review. A script on GitHub fills it (`scripts/updates-log.py`), newest first, times in UTC.
 
 <!-- new updates go below this line -->
+- **23 Dec 2026, 05:09** (Workflow): Stall timer: the count of skipped runs corrected. [See the change](https://github.com/Dejavo-666/sanad_project/commit/2040b54a3a321a5d8dd8e661239048ea127a4e28)
+- **23 Dec 2026, 05:09** (Notes, Workflow): While a task is under way, GitHub looks every 30 minutes. A finished build that main does not show is brought in again, and a review or fix notice nobody reacted to is sent again, the last time with the owner's name. **Why:** Task 27's review waited about six hours because both notices were lost. [See the change](https://github.com/Dejavo-666/sanad_project/commit/f39647c793d5accb3125af6f41adff003d760628)
 - **23 Dec 2026, 04:18** (Task files, Cost log): Round 1: sent for the cloud review. [See the change](https://github.com/Dejavo-666/sanad_project/commit/dcb3ea3f7a965f6ecca0b0b0dcc2a084f696a57c)
 - **23 Dec 2026, 04:16** (Workflow): Records: a clash in the generated cost pages no longer keeps a round's records from main (27's round 1 was lost this way). [See the change](https://github.com/Dejavo-666/sanad_project/commit/defa244eb4f0bbc9452204ea1a02118531b0a7ca)
 - **22 Dec 2026, 16:11** (Cost log): The Claude usage for raising the time limit to 150 minutes was added to the cost log, as an estimate. **Why:** every Claude use goes in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/799542f7a2d64e584f1ded6cf7c0f51559dc5334)
