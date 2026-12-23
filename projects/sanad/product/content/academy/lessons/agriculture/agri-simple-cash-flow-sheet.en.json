@@ -1,0 +1,244 @@
+{
+  "minutes": 15,
+  "recap": "From the simple farm notebook and cost log lesson, you know how recording planting dates, receipts, inputs, sales, and home consumption reveals whether a season actually earned a return. Cash-flow tracking turns that raw notebook into a month-by-month picture showing exactly when cash leaves and when harvest money arrives.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Many small farms finish a season profitable on paper yet run completely out of cash midway through summer. Seeds, trays, water fees, fuel, and hired labour leave your pocket months before tomatoes, olives, or grain ever sell at market. Tracking cash in and cash out month by month—and protecting a quiet cash reserve for repairs and weather delays—keeps your farm calm and solvent across the whole year.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why seasonal cash flow differs from end-of-year profit",
+      "body": "Profit compares total sales minus total costs after the whole season finishes. Cash flow tracks timing: the real cash sitting available inside your farm box or bank account week by week and month by month. On a typical vegetable or orchard farm, money pours outward heavily during early land preparation, seed buying, drip fittings, and transplanting—then months pass with ongoing irrigation bills and zero harvest sales before income suddenly clusters during harvest.\n\nIf you blend farm cash blindly with household groceries or commit every coin from a good early crop into new pipe upgrades immediately, a single late frost, pump fault, or delayed market payment leaves you unable to pay water bills or rescue the next planting. Separating upfront seasonal outlays from later harvest income across a simple twelve-month page lets you spot thin cash months long before they bite."
+    },
+    {
+      "type": "diagram",
+      "heading": "How farm cash moves across one growing season",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "start",
+            "label": "Opening cash + reserve",
+            "kind": "source"
+          },
+          {
+            "id": "prep",
+            "label": "Early outlays: seed and prep",
+            "kind": "part"
+          },
+          {
+            "id": "grow",
+            "label": "Mid-season water and repairs",
+            "kind": "part"
+          },
+          {
+            "id": "sell",
+            "label": "Harvest sales cash inflow",
+            "kind": "control"
+          },
+          {
+            "id": "end",
+            "label": "Closing balance + next reserve",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "prep",
+            "kind": "signal"
+          },
+          {
+            "from": "prep",
+            "to": "grow",
+            "kind": "signal"
+          },
+          {
+            "from": "grow",
+            "to": "sell",
+            "kind": "signal"
+          },
+          {
+            "from": "sell",
+            "to": "end",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "prep": "Highest cash outflow happens before crops earn a cent.",
+          "grow": "Keep reserve untouched for sudden valves, water, or storms.",
+          "end": "Subtract household drawings to see true farm cash left."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Simple paper ledger organising receipts and monthly columns",
+      "picture": {
+        "brief": "Overhead daylight desk photo of a tidy open lined farm account book beside a pencil, simple basic pocket calculator, neat rubber-banded stack of paper supplier receipts, and dry wooden farm table surface, no readable writing.",
+        "alt": "Open lined farm ledger, calculator, pencil, and bundled paper receipts."
+      },
+      "caption": "Keeping farm receipts filed cleanly by month turns seasonal guesswork into calm clear planning before each planting."
+    },
+    {
+      "type": "text",
+      "heading": "Building a simple reserve for water fees, repairs, and weather",
+      "body": "Farming rarely runs exactly as sketched in winter. A storm tears low-tunnel film, a drip manifold splits, summer heat spikes water pumping fees, or hail delays harvest by several weeks. Setting aside a dedicated cash reserve—kept clearly apart from household spending and optional farm upgrades—absorbs sudden essentials without forcing emergency borrowing or leaving crops unwatered.\n\nUse three plain rows in your monthly cash-flow sheet: Cash In (market sales, direct buyers, and any other farm income—always keeping unpaid promises or credit separate until cash actually arrives!), Cash Out (split between upfront seasonal inputs, recurring utilities/water/labour, and unexpected repairs), and Closing Cash (opening cash plus cash in minus cash out). Record household food taken from the plot in a separate note so you value your work fairly without counting unsold vegetables as spendable cash."
+    },
+    {
+      "type": "order",
+      "heading": "Setting up a twelve-month farm cash-flow sheet",
+      "items": [
+        "Open one clean ruled notebook page (or basic spreadsheet) with twelve monthly columns and keep a dedicated folder solely for farm receipts.",
+        "Write the starting cash balance actually available to the farm—setting aside your emergency reserve line clearly on its own row.",
+        "List expected upfront outlays (seeds, seedlings, compost, mulch, fittings) in the exact months you pay for them, plus recurring water, electricity, and labour rows.",
+        "Enter harvest cash inflows strictly in the months money lands in hand (keeping unpaid buyer credit in a separate 'owed to farm' note).",
+        "At each month's end, tally closing cash, compare against your plan, and keep thin months funded early before buying non-essential extras."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close indoor photo of a tidy plain unmarked cloth folder holding neatly clipped blank paper sheets sorted behind a wooden divider tray beside a closed hardcover farm notebook on a bright dry desk.",
+            "alt": "Organised receipt folder sitting beside a hardcover farm notebook."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Medium photo of two calm adult hands reviewing rows in an open ruled farm cash notebook with a pencil on a tidy sunny farmhouse kitchen table beside a ceramic mug, no legible words or figures.",
+            "alt": "Adult reviewing monthly farm expense rows carefully in a notebook."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never count unpaid buyer promises, unsold crops still sitting in the field, or farm produce eaten at home as spendable cash—you cannot pay a water bill or buy urgent pump repairs with money that has not arrived. Seek advice from a qualified farm accountant or local cooperative advisor before taking seasonal loans or signing long supplier credit terms."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Separating farm money from household groceries and logging cash only when paid or received.",
+        "Placing upfront seed and bed outlays in the early months they actually occur across the year.",
+        "Protecting a quiet cash reserve for water bills, sudden pipe splits, and weather delays."
+      ],
+      "bad": [
+        "Counting promised future buyer payments as cash already sitting in hand for urgent repairs.",
+        "Spending an entire good harvest payout on optional extras with zero reserve left for thin months.",
+        "Blending farm receipts, personal shopping, and unsold home vegetables inside one loose pocket."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Cash flow",
+          "original": "Seasonal cash flow",
+          "meaning": "The month-by-month timing of real money coming in and going out of the farm account."
+        },
+        {
+          "term": "Upfront outlay",
+          "original": "Pre-harvest / Upfront cost",
+          "meaning": "Early spending on seeds, trays, compost, mulch, and labour paid long before any crop sells."
+        },
+        {
+          "term": "Cash reserve",
+          "original": "Emergency operating reserve",
+          "meaning": "Money set aside specifically to cover water fees, unexpected repairs, or weather-delayed income."
+        },
+        {
+          "term": "Closing balance",
+          "original": "Net closing cash",
+          "meaning": "Opening cash plus actual cash received minus actual cash paid out at the end of a month."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Profit checks the whole season's total; cash flow tracks whether real money exists each individual month.",
+    "Early input outlays happen months before harvest sales—plan monthly columns so thin gaps never surprise you.",
+    "Keep a separate emergency reserve for water fees, broken fittings, and weather delays before optional upgrades.",
+    "Log buyer credit separately until paid, and separate farm money cleanly from household spending."
+  ],
+  "exercise": {
+    "title": "Build a blank six-month cash-flow map",
+    "steps": [
+      "Draw six simple monthly columns across a clean sheet of paper (for one crop cycle from soil prep through harvest).",
+      "Add four row headings: Opening Cash (plus separate reserve), Cash Out - Upfront Inputs, Cash Out - Ongoing Water/Repairs, and Cash In - Actual Sales. Leave a note line below for unpaid buyer credit.",
+      "Place simple checkmarks or labels (no need to invent real money amounts) showing which months carry heavy outflows versus which months bring harvest inflows.",
+      "Write one sentence stating what protects the farm if a late storm delays harvest sales into the following month."
+    ],
+    "doneWhen": "You have built a reusable monthly cash-flow layout clearly separating upfront outlays, late harvest sales, unpaid credit, and your reserve.",
+    "safety": [
+      "Never store loose farm cash or sensitive financial records openly beside shared worker sheds or gates.",
+      "Verify written receipts carefully with suppliers before leaving depots so disputed bills never drain reserves.",
+      "Consult a qualified accountant or agricultural extension advisor before borrowing money for seasonal cash gaps."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "How can a small vegetable farm finish the year profitable on paper yet still run out of cash midway through summer?",
+      "options": [
+        "Because end-of-year profit leaves out seed costs",
+        "Because upfront costs leave before sales arrive",
+        "Because farm cash flow never counts water bills",
+        "Because unsold crops count directly as bank cash"
+      ],
+      "answer": 1,
+      "explanation": "Profit sums the whole year, whereas cash flow tracks timing—early seed, prep, and water spending hits long before harvest income arrives."
+    },
+    {
+      "id": "q2",
+      "question": "A buyer promises verbally to pay next month for tomatoes delivered today. How should you record that amount on this month's cash-flow sheet?",
+      "options": [
+        "Record it today as cash ready for water bills",
+        "Enter half now and half when the buyer visits",
+        "Track it under owed credit until money arrives",
+        "Subtract it from next month seed expenses now"
+      ],
+      "answer": 2,
+      "explanation": "Cash-flow sheets track real spendable cash only; keeping credit separate prevents spending money that has not arrived."
+    },
+    {
+      "id": "q3",
+      "question": "Why should a farm keep a dedicated cash reserve strictly separate from optional equipment upgrades?",
+      "options": [
+        "To cover urgent water fees, repairs, or delays",
+        "To help pay for family groceries in good months",
+        "To buy new tools whenever a supplier has a sale",
+        "To make the end-of-year profit figure look larger"
+      ],
+      "answer": 0,
+      "explanation": "An untouched operating reserve bridges unexpected breakdowns, higher summer water costs, or late harvest weather smoothly."
+    },
+    {
+      "id": "q4",
+      "question": "How should vegetables taken home for family meals be treated in your farm financial records?",
+      "options": [
+        "Left out, since home meals have no farm value",
+        "Counted directly as bank cash inside sales rows",
+        "Subtracted from buyer payouts as field spoilage",
+        "Logged in a separate home-use note, not as cash"
+      ],
+      "answer": 3,
+      "explanation": "Recording home use shows true farm value fairly without inflating the real cash available to pay bills."
+    },
+    {
+      "id": "q5",
+      "question": "Which simple formula gives your monthly closing cash balance at the end of any month?",
+      "options": [
+        "Total annual sales minus early seed outlays only",
+        "Opening cash plus cash in minus actual cash out",
+        "Opening cash plus unpaid promises minus cash out",
+        "Cash in this month minus the value of home meals"
+      ],
+      "answer": 1,
+      "explanation": "Closing cash tracks reality: what you started with, plus real cash arriving, minus real cash leaving during that month."
+    }
+  ]
+}

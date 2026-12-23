@@ -1,0 +1,264 @@
+{
+  "minutes": 15,
+  "recap": "From the filter flushing lesson, you know how to isolate water, depressurise the housing, rinse screen sleeves or disc stacks gently, and flush manifold and lateral ends until clear. Keeping sediment out is the foundation that lets every emitter type below keep working smoothly.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "Not all drip emitters suit every field. Thin inline drip tape shines on straight seasonal vegetable rows, punch-in button drippers match spaced orchard trees, and pressure-compensating emitters keep hillsides and long runs balanced. Knowing the difference—and swapping split connectors, grommets, and popped end plugs cleanly—keeps small field repairs quick, neat, and leak-free.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Three common emitter types and where each works best",
+      "body": "Inline drip tape (thin flat ribbon tubing that puffs round under gentle water flow) carries flat moulded emitters evenly spaced inside the seam. It is inexpensive, easy to unroll across straight seasonal vegetable beds beneath mulch, and quick to replace after one or a few seasons. Thick-walled inline drip tube looks similar but lasts far longer on perennial beds and windy exposed rows.\n\nButton drippers (small round online emitters) are punched directly into solid black polyethylene tubing beside irregular crops, potted plants, or growing orchard trees—letting you add extra drippers outward as a young tree's canopy widens. On sloping ground or very long rows where plain emitters output far more at the low end than uphill, choose pressure-compensating (PC) emitters. A flexible internal silicone diaphragm inside a PC emitter adjusts smoothly to pressure differences so uphill and downhill plants receive matched flow. Check the supplier's specification sheet for the flow rating, filtration grade, and pressure band required for each model."
+    },
+    {
+      "type": "diagram",
+      "heading": "Matching emitter styles to field layouts",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "layout",
+            "label": "Check row layout and slope",
+            "kind": "source"
+          },
+          {
+            "id": "tape",
+            "label": "Flat level vegetable rows",
+            "kind": "part"
+          },
+          {
+            "id": "button",
+            "label": "Trees or uneven pot spacing",
+            "kind": "part"
+          },
+          {
+            "id": "pc",
+            "label": "Slopes or very long runs",
+            "kind": "part"
+          },
+          {
+            "id": "out1",
+            "label": "Inline drip tape or tube",
+            "kind": "outlet"
+          },
+          {
+            "id": "out2",
+            "label": "Punch-in button drippers",
+            "kind": "outlet"
+          },
+          {
+            "id": "out3",
+            "label": "Pressure-compensating units",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "layout",
+            "to": "tape",
+            "kind": "water"
+          },
+          {
+            "from": "layout",
+            "to": "button",
+            "kind": "water"
+          },
+          {
+            "from": "layout",
+            "to": "pc",
+            "kind": "water"
+          },
+          {
+            "from": "tape",
+            "to": "out1",
+            "kind": "water"
+          },
+          {
+            "from": "button",
+            "to": "out2",
+            "kind": "water"
+          },
+          {
+            "from": "pc",
+            "to": "out3",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "out1": "Uniform row spacing beneath mulch or shallow beds.",
+          "out2": "Add emitters outward as orchard canopies expand.",
+          "out3": "Balances uphill and downhill delivery across elevation."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Comparing button drippers, solid tubing, and inline drip line",
+      "picture": {
+        "brief": "Close tabletop photo on a clean wooden farm bench displaying a short coil of thin flat black drip tape, a section of thicker round drip tube, and two colour-coded round button drippers side by side in bright natural light.",
+        "alt": "Inline drip tape, round drip tubing, and button drippers shown side by side."
+      },
+      "caption": "Choosing the right outlet style up front prevents constant patching across slopes, pots, and seasonal beds."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting damaged fittings, split couplers, and worn grommets",
+      "body": "Most field leaks happen at connections rather than along intact pipe. Sunlight slowly turns cheap thin tees and elbows brittle, tractor tyres or hoe blades slice tubing near row ends, and rubber manifold grommets harden and weep around take-off barbs. A popped end plug sends a geyser through the row and starves upstream plants immediately.\n\nKeep a small clean repair pouch with matching diameter spare couplers, barbed elbows, rubber grommets, goof plugs (tiny solid plugs that seal misplaced punch holes), sharp bypass tubing cutters, and extra end clamps. Never force a mismatched coupler into stretched tubing or wrap leaking fittings with household tape and string—under water flow, improvised tape blows apart quickly and leaves silt inside the repaired line."
+    },
+    {
+      "type": "order",
+      "heading": "Replacing a split connector or leaking grommet cleanly",
+      "items": [
+        "Shut off the zone valve completely and open the nearest row end briefly so pressure drops and dirty water drains away from the damaged spot.",
+        "Cut the damaged tube cleanly square using proper tubing cutters (never a ragged pocket knife), removing any cracked sun-bleached stub back to flexible healthy plastic.",
+        "Rinse loose soil off both open tube ends so grit does not fall inside while joining the new fitting; warm stiff cold tubing gently with your hands or a cup of warm water rather than open flame.",
+        "Push the matching barbed coupler or new grommet straight home until seated squarely, and fit a tight figure-eight clamp or removable cap at any popped end.",
+        "Flush the lateral end briefly with clean water before closing it, then watch the repaired joint under normal flow to verify zero drips."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor view of an adult wearing clear safety glasses and sturdy work gloves using clean hand-held plastic tubing cutters to make a square cut on a split section of black polyethylene drip lateral over dry soil, small repair tray nearby.",
+            "alt": "Cutting out a split section of black drip tubing cleanly square."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of two gloved hands pressing a clean black barbed coupler straight into the end of a freshly cut flexible drip lateral on a dry gravel border beside a small pile of spare fittings.",
+            "alt": "Pushing a matching barbed coupler squarely into a clean drip line."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never use an open flame, lighter, or gas torch to soften cold polyethylene drip tubing in dry fields or near straw mulch—you risk scorched fingers, brittle melted joints, and fast-moving crop fires. Also shut off water first before pulling fittings apart so sudden hose whip or flying grit cannot strike your eyes. Wear simple eye protection and sturdy work gloves when cutting tubing or pulling fittings apart."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using pressure-compensating emitters on sloping fields and keeping matching spare fittings in a clean repair pouch.",
+        "Making square cuts on clean pipe, softening stiff tubing with warm water only, and flushing after repair.",
+        "Sealing unwanted old button-dripper punch holes cleanly with sized goof plugs."
+      ],
+      "bad": [
+        "Installing flat thin tape without filtration or stretching non-compensating lines down steep slopes.",
+        "Wrapping cracked couplers with adhesive tape, wire, or string instead of swapping the damaged fitting.",
+        "Heating cold black tubing with a cigarette lighter right next to dry summer weeds or straw mulch."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Inline drip tape",
+          "original": "Inline drip tape",
+          "meaning": "Thin flat tubing with internal emitters moulded at regular intervals, suited to level seasonal vegetable rows."
+        },
+        {
+          "term": "Pressure-compensating emitter",
+          "original": "Pressure-compensating (PC) emitter",
+          "meaning": "An emitter with an internal flexible diaphragm that evens out flow along slopes and long irrigation runs."
+        },
+        {
+          "term": "Grommet",
+          "original": "Take-off rubber grommet",
+          "meaning": "The soft seal pressed into a rigid manifold hole so a branch valve or lateral barb connects without weeping."
+        },
+        {
+          "term": "Goof plug",
+          "original": "Goof plug",
+          "meaning": "A tiny solid stopper pushed into a spare or misplaced hole punched in solid drip tubing."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Match inline drip tape to level seasonal rows, button drippers to spaced trees or pots, and PC emitters to slopes or long runs.",
+    "Always match spare couplers, grommets, and goof plugs to your exact tubing size—never patch cracks with household tape.",
+    "Close the valve, make square clean cuts, rinse dirt out, and warm stiff tubing gently without open flames.",
+    "Flush the repaired lateral end briefly before closing it and inspect the new joint under normal flow."
+  ],
+  "exercise": {
+    "title": "Build a field drip-repair checklist and part match",
+    "steps": [
+      "Inspect a working drip line (or sketch three zones: a flat vegetable bed, a sloped orchard row, and a balcony pot group) and note which emitter type suits each zone best.",
+      "List the exact spare parts you would keep in one small dry repair pouch: tubing cutters, matching couplers, tees, rubber grommets, goof plugs, and end clamps.",
+      "If practising on a spare scrap of tubing off the line, make a square cut with tubing cutters and press a matching barbed coupler firmly home until seated squarely.",
+      "Write down the five-step clean repair sequence ending with flushing dirt out the tail end and checking the joint dry under flow."
+    ],
+    "doneWhen": "You have matched each plot type to its right emitter style and prepared a practical repair-pouch inventory with safe joining steps.",
+    "safety": [
+      "Shut off water and relieve line pressure completely before cutting tubing or pulling off any fitting.",
+      "Wear eye protection and work gloves, cut away from your other hand, and lock the tubing cutter shut when you are not using it.",
+      "Never heat stiff tubing with open flames near dry straw, grass, or wooden sheds—use hand warmth or warm water."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which emitter choice best balances water delivery on a sloped orchard row where uphill and downhill ends sit at different heights?",
+      "options": [
+        "Thin flat inline drip tape unrolled along the slope",
+        "Pressure-compensating emitters with inner diaphragms",
+        "Standard button drippers spaced closer at the bottom",
+        "Larger-diameter laterals without pressure regulation"
+      ],
+      "answer": 1,
+      "explanation": "Pressure-compensating emitters smooth out elevation-driven pressure shifts so plants at top and bottom receive even water."
+    },
+    {
+      "id": "q2",
+      "question": "You want to stop water leaking cleanly from an old misplaced hole punched into solid black polyethylene lateral tubing. Which part fits?",
+      "options": [
+        "A matched solid goof plug pressed squarely inside",
+        "Several turns of waterproof tape wrapped outside",
+        "A spare rubber manifold grommet slid over the spot",
+        "Thread-seal tape pushed lightly inside the opening"
+      ],
+      "answer": 0,
+      "explanation": "Goof plugs are moulded specifically to seal unused punch holes reliably without tearing or blowing out under flow."
+    },
+    {
+      "id": "q3",
+      "question": "A rigid cold drip lateral refuses to slide over a matching barbed repair coupler on a chilly morning. What is the safest way to help it seat?",
+      "options": [
+        "Heat the rim lightly with a small lighter flame",
+        "Notch two tiny slits down the cut rim to widen it",
+        "Warm the cut end in warm water or gloved hands",
+        "Force the coupler in with a rubber mallet quickly"
+      ],
+      "answer": 2,
+      "explanation": "Warm water softens polyethylene gently without scorching, melting, or starting field fires near straw mulch."
+    },
+    {
+      "id": "q4",
+      "question": "After replacing a cracked barbed coupler midway down a drip row, which quick finishing step protects downstream emitters?",
+      "options": [
+        "Leave the cap shut so pressure tests the joint first",
+        "Run the zone higher overnight to seat the new barb",
+        "Open the main valve wide to push grit past the joint",
+        "Flush the opened row end until water runs clear"
+      ],
+      "answer": 3,
+      "explanation": "Flushing after a repair carries away any soil crumbs or plastic shavings knocked inside during cutting and joining."
+    },
+    {
+      "id": "q5",
+      "question": "Why are punch-in button drippers especially practical around newly planted young fruit trees?",
+      "options": [
+        "Because they run safely on unfiltered open pond water",
+        "Because extra emitters fit outward as canopies widen",
+        "Because they cost less along dense short lettuce rows",
+        "Because they never need pressure regulation uphill"
+      ],
+      "answer": 1,
+      "explanation": "Button drippers allow flexible placement and easy expansion as growing trees develop wider root zones."
+    }
+  ]
+}

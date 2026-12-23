@@ -1,0 +1,240 @@
+{
+  "minutes": 15,
+  "recap": "From the backyard poultry coop basics lesson, you know how dry shelter, high draft-free airflow, predator-proof mesh, and clean drinkers protect adult flocks alongside hand-washing after every visit. Newly hatched chicks need those same protections plus steady gentle warmth and clean shallow water setups during their earliest weeks.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Very young chicks cannot regulate their own body heat yet—a chilly draft can pile them fatally into corners, while an unsafe hot bulb perched over dry wood shavings can spark a barn fire in seconds. Watching how chicks spread across the brooding ring tells you far more than guessing, provided your certified heat source, dry bedding, and safe waterers are prepared cleanly ahead of arrival.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading chick behaviour to judge warmth and drafts",
+      "body": "Chick posture is an honest living thermometer inside every brooder ring. When the brooder feels comfortable and draft-free, chicks spread out evenly across the dry litter, peck curiously at feed, drink calmly, peep softly, and sleep stretched comfortably on their sides. Always watch a calm ring quietly for a minute before moving feeders or raising the heater.\n\nThree unmistakable patterns warn of trouble right away. First, chicks huddled tightly directly under the heat source with loud distressed peeping feel too cold (or risk piling up and smothering chicks underneath). Second, chicks jammed far out against the outer ring wall panting with open beaks and drooping wings feel too hot—meaning they need the heat source raised per manufacturer instructions or cooler escape room inside the ring. Third, chicks crowded tightly onto only one side of the circle signal a cold floor-level draft sneaking through a gap along the opposite wall."
+    },
+    {
+      "type": "diagram",
+      "heading": "Reading four chick spreading patterns inside a brooding ring",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "even",
+            "label": "Even spread + soft peeps",
+            "kind": "outlet"
+          },
+          {
+            "id": "cold",
+            "label": "Tight pile under heater",
+            "kind": "sensor"
+          },
+          {
+            "id": "hot",
+            "label": "Pushed wide to outer wall",
+            "kind": "sensor"
+          },
+          {
+            "id": "draft",
+            "label": "Huddled off one side",
+            "kind": "sensor"
+          },
+          {
+            "id": "act",
+            "label": "Adjust height or seal draft",
+            "kind": "control"
+          }
+        ],
+        "edges": [
+          {
+            "from": "cold",
+            "to": "act",
+            "kind": "signal"
+          },
+          {
+            "from": "hot",
+            "to": "act",
+            "kind": "signal"
+          },
+          {
+            "from": "draft",
+            "to": "act",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "even": "Comfortable warmth; chicks eat, drink, and rest calmly.",
+          "cold": "Too cold; check heater function and ring insulation.",
+          "hot": "Too hot; widen cool zone or raise certified heater.",
+          "draft": "Check low wall seams, door gaps, or windy cracks."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Young chicks resting comfortably across clean dry brooding litter",
+      "picture": {
+        "brief": "Medium high-angle interior photo of a clean round cardboard brooder ring inside a dry farm shed, healthy yellow chicks evenly dispersed around small shallow plastic chick feeders and drinkers on clean pine wood shavings beneath a guarded suspended brooder plate.",
+        "alt": "Young chicks spread comfortably across dry wood shavings around feeders."
+      },
+      "caption": "An even spread of calm feeding and resting chicks around the warmth zone confirms gentle heat and zero floor-level drafts."
+    },
+    {
+      "type": "text",
+      "heading": "Safe certified brooding heat, dry litter, and chick waterers",
+      "body": "Poultry house fires start overwhelmingly from improvised heat lamps hung by electrical cords, unguarded bulbs touching dry dust, or overloaded extension leads. Prefer certified radiant brooder heat plates with adjustable legs and cool tops wherever available—they mimic a mother hen gently, cut fire risk sharply, and avoid bright glare overnight. If a farm uses a certified ceramic or infrared brooder lamp, mount it strictly inside a porcelain-socket metal reflector with a protective wire guard, hung by dual sturdy steel chains (never by the power cord!) well above dry bedding per the manufacturer's clearance label.\n\nUse clean dry absorbent litter (coarse dust-reduced wood shavings—never slick flat newspaper alone, which causes leg splay). Place shallow chick waterers on low level pads outside the hottest spot so water stays cool and clean without soaking litter or letting tiny chicks drown. Pre-warm the brooding ring calmly before chicks arrive so litter feels dry and welcoming from the very first hour."
+    },
+    {
+      "type": "order",
+      "heading": "Setting up a safe brooding ring before chicks arrive",
+      "items": [
+        "Clean, disinfect, and thoroughly dry the draft-free shed floor, keeping sockets dry and checking wiring with a licensed electrician before plugging anything in.",
+        "Set a smooth curved draft guard ring (free of sharp corners where chicks could pile) over deep dry absorbent wood shavings.",
+        "Mount certified radiant brooder heat plates—or chain-supported guarded brooder lamps—strictly to manufacturer height clearances, keeping cords and dry dust clear of hot guards.",
+        "Arrange clean shallow chick waterers and starter trays in the comfortable mid-zone away from direct heat, never directly underneath hot bulbs.",
+        "Watch chick spreading behaviour closely during the first hours and log adjustments, litter dryness, and water refills—keeping the farm vet handy for any weak or sick flock signs."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close interior photo of a sturdy certified metal heat-lamp hood fitted with an intact wire safety guard suspended securely from an overhead beam using two linked metal chains above dry wood shavings, cord looped safely aside.",
+            "alt": "Guarded brooder lamp mounted by dual steel chains safely clear of litter."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a clean shallow red-and-white plastic chick waterer resting flat on a dry solid board beside a clean starter feed trough over crisp dry pine shavings, clear water visible inside.",
+            "alt": "Shallow chick waterer set level on a dry pad away from direct heat."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Improvised hanging bulbs, frayed extension cords, dry cobwebs, and dusty litter heaped against hot guards cause devastating poultry shed fires and fatal electrocution. Never hang any heat lamp by its electrical cord, never clamp it solely with plastic spring clips, and always leave fixed shed sockets and circuit protection to a licensed electrician."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Using certified radiant brooder plates or dual-chained guarded lamps mounted strictly per manufacturer clearances.",
+        "Reading chick spreading patterns calmly and keeping a curved ring free of sharp crowding corners.",
+        "Maintaining clean dry shavings, shallow safe waterers, and clean hand-washing after every flock check."
+      ],
+      "bad": [
+        "Suspending bare hot heat bulbs by their electrical cords or spring clamps over dusty dry straw.",
+        "Lining chick floors with slick glossy newspaper that spreads weak legs and holds wet droppings.",
+        "Ignoring chicks packed loudly onto one side of the ring while cold wind slips through a low door crack."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Brooder ring",
+          "original": "Brooding draft guard",
+          "meaning": "A smooth circular barrier keeping young chicks close to warmth, feed, and water without piling in sharp corners."
+        },
+        {
+          "term": "Radiant brooder plate",
+          "original": "Contact / Radiant heat plate",
+          "meaning": "An enclosed low-glare certified heating panel chicks slip beneath safely, lowering fire risk compared with hot bulbs."
+        },
+        {
+          "term": "Draft",
+          "original": "Floor-level draft",
+          "meaning": "A cold concentrated air stream creeping across litter height that chills tiny chicks even inside a warm shed."
+        },
+        {
+          "term": "Splayed legs",
+          "original": "Straddle / Splayed legs",
+          "meaning": "A crippling leg injury triggered when baby chicks slip across slick smooth flooring instead of grippy dry litter."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Watch chick posture: even spread means comfortable, piled under heater means cold, pressed to outer wall means hot, crowded off one side means draft.",
+    "Certified radiant heat plates lower fire risk; if using lamps, guard bulbs and suspend strictly by dual steel chains—never by power cords.",
+    "Keep deep dry coarse wood shavings for grip and shallow clean waterers set clear of direct heat.",
+    "Keep shed wiring, sockets, and dust clear of hot guards, and contact a licensed electrician or vet whenever faults or illness appear."
+  ],
+  "exercise": {
+    "title": "Design a safe brooding-ring plan on paper",
+    "steps": [
+      "Draw a top-down circle showing a curved draft-free brooding ring with a safe certified heater positioned off-centre so chicks always have both a warm zone and a cooler escape zone.",
+      "Mark shallow chick waterers and starter feeders in the mid-zone clear of direct heat, and draw a clean dry board beneath each waterer.",
+      "Sketch beside the circle how the four chick patterns look (comfortable, too cold, too hot, floor draft) and write the exact calm adjustment for each.",
+      "List three electrical and fire-safety checks verified before turning any brooder equipment on (dual chains or heat plate legs, dust-free guard clearance, electrician-checked protected socket)."
+    ],
+    "doneWhen": "You have produced a labelled safe brooding layout, behaviour chart, and fire-safety checklist without wiring electrical equipment yourself.",
+    "safety": [
+      "Never wire, splice, or modify poultry shed sockets, lamps, or extension cords—call a licensed electrician.",
+      "Keep dry straw, wood dust, and cobwebs thoroughly clear of hot brooder guards and electrical switches.",
+      "Wash hands carefully with soap and water after tending chicks or touching poultry bedding."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You glance inside a round brooder ring and notice every chick crowded tightly onto the eastern half while the western half sits empty. What does this reveal?",
+      "options": [
+        "Normal resting behaviour during calm early evenings",
+        "Starter feed tray running low on the western side",
+        "Excess brightness shining down from overhead lamps",
+        "A cold floor draft entering from the western edge"
+      ],
+      "answer": 3,
+      "explanation": "Chicks retreat together away from a cold breeze hitting one side; sealing low wall or door gaps fixes the draft cleanly."
+    },
+    {
+      "id": "q2",
+      "question": "Which mounting method keeps a certified infrared brooding lamp safest against causing a shed fire?",
+      "options": [
+        "Metal hood with wire guard hung on dual chains",
+        "Insulated lamp cord tied tightly over a dry beam",
+        "Strong plastic spring clamp clipped to the ring",
+        "Open bulb lowered gently close to wood shavings"
+      ],
+      "answer": 0,
+      "explanation": "Dual metal chains carry weight securely without straining electrical cords, and metal guards stop hot bulbs touching litter."
+    },
+    {
+      "id": "q3",
+      "question": "Why are young chicks crowded tightly far out against the outer ring wall panting with open beaks?",
+      "options": [
+        "The ring is too cold and needs the heater lowered",
+        "The ring is too hot: raise the heater or add cool space",
+        "Shallow feeders sit empty behind the water pad",
+        "Wood shavings feel too coarse beneath young feet"
+      ],
+      "answer": 1,
+      "explanation": "Panting with drooping wings far from the heater shows overheating; adjust certified heater height or enlarge the cool ring area."
+    },
+    {
+      "id": "q4",
+      "question": "Why should smooth glossy newspaper never serve as the sole flooring beneath newly hatched chicks?",
+      "options": [
+        "Because paper makes the ring too warm for chicks",
+        "Because printing ink poisons chicks within hours",
+        "Because slick paper risks painful splayed chick legs",
+        "Because paper carries mites into the brooder ring"
+      ],
+      "answer": 2,
+      "explanation": "Slippery floors cause baby chicks' legs to spread apart awkwardly; dry absorbent shavings give steady traction and insulation."
+    },
+    {
+      "id": "q5",
+      "question": "Where should clean shallow chick waterers rest inside a brooding ring?",
+      "options": [
+        "Directly below the lamp so water stays nicely warm",
+        "Against the ring wall, where spills can drain away",
+        "On deep litter, so any spilled water is soaked up",
+        "On a dry level pad mid-zone away from direct heat"
+      ],
+      "answer": 3,
+      "explanation": "Mid-zone placement keeps water cool, clean, and reachable without overheating drinkers or soaking litter under hot lamps."
+    }
+  ]
+}

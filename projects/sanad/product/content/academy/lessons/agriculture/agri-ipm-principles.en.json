@@ -1,0 +1,218 @@
+{
+  "minutes": 16,
+  "recap": "From the weekly crop scouting lesson, you know how to inspect leaf undersides, new shoots, and stem bases along a calm zigzag route and tell apart insects, fungal rings, nutrient cues, and sunscald. Integrated pest management starts directly with those observations before anyone thinks about a spray bottle.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "Reaching straight for a pesticide at the first chewed leaf wastes money, harms bees and helpful predators, and builds pest resistance season after season. Integrated pest management (IPM) arranges crop protection like a pyramid—starting with healthy soil, rotation, clean sanitation, and physical barriers, then welcoming natural enemies, and treating regulated plant-protection products only as a carefully guided last resort.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "First lines of defence: prevention, sanitation, and physical barriers",
+      "body": "The strongest pest control happens before pests ever arrive. Crop rotation shifts plant families between beds each season so soil-borne diseases and overwintering pests emerge to find food they cannot eat. Choosing disease-resistant varieties listed on seed packets, spacing plants for dry airflow, and watering roots via drip instead of wetting leaves late at night starve many fungal outbreaks without touching a single bottle.\n\nSanitation and physical barriers block entry directly. Clearing fallen rotted fruit, pulling dead crop stems promptly after harvest, and removing nearby weed hosts destroy breeding shelters between seasons. On high-value vegetables and nurseries, fine insect netting across greenhouse vents and low tunnels and closed double entry doors stop whiteflies, aphids, and moths physically before populations take hold, while yellow sticky cards help you monitor whether pests are present."
+    },
+    {
+      "type": "diagram",
+      "heading": "The integrated pest management decision pyramid",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "last",
+            "label": "Last resort: guided labelled care",
+            "thickness": "thin"
+          },
+          {
+            "id": "bio",
+            "label": "Biological: predators and allies",
+            "thickness": "medium"
+          },
+          {
+            "id": "mech",
+            "label": "Physical: nets, traps, hand removal",
+            "thickness": "medium"
+          },
+          {
+            "id": "cult",
+            "label": "Prevention: rotation and sanitation",
+            "thickness": "thick"
+          }
+        ],
+        "notes": {
+          "cult": "Build healthy plants and remove overwintering pest shelter.",
+          "mech": "Exclude flying pests with screens and monitor early counts.",
+          "bio": "Protect ladybirds, lacewings, spiders, and pollinating bees.",
+          "last": "Only after scouting confirms risk; follow label and licence rules."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Insect netting protecting a vegetable entry from flying pests",
+      "picture": {
+        "brief": "Medium outdoor photo of a small vegetable tunnel entrance fitted cleanly with tight fine white insect mesh screen over an open frame, healthy green cucumber rows visible softly beyond the mesh, neat weed-free gravel border outside.",
+        "alt": "Fine white insect netting screening a greenhouse doorway to block pests."
+      },
+      "caption": "Physical exclusion screens and tidy weed-free borders dramatically reduce flying pest pressure without harming beneficial insects."
+    },
+    {
+      "type": "order",
+      "heading": "Following IPM steps in order after noticing a pest",
+      "items": [
+        "Identify what you actually see through scouting notes and clear photos—confirm whether it is a harmful pest, a harmless visitor, or a natural predator.",
+        "Assess whether numbers truly threaten crop yield or whether healthy plants and beneficial insects can keep the colony small on their own.",
+        "Apply cultural and physical steps first: clear infested leaves cleanly into a sealed bag, improve airflow, repair torn insect screens, or wash sturdy leaves gently with plain water.",
+        "Protect natural enemies such as ladybirds, hoverflies, and bees by avoiding broad harsh sprays and leaving small flowering border strips nearby.",
+        "If severe damage continues despite prevention, seek confirmation and written guidance from a qualified agronomist or licensed applicator before any regulated treatment is considered."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor view of an adult wearing clean gardening gloves placing a few damaged spotted lower tomato leaves gently into an open clear plastic disposal bag beside a tidy vegetable bed, dry ground beneath.",
+            "alt": "Gloved hands bagging damaged lower leaves for clean removal."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close sunlit macro photo of a bright red ladybird beetle walking calmly along a healthy green garden bean leaf near a border of tiny flowering herbs, crisp natural background.",
+            "alt": "Beneficial ladybird beetle patrolling a green crop leaf."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Labels, protective gear, and professional limits for treatments",
+      "body": "When scouting and prevention are not enough and a serious outbreak threatens the crop, regulated plant-protection products (pesticides, insecticides, fungicides, or herbicides) must strictly follow legal rules and product labels. The label printed on the original container is a legal safety guide: it specifies the exact crop and pest permitted, personal protective equipment required, restricted re-entry interval before workers may return, and pre-harvest interval before food may be picked.\n\nNever borrow an unlabelled bottle, copy an online spray mixture, combine products casually, or apply broad chemicals during bright flowering hours when bees forage actively. Mixing, diluting, spraying, and container disposal carry poisoning, drift, and groundwater risks that belong solely to trained, licensed operators wearing full label-mandated gear. Beginners should focus on monitoring, prevention, keeping locked storage undisturbed, and calling local agricultural extension staff when outbreaks cross safe control limits."
+    },
+    {
+      "type": "warning",
+      "body": "Pesticides can cause severe poisoning through skin, eyes, lungs, or swallowed residue, and improper runoff contaminates wells and livestock water. Never handle, open, mix, dilute, or apply regulated chemicals without proper training, licensing, and label-required protective equipment. Always respect posted re-entry windows and pre-harvest waiting periods, and call poison control immediately after any exposure."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Starting with rotation, sanitation, drip irrigation, intact insect netting, and protection for bees and predators.",
+        "Confirming pest identity and population severity before asking an agronomist about any treatment.",
+        "Respecting original containers, locked storage, label waiting periods, and licensed applicators."
+      ],
+      "bad": [
+        "Spraying every week on a blind calendar even when scouting finds healthy leaves and active ladybirds.",
+        "Opening unmarked bottles, mixing products by guess, or treating open blossoms while honeybees forage.",
+        "Harvesting fruit or entering a treated greenhouse before the printed pre-harvest and re-entry times pass."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Integrated pest management",
+          "original": "Integrated pest management (IPM)",
+          "meaning": "A layered strategy using prevention, barriers, and beneficial insects first, keeping regulated treatments as a guided last resort."
+        },
+        {
+          "term": "Crop rotation",
+          "original": "Crop rotation",
+          "meaning": "Changing which plant family occupies a bed each season to starve host-specific pests and soil diseases."
+        },
+        {
+          "term": "Pre-harvest interval",
+          "original": "Pre-harvest interval (PHI)",
+          "meaning": "The mandatory waiting period printed on a product label between a treatment and picking edible crops."
+        },
+        {
+          "term": "Re-entry interval",
+          "original": "Restricted re-entry interval (REI)",
+          "meaning": "The mandatory waiting period after treatment before unprotected people may enter the block safely."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "IPM puts prevention, crop rotation, sanitation, and insect barriers ahead of chemical interventions.",
+    "Natural predators such as ladybirds keep pests in check and bees pollinate crops—blind routine spraying wipes out both.",
+    "Always confirm the pest identity and check severity through scouting notes before asking an agronomist for options.",
+    "Regulated pesticides demand trained licensed operators, original labels, protective gear, re-entry delays, and pre-harvest waits."
+  ],
+  "exercise": {
+    "title": "Plan an IPM prevention checklist on paper",
+    "steps": [
+      "Choose one familiar vegetable or orchard crop and sketch a four-layer IPM plan on paper starting with prevention (rotation, resistant variety, weed removal).",
+      "Add physical and cultural steps suited to that crop: clean fallen debris, check insect screen integrity, and water roots at ground level rather than wetting leaves late.",
+      "Note two beneficial insects you want to welcome around the plot and explain how flower borders and avoiding blind sprays support them.",
+      "Write down the three safety checks that must occur before any regulated treatment is ever scheduled: agronomist advice, certified specialist check, and posted re-entry and pre-harvest dates."
+    ],
+    "doneWhen": "You have a complete paper IPM plan prioritising prevention, barriers, beneficials, and professional safety boundaries with zero chemical handling.",
+    "safety": [
+      "This exercise is paper planning and observation only—never open, measure, or prepare any pesticide or plant-protection bottle.",
+      "Stay outside any plot displaying a fresh treatment sign until the posted waiting window passes.",
+      "Keep emergency medical and poison-control numbers stored visibly near farm offices and phone contacts."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which approach reflects integrated pest management (IPM) best when a small group of pests is spotted early?",
+      "options": [
+        "Schedule weekly broad sprays before pests expand",
+        "Pull the entire row out and replant bare soil fast",
+        "Identify the pest, use barriers, and watch allies",
+        "Increase fertiliser so leaves outgrow chewing damage"
+      ],
+      "answer": 2,
+      "explanation": "IPM favours accurate identification, cultural sanitation, physical barriers, and natural predators before considering regulated treatments."
+    },
+    {
+      "id": "q2",
+      "question": "How does rotating unrelated plant families between beds each season reduce recurring field pests?",
+      "options": [
+        "It rests the soil, so pests die with no crop around",
+        "It breaks pest and disease cycles tied to one family",
+        "It keeps bees away, so they spread fewer pests",
+        "Each new family leaves a poison that kills all pests"
+      ],
+      "answer": 1,
+      "explanation": "Host-specific pests and soil diseases decline when their preferred crop family is replaced by an unrelated family next season."
+    },
+    {
+      "id": "q3",
+      "question": "What does the pre-harvest interval (PHI) printed on a regulated product label tell a grower?",
+      "options": [
+        "How long a mixed solution stays effective in storage",
+        "How long workers wait before re-entering the block",
+        "How often treatments repeat during warm pest peaks",
+        "How long to wait after treatment before picking food"
+      ],
+      "answer": 3,
+      "explanation": "Respecting the pre-harvest interval ensures residues break down below permitted safety limits before food is harvested or eaten."
+    },
+    {
+      "id": "q4",
+      "question": "Why can routine broad spraying without scouting actually trigger worse pest outbreaks later in the summer?",
+      "options": [
+        "It wipes out natural enemies and builds resistance",
+        "It feeds the leaves, so pests find more to eat",
+        "It drives pests into the soil, where they breed",
+        "It keeps leaves wet, so insect eggs hatch faster"
+      ],
+      "answer": 0,
+      "explanation": "Unnecessary broad treatments kill ladybirds and lacewings faster than pests and favour resistant pest lines that rebound aggressively."
+    },
+    {
+      "id": "q5",
+      "question": "Who should carry out regulated mixing and application when an agronomist confirms a severe pest outbreak requires treatment?",
+      "options": [
+        "Any adult helper who reads the bottle carefully once",
+        "An experienced neighbour using leftover farm stock",
+        "The farm owner, who may treat their own land freely",
+        "A trained licensed operator with label safety gear"
+      ],
+      "answer": 3,
+      "explanation": "Regulated pesticides require formal training, proper licensing, intact original containers, and full label-specified protective equipment."
+    }
+  ]
+}

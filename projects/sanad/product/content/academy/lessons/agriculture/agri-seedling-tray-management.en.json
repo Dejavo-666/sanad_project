@@ -1,0 +1,256 @@
+{
+  "minutes": 15,
+  "recap": "From the hardening off and transplanting lesson, you know how nursery seedlings adjust gradually to sun and wind before setting cleanly in beds. From the soilless media lesson, you know why clean breathable substrates and open drainage holes keep delicate young roots alive.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "Strong harvests begin inside the nursery tray long before a single seedling touches field soil. Unevenly packed cells create spotty germination, missing labels mix up varieties, and dim stagnant benches breed tall floppy stems and damping-off rot. Clean trays, uniform filling, gentle watering, and bright moving air produce stocky, healthy plugs ready for transplanting.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why clean trays, even filling, and clear tags matter",
+      "body": "Old nursery trays often hide dried soil crumbs, fungal spores, and insect eggs tucked inside tiny cell corners and drain holes. Before starting a new sowing, tap loose debris out outdoors, scrub cells gently with warm clean water and a soft brush, rinse thoroughly, and allow trays to dry cleanly in bright sunshine. Never skip washing trays that held wilted or yellowed batches.\n\nFill every cell consistently using clean, fine, dampened sowing mix—tapping the tray lightly on the bench to settle air gaps without packing cells rock-hard. Over-packed media slows roots and water drainage; half-empty cells dry out too fast. Press seeds to the depth shown on the seed packet (never bury tiny seeds deep), mist gently, and push a waterproof tag into each tray recording the crop variety, batch, and sowing date right away so similar greens never get confused later."
+    },
+    {
+      "type": "order",
+      "heading": "Sowing a clean, uniform batch of nursery seedling trays",
+      "items": [
+        "Scrub, rinse, and dry clean nursery trays before use—confirming every single cell bottom drain hole stays open.",
+        "Dampen fine soilless starter mix evenly until fluffy, then fill all cells level and tap lightly to settle pockets without compacting tight.",
+        "Make shallow uniform sowing dibbles matching the seed packet depth, drop seed neatly, and cover lightly with fine medium.",
+        "Insert a waterproof plant tag naming the variety and sowing date immediately before starting the next tray.",
+        "Water gently as a soft fine mist (or bottom-water briefly inside a clean flat pan) and place under bright light with gentle airflow—checking moisture daily without keeping stems soggy."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close overhead view on a clean shaded potting table showing adult hands gently brushing moist dark soilless starter mix level across a tidy black multi-cell plastic seedling tray, extra clean empty trays stacked behind.",
+            "alt": "Levelling damp starter mix evenly across a multi-cell seedling tray."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close sunlit view of a clean rose-headed watering can delivering a very soft fine shower over a black plastic plug tray filled with uniform green vegetable seedlings raised on wire bench mesh.",
+            "alt": "Watering uniform green plug seedlings gently over a raised mesh bench."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Stocky healthy plug seedlings versus stretched weak stems",
+      "picture": {
+        "brief": "Close side-by-side outdoor photo of two small vegetable seedling cells sitting on a clean wooden bench: the left seedling has a short sturdy thick green stem and wide leaves, the right seedling has a tall pale thin bending stem.",
+        "alt": "Comparing a sturdy healthy seedling beside a tall weak leggy seedling."
+      },
+      "caption": "Bright even light and gentle air movement build short sturdy stems, whereas dim crowded corners stretch pale weak seedlings."
+    },
+    {
+      "type": "diagram",
+      "heading": "Avoiding the two classic seedling-tray failures",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "light",
+              "label": "Bright even light + airflow",
+              "kind": "source"
+            },
+            {
+              "id": "water",
+              "label": "Gentle morning moisture",
+              "kind": "control"
+            },
+            {
+              "id": "plug",
+              "label": "Stocky stem and white roots",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "light",
+              "to": "water",
+              "kind": "signal"
+            },
+            {
+              "from": "water",
+              "to": "plug",
+              "kind": "signal"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "dim",
+              "label": "Dim crowded warm corner",
+              "kind": "source"
+            },
+            {
+              "id": "wet",
+              "label": "Soaked cold stagnant cells",
+              "kind": "control"
+            },
+            {
+              "id": "rot",
+              "label": "Leggy stems and damping-off",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "dim",
+              "to": "wet",
+              "kind": "signal"
+            },
+            {
+              "from": "wet",
+              "to": "rot",
+              "kind": "signal"
+            }
+          ]
+        },
+        "reason": "Adequate light prevents weak stretching, while clean trays, raised benches, and morning watering block damping-off rot."
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Preventing leggy stems and damping-off disease",
+      "body": "Two failures ruin nursery batches more than anything else: leggy stretched growth and damping-off. Seedlings turn leggy (tall, thin, pale stems leaning sideways) when they starve for light, sit crowded behind tall walls, or stay overly warm at night after sprouting. Raise trays onto bright ventilated benches—rotating trays periodically if window light comes from one side—and avoid heavy evening warmth that forces soft fast stretch.\n\nDamping-off is a soil-and-water fungal collapse where young seedlings suddenly pinch dark brown and topple right at the soil line overnight. It thrives on reused dirty trays, stagnant wet air, evening overhead soaking, and soggy cold media. Raising trays on open wire mesh (so air prunes wandering roots and drains water beneath), watering lightly in the morning so soil tops dry slightly by night, and discarding any collapsed cell promptly before spores spread stops outbreaks cleanly without harsh sprays."
+    },
+    {
+      "type": "warning",
+      "body": "Wear clean gloves when handling dusty fine sowing mixes and keep water strictly clear of overhead plug-in nursery grow lights, heat mats, or extension leads. Never mix bleach with any other cleaner, because the fumes are poisonous. Use one product at a time, outdoors, as its label says, and rinse trays thoroughly with plain water before filling."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Scrubbing and drying trays between batches, filling cells evenly, and tagging variety and sowing date immediately.",
+        "Placing trays on raised mesh benches with bright even light, gentle airflow, and calm morning watering.",
+        "Removing collapsed damping-off plugs promptly and checking root firmness before transplanting."
+      ],
+      "bad": [
+        "Refilling dirty last-season trays still caked with old roots, algae crust, and dry soil crumbs.",
+        "Watering seedlings heavily at dusk inside dim still corners until soil surfaces stay cold and soggy overnight.",
+        "Relying on memory for six identical green herb trays instead of inserting waterproof tags immediately."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Leggy seedling",
+          "original": "Etiolated / Leggy seedling",
+          "meaning": "A tall, thin, pale, weak seedling stretched sideways by low light, crowding, or excess warmth."
+        },
+        {
+          "term": "Damping-off",
+          "original": "Damping-off disease",
+          "meaning": "Rapid fungal collapse pinching young seedling stems at the wet soil line inside stagnant damp trays."
+        },
+        {
+          "term": "Plug",
+          "original": "Seedling plug",
+          "meaning": "A compact healthy root ball formed neatly inside one tray cell, ready to lift cleanly at transplanting."
+        },
+        {
+          "term": "Bottom watering",
+          "original": "Sub-irrigation / Tray soaking",
+          "meaning": "Letting starter cells draw gentle water upward from a shallow clean pan so tender leaves stay dry."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Wash, rinse, and dry nursery trays before every batch and tag each variety and sowing date immediately.",
+    "Fill damp starter mix uniformly—tap lightly to remove air voids without packing cells hard.",
+    "Bright even light prevents tall weak leggy stems; raised wire benches and morning watering block damping-off.",
+    "Keep nursery water strictly clear of electrical grow lights, heat mats, and sockets."
+  ],
+  "exercise": {
+    "title": "Prepare a uniform seedling-tray plan and checklist",
+    "steps": [
+      "Inspect an empty multi-cell seedling tray (or sketch a clean tray grid) checking drain holes, rim cleanliness, and whether it sits raised off flat ground for airflow.",
+      "List the exact steps to wash the tray safely, dampen starter mix evenly, level cells gently, and check the seed packet for sowing depth.",
+      "Write two waterproof tag templates naming crop variety, supplier batch, and sowing date.",
+      "Note where the tray would sit for bright balanced light and calm morning watering—plus how you would spot leggy stretching or damping-off within the first week."
+    ],
+    "doneWhen": "You have written a clean tray-sowing checklist, sample tags, and light/watering checks that prevent leggy growth and damping-off.",
+    "safety": [
+      "Never mix cleaning chemicals with each other; use one product as its label says, and rinse washed trays thoroughly outdoors with clean water.",
+      "Keep all watering cans and wet mist bottles well away from electrical nursery lights, heat mats, and wall plugs.",
+      "Wear a simple dust mask if dry starter mix kicks up fine dust while filling trays."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Several newly sprouted tomato seedlings suddenly pinch thin and dark right at the soil line and topple overnight. What is happening?",
+      "options": [
+        "Natural air pruning from dry flow beneath wire mesh",
+        "Mild salt scorch from buffered coco coir media",
+        "Damping-off fungal collapse from damp cold cells",
+        "Strong sunlight that burned the stems by day"
+      ],
+      "answer": 2,
+      "explanation": "Damping-off attacks tender stems at the wet soil collar whenever hygiene, drainage, morning timing, or airflow fall short."
+    },
+    {
+      "id": "q2",
+      "question": "Seedlings sitting near a dim shed doorway grow unusually tall, pale, and thin while leaning sharply toward the glass. What fixes the cause?",
+      "options": [
+        "Brighter even light and rotating trays regularly",
+        "Heavier evening watering to thicken pale stems",
+        "Warming night air higher to speed stronger leaves",
+        "Packing extra wet mix up around leaning stems"
+      ],
+      "answer": 0,
+      "explanation": "Low one-sided light stretches stems upward into weak leggy growth; brighter balanced lighting produces compact sturdy plants."
+    },
+    {
+      "id": "q3",
+      "question": "When filling a clean multi-cell tray with moist starter mix, why should you tap it gently instead of pressing cells rock-hard?",
+      "options": [
+        "Because loose mix warms deeper during chilly nights",
+        "Because packed mix pushes seeds back to the surface",
+        "Because pressed mix turns sour and spoils the seeds",
+        "Because roots need oxygen pores and open drainage"
+      ],
+      "answer": 3,
+      "explanation": "Gently settled mix removes large voids while keeping oxygen and drainage spaces open so roots weave firm healthy plugs."
+    },
+    {
+      "id": "q4",
+      "question": "Why is morning watering generally preferred over late-evening soaking for tender seedlings in trays?",
+      "options": [
+        "Because warm night water builds extra leaf stretch",
+        "Because soil tops dry slightly before cool nights",
+        "Because plants only take up water in the morning",
+        "Because evening water makes the mix turn salty"
+      ],
+      "answer": 1,
+      "explanation": "Giving surfaces time to shed excess dampness before nightfall cuts fungal damping-off risk sharply."
+    },
+    {
+      "id": "q5",
+      "question": "Why should nursery trays sit elevated on open wire mesh instead of flat across solid wet plastic tables?",
+      "options": [
+        "So roots can grow down through the mesh for support",
+        "So trays stay warm, as heat collects under the mesh",
+        "So excess water drains and air reaches cell bases",
+        "So water stays under the cells for thirsty roots"
+      ],
+      "answer": 2,
+      "explanation": "Raised mesh prevents standing puddles, promotes natural air pruning, and keeps fungal moisture from lingering beneath plugs."
+    }
+  ]
+}

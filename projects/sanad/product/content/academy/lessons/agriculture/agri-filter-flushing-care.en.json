@@ -1,0 +1,223 @@
+{
+  "minutes": 15,
+  "recap": "From the drip irrigation basics lesson, you know the order of headworks and distribution parts from the water source and shut-off valve through the filter, pressure regulator, mainline, manifold, laterals, and flushable ends. You also know why fine sand, rust, and algae must be stopped before they enter the tiny pathways inside emitters.",
+  "objectiveBlocks": [
+    2,
+    5
+  ],
+  "intro": "Even a well-built drip network loses uniformity when fine silt and organic slime collect inside the filter cartridge and at the tail end of each row. Cleaning the filter housing safely and flushing laterals on a regular rhythm are the two simplest habits that protect emitter output, prevent dry spots along the crop, and save you from replacing plugged tubing early.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Screen filters and disc filters: how they trap debris",
+      "body": "Both screen and disc filters sit right after the main isolation valve and backflow preventer, usually inside a black or blue plastic cylinder with a threaded bowl or clamp ring. A screen filter holds a single tubular mesh sleeve (stainless steel or nylon) that catches rigid particles such as sand grains, rust flakes, and bits of cut pipe. It works well for relatively clean well or mains water carrying light grit.\n\nA disc filter holds a tight stack of grooved plastic rings compressed together by a spring or lid. Water must twist through tiny intersecting channels across the stacked faces, giving depth filtration that traps softer organic matter, fine silt, and strands of algae without passing them straight through. You tell which type you have after opening the drained bowl: a smooth mesh cylinder is a screen, whereas a spring-loaded stack of thin flat rings is a disc pack. Check the filter body markings or supplier manual to confirm the mesh or disc grade recommended for your specific emitters."
+    },
+    {
+      "type": "text",
+      "heading": "Warning signs that filtration or lines need attention",
+      "body": "Never wait for plants to wilt before checking your filter. On networks equipped with gauges before and after the filter body, a widening gap between the inlet reading and the outlet reading shows debris building up across the cartridge; check your filter manual for the differential reading that calls for cleaning. Without gauges, watch for slower flow at the farthest row, soft tubing that stays flatter than usual, emitters shifting from steady drops to weak weeping, or fine sediment collecting inside an opened end cap.\n\nKeep the cleaning frequency tied to the water source rather than a rigid calendar. Open cisterns and ponds shed more algae in warm weather, while seasonal rain or pump restarts stir heavier grit in wells and tanks. Record every cleaning date in your farm notebook so sudden shorter gaps warn you early of a broken well screen, disturbed tank inlet, or rising algae bloom."
+    },
+    {
+      "type": "order",
+      "heading": "Cleaning a screen or disc filter safely",
+      "items": [
+        "Close the main shut-off valve feeding the zone and stop any linked pump according to the site procedure so no water can restart unexpectedly.",
+        "Place a bucket under the bowl first, then open the filter flush valve or a downstream lateral end briefly to let trapped line pressure fall completely to calm.",
+        "Unscrew the filter collar or bowl by hand (or with the manufacturer's wrench if snug), inspect the rubber sealing O-ring, and slide out the screen sleeve or disc stack.",
+        "Rinse screen mesh gently from the inside outward—never poke hard wire brushes or metal pins into fine mesh—and loosen the disc stack so clean water washes every groove.",
+        "Seat the clean cartridge and O-ring cleanly without grit or pinching, tighten the bowl snugly without forcing the threads, close drain taps, and reopen water slowly while watching for drips."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor view of a hand turning a small black flush valve open on a drip irrigation manifold beside a cylindrical filter housing, water draining calmly into a grey plastic bucket on dry gravel, adult hands only.",
+            "alt": "Flushing trapped water pressure out of a filter line into a bucket."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view above a farm bucket showing two hands rinsing a tubular stainless-steel drip filter screen gently with clean hose water, fine sand washing down into the bucket, shaded concrete yard.",
+            "alt": "Rinsing a tubular drip filter screen gently over a bucket."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Always isolate the water supply and release stored line pressure before unscrewing a filter collar or opening a bolted clamp. A pressurised plastic bowl can blow off suddenly and strike your face or spray grit into your eyes. Wear simple eye protection when opening filters on pumped networks, and keep electrical pump switches strictly dry."
+    },
+    {
+      "type": "diagram",
+      "heading": "Filter cleaning and lateral flushing sequence",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "isolate",
+            "label": "Shut off water supply"
+          },
+          {
+            "id": "depress",
+            "label": "Release line pressure"
+          },
+          {
+            "id": "rinse",
+            "label": "Rinse screen or discs"
+          },
+          {
+            "id": "reassemble",
+            "label": "Check O-ring and close"
+          },
+          {
+            "id": "flush",
+            "label": "Flush open lateral ends"
+          }
+        ],
+        "notes": {
+          "isolate": "Close the zone valve before loosening any housing.",
+          "depress": "Confirm zero spray from the drain valve first.",
+          "rinse": "Use gentle clean water, never sharp tools.",
+          "reassemble": "Seat the rubber seal cleanly to prevent air or drips.",
+          "flush": "Clear fine silt before emitters receive full flow."
+        }
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Flushing manifolds and drip laterals in order",
+      "body": "Even fine silt that slips past a clean filter settles slowly in the calmest part of the network—usually the far ends of the manifold and lateral lines. If you leave end caps sealed all season, each start-up pushes that muddy layer back into the last few emitters until whole rows dry out. Flushing clears those deposits cleanly before they harden or bind with mineral crust.\n\nWork in water-travel order: flush the mainline or manifold end first with all laterals off or folded shut, until the discharge runs clear instead of cloudy or rust-coloured. Next, open only a manageable group of lateral end caps or figure-eight clamps at a time so moving water keeps enough speed to lift settled silt out onto the ground or into a catch bucket. Close each row once clear water flows smoothly, then move along to the next group. If water turns unusually sandy or carries black sludge with a foul smell, stop and investigate the water tank or well rather than only flushing repeatedly."
+    },
+    {
+      "type": "image",
+      "heading": "Clear water flowing from an opened drip lateral end",
+      "picture": {
+        "brief": "Close outdoor view along dry farm soil showing the opened end of a black drip irrigation lateral resting above a small shallow tray, clear steady water flushing out beside a removed plastic figure-eight end clamp.",
+        "alt": "Opened drip lateral end discharging clean flush water after clearing silt."
+      },
+      "caption": "Keep lateral ends open only until cloudy silt gives way to steady clear water, then refold or cap firmly."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Releasing line pressure completely before unscrewing a filter bowl or opening a clamp.",
+        "Rinsing mesh screens gently with clean water and checking the rubber O-ring for grit or cracks.",
+        "Flushing the manifold first, then groups of lateral ends, until discharge runs visibly clear."
+      ],
+      "bad": [
+        "Scrubbing a torn or clogged mesh sleeve with a stiff wire brush or poking emitter holes with pins.",
+        "Opening every lateral end across a large block at once so flow slows too much to carry silt out.",
+        "Re-tightening a dry, grit-coated O-ring with heavy pipe wrenches until the plastic bowl cracks."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Screen filter",
+          "original": "Screen filter",
+          "meaning": "A filter holding a cylindrical mesh sleeve suited to trapping rigid sand grains, grit, and flakes."
+        },
+        {
+          "term": "Disc filter",
+          "original": "Disc filter",
+          "meaning": "A stacked pack of grooved rings compressed together to catch softer silt, algae, and organic strands."
+        },
+        {
+          "term": "O-ring",
+          "original": "Sealing O-ring",
+          "meaning": "The soft rubber ring seated inside the filter bowl groove that prevents leaks without over-tightening."
+        },
+        {
+          "term": "Lateral flushing",
+          "original": "Lateral flushing",
+          "meaning": "Briefly opening row ends under flow so settled fine silt exits the tubing instead of blocking emitters."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Close the valve and bleed line pressure down to calm before opening any filter housing.",
+    "Screen filters excel at rigid grit, while stacked disc filters handle finer silt and organic algae better.",
+    "Rinse cartridges gently and inspect the sealing O-ring so dirt does not bypass into laterals or cause leaks.",
+    "Flush the manifold first, then small groups of lateral ends, until the exiting water turns clear."
+  ],
+  "exercise": {
+    "title": "Plan and perform a safe filter and lateral flush record",
+    "steps": [
+      "Visit your drip headworks (or sketch one if you do not yet have a system) and identify whether the filter holds a screen sleeve or a stacked disc pack once properly isolated and depressurised.",
+      "Note in your farm notebook whether inlet and outlet gauges are fitted, what water source feeds the line, and where the manifold and lateral flush ends sit.",
+      "If practising on an active small garden line, close the valve, release pressure into a bucket, rinse the cartridge gently with clean water, refit the O-ring, and open a few lateral ends at a time until clear.",
+      "Record the date, debris seen (sand, rust, algae, or slime), and how long each row took to clear so you can set a realistic cleaning rhythm."
+    ],
+    "doneWhen": "You have written a clear maintenance log entry describing the filter type, safe shutdown steps, debris observed, and row flushing order.",
+    "safety": [
+      "Never unscrew a filter housing while water supply is open or the line remains under pressure.",
+      "Wear eye protection around pumped irrigation lines and stay clear of wet electrical pump switches.",
+      "Call a qualified irrigation technician if a filter housing is cracked, stuck fast, or leaks after clean reassembly."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which step must come immediately before you unscrew a cylindrical drip filter bowl?",
+      "options": [
+        "Open every lateral end wide while supply stays on",
+        "Remove the pressure regulator before the valve closes",
+        "Close the supply valve and release line pressure",
+        "Run the pump briefly faster to loosen packed grit"
+      ],
+      "answer": 2,
+      "explanation": "Shutting off water and bleeding residual pressure prevents a sudden release that can spray grit or blow the plastic bowl free."
+    },
+    {
+      "id": "q2",
+      "question": "Which water condition makes a stacked disc filter generally a better match than a single screen mesh sleeve?",
+      "options": [
+        "Open-tank water holding soft algae and fine slime",
+        "Clean mains water carrying light coarse sand grit",
+        "Deep-well water holding occasional rust flakes",
+        "Clean rainwater carrying rare coarse shell specks"
+      ],
+      "answer": 0,
+      "explanation": "Stacked grooved discs filter through depth and capture soft, flexible organic matter and algae more reliably than a thin flat screen."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you flush only a small group of drip lateral ends at one time rather than opening every row simultaneously?",
+      "options": [
+        "Opening every row draws tank silt back into the filter",
+        "Opening all rows builds pressure that bursts tubes",
+        "Silt gathers in one group of rows, so others need none",
+        "Too many open ends slow flow below silt-clearing speed"
+      ],
+      "answer": 3,
+      "explanation": "Good moving velocity carries fine silt out the tail ends; spreading limited flow across every row at once leaves sediment sitting inside the tubes."
+    },
+    {
+      "id": "q4",
+      "question": "You find grit coating the rubber O-ring and a tiny nick along the edge of the screen sleeve during cleaning. What should you do?",
+      "options": [
+        "Grease the O-ring and turn the nick to the bowl wall",
+        "Clean the O-ring and replace the nicked screen sleeve",
+        "Tighten the bowl harder so the nicked screen compresses",
+        "Wrap thread-seal tape around the damaged mesh rim"
+      ],
+      "answer": 1,
+      "explanation": "A dirty O-ring leaks or gets pinched, and even a small tear in the mesh lets grit bypass straight into emitters and plug them."
+    },
+    {
+      "id": "q5",
+      "question": "Which early clue tells you a filter is filling up even on a small system with no pressure gauges installed?",
+      "options": [
+        "Weaker emitter flow and flatter softer lateral tubes",
+        "Stronger emitter flow at the far end of each row",
+        "Firmer lateral tubes that feel hard when pinched",
+        "Wetter soil than usual around the first emitters"
+      ],
+      "answer": 0,
+      "explanation": "Restricted flow through a fouled cartridge drops downstream pressure, leaving laterals softer and emitter output weaker before crops show severe wilt."
+    }
+  ]
+}

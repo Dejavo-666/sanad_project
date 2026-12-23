@@ -1,0 +1,254 @@
+{
+  "minutes": 16,
+  "recap": "From the composting lesson, you know how mature organic matter supports balanced soil life and slow nutrient release. From the weekly crop scouting lesson, you know how to rule out insect chewing, fungal rings, and sunscald before labelling a colour change on a leaf.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A yellow leaf does not automatically mean the soil is empty of fertiliser. Cold soil, waterlogged roots, compact hardpans, root pests, and high salinity can all stop a plant from absorbing nutrients that are already sitting right beneath it. Reading whether yellowing begins on older lower leaves or fresh new shoots gives you a reliable first clue—provided you rule out root stress first.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Mobile versus immobile nutrients: where yellowing appears first",
+      "body": "Plants treat essential nutrients in two very different ways. Mobile nutrients—such as nitrogen, magnesium, and potassium—can be moved internally by the plant out of older lower leaves up to feed young growing tips whenever supplies run tight. That is why older bottom leaves show trouble first: uniform pale yellowing on older leaves often points toward nitrogen shortage, yellowing between green veins on older leaves suggests magnesium stress, and scorched crisp margins on mature leaves can flag potassium shortage (or salt buildup).\n\nImmobile nutrients—such as iron and calcium—cannot easily travel back out of mature tissues once locked in place. So shortages appear first on the newest leaves, growing shoots, or developing fruit tips. Pale yellow young leaves with crisp green veins (interveinal chlorosis) on high-pH alkaline or calcareous soil often signal iron lock-up, while leathery dark sunken patches at the blossom end of tomatoes or peppers reflect calcium transport stress during erratic watering."
+    },
+    {
+      "type": "diagram",
+      "heading": "Sorting leaf yellowing by position before feeding",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          {
+            "id": "spot",
+            "label": "Symmetrical leaf yellowing seen",
+            "kind": "source"
+          },
+          {
+            "id": "roots",
+            "label": "Check water, drainage, and pests",
+            "kind": "control"
+          },
+          {
+            "id": "older",
+            "label": "Starts on older lower leaves",
+            "kind": "sensor"
+          },
+          {
+            "id": "newer",
+            "label": "Starts on fresh upper shoots",
+            "kind": "sensor"
+          },
+          {
+            "id": "mob",
+            "label": "Mobile nutrient clue (N, Mg, K)",
+            "kind": "outlet"
+          },
+          {
+            "id": "immob",
+            "label": "Immobile clue (Fe, Ca) or pH",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "spot",
+            "to": "roots",
+            "kind": "signal"
+          },
+          {
+            "from": "roots",
+            "to": "older",
+            "kind": "signal"
+          },
+          {
+            "from": "roots",
+            "to": "newer",
+            "kind": "signal"
+          },
+          {
+            "from": "older",
+            "to": "mob",
+            "kind": "signal"
+          },
+          {
+            "from": "newer",
+            "to": "immob",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "roots": "Always rule out wet roots, cold soil, or salinity first.",
+          "older": "Plant pulls mobile elements upward to protect new growth.",
+          "newer": "Immobile elements stay locked in old leaves during shortage."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Pale yellowing between green veins on new citrus or vegetable shoots",
+      "picture": {
+        "brief": "Close outdoor photo of young green citrus branch tips held gently in bright shade, showing newer leaves with pale yellow tissue between sharply contrasting dark green veins while older leaves lower down remain rich green.",
+        "alt": "New upper leaves showing yellowing between crisp green veins beside dark older leaves."
+      },
+      "caption": "When yellowing starts on fresh shoots with green veins—especially on alkaline soil—iron availability is often limited even if iron exists in soil."
+    },
+    {
+      "type": "text",
+      "heading": "Rule out root waterlogging, cold soil, and pests before fertilising",
+      "body": "Adding extra fertiliser onto stressed roots almost always makes matters worse: concentrated fertiliser salts draw moisture out of weak roots and burn tender hair tips. Always check four non-fertility causes first. Probe root depth to confirm soil is not soggy and airless (drowning roots turn whole plants pale yellow). Feel soil temperature—cool early-spring soil slows phosphorus uptake temporarily until weather warms, leaving leaves tinged dull purple. Inspect stem bases, undersides, and root balls for nematodes, grubs, mites, or vascular wilt. Finally, check irrigation water quality and look for white dry salt crusts along emitter edges.\n\nLeaf symptoms alone can only suggest a clue, never prove an exact deficiency or safe dose. Never guess fertiliser quantities from memory or mix unknown bags together. For repeat or field-wide symptoms, send a clean soil or water sample to an accredited lab and follow the recommendation of a qualified agronomist."
+    },
+    {
+      "type": "order",
+      "heading": "Investigating pale or scorched leaves calmly",
+      "items": [
+        "Confirm the pattern is truly symmetrical across several plants in one soil zone rather than isolated chewing, spray drift, or a single snapped stem.",
+        "Check root-zone moisture, drainage holes, and soil warmth before blaming missing nutrients.",
+        "Look closely at leaf undersides and stem collars to rule out mites, aphids, grubs, or collar rot.",
+        "Record whether discoloration starts clearly on older lower leaves (mobile clue) or fresh top shoots (immobile clue) with clear dated photos.",
+        "Consult a soil lab test, accredited extension office, or written product guidance before adding any fertiliser or soil amendment."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor view of an adult hand holding a clean narrow soil probe or trowel beside a raised vegetable bed, lifting a small clump of moist dark soil near yellow-tinged lower crop leaves to check drainage.",
+            "alt": "Checking soil drainage and root moisture before assuming nutrient shortage."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close sunlit photo of a farm worker comparing an older pale yellowish lower leaf held beside a younger rich green upper leaf from the same tomato plant, neutral soil background.",
+            "alt": "Comparing older lower leaves with younger upper leaves from one plant."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never dump strong chemical fertilisers, raw uncomposted manure, or concentrated foliar products onto dry stressed plants or without a confirmed need and printed dose guide. Over-fertilising burns roots, drives soft lush growth that attracts aphids, contaminates wells with nitrate runoff, and wastes money. Always wear gloves and keep dry bags sealed away from moisture, children, and animal feed."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Separating older-leaf symptoms from new-shoot symptoms after ruling out soggy soil, chill, and pests.",
+        "Using mature compost steadily to feed soil life and sending repeat field problems for lab testing.",
+        "Keeping irrigation consistent during fruiting so calcium reaches expanding tomato or pepper ends."
+      ],
+      "bad": [
+        "Pouring extra nitrogen straight onto yellowing leaves sitting in muddy, waterlogged clay.",
+        "Guessing trace-element mixes from online photos without checking soil pH or water salinity.",
+        "Storing opened fertiliser bags damp beside drinking taps, poultry feed, or children's tools."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Mobile nutrient",
+          "original": "Mobile nutrient",
+          "meaning": "An element such as nitrogen, magnesium, or potassium that plants shift upward from older leaves when supply runs low."
+        },
+        {
+          "term": "Immobile nutrient",
+          "original": "Immobile nutrient",
+          "meaning": "An element such as iron or calcium locked inside older tissues, so shortages show first on young leaves or fruit tips."
+        },
+        {
+          "term": "Interveinal chlorosis",
+          "original": "Interveinal chlorosis",
+          "meaning": "Yellowing of leaf tissue between veins that remain green, commonly linked to iron or magnesium availability."
+        },
+        {
+          "term": "Fertiliser burn",
+          "original": "Salt / Fertiliser burn",
+          "meaning": "Root and leaf-edge injury caused by concentrated mineral salts pulling moisture away from tender root hairs."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Yellowing on older lower leaves points toward mobile nutrients (N, Mg, K); yellowing on new shoots points toward immobile clues (Fe, Ca).",
+    "Always rule out soggy airless roots, cold soil, pests, and salt crusts before adding any fertiliser.",
+    "Visual signs only narrow the question—soil and water tests confirm true shortages and safe guidance.",
+    "Never guess fertiliser doses; over-feeding burns roots, invites pests, and pollutes local groundwater."
+  ],
+  "exercise": {
+    "title": "Build a leaf-clue diagnostic sheet without guessing doses",
+    "steps": [
+      "Observe several garden or potted plants and look for any pale older leaf, yellow new shoot, crisp leaf margin, or uniform dark green healthy growth.",
+      "For each plant you log, note leaf age (older lower versus fresh upper), pattern (uniform yellow, green veins, or scorched edges), and whether chewing marks or sticky sap appear underneath.",
+      "Probe root-zone moisture calmly and note whether the soil feels soggy, nicely damp, bone dry, or crusted with pale white salt lines.",
+      "Write a short conclusion saying what must be ruled out first—and what information an agronomist or lab would need before recommending any feed."
+    ],
+    "doneWhen": "You have logged plant observations connecting leaf position, moisture check, and pest rule-out without guessing any fertiliser amount.",
+    "safety": [
+      "This exercise is observation and logging only—do not mix, dissolve, or apply chemical fertiliser salts.",
+      "Wash hands cleanly with soap and water after inspecting soil and plants.",
+      "Store any farm fertiliser strictly dry, sealed, and well apart from food, feed, and water wells."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A tomato row shows pale yellowing starting uniformly on older lower leaves while fresh top shoots remain green. Which group of clues does this fit?",
+      "options": [
+        "An immobile nutrient shortage like iron or calcium",
+        "A mobile nutrient shortage like nitrogen or magnesium",
+        "Salt scorch from over-fertilising dry potting media",
+        "Sunscald from strong midday light on lower leaves"
+      ],
+      "answer": 1,
+      "explanation": "Plants move mobile nutrients like nitrogen out of older lower leaves to support active growing tips first."
+    },
+    {
+      "id": "q2",
+      "question": "Young citrus leaves at the branch tips turn pale yellow while their veins stay sharp green and older lower leaves stay dark. Which factor often causes this?",
+      "options": [
+        "Mobile nitrogen shortage pulled from lower leaves",
+        "Potassium burn starting along mature leaf margins",
+        "Limited iron uptake showing on young shoot tissue",
+        "Phosphorus shortage caused by cold spring soil"
+      ],
+      "answer": 2,
+      "explanation": "Iron is immobile in the plant, so limited iron availability—very common in high-pH alkaline soils—appears as interveinal chlorosis on fresh shoots."
+    },
+    {
+      "id": "q3",
+      "question": "Before adding fertiliser to yellowing vegetable beds sitting in heavy clay, what should you inspect first?",
+      "options": [
+        "Root moisture, drainage, soil warmth, pests, and salts",
+        "Which fertiliser the neighbours spread there last year",
+        "Whether the fertiliser bag lists enough nitrogen",
+        "How many leaves turned yellow since the last feeding"
+      ],
+      "answer": 0,
+      "explanation": "Waterlogged roots, chill, soil pests, and salinity mimic nutrient shortages; adding fertiliser onto stressed roots burns them further."
+    },
+    {
+      "id": "q4",
+      "question": "Why can applying extra fertiliser by guess onto a struggling dry plant make symptoms worse quickly?",
+      "options": [
+        "Extra nutrients coat leaf blades and block sunlight",
+        "Granules swell and seal the soil against rainfall",
+        "Extra feed cools the soil so the roots stop growing",
+        "Concentrated salts pull water from stressed roots"
+      ],
+      "answer": 3,
+      "explanation": "Excess mineral salts around dry or damaged roots cause osmotic stress and fertiliser burn, worsening leaf scorch and droop."
+    },
+    {
+      "id": "q5",
+      "question": "What is the most reliable next step when repeat leaf yellowing spreads across a whole commercial block with no obvious watering fault?",
+      "options": [
+        "Blend leftover fertilisers to cover several elements",
+        "Send soil or water samples to a lab with an agronomist",
+        "Skip irrigation briefly so roots stretch deeper down",
+        "Trim off yellowing leaves to redirect upward growth"
+      ],
+      "answer": 1,
+      "explanation": "Visual signs only suggest clues; accredited lab tests confirm real nutrient levels, pH, and salinity so guidance is safe and accurate."
+    }
+  ]
+}

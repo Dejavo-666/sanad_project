@@ -1,0 +1,213 @@
+{
+  "minutes": 14,
+  "recap": "From the farm notebook and simple cost log lesson, you know how keeping receipts, nursery tags, and supplier notes organised by season reveals true farm costs and lets you compare seasons clearly. Delivery checks and storage logs protect those purchases from the very moment they arrive at your gate.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A bargain sack of seeds or cheap fitting loses every bit of its savings if packets sit expired, bags arrive split and damp, or duplicate boxes quietly collect dust behind a shed wall. Checking expiry dates, intact seals, and batch tags at delivery—then logging supplier names, quantities, and storage places—prevents waste, crop failure, and double buying.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Checking quality before accepting seeds, trays, and supplies",
+      "body": "Comparing farm inputs means looking past price alone to germination trust, durability, and clear labelling. Before signing for or paying for any delivery at the gate, inspect four physical basics right away. First, check the expiry or packed-for-season date on seed packets and sealed supplies—old heat-baked seed germinates patchily and wastes an entire bed and month of irrigation. Second, verify intact factory seals, dry outer bags, and clean unbroken bottles with legible original labels.\n\nThird, look for batch or lot tags printed on seed pouches, substrate bales, and licensed agricultural inputs so you can trace poor performance back to the supplier if a batch fails. Fourth, confirm item specifications match your order: drip tubing diameter, emitter spacing, vegetable variety name, or buffered coco coir status. Never accept unlabelled decanted jugs, torn wet sacks of feed, or faded mystery seed packets dumped out of original boxes."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four-step delivery check before putting supplies into storage",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "match",
+            "label": "Match invoice to order list"
+          },
+          {
+            "id": "seal",
+            "label": "Check seals, dryness, labels"
+          },
+          {
+            "id": "date",
+            "label": "Verify expiry and batch tag"
+          },
+          {
+            "id": "log",
+            "label": "Log supplier, qty, and shelf"
+          }
+        ],
+        "notes": {
+          "match": "Reject wrong variety, diameter, or unasked substitutes.",
+          "seal": "Never accept wet torn feed bags or unlabelled bottles.",
+          "date": "Note lot code beside receipts for warranty or recall checks.",
+          "log": "Place oldest valid stock in front (first in, first out)."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Inspecting sealed dry farm seed packets and batch details at delivery",
+      "picture": {
+        "brief": "Close daylight farm bench photo of an adult hand holding an intact factory-sealed plain foil seed pouch turned edge-on above a dry wooden crate beside a clean closed plastic storage bin and open blank farm clipboard.",
+        "alt": "Inspecting an intact sealed seed pouch beside a dry storage crate at delivery."
+      },
+      "caption": "Checking intact seals, dryness, expiry dates, and batch tags before accepting deliveries prevents costly surprises at sowing time."
+    },
+    {
+      "type": "text",
+      "heading": "Logging deliveries and organising storage to prevent double buying",
+      "body": "Without one simple inventory log, farms routinely re-buy rolls of drip fittings, shade clips, or seed packets they already own hidden at the back of a dark shelf—while earlier valid packets expire untouched underneath. Recording each accepted delivery on one running page takes less than a minute: write the date, item and variety, supplier name, batch/lot note, quantity received, price paid (matching the clipped receipt), and exact shelf or shed location.\n\nApply the first-in, first-out rule (FIFO): slide fresh stock behind older valid stock so the oldest sound supply gets used first before losing germination or quality. Store every category in its safe proper zone—dry cool airtight bins for seeds, raised rodent-proof pallets for feed, dry UV-shaded racks for plastic tubing, and a separate locked vented cabinet strictly for any regulated agricultural chemicals."
+    },
+    {
+      "type": "order",
+      "heading": "Accepting, logging, and shelving a new supply delivery",
+      "items": [
+        "Set down incoming items in a clean dry inspection spot away from wet soil, feed, and sunny heat while comparing quantities against your written order.",
+        "Inspect every seal, bag seam, bottle cap, expiry date, and printed batch tag—setting aside any wet, torn, expired, or unlabelled item cleanly before paying.",
+        "Write one clear row in the delivery log capturing date, supplier, exact product/variety, batch code, quantity, and assigned storage shelf.",
+        "Clip the matching paper receipt into your farm receipts folder and place older valid stock to the front of the shelf ahead of the new delivery.",
+        "Store hazardous or regulated products immediately inside their separate locked dry vented cabinet well away from seeds, feed, tools, and water taps."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium shaded farmyard photo showing neatly stacked dry cardboard seed boxes and coiled black drip tubing resting raised on a clean wooden pallet beside an adult holding a blank clipboard inspecting intact outer packaging.",
+            "alt": "Inspecting delivered supplies stacked on a dry raised wooden pallet."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close interior photo of tidy dry farm shelving holding clean plain unmarked transparent airtight bins of sealed seed pouches and spare drip couplers organised clearly in front-to-back rows on raised plastic racks.",
+            "alt": "Organised dry farm storage bins keeping older stock reachable in front."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never accept or store unmarked, leaking, or re-bottled agrichemicals, pesticides, or veterinary products—refuse them politely at delivery and contact your supplier or local agricultural authority immediately. Keep any regulated chemical strictly separate in locked, vented original-container storage far from seeds, animal feed, irrigation taps, and living areas."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Comparing supplier quality, seals, expiry dates, and lot tags before paying for deliveries.",
+        "Logging supplier name, quantity, date, and shelf spot so stock stays visible and double buying stops.",
+        "Rotating older valid stock forward (first in, first out) inside dry cool category-specific storage."
+      ],
+      "bad": [
+        "Buying the cheapest mystery seed bag with missing dates, broken seals, or zero variety tag.",
+        "Stacking newly bought rolls and pouches loosely in front of forgotten older stock until it expires.",
+        "Shelving fertilisers or plant-protection bottles directly beside open seed bins and animal feed sacks."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Batch / Lot tag",
+          "original": "Batch / Lot code",
+          "meaning": "The supplier tracking code linking a packet or sack to its production run for quality or recall checks."
+        },
+        {
+          "term": "First in, first out (FIFO)",
+          "original": "FIFO stock rotation",
+          "meaning": "Shelving newer deliveries behind older valid stock so older supplies get used cleanly before expiring."
+        },
+        {
+          "term": "Delivery log",
+          "original": "Receiving / Inventory log",
+          "meaning": "A running record naming delivery date, supplier, item, quantity, lot note, and exact shelf location."
+        },
+        {
+          "term": "Sealed original packaging",
+          "original": "Factory-sealed container",
+          "meaning": "Unopened manufacturer packaging keeping moisture, contamination, and label loss from spoiling farm inputs."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Check seals, dryness, expiry dates, batch tags, and exact order specs before accepting any delivery.",
+    "Record date, supplier, quantity, batch note, and storage shelf in one simple log to prevent waste and double buying.",
+    "Rotate valid stock first-in, first-out (FIFO) so supplies stay fresh and older seed gets planted first.",
+    "Refuse leaking or unmarked chemical bottles, and keep regulated items strictly locked away from seeds, feed, and water."
+  ],
+  "exercise": {
+    "title": "Design a farm delivery and storage log page",
+    "steps": [
+      "Draw a seven-column receiving table on a clean page: Date, Item & Variety, Supplier, Batch/Lot Tag, Expiry Check, Quantity, and Storage Shelf.",
+      "Fill in two realistic sample rows (for example, a sealed vegetable seed pouch and a pack of spare drip couplers) using placeholder tags rather than inventing supplier claims.",
+      "Draw a tiny storage shelf map showing four strictly separated zones: cool dry seeds, raised animal feed, shaded drip fittings, and a locked vented chemical cabinet elsewhere.",
+      "Write one sentence explaining how checking that page before heading to market prevents double buying and expired waste."
+    ],
+    "doneWhen": "You have a complete reusable delivery log page paired with a safe separated storage map.",
+    "safety": [
+      "Refuse any leaking, torn, or unlabelled container of regulated chemicals or veterinary medicine at delivery.",
+      "Wash hands cleanly after handling dusty seed sacks, pallets, or storage shelves.",
+      "Keep heavy supply bags lifted carefully off damp floors using dry pallets and team lifting when heavy."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which checks should happen right before accepting and paying for a delivery of vegetable seeds or farm supplies?",
+      "options": [
+        "Check price and count, then open the bags later",
+        "Sign delivery first, then check seals next week",
+        "Check seals, dryness, expiry, lot tag, and order",
+        "Check the supplier name and the size of each box"
+      ],
+      "answer": 2,
+      "explanation": "Inspecting seals, dryness, expiry, lot codes, and specifications at delivery catches damaged or wrong stock before you pay."
+    },
+    {
+      "id": "q2",
+      "question": "What does the first-in, first-out (FIFO) shelf rule prevent inside a small farm's dry storage room?",
+      "options": [
+        "Older valid stock expiring behind new deliveries",
+        "Damp slowly creeping into tightly closed seed tins",
+        "Newer stock arriving with missing supplier codes",
+        "Rodents chewing sacks stacked close to the door"
+      ],
+      "answer": 0,
+      "explanation": "Placing new stock behind older valid stock ensures older seed or supplies get used cleanly while still fresh."
+    },
+    {
+      "id": "q3",
+      "question": "Why is noting the batch or lot tag beside a seed delivery useful even if the packets look completely healthy today?",
+      "options": [
+        "It proves how many seeds in a packet will sprout",
+        "It traces poor germination or recalls easily",
+        "It stretches printed expiry dates one season",
+        "It removes the need to file paper receipts"
+      ],
+      "answer": 1,
+      "explanation": "Batch codes link a specific production run to supplier records, helping resolve germination failures or safety notices quickly."
+    },
+    {
+      "id": "q4",
+      "question": "A delivery driver brings an unmarked plastic jug of farm chemical with a loose cap alongside your clean seed order. What should you do?",
+      "options": [
+        "Accept it briefly on a dry shelf to confirm later",
+        "Decant leftover liquid into tighter clean bottles",
+        "Leave it beside seed bags until the next trip",
+        "Refuse the leaking unmarked jug and alert supplier"
+      ],
+      "answer": 3,
+      "explanation": "Unlabelled leaking chemical jugs pose severe poisoning and spill hazards; never accept or transfer them."
+    },
+    {
+      "id": "q5",
+      "question": "How does maintaining one simple running delivery and shelf log save money across a busy farm season?",
+      "options": [
+        "It stops double buying and notes shelf spots",
+        "It lets you skip inspecting seals on arrival",
+        "It lowers supplier unit prices automatically",
+        "It shows which seeds will give the best harvest"
+      ],
+      "answer": 0,
+      "explanation": "Knowing what you already own and where it sits eliminates wasted repeat purchases and lost expired stock."
+    }
+  ]
+}

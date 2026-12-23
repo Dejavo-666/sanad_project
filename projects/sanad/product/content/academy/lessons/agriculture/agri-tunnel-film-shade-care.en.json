@@ -1,0 +1,246 @@
+{
+  "minutes": 15,
+  "recap": "From the greenhouse structure parts lesson, you know how the frame, gutters, cladding, doors, vents, and shade screens work together from ground level. You also know why climbing onto roofs, repairing tall frames, and tensioning structures against wind belong strictly to experienced specialist crews.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A pinhole tear in greenhouse plastic film or one snapped wiggle-wire clip looks harmless on a calm morning—yet the next gust catches that loose flap and peels an entire bay off in minutes. Inspecting cladding, insect nets, shade screens, and base anchors calmly from ground level lets you fix minor reachable issues early and call specialist crews before major roof damage happens.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What to look for during a ground-level cladding walk",
+      "body": "Walk slowly around both the outside and inside of a plastic house or shade house in clear daylight, keeping both feet firmly on flat dry ground. On polyethylene film, scan for four warning signs: tiny puncture slits caused by rubbing branches or tool handles, cloudy chalky brittleness from strong ultraviolet (UV) sun ageing, billowing pockets where film slips out of locking channels, and sharp metal edges or protruding bolts poking near plastic.\n\nOn shade nets and fine insect screens around vents and doorways, check seam stitching, cable ties, corner tension, and small lower rips near mowing edges where whiteflies and moths slip straight inside. Look along ground-level anchor posts and concrete collars for shifting soil, rusted straps, or leaning uprights after storms. Note high roof tears, loose ridge vents, or bowed hoops from below with photos rather than climbing up to touch them."
+    },
+    {
+      "type": "diagram",
+      "heading": "Sorting ground-level findings into reachable fixes or specialist work",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "walk",
+            "label": "Ground-level visual walk",
+            "kind": "source"
+          },
+          {
+            "id": "low",
+            "label": "Small low tear or clip",
+            "kind": "sensor"
+          },
+          {
+            "id": "high",
+            "label": "Roof tear or bowed frame",
+            "kind": "sensor"
+          },
+          {
+            "id": "tape",
+            "label": "Dry clean UV repair tape",
+            "kind": "outlet"
+          },
+          {
+            "id": "crew",
+            "label": "Call specialist crew",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "walk",
+            "to": "low",
+            "kind": "signal"
+          },
+          {
+            "from": "walk",
+            "to": "high",
+            "kind": "signal"
+          },
+          {
+            "from": "low",
+            "to": "tape",
+            "kind": "mechanical"
+          },
+          {
+            "from": "high",
+            "to": "crew",
+            "kind": "mechanical"
+          }
+        ],
+        "notes": {
+          "walk": "Stay on flat ground outside and inside doors.",
+          "low": "Reachable safely without ladders or climbing.",
+          "high": "Anything overhead or structural carries fall risk.",
+          "tape": "Use dedicated UV-rated greenhouse film tape only.",
+          "crew": "Trained riggers handle re-skinning and frame work."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Checking locking channel clips along a greenhouse sidewall",
+      "picture": {
+        "brief": "Close outdoor photo of an adult hand standing on dry gravel inspecting the zig-zag metal wiggle-wire spring resting securely inside an aluminium locking channel holding taut clear greenhouse plastic film along a low sidewall.",
+        "alt": "Inspecting wiggle-wire locking clips holding greenhouse sidewall film."
+      },
+      "caption": "Intact locking channels and smooth spring wires keep sidewalls tight so gusts cannot catch a loose edge."
+    },
+    {
+      "type": "text",
+      "heading": "Minor low-height repairs versus specialist crew work",
+      "body": "A small dry puncture or split within comfortable standing reach on a calm day can be stopped from ripping further using dedicated UV-stabilised greenhouse repair tape. Ordinary household packaging tape peels, cracks, and leaves glue residue quickly under sun and condensation. Clean dust and moisture off both sides of the film gently, round the tape corners with scissors so wind cannot lift a sharp tip, and pad any rubbing bolt or hoop bracket with smooth pipe insulation or folded scrap film underneath.\n\nEverything else stops strictly at ground level. Never step on ladders leaning against thin greenhouse hoops, never walk onto curved plastic roofs or purlins (they snap or tear without warning), and never try re-tensioning torn roof sheets in breezy weather. Call a professional greenhouse installer whenever film shows wide UV brittleness, steel arches bend, overhead cables slacken, or roof panels loosen."
+    },
+    {
+      "type": "order",
+      "heading": "Patching a tiny reachable sidewall tear on a calm day",
+      "items": [
+        "Confirm the tear sits safely within easy standing reach on a calm windless morning—if higher, bent, or flapping in gusts, stop and log it for a specialist crew.",
+        "Inspect the edge closely to spot what caused the hole (rubbing wire, thorny branch, or loose screw) and remove or pad that sharp point smoothly.",
+        "Wipe both inner and outer plastic surfaces dry and clean with a soft cloth so adhesive bonds smoothly without trapped dust or droplets.",
+        "Cut dedicated UV-stabilised greenhouse repair tape with gently rounded corners, overlap well past both ends of the split, and press flat without stretching the film.",
+        "Record the patched bay location and date in your farm notebook so you can watch whether ageing film elsewhere needs scheduled professional replacement."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close view of an adult wearing clean cotton work gloves wiping a small dry patch of clear greenhouse plastic sidewall with a soft dry cloth near a tiny split, bright calm morning light.",
+            "alt": "Wiping dust and moisture from a greenhouse sidewall before taping."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of hands pressing a neat rectangle of clear smooth rounded-corner greenhouse repair tape firmly flat over a short slit on a taut sidewall film, dry sunlit farmyard beyond.",
+            "alt": "Pressing rounded-corner UV greenhouse repair tape over a low split."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never climb onto a greenhouse roof, curved hoop, gutter, or rickety ladder leaning against lightweight tubing. Plastic cladding and thin arches cannot carry human weight and tear without warning, risking severe falls and crushing injuries. Leave all roof repairs, re-skinning, tall vent cables, and storm-damaged frames strictly to trained, harnessed specialists."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Checking film, insect screens, locking channels, and base anchors calmly from flat ground after storms.",
+        "Patching tiny reachable splits with rounded-corner UV greenhouse repair tape once surfaces are clean and dry.",
+        "Photographing high roof tears, slack cables, or leaning steel frames for professional crews."
+      ],
+      "bad": [
+        "Climbing onto aluminium gutters or leaning ladders against flexible plastic sidewalls to patch high tears.",
+        "Using ordinary clear office tape or brown parcel tape that peels loose after a few sunny afternoons.",
+        "Ignoring small frayed insect-net holes around doorways while pests stream straight into the crop."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "UV brittleness",
+          "original": "Ultraviolet (UV) degradation",
+          "meaning": "Sun-ageing that turns greenhouse film cloudy, stiff, and prone to splitting easily under wind."
+        },
+        {
+          "term": "Wiggle wire",
+          "original": "Locking channel spring wire",
+          "meaning": "The zig-zag coated spring wire holding polyethylene film securely inside an aluminium channel."
+        },
+        {
+          "term": "UV repair tape",
+          "original": "UV-stabilised greenhouse tape",
+          "meaning": "Durable sun- and moisture-resistant film tape built specifically to patch minor clean greenhouse tears."
+        },
+        {
+          "term": "Rubbing point",
+          "original": "Abrasion / Chafing point",
+          "meaning": "A sharp bolt, rough clamp, or waving branch that gradually saws a slit through moving plastic cladding."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Inspect greenhouse film, nets, channels, and ground anchors regularly from flat ground—especially after high wind.",
+    "Fix only small dry tears within comfortable standing reach using dedicated rounded-corner UV greenhouse tape.",
+    "Pad rubbing bolts or cut back thorny branches so patched slits do not reappear in the same spot.",
+    "Never climb roofs, gutters, or curved hoops; photograph high or structural damage for harnessed specialist crews."
+  ],
+  "exercise": {
+    "title": "Complete a ground-level greenhouse inspection checklist",
+    "steps": [
+      "Stand firmly on flat ground outside a real plastic house, shade net, or low tunnel (or sketch a greenhouse bay on paper showing doors, sidewalls, roof vents, and base posts).",
+      "Scan systematically for five clues: small tears, UV cloudiness or brittleness, loose locking wire, rubbing points, and frayed insect screen edges.",
+      "Sort every real or imagined fault into two columns in your notebook: 'reachable low fix (clean UV tape or clip)' versus 'specialist crew only (high, roof, cable, or frame damage)'.",
+      "Add one note naming the date and post-storm follow-up reminder so progressive wear stays easy to track."
+    ],
+    "doneWhen": "You have written a ground-level inspection map separating minor low-height care clearly from high or structural specialist work.",
+    "safety": [
+      "Perform every inspection step strictly from flat solid ground—never climb onto hoops, ladders against film, or roof gutters.",
+      "Do not pull on flapping torn plastic sheets during gusty wind; wait for calm conditions and call a professional crew.",
+      "Stay alert for jagged loose wires, broken glass, or low overhead electrical fixtures inside older structures."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "During a windy morning inspection, you spot a metre-long split high along the curved plastic roof bay. What is the safe action?",
+      "options": [
+        "Lean a sturdy ladder on the hoop and tape it now",
+        "Walk along the metal gutter bar to seal the seam",
+        "Photograph from ground level and call specialists",
+        "Pull the loose edge down gently using a long pole"
+      ],
+      "answer": 2,
+      "explanation": "Roof work on thin frames and flexible film carries severe fall risk; only trained harnessed crews should repair overhead splits."
+    },
+    {
+      "id": "q2",
+      "question": "Why does dedicated UV-stabilised greenhouse tape outperform ordinary parcel tape on minor low-height tears?",
+      "options": [
+        "It resists sunlight, moisture, and peeling outdoors",
+        "It bonds strongly even onto dusty wet condensation",
+        "It stretches loose film tight across bent arches",
+        "It blocks daylight slightly to cool sunny beds"
+      ],
+      "answer": 0,
+      "explanation": "Ordinary parcel adhesives fail rapidly under UV light and humidity; greenhouse tape is formulated to stick cleanly outdoors."
+    },
+    {
+      "id": "q3",
+      "question": "Before pressing repair tape onto a tiny reachable slit along a sidewall, why should you round off the tape corners?",
+      "options": [
+        "So rainwater runs off the patch toward the roof edge",
+        "So wind and wipes cannot catch and lift sharp tips",
+        "So the glue sticks faster on cool, cloudy mornings",
+        "So the patch lets more daylight reach the beds"
+      ],
+      "answer": 1,
+      "explanation": "Square tape corners curl and lift first in wind and damp air; rounded edges stay firmly sealed far longer."
+    },
+    {
+      "id": "q4",
+      "question": "Which clue along a greenhouse sidewall suggests ageing plastic cladding may soon need scheduled replacement by a crew?",
+      "options": [
+        "Light morning condensation forming across tight walls",
+        "Glossy elastic film seated inside aluminium tracks",
+        "Clear UV patch tape holding tight in calm sunshine",
+        "Cloudy chalky brittleness cracking near clips"
+      ],
+      "answer": 3,
+      "explanation": "UV-degraded film turns cloudy, brittle, and rigid, losing elasticity so small nicks unzip rapidly across bays in storms."
+    },
+    {
+      "id": "q5",
+      "question": "Why does inspecting fine insect screens around lower doors matter just as much as checking the overhead plastic roof?",
+      "options": [
+        "Because torn mesh weakens metal hoop anchoring fast",
+        "Because screens regulate indoor moisture condensation",
+        "Because small gaps let whiteflies and aphids inside",
+        "Because mesh holds the side curtain weights level"
+      ],
+      "answer": 2,
+      "explanation": "Damaged insect netting cancels the exclusion barrier of a protected house, letting flying pests build up inside quickly."
+    }
+  ]
+}

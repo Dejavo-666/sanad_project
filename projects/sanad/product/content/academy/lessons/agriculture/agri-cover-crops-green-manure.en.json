@@ -1,0 +1,218 @@
+{
+  "minutes": 14,
+  "recap": "From the seasonal crop families lesson, you know how separating legumes, grasses, brassicas, and fruiting families keeps beds balanced. From the composting fundamentals lesson, you know how green nitrogen-rich tissue and dry carbon stalks feed soil biology as they break down.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Leaving beds bare between harvest and next season invites erosion, crusty hard soil, lost organic matter, and thick banks of weeds. Cover crops—plants grown mainly to shield and rebuild soil rather than to be sold at market—anchor topsoil with living roots, capture sunlight off-season, and turn straight into green manure when cut down cleanly at the right moment.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Legume versus grass cover crops: choosing what your soil needs",
+      "body": "Two broad cover-crop families do the heaviest lifting on small farms. Legumes—such as vetch, clover, field peas, and faba beans—host helpful bacteria inside small root nodules that pull nitrogen gas straight from soil air and store it in living stems and leaves. They boost fertility ahead of hungry summer crops such as tomatoes, peppers, or maize, though legume roots stay softer and vanish faster after cutting.\n\nGrasses and cereals—such as barley, oats, rye, and sorghum-sudangrass—build dense fibrous root mats and generous leafy biomass quickly. They excel at stopping wind and rain erosion on slopes, smothering winter weeds, loosening tight surface crusts, and soaking up leftover nutrients that winter rain would otherwise wash below root depth. Many farmers sow a simple mixed blend of legume plus cereal so deep fibrous roots and nitrogen-fixing nodules work together side by side."
+    },
+    {
+      "type": "diagram",
+      "heading": "Off-season cover crop cycle before the cash crop",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "sow",
+            "label": "Sow after harvest"
+          },
+          {
+            "id": "grow",
+            "label": "Roots guard bare soil"
+          },
+          {
+            "id": "cut",
+            "label": "Cut at early flowering"
+          },
+          {
+            "id": "rest",
+            "label": "Decompose and settle"
+          },
+          {
+            "id": "plant",
+            "label": "Plant main cash crop"
+          }
+        ],
+        "notes": {
+          "sow": "Match legume or cereal to season and local rainfall.",
+          "grow": "Blocks weeds, wind erosion, and nutrient leaching.",
+          "cut": "Stop growth before hard mature weed-like seeds form.",
+          "rest": "Give microbes time to break soft green stems down.",
+          "plant": "Transplant or sow main crop into softer richer soil."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Mixed legume and cereal cover crop shielding an orchard aisle",
+      "picture": {
+        "brief": "Medium outdoor morning photo along a young fruit orchard row showing a lush low green strip of clover and young barley growing neatly between spaced tree rows while clean bare drip-irrigated soil circles remain clear around tree trunks.",
+        "alt": "Green clover and barley cover strip protecting soil between young orchard rows."
+      },
+      "caption": "Keeping bare aisles under a living legume-and-cereal blanket reduces dust, stops runoff, and builds organic matter between cash crops."
+    },
+    {
+      "type": "text",
+      "heading": "Terminating cover crops cleanly before they set seed or compete",
+      "body": "Timing is everything when turning a cover crop into green manure. Let cereal rye or vetch mature hard ripe seeds and you accidentally sow next season's toughest weed problem right across your vegetable bed. Leave a living cover standing too close into warm dry planting weather and its roots steal scarce moisture straight away from newly planted cash-crop seedlings.\n\nMost soft annual cover crops are easiest to terminate right around early flowering—when foliage holds peak tenderness and nitrogen yet seeds have not hardened. On small hand-worked plots, chop tops cleanly near ground level with sharp hand shears or a hoe, leaving roots underground to rot and open natural drainage channels. Either leave the cut stems on top as protective mulch or turn green tissue shallowly into moist soil, then allow a calm settling pause so fresh rotting material finishes releasing nitrogen without burning seeds or young transplants."
+    },
+    {
+      "type": "order",
+      "heading": "Planning and finishing a small cover-crop bed",
+      "items": [
+        "Pick an off-season bed or orchard aisle and check which crop family grew there last so your cover crop adds diversity instead of sharing the same family diseases.",
+        "Select clean locally adapted seed—a legume for nitrogen, a cereal for erosion control and weed suppression, or a gentle mix of both.",
+        "Sow onto lightly loosened, moist soil following the seed supplier's season and spacing notes, protecting sprouts briefly from heavy birds.",
+        "Monitor the cover closely as buds swell; cut stems cleanly before flowers form ripe seeds and before dry spring heat draws moisture needed by the next crop.",
+        "Leave chopped foliage on top as mulch (or incorporate lightly) and wait calmly until soft residue breaks down cleanly before sowing or transplanting."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor view of an adult hand gently scattering small pale pea and barley cover-crop seeds evenly across a freshly raked damp garden soil bed, soft natural morning light.",
+            "alt": "Hand scattering mixed pea and barley cover-crop seeds across damp soil."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of an adult hand in a sturdy gardening glove holding sharp garden shears cutting tender flowering green vetch and barley stems low above moist soil, freshly cut stems lying flat across the bed as green mulch.",
+            "alt": "Cutting flowering cover-crop stems low to rest flat as green mulch."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never leave tall dry cover crops standing tight beside wooden sheds, beehives, or dry summer fences where they become fast-burning fire fuel. Wear sturdy gloves and keep blades pointed away from hands and feet when cutting tough stems. If you keep livestock, consult a veterinarian before letting animals graze unknown legumes or wilted sorghum shoots, which can cause bloat or toxic reactions."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Choosing legumes for nitrogen, cereals for dense roots and weed cover, or a balanced mix of both.",
+        "Cutting cover crops around early flowering so tender green matter breaks down cleanly without ripe seed.",
+        "Allowing a quiet settling pause between turning green manure in and planting tender seedlings."
+      ],
+      "bad": [
+        "Letting annual vetch or rye drop hard mature seed heads straight back into a vegetable bed.",
+        "Leaving thick living cover crops competing beside thirsty young saplings or seedlings in dry wind.",
+        "Sowing tiny vegetable seeds directly into a freshly turned mass of raw wet green stems the same hour."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Cover crop",
+          "original": "Cover crop",
+          "meaning": "A crop grown mainly to cover, anchor, and improve soil between cash crops rather than for direct harvest."
+        },
+        {
+          "term": "Green manure",
+          "original": "Green manure",
+          "meaning": "Tender cover-crop foliage cut down and returned to the soil surface or shallow topsoil to feed soil biology."
+        },
+        {
+          "term": "Nitrogen fixation",
+          "original": "Biological nitrogen fixation",
+          "meaning": "The natural partnership between legume roots and soil bacteria that converts soil air nitrogen into plant-usable form."
+        },
+        {
+          "term": "Termination",
+          "original": "Cover-crop termination",
+          "meaning": "Stopping a cover crop's growth cleanly before it sets invasive seed or competes with the next main crop."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Legumes (vetch, clover, field peas) add nitrogen through root nodules; cereals (barley, oats, rye) anchor soil and build dense organic matter.",
+    "Choose a cover crop from a different plant family than the cash crop to avoid sharing recurring soil diseases.",
+    "Terminate around early flowering—before mature seeds drop and before thirsty spring competition harms seedlings.",
+    "Leave a calm settling pause after turning green manure into soil so microbes finish initial breakdown safely."
+  ],
+  "exercise": {
+    "title": "Plan an off-season cover-crop rotation on paper",
+    "steps": [
+      "Select one resting garden bed or orchard zone that normally sits bare between seasons and write down which main crop family grew there last.",
+      "Note whether that bed needs nitrogen support (legume), erosion and crust protection (cereal/grass), or a simple blend of both—checking that the cover family differs from the main crop.",
+      "Record the season you would sow, how you would watch for early flowering buds, and the gentle hand timing you would plan to terminate growth before seed set.",
+      "Record whether you would leave stems on top as mulch or turn them shallowly, plus a calm waiting window before planting the next main crop."
+    ],
+    "doneWhen": "You have written a complete cover-crop plan matching seed family, sowing window, termination timing, and settling pause to one real bed.",
+    "safety": [
+      "Use clean sharp shears with blades angled away from fingers and wear sturdy gloves when handling rough stems.",
+      "Never leave tall dry cover crops as fire fuel beside fuel stores, farm buildings, or wooden fences.",
+      "Check with a veterinarian before feeding any cut or wilted cover crop to sheep, goats, or cattle."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which cover-crop family hosts root-nodule bacteria that capture nitrogen from soil air for the next hungry vegetable crop?",
+      "options": [
+        "Cereal grasses such as barley, oats, and winter rye",
+        "Leafy brassicas such as mustard sown between beds",
+        "Warm-season Sudan grass sown for thick shade mulch",
+        "Legume covers such as vetch, clover, and field peas"
+      ],
+      "answer": 3,
+      "explanation": "Legumes partner with nitrogen-fixing bacteria inside root nodules, enriching soil nitrogen naturally when broken down."
+    },
+    {
+      "id": "q2",
+      "question": "What main advantage do grass and cereal covers (like barley or oats) bring to a bare sloping bed over winter?",
+      "options": [
+        "They fix high nitrogen straight inside root nodules",
+        "They build dense roots that curb erosion and weeds",
+        "They remain dormant until hot summer planting starts",
+        "They eliminate the need to rotate main crop families"
+      ],
+      "answer": 1,
+      "explanation": "Fibrous cereal root mats grip sloping soil against runoff, capture excess soluble nutrients, and shade out winter weeds."
+    },
+    {
+      "id": "q3",
+      "question": "When is usually the ideal stage to cut and terminate an annual cover crop used as green manure?",
+      "options": [
+        "Around early flowering before seeds harden on stalks",
+        "After brown pods split so beds reseed automatically",
+        "Right after sprouting while leaves stay very tiny",
+        "Shortly after the next crop is planted beside it"
+      ],
+      "answer": 0,
+      "explanation": "Cutting at early flowering captures peak tender biomass while preventing invasive volunteer seed and moisture competition."
+    },
+    {
+      "id": "q4",
+      "question": "What problem occurs if you skip a settling pause and sow delicate vegetable seeds directly into freshly turned raw green stems?",
+      "options": [
+        "Cut stems evaporate moisture faster than bare soil",
+        "Old roots lock drainage pores shut during rainstorms",
+        "Active decay can harm seeds and slow germination",
+        "The stems lock away all soil nitrogen for years"
+      ],
+      "answer": 2,
+      "explanation": "Freshly incorporated residue sparks rapid microbial activity that can temporarily upset tender germination; waiting briefly lets beds settle cleanly."
+    },
+    {
+      "id": "q5",
+      "question": "Why should you check with a veterinarian before allowing sheep or goats to graze a lush wilted sorghum or legume cover strip?",
+      "options": [
+        "Green forage has no feed value, so flocks lose weight",
+        "Fresh cover crops carry foot rot up from the soil",
+        "Grazing always kills the roots that hold nitrogen",
+        "Some legumes and wilted shoots risk bloat or toxicity"
+      ],
+      "answer": 3,
+      "explanation": "Lush legumes can trigger dangerous frothy bloat and wilted sorghum-family grasses can carry toxic compounds; vet advice keeps animals safe."
+    }
+  ]
+}

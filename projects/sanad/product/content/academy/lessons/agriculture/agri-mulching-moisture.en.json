@@ -1,0 +1,240 @@
+{
+  "minutes": 14,
+  "recap": "From the seedbed preparation lesson, you know how clearing weeds, loosening compacted soil, and blending mature compost build a crumbly planting bed before sowing or transplanting. Once crops are established, protecting that soil surface keeps moisture steady and preserves the loose structure you worked to create.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "Bare soil exposed to summer sun, wind, and pounding raindrops bakes into a hard crust, loses stored water rapidly, and sprouts weeds overnight. Mulching means covering the soil surface around plants with a protective blanket—either organic materials such as clean straw and mature compost, or agricultural plastic film—to hold moisture, moderate soil temperature, and block light from weed seeds.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Organic mulch: straw, compost, shredded leaves, and wood chips",
+      "body": "Organic mulches sit directly over the soil surface and break down gradually over one or more seasons, feeding soil life and improving crumbly structure as they decay. Clean dry wheat or barley straw (free of weed seeds and herbicide residue) excels on vegetable rows because it reflects midday heat, cushions soil from dripping water, and lets rain soak straight through.\n\nMature, dark, crumbly compost works well as a shallow top-dressing around herbs and garden beds, releasing gentle nutrients slowly while darkening cool spring soils. Shredded dry leaves and coarse wood chips last longer beneath orchard trees and perennial shrubs, though woody chips belong strictly on top of the soil rather than dug deep into vegetable beds, where rotting wood temporarily ties up soil nitrogen. Always water the bed thoroughly before laying organic mulch so dry straw does not shed light irrigation water off to the paths."
+    },
+    {
+      "type": "text",
+      "heading": "Plastic mulch film: where it helps and what it costs",
+      "body": "Thin black, white, or silver-black polyethylene mulch sheets are common across commercial vegetable rows laid over drip tape. Black film warms soil early in cool seasons and blocks nearly all sunlight, shutting down weeds tightly under the sheet while cutting surface evaporation dramatically. White-topped or silver-coated films reflect harsh heat during hot summers so roots underneath stay cooler than under plain black plastic.\n\nPlastic film also brings real trade-offs. Because solid film sheds rain rather than absorbing it, irrigation lines must run underneath the sheet, and you cannot easily inspect dry spots or top-dress compost without lifting edges. Plastic breaks down in strong sunlight, must never be tilled into the soil or burned outdoors, and has to be collected and disposed of cleanly through local farm waste recycling at season's end."
+    },
+    {
+      "type": "diagram",
+      "heading": "Comparing bare soil, organic mulch, and plastic film",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            {
+              "id": "air",
+              "label": "Cool shaded air above bed",
+              "thickness": "thin"
+            },
+            {
+              "id": "mulch",
+              "label": "Organic mulch with clear stem gap",
+              "thickness": "medium"
+            },
+            {
+              "id": "roots",
+              "label": "Moist loose soil and feeder roots",
+              "thickness": "thick"
+            }
+          ],
+          "notes": {
+            "mulch": "Blocks evaporation and weeds while rain passes through.",
+            "roots": "Stays cooler, softer, and evenly hydrated longer."
+          }
+        },
+        "wrong": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            {
+              "id": "sun",
+              "label": "Hot wind and bare surface sun",
+              "thickness": "thin"
+            },
+            {
+              "id": "crust",
+              "label": "Baked dry soil crust and weeds",
+              "thickness": "medium"
+            },
+            {
+              "id": "dry",
+              "label": "Cracked fast-drying root zone",
+              "thickness": "thick"
+            }
+          ],
+          "notes": {
+            "crust": "Hardens under splash and loses moisture rapidly.",
+            "dry": "Swings sharply between dry heat and compaction."
+          }
+        },
+        "reason": "Keeping a breathable gap around stems and a protective cover over soil preserves moisture, limits weeds, and prevents collar rot."
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Straw mulch laid neatly around drip-irrigated vegetable plants",
+      "picture": {
+        "brief": "Medium outdoor garden photo showing a raised bed of young leafy vegetable plants mulched neatly with clean golden wheat straw over black drip tape, small clear rings of bare soil left around each plant stem, dry walkway beside bed.",
+        "alt": "Clean straw mulch covering a drip-irrigated bed with clear spaces around stems."
+      },
+      "caption": "Keep organic mulch evenly spread across the bed while leaving a dry breathing ring immediately around every tender stem."
+    },
+    {
+      "type": "order",
+      "heading": "Laying mulch safely without trapping stem rot",
+      "items": [
+        "Clear standing weeds gently and inspect that the drip line runs straight and leaks nowhere along the bed.",
+        "Irrigate the bare bed well so soil moisture is stored underneath before you cover the surface.",
+        "Spread clean organic mulch smoothly across the soil (or anchor plastic film edges cleanly into shallow side furrows over the drip tape).",
+        "Pull mulch slightly back from every tender plant stem or tree trunk so damp rotting material never hugs soft bark or green collar tissue.",
+        "Check soil moisture beneath the mulch regularly during the first weeks and adjust your watering schedule downward once evaporation drops."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor view of adult hands wearing clean fabric garden gloves spreading loose golden straw evenly between rows of young pepper plants along a black drip tube, bright natural daylight.",
+            "alt": "Gloved hands spreading clean straw mulch evenly between young plants."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close overhead view of a single healthy vegetable stem emerging from a small clear ring of bare dry soil surrounded by golden straw mulch, clearly showing no wet straw pressing against the base of the stem.",
+            "alt": "Clear dry breathing ring left around a plant stem inside straw mulch."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never pile damp mulch, compost, or soil tight against green vegetable stems or young fruit-tree trunks—that trapped darkness invites fungal collar rot and bark pests. Also avoid using hay cut after seeding (which sows dense weeds), chemically treated wood scraps, or straw from fields sprayed with persistent broadleaf herbicides that can distort crops."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Watering soil first, choosing weed-free organic straw or suitable film, and leaving a clear ring around each stem.",
+        "Lifting mulch gently every few days at first to check root-zone moisture so you do not overwater.",
+        "Collecting worn plastic mulch cleanly off beds at season end instead of burying or burning it."
+      ],
+      "bad": [
+        "Stacking thick wet mulch straight up against tender tomato stems or young orchard tree trunks.",
+        "Using the same frequent watering schedule after mulching without checking how wet the soil stays.",
+        "Tilling torn plastic sheets into farm soil or burning plastic waste beside fields and homes."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Mulch",
+          "original": "Mulch",
+          "meaning": "Any protective organic or sheet layer placed on top of soil to cut evaporation, moderate heat, and block weeds."
+        },
+        {
+          "term": "Collar rot",
+          "original": "Collar rot / Crown rot",
+          "meaning": "Fungal decay attacking the base of a plant stem or trunk where wet mulch or standing water sits against bark."
+        },
+        {
+          "term": "Soil crusting",
+          "original": "Surface crusting",
+          "meaning": "A hard packed top layer formed when bare soil is pounded by rain or sprinklers and baked by sun."
+        },
+        {
+          "term": "Herbicide residue",
+          "original": "Persistent herbicide carryover",
+          "meaning": "Residual weed-killer chemicals left on straw or hay that can stunt or curl sensitive vegetable crops."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Mulch shields bare soil from sun, wind, and raindrop crusting while suppressing germinating weeds.",
+    "Organic mulches feed the soil and breathe naturally, whereas plastic film controls weeds tightly beneath drip tape but must be removed cleanly.",
+    "Always water the soil thoroughly before spreading mulch, then reduce irrigation once evaporation slows.",
+    "Leave a clear, dry breathing gap around every tender stem and young tree trunk to prevent collar rot."
+  ],
+  "exercise": {
+    "title": "Compare a mulched patch against bare soil",
+    "steps": [
+      "Choose one small garden bed, planter box, or section of a vegetable row and leave a small corner bare while covering the rest cleanly with dry straw, shredded leaves, or mature compost.",
+      "Water both sections equally before laying the mulch, then pull mulch back cleanly to leave a small breathing ring around each stem.",
+      "Over two sunny days, reach gently beneath the mulch and compare both coolness and dampness against the exposed bare corner at the same time each afternoon.",
+      "Note in your farm notebook how fast each section dried, whether weeds emerged in the bare spot, and how much watering you expect to save over a warm week."
+    ],
+    "doneWhen": "You have recorded a side-by-side moisture and temperature comparison showing a clean stem-free mulch ring and reduced surface drying.",
+    "safety": [
+      "Wear simple gardening gloves when spreading dry straw, wood chips, or compost to protect against splinters, thorns, and dust.",
+      "Never burn torn agricultural plastic mulch—smoke is toxic and open burning risks field fires.",
+      "Confirm organic straw or hay comes from a trusted supplier free of persistent weed-killer residue."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should you leave a small uncovered ring right around each plant stem or young tree trunk when applying organic mulch?",
+      "options": [
+        "So water runs down the bark directly to deeper roots",
+        "So roots near the stem can dry out between runs",
+        "So granule fertiliser can be placed against the stem",
+        "So damp mulch does not cause rot around tender bark"
+      ],
+      "answer": 3,
+      "explanation": "Moisture and rotting mulch held tightly against a stem collar promote fungal collar rot and give insects hidden shelter."
+    },
+    {
+      "id": "q2",
+      "question": "Which drawback comes specifically with using solid black plastic mulch instead of clean organic wheat straw?",
+      "options": [
+        "Plastic film uses up soil nitrogen as it breaks down",
+        "Solid film sheds rain and must be removed after use",
+        "Black plastic lets more weeds sprout underneath",
+        "Solid film keeps early spring soils cooler than straw"
+      ],
+      "answer": 1,
+      "explanation": "Impermeable film keeps rain out of the bed, complicates adding compost, and must be removed and recycled cleanly instead of left in the soil."
+    },
+    {
+      "id": "q3",
+      "question": "Why is it best to irrigate bare soil thoroughly before laying a fresh blanket of dry straw mulch?",
+      "options": [
+        "So wet straw packs tighter and stops blowing in wind",
+        "So the straw starts to rot quickly and feeds the crop",
+        "So water reaches roots before dry mulch sheds runs",
+        "So shallow seeds germinate faster beneath dry straw"
+      ],
+      "answer": 2,
+      "explanation": "Dry organic mulch can soak up or shed light watering; pre-wetting puts moisture right around roots before sealing the top."
+    },
+    {
+      "id": "q4",
+      "question": "Where is coarse wood-chip mulch generally well suited, rather than mixing it deep into a vegetable planting bed?",
+      "options": [
+        "On the surface around trees, shrubs, and pathways",
+        "Mixed deep into carrot beds before direct sowing",
+        "Tilled thoroughly under leafy greens every spring",
+        "Used alone as a growing mix in seedling trays"
+      ],
+      "answer": 0,
+      "explanation": "Surface wood chips last well beneath perennials and trees, whereas mixing raw woody chips into vegetable soil temporarily ties up nitrogen."
+    },
+    {
+      "id": "q5",
+      "question": "After spreading mulch neatly over a vegetable bed, what should happen to your existing irrigation schedule?",
+      "options": [
+        "Keep the exact same schedule all summer regardless",
+        "Check root moisture and cut runs as drying slows",
+        "Double run length because mulch blocks water down",
+        "Sprinkle the top of the mulch daily instead"
+      ],
+      "answer": 1,
+      "explanation": "Mulch cuts evaporation significantly, so keeping the old unmulched schedule often over-waters and suffocates roots."
+    }
+  ]
+}
