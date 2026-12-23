@@ -4,6 +4,9 @@ Notes, the cost log and the way the work is organised. App code is never in this
 review. A script on GitHub fills it (`scripts/updates-log.py`), newest first, times in UTC.
 
 <!-- new updates go below this line -->
+- **23 Dec 2026, 22:31** (Cost log): The Claude usage of the project chat of 23 December (14:07 to 22:12 UTC) was added to the cost log. **Why:** the owner wants every Claude use in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/632e0188bfb1348c3a0bf2a7dc0b8af83948f661)
+- **23 Dec 2026, 22:12** (Notes): Lesson tester findings for agent pull request #25. [See the change](https://github.com/Dejavo-666/sanad_project/commit/9f34928c7b642107c58a038208bb69551c7b770e)
+- **23 Dec 2026, 18:52** (Task files): The review of the 20 advanced carpentry lessons is written down and the set is approved. **Why:** GitHub's scripts need this record to run the full checks and add the lessons to the app. [See the change](https://github.com/Dejavo-666/sanad_project/commit/201d9dcea1c81aaa9cff91ae3613bc067ab36e2b)
 - **23 Dec 2026, 19:24** (Cost log): The Claude usage of the quiz fixes is logged. **Why:** every Claude use goes in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/2e6bfb56e39396599078fc9f4a8f74f590221045)
 - **23 Dec 2026, 18:58** (Cost log): Added the Claude usage of repairing the lesson tester and fixing lesson sets 35 and 37 to the cost log. **Why:** Every use of Claude is recorded, so you can see where the usage goes. [See the change](https://github.com/Dejavo-666/sanad_project/commit/10188effc1e2d848dd40a081ec5fd792d0325d4a)
 - **23 Dec 2026, 18:53** (Cost log): Added what the review of the advanced carpentry lessons used to the cost log. **Why:** Every use of Claude is logged, so you can see where the usage goes. [See the change](https://github.com/Dejavo-666/sanad_project/commit/14d7003d22cc5460e72714621970f18be0280294)
