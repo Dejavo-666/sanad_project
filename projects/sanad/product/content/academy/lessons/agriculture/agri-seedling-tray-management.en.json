@@ -129,7 +129,7 @@
     },
     {
       "type": "warning",
-      "body": "Wear clean gloves when handling dusty fine sowing mixes and keep water strictly clear of overhead plug-in nursery grow lights, heat mats, or extension leads. Never use household bleach or cleaning sanitiser mixed blindly in closed rooms—follow product safety directions outdoors and rinse trays thoroughly with plain water before filling."
+      "body": "Wear clean gloves when handling dusty fine sowing mixes and keep water strictly clear of overhead plug-in nursery grow lights, heat mats, or extension leads. Never mix bleach with any other cleaner, because the fumes are poisonous. Use one product at a time, outdoors, as its label says, and rinse trays thoroughly with plain water before filling."
     },
     {
       "type": "compare",
@@ -186,7 +186,7 @@
     ],
     "doneWhen": "You have written a clean tray-sowing checklist, sample tags, and light/watering checks that prevent leggy growth and damping-off.",
     "safety": [
-      "Never mix cleaning chemicals carelessly indoors; rinse washed trays thoroughly outdoors with clean water.",
+      "Never mix cleaning chemicals with each other; use one product as its label says, and rinse washed trays thoroughly outdoors with clean water.",
       "Keep all watering cans and wet mist bottles well away from electrical nursery lights, heat mats, and wall plugs.",
       "Wear a simple dust mask if dry starter mix kicks up fine dust while filling trays."
     ]
@@ -199,7 +199,7 @@
         "Natural air pruning from dry flow beneath wire mesh",
         "Mild salt scorch from buffered coco coir media",
         "Damping-off fungal collapse from damp cold cells",
-        "Early wind hardening stiffening tender young stems"
+        "Strong sunlight that burned the stems by day"
       ],
       "answer": 2,
       "explanation": "Damping-off attacks tender stems at the wet soil collar whenever hygiene, drainage, morning timing, or airflow fall short."
@@ -221,8 +221,8 @@
       "question": "When filling a clean multi-cell tray with moist starter mix, why should you tap it gently instead of pressing cells rock-hard?",
       "options": [
         "Because loose mix warms deeper during chilly nights",
-        "Because firm cells block fine mist from soaking in",
-        "Because tapped cells stop seeds sprouting upside down",
+        "Because packed mix pushes seeds back to the surface",
+        "Because pressed mix turns sour and spoils the seeds",
         "Because roots need oxygen pores and open drainage"
       ],
       "answer": 3,
@@ -234,8 +234,8 @@
       "options": [
         "Because warm night water builds extra leaf stretch",
         "Because soil tops dry slightly before cool nights",
-        "Because morning dew stops waterproof tags fading",
-        "Because bright midday heat locks roots too shallow"
+        "Because plants only take up water in the morning",
+        "Because evening water makes the mix turn salty"
       ],
       "answer": 1,
       "explanation": "Giving surfaces time to shed excess dampness before nightfall cuts fungal damping-off risk sharply."
@@ -244,10 +244,10 @@
       "id": "q5",
       "question": "Why should nursery trays sit elevated on open wire mesh instead of flat across solid wet plastic tables?",
       "options": [
-        "So roots enter flat damp plastic tables safely",
-        "So cold trays retain bottom puddles through noon",
+        "So roots can grow down through the mesh for support",
+        "So trays stay warm, as heat collects under the mesh",
         "So excess water drains and air reaches cell bases",
-        "So potting dust settles downward away from tags"
+        "So water stays under the cells for thirsty roots"
       ],
       "answer": 2,
       "explanation": "Raised mesh prevents standing puddles, promotes natural air pruning, and keeps fungal moisture from lingering beneath plugs."

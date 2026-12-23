@@ -151,12 +151,12 @@
   "quiz": [
     {
       "id": "q1",
-      "question": "Which four physical checks should happen right before accepting and paying for a delivery of vegetable seeds or farm supplies?",
+      "question": "Which checks should happen right before accepting and paying for a delivery of vegetable seeds or farm supplies?",
       "options": [
-        "Check only unit price and unpack bags outdoors",
+        "Check price and count, then open the bags later",
         "Sign delivery first, then check seals next week",
         "Check seals, dryness, expiry, lot tag, and order",
-        "Transfer sealed pouches straight into open trays"
+        "Check the supplier name and the size of each box"
       ],
       "answer": 2,
       "explanation": "Inspecting seals, dryness, expiry, lot codes, and specifications at delivery catches damaged or wrong stock before you pay."
@@ -166,9 +166,9 @@
       "question": "What does the first-in, first-out (FIFO) shelf rule prevent inside a small farm's dry storage room?",
       "options": [
         "Older valid stock expiring behind new deliveries",
-        "Moisture condensing rapidly inside dry seed tins",
+        "Damp slowly creeping into tightly closed seed tins",
         "Newer stock arriving with missing supplier codes",
-        "Rodents chewing open pallets stacked near doors"
+        "Rodents chewing sacks stacked close to the door"
       ],
       "answer": 0,
       "explanation": "Placing new stock behind older valid stock ensures older seed or supplies get used cleanly while still fresh."
@@ -177,7 +177,7 @@
       "id": "q3",
       "question": "Why is noting the batch or lot tag beside a seed delivery useful even if the packets look completely healthy today?",
       "options": [
-        "It lets you blend two crop varieties evenly",
+        "It proves how many seeds in a packet will sprout",
         "It traces poor germination or recalls easily",
         "It stretches printed expiry dates one season",
         "It removes the need to file paper receipts"
@@ -204,7 +204,7 @@
         "It stops double buying and notes shelf spots",
         "It lets you skip inspecting seals on arrival",
         "It lowers supplier unit prices automatically",
-        "It removes locked cabinets for chemical jugs"
+        "It shows which seeds will give the best harvest"
       ],
       "answer": 0,
       "explanation": "Knowing what you already own and where it sits eliminates wasted repeat purchases and lost expired stock."

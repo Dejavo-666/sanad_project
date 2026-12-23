@@ -22,7 +22,7 @@
       "heading": "Cleaning a screen or disc filter safely",
       "items": [
         "Close the main shut-off valve feeding the zone and stop any linked pump according to the site procedure so no water can restart unexpectedly.",
-        "Open the filter flush valve or a downstream lateral end briefly to let trapped line pressure fall completely to calm, then place a bucket under the bowl.",
+        "Place a bucket under the bowl first, then open the filter flush valve or a downstream lateral end briefly to let trapped line pressure fall completely to calm.",
         "Unscrew the filter collar or bowl by hand (or with the manufacturer's wrench if snug), inspect the rubber sealing O-ring, and slide out the screen sleeve or disc stack.",
         "Rinse screen mesh gently from the inside outward—never poke hard wire brushes or metal pins into fine mesh—and loosen the disc stack so clean water washes every groove.",
         "Seat the clean cartridge and O-ring cleanly without grit or pinching, tighten the bowl snugly without forcing the threads, close drain taps, and reopen water slowly while watching for drips."
@@ -188,8 +188,8 @@
       "question": "Why should you flush only a small group of drip lateral ends at one time rather than opening every row simultaneously?",
       "options": [
         "Opening every row draws tank silt back into the filter",
-        "Open rows pull excess air that breaks buried manifolds",
-        "Too many open caps lower water heat and thicken slime",
+        "Opening all rows builds pressure that bursts tubes",
+        "Silt gathers in one group of rows, so others need none",
         "Too many open ends slow flow below silt-clearing speed"
       ],
       "answer": 3,
@@ -199,7 +199,7 @@
       "id": "q4",
       "question": "You find grit coating the rubber O-ring and a tiny nick along the edge of the screen sleeve during cleaning. What should you do?",
       "options": [
-        "Leave grit on the O-ring to grip the threads tighter",
+        "Grease the O-ring and turn the nick to the bowl wall",
         "Clean the O-ring and replace the nicked screen sleeve",
         "Tighten the bowl harder so the nicked screen compresses",
         "Wrap thread-seal tape around the damaged mesh rim"
@@ -212,9 +212,9 @@
       "question": "Which early clue tells you a filter is filling up even on a small system with no pressure gauges installed?",
       "options": [
         "Weaker emitter flow and flatter softer lateral tubes",
-        "A noticeable rise in clear pressure along the far row",
-        "Heavier mist spray appearing at the nearest manifold",
-        "Warming water leaving the very first row emitter"
+        "Stronger emitter flow at the far end of each row",
+        "Firmer lateral tubes that feel hard when pinched",
+        "Wetter soil than usual around the first emitters"
       ],
       "answer": 0,
       "explanation": "Restricted flow through a fouled cartridge drops downstream pressure, leaving laterals softer and emitter output weaker before crops show severe wilt."

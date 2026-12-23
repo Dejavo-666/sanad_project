@@ -10,7 +10,7 @@
     {
       "type": "text",
       "heading": "First lines of defence: prevention, sanitation, and physical barriers",
-      "body": "The strongest pest control happens before pests ever arrive. Crop rotation shifts plant families between beds each season so soil-borne diseases and overwintering pests emerge to find food they cannot eat. Choosing disease-resistant varieties listed on seed packets, spacing plants for dry airflow, and watering roots via drip instead of wetting leaves late at night starve many fungal outbreaks without touching a single bottle.\n\nSanitation and physical barriers block entry directly. Clearing fallen rotted fruit, pulling dead crop stems promptly after harvest, and removing nearby weed hosts destroy breeding shelters between seasons. On high-value vegetables and nurseries, fine insect netting across greenhouse vents and low tunnels, closed double entry doors, and yellow sticky monitoring cards stop whiteflies, aphids, and moths physically before populations take hold."
+      "body": "The strongest pest control happens before pests ever arrive. Crop rotation shifts plant families between beds each season so soil-borne diseases and overwintering pests emerge to find food they cannot eat. Choosing disease-resistant varieties listed on seed packets, spacing plants for dry airflow, and watering roots via drip instead of wetting leaves late at night starve many fungal outbreaks without touching a single bottle.\n\nSanitation and physical barriers block entry directly. Clearing fallen rotted fruit, pulling dead crop stems promptly after harvest, and removing nearby weed hosts destroy breeding shelters between seasons. On high-value vegetables and nurseries, fine insect netting across greenhouse vents and low tunnels and closed double entry doors stop whiteflies, aphids, and moths physically before populations take hold, while yellow sticky cards help you monitor whether pests are present."
     },
     {
       "type": "diagram",
@@ -134,7 +134,7 @@
   ],
   "keyPoints": [
     "IPM puts prevention, crop rotation, sanitation, and insect barriers ahead of chemical interventions.",
-    "Natural predators such as ladybirds and bees help keep pests balanced—blind routine spraying wipes them out.",
+    "Natural predators such as ladybirds keep pests in check and bees pollinate crops—blind routine spraying wipes out both.",
     "Always confirm the pest identity and check severity through scouting notes before asking an agronomist for options.",
     "Regulated pesticides demand trained licensed operators, original labels, protective gear, re-entry delays, and pre-harvest waits."
   ],
@@ -170,10 +170,10 @@
       "id": "q2",
       "question": "How does rotating unrelated plant families between beds each season reduce recurring field pests?",
       "options": [
-        "It speeds breakdown of thick straw mulch layers",
+        "It rests the soil, so pests die with no crop around",
         "It breaks pest and disease cycles tied to one family",
-        "It lets beneficial bees avoid flowering crop rows",
-        "It raises soil salt enough to suppress soil larvae"
+        "It keeps bees away, so they spread fewer pests",
+        "Each new family leaves a poison that kills all pests"
       ],
       "answer": 1,
       "explanation": "Host-specific pests and soil diseases decline when their preferred crop family is replaced by an unrelated family next season."
@@ -195,9 +195,9 @@
       "question": "Why can routine broad spraying without scouting actually trigger worse pest outbreaks later in the summer?",
       "options": [
         "It wipes out natural enemies and builds resistance",
-        "It washes beneficial mulch nutrients down past roots",
-        "It forces aphids deeper inside thick leaf veins fast",
-        "It raises canopy humidity enough to trigger mildew"
+        "It feeds the leaves, so pests find more to eat",
+        "It drives pests into the soil, where they breed",
+        "It keeps leaves wet, so insect eggs hatch faster"
       ],
       "answer": 0,
       "explanation": "Unnecessary broad treatments kill ladybirds and lacewings faster than pests and favour resistant pest lines that rebound aggressively."
@@ -208,7 +208,7 @@
       "options": [
         "Any adult helper who reads the bottle carefully once",
         "An experienced neighbour using leftover farm stock",
-        "A worker wearing thin cloth gloves without eye gear",
+        "The farm owner, who may treat their own land freely",
         "A trained licensed operator with label safety gear"
       ],
       "answer": 3,

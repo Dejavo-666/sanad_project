@@ -10,7 +10,7 @@
     {
       "type": "text",
       "heading": "Reading real maturity clues instead of trusting the calendar alone",
-      "body": "Use the seed packet's days-to-maturity figure only to decide when to start checking closely. True harvest readiness combines four physical signs tailored to each crop group. Colour signals ripening shifts (deepening red, orange, or yellow on tomatoes and peppers, glossy uniform skins on eggplants, golden stalks on cereals). Firmness and snap tell you texture (crisp juicy resistance on cucumbers, slight gentle give on ripe melons, crisp snapping pods on green beans).\n\nStem separation and seed feel complete the picture. Ripe melons slip cleanly off their stem with thumb pressure, dry onions fold their tops down and develop papery necks, and dry beans or wheat grains resist a fingernail dent when dry enough for safe storage rather than feeling soft and milky inside. Walk several rows rather than judging an entire plot from one early sunny edge plant."
+      "body": "Use the seed packet's days-to-maturity figure only to decide when to start checking closely. True harvest readiness combines four physical signs tailored to each crop group. Colour signals ripening shifts (deepening red, orange, or yellow on tomatoes and peppers, glossy uniform skins on eggplants, golden stalks on cereals). Firmness and snap tell you texture (crisp juicy resistance on cucumbers, slight gentle give on ripe melons, crisp snapping pods on green beans).\n\nStem separation and seed feel complete the picture. Ripe cantaloupe-type melons slip off their stem with thumb pressure (watermelons do not), dry onions fold their tops down and develop papery necks, and dry beans or wheat grains resist a fingernail dent when dry enough for safe storage rather than feeling soft and milky inside. Walk several rows rather than judging an entire plot from one early sunny edge plant."
     },
     {
       "type": "diagram",
@@ -167,7 +167,7 @@
         {
           "term": "Stem slip",
           "original": "Full-slip / Stem separation",
-          "meaning": "The clean easy release of ripe fruit such as melons from the vine stem under gentle thumb pressure."
+          "meaning": "The clean easy release of ripe fruit such as cantaloupe from the vine stem under gentle thumb pressure."
         },
         {
           "term": "Fingernail test",
@@ -209,9 +209,9 @@
       "question": "Why should growers treat the 'days to maturity' note on a seed packet only as a starting guide rather than a strict picking date?",
       "options": [
         "Clouds slow ripening while heat moves it earlier",
-        "Soil texture alone decides every harvest calendar",
-        "Packet dates count wet irrigation runs, not days",
-        "Cool autumn nights always shorten ripening weeks"
+        "Soil type alone sets the date, whatever the weather",
+        "The printed number is for storage, not for picking",
+        "Cool nights always bring ripening forward by weeks"
       ],
       "answer": 0,
       "explanation": "Actual temperature, light, water, and cultivar response shift maturity dates; physical clues confirm real readiness."
@@ -256,10 +256,10 @@
       "id": "q5",
       "question": "Which check must always pass before any worker picks edible crops from a block treated with regulated plant-protection products?",
       "options": [
-        "Confirming morning soil moisture dropped nicely",
+        "Confirming the leaves have dried after treatment",
         "Confirming the printed pre-harvest wait ended",
-        "Confirming crates sat dry overnight in warm air",
-        "Confirming market buyers requested morning loads"
+        "Confirming that rain has washed the crop since",
+        "Confirming that no smell of the product remains"
       ],
       "answer": 1,
       "explanation": "Respecting the pre-harvest interval is mandatory so edible crops remain safe and free of unsafe residues."

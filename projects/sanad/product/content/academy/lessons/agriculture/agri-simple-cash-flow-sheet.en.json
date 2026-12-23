@@ -165,10 +165,10 @@
     "Log buyer credit separately until paid, and separate farm money cleanly from household spending."
   ],
   "exercise": {
-    "title": "Build a blank three-season cash-flow map",
+    "title": "Build a blank six-month cash-flow map",
     "steps": [
       "Draw six simple monthly columns across a clean sheet of paper (for one crop cycle from soil prep through harvest).",
-      "Add four row headings: Opening Cash (plus separate reserve), Cash Out - Upfront Inputs, Cash Out - Ongoing Water/Repairs, and Cash In - Actual Sales.",
+      "Add four row headings: Opening Cash (plus separate reserve), Cash Out - Upfront Inputs, Cash Out - Ongoing Water/Repairs, and Cash In - Actual Sales. Leave a note line below for unpaid buyer credit.",
       "Place simple checkmarks or labels (no need to invent real money amounts) showing which months carry heavy outflows versus which months bring harvest inflows.",
       "Write one sentence stating what protects the farm if a late storm delays harvest sales into the following month."
     ],
@@ -209,9 +209,9 @@
       "question": "Why should a farm keep a dedicated cash reserve strictly separate from optional equipment upgrades?",
       "options": [
         "To cover urgent water fees, repairs, or delays",
-        "To blend easily with regular household groceries",
-        "To replace keeping supplier receipts by month",
-        "To avoid tracking credit sales on paper sheets"
+        "To help pay for family groceries in good months",
+        "To buy new tools whenever a supplier has a sale",
+        "To make the end-of-year profit figure look larger"
       ],
       "answer": 0,
       "explanation": "An untouched operating reserve bridges unexpected breakdowns, higher summer water costs, or late harvest weather smoothly."
@@ -220,10 +220,10 @@
       "id": "q4",
       "question": "How should vegetables taken home for family meals be treated in your farm financial records?",
       "options": [
-        "Ignored even when regular meals come from beds",
+        "Left out, since home meals have no farm value",
         "Counted directly as bank cash inside sales rows",
         "Subtracted from buyer payouts as field spoilage",
-        "Logged in a separate home-use note, not cash"
+        "Logged in a separate home-use note, not as cash"
       ],
       "answer": 3,
       "explanation": "Recording home use shows true farm value fairly without inflating the real cash available to pay bills."
@@ -234,8 +234,8 @@
       "options": [
         "Total annual sales minus early seed outlays only",
         "Opening cash plus cash in minus actual cash out",
-        "Opening cash plus unpaid promises minus upgrades",
-        "Harvest crate count minus household family meals"
+        "Opening cash plus unpaid promises minus cash out",
+        "Cash in this month minus the value of home meals"
       ],
       "answer": 1,
       "explanation": "Closing cash tracks reality: what you started with, plus real cash arriving, minus real cash leaving during that month."

@@ -90,7 +90,7 @@
       "type": "order",
       "heading": "Walking an active sprinkler zone safely",
       "items": [
-        "Choose a calm early-morning window when wind is low and sunlight will not scorch wet foliage or waste sprays to evaporation.",
+        "Choose a calm early-morning window when wind is low and the sun will not waste the spray to evaporation.",
         "Open the zone slowly and wait until air purges out of the pipes so every riser stabilises at normal operating pattern.",
         "Walk the outer edge and aisles (staying clear of electrical pumps and slippery mud) to spot leaning risers, spinning stalls, split streams, misting, or leaks at pipe bases.",
         "Check catch patterns quickly: watch whether water hits pathways, walls, or neighbouring dry crops, and mark any blocked or damaged head with a bright flag or stake.",
@@ -187,7 +187,7 @@
     "doneWhen": "You have a simple field map showing sprinkler positions, observed faults, and relative cup depths across the zone.",
     "safety": [
       "Never adjust, clean, or unscrew a sprinkler head while the zone valve is open or pressurised.",
-      "Keep long metal sprinkler pipes upright and strictly clear of any overhead electricity wires when lifting or moving them.",
+      "Carry long metal sprinkler pipes low and level, and keep them strictly clear of any overhead electricity wires.",
       "Watch footing carefully on wet clay, plastic sheeting, or algae-slick concrete beside running risers."
     ]
   },
@@ -209,7 +209,7 @@
       "question": "Why is early morning generally preferred over late evening for running overhead sprinklers on vegetables?",
       "options": [
         "Evening water leaves too much salt on warm soil crusts",
-        "Morning runs drive deeper runoff down sloped aisles",
+        "Morning water sinks deeper because soil is colder",
         "Calm dawn air cuts drift and leaves dry faster after",
         "Night air turns medium drops into heavy drifting fog"
       ],
@@ -244,10 +244,10 @@
       "id": "q5",
       "question": "What critical hazard must workers watch for whenever carrying or lifting tall portable metal sprinkler pipes?",
       "options": [
-        "Static build-up from dry dust blowing across fields",
-        "Pipe distortion caused by warm afternoon sunshine",
+        "Air left in the pipes bursting them when tilted",
+        "Warm sun bending the pipes until they snap in two",
         "Contact with overhead electrical lines above fields",
-        "Silt slipping backward into loose riser threads"
+        "Soil from the pipe ends blocking every sprinkler"
       ],
       "answer": 2,
       "explanation": "Metal pipes raised upright can touch or arc near overhead lines with fatal shock risk; always carry pipes low and watch overhead clearances."

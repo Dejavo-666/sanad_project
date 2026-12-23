@@ -192,12 +192,12 @@
   "quiz": [
     {
       "id": "q1",
-      "question": "A tomato row shows pale yellow yellowing starting uniformly on older lower leaves while fresh top shoots remain green. Which group of clues does this fit?",
+      "question": "A tomato row shows pale yellowing starting uniformly on older lower leaves while fresh top shoots remain green. Which group of clues does this fit?",
       "options": [
         "An immobile nutrient shortage like iron or calcium",
         "A mobile nutrient shortage like nitrogen or magnesium",
         "Salt scorch from over-fertilising dry potting media",
-        "Sunscald damage restricted to shaded lower leaves"
+        "Sunscald from strong midday light on lower leaves"
       ],
       "answer": 1,
       "explanation": "Plants move mobile nutrients like nitrogen out of older lower leaves to support active growing tips first."
@@ -209,7 +209,7 @@
         "Mobile nitrogen shortage pulled from lower leaves",
         "Potassium burn starting along mature leaf margins",
         "Limited iron uptake showing on young shoot tissue",
-        "Phosphorus lock-up leaving bright white leaf holes"
+        "Phosphorus shortage caused by cold spring soil"
       ],
       "answer": 2,
       "explanation": "Iron is immobile in the plant, so limited iron availability—very common in high-pH alkaline soils—appears as interveinal chlorosis on fresh shoots."
@@ -219,9 +219,9 @@
       "question": "Before adding fertiliser to yellowing vegetable beds sitting in heavy clay, what should you inspect first?",
       "options": [
         "Root moisture, drainage, soil warmth, pests, and salts",
-        "Leaf size compared against neighbouring farms last year",
-        "Seed-packet maturity dates printed for cooler regions",
-        "Mulch colour differences between morning and dusk light"
+        "Which fertiliser the neighbours spread there last year",
+        "Whether the fertiliser bag lists enough nitrogen",
+        "How many leaves turned yellow since the last feeding"
       ],
       "answer": 0,
       "explanation": "Waterlogged roots, chill, soil pests, and salinity mimic nutrient shortages; adding fertiliser onto stressed roots burns them further."
@@ -230,9 +230,9 @@
       "id": "q4",
       "question": "Why can applying extra fertiliser by guess onto a struggling dry plant make symptoms worse quickly?",
       "options": [
-        "Extra nutrients block sunlight on upper leaf blades",
-        "Granules seal soil pores so rain cannot soak down",
-        "Excess nitrogen freezes tender root tips overnight",
+        "Extra nutrients coat leaf blades and block sunlight",
+        "Granules swell and seal the soil against rainfall",
+        "Extra feed cools the soil so the roots stop growing",
         "Concentrated salts pull water from stressed roots"
       ],
       "answer": 3,
