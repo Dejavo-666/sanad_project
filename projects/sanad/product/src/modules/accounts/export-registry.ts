@@ -28,6 +28,7 @@ export const USER_DATA_AREAS = [
   'community',
   'fixes',
   'search',
+  'plans',
 ] as const;
 
 const USER_DATA_LOADERS: readonly (() => Promise<unknown>)[] = [
@@ -45,6 +46,7 @@ const USER_DATA_LOADERS: readonly (() => Promise<unknown>)[] = [
   () => import('@/modules/community/user-data'),
   () => import('@/modules/fixes/user-data'),
   () => import('@/modules/search/user-data'),
+  () => import('@/modules/plans/user-data'),
 ];
 
 const handlers = new Map<string, UserDataHandler>();

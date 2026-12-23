@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, FileText, Plus, Printer } from 'lucide-react';
+import { CheckCircle2, Plus, Printer } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import {
   Badge,
@@ -18,14 +18,18 @@ import type { LocaleCode, RiskLevel, TrustLevel } from '@/db/schema';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useJob } from '@/lib/use-job';
 import type { FactView } from '@/modules/claims/types';
+import {
+  readLimitError,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
 import { GuideLanguageLabel } from '@/modules/regions/components/GuideLanguageLabel';
 import { GuideField, GuideLocaleProvider } from './GuideText';
+import {
+  GuideSectionAlerts,
+  type GuideSectionMissingKey,
+} from './GuideSectionAlerts';
 
-export type GuideSectionMissingKey =
-  | 'product'
-  | 'manual'
-  | 'safetyCheck'
-  | 'safetyConfirm';
+export type { GuideSectionMissingKey };
 
 export type GuideSectionGuideItem = {
   id: string;
@@ -84,6 +88,7 @@ export function GuideSectionClient({
   const [jobId, setJobId] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
   const [confirmNewOpen, setConfirmNewOpen] = useState(false);
   const handledJobRef = useRef<string | null>(null);
   const job = useJob<{ guideId?: string }>(jobId);
@@ -126,6 +131,7 @@ export function GuideSectionClient({
       return;
     }
     setError(null);
+    setLimitError(null);
     setStarting(true);
     try {
       const response = await fetch(
@@ -139,6 +145,12 @@ export function GuideSectionClient({
           body: JSON.stringify(fresh ? { fresh: true } : {}),
         },
       );
+      const limit = response.ok ? null : await readLimitError(response);
+      if (limit) {
+        setLimitError(limit);
+        setStarting(false);
+        return;
+      }
       let payload: {
         jobId?: string;
         error?: { message?: string; code?: string; details?: { code?: string } };
@@ -187,32 +199,11 @@ export function GuideSectionClient({
   return (
     <GuideLocaleProvider locale={activeGuide?.locale ?? locale}>
     <div className="flex flex-col gap-4" data-testid="guide-section">
-      {!activeGuide && missing.length > 0 ? (
-        <Notice tone="warning" title={t('missingTitle')}>
-          <ul className="flex flex-col gap-2">
-            {missing.map((item) => (
-              <li key={item.key}>
-                <a
-                  href={item.href}
-                  data-testid={`guide-missing-${item.key}`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-control px-1 text-sm font-medium text-primary underline-offset-2 hover:underline"
-                >
-                  <FileText aria-hidden="true" className="h-4 w-4 shrink-0" />
-                  <span>{t(`missing.${item.key}`)}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Notice>
-      ) : null}
-
-      {error ? (
-        <div data-testid="guide-error">
-          <Notice tone="danger" live>
-            {error}
-          </Notice>
-        </div>
-      ) : null}
+      <GuideSectionAlerts
+        missing={activeGuide ? [] : missing}
+        limitError={limitError}
+        error={error}
+      />
 
       {latestFailed && !busy ? (
         <div data-testid="guide-failed-notice">

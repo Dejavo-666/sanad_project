@@ -25,7 +25,7 @@ env:
 jobs:
   worker:
     runs-on: ubuntu-latest
-    timeout-minutes: 110  # longer than WORKER_TIMEOUT (90m), so a slow round still sends its result back
+    timeout-minutes: 170  # longer than WORKER_TIMEOUT (150m), so a slow round still sends its result back
     permissions:
       contents: read
     outputs:
@@ -33,6 +33,7 @@ jobs:
       product: ${{ steps.round.outputs.product }}
       round: ${{ steps.round.outputs.round }}
       tester: ${{ steps.round.outputs.tester }}
+      part: ${{ steps.round.outputs.part }}   # a builder's part of a split task (scripts/split-build.sh): no tester, no checks job
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,6 +67,7 @@ jobs:
           echo "product=$(bash "$tools/scripts/github-round.sh" job wt PRODUCT || true)" >> "$GITHUB_OUTPUT"
           echo "round=$(bash "$tools/scripts/github-round.sh" job wt ROUND || true)" >> "$GITHUB_OUTPUT"
           echo "tester=$(bash "$tools/scripts/github-round.sh" job wt TESTER || true)" >> "$GITHUB_OUTPUT"
+          echo "part=$(bash "$tools/scripts/github-round.sh" job wt PART || true)" >> "$GITHUB_OUTPUT"
           bash "$tools/scripts/github-round.sh" worker "$tools" "$GITHUB_WORKSPACE/wt" "$GITHUB_WORKSPACE/out"
           echo "finished=$(cat out/FINISHED)" >> "$GITHUB_OUTPUT"
           cat out/RUN.log
@@ -82,14 +84,14 @@ jobs:
     needs: worker
     if: needs.worker.outputs.finished == 'true' && needs.worker.outputs.tester != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 170
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v4
         with:
           path: wt
-          fetch-depth: 2
+          fetch-depth: 14  # a split task: back to the round's base
           persist-credentials: false
       - name: Keep the workflow's own scripts apart from the worker's copy
         run: |
@@ -129,7 +131,7 @@ jobs:
 
   checks:
     needs: [worker, tester]
-    if: always() && needs.worker.outputs.finished == 'true'
+    if: always() && needs.worker.outputs.finished == 'true' && needs.worker.outputs.part == ''
     runs-on: ubuntu-latest
     timeout-minutes: 90  # the full browser test set takes about 12 minutes on top of the other checks
     permissions:
@@ -138,7 +140,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: wt
-          fetch-depth: 2
+          fetch-depth: 14  # a split task: back to the round's base
           persist-credentials: false
       - name: Keep the workflow's own scripts apart from the worker's copy
         run: |
@@ -175,8 +177,10 @@ jobs:
           # Lint warnings are compared with main's product too (scripts/lint-warnings.mjs, the owner's rule of 20 December 2026).
           [ ! -d "$RUNNER_TEMP/main-product" ] || export WF_MAIN_PRODUCT="$RUNNER_TEMP/main-product"
           bash "$RUNNER_TEMP/tools/scripts/wf.sh" ci-checks "$GITHUB_WORKSPACE/wt/${{ needs.worker.outputs.product }}" "$GITHUB_WORKSPACE/checks" "${{ needs.worker.outputs.round }}" || true
+          # A split task: everything since the round's base, so the builders' parts are looked at too.
+          since="$(bash "$RUNNER_TEMP/tools/scripts/github-round.sh" job wt GUARD_BASE || true)"
           # The guard: flags changes in this round that can make the checks prove less (wf.sh guard_flags), for the review.
-          bash "$RUNNER_TEMP/tools/scripts/wf.sh" guard "$GITHUB_WORKSPACE/wt" "$(git -C wt rev-parse "$GITHUB_SHA^")" "$(cat out/WORK)" "${{ needs.worker.outputs.product }}" "$GITHUB_WORKSPACE/checks/PRECHECK.md" || true
+          bash "$RUNNER_TEMP/tools/scripts/wf.sh" guard "$GITHUB_WORKSPACE/wt" "${since:-$(git -C wt rev-parse "$GITHUB_SHA^")}" "$(cat out/WORK)" "${{ needs.worker.outputs.product }}" "$GITHUB_WORKSPACE/checks/PRECHECK.md" || true
           if [ -f checks/PRECHECK.md ]; then cat checks/PRECHECK.md; else echo "No package.json, so there was nothing to check."; fi
       - uses: actions/upload-artifact@v4
         if: always()
@@ -198,7 +202,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: wt
-          fetch-depth: 8
+          fetch-depth: 14
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
@@ -212,7 +216,8 @@ jobs:
           d="$(bash wt/scripts/github-round.sh next "$GITHUB_WORKSPACE/wt" "$GITHUB_WORKSPACE/in" || echo final)"
           echo "decision=$d" >> "$GITHUB_OUTPUT"; echo "Decision: $d"
       - name: Push the result for the computer to collect
-        if: steps.next.outputs.decision != 'continued'
+        # "stopped": a builder of a split task stopped for good; split-build.sh has pushed the result itself.
+        if: steps.next.outputs.decision != 'continued' && steps.next.outputs.decision != 'stopped'
         run: |
           cd wt
           start="$GITHUB_SHA"
@@ -238,6 +243,13 @@ jobs:
             echo "The senior tester did not finish on GitHub (job result: ${{ needs.tester.result }})." >> ../result/RUN.log
           fi
           for f in REPORT.md LOGBOOK.md MISTAKES-CHECK.md GATE.md; do [ ! -f "../in/worker/$f" ] || cp "../in/worker/$f" ../result/; done
+          # A split task: the builders' reports and log books follow the joining builder's.
+          for f in REPORT.md LOGBOOK.md; do
+            [ -f "../result/$f" ] || continue
+            for q in $(git ls-tree --name-only "$start" .handoff/ | grep -E "/PART-[0-9]+-$f\$"); do
+              { echo; echo "---"; echo "# Builder $(sed -E 's#.*/PART-([0-9]+)-.*#\1#' <<< "$q")"; echo; git show "$start:$q"; } >> "../result/$f"
+            done
+          done
           [ ! -f ../in/checks/PRECHECK.md ] || cp ../in/checks/PRECHECK.md ../result/
           if [ "${{ needs.worker.outputs.finished }}" = true ] && [ "${{ needs.checks.result }}" != success ]; then
             echo "The automatic checks did not finish on GitHub (job result: ${{ needs.checks.result }})." >> ../result/RUN.log

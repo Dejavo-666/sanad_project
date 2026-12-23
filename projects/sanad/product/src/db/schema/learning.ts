@@ -10,6 +10,7 @@ import {
   timestamp,
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
+import { date } from 'drizzle-orm/pg-core';
 import { user } from './accounts';
 import { projects } from './projects';
 import { categories, uploads } from './shared';
@@ -86,6 +87,7 @@ export const lessonContents = pgTable(
     reviewedBy: text('reviewed_by').references(() => user.id, {
       onDelete: 'set null',
     }),
+    outdatedAfter: date('outdated_after'),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),

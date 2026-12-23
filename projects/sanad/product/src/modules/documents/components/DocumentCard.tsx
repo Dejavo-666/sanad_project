@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ExternalLink, Trash2, Unlink } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   Badge,
   Button,
@@ -14,9 +14,13 @@ import {
   type BadgeTone,
 } from '@/components/ui';
 import {
+  LimitNotice,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
+import { limitFromUsage } from '@/modules/plans/limit-error';
+import {
   documentSourceToTrustLevel,
   MAX_DOCUMENT_PAGES,
-  MAX_DOCUMENTS_FREE_PLAN,
   type DocumentStatus,
   type DocumentView,
 } from '../types';
@@ -45,6 +49,36 @@ export function DocumentCard({
   onDeleteRequest,
 }: DocumentCardProps) {
   const t = useTranslations('documents');
+  const locale = useLocale();
+  const [loadedLimit, setLoadedLimit] = useState<LimitErrorInfo | null>(null);
+
+  const limitMetric =
+    document.errorCode === 'document_limit_reached'
+      ? 'documents'
+      : document.errorCode === 'storage_limit_reached'
+        ? 'storage'
+        : null;
+
+  // The numbers belong to one limit; another error needs its own.
+  const limitInfo = loadedLimit?.metric === limitMetric ? loadedLimit : null;
+  const needsLimit = limitMetric !== null && limitInfo === null;
+
+  useEffect(() => {
+    if (!limitMetric || !needsLimit) return;
+    let active = true;
+    void fetch('/api/plans', { headers: { 'x-locale': locale } })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload: unknown) => {
+        const info = limitFromUsage(payload, limitMetric);
+        if (active && info) setLoadedLimit(info);
+      })
+      .catch((error: unknown) => {
+        console.warn('[documents] plan limits request failed', error);
+      });
+    return () => {
+      active = false;
+    };
+  }, [limitMetric, locale, needsLimit]);
   const [busySuggestion, setBusySuggestion] = useState(false);
   const [unlinking, setUnlinking] = useState(false);
 
@@ -184,17 +218,17 @@ export function DocumentCard({
       </div>
 
       {document.status === 'failed' && document.errorCode ? (
-        <Notice tone="danger">
-          {document.errorCode === 'too_many_pages'
-            ? t('errors.too_many_pages', { maxPages: MAX_DOCUMENT_PAGES })
-            : document.errorCode === 'document_limit_reached'
-              ? t('errors.document_limit_reached', {
-                  maxDocuments: MAX_DOCUMENTS_FREE_PLAN,
-                })
+        limitInfo ? (
+          <LimitNotice {...limitInfo} />
+        ) : (
+          <Notice tone="danger">
+            {document.errorCode === 'too_many_pages'
+              ? t('errors.too_many_pages', { maxPages: MAX_DOCUMENT_PAGES })
               : t.has(`errors.${document.errorCode}`)
                 ? t(`errors.${document.errorCode as 'internal'}`)
                 : t('errors.internal')}
-        </Notice>
+          </Notice>
+        )
       ) : null}
 
       {document.unreadablePages.length > 0 ? (

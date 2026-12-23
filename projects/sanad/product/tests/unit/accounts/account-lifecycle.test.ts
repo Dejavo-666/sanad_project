@@ -34,6 +34,10 @@ import {
   VOICE_RATE_LIMIT,
   VOICE_RATE_WINDOW_SECONDS,
 } from '@/modules/expert/types';
+import {
+  getGroupInviteRateLimitKey,
+  getGroupJoinRateLimitKey,
+} from '@/modules/plans/invites';
 import { getUploadRateLimitKey } from '@/modules/uploads/service';
 import {
   UPLOAD_RATE_LIMIT,
@@ -188,7 +192,7 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
     expect(serialized).not.toContain('WorkshopPassword123!');
   });
 
-  it('loads all 12 user-data modules and runs custom registered export and deleteFiles hooks', async () => {
+  it('loads all 15 user-data modules and runs custom registered export and deleteFiles hooks', async () => {
     await ensureUserDataRegistered();
     const handlers = await getRegisteredUserDataHandlers();
     expect(handlers.some((h) => h.key === 'profile')).toBe(true);
@@ -410,10 +414,39 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
       await db.insert(schema.usageCounters).values({
         id: crypto.randomUUID(),
         userId,
-        metric: 'ai_messages',
+        metric: 'guides',
         period: '2026-12',
-        used: 3,
+        used: 2,
       });
+      await db.insert(schema.usageCharges).values({
+        id: crypto.randomUUID(),
+        userId,
+        metric: 'guides',
+        period: '2026-12',
+        amount: 1,
+      });
+      const otherOwnerId = crypto.randomUUID();
+      await db.insert(schema.user).values({
+        id: otherOwnerId,
+        name: 'Other Group Owner',
+        email: 'other-group-owner@example.com',
+      });
+      const otherOrgId = crypto.randomUUID();
+      await db.insert(schema.organizations).values({
+        id: otherOrgId,
+        ownerId: otherOwnerId,
+        name: 'Training centre for deletion check',
+      });
+      await db.insert(schema.organizationInvites).values({
+        id: crypto.randomUUID(),
+        organizationId: otherOrgId,
+        emailNormalized: userEmail,
+        codeHash: crypto.randomUUID().replaceAll('-', '').padEnd(64, '0'),
+        createdBy: otherOwnerId,
+        expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      });
+      await rateLimit(getGroupInviteRateLimitKey(userId), 20, 24 * 60 * 60, { db });
+      await rateLimit(getGroupJoinRateLimitKey(userId), 10, 60 * 60, { db });
       await db.insert(schema.verification).values({
         id: crypto.randomUUID(),
         identifier: userEmail,
@@ -598,6 +631,8 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
       const hashedTranscribeKey =
         getVoiceTranscribeRateLimitKey(userId).toLowerCase();
       const hashedSpeakKey = getVoiceSpeakRateLimitKey(userId).toLowerCase();
+      const hashedPlanInviteKey = getGroupInviteRateLimitKey(userId).toLowerCase();
+      const hashedPlanJoinKey = getGroupJoinRateLimitKey(userId).toLowerCase();
 
       for (const [tableName, columns] of columnsByTable.entries()) {
         const quotedTable = `"${tableName.replaceAll('"', '""')}"`;
@@ -650,6 +685,14 @@ describe('account lifecycle, export registry, deletion, and password reset', () 
             expect(
               serialized.includes(hashedSpeakKey),
               `Deleted user speak rate-limit key leaked in ${tableName}.${columnName}`,
+            ).toBe(false);
+            expect(
+              serialized.includes(hashedPlanInviteKey),
+              `Deleted user group-invite rate-limit key leaked in ${tableName}.${columnName}`,
+            ).toBe(false);
+            expect(
+              serialized.includes(hashedPlanJoinKey),
+              `Deleted user group-join rate-limit key leaked in ${tableName}.${columnName}`,
             ).toBe(false);
             for (const regionalKey of hashedRegionalKeys) {
               expect(

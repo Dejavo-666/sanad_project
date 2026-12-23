@@ -11,11 +11,22 @@ pull request, so the comment wakes it.
 What it checks:
 1. Agent PR opener: no run started for 40 minutes -> starts one itself. Comments only if that does not work, or if
    its last 3 runs failed.
-2. A build (OpenCode round run) running for more than 6 hours, or queued for more than 1 -> comment.
+2. A build (OpenCode round run) running for more than 8 hours (builder, tester and checks may take 7 together), or queued for more than 1 -> comment.
 3. A task still waiting on GitHub (state STATUS="github") with no OpenCode round running and nothing finished in the
    last 75 minutes -> comment (the loop died, or its result was never collected).
 4. The newest Records run failed -> comment.
 5. An approved app task waiting more than 3 hours for its merge with no merge run going -> comment.
+6. Work that is back on its GitHub branch while main does not show it (its records got lost) -> starts Records, which
+   brings it to main and posts what is due. Comments only when 3 Records runs did not help.
+7. A review, fix or decision that was posted while nobody showed a sign of life -> posts it again after about 30
+   minutes, and once more 30 minutes later with the owner's name in it, because then GitHub tells the owner too (on
+   22 December both notices for task 27 were posted, but the conversation's link to the queue had ended). A sign of
+   life is any commit on main, not made by GitHub's scripts, that touches the orchestrator lock ("wf.sh orchestrator
+   <project> beat") or the task's folder. After one, 6 hours without a result start the count again.
+
+Checks 6 and 7 (the owner's request of 23 December 2026) need a look every 30 minutes. GitHub's own schedule skips most
+runs, so while a task is under way this script starts .github/workflows/stall-timer.yml, which waits 30 minutes and
+starts this check again.
 
 Settings for a test: SIMULATE=opener|build|loop|records makes that check see a stall, and posts a comment marked as a
 test. DRY_RUN=1 prints instead of posting or starting anything.
@@ -23,6 +34,7 @@ test. DRY_RUN=1 prints instead of posting or starting anything.
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -37,6 +49,9 @@ SIMULATE = os.environ.get("SIMULATE", "").strip()
 NOW = datetime.now(timezone.utc)
 API = "https://api.github.com"
 WAIT = 10  # seconds between looks for the restarted opener
+RUNNER = "Agent Workflow"  # the name GitHub's scripts commit with
+RESEND = 25  # minutes without a sign of life before a notice is sent again (the check comes about every 30)
+QUIET = 360  # minutes after the last sign of life; a review with its fixes took up to 4 hours
 
 
 def call(method, path, body=None):
@@ -87,6 +102,134 @@ def restart_opener(before):
     return False
 
 
+def start(workflow, **inputs):
+    if DRY:
+        print(f"  (dry run: {workflow} not started)")
+        return True
+    code, _ = call("POST", f"repos/{REPO}/actions/workflows/{workflow}/dispatches", {"ref": "main", **({"inputs": inputs} if inputs else {})})
+    return code in (200, 204)
+
+
+def commits(*paths):
+    """(time, author) of the commits on main that touched these paths, newest first."""
+    out = subprocess.run(["git", "log", "-200", "--format=%at|%an", "--", *map(str, paths)], capture_output=True, text=True, check=True).stdout
+    return [(datetime.fromtimestamp(int(t), timezone.utc), name) for t, name in (line.split("|", 1) for line in out.splitlines())]
+
+
+def branches(project, task, rnd):
+    """The round's branches on GitHub: {"result": commit, "review": commit, ...}."""
+    prefix = f"refs/heads/cloud/{project}/{task}/r{rnd}/"
+    code, d = call("GET", f"repos/{REPO}/git/matching-{prefix.rstrip('/')}")  # also r1-a1 and r10: left out below
+    if code != 200:
+        sys.exit(f"Could not read the branches of {task} ({code}).")
+    return {x["ref"][len(prefix):]: x["object"]["sha"] for x in d if x["ref"].startswith(prefix)}
+
+
+def pushed(sha):
+    code, d = call("GET", f"repos/{REPO}/git/commits/{sha}")
+    if code != 200:
+        sys.exit(f"Could not read commit {sha} ({code}).")
+    return when(d["committer"]["date"])
+
+
+def comments_said(queue):
+    """What was posted on the review queue in the last 14 days: {hidden key: time}."""
+    said, since = {}, (NOW - timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for page in range(1, 11) if queue else ():
+        code, cs = call("GET", f"repos/{REPO}/issues/{queue}/comments?per_page=100&page={page}&since={since}")
+        if code != 200:
+            sys.exit(f"Could not read the review queue's comments ({code}); not posting, so nothing is said twice.")
+        if not cs:
+            break
+        for c in cs:
+            for key in re.findall(r"<!-- stall-key: (\S+) -->", c.get("body") or ""):
+                said[key] = when(c.get("created_at"))
+    return said
+
+
+def signals(project, folder, status, rnd, rec, said):
+    """Checks 6 and 7 for one task. Returns (alerts, whether to look again in 30 minutes)."""
+    task, rd = folder.name, folder / f"round-{rnd}"
+    refs = branches(project, task, rnd)
+    has = lambda name: (rd / name).is_file()  # noqa: E731
+    stuck = (rd / "STUCK").read_text(encoding="utf-8", errors="replace").strip() if has("STUCK") else ""
+    stuck = stuck.split(": ", 1)[1] if stuck.startswith(f"{status} {rnd}: ") else ""
+    gate = (rd / "MERGE-GATE").read_text(encoding="utf-8", errors="replace") if has("MERGE-GATE") else ""
+    unmerged = status == "review" and "STATE=failed" in gate
+
+    # 6. Back on GitHub, but not on main.
+    back = None
+    if status == "github" and "result" in refs:
+        back, since = "result", pushed(refs["result"])
+    elif status == "review" and not has("REVIEW.md") and "review" in refs:
+        back, since = "review", pushed(refs["review"])
+    elif (status in ("changes", "conflict") or unmerged) and "fix" in refs:
+        back, since = "fix", pushed(refs["fix"])
+    elif status == "review" and not has("REVIEW.md") and not has("REVIEW-REQUEST.md") and "records" not in refs and not stuck:
+        back, since = "round", max((t for t, _ in commits(folder / "state")), default=NOW)
+    if back:
+        if rec is None or any(r.get("status") != "completed" for r in rec):
+            return [], True  # Records is at work, or cannot be read (which fails this run below)
+        tries = [r for r in rec if when(r["created_at"]) >= since]
+        if minutes(max([since] + [when(r["updated_at"]) for r in tries])) < 10:
+            return [], True
+        if len(tries) < 3:
+            print(f"{task}: its {back} is back on GitHub but not on main; starting Records (try {len(tries) + 1} of 3).")
+            if start("records.yml", project=project):
+                return [], True
+        return [(f"back-{task}-r{rnd}-{back}-{since:%Y%m%d%H%M}",
+                 f"Stalled: **{task} round {rnd}: its {back} is back on GitHub, but main does not show it**, and starting "
+                 "Records did not help. Read the newest run: Actions > Records.")], False
+
+    # 7. Posted, but nobody reacted.
+    if stuck:
+        what, source = f"{project}/{task} round {rnd}: {stuck}", rd / "STUCK"
+    elif unmerged:
+        what, source = (f"Fix due: {project}/{task} round {rnd} is approved but NOT merged; see {rd}/MERGE-CHECK.md and the "
+                        '"Fix due" notice before this one.'), rd / "MERGE-GATE"
+    elif status == "review" and not has("REVIEW.md"):
+        source = rd / "REVIEW-REQUEST.md"
+        what = f"Review due: {project}/{task} round {rnd}. Instructions: {source}"
+        if not source.is_file():
+            what, source = f"{what} (missing on main: run bash scripts/cloud-review.sh send {project} {task})", folder / "state"
+    else:
+        return [], False
+    posted = commits(source)
+    if not posted:
+        sys.exit(f"{source} has no commit in this copy of main.")
+    due = posted[0][0]
+    life = [t for t, name in commits(folder.parent.parent / "ORCHESTRATOR.lock", folder) if name != RUNNER and t >= due]
+    if "fix" in refs:  # the reviewer's fix, pushed before its review
+        life += [t for t in [pushed(refs["fix"])] if t >= due]
+    if life and "OWNER DECIDES" in what:
+        return [], False
+    last = max(life, default=due)
+    if minutes(last) < (QUIET if life else RESEND):
+        return [], True
+    key = f"signal-{task}-r{rnd}-{last:%Y%m%d%H%M%S}"
+    quiet = f"{int(minutes(last) // 60)} h {int(minutes(last) % 60)} min"
+    beat = f'First run: bash scripts/wf.sh orchestrator {project} beat --name "<this conversation\'s title>", so that this check sees it arrived.'
+    if f"{key}-1" not in said:
+        return [(f"{key}-1", f"{what}\n\nSent again: no sign of work on it for {quiet}. If it is under way, only run the beat. {beat}")], True
+    if f"{key}-2" not in said:
+        if minutes(said[f"{key}-1"]) < RESEND:
+            return [], True
+        return [(f"{key}-2", f"{what}\n\n@{REPO.split('/')[0]} Sent for the last time: no sign of work on it for {quiet}, so Claude "
+                 "probably does not get these notices. Please open the project in Claude and write: \"Check the review queue.\" "
+                 f"For Claude: {beat}")], False
+    print(f"{task}: sent twice more already; waiting for a sign of life.")
+    return [], False
+
+
+def keep_looking():
+    """Starts the 30-minute timer, unless one is waiting already. One that is about to end does not count."""
+    timers = runs("stall-timer.yml", 10)
+    if timers is not None and any(r.get("status") != "completed" and minutes(when(r["created_at"])) < 28 for r in timers):
+        return True
+    print("Looking again in 30 minutes.")
+    return start("stall-timer.yml")
+
+
 def conf(name, default=""):
     m = re.search(rf'^{name}="?([^"\n]*)"?', Path("workflow.conf").read_text(encoding="utf-8"), re.M)
     return m.group(1) if m else default
@@ -96,6 +239,7 @@ def main():
     project = sys.argv[1] if len(sys.argv) > 1 else "sanad"
     queue = conf("REVIEW_QUEUE_PR")
     alerts = []  # (key, text)
+    again = False  # look again in 30 minutes
 
     # 1. The agent PR opener.
     op = runs("agent-pr-opener.yml", 5)
@@ -125,7 +269,7 @@ def main():
         for r in rounds:
             if r.get("status") in ("queued", "in_progress", "waiting", "pending"):
                 age = minutes(when(r["created_at"]))
-                if age > 360 or (r["status"] != "in_progress" and age > 60) or (SIMULATE == "build" and r is rounds[0]):
+                if age > 480 or (r["status"] != "in_progress" and age > 60) or (SIMULATE == "build" and r is rounds[0]):
                     alerts.append((f"build-long-{r['id']}",
                                    f"**A build has been {r['status'].replace('_', ' ')} for {int(age // 60)} h {int(age % 60)} min:** "
                                    f"{r.get('display_title')} ({r.get('html_url')}). It may be stuck; cancel and restart it."))
@@ -142,6 +286,10 @@ def main():
             upd = re.search(r'^UPDATED="?([0-9-]+ [0-9:]+)', text, re.M)
             since = last or (datetime.strptime(upd.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc) if upd else None)
             quiet = minutes(since)
+            again = again or bool(active) or quiet < 1440
+            rnd = re.search(r"^ROUND=(\d+)", text, re.M)
+            if rnd and "result" in branches(project, task, rnd.group(1)):
+                continue  # the round is back: check 6
             if SIMULATE == "loop" and not simulated_loop:
                 active, quiet, simulated_loop = [], 200, True
             if not active and quiet > 75:
@@ -152,7 +300,7 @@ def main():
                                "collected. Check the newest OpenCode round run for this task and the Records workflow."))
 
     # 4. Records.
-    rec = runs("records.yml", 5)
+    rec = runs("records.yml", 30)
     if rec is not None:
         done = [r for r in rec if r.get("status") == "completed"]
         if done and (done[0].get("conclusion") == "failure" or SIMULATE == "records"):
@@ -176,33 +324,37 @@ def main():
                                f"**{task} is approved but not merged after {int(age // 60)} hours**, and no merge run is going. "
                                f"Start it: Actions > Merge approved work > Run workflow, with {task} under \"again\"."))
 
+    # 6 and 7. Lost signals.
+    said = comments_said(queue)
+    for state in sorted(Path(f"projects/{project}/tasks").glob("*/state")):
+        text = state.read_text(encoding="utf-8", errors="replace")
+        m = re.search(r'^STATUS="?(github|review|changes|conflict)"?\s*$', text, re.M)
+        rnd = re.search(r"^ROUND=([1-9]\d*)", text, re.M)
+        if m and rnd and not SIMULATE:
+            more, look = signals(project, state.parent, m.group(1), rnd.group(1), rec, said)
+            alerts += more
+            again = again or look
+    timer_ok = keep_looking() if again and not SIMULATE else True
+
     # A check that could not read GitHub must not look healthy: the run fails.
     unread = [n for n, r in (("Agent PR opener", op), ("OpenCode round", rounds), ("Records", rec), ("Merge approved work", merges)) if r is None]
+    if not timer_ok:
+        unread.append("the 30-minute timer (not started)")
     if not alerts:
         if unread:
             sys.exit(f"Could not check: {', '.join(unread)}.")
         print("Everything is running.")
         return
     # One comment per problem, never twice: earlier comments carry a hidden key.
-    seen, failed = set(), False
-    if queue:
-        since = (NOW - timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        for page in range(1, 11):
-            code, cs = call("GET", f"repos/{REPO}/issues/{queue}/comments?per_page=100&page={page}&since={since}")
-            if code != 200:
-                sys.exit(f"Could not read the review queue's comments ({code}); not posting, so nothing is said twice.")
-            if not cs:
-                break
-            for c in cs:
-                seen.update(re.findall(r"<!-- stall-key: (\S+) -->", c.get("body") or ""))
+    failed = False
     for key, text in alerts:
         if SIMULATE:
             key = f"test-{os.environ.get('GITHUB_RUN_ID', NOW.strftime('%H%M%S'))}-{key}"
             text = "[Test of the stall alert, nothing is wrong] " + text
-        if key in seen:
+        if key in said:
             print(f"Already said: {key}")
             continue
-        body = f"Stalled: {text}\n\n<!-- stall-key: {key} -->"
+        body = f"{'' if key.startswith(('signal-', 'back-')) else 'Stalled: '}{text}\n\n<!-- stall-key: {key} -->"
         print(body)
         if DRY or not queue:
             continue

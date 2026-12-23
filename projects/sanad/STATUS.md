@@ -1,16 +1,17 @@
 # sanad: status
 
-**43 of 65 tasks approved.** Updated 2026-12-22 11:29.
+**44 of 65 tasks approved.** Updated 2026-12-23 14:14.
 
 ## Now
 
-- **27-studio-plans**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-22 11:29
+- **28-hardening**: running on GitHub (automatic worker and tester loop); round 1; Opus fixes used 0 of 3; last change 2026-12-23 14:14
+- **Approved and merged last** (UTC): 27-studio-plans (2026-12-23 09:19), 26-moderation (2026-12-22 11:28), 43-lessons-metalwork-1-2 (2026-12-22 05:05), 41-lessons-carpentry-1-2 (2026-12-22 05:01), 25-community (2026-12-21 21:14)
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
 - **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them): 35-lessons-appliances-3-4 37-lessons-electrical-3-4 39-lessons-agriculture-2 42-lessons-carpentry-3-4 44-lessons-metalwork-3-4 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
 - **Pictures lane** (Antigravity agent, merged lessons only, 30 pictures a run, 12 in its first): 0 of 602 lesson picture slots have a picture on main; open pull request: #8 agent/pictures-20261221-1
 - **GitHub loop (app tasks):** one build by the task's worker model; if its checks fail, the senior tester fixes them in one run (its earlier tests locked); then the full checks and the Opus review, which fixes what is left. Tasks with OLD-LOOP keep the old loop.
-- **Orchestrator session:** Build Sanad phase 3 tasks since 2026-12-22 03:09 UTC
+- **Orchestrator session:** Build Sanad hardening and user guides since 2026-12-23 14:12 UTC, for 28-hardening
 
 [Accounts](ACCOUNTS.md) | [Plan](PLAN.md) | [Finished product](product/) | [Handoff note](HANDOFF.md) | [Usage](USAGE.md)
 
@@ -44,8 +45,8 @@
 | [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/24-global-search/round-3/REPORT.md) | [round 3](tasks/24-global-search/round-3/REVIEW.md) | `79a6aaf` |
 | [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/25-community/round-2/REPORT.md) | [round 2](tasks/25-community/round-2/REVIEW.md) | `29e441a` |
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/26-moderation/round-3/REPORT.md) | [round 3](tasks/26-moderation/round-3/REVIEW.md) | `a17479d` |
-| [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | Worker busy on GitHub | opencode (opencode-go/deepseek-v4.1-flash) | 1 | - | - |  |
-| [28-hardening](tasks/28-hardening/BRIEF.md) Security, accessibility, backup and easy start | Not started | - | 0 | - | - |  |
+| [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/27-studio-plans/round-3/REPORT.md) | [round 3](tasks/27-studio-plans/round-3/REVIEW.md) | `6c10fd0` |
+| [28-hardening](tasks/28-hardening/BRIEF.md) Security, accessibility, backup and easy start | Worker busy on GitHub | opencode (opencode-go/deepseek-v4.1-flash) | 1 | - | - |  |
 | [29-fix-library](tasks/29-fix-library/BRIEF.md) Shared fix library: save fixes, use them first next time | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/29-fix-library/round-2/REPORT.md) | [round 2](tasks/29-fix-library/round-2/REVIEW.md) | `8830b83` |
 | [30-lessons-automotive-1-2](tasks/30-lessons-automotive-1-2/BRIEF.md) Academy lessons: Automotive, level 1 and 2 | **Approved** | agy | 4 | [round 4](tasks/30-lessons-automotive-1-2/round-4/REPORT.md) | [round 4](tasks/30-lessons-automotive-1-2/round-4/REVIEW.md) | `5547b03` |
 | [31-lessons-automotive-3-4](tasks/31-lessons-automotive-3-4/BRIEF.md) Academy lessons: Automotive, level 3 and 4 | **Approved** | agent (Gemini 4 Neon (Antigravity)) | 1 | - | [round 1](tasks/31-lessons-automotive-3-4/round-1/REVIEW.md) | `1ab2ab3` |

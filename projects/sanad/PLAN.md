@@ -300,7 +300,7 @@ It writes the list of exact library versions. It downloads descriptions only and
 
 **Worker model (chosen by the owner):** `gemini-4-neon-high`, set in `workflow.conf`.
 
-**Time limit for one round (agreed):** `WORKER_TIMEOUT="90m"` in `workflow.conf`. Several tasks are far larger than the practice run and may not fit in 45 minutes.
+**Time limit for one round (agreed):** `WORKER_TIMEOUT="150m"` in `workflow.conf` (90 minutes until 22 December 2026, the owner's choice). Several tasks are far larger than the practice run and may not fit in 45 minutes.
 
 **For the supervisor:** runs `npm ci --ignore-scripts`, `npm run check`, `npm run e2e` in the worker's copy. Live AI checks only where a brief says so, within the daily budget of $2. The owner adds the API key at checkpoint A, so until then live checks are skipped and noted in the review; they are made up at checkpoint A.
 

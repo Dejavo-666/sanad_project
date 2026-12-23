@@ -53,7 +53,9 @@ then hands over (CLAUDE.md, "One fresh conversation per job"). It starts the tas
 starts one fresh review helper when the review queue says the review is due (the brief below). When the last review says
 APPROVED it updates HANDOFF.md, logs its usage under the task and releases the lock, without waiting for the merge: a
 script runs the full checks on the work combined with main (about 40 minutes) and merges it. It follows only the review
-queue and sets itself no reminders. **What may wake it:** a review or fix that is due, a failure or a stall. Approvals and
+queue and sets itself no reminders. When a review or fix is due it runs `bash scripts/wf.sh orchestrator sanad beat --name
+"<its title>"` first: without a sign of life the notice is sent again after about 30 minutes (owner, 23 Dec 2026).
+**What may wake it:** a review or fix that is due, a failure or a stall. Approvals and
 merges are not posted (owner, 22 Dec 2026); STATUS.md has them. A merge that stops is posted as "Fix due" or "NOT
 merged", and whoever follows the queue then starts one fix helper for it, also for the task before theirs. When no
 conversation comes next, the last one keeps following the queue, so that a problem is not missed.

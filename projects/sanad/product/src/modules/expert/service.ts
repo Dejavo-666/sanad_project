@@ -56,6 +56,8 @@ import {
 } from '@/server/ai';
 import { ensureUserProfile } from '@/server/auth';
 import { enqueueJob, type JobHandle } from '@/server/jobs';
+import { consume } from '@/modules/plans/service';
+import { detectEmergencyActions } from '@/modules/assistant/service';
 import { logEvent } from '@/server/log';
 import { deleteRateLimitKeys, enforceRateLimit } from '@/server/rate-limit';
 import { getStorage, type Storage } from '@/server/storage';
@@ -104,6 +106,7 @@ export type ExpertServiceOptions = {
   storage?: Storage;
   ai?: Ai;
   aiStatusOverride?: AiStatus;
+  now?: Date;
 };
 
 // One unfinished answer per conversation. The check for an active answer and
@@ -784,33 +787,9 @@ async function sendMessageLocked(
   }
 
   const messageId = crypto.randomUUID();
-  const now = new Date();
+  const now = opts.now ?? new Date();
   const content: StoredUserMessageContent = { text };
-
-  await db.insert(messages).values({
-    id: messageId,
-    conversationId,
-    role: 'user',
-    content,
-    uploadIds,
-    stepKey: input.stepKey ?? null,
-    createdAt: now,
-  });
-
-  const nextTitle =
-    conv.title && conv.title.trim().length > 0
-      ? conv.title
-      : deriveConversationTitle(text, attachedUploads);
-
-  await db
-    .update(conversations)
-    .set({
-      title: nextTitle,
-      updatedAt: now,
-    })
-    .where(
-      and(eq(conversations.id, conversationId), eq(conversations.userId, userId)),
-    );
+  const isEmergency = detectEmergencyActions(text).length > 0;
 
   const payload: ExpertAnswerJobPayload = {
     conversationId,
@@ -818,10 +797,42 @@ async function sendMessageLocked(
     locale: input.locale,
   };
 
-  const jobId = await enqueueJob(EXPERT_ANSWER_JOB_TYPE, userId, payload, {
-    dedupeKey: messageId,
-    projectId: conv.projectId ?? undefined,
-    db,
+  const jobId = await db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    await txDb.insert(messages).values({
+      id: messageId,
+      conversationId,
+      role: 'user',
+      content,
+      uploadIds,
+      stepKey: input.stepKey ?? null,
+      createdAt: now,
+    });
+
+    const nextTitle =
+      conv.title && conv.title.trim().length > 0
+        ? conv.title
+        : deriveConversationTitle(text, attachedUploads);
+
+    await txDb
+      .update(conversations)
+      .set({
+        title: nextTitle,
+        updatedAt: now,
+      })
+      .where(
+        and(eq(conversations.id, conversationId), eq(conversations.userId, userId)),
+      );
+
+    const id = await enqueueJob(EXPERT_ANSWER_JOB_TYPE, userId, payload, {
+      dedupeKey: messageId,
+      projectId: conv.projectId ?? undefined,
+      db: txDb,
+    });
+    if (!isEmergency) {
+      await consume(userId, 'expert_messages', 1, { db: txDb, jobId: id, now });
+    }
+    return id;
   });
 
   return {
@@ -930,10 +941,29 @@ async function retryMessageLocked(
     locale,
   };
 
-  const jobId = await enqueueJob(EXPERT_ANSWER_JOB_TYPE, userId, payload, {
-    dedupeKey: messageId,
-    projectId: conv.projectId ?? undefined,
-    db,
+  const textContent =
+    typeof msgRow.content === 'object' &&
+    msgRow.content !== null &&
+    'text' in msgRow.content &&
+    typeof (msgRow.content as { text?: unknown }).text === 'string'
+      ? (msgRow.content as { text: string }).text
+      : '';
+  const isEmergency = detectEmergencyActions(textContent).length > 0;
+  const jobId = await db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    const id = await enqueueJob(EXPERT_ANSWER_JOB_TYPE, userId, payload, {
+      dedupeKey: messageId,
+      projectId: conv.projectId ?? undefined,
+      db: txDb,
+    });
+    if (!isEmergency) {
+      await consume(userId, 'expert_messages', 1, {
+        db: txDb,
+        jobId: id,
+        now: opts.now,
+      });
+    }
+    return id;
   });
 
   return { jobId };

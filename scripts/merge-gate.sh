@@ -74,7 +74,7 @@ gate_step() {
 # Checks an approved lesson set. Sets LPR (pull request) and LHEAD (its commit), or WHY and returns 1.
 lesson_problem() { WHY="$1"; return 1; }
 lesson_check() { # approved commit, main
-  local tip="$1" main="$2" agent="${AGENT_ACCOUNT:-sanad-agents}" slug json base f mode dep pr
+  local tip="$1" main="$2" agent="${AGENT_ACCOUNT:-sanad-agents}" slug json base f mode dep pr own
   slug="$(repo_slug)"; WHY=""; LPR=""; LHEAD=""; agent="${agent,,}"
   [ -f "$TDIR/REMOTE-AGENT" ] && tester_report_only || { lesson_problem "$T is not a lesson set of the Antigravity agent."; return 1; }
   ! git show "$main:$TDIR/state" 2>/dev/null | grep -q '^STATUS="approved"' || { lesson_problem "$T is already approved and merged."; return 1; }
@@ -92,9 +92,15 @@ ok = [p for p in json.load(sys.stdin) if p["head"]["ref"] == ref and p["base"]["
 print("%d %s" % (ok[0]["number"], ok[0]["head"]["sha"]) if len(ok) == 1 else "")' "$agent" "agent/$T" "$slug" <<< "$json")"
   [[ "$pr" =~ ^[0-9]+\ [0-9a-f]{40}$ ]] || { lesson_problem "there is not exactly one open pull request from $agent on agent/$T."; return 1; }
   LPR="${pr% *}"; LHEAD="${pr#* }"
+  # REWRITTEN-HEADS: two pull requests were open when the history was cleaned (23 December 2026). Their commits were made
+  # again on the clean history with the same files; the list on main names both. Any other commit stands for itself.
+  own="$LHEAD"; pr="$(git show "$main:$PDIR/REWRITTEN-HEADS" 2>/dev/null | sed -n "s/^$LHEAD \([0-9a-f]\{40\}\)$/\1/p" | head -n 1)"
+  if [ -n "$pr" ]; then
+    LHEAD="$pr"; git cat-file -e "$LHEAD^{commit}" 2>/dev/null || git fetch -q origin "$LHEAD" 2>/dev/null
+  fi
   git cat-file -e "$LHEAD^{commit}" 2>/dev/null && git merge-base --is-ancestor "$LHEAD" "$tip" ||
     { lesson_problem "pull request #$LPR has a commit that the review did not include (${LHEAD:0:7})."; return 1; }
-  [ "$(api "repos/$slug/commits/$LHEAD/statuses?per_page=100" --jq '[.[] | select(.context == "Agent change log")][0] | "\(.state) \(.creator.login)"' 2>/dev/null)" = "success github-actions[bot]" ] ||
+  [ "$(api "repos/$slug/commits/$own/statuses?per_page=100" --jq '[.[] | select(.context == "Agent change log")][0] | "\(.state) \(.creator.login)"' 2>/dev/null)" = "success github-actions[bot]" ] ||
     { lesson_problem "the check \"Agent change log\" has not passed on pull request #$LPR."; return 1; }
   git cat-file -e "$main:$PDIR/agent-tester/pr-$LPR-$T.md" 2>/dev/null || { lesson_problem "the lesson tester's findings for pull request #$LPR are not on main."; return 1; }
   # What the agent's own commits may change, then what the whole approved branch may change.
@@ -220,7 +226,7 @@ cmd_merge-finish() {
       [ "$STATUS" = review ] && [ "$(gate_get WORK)" = "$work" ] || die "The task moved on meanwhile."
       lock; gate_set failed "$work"; [ ! -f "$pre" ] || cp "$pre" "$TDIR/round-$ROUND/MERGE-CHECK.md"
       commit_records "[$P/$T] round $ROUND: approved, not merged: the full checks did not pass"; unlock
-      ring "Fix due: $P/$T round $ROUND is approved but NOT merged: $what ($url; $TDIR/round-$ROUND/MERGE-CHECK.md). If the code is wrong: one commit with the fix on top of $work, pushed to cloud/$P/$T/r$ROUND/fix; it then gets a lean re-review. If only GitHub hiccuped: Actions > Merge approved work > Run workflow, with $T under \"again\"."
+      ring "Fix due: $P/$T round $ROUND is approved but NOT merged: $what ($url; $TDIR/round-$ROUND/MERGE-CHECK.md). If the code is wrong: one commit with the fix on top of $work, pushed to cloud/$P/$T/r$ROUND/fix; it then gets a lean re-review. If only GitHub hiccuped: Actions > Merge approved work > Run workflow, with $T under \"again\". $(beat_first)"
     fi
     return 0
   fi
@@ -246,6 +252,9 @@ cmd_merge-finish() {
       sleep $((i * 3))
     done
     lesson_mark "$work" success "Merged"
+    # GitHub closes the pull request by itself only when its own commit reached main (not for REWRITTEN-HEADS).
+    ! git show "HEAD:$PDIR/REWRITTEN-HEADS" 2>/dev/null | grep -q " $LHEAD$" ||
+      api -X PATCH "repos/$(repo_slug)/pulls/$LPR" -f state=closed >/dev/null || say "Close pull request #$LPR by hand: its lessons are merged."
   fi
   git fetch -q origin main; state="$(git show "FETCH_HEAD:$TDIR/state" 2>/dev/null)"
   grep -q '^STATUS="approved"' <<< "$state" || { ring "$P/$T passed its checks, but GitHub's main did not take the merge: see $url"; return 1; }

@@ -4,6 +4,11 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button, Notice } from '@/components/ui';
 import { RulesPrompt } from '@/modules/moderation/components/RulesPrompt';
+import {
+  LimitNotice,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
+import { limitErrorFromPayload } from '@/modules/plans/limit-error';
 import { readJsonSafe } from '../http-client';
 import type {
   CommunityMediaView,
@@ -21,6 +26,10 @@ import {
   type ShareProjectOption,
   type SharePhotoOption,
 } from './share-form-utils';
+import {
+  uploadCommunityVideo,
+  type ShareApiError,
+} from './share-video';
 
 export type { ShareProjectOption, SharePhotoOption };
 
@@ -31,10 +40,6 @@ export type ShareFormProps = {
   initialKind: 'project' | 'video' | 'tip' | 'progress';
   initialProjectId: string;
   initialParentId: string;
-};
-
-type ApiError = {
-  error?: { code?: string; message?: string; details?: { detail?: string } };
 };
 
 export function ShareForm({
@@ -64,6 +69,7 @@ export function ShareForm({
   const [posterFile, setPosterFile] = useState<File | null>(null);
   const [videoDescription, setVideoDescription] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [profileRequired, setProfileRequired] = useState(false);
@@ -85,7 +91,7 @@ export function ShareForm({
     }
   };
 
-  const mapError = (payload: ApiError | null, fallback: string): string =>
+  const mapError = (payload: ShareApiError | null, fallback: string): string =>
     mapShareError(payload, {
       locale: locale === 'ar' ? 'ar' : 'en',
       t: (key, values) => t(key as never, values as never),
@@ -106,28 +112,23 @@ export function ShareForm({
       setError(t('share.video.posterNeeded'));
       return null;
     }
-    const formData = new FormData();
-    formData.append('file', videoFile);
-    formData.append('poster', posterFile);
-    const response = await fetch('/api/community/videos', {
-      method: 'POST',
-      headers: { 'x-locale': locale },
-      body: formData,
-    });
-    const payload = await readJsonSafe<
-      ApiError & { videoUploadId?: string; posterUploadId?: string }
-    >(response);
-    if (!response.ok) {
-      setError(mapError(payload, t('errors.generic')));
-      return null;
-    }
-    if (!payload?.videoUploadId || !payload?.posterUploadId) {
-      setError(t('errors.generic'));
+    const result = await uploadCommunityVideo({ videoFile, posterFile, locale });
+    if (!result.ok) {
+      const limit = limitErrorFromPayload(result.payload);
+      if (limit) {
+        setLimitError(limit);
+        return null;
+      }
+      setError(
+        result.payload
+          ? mapError(result.payload, t('errors.generic'))
+          : t('errors.generic'),
+      );
       return null;
     }
     const ids = {
-      videoUploadId: payload.videoUploadId,
-      posterUploadId: payload.posterUploadId,
+      videoUploadId: result.videoUploadId,
+      posterUploadId: result.posterUploadId,
     };
     setUploadedVideo(ids);
     return ids;
@@ -135,6 +136,7 @@ export function ShareForm({
 
   const submitPost = async () => {
     setError(null);
+    setLimitError(null);
     setSubmitted(false);
     if (!title.trim()) {
       setError(t('errors.generic'));
@@ -200,9 +202,9 @@ export function ShareForm({
         headers: { 'Content-Type': 'application/json', 'x-locale': locale },
         body: JSON.stringify(body),
       });
-      const payload = await readJsonSafe<
-        ApiError & { post?: { id: string } }
-      >(response);
+      const payload = await readJsonSafe<ShareApiError & { post?: { id: string } }>(
+        response,
+      );
       if (
         response.status === 409 &&
         payload?.error?.details?.detail === 'profile_required'
@@ -218,6 +220,11 @@ export function ShareForm({
         return;
       }
       if (!response.ok) {
+        const limit = limitErrorFromPayload(payload);
+        if (limit) {
+          setLimitError(limit);
+          return;
+        }
         setError(mapError(payload, t('errors.generic')));
         return;
       }
@@ -313,6 +320,7 @@ export function ShareForm({
       ) : null}
       <form onSubmit={handleSubmit} className="flex flex-col gap-6" data-testid="share-form">
         <p className="text-base text-muted">{t('share.intro')}</p>
+        {limitError ? <LimitNotice {...limitError} /> : null}
         {error ? (
           <Notice tone="danger" live>
             <span data-testid="share-error">{error}</span>

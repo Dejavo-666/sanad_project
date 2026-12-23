@@ -39,10 +39,12 @@ describe('database migrations and seeding', () => {
         '0024_search.sql',
         '0025_community.sql',
         '0026_moderation.sql',
+        '0027_studio_plans.sql',
         '0029_fix_library.sql',
         '0063_lesson_editor.sql',
         '0064_academy_full_reports.sql',
         '0065_lesson_pictures.sql',
+        '0066_studio_plans_links.sql',
       ]);
       expect(first.skipped).toEqual([]);
 
@@ -120,11 +122,16 @@ describe('database migrations and seeding', () => {
 
       expect(firstPlans.map((p) => p.id).sort()).toEqual([
         'business',
+        'farm',
         'free',
         'premium',
+        'school',
       ]);
+      const { loadPlansConfig } = await import('@/modules/plans/limits');
+      const config = loadPlansConfig();
       for (const plan of firstPlans) {
-        expect(plan.limits).toEqual({});
+        const expected = config.plans.find((item) => item.id === plan.id);
+        expect(plan.limits).toEqual(expected?.limits);
       }
       expect(secondPlans.length).toBe(firstPlans.length);
       expect(secondCategories.length).toBe(firstCategories.length);

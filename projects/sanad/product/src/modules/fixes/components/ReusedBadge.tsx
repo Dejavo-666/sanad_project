@@ -12,6 +12,11 @@ import {
 import type { LocaleCode } from '@/db/schema';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useJob } from '@/lib/use-job';
+import {
+  LimitNotice,
+  readLimitError,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
 
 export function ShareFixesFirstNotice({
   projectId,
@@ -97,6 +102,7 @@ export function ReusedBadge({
   const [jobId, setJobId] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
   const handledJobRef = useRef<string | null>(null);
   const job = useJob<{ guideId?: string }>(jobId);
 
@@ -155,6 +161,7 @@ export function ReusedBadge({
       return;
     }
     setError(null);
+    setLimitError(null);
     setStarting(true);
     try {
       const response = await fetch(
@@ -168,6 +175,12 @@ export function ReusedBadge({
           body: JSON.stringify({ fresh: true }),
         },
       );
+      const limit = response.ok ? null : await readLimitError(response);
+      if (limit) {
+        setLimitError(limit);
+        setStarting(false);
+        return;
+      }
       let payload: { jobId?: string; error?: { message?: string } } = {};
       try {
         payload = (await response.json()) as typeof payload;
@@ -218,6 +231,7 @@ export function ReusedBadge({
             {t('similarModel')}
           </p>
         ) : null}
+        {limitError ? <LimitNotice {...limitError} /> : null}
         {error ? (
           <Notice tone="danger" live>
             {error}

@@ -1,4 +1,5 @@
 import type { LessonContent } from './types';
+import type { AllowedNumber } from '@/modules/claims/scan';
 import type {
   AcademyContentIssue,
   LessonLocation,
@@ -30,6 +31,7 @@ export function checkLessonContent(
   danger: DangerConfig,
   allowUploads: boolean,
   issues: AcademyContentIssue[],
+  allowedNumbers: readonly AllowedNumber[] = [],
 ): void {
   const extra = { field: location.field, slug: location.outline.slug, level: location.level };
   if (locale === 'en') {
@@ -125,7 +127,7 @@ export function checkLessonContent(
     }
   });
 
-  checkClaims(content, file, issues, extra);
+  checkClaims(content, file, issues, extra, allowedNumbers);
   const dangerVerbs = dangerForLesson(danger, location);
   if (dangerVerbs.length > 0) {
     for (const entry of collectStrings(content.exercise)) {

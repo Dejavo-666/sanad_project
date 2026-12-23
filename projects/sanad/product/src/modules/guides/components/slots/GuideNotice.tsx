@@ -1,3 +1,5 @@
+import { getTranslations } from 'next-intl/server';
+import { Notice } from '@/components/ui';
 import { ReusedBadge, ShareFixesFirstNotice } from '@/modules/fixes/components/ReusedBadge';
 import {
   getFixCounts,
@@ -74,10 +76,15 @@ export async function GuideNotice({
             () => false,
           )
         : false;
-  if (!reused && !showFirst) {
+  const picturesSkipped =
+    guide.checks &&
+    typeof guide.checks === 'object' &&
+    guide.checks.picturesSkipped === true;
+  if (!reused && !showFirst && !picturesSkipped) {
     return null;
   }
   const counts = reused ? await loadCounts(reused.fixId) : null;
+  const tPlans = picturesSkipped ? await getTranslations('plans') : null;
   return (
     <div className="flex flex-col gap-3" data-testid="guide-notice">
       {reused ? (
@@ -90,6 +97,11 @@ export async function GuideNotice({
         />
       ) : null}
       {showFirst ? <ShareFixesFirstNotice projectId={project.id} /> : null}
+      {picturesSkipped && tPlans ? (
+        <div data-testid="guide-pictures-skipped">
+          <Notice tone="info">{tPlans('limit.picturesSkipped')}</Notice>
+        </div>
+      ) : null}
     </div>
   );
 }

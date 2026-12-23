@@ -3,7 +3,6 @@ import crypto from 'node:crypto';
 import { and, eq, inArray } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import {
-  communityProfiles,
   moderationCases,
   moderationDecisions,
   moderationNotices,
@@ -30,6 +29,7 @@ import {
 } from './decision-targets';
 import { closeOpenCases } from './case-cleanup';
 import { humanActionsFor, runQuickRules } from './policy';
+import { setSharingSuspendedUntil } from './sharing';
 import {
   MODERATION_DECISION_ACTIONS,
   MODERATION_REASON_MAX,
@@ -330,10 +330,7 @@ export async function decideModerationCase(
         );
     }
     if (input.action === 'suspend' && target.authorId && suspendUntil) {
-      await txDb
-        .update(communityProfiles)
-        .set({ sharingSuspendedUntil: suspendUntil, updatedAt: now })
-        .where(eq(communityProfiles.userId, target.authorId));
+      await setSharingSuspendedUntil(txDb, target.authorId, suspendUntil, now);
     }
     if (target.authorId) {
       const noticeKind =

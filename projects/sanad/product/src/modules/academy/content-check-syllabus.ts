@@ -1,6 +1,11 @@
 import { z } from 'zod';
 import { claimsLite } from '@/lib/claims-lite';
-import { scanClaims } from '@/modules/claims/scan';
+import {
+  extractAllowedNumbers,
+  scanClaims,
+  type AllowedNumber,
+} from '@/modules/claims/scan';
+import { sameValue } from '@/modules/claims/units';
 import {
   coursesFileSchema,
   type CoursesFile,
@@ -225,24 +230,37 @@ export function sentenceCount(text: string): number {
     .filter((part) => /[\p{L}\p{N}]/u.test(part)).length;
 }
 
+function liteHitAllowed(hit: string, allowed: readonly AllowedNumber[]): boolean {
+  if (allowed.length === 0) return false;
+  const extracted = extractAllowedNumbers(hit, 'fact');
+  return (
+    extracted.length > 0 &&
+    extracted.every((entry) =>
+      allowed.some((allowedEntry) => sameValue(entry, allowedEntry)),
+    )
+  );
+}
+
 function checkTextClaims(
   text: string,
   path: string,
   file: string,
   issues: AcademyContentIssue[],
   extra: Partial<AcademyContentIssue>,
+  allowed: readonly AllowedNumber[] = [],
 ): void {
   if (!text || text.trim().length === 0) return;
   const seen = new Set<string>();
   const labels: string[] = [];
   for (const hit of claimsLite(text)) {
+    if (liteHitAllowed(hit, allowed)) continue;
     const key = hit.trim().toLowerCase();
     if (key.length > 0 && !seen.has(key)) {
       seen.add(key);
       labels.push(hit.trim());
     }
   }
-  for (const hit of scanClaims(text, [])) {
+  for (const hit of scanClaims(text, [...allowed])) {
     const value = hit.text.trim();
     const key = value.toLowerCase();
     if (value.length > 0 && !seen.has(key) && !seen.has(hit.value.toLowerCase())) {
@@ -255,8 +273,14 @@ function checkTextClaims(
   }
 }
 
-export function checkClaims(content: LessonContent, file: string, issues: AcademyContentIssue[], extra: Partial<AcademyContentIssue>): void {
+export function checkClaims(
+  content: LessonContent,
+  file: string,
+  issues: AcademyContentIssue[],
+  extra: Partial<AcademyContentIssue>,
+  allowed: readonly AllowedNumber[] = [],
+): void {
   for (const entry of collectStrings(content)) {
-    checkTextClaims(entry.text, entry.path, file, issues, extra);
+    checkTextClaims(entry.text, entry.path, file, issues, extra, allowed);
   }
 }

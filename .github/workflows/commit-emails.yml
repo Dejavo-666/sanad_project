@@ -1,0 +1,37 @@
+# Looks for personal email addresses in new commits (scripts/check-emails.sh; 22 December 2026): this repository is public.
+# The pre-push check stops them on Claude's side. GitHub's own merge button passes no such check, so this one also runs
+# on every pull request and after every push to main, and says so on the review queue. No model.
+name: Commit emails
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  emails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          TO: ${{ github.event_name == 'push' && github.sha || github.event.pull_request.head.sha }}
+        run: |
+          bash scripts/check-emails.sh "$TO" && { echo "No personal address."; exit 0; }
+          if [ "$EVENT" = push ]; then
+            source workflow.conf
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$REVIEW_QUEUE_PR/comments" -f body="Problem: a commit that just reached main carries a personal email address ($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). Do not rewrite history; tell the owner." > /dev/null
+          fi
+          exit 1
