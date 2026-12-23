@@ -1,6 +1,6 @@
 # sanad: status
 
-**43 of 65 tasks approved.** Updated 2026-12-23 04:16.
+**43 of 65 tasks approved.** Updated 2026-12-23 07:02.
 
 ## Now
 
@@ -45,7 +45,7 @@
 | [24-global-search](tasks/24-global-search/BRIEF.md) One search for everything | **Approved** | opencode (deepseek/deepseek-flash) | 3 | [round 3](tasks/24-global-search/round-3/REPORT.md) | [round 3](tasks/24-global-search/round-3/REVIEW.md) | `79a6aaf` |
 | [25-community](tasks/25-community/BRIEF.md) Community: sharing projects and tips | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 2 | [round 2](tasks/25-community/round-2/REPORT.md) | [round 2](tasks/25-community/round-2/REVIEW.md) | `29e441a` |
 | [26-moderation](tasks/26-moderation/BRIEF.md) Moderation and verified community knowledge | **Approved** | opencode (opencode-go/deepseek-v4.1-flash) | 3 | [round 3](tasks/26-moderation/round-3/REPORT.md) | [round 3](tasks/26-moderation/round-3/REVIEW.md) | `a17479d` |
-| [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | Waiting for review | opencode (opencode-go/deepseek-v4.1-flash) | 1 | [round 1](tasks/27-studio-plans/round-1/REPORT.md) | - | `afdbd9c` |
+| [27-studio-plans](tasks/27-studio-plans/BRIEF.md) Content studio, plans and administration | Waiting for review | opencode (opencode-go/deepseek-v4.1-flash) | 1 | [round 1](tasks/27-studio-plans/round-1/REPORT.md) | [round 1](tasks/27-studio-plans/round-1/REVIEW.md) | `afdbd9c` |
 | [28-hardening](tasks/28-hardening/BRIEF.md) Security, accessibility, backup and easy start | Not started | - | 0 | - | - |  |
 | [29-fix-library](tasks/29-fix-library/BRIEF.md) Shared fix library: save fixes, use them first next time | **Approved** | opencode (deepseek/deepseek-flash) | 2 | [round 2](tasks/29-fix-library/round-2/REPORT.md) | [round 2](tasks/29-fix-library/round-2/REVIEW.md) | `8830b83` |
 | [30-lessons-automotive-1-2](tasks/30-lessons-automotive-1-2/BRIEF.md) Academy lessons: Automotive, level 1 and 2 | **Approved** | agy | 4 | [round 4](tasks/30-lessons-automotive-1-2/round-4/REPORT.md) | [round 4](tasks/30-lessons-automotive-1-2/round-4/REVIEW.md) | `5547b03` |
