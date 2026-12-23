@@ -131,7 +131,7 @@
   "keyPoints": [
     "Hidden wiring errors pass brief switch-on checks yet degrade silently over time into serious fire and shock hazards.",
     "National wiring regulations, utility approvals, and supervised licensing work together to protect homes and street grids.",
-    "Reading guides or completing theory lessons builds informed owners—never substitute permission for licensed practical work.",
+    "Reading guides or completing theory lessons builds informed owners—they never give permission to do licensed practical work.",
     "Always verify licence credentials, permits, and signed test records before paying final completion fees."
   ],
   "exercise": {
@@ -154,10 +154,10 @@
       "id": "q1",
       "question": "Why can a casual switch-on check right after renovation fail to reveal a dangerous hidden wiring mistake?",
       "options": [
-        "Fresh wall plaster holds temporary charge that hides short circuits for weeks",
-        "New copper cables automatically mask reversed polarity until breakers age",
+        "The breakers are set to ignore faults during the first weeks of use",
+        "New copper carries current so well that a loose screw does no harm",
         "Loose joints and missing earths look normal until heavy load or faults occur",
-        "Utility meters delay reporting excess heat inside private home circuits"
+        "Switches are tested without power, so no current reaches the joints"
       ],
       "answer": 2,
       "explanation": "Latent defects like loose terminals, undersized wire, or missing earth stay silent under light testing yet fail later under load or fault."
@@ -167,9 +167,9 @@
       "question": "What role do utility approvals and permits play beyond the private homeowner's safety inside one flat?",
       "options": [
         "They guard street supply lines, meter seals, and neighbours from shared faults",
-        "They waive periodic safety checks whenever new appliances arrive later",
-        "They let unlicensed installers skip earthing tests on indoor lighting loops",
-        "They guarantee identical retail pricing on sockets across different suppliers"
+        "They let the owner skip periodic inspections for the next ten years",
+        "They allow an unlicensed person to work if the utility is told first",
+        "They guarantee that the electrician's price is fair and will not rise"
       ],
       "answer": 0,
       "explanation": "Service capacity, meter sealing, and grid interconnections affect public networks and neighbouring properties, not only one home."
@@ -178,9 +178,9 @@
       "id": "q3",
       "question": "What essential element does a supervised apprenticeship provide that online lessons alone can never replace?",
       "options": [
-        "Early discounts when buying uncertified smart dimmers directly online",
-        "Permission to raise panel breaker sizes without consulting local codes",
-        "Automatic exemption from carrying calibrated two-pole voltage indicators",
+        "A list of wire colours, which is all that one needs for safe work",
+        "Permission to choose breaker and cable sizes without looking at the wiring code",
+        "The right to work without test instruments after the first year",
         "Guided hands-on field practice and formal assessment under licensed mentors"
       ],
       "answer": 3,
@@ -190,10 +190,10 @@
       "id": "q4",
       "question": "Which consequence commonly follows uncertified fixed electrical work discovered during a home sale or insurance claim?",
       "options": [
-        "The local utility automatically upgrades the panel cover free of charge",
+        "The buyer or insurer must accept the work if it has lasted a year",
         "Coverage may be invalidated, leaving costly legal and repair liability",
-        "Existing circuit breakers gain extra thermal protection without retesting",
-        "Old wiring regulations permanently apply regardless of new hazards found"
+        "Only a small fine follows, because the insurance cover always stays the same",
+        "The older rules apply, so nobody has to test or repair anything"
       ],
       "answer": 1,
       "explanation": "Insurers and buyers frequently require certified compliance records; unlicensed hidden defects create major safety and legal exposure."
@@ -203,9 +203,9 @@
       "question": "Which document set proves a licensed electrician closed out a new fixed circuit properly?",
       "options": [
         "Licence reference, updated legend, permit record, and signed test sheet",
-        "An unsigned cash receipt showing only the total hardware count purchased",
-        "A casual text screenshot claiming every ceiling light stayed bright overnight",
-        "An unsigned supply quotation drafted by the contractor before work began"
+        "The paid invoice, together with the receipts for all the materials that were bought",
+        "Photographs of the finished sockets and a message saying all is well",
+        "The signed quotation that listed the planned work before it began"
       ],
       "answer": 0,
       "explanation": "Traceable credentials, circuit schedules, permits, and signed measured test sheets establish verified safe completion."

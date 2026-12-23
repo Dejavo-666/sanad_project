@@ -159,10 +159,10 @@
       "id": "q1",
       "question": "Why should you always inspect the opposite side of a partition wall before planning a heavy wall-mounted cabinet?",
       "options": [
-        "Paint layers on the back wall show which breaker feeds the ceiling light",
-        "Wall thickness changes the brightness of dimmers mounted across the room",
+        "The wall behind shows how old the plaster is and how deep a screw may go",
+        "A cabinet may be fixed only where the room behind has no furniture against it",
         "Sockets, heaters, or a breaker cabinet behind it place cables close beneath",
-        "Moisture behind a cabinet always flows upward into upstairs sockets first"
+        "Cables from the other room always stay on their own side, so it only avoids noise"
       ],
       "answer": 2,
       "explanation": "Shared walls carry feeds for fixtures mounted on both faces, so hidden cables behind the opposite room sit very close."
@@ -173,7 +173,7 @@
       "options": [
         "Vertically and horizontally aligned with visible switches, sockets, and edges",
         "Diagonally from the lowest skirting corner straight to the central ceiling rose",
-        "Curved in gentle wide loops across the centre of bare painted plaster walls",
+        "Wherever the route is shortest, because standards leave the path to the installer",
         "Strictly along the bottom baseboard leaving upper wall surfaces completely empty"
       ],
       "answer": 0,
@@ -185,8 +185,8 @@
       "options": [
         "Detectors only scan horizontal cables and cannot register vertical conduits",
         "Deep masonry, dampness, foil backing, or switched-off wires hide the signal",
-        "Modern breakers automatically switch off voltage whenever a scanner passes near",
-        "Plastic socket plates emit signals that completely cancel out copper wire fields"
+        "A detector sounds only when a cable is damaged and leaking into the plaster",
+        "A detector finds only cables that feed heavy appliances, never lighting ones"
       ],
       "answer": 1,
       "explanation": "Shielding, moisture, depth, and unenergised conductors (like switched-off lighting feeds) can all mask cables from simple scanners."

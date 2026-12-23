@@ -159,9 +159,9 @@
       "id": "q1",
       "question": "A safety report states that an attic junction could not be reached and lists it under 'limitations'. What does that tell you?",
       "options": [
-        "The inspector confirmed the attic cables are newer than the main panel",
+        "The junction was checked by eye only and was found to be in good order",
         "That section was not tested, so it cannot be treated as proven safe",
-        "Attic lighting circuits are exempt from national wiring safety checks",
+        "The junction is too small to matter, so the report leaves it out",
         "The attic junction automatically passes once the ground floor tests clear"
       ],
       "answer": 1,
@@ -172,7 +172,7 @@
       "question": "Which observation belongs in the 'immediate danger' band rather than 'recommended improvement'?",
       "options": [
         "An older breaker panel door lacking a laminated printed room legend card",
-        "A spare blank module slot inside the metal cabinet door left unfilled",
+        "A spare module slot in the panel, closed with its proper blank cover",
         "A cracked kitchen socket exposing bare energised brass terminals outside",
         "A bedroom lacking optional surge protection alongside its circuit breakers"
       ],
@@ -184,9 +184,9 @@
       "question": "Why should you ask for separate pricing between urgent safety fixes and optional recommended upgrades?",
       "options": [
         "You can address immediate dangers promptly without delaying behind optional plans",
-        "Urgent defects become exempt from retesting when priced beside future upgrades",
-        "Optional upgrades reduce the licence qualifications needed for earthing repairs",
-        "Separate pricing allows a homeowner to leave potentially dangerous faults untouched"
+        "Urgent repairs priced on their own do not have to be tested again afterwards",
+        "The optional upgrades can then be done without a licensed electrician",
+        "The potentially dangerous items can then wait until the next inspection"
       ],
       "answer": 0,
       "explanation": "Separating urgent defects from enhancements keeps critical shock and fire risks from stalling during budget decisions."
@@ -195,9 +195,9 @@
       "id": "q4",
       "question": "Which extra document should accompany a signed inspection report so you can match each defect to real rooms?",
       "options": [
-        "An old utility invoice showing average monthly household consumption",
-        "A floor-tile drawing showing furniture spacing in the kitchen area",
-        "A photograph showing only the outer locked metal door of the supply meter",
+        "The electricity bills of the whole last year, showing the use in every month",
+        "The architect's floor plan, showing the size and name of every room",
+        "Photographs of the closed panel taken on the day of the inspection",
         "An updated circuit schedule linking every breaker number to its exact load"
       ],
       "answer": 3,
@@ -207,10 +207,10 @@
       "id": "q5",
       "question": "After a licensed electrician completes remedial repairs for urgent report items, what closes the record properly?",
       "options": [
-        "A casual verbal reassurance that the lights turned on smoothly afterwards",
-        "Crossing out the red warning lines neatly on the original report with a pen",
+        "The electrician's word that everything worked when it was switched on",
+        "The first report, with each repaired item crossed out by the owner",
         "A signed retest or completion certificate confirming new measured results",
-        "Keeping the old defective socket beside the panel as proof it was replaced"
+        "The paid invoice for the repair, listing the new parts that were fitted"
       ],
       "answer": 2,
       "explanation": "Only signed retest paperwork documenting fresh safe measurements proves remedial work resolved the listed hazards."

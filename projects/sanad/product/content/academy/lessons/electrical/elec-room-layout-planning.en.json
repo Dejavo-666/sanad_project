@@ -154,10 +154,10 @@
       "id": "q1",
       "question": "Why should you map beds, wardrobes, and door-swing arcs on paper before agreeing on final socket and switch positions?",
       "options": [
-        "It stops outlets and switches from ending up blocked, encouraging extension leads",
-        "It allows the homeowner to run cables safely before plastering walls shut",
-        "It reduces the voltage arriving at distant lamps across larger bedrooms",
-        "It replaces the electrician's need for earthing checks after work finishes"
+        "It keeps outlets and switches reachable, so nobody needs long extension leads",
+        "It lets the owner run the cables alone before the walls are plastered",
+        "It tells the electrician which cable size each of the rooms will need",
+        "It lets the electrician skip the final tests when the work is finished"
       ],
       "answer": 0,
       "explanation": "Furniture and door swings often hide poorly placed sockets and switches, forcing awkward and risky extension-lead use later."
@@ -166,9 +166,9 @@
       "id": "q2",
       "question": "Why are heavy fixed appliances like electric ovens, water heaters, and tumble dryers normally given dedicated circuits?",
       "options": [
-        "Dedicated cables let those appliances run safely without protective breakers",
-        "Heavy appliances draw cleaner voltage when grouped on ordinary lamp feeds",
-        "Dedicated lines remove the need for any local isolating switch in kitchens",
+        "A heavy appliance on its own cable no longer needs a protective breaker",
+        "A cable of its own makes the appliance use less electricity every month",
+        "A dedicated circuit means that no isolating switch is needed near the appliance",
         "Independent circuits prevent overload trips and isolate heavy loads cleanly"
       ],
       "answer": 3,
@@ -178,10 +178,10 @@
       "id": "q3",
       "question": "Where should an electrician take exact demand figures from when sizing circuits for planned kitchen appliances?",
       "options": [
-        "From the average power printed on an old extension-lead packaging box",
+        "From the typical figures given for such appliances on a shopping site",
         "From each appliance's official rating plate or manufacturer manual",
-        "From comparing how heavy the metal casing feels during unpacking",
-        "From the breaker rating serving the smallest bedroom lighting circuit"
+        "From the size of the plug and the thickness of the supply cord",
+        "From the rating of the breaker that served the old appliances"
       ],
       "answer": 1,
       "explanation": "Official rating plates and manuals state the actual electrical requirements needed for safe circuit planning."
@@ -191,7 +191,7 @@
       "question": "Where is the most practical position for a room's main doorway light switch on a renovation layout?",
       "options": [
         "Behind the hinged leaf of the door so the plate stays out of sight",
-        "Directly beside the window frame to maximise daytime glare reflection",
+        "On the wall facing the door, where it is easy to see from the bed",
         "On the latch side of the doorway within natural reach when entering",
         "Low near the skirting board matching the height of bedside plug sockets"
       ],
@@ -202,10 +202,10 @@
       "id": "q5",
       "question": "How does giving every quoting electrician the exact same room sketch help a homeowner stay safe and fair?",
       "options": [
-        "It waives utility inspections whenever three licensed quotes look similar",
+        "It means the utility need not inspect, as three electricians saw the plan",
         "It ensures every bid covers identical circuits, safety parts, and outlet counts",
-        "It allows cheaper bids to leave out residual current protection automatically",
-        "It guarantees extended appliance warranty lengths from every manufacturer"
+        "It lets each electrician leave out the parts that they think are optional",
+        "It makes sure that the lowest price is also the safest of all the bids"
       ],
       "answer": 1,
       "explanation": "A shared sketch makes technical scope transparent so lower prices cannot silently drop necessary circuits or safety devices."

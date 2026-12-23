@@ -76,7 +76,7 @@
     },
     {
       "type": "warning",
-      "body": "Bathrooms combine water, bare skin, and mains wiring. Never install or rewire an exhaust fan, alter a timer dial inside a live enclosure, or drill exterior walls near hidden cables yourself. Select fan moisture ratings, local isolators, and duct penetrations jointly with a licensed electrician and qualified ventilation installer."
+      "body": "Bathrooms combine water, bare skin, and mains wiring. Never install or rewire an exhaust fan, alter a timer dial inside a live enclosure, or drill exterior walls near hidden cables yourself. If a gas or other fuel-burning appliance shares the space, a strong fan can pull its fumes back indoors, so have that checked too. Select fan moisture ratings, local isolators, and duct penetrations jointly with a licensed electrician and qualified ventilation installer."
     },
     {
       "type": "text",
@@ -185,9 +185,9 @@
       "id": "q1",
       "question": "Why should a bathroom exhaust duct never stop inside an unventilated attic or ceiling void instead of going straight outdoors?",
       "options": [
-        "Attic air reverses fan blades continuously and burns out the motor windings",
-        "Ceiling voids muffle fan acoustics poorly and amplify humming inside bedrooms",
-        "Moisture-zone breakers always trip whenever steam touches wooden ceiling joists",
+        "The fan motor would overheat, because attic air is always too warm for it",
+        "The smell comes back into the room, which is the only real drawback",
+        "The attic fills up with air, so the fan stops moving any after a while",
         "Warm damp air condenses on cool timber and wiring, causing rot and mould"
       ],
       "answer": 3,
@@ -209,10 +209,10 @@
       "id": "q3",
       "question": "What happens when a strong exhaust fan operates inside a bathroom whose door seals airtight with rubber strips all round?",
       "options": [
-        "The backdraft damper locks open permanently to vent cold drafts inward",
-        "The overrun timer resets faster because pressure cools the fan sensor",
+        "The fan clears steam faster, because no warm air can escape by the door",
+        "Nothing changes, because the fan pulls its air back through the duct",
         "Lack of replacement air starves the fan, raising noise and weakening extraction",
-        "Steam clears twice as rapidly because suction seals moisture toward the ceiling"
+        "The room cools down, but the steam still clears at the normal speed"
       ],
       "answer": 2,
       "explanation": "Every cubic metre of air blown out must be replaced; starving a room of makeup air chokes airflow and increases motor strain."
@@ -233,8 +233,8 @@
       "id": "q5",
       "question": "Why do installers favour short smooth rigid ducting over long sagging flexible hose wherever building layout allows?",
       "options": [
-        "Rigid duct allows fans to run without any earth connection inside wet rooms",
-        "Flexible hose blocks timer overrun signals traveling toward the ceiling unit",
+        "Rigid duct can be left without an outside flap, as wind cannot enter it",
+        "Flexible hose is not allowed anywhere in a home, even for short links",
         "Rigid duct eliminates condensation inside freezing attics with zero insulation",
         "Smooth straight runs cut airflow friction, noise, dust buildup, and sagging"
       ],

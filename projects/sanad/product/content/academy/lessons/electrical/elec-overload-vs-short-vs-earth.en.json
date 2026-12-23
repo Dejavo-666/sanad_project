@@ -201,10 +201,10 @@
       "id": "q1",
       "question": "A kitchen circuit trips only after a kettle, toaster, and space heater run together for a short while, with no pop or scorch marks. Which fault fits best?",
       "options": [
-        "An earth fault caused by gentle steam escaping near the kettle lid base",
-        "A short circuit where live and neutral fuse together inside the wall box",
+        "An earth fault, because steam from the kettle must have reached the socket",
+        "A short circuit, because three appliances were switched on at the same time",
         "A thermal overload where healthy combined demand exceeds cable capacity",
-        "A worn magnetic coil inside the breaker weakening in warm room weather"
+        "A worn breaker, because healthy appliances never make a breaker trip"
       ],
       "answer": 2,
       "explanation": "Multiple healthy high-heat appliances sharing one circuit create a gradual thermal overload with no sudden arc or flash."
@@ -215,7 +215,7 @@
       "options": [
         "Small leakage current stays well below the breaker's cable-protection trip point",
         "Plain breakers monitor only the neutral return conductor rather than the live wire",
-        "Wet metal lowers voltage too far for the breaker handle latch to release safely",
+        "Wet metal lowers the voltage, so the breaker does not notice the current",
         "Plain breakers disconnect slowly only after the outer metal casing turns visibly warm"
       ],
       "answer": 0,
@@ -227,7 +227,7 @@
       "options": [
         "It measures how hot the incoming cable jacket becomes inside the breaker box",
         "It waits for the metal appliance casing to build up static voltage against earth",
-        "It listens for arcing noise across the main supply terminals inside the panel",
+        "It measures the resistance of the earth rod each time an appliance starts",
         "It compares outgoing live current against returning neutral current imbalance"
       ],
       "answer": 3,
@@ -240,7 +240,7 @@
         "A larger breaker trips faster during normal appliances starting up together",
         "The hidden wall cable can overheat and catch fire before the larger breaker trips",
         "A larger breaker stops the residual current device from comparing live and neutral",
-        "Larger breakers fit poorly inside household panels and block the outer door latch"
+        "The heaters would then take too much current and burn out one after another"
       ],
       "answer": 1,
       "explanation": "Breaker ratings match the safe carrying limit of the installed cable; upsizing removes protection and risks hidden cable fires."
@@ -252,7 +252,7 @@
         "Gradual tripping during evening peak demand with warm appliance plugs nearby",
         "Delayed tripping after heavy rain accompanied by damp outdoor junction covers",
         "Instant magnetic tripping often marked by a pop, flash, or scorch sign",
-        "Gentle buzzing inside a ceiling fan regulator whenever the speed dial rotates"
+        "A trip that comes only after several minutes and never leaves any mark"
       ],
       "answer": 2,
       "explanation": "A short circuit creates a very low-resistance bypass that triggers the fast magnetic trip and often leaves audible or visible arc damage."

@@ -187,9 +187,9 @@
       "id": "q2",
       "question": "What does an overvoltage safety category marking (CAT rating) on a test instrument tell a trained electrician?",
       "options": [
-        "The maximum battery life available when scanning unlabelled lighting cables",
-        "The exact brand of replacement probes accepted by the outer plastic casing",
-        "The waterproof seal depth allowed when reading damp outdoor garden lamps",
+        "How accurate the readings are compared with a laboratory instrument",
+        "The highest current the meter can measure before its fuse will blow",
+        "How well the case keeps out dust and water during outdoor work",
         "The level of surge energy safely tolerated near outlets, panels, or supply"
       ],
       "answer": 3,
@@ -214,7 +214,7 @@
         "Two-pole indicators work without touching any metallic conductor terminals",
         "Hobby multimeters cannot display alternating voltage on ordinary sockets",
         "Fewer range settings sharply reduce the chance of a dangerous dial error",
-        "Two-pole indicators automatically lock the breaker cabinet door closed"
+        "Two-pole indicators never fail, so they do not need to be proved first"
       ],
       "answer": 2,
       "explanation": "Simple dedicated voltage indicators eliminate wrong dial selections (such as leaving a meter on current) that trigger arc blasts."
@@ -225,8 +225,8 @@
       "options": [
         "Leave lamps switched on to absorb extra voltage during the reading",
         "Confirm the circuit is isolated and unlink delicate electronics",
-        "Bridge live and neutral tightly inside the panel using spare wire",
-        "Set the clamp meter beside the panel door to monitor surge current"
+        "Keep the circuit live, so that the tester can compare both voltages",
+        "Switch off only the lamps, because the wiring itself may stay live"
       ],
       "answer": 1,
       "explanation": "Insulation testers apply high test voltage that requires a dead circuit and disconnection of sensitive electronics to avoid damage."

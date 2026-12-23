@@ -184,7 +184,7 @@
   "exercise": {
     "title": "Planning a safe household backup-power sheet",
     "steps": [
-      "Draw a simple top-down sketch of your home exterior on blank paper showing doors, windows, balconies, air-conditioning intakes, and wind-sheltered paving.",
+      "Draw a simple top-down sketch of your home exterior on blank paper showing doors, windows, balconies, air-conditioning intakes, and uncovered paving.",
       "Mark one clearly ventilated outdoor spot far from every opening where a portable generator could sit safely during an outage—note why garages and stairwells fail.",
       "List three essential plug-in items (such as a fridge or phone chargers) versus any fixed circuits that would justify asking a licensed electrician about a transfer switch.",
       "Write two household rules on the sheet: zero double-ended plug cords ever, and working carbon monoxide alarms inside sleeping areas."
@@ -202,9 +202,9 @@
       "question": "Why does feeding a portable generator into a home wall socket endanger utility line workers miles down the street?",
       "options": [
         "Transformers step reverse current back up to lethal overhead line voltage",
-        "Street meters broadcast high static signals along telephone wires nearby",
-        "Generator exhaust fumes travel through empty conduits into street poles",
-        "Wall sockets bypass local street fuses and melt concrete transformer pads"
+        "Generator voltage runs along the line unchanged and is higher than the grid's",
+        "The generator adds its current to a grid supply that is still flowing there",
+        "The home breaker trips and sends one strong pulse of current to the street"
       ],
       "answer": 0,
       "explanation": "Utility transformers work both ways: domestic power fed backwards turns into lethal high voltage on supposedly dead street lines."
@@ -213,10 +213,10 @@
       "id": "q2",
       "question": "Why is relying on human memory to flip the main breaker off before plugging in a generator never an acceptable substitute for a transfer switch?",
       "options": [
-        "Main breakers automatically turn themselves back on whenever darkness falls",
-        "Flipping the main switch disconnects the building's underground earthing rod",
+        "A main breaker that is off still lets some of the generator's current through",
+        "Switching off the main breaker also disconnects the home's protective earth",
         "Stressful outages make errors likely, whereas interlocks physically block overlap",
-        "Generator oil sensors stop the engine unless a transfer switch clicks loudly"
+        "The main breaker opens too slowly once a generator is already running"
       ],
       "answer": 2,
       "explanation": "A mechanical transfer switch or interlock makes utility-and-generator overlap physically impossible regardless of human panic."
@@ -225,10 +225,10 @@
       "id": "q3",
       "question": "What immediate physical hazard makes even an open-door garage or semi-enclosed balcony dangerous for running a fuel generator?",
       "options": [
-        "Cool concrete floors raise starter current enough to weld engine brushes",
+        "The engine gets too little cooling air, and overheating is the main danger",
         "Invisible, odourless carbon monoxide gas pools rapidly and enters living rooms",
-        "Brick walls reflect wireless interference that disables home circuit breakers",
-        "Shaded air traps humidity that turns outdoor plug sockets into heaters"
+        "Engine vibration on a hard floor loosens the wires in a nearby breaker panel",
+        "Exhaust leaves a smell indoors that always warns people before it harms them"
       ],
       "answer": 1,
       "explanation": "Carbon monoxide spreads invisibly inside semi-enclosed spaces and seeps through vents and doors with fatal speed."
@@ -237,9 +237,9 @@
       "id": "q4",
       "question": "Which electrical hazard already exists on a homemade male-to-male generator cord the moment the generator starts?",
       "options": [
-        "Plastic cord jackets shrink instantly around concrete corners in cold air",
-        "Voltage drops too low for fridges to run smoothly until lamps unplug",
-        "Carbon monoxide gas leaks steadily through copper pins inside the plug",
+        "The cord overheats at once, because two plugs double the current in it",
+        "Nothing is live until both ends are plugged in, so tripping is the only risk",
+        "Only the cord's earth wire becomes live, while the prongs stay safe to touch",
         "Bare exposed prongs on the loose plug end carry lethal shock voltage"
       ],
       "answer": 3,
@@ -249,10 +249,10 @@
       "id": "q5",
       "question": "What is the approved way to feed selected fixed circuits safely inside a house during an extended utility outage?",
       "options": [
-        "Run an extension cord straight under the front door into the cooker socket",
+        "Plug the generator into the cooker socket, as that has the thickest cable",
         "Use a licensed mechanical transfer switch with a proper exterior inlet box",
         "Wire the generator directly onto an empty breaker slot during the outage",
-        "Pair two standard household power strips back to back along the wall"
+        "Switch off the main breaker by hand, then plug the generator into any socket"
       ],
       "answer": 1,
       "explanation": "An approved transfer switch and weatherproof exterior inlet isolate the utility supply safely before backup power connects."

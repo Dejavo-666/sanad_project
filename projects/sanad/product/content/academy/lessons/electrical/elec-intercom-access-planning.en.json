@@ -119,7 +119,7 @@
         {
           "step": 2,
           "picture": {
-            "brief": "Medium interior view of a neat dry residential stairwell exit doorway fitted with a plain unmarked green push-bar bar handle and clean overhead magnetic lock housing, calm even daylight, unobstructed corridor floor.",
+            "brief": "Medium interior view of a neat dry residential stairwell exit doorway fitted with a plain unmarked green push-bar handle and clean overhead magnetic lock housing, calm even daylight, unobstructed corridor floor.",
             "alt": "Unobstructed exit door fitted with a mechanical push bar and overhead magnetic lock."
           }
         }
@@ -202,7 +202,7 @@
       "question": "How does a fail-safe electric door lock behave the moment building power cuts out during a fire alarm?",
       "options": [
         "It locks tighter mechanically so smoke cannot push outward into corridors",
-        "It switches smoothly onto flat intercom screens to display exit maps",
+        "It stays locked from the inside but opens from outside for firefighters",
         "It keeps the gate shut until a guard unlocks it using a central phone app",
         "It releases automatically so occupants can push through the escape door"
       ],
@@ -214,9 +214,9 @@
       "question": "Where is a fail-secure electric strike acceptable only when paired with unrestricted inside mechanical free exit?",
       "options": [
         "On a restricted storage door or outer gate meant to stay latched in outages",
-        "Across an unmonitored shared stairwell fire door lacking any push bar",
-        "Inside an underground riser cupboard lacking any mechanical door handle",
-        "On a main evacuation exit wired without any override cylinder or thumb-turn"
+        "On a shared stairwell fire door, because smoke must never pass through it",
+        "On the main evacuation exit, so that thieves cannot enter in an outage",
+        "On every door in the building, because one lock type is easier to service"
       ],
       "answer": 0,
       "explanation": "Fail-secure protects security boundaries during blackouts, provided people inside always have an independent mechanical exit."
@@ -225,10 +225,10 @@
       "id": "q3",
       "question": "Why should central multi-unit intercom power supplies sit inside a dry ventilated riser cupboard with battery backup?",
       "options": [
-        "Battery backups power heavy building lifts safely during winter storms",
+        "The battery can then also carry the building's lifts during an outage",
         "Systems stay reliable in brief outages and avoid heat or damp failure",
-        "Ventilated cupboards stop outdoor panels needing any rain-shield hood",
-        "Locking power units removes the need to separate data from mains wire"
+        "Outdoor panels then need no rain hood, because their power stays dry",
+        "Signal cables may then safely share one conduit with the mains cables"
       ],
       "answer": 1,
       "explanation": "Protected cool placement and healthy backup batteries keep entry panels stable through brief brownouts and harsh weather."
@@ -237,10 +237,10 @@
       "id": "q4",
       "question": "Which exterior mounting detail best protects an apartment intercom call panel from driving rain and harsh afternoon sun?",
       "options": [
-        "Sealing the panel flat into unshaded stone directly beside a garden tap",
-        "Running top-entry unprotected cable holes straight down into the speaker",
+        "Sealing the panel flat to the wall with silicone, without any hood above",
+        "Bringing the cables in at the top, so that rainwater runs down past them",
         "Fitting a projecting weather hood, sealed lower glands, and glare shade",
-        "Mounting indoor unsealed handsets outdoors inside thin plastic pouches"
+        "Using an ordinary indoor panel and covering it with a clear plastic sheet"
       ],
       "answer": 2,
       "explanation": "Rain hoods, bottom-entry sealed glands, and shading protect electronics from water ingress, sun damage, and unreadable glare."
@@ -251,8 +251,8 @@
       "options": [
         "Confirming locks release properly on fire alarm or power-loss simulation",
         "Removing mechanical override keys so residents only tap entry fobs",
-        "Bypassing the battery backup to test full street-gate lockup overnight",
-        "Painting over outdoor seal joints to hide stainless mounting screws"
+        "Checking that every door stays locked when the power is switched off",
+        "Checking only that picture and sound are clear in every one of the flats"
       ],
       "answer": 0,
       "explanation": "Live safety testing under simulated alarm and power-loss conditions proves escape doors never trap residents."

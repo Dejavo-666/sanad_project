@@ -175,9 +175,9 @@
       "id": "q1",
       "question": "Why do electrical designers apply demand diversity instead of simply adding every single appliance rating at maximum output?",
       "options": [
-        "Most appliances automatically pause themselves whenever heavy ovens switch on",
+        "Appliances use less than their plate says, even when running at full power",
         "Intermittent household loads rarely draw peak output at the exact same minute",
-        "Utility meters cap total incoming current before it reaches main breaker panels",
+        "The utility meter limits the total, so the exact sum is not important",
         "New copper cables handle double their stamped rating during evening peaks"
       ],
       "answer": 1,
@@ -187,9 +187,9 @@
       "id": "q2",
       "question": "Why do continuous loads like overnight EV charging or heat pumps receive far less diversity reduction than a kitchen kettle?",
       "options": [
-        "Continuous loads draw alternating voltage on only one half of each wave",
-        "Kitchen kettles use higher earth-leakage protection inside wall sockets",
-        "Overnight chargers bypass residual current protection to prevent trips",
+        "They run at night, when the utility supplies a much lower voltage to homes",
+        "Kettles are connected by a plug, and plug-in loads are never counted",
+        "Chargers and pumps always draw a higher current than any kettle does",
         "They run steadily for long periods, leaving little spare cooling margin"
       ],
       "answer": 3,
@@ -200,9 +200,9 @@
       "question": "What happens inside a three-phase building if ovens, water heaters, and air conditioners all sit accidentally on one single phase?",
       "options": [
         "All three phases divide the surplus demand evenly through neutral automatically",
-        "Voltage stabilizes higher across distant rooms to match heavy startup spikes",
+        "Nothing changes, as long as the total stays below the limit of the supply",
         "That crowded phase trips and heats while the other two phases sit underused",
-        "Residual current devices disconnect the street transformer before warm-up starts"
+        "The utility meter moves part of the load to the other phases after a while"
       ],
       "answer": 2,
       "explanation": "Poor phase balance overloads one live conductor and raises neutral return demand even though total supply capacity exists."
@@ -213,7 +213,7 @@
       "options": [
         "Confirming heavy loads, seasonal overlap, and future plans are all listed",
         "Recalculating exact cable cross-sections using a general web spreadsheet",
-        "Removing spare future rows so the quoted panel door looks more compact",
+        "Removing the spare rows so that the quotation for the panel becomes cheaper",
         "Grouping ovens, heaters, and pumps together under one generic socket label"
       ],
       "answer": 0,
@@ -223,10 +223,10 @@
       "id": "q5",
       "question": "Why should a summer-built load schedule still account for winter electric heaters or water-heating overlap?",
       "options": [
-        "Cold air makes miniature breakers drop their thermal capacity by half",
+        "Cold air lowers the current at which breakers trip during the winter",
         "Seasonal demand shifts can overload phases that looked light during summer",
-        "Winter heating reverses phase sequence across three-phase pump rooms",
-        "Summer lighting circuits lose earthing continuity once ambient heat drops"
+        "Heaters must always have a phase of their own, so one has to be kept free",
+        "The utility lowers the supply limit of every home during the winter"
       ],
       "answer": 1,
       "explanation": "Seasonal equipment peaks dramatically change simultaneous demand, so sizing must cover the heaviest realistic season."

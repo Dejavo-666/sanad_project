@@ -45,7 +45,7 @@
     },
     {
       "type": "warning",
-      "body": "Every person who suffers a significant mains electric shock needs urgent medical evaluation—even if they feel fine minutes later—because hidden internal burns or delayed heart-rhythm disturbances can appear afterwards. Never re-energise circuits involved in smoke, arcing, flooding, or shock until cleared by a licensed electrician."
+      "body": "Once the power is certainly off, check whether the person is breathing and start CPR if they are not, following the emergency operator's instructions. Every person who suffers a significant mains electric shock needs urgent medical evaluation—even if they feel fine minutes later—because hidden internal burns or delayed heart-rhythm disturbances can appear afterwards. Never re-energise circuits involved in smoke, arcing, flooding, or shock until cleared by a licensed electrician."
     },
     {
       "type": "text",
@@ -130,7 +130,7 @@
   ],
   "keyPoints": [
     "Never touch a victim still connected to live electricity—cut power from a dry safe place first or call emergency services.",
-    "Never pour water or plain foam on an electrical fire; evacuate smoke, isolate only if safe, and call emergency responders.",
+    "Never pour water or plain foam on an electrical fire; leave smoky rooms, isolate only if safe, and call emergency responders.",
     "Keep panel access permanently clear, store a charged torch nearby, and post local emergency numbers and your address.",
     "Always seek medical review after any significant mains shock and leave damaged circuits off until licensed clearance."
   ],
@@ -155,7 +155,7 @@
       "question": "You find an adult holding a damaged kitchen appliance and shaking violently. What must come before helping them physically?",
       "options": [
         "Pull their shirt sleeve swiftly backwards using both bare hands together",
-        "Sprinkle dry baking powder gently over the appliance plug and floor",
+        "Pour water over their hands so that the appliance slips out of the grip",
         "Switch off the kitchen ceiling light plate closest to the doorway",
         "Cut supply safely at a dry switch or pull power off before contact"
       ],
@@ -166,10 +166,10 @@
       "id": "q2",
       "question": "Why must you never throw a bucket of water onto a sparking wall socket or smoking breaker panel?",
       "options": [
-        "Water cools the copper too quickly and snaps plastic breaker switches",
+        "Water only spoils the breakers, which are expensive to replace later",
         "Water conducts shock current back toward you and intensifies arcing",
-        "Steam makes household smoke alarms go quiet inside adjacent bedrooms",
-        "Water clears only battery fires while leaving main cables undamaged"
+        "Water works only if a great deal of it is poured on at one time",
+        "Water is safe on sockets, but it must never be used on panels"
       ],
       "answer": 1,
       "explanation": "Ordinary water conducts electricity back along the stream toward the user and can worsen violent electrical arcing."
@@ -180,8 +180,8 @@
       "options": [
         "Arrange prompt medical evaluation for hidden burns or heart rhythm issues",
         "Observe them quietly at home unless visible skin redness appears later",
-        "Let them rest immediately once dry insulated footwear is placed nearby",
-        "Test the same socket lightly with another dry kettle to trace the fault"
+        "Give them water and let them sleep, then check on them in the morning",
+        "See a doctor only if the burn on the hand is larger than a coin"
       ],
       "answer": 0,
       "explanation": "Serious shocks can leave hidden internal injuries or delayed cardiac disturbances that only clinicians can rule out."
@@ -193,7 +193,7 @@
         "Wear thick rubber kitchen gloves and wade swiftly to flip the main switch",
         "Use a damp wooden broom handle from inside the doorway to nudge breakers",
         "Stay out of standing water, evacuate safely, and call utility responders",
-        "Open every upstairs window first so hallway moisture dries out faster"
+        "Check first whether the lights still work, then walk to the panel"
       ],
       "answer": 2,
       "explanation": "Standing flood water near live electrics creates fatal electrocution danger; keep clear and summon utility or fire crews."
@@ -202,9 +202,9 @@
       "id": "q5",
       "question": "Which extra detail is most helpful to mention immediately when calling emergency services to an electrical panel fire?",
       "options": [
-        "Whether bedroom lights currently use trailing-edge LED dimmer plates",
-        "How many blank spare breaker slots remain empty inside the panel door",
-        "Whether the external RCD test button tripped cleanly during last month",
+        "How old the breaker panel is and which company installed it",
+        "How many rooms lost their lighting when the fire first started",
+        "Whether the panel was inspected by an electrician this year",
         "Whether rooftop solar panels, batteries, or generators sit on site"
       ],
       "answer": 3,

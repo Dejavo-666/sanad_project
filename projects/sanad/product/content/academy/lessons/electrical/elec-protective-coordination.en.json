@@ -202,9 +202,9 @@
       "question": "What key operational advantage do individual RCBOs hold over a single shared RCD protecting six household circuits?",
       "options": [
         "One circuit fault trips only its own switch while healthy rooms stay powered",
-        "RCBOs let damaged outdoor fixtures dry themselves out before cutting supply",
-        "Grouped RCDs cannot protect sockets fitted inside dry bedrooms or studies",
-        "RCBOs eliminate the requirement for main earthing rods outside buildings"
+        "RCBOs wait until a damp fitting has dried before they cut the supply",
+        "RCBOs protect against shock, while a shared RCD protects only the cables",
+        "RCBOs work without protective earthing, so the earth rod can be left out"
       ],
       "answer": 0,
       "explanation": "Giving each circuit its own RCBO confines earth-leakage outages strictly to the affected circuit and speeds fault tracing."
@@ -214,9 +214,9 @@
       "question": "What does 'selectivity' describe when a house main board feeds a separate garage or workshop sub-panel?",
       "options": [
         "Allowing owners to choose which rooms skip residual current protection",
-        "Replacing miniature circuit breakers with larger shared fuses everywhere",
+        "Fitting breakers of the same size everywhere, so that they all trip together",
         "Ensuring only the local device nearest a fault trips before upstream boards",
-        "Dimming garage ceiling lamps automatically during evening household peaks"
+        "Making the main board trip first, so that the garage is cut off sooner"
       ],
       "answer": 2,
       "explanation": "Good selectivity prevents a small fault inside a garage socket from blacking out the entire main residence."
@@ -225,9 +225,9 @@
       "id": "q3",
       "question": "Why can many healthy computers, inverters, and LED drivers sharing one RCD trigger occasional nuisance tripping?",
       "options": [
-        "Electronic devices raise supply voltage high enough to weld relay bars",
-        "Grouped lighting cables absorb static charge from painted plaster walls",
-        "Surge protectors consume earth-leakage current continuously during daylight",
+        "Together they use too much power, which overloads the shared RCD",
+        "At least one of them must be faulty, as healthy devices never leak",
+        "They raise the voltage, which the RCD mistakes for a short circuit",
         "Tiny normal background leaks add together near the shared RCD trip point"
       ],
       "answer": 3,
@@ -239,7 +239,7 @@
       "options": [
         "Swap the shared RCD for a plain breaker lacking earth-leakage sensing",
         "Fix damp faults and split loads across RCBOs or properly matched RCDs",
-        "Tape the RCD handle slightly upward until household demand lowers later",
+        "Fit a less sensitive RCD so that the same circuits can stay together",
         "Unplug the panel surge protection device so background current drops"
       ],
       "answer": 1,

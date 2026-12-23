@@ -186,9 +186,9 @@
       "question": "Why is strict separation between mains power cables and ethernet or intercom cables required inside walls and conduits?",
       "options": [
         "It prevents shock voltage crossing to signal ports and cuts interference",
-        "It lets signal ports carry heavy heater power whenever outlets fill up",
-        "It keeps ethernet cables warmer so internet speeds increase during winter",
-        "It removes the requirement for residual current protection on sockets"
+        "It is needed only for neat appearance, because both kinds carry low voltage",
+        "It keeps the data cables cool, which is what makes the internet faster",
+        "It means the sockets no longer need residual current protection"
       ],
       "answer": 0,
       "explanation": "Separating power and signal protects people from insulation-fault crossover and keeps electromagnetic noise off data and audio links."
@@ -197,10 +197,10 @@
       "id": "q2",
       "question": "What defines a star (homerun) cabling layout compared with looping one cable between rooms?",
       "options": [
-        "Every room shares one single thin coaxial cord running around the skirting",
-        "Each data port connects strictly to the nearest bedroom lighting switch",
+        "One cable runs around the house and joins all of the rooms together in a row",
+        "Each outlet is fed from the nearest outlet in the room beside it",
         "Each room outlet gets its own unbroken cable back to one central cabinet",
-        "Wireless repeaters replace every wall outlet across upper and lower floors"
+        "Every room gets a wireless repeater, and no data cable is needed"
       ],
       "answer": 2,
       "explanation": "Star topology runs separate cables from each wall port back to a central hub for clean fault isolation and higher reliability."
@@ -209,10 +209,10 @@
       "id": "q3",
       "question": "What happens when a copper data or coax cable is pulled sharply around a tight kinked conduit elbow?",
       "options": [
-        "The outer plastic jacket automatically shields the cable from interference",
+        "Nothing, as long as the outer plastic jacket shows no cut or mark",
         "Internal spacing flattens invisibly, degrading signal speed and reliability",
-        "The main breaker panel detects the kink and switches off the whole room",
-        "Matched end-to-end tagging stops working until the conduit dries out"
+        "The cable becomes warm and can set the plaster around it on fire",
+        "The signal is only weaker at first and recovers after a few weeks"
       ],
       "answer": 1,
       "explanation": "Exceeding minimum bend radius deforms twisted pairs or coaxial insulation invisibly, causing dropouts and slow links."
@@ -221,9 +221,9 @@
       "id": "q4",
       "question": "Which spot is most suitable for placing a home's central communications cabinet during renovation planning?",
       "options": [
-        "Sealed airtight right beside a hot-water cylinder inside a roof closet",
-        "Directly beneath a leaky garden wall tap outside the main doorway",
-        "Tucked behind a heavy sealed wall panel with zero ventilation slots",
+        "A closed cupboard next to the water heater, where there is spare room",
+        "An outdoor box by the entrance, close to where the street line arrives",
+        "A sealed space behind a wall panel, where nobody can see the cables",
         "A dry, cool, accessible cupboard fitted with airflow and a safe socket"
       ],
       "answer": 3,
@@ -234,9 +234,9 @@
       "question": "Why do qualified cabling fitters leave spare conduit space and a draw cord during new installations?",
       "options": [
         "Future fibre or replacement cables can be pulled without opening walls",
-        "Spare cords act as backup earth paths beside nearby socket circuits",
-        "Empty space raises broadband speeds by cooling copper jackets inside",
-        "Draw cords let homeowners thread mains wires alongside data lines later"
+        "The cord can serve as a spare earth wire if the first one breaks",
+        "The empty space cools the cables and so makes the internet faster",
+        "Mains cables can be added to the same conduit later if needed"
       ],
       "answer": 0,
       "explanation": "Extra room and a pull cord allow smooth future upgrades without destructive chasing or plaster repairs."

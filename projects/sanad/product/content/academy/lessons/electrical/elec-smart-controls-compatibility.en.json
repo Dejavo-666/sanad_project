@@ -201,9 +201,9 @@
       "id": "q1",
       "question": "Why do many smart wall switches request a neutral wire inside the switch box when older mechanical switches did not?",
       "options": [
-        "Mechanical switches store power inside plastic rockers to stay lit at night",
-        "Neutral wires increase light brightness above ordinary ceiling fixtures",
-        "Smart switches replace the main breaker panel's protective earthing path",
+        "The neutral lets the lamp shine brighter than it did with the old switch",
+        "The neutral protects the user from shock when the switch is touched",
+        "The neutral replaces the protective earth that older switches had used",
         "Their internal radios and relays need steady standby power while lights rest"
       ],
       "answer": 3,
@@ -213,10 +213,10 @@
       "id": "q2",
       "question": "What common symptom appears when an incompatible no-neutral smart switch leaks trickle current through a low-wattage LED lamp?",
       "options": [
-        "The main breaker panel heats noticeably during sunny afternoon hours",
+        "The breaker of that circuit trips each time the lamp is switched on",
         "The lamp glows dimly or strobes softly even while switched off",
-        "The hallway router drops signal whenever the doorway stays closed",
-        "Two-way travellers automatically swap into a single-way circuit"
+        "The lamp works normally, but the switch gets too hot to touch",
+        "The lamp shines much brighter than normal and burns out in a day"
       ],
       "answer": 1,
       "explanation": "No-neutral switches trickle tiny standby current through the lamp; sensitive LED drivers often turn that trickle into ghost glow or flicker."
@@ -226,9 +226,9 @@
       "question": "Why is a fail-safe manual physical button essential on any smart lighting switch fitted in stairwells or corridors?",
       "options": [
         "Lights remain operable immediately when internet, hubs, or apps stop",
-        "Manual buttons keep stone walls from blocking wireless mesh signals",
-        "Physical toggles let LED dimmers control heavy bathroom heater loads",
-        "Fallback rockers allow homeowners to skip box-depth measurements"
+        "The button makes the wireless signal stronger in long corridors",
+        "The button isolates the whole circuit, so the lamp can be changed safely",
+        "The button lets a smart switch work in a box that has no neutral"
       ],
       "answer": 0,
       "explanation": "Essential access lighting must never fail into darkness simply because an app crashes or Wi-Fi goes offline."
@@ -237,10 +237,10 @@
       "id": "q4",
       "question": "Which smart-control mistake can overheat or damage a bathroom exhaust fan or ceiling fan motor?",
       "options": [
-        "Putting the control plate on the latch side outside the bathroom door",
-        "Checking wireless signal strength inside thick stone corridor walls",
+        "Using a switch with a higher motor rating than the fan really needs",
+        "Using a motor-rated smart switch that also has a button on its front",
         "Using a smart LED lighting dimmer instead of a motor-rated relay switch",
-        "Labeling the circuit schedule clearly inside the outer breaker door"
+        "Using a motor-rated timer that stops the fan after twenty minutes"
       ],
       "answer": 2,
       "explanation": "Motors require specifically rated relay or fan-speed controls—LED dimmers alter waveforms dangerously for inductive fan motors."
@@ -249,10 +249,10 @@
       "id": "q5",
       "question": "Why do thick stone or concrete walls affect smart-switch planning inside many residential buildings?",
       "options": [
-        "Heavy walls raise voltage levels above normal smart-switch operating ranges",
+        "Thick walls hold moisture, which slowly damages every smart switch inside them",
         "Dense masonry weakens wireless radio range, causing unreliable switch links",
-        "Concrete walls eliminate the need for neutral return wires inside boxes",
-        "Masonry prevents physical push-buttons from latching cleanly on click"
+        "Thick walls always have deep boxes, so the box depth needs no checking",
+        "Thick walls keep the switch too cool for its electronics to start up"
       ],
       "answer": 1,
       "explanation": "Dense masonry attenuates radio signals far more sharply than hollow plaster partitions, so coverage must be planned ahead."

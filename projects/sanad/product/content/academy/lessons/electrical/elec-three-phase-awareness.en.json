@@ -136,7 +136,7 @@
       "bad": [
         "Assuming a three-phase panel works identically to a bedroom lighting box because both hold switches.",
         "Asking an untrained worker to swap wires inside a plug when a pump or saw spins the wrong direction.",
-        "Ignoring odd flickering or flickering-bright bulbs across different rooms of a three-phase house.",
+        "Ignoring odd flickering or unusually bright bulbs across different rooms of a three-phase house.",
         "Forcing a heavy workshop rotary isolator back on after a loud pop or burning odour."
       ]
     },
@@ -201,8 +201,8 @@
       "id": "q1",
       "question": "Why do workshops, grain mills, and deep irrigation pump stations commonly use three-phase electrical supply?",
       "options": [
-        "Three-phase removes the need for earth rods or residual current devices",
-        "Three-phase plugs allow ordinary desk lamps to glow twice as brightly",
+        "Three-phase is safer, so earthing and leakage protection are not needed",
+        "Three-phase uses a lower voltage, which suits dusty and damp places",
         "Three-phase lets motors spin without needing protective overload breakers",
         "Staggered phases drive heavy motors smoothly and share high building demand"
       ],
@@ -213,10 +213,10 @@
       "id": "q2",
       "question": "How does the voltage between two separate live phase wires compare with the voltage between one phase and neutral?",
       "options": [
-        "It equals exactly half the normal phase-to-neutral lighting supply",
+        "It is the same, because both of the phases come from one supply",
         "It is substantially higher, creating far harsher shock and arc risk",
-        "It drops to harmless extra-low voltage during quiet night-time hours",
-        "It cancels straight down to zero whenever both phases feed one pump"
+        "It is lower, because the two phases share the load between them",
+        "It is always zero, because two live wires cancel each other out"
       ],
       "answer": 1,
       "explanation": "Because phases are staggered in timing, line-to-line voltage significantly exceeds ordinary phase-to-neutral voltage."
@@ -226,9 +226,9 @@
       "question": "What dangerous malfunction can happen if two live conductors swap sequence on a three-phase pump or workshop saw?",
       "options": [
         "The motor can spin backwards, harming seals or throwing workpieces",
-        "The machine stops drawing current entirely until daylight warms it",
-        "The neutral conductor automatically reverses direction to protect blades",
-        "Ordinary lighting breakers double their trip threshold inside the panel"
+        "The motor turns the right way but only at half of its normal speed",
+        "The motor does not start at all until the two wires are swapped back",
+        "Nothing changes, because a motor may be fed in any phase order"
       ],
       "answer": 0,
       "explanation": "Swapping two phases reverses phase sequence, causing three-phase motors to rotate opposite to their safe design direction."
@@ -237,10 +237,10 @@
       "id": "q4",
       "question": "Why is a lost neutral connection especially dangerous inside an unbalanced three-phase residential building?",
       "options": [
-        "Every socket stops working softly with zero risk to plugged appliances",
-        "Workshop rotary isolators automatically lock open across the entire roof",
+        "All the sockets simply stop working, and the appliances are not harmed",
+        "The main isolator always switches off by itself before any harm is done",
         "Damaging overvoltage can swing across normal single-phase room circuits",
-        "Solar panels convert harmless low voltage straight into clean mains air"
+        "The lamps only become a little dimmer until the neutral is repaired"
       ],
       "answer": 2,
       "explanation": "Without a healthy neutral reference, phase voltages shift unevenly across single-phase rooms, risking fires and destroyed gear."
@@ -250,8 +250,8 @@
       "question": "What should a workshop manager do if a three-phase rotary isolator trips with a loud pop or burnt smell?",
       "options": [
         "Swap two industrial plug pins carefully to see whether the saw clears",
-        "Reset the rotary switch repeatedly until the motor settles down quietly",
-        "Spray clean water around the metal box lid to cool warm inner switches",
+        "Reset it once, and call someone only if it trips for a second time",
+        "Open the cover to see which part is burnt before calling anyone",
         "Leave the unit off and summon a licensed electrician with proper gear"
       ],
       "answer": 3,

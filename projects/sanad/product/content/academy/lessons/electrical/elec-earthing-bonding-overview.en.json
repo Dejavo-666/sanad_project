@@ -175,10 +175,10 @@
       "id": "q1",
       "question": "What is the primary purpose of equipotential bonding clamps connecting incoming metal water and gas pipes to the main earthing terminal?",
       "options": [
-        "They carry normal neutral return current back from large kitchen appliances daily",
-        "They warm metal pipes slightly during winter to stop hidden frost cracks forming",
-        "They act as backup breakers whenever the main utility supply surges higher outside",
-        "They keep separate metallic services at equal potential against touch voltage now"
+        "They carry the normal return current of large kitchen appliances every day",
+        "They protect the pipes against rust by sending a small current through them",
+        "They replace the residual current device in homes that have metal pipes",
+        "They keep separate metal services at equal potential against touch voltage"
       ],
       "answer": 3,
       "explanation": "Bonding equalises electrical potential across conductive pipes and building parts so a person cannot bridge a dangerous voltage difference."
@@ -187,10 +187,10 @@
       "id": "q2",
       "question": "How can replacing one short section of corroded metal water pipe with plastic affect electrical safety?",
       "options": [
-        "Plastic absorbs extra voltage directly from the residual current device panel",
+        "Plastic improves safety everywhere, because no metal pipe can then be live",
         "Plastic breaks electrical continuity, leaving distant metal pipework unbonded",
-        "Plastic raises water pressure enough to push leakage through tap washers fast",
-        "Plastic makes the main breaker trip gently each time hot water runs indoors"
+        "Plastic changes nothing, because the water inside carries the earth path",
+        "Plastic makes the breaker trip at once, so the fault is always noticed"
       ],
       "answer": 1,
       "explanation": "Non-conductive plastic interrupts the metallic bonding chain, so metal pipe lengths beyond the repair may lose continuity to earth."
@@ -199,10 +199,10 @@
       "id": "q3",
       "question": "Why does a broken or disconnected protective earth wire inside an appliance socket often go unnoticed for years?",
       "options": [
-        "Neutral automatically becomes protective earth during ordinary daily use",
-        "Low-load lamps store extra earth voltage safely inside the plastic cover",
+        "Neutral takes over the protective earth's job until the wire is repaired",
+        "The appliance simply runs a little weaker, which few people ever notice",
         "Normal working current uses live and neutral, so the fault stays silent",
-        "Circuit breakers test themselves automatically and hide minor earth loss"
+        "The breaker trips only once a year when it tests the earth wire itself"
       ],
       "answer": 2,
       "explanation": "Equipment runs normally using live and neutral alone; protective earth matters only when an insulation fault energises metalwork."
@@ -211,10 +211,10 @@
       "id": "q4",
       "question": "Why can visual inspection of green-and-yellow wires never replace a licensed electrician's earthing test?",
       "options": [
-        "Hidden breaks, corrosion, or poor ground resistance stay invisible to the eye",
-        "Bonding conductors are wrapped inside thick black insulation throughout walls",
-        "Licensed meters change wire colours slightly while verifying copper quality",
-        "Green-and-yellow tape fades rapidly indoors and cannot confirm polarity"
+        "Hidden breaks, corrosion, or high earth resistance stay invisible to the eye",
+        "The law forbids owners to look at bonding clamps without an electrician",
+        "The wires have to be painted again after each inspection to stay valid",
+        "A bright green-and-yellow colour proves the wire only for one year"
       ],
       "answer": 0,
       "explanation": "Only dedicated continuity, earth-loop impedance, and electrode resistance instruments confirm a fault will disconnect swiftly."

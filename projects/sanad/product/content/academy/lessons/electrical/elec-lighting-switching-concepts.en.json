@@ -200,10 +200,10 @@
       "id": "q1",
       "question": "Why does a healthy two-way stairwell switch sometimes show the lamp turned on while the bottom rocker points downward?",
       "options": [
-        "Gravity pulls worn rocker springs down without breaking the switch contacts inside",
+        "The bottom switch was fitted upside down, so its on and off are reversed",
         "Whether the lamp lights depends on both switches choosing the same traveller wire",
-        "Two-way switches use reversed wiring so downward always means power goes upstairs",
-        "The bulb holder swaps live and neutral each time someone presses the top switch"
+        "On stairs, down always means on, while in rooms down always means off",
+        "The upper switch is the main one, and the lower switch only dims the lamp"
       ],
       "answer": 1,
       "explanation": "Two-way switching depends on agreement between two switches selecting the same traveller, not on a fixed up-or-down position."
@@ -227,7 +227,7 @@
         "The dimmer cannot match the electronic LED driver and low total demand",
         "LED bulbs burn hotter inside ceiling roses than older filament glass lamps",
         "Two-way traveller cables block dimming signals across long hallways",
-        "LED lamps draw far higher current at startup than older filament bulbs"
+        "LED lamps need more power than the old bulbs, so the dimmer is overloaded"
       ],
       "answer": 0,
       "explanation": "Older filament dimmers need heavier resistive loads and different waveforms than electronic LED drivers provide."
@@ -236,10 +236,10 @@
       "id": "q4",
       "question": "Why is it unwise to mix dimmable and non-dimmable LED bulbs in one chandelier connected to a dimmer?",
       "options": [
-        "Non-dimmable bulbs make the dimmer lose track of the two-way switch angle",
-        "Mixed bulbs overload the protective earth conductor back to the main panel",
+        "Ordinary bulbs stay at full brightness, so uneven light is the only problem",
+        "The mixed bulbs use more power than the chandelier's cable can carry",
         "Non-dimmable drivers can flicker, overheat, fail early, or destabilise the dimmer",
-        "Dimmable bulbs shut down completely whenever placed next to fixed-output lamps"
+        "The dimmable bulbs lose their dimming for good after the first evening"
       ],
       "answer": 2,
       "explanation": "Every lamp on a dimmed channel must share compatible dimming design; non-dimmable drivers distort load and can fail or flicker."
@@ -249,9 +249,9 @@
       "question": "Why should you verify smart-switch requirements with a licensed electrician before ordering hardware?",
       "options": [
         "Many smart switches require a neutral wire and enough depth inside the switch box",
-        "Smart switches must always replace the main isolator inside the breaker cabinet",
-        "Smart wall switches cannot operate ceiling lights that use standard earth wires",
-        "Smart switches only work when connected directly to outdoor waterproof sockets"
+        "Smart switches need a larger breaker in the panel before they can work",
+        "Smart wall switches cannot operate any ceiling lights that use standard earth wires",
+        "Smart switches work only with lamps made by the same brand as the switch"
       ],
       "answer": 0,
       "explanation": "Connected switches often draw continuous standby power and house bulkier electronics requiring neutral conductors and box depth."

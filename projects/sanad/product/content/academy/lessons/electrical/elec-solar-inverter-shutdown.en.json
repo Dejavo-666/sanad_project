@@ -115,7 +115,7 @@
         "Treat rooftop solar cables and batteries as energised even when utility power fails completely.",
         "Keep printed dual-supply warnings and the installer's exact shutdown card visible by the panel.",
         "Maintain unobstructed airflow and dry clear standing space around inverters and battery packs.",
-        "Alert firefighters and licensed technicians upfront that solar panels or batteries sit on the roof."
+        "Alert firefighters and licensed technicians upfront that the building has solar panels or batteries."
       ],
       "bad": [
         "Assuming flipping off the hallway main switch makes rooftop solar DC cables harmless in daylight.",
@@ -185,10 +185,10 @@
       "id": "q1",
       "question": "During a sunny daytime grid outage, which cables remain dangerously energised in a standard solar-panel home?",
       "options": [
-        "Only the upstairs bedroom lighting switch wires linked to the hallway",
-        "Street supply lines coming straight back from the distant utility pole",
+        "None of them, because the inverter shuts itself down with the grid",
+        "Only the street line, because the inverter always keeps feeding it",
         "The DC cables connecting sunlit rooftop panels down to the DC isolator",
-        "Empty spare conduits kept behind the central communications cabinet"
+        "Only the socket circuits, because they are the closest to the inverter"
       ],
       "answer": 2,
       "explanation": "Sunlight immediately generates DC voltage on rooftop panels, keeping array cables live down to the DC isolator even without grid power."
@@ -198,9 +198,9 @@
       "question": "What does anti-islanding protection inside a grid-tied solar inverter prevent during a public utility blackout?",
       "options": [
         "It stops the inverter exporting AC power back onto dead street lines",
-        "It turns sunlit solar panels completely off to keep roof glass cool",
-        "It drains stored household battery packs safely into the ground rod",
-        "It locks the outdoor meter door shut so neighbours cannot inspect fuses"
+        "It makes the rooftop panels and their DC cables completely dead",
+        "It empties the home battery completely, so that nobody gets a shock from it",
+        "It stops lightning on the grid from reaching the panels on the roof"
       ],
       "answer": 0,
       "explanation": "Anti-islanding disconnects AC export whenever the grid fails so utility line workers stay safe from backfed electricity."
@@ -209,9 +209,9 @@
       "id": "q3",
       "question": "Why must dual-supply warning plaques sit on both the utility meter enclosure and the main distribution board?",
       "options": [
-        "Plaques keep sunlight off plastic meter covers during hot summer months",
-        "Signs remind homeowners to wipe solar panel dust off once every week",
-        "Labels cancel out electromagnetic hum near adjacent telephone conduits",
+        "The utility reads the plaque to work out how much power was exported",
+        "The plaques remind the owner when the solar panels have to be cleaned",
+        "The plaques show that switching off at the meter makes everything dead",
         "Responders must know immediately that utility switch-off leaves live sources"
       ],
       "answer": 3,
@@ -221,10 +221,10 @@
       "id": "q4",
       "question": "Why is direct-current (DC) solar wiring treated as especially unforgiving compared with ordinary alternating lighting circuits?",
       "options": [
-        "DC wires heat up twice as slowly, hiding glowing joints from smoke alarms",
+        "DC voltage is always higher than the mains voltage in the same house",
         "DC arcs do not drop to zero each cycle, so they sustain intense burning",
-        "DC voltage travels easily through thick rubber gloves without warning",
-        "DC circuits never accept mechanical enclosures or warning label plaques"
+        "DC passes through insulated tools and gloves, while AC never can",
+        "DC circuits cannot be given a switch, so nobody can ever turn them off safely"
       ],
       "answer": 1,
       "explanation": "Unlike AC alternating waves that cross zero repeatedly, DC maintains continuous arc energy across open gaps."
@@ -234,9 +234,9 @@
       "question": "Which everyday housekeeping habit protects a wall-mounted solar inverter and battery enclosure over time?",
       "options": [
         "Keeping surrounding floor and cooling fins clear, dry, and unobstructed",
-        "Covering cooling vents tightly with plastic sheets against courtyard dust",
-        "Stacking spare paint cans neatly beneath the battery box for shade",
-        "Hosing dust off inverter heatsink fins lightly during sunny afternoons"
+        "Covering the cooling vents with a plastic sheet to keep the dust out",
+        "Standing boxes and plants around it to shade it from the hot sun",
+        "Hosing the cooling fins with water whenever the weather is very hot"
       ],
       "answer": 0,
       "explanation": "Unobstructed dry airflow stops inverters and batteries overheating while keeping emergency switches immediately accessible."

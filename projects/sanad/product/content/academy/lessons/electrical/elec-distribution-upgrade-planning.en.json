@@ -154,10 +154,10 @@
       "id": "q1",
       "question": "Why should a panel upgrade plan include realistic future loads such as EV chargers, solar inverters, or heat pumps?",
       "options": [
-        "Future plans waive utility approval fees when filed beside older receipts",
+        "The utility reduces its fee when future appliances are listed in advance",
         "Proper sizing and spare ways avoid paying twice for another crowded board",
-        "Extra empty breaker slots keep existing indoor lighting circuits cooler",
-        "Planning future loads lets homeowners skip earthing checks until later"
+        "Bigger breakers can then be fitted now to serve the later appliances too",
+        "The new loads can later be added by the owner without another inspection"
       ],
       "answer": 1,
       "explanation": "Allowing appropriate supply capacity and spare covered slots upfront prevents costly premature board replacement."
@@ -178,10 +178,10 @@
       "id": "q3",
       "question": "Why must the floor and wall area directly in front of a household breaker cabinet remain permanently clear?",
       "options": [
-        "Stored items absorb magnetic hum and distort residual current readings",
-        "Clutter heats incoming cables enough to drop voltage inside nearby lamps",
+        "Dust from stored items can trip the residual current device",
+        "The space is needed only on the day of the yearly inspection",
         "Occupants and responders need instant access for emergency shut-off",
-        "Clear space increases the spare capacity stamped onto the main switch"
+        "Clear space is reserved for a second panel to be added later"
       ],
       "answer": 2,
       "explanation": "Unobstructed standing space protects safe maintenance clearance and lets anyone isolate power swiftly during emergencies."
@@ -202,10 +202,10 @@
       "id": "q5",
       "question": "How does choosing individual RCBO protection compare conceptually with putting several rooms on one grouped RCD?",
       "options": [
-        "Individual RCBOs allow overloaded cables to keep running safely longer",
-        "Grouped RCDs remove the requirement for overload breakers on sockets",
+        "RCBOs protect against overload only, while a grouped RCD covers leakage",
+        "A grouped RCD trips faster because it watches several rooms at once",
         "One earth fault trips only its own circuit rather than several rooms",
-        "RCBO panels operate without connecting to the building earthing rod"
+        "RCBOs make protective earthing unnecessary on the circuits they serve"
       ],
       "answer": 2,
       "explanation": "An RCBO protects one circuit independently, limiting blackout disruption while maintaining full earth-leakage safety."
