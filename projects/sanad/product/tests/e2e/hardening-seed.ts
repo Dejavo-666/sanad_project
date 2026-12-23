@@ -5,7 +5,8 @@ import { eq } from 'drizzle-orm';
 import { closeDb, getDb } from '../../src/db/client';
 import * as schema from '../../src/db/schema';
 import { toSearchVector } from '../../src/db/text';
-import { getConfirmedProduct } from '../../src/modules/identification/service';
+import { buildConfirmedProduct } from '../../src/modules/identification/normalize';
+import type { IdentificationResult } from '../../src/modules/identification/types';
 import {
   periodFor,
   timeZoneForCountry,
@@ -159,26 +160,27 @@ export async function seedHardeningData(
     await db.update(schema.projects).set({ activeGuideId: guideId }).where(eq(schema.projects.id, projectId));
 
     const identificationId = crypto.randomUUID();
+    const identificationResult: IdentificationResult = {
+      itemType: 'Washing machine',
+      attributes: [
+        { key: 'manufacturer', label: 'Manufacturer', value: 'Bosch', confidence: 95, basis: 'read_from_label', evidence: 'Rating plate' },
+        { key: 'model', label: 'Model', value: 'WAN28281GB', confidence: 95, basis: 'read_from_label', evidence: 'Rating plate' },
+      ],
+      candidates: [{ name: 'Washing machine WAN28281GB', confidence: 95, reasons: ['Front-loading drum and rating plate'], against: [] }],
+      possibleFaults: [], needed: [], enoughToProceed: true, reasonIfNot: null,
+      safetyNow: null, confirmedWithDoubt: false, selectedCandidate: 'Washing machine WAN28281GB',
+    };
     await db.insert(schema.identifications).values({
       id: identificationId, projectId, version: 1, status: 'confirmed',
       confirmedByUserAt: now,
-      result: {
-        itemType: 'Washing machine',
-        attributes: [
-          { key: 'manufacturer', label: 'Manufacturer', value: 'Bosch', confidence: 95, basis: 'read_from_label', evidence: 'Rating plate' },
-          { key: 'model', label: 'Model', value: 'WAN28281GB', confidence: 95, basis: 'read_from_label', evidence: 'Rating plate' },
-        ],
-        candidates: [{ name: 'Washing machine WAN28281GB', confidence: 95, reasons: ['Front-loading drum and rating plate'], against: [] }],
-        possibleFaults: [], needed: [], enoughToProceed: true, reasonIfNot: null,
-        safetyNow: null, confirmedWithDoubt: false, selectedCandidate: 'Washing machine WAN28281GB',
-      },
+      result: identificationResult,
       createdAt: now, updatedAt: now,
     });
     await db.update(schema.projects)
       .set({ confirmedIdentificationId: identificationId, status: 'ready' })
       .where(eq(schema.projects.id, projectId));
 
-    const product = await getConfirmedProduct(userId, projectId, { db });
+    const product = buildConfirmedProduct(identificationResult);
     if (product) {
       const queries = buildManualSearchQueries(product);
       const storedQuery = formatManualSearchQuery(queries);

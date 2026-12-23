@@ -41,7 +41,16 @@ async function main(): Promise<number> {
     process.env.APP_URL && process.env.APP_URL.trim().length > 0
       ? process.env.APP_URL.trim()
       : (parsedEnv.APP_URL ?? '').trim();
-  const port = steps.resolvePortFromAppUrl(appUrlRaw.length > 0 ? appUrlRaw : undefined);
+  let port: number;
+  try {
+    port = steps.resolvePortFromAppUrl(
+      appUrlRaw.length > 0 ? appUrlRaw : undefined,
+    );
+  } catch {
+    // Leave invalid APP_URL to the app's own start-up check so its one plain
+    // line names the setting; start the server on the default port first.
+    port = steps.DEFAULT_PORT;
+  }
   const origin = `http://localhost:${port}`;
 
   const initial = await runtime.probeHealth(port, steps);

@@ -165,6 +165,13 @@ name before touching current data and keeps the previous data under a backup
 name. The launcher and backup/restore/doctor scripts are described in the
 user guides.
 
+## Dependency audit
+
+`npm audit --omit=dev` is not run while building because the build worker has
+no network access. Its result is added at the review; any high or critical
+advisory will be recorded here with whether Sanad uses the affected code. Do
+not run `npm audit fix`.
+
 ## What is not protected
 
 - **The computer account is the boundary.** Anybody who can use the same
