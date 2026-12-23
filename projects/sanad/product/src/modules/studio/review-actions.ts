@@ -5,6 +5,7 @@ import { studioPieces, userProfiles, type StudioPiece, type UserRole } from '@/d
 import { AppError } from '@/lib/errors';
 import { audit } from '@/server/audit';
 import { startStudioPiece } from './service';
+import { assertChangedInStudio, lockPiece, statusAfterShow } from './status';
 
 export type ActionOptions = { db?: Db; now?: Date };
 export type StudioActor = string | { id: string; role?: UserRole };
@@ -169,15 +170,11 @@ export async function hidePiece(...args: unknown[]): Promise<StudioPiece> {
   const db = parsed.options.db ?? (await getDb());
   const now = parsed.options.now ?? new Date();
   const actor = await resolveStudioActor(db, parsed.actorId);
-  const [piece] = await db
-    .select()
-    .from(studioPieces)
-    .where(eq(studioPieces.id, parsed.pieceId))
-    .limit(1);
-  if (!piece) throw new AppError('not_found', 404);
-  const version = parsed.version ?? piece.latestVersion;
   return db.transaction(async (tx) => {
     const txDb = tx as unknown as Db;
+    const piece = await lockPiece(txDb, parsed.pieceId);
+    assertChangedInStudio(piece);
+    const version = parsed.version ?? piece.latestVersion;
     const [updated] = await txDb
       .update(studioPieces)
       .set({ status: 'hidden', hiddenByReports: false, updatedAt: now })
@@ -208,19 +205,15 @@ export async function showPiece(...args: unknown[]): Promise<StudioPiece> {
   const db = parsed.options.db ?? (await getDb());
   const now = parsed.options.now ?? new Date();
   const actor = await resolveStudioActor(db, parsed.actorId);
-  const [piece] = await db
-    .select()
-    .from(studioPieces)
-    .where(eq(studioPieces.id, parsed.pieceId))
-    .limit(1);
-  if (!piece) throw new AppError('not_found', 404);
-  const version = parsed.version ?? piece.latestVersion;
-  const nextStatus = piece.publishedVersion !== null ? 'published' : 'review';
   return db.transaction(async (tx) => {
     const txDb = tx as unknown as Db;
+    const piece = await lockPiece(txDb, parsed.pieceId);
+    assertChangedInStudio(piece);
+    const version = parsed.version ?? piece.latestVersion;
+    const nextStatus = statusAfterShow(piece);
     const [updated] = await txDb
       .update(studioPieces)
-      .set({ status: nextStatus, hiddenByReports: false, outdatedAfter: piece.outdatedAfter, updatedAt: now })
+      .set({ status: nextStatus, hiddenByReports: false, updatedAt: now })
       .where(
         and(
           eq(studioPieces.id, piece.id),
@@ -264,18 +257,16 @@ export async function raisePieceRisk(...args: unknown[]): Promise<StudioPiece> {
   ) {
     throw new AppError('bad_request', 400, { detail: 'invalid_risk' });
   }
-  const [piece] = await db
-    .select()
-    .from(studioPieces)
-    .where(eq(studioPieces.id, parsed.pieceId))
-    .limit(1);
-  if (!piece) throw new AppError('not_found', 404);
-  if ((RISK_RANK[next] ?? 0) < (RISK_RANK[piece.riskLevel] ?? 0)) {
-    throw new AppError('bad_request', 400, { detail: 'cannot_lower_risk' });
-  }
-  if (next === piece.riskLevel) return piece;
   return db.transaction(async (tx) => {
     const txDb = tx as unknown as Db;
+    const piece = await lockPiece(txDb, parsed.pieceId);
+    if (parsed.version !== undefined && parsed.version !== piece.latestVersion) {
+      throw new AppError('conflict', 409, { detail: 'piece_changed' });
+    }
+    if ((RISK_RANK[next] ?? 0) < (RISK_RANK[piece.riskLevel] ?? 0)) {
+      throw new AppError('bad_request', 400, { detail: 'cannot_lower_risk' });
+    }
+    if (next === piece.riskLevel) return piece;
     const [updated] = await txDb
       .update(studioPieces)
       .set({ riskLevel: next, updatedAt: now })
@@ -287,7 +278,11 @@ export async function raisePieceRisk(...args: unknown[]): Promise<StudioPiece> {
         actorId: actor.id,
         action: 'studio.raise_risk',
         target: `piece:${piece.id}`,
-        data: { oldRisk: piece.riskLevel, newRisk: next },
+        data: {
+          version: piece.latestVersion,
+          oldRisk: piece.riskLevel,
+          newRisk: next,
+        },
       },
       txDb,
     );
@@ -303,34 +298,47 @@ export async function retryPiece(...args: unknown[]): Promise<{
   const db = parsed.options.db ?? (await getDb());
   const now = parsed.options.now ?? new Date();
   const actor = await resolveStudioActor(db, parsed.actorId);
-  const [piece] = await db
-    .select()
-    .from(studioPieces)
-    .where(eq(studioPieces.id, parsed.pieceId))
-    .limit(1);
-  if (!piece) throw new AppError('not_found', 404);
-  const brief = { ...(piece.brief as Record<string, unknown>) };
-  delete brief.lastError;
-  const [updated] = await db
-    .update(studioPieces)
-    .set({ status: 'draft', hiddenByReports: false, returnReason: null, brief, updatedAt: now })
-    .where(
-      and(
-        eq(studioPieces.id, piece.id),
-        inArray(studioPieces.status, ['draft', 'returned', 'review']),
-      ),
-    )
-    .returning();
-  if (!updated) throw new AppError('conflict', 409, { detail: 'piece_changed' });
-  const { jobId } = await startStudioPiece(piece.id, actor.id, { db });
-  await audit(
-    {
-      actorId: actor.id,
-      action: 'studio.retry',
-      target: `piece:${piece.id}`,
-      data: { oldStatus: piece.status, newStatus: 'draft', jobId },
-    },
-    db,
-  );
-  return { piece: { ...updated, jobId }, jobId };
+  // Together or not at all: a piece must not be a draft without its job, nor
+  // have a job that finds it in another state.
+  return db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    const piece = await lockPiece(txDb, parsed.pieceId);
+    assertChangedInStudio(piece);
+    if (
+      !['draft', 'returned', 'review'].includes(piece.status) ||
+      (parsed.version !== undefined && parsed.version !== piece.latestVersion)
+    ) {
+      throw new AppError('conflict', 409, { detail: 'piece_changed' });
+    }
+    const brief = { ...(piece.brief as Record<string, unknown>) };
+    delete brief.lastError;
+    const [updated] = await txDb
+      .update(studioPieces)
+      .set({
+        status: 'draft',
+        hiddenByReports: false,
+        returnReason: null,
+        brief,
+        updatedAt: now,
+      })
+      .where(eq(studioPieces.id, piece.id))
+      .returning();
+    if (!updated) throw new AppError('internal', 500);
+    const { jobId } = await startStudioPiece(piece.id, actor.id, { db: txDb });
+    await audit(
+      {
+        actorId: actor.id,
+        action: 'studio.retry',
+        target: `piece:${piece.id}`,
+        data: {
+          version: piece.latestVersion,
+          oldStatus: piece.status,
+          newStatus: 'draft',
+          jobId,
+        },
+      },
+      txDb,
+    );
+    return { piece: { ...updated, jobId }, jobId };
+  });
 }

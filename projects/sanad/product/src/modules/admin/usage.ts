@@ -121,7 +121,9 @@ export async function getAiUsageReport(options: {
       })
       .from(projects)
       .groupBy(projects.status, projects.outcome),
-    db.select({ content: guides.content }).from(guides),
+    db.select({
+      count: sql<number>`coalesce(sum((select count(*) from regexp_matches(${guides.content}::text, '\\{\\{\\s*check\\s*\\}\\}', 'g'))), 0)::int`,
+    }).from(guides),
   ]);
 
   const calls: RawCall[] = callRows.map((row) => ({
@@ -156,12 +158,7 @@ export async function getAiUsageReport(options: {
     else if (row.outcome === 'handed_to_professional') outcomes.handedToProfessional += count;
   }
 
-  let maskedCount = 0;
-  for (const row of maskedRows) {
-    const serialized = JSON.stringify(row.content ?? {});
-    const matches = serialized.match(/\{\{\s*check\s*\}\}/g);
-    maskedCount += matches ? matches.length : 0;
-  }
+  const maskedCount = Number(maskedRows[0]?.count ?? 0);
 
   const budgetMicros = usdToMicros(getEnv().AI_DAILY_BUDGET_USD);
   return {

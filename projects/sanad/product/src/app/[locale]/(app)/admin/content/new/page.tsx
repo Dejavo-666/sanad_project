@@ -31,21 +31,32 @@ export default async function StudioNewPiecePage({ params }: NewPiecePageProps) 
       .orderBy(asc(documents.title))
       .limit(100),
     db
-      .select({ slug: courses.slug, title: courses.title })
+      .select({
+        slug: courses.slug,
+        title: courses.title,
+        categorySlug: courses.categorySlug,
+        level: courses.level,
+      })
       .from(courses)
       .orderBy(asc(courses.level), asc(courses.sort), asc(courses.slug))
       .limit(500),
     db
-      .select({ slug: lessons.slug, title: lessons.title })
+      .select({
+        slug: lessons.slug,
+        title: lessons.title,
+        categorySlug: courses.categorySlug,
+        level: courses.level,
+      })
       .from(lessons)
-      .orderBy(asc(lessons.slug))
+      .innerJoin(courses, eq(lessons.courseId, courses.id))
+      .orderBy(asc(courses.level), asc(courses.sort), asc(lessons.sort))
       .limit(1000),
   ]);
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
       <PageHeader
         title={t('form.title')}
-        description={t('list.description')}
+        description={t('form.description')}
         backHref="/admin/content"
         backLabel={t('review.backToList')}
       />

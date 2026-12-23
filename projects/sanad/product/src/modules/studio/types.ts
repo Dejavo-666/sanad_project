@@ -150,25 +150,16 @@ export const studioReviewActionSchema = z
       'edit',
       'retry',
       'still_correct',
-      'approve_lesson',
-      'hide_fix',
-      'approve_fix',
-      'queue_fix',
-      'edit_fix',
-      'resolve_report',
     ]),
     version: z.coerce.number().int().min(1).optional(),
     riskLevel: z.enum(['low', 'caution', 'high', 'professional_only']).optional(),
     reason: z.string().trim().max(2000).optional(),
     note: z.string().trim().max(2000).optional(),
     checklist: studioChecklistSchema.optional(),
-    trust: z.enum(STUDIO_TRUST_LEVELS).optional(),
-    language: z.enum(['en', 'ar']).optional(),
+    /** For `restore`: the version to bring back; `version` is the current one. */
+    restoreVersion: z.coerce.number().int().min(1).optional(),
     outdatedAfter: z.string().trim().min(1).optional(),
     content: z.unknown().optional(),
-    title: z.unknown().optional(),
-    objectives: z.unknown().optional(),
-    fixContent: z.unknown().optional(),
   })
   .strict();
 

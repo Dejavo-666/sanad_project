@@ -1,6 +1,6 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { and, asc, eq, gt, isNull } from 'drizzle-orm';
+import { and, asc, eq, gt, isNull, sql } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import {
   communityProfiles,
@@ -116,6 +116,16 @@ export async function findMemberOrganization(
   return row ?? null;
 }
 
+/**
+ * One person at a time: somebody who creates a group in one window and joins
+ * another in a second one must not end up with both.
+ */
+export async function lockGroupPlace(tx: Db, userId: string): Promise<void> {
+  await tx.execute(
+    sql`SELECT pg_advisory_xact_lock(hashtextextended(${`plan-group-place:${userId}`}, 0))`,
+  );
+}
+
 export async function createGroup(
   ownerId: string,
   input: { name: string },
@@ -133,6 +143,10 @@ export async function createGroup(
   const id = crypto.randomUUID();
   return db.transaction(async (tx) => {
     const txDb = tx as unknown as Db;
+    await lockGroupPlace(txDb, ownerId);
+    if (await findMemberOrganization(ownerId, txDb)) {
+      throw new AppError('conflict', 409, { detail: 'already_in_group' });
+    }
     const [inserted] = await txDb
       .insert(organizations)
       .values({ id, ownerId, name, createdAt: now, updatedAt: now })

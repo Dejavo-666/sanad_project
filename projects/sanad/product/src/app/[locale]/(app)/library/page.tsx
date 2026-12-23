@@ -6,7 +6,7 @@ import { Card, EmptyState, PageHeader } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { listPublishedPiecesForCategory } from '@/modules/studio/reader';
+import { listPublishedPiecesForCategory, publishedPieceHref } from '@/modules/studio/reader';
 import { requirePageUser } from '@/server/auth';
 
 export const dynamic = 'force-dynamic';
@@ -31,12 +31,12 @@ export default async function LibraryListPage({ params, searchParams }: LibraryL
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6" data-testid="library-list-page">
       <PageHeader title={t('library.sectionTitle')} />
       {pieces.length === 0 ? (
-        <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.pieces')} text={t('list.description')} />
+        <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('library.empty')} text={t('library.emptyHelp')} />
       ) : (
         <ul className="flex flex-col gap-3">
           {pieces.map((piece) => (
             <li key={piece.id}>
-              <Link href={`/library/${piece.slug}`} className="block">
+              <Link href={publishedPieceHref(piece)} className="block">
                 <Card padding="md" className="flex flex-col gap-1">
                   <span className="text-base font-semibold text-ink">
                     {piece.title[pageLocale]}

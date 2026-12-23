@@ -19,10 +19,15 @@ const bodySchema = z.union([
       action: z.literal('edit'),
       content: z.unknown(),
       note: z.string().max(500).nullable().optional(),
+      expectedVersion: z.coerce.number().int().min(1),
     })
     .strict(),
   z
-    .object({ action: z.literal('restore'), version: z.coerce.number().int().min(1) })
+    .object({
+      action: z.literal('restore'),
+      version: z.coerce.number().int().min(1),
+      expectedVersion: z.coerce.number().int().min(1),
+    })
     .strict(),
   z
     .object({
@@ -51,12 +56,15 @@ export const POST = apiRoute(
         await editSharedFix(user.id, fixId, {
           content: body.content,
           note: body.note ?? null,
+          expectedVersion: body.expectedVersion,
         }),
       );
     }
     if (body.action === 'restore') {
       return NextResponse.json(
-        await restoreSharedFix(user.id, fixId, body.version),
+        await restoreSharedFix(user.id, fixId, body.version, {
+          expectedVersion: body.expectedVersion,
+        }),
       );
     }
     if (body.action === 'compare') {

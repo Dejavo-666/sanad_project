@@ -27,7 +27,7 @@ export default async function AdminSettingsPage({ params }: AdminSettingsPagePro
   ]);
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
-      <PageHeader title={t('settings.title')} description={t('settings.fontHelp')} />
+      <PageHeader title={t('settings.title')} description={t('settings.description')} />
       <AdminSettingsClient initialFont={font} initialAutoPublish={autoPublish} />
     </div>
   );

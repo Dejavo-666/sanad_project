@@ -8,6 +8,7 @@ import { diffLessonContents } from '@/modules/lesson-editor/diff';
 import { audit } from '@/server/audit';
 import { loadStudioDocumentContext } from './context';
 import { combineRiskLevel, runStudioChecks } from './checks';
+import { assertChangedInStudio, lockPiece } from './status';
 import { studioBriefSchema, type StudioBrief, type StudioChecks } from './types';
 import {
   normalizeStudioServiceOptions,
@@ -126,13 +127,12 @@ export async function saveStudioVersion(
   const expectedVersion = input.expectedVersion ?? null;
   return db.transaction(async (tx) => {
     const txDb = tx as unknown as Db;
-    await txDb.execute(sql`SELECT id FROM studio_pieces WHERE id = ${pieceId} FOR UPDATE`);
-    const [current] = await txDb
-      .select()
-      .from(studioPieces)
-      .where(eq(studioPieces.id, pieceId))
-      .limit(1);
-    if (!current) throw new AppError('not_found', 404);
+    const current = await lockPiece(txDb, pieceId);
+    assertChangedInStudio(current);
+    if (current.status === 'checking') {
+      // The AI is writing this piece now; its result would be lost.
+      throw new AppError('conflict', 409, { detail: 'piece_changed' });
+    }
     if (expectedVersion !== null) {
       const editable =
         current.status === 'review' ||
@@ -216,9 +216,11 @@ export async function restoreStudioVersion(
   pieceId: string,
   versionNumber: number,
   actorId: string,
-  optionsInput?: StudioServiceOptions | Db | null,
+  optionsInput?: (StudioServiceOptions & { expectedVersion?: number }) | Db | null,
 ): Promise<{ piece: StudioPiece; version: StudioVersionRow }> {
-  const options = normalizeStudioServiceOptions(optionsInput);
+  const options = normalizeStudioServiceOptions(optionsInput) as StudioServiceOptions & {
+    expectedVersion?: number;
+  };
   const db = options.db ?? (await getDb());
   const oldVersion = await getStudioVersion(pieceId, versionNumber, { db });
   if (!oldVersion) throw new AppError('not_found', 404);
@@ -232,6 +234,7 @@ export async function restoreStudioVersion(
       content: { en: stored.en, ar: stored.ar },
       note: `Restored version ${versionNumber}`,
       actorId,
+      expectedVersion: options.expectedVersion,
     },
     { db },
   );

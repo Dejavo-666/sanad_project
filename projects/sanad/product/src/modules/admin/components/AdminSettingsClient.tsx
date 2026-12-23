@@ -35,7 +35,7 @@ export function AdminSettingsClient({
         { defaultArabicFont: font, autoPublishLow: autoPublish },
       );
       if (!result.ok) {
-        setError(t('settings.error'));
+        setError(result.message ?? t('settings.error'));
         return;
       }
       if (result.data?.defaultArabicFont) setFont(result.data.defaultArabicFont);

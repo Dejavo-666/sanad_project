@@ -1,19 +1,15 @@
 import 'server-only';
-import { z } from 'zod';
 import { getDb } from '@/db/client';
 import type { StudioPiece } from '@/db/schema';
 import { AppError, isAppError } from '@/lib/errors';
-import { lessonContentSchema } from '@/modules/academy/types';
 import { aiStatus, getAi } from '@/server/ai';
 import type { JobHandle } from '@/server/jobs';
 import { logEvent } from '@/server/log';
 import { isAutoPublishLowEnabled } from '@/modules/settings/service';
-import {
-  combineRiskLevel,
-  runStudioChecks,
-  runStudioCritic,
-} from './checks';
+import { studioLessonAiSchema, studioPairAiSchema, toLessonContent } from './ai-schema';
+import { combineRiskLevel, runStudioChecks } from './checks';
 import { loadStudioDocumentContext } from './context';
+import { runStudioCritic } from './critic';
 import {
   buildStudioRepairSystemPrompt,
   buildStudioRepairUserPrompt,
@@ -38,6 +34,11 @@ import {
   type StudioContentPair,
 } from './types';
 
+// A full lesson of 800 to 1,400 words is long as JSON, and Arabic needs more
+// tokens than English; the repair returns both languages in one answer.
+const WRITE_MAX_TOKENS = 16_384;
+const REPAIR_MAX_TOKENS = 32_768;
+
 export async function generateStudioPiece(
   pieceId: string,
   optionsInput: StudioGenerationOptions = {},
@@ -51,7 +52,9 @@ export async function generateStudioPiece(
   const now = options.now ?? new Date();
   const db = options.db ?? (await getDb());
   const ai = options.ai ?? getAi();
-  const setProgress = options.handle?.setProgress ?? (async () => {});
+  const setProgress = async (pct: number, stageKey: string): Promise<void> => {
+    await options.handle?.setProgress(pct, stageKey);
+  };
   let piece: StudioPiece | null = null;
   try {
     if (!options.ai && !aiStatus().available) {
@@ -60,17 +63,17 @@ export async function generateStudioPiece(
         503,
       );
     }
-    piece = await claimPieceForGeneration(db, pieceId, now);
+    piece = await claimPieceForGeneration(db, pieceId, now, options.handle?.jobId);
     const brief = resolveBrief(piece);
     const docs = await loadStudioDocumentContext(db, piece.createdBy, brief.documentIds);
     const first = brief.languageFirst;
     const second = first === 'en' ? 'ar' : 'en';
 
     await setProgress(10, 'write');
-    const firstContent = await ai.generate(
+    const firstRaw = await ai.generate(
       { userId: piece.createdBy, purpose: STUDIO_WRITE_PURPOSE },
       {
-        schema: lessonContentSchema,
+        schema: studioLessonAiSchema,
         system: buildStudioWriteSystemPrompt({ kind: piece.kind, locale: first }),
         parts: [
           {
@@ -87,15 +90,16 @@ export async function generateStudioPiece(
           },
         ],
         tier: 'main',
-        maxOutputTokens: 6144,
+        maxOutputTokens: WRITE_MAX_TOKENS,
       },
     );
+    const firstContent = toLessonContent(firstRaw);
 
     await setProgress(40, 'translate');
-    const secondContent = await ai.generate(
+    const secondRaw = await ai.generate(
       { userId: piece.createdBy, purpose: STUDIO_TRANSLATE_PURPOSE },
       {
-        schema: lessonContentSchema,
+        schema: studioLessonAiSchema,
         system: buildStudioTranslateSystemPrompt({ targetLocale: second }),
         parts: [
           {
@@ -108,9 +112,10 @@ export async function generateStudioPiece(
           },
         ],
         tier: 'lite',
-        maxOutputTokens: 6144,
+        maxOutputTokens: WRITE_MAX_TOKENS,
       },
     );
+    const secondContent = toLessonContent(secondRaw);
     let content: StudioContentPair =
       first === 'en'
         ? { en: firstContent, ar: secondContent }
@@ -137,9 +142,7 @@ export async function generateStudioPiece(
         const repaired = await ai.generate(
           { userId: piece.createdBy, purpose: STUDIO_REPAIR_PURPOSE },
           {
-            schema: z
-              .object({ en: lessonContentSchema, ar: lessonContentSchema })
-              .strict(),
+            schema: studioPairAiSchema,
             system: buildStudioRepairSystemPrompt({ locale: 'en' }),
             parts: [
               {
@@ -152,10 +155,10 @@ export async function generateStudioPiece(
               },
             ],
             tier: 'main',
-            maxOutputTokens: 6144,
+            maxOutputTokens: REPAIR_MAX_TOKENS,
           },
         );
-        content = { en: repaired.en, ar: repaired.ar };
+        content = { en: toLessonContent(repaired.en), ar: toLessonContent(repaired.ar) };
         checks = runStudioChecks(checkInput());
       } catch (error) {
         logEvent('warn', 'studio.repair_failed', {
@@ -191,7 +194,6 @@ export async function generateStudioPiece(
     const outcome = await saveVersionAndFinish({
       db,
       piece,
-      brief,
       content,
       checks,
       critic,

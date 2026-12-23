@@ -1,37 +1,31 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Button, Card, Field, Input, Notice, Textarea } from '@/components/ui';
-import { postJson } from '@/modules/plans/components/format';
 import type { GuideContent } from '@/modules/guides/types';
+import { LinesField } from './LinesField';
+import { useStudioAction } from './useStudioAction';
 
-function linesOf(items: string[]): string {
-  return items.join('\n');
-}
+const FIX_PROBLEMS = ['not_editable', 'privacy', 'claims', 'safety', 'raw_code'];
 
-function linesFrom(text: string): string[] {
-  return text
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean);
-}
+type CheckIssue = { code?: string; path?: string; message?: string };
 
 export function FixEditForm({
   fixId,
+  version,
   initial,
 }: {
   fixId: string;
+  version: number;
   initial: GuideContent;
 }) {
   const t = useTranslations('studio');
   const tFixes = useTranslations('fixes');
-  const router = useRouter();
   const [draft, setDraft] = useState<GuideContent>(() => structuredClone(initial));
   const [note, setNote] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { busy, error, setError, run } = useStudioAction();
+  const [problems, setProblems] = useState<CheckIssue[]>([]);
   const [saved, setSaved] = useState(false);
 
   const update = (mutate: (next: GuideContent) => void) => {
@@ -45,35 +39,24 @@ export function FixEditForm({
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    setBusy(true);
-    setError(null);
     setSaved(false);
-    try {
-      const result = await postJson(`/api/admin/content/fixes/${fixId}`, 'POST', {
-        action: 'edit',
-        content: draft,
-        note: note.trim() || null,
-      });
-      if (!result.ok) {
-        const payload = result.data as {
-          error?: { details?: { detail?: string; issues?: Array<{ message?: string }> } };
-        } | null;
-        const detail = payload?.error?.details;
-        if (detail?.detail === 'fix_check_failed') {
-          const issueList = Array.isArray(detail.issues)
-            ? detail.issues.map((issue) => issue.message ?? '').filter(Boolean)
-            : [];
-          setError([t('fixes.checkFailed'), ...issueList].join(' '));
-        } else {
-          setError(t('fixes.checkFailed'));
-        }
-        return;
-      }
+    setProblems([]);
+    const result = await run<{
+      error?: { details?: { issues?: CheckIssue[] } };
+    }>(`/api/admin/content/fixes/${fixId}`, {
+      action: 'edit',
+      content: draft,
+      note: note.trim() || null,
+      expectedVersion: version,
+    });
+    if (result.ok) {
       setNote('');
       setSaved(true);
-      router.refresh();
-    } finally {
-      setBusy(false);
+      return;
+    }
+    if (result.detail === 'fix_check_failed') {
+      setError(t('fixes.checkFailed'));
+      setProblems(result.data?.error?.details?.issues ?? []);
     }
   };
 
@@ -82,16 +65,26 @@ export function FixEditForm({
     items: string[],
     set: (next: string[]) => void,
   ) => (
-    <Field label={label}>
-      <Textarea value={linesOf(items)} onChange={(event) => set(linesFrom(event.target.value))} rows={3} />
-    </Field>
+    <LinesField label={label} hint={t('fixes.linesHelp')} items={items} onChange={set} />
   );
 
   return (
     <Card padding="lg" className="flex flex-col gap-4" data-testid="fix-edit-form">
       <h2 className="text-base font-semibold text-ink">{t('fixes.edit')}</h2>
       {error ? <Notice tone="danger" live>{error}</Notice> : null}
-      {saved ? <Notice tone="success" live>{t('review.done.saved')}</Notice> : null}
+      {saved ? <Notice tone="success" live>{t('fixes.saved')}</Notice> : null}
+      {problems.length > 0 ? (
+        <ul className="list-disc space-y-1 ps-5 text-sm text-ink" data-testid="fix-problems">
+          {problems.map((problem, index) => (
+            <li key={`${problem.path}-${index}`}>
+              {FIX_PROBLEMS.includes(problem.code ?? '')
+                ? t(`fixes.problems.${problem.code}` as never)
+                : t('fixes.problems.not_editable')}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <p className="text-sm text-muted">{t('fixes.editHelp')}</p>
       <form onSubmit={submit} className="flex flex-col gap-5">
         <section className="flex flex-col gap-3">
           <h3 className="text-sm font-semibold text-ink">{tFixes('page.sections.overview')}</h3>
@@ -126,7 +119,7 @@ export function FixEditForm({
               <h4 className="text-sm font-semibold text-ink">
                 {tFixes('page.steps.step', { number: index + 1 })}
               </h4>
-              <Field label={tFixes('page.steps.step', { number: index + 1 })}>
+              <Field label={t('fixes.stepTitle')}>
                 <Input value={step.title} onChange={(e) => update((c) => { c.steps[index]!.title = e.target.value; })} />
               </Field>
               <Field label={tFixes('page.steps.goal')}>
@@ -140,6 +133,15 @@ export function FixEditForm({
                 <Textarea value={step.doneWhen} onChange={(e) => update((c) => { c.steps[index]!.doneWhen = e.target.value; })} rows={2} />
               </Field>
               {lineField(tFixes('page.steps.mistakes'), step.mistakes, (next) => update((c) => { c.steps[index]!.mistakes = next; }))}
+              {step.problems.map((problem, problemIndex) => (
+                <div key={problemIndex} className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {(['sign', 'cause', 'action'] as const).map((key) => (
+                    <Field key={key} label={t(`fixes.problem.${key}`)}>
+                      <Textarea value={problem[key]} onChange={(e) => update((c) => { c.steps[index]!.problems[problemIndex]![key] = e.target.value; })} rows={2} />
+                    </Field>
+                  ))}
+                </div>
+              ))}
               {lineField(tFixes('page.steps.warnings'), step.warnings, (next) => update((c) => { c.steps[index]!.warnings = next; }))}
             </Card>
           ))}
@@ -159,10 +161,10 @@ export function FixEditForm({
               {lineField(tFixes('page.troubleshooting.diagnose'), item.diagnose, (next) => update((c) => { c.troubleshooting[index]!.diagnose = next; }))}
               {lineField(tFixes('page.troubleshooting.fix'), item.fix, (next) => update((c) => { c.troubleshooting[index]!.fix = next; }))}
               <Field label={tFixes('page.troubleshooting.replaceWhen')}>
-                <Input value={item.replaceWhen ?? ''} onChange={(e) => update((c) => { c.troubleshooting[index]!.replaceWhen = e.target.value; })} />
+                <Input value={item.replaceWhen ?? ''} onChange={(e) => update((c) => { c.troubleshooting[index]!.replaceWhen = e.target.value || undefined; })} />
               </Field>
               <Field label={tFixes('page.troubleshooting.professionalWhen')}>
-                <Input value={item.professionalWhen ?? ''} onChange={(e) => update((c) => { c.troubleshooting[index]!.professionalWhen = e.target.value; })} />
+                <Input value={item.professionalWhen ?? ''} onChange={(e) => update((c) => { c.troubleshooting[index]!.professionalWhen = e.target.value || undefined; })} />
               </Field>
             </Card>
           ))}
@@ -180,7 +182,7 @@ export function FixEditForm({
           {lineField(tFixes('page.finalCheck.wrongSigns'), draft.finalCheck.wrongSigns, (next) => update((c) => { c.finalCheck.wrongSigns = next; }))}
           {lineField(tFixes('page.finalCheck.maintenance'), draft.finalCheck.maintenance, (next) => update((c) => { c.finalCheck.maintenance = next; }))}
           <Field label={tFixes('page.finalCheck.professionalInspection')}>
-            <Input value={draft.finalCheck.professionalInspection ?? ''} onChange={(e) => update((c) => { c.finalCheck.professionalInspection = e.target.value; })} />
+            <Input value={draft.finalCheck.professionalInspection ?? ''} onChange={(e) => update((c) => { c.finalCheck.professionalInspection = e.target.value || undefined; })} />
           </Field>
         </section>
 

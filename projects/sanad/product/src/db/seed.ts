@@ -1,11 +1,12 @@
 // Shared by server runtime and CLI scripts under scripts/, so this file intentionally omits 'server-only'.
 import fs from 'node:fs';
-import { sql } from 'drizzle-orm';
+import { eq, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Db } from './client';
 import { loadAcademyContent } from '../modules/academy/loader';
 import { resolveProductPath } from './migrate';
 import {
+  auditLog,
   categories,
   manufacturerDomains,
   plans,
@@ -148,11 +149,24 @@ export async function seedDatabase(db: Db): Promise<void> {
         });
     }
 
-    if (parsedDomains.length > 0) {
+    // An administrator's decision is stronger than the seed list: a website they
+    // removed stays removed, and one they added keeps their manufacturer name.
+    const removed = new Set(
+      (
+        await tx
+          .select({ target: auditLog.target })
+          .from(auditLog)
+          .where(eq(auditLog.action, 'admin.domain_removed'))
+      ).map((row) => row.target),
+    );
+    const seedDomains = parsedDomains.filter(
+      (entry) => !removed.has(`domain:${entry.domain.trim().toLowerCase()}`),
+    );
+    if (seedDomains.length > 0) {
       await tx
         .insert(manufacturerDomains)
         .values(
-          parsedDomains.map((entry) => ({
+          seedDomains.map((entry) => ({
             domain: entry.domain.trim().toLowerCase(),
             manufacturer: entry.manufacturer.trim(),
           })),
@@ -162,6 +176,7 @@ export async function seedDatabase(db: Db): Promise<void> {
           set: {
             manufacturer: sql`excluded.manufacturer`,
           },
+          setWhere: isNull(manufacturerDomains.addedBy),
         });
     }
   });

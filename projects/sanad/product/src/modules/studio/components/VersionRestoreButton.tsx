@@ -1,46 +1,36 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Button, Notice } from '@/components/ui';
-import { postJson } from '@/modules/plans/components/format';
+import { useStudioAction } from './useStudioAction';
 
 export function VersionRestoreButton({
   kind,
   id,
   version,
+  currentVersion,
 }: {
   kind: 'piece' | 'fix';
   id: string;
   version: number;
+  /** The version the page shows as the newest one. */
+  currentVersion: number;
 }) {
   const t = useTranslations('studio');
-  const router = useRouter();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const restore = async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      const url =
-        kind === 'piece'
-          ? `/api/admin/content/${id}`
-          : `/api/admin/content/fixes/${id}`;
-      const result = await postJson(url, 'POST', { action: 'restore', version });
-      if (!result.ok) {
-        setError(t('review.changedByOther'));
-        return;
-      }
-      router.refresh();
-    } finally {
-      setBusy(false);
-    }
+  const { busy, error, run } = useStudioAction();
+  const restore = () => {
+    if (!window.confirm(t('versions.restoreConfirm'))) return;
+    void run(
+      kind === 'piece' ? `/api/admin/content/${id}` : `/api/admin/content/fixes/${id}`,
+      kind === 'piece'
+        ? { action: 'restore', restoreVersion: version, version: currentVersion }
+        : { action: 'restore', version, expectedVersion: currentVersion },
+    );
   };
   return (
     <div className="flex flex-col gap-1">
       {error ? <Notice tone="danger" live>{error}</Notice> : null}
-      <Button type="button" variant="secondary" size="md" loading={busy} onClick={() => void restore()}>
+      <Button type="button" variant="secondary" size="md" loading={busy} onClick={restore}>
         {t('versions.restore')}
       </Button>
     </div>

@@ -37,7 +37,7 @@ const ALL_CARDS: Array<{
   { key: 'usage', href: '/admin/usage', adminOnly: true },
   { key: 'regional', href: '/admin/regional', adminOnly: true, countKey: 'regionalWaiting' },
   { key: 'pictures', href: '/admin/lesson-pictures', adminOnly: true },
-  { key: 'domains', href: '/admin/domains', adminOnly: true, countKey: 'domainsCount' },
+  { key: 'domains', href: '/admin/domains', adminOnly: true },
   { key: 'sources', href: '/admin/sources', adminOnly: true, countKey: 'sourcesWaiting' },
   { key: 'settings', href: '/admin/settings', adminOnly: true },
 ];

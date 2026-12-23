@@ -1,12 +1,13 @@
 import 'server-only';
-import { count, eq, inArray } from 'drizzle-orm';
+import { count, eq } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import {
   moderationCases,
   practicalSubmissions,
-  studioPieces,
 } from '@/db/schema';
 import { listPendingRegional } from '@/modules/regions/data';
+import { listAdminLessons } from '@/modules/studio/lessons';
+import { listStudioPieces } from '@/modules/studio/list-pieces';
 import { listPendingDocumentSources } from './sources';
 import { listManufacturerDomains } from './domains';
 
@@ -25,7 +26,7 @@ export async function getAdminOverview(
   const db = options.db ?? (await getDb());
   const [
     moderationRow,
-    contentRow,
+    [waitingPieces, waitingLessons],
     reviewsRow,
     regional,
     domains,
@@ -35,10 +36,11 @@ export async function getAdminOverview(
       .select({ value: count() })
       .from(moderationCases)
       .where(eq(moderationCases.status, 'waiting')),
-    db
-      .select({ value: count() })
-      .from(studioPieces)
-      .where(inArray(studioPieces.status, ['review', 'returned'])),
+    // The same two lists that the page behind the card shows.
+    Promise.all([
+      listStudioPieces({ includeOutdated: true, pageSize: 1 }, { db }),
+      listAdminLessons({ waitingOnly: true, pageSize: 1 }, { db }),
+    ]),
     db
       .select({ value: count() })
       .from(practicalSubmissions)
@@ -49,7 +51,7 @@ export async function getAdminOverview(
   ]);
   return {
     moderationWaiting: Number(moderationRow[0]?.value ?? 0),
-    contentWaiting: Number(contentRow[0]?.value ?? 0),
+    contentWaiting: waitingPieces.total + waitingLessons.total,
     reviewsWaiting: Number(reviewsRow[0]?.value ?? 0),
     regionalWaiting: regional.suppliers.length + regional.priceNotes.length,
     domainsCount: domains.length,

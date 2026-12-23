@@ -11,6 +11,8 @@ export interface Storage {
   delete(key: string): Promise<void>;
   exists(key: string): Promise<boolean>;
   getRange?(key: string, start: number, end: number): Promise<Buffer>;
+  /** The size in bytes, without reading the file. */
+  size?(key: string): Promise<number>;
 }
 
 const CONTROL_CHAR_REGEX = /[\x00-\x1f\x7f]/;
@@ -176,6 +178,15 @@ export class LocalStorage implements Storage {
       if (handle) {
         await handle.close().catch(() => {});
       }
+    }
+  }
+
+  async size(key: string): Promise<number> {
+    try {
+      return (await fs.stat(this.resolvePath(key))).size;
+    } catch (error) {
+      if (isEnoent(error)) throw new AppError('not_found', 404);
+      throw error;
     }
   }
 

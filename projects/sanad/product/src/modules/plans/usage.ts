@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, eq, gt, isNull, sql } from 'drizzle-orm';
+import { and, eq, gt, isNotNull, isNull, ne, sql } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import {
   documents,
@@ -59,22 +59,33 @@ async function periodAndTimezone(
   userId: string,
   metric: UsageMetric,
   now: Date,
-): Promise<{ period: string; resetsAt: Date } | null> {
+): Promise<{ period: string; resetsAt: Date; timeZone: string } | null> {
   const rule = METRIC_RESTART_RULE[metric];
   if (!rule) return null;
   const country = await getUserCountry(userId, db);
   const timeZone = timeZoneForCountry(country);
   const info = periodFor(rule, timeZone, now);
-  return { period: info.key, resetsAt: info.resetsAt };
+  return { period: info.key, resetsAt: info.resetsAt, timeZone };
 }
 
 export { periodAndTimezone };
+
+async function storedSize(storage: Storage, key: string, userId: string): Promise<number> {
+  try {
+    return storage.size
+      ? await storage.size(key)
+      : (await storage.get(key)).byteLength;
+  } catch {
+    logEvent('warn', 'plans.storage_size_unreadable', { userId });
+    return 0;
+  }
+}
 
 export async function liveUsed(
   db: Db,
   userId: string,
   metric: TotalMetric,
-  opts?: { storage?: Storage; now?: Date },
+  opts?: AssertWithinTotalOptions,
 ): Promise<number> {
   if (metric === 'documents') {
     const [row] = await db
@@ -96,34 +107,14 @@ export async function liveUsed(
         and(
           eq(documents.ownerId, userId),
           isNull(documents.uploadId),
-          sql`${documents.storageKey} is not null`,
+          isNotNull(documents.storageKey),
+          opts?.exceptDocumentId ? ne(documents.id, opts.exceptDocumentId) : undefined,
         ),
       );
-    if (opts?.storage) {
-      for (const doc of webDocs) {
-        if (!doc.storageKey) continue;
-        try {
-          total += (await opts.storage.get(doc.storageKey)).byteLength;
-        } catch {
-          logEvent('warn', 'plans.storage_size_unreadable', { userId });
-        }
-      }
-    } else if (webDocs.length > 0) {
-      let storage: Storage | null = null;
-      try {
-        storage = getStorage();
-      } catch {
-        logEvent('warn', 'plans.storage_unavailable', { userId });
-      }
-      if (storage) {
-        for (const doc of webDocs) {
-          if (!doc.storageKey) continue;
-          try {
-            total += (await storage.get(doc.storageKey)).byteLength;
-          } catch {
-            logEvent('warn', 'plans.storage_size_unreadable', { userId });
-          }
-        }
+    if (webDocs.length > 0) {
+      const storage = opts?.storage ?? getStorage();
+      for (const { storageKey } of webDocs) {
+        if (storageKey) total += await storedSize(storage, storageKey, userId);
       }
     }
     return total;
@@ -152,6 +143,8 @@ export async function liveUsed(
 export type AssertWithinTotalOptions = {
   storage?: Storage;
   now?: Date;
+  /** A document that is stored again must not be counted twice. */
+  exceptDocumentId?: string;
 };
 
 export async function checkStorageRoom(
@@ -167,6 +160,15 @@ export async function checkStorageRoom(
     throw limitReachedError('storage', limit, used, null);
   }
   return { used, limit, unlimited: entitlements.unlimited };
+}
+
+/** An early answer before a file is fetched; the insert checks again, locked. */
+export async function checkDocumentRoom(db: Db, userId: string): Promise<void> {
+  const entitlements = await getEntitlements(userId, { db });
+  if (entitlements.unlimited) return;
+  const limit = limitForMetric(entitlements, 'documents');
+  const used = await liveUsed(db, userId, 'documents');
+  if (used >= limit) throw limitReachedError('documents', limit, used, null);
 }
 
 export async function assertWithinTotal(
@@ -300,6 +302,7 @@ export async function getUsage(
         used: Number(counter?.used ?? 0),
         limit,
         resetsAt: period.resetsAt.toISOString(),
+        timeZone,
         unlimited: entitlements.unlimited,
       });
     }

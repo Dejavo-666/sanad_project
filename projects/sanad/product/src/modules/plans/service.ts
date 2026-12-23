@@ -24,6 +24,7 @@ export { getEntitlements } from './entitlements';
 export { periodFor, timeZoneForCountry } from './limits';
 export {
   assertWithinTotal,
+  checkDocumentRoom,
   checkStorageRoom,
   refundJobCharges,
   sweepFailedJobCharges,
@@ -167,7 +168,9 @@ async function runConsume(
           ),
         );
     }
-    throw limitReachedError(metric, limit, counter?.used ?? 0, resetsAtIso);
+    throw limitReachedError(metric, limit, counter?.used ?? 0, resetsAtIso, {
+      timeZone: periodInfo.timeZone,
+    });
   }
 
   const nowDate = now;
@@ -211,7 +214,9 @@ async function runConsume(
         ),
       )
       .limit(1);
-    throw limitReachedError(metric, limit, counter?.used ?? 0, resetsAtIso);
+    throw limitReachedError(metric, limit, counter?.used ?? 0, resetsAtIso, {
+      timeZone: periodInfo.timeZone,
+    });
   }
   return {
     metric,

@@ -142,6 +142,8 @@ export type UsageItem = {
   used: number;
   limit: number;
   resetsAt: string | null;
+  /** The person's time zone, in which the period starts again. */
+  timeZone?: string;
   unlimited: boolean;
 };
 
@@ -150,4 +152,5 @@ export type LimitReachedDetails = {
   limit: number;
   used: number;
   resetsAt: string | null;
+  timeZone?: string;
 };

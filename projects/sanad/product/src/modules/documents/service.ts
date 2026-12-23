@@ -27,7 +27,7 @@ import {
   documentModelList,
 } from '@/modules/manual-search/types';
 import { deleteUpload } from '@/modules/uploads/service';
-import { assertWithinTotal, getUsage } from '@/modules/plans/service';
+import { assertWithinTotal, checkDocumentRoom } from '@/modules/plans/service';
 import { getPlanLimits } from '@/modules/plans/limits';
 import { aiStatus, getAi, type Ai } from '@/server/ai';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
@@ -195,7 +195,11 @@ function extractDocumentErrorCode(error: unknown): DocumentErrorCode {
     }
     if (error.code === 'too_large') return 'document_too_large';
     if (error.code === 'unsupported_type') return 'unsupported_type';
-    if (error.code === 'limit_reached') return 'document_limit_reached';
+    if (error.code === 'limit_reached') {
+      return (error.details as { metric?: unknown } | undefined)?.metric === 'storage'
+        ? 'storage_limit_reached'
+        : 'document_limit_reached';
+    }
   }
   return 'internal';
 }
@@ -289,21 +293,7 @@ export async function assertUserUnderDocumentLimit(
   db: Db,
   userId: string,
 ): Promise<void> {
-  const usage = await getUsage(userId, { db });
-  const documentsUsage = usage.find((item) => item.metric === 'documents');
-  if (!documentsUsage || documentsUsage.unlimited) {
-    return;
-  }
-  if (documentsUsage.used >= documentsUsage.limit) {
-    throw new AppError('limit_reached', 429, {
-      metric: 'documents',
-      limit: documentsUsage.limit,
-      used: documentsUsage.used,
-      resetsAt: null,
-      detail: 'document_limit_reached',
-      maxDocuments: documentsUsage.limit,
-    });
-  }
+  await checkDocumentRoom(db, userId);
 }
 
 export async function refreshDocumentSourceTypes(
@@ -976,6 +966,7 @@ export async function processDocumentIngest(
           const txDb = tx as unknown as Db;
           await assertWithinTotal(txDb, userId, 'storage', rawBuffer.byteLength, {
             storage,
+            exceptDocumentId: doc.id,
           });
           await txDb
             .update(documents)

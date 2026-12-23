@@ -1,11 +1,12 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { and, desc, eq, inArray, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, isNotNull, ne, sql } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import { reports, studioPieces, moderationCases } from '@/db/schema';
 import { AppError } from '@/lib/errors';
 import { audit } from '@/server/audit';
 import { resolveStudioActor, type StudioActor } from './review-actions';
+import { lockPiece, statusAfterShow } from './status';
 
 export type StudioReportInput = {
   reason?: string | null;
@@ -36,11 +37,18 @@ export async function reportStudioPiece(
   const db = options.db ?? (await getDb());
   const now = options.now ?? new Date();
   const [piece] = await db
-    .select({ id: studioPieces.id, status: studioPieces.status })
+    .select()
     .from(studioPieces)
     .where(eq(studioPieces.id, pieceId))
     .limit(1);
-  if (!piece || piece.status === 'draft' || piece.status === 'checking') {
+  // Readers can report what they can read: the published version, also while a
+  // newer one is being written or reviewed. Lessons are reported in the academy.
+  if (
+    !piece ||
+    piece.publishedVersion === null ||
+    piece.status === 'hidden' ||
+    piece.kind === 'lesson'
+  ) {
     throw new AppError('not_found', 404);
   }
   const reason =
@@ -89,7 +97,7 @@ export async function reportStudioPiece(
       .where(
         and(
           eq(studioPieces.id, pieceId),
-          sql`${studioPieces.status} in ('published', 'review', 'returned')`,
+          ne(studioPieces.status, 'hidden'),
           sql`${studioPieces.publishedVersion} is not null`,
           sql`(select count(distinct r.reporter_id) from reports r where r.target_type = 'piece' and r.target_id = ${pieceId} and r.status in ('open', 'reviewing')) >= 3`,
         ),
@@ -182,15 +190,20 @@ export async function markStudioReportLookedAt(
       .limit(1);
     let restoredPiece = false;
     if (remaining.length === 0 && report.targetType === 'piece') {
+      const piece = await lockPiece(txDb, report.targetId);
       const [restored] = await txDb
         .update(studioPieces)
-        .set({ status: 'published', hiddenByReports: false, updatedAt: now })
+        .set({
+          status: statusAfterShow(piece),
+          hiddenByReports: false,
+          updatedAt: now,
+        })
         .where(
           and(
-            eq(studioPieces.id, report.targetId),
+            eq(studioPieces.id, piece.id),
             eq(studioPieces.status, 'hidden'),
             eq(studioPieces.hiddenByReports, true),
-            sql`${studioPieces.publishedVersion} is not null`,
+            isNotNull(studioPieces.publishedVersion),
           ),
         )
         .returning({ id: studioPieces.id });

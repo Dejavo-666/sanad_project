@@ -1,21 +1,15 @@
 import 'server-only';
 import dangerousTopicsJson from '../../../content/academy/dangerous-topics.json' with { type: 'json' };
 import type { LocalizedText, RiskLevel } from '@/db/schema';
-import type { Ai } from '@/server/ai';
 import { checkLessonContent, checkLanguagePair } from '@/modules/academy/content-check-lesson';
 import { dangerSchema, type DangerConfig } from '@/modules/academy/content-check-syllabus';
 import type { AcademyContentIssue, LessonLocation, LessonPair } from '@/modules/academy/content-check-types';
-import {
-  buildCriticSystemPrompt,
-  buildCriticUserPrompt,
-} from '@/modules/academy/critic-prompts';
-import { criticResultSchema, type CriticFinding } from '@/modules/academy/critic-types';
-import { filterCriticFindings, normalizeFindings } from '@/modules/academy/critic-text';
 import { lessonContentSchema, type LessonContent } from '@/modules/academy/types';
 import { extractAllowedNumbers, scanClaims, type AllowedNumber } from '@/modules/claims/scan';
 import { evaluateRules } from '@/modules/safety/service';
 import { riskLevelRank } from '@/modules/safety/types';
-import { STUDIO_CRITIC_PURPOSE, type StudioChecks, type StudioIssue, type StudioKind } from './types';
+import { categoryBaseRisk, replacedLessonSlug } from './status';
+import { type StudioChecks, type StudioIssue, type StudioKind } from './types';
 
 const DANGER_CONFIG: DangerConfig = dangerSchema.parse(dangerousTopicsJson);
 
@@ -162,7 +156,7 @@ export function runStudioChecks(input: StudioCheckInput): StudioChecks {
   const issues: StudioIssue[] = [];
   const allowed = collectStudioAllowedNumbers(input.documentTexts ?? []);
   const parsed: Partial<Record<'en' | 'ar', LessonContent>> = {};
-  let highestRisk: RiskLevel = 'low';
+  let highestRisk: RiskLevel = categoryBaseRisk(input.categorySlug);
   const ruleIds = new Set<string>();
 
   for (const locale of ['en', 'ar'] as const) {
@@ -289,42 +283,6 @@ export function riskRank(level: RiskLevel): number {
   return riskLevelRank(level);
 }
 
-export async function runStudioCritic(input: {
-  ai: Pick<Ai, 'generate'>;
-  pieceId: string;
-  title: string;
-  level: number;
-  content: { en: LessonContent; ar: LessonContent };
-  userId?: string | null;
-}): Promise<CriticFinding[]> {
-  const raw = await input.ai.generate(
-    {
-      userId: input.userId ?? null,
-      purpose: STUDIO_CRITIC_PURPOSE,
-    },
-    {
-      schema: criticResultSchema,
-      system: buildCriticSystemPrompt('en'),
-      parts: [
-        {
-          kind: 'text',
-          text: buildCriticUserPrompt({
-            slug: input.pieceId,
-            locale: 'en',
-            level: input.level,
-            title: input.title,
-            content: input.content,
-          }),
-        },
-      ],
-      tier: 'main',
-      maxOutputTokens: 2048,
-    },
-  );
-  const normalized = normalizeFindings(raw);
-  return filterCriticFindings(normalized, input.content);
-}
-
 function checksContainErrors(checks: unknown): boolean {
   if (Array.isArray(checks)) {
     return checks.some(
@@ -369,6 +327,7 @@ export function canPublishWithoutPerson(
     riskLevel?: RiskLevel | string | null;
     risk_level?: RiskLevel | string | null;
     trust?: string | null;
+    brief?: unknown;
   },
   version: {
     checks?: unknown;
@@ -379,6 +338,10 @@ export function canPublishWithoutPerson(
 ): boolean {
   const risk = piece.riskLevel ?? piece.risk_level;
   if (risk !== 'low') {
+    return false;
+  }
+  // A new text for an existing lesson always goes through a person.
+  if (replacedLessonSlug({ brief: (piece.brief ?? {}) as Record<string, unknown> })) {
     return false;
   }
   if (checksContainErrors(version.checks)) {

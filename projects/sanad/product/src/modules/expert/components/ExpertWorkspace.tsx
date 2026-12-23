@@ -33,6 +33,7 @@ import {
   type LimitErrorInfo,
 } from '@/modules/plans/components/LimitNotice';
 import { ConversationList } from './ConversationList';
+import { ExpertEmergency, useExpertEmergency } from './ExpertEmergency';
 import { MessageList } from './MessageList';
 
 export type ExpertWorkspaceProps = {
@@ -41,6 +42,8 @@ export type ExpertWorkspaceProps = {
   initialConversations: readonly ConversationListItemView[];
   initialConversation: ConversationDetailView | null;
   initialText?: string;
+  country?: string | null;
+  initialEmergency?: boolean;
 };
 
 const KNOWN_STAGES = new Set([
@@ -57,10 +60,13 @@ export function ExpertWorkspace({
   initialConversations,
   initialConversation,
   initialText = '',
+  country = null,
+  initialEmergency = false,
 }: ExpertWorkspaceProps) {
   const t = useTranslations('expert');
   const router = useRouter();
   const { toast } = useToast();
+  const { shown: emergencyShown, readEmergency } = useExpertEmergency(initialEmergency);
 
   const [deletedIds, setDeletedIds] = useState<Set<string>>(() => new Set());
   const visibleConversations = initialConversations.filter(
@@ -265,6 +271,7 @@ export function ExpertWorkspace({
         },
       );
 
+      await readEmergency(sendResponse);
       if (!sendResponse.ok) {
         const limit = await readLimitError(sendResponse);
         if (limit) {
@@ -324,6 +331,7 @@ export function ExpertWorkspace({
         body: JSON.stringify({ messageId: failedState.messageId }),
       });
 
+      await readEmergency(response);
       if (!response.ok) {
         const limit = await readLimitError(response);
         if (limit) {
@@ -569,6 +577,8 @@ export function ExpertWorkspace({
             />
           </div>
         ) : null}
+
+        <ExpertEmergency shown={emergencyShown} country={country} locale={locale} />
 
         {limitError ? (
           <LimitNotice {...limitError} showTextKept />

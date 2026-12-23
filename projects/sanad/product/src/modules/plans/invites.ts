@@ -22,6 +22,7 @@ import {
   INVITE_CODE_LENGTH,
   findMemberOrganization,
   findOwnOrganization,
+  lockGroupPlace,
   requireOwnOrganization,
   type GroupOptions,
 } from './groups';
@@ -215,6 +216,11 @@ async function loadValidInvite(
 
 async function assertCanJoin(userId: string, rawCode: string, db: Db, now: Date) {
   const resolved = await loadValidInvite(userId, rawCode, db, now);
+  await assertInNoGroup(userId, db);
+  return resolved;
+}
+
+async function assertInNoGroup(userId: string, db: Db): Promise<void> {
   const owned = await findOwnOrganization(userId, db);
   if (owned) {
     throw new AppError('conflict', 409, { detail: 'owner_cannot_join' });
@@ -223,7 +229,6 @@ async function assertCanJoin(userId: string, rawCode: string, db: Db, now: Date)
   if (existing) {
     throw new AppError('conflict', 409, { detail: 'already_in_group' });
   }
-  return resolved;
 }
 
 export async function previewGroupInvite(
@@ -273,6 +278,8 @@ export async function joinGroupWithCode(
 
   return db.transaction(async (tx) => {
     const txDb = tx as unknown as Db;
+    await lockGroupPlace(txDb, userId);
+    await assertInNoGroup(userId, txDb);
     const lockKey = `plan-total:members:${ownerId}`;
     await txDb.execute(
       sql`SELECT pg_advisory_xact_lock(hashtextextended(${lockKey}, 0))`,
@@ -304,7 +311,7 @@ export async function joinGroupWithCode(
       )
       .returning({ id: organizationInvites.id });
     if (!claimed) {
-      throw new AppError('conflict', 409, { detail: 'invite_invalid' });
+      throw new AppError('bad_request', 400, { detail: 'invite_invalid' });
     }
     const [inserted] = await txDb
       .insert(organizationMembers)

@@ -22,7 +22,7 @@ export function AdminSourcesClient({ initial }: { initial: PendingSourceView[] }
     try {
       const result = await postJson(`/api/admin/sources/${id}`, 'POST');
       if (!result.ok) {
-        setError(t('sources.empty'));
+        setError(result.message ?? t('sources.error'));
         return;
       }
       setSources((current) => current.filter((item) => item.id !== id));
@@ -46,21 +46,22 @@ export function AdminSourcesClient({ initial }: { initial: PendingSourceView[] }
           {sources.map((source) => (
             <li key={source.id}>
               <Card padding="lg" className="flex flex-col gap-2">
-                <h2 className="text-base font-semibold text-ink">{source.title}</h2>
+                <h2 dir="auto" className="text-base font-semibold text-ink">{source.title}</h2>
                 <p className="text-sm text-muted">
-                  {t('sources.document')}: {source.title}
+                  {t('sources.manufacturer')}: <bdi>{source.publisher ?? t('sources.unknown')}</bdi>
                 </p>
                 <p className="text-sm text-muted">
-                  {t('sources.manufacturer')}: {source.publisher ?? '—'}
-                </p>
-                <p className="text-sm text-muted">
-                  {t('sources.model')}: {source.models.join(', ') || '—'}
+                  {t('sources.model')}: <bdi>{source.models.join(', ') || t('sources.unknown')}</bdi>
                 </p>
                 <p className="break-all text-sm text-muted">
                   {t('sources.foundAt')}:{' '}
-                  <a href={source.sourceUrl} target="_blank" rel="noreferrer" className="underline" dir="ltr">
-                    {source.sourceUrl}
-                  </a>
+                  {/^https?:\/\//i.test(source.sourceUrl) ? (
+                    <a href={source.sourceUrl} target="_blank" rel="noreferrer" className="underline" dir="ltr">
+                      {source.sourceUrl}
+                    </a>
+                  ) : (
+                    <bdi>{source.sourceUrl}</bdi>
+                  )}
                 </p>
                 <p className="text-xs text-muted">{formatDate(source.createdAt, locale)}</p>
                 <div>

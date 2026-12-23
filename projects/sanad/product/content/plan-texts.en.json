@@ -3,28 +3,28 @@
   "plans": {
     "free": {
       "name": "Free",
-      "description": "Everything you need for learning, and enough for a few repairs each month.",
-      "forWhom": "Anyone who wants to learn and fix things at home."
+      "description": "Everything you need for learning, with enough room for everyday repairs and saved manuals.",
+      "forWhom": "Anyone learning a trade or handling occasional repairs at home"
     },
     "premium": {
       "name": "Premium",
-      "description": "More guides, messages, searches, pictures, documents and storage for frequent work.",
-      "forWhom": "People who repair and build often."
+      "description": "Higher monthly and daily amounts for guides, expert messages, manual searches, AI pictures and saved documents.",
+      "forWhom": "People who repair, maintain and build regularly"
     },
     "business": {
       "name": "Business",
-      "description": "Higher allowances for a team, plus a group for members to work under the same plan.",
-      "forWhom": "A workshop or maintenance team."
+      "description": "Our highest per-person amounts, plus a group where team members each receive the plan's full amounts and can share learning progress with their consent.",
+      "forWhom": "A workshop, service shop or maintenance team"
     },
     "farm": {
       "name": "Farm",
-      "description": "More room for farm guides, manuals, pictures and a small team in one group.",
-      "forWhom": "A farm and the people who work on it."
+      "description": "Generous per-person amounts for field repairs and planning, plus a small group for the people working on the farm.",
+      "forWhom": "A farm and the people who work on it"
     },
     "school": {
       "name": "Training centre",
-      "description": "A group plan for a training centre or vocational college with adult learners.",
-      "forWhom": "A training centre or vocational college with adult learners."
+      "description": "Built for larger groups of adult learners. Each member gets their own amounts, and the group's owner sees finished courses and approved practical tasks with each learner's consent.",
+      "forWhom": "A training centre or vocational college with adult learners"
     }
   }
 }

@@ -20,8 +20,10 @@ export type StudioCostEstimate = {
   };
 };
 
-const ROUGH_INPUT_TOKENS = 12_000;
-const ROUGH_OUTPUT_TOKENS = 8_000;
+// One piece is written, translated, read by the critic and often repaired once:
+// about four long calls, each with a whole lesson in and most with one out.
+const ROUGH_INPUT_TOKENS = 32_000;
+const ROUGH_OUTPUT_TOKENS = 28_000;
 
 export function roughPieceCostMicros(): number {
   const model = Object.keys(MODEL_PRICING)[0] ?? 'unknown';

@@ -57,6 +57,7 @@ export type DocumentErrorCode =
   | 'pdf_corrupt'
   | 'empty_document'
   | 'document_limit_reached'
+  | 'storage_limit_reached'
   | 'internal';
 
 export type DocumentIngestMeta = {

@@ -1,6 +1,11 @@
 import 'server-only';
 import { and, eq, sql } from 'drizzle-orm';
-import { fixLibrary, fixLibraryVersions, manufacturerDomains } from '@/db/schema';
+import {
+  fixLibrary,
+  fixLibraryVersions,
+  manufacturerDomains,
+  moderationCases,
+} from '@/db/schema';
 import { getDb, type Db } from '@/db/client';
 import { AppError } from '@/lib/errors';
 import { guideContentSchema, type GuideContent } from '@/modules/guides/types';
@@ -21,7 +26,7 @@ async function saveFixContent(
   rawContent: unknown,
   note: string | null,
   options: AdminFixOptions,
-  enforceEditable: boolean,
+  expectedVersion: number | undefined,
 ): Promise<{ fix: AdminFixRow; content: GuideContent; version: number }> {
   const db = options.db ?? (await getDb());
   const now = options.now ?? new Date();
@@ -39,16 +44,16 @@ async function saveFixContent(
       .where(eq(fixLibrary.id, fixId))
       .limit(1);
     if (!row) throw new AppError('not_found', 404);
-    const before = parseFixContent(row.content);
-    let issues: ReturnType<typeof runFixEditableChecks> = [];
-    if (enforceEditable) {
-      const domainRows = await txDb
-        .select({ domain: manufacturerDomains.domain })
-        .from(manufacturerDomains);
-      issues = runFixEditableChecks(before, parsed.data, row.riskLevel, {
-        allowedDomains: domainRows.map((item) => item.domain),
-      });
+    if (expectedVersion !== undefined && expectedVersion !== row.version) {
+      throw new AppError('conflict', 409, { detail: 'fix_changed' });
     }
+    const before = parseFixContent(row.content);
+    const domainRows = await txDb
+      .select({ domain: manufacturerDomains.domain })
+      .from(manufacturerDomains);
+    const issues = runFixEditableChecks(before, parsed.data, row.riskLevel, {
+      allowedDomains: domainRows.map((item) => item.domain),
+    });
     if (issues.length > 0) {
       throw new AppError('bad_request', 400, { detail: 'fix_check_failed', issues });
     }
@@ -103,7 +108,7 @@ async function saveFixContent(
 export async function editSharedFix(
   actorId: string,
   fixId: string,
-  input: { content: unknown; note?: string | null },
+  input: { content: unknown; note?: string | null; expectedVersion?: number },
   optionsInput?: AdminFixOptions | Db | null,
 ): Promise<{ fix: AdminFixRow; content: GuideContent; version: number }> {
   const options = normalizeFixAdminOptions(optionsInput);
@@ -113,7 +118,7 @@ export async function editSharedFix(
     input?.content,
     input?.note ? String(input.note).trim().slice(0, 500) : null,
     options,
-    true,
+    input?.expectedVersion,
   );
 }
 
@@ -121,9 +126,10 @@ export async function restoreSharedFix(
   actorId: string,
   fixId: string,
   version: number,
-  optionsInput?: AdminFixOptions | Db | null,
+  optionsInput?: (AdminFixOptions & { expectedVersion?: number }) | Db | null,
 ): Promise<{ fix: AdminFixRow; content: GuideContent; version: number }> {
-  const options = normalizeFixAdminOptions(optionsInput);
+  const options: AdminFixOptions & { expectedVersion?: number } =
+    normalizeFixAdminOptions(optionsInput);
   const db = options.db ?? (await getDb());
   const [old] = await db
     .select()
@@ -138,8 +144,8 @@ export async function restoreSharedFix(
     fixId,
     old.content,
     `Restored version ${version}`,
-    { ...options, db },
-    true,
+    { db, now: options.now },
+    options.expectedVersion,
   );
 }
 
@@ -198,20 +204,34 @@ export async function setSharedFixAction(
   const db = options.db ?? (await getDb());
   const now = options.now ?? new Date();
   const actor = await resolveStudioActor(db, actorId);
-  const [row] = await db
-    .select({ id: fixLibrary.id, status: fixLibrary.status, trust: fixLibrary.trust })
-    .from(fixLibrary)
-    .where(eq(fixLibrary.id, fixId))
-    .limit(1);
-  if (!row) throw new AppError('not_found', 404);
-  const next =
-    action === 'hide'
-      ? { status: 'hidden' as const, trust: row.trust }
-      : action === 'approve'
-        ? { status: 'active' as const, trust: 'expert' as const }
-        : { status: 'review' as const, trust: row.trust };
   return db.transaction(async (tx) => {
     const txDb = tx as unknown as Db;
+    await txDb.execute(sql`SELECT id FROM fix_library WHERE id = ${fixId} FOR UPDATE`);
+    const [row] = await txDb
+      .select({ id: fixLibrary.id, status: fixLibrary.status, trust: fixLibrary.trust })
+      .from(fixLibrary)
+      .where(eq(fixLibrary.id, fixId))
+      .limit(1);
+    if (!row) throw new AppError('not_found', 404);
+    const [openCase] = await txDb
+      .select({ id: moderationCases.id })
+      .from(moderationCases)
+      .where(
+        and(
+          eq(moderationCases.targetType, 'fix'),
+          eq(moderationCases.targetId, fixId),
+          eq(moderationCases.status, 'waiting'),
+        ),
+      )
+      .limit(1);
+    // One place decides: with an open case that is the moderation page.
+    if (openCase) throw new AppError('conflict', 409, { detail: 'open_case' });
+    const next =
+      action === 'hide'
+        ? { status: 'hidden' as const, trust: row.trust }
+        : action === 'approve'
+          ? { status: 'active' as const, trust: 'expert' as const }
+          : { status: 'review' as const, trust: row.trust };
     const [updated] = await txDb
       .update(fixLibrary)
       .set({ status: next.status, trust: next.trust, updatedAt: now })

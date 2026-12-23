@@ -1,17 +1,24 @@
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { Badge, Card, LinkButton, PageHeader } from '@/components/ui';
+import { Badge, Card, LinkButton, Notice, PageHeader } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { routing } from '@/i18n/routing';
 import { LessonBody } from '@/modules/academy/components/LessonBody';
-import { lessonContentSchema, type LessonContentPublic } from '@/modules/academy/types';
-import { StudioReportLookedAt } from '@/modules/studio/components/StudioReportLookedAt';
+import { lessonContentSchema, type LessonContent } from '@/modules/academy/types';
+import { diffLessonContents } from '@/modules/lesson-editor/diff';
+import { PieceEditForm } from '@/modules/studio/components/PieceEditForm';
+import { ReviewQuiz } from '@/modules/studio/components/ReviewQuiz';
+import { ReviewReports } from '@/modules/studio/components/ReviewReports';
 import { StudioReviewActions } from '@/modules/studio/components/StudioReviewActions';
+import { VersionDiff } from '@/modules/studio/components/VersionDiff';
 import { VersionRestoreButton } from '@/modules/studio/components/VersionRestoreButton';
 import { formatDate } from '@/modules/plans/components/format';
+import { lessonDiffEntries } from '@/modules/studio/diff-entries';
+import { editorNames } from '@/modules/studio/editor-names';
+import { publishedPieceHref } from '@/modules/studio/reader';
+import { isAcademyLesson, replacedLessonSlug } from '@/modules/studio/status';
 import {
-  compareStudioVersions,
   getStudioPieceDetail,
   listStudioVersions,
 } from '@/modules/studio/service';
@@ -29,18 +36,16 @@ function first(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
-function publicContent(raw: unknown): LessonContentPublic | null {
+function readContent(raw: unknown): LessonContent | null {
   const parsed = lessonContentSchema.safeParse(raw);
-  if (!parsed.success) return null;
-  const full = parsed.data;
-  return {
-    ...full,
-    quiz: full.quiz.map((question) => ({
-      id: question.id,
-      question: question.question,
-      options: question.options,
-    })),
-  };
+  return parsed.success ? parsed.data : null;
+}
+
+function contentOf(version: { content: unknown } | undefined): {
+  en?: LessonContent;
+  ar?: LessonContent;
+} {
+  return (version?.content ?? {}) as { en?: LessonContent; ar?: LessonContent };
 }
 
 function issuesFromChecks(checks: unknown): StudioIssue[] {
@@ -56,6 +61,8 @@ function issuesFromChecks(checks: unknown): StudioIssue[] {
   }
   return [];
 }
+
+const CRITIC_SEVERITIES = ['low', 'medium', 'high', 'critical'] as const;
 
 type CriticFindingView = {
   category?: string;
@@ -92,26 +99,22 @@ export default async function StudioPieceDetailPage({
   if (!detail) notFound();
   const { piece, brief, version, reports, sources } = detail;
   const stored = (version?.content ?? {}) as { en?: unknown; ar?: unknown };
-  const enContent = publicContent(stored.en);
-  const arContent = publicContent(stored.ar);
+  const enContent = readContent(stored.en);
+  const arContent = readContent(stored.ar);
   const issues = issuesFromChecks(version?.checks);
   const critic = criticFindings(version?.critic);
   const compareFrom = Number(first(query.compareFrom));
   const compareTo = Number(first(query.compareTo));
-  let comparison: Awaited<ReturnType<typeof compareStudioVersions>> | null = null;
-  if (
-    Number.isInteger(compareFrom) &&
-    Number.isInteger(compareTo) &&
-    compareFrom >= 1 &&
-    compareTo >= 1 &&
-    compareFrom !== compareTo
-  ) {
-    try {
-      comparison = await compareStudioVersions(id, compareFrom, compareTo);
-    } catch {
-      comparison = null;
-    }
-  }
+  const fromVersion = versions.find((row) => row.version === compareFrom);
+  const toVersion = versions.find((row) => row.version === compareTo);
+  const comparison =
+    fromVersion && toVersion && fromVersion !== toVersion
+      ? { from: contentOf(fromVersion), to: contentOf(toVersion) }
+      : null;
+  const names = await editorNames(versions.map((row) => row.editedBy));
+  const inAcademy = isAcademyLesson(piece);
+  const replaces = replacedLessonSlug(piece);
+  const lastError = (piece.brief as { lastError?: unknown }).lastError;
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6" data-testid="studio-piece-detail">
@@ -135,40 +138,91 @@ export default async function StudioPieceDetailPage({
         {version ? <Badge tone="neutral">{t('versions.version', { number: version.version })}</Badge> : null}
       </div>
 
+      {typeof lastError === 'string' && piece.status === 'draft' ? (
+        <Notice tone="danger">
+          {t('review.failed')}{' '}
+          {lastError === 'budget_reached' ||
+          lastError === 'ai_unavailable' ||
+          lastError === 'ai_failed'
+            ? t(`review.failedReason.${lastError}`)
+            : t('review.failedReason.other')}
+        </Notice>
+      ) : null}
+      {replaces ? (
+        <Notice tone="info">{t('review.replacesNote')}</Notice>
+      ) : null}
+      {inAcademy ? (
+        <Notice tone="info">
+          <span className="flex flex-col gap-2">
+            <span>{t('errors.lesson_in_editor')}</span>
+            <span className="flex flex-wrap gap-2">
+              <LinkButton href={publishedPieceHref(piece)} variant="secondary" size="md">
+                {t('lessons.openLesson')}
+              </LinkButton>
+              {user.role === 'admin' ? (
+                <LinkButton href={`/academy/lesson/${piece.slug}/edit`} variant="secondary" size="md">
+                  {t('lessons.openEditor')}
+                </LinkButton>
+              ) : null}
+            </span>
+          </span>
+        </Notice>
+      ) : null}
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[2fr_1fr]">
         <Card padding="lg" className="flex flex-col gap-6">
           <h2 className="text-lg font-semibold text-ink">{t('review.preview')}</h2>
-          <div className="flex flex-col gap-2">
-            <h3 className="text-base font-semibold text-ink">{t('review.english')}</h3>
-            {enContent ? <LessonBody content={enContent} /> : <p className="text-sm text-muted">{t('review.failed')}</p>}
-          </div>
-          <div className="flex flex-col gap-2" dir="rtl">
-            <h3 className="text-base font-semibold text-ink">{t('review.arabic')}</h3>
-            {arContent ? (
-              <LessonBody content={arContent} />
-            ) : (
-              <p className="text-sm text-muted">{t('review.failed')}</p>
-            )}
-          </div>
+          {(['en', 'ar'] as const).map((loc) => {
+            const content = loc === 'en' ? enContent : arContent;
+            return (
+              <section
+                key={loc}
+                lang={loc}
+                dir={loc === 'ar' ? 'rtl' : 'ltr'}
+                className="flex flex-col gap-2"
+              >
+                <p className="text-sm font-semibold text-muted">
+                  {loc === 'en' ? t('review.english') : t('review.arabic')}
+                </p>
+                <h3 className="text-base font-semibold text-ink">{brief.title[loc]}</h3>
+                <ul className="list-disc space-y-1 ps-5 text-sm text-ink">
+                  {brief.objectives[loc].map((objective, index) => (
+                    <li key={index}>{objective}</li>
+                  ))}
+                </ul>
+                {content ? (
+                  <>
+                    <LessonBody content={content} />
+                    <ReviewQuiz quiz={content.quiz} />
+                  </>
+                ) : (
+                  <p className="text-sm text-muted">{t('review.notWritten')}</p>
+                )}
+              </section>
+            );
+          })}
         </Card>
 
         <div className="flex flex-col gap-4">
-          <StudioReviewActions
-            piece={{
-              id: piece.id,
-              status: piece.status,
-              latestVersion: piece.latestVersion,
-              riskLevel: piece.riskLevel,
-              returnReason: piece.returnReason,
-              publishedVersion: piece.publishedVersion,
-              outdatedAfter: piece.outdatedAfter ? String(piece.outdatedAfter) : null,
-            }}
-            version={version?.version ?? piece.latestVersion}
-          />
+          {inAcademy ? null : (
+            <StudioReviewActions
+              piece={{
+                id: piece.id,
+                status: piece.status,
+                latestVersion: piece.latestVersion,
+                riskLevel: piece.riskLevel,
+                returnReason: piece.returnReason,
+                publishedVersion: piece.publishedVersion,
+              }}
+              version={version?.version ?? null}
+            />
+          )}
 
           <Card padding="lg" className="flex flex-col gap-2" data-testid="checks-card">
             <h2 className="text-base font-semibold text-ink">{t('review.checksTitle')}</h2>
-            {issues.length === 0 ? (
+            {!version ? (
+              <p className="text-sm text-muted">{t('review.notWritten')}</p>
+            ) : issues.length === 0 ? (
               <p className="text-sm text-ink">{t('review.checksClean')}</p>
             ) : (
               <>
@@ -179,10 +233,10 @@ export default async function StudioPieceDetailPage({
                   {issues.map((issue, index) => (
                     <li key={`${issue.path}-${index}`} className="rounded-control border border-line p-2 text-sm">
                       <Badge tone={issue.severity === 'error' ? 'danger' : 'warning'}>
-                        {issue.severity}
+                        {t(`review.checkSeverity.${issue.severity === 'error' ? 'error' : 'warning'}`)}
                       </Badge>
-                      <p className="mt-1 text-ink">{issue.message}</p>
-                      <p className="text-xs text-muted">{issue.path}</p>
+                      <p dir="ltr" lang="en" className="mt-1 text-start text-ink">{issue.message}</p>
+                      <p dir="ltr" className="text-start text-xs text-muted">{issue.path}</p>
                     </li>
                   ))}
                 </ul>
@@ -192,17 +246,27 @@ export default async function StudioPieceDetailPage({
 
           <Card padding="lg" className="flex flex-col gap-2" data-testid="critic-card">
             <h2 className="text-base font-semibold text-ink">{t('review.criticTitle')}</h2>
-            {version?.criticError ? (
+            {!version ? (
+              <p className="text-sm text-muted">{t('review.notWritten')}</p>
+            ) : version.editedBy || (!critic && !version.criticError) ? (
+              <p className="text-sm text-ink">{t('review.criticNotRun')}</p>
+            ) : version.criticError ? (
               <p className="text-sm text-ink">{t('review.criticFailed')}</p>
             ) : critic && critic.length > 0 ? (
               <ul className="flex flex-col gap-2">
                 {critic.map((finding, index) => (
                   <li key={`${finding.quote}-${index}`} className="rounded-control border border-line p-2 text-sm">
                     <Badge tone={finding.severity === 'high' || finding.severity === 'critical' ? 'danger' : 'warning'}>
-                      {t(`review.severity.${finding.severity ?? 'low'}`)}
+                      {t(`review.severity.${CRITIC_SEVERITIES.find((item) => item === finding.severity) ?? 'low'}`)}
                     </Badge>
-                    <p className="mt-1 text-ink">“{finding.quote}”</p>
-                    <p className="text-sm text-muted">{finding.explanation}</p>
+                    <p className="mt-2 text-xs font-semibold text-muted">{t('review.quote')}</p>
+                    <blockquote dir="auto" className="border-s-2 border-line ps-2 text-ink">
+                      {finding.quote}
+                    </blockquote>
+                    <p dir="auto" className="mt-1 text-sm text-ink">{finding.explanation}</p>
+                    {finding.suggestion ? (
+                      <p dir="auto" className="mt-1 text-sm text-muted">{finding.suggestion}</p>
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -219,8 +283,8 @@ export default async function StudioPieceDetailPage({
               <ul className="list-disc space-y-1 ps-5 text-sm text-ink">
                 {sources.map((source) => (
                   <li key={source.id}>
-                    {source.title}
-                    {source.publisher ? ` — ${source.publisher}` : ''}
+                    <bdi>{source.title}</bdi>
+                    {source.publisher ? <> (<bdi>{source.publisher}</bdi>)</> : null}
                   </li>
                 ))}
               </ul>
@@ -233,97 +297,50 @@ export default async function StudioPieceDetailPage({
             {reports.length === 0 ? (
               <p className="text-sm text-muted">{t('review.noReports')}</p>
             ) : (
-              <ul className="flex flex-col gap-2">
-                {reports.map((report) => (
-                  <li key={report.id} className="rounded-control border border-line p-2 text-sm">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-medium text-ink">{report.reason}</span>
-                      <span className="text-xs text-muted">
-                        {formatDate(report.createdAt, pageLocale)}
-                      </span>
-                    </div>
-                    {report.details ? <p className="mt-1 text-ink">{report.details}</p> : null}
-                    {report.status === 'open' || report.status === 'reviewing' ? (
-                      <div className="mt-2">
-                        <StudioReportLookedAt pieceId={piece.id} reportId={report.id} />
-                      </div>
-                    ) : (
-                      <p className="mt-1 text-xs text-muted">{report.status}</p>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              <ReviewReports targetId={piece.id} reports={reports} />
             )}
           </Card>
         </div>
       </div>
 
+      {enContent && arContent && version && !inAcademy && piece.status !== 'checking' ? (
+        <PieceEditForm
+          key={version.version}
+          pieceId={piece.id}
+          version={version.version}
+          initial={{ en: enContent, ar: arContent }}
+        />
+      ) : null}
+
       {comparison ? (
         <Card padding="lg" className="flex flex-col gap-3" data-testid="version-compare">
           <h2 className="text-base font-semibold text-ink">
-            {t('versions.compareTitle')}: {t('versions.version', { number: compareFrom })} →{' '}
-            {t('versions.version', { number: compareTo })}
+            {t('versions.compareTitle', { from: compareFrom, to: compareTo })}
           </h2>
-          <LinkButton href={`/admin/content/${piece.id}`} variant="quiet" size="md">
-            {t('versions.compare')}
-          </LinkButton>
-          {(['en', 'ar'] as const).map((loc) => {
-            const diff = comparison[loc];
-            const changed = diff.blocks.filter((block) => block.status !== 'unchanged');
-            return (
-              <div key={loc} className="flex flex-col gap-2" dir={loc === 'ar' ? 'rtl' : 'ltr'}>
-                <h3 className="text-sm font-semibold text-ink">
-                  {loc === 'en' ? t('review.english') : t('review.arabic')}
-                </h3>
-                {changed.length === 0 ? (
-                  <p className="text-sm text-muted">{t('versions.same')}</p>
-                ) : (
-                  <ul className="flex flex-col gap-2">
-                    {changed.map((block) => (
-                      <li key={`${loc}-${block.index}`} className="rounded-control border border-line p-2 text-sm">
-                        <Badge tone={block.status === 'added' ? 'success' : block.status === 'removed' ? 'danger' : 'warning'}>
-                          {block.status === 'added'
-                            ? t('versions.added')
-                            : block.status === 'removed'
-                              ? t('versions.removed')
-                              : t('versions.changed')}
-                        </Badge>
-                        {block.changes.length > 0 ? (
-                          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                            <div>
-                              <p className="text-xs font-semibold text-muted">{t('versions.previousVersion')}</p>
-                              {block.changes.map((change) => (
-                                <p key={change.path} className="text-ink">{change.before}</p>
-                              ))}
-                            </div>
-                            <div>
-                              <p className="text-xs font-semibold text-muted">{t('versions.thisVersion')}</p>
-                              {block.changes.map((change) => (
-                                <p key={change.path} className="text-ink">{change.after}</p>
-                              ))}
-                            </div>
-                          </div>
-                        ) : (
-                          <p className="mt-1 text-muted">
-                            {block.status === 'added'
-                              ? JSON.stringify(block.current)
-                              : JSON.stringify(block.previous)}
-                          </p>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
+          <div>
+            <LinkButton href={`/admin/content/${piece.id}`} variant="quiet" size="md">
+              {t('versions.closeCompare')}
+            </LinkButton>
+          </div>
+          {(['en', 'ar'] as const).map((loc) => (
+            <section key={loc} className="flex flex-col gap-2" dir={loc === 'ar' ? 'rtl' : 'ltr'}>
+              <h3 className="text-sm font-semibold text-ink">
+                {loc === 'en' ? t('review.english') : t('review.arabic')}
+              </h3>
+              <VersionDiff
+                entries={lessonDiffEntries(
+                  diffLessonContents(comparison.from[loc], comparison.to[loc]),
+                  comparison.from[loc],
+                  comparison.to[loc],
                 )}
-              </div>
-            );
-          })}
+              />
+            </section>
+          ))}
         </Card>
       ) : null}
 
       <Card padding="lg" className="flex flex-col gap-3" data-testid="versions-card">
         <h2 className="text-base font-semibold text-ink">{t('versions.title')}</h2>
-        <p className="text-sm text-muted">{t('versions.restoreConfirm')}</p>
-        <p className="text-sm text-muted">{t('versions.editLosesExpert')}</p>
         <ul className="flex flex-col gap-2">
           {versions.map((row, index) => {
             const previous = versions[index + 1];
@@ -334,16 +351,16 @@ export default async function StudioPieceDetailPage({
                     {t('versions.version', { number: row.version })}
                   </span>
                   <span className="text-xs text-muted">
-                    {row.editedBy
-                      ? t('versions.by', {
-                          name: row.editedBy,
-                          date: formatDate(row.createdAt.toISOString(), pageLocale),
-                        })
-                      : t('versions.byDeleted', {
-                          date: formatDate(row.createdAt.toISOString(), pageLocale),
-                        })}
+                    {t('versions.by', {
+                      name:
+                        (row.editedBy ? names.get(row.editedBy) : undefined) ??
+                        (row.critic === null && row.criticError === null
+                          ? t('versions.deletedAccount')
+                          : t('versions.writtenByAi')),
+                      date: formatDate(row.createdAt.toISOString(), pageLocale),
+                    })}
                   </span>
-                  {row.note ? <span className="text-xs text-muted">{row.note}</span> : null}
+                  {row.note ? <span dir="auto" className="text-xs text-muted">{row.note}</span> : null}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {previous ? (
@@ -355,7 +372,16 @@ export default async function StudioPieceDetailPage({
                       {t('versions.compare')}
                     </LinkButton>
                   ) : null}
-                  <VersionRestoreButton kind="piece" id={piece.id} version={row.version} />
+                  {row.version !== piece.latestVersion &&
+                  !inAcademy &&
+                  piece.status !== 'checking' ? (
+                    <VersionRestoreButton
+                      kind="piece"
+                      id={piece.id}
+                      version={row.version}
+                      currentVersion={piece.latestVersion}
+                    />
+                  ) : null}
                 </div>
               </li>
             );

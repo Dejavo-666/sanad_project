@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Content",
-    "description": "Write new pieces, review them, and look after lessons and shared fixes.",
+    "description": "Write new pieces, review drafts, and look after academy lessons and shared fixes.",
     "new": "New piece",
     "tabs": {
       "review": "Waiting",
@@ -17,21 +17,27 @@
       "all": "All"
     },
     "empty": {
-      "review": "Nothing is waiting",
-      "pieces": "No pieces yet",
-      "lessons": "No lessons match",
-      "fixes": "No shared fixes match"
+      "review": "Nothing is waiting for review.",
+      "pieces": "No pieces yet.",
+      "lessons": "No lessons match these filters.",
+      "fixes": "No shared fixes match these filters."
     },
-    "reports": "{count, plural, =0 {# reports} one {# report} other {# reports}}",
-    "uses": "{count, plural, =0 {Used # times} one {Used # time} other {Used # times}}",
-    "solved": "{count, plural, =0 {Solved #} one {Solved #} other {Solved #}}",
-    "notSolved": "{count, plural, =0 {Not solved #} one {Not solved #} other {Not solved #}}",
+    "reports": "{count, plural, =0 {0 reports} one {# report} other {# reports}}",
+    "uses": "{count, plural, =0 {Used 0 times} one {Used # time} other {Used # times}}",
+    "solved": "Solved {count}",
+    "notSolved": "Not solved {count}",
     "outdated": "Check again",
     "updated": "Changed on {date}",
     "apply": "Show",
     "previous": "Previous",
     "next": "Next",
-    "page": "Page {page} of {pages}"
+    "page": "Page {page} of {pages}",
+    "pages": "Pages of the list",
+    "notFinished": "Writing did not finish",
+    "emptyHelp": {
+      "review": "Finished drafts, reported content and content to check again appear here.",
+      "filters": "Choose other filters to see more."
+    }
   },
   "kinds": {
     "lesson": "Lesson",
@@ -59,34 +65,41 @@
     "level": "Level",
     "module": "Module (for a lesson)",
     "replaceLesson": "Improve an existing lesson instead (optional)",
-    "replaceHelp": "The result opens as a draft in the lesson editor; readers keep seeing the present lesson.",
+    "replaceHelp": "The result opens as a draft in the lesson editor while readers keep seeing the current lesson.",
     "titleEn": "Title in English",
     "titleAr": "Title in Arabic",
     "titlePlaceholder": "Clean the filter of a split air conditioner",
     "firstLanguage": "Write first in",
-    "firstLanguageHelp": "It is always made in both languages; the second follows the first.",
+    "firstLanguageHelp": "Every piece is made in both languages, with the second language written from the first.",
     "objectives": "What the reader can do afterwards",
     "objectivesHelp": "2 to 6 points, one on each line.",
     "sources": "Your documents to use as sources",
-    "sourcesHelp": "Up to 5. Exact values (torque, pressure, electrical values) are used only when a source has them.",
-    "add": "Add to the list",
-    "batch": "{count, plural, =0 {# of 10 in the list} one {# of 10 in the list} other {# of 10 in the list}}",
+    "sourcesHelp": "Choose up to 5 ready documents. Exact values such as torque, pressure or electrical ratings are included only when a chosen source states them.",
+    "add": "Add to list",
+    "batch": "{count, plural, =0 {0 of 10 in the list} one {# of 10 in the list} other {# of 10 in the list}}",
     "remove": "Remove",
     "costTitle": "Expected cost",
-    "costAverage": "About {cost} for this list, from the average of earlier pieces.",
-    "costRough": "About {cost} for this list. This is a rough estimate, because there are few earlier pieces.",
+    "costAverage": "About {cost} for this list, based on the average of earlier pieces.",
+    "costRough": "About {cost} for this list. This is a rough estimate because there are few earlier pieces.",
     "budgetLeft": "{amount} of today's AI budget is left.",
-    "budgetOver": "This may cost more than is left today. Pieces that do not fit wait as drafts until tomorrow.",
+    "budgetOver": "This list may cost more than what is left today. Pieces that do not fit stay as drafts; start them again tomorrow.",
     "start": "Start writing",
     "started": "Writing has started. You can leave this page.",
-    "objectivesRange": "Write between 2 and 6 objectives, one on each line.",
+    "description": "Choose what to write. Nothing is published until it has been checked.",
+    "objectivesIn": "What the reader can do afterwards ({language})",
+    "objectivesRange": "Write 2 to 6 points in each language, one on each line.",
+    "objectivesMatch": "Write the same number of points in English and Arabic, in the same order.",
+    "moduleRequired": "Choose the module for the new lesson, or an existing lesson to improve.",
+    "noModules": "There is no module for this field and level.",
+    "chooseModule": "Choose a module",
+    "newLesson": "No, write a new lesson",
+    "added": "Added to the list below. Add another piece or start writing.",
     "batchFull": "The list already holds 10 pieces.",
     "sourcesMax": "Choose up to 5 documents.",
-    "required": "Fill in the kind, field, level and both titles.",
-    "noDocuments": "You have no ready documents of your own to use as sources.",
-    "addToList": "Add another piece",
-    "submit": "Start batch",
-    "startOver": "Start again"
+    "required": "Fill in the field and both titles.",
+    "noDocuments": "You have no ready documents to use as sources.",
+    "costFailed": "The expected cost could not be worked out. You can still start.",
+    "startOver": "Write more pieces"
   },
   "review": {
     "preview": "As readers see it",
@@ -94,26 +107,26 @@
     "arabic": "Arabic",
     "checksTitle": "Automatic checks",
     "checksClean": "The automatic checks found no problem. They do not prove that the text is right.",
-    "checksIssues": "{count, plural, =0 {# points to look at} one {# point to look at} other {# points to look at}}",
+    "checksIssues": "{count, plural, =0 {0 points to look at} one {# point to look at} other {# points to look at}}",
     "criticTitle": "Second reading by AI",
-    "criticClean": "The second reading found no problem. Read it yourself before you publish.",
+    "criticClean": "The second reading found no problem. Read the piece yourself before you publish.",
     "criticFailed": "The second reading could not run, so read this piece with extra care.",
     "quote": "In the text",
     "severity": {
       "low": "Small",
       "medium": "Medium",
       "high": "Serious",
-      "critical": "Serious danger"
+      "critical": "Dangerous"
     },
     "sourcesTitle": "Sources",
-    "noSources": "Written without a document as a source.",
+    "noSources": "Written without a document as a source",
     "reportsTitle": "Reports from readers",
     "risk": "Risk",
-    "raiseRisk": "Raise the risk",
+    "raiseRisk": "Raise risk",
     "publish": "Publish",
-    "publishHelp": "It is published with the label {label}.",
+    "publishHelp": "This piece will be published with the label \"{label}\".",
     "approveTitle": "Approve as an expert",
-    "approveHelp": "Tick all five only if you checked them yourself.",
+    "approveHelp": "Tick all five points only after you have checked each one yourself.",
     "checklist": {
       "correct": "The content is correct",
       "complete": "No step or tool is missing",
@@ -127,7 +140,7 @@
     "reasonPlaceholder": "The step about the capacitor must say to wait five minutes after unplugging.",
     "hide": "Hide",
     "show": "Show again",
-    "hideConfirm": "Hide it? Readers can no longer open it.",
+    "hideConfirm": "Hide this piece? Readers will no longer be able to open it.",
     "retry": "Write again",
     "failed": "Writing did not finish. Nothing was published.",
     "changedByOther": "Somebody else has already changed this. Reload to see the newest version.",
@@ -136,14 +149,29 @@
       "approved": "Approved",
       "returned": "Sent back",
       "hidden": "Hidden",
-      "saved": "New version saved; it waits for review"
+      "saved": "New version saved; it is waiting for review.",
+      "waiting": "It is waiting for review again.",
+      "riskRaised": "Risk raised."
     },
-    "noReports": "No reader reports.",
-    "reportReason": "Reason",
-    "reportDate": "Date",
+    "noReports": "No reports from readers.",
     "backToList": "Back to content",
     "returnedReason": "Sent back because",
-    "saveNote": "What changed (optional)"
+    "notWritten": "Not written yet.",
+    "criticNotRun": "This version was saved by a person. The second reading by AI only runs when AI writes the text.",
+    "checkSeverity": {
+      "error": "Must be fixed",
+      "warning": "Please check"
+    },
+    "quizTitle": "Quiz questions and answers",
+    "rightAnswer": "Right answer",
+    "replacesNote": "This text improves an existing lesson. When you publish it, it opens as a draft in the lesson editor; readers see it only after it is published there.",
+    "retryConfirm": "Write this piece again? The new text becomes a new version; this one is kept.",
+    "failedReason": {
+      "budget_reached": "Today's AI budget is used up. Start it again tomorrow.",
+      "ai_unavailable": "The AI is not set up. Start it again when it is.",
+      "ai_failed": "The AI did not answer as expected. Start it again.",
+      "other": "Start it again. If this keeps happening, look in the server log."
+    }
   },
   "versions": {
     "title": "Versions",
@@ -155,32 +183,33 @@
     "added": "Added",
     "removed": "Removed",
     "same": "No difference",
-    "restore": "Use this version again",
-    "restoreConfirm": "It becomes a new version and has to be reviewed again.",
+    "restore": "Use this version",
+    "restoreConfirm": "Use this version again? It will be saved as a new version and will need to be reviewed again.",
     "note": "What changed (optional)",
     "edit": "Edit",
-    "editLosesExpert": "After you save, the piece loses its expert review and waits for a new one. Readers keep seeing the published version until then.",
-    "compareTitle": "Changes",
-    "previousVersion": "Previous version",
-    "thisVersion": "This version",
-    "noChanges": "No changed blocks."
+    "editLosesExpert": "After you save, this piece loses its expert review and waits for a new one. Readers keep seeing the published version until then.",
+    "compareTitle": "Changes from version {from} to version {to}",
+    "closeCompare": "Close comparison",
+    "previousVersion": "Before",
+    "thisVersion": "After",
+    "none": "No earlier versions.",
+    "save": "Save as a new version",
+    "deletedAccount": "Deleted account",
+    "writtenByAi": "Written by AI",
+    "replacedBy": "Changed by {name}, {date}"
   },
   "outdated": {
     "label": "Check again after",
-    "help": "On this date it comes back to the waiting list.",
+    "help": "On this date the piece returns to the waiting list for a fresh look.",
     "stillCorrect": "Still correct",
-    "marked": "Checked. It comes back on {date}."
+    "marked": "Checked. It returns to the list on {date}."
   },
   "lessons": {
     "openEditor": "Edit lesson",
     "openHistory": "Versions",
     "approve": "Approve {language}",
-    "languageEn": "English",
-    "languageAr": "Arabic",
-    "markStillCorrect": "Mark as still correct",
-    "hide": "Hide",
-    "show": "Show again",
-    "outdated": "Outdated"
+    "openLesson": "Open lesson",
+    "hideConfirm": "Hide this lesson? Readers will no longer be able to open it."
   },
   "fixes": {
     "overview": "Overview",
@@ -189,22 +218,52 @@
     "troubleshooting": "If something goes wrong",
     "finalCheck": "Final check",
     "toQueue": "Send for review",
-    "checkFailed": "This change was not saved because the checks found a problem.",
+    "checkFailed": "This change was not saved because the automatic checks found a problem.",
+    "decide": "Decide about this fix",
+    "actionsHelp": "Approved fixes are offered to people with the same fault. Hidden fixes and fixes waiting for review are not.",
     "edit": "Edit text",
+    "editHelp": "Only the text can be changed here. After you save, the fix loses its expert review.",
     "save": "Save change",
-    "reportCount": "{count, plural, =0 {# reports} one {# report} other {# reports}}"
+    "saved": "Change saved.",
+    "linesHelp": "One on each line.",
+    "stepTitle": "Title of the step",
+    "problem": {
+      "sign": "Sign of a problem",
+      "cause": "Cause",
+      "action": "What to do"
+    },
+    "problems": {
+      "not_editable": "Tools, risk, sources and values with a source cannot be changed here.",
+      "privacy": "Remove phone numbers, email addresses and links.",
+      "claims": "Do not add new exact values. Say where to find the value instead.",
+      "safety": "The new text describes work that is more dangerous than the risk level of this fix.",
+      "raw_code": "Remove the code in curly brackets."
+    }
   },
   "reports": {
     "looked": "Looked at",
     "openCase": "Decide in moderation",
-    "noName": "Names of people who report are never shown."
+    "noName": "Names of people who send reports are never shown.",
+    "closed": "Already looked at"
   },
   "library": {
     "eyebrow": "Guide",
     "sectionTitle": "Guides for this field",
     "showAll": "Show all",
     "sources": "Sources",
-    "sourcesNote": "The documents themselves are not part of the page.",
-    "updated": "Last changed on {date}"
+    "sourcesNote": "Only the titles and publishers are listed here; the documents themselves are not part of this page.",
+    "updated": "Last changed on {date}",
+    "empty": "No guides for this field yet.",
+    "emptyHelp": "Look at the lessons of the field, or ask the expert."
+  },
+  "errors": {
+    "network": "This could not be saved. Check your connection and try again.",
+    "open_case": "This is decided in moderation, where a case is open.",
+    "lesson_in_editor": "This is now an academy lesson. Change it in the lesson editor and hide it on the Lessons tab.",
+    "lesson_draft_exists": "Somebody has an unfinished draft of this lesson. Publish it in the lesson editor first.",
+    "cannot_lower_risk": "The risk can be raised but never lowered.",
+    "module_required": "This lesson has no module, so it cannot be published.",
+    "invalid_date": "Choose a day after today.",
+    "slug_taken": "A lesson with this address already exists."
   }
 }

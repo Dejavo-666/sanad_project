@@ -1,7 +1,14 @@
 import 'server-only';
+import crypto from 'node:crypto';
 import { count, desc, eq, ilike, or, sql } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
-import { communityProfiles, user, userProfiles, type UserRole } from '@/db/schema';
+import {
+  communityProfiles,
+  moderationNotices,
+  user,
+  userProfiles,
+  type UserRole,
+} from '@/db/schema';
 import { AppError } from '@/lib/errors';
 import { audit } from '@/server/audit';
 import { PLAN_IDS, type PlanId } from '@/modules/plans/types';
@@ -49,10 +56,11 @@ export async function listAdminUsers(
   options: AdminServiceOptions = {},
 ): Promise<AdminUsersPage> {
   const db = options.db ?? (await getDb());
+  const now = options.now ?? new Date();
   const query = (input.query ?? '').trim().slice(0, 200);
   const pageSize = Math.max(1, Math.min(100, input.pageSize ?? 20));
   const page = Math.max(1, Math.floor(input.page ?? 1));
-  const pattern = `%${query.replace(/[%_]/g, (char) => `\\${char}`)}%`;
+  const pattern = `%${query.replace(/[\\%_]/g, (char) => `\\${char}`)}%`;
   const where = query
     ? or(ilike(user.name, pattern), ilike(user.email, pattern))
     : undefined;
@@ -87,9 +95,11 @@ export async function listAdminUsers(
       role: row.role,
       planId: row.planId,
       joinedAt: row.joinedAt.toISOString(),
-      sharingPausedUntil: row.sharingPausedUntil
-        ? row.sharingPausedUntil.toISOString()
-        : null,
+      // A pause that is over is no pause.
+      sharingPausedUntil:
+        row.sharingPausedUntil && row.sharingPausedUntil.getTime() > now.getTime()
+          ? row.sharingPausedUntil.toISOString()
+          : null,
       projectCount: Number(row.projectCount ?? 0),
       conversationCount: Number(row.conversationCount ?? 0),
     })),
@@ -234,6 +244,17 @@ export async function pauseSharingByAdmin(
       .where(eq(communityProfiles.userId, targetUserId))
       .limit(1);
     const until = await pauseUserSharing(txDb, actorId, targetUserId, days, { now });
+    // The person is told why, in the same place as a reviewer's decision.
+    await txDb.insert(moderationNotices).values({
+      id: crypto.randomUUID(),
+      userId: targetUserId,
+      kind: 'suspension',
+      reason: trimmed,
+      until,
+      target: null,
+      createdAt: now,
+      seenAt: null,
+    });
     await audit(
       {
         actorId,

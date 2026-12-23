@@ -27,7 +27,7 @@ export default async function AdminUsagePage({ params }: AdminUsagePageProps) {
   ) => string;
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6" data-testid="admin-usage-page">
-      <PageHeader title={t('usage.period')} description={t('usage.dayNote')} />
+      <PageHeader eyebrow={t('usage.period')} title={t('usage.title')} description={t('usage.dayNote')} />
       <UsageCharts report={report} t={translate} />
     </div>
   );

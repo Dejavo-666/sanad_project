@@ -5,6 +5,7 @@ export type LimitErrorInfo = {
   limit: number;
   used: number;
   resetsAt: string | null;
+  timeZone?: string;
 };
 
 function isUsageMetric(value: unknown): value is UsageMetric {
@@ -36,7 +37,21 @@ export function limitErrorFromPayload(payload: unknown): LimitErrorInfo | null {
     typeof record.resetsAt === 'string' && record.resetsAt.length > 0
       ? record.resetsAt
       : null;
-  return { metric: record.metric, limit, used, resetsAt };
+  return {
+    metric: record.metric,
+    limit,
+    used,
+    resetsAt,
+    ...(typeof record.timeZone === 'string' ? { timeZone: record.timeZone } : {}),
+  };
+}
+
+/** The same notice from the usage list of `/api/plans`, for a limit met in a background job. */
+export function limitFromUsage(payload: unknown, metric: UsageMetric): LimitErrorInfo | null {
+  const usage = (payload as { usage?: unknown } | null)?.usage;
+  if (!Array.isArray(usage)) return null;
+  const item = usage.find((entry: { metric?: unknown } | null) => entry?.metric === metric);
+  return item ? limitErrorFromPayload({ error: { code: 'limit_reached', details: item } }) : null;
 }
 
 export async function readLimitError(

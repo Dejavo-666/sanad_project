@@ -158,7 +158,7 @@ export async function createLessonForStudio(
         source: 'admin',
         editedBy: input.actorId ?? null,
         note: input.note ?? null,
-        reviewedBy: input.actorId ?? null,
+        reviewedBy: trust === 'expert' ? (input.actorId ?? null) : null,
         createdAt: now,
         updatedAt: now,
       });

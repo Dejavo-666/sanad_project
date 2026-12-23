@@ -1,28 +1,13 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Button, Checkbox, Field, Input, Notice } from '@/components/ui';
-import {
-  LimitNotice,
-  readLimitError,
-  type LimitErrorInfo,
-} from '@/modules/plans/components/LimitNotice';
-
-type ErrorShape = { error?: { code?: string; details?: { detail?: string } } };
+import { limitErrorFromPayload, type LimitErrorInfo } from '../limit-error';
+import { postJson, type JsonResult } from './format';
+import { LimitNotice } from './LimitNotice';
 
 type JoinPreview = { organizationName: string; organizationId: string };
-
-type PreviewResponse = { preview?: JoinPreview; error?: ErrorShape['error'] };
-type JoinResponse = { organizationName?: string; error?: ErrorShape['error'] };
-
-function errorInfo(data: unknown): { code: string; detail: string } {
-  const payload = data as ErrorShape | null;
-  return {
-    code: payload?.error?.code ?? '',
-    detail: payload?.error?.details?.detail ?? '',
-  };
-}
 
 export function GroupJoinPanel({
   onReload,
@@ -33,7 +18,6 @@ export function GroupJoinPanel({
 }) {
   const t = useTranslations('plans');
   const tUi = useTranslations('ui');
-  const locale = useLocale() === 'ar' ? 'ar' : 'en';
   const [code, setCode] = useState('');
   const [preview, setPreview] = useState<JoinPreview | null>(null);
   const [agreed, setAgreed] = useState(false);
@@ -41,96 +25,60 @@ export function GroupJoinPanel({
   const [error, setError] = useState<string | null>(null);
   const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
 
-  const post = (path: string, body: unknown): Promise<Response> =>
-    fetch(path, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-locale': locale,
-      },
-      body: JSON.stringify(body),
-    });
+  const showFailure = (result: JsonResult<unknown>) => {
+    const limit = limitErrorFromPayload(result.data);
+    if (limit) setLimitError(limit);
+    else if (result.status === 429) setError(t('group.tooManyTries'));
+    else if (result.detail === 'owner_cannot_join') setError(t('group.ownerCannotJoin'));
+    else if (result.detail === 'already_in_group') setError(t('group.alreadyInGroup'));
+    else if (result.status === 400) setError(t('group.codeWrong'));
+    else setError(result.message ?? t('group.failed'));
+  };
+
+  const send = async (fn: () => Promise<void>) => {
+    setBusy(true);
+    setError(null);
+    setLimitError(null);
+    try {
+      await fn();
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const check = (event: FormEvent) => {
     event.preventDefault();
-    void (async () => {
-      setBusy(true);
-      setError(null);
-      setLimitError(null);
-      try {
-        const response = await post('/api/plans/group/join/preview', { code });
-        const limit = response.ok ? null : await readLimitError(response);
-        if (limit) {
-          setLimitError(limit);
-          return;
-        }
-        let data: PreviewResponse | null = null;
-        try {
-          data = (await response.json()) as PreviewResponse;
-        } catch {
-          data = null;
-        }
-        const info = errorInfo(data);
-        if (!response.ok || !data || !data.preview) {
-          if (info.code === 'rate_limited') setError(t('group.tooManyTries'));
-          else if (info.code === 'conflict') {
-            setError(
-              info.detail === 'owner_cannot_join'
-                ? t('group.ownerCannotJoin')
-                : t('group.alreadyInGroup'),
-            );
-          } else setError(t('group.codeWrong'));
-          return;
-        }
-        setPreview(data.preview);
-        setAgreed(false);
-      } finally {
-        setBusy(false);
+    void send(async () => {
+      const result = await postJson<{ preview?: JoinPreview }>(
+        '/api/plans/group/join/preview',
+        'POST',
+        { code },
+      );
+      if (!result.ok || !result.data?.preview) {
+        showFailure(result);
+        return;
       }
-    })();
+      setPreview(result.data.preview);
+      setAgreed(false);
+    });
   };
 
   const join = () => {
-    void (async () => {
-      setBusy(true);
-      setError(null);
-      setLimitError(null);
-      try {
-        const response = await post('/api/plans/group/join', { code, agreed });
-        const limit = response.ok ? null : await readLimitError(response);
-        if (limit) {
-          setLimitError(limit);
-          return;
-        }
-        let data: JoinResponse | null = null;
-        try {
-          data = (await response.json()) as JoinResponse;
-        } catch {
-          data = null;
-        }
-        const info = errorInfo(data);
-        if (!response.ok) {
-          if (info.code === 'rate_limited') setError(t('group.tooManyTries'));
-          else if (info.detail === 'agreement_required') {
-            setError(t('group.codeWrong'));
-          } else if (info.code === 'conflict') {
-            setError(
-              info.detail === 'owner_cannot_join'
-                ? t('group.ownerCannotJoin')
-                : t('group.alreadyInGroup'),
-            );
-          } else setError(t('group.codeWrong'));
-          return;
-        }
-        const name = data?.organizationName ?? preview?.organizationName ?? '';
-        setPreview(null);
-        setCode('');
-        onJoined(name);
-        await onReload();
-      } finally {
-        setBusy(false);
+    void send(async () => {
+      const result = await postJson<{ organizationName?: string }>(
+        '/api/plans/group/join',
+        'POST',
+        { code, agreed },
+      );
+      if (!result.ok) {
+        showFailure(result);
+        return;
       }
-    })();
+      onJoined(result.data?.organizationName ?? preview?.organizationName ?? '');
+      setPreview(null);
+      setCode('');
+      await onReload();
+    });
   };
 
   return (
@@ -138,7 +86,7 @@ export function GroupJoinPanel({
       <h3 className="text-base font-semibold text-ink">{t('group.joinTitle')}</h3>
       <p className="text-sm text-muted">{t('group.joinHelp')}</p>
       {error ? <Notice tone="danger" live>{error}</Notice> : null}
-      {limitError ? <LimitNotice {...limitError} /> : null}
+      {limitError ? <LimitNotice {...limitError} showMakeRoom={false} showStillWorks={false} /> : null}
       {preview ? (
         <div className="flex flex-col gap-3 rounded-card border border-line p-3">
           <h4 className="text-base font-semibold text-ink">

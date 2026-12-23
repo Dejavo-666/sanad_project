@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Db } from '@/db/client';
 import { studioPieces, type StudioPiece } from '@/db/schema';
@@ -21,7 +21,7 @@ export type StudioGenerationOptions = {
   db?: Db;
   ai?: Ai;
   now?: Date;
-  handle?: Pick<JobHandle, 'setProgress'>;
+  handle?: Pick<JobHandle, 'setProgress'> & { jobId?: string };
 };
 
 export type StudioJobDeps = {
@@ -72,14 +72,39 @@ export async function claimPieceForGeneration(
   db: Db,
   pieceId: string,
   now: Date,
+  jobId?: string,
 ): Promise<StudioPiece> {
+  // A server that stopped in the middle leaves the piece in `checking`; when
+  // the queue runs that same job again, it may take its own piece back.
+  const startable = jobId
+    ? or(
+        eq(studioPieces.status, 'draft'),
+        and(eq(studioPieces.status, 'checking'), eq(studioPieces.jobId, jobId)),
+      )
+    : eq(studioPieces.status, 'draft');
   const [claimed] = await db
     .update(studioPieces)
-    .set({ status: 'checking', updatedAt: now })
-    .where(and(eq(studioPieces.id, pieceId), eq(studioPieces.status, 'draft')))
+    .set({ status: 'checking', updatedAt: now, ...(jobId ? { jobId } : {}) })
+    .where(and(eq(studioPieces.id, pieceId), startable))
     .returning();
   if (!claimed) {
     throw new AppError('conflict', 409, { detail: 'piece_not_draft' });
   }
   return claimed;
+}
+
+/**
+ * A job can also fail without this module's own error handling: the server
+ * stopped twice, or its data was refused. The piece must then not stay in
+ * `checking` for ever, where nobody can start it again.
+ */
+export async function releasePieceOfFailedJob(jobId: string, db: Db): Promise<void> {
+  await db
+    .update(studioPieces)
+    .set({
+      status: 'draft',
+      brief: sql`jsonb_set(coalesce(${studioPieces.brief}, '{}'::jsonb), '{lastError}', '"internal"'::jsonb, true)`,
+      updatedAt: new Date(),
+    })
+    .where(and(eq(studioPieces.jobId, jobId), eq(studioPieces.status, 'checking')));
 }

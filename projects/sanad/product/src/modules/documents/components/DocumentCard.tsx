@@ -17,6 +17,7 @@ import {
   LimitNotice,
   type LimitErrorInfo,
 } from '@/modules/plans/components/LimitNotice';
+import { limitFromUsage } from '@/modules/plans/limit-error';
 import {
   documentSourceToTrustLevel,
   MAX_DOCUMENT_PAGES,
@@ -49,47 +50,35 @@ export function DocumentCard({
 }: DocumentCardProps) {
   const t = useTranslations('documents');
   const locale = useLocale();
-  const [documentsLimitError, setDocumentsLimitError] =
-    useState<LimitErrorInfo | null>(null);
+  const [loadedLimit, setLoadedLimit] = useState<LimitErrorInfo | null>(null);
+
+  const limitMetric =
+    document.errorCode === 'document_limit_reached'
+      ? 'documents'
+      : document.errorCode === 'storage_limit_reached'
+        ? 'storage'
+        : null;
+
+  // The numbers belong to one limit; another error needs its own.
+  const limitInfo = loadedLimit?.metric === limitMetric ? loadedLimit : null;
+  const needsLimit = limitMetric !== null && limitInfo === null;
 
   useEffect(() => {
-    if (document.errorCode !== 'document_limit_reached' || documentsLimitError !== null) {
-      return;
-    }
+    if (!limitMetric || !needsLimit) return;
     let active = true;
     void fetch('/api/plans', { headers: { 'x-locale': locale } })
       .then((response) => (response.ok ? response.json() : null))
-      .then(
-        (
-          payload:
-            | {
-                usage?: Array<{
-                  metric: string;
-                  limit: number;
-                  used: number;
-                  resetsAt: string | null;
-                }>;
-              }
-            | null,
-        ) => {
-          const item = payload?.usage?.find((entry) => entry.metric === 'documents');
-          if (active && item) {
-            setDocumentsLimitError({
-              metric: 'documents',
-              limit: item.limit,
-              used: item.used,
-              resetsAt: item.resetsAt ?? null,
-            });
-          }
-        },
-      )
+      .then((payload: unknown) => {
+        const info = limitFromUsage(payload, limitMetric);
+        if (active && info) setLoadedLimit(info);
+      })
       .catch((error: unknown) => {
-        console.warn('[documents] max documents request failed', error);
+        console.warn('[documents] plan limits request failed', error);
       });
     return () => {
       active = false;
     };
-  }, [document.errorCode, locale, documentsLimitError]);
+  }, [limitMetric, locale, needsLimit]);
   const [busySuggestion, setBusySuggestion] = useState(false);
   const [unlinking, setUnlinking] = useState(false);
 
@@ -229,10 +218,8 @@ export function DocumentCard({
       </div>
 
       {document.status === 'failed' && document.errorCode ? (
-        document.errorCode === 'document_limit_reached' ? (
-          documentsLimitError ? (
-            <LimitNotice {...documentsLimitError} />
-          ) : null
+        limitInfo ? (
+          <LimitNotice {...limitInfo} />
         ) : (
           <Notice tone="danger">
             {document.errorCode === 'too_many_pages'

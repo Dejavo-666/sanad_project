@@ -4,10 +4,8 @@ import { useState, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button, Card, Field, Input, Notice } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
-import { formatDate, postJson } from '@/modules/plans/components/format';
+import { formatDate, postJson, type JsonResult } from '@/modules/plans/components/format';
 import type { AdminDomainView } from '../ui-types';
-
-type ErrorShape = { error?: { details?: { detail?: string } } };
 
 export function AdminDomainsClient({ initial }: { initial: AdminDomainView[] }) {
   const locale = (useLocale() === 'ar' ? 'ar' : 'en') as LocaleCode;
@@ -19,16 +17,15 @@ export function AdminDomainsClient({ initial }: { initial: AdminDomainView[] }) 
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [added, setAdded] = useState<string | null>(null);
+  const [added, setAdded] = useState<number | null>(null);
   const [confirmRemove, setConfirmRemove] = useState<string | null>(null);
 
-  const errorMessage = (data: unknown): string => {
-    const detail = (data as ErrorShape | null)?.error?.details?.detail;
+  const errorMessage = ({ detail, message }: JsonResult<unknown>): string => {
     if (detail === 'domain_invalid') return t('domains.invalid');
     if (detail === 'domain_too_broad') return t('domains.tooBroad');
     if (detail === 'domain_exists') return t('domains.exists');
     if (detail === 'note_required') return t('domains.noteRequired');
-    return t('domains.invalid');
+    return message ?? t('domains.error');
   };
 
   const add = async (event: FormEvent) => {
@@ -37,16 +34,16 @@ export function AdminDomainsClient({ initial }: { initial: AdminDomainView[] }) 
     setError(null);
     setAdded(null);
     try {
-      const result = await postJson<{ domain?: string }>('/api/admin/domains', 'POST', {
+      const result = await postJson<{ domain?: string; refreshedDocuments?: number }>('/api/admin/domains', 'POST', {
         domain,
         manufacturer,
         note,
       });
       if (!result.ok || !result.data?.domain) {
-        setError(errorMessage(result.data));
+        setError(errorMessage(result));
         return;
       }
-      setAdded(result.data.domain);
+      setAdded(result.data.refreshedDocuments ?? 0);
       const refreshed = await postJson<{ domains: AdminDomainView[] }>('/api/admin/domains', 'GET');
       if (refreshed.ok && refreshed.data) setDomains(refreshed.data.domains);
       setDomain('');
@@ -63,7 +60,7 @@ export function AdminDomainsClient({ initial }: { initial: AdminDomainView[] }) 
     try {
       const result = await postJson(`/api/admin/domains/${encodeURIComponent(value)}`, 'DELETE');
       if (!result.ok) {
-        setError(errorMessage(result.data));
+        setError(errorMessage(result));
         return;
       }
       setDomains((current) => current.filter((item) => item.domain !== value));
@@ -77,7 +74,11 @@ export function AdminDomainsClient({ initial }: { initial: AdminDomainView[] }) 
     <div className="flex flex-col gap-6" data-testid="admin-domains-page">
       <p className="text-sm text-muted">{t('domains.help')}</p>
       {error ? <Notice tone="danger" live>{error}</Notice> : null}
-      {added ? <Notice tone="success" live>{t('domains.added')}</Notice> : null}
+      {added !== null ? (
+        <Notice tone="success" live title={t('domains.added')}>
+          {t('domains.addedDocuments', { count: added })}
+        </Notice>
+      ) : null}
       <Card padding="lg">
         <form onSubmit={add} className="flex flex-col gap-4">
           <Field label={t('domains.domain')}>
@@ -109,7 +110,7 @@ export function AdminDomainsClient({ initial }: { initial: AdminDomainView[] }) 
       <Card padding="lg" className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold text-ink">{t('domains.listTitle')}</h2>
         {domains.length === 0 ? (
-          <p className="text-sm text-muted">{t('sources.empty')}</p>
+          <p className="text-sm text-muted">{t('domains.empty')}</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {domains.map((item) => (

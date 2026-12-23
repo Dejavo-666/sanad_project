@@ -47,6 +47,9 @@ export async function listStudioPieces(
   if (filters.kind) conditions.push(eq(studioPieces.kind, filters.kind));
   if (filters.categorySlug) conditions.push(eq(studioPieces.categorySlug, filters.categorySlug));
   if (filters.status) conditions.push(eq(studioPieces.status, filters.status));
+  // What needs a person: a finished text, a text readers reported, a text past
+  // its date, and a piece that could not be written.
+  const openReport = sql`exists (select 1 from reports r where r.target_type = 'piece' and r.target_id = ${studioPieces.id} and r.status in ('open', 'reviewing'))`;
   if (filters.includeOutdated) {
     conditions.push(
       or(
@@ -55,6 +58,12 @@ export async function listStudioPieces(
           eq(studioPieces.status, 'published'),
           isNotNull(studioPieces.outdatedAfter),
           lte(studioPieces.outdatedAfter, sql`current_date`),
+        ),
+        eq(studioPieces.hiddenByReports, true),
+        openReport,
+        and(
+          eq(studioPieces.status, 'draft'),
+          sql`${studioPieces.brief} ->> 'lastError' is not null`,
         ),
       )!,
     );
@@ -68,9 +77,7 @@ export async function listStudioPieces(
     );
   }
   if (filters.reportedOnly) {
-    conditions.push(
-      sql`exists (select 1 from reports r where r.target_type = 'piece' and r.target_id = ${studioPieces.id} and r.status in ('open', 'reviewing'))`,
-    );
+    conditions.push(openReport);
   }
   const where = conditions.length > 0 ? and(...conditions) : undefined;
   const [totalRow] = await db

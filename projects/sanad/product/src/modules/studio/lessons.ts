@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, desc, eq, inArray, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, or, sql, type SQL } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import {
   courses,
@@ -36,6 +36,8 @@ export type AdminLessonRow = {
   updatedAt: string;
   reportCount: number;
   holdCaseId: string | null;
+  /** The hold was set here, so it can be ended here. */
+  heldByAdmin: boolean;
   reports: Array<{
     id: string;
     reason: string;
@@ -45,6 +47,13 @@ export type AdminLessonRow = {
   }>;
   contents: AdminLessonContent[];
 };
+
+/** The version readers see: the newest published one in each language. */
+const PUBLISHED_NOW = sql`lc.status = 'published' and lc.version = (select max(newest.version) from lesson_contents newest where newest.lesson_id = lc.lesson_id and newest.locale = lc.locale and newest.status = 'published')`;
+
+const HAS_OPEN_REPORT = sql`exists (select 1 from reports r where r.target_type = 'lesson' and r.target_id = ${lessons.id} and r.status in ('open', 'reviewing'))`;
+
+const IS_OUTDATED = sql`exists (select 1 from lesson_contents lc where lc.lesson_id = ${lessons.id} and ${PUBLISHED_NOW} and coalesce(lc.outdated_after, (lc.created_at + interval '12 months')::date) <= current_date)`;
 
 async function loadLessonContentRows(
   db: Db,
@@ -65,7 +74,12 @@ async function loadLessonContentRows(
       isOutdated: sql<boolean>`coalesce(${lessonContents.outdatedAfter}, (${lessonContents.createdAt} + interval '12 months')::date) <= current_date`,
     })
     .from(lessonContents)
-    .where(inArray(lessonContents.lessonId, [...lessonIds]))
+    .where(
+      and(
+        inArray(lessonContents.lessonId, [...lessonIds]),
+        eq(lessonContents.status, 'published'),
+      ),
+    )
     .orderBy(desc(lessonContents.version));
   for (const row of rows) {
     const list = map.get(row.lessonId) ?? [];
@@ -93,6 +107,8 @@ export async function listAdminLessons(
     categorySlug?: string;
     reportedOnly?: boolean;
     outdatedOnly?: boolean;
+    /** Reported or outdated: what the waiting list shows. */
+    waitingOnly?: boolean;
   } = {},
   optionsInput?: AdminLessonOptions | Db | null,
 ): Promise<{ items: AdminLessonRow[]; total: number; page: number; pageSize: number }> {
@@ -100,17 +116,16 @@ export async function listAdminLessons(
   const db = options.db ?? (await getDb());
   const pageSize = Math.max(1, Math.min(50, input.pageSize ?? 20));
   const page = Math.max(1, input.page ?? 1);
-  const conditions = [];
+  const conditions: SQL[] = [];
   if (input.categorySlug) conditions.push(eq(courses.categorySlug, input.categorySlug));
   if (input.reportedOnly) {
-    conditions.push(
-      sql`exists (select 1 from reports r where r.target_type = 'lesson' and r.target_id = ${lessons.id} and r.status in ('open', 'reviewing'))`,
-    );
+    conditions.push(HAS_OPEN_REPORT);
   }
   if (input.outdatedOnly) {
-    conditions.push(
-      sql`exists (select 1 from lesson_contents lc where lc.lesson_id = ${lessons.id} and coalesce(lc.outdated_after, (lc.created_at + interval '12 months')::date) <= current_date)`,
-    );
+    conditions.push(IS_OUTDATED);
+  }
+  if (input.waitingOnly) {
+    conditions.push(or(HAS_OPEN_REPORT, IS_OUTDATED)!);
   }
   const where = conditions.length > 0 ? and(...conditions) : undefined;
   const [totalRow] = await db
@@ -159,7 +174,11 @@ export async function listAdminLessons(
       : Promise.resolve([]),
     ids.length > 0
       ? db
-          .select({ id: moderationCases.id, targetId: moderationCases.targetId })
+          .select({
+            id: moderationCases.id,
+            targetId: moderationCases.targetId,
+            code: sql<string | null>`${moderationCases.reason} ->> 'code'`,
+          })
           .from(moderationCases)
           .where(
             and(
@@ -196,7 +215,7 @@ export async function listAdminLessons(
     });
     reportsByTarget.set(row.targetId, entry);
   }
-  const holdMap = new Map(holdRows.map((row) => [row.targetId, row.id]));
+  const holdMap = new Map(holdRows.map((row) => [row.targetId, row]));
   return {
     items: rows.map((row) => ({
       id: row.id,
@@ -206,7 +225,8 @@ export async function listAdminLessons(
       level: row.level,
       updatedAt: row.updatedAt.toISOString(),
       reportCount: reportsByTarget.get(row.id)?.reporters.size ?? 0,
-      holdCaseId: holdMap.get(row.id) ?? null,
+      holdCaseId: holdMap.get(row.id)?.id ?? null,
+      heldByAdmin: holdMap.get(row.id)?.code === 'admin_hold',
       reports: reportsByTarget.get(row.id)?.rows ?? [],
       contents: contentsMap.get(row.id) ?? [],
     })),

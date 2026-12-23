@@ -1,10 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Button, Card, Checkbox, Field, Notice, Select, Textarea } from '@/components/ui';
-import { postJson } from '@/modules/plans/components/format';
+import { formatDate } from '@/modules/plans/components/format';
+import { StillCorrect } from './StillCorrect';
+import { useStudioAction } from './useStudioAction';
 
 type ReviewPiece = {
   id: string;
@@ -13,7 +14,6 @@ type ReviewPiece = {
   riskLevel: string;
   returnReason: string | null;
   publishedVersion: number | null;
-  outdatedAfter?: string | null;
 };
 
 const RISK_KEYS = ['low', 'caution', 'high', 'professional_only'] as const;
@@ -28,34 +28,31 @@ export function StudioReviewActions({
 }) {
   const t = useTranslations('studio');
   const tUi = useTranslations('ui');
-  const router = useRouter();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const locale = useLocale() === 'ar' ? 'ar' : 'en';
+  const { busy, error, run: send } = useStudioAction();
   const [done, setDone] = useState<string | null>(null);
   const [reason, setReason] = useState('');
-  const [risk, setRisk] = useState(piece.riskLevel);
+  const [risk, setRisk] = useState<string | null>(null);
   const [checks, setChecks] = useState<Record<string, boolean>>({});
   const versionNumber = version ?? piece.latestVersion;
+  const chosenRisk = risk ?? piece.riskLevel;
+  const written = versionNumber >= 1;
+  const showsAgainAs =
+    piece.publishedVersion !== null && piece.publishedVersion === piece.latestVersion
+      ? t('review.done.published')
+      : t('review.done.waiting');
 
-  const run = async (
-    body: Record<string, unknown>,
-    doneKey: string,
-  ) => {
-    setBusy(true);
-    setError(null);
+  const run = async (body: Record<string, unknown>, doneText: string) => {
     setDone(null);
-    try {
-      const result = await postJson(`/api/admin/content/${piece.id}`, 'POST', body);
-      if (!result.ok) {
-        setError(t('review.changedByOther'));
-        return;
-      }
-      setDone(doneKey);
-      setReason('');
-      router.refresh();
-    } finally {
-      setBusy(false);
-    }
+    const result = await send(`/api/admin/content/${piece.id}`, {
+      ...body,
+      ...(written ? { version: versionNumber } : {}),
+    });
+    if (!result.ok) return;
+    setDone(doneText);
+    setReason('');
+    setRisk(null);
+    setChecks({});
   };
 
   const allChecked = CHECKLIST_KEYS.every((key) => checks[key] === true);
@@ -66,10 +63,10 @@ export function StudioReviewActions({
   return (
     <Card padding="lg" className="flex flex-col gap-4" data-testid="studio-review-actions">
       {error ? <Notice tone="danger" live>{error}</Notice> : null}
-      {done ? <Notice tone="success" live>{t(`review.done.${done}`)}</Notice> : null}
+      {done ? <Notice tone="success" live>{done}</Notice> : null}
       {piece.returnReason ? (
         <Notice tone="info" title={t('review.returnedReason')}>
-          {piece.returnReason}
+          <span dir="auto">{piece.returnReason}</span>
         </Notice>
       ) : null}
 
@@ -79,7 +76,7 @@ export function StudioReviewActions({
             type="button"
             variant="primary"
             loading={busy}
-            onClick={() => void run({ action: 'publish', version: versionNumber }, 'published')}
+            onClick={() => void run({ action: 'publish' }, t('review.done.published'))}
           >
             {t('review.publish')}
           </Button>
@@ -89,77 +86,85 @@ export function StudioReviewActions({
             type="button"
             variant="primary"
             loading={busy}
-            onClick={() => void run({ action: 'show', version: versionNumber }, 'published')}
+            onClick={() => void run({ action: 'show' }, showsAgainAs)}
           >
             {t('review.show')}
           </Button>
-        ) : (
+        ) : ['review', 'published', 'returned'].includes(piece.status) ? (
           <Button
             type="button"
             variant="danger"
             loading={busy}
             onClick={() => {
               if (window.confirm(t('review.hideConfirm'))) {
-                void run({ action: 'hide', version: versionNumber }, 'hidden');
+                void run({ action: 'hide' }, t('review.done.hidden'));
               }
             }}
           >
             {t('review.hide')}
           </Button>
-        )}
+        ) : null}
         {piece.publishedVersion !== null ? (
-          <Button
-            type="button"
-            variant="secondary"
-            loading={busy}
-            onClick={() =>
+          <StillCorrect
+            busy={busy}
+            onConfirm={(outdatedAfter) =>
               void run(
-                { action: 'still_correct', version: versionNumber },
-                'saved',
+                { action: 'still_correct', outdatedAfter },
+                t('outdated.marked', { date: formatDate(outdatedAfter, locale) }),
               )
             }
-          >
-            {t('outdated.stillCorrect')}
-          </Button>
+          />
         ) : null}
         {canRetry ? (
           <Button
             type="button"
             variant="secondary"
             loading={busy}
-            onClick={() => void run({ action: 'retry' }, 'saved')}
+            onClick={() => {
+              if (written && !window.confirm(t('review.retryConfirm'))) return;
+              void run({ action: 'retry' }, t('form.started'));
+            }}
           >
             {t('review.retry')}
           </Button>
         ) : null}
       </div>
-      <p className="text-sm text-muted">
-        {t('review.publishHelp', { label: t(`trust.general_ai`) })}
-      </p>
+      {canReview ? (
+        <p className="text-sm text-muted">
+          {t('review.publishHelp', { label: t('trust.general_ai') })}
+        </p>
+      ) : null}
 
-      <div className="flex flex-wrap items-end gap-2">
-        <Field label={t('review.risk')}>
-          <Select
-            value={risk}
-            onChange={(event) => setRisk(event.target.value)}
-            options={RISK_KEYS.map((key, index) => ({
-              value: key,
-              label: tUi(`risk.${key}`),
-              disabled: index < currentRank,
-            }))}
-          />
-        </Field>
-        <Button
-          type="button"
-          variant="secondary"
-          size="md"
-          loading={busy}
-          disabled={RISK_KEYS.indexOf(risk as (typeof RISK_KEYS)[number]) <= currentRank}
-          onClick={() => void run({ action: 'raise_risk', riskLevel: risk }, 'saved')}
-        >
-          {t('review.raiseRisk')}
-        </Button>
-      </div>
+      {written ? (
+        <div className="flex flex-wrap items-end gap-2">
+          <Field label={t('review.risk')}>
+            <Select
+              value={chosenRisk}
+              onChange={(event) => setRisk(event.target.value)}
+              options={RISK_KEYS.map((key, index) => ({
+                value: key,
+                label: tUi(`risk.${key}`),
+                disabled: index < currentRank,
+              }))}
+            />
+          </Field>
+          <Button
+            type="button"
+            variant="secondary"
+            size="md"
+            loading={busy}
+            disabled={RISK_KEYS.indexOf(chosenRisk as (typeof RISK_KEYS)[number]) <= currentRank}
+            onClick={() => 
+              void run(
+                { action: 'raise_risk', riskLevel: chosenRisk },
+                t('review.done.riskRaised'),
+              )
+            }
+          >
+            {t('review.raiseRisk')}
+          </Button>
+        </div>
+      ) : null}
 
       {canReview ? (
         <div className="flex flex-col gap-3 border-t border-line pt-4">
@@ -186,10 +191,9 @@ export function StudioReviewActions({
                 void run(
                   {
                     action: 'approve',
-                    version: versionNumber,
                     checklist: Object.fromEntries(CHECKLIST_KEYS.map((key) => [key, true])),
                   },
-                  'approved',
+                  t('review.done.approved'),
                 )
               }
             >
@@ -218,8 +222,8 @@ export function StudioReviewActions({
               disabled={reason.trim().length < 10}
               onClick={() =>
                 void run(
-                  { action: 'send_back', version: versionNumber, reason: reason.trim() },
-                  'returned',
+                  { action: 'send_back', reason: reason.trim() },
+                  t('review.done.returned'),
                 )
               }
             >

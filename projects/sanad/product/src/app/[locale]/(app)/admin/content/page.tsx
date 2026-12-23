@@ -36,7 +36,7 @@ function lessonTitle(title: Record<string, unknown>, locale: 'en' | 'ar'): strin
   const value = title[locale];
   if (typeof value === 'string' && value.trim()) return value;
   const other = title[locale === 'en' ? 'ar' : 'en'];
-  return typeof other === 'string' && other.trim() ? other : '—';
+  return typeof other === 'string' && other.trim() ? other : '';
 }
 
 const TABS = ['review', 'pieces', 'lessons', 'fixes'] as const;
@@ -66,14 +66,31 @@ export default async function AdminContentPage({ params, searchParams }: Content
     getTopCategories(),
   ]);
 
+  const kindFilter = STUDIO_KINDS.find((value) => value === kind);
   const reviewPieces =
-    tab === 'review' ? await listStudioPieces({ includeOutdated: true, page: 1 }) : null;
-  const reviewLessons =
-    tab === 'review' ? await listAdminLessons({ pageSize: 50 }) : null;
+    tab === 'review'
+      ? await listStudioPieces({
+          kind: kindFilter,
+          categorySlug: category || undefined,
+          reportedOnly,
+          includeOutdated: true,
+          page,
+        })
+      : null;
+  // Lessons have their own kind: a filter on another kind leaves them out.
+  const waitingLessons =
+    tab === 'review' && (!kindFilter || kindFilter === 'lesson')
+      ? await listAdminLessons({
+          categorySlug: category || undefined,
+          reportedOnly,
+          waitingOnly: true,
+          page,
+        })
+      : null;
   const pieces =
     tab === 'pieces'
       ? await listStudioPieces({
-          kind: (STUDIO_KINDS as readonly string[]).includes(kind) ? (kind as (typeof STUDIO_KINDS)[number]) : undefined,
+          kind: kindFilter,
           categorySlug: category || undefined,
           status: (STUDIO_STATUSES as readonly string[]).includes(status)
             ? (status as (typeof STUDIO_STATUSES)[number])
@@ -100,11 +117,19 @@ export default async function AdminContentPage({ params, searchParams }: Content
         })
       : null;
 
-  const waitingLessons =
-    reviewLessons?.items.filter(
-      (lesson) =>
-        lesson.reportCount > 0 || lesson.contents.some((content) => content.isOutdated),
-    ) ?? [];
+  const shown = { review: [reviewPieces, waitingLessons], pieces: [pieces], lessons: [lessons], fixes: [fixes] }[tab];
+  const pageCount = Math.max(
+    1,
+    ...shown.map((list) => (list ? Math.ceil(list.total / list.pageSize) : 1)),
+  );
+  const pageHref = (target: number) => {
+    const search = new URLSearchParams({ tab, page: String(target) });
+    if (kind) search.set('kind', kind);
+    if (category) search.set('category', category);
+    if (status) search.set('status', status);
+    if (reportedOnly) search.set('reportedOnly', '1');
+    return `/admin/content?${search.toString()}`;
+  };
 
   const renderPieceRows = (items: NonNullable<typeof pieces>['items']) => (
     <ul className="flex flex-col gap-3" data-testid="studio-pieces-list">
@@ -126,6 +151,9 @@ export default async function AdminContentPage({ params, searchParams }: Content
                 ) : null}
                 {reportCount > 0 ? (
                   <Badge tone="warning">{t('list.reports', { count: reportCount })}</Badge>
+                ) : null}
+                {piece.status === 'draft' && (piece.brief as { lastError?: unknown }).lastError ? (
+                  <Badge tone="danger">{t('list.notFinished')}</Badge>
                 ) : null}
               </div>
             </div>
@@ -166,6 +194,7 @@ export default async function AdminContentPage({ params, searchParams }: Content
                 id: lesson.id,
                 slug: lesson.slug,
                 holdCaseId: lesson.holdCaseId,
+                heldByAdmin: lesson.heldByAdmin,
                 reports: lesson.reports,
                 contents: lesson.contents.map((content) => ({
                   id: content.id,
@@ -215,15 +244,17 @@ export default async function AdminContentPage({ params, searchParams }: Content
       <Card padding="lg">
         <form method="get" className="flex flex-wrap items-end gap-3">
           <input type="hidden" name="tab" value={tab} />
-          <label className="flex flex-col gap-1 text-sm text-ink">
-            <span className="font-medium">{t('list.filters.kind')}</span>
-            <select name="kind" defaultValue={kind} className="min-h-11 rounded-control border border-line bg-card px-3">
-              <option value="">{t('list.filters.all')}</option>
-              {STUDIO_KINDS.map((value) => (
-                <option key={value} value={value}>{t(`kinds.${value}`)}</option>
-              ))}
-            </select>
-          </label>
+          {tab === 'review' || tab === 'pieces' ? (
+            <label className="flex flex-col gap-1 text-sm text-ink">
+              <span className="font-medium">{t('list.filters.kind')}</span>
+              <select name="kind" defaultValue={kind} className="min-h-11 rounded-control border border-line bg-card px-3">
+                <option value="">{t('list.filters.all')}</option>
+                {STUDIO_KINDS.map((value) => (
+                  <option key={value} value={value}>{t(`kinds.${value}`)}</option>
+                ))}
+              </select>
+            </label>
+          ) : null}
           <label className="flex flex-col gap-1 text-sm text-ink">
             <span className="font-medium">{t('list.filters.field')}</span>
             <select name="category" defaultValue={category} className="min-h-11 rounded-control border border-line bg-card px-3">
@@ -233,15 +264,20 @@ export default async function AdminContentPage({ params, searchParams }: Content
               ))}
             </select>
           </label>
-          <label className="flex flex-col gap-1 text-sm text-ink">
-            <span className="font-medium">{t('list.filters.status')}</span>
-            <select name="status" defaultValue={status} className="min-h-11 rounded-control border border-line bg-card px-3">
-              <option value="">{t('list.filters.all')}</option>
-              {STUDIO_STATUSES.map((value) => (
-                <option key={value} value={value}>{t(`status.${value}`)}</option>
-              ))}
-            </select>
-          </label>
+          {tab === 'pieces' || tab === 'fixes' ? (
+            <label className="flex flex-col gap-1 text-sm text-ink">
+              <span className="font-medium">{t('list.filters.status')}</span>
+              <select name="status" defaultValue={status} className="min-h-11 rounded-control border border-line bg-card px-3">
+                <option value="">{t('list.filters.all')}</option>
+                {(tab === 'fixes'
+                  ? ([['active', 'published'], ['review', 'review'], ['hidden', 'hidden']] as const)
+                  : STUDIO_STATUSES.map((value) => [value, value] as const)
+                ).map(([value, label]) => (
+                  <option key={value} value={value}>{t(`status.${label}`)}</option>
+                ))}
+              </select>
+            </label>
+          ) : null}
           <label className="flex min-h-11 items-center gap-2 text-sm text-ink">
             <input type="checkbox" name="reportedOnly" value="1" defaultChecked={reportedOnly} />
             <span>{t('list.filters.reportedOnly')}</span>
@@ -255,9 +291,14 @@ export default async function AdminContentPage({ params, searchParams }: Content
       {tab === 'review' ? (
         <div className="flex flex-col gap-6">
           {reviewPieces && reviewPieces.items.length > 0 ? renderPieceRows(reviewPieces.items) : null}
-          {waitingLessons.length > 0 ? renderLessonRows(waitingLessons) : null}
-          {(!reviewPieces || reviewPieces.items.length === 0) && waitingLessons.length === 0 ? (
-            <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.review')} text={t('list.description')} />
+          {waitingLessons && waitingLessons.items.length > 0 ? (
+            <section className="flex flex-col gap-3">
+              <h2 className="text-base font-semibold text-ink">{t('list.tabs.lessons')}</h2>
+              {renderLessonRows(waitingLessons.items)}
+            </section>
+          ) : null}
+          {(reviewPieces?.items.length ?? 0) + (waitingLessons?.items.length ?? 0) === 0 ? (
+            <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.review')} text={t('list.emptyHelp.review')} />
           ) : null}
         </div>
       ) : null}
@@ -265,14 +306,14 @@ export default async function AdminContentPage({ params, searchParams }: Content
         pieces && pieces.items.length > 0 ? (
           renderPieceRows(pieces.items)
         ) : (
-          <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.pieces')} text={t('list.description')} />
+          <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.pieces')} text={t('list.emptyHelp.filters')} />
         )
       ) : null}
       {tab === 'lessons' ? (
         lessons && lessons.items.length > 0 ? (
           renderLessonRows(lessons.items)
         ) : (
-          <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.lessons')} text={t('list.description')} />
+          <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.lessons')} text={t('list.emptyHelp.filters')} />
         )
       ) : null}
       {tab === 'fixes' ? (
@@ -283,7 +324,7 @@ export default async function AdminContentPage({ params, searchParams }: Content
                 <Card padding="md" className="flex flex-col gap-2">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <Link href={`/admin/content/fix/${fix.id}`} className="text-base font-semibold text-ink underline-offset-4 hover:underline">
-                      {fix.productType} — {fix.faultKey}
+                      {fix.productType}: {fix.faultKey}
                     </Link>
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge tone={fix.status === 'active' ? 'success' : fix.status === 'review' ? 'warning' : 'danger'}>
@@ -303,8 +344,25 @@ export default async function AdminContentPage({ params, searchParams }: Content
             ))}
           </ul>
         ) : (
-          <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.fixes')} text={t('list.description')} />
+          <EmptyState icon={<FileText aria-hidden="true" className="h-6 w-6" />} title={t('list.empty.fixes')} text={t('list.emptyHelp.filters')} />
         )
+      ) : null}
+      {pageCount > 1 ? (
+        <nav className="flex flex-wrap items-center justify-between gap-3" aria-label={t('list.pages')}>
+          {page > 1 ? (
+            <LinkButton href={pageHref(page - 1)} variant="secondary" size="md">
+              {t('list.previous')}
+            </LinkButton>
+          ) : <span />}
+          <span className="text-sm text-muted">
+            {t('list.page', { page: Math.min(page, pageCount), pages: pageCount })}
+          </span>
+          {page < pageCount ? (
+            <LinkButton href={pageHref(page + 1)} variant="secondary" size="md">
+              {t('list.next')}
+            </LinkButton>
+          ) : <span />}
+        </nav>
       ) : null}
     </div>
   );

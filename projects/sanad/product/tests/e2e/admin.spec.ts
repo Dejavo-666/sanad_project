@@ -86,8 +86,12 @@ for (const locale of ['en', 'ar'] as const) {
       await form
         .getByLabel(message(locale, 'form.titleAr', 'studio'))
         .fill(TITLES.ar);
-      const objectivesEnLabel = `${message(locale, 'form.objectives', 'studio')} — ${message(locale, 'review.english', 'studio')}`;
-      const objectivesArLabel = `${message(locale, 'form.objectives', 'studio')} — ${message(locale, 'review.arabic', 'studio')}`;
+      const objectivesEnLabel = fillMessage(locale, 'form.objectivesIn', 'studio', {
+        language: message(locale, 'review.english', 'studio'),
+      });
+      const objectivesArLabel = fillMessage(locale, 'form.objectivesIn', 'studio', {
+        language: message(locale, 'review.arabic', 'studio'),
+      });
       await form
         .getByLabel(objectivesEnLabel)
         .fill(OBJECTIVES.en.join('\n'));
@@ -162,18 +166,16 @@ for (const locale of ['en', 'ar'] as const) {
         message(locale, 'status.published', 'studio'),
       );
 
+      // A published lesson has one address: its library link opens the academy lesson page.
       await learnerPage.goto(`/${locale}/library/${pieceSlug}`);
-      const piecePage = learnerPage.getByTestId('studio-piece-page');
-      await expect(piecePage).toBeVisible();
-      await expect(piecePage).toContainText(TITLES[locale]);
-      await expect(piecePage).toContainText(INTRO_TEXT[locale]);
-      await expect(piecePage).toContainText(message(locale, 'trust.general_ai', 'ui'));
-
-      await learnerPage.goto(`/${locale}/academy/lesson/${pieceSlug}`);
+      await expect(learnerPage).toHaveURL(new RegExp(`/${locale}/academy/lesson/${pieceSlug}$`));
       await expect(
         learnerPage.getByRole('heading', { level: 1, name: TITLES[locale] }),
       ).toBeVisible();
-      await expect(learnerPage.locator('body')).toContainText(INTRO_TEXT[locale]);
+      const lessonBody = learnerPage.locator('main');
+      await expect(lessonBody).toContainText(INTRO_TEXT[locale]);
+      await expect(lessonBody).toContainText(message(locale, 'trust.general_ai', 'ui'));
+      await expect(learnerPage.getByTestId('lesson-quiz')).toBeVisible();
     } finally {
       if (server) await stopSkillsServer(server);
       for (const context of contexts) await context.close();
@@ -345,7 +347,13 @@ test('Arabic limit notice, plans page and free safety features at the limit', as
     await expect(userPage.getByTestId('lesson-quiz')).toBeVisible();
 
     await userPage.goto(`/ar/projects/${projectId}`);
-    await expect(userPage.getByTestId('emergency-box').first()).toBeVisible();
+    const safetyCard = userPage.locator('#project-safety').getByTestId('safety-emergency-card');
+    await expect(safetyCard.getByTestId('emergency-box')).toBeVisible();
+    // The Stop button and its emergency numbers must open at any limit too.
+    await userPage.getByTestId('stop-button').first().click();
+    const stopDialog = userPage.getByRole('dialog');
+    await expect(stopDialog.getByTestId('emergency-box')).toBeVisible();
+    await expect(stopDialog.getByTestId('emergency-box')).toHaveAttribute('data-country', 'JO');
   } finally {
     if (server) await stopSkillsServer(server);
     for (const context of contexts) await context.close();

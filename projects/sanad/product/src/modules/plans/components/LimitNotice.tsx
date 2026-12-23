@@ -1,10 +1,11 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { Notice, Tech } from '@/components/ui';
+import { Notice } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 import type { LocaleCode } from '@/db/schema';
 import type { LimitErrorInfo } from '../limit-error';
+import { formatDate, formatMetricValue } from './format';
 
 export { readLimitError } from '../limit-error';
 export type { LimitErrorInfo } from '../limit-error';
@@ -13,50 +14,26 @@ export type LimitNoticeProps = LimitErrorInfo & {
   className?: string;
   showStillWorks?: boolean;
   showTextKept?: boolean;
+  /** False when the reader cannot make room, as in somebody else's group. */
+  showMakeRoom?: boolean;
 };
-
-function formatNumber(value: number): string {
-  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value);
-}
-
-function formatStorage(bytes: number): string {
-  if (bytes >= 1024 * 1024 * 1024) {
-    return `${formatNumber(bytes / (1024 * 1024 * 1024))} GB`;
-  }
-  return `${formatNumber(bytes / (1024 * 1024))} MB`;
-}
-
-function formatMetricValue(metric: LimitErrorInfo['metric'], value: number): string {
-  return metric === 'storage' ? formatStorage(value) : formatNumber(value);
-}
-
-function formatDate(iso: string, locale: LocaleCode): string {
-  try {
-    return new Intl.DateTimeFormat(locale === 'ar' ? 'ar' : 'en', {
-      calendar: 'gregory',
-      numberingSystem: 'latn',
-      dateStyle: 'medium',
-      timeStyle: 'short',
-    }).format(new Date(iso));
-  } catch {
-    return iso;
-  }
-}
 
 export function LimitNotice({
   metric,
   limit,
   used,
   resetsAt,
+  timeZone,
   className,
   showStillWorks = true,
   showTextKept = false,
+  showMakeRoom = true,
 }: LimitNoticeProps) {
   const t = useTranslations('plans');
   const locale = (useLocale() === 'ar' ? 'ar' : 'en') as LocaleCode;
-  const usedText = formatMetricValue(metric, used);
-  const limitText = formatMetricValue(metric, limit);
-  const formattedDate = resetsAt ? formatDate(resetsAt, locale) : null;
+  const usedText = formatMetricValue(metric, used, locale);
+  const limitText = formatMetricValue(metric, limit, locale);
+  const formattedDate = resetsAt ? formatDate(resetsAt, locale, { timeZone, time: true }) : null;
   const makeRoomKey =
     metric === 'documents'
       ? 'limit.makeRoomDocuments'
@@ -86,11 +63,9 @@ export function LimitNotice({
         }
       >
         <div className="flex flex-col gap-1.5">
-          <p>
-            <Tech>
-              {t('limit.used', { used: usedText, limit: limitText })}
-            </Tech>
-          </p>
+          {showMakeRoom ? (
+            <p>{t('limit.used', { used: usedText, limit: limitText })}</p>
+          ) : null}
           {resetsAt && formattedDate ? (
             <p>
               <time dateTime={resetsAt}>
@@ -98,7 +73,7 @@ export function LimitNotice({
               </time>
             </p>
           ) : null}
-          {makeRoomKey ? <p>{t(makeRoomKey)}</p> : null}
+          {makeRoomKey && showMakeRoom ? <p>{t(makeRoomKey)}</p> : null}
           {showTextKept ? <p>{t('limit.textKept')}</p> : null}
           {showStillWorks ? <p>{t('limit.stillWorks')}</p> : null}
         </div>

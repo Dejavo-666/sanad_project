@@ -34,6 +34,10 @@ export const POST = apiRoute(
   { auth: 'reviewer', body: studioReviewActionSchema },
   async ({ user, params, body }) => {
     const pieceId = params.id ?? '';
+    // Every action names the version the person was looking at.
+    if (body.version === undefined && body.action !== 'retry') {
+      throw new AppError('bad_request', 400, { detail: 'version_required' });
+    }
     const base = { pieceId, actorId: user.id, version: body.version };
     switch (body.action) {
       case 'publish': {
@@ -72,9 +76,6 @@ export const POST = apiRoute(
         if (!content || typeof content !== 'object' || !('en' in content) || !('ar' in content)) {
           throw new AppError('bad_request', 400, { detail: 'content_required' });
         }
-        if (body.version === undefined) {
-          throw new AppError('bad_request', 400, { detail: 'version_required' });
-        }
         const result = await saveStudioVersion(pieceId, {
           content,
           note: body.note ?? null,
@@ -84,10 +85,12 @@ export const POST = apiRoute(
         return NextResponse.json(result);
       }
       case 'restore': {
-        if (!body.version) {
+        if (body.restoreVersion === undefined) {
           throw new AppError('bad_request', 400, { detail: 'version_required' });
         }
-        const result = await restoreStudioVersion(pieceId, body.version, user.id);
+        const result = await restoreStudioVersion(pieceId, body.restoreVersion, user.id, {
+          expectedVersion: body.version,
+        });
         return NextResponse.json(result);
       }
       case 'still_correct': {
@@ -95,6 +98,7 @@ export const POST = apiRoute(
           pieceId,
           user.id,
           body.outdatedAfter,
+          { version: body.version },
         );
         return NextResponse.json({ piece });
       }

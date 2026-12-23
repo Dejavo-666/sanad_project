@@ -13,7 +13,7 @@ import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { CourseCard } from '@/modules/academy/components/CourseCard';
 import { listCourses } from '@/modules/academy/service';
-import { listPublishedPiecesForCategory } from '@/modules/studio/reader';
+import { listPublishedPiecesForCategory, publishedPieceHref } from '@/modules/studio/reader';
 import { getCategoryDetail } from '@/modules/categories/service';
 import { ExamplesPanel } from '@/modules/examples/components/ExamplesPanel';
 import {
@@ -149,7 +149,7 @@ export default async function ExploreCategoryPage({
             {guidePieces.map((piece) => (
               <li key={piece.id} className="min-w-0">
                 <Link
-                  href={`/library/${piece.slug}`}
+                  href={publishedPieceHref(piece)}
                   className="block rounded-card border border-line bg-card p-4 transition-colors hover:border-primary/60"
                 >
                   <span className="block text-base font-semibold text-ink">

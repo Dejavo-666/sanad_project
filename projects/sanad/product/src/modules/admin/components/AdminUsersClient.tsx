@@ -8,13 +8,6 @@ import { PLAN_IDS, type PlanId } from '@/modules/plans/types';
 import { formatDate, postJson } from '@/modules/plans/components/format';
 import type { AdminUsersPageView, AdminUserRowView } from '../ui-types';
 
-type ErrorShape = { error?: { code?: string; details?: { detail?: string } } };
-
-function detailOf(data: unknown): string {
-  const record = data as ErrorShape | null;
-  return record?.error?.details?.detail ?? '';
-}
-
 export function AdminUsersClient({
   initial,
   planNames = {},
@@ -37,117 +30,84 @@ export function AdminUsersClient({
   const [days, setDays] = useState<1 | 7 | 30>(7);
   const [reason, setReason] = useState('');
 
-  const search = async (event: FormEvent) => {
-    event.preventDefault();
+  const load = async (text: string, page: number) => {
     setError(null);
+    setSavedId(null);
     const result = await postJson<AdminUsersPageView>(
-      `/api/admin/users?q=${encodeURIComponent(query.trim())}&page=1`,
+      `/api/admin/users?q=${encodeURIComponent(text)}&page=${page}`,
       'GET',
     );
-    if (result.ok && result.data) {
-      setData(result.data);
-      setQuery(result.data.query);
-    } else setError(t('users.error'));
+    if (result.ok && result.data) setData(result.data);
+    else setError(result.message ?? t('users.error'));
+  };
+
+  const search = (event: FormEvent) => {
+    event.preventDefault();
+    void load(query.trim(), 1);
+  };
+
+  /** Sends one change and, when it worked, shows it in the list. */
+  const change = async <T,>(
+    row: AdminUserRowView,
+    path: 'role' | 'plan' | 'sharing',
+    body: unknown,
+    patch: (data: T | null) => Partial<AdminUserRowView>,
+  ): Promise<boolean> => {
+    setBusyId(row.id);
+    setError(null);
+    setSavedId(null);
+    try {
+      const result = await postJson<T>(`/api/admin/users/${row.id}/${path}`, 'POST', body);
+      if (!result.ok) {
+        setError(
+          result.detail === 'last_admin'
+            ? t('users.lastAdmin')
+            : result.detail === 'reason_required'
+              ? t('users.reasonRequired')
+              : (result.message ?? t('users.error')),
+        );
+        return false;
+      }
+      const changed = patch(result.data);
+      setData((current) => ({
+        ...current,
+        items: current.items.map((item) =>
+          item.id === row.id ? { ...item, ...changed } : item,
+        ),
+      }));
+      setSavedId(row.id);
+      return true;
+    } finally {
+      setBusyId(null);
+    }
   };
 
   const changeRole = async (row: AdminUserRowView, role: string) => {
-    setBusyId(row.id);
-    setError(null);
-    setSavedId(null);
-    try {
-      const result = await postJson(`/api/admin/users/${row.id}/role`, 'POST', { role });
-      if (!result.ok) {
-        setError(detailOf(result.data) === 'last_admin' ? t('users.lastAdmin') : t('users.error'));
-        return;
-      }
-      setData((current) => ({
-        ...current,
-        items: current.items.map((item) =>
-          item.id === row.id ? { ...item, role: role as AdminUserRowView['role'] } : item,
-        ),
-      }));
-      setRoleChoice((current) => ({ ...current, [row.id]: role }));
-      setSavedId(row.id);
-    } finally {
-      setBusyId(null);
-      setPendingRole(null);
-    }
+    await change(row, 'role', { role }, () => ({ role: role as AdminUserRowView['role'] }));
+    setPendingRole(null);
   };
 
-  const changePlan = async (row: AdminUserRowView, planId: string) => {
-    setBusyId(row.id);
-    setError(null);
-    setSavedId(null);
-    try {
-      const result = await postJson(`/api/admin/users/${row.id}/plan`, 'POST', { planId });
-      if (!result.ok) {
-        setError(t('users.error'));
-        return;
-      }
-      setData((current) => ({
-        ...current,
-        items: current.items.map((item) =>
-          item.id === row.id ? { ...item, planId } : item,
-        ),
-      }));
-      setPlanChoice((current) => ({ ...current, [row.id]: planId }));
-      setSavedId(row.id);
-    } finally {
-      setBusyId(null);
-    }
-  };
+  const changePlan = (row: AdminUserRowView, planId: string) =>
+    change(row, 'plan', { planId }, () => ({ planId }));
 
-  const resumeSharing = async (row: AdminUserRowView) => {
-    setBusyId(row.id);
-    setError(null);
-    try {
-      const result = await postJson(`/api/admin/users/${row.id}/sharing`, 'POST', {
-        action: 'resume',
-      });
-      if (!result.ok) {
-        setError(t('users.error'));
-        return;
-      }
-      setData((current) => ({
-        ...current,
-        items: current.items.map((item) =>
-          item.id === row.id ? { ...item, sharingPausedUntil: null } : item,
-        ),
-      }));
-      setSavedId(row.id);
-    } finally {
-      setBusyId(null);
-    }
-  };
+  const resumeSharing = (row: AdminUserRowView) =>
+    change(row, 'sharing', { action: 'resume' }, () => ({ sharingPausedUntil: null }));
 
   const pauseSharing = async (event: FormEvent, row: AdminUserRowView) => {
     event.preventDefault();
-    setBusyId(row.id);
-    setError(null);
-    try {
-      const result = await postJson<{ until?: string }>(
-        `/api/admin/users/${row.id}/sharing`,
-        'POST',
-        { action: 'pause', days, reason: reason.trim() },
-      );
-      if (!result.ok || !result.data?.until) {
-        setError(detailOf(result.data) === 'reason_required' ? t('users.reasonRequired') : t('users.error'));
-        return;
-      }
-      const until = result.data.until;
-      setData((current) => ({
-        ...current,
-        items: current.items.map((item) =>
-          item.id === row.id ? { ...item, sharingPausedUntil: until } : item,
-        ),
-      }));
+    const saved = await change<{ until?: string }>(
+      row,
+      'sharing',
+      { action: 'pause', days, reason: reason.trim() },
+      (result) => ({ sharingPausedUntil: result?.until ?? null }),
+    );
+    if (saved) {
       setSharingTarget(null);
       setReason('');
-      setSavedId(row.id);
-    } finally {
-      setBusyId(null);
     }
   };
+
+  const pages = Math.max(1, Math.ceil(data.total / data.pageSize));
 
   return (
     <div className="flex flex-col gap-4" data-testid="admin-users-page">
@@ -173,7 +133,7 @@ export function AdminUsersClient({
                 <Card padding="lg" className="flex flex-col gap-4" data-testid={`admin-user-${row.id}`}>
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="flex flex-col gap-0.5">
-                      <span className="text-base font-semibold text-ink">{row.name}</span>
+                      <bdi className="text-base font-semibold text-ink">{row.name}</bdi>
                       <span dir="ltr" className="text-sm text-muted">{row.email}</span>
                       <span className="text-sm text-muted">
                         {t('users.joined', { date: formatDate(row.joinedAt, locale) })}
@@ -208,11 +168,8 @@ export function AdminUsersClient({
                         type="button"
                         variant="secondary"
                         loading={busyId === row.id}
-                        onClick={() =>
-                          chosenRole === row.role
-                            ? undefined
-                            : setPendingRole({ row, role: chosenRole })
-                        }
+                        disabled={chosenRole === row.role}
+                        onClick={() => setPendingRole({ row, role: chosenRole })}
                       >
                         {t('users.save')}
                       </Button>
@@ -237,6 +194,7 @@ export function AdminUsersClient({
                         type="button"
                         variant="secondary"
                         loading={busyId === row.id}
+                        disabled={chosenPlan === row.planId}
                         onClick={() => changePlan(row, chosenPlan as PlanId)}
                       >
                         {t('users.save')}
@@ -282,7 +240,7 @@ export function AdminUsersClient({
                     ) : sharingTarget === row.id ? (
                       <form onSubmit={(event) => pauseSharing(event, row)} className="flex flex-col gap-3">
                         <div className="flex flex-wrap items-end gap-2">
-                          <Field label={t('users.pauseDays', { count: days })}>
+                          <Field label={t('users.pauseLength')}>
                             <Select
                               value={String(days)}
                               onChange={(event) => setDays(Number(event.target.value) as 1 | 7 | 30)}
@@ -320,6 +278,31 @@ export function AdminUsersClient({
           })}
         </ul>
       )}
+      {pages > 1 ? (
+        <nav className="flex flex-wrap items-center justify-between gap-3" aria-label={t('users.pages')}>
+          <Button
+            type="button"
+            variant="secondary"
+            size="md"
+            disabled={data.page <= 1}
+            onClick={() => void load(data.query, data.page - 1)}
+          >
+            {t('users.previous')}
+          </Button>
+          <span className="text-sm text-muted">
+            {t('users.page', { page: data.page, pages })}
+          </span>
+          <Button
+            type="button"
+            variant="secondary"
+            size="md"
+            disabled={data.page >= pages}
+            onClick={() => void load(data.query, data.page + 1)}
+          >
+            {t('users.next')}
+          </Button>
+        </nav>
+      ) : null}
     </div>
   );
 }

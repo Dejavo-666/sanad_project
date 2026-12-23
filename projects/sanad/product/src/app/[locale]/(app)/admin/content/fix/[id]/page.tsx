@@ -7,16 +7,21 @@ import { routing } from '@/i18n/routing';
 import { formatDate } from '@/modules/plans/components/format';
 import { FixActions } from '@/modules/studio/components/FixActions';
 import { FixEditForm } from '@/modules/studio/components/FixEditForm';
-import { StudioReportLookedAt } from '@/modules/studio/components/StudioReportLookedAt';
+import { ReviewReports } from '@/modules/studio/components/ReviewReports';
+import { VersionDiff } from '@/modules/studio/components/VersionDiff';
 import { VersionRestoreButton } from '@/modules/studio/components/VersionRestoreButton';
-import { getAdminFix } from '@/modules/studio/fixes-admin';
+import { editorNames } from '@/modules/studio/editor-names';
+import { diffFixContents, getAdminFix } from '@/modules/studio/fixes-admin';
 import { requirePageUser } from '@/server/auth';
 
 export const dynamic = 'force-dynamic';
 
-type FixDetailPageProps = { params: Promise<{ locale: string; id: string }> };
+type FixDetailPageProps = {
+  params: Promise<{ locale: string; id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
-export default async function FixDetailPage({ params }: FixDetailPageProps) {
+export default async function FixDetailPage({ params, searchParams }: FixDetailPageProps) {
   const { locale, id } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
@@ -30,11 +35,15 @@ export default async function FixDetailPage({ params }: FixDetailPageProps) {
   ]);
   if (!result) notFound();
   const { fix, content, versions, reports } = result;
+  const compareFrom = Number((await searchParams).compareFrom);
+  const older = versions.find((row) => row.version === compareFrom);
+  const changes = older ? diffFixContents(older.content, content).changed : null;
+  const names = await editorNames(versions.map((row) => row.editedBy));
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6" data-testid="studio-fix-detail">
       <PageHeader
         eyebrow={t('list.tabs.fixes')}
-        title={`${fix.productType} — ${fix.faultKey}`}
+        title={`${fix.productType}: ${fix.faultKey}`}
         description={t('list.updated', { date: formatDate(fix.updatedAt, pageLocale) })}
         backHref="/admin/content?tab=fixes"
         backLabel={t('review.backToList')}
@@ -57,7 +66,7 @@ export default async function FixDetailPage({ params }: FixDetailPageProps) {
       </p>
 
       <Card padding="lg" className="flex flex-col gap-3">
-        <h2 className="text-base font-semibold text-ink">{t('review.preview')}</h2>
+        <h2 className="text-base font-semibold text-ink">{t('fixes.decide')}</h2>
         {fix.openCaseId ? (
           <div>
             <LinkButton href="/moderation" variant="secondary" size="md">
@@ -75,42 +84,43 @@ export default async function FixDetailPage({ params }: FixDetailPageProps) {
         {reports.length === 0 ? (
           <p className="text-sm text-muted">{t('review.noReports')}</p>
         ) : (
-          <ul className="flex flex-col gap-2">
-            {reports.map((report) => (
-              <li key={report.id} className="rounded-control border border-line p-2 text-sm">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-medium text-ink">{report.reason}</span>
-                  <span className="text-xs text-muted">
-                    {formatDate(report.createdAt, pageLocale)}
-                  </span>
-                </div>
-                {report.details ? <p className="mt-1 text-ink">{report.details}</p> : null}
-                {!fix.openCaseId &&
-                (report.status === 'open' || report.status === 'reviewing') ? (
-                  <div className="mt-2">
-                    <StudioReportLookedAt pieceId={fix.id} reportId={report.id} />
-                  </div>
-                ) : null}
-              </li>
-            ))}
-          </ul>
+          <ReviewReports
+            targetId={fix.id}
+            reports={reports}
+            decidedElsewhere={fix.openCaseId !== null}
+          />
         )}
-        {fix.openCaseId ? (
-          <div>
-            <LinkButton href="/moderation" variant="secondary" size="md">
-              {t('reports.openCase')}
-            </LinkButton>
-          </div>
-        ) : null}
       </Card>
 
-      <FixEditForm key={fix.version} fixId={fix.id} initial={content} />
+      {fix.openCaseId ? null : (
+        <FixEditForm key={fix.version} fixId={fix.id} version={fix.version} initial={content} />
+      )}
+
+      {changes ? (
+        <Card padding="lg" className="flex flex-col gap-3" data-testid="version-compare">
+          <h2 className="text-base font-semibold text-ink">
+            {t('versions.compareTitle', { from: compareFrom, to: fix.version })}
+          </h2>
+          <div>
+            <LinkButton href={`/admin/content/fix/${fix.id}`} variant="quiet" size="md">
+              {t('versions.closeCompare')}
+            </LinkButton>
+          </div>
+          <VersionDiff
+            entries={changes.map((change) => ({
+              key: change.path,
+              status: change.before ? (change.after ? 'changed' : 'removed') : 'added',
+              before: change.before ? [change.before] : [],
+              after: change.after ? [change.after] : [],
+            }))}
+          />
+        </Card>
+      ) : null}
 
       <Card padding="lg" className="flex flex-col gap-3">
         <h2 className="text-base font-semibold text-ink">{t('versions.title')}</h2>
-        <p className="text-sm text-muted">{t('versions.restoreConfirm')}</p>
         {versions.length === 0 ? (
-          <p className="text-sm text-muted">{t('versions.same')}</p>
+          <p className="text-sm text-muted">{t('versions.none')}</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {versions.map((row) => (
@@ -120,16 +130,32 @@ export default async function FixDetailPage({ params }: FixDetailPageProps) {
                     {t('versions.version', { number: row.version })}
                   </span>
                   <span className="text-xs text-muted">
-                    {row.editedBy
-                      ? t('versions.by', {
-                          name: row.editedBy,
-                          date: formatDate(row.createdAt, pageLocale),
-                        })
-                      : t('versions.byDeleted', { date: formatDate(row.createdAt, pageLocale) })}
+                    {t('versions.replacedBy', {
+                      name:
+                        (row.editedBy ? names.get(row.editedBy) : undefined) ??
+                        t('versions.deletedAccount'),
+                      date: formatDate(row.createdAt, pageLocale),
+                    })}
                   </span>
-                  {row.note ? <span className="text-xs text-muted">{row.note}</span> : null}
+                  {row.note ? <span dir="auto" className="text-xs text-muted">{row.note}</span> : null}
                 </div>
-                <VersionRestoreButton kind="fix" id={fix.id} version={row.version} />
+                <div className="flex flex-wrap gap-2">
+                  <LinkButton
+                    href={`/admin/content/fix/${fix.id}?compareFrom=${row.version}`}
+                    variant="quiet"
+                    size="md"
+                  >
+                    {t('versions.compare')}
+                  </LinkButton>
+                  {fix.openCaseId ? null : (
+                    <VersionRestoreButton
+                      kind="fix"
+                      id={fix.id}
+                      version={row.version}
+                      currentVersion={fix.version}
+                    />
+                  )}
+                </div>
               </li>
             ))}
           </ul>

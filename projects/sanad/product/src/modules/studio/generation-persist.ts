@@ -1,12 +1,13 @@
 import 'server-only';
-import { sql } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import { studioPieces, studioVersions, type StudioPiece } from '@/db/schema';
 import { AppError, isAppError } from '@/lib/errors';
-import { createLessonForStudio, saveLessonDraft } from '@/modules/lesson-editor/service';
 import { logEvent } from '@/server/log';
-import { canPublishWithoutPerson } from './checks';
-import type { StudioBrief, StudioChecks, StudioContentPair } from './types';
+import { canPublishWithoutPerson, combineRiskLevel } from './checks';
+import { syncLessonOnPublish } from './lesson-sync';
+import { dateInOneYear, lockPiece } from './status';
+import type { StudioChecks, StudioContentPair } from './types';
 
 export function markDraftAfterFailure(
   db: Db,
@@ -31,7 +32,6 @@ export function markDraftAfterFailure(
 export async function saveVersionAndFinish(input: {
   db: Db;
   piece: StudioPiece;
-  brief: StudioBrief;
   content: StudioContentPair;
   checks: StudioChecks;
   critic: unknown;
@@ -40,18 +40,15 @@ export async function saveVersionAndFinish(input: {
   autoPublishLow: boolean;
   now: Date;
 }): Promise<{ version: number; published: boolean }> {
-  const { db, piece, brief, content, checks, critic, criticError, riskLevel, now } = input;
+  const { db, piece, content, checks, critic, criticError, now } = input;
   return db.transaction(async (tx) => {
     const txDb = tx as unknown as Db;
-    await txDb.execute(sql`SELECT id FROM studio_pieces WHERE id = ${piece.id} FOR UPDATE`);
-    const [current] = await txDb
-      .select()
-      .from(studioPieces)
-      .where(sql`${studioPieces.id} = ${piece.id}`)
-      .limit(1);
-    if (!current || current.status !== 'checking') {
+    const current = await lockPiece(txDb, piece.id);
+    if (current.status !== 'checking') {
       throw new AppError('conflict', 409, { detail: 'piece_changed' });
     }
+    // The risk may have been raised by a person while the text was written.
+    const riskLevel = combineRiskLevel(current.riskLevel, input.riskLevel);
     const [maxRow] = await txDb
       .select({ version: sql<number>`coalesce(max(${studioVersions.version}), 0)::int` })
       .from(studioVersions)
@@ -73,87 +70,52 @@ export async function saveVersionAndFinish(input: {
       .returning();
     if (!versionRow) throw new AppError('internal', 500);
 
-    const canAutoPublish =
+    let published =
       input.autoPublishLow &&
       canPublishWithoutPerson({ ...current, riskLevel }, versionRow);
-    const outdated = new Date(now);
-    outdated.setUTCFullYear(outdated.getUTCFullYear() + 1);
-    const publishedAt = canAutoPublish ? now : current.publishedAt;
-    const outdatedAfter = canAutoPublish
-      ? outdated.toISOString().slice(0, 10)
-      : current.outdatedAfter;
-    await txDb
-      .update(studioPieces)
-      .set({
-        status: canAutoPublish ? 'published' : 'review',
-        latestVersion: version,
-        hiddenByReports: false,
-        riskLevel,
-        trust: 'general_ai',
-        returnReason: null,
-        publishedVersion: canAutoPublish ? version : current.publishedVersion,
-        publishedAt,
-        outdatedAfter,
-        reviewedBy: null,
-        reviewedAt: null,
-        updatedAt: now,
-      })
-      .where(sql`${studioPieces.id} = ${piece.id}`);
-    return { version, published: canAutoPublish };
-  }).then(async (outcome) => {
-    if (
-      piece.kind === 'lesson' &&
-      brief.replaceLessonSlug &&
-      typeof brief.title.en === 'string'
-    ) {
+    if (published && current.kind === 'lesson') {
       try {
-        await saveLessonDraft(
-          brief.replaceLessonSlug,
-          {
-            title: brief.title,
-            objectives: brief.objectives.en.map((text, index) => ({
-              en: text,
-              ar: brief.objectives.ar[index] ?? text,
-            })),
+        // A savepoint: when the academy refuses the lesson, the finished text
+        // is kept and waits for a person instead.
+        await txDb.transaction((inner) =>
+          syncLessonOnPublish(inner as unknown as Db, {
+            piece: current,
             content,
-            note: 'Draft created by the content studio',
-          },
-          { db, actorId: piece.createdBy, source: 'admin' },
-        );
-      } catch (error) {
-        logEvent('warn', 'studio.replace_draft_failed', {
-          pieceId: piece.id,
-          slug: brief.replaceLessonSlug,
-          reason: isAppError(error) ? error.code : 'unknown',
-        });
-      }
-    } else if (outcome.published && piece.kind === 'lesson' && !brief.replaceLessonSlug) {
-      try {
-        await createLessonForStudio(
-          {
-            slug: piece.slug,
-            moduleSlug: brief.moduleSlug ?? undefined,
-            categorySlug: piece.categorySlug,
-            level: piece.level,
-            title: brief.title,
-            objectives: brief.objectives.en.map((text, index) => ({
-              en: text,
-              ar: brief.objectives.ar[index] ?? text,
-            })),
-            content,
-            actorId: piece.createdBy,
-            note: 'Published from the content studio',
+            actorId: current.createdBy,
             trust: 'general_ai',
-          },
-          { db },
+          }),
         );
       } catch (error) {
-        logEvent('warn', 'studio.auto_publish_lesson_sync_failed', {
+        published = false;
+        logEvent('warn', 'studio.auto_publish_lesson_failed', {
           pieceId: piece.id,
           reason: isAppError(error) ? error.code : 'unknown',
         });
       }
     }
-    return outcome;
+    await txDb
+      .update(studioPieces)
+      .set({
+        status: published ? 'published' : 'review',
+        latestVersion: version,
+        hiddenByReports: false,
+        riskLevel,
+        trust: 'general_ai',
+        returnReason: null,
+        brief: sql`${studioPieces.brief} - 'lastError'`,
+        ...(published
+          ? {
+              publishedVersion: version,
+              publishedAt: now,
+              // A lesson has its own date in the academy.
+              outdatedAfter: current.kind === 'lesson' ? null : dateInOneYear(now),
+            }
+          : {}),
+        reviewedBy: null,
+        reviewedAt: null,
+        updatedAt: now,
+      })
+      .where(eq(studioPieces.id, piece.id));
+    return { version, published };
   });
 }

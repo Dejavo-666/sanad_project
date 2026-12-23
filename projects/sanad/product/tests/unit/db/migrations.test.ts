@@ -44,6 +44,7 @@ describe('database migrations and seeding', () => {
         '0063_lesson_editor.sql',
         '0064_academy_full_reports.sql',
         '0065_lesson_pictures.sql',
+        '0066_studio_plans_links.sql',
       ]);
       expect(first.skipped).toEqual([]);
 

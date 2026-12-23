@@ -2,12 +2,12 @@
 
 import { useState, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Button, Card, Field, Input, Notice, Tech } from '@/components/ui';
+import { Button, Card, Field, Input, Notice } from '@/components/ui';
 import type { GroupPayloadView } from './ui-types';
 import { GroupJoinPanel } from './GroupJoinPanel';
-import { formatDate, postJson } from './format';
-import { type LimitErrorInfo } from '../limit-error';
-import { LimitNotice, readLimitError } from './LimitNotice';
+import { formatDate, postJson, type JsonResult } from './format';
+import { limitErrorFromPayload, type LimitErrorInfo } from '../limit-error';
+import { LimitNotice } from './LimitNotice';
 
 type GroupPanelProps = {
   group: GroupPayloadView;
@@ -33,6 +33,7 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
     setError(null);
+    setNotice(null);
     try {
       await fn();
     } finally {
@@ -40,15 +41,22 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
     }
   };
 
+  /** The server's own words where they help, else a plain "try again". */
+  const explain = (result: JsonResult<unknown>): string => {
+    if (result.detail === 'already_in_group') return t('group.alreadyInGroup');
+    if (result.detail === 'group_not_in_plan') return t('group.notInPlan');
+    if (result.detail === 'invalid_email') return t('group.emailWrong');
+    return result.message ?? t('group.failed');
+  };
+
   const createGroup = (event: FormEvent) => {
     event.preventDefault();
     void run(async () => {
       const result = await postJson('/api/plans/group', 'POST', { name });
       if (!result.ok) {
-        setError(t('group.codeWrong'));
+        setError(explain(result));
         return;
       }
-      setNotice(null);
       setLeft(false);
       await onReload();
     });
@@ -58,15 +66,18 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
     event.preventDefault();
     void run(async () => {
       const result = await postJson('/api/plans/group', 'PATCH', { name });
-      if (!result.ok) setError(t('group.codeWrong'));
-      else await onReload();
+      if (!result.ok) setError(explain(result));
+      else {
+        setNotice(t('group.renamed'));
+        await onReload();
+      }
     });
   };
 
   const deleteGroup = () => {
     void run(async () => {
       const result = await postJson('/api/plans/group', 'DELETE');
-      if (!result.ok) setError(t('group.codeWrong'));
+      if (!result.ok) setError(explain(result));
       else {
         setConfirmAction(null);
         await onReload();
@@ -78,29 +89,20 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
     event.preventDefault();
     void run(async () => {
       setLimitError(null);
-      const response = await fetch('/api/plans/group/invites', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
-      if (!response.ok) {
-        const limit = await readLimitError(response);
-        if (limit) {
-          setLimitError(limit);
-          return;
-        }
-        setError(t('group.codeWrong'));
+      const result = await postJson<{ invite?: { code: string; email: string } }>(
+        '/api/plans/group/invites',
+        'POST',
+        { email },
+      );
+      if (!result.ok) {
+        const limit = limitErrorFromPayload(result.data);
+        if (limit) setLimitError(limit);
+        else setError(explain(result));
         return;
       }
-      let data: { invite?: { code: string; email: string } } | null = null;
-      try {
-        data = (await response.json()) as { invite?: { code: string; email: string } };
-      } catch {
-        data = null;
-      }
-      const created = data?.invite;
+      const created = result.data?.invite;
       if (!created) {
-        setError(t('group.codeWrong'));
+        setError(t('group.failed'));
         return;
       }
       setCreatedCode({ code: created.code, email: created.email });
@@ -118,7 +120,7 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
   const cancelInvite = (id: string) => {
     void run(async () => {
       const result = await postJson(`/api/plans/group/invites/${id}`, 'DELETE');
-      if (!result.ok) setError(t('group.codeWrong'));
+      if (!result.ok) setError(explain(result));
       else await onReload();
     });
   };
@@ -126,7 +128,7 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
   const removeMember = (id: string) => {
     void run(async () => {
       const result = await postJson(`/api/plans/group/members/${id}`, 'DELETE');
-      if (!result.ok) setError(t('group.codeWrong'));
+      if (!result.ok) setError(explain(result));
       else {
         setConfirmAction(null);
         await onReload();
@@ -137,15 +139,17 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
   const leave = () => {
     void run(async () => {
       const result = await postJson('/api/plans/group/leave', 'POST');
-      if (!result.ok) setError(t('group.codeWrong'));
+      if (!result.ok) setError(explain(result));
       else {
         setConfirmAction(null);
         setLeft(true);
-        setNotice(null);
         await onReload();
       }
     });
   };
+
+  // The plan can change after the group was made; invitations need a group plan.
+  const planHasGroup = canCreate;
 
   if (group.role === 'owner' && group.organization) {
     return (
@@ -154,7 +158,9 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
           <h3 className="text-lg font-semibold text-ink">{t('group.title')}</h3>
           <p className="text-sm text-muted">{t('group.intro')}</p>
         </div>
+        {notice ? <Notice tone="success" live>{notice}</Notice> : null}
         {error ? <Notice tone="danger" live>{error}</Notice> : null}
+        {!planHasGroup ? <Notice tone="warning">{t('group.planEnded')}</Notice> : null}
         {limitError ? <LimitNotice {...limitError} /> : null}
         <form onSubmit={renameGroup} className="flex flex-wrap items-end gap-3">
           <Field label={t('group.name')} className="min-w-[220px] flex-1">
@@ -171,12 +177,14 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
 
         <div className="flex flex-col gap-2">
           <h4 className="text-base font-semibold text-ink">{t('group.members')}</h4>
-          <Tech>
-            {t('group.memberCount', {
-              count: group.members.length,
-              limit: group.entitlements.limits.members,
-            })}
-          </Tech>
+          {planHasGroup ? (
+            <p className="text-sm text-muted">
+              {t('group.memberCount', {
+                count: group.members.length,
+                limit: group.entitlements.limits.members,
+              })}
+            </p>
+          ) : null}
           {group.members.length === 0 ? (
             <p className="text-sm text-muted">{t('group.noMembers')}</p>
           ) : (
@@ -184,7 +192,7 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
               {group.members.map((member) => (
                 <li key={member.id} className="rounded-card border border-line p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-medium text-ink" data-testid="group-member-name">
+                    <span dir="auto" className="font-medium text-ink" data-testid="group-member-name">
                       {member.displayName}
                     </span>
                     {confirmAction === `member:${member.id}` ? (
@@ -252,13 +260,17 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
         </div>
 
         <div className="flex flex-col gap-3">
-          <h4 className="text-base font-semibold text-ink">{t('group.inviteTitle')}</h4>
-          <form onSubmit={invite} className="flex flex-wrap items-end gap-3">
-            <Field label={t('group.inviteEmail')} hint={t('group.inviteEmailHelp')} className="min-w-[240px] flex-1">
-              <Input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required dir="ltr" />
-            </Field>
-            <Button type="submit" variant="primary" loading={busy}>{t('group.invite')}</Button>
-          </form>
+          {planHasGroup ? (
+            <>
+              <h4 className="text-base font-semibold text-ink">{t('group.inviteTitle')}</h4>
+              <form onSubmit={invite} className="flex flex-wrap items-end gap-3">
+                <Field label={t('group.inviteEmail')} hint={t('group.inviteEmailHelp')} className="min-w-[240px] flex-1">
+                  <Input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required dir="ltr" />
+                </Field>
+                <Button type="submit" variant="primary" loading={busy}>{t('group.invite')}</Button>
+              </form>
+            </>
+          ) : null}
           {createdCode ? (
             <Notice tone="info" live title={t('group.codeTitle')}>
               <div className="flex flex-col gap-2">
@@ -370,6 +382,7 @@ export function GroupPanel({ group, canCreate, onReload }: GroupPanelProps) {
         onReload={onReload}
         onJoined={(groupName) => {
           setLeft(false);
+          setError(null);
           setNotice(t('group.joined', { group: groupName }));
         }}
       />

@@ -1,6 +1,6 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import {
   lessonContents,
@@ -12,6 +12,7 @@ import { AppError } from '@/lib/errors';
 import { approveLesson } from '@/modules/academy/service';
 import { audit } from '@/server/audit';
 import { resolveStudioActor } from './review-actions';
+import { nextReviewDate } from './status';
 import {
   normalizeAdminLessonOptions,
   type AdminLessonOptions,
@@ -62,13 +63,6 @@ export async function approveLessonContent(
   });
 }
 
-export function nextOutdatedDate(now: Date): string {
-  const date = new Date(
-    Date.UTC(now.getUTCFullYear() + 1, now.getUTCMonth(), now.getUTCDate()),
-  );
-  return date.toISOString().slice(0, 10);
-}
-
 export async function markLessonStillCorrect(
   actorId: string,
   lessonId: string,
@@ -79,17 +73,7 @@ export async function markLessonStillCorrect(
   const db = options.db ?? (await getDb());
   const now = options.now ?? new Date();
   const actor = await resolveStudioActor(db, actorId);
-  let nextDate = nextOutdatedDate(now);
-  if (outdatedAfter !== undefined) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(outdatedAfter)) {
-      throw new AppError('bad_request', 400, { detail: 'invalid_date' });
-    }
-    const parsed = new Date(`${outdatedAfter}T00:00:00.000Z`);
-    if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== outdatedAfter) {
-      throw new AppError('bad_request', 400, { detail: 'invalid_date' });
-    }
-    nextDate = outdatedAfter;
-  }
+  const nextDate = nextReviewDate(outdatedAfter, now);
   const [lesson] = await db
     .select({ id: lessons.id })
     .from(lessons)
@@ -122,6 +106,26 @@ export async function markLessonStillCorrect(
   });
 }
 
+/**
+ * A waiting case that readers' reports opened is decided on the moderation
+ * page only; the buttons here work on holds an administrator set.
+ */
+async function assertNoReaderCase(tx: Db, lessonId: string): Promise<void> {
+  const [openCase] = await tx
+    .select({ id: moderationCases.id })
+    .from(moderationCases)
+    .where(
+      and(
+        eq(moderationCases.targetType, 'lesson'),
+        eq(moderationCases.targetId, lessonId),
+        eq(moderationCases.status, 'waiting'),
+        sql`coalesce(${moderationCases.reason} ->> 'code', '') <> 'admin_hold'`,
+      ),
+    )
+    .limit(1);
+  if (openCase) throw new AppError('conflict', 409, { detail: 'open_case' });
+}
+
 export async function hideLessonByAdmin(
   actorId: string,
   lessonId: string,
@@ -140,6 +144,7 @@ export async function hideLessonByAdmin(
   const caseId = crypto.randomUUID();
   return db.transaction(async (tx) => {
     const txDb = tx as unknown as Db;
+    await assertNoReaderCase(txDb, lessonId);
     const [caseRow] = await txDb
       .insert(moderationCases)
       .values({
@@ -219,6 +224,7 @@ export async function showLessonByAdmin(
   if (!lesson) throw new AppError('not_found', 404);
   return db.transaction(async (tx) => {
     const txDb = tx as unknown as Db;
+    await assertNoReaderCase(txDb, lessonId);
     const released = await txDb
       .update(moderationCases)
       .set({

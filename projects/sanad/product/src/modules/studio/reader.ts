@@ -3,6 +3,7 @@ import { and, desc, eq, inArray, isNotNull, ne } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import { documents, studioPieces, studioVersions } from '@/db/schema';
 import { lessonContentSchema, type LessonContentPublic } from '@/modules/academy/types';
+import { notReplacementCondition } from './status';
 import { studioBriefSchema } from './types';
 
 export type StudioReaderPiece = {
@@ -54,6 +55,7 @@ export async function getPublishedPieceBySlug(
         eq(studioPieces.slug, slug),
         isNotNull(studioPieces.publishedVersion),
         ne(studioPieces.status, 'hidden'),
+        notReplacementCondition(),
       ),
     )
     .limit(1);
@@ -124,6 +126,7 @@ export async function listPublishedPiecesForCategory(
         eq(studioPieces.categorySlug, categorySlug),
         isNotNull(studioPieces.publishedVersion),
         ne(studioPieces.status, 'hidden'),
+        notReplacementCondition(),
       ),
     )
     .orderBy(desc(studioPieces.publishedAt), desc(studioPieces.createdAt))
@@ -135,4 +138,11 @@ export async function listPublishedPiecesForCategory(
     title: briefTitle(row.brief, row.slug),
     publishedAt: (row.publishedAt ?? row.createdAt).toISOString(),
   }));
+}
+
+/** A studio lesson is read in the academy, everything else in the library. */
+export function publishedPieceHref(piece: { kind: string; slug: string }): string {
+  return piece.kind === 'lesson'
+    ? `/academy/lesson/${piece.slug}`
+    : `/library/${piece.slug}`;
 }

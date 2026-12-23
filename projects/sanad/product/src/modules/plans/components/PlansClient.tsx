@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Badge, Card, PageHeader, Tech } from '@/components/ui';
+import { Badge, Card, PageHeader } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import type { UsageMetric } from '../types';
 import { GroupPanel } from './GroupPanel';
@@ -56,7 +56,7 @@ export function PlansClient({ initial }: { initial: PlansPagePayloadView }) {
     const limit = plan.limits[LIMIT_KEY[metric]] ?? 0;
     if (metric === 'storage') {
       return t('amounts.storage', {
-        size: formatStorage(limit * 1024 * 1024),
+        size: formatStorage(limit * 1024 * 1024, locale),
       });
     }
     if (metric === 'members' && limit === 0) return t('amounts.noMembers');
@@ -101,10 +101,10 @@ export function PlansClient({ initial }: { initial: PlansPagePayloadView }) {
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-semibold text-ink">{t('page.usageTitle')}</h2>
         <Card padding="lg" className="flex flex-col gap-5" data-testid="usage-list">
-          {usage.map((item) => {
+          {usage.filter((item) => item.metric !== 'members' || group.role === 'owner').map((item) => {
             const label = t(`metrics.${item.metric}`);
-            const usedText = formatMetricValue(item.metric, item.used);
-            const limitText = formatMetricValue(item.metric, item.limit);
+            const usedText = formatMetricValue(item.metric, item.used, locale);
+            const limitText = formatMetricValue(item.metric, item.limit, locale);
             const percent =
               item.limit > 0
                 ? Math.min(100, Math.round((item.used / item.limit) * 100))
@@ -113,11 +113,9 @@ export function PlansClient({ initial }: { initial: PlansPagePayloadView }) {
               <div key={item.metric} className="flex flex-col gap-1.5" data-testid={`usage-${item.metric}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-medium text-ink">{label}</span>
-                  <Tech>
-                    <span data-testid={`usage-value-${item.metric}`}>
-                      {t('usage.usedOf', { used: usedText, limit: limitText })}
-                    </span>
-                  </Tech>
+                  <span className="text-sm text-ink" data-testid={`usage-value-${item.metric}`}>
+                    {t('usage.usedOf', { used: usedText, limit: limitText })}
+                  </span>
                 </div>
                 <div
                   role="progressbar"
@@ -132,7 +130,7 @@ export function PlansClient({ initial }: { initial: PlansPagePayloadView }) {
                 <p className="text-sm text-muted">
                   {item.resetsAt ? (
                     <time dateTime={item.resetsAt}>
-                      {t('usage.resets', { date: formatDate(item.resetsAt, locale) })}
+                      {t('usage.resets', { date: formatDate(item.resetsAt, locale, { timeZone: item.timeZone }) })}
                     </time>
                   ) : (
                     t('usage.noReset')

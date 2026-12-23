@@ -14,9 +14,9 @@ const KIND_LABEL: Record<StudioKind, string> = {
 function kindRules(kind: StudioKind): string[] {
   const rules = [
     'Return ONLY valid JSON matching the lessonContentSchema: minutes, recap, objectiveBlocks, intro, blocks, keyPoints, exercise, quiz.',
-    'Use only these block types: text, steps, order, image, warning, compare, terms, diagram, video.',
+    'Use only these block types: text, steps, order, image, warning, compare, terms, diagram.',
     'Include a terms block and at least one diagram block.',
-    'Never include video uploadId or picture uploadId values.',
+    'Never include a video block or a picture uploadId.',
     'Never leave raw {{fact}} or {{check}} tokens in the text.',
   ];
   if (kind === 'lesson') {

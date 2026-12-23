@@ -7,7 +7,7 @@ import {
   extractPhones,
 } from '@/modules/moderation/policy';
 import { evaluateRules } from '@/modules/safety/service';
-import { riskLevelRank } from '@/modules/safety/types';
+import { riskLevelRank, type RiskLevel } from '@/modules/safety/types';
 import type { FixCheckIssue } from './fixes-admin-base';
 
 function isEditablePath(path: string): boolean {
@@ -118,6 +118,30 @@ function isAllowedLink(value: string, allowedDomains: readonly string[]): boolea
   });
 }
 
+function claimKey(path: string, raw: string): string {
+  const place = path.replace(/\[\d+\]$/, '');
+  return `${place}|${raw.replace(/\s+/g, ' ').trim().toLowerCase()}`;
+}
+
+function claimKeys(content: GuideContent): Set<string> {
+  return new Set(
+    scanGuideClaims(content, []).flatMap((finding) =>
+      finding.hits.map((hit) => claimKey(finding.path, hit.text)),
+    ),
+  );
+}
+
+function highestLevel(content: GuideContent): RiskLevel {
+  const texts = collectGuideTextFields(content).map((field) => field.value);
+  return [...texts, texts.join('\n')]
+    .map((text) => evaluateRules(text).level)
+    .reduce<RiskLevel>(
+      (highest, level) =>
+        riskLevelRank(level) > riskLevelRank(highest) ? level : highest,
+      'low',
+    );
+}
+
 export function runFixEditableChecks(
   before: GuideContent,
   after: GuideContent,
@@ -139,14 +163,20 @@ export function runFixEditableChecks(
       });
     }
   }
+  // A number that already stood in the same field or list was accepted before;
+  // only a new one is refused.
+  const knownClaims = claimKeys(before);
   for (const finding of scanGuideClaims(after, [])) {
+    const added = finding.hits.filter(
+      (hit) => !knownClaims.has(claimKey(finding.path, hit.text)),
+    );
+    if (added.length === 0) continue;
     issues.push({
       code: 'claims',
       path: finding.path,
-      message: `Value "${finding.value}" is a number claim; keep numbers only where the existing text has them.`,
+      message: `New number: ${added.map((hit) => hit.text).join(', ')}. Only numbers the text already had may stay.`,
     });
   }
-  let highest = 'low';
   for (const field of collectGuideTextFields(after)) {
     if (/\{\{\s*fact(?::[^}]*)?\s*\}\}/i.test(field.value)) {
       issues.push({
@@ -168,12 +198,14 @@ export function runFixEditableChecks(
         message: 'Contact details or links are not allowed.',
       });
     }
-    const level = evaluateRules(field.value).level;
-    if (riskLevelRank(level) > riskLevelRank(highest as 'low')) {
-      highest = level;
-    }
   }
-  if (riskLevelRank(highest as 'low') > riskLevelRank(riskLevel as 'low')) {
+  // The rules may need words from two fields, so the text is judged as a whole
+  // too. What the unchanged text already gave is not a reason to refuse.
+  const highest = highestLevel(after);
+  if (
+    riskLevelRank(highest) > riskLevelRank(riskLevel as 'low') &&
+    riskLevelRank(highest) > riskLevelRank(highestLevel(before))
+  ) {
     issues.push({
       code: 'safety',
       path: 'content',

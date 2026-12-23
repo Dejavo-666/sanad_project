@@ -1,62 +1,90 @@
 {
   "hub": {
     "title": "Administration",
-    "description": "Manage people, content, safety queues and app settings.",
+    "description": "Review content, manage people and plans, and follow how Sanad is used.",
     "openLink": "Administration",
-    "waiting": "{count, plural, =0 {# waiting} one {# waiting} other {# waiting}}",
+    "waiting": "{count, plural, =0 {0 waiting} one {# waiting} other {# waiting}}",
     "cards": {
-      "moderation": { "title": "Moderation", "text": "Posts, comments and reports" },
-      "content": { "title": "Content", "text": "New pieces, lessons and shared fixes" },
-      "reviews": { "title": "Practical tasks", "text": "Learners' work waiting for a reviewer" },
-      "users": { "title": "People", "text": "Roles, plans and sharing" },
-      "usage": { "title": "AI use", "text": "Cost, failures and budget" },
-      "regional": { "title": "Suppliers and prices", "text": "Suggestions waiting for approval" },
-      "pictures": { "title": "Lesson pictures", "text": "Lessons that still need pictures" },
-      "domains": { "title": "Manufacturer websites", "text": "Sites that count as official" },
-      "sources": { "title": "Document sources", "text": "Manuals found on the web, to confirm" },
-      "settings": { "title": "Settings", "text": "Arabic font and automatic publishing" }
-    },
-    "open": "Open"
+      "moderation": {
+        "title": "Moderation",
+        "text": "Posts, comments and reports"
+      },
+      "content": {
+        "title": "Content",
+        "text": "New pieces, lessons and shared fixes"
+      },
+      "reviews": {
+        "title": "Practical tasks",
+        "text": "Learners' work waiting for a reviewer"
+      },
+      "users": {
+        "title": "People",
+        "text": "Roles, plans and sharing"
+      },
+      "usage": {
+        "title": "AI use",
+        "text": "Cost, failures and budget"
+      },
+      "regional": {
+        "title": "Suppliers and prices",
+        "text": "Suggestions waiting for approval"
+      },
+      "pictures": {
+        "title": "Lesson pictures",
+        "text": "Lessons that still need pictures"
+      },
+      "domains": {
+        "title": "Manufacturer websites",
+        "text": "Sites that count as official"
+      },
+      "sources": {
+        "title": "Document sources",
+        "text": "Manuals found on the web, to confirm"
+      },
+      "settings": {
+        "title": "Settings",
+        "text": "Arabic font and automatic publishing"
+      }
+    }
   },
   "users": {
     "title": "People",
-    "privacy": "Private projects, conversations, photos and documents cannot be opened here.",
+    "privacy": "Private projects, conversations, photos and documents cannot be opened here. Every change is recorded in the log.",
     "search": "Name or email address",
     "searchButton": "Search",
-    "noResults": "Nobody found",
+    "noResults": "Nobody found.",
     "joined": "Joined on {date}",
-    "projects": "{count, plural, =0 {# projects} one {# project} other {# projects}}",
-    "conversations": "{count, plural, =0 {# conversations} one {# conversation} other {# conversations}}",
+    "projects": "{count, plural, =0 {0 projects} one {# project} other {# projects}}",
+    "conversations": "{count, plural, =0 {0 conversations} one {# conversation} other {# conversations}}",
     "role": "Role",
-    "roles": { "user": "User", "reviewer": "Reviewer", "admin": "Administrator" },
-    "roleHelp": "A reviewer approves content and practical tasks; an administrator can also manage people and settings.",
-    "roleConfirm": "Make {name} {role}?",
+    "roles": {
+      "user": "User",
+      "reviewer": "Reviewer",
+      "admin": "Administrator"
+    },
+    "roleHelp": "A reviewer approves content and practical tasks. An administrator can also manage people, plans and settings.",
+    "roleConfirm": "Change {name}'s role to {role}?",
     "plan": "Plan",
     "save": "Save",
     "saved": "Saved",
     "lastAdmin": "This is the last administrator. Make somebody else an administrator first.",
     "sharingPaused": "Sharing paused until {date}",
     "pauseSharing": "Pause sharing",
-    "pauseDays": "{count, plural, one {For # day} other {For # days}}",
-    "pauseReason": "Reason (the person sees it)",
-    "resumeSharing": "Allow sharing again",
-    "name": "Name",
-    "email": "Email",
-    "actions": "Actions",
-    "planSaved": "Plan saved",
-    "roleSaved": "Role saved",
-    "sharingPausedSaved": "Sharing paused",
-    "sharingResumed": "Sharing allowed again",
-    "noSharingPause": "Sharing is allowed",
-    "changePlan": "Change plan",
-    "error": "Could not save that change. Try again.",
+    "pauseDays": "{count, plural, =0 {for 0 days} one {for # day} other {for # days}}",
+    "pauseReason": "Reason (shown to the person)",
+    "resumeSharing": "Allow sharing",
+    "error": "This could not be saved or loaded. Try again.",
     "reasonRequired": "Write a short reason.",
-    "days": "Days"
+    "pauseLength": "How long",
+    "pages": "Pages of the list",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {pages}"
   },
   "usage": {
     "title": "AI use",
     "period": "The last 30 days",
-    "dayNote": "Days follow the clock of the computer Sanad runs on, like the budget.",
+    "dayNote": "Days follow the clock of the computer Sanad runs on, just like the daily budget.",
     "budgetToday": "Today: {spent} of {budget}",
     "byDay": "Cost by day",
     "byPurpose": "By purpose",
@@ -67,26 +95,26 @@
     "calls": "Calls",
     "failures": "Failed",
     "tokens": "Tokens",
-    "tokensHelp": "Tokens are the small pieces of text the AI reads and writes; the price is counted by them.",
+    "tokensHelp": "Tokens are the small pieces of text the AI reads and writes; the cost is counted by them.",
     "cost": "Cost",
     "chartLabel": "Cost by day, highest {cost} on {date}",
-    "empty": "No AI use in this time",
+    "empty": "No AI use during this period.",
     "projectsTitle": "Projects",
-    "projectsTotal": "Total",
     "projectsRunning": "Running",
     "projectsFinished": "Finished",
     "outcomesTitle": "Final checks",
     "outcomeSolved": "Solved",
     "outcomePartly": "Partly solved",
     "outcomeNotSolved": "Not solved",
-    "outcomeHanded": "Handed to a professional",
     "maskedTitle": "Values left out",
-    "maskedHelp": "How often a guide says to look up a value because no source had it.",
+    "maskedHelp": "How often a guide told the reader to look up a value because no source had it.",
+    "projectsTotal": "Total",
+    "outcomeHanded": "Handed to a professional",
     "budgetLeft": "{amount} left today"
   },
   "domains": {
     "title": "Manufacturer websites",
-    "help": "Manuals from these sites count as official, so add only a site that you checked belongs to the manufacturer.",
+    "help": "Manuals from these websites count as official. Add a website only after checking that it belongs to the manufacturer.",
     "domain": "Website",
     "domainPlaceholder": "bosch-home.com",
     "manufacturer": "Manufacturer",
@@ -95,33 +123,36 @@
     "add": "Add",
     "added": "Added",
     "remove": "Remove",
-    "removeConfirm": "Remove {domain}? Manuals from it no longer count as official.",
-    "invalid": "Type only the site's name, without https and without a page.",
-    "tooBroad": "This name is shared by many websites; type the manufacturer's own site.",
-    "exists": "This site is already in the list",
+    "removeConfirm": "Remove {domain}? Manuals from this website will no longer count as official.",
+    "invalid": "Type only the website name, without https and without a page path.",
+    "tooBroad": "This name is shared by many websites. Type the manufacturer's own website instead.",
+    "exists": "This website is already in the list.",
     "noteRequired": "Write how you checked it.",
-    "listTitle": "Sites in the list"
+    "listTitle": "Websites in the list",
+    "empty": "No websites yet.",
+    "error": "This could not be saved. Try again.",
+    "addedDocuments": "{count, plural, =0 {New manuals from this website count as official from now on.} one {# saved document was updated, and new manuals from this website count as official.} other {# saved documents were updated, and new manuals from this website count as official.}}"
   },
   "sources": {
     "title": "Document sources",
-    "help": "Manuals the app found on the web; confirm that the document really belongs to this manufacturer and model.",
+    "help": "Manuals the app found on the web. Confirm each one only after checking that it really belongs to this manufacturer and model.",
     "foundAt": "Found at",
     "model": "Model",
     "confirm": "Confirm",
     "confirmed": "Confirmed",
-    "empty": "Nothing to confirm",
-    "document": "Title",
-    "manufacturer": "Manufacturer"
+    "empty": "Nothing to confirm.",
+    "manufacturer": "Manufacturer",
+    "unknown": "Not known",
+    "error": "This could not be confirmed. Try again."
   },
   "settings": {
     "title": "Settings",
     "font": "Arabic font",
-    "fontHelp": "Used for everybody who has not chosen a font for themselves.",
+    "fontHelp": "Used as the default for everybody who has not chosen a font for themselves.",
     "autoPublish": "Publish low-risk pieces automatically",
-    "autoPublishHelp": "Only pieces with low risk and no finding in both checks; they carry the label for unreviewed AI text. Off means a person publishes every piece.",
+    "autoPublishHelp": "Applies only to low-risk pieces where both automatic checks and the second reading found no problem; they carry the label for unreviewed AI text. Leaving this off means a person publishes every piece.",
     "saved": "Saved",
-    "fontSaved": "Default font saved",
-    "autoPublishSaved": "Automatic publishing saved",
-    "error": "Could not save the setting. Try again."
+    "description": "Settings that apply to everybody who uses Sanad.",
+    "error": "The settings could not be saved. Try again."
   }
 }
