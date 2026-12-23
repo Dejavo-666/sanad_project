@@ -314,6 +314,8 @@ task,round,attempt,role,model,started,minutes,tokens_in,tokens_out,cache_read,co
 27-studio-plans,1,2 (tester fix),checks,,2026-12-22 21:21 UTC,62,,,,,"GitHub Actions (free, public repo)",,checks success (full),GitHub Actions API,0.1,,GitHub: checks
 27-studio-plans,1,,Opus reviewer,claude-opus-5-6,2026-12-23 04:18 UTC,163,~7800000,~160000,~7300000,,Claude plan (Project Sanad thread),~8.66,APPROVED,REVIEW.md,0,,Claude: review
 27-studio-plans,2,,Opus reviewer's own fix,claude-opus-5-5,2026-12-23 07:02,,,,,,on the review's row,,"the round 1 review's own fix, recorded as this round",RUN.log,,24,Claude: fixes
+27-studio-plans,2,,Opus reviewer,claude-opus-5-6,2026-12-23 07:03 UTC,75,~4000000,~40000,~3600000,,Claude plan (Project Sanad thread),~4.72,APPROVED,REVIEW.md,0,,Claude: review
+27-studio-plans,3,,Opus reviewer's own fix,claude-opus-5-5,2026-12-23 08:14,,,,,,on the review's row,,"the round 2 review's own fix, recorded as this round",RUN.log,,2,Claude: fixes
 28-hardening,0,,brief sharpening,claude-opus-5-6,2026-12-22 05:12 UTC (logged),~5,~1700000,~24000,~1500000,,Claude plan (Project Sanad thread),~2.38,builder notes and content brief added; estimate (steps x conversation size),CLAUDE-RUNS.csv,,,Claude: task start
 28-hardening,0,,workflow change,claude-opus-5-6,2026-12-22 15:54 UTC (logged),,6171573,56498,5896746,,Claude plan,4.51,"Two builders for task 28: role files, scripts, tests, pull request 16 (measured; conversation: Split Sanad task 28 between builders)",CLAUDE-RUNS.csv,,,Claude: workflow change
 29-fix-library,1,,Opus reviewer,claude-opus-5-5,,~12,~250000,~6000,,,Duet credit,~1.12,CHANGES REQUIRED,REVIEW.md,~194,,Claude: review

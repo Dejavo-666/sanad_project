@@ -121,6 +121,7 @@ OpenCode rounds use the owner's OpenCode Go plan, which this computer cannot rea
 | 26-moderation | 3 | cloud reviewer (Claude) | reviewer fix | 22 Dec 11:18 | 11:18 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 | 27-studio-plans | 1 | opencode opencode-go/deepseek-v4.1-flash (GitHub) | worker | 22 Dec 16:04 | 21:20 | 316 | no Gemini | no Gemini | no Gemini | no Gemini | none | exit code 124 |
 | 27-studio-plans | 2 | cloud reviewer (Claude) | reviewer fix | 23 Dec 07:02 | 07:02 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
+| 27-studio-plans | 3 | cloud reviewer (Claude) | reviewer fix | 23 Dec 08:14 | 08:14 | 0 | no Gemini | no Gemini | no Gemini | no Gemini | none | ok |
 
 ## Totals per task
 
@@ -155,7 +156,7 @@ so the column adds up to more than the real total.
 | 24-global-search | 0 | 0 | 0% | 3 |
 | 25-community | 0 | 0 | 0% | 2 |
 | 26-moderation | 0 | 0 | 0% | 3 |
-| 27-studio-plans | 0 | 0 | 0% | 2 |
+| 27-studio-plans | 0 | 0 | 0% | 3 |
 | 29-fix-library | 0 | 0 | 0% | 2 |
 | 30-lessons-automotive-1-2 | 3 | 72 | 31% | 1 |
 | 32-lessons-plumbing-1-2 | 4 | 79 | 30% | 1 |
