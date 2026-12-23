@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, ne, or } from 'drizzle-orm';
 import { getDb, type Db } from '@/db/client';
 import { studioPieces, userProfiles, type StudioPiece, type UserRole } from '@/db/schema';
 import { AppError } from '@/lib/errors';
@@ -181,7 +181,13 @@ export async function hidePiece(...args: unknown[]): Promise<StudioPiece> {
       .where(
         and(
           eq(studioPieces.id, piece.id),
-          inArray(studioPieces.status, ['review', 'published', 'returned']),
+          ne(studioPieces.status, 'hidden'),
+          // Also while a published piece is written again, or when that failed:
+          // readers still see its published version.
+          or(
+            isNotNull(studioPieces.publishedVersion),
+            inArray(studioPieces.status, ['review', 'returned']),
+          ),
           eq(studioPieces.latestVersion, version),
         ),
       )

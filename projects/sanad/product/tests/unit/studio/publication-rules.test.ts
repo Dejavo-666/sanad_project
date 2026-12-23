@@ -3,13 +3,16 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createTestDb, type Db } from '@/db/client';
 import * as schema from '@/db/schema';
 import { loadAcademyContent } from '@/modules/academy/loader';
+import { getPublishedPieceBySlug } from '@/modules/studio/reader';
 import { markStudioReportLookedAt, reportStudioPiece } from '@/modules/studio/reports';
 import {
   createStudioPieces,
+  hidePiece,
   listStudioPieces,
   publishPiece,
   restoreStudioVersion,
   saveStudioVersion,
+  showPiece,
 } from '@/modules/studio/service';
 import { categoryBaseRisk, nextReviewDate, statusAfterShow } from '@/modules/studio/status';
 import { cleanFilterLesson } from '@/server/ai/scripted-studio-content';
@@ -138,6 +141,76 @@ describe('what may be published, and what a person sees first', () => {
     for (const id of reportIds) await markStudioReportLookedAt(id, reviewer, { db });
     expect((await pieceRow(piece.id)).status).toBe('published');
     expect(await waiting()).not.toContain(piece.id);
+  });
+
+  it.each(['edited', 'restored'])(
+    'keeps a reported and hidden text away from readers when it is %s',
+    async (how) => {
+      const piece = await publishedGuide();
+      const readable = async () =>
+        (await getPublishedPieceBySlug(piece.slug, 'en', { db }))?.content.intro ?? null;
+      for (let index = 0; index < 3; index += 1) {
+        await reportStudioPiece(await seedUser(db), piece.id, { reason: 'unsafe' }, { db });
+      }
+      expect(await readable()).toBeNull();
+
+      const safer = toolGuidePair();
+      safer.en.intro = 'Close the water first, then look at the washer.';
+      if (how === 'edited') {
+        await saveStudioVersion(
+          piece.id,
+          { content: safer, actorId: reviewer, expectedVersion: 1 },
+          { db },
+        );
+      } else {
+        await restoreStudioVersion(piece.id, 1, reviewer, { db, expectedVersion: 1 });
+      }
+      expect((await pieceRow(piece.id)).status).toBe('review');
+      expect(await readable()).toBeNull();
+
+      await publishPiece({ pieceId: piece.id, actorId: reviewer, version: 2, options: { db } });
+      expect(await readable()).toBe(how === 'edited' ? safer.en.intro : toolGuidePair().en.intro);
+    },
+  );
+
+  it.each(['draft', 'checking'] as const)(
+    'can hide a published piece whose rewrite is in state %s, and show it again',
+    async (status) => {
+      const piece = await publishedGuide();
+      const readable = async () =>
+        (await getPublishedPieceBySlug(piece.slug, 'en', { db })) !== null;
+      await db
+        .update(schema.studioPieces)
+        .set({ status })
+        .where(eq(schema.studioPieces.id, piece.id));
+      expect(await readable()).toBe(true);
+      const action = { pieceId: piece.id, actorId: reviewer, version: 1, options: { db } };
+      await hidePiece(action);
+      expect(await readable()).toBe(false);
+      await expect(hidePiece(action)).rejects.toMatchObject({ status: 409 });
+      await showPiece(action);
+      expect((await pieceRow(piece.id)).status).toBe('published');
+      expect(await readable()).toBe(true);
+    },
+  );
+
+  it('lets a person improve the last text after a failed rewrite, not during one', async () => {
+    const piece = await publishedGuide();
+    const save = () =>
+      saveStudioVersion(
+        piece.id,
+        { content: toolGuidePair(), actorId: reviewer, expectedVersion: 1 },
+        { db },
+      );
+    const setDraft = (brief: Record<string, unknown>) =>
+      db
+        .update(schema.studioPieces)
+        .set({ status: 'draft', brief })
+        .where(eq(schema.studioPieces.id, piece.id));
+    await setDraft(piece.brief);
+    await expect(save()).rejects.toMatchObject({ status: 409 });
+    await setDraft({ ...piece.brief, lastError: 'budget_reached' });
+    expect((await save()).piece.status).toBe('review');
   });
 
   it('never publishes an unread version when a piece is shown again', () => {

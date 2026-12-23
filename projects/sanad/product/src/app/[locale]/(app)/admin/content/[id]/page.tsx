@@ -308,6 +308,7 @@ export default async function StudioPieceDetailPage({
           key={version.version}
           pieceId={piece.id}
           version={version.version}
+          hidden={piece.status === 'hidden'}
           initial={{ en: enContent, ar: arContent }}
         />
       ) : null}

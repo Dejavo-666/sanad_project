@@ -27,6 +27,7 @@ async function saveFixContent(
   note: string | null,
   options: AdminFixOptions,
   expectedVersion: number | undefined,
+  restoring: boolean,
 ): Promise<{ fix: AdminFixRow; content: GuideContent; version: number }> {
   const db = options.db ?? (await getDb());
   const now = options.now ?? new Date();
@@ -53,6 +54,7 @@ async function saveFixContent(
       .from(manufacturerDomains);
     const issues = runFixEditableChecks(before, parsed.data, row.riskLevel, {
       allowedDomains: domainRows.map((item) => item.domain),
+      restoring,
     });
     if (issues.length > 0) {
       throw new AppError('bad_request', 400, { detail: 'fix_check_failed', issues });
@@ -119,6 +121,7 @@ export async function editSharedFix(
     input?.note ? String(input.note).trim().slice(0, 500) : null,
     options,
     input?.expectedVersion,
+    false,
   );
 }
 
@@ -146,6 +149,7 @@ export async function restoreSharedFix(
     `Restored version ${version}`,
     { db, now: options.now },
     options.expectedVersion,
+    true,
   );
 }
 

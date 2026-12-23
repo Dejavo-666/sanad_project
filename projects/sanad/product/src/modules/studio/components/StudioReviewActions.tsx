@@ -90,7 +90,7 @@ export function StudioReviewActions({
           >
             {t('review.show')}
           </Button>
-        ) : ['review', 'published', 'returned'].includes(piece.status) ? (
+        ) : piece.publishedVersion !== null || ['review', 'returned'].includes(piece.status) ? (
           <Button
             type="button"
             variant="danger"

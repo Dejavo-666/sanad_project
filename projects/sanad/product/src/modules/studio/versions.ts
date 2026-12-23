@@ -138,7 +138,9 @@ export async function saveStudioVersion(
         current.status === 'review' ||
         current.status === 'published' ||
         current.status === 'returned' ||
-        current.status === 'hidden';
+        current.status === 'hidden' ||
+        // A rewrite that failed leaves the last text; it may be improved by hand.
+        (current.status === 'draft' && Boolean(current.brief.lastError));
       if (!editable || current.latestVersion !== expectedVersion) {
         throw new AppError('conflict', 409, { detail: 'piece_changed' });
       }
@@ -168,6 +170,9 @@ export async function saveStudioVersion(
       .set({
         latestVersion: version,
         status: 'review',
+        // A new version of a hidden piece must not bring the hidden text back to
+        // readers: nothing is public until somebody publishes again.
+        ...(current.status === 'hidden' ? { publishedVersion: null } : {}),
         hiddenByReports: false,
         trust: 'general_ai',
         riskLevel: combineRiskLevel(current.riskLevel, checks.safetyLevel ?? 'low'),

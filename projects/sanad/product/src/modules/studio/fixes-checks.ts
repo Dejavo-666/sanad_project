@@ -146,7 +146,11 @@ export function runFixEditableChecks(
   before: GuideContent,
   after: GuideContent,
   riskLevel: string,
-  options: { allowedDomains?: readonly string[] } = {},
+  options: {
+    allowedDomains?: readonly string[];
+    /** True when `after` is an earlier version of this fix: its numbers were accepted then. */
+    restoring?: boolean;
+  } = {},
 ): FixCheckIssue[] {
   const issues: FixCheckIssue[] = [];
   const left = new Map<string, string>();
@@ -165,7 +169,7 @@ export function runFixEditableChecks(
   }
   // A number that already stood in the same field or list was accepted before;
   // only a new one is refused.
-  const knownClaims = claimKeys(before);
+  const knownClaims = claimKeys(options.restoring ? after : before);
   for (const finding of scanGuideClaims(after, [])) {
     const added = finding.hits.filter(
       (hit) => !knownClaims.has(claimKey(finding.path, hit.text)),

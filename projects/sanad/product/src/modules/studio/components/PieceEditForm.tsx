@@ -18,10 +18,12 @@ type Pair = Record<Loc, LessonContent>;
 export function PieceEditForm({
   pieceId,
   version,
+  hidden,
   initial,
 }: {
   pieceId: string;
   version: number;
+  hidden: boolean;
   initial: Pair;
 }) {
   const t = useTranslations('studio');
@@ -104,7 +106,7 @@ export function PieceEditForm({
   return (
     <Card padding="lg" className="flex flex-col gap-4" data-testid="piece-edit-form">
       <h2 className="text-lg font-semibold text-ink">{t('versions.edit')}</h2>
-      <p className="text-sm text-muted">{t('versions.editLosesExpert')}</p>
+      <p className="text-sm text-muted">{t(hidden ? 'versions.editHidden' : 'versions.editLosesExpert')}</p>
       <div className="flex flex-wrap gap-2" role="group" aria-label={tEditor('editor.tabsLabel')}>
         {(['en', 'ar'] as const).map((item) => (
           <Button
