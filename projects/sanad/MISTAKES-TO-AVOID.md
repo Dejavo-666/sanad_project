@@ -211,3 +211,7 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - In Arabic appliance lessons a door gasket is جلدة, plural جلدات; "جلد" means leather. [35]
 - "Flammable" is قابل للاشتعال; "مشتعل" means already burning. [35]
 - Advice to note a fault code before switching off needs its exception: smoke, sparks or water, cut the power first. [35]
+- Fused test leads are مجسات مزودة بمصهرات in Arabic; "منصهرة" means melted. [37]
+- Never advise a wind-sheltered place for a generator: still air holds carbon monoxide. [37]
+- An emergency lesson about electric shock must say to check breathing and start CPR once the power is off. [37]
+- A panel slot without its cover is a danger, never a harmless quiz option. [37]
