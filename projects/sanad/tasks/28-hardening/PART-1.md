@@ -8,13 +8,14 @@ You make the running app safe, private, accessible and quick. Builder 2 does wha
 3. **Limits and logs:** builder note 4, with the table of job types in `docs/SECURITY.md` and its test.
 4. **Accessibility:** builder note 7, with `tests/e2e/accessibility.spec.ts` and every fix it calls for.
 5. **Speed:** builder note 8, with `tests/unit/performance.test.ts`, the test data script and the first-load limit.
+6. **Search in the page's language:** the open point in builder note 14.
 
 If time runs short, a finished earlier point is worth more than a started later one. Say in REPORT.md exactly what is not done.
 
 ## Your files
 - `src/proxy.ts`, `next.config.ts`, `src/instrumentation.ts`, `src/server/**`, `src/app/[locale]/layout.tsx`, `src/app/globals.css`, `messages/**`
 - everything else under `src/`, except the files of builder 2 below
-- database migrations (`0028_*.sql`, only if a query plan shows the need) and `src/db/schema/**`
+- database migrations (`0067_hardening.sql`, only if a query plan shows the need) and `src/db/schema/**`
 - `docs/SECURITY.md`: the whole file, builder note 10's list included. What it has to say about backups is fixed: a backup holds everything private in readable form, is not encrypted, and does not hold `.env`.
 - `tests/e2e/security.spec.ts`, `tests/e2e/accessibility.spec.ts` (own server on port 3106, started by the test as `tests/e2e/skills-helpers.ts` does), `tests/unit/authorization.test.ts`, `tests/unit/performance.test.ts`, and new helper files for them. The list of all pages, built from the files, is one helper that both browser tests use: `tests/e2e/page-list.ts`.
 - `scripts/performance-data.ts` for the 300 projects and 5,000 passages. Nothing else in `scripts/`.

@@ -4,9 +4,9 @@
 
 ## Now
 
-- Nothing is running or waiting.
+- **28-hardening**: ready; starts by itself once what it needs is merged
 - **Approved and merged last** (UTC): 27-studio-plans (2026-12-23 09:19), 26-moderation (2026-12-22 11:28), 43-lessons-metalwork-1-2 (2026-12-22 05:05), 41-lessons-carpentry-1-2 (2026-12-22 05:01), 25-community (2026-12-21 21:14)
-- **Can start on GitHub** (dependencies approved, not started): 28-hardening
+- **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none
 - **Lessons for the Antigravity agent** (Gemini in Google's cloud, up to 2 open pull requests at a time; the PC never starts them): 35-lessons-appliances-3-4 37-lessons-electrical-3-4 39-lessons-agriculture-2 42-lessons-carpentry-3-4 44-lessons-metalwork-3-4 45-lessons-construction-1-2 47-lessons-gardening-1-2 49-lessons-solar-1-2 51-lessons-electronics-1-2 53-lessons-sewing-1-2 55-lessons-food-1-2 57-lessons-landscaping-1-2
 - **Pictures lane** (Antigravity agent, merged lessons only, 30 pictures a run, 12 in its first): 0 of 602 lesson picture slots have a picture on main; open pull request: #8 agent/pictures-20261221-1
