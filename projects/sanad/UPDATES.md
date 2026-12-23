@@ -4,6 +4,7 @@ Notes, the cost log and the way the work is organised. App code is never in this
 review. A script on GitHub fills it (`scripts/updates-log.py`), newest first, times in UTC.
 
 <!-- new updates go below this line -->
+- **23 Dec 2026, 18:12** (Notes, Workflow): Review pack reads the tester's drafts in every form it writes them. [See the change](https://github.com/Dejavo-666/sanad_project/commit/014d8399e0f6d0bde8c1c771aeb7635dd5717676)
 - **23 Dec 2026, 18:15** (Cost log): Logged what Claude used to review the agriculture level 2 lessons. **Why:** Every use of Claude is kept in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/0df057521361266fb82b0dcbc4a17f242bf7aab8)
 - **23 Dec 2026, 18:05** (Notes): Lesson tester findings for agent pull request #22. [See the change](https://github.com/Dejavo-666/sanad_project/commit/55d4b912311d1bf0ae33be9418417dd136741657)
 - **23 Dec 2026, 17:46** (Notes): Lesson tester findings for agent pull request #20. [See the change](https://github.com/Dejavo-666/sanad_project/commit/32de28e945389eba83083585cdde869974fa981b)
