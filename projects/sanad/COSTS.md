@@ -26,14 +26,14 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 
 | Who | What for | Runs | No numbers | Tokens in | of which cached | Tokens out | List price ($) | Share |
 |---|---|---|---|---|---|---|---|---|
-| Claude | review | 121 | 62 | 167,220,000 | 94,250,000 | 1,814,000 | 375.21 | 46% |
+| Claude | review | 121 | 62 | 167,220,000 | 94,250,000 | 1,814,000 | 375.21 | 45% |
 | Claude | one-off jobs (older rows, not split) | 12 | 0 | 36,400,000 | 0 | 622,000 | 158.04 | 19% |
 | Claude | fixes | 48 | 33 | 18,370,000 | 0 | 414,000 | 81.76 | 10% |
 | Claude | orchestrating (older rows, not split) | 3 | 0 | 75,813,359 | 72,573,601 | 226,037 | 44.96 | 5% |
 | Claude | task start | 5 | 0 | 13,500,000 | 4,000,000 | 105,000 | 42.90 | 5% |
 | Claude | records and merge | 1 | 0 | 18,300,000 | 14,030,000 | 85,500 | 38.68 | 5% |
+| Claude | workflow change | 9 | 0 | 42,411,852 | 40,046,369 | 374,517 | 33.88 | 4% |
 | OpenCode models | building | 94 | 37 | 2,188,922,212 | 2,168,757,504 | 8,163,639 | 29.80 | 4% |
-| Claude | workflow change | 8 | 0 | 29,411,826 | 27,766,465 | 335,640 | 24.89 | 3% |
 | OpenCode models | testing | 78 | 23 | 894,213,283 | 880,016,764 | 5,587,400 | 16.24 | 2% |
 | Claude | project chat | 2 | 0 | 16,697,683 | 16,007,986 | 43,074 | 9.97 | 1% |
 | Claude | following a build | 1 | 0 | 609,945 | 606,951 | 490 | 0.16 | 0% |
@@ -97,7 +97,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | 65-lesson-picture-slots | 9 | 39,151,158 | 328,871 | 0.46 | 11.02 | 138 | 41 | 0 | 0 | 51 | 0 | DeepSeek API, Duet credit, GitHub Actions (free, public repo) |
 | _orchestration | 3 | 75,813,359 | 226,037 | 0.00 | 44.96 | 65 | 0 | 0 | 0 | 0 | 0 | Claude plan (Project Sanad thread) |
 | _project-chat | 2 | 16,697,683 | 43,074 | 0.00 | 9.97 | 0 | 0 | 0 | 0 | 0 | 0 | Claude plan |
-| _workflow | 6 | 20,640,253 | 229,142 | 0.00 | 16.52 | 18 | 0 | 0 | 0 | 0 | 0 | Claude plan |
+| _workflow | 7 | 33,640,279 | 268,019 | 0.00 | 25.51 | 18 | 0 | 0 | 0 | 0 | 0 | Claude plan |
 | canada-911-note | 2 | 1,650,000 | 28,000 | 0.00 | 7.16 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | codespaces-setup | 2 | 2,810,000 | 40,000 | 0.00 | 12.04 | 46 | 0 | 0 | 0 | 0 | 0 | Duet credit |
 | emergency-links-fix | 2 | 2,160,000 | 35,000 | 0.00 | 9.34 | 42 | 0 | 0 | 0 | 0 | 0 | Duet credit |
@@ -559,6 +559,7 @@ they are missing from the sums. A Claude review that fixes what it finds counts 
 | _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 13:59 UTC (logged) |  |  |  | 5733010 | 67633 |  | Claude plan | 4.58 | scripts that merge approved work, combine lesson clashes and start the next app task; last turn not included (measured; conversation: Automate Sanad merges and task starts) |
 | _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 14:02 UTC (logged) |  |  |  | 5506661 | 69322 |  | Claude plan | 4.80 | emergency check sees words joined by a hidden character (pull request 13): built, two independent reviews, merged; replaces the estimate logged at 12:14 UTC; last turn not included (measured; conversation: Fix missed gas smell emergencies) |
 | _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-22 16:10 UTC (logged) | ~10 |  |  | ~1000000 | ~25000 |  | Claude plan | ~1.48 | time limit of a run raised from 90 to 150 minutes; estimate (steps x conversation size), not in the meter |
+| _workflow | 0 |  | workflow change | claude-opus-5-6 | 2026-12-23 14:09 UTC (logged) |  |  |  | 13000026 | 38877 |  | Claude plan | 8.99 | removed the owner's email address from the public history, check that keeps it out, lesson sets 35 and 37 moved to the cleaned history; last turn not included (measured; conversation: Automate Sanad merges and task starts) |
 | canada-911-note | 1 |  | Opus helper (Canada note, checks, merge) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~45 |  |  | ~1500000 | ~25000 |  | Duet credit | ~6.50 | Canada 9-1-1 note merged; Jordan 199 held (no source that opens from GitHub) |
 | canada-911-note | 1 |  | Opus reviewer (fresh review) | claude-opus-5-5 | 2026-12-18 14:59 UTC (logged) | ~1 |  |  | ~150000 | ~3000 |  | Duet credit | ~0.66 | approved, 2 wording fixes |
 | codespaces-setup | 1 |  | Opus helper (setup, tests, merge) | claude-opus-5-5 | 2026-12-18 16:50 UTC (logged) | ~40 |  |  | ~2500000 | ~30000 |  | Duet credit | ~10.60 | Codespaces auto setup merged; real dev container ready in ~70 s; full checks incl. all browser tests passed |
