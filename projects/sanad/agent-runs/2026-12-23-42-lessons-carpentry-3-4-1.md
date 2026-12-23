@@ -23,11 +23,16 @@
      - Reworded observation/paper exercises in 5 lessons (`carp-l3-exterior-door-weathering`, `carp-l3-pergola-shade-planning`, `carp-l4-codes-permits-boundaries`, `carp-l4-cut-lists-waste-factors`, `carp-l4-estimating-time-materials`) where noun/hypothetical phrasing (`cut`, `cutting`, `main panel`, `clear`, `تركيب`, `إزالة`, `add`+`socket`) falsely triggered the safety-rule hands-on check.
      - Balanced quiz option lengths across both languages so every single one of the 40 files has `longest <= 2` and `shortest <= 2` (using 4 answer positions in 19 lessons and 3 positions in `carp-l3-deck-ledger-drainage`).
      - Replaced 6 less-plausible wrong options caught during a blind quiz and distractor audit (`carp-l3-saw-blade-geometry` q1, `carp-l3-deck-ledger-drainage` q5, `carp-l3-stain-matching-topcoats` q4, `carp-l4-historic-furniture-care` q1/q3/q5) in both EN and AR with realistic beginner mistakes.
-- Checks (before final commit):
+- Checks:
   - `npx tsx scripts/academy/check.ts carpentry --levels 3-4`: `pictures: 0 of 41 slots, 0 stale` / `PASS: 0 error(s), 0 warning(s).` / `Not written yet: 0 lesson(s).`
   - `npx tsx scripts/academy/check.ts carpentry`: `pictures: 0 of 96 slots, 0 stale` / `PASS: 0 error(s), 0 warning(s).` / `Not written yet: 0 lesson(s).`
   - Custom EN/AR parity and cleanliness script: 0 mismatches in `minutes`, `objectiveBlocks`, block count, quiz length, option counts, or answer indices; 0 stray Latin words in Arabic outside `terms.original`; word counts 1,000–1,367 across all 20 English lessons; `maxLongest=2`, `maxShortest=2` across all 40 files.
-  - `bash scripts/agent-quick-check.sh lessons carpentry --levels 3-4`: pending final commit run (results will be appended right after commit).
+  - `bash scripts/agent-quick-check.sh lessons carpentry --levels 3-4`:
+    - `== lesson checker` -> `- lesson checker: passed`
+    - `== academy unit tests` -> `- academy unit tests: FAILED.` (`Test Files  7 failed | 4 passed (11)`, `Tests  26 failed | 80 passed (106)`, duration `108.66s`). Last visible failures are `TestTimeoutError: Test timed out in 5000ms.` in `tests/unit/academy/service.test.ts` (lines 415, 490, 521) — the same out-of-scope default `5000ms` Vitest timeout on PGlite/full-academy loader tests documented in task 41's run log. The lessons lane may not change test files or Vitest config (hard rule 2). Note: the quick-check helper truncated the first 21 of the 24 error blocks, so GitHub's full PR check run should verify every test file with full logs.
+    - `== practice task count` -> `- practice task count: FAILED.` (`Test Files  1 failed (1)`, `Tests  1 failed | 8 passed (9)`, duration `11.27s`). All 8 logic checks passed (including `covers every level 1-2 module in every field with two practicals`); the 1 failure was `passes on the actual practicals file with no errors and only legacy exercise warnings` hitting `TestTimeoutError: Test timed out in 5000ms.` (`9929ms` elapsed because `checkAcademyContent` scans the entire academy). Out of scope to modify test timeouts.
+    - `== change log` -> `Change log: PASSED. 42 file(s) compared with the run log.` / `- change log: passed`
+    - `RESULT: FAILED` (due to the `5000ms` Vitest timeouts above; lesson checker and change log both passed).
 - Choices and notes:
   - No external links were added, so no unverified URLs exist.
   - `syllabus/carpentry.json` had no missing or incorrect titles/objectives found and was left untouched.
@@ -38,7 +43,7 @@
 ## Usage
 
 - started: 2026-12-23 17:06
-- ended: 2026-12-23 17:23
+- ended: 2026-12-23 17:26
 - lane: lessons
 - lessons written: 40
 - pictures made: 0
