@@ -21,7 +21,10 @@ export function parseSearchHistoryRaw(raw: string | null): string[] {
     }
     return result;
   } catch (error) {
-    console.warn('[search] could not read search history', error);
+    console.warn(
+      '[search] could not read search history',
+      error instanceof Error ? error.name : 'UnknownError',
+    );
     return [];
   }
 }
@@ -31,7 +34,10 @@ export function getSearchHistoryRaw(): string {
   try {
     return window.localStorage.getItem(SEARCH_HISTORY_KEY) ?? '[]';
   } catch (error) {
-    console.warn('[search] could not read search history', error);
+    console.warn(
+      '[search] could not read search history',
+      error instanceof Error ? error.name : 'UnknownError',
+    );
     return '[]';
   }
 }
@@ -69,7 +75,10 @@ export function addSearchHistory(rawTerm: string): string[] {
     try {
       window.localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(next));
     } catch (error) {
-      console.warn('[search] could not save search history', error);
+      console.warn(
+      '[search] could not save search history',
+      error instanceof Error ? error.name : 'UnknownError',
+    );
     }
   }
   emitHistoryChange();
@@ -81,7 +90,10 @@ export function clearSearchHistory(): void {
     try {
       window.localStorage.removeItem(SEARCH_HISTORY_KEY);
     } catch (error) {
-      console.warn('[search] could not clear search history', error);
+      console.warn(
+      '[search] could not clear search history',
+      error instanceof Error ? error.name : 'UnknownError',
+    );
     }
   }
   emitHistoryChange();

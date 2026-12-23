@@ -35,7 +35,7 @@ export const communityPostUploadAccessRule: UploadAccessRule = async (
   } catch (error) {
     logEvent('error', 'community.upload_access_check_failed', {
       uploadId: upload.id,
-      message: error instanceof Error ? error.message : String(error),
+      reason: error instanceof Error ? error.name : 'unknown',
     });
     return false;
   }

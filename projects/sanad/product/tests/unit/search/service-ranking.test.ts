@@ -358,6 +358,30 @@ describe('search ranking, caching and meaning search', () => {
     expect(arabicHit?.href).toContain('/ar/explore/appliances');
   });
 
+  it('uses the page language when it differs from the saved profile language', async () => {
+    const englishProfile = await seedUser(db, 'en');
+    const pageArabic = await search(englishProfile, 'home appliances', {}, {
+      db,
+      locale: 'ar',
+    });
+    const arabicCategory = pageArabic.hits.find(
+      (hit) => hit.type === 'category',
+    );
+    expect(arabicCategory?.title).toBe('الأجهزة المنزلية');
+    expect(arabicCategory?.href).toContain('/ar/explore/appliances');
+
+    const arabicProfile = await seedUser(db, 'ar');
+    const pageEnglish = await search(arabicProfile, 'home appliances', {}, {
+      db,
+      locale: 'en',
+    });
+    const englishCategory = pageEnglish.hits.find(
+      (hit) => hit.type === 'category',
+    );
+    expect(englishCategory?.title).toBe('Home Appliances');
+    expect(englishCategory?.href).toContain('/en/explore/appliances');
+  });
+
   it('matches Arabic forms with prefix, plural and pronoun variants without substring matching', () => {
     const variants = buildWordVariants('حنفية');
     expect(variants).toContain('والحنفيه');

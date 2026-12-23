@@ -149,6 +149,8 @@ export function LessonPicture({
           <img
             src={thumbUrl}
             alt={picture.alt}
+            width={800}
+            height={600}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-150 group-hover:scale-[1.01]"
           />

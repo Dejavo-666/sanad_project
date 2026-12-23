@@ -104,6 +104,9 @@ export function PictureSlotEditor({
               <img
                 src={getUploadThumbUrl(picture.uploadId)}
                 alt={t('picture.pictureAlt')}
+                width={800}
+                height={600}
+                loading="lazy"
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>

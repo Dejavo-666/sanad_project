@@ -20,6 +20,7 @@ import {
   type AiStatus,
 } from '@/server/ai';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
+import { enforceRateLimit, getUserRateLimitKey } from '@/server/rate-limit';
 import { logEvent } from '@/server/log';
 import { calculateFarmCostSheet } from './cost';
 import {
@@ -34,6 +35,8 @@ import {
 import {
   FARM_PLAN_JOB_TYPE,
   FARM_PLAN_PURPOSE,
+  FARM_PLAN_RATE_LIMIT,
+  FARM_PLAN_RATE_WINDOW_SECONDS,
   FARM_PROJECT_TYPES,
   farmPlanJobPayloadSchema,
   farmPlanRequestSchema,
@@ -65,6 +68,7 @@ export type FarmServiceOptions = {
   ai?: Ai;
   aiStatusOverride?: AiStatus;
   skipSafetyCheck?: boolean;
+  now?: Date;
 };
 
 export type FarmReadOptions = {
@@ -677,6 +681,10 @@ export async function runFarmPlanJob(
   return result;
 }
 
+export function getFarmPlanRateLimitKey(userId: string): string {
+  return getUserRateLimitKey('farm-plan', userId);
+}
+
 export async function requestFarmPlan(
   userId: string,
   projectId: string,
@@ -693,6 +701,12 @@ export async function requestFarmPlan(
   if (!projectRow) {
     throw new AppError('not_found', 404);
   }
+  await enforceRateLimit(
+    getFarmPlanRateLimitKey(userId),
+    FARM_PLAN_RATE_LIMIT,
+    FARM_PLAN_RATE_WINDOW_SECONDS,
+    { db, now: options.now },
+  );
   assertAiAvailable(options);
   setFarmJobDepsForTests({
     db: options.db,
