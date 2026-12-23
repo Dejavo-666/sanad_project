@@ -4,6 +4,7 @@ Notes, the cost log and the way the work is organised. App code is never in this
 review. A script on GitHub fills it (`scripts/updates-log.py`), newest first, times in UTC.
 
 <!-- new updates go below this line -->
+- **23 Dec 2026, 04:18** (Task files, Cost log): Round 1: sent for the cloud review. [See the change](https://github.com/Dejavo-666/sanad_project/commit/dcb3ea3f7a965f6ecca0b0b0dcc2a084f696a57c)
 - **23 Dec 2026, 04:16** (Workflow): Records: a clash in the generated cost pages no longer keeps a round's records from main (27's round 1 was lost this way). [See the change](https://github.com/Dejavo-666/sanad_project/commit/defa244eb4f0bbc9452204ea1a02118531b0a7ca)
 - **22 Dec 2026, 16:11** (Cost log): The Claude usage for raising the time limit to 150 minutes was added to the cost log, as an estimate. **Why:** every Claude use goes in the cost log. [See the change](https://github.com/Dejavo-666/sanad_project/commit/799542f7a2d64e584f1ded6cf7c0f51559dc5334)
 - **22 Dec 2026, 16:10** (Notes, Workflow): One run of the builder or the tester on GitHub may now take 150 minutes instead of 90. A run cut by the limit is restarted at most twice (7.5 hours for a build in all), a run that shows no sign of life for 30 minutes is stopped, and the stall alert waits 8 hours instead of 6. Task 27 keeps its old limits. **Why:** the owner asked for it. 9 builder runs had been cut at 90 minutes, 8 of them in the middle of a check that had to start again. [See the change](https://github.com/Dejavo-666/sanad_project/commit/02ba10082b547860863e834f3907cc1462f67b8f)
