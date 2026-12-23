@@ -244,8 +244,9 @@ sync_main() {
   fi
   if ! git merge -q --no-edit FETCH_HEAD >/dev/null 2>&1; then
     c="$(git diff --name-only --diff-filter=U)"
-    if [ -n "$c" ] && ! grep -qvE '(^|/)(STATUS|USAGE)\.md$' <<< "$c"; then
-      # Only the summary pages differ: they are rebuilt below.
+    if [ -n "$c" ] && ! grep -qvE '(^|/)(STATUS\.md|USAGE\.md|COSTS\.md|COSTS\.csv)$' <<< "$c"; then
+      # Only generated pages differ: STATUS.md is rebuilt below, the cost pages at the next cost run (task 27's round 1
+      # never reached main on 22 December, because Costs had pushed COSTS.csv a few seconds earlier).
       # shellcheck disable=SC2086
       git checkout -q --theirs -- $c && git add -- $c && git commit -q --no-edit || { git merge --abort; return 1; }
     else git merge --abort 2>/dev/null; say "main on GitHub and here changed the same records: $c"; return 1; fi
