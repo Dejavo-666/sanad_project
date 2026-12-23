@@ -19,6 +19,15 @@ export type OwnershipFixture = {
   commentId: string;
   organizationId: string;
   inviteId: string;
+  identificationId: string;
+  measurementId: string;
+  guideId: string;
+  recordId: string;
+  moderationCaseId: string;
+  practicalTaskId: string;
+  submissionId: string;
+  pieceId: string;
+  reportId: string;
   marker: string;
 };
 
@@ -219,6 +228,169 @@ export async function seedOwnershipFixture(
     createdAt: now,
   });
 
+  await db.insert(schema.organizationMembers).values({
+    organizationId,
+    userId: userB,
+    agreedAt: now,
+    agreementVersion: 1,
+    joinedAt: now,
+  });
+
+  const identificationId = crypto.randomUUID();
+  await db.insert(schema.identifications).values({
+    id: identificationId,
+    projectId,
+    version: 1,
+    status: 'proposed',
+    result: { itemType: 'Ownership fixture item' },
+    createdAt: now,
+    updatedAt: now,
+  });
+
+  const measurementId = crypto.randomUUID();
+  await db.insert(schema.measurements).values({
+    id: measurementId,
+    projectId,
+    name: 'Width',
+    value: 10,
+    unit: 'cm',
+    source: 'user',
+    createdAt: now,
+    updatedAt: now,
+  });
+
+  const guideId = crypto.randomUUID();
+  await db.insert(schema.guides).values({
+    id: guideId,
+    projectId,
+    version: 1,
+    locale: 'en',
+    content: { steps: [] },
+    riskLevel: 'low',
+    status: 'ready',
+    trust: 'general_ai',
+    checks: {},
+    createdAt: now,
+    updatedAt: now,
+  });
+
+  const recordId = crypto.randomUUID();
+  await db.insert(schema.projectRecords).values({
+    id: recordId,
+    projectId,
+    userId: userA,
+    summary: {
+      title: `Owner record ${OWNER_MARKER}`,
+      goal: `Owner record goal ${OWNER_MARKER}`,
+    },
+    hidden: false,
+    search: toSearchVector(`Owner record ${OWNER_MARKER}`) as unknown as string,
+    createdAt: now,
+    updatedAt: now,
+  });
+
+  await db.insert(schema.projectDocuments).values({
+    id: crypto.randomUUID(),
+    projectId,
+    documentId,
+    fits: true,
+    createdAt: now,
+  });
+
+  const moderationCaseId = crypto.randomUUID();
+  await db.insert(schema.moderationCases).values({
+    id: moderationCaseId,
+    targetType: 'post',
+    targetId: postId,
+    version: 1,
+    authorId: userA,
+    status: 'waiting',
+    trigger: 'submitted',
+    quick: {},
+    createdAt: now,
+    updatedAt: now,
+  });
+
+  const [course] = await db
+    .select({ id: schema.courses.id })
+    .from(schema.courses)
+    .limit(1);
+  if (!course) {
+    throw new Error('The academy content must be seeded before the ownership fixture.');
+  }
+  const practicalTaskId = crypto.randomUUID();
+  await db.insert(schema.practicalTasks).values({
+    id: practicalTaskId,
+    courseId: course.id,
+    title: {
+      en: `Ownership practical ${OWNER_MARKER}`,
+      ar: `تمرين الملكية ${OWNER_MARKER}`,
+    },
+    instructions: { en: ['Inspect the item'], ar: ['افحص العنصر'] },
+    rubric: [],
+    createdAt: now,
+    updatedAt: now,
+  });
+  const submissionId = crypto.randomUUID();
+  await db.insert(schema.practicalSubmissions).values({
+    id: submissionId,
+    taskId: practicalTaskId,
+    userId: userA,
+    uploadIds: [],
+    notes: `Owner evidence ${OWNER_MARKER}`,
+    status: 'submitted',
+    ownWorkConfirmedAt: now,
+    locale: 'en',
+    createdAt: now,
+    updatedAt: now,
+  });
+
+  const pieceId = crypto.randomUUID();
+  await db.insert(schema.studioPieces).values({
+    id: pieceId,
+    kind: 'tool_guide',
+    categorySlug: 'appliances',
+    level: 1,
+    slug: `ownership-piece-${pieceId.slice(0, 8)}`,
+    riskLevel: 'low',
+    status: 'review',
+    hiddenByReports: false,
+    trust: 'general_ai',
+    latestVersion: 1,
+    brief: {
+      title: {
+        en: `Ownership piece ${OWNER_MARKER}`,
+        ar: `قطعة الملكية ${OWNER_MARKER}`,
+      },
+      objectives: { en: ['Inspect the item'], ar: ['افحص العنصر'] },
+      languageFirst: 'en',
+      documentIds: [],
+    },
+    createdBy: userA,
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.studioVersions).values({
+    pieceId,
+    version: 1,
+    content: { en: {}, ar: {} },
+    checks: {},
+    note: 'Ownership fixture version',
+    editedBy: userA,
+    createdAt: now,
+  });
+  const reportId = crypto.randomUUID();
+  await db.insert(schema.reports).values({
+    id: reportId,
+    reporterId: userB,
+    targetType: 'piece',
+    targetId: pieceId,
+    reason: `Ownership fixture report ${OWNER_MARKER}`,
+    status: 'open',
+    createdAt: now,
+    updatedAt: now,
+  });
+
   return {
     userA,
     userB,
@@ -233,6 +405,15 @@ export async function seedOwnershipFixture(
     commentId,
     organizationId,
     inviteId,
+    identificationId,
+    measurementId,
+    guideId,
+    recordId,
+    moderationCaseId,
+    practicalTaskId,
+    submissionId,
+    pieceId,
+    reportId,
     marker: OWNER_MARKER,
   };
 }

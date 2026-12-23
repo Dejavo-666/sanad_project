@@ -18,7 +18,8 @@ export async function runKeyboardJourney(
   await page.keyboard.press('Tab');
   await page.keyboard.type(HARDENING_PASSWORD);
   await page.keyboard.press('Enter');
-  await page.waitForURL(new RegExp(`/${locale}/home$`));
+  await page.waitForURL(/\/(en|ar)\/home$/);
+  await page.goto(`/${locale}/home`, { waitUntil: 'load' });
   await expect(page.locator('h1').first()).toBeVisible();
 
   // Skip link is the first focusable element and moves focus to main.

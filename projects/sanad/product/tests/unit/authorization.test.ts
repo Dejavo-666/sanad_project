@@ -5,6 +5,7 @@ import { resetEnvForTests } from '@/lib/env';
 import type { SessionUser } from '@/server/auth';
 import { getRouteAuth } from '@/server/http';
 import { seedOwnershipFixture } from './authorization-fixtures';
+import { buildOwnershipCases, OWNED_ROUTE_FIXTURES } from './authorization-owned-cases';
 import {
   EXPECTED_ROUTE_ACCESS,
   ROUTE_ACCESS_EXCEPTIONS,
@@ -210,6 +211,25 @@ describe('API authorization registry', () => {
     }
   });
 
+  it('names a shared fixture for every owner route method', () => {
+    const expectedOwnerMethods: string[] = [];
+    for (const [file, methods] of Object.entries(EXPECTED_ROUTE_ACCESS)) {
+      for (const [method, access] of Object.entries(methods)) {
+        if (access === 'owner') expectedOwnerMethods.push(`${method} ${file}`);
+      }
+    }
+    const namedMethods: string[] = [];
+    for (const [file, methods] of Object.entries(OWNED_ROUTE_FIXTURES)) {
+      for (const [method, fixture] of Object.entries(methods)) {
+        expect(fixture.length, `${method} ${file} fixture name`).toBeGreaterThan(
+          2,
+        );
+        namedMethods.push(`${method} ${file}`);
+      }
+    }
+    expect(namedMethods.sort()).toEqual(expectedOwnerMethods.sort());
+  });
+
   it('answers without a session with 401 on every protected route and allows public GET routes', async () => {
     for (const [modulePath, load] of Object.entries(routeModules)) {
       const file = routeKey(modulePath);
@@ -322,128 +342,7 @@ describe('API authorization registry', () => {
       Object.entries(routeModules).map(([path, load]) => [routeKey(path), load]),
     );
     const before = await snapshotOwnedTables(db);
-    const cases: Array<{
-      file: string;
-      method: string;
-      params: Record<string, string>;
-      body?: unknown;
-    }> = [
-      { file: 'documents/[id]/route.ts', method: 'GET', params: { id: fixture.documentId } },
-      {
-        file: 'documents/[id]/route.ts',
-        method: 'PATCH',
-        params: { id: fixture.documentId },
-        body: { title: 'Stolen title' },
-      },
-      { file: 'documents/[id]/route.ts', method: 'DELETE', params: { id: fixture.documentId } },
-      { file: 'documents/[id]/file/route.ts', method: 'GET', params: { id: fixture.documentId } },
-      { file: 'jobs/[id]/route.ts', method: 'GET', params: { id: fixture.jobId } },
-      { file: 'uploads/[id]/route.ts', method: 'GET', params: { id: fixture.uploadId } },
-      { file: 'uploads/[id]/route.ts', method: 'DELETE', params: { id: fixture.uploadId } },
-      { file: 'uploads/[id]/thumb/route.ts', method: 'GET', params: { id: fixture.uploadId } },
-      { file: 'conversations/[id]/route.ts', method: 'GET', params: { id: fixture.conversationId } },
-      {
-        file: 'conversations/[id]/route.ts',
-        method: 'PATCH',
-        params: { id: fixture.conversationId },
-        body: { title: 'Stolen conversation' },
-      },
-      {
-        file: 'conversations/[id]/route.ts',
-        method: 'DELETE',
-        params: { id: fixture.conversationId },
-      },
-      {
-        file: 'conversations/[id]/messages/route.ts',
-        method: 'POST',
-        params: { id: fixture.conversationId },
-        body: { text: 'Hello from another account', uploadIds: [] },
-      },
-      { file: 'projects/[id]/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      {
-        file: 'projects/[id]/route.ts',
-        method: 'PATCH',
-        params: { id: fixture.projectId },
-        body: { title: 'Stolen project' },
-      },
-      { file: 'projects/[id]/route.ts', method: 'DELETE', params: { id: fixture.projectId } },
-      { file: 'projects/[id]/assistant/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      { file: 'projects/[id]/checklist/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      {
-        file: 'projects/[id]/checklist/route.ts',
-        method: 'PUT',
-        params: { id: fixture.projectId },
-        body: { kind: 'tool', itemKey: 'screwdriver', checked: true },
-      },
-      { file: 'projects/[id]/documents/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      { file: 'projects/[id]/events/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      { file: 'projects/[id]/export/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      { file: 'projects/[id]/farm-design/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      { file: 'projects/[id]/guides/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      { file: 'projects/[id]/identify/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      {
-        file: 'projects/[id]/identify/route.ts',
-        method: 'POST',
-        params: { id: fixture.projectId },
-        body: {},
-      },
-      { file: 'projects/[id]/maintenance/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      { file: 'projects/[id]/manual-search/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      { file: 'projects/[id]/measurements/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      {
-        file: 'projects/[id]/measurements/route.ts',
-        method: 'POST',
-        params: { id: fixture.projectId },
-        body: { name: 'Width', value: 10, unit: 'cm' },
-      },
-      { file: 'projects/[id]/progress/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      { file: 'projects/[id]/record/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      { file: 'projects/[id]/risk/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      {
-        file: 'projects/[id]/uploads/route.ts',
-        method: 'POST',
-        params: { id: fixture.projectId },
-        body: { uploadIds: [fixture.uploadId] },
-      },
-      { file: 'projects/[id]/visuals/route.ts', method: 'GET', params: { id: fixture.projectId } },
-      {
-        file: 'moderation/notices/[id]/seen/route.ts',
-        method: 'POST',
-        params: { id: fixture.noticeId },
-      },
-      {
-        file: 'community/comments/[id]/route.ts',
-        method: 'PATCH',
-        params: { id: fixture.commentId },
-        body: { body: 'Stolen comment' },
-      },
-      {
-        file: 'community/comments/[id]/route.ts',
-        method: 'DELETE',
-        params: { id: fixture.commentId },
-      },
-      {
-        file: 'community/posts/[id]/route.ts',
-        method: 'PATCH',
-        params: { id: fixture.postId },
-        body: { title: 'Stolen post' },
-      },
-      {
-        file: 'community/posts/[id]/route.ts',
-        method: 'DELETE',
-        params: { id: fixture.postId },
-      },
-      {
-        file: 'plans/group/invites/[id]/route.ts',
-        method: 'DELETE',
-        params: { id: fixture.inviteId },
-      },
-      {
-        file: 'plans/group/members/[id]/route.ts',
-        method: 'DELETE',
-        params: { id: fixture.userA },
-      },
-    ];
+    const cases = buildOwnershipCases(fixture);
 
     try {
       for (const entry of cases) {
@@ -540,6 +439,18 @@ async function snapshotOwnedTables(db: Db): Promise<Record<string, string>> {
     'guide_progress',
     'checklist_items',
     'rate_limits',
+    'identifications',
+    'guides',
+    'project_documents',
+    'moderation_cases',
+    'reports',
+    'studio_pieces',
+    'studio_versions',
+    'practical_tasks',
+    'practical_submissions',
+    'practical_reviews',
+    'maintenance_reminders',
+    'project_events',
   ];
   const snapshot: Record<string, string> = {};
   for (const table of tables) {

@@ -18,6 +18,7 @@ import {
   HARDENING_PASSWORD,
   createHardeningContext,
   makeHardeningTempDir,
+  resetHardeningSessionCache,
   seedHardeningData,
   startHardeningServer,
   stopHardeningServer,
@@ -34,6 +35,7 @@ let dataDir = '';
 
 test.beforeAll(async () => {
   test.setTimeout(240_000); // wf-ok: server startup and test database seed need time
+  resetHardeningSessionCache();
   dataDir = makeHardeningTempDir();
   seeds = await seedHardeningData(dataDir);
   server = startHardeningServer(dataDir);
@@ -210,21 +212,15 @@ test('axe finds no serious violation in parts that appear after a press', async 
     }
 
     // The More menu appears at phone and tablet widths.
-    const phoneContext = await browser.newContext({
-      baseURL: HARDENING_ORIGIN,
-      viewport: { width: 375, height: 812 },
-    });
+    const phoneContext = await createHardeningContext(
+      browser,
+      'user',
+      locale,
+      { width: 375, height: 812 },
+    );
     try {
       const phonePage = await phoneContext.newPage();
-      await phonePage.goto(`/${locale}/sign-in`, { waitUntil: 'load' });
-      await phonePage
-        .locator('input[name="email"]')
-        .fill(HARDENING_ACCOUNTS.user.email);
-      await phonePage
-        .locator('input[name="password"]')
-        .fill(HARDENING_PASSWORD);
-      await phonePage.locator('button[type="submit"]').click();
-      await phonePage.waitForURL(new RegExp(`/${locale}/home$`));
+      await phonePage.goto(`/${locale}/home`, { waitUntil: 'load' });
       const moreButton = phonePage
         .getByRole('button', { name: message(locale, 'nav', 'more') })
         .first();

@@ -39,5 +39,9 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: '/((?!api|_next|_vercel|manifest\\.webmanifest|.*\\..*).*)',
+  // Skip API and framework paths, the manifest and static files by extension.
+  // A locale-prefixed page such as the catch-all page may contain any dot, so
+  // its address is not skipped just for having a dot.
+  matcher:
+    '/((?!api|_next|_vercel|manifest\\.webmanifest|.*\\.js|.*\\.mjs|.*\\.css|.*\\.map|.*\\.png|.*\\.jpg|.*\\.jpeg|.*\\.gif|.*\\.webp|.*\\.avif|.*\\.svg|.*\\.ico|.*\\.woff|.*\\.woff2|.*\\.ttf|.*\\.otf|.*\\.eot|.*\\.mp4|.*\\.webm|.*\\.mp3|.*\\.wav|.*\\.ogg|.*\\.pdf|.*\\.txt|.*\\.xml|.*\\.json|.*\\.webmanifest).*)',
 };

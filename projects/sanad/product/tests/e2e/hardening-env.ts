@@ -25,12 +25,46 @@ export type HardeningSeeds = PageFixtures & {
   documentId: string; guideId: string;
 };
 
+type SavedCookies = Awaited<ReturnType<BrowserContext['cookies']>>;
+const sessionCookies = new Map<HardeningRole, SavedCookies>();
+
+/** Clear cached sign-in cookies when a new test server and data folder start. */
+export function resetHardeningSessionCache(): void {
+  sessionCookies.clear();
+}
+
 export function emailForRole(role: HardeningRole): string {
   if (role === 'user') return HARDENING_ACCOUNTS.user.email;
   if (role === 'unonboarded') return HARDENING_ACCOUNTS.unonboarded.email;
   if (role === 'reviewer') return HARDENING_ACCOUNTS.reviewer.email;
   if (role === 'admin') return HARDENING_ACCOUNTS.admin.email;
   return '';
+}
+
+async function loginCookiesForRole(
+  browser: Browser,
+  role: Exclude<HardeningRole, 'guest'>,
+  locale: 'en' | 'ar',
+): Promise<SavedCookies> {
+  const cached = sessionCookies.get(role);
+  if (cached) return cached;
+
+  const context = await browser.newContext({ baseURL: HARDENING_ORIGIN });
+  try {
+    const page = await context.newPage();
+    await page.goto(`/${locale}/sign-in`);
+    await page.locator('input[name="email"]').fill(emailForRole(role));
+    await page.locator('input[name="password"]').fill(HARDENING_PASSWORD);
+    await page.locator('button[type="submit"]').click();
+    const destination = role === 'unonboarded' ? 'onboarding' : 'home';
+    // Sign-in follows the profile language, which may differ from the page language.
+    await page.waitForURL(new RegExp(`/(en|ar)/${destination}$`));
+    const cookies = await context.cookies();
+    sessionCookies.set(role, cookies);
+    return cookies;
+  } finally {
+    await context.close();
+  }
 }
 
 export async function createHardeningContext(
@@ -43,31 +77,30 @@ export async function createHardeningContext(
     baseURL: HARDENING_ORIGIN,
     ...(viewport ? { viewport } : {}),
   });
-  await context.addInitScript(() => {
-    const store = window as unknown as {
-      __sanadCspViolations?: Array<Record<string, string>>;
-    };
-    store.__sanadCspViolations = [];
-    document.addEventListener('securitypolicyviolation', (event) => {
-      store.__sanadCspViolations?.push({
-        blockedURI: event.blockedURI,
-        violatedDirective: event.violatedDirective,
-        effectiveDirective: event.effectiveDirective,
-        originalPolicy: event.originalPolicy,
+  try {
+    if (role !== 'guest') {
+      const cookies = await loginCookiesForRole(browser, role, locale);
+      if (cookies.length > 0) await context.addCookies(cookies);
+    }
+    await context.addInitScript(() => {
+      const store = window as unknown as {
+        __sanadCspViolations?: Array<Record<string, string>>;
+      };
+      store.__sanadCspViolations = [];
+      document.addEventListener('securitypolicyviolation', (event) => {
+        store.__sanadCspViolations?.push({
+          blockedURI: event.blockedURI,
+          violatedDirective: event.violatedDirective,
+          effectiveDirective: event.effectiveDirective,
+          originalPolicy: event.originalPolicy,
+        });
       });
     });
-  });
-  if (role !== 'guest') {
-    const page = await context.newPage();
-    await page.goto(`/${locale}/sign-in`);
-    await page.locator('input[name="email"]').fill(emailForRole(role));
-    await page.locator('input[name="password"]').fill(HARDENING_PASSWORD);
-    await page.locator('button[type="submit"]').click();
-    const destination = role === 'unonboarded' ? 'onboarding' : 'home';
-    await page.waitForURL(new RegExp(`/${locale}/${destination}$`));
-    await page.close();
+    return context;
+  } catch (error) {
+    await context.close();
+    throw error;
   }
-  return context;
 }
 
 export function makeHardeningTempDir(): string {

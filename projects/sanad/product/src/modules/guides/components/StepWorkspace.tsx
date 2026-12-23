@@ -1646,7 +1646,7 @@ export function StepWorkspace({
                     height={320}
                     unoptimized
                     className="aspect-square w-full object-cover"
-                    loading="lazy"
+                    loading="eager"
                   />
                 </li>
               ))}

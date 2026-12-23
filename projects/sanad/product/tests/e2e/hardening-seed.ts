@@ -293,7 +293,7 @@ export async function seedHardeningData(
       editedBy: userId, createdAt: now,
     });
 
-    const certificateCode = 'ABCDEFGHJKLM';
+    const certificateCode = 'ABCDEFGHJKMN';
     await db.insert(schema.achievements).values({
       id: crypto.randomUUID(), userId, kind: 'certificate',
       refId: 'Home appliance maintenance starter', publicCode: certificateCode,

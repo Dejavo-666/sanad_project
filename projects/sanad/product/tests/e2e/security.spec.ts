@@ -8,6 +8,7 @@ import {
   HARDENING_PASSWORD,
   createHardeningContext,
   makeHardeningTempDir,
+  resetHardeningSessionCache,
   seedHardeningData,
   startHardeningServer,
   stopHardeningServer,
@@ -26,6 +27,7 @@ let dataDir = '';
 
 test.beforeAll(async () => {
   test.setTimeout(240_000); // wf-ok: server startup and test database seed need time
+  resetHardeningSessionCache();
   dataDir = makeHardeningTempDir();
   seeds = await seedHardeningData(dataDir);
   server = startHardeningServer(dataDir);
@@ -242,6 +244,37 @@ test('every page opens in both languages with no CSP error', async ({
   }
 });
 
+test('unknown addresses with a dot show their not-found page without a CSP error', async ({
+  browser,
+}) => {
+  for (const locale of ['en', 'ar'] as const) {
+    const context = await createHardeningContext(browser, 'guest', locale);
+    const page = await context.newPage();
+    const issues: string[] = [];
+    watchCspConsole(page, issues);
+    try {
+      const response = await page.goto(`/${locale}/missing.page`, {
+        waitUntil: 'load',
+      });
+      expect(
+        response?.headers()['content-security-policy'] ?? '',
+        `${locale} missing.page CSP header`,
+      ).toContain("default-src 'self'");
+      await expect(
+        page.locator('h1').first(),
+        `${locale} missing.page heading`,
+      ).toBeVisible({ timeout: 20_000 });
+      expect(issues, `${locale} missing.page console`).toEqual([]);
+      expect(
+        await cspViolations(page),
+        `${locale} missing.page violations`,
+      ).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
 test('untrusted script text is shown as text, not run', async ({ browser }) => {
   const userContext = await createHardeningContext(browser, 'user', 'en');
   const page = await userContext.newPage();
@@ -374,6 +407,7 @@ test('PDF viewer, photo preview, audio playback and the suggestion frame work', 
 });
 
 test('home page first load sends under 250 KB of scripts', async ({ browser }) => {
+  test.setTimeout(90_000); // wf-ok: sign-in and home navigation on the test server
   const viewport = test.info().project.use.viewport ?? undefined;
   const loginContext = await browser.newContext({
     baseURL: HARDENING_ORIGIN,
