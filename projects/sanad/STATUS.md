@@ -1,10 +1,10 @@
 # sanad: status
 
-**43 of 65 tasks approved.** Updated 2026-12-23 08:19.
+**43 of 65 tasks approved.** Updated 2026-12-23 09:18.
 
 ## Now
 
-- **27-studio-plans**: approved 2026-12-23 08:19 UTC; the full checks run on it combined with main, then it merges by itself; round 3; Opus fixes used 2 of 3; last change 2026-12-23 08:14
+- **27-studio-plans**: waiting for review; round 3; Opus fixes used 2 of 3; last change 2026-12-23 08:14
 - **Approved and merged last** (UTC): 26-moderation (2026-12-22 11:28), 43-lessons-metalwork-1-2 (2026-12-22 05:05), 41-lessons-carpentry-1-2 (2026-12-22 05:01), 25-community (2026-12-21 21:14), 38-lessons-agriculture-1 (2026-12-21 19:50)
 - **Can start on GitHub** (dependencies approved, not started): none
 - **Lessons that can start** (Gemini writes them on the owner's PC, so they need it on): none

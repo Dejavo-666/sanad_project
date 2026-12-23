@@ -206,3 +206,4 @@ The Opus-only build of task 20 did these better than the loop's build. Workers a
 - A Playwright `.first()` can pick an element inside a closed dialog; start from the visible section. [27]
 - A hidden item must stay hidden through every action that changes its state (edit, restore, write again): test after each one what a reader can open, not only the status. [27]
 - When an action is allowed only in some states, compare that list with the states in which readers can see the item; hiding must work in all of them. [27]
+- When a fix changes who can see something, read every sentence and message on that screen again: a note such as "readers keep seeing the published version" must follow what readers can really open, not only the status. [27]
