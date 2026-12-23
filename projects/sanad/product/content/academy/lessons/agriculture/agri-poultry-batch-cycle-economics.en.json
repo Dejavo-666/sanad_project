@@ -1,0 +1,218 @@
+{
+  "minutes": 18,
+  "recap": "From poultry house ventilation basics, you know how steady airflow removes ammonia, heat, and damp litter while avoiding cold drafts on young birds. From farm biosecurity protocols, you also know how footbaths, dedicated clothing, visitor logs, and strict separation block pathogens entering through boots, crates, or vehicles.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "Bringing a fresh flock into a poultry house before the last flock's dust, damp litter, and hidden germs are cleared out quietly drags every bird backward. Managing poultry in clean all-in, all-out cycles—with disciplined wash-down, disinfection, and dry downtime—breaks disease carryover while letting you compare feed, mortality, and utility costs honestly from one batch to the next.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why all-in, all-out batches protect flock health better than continuous stocking",
+      "body": "Mixing birds of different ages inside the same barn feels convenient when buyers want steady weekly pickups, yet older birds almost always shed quiet germs that overwhelm fragile younger chicks. An all-in, all-out cycle places one uniform age group into a clean disinfected house, raises them together on matching feed and ventilation settings, and clears the whole house completely on departure day.\n\nThat empty pause between flocks—called downtime—is not wasted idle time. Disease organisms survive longer inside damp litter crusts, greasy feeders, and dark dusty rafters. Removing every trace of old organic matter, washing thoroughly, applying approved disinfectants strictly per product labels, and allowing complete drying time cuts pathogen load sharply before new chicks ever touch fresh bedding."
+    },
+    {
+      "type": "order",
+      "heading": "All-in, all-out house turnaround sequence between consecutive flocks",
+      "items": [
+        "Clear every remaining bird out of the house, secure entry doors, and remove old feeders and loose gear to a dedicated outdoor wash zone.",
+        "Remove used litter and manure carefully off-site or to a downhill compost site far from fresh intake air and clean bedding stores.",
+        "Dry-sweep ceilings, fan housings, curtains, and walls first—keeping mains power locked off around electrical boxes—so sticky dust does not block detergent.",
+        "Wash surfaces with water and approved detergent, let drain clean, apply labelled approved disinfectant following contact times and protective gear rules, and allow full dry downtime before new bedding arrives.",
+        "Confirm fresh dry bedding, tested clean drinkers, sealed biosecurity footbaths, and gentle pre-heating readiness with the farm supervisor before placing the next flock."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Wide interior photo of an empty sunlit poultry house cleared of birds and used litter, dry swept concrete floor visible, raised feeder lines hoisted high above clean side walls, wide end doors open for natural airflow.",
+            "alt": "Empty cleared poultry house ready for dry sweeping and washing."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Interior photo of a thoroughly cleaned and dried empty poultry house showing fresh pale wood-shaving bedding spread evenly across the dry floor, tidy suspended bell drinkers and clean feeding pans resting evenly in bright soft daylight.",
+            "alt": "Cleaned dried poultry house prepared with fresh bedding before chick arrival."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Full poultry batch cycle from placement through dry downtime",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "place",
+            "label": "Place uniform batch"
+          },
+          {
+            "id": "grow",
+            "label": "Daily log and airflow"
+          },
+          {
+            "id": "out",
+            "label": "Clear entire house"
+          },
+          {
+            "id": "wash",
+            "label": "Litter out and wash"
+          },
+          {
+            "id": "dry",
+            "label": "Disinfect and dry rest"
+          }
+        ],
+        "notes": {
+          "place": "Start every bird at the same age on fresh bedding.",
+          "grow": "Track feed bags, water, mortality, and utility meters.",
+          "out": "No carryover stragglers mixing into younger birds.",
+          "wash": "Organic dirt blocks disinfectants if skipped.",
+          "dry": "Complete drying breaks hidden pathogen cycles."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Tracking flock feed, water, and mortality inside one clean house sheet",
+      "picture": {
+        "brief": "Close outdoor-doorway photo inside a clean poultry house anteroom showing a tidy wooden table with a blank paper grid clipboard, pen, clean spare rubber boots on a rack, and sealed footbath tray beside an inner door.",
+        "alt": "Poultry house anteroom keeping clean logs separate from bird litter."
+      },
+      "caption": "Keeping daily batch logs cleanly inside the anteroom lets managers compare flock performance accurately without spreading dust into office records."
+    },
+    {
+      "type": "text",
+      "heading": "Comparing feed trends, mortality, and utility bills across batches",
+      "body": "When every flock enters and leaves cleanly as a single cohort, your records suddenly become meaningful comparisons instead of tangled guesses. At the end of each batch, summarize three plain indicators on one summary card: feed efficiency trend (total feed bags bought divided by healthy final bird count or total marketable weight), cumulative mortality pattern (noting whether losses clustered in week one or hot summer weeks), and utility cost per batch (electricity for fans and lights plus heating fuel and clean water).\n\nComparing three or four consecutive batches reveals subtle money leaks quickly: a creeping winter heating bill may expose torn curtain seals; a drifting feed trend may point to spilled feeders, stale grain, or rodent raids; and a sudden jump in early mortality calls for an immediate licensed veterinarian review before scheduling the next placement. Always review disinfectant choices, veterinary withdrawal periods, and local manure-disposal rules with certified specialists."
+    },
+    {
+      "type": "warning",
+      "body": "Poultry house wash-downs mix slick wet concrete, dust, ammonia, disinfectants, and live electrical circuits. Never spray water directly onto breaker panels, fan motors, light fixtures, or thermostats—have mains circuits isolated by an authorized person before wet cleaning. Wear appropriate respiratory, eye, and glove protection per disinfectant labels, and never mix chlorine and acid cleaners."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Raising one uniform age group per house with full clean-out, washing, disinfection, and dry downtime.",
+        "Comparing feed trends, mortality curves, and utility bills honestly across consecutive batches.",
+        "Keeping manure far from air intakes and isolating house power safely before any wet wash-down."
+      ],
+      "bad": [
+        "Keeping leftover older birds inside the same house alongside incoming young chicks.",
+        "Spraying disinfectant straight over dusty crusty manure without sweeping and washing first.",
+        "Hosing live wall sockets or ignoring rising heating bills caused by torn curtains."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "All-in, all-out",
+          "original": "All-in, all-out cycle",
+          "meaning": "Managing a house as one single age group that enters together and leaves completely before cleaning and restocking."
+        },
+        {
+          "term": "Downtime",
+          "original": "Inter-batch downtime",
+          "meaning": "The planned empty cleaning, disinfection, and full drying pause between removing one flock and placing the next."
+        },
+        {
+          "term": "Feed conversion trend",
+          "original": "Feed conversion ratio (FCR)",
+          "meaning": "The relationship between total feed consumed by a batch and the marketable weight or output produced."
+        },
+        {
+          "term": "Mortality log",
+          "original": "Batch mortality record",
+          "meaning": "A dated daily tally of bird losses helping spot ventilation, brooding, water, or disease issues early."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "All-in, all-out batching prevents older birds from passing silent diseases to incoming young chicks.",
+    "True turnaround removes old litter completely, dry-sweeps, washes, disinfects per label, and leaves dry downtime before restocking.",
+    "Comparing feed trends, mortality patterns, and utility bills across uniform batches spots curtain leaks, waste, and health shifts early.",
+    "Isolate electrical circuits before wet wash-downs and follow label protective gear rules when using disinfectants."
+  ],
+  "exercise": {
+    "title": "Create a poultry batch turnaround and comparison sheet",
+    "steps": [
+      "Draw a simple turnaround checklist row listing the five empty-house stages (clear out, litter removal, dry sweep, wash and disinfect, dry rest).",
+      "Write a short safety reminder beside the wash stage noting electrical isolation and never spraying live boxes or motors.",
+      "Sketch a three-row comparison table across Batch A, Batch B, and Batch C for Feed trend, Mortality pattern, and Utility bill.",
+      "Add one short note explaining which abnormal trend would trigger calling a licensed veterinarian before placing the next flock."
+    ],
+    "doneWhen": "You have a turnaround checklist, electrical wash note, and three-batch comparison sheet ready on one page.",
+    "safety": [
+      "This exercise is paper record design only—never hose electrical enclosures, fan motors, or live switches during barn cleaning.",
+      "Always follow chemical label dilutions and protective gear requirements; never mix bleach/chlorine with acids or other disinfectants.",
+      "Call a licensed veterinarian whenever sudden mortality rises or unexplained illness appears in a flock."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does all-in, all-out poultry management break disease cycles better than keeping mixed ages inside one barn?",
+      "options": [
+        "The house can be emptied and cleaned between flocks",
+        "Birds of the same age do not catch any diseases",
+        "Older birds pass their protection on to the chicks",
+        "One big flock needs no visitor log or footbath"
+      ],
+      "answer": 0,
+      "explanation": "Older birds silently shed pathogens to younger chicks; emptying the entire house lets you wash, disinfect, and dry completely between cohorts."
+    },
+    {
+      "id": "q2",
+      "question": "Why must dust and old litter crusts be swept and washed away before applying an approved disinfectant?",
+      "options": [
+        "A dusty floor would make the disinfectant too strong",
+        "Dirt and dust stop the disinfectant from working",
+        "Sweeping alone removes the germs from the house",
+        "The disinfectant would stain the walls and floor"
+      ],
+      "answer": 1,
+      "explanation": "Disinfectants rapidly lose strength against manure, feathers, and sticky dust—clean surfaces must come first."
+    },
+    {
+      "id": "q3",
+      "question": "Which critical safety step comes BEFORE spraying water inside an empty poultry house?",
+      "options": [
+        "Switching all the fans on to dry the floor faster",
+        "Pouring the disinfectant over the old dry litter",
+        "Having the power isolated and the panels protected",
+        "Covering the fan motors, but leaving the power on"
+      ],
+      "answer": 2,
+      "explanation": "Wet wash-downs around live switches, fans, and lamps cause fatal electric shock; isolate circuits safely first and keep water off panels."
+    },
+    {
+      "id": "q4",
+      "question": "A comparison of three winter batches shows climbing fuel bills alongside normal feed use and steady bird health. What should you inspect?",
+      "options": [
+        "The feed, since hungry birds make a house colder",
+        "The drinkers, since the birds may be short of water",
+        "Nothing, since fuel bills go up in every winter",
+        "Torn curtains, wall gaps and seals that leak heat"
+      ],
+      "answer": 3,
+      "explanation": "Spiking heating bills with steady flock size point straight to heat escaping through torn curtains, wall gaps, or uncalibrated controllers."
+    },
+    {
+      "id": "q5",
+      "question": "Why is full drying downtime still important after washing and disinfecting an empty house?",
+      "options": [
+        "Germs that are left live longer in damp places",
+        "The disinfectant works only after it has dried up",
+        "It saves on bedding, as a dry floor needs none",
+        "It is a rest for the workers, not for the house"
+      ],
+      "answer": 0,
+      "explanation": "Moisture keeps leftover bacteria and coccidia viable; resting the house until thoroughly dry lowers disease carryover dramatically."
+    }
+  ]
+}

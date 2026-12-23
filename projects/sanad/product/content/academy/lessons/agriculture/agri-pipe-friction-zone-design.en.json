@@ -1,0 +1,238 @@
+{
+  "minutes": 19,
+  "recap": "From matching farm pump types to lift and flow, you know how total dynamic head combines elevation rise, friction drag, and emitter demand along manufacturer pump curves. From checking distribution uniformity, you also know how steady start-to-tail pressure drops expose undersized or overly long lines.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "Water moving through an irrigation pipe does not glide effortlessly for free—it rubs constantly against pipe walls, slams around sharp elbows, squeezes past valves, and fights gravity uphill. When growers guess pipe sizes by eye or split too few zones onto one thin mainline, pressure vanishes before water reaches the far hillside. Understanding zone hydraulics conceptually lets you prepare clean site facts so an irrigation engineer can design reliable diameters from verified charts.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Four everyday factors that steal pressure along a pipe run",
+      "body": "Four physical forces steadily reduce available flow and pressure between your pump house and the last emitter. First is **elevation rise**: lifting water uphill uses real energy constantly—while running downhill adds pressure that can burst thin drip tape at the bottom if un-regulated. Second is **pipe length**: the farther water travels, the more wall rubbing adds up, lowering pressure steadily from headworks to far tail.\n\nThird is **internal diameter**: narrowing a pipe forces the same water volume to rush much faster, multiplying friction losses dramatically—which is why running an entire farm off a single slim hose fails quickly. Fourth is **fittings and bends**: sharp right-angle elbows, tees, half-closed ball valves, narrow couplers, and fouled filters each act like miniature speed bumps robbing extra pressure. Smooth sweeping bends, generous pipe diameters, and clean open valves cut wasted pump energy instantly."
+    },
+    {
+      "type": "diagram",
+      "heading": "How friction, bends, and uphill rise drain available pressure",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "r_main",
+              "label": "Adequate sized main",
+              "kind": "source"
+            },
+            {
+              "id": "r_zone",
+              "label": "Split smaller zones",
+              "kind": "control"
+            },
+            {
+              "id": "r_end",
+              "label": "Balanced far emitters",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "r_main",
+              "to": "r_zone",
+              "kind": "water"
+            },
+            {
+              "from": "r_zone",
+              "to": "r_end",
+              "kind": "water"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "w_main",
+              "label": "Slim long main pipe",
+              "kind": "source"
+            },
+            {
+              "id": "w_all",
+              "label": "All zones open at once",
+              "kind": "control"
+            },
+            {
+              "id": "w_end",
+              "label": "Starved uphill emitters",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "w_main",
+              "to": "w_all",
+              "kind": "water"
+            },
+            {
+              "from": "w_all",
+              "to": "w_end",
+              "kind": "water"
+            }
+          ]
+        },
+        "reason": "Splitting flow into smaller sequenced zones and avoiding narrow pipes keeps water moving gently so far outlets retain steady operating pressure."
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Tidy stepped manifold splitting flow into separate balanced zones",
+      "picture": {
+        "brief": "Medium outdoor photo of a clean dry farm irrigation manifold beside a shaded gravel path showing a sturdy thick main header branching smoothly into separate smaller zone valves with neat sweeps, zero chaotic tangled tees, closed valve boxes nearby.",
+        "alt": "Clean thick irrigation header splitting smoothly into separate zone valves."
+      },
+      "caption": "Grouping a large farm into sequenced smaller zone valves cuts peak pipe flow and keeps far blocks running evenly."
+    },
+    {
+      "type": "image",
+      "heading": "Pressure regulator and air release valve protecting sloped mains",
+      "picture": {
+        "brief": "Close outdoor natural-light photo of a neat black plastic irrigation riser station showing an inline pressure regulator and upright vertical air-release valve mounted cleanly beside a drip manifold valve on dry gravel.",
+        "alt": "Pressure regulator and upright air-release valve fitted beside a drip manifold."
+      },
+      "caption": "Qualified designers place regulators, air vents, and zone valves carefully to control uphill air pockets and downhill pressure surges."
+    },
+    {
+      "type": "text",
+      "heading": "Why verified design charts and engineers beat pipe-size guesswork",
+      "body": "Two costly failures happen when installers guess diameters instead of reading verified friction-loss charts. Going **too narrow** forces high velocity—causing wild pressure drops, starved uphill rows, screaming pump load, and sudden slamming water hammer whenever a valve shuts fast. Oversizing blindly wastes pipe capital on short low-flow blocks and leaves water moving too slowly to carry stray sediment toward flush ends.\n\nNotice too how **zone sequencing** transforms an existing farm without digging up every pipe: watering smaller matched blocks one after another drops peak flow straight through the existing main, immediately slashing friction drag! Combine clean measured sketches—total run lengths, uphill vs downhill rise, elbow count, crop emitter demands, and water source limits—and let a qualified irrigation engineer size pipes, pressure-compensating limits, air-release valves, and pressure-relief protection strictly from manufacturer friction tables and pump curves. Never alter high-pressure mainlines or install unrated fittings yourself."
+    },
+    {
+      "type": "warning",
+      "body": "High-speed water slamming into a rapidly closed valve creates water hammer strong enough to burst mainlines, throw fittings violently, and injure bystanders. Never pair high-pressure pumps with low-rated thin drip headers lacking engineered pressure regulation and relief valves, and leave all buried mainline sizing, air-vent siting, and pressure testing strictly to qualified irrigation engineers."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Splitting large blocks into sequenced smaller zones so peak flow stays gentle inside mainlines.",
+        "Minimising sharp bends, keeping valves wide open, and documenting exact lengths and slopes for designers.",
+        "Sizing mains, manifolds, regulators, and air vents from verified friction charts or an irrigation engineer."
+      ],
+      "bad": [
+        "Connecting a whole new orchard wing onto the tail end of an already slim household supply hose.",
+        "Opening every irrigation zone simultaneously to save time while starving uphill trees completely.",
+        "Guessing pipe diameter by matching whatever old scrap fitting sits in the shed corner."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Friction loss",
+          "original": "Pipe friction loss",
+          "meaning": "Pressure lost as flowing water rubs against pipe walls, tight bends, tees, couplers, and partially closed valves."
+        },
+        {
+          "term": "Zone sequencing",
+          "original": "Rotational zone scheduling",
+          "meaning": "Running smaller irrigation blocks one after another instead of together to keep flow and friction losses low."
+        },
+        {
+          "term": "Water hammer",
+          "original": "Hydraulic surge / water hammer",
+          "meaning": "A destructive pressure shockwave caused when fast-moving water stops suddenly against a slammed valve."
+        },
+        {
+          "term": "Air-release valve",
+          "original": "Air-vacuum release valve",
+          "meaning": "A vertical valve fitted at high spots by designers to vent trapped air pockets and stop pipe collapse during draining."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Elevation rise, pipe length, narrow diameter, and sharp bends/fittings steadily erode pressure from pump to emitters.",
+    "Running smaller irrigation zones sequentially cuts peak flow and slashes friction drop along existing mainlines.",
+    "Opening and closing valves slowly and avoiding oversized flow velocity prevent dangerous water-hammer pipe bursts.",
+    "Collect exact lengths, rises, bends, and emitter demands on paper—then let an irrigation engineer size pipes from verified charts."
+  ],
+  "exercise": {
+    "title": "Build a hydraulic design input sheet for an irrigation engineer",
+    "steps": [
+      "Sketch a clean top-down and side elevation line of your water source, mainline route, branch valves, and farthest irrigated crop block.",
+      "Count and mark every major elbow, tee, filter station, uphill rise, and downhill drop—without inventing pressure figures or pipe sizes.",
+      "Divide the sketch visually into smaller balanced zone valves and write two sentences explaining how sequencing reduces friction drag.",
+      "List the verified documents an engineer will consult before approving pipe diameters (friction-loss charts, emitter length limits, and pump curve)."
+    ],
+    "doneWhen": "You have a neat hydraulic input diagram, bend/slope tally, zone-sequencing note, and chart checklist ready for an engineer.",
+    "safety": [
+      "This exercise is paper planning only—never tap pressurised mainlines, slam valves shut quickly, or fit unrated tubing onto pumped headers.",
+      "Stand clear of air vents and fittings during specialist pressure testing.",
+      "Engage a qualified irrigation engineer to approve pipe pressure ratings, regulators, relief valves, and air-release locations."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A grower doubles the water flow pushed through the exact same slim irrigation pipe to run two zones at once. What happens to friction loss?",
+      "options": [
+        "It stays the same, as the pipe itself has not changed",
+        "It falls, as fast water has less time to rub the wall",
+        "It climbs steeply, and the far emitters run short",
+        "It climbs, but only where the pipe has a sharp bend"
+      ],
+      "answer": 2,
+      "explanation": "Forcing far more water through a narrow pipe multiplies velocity and wall rubbing dramatically, robbing pressure sharply from far outlets."
+    },
+    {
+      "id": "q2",
+      "question": "Which simple operational change cuts peak friction drag on an existing farm mainline WITHOUT replacing buried pipes?",
+      "options": [
+        "Watering smaller matched zones one after the other",
+        "Opening all the zones together for a shorter time",
+        "Fitting a stronger pump and keeping the zones as they are",
+        "Half closing the main valve to calm the water down"
+      ],
+      "answer": 0,
+      "explanation": "Sequencing smaller zones lowers peak flow travelling through the mainline at any moment, preserving pressure at far blocks."
+    },
+    {
+      "id": "q3",
+      "question": "What triggers destructive water hammer inside a farm mainline carrying fast-moving water?",
+      "options": [
+        "Running the pump for many hours without a pause",
+        "Shutting a valve quickly against fast-moving water",
+        "Using a pipe that is wider than the flow calls for",
+        "Closing a valve slowly while the water is running"
+      ],
+      "answer": 1,
+      "explanation": "Stopping fast-moving water abruptly sends a fierce shockwave backward through the pipe that can shatter fittings and split headers."
+    },
+    {
+      "id": "q4",
+      "question": "Why do irrigation engineers often place vertical air-release valves at the highest crests of a sloped mainline?",
+      "options": [
+        "To drain water out whenever the pressure gets too high",
+        "To let air bubbles in, which help the water uphill",
+        "To show from far away that the pump is running",
+        "To let out trapped air that would choke the flow"
+      ],
+      "answer": 3,
+      "explanation": "Air pockets gather naturally at high crests, choking flow like an invisible blockage—air vents release pockets cleanly and protect pipes."
+    },
+    {
+      "id": "q5",
+      "question": "Which reliable source should determine exact mainline and manifold diameters for a sloped irrigation project?",
+      "options": [
+        "Friction-loss charts, checked by an irrigation engineer",
+        "The size of the pump outlet, used for the whole line",
+        "The size a neighbour uses for a field of the same area",
+        "The widest pipe there is, as wider is always better"
+      ],
+      "answer": 0,
+      "explanation": "Proper sizing combines run lengths, rises, fittings, velocity limits, and verified friction tables with the pump curve—never thread fit or guesswork."
+    }
+  ]
+}

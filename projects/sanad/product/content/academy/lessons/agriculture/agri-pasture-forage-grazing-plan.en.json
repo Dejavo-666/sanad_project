@@ -1,0 +1,232 @@
+{
+  "minutes": 18,
+  "recap": "From ration planning concepts, you know how animals need steady roughage, balanced energy and protein, clean water, and gradual transitions between feed batches so digestion stays calm. Protecting pasture plants and preserving dry forage safely completes that feeding chain across both lush spring months and dry winter weeks.",
+  "objectiveBlocks": [
+    1,
+    3
+  ],
+  "intro": "Turn animals loose on one open pasture all year and two predictable losses follow: favourite plants get bitten down to bare dirt while tough weeds take over, and compacted hooves turn winter rain into muddy runoff. Rotational grazing fixes the land quietly by giving roots regular rest—and careful hay storage keeps hard-won winter forage sweet, dry, safe from toxic mould, and free from dangerous spontaneous barn fires.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why resting paddocks grows more forage than continuous grazing",
+      "body": "Grass and forage legumes feed their roots using sunlight captured by green leaves. When animals stay continuously inside one big field, they nibble the sweetest regrowth shoots over and over before leaves ever rebuild root reserves. Over months, root depth shrinks, bare patches open up to erosion and hard crusting, soil stops soaking up rain, and hardy unpalatable weeds fill every gap.\n\nRotational grazing splits the pasture into several smaller fenced paddocks using sturdy temporary or permanent dividers and moves the group forward before plants drop into bare stubble. Rested paddocks regrow vigorously from strong intact roots, shade cool soil moisture, trap rainwater cleanly, and interrupt certain livestock parasite cycles linked to close dirty turf. Plan reliable shade, clean portable water points, and solid gate routes into every paddock so moves stay calm and low-stress for both people and animals."
+    },
+    {
+      "type": "diagram",
+      "heading": "Example rotational paddock cycle across four grazed divisions",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "p1",
+            "label": "Active grazed paddock",
+            "kind": "source"
+          },
+          {
+            "id": "move",
+            "label": "Move before bare soil",
+            "kind": "control"
+          },
+          {
+            "id": "rest",
+            "label": "Root and leaf rest",
+            "kind": "part"
+          },
+          {
+            "id": "regrow",
+            "label": "Tall leafy regrowth",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "p1",
+            "to": "move",
+            "kind": "signal"
+          },
+          {
+            "from": "move",
+            "to": "rest",
+            "kind": "signal"
+          },
+          {
+            "from": "rest",
+            "to": "regrow",
+            "kind": "signal"
+          },
+          {
+            "from": "regrow",
+            "to": "p1",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "p1": "Ensure shade and clean water inside each paddock.",
+          "move": "Shift stock while protective leaf cover remains.",
+          "rest": "Roots recover energy; hooves stay off wet ground.",
+          "regrow": "Return only once plants reach strong canopy cover."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Visible contrast between a rested green pasture and a moderately grazed paddock",
+      "picture": {
+        "brief": "Wide outdoor photo in gentle afternoon sunlight showing a clean straight fence dividing a lush leafy rested green pasture on the left from a shorter grazed paddock on the right that still keeps protective stubble cover without muddy bare dirt, open clear sky above.",
+        "alt": "Fence line dividing lush rested forage from moderately grazed paddock."
+      },
+      "caption": "Simple paddock dividers give grazed plants time to recover deep roots while maintaining calm stubble cover that shields soil from rain impact."
+    },
+    {
+      "type": "text",
+      "heading": "Protecting baled hay and conserved forage from mould and heating",
+      "body": "Preserved hay, straw, and wrapped forage carry herds cleanly through hot dry gaps or freezing winters—yet moisture turns stacked forage into two severe hazards. First, damp bales grow fuzzy mould and dusty spores that damage animal lungs, ruin feed value, and can produce dangerous mycotoxins causing illness or lost pregnancies. Never toss visibly mouldy, musty, or slimy bales into troughs hoping hungry stock will sort around the bad spots; discard spoiled feed safely according to farm waste rules and ask a vet if questionable batches were eaten.\n\nSecond, baling or stacking hay while damp drives fierce microbial and chemical heating deep inside tightly packed stacks. Left unnoticed, internal temperatures climb quietly toward spontaneous combustion—igniting an entire barn from the inside out even weeks after harvest! Store dry bales up off bare dirt on pallets or gravel inside airy, rainproof, shaded shelters; keep roof gutters working; leave ventilation gaps around stacks; and store hay separate from fuel, motors, and livestock stalls. Have experienced farm managers check suspicious warm, sweet-caramel, or steamy smells immediately and call emergency fire services if stacks smoke or feel scorching hot."
+    },
+    {
+      "type": "steps",
+      "heading": "Daily calm routine for pasture checks and hay-store protection",
+      "items": [
+        "Walk the active paddock quietly to check water troughs, shade access, sturdy fencing, and remaining leaf cover before bare patches appear.",
+        "Rotate stock earlier during wet soggy spells so heavy hooves do not churn fragile topsoil into compacted mud.",
+        "Inspect hay-shed roofs, gutters, dry pallets, and side curtains after every rainstorm so creeping dampness never wets bottom bales.",
+        "Sniff briefly at the open doorway for musty mould, burnt caramel sweetness, or wispy steam—and call fire services right away if dangerous heating appears."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium interior photo of a clean airy farm hay shelter showing neat dry golden rectangular bales stacked neatly on raised wooden pallets well off a dry concrete floor, generous ventilation gap beside corrugated roof wall, dry clear sunlight entering wide doorway.",
+            "alt": "Dry hay bales stacked on raised pallets inside an airy shaded shelter."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Damp stacked hay can spontaneously ignite inside a closed barn without any spark. Never climb alone onto suspiciously warm, steaming, or burnt-smelling bale stacks—hidden burned cavities can collapse underneath your weight. Clear livestock and vehicles away immediately, keep fuel and machinery out of hay barns, and call emergency fire services. Heavy falling bales also crush fatally; keep bystanders well clear during stacking."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Moving animals ahead of bare stubble so roots rebuild depth and soil avoids muddy compaction.",
+        "Stacking dry cured bales on raised pallets inside ventilated leak-free shelters away from fuel.",
+        "Monitoring hay sheds for damp, mould, or caramel-heat smells and calling fire pros if stacks heat up."
+      ],
+      "bad": [
+        "Leaving animals in one paddock year-round until roots thin and weeds dominate bare soil.",
+        "Baling damp hay tight and packing it right against barn walls or livestock bedding.",
+        "Feeding visibly mouldy or sour bales to save money, risking lungs and herd health."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Rotational grazing",
+          "original": "Rotational grazing",
+          "meaning": "Moving livestock through smaller fenced paddocks in sequence so each grazed area rests and rebuilds roots."
+        },
+        {
+          "term": "Paddock",
+          "original": "Paddock",
+          "meaning": "A fenced pasture subdivision supplied with water and shade for controlled grazing periods and planned recovery."
+        },
+        {
+          "term": "Spontaneous combustion",
+          "original": "Hay self-heating fire",
+          "meaning": "Hidden internal fire caused by damp stacked forage trapping microbial and chemical heat until ignition occurs."
+        },
+        {
+          "term": "Mycotoxins",
+          "original": "Mycotoxins",
+          "meaning": "Toxic compounds produced by moulds growing on damp or spoiled forage and grains, harming livestock health."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Split pastures into rested paddocks and move animals before bare dirt appears so plant roots recover and soil stays open.",
+    "Shift stock off soggy turf during wet weather to prevent deep hoof compaction and muddy runoff.",
+    "Stack fully cured dry hay off the ground inside airy, rainproof shelters kept separate from fuel, sparks, and livestock pens.",
+    "Mouldy bales risk mycotoxins, and caramel-smelling or steaming hay stacks signal lethal spontaneous combustion—call fire services."
+  ],
+  "exercise": {
+    "title": "Draw a four-paddock grazing and dry-forage storage map",
+    "steps": [
+      "Sketch one pasture divided into four neat paddocks showing shade spots, gate connections, and clean water access in every section.",
+      "Number the paddocks in grazing order and write a short arrow note reminding you to shift stock before bare dirt shows.",
+      "Draw a separate shaded hay-store box well apart from fuel cans, motors, and livestock stalls, noting raised pallets and roof gutter checks.",
+      "Write a short safety card listing three warning smells or sights (mould, caramel sweetness, wispy steam) that require immediate action."
+    ],
+    "doneWhen": "You have a clear four-paddock grazing plan, separated dry hay-store sketch, and forage warning card on one sheet.",
+    "safety": [
+      "This exercise is paper planning only—never climb onto warm or steaming bale stacks or disturb suspected spontaneous heating cavities alone.",
+      "If smoke, steam, or sharp burnt-caramel odour rises from stacked forage, evacuate nearby stock and call emergency fire services immediately.",
+      "Stay well clear of elevated bale loaders and heavy stacked tiers that could shift or collapse."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What happens to pasture grasses when livestock stay continuously inside one big undivided field all year?",
+      "options": [
+        "The best grasses lose their roots, and weeds take over",
+        "The grass thickens, since grazing always makes it grow",
+        "The manure feeds the field, so no part ever wears out",
+        "The animals share out the field and rest parts of it"
+      ],
+      "answer": 0,
+      "explanation": "Repeated nipping prevents leaves from rebuilding root energy, leaving bare compacted patches where erosion and tough weeds flourish."
+    },
+    {
+      "id": "q2",
+      "question": "Why should dry baled hay rest on raised pallets or gravel inside an airy shed rather than directly on bare soil?",
+      "options": [
+        "Bare soil draws the food value out of the lower bales",
+        "Ground damp would soak into the hay and turn it mouldy",
+        "Pallets dry out hay that was baled while still damp",
+        "Raised bales weigh less on the stack and never slide"
+      ],
+      "answer": 1,
+      "explanation": "Moisture wicking from bare ground breeds fuzzy mould, respiratory dust, and mycotoxins while weakening stacked bottom tiers."
+    },
+    {
+      "id": "q3",
+      "question": "You open a hay barn door and notice a sweet burnt-caramel smell plus faint steam rising from the centre of a tight bale stack. What must you do?",
+      "options": [
+        "Pull out the hot bales in the middle to let them cool",
+        "Wait until morning to see if the stack cools by itself",
+        "Keep everyone away and call the fire service at once",
+        "Climb up and feel the bales, to find the hottest spot"
+      ],
+      "answer": 2,
+      "explanation": "Caramel odour and steam warn of spontaneous combustion heating with hidden hollow cavities that can ignite or collapse fatally."
+    },
+    {
+      "id": "q4",
+      "question": "Why is it unsafe to toss visibly mouldy hay into troughs assuming animals will simply leave the bad parts?",
+      "options": [
+        "It is only unsafe for young animals, not for adults",
+        "Mould only lowers the taste, so they eat less of it",
+        "It is safe once it has been shaken out and sun-dried",
+        "Spores and toxins spread unseen and can make them ill"
+      ],
+      "answer": 3,
+      "explanation": "Hidden fungal toxins and respiratory dust harm lungs, digestion, and herd fertility even when only scattered clumps look spoiled."
+    },
+    {
+      "id": "q5",
+      "question": "What should you do with grazing rotations during unusually wet muddy weather?",
+      "options": [
+        "Move the animals off the soaked paddocks earlier",
+        "Keep them longer, since wet grass grows back fast",
+        "Keep to the planned dates, whatever the weather is",
+        "Put the whole herd in one corner to spare the rest"
+      ],
+      "answer": 0,
+      "explanation": "Shifting hooves off soaked topsoil early prevents deep pugging compaction that stunts grass recovery for months afterwards."
+    }
+  ]
+}

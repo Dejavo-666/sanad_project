@@ -1,0 +1,232 @@
+{
+  "minutes": 17,
+  "recap": "From the daily walk-around inspection on farm tractors and trailers, you know to confirm flat ground, lowered implements, engine off, keys removed, brakes set, and wheels chocked before inspecting tyres, shields, and hitches. You also know why hydraulic leaks and missing guards go straight to certified workshops.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Even top-quality seed, fertiliser, or compost cannot rescue an uneven crop stand caused by a crooked seed drill, worn opener blades, or a tilted implement frame. Understanding conceptually why spacing, wear-part checks, hitch level, and operator manuals govern setup saves costly seed waste and patchy yields—while keeping every worker safely clear of heavy raised implements supported only by hydraulics.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why level hitching, spacing, and wear checks prevent uneven stands",
+      "body": "A field implement—such as a seed drill, planter, chisel plough, or spreader—only performs as designed when its frame rides level both front-to-back and side-to-side. Tilt a seed drill nose-down and the front openers bury seed too deeply while rear rows skim dry crust; lean it sideways and one half plants heavy while the other leaves bare skips. Check the implement's exact operator manual for linkage levelling procedures carried out by trained operators on solid level pads.\n\nWear parts silently drift output long before breaking cleanly. Dull furrow discs leave rough smeared trenches that trap air pockets around seeds; worn metering gears or stretched drive chains drop seed unevenly down the row; plugged seed tubes leave silent empty strips behind a busy tractor. Checking uniformity conceptually—and recording actual field emergence alongside seed-bag tags—spots drifting wear before next season's crop suffers."
+    },
+    {
+      "type": "diagram",
+      "heading": "Effects of a level properly set implement versus tilted setup",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            {
+              "id": "r_frame",
+              "label": "Level frame and clear tubes",
+              "thickness": "thin"
+            },
+            {
+              "id": "r_depth",
+              "label": "Uniform seed depth across rows",
+              "thickness": "medium"
+            },
+            {
+              "id": "r_stand",
+              "label": "Even vigorous crop emergence",
+              "thickness": "thick"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "section",
+          "direction": "top_to_bottom",
+          "layers": [
+            {
+              "id": "w_frame",
+              "label": "Tilted frame or blocked tube",
+              "thickness": "thin"
+            },
+            {
+              "id": "w_depth",
+              "label": "Shallow crusts and buried rows",
+              "thickness": "medium"
+            },
+            {
+              "id": "w_stand",
+              "label": "Patchy skips and wasted seed",
+              "thickness": "thick"
+            }
+          ]
+        },
+        "reason": "Consistent frame level, intact opener discs, and unobstructed metering tubes place every row into even moisture for uniform germination."
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Parked seed drill lowered flat onto solid dry ground",
+      "picture": {
+        "brief": "Medium outdoor daylight photo of a clean parked green agricultural seed drill disconnected safely and resting completely flat on solid level dry gravel with built-in parking stands locked firmly, closed dry hopper lid and intact drive guard visible.",
+        "alt": "Parked seed drill resting flat on level gravel with locked parking stands."
+      },
+      "caption": "Never inspect, clear, or measure an implement held up in the air—always confirm it sits grounded flat with its stands locked."
+    },
+    {
+      "type": "order",
+      "heading": "Conceptual pre-season implement setup review with the manual",
+      "items": [
+        "Pull out the exact manufacturer operator manual for the implement model and read its setup chart, safety decals, and warning notes before walking toward the machine.",
+        "With the tractor detached (or shut completely off, key out, and implement lowered flat onto firm ground), look across the row units for visibly worn discs, loose press wheels, bent tines, or cracked seed hoses.",
+        "Check hoppers from ground level for dry old leftover fertiliser crust, insect nests, mouse chewing, or damp clumped seed that blocks metering flutes immediately on pass one.",
+        "Watch trial emergence strips on paper or during a calm field walk after a licensed operator plants—measuring whether rows sprout evenly across the full pass width rather than trusting a smooth cab ride.",
+        "Note adjustments, blocked rows, and replacement parts inside the machine's logbook and leave mechanical calibration, chain tensioning, and hydraulic cylinder repairs to certified operators and workshops."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor view of the clean lower opener disc assembly and flexible black seed drop tube of a grounded stationary seed drill sitting flat over dry farm gravel, dry intact frame bolt hardware clearly visible.",
+            "alt": "Clean lower opener discs and drop tubes on a grounded seed drill."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Wide outdoor morning photo of a freshly sprouted farm field showing neat evenly spaced uniform green crop rows emerging cleanly across flat soil, one clear visual contrast example of good level planting.",
+            "alt": "Evenly spaced uniform young crop rows emerging across a well-planted field."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Never trust raised hydraulics and rely on exact manual procedures",
+      "body": "The deadliest mistake around field implements happens fast: a worker steps beneath or leans under a raised seed drill, loader, or mower held up solely by tractor hydraulics to peek at a blocked tube or nudge a stuck disc. One worn seal, snapped hose, bumped lever, or cooling valve drops hundreds of kilos instantaneously—crushing without sound or warning. Always keep completely clear of any raised load unless it rests firmly on flat ground or approved rated mechanical safety stands placed by a certified workshop mechanic.\n\nNotice also why guesswork calibration ruins budgets: two seed varieties with different kernel sizes flow very differently through the exact same metering gate, and fertiliser blends vary widely in density and humidity. Always follow the calibration test sheet inside the manufacturer manual and verify target spacing and rates with your local agronomist and seed bag label—never copy gate notch settings straight from a neighbour's drill."
+    },
+    {
+      "type": "warning",
+      "body": "Never reach, kneel, or stand underneath any raised mower, seed drill, plough, or loader supported solely by hydraulic pressure—a single seal or hose failure drops the machine fatally in a split second. Never clear jammed feed tubes while powered shafts or rollers can turn, and keep hands off sharp opener discs. Use certified mechanics, proper lockout, and rated support stands."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Inspecting grounded implements flat on solid pads strictly alongside the manufacturer operator manual.",
+        "Checking hoppers, seed tubes, frame level, and opener wear visually before a licensed operator runs.",
+        "Following manual calibration charts per exact seed batch instead of copying another grower's notch setting."
+      ],
+      "bad": [
+        "Ducking quickly underneath a raised hydraulic seed drill just to unplug one jammed rubber seed tube.",
+        "Running last year's damp clumped fertiliser or uncleaned mouse-nested hoppers on the first planting pass.",
+        "Assuming every variety flows identically through the same gate notch without reading the bag or manual."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Opener disc",
+          "original": "Seed furrow opener",
+          "meaning": "The steel blade or disc cutting a narrow consistent groove in soil so seeds land evenly in damp ground."
+        },
+        {
+          "term": "Metering unit",
+          "original": "Seed metering mechanism",
+          "meaning": "The calibrated roller or plate inside a drill hopper releasing consistent seed spacing down each drop tube."
+        },
+        {
+          "term": "Hydraulic crush zone",
+          "original": "Suspended load crush zone",
+          "meaning": "The lethal area beneath raised implements held up only by fluid pressure instead of resting on solid ground or rated stands."
+        },
+        {
+          "term": "Operator manual",
+          "original": "Manufacturer operator manual",
+          "meaning": "The model-specific official guide listing safe hitch levelling, setup charts, guards, and calibration tests."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Level frame hitching, clean unobstructed tubes, and sharp opener discs prevent buried rows and bare planting skips.",
+    "Always calibrate per exact seed or fertiliser batch using the implement's operator manual—never borrow a neighbour's notch setting.",
+    "Never step, kneel, or reach beneath any raised implement held only by hydraulics—confirm it rests flat on solid ground first.",
+    "Keep mechanical adjustments, drive chains, and hydraulic service strictly with trained operators and certified workshops."
+  ],
+  "exercise": {
+    "title": "Create a grounded implement pre-season check card on paper",
+    "steps": [
+      "Draw a simple top-down sketch of a multi-row seed drill showing the dry hopper, metering units, flexible drop tubes, opener discs, press wheels, and hitch level line.",
+      "Circle three spots where wear or blockages create uneven stands (for example a bent disc, clogged drop tube, or clumped corner in the hopper).",
+      "Write a short three-sentence note explaining why copying a neighbour's notch setting fails across different seed sizes and why raised hydraulics are never safe supports.",
+      "List the safe shutdown conditions and workshop referral triggers to check before any licensed operator begins field work."
+    ],
+    "doneWhen": "You have a labelled drill diagram, uneven-stand troubleshooting notes, and written hydraulic safety rules.",
+    "safety": [
+      "This exercise is paper planning and dry distance observation only—never step beneath raised implements or reach near unguarded openers or metering shafts.",
+      "Confirm machines are detached or shut off with keys out and resting flat on solid ground before visual checks.",
+      "Call a certified agricultural workshop mechanic for hydraulic faults, broken chains, worn bearings, or structural cracks."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What happens in the field when a seed drill rides tilted nose-down front-to-back during planting?",
+      "options": [
+        "Every row goes deeper by the same amount",
+        "Front rows go too deep, and rear rows stay shallow",
+        "The left half gets more seed than the right half",
+        "Nothing changes, as the discs find their own depth"
+      ],
+      "answer": 1,
+      "explanation": "A tilted frame changes working depth unevenly between front and rear units, producing patchy, delayed, or missing crop rows."
+    },
+    {
+      "id": "q2",
+      "question": "Why must you never crawl under a raised seed drill or mower supported only by the tractor's hydraulic lift arms?",
+      "options": [
+        "It is safe if the engine is off and the brake is set",
+        "It is safe for a quick look, as the arms sink slowly",
+        "One failed seal or hose drops the machine in an instant",
+        "The only danger is hot oil dripping onto the skin"
+      ],
+      "answer": 2,
+      "explanation": "Hydraulic pressure can vanish instantaneously with zero warning; work only beside equipment grounded flat or on approved rated stands."
+    },
+    {
+      "id": "q3",
+      "question": "A fresh crop emerges strongly across four rows, yet one narrow row shows a clean bare skip for the whole field length. What fits best?",
+      "options": [
+        "A blocked tube or a jammed metering unit on that row",
+        "A frame that was tilted from front to back all day",
+        "A poor batch of seed, bought too late in the season",
+        "A lack of rain on that part of the field after sowing"
+      ],
+      "answer": 0,
+      "explanation": "A crisp straight missing strip matching one single drill width strongly points to a clogged tube, bridged hopper pocket, or broken drive on that unit."
+    },
+    {
+      "id": "q4",
+      "question": "Why is copying a neighbour's exact seed-gate notch setting unreliable when switching to a new seed variety or fertiliser?",
+      "options": [
+        "The notch wears down, so it must change every season",
+        "The notch only sets the depth, and never the amount",
+        "All seed flows alike, but soils take it in differently",
+        "Size, shape and density change how seed flows through"
+      ],
+      "answer": 3,
+      "explanation": "Even minor shifts in seed size, coating, or density change drop rates drastically—always calibrate from the official manual for that batch."
+    },
+    {
+      "id": "q5",
+      "question": "Where should you look first to confirm safe hitch levelling, setup steps, and calibration charts for a specific implement?",
+      "options": [
+        "The maker's operator manual for that exact model",
+        "The manual of a similar drill from another maker",
+        "The settings that worked on this field last season",
+        "A video by a farmer who grows the very same crop"
+      ],
+      "answer": 0,
+      "explanation": "Every implement model carries specific levelling, guard, and calibration instructions published by its maker in the operator manual."
+    }
+  ]
+}

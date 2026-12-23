@@ -1,0 +1,238 @@
+{
+  "minutes": 18,
+  "recap": "From the pesticide label safety framework, you know that product labels are legal instructions covering protective gear, approved crops, re-entry intervals, pre-harvest intervals, and storage rules. From biological control in greenhouses, you also know how scouting logs and protecting beneficial insects lower heavy spray reliance right from the start.",
+  "objectiveBlocks": [
+    1,
+    3
+  ],
+  "intro": "When a grower sprays the exact same product family month after month because it worked once, something invisible happens inside the pest population: the toughest survivors breed while weak ones disappear, leaving a stubborn strain that shrugs off even full label treatments. Preventing resistance starts with rotating cultural defenses and approved mode-of-action groups—and auditing honest scouting logs with an agronomist every single season.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How pest resistance builds silently inside repeated spray routines",
+      "body": "Insect pests, mites, plant fungi, and weeds reproduce fast. In any crowded patch, a tiny natural minority carries traits that survive a particular chemical attack better than the rest. Spraying the same product—or two different brand names that secretly share the exact same chemical mode-of-action group—wipes out the vulnerable majority and leaves the toughest survivors to mate cleanly with each other. Within just a few generations, resistance takes over.\n\nNotice how brand names fool beginners constantly. Changing from Bottle A to Bottle B feels like rotation, yet both labels may list the exact same official group code printed by international resistance committees. True rotation combines non-chemical cultural practices (clean screening, crop rotation, weed control, balanced watering, resistant varieties, and beneficial organisms) with approved mode-of-action group rotation advised by a qualified agronomist—never guessing homemade cocktails or stretching off-label rates."
+    },
+    {
+      "type": "diagram",
+      "heading": "Why repeating one mode-of-action group breeds resistant pests",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "pop",
+            "label": "Mixed pest population",
+            "kind": "source"
+          },
+          {
+            "id": "same",
+            "label": "Repeated single group",
+            "kind": "part"
+          },
+          {
+            "id": "surv",
+            "label": "Tough survivors breed",
+            "kind": "part"
+          },
+          {
+            "id": "fail",
+            "label": "Spray control collapses",
+            "kind": "outlet"
+          },
+          {
+            "id": "rot",
+            "label": "Cultural + group rotation",
+            "kind": "control"
+          }
+        ],
+        "edges": [
+          {
+            "from": "pop",
+            "to": "same",
+            "kind": "signal"
+          },
+          {
+            "from": "same",
+            "to": "surv",
+            "kind": "signal"
+          },
+          {
+            "from": "surv",
+            "to": "fail",
+            "kind": "signal"
+          },
+          {
+            "from": "pop",
+            "to": "rot",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "pop": "A few tough individuals survive naturally.",
+          "same": "Different brands can still share one mode of action.",
+          "surv": "Repeated pressure selects only resistant offspring.",
+          "fail": "Approved tools stop helping whole valleys.",
+          "rot": "Diversify cultural steps and approved groups."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Spotting recurring pest hot spots across a seasonal scouting notebook",
+      "picture": {
+        "brief": "Medium outdoor photo beside a tidy sunlit vegetable greenhouse entrance showing an agronomist and farm manager quietly comparing a clean blank paper notebook chart beside yellow insect sticky monitoring cards hanging neatly near clean doorway mesh.",
+        "alt": "Agronomist and grower reviewing scouting observations outside a screened greenhouse."
+      },
+      "caption": "Year-over-year scouting logs reveal which doorways, damp corners, or weed edges feed pests first so non-chemical fixes close weak spots."
+    },
+    {
+      "type": "text",
+      "heading": "Running calm seasonal audits with a qualified agronomist",
+      "body": "At the close of every crop season, sit down calmly with your scouting binder, crop map, and certified agronomist before buying next season's inputs. Ask four blunt audit questions. First: where did outbreaks always begin (door screens with small tears, unweeded perimeter margins, shady humid benches, or nursery trays)? Fix physical entry points and airflow first so pests lose their easy doorway. Second: did beneficial insects, traps, resistant varieties, and crop rotation cut total intervention pressure?\n\nThird: look honestly at the chronological sequence of mode-of-action groups used across the year—did consecutive generations ever see the exact same group under different bottle names? Fourth: confirm every decision honours national registration, label rates, protective gear, re-entry times, pre-harvest intervals, and licensed application rules where required. A quiet written review prevents panic spraying next summer and preserves vital crop-protection tools for your entire farming community."
+    },
+    {
+      "type": "steps",
+      "heading": "End-of-season pest resistance review steps",
+      "items": [
+        "Gather the season's weekly scouting cards, greenhouse doorway notes, and block maps onto one tidy desk.",
+        "Highlight recurring trouble corners such as humid back walls, torn screen strips, or host weeds along fences.",
+        "List every approved crop-protection intervention by official mode-of-action group rather than bottle nickname—never guess if missing.",
+        "Review the timeline with a certified agronomist to plug physical entry gaps and map non-chemical defenses for next season."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor photo of an intact fine-mesh insect screen doorway along a clean swept greenhouse wall with smooth metal threshold seal and weed-free gravel border outside in crisp daylight.",
+            "alt": "Intact greenhouse insect screen door and clean weed-free gravel edge."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never mix unauthorised pesticide tank cocktails, increase rates above the official product label, or use unregistered chemicals to fight suspected resistance—these actions poison workers, harm pollinators, ruin soil and water, and break national law. Only trained, properly protected, or licensed applicators may handle regulated crop-protection products strictly per official label directions."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Combining intact screens, weed-free edges, rotation, resistant varieties, and beneficial organisms first.",
+        "Tracking official mode-of-action groups—never relying purely on different bottle names.",
+        "Reviewing seasonal scouting logs with a certified agronomist before buying next year's supplies."
+      ],
+      "bad": [
+        "Spraying the same chemical mode-of-action group repeatedly across consecutive pest generations.",
+        "Boosting rates off-label or mixing unauthorized tank brews when a pest stops responding.",
+        "Leaving torn insect screens and host weeds beside vents while blaming approved tools."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Pest resistance",
+          "original": "Pesticide resistance",
+          "meaning": "An inherited decline in a pest population's sensitivity caused by repeated survival of tough individuals under the same treatment group."
+        },
+        {
+          "term": "Mode of action",
+          "original": "Mode-of-action group",
+          "meaning": "The specific biological way a crop-protection product affects a pest; different brands often share the same group."
+        },
+        {
+          "term": "Seasonal audit",
+          "original": "End-of-season IPM review",
+          "meaning": "A calm structured review of scouting logs, entry weak spots, and group timelines with a qualified agronomist."
+        },
+        {
+          "term": "Cultural defense",
+          "original": "Cultural pest control",
+          "meaning": "Non-chemical prevention such as screens, crop rotation, clean margins, airflow, and hardy cultivars."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Pest resistance builds when repeated exposure to one mode-of-action group lets only tough survivors reproduce.",
+    "Two different brand names can share the exact same mode-of-action group—always verify official groups with an agronomist.",
+    "Pair cultural defenses, intact screens, rotation, and beneficials first so chemical tools stay effective longer.",
+    "Never exceed label rates or mix unapproved cocktails when control weakens; audit weak spots seasonally instead."
+  ],
+  "exercise": {
+    "title": "Sketch a seasonal resistance-prevention audit sheet",
+    "steps": [
+      "Draw a simple three-column log table headed Physical weak spot, Cultural fix planned, and Responsible person.",
+      "Add three realistic weak-spot examples (torn doorway mesh, weedy ditch beside vents, damp crowded back corner).",
+      "Write a short reminder line noting why tracking official mode-of-action groups matters more than tracking bottle nicknames.",
+      "List two questions you will bring to your end-of-season agronomist review meeting."
+    ],
+    "doneWhen": "You have a clean seasonal weak-spot audit sheet, mode-of-action reminder, and agronomist discussion questions on one page.",
+    "safety": [
+      "This exercise is desk review planning only—never apply, mix, or handle regulated pesticides without label training and protective gear.",
+      "Never raise rates above official labels or combine unapproved tank mixes when suspecting resistance.",
+      "Always respect legal licensing, re-entry intervals, pre-harvest intervals, and national registration rules."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why can switching from Brand X to Brand Y still speed up pest resistance inside a greenhouse?",
+      "options": [
+        "Both can belong to the same mode-of-action group",
+        "Any change of product makes pests stronger",
+        "The second brand is usually the weaker one",
+        "Two brands in one season cancel each other out"
+      ],
+      "answer": 0,
+      "explanation": "Manufacturers sell identical chemical modes of action under different brand names; only rotating distinct groups and cultural tools slows resistance."
+    },
+    {
+      "id": "q2",
+      "question": "When pests stop responding well to an approved treatment, what is the dangerous illegal response beginners sometimes try?",
+      "options": [
+        "Changing to a group that the agronomist has named",
+        "Raising the dose above the label or mixing brews",
+        "Leaving a few rows unsprayed to protect helpers",
+        "Pulling out infested plants before spraying again"
+      ],
+      "answer": 1,
+      "explanation": "Exceeding label rates or mixing unapproved cocktails breaks the law, endangers workers and pollinators, and accelerates resistance even faster."
+    },
+    {
+      "id": "q3",
+      "question": "What should an end-of-season scouting log audit examine FIRST before choosing next year's products?",
+      "options": [
+        "Which product knocked the pests down fastest",
+        "Which brands will be on sale before spring",
+        "Where the pests got in and started each time",
+        "How much stronger next year's dose should be"
+      ],
+      "answer": 2,
+      "explanation": "Closing torn screens, damp stagnant corners, and host weed borders stops pests entering before any crop-protection product is needed."
+    },
+    {
+      "id": "q4",
+      "question": "How does combining crop rotation, beneficial insects, and airflow help slow chemical resistance?",
+      "options": [
+        "They make each spray stick longer to the leaves",
+        "They break down old spray left in the soil",
+        "They make resistant pests weak again in days",
+        "Fewer pests are left, so sprays are needed less"
+      ],
+      "answer": 3,
+      "explanation": "Lowering pest populations through cultural and biological tools reduces exposure frequency and preserves approved treatments for genuine need."
+    },
+    {
+      "id": "q5",
+      "question": "Who should help review a farm's annual pest-control sequence and mode-of-action group rotation plan?",
+      "options": [
+        "A qualified agronomist who checks the labels",
+        "The shop assistant who sells the products",
+        "A neighbour whose crop looked clean this year",
+        "Nobody, if the same plan worked last year"
+      ],
+      "answer": 0,
+      "explanation": "A certified agronomist confirms official group codes, local registrations, beneficial compatibility, and legal label compliance."
+    }
+  ]
+}

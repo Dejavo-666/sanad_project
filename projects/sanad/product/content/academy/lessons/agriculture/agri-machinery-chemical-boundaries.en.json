@@ -1,0 +1,246 @@
+{
+  "minutes": 16,
+  "recap": "From farm hand tool safety and integrated pest management, you know how tool hygiene, guards, prevention, and physical barriers reduce everyday risk before harsh methods are ever considered. Heavy farm tractors, rotating power shafts, and regulated chemicals demand far stricter professional boundaries.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Across agriculture worldwide, tractor rollovers, power-take-off (PTO) entanglement, and accidental pesticide poisoning remain leading causes of farm fatalities. At a senior planning level, running a safe farm means setting non-negotiable operational boundaries: formal training and licensing for machines, intact guards always, locked downhill storage for plant-protection products, and strict emergency readiness for every person on site.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Non-negotiable machinery boundaries: rollovers and PTO entanglement",
+      "body": "Modern tractors stay safe only when operated by formally trained, licensed drivers inside intact safety envelopes. Tractor **rollovers** strike on steep cross-slopes, soft ditch edges, sharp high-speed turns with raised front loaders, and pulling heavy stuck loads hitched above the drawbar. An upright certified rollover protective structure (ROPS) paired with a fastened seatbelt keeps the driver inside a survival frame—without the seatbelt, a ROPS cannot prevent fatal ejection, and folding it down casually erases protection completely.\n\n**Power-take-off (PTO) entanglement** strikes faster than human reflexes can blink: a bare spinning rear shaft grabs a frayed jacket string, trouser cuff, or ponytail and wraps a person instantaneously with unstoppable torque. Never allow any machine to run with a cracked, missing, or unchained PTO shield; never step across an attached shaft even when supposedly disengaged; and never permit extra riders on fenders, drawbars, or trailers."
+    },
+    {
+      "type": "diagram",
+      "heading": "Two separate farm safety rings: machinery and chemical control",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "mach",
+            "label": "Tractor and PTO zone",
+            "kind": "source"
+          },
+          {
+            "id": "mguard",
+            "label": "Licensed driver + ROPS/shields",
+            "kind": "control"
+          },
+          {
+            "id": "chem",
+            "label": "Plant-protection store",
+            "kind": "source"
+          },
+          {
+            "id": "cguard",
+            "label": "Locked, vented, away from water",
+            "kind": "control"
+          },
+          {
+            "id": "safe",
+            "label": "Emergency plan and logs",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "mach",
+            "to": "mguard",
+            "kind": "signal"
+          },
+          {
+            "from": "mguard",
+            "to": "safe",
+            "kind": "signal"
+          },
+          {
+            "from": "chem",
+            "to": "cguard",
+            "kind": "signal"
+          },
+          {
+            "from": "cguard",
+            "to": "safe",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "mach": "Zero shortcuts on slopes, guards, or riders.",
+          "mguard": "Tag out defective gear straight to workshops.",
+          "chem": "Original containers upright in spill trays.",
+          "cguard": "Downslope and distant from wells and homes.",
+          "safe": "Post poison-control and rescue numbers visibly."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Safe parked tractor with upright rollover frame and intact shields",
+      "picture": {
+        "brief": "Wide outdoor daylight photo of a parked clean agricultural tractor on flat dry gravel showing an upright rigid rollover bar behind the operator seat, lowered implement resting flat on the ground, intact yellow plastic PTO guard clearly fitted, empty safe yard.",
+        "alt": "Parked farm tractor displaying upright rollover protection and intact yellow PTO shield."
+      },
+      "caption": "Never trade intact guards, lowered implements, or upright rollover bars for five minutes saved during busy planting weeks."
+    },
+    {
+      "type": "order",
+      "heading": "Setting up locked, labelled, water-safe agrichemical storage boundaries",
+      "items": [
+        "Choose a dedicated dry, shaded, ventilated, lockable cabinet or room sited well away from—and strictly downslope of—wells, cisterns, streams, living quarters, food, and livestock feed.",
+        "Keep every regulated product upright inside its sealed original factory container standing in a dry secondary spill tray capable of catching leaks cleanly.",
+        "Maintain visible waterproof hazard signage, updated inventory sheets, original Safety Data Sheets, and emergency spill-absorbent materials right outside the locked door.",
+        "Restrict key access strictly to certified licensed applicators—never ask untrained helpers, family guests, or seasonal pickers to open, measure, mix, or haul concentrates.",
+        "Post emergency poison-control, ambulance, and local authority spill-response contacts clearly at eye height beside the main farm gate and storage entrance."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium exterior photo of a sturdy locked grey metal farm storage room with vented door panels mounted on raised dry concrete far from open fields, water tanks, and livestock barns, clear empty dry gravel perimeter.",
+            "alt": "Locked vented metal chemical store separated far from water tanks and barns."
+          }
+        },
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor view beside an opened farm cabinet door showing upright sealed opaque jugs seated neatly inside a clean dry plastic containment tray, turned away so no lettering faces camera, gloved hand resting safely outside.",
+            "alt": "Sealed containers standing upright inside a clean plastic containment tray."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Supervising seasonal helpers and refusing unsafe shortcuts",
+      "body": "Good farm leadership means stating boundaries BEFORE work starts, not after an injury. Every new worker or seasonal helper needs a brief clear site walk naming off-limits tractor blind spots, locked chemical doors, emergency wash points, and posted re-entry closure markers—in the language they actually read fluently. Never ask anyone to override a guard, ride a trailer load, enter a freshly sprayed house, or guess a chemical dilution just because harvest weather looks rushed.\n\nKeep two distinct paper records separate from sales books: operator certification and equipment guard checks, plus chemical inventory and licensed application logs. When a machine guard cracks, a brake feels spongy, or a chemical drum weeps, pause work immediately, isolate the zone, and call a certified agricultural workshop or licensed hazardous-material specialist."
+    },
+    {
+      "type": "warning",
+      "body": "Tractor rollovers, spinning PTO shafts, and chemical poisoning kill adults within seconds. Never drive heavy tractors without formal training and licensing, never allow extra riders or bypass damaged shields, and leave regulated pesticides locked in their original containers for licensed applicators only. Post poison-control and emergency medical contacts visibly at every farm entrance."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Requiring formal licensing, upright ROPS with fastened seatbelts, and unbroken chained PTO shields.",
+        "Storing regulated products locked, upright, and downslope away from wells, homes, food, and feed.",
+        "Briefing every helper in their own language and halting work immediately when guards or drums fail."
+      ],
+      "bad": [
+        "Letting passengers sit on fenders, folding down ROPS permanently, or stepping over rear PTO shafts.",
+        "Keeping pesticides inside kitchen cupboards, feed rooms, or old drinking bottles near irrigation taps.",
+        "Pressuring untrained helpers to spray fields quickly or operate tractors with missing safety shields."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "ROPS and seatbelt",
+          "original": "Rollover protection + seatbelt",
+          "meaning": "The paired safety frame and restraint keeping a tractor driver inside the protected zone during a rollover."
+        },
+        {
+          "term": "PTO entanglement",
+          "original": "Power-take-off entanglement",
+          "meaning": "Instant severe injury when loose clothes, hair, or limbs wrap around an unguarded spinning drive shaft."
+        },
+        {
+          "term": "Secondary containment",
+          "original": "Spill containment tray",
+          "meaning": "An impermeable tray beneath stored chemical containers catching leaks before they soak soil or groundwater."
+        },
+        {
+          "term": "Site induction",
+          "original": "Worker safety induction",
+          "meaning": "A plain pre-work walk showing every new helper danger zones, locked doors, wash points, and emergency calls."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Keep an upright ROPS bar with fastened seatbelt, ban all fender riders, and never tolerate damaged or missing PTO shields.",
+    "Site locked vented agrichemical rooms downslope and well away from wells, streams, homes, packing areas, and animal feed.",
+    "Hold products strictly upright inside original containers on secondary spill trays, restricted to licensed applicators only.",
+    "Induct every helper clearly in their own language and pause work at once for any missing guard, leak, or unsafe shortcut."
+  ],
+  "exercise": {
+    "title": "Write a one-page farm machinery and storage boundary charter",
+    "steps": [
+      "Divide a clean sheet of paper into two clear sections: Machinery Rules and Locked Storage Rules.",
+      "Under Machinery Rules, write four non-negotiable site boundaries (driver licensing, ROPS with seatbelt, zero riders, unbroken PTO shields) plus the workshop stop rule.",
+      "Under Locked Storage Rules, draw a tiny site-separation box noting downslope distance from wells, homes, feed, and food plus original containers and spill trays.",
+      "Add a bottom emergency box naming the national poison centre, ambulance, fire service, and the role designated for hazardous spills."
+    ],
+    "doneWhen": "You have a complete one-page written safety charter ready to review with everyone on the farm.",
+    "safety": [
+      "This exercise is paper planning only—never start tractors, step across PTO shafts, or open chemical rooms or containers.",
+      "Never store plant-protection bottles inside living spaces, kitchens, feed sheds, or beverage jugs.",
+      "Call licensed mechanics for defective machines and certified authorities for chemical leaks or exposures."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does an upright rollover protective structure (ROPS) on a tractor depend directly on wearing the seatbelt?",
+      "options": [
+        "The belt keeps the driver inside the safe frame in a rollover",
+        "The belt only matters on public roads and at high speed",
+        "The frame alone is enough, and the belt just adds comfort",
+        "The belt can trap you, so it is better to jump clear"
+      ],
+      "answer": 0,
+      "explanation": "Without a fastened seatbelt, a rollover can throw the driver straight out beneath the falling tractor or frame itself."
+    },
+    {
+      "id": "q2",
+      "question": "A worker suggests stepping across an attached rear PTO shaft because it spins slowly today. What is the mandatory rule?",
+      "options": [
+        "Step over quickly, with sleeves and trousers tucked in",
+        "Never step over an attached shaft; walk right round it",
+        "Step over only where the plastic shield covers the shaft",
+        "Step over once the driver has slowed the engine down"
+      ],
+      "answer": 1,
+      "explanation": "Even slow-turning shafts wrap loose fabric instantly with unstoppable force; always shut down fully and walk completely around."
+    },
+    {
+      "id": "q3",
+      "question": "Where must a locked vented agrichemical storage room sit relative to farm wells, homes, and livestock feed stores?",
+      "options": [
+        "Beside the feed store, as both have to be cool and dry",
+        "Uphill of the well, so that rain cannot flood the room",
+        "Downhill of and well away from water, homes and feed",
+        "Next to the well, so that water is at hand for a spill"
+      ],
+      "answer": 2,
+      "explanation": "Siting downhill and distant prevents spills, fumes, or storm leaks from contaminating drinking water, food crates, or animal feed."
+    },
+    {
+      "id": "q4",
+      "question": "Why do upright sealed original containers stand inside a dry plastic spill tray inside locked farm storage?",
+      "options": [
+        "The tray makes it safe to leave the store unlocked",
+        "The tray lets you use bottles that have lost their caps",
+        "The tray keeps the products cool, so they last longer",
+        "The tray catches a leak before it reaches soil or water"
+      ],
+      "answer": 3,
+      "explanation": "Secondary containment holds weeping caps or split bottles safely inside one cleanable pan rather than contaminating floors or groundwater."
+    },
+    {
+      "id": "q5",
+      "question": "What should happen BEFORE a new seasonal helper begins chores near tractors or treated greenhouses?",
+      "options": [
+        "They get a clear safety walk in a language they read well",
+        "They watch the work from the tractor fender for a day",
+        "They sign a safety form, and questions can come later",
+        "They copy what the workers with more experience do"
+      ],
+      "answer": 0,
+      "explanation": "Clear pre-work induction in an understandable language ensures every helper respects blind spots, locked rooms, wash points, and re-entry waits."
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "minutes": 15,
+  "recap": "From the farm biosecurity protocols lesson, you know how footbaths, visitor logs, clean crates, and quarantine isolation stop infectious diseases before they spread through a herd or flock. You also know why unusual outbreaks require pausing animal movement and contacting a licensed veterinarian swiftly.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "When an animal stops eating or a flock turns quiet at dawn, trying to remember when feed changed, which lamb arrived last month, or which antibiotic a vet prescribed last spring slows diagnosis down. Keeping clean individual and group health records—including mandatory meat and milk withdrawal windows—turns a frantic phone call into a fast, accurate veterinary handoff that protects both animal welfare and food safety.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What belongs in a practical herd health record",
+      "body": "Good records stay short, dated, and consistent enough to fill out while washing boots after morning chores. Track four simple layers in a sturdy waterproof binder or farm spreadsheet: animal identity (ear tag colour and code, species, sex, and birth or purchase date), movement history (quarantine arrival dates, market origins, and pen changes), feed and housing shifts (new hay batch, water line repair, or pen weather stress), and veterinary events (observed symptoms, diagnosis given by the vet, product prescribed, and date cleared).\n\nOne entry matters above almost every food-safety line: the veterinary withdrawal period. Medicines, dewormers, and some vaccines leave temporary residues inside milk, eggs, or meat. Your licensed veterinarian's written prescription states how long products must stay out of human food chains after the final dose; record the exact earliest safe date clearly on the pen board and inside the permanent ledger so no animal is sold, milked into the bulk tank, or harvested too soon."
+    },
+    {
+      "type": "diagram",
+      "heading": "How clean records speed up a licensed veterinary handoff",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "spot",
+            "label": "Spot calm early symptom"
+          },
+          {
+            "id": "log",
+            "label": "Note tag, onset, and changes"
+          },
+          {
+            "id": "photo",
+            "label": "Take clear quiet photos"
+          },
+          {
+            "id": "call",
+            "label": "Brief the licensed vet"
+          },
+          {
+            "id": "track",
+            "label": "Log Rx and withdrawal date"
+          }
+        ],
+        "notes": {
+          "spot": "Watch appetite, posture, breathing, and droppings.",
+          "log": "Check recent arrivals, feed shifts, and flock spread.",
+          "photo": "Capture from safe distance without chasing stock.",
+          "call": "Share clear timeline and total animals affected.",
+          "track": "Block milk, eggs, or sale until cleared date passes."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Updating a clean dry herd binder beside ear-tag identification",
+      "picture": {
+        "brief": "Close outdoor photo on a clean shaded wooden fence shelf showing an open blank lined farm ledger binder beside a pen and a bright plain yellow plastic livestock ear marker resting dry, calm healthy sheep grazing softly in the blurred pen behind.",
+        "alt": "Clean farm herd health binder resting beside a plain yellow livestock ear marker."
+      },
+      "caption": "Permanent individual markers paired with one dry central ledger keep treatments and withdrawal dates visible to every helper."
+    },
+    {
+      "type": "order",
+      "heading": "Preparing clear notes and photos before calling the veterinarian",
+      "items": [
+        "Stand safely outside the animal's flight zone and note exact identification (tag colour/code, age, sex, pregnant or nursing status) plus how many animals in the group look affected.",
+        "Write down when you first noticed the change, what looked different (appetite, breathing, posture, eyes, lameness, milk drop, or droppings), and whether the symptom moved suddenly or gradually.",
+        "Flip back in your herd ledger for the last few weeks to list any new livestock arrivals, recent feed or hay switches, water outages, extreme weather, or past veterinary treatments.",
+        "Take clear steady daylight photos (or a brief silent video) of posture, affected area, droppings, or swelling from safe distance—without cornering, chasing, or stressing sick animals.",
+        "Record every instruction your veterinarian gives during the call, confirm whether isolation is required, and mark prescribed withdrawal completion dates visibly in the log and pen chart."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium outdoor photo of an adult farmer standing calmly behind a sturdy closed wooden sheep gate holding a plain waterproof notebook and pen while quietly observing a flock resting peacefully in shaded straw inside.",
+            "alt": "Farmer quietly recording herd observations from outside a closed pen gate."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close outdoor natural-light photo of adult hands holding a smartphone horizontally behind a farm fence rail taking a steady photo of a calm brown goat standing clearly in bright daylight beside a clean water trough.",
+            "alt": "Capturing a calm clear photo of livestock from behind a sturdy fence rail."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Withdrawal safety, privacy of veterinary records, and honest logs",
+      "body": "Never leave withdrawal dates inside one person's memory alone—if a family member or relief milker handles Saturday chores and misses that a treated ewe is still under a veterinary hold, contaminated milk spoils an entire tank or puts buyers at risk. Use bright simple visual bands (such as a colour-coded leg band or clearly separated chalk marker agreed with your team) alongside the written log so every helper spots held animals immediately.\n\nKeep veterinary prescriptions, lab test sheets, vaccine receipts, and mortality records archived neatly by year—they help your vet spot recurring seasonal issues like parasites or mineral gaps and satisfy buyers or official inspectors. Remember that records guide the vet; they never replace licensed diagnosis. Never inject leftover medicines from a previous illness, adjust prescription doses yourself, or discard expired bottles into farm drains or pasture ditches."
+    },
+    {
+      "type": "warning",
+      "body": "Selling milk, eggs, or animals before a vet-prescribed withdrawal period expires endangers human health through drug residues and breaks food-safety law. Never reuse leftover veterinary medicines, change doses without written vet direction, or crowd frightened sick animals to force photos. Store medicines locked at label conditions away from feed and children."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Logging individual tags, arrival dates, feed shifts, symptoms, and earliest safe withdrawal-clearance dates.",
+        "Preparing calm dated photos and group-wide context from outside pens before ringing the veterinarian.",
+        "Using visible herd markers plus one central ledger so every helper knows which animals stay on hold."
+      ],
+      "bad": [
+        "Relying on memory for treatment dates and mixing a freshly treated animal back into the sale group.",
+        "Sending one blurry dark close-up to a vet with no herd history, age, onset date, or feeding context.",
+        "Leaving expired medicine vials unlocked beside grain scoops or guessing doses off old bottles."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Withdrawal period",
+          "original": "Medication withdrawal time",
+          "meaning": "The mandatory vet-prescribed wait after final treatment before meat, milk, or eggs may safely enter human food."
+        },
+        {
+          "term": "Ear tag / marker",
+          "original": "Animal identification tag",
+          "meaning": "A permanent visible tag linking each animal accurately to its birth, movement, health, and withdrawal records."
+        },
+        {
+          "term": "Onset timeline",
+          "original": "Symptom onset log",
+          "meaning": "Dated notes showing when abnormal behaviour started and whether it spreads across other pen mates."
+        },
+        {
+          "term": "Veterinary handoff",
+          "original": "Vet call summary",
+          "meaning": "A concise pack of tags, timeline, recent changes, and calm photos giving a licensed vet fast diagnostic clues."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Keep one dry central herd ledger covering animal ID, movements, feed changes, symptoms, and vet treatments.",
+    "Always record vet-prescribed withdrawal dates prominently—both in the ledger and visually on the animal or pen board.",
+    "Prepare calm clear photos, onset timing, group counts, and recent feed/arrival history before calling the veterinarian.",
+    "Records speed diagnosis but never replace a licensed vet—never administer leftover drugs or guess withdrawal timelines."
+  ],
+  "exercise": {
+    "title": "Design a herd health and veterinary handoff page on paper",
+    "steps": [
+      "Draw a clean one-page herd health table with columns for animal ID, date observed, symptoms or group count, recent feed or arrival change, vet advice/product, and withdrawal-cleared date.",
+      "Fill in one fictional example row clearly showing a sheep or goat moving from quarantine, noting a mild appetite drop, and logging a held sale date set by a fictional vet.",
+      "Write a five-line phone-call summary template you can read straight to your veterinarian during a stressful morning.",
+      "Add two visual marker rules explaining how every helper on the farm spots an animal still inside its veterinary withdrawal window."
+    ],
+    "doneWhen": "You have a ready-to-copy herd ledger template, one sample entry, phone-call script, and withdrawal marker rule.",
+    "safety": [
+      "This exercise is paper record design only—never handle sick animals aggressively, chase them for photos, or touch veterinary sharps/syringes.",
+      "Keep all veterinary medicines locked away from food, feed, and children and dispose of expired vials safely via your vet.",
+      "Never milk, collect eggs, or sell treated animals until the licensed vet-prescribed withdrawal window has fully passed."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why must a vet-prescribed withdrawal completion date be recorded both in the central ledger AND with a clear visual pen marker?",
+      "options": [
+        "The marker warns relief helpers not to milk or sell that animal",
+        "The marker is the legal record, the ledger only a spare copy",
+        "The ledger covers the meat, the marker the milk and eggs",
+        "The marker lets helpers end the wait once the animal looks well"
+      ],
+      "answer": 0,
+      "explanation": "If another family member or worker covers chores, visible tags plus written logs stop treated milk, eggs, or meat entering food too soon."
+    },
+    {
+      "id": "q2",
+      "question": "Which background note from the past few weeks helps a veterinarian most when a goat suddenly goes off feed?",
+      "options": [
+        "The price and weight of the goat on the day you bought it",
+        "Recent arrivals, hay changes, water pauses, or past treatments",
+        "The usual illnesses of that breed from a farming website",
+        "Your own guess at the illness and the medicine it needs"
+      ],
+      "answer": 1,
+      "explanation": "Feed switches, new purchases, water interruptions, and prior treatments narrow down infectious, digestive, and toxic causes rapidly."
+    },
+    {
+      "id": "q3",
+      "question": "How should you take helpful photos of an unwell sheep before messaging your licensed veterinarian?",
+      "options": [
+        "Walk it up and down in the sun so that any limp shows",
+        "Hold it by the horns for one close-up of the face",
+        "Take calm, clear shots from a safe distance behind the gate",
+        "Wait until it seems better, so that the photos are clear"
+      ],
+      "answer": 2,
+      "explanation": "Stressing a sick animal worsens breathing and risks handler injury; quiet clear shots behind a gate show natural posture safely."
+    },
+    {
+      "id": "q4",
+      "question": "What does a veterinary medication withdrawal period protect directly?",
+      "options": [
+        "The animal, against catching the same illness again",
+        "The rest of the herd, against infection from that animal",
+        "The medicine, against losing its strength after opening",
+        "The people who eat the food, against medicine residues"
+      ],
+      "answer": 3,
+      "explanation": "Withdrawal windows give the animal's body time to clear drug residues before meat, milk, or eggs safely reach human food chains."
+    },
+    {
+      "id": "q5",
+      "question": "A relief worker finds an old half-used vet vial from last season beside a cough-affected lamb. What is the right action?",
+      "options": [
+        "Give half the old bottle right away before calling the clinic",
+        "Match symptoms online and inject a quick starter dose first",
+        "Leave the bottle untouched and contact the licensed vet first",
+        "Flush the leftover liquid straight down the yard wash drain"
+      ],
+      "answer": 2,
+      "explanation": "Expired or mismatched leftover drugs risk toxicity, failed recovery, and residue violations; always consult a licensed vet first."
+    }
+  ]
+}

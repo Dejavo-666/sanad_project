@@ -1,0 +1,217 @@
+{
+  "minutes": 18,
+  "recap": "From tracking farm expenses, sales, and seasonal cash flow, you know why separating upfront outlays from late harvest income—and keeping a cash reserve—prevents dry mid-season stalls. From plot logs and margins, you also know how block-level records expose true crop earnings.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Expanding a greenhouse or adding a goat herd on the strength of one lucky harvest year can bankrupt a healthy farm the minute prices dip or hail trims yields. Comparing crop and livestock enterprise budgets—separating direct seasonal costs from shared fixed assets, and stress-testing realistic yield or price drops—shows whether a new enterprise genuinely pays its way before you borrow or build.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Separating direct seasonal costs from shared fixed farm assets",
+      "body": "Every farm enterprise—whether winter onions, greenhouse tomatoes, laying hens, or sheep—carries two very different cost buckets. **Direct (variable) costs** rise and fall straight with how much you plant or raise: seeds, seedlings, feed bags, veterinary visits, fertiliser, irrigation pumping energy, boxes, and casual harvest labour. If you leave a bed empty this winter, those direct costs drop straight back toward quiet zero.\n\n**Fixed (overhead) costs** keep arriving every year whether that bed carries a bumper crop or sits idle: land lease, perimeter fences, borehole pumps, shade structures, vehicle depreciation, insurance, and shared equipment upkeep. Comparing enterprises fairly means checking each enterprise's direct gross margin FIRST, then asking honestly whether the combined margins of all farm enterprises together cover shared fixed costs plus fair family living pay and replacement savings."
+    },
+    {
+      "type": "diagram",
+      "heading": "How enterprise budgets build upward toward safe expansion choices",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "rev",
+            "label": "Realistic sales + home value",
+            "thickness": "thin"
+          },
+          {
+            "id": "var",
+            "label": "Direct variable seasonal costs",
+            "thickness": "medium"
+          },
+          {
+            "id": "fix",
+            "label": "Shared fixed assets and reserve",
+            "thickness": "medium"
+          },
+          {
+            "id": "test",
+            "label": "Lower-price / lower-yield stress test",
+            "thickness": "thick"
+          }
+        ],
+        "notes": {
+          "rev": "Use ordinary average years—never one peak spike.",
+          "var": "Seeds, feed, vet, labour, water, and boxes.",
+          "fix": "Fences, pumps, leases, sheds, and equipment wear.",
+          "test": "Verify the plan still survives tough seasons."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Comparing crop and livestock ledger binders on a quiet farm desk",
+      "picture": {
+        "brief": "Close indoor photo on a clean wooden farm desk showing two neatly separated plain hardcover notebooks (green and tan) laid side by side with blank lined columns, a small simple pocket calculator, and a pencil in soft window light.",
+        "alt": "Two separate farm enterprise notebooks laid side by side for budget review."
+      },
+      "caption": "Keeping separate enterprise pages lets vegetable plots and animal groups stand honestly on their own costs and returns."
+    },
+    {
+      "type": "order",
+      "heading": "Stress-testing a new enterprise before expanding or borrowing",
+      "items": [
+        "Build one plain budget sheet per enterprise (never mix poultry feed straight inside tomato receipts) listing realistic expected income using ordinary average market years.",
+        "Record every direct variable cost honestly—including water pumping, feed delivery, vet care, mortality allowance, packing boxes, and market transport—plus fair value for family labour.",
+        "List shared fixed assets needing upkeep or eventual replacement (pumps, fences, greenhouse frames, trailers) so you remember cash that must stay saved after harvest.",
+        "Run a calm downside stress test on paper: ask what happens to your cash reserve if harvest volume falls OR wholesale selling price drops sharply OR feed/energy costs climb.",
+        "Pilot small for one full season first—expanding slowly only after real weighed results prove the enterprise earns cleanly under tough conditions, and consult a qualified accountant before taking debt."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close natural-light view of an adult farmer's hand resting beside neat unprinted index divider cards separating vegetable, orchard, and livestock folders on a clean dry farm office table.",
+            "alt": "Sorted folder tabs separating crop, orchard, and livestock enterprise records."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium indoor view of two adults reviewing plain paper farm planning charts calmly together at a tidy wooden kitchen table with mugs of tea, notebook, and pencil, warm natural daylight.",
+            "alt": "Reviewing enterprise budget scenarios calmly before making expansion plans."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Understanding break-even thinking and multi-year timing lags",
+      "body": "Break-even simply marks the point where money coming in equals every direct cost plus the enterprise's fair share of overhead—meaning zero profit and zero loss. Anything sold past that mark builds farm resilience and savings; falling short drains reserves silently. Notice too the **timing gap** comparing crops versus animals: short leafy greens bring cash back quickly, laying hens demand months of feed before steady egg sales arrive, and young fruit orchards eat capital for several years before producing marketable harvests.\n\nBeware optimism bias on paper: real farms face late frost, sudden feed price jumps, delayed wholesale payments, poultry downtime between flocks, and pump replacements that never wait politely for harvest week. Keep an emergency operating reserve separate from investment savings, start new ideas at modest trial scale, and ask a licensed accountant or agricultural economist to review any major loan or lease agreement."
+    },
+    {
+      "type": "warning",
+      "body": "Never borrow against home land or core orchard assets based solely on best-case yield numbers or one peak-price season. Always stress-test lower yields, weaker market prices, animal mortality, and delayed buyer payments on paper first—and consult a qualified accountant or agricultural adviser before committing major capital or debt."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Separating direct variable costs per enterprise from shared fixed assets like pumps and fences.",
+        "Using ordinary average yields and running downside stress tests for weaker prices or higher feed costs.",
+        "Starting new enterprises small for one season while keeping a separate emergency cash reserve."
+      ],
+      "bad": [
+        "Mixing goat feed, tomato boxes, and tractor tyres together so losing enterprises hide unchallenged.",
+        "Assuming last year's freak high market price will repeat reliably to pay off new multi-year debt.",
+        "Spending every harvest coin immediately with zero reserve set aside for pump repairs or drought dips."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Enterprise budget",
+          "original": "Enterprise budget",
+          "meaning": "A standalone cost-and-return sheet tracking one specific farm activity—such as tomatoes, olives, sheep, or layers."
+        },
+        {
+          "term": "Fixed costs",
+          "original": "Fixed / overhead costs",
+          "meaning": "Shared ongoing farm expenses such as land leases, fences, pumps, and depreciation that continue even if a block rests."
+        },
+        {
+          "term": "Break-even point",
+          "original": "Break-even point",
+          "meaning": "The sales or yield level where income covers all direct and shared costs with zero profit and zero loss."
+        },
+        {
+          "term": "Downside stress test",
+          "original": "Sensitivity / stress test",
+          "meaning": "Checking whether an enterprise still survives lower yields, falling prices, or sudden input cost spikes."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Keep each crop or animal enterprise on its own sheet, separating direct variable costs from shared fixed assets.",
+    "Always budget around ordinary average seasons—never base expansion or loans on one lucky peak-price year.",
+    "Stress-test every plan on paper for lower yields, falling market prices, higher feed/energy costs, and delayed payments.",
+    "Account for startup timing lags (greens vs hens vs orchards), pilot small first, and consult an accountant before borrowing."
+  ],
+  "exercise": {
+    "title": "Run a qualitative enterprise comparison and stress test",
+    "steps": [
+      "Draw two side-by-side columns on paper for one crop enterprise and one small livestock or poultry enterprise familiar in your area.",
+      "Under each, list at least five direct variable costs separately from shared fixed farm assets (fences, pumps, sheds, land lease).",
+      "Note the cash-timing lag (fast return, medium wait, or multi-year wait) before steady sales begin covering expenses.",
+      "Write one short downside scenario for each—such as a weak price drop or unexpected feed rise—and one practical step that keeps the farm safe."
+    ],
+    "doneWhen": "You have a complete side-by-side enterprise comparison, fixed-vs-variable split, timing note, and written downside plan.",
+    "safety": [
+      "This exercise is paper financial planning only—never commit family savings or loans without consulting a qualified accountant or agricultural adviser.",
+      "Never skip maintenance reserves for safety-critical gear (brakes, guards, electrical panels) just to cut short-term costs."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which item belongs under SHARED FIXED COSTS rather than direct seasonal variable costs on a farm enterprise budget?",
+      "options": [
+        "Seedling trays bought specifically for spring cabbage rows",
+        "Cardboard packing boxes used only for July tomato crates",
+        "Perimeter fencing, land lease, and main borehole pump wear",
+        "Bagged starter mash fed to one single batch of young chicks"
+      ],
+      "answer": 2,
+      "explanation": "Fixed costs continue across the whole farm whether a specific block grows anything this season or rests empty."
+    },
+    {
+      "id": "q2",
+      "question": "Why should a grower run a downside stress test on paper BEFORE expanding a new greenhouse or flock?",
+      "options": [
+        "To prove to the bank that the best-case yield can be reached",
+        "To see whether the plan survives lower yields or prices",
+        "To find the highest price that buyers would accept",
+        "To replace the small first-season trial with a calculation"
+      ],
+      "answer": 1,
+      "explanation": "Stress-testing realistic dips in price or yield exposes fragile cash plans before real capital or debt goes at risk."
+    },
+    {
+      "id": "q3",
+      "question": "What does the break-even point tell you about a farm crop or livestock enterprise?",
+      "options": [
+        "The level where income just covers all direct and shared costs",
+        "The level where income covers seed, feed and labour only",
+        "The day on which the first buyer pays for the harvest",
+        "The level where the farm earns its planned yearly profit"
+      ],
+      "answer": 0,
+      "explanation": "At break-even, revenue matches expenses exactly—only production beyond that mark builds net profit and farm savings."
+    },
+    {
+      "id": "q4",
+      "question": "Why is comparing a leafy-green block directly to a newly planted olive orchard misleading during Year One alone?",
+      "options": [
+        "Olives have no direct costs, so there is nothing to compare",
+        "Greens use the shared pump, while an orchard never does",
+        "Greens sell at a fixed price, while olive prices change",
+        "An orchard costs money for years before it bears fully"
+      ],
+      "answer": 3,
+      "explanation": "Multi-year perennials carry long establishment lags before income arrives—always compare across full realistic enterprise cycles."
+    },
+    {
+      "id": "q5",
+      "question": "What is the safest way to test an unfamiliar new enterprise such as laying hens or herbs before borrowing heavily?",
+      "options": [
+        "Start at full size to win the best discount on supplies",
+        "Run a small trial for one full cycle and log everything",
+        "Copy the budget of a neighbour who already makes a profit",
+        "Work out the plan at last year's best market price"
+      ],
+      "answer": 1,
+      "explanation": "A small trial cycle teaches real local costs, labour load, mortality, and buyer reliability while protecting core farm assets."
+    }
+  ]
+}

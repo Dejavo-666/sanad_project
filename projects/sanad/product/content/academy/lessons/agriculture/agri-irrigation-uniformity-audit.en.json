@@ -1,0 +1,256 @@
+{
+  "minutes": 18,
+  "recap": "From filter cleaning and lateral flushing, you know how trapped silt, algae, and worn cartridges reduce output along drip rows. From seasonal water budget planning, you also know why every wasted drop during peak summer cuts into priority irrigation reserves.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "A block can receive the exact right total water at the meter while half the plants drown and the far end slowly wilts. When emitters deliver unevenly, growers crank run times upward just to rescue dry tail rows—flooding healthy rows, leaching expensive fertiliser below roots, and wasting pump power. A simple catch-can uniformity check lets you spot unequal delivery fast and pinpoint whether clogging, elevation slope, or undersized tubing caused it.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What distribution uniformity looks like along a drip block",
+      "body": "Good distribution uniformity simply means emitters near the start, middle, and far tail of every lateral—and on high versus low corners of a block—deliver very similar water volumes during the same timed run. Because buried salt crusts, root rots, and stunted yields show up weeks after uneven flow begins, measuring water output directly beats guessing from wet surface spots.\n\nNotice how easy clues separate the main culprits even before digging or buying parts. Randomly scattered dry and wet emitters side by side point strongly to clogging (silt, algae, scale, or pinched roots). A smooth downhill ramp—heavy flow at the bottom corner, weak weeping along the high ridge—points to elevation change outrunning non-compensating emitters. A steady drop moving from the manifold entrance toward the far end of every single lateral points to friction loss inside tubing that is too narrow, too long, or feeding too many emitters simultaneously."
+    },
+    {
+      "type": "order",
+      "heading": "Running a simple catch-can uniformity comparison along a zone",
+      "items": [
+        "Flush filters cleanly first? No—test the block as it currently runs during a normal steady watering cycle so you capture true everyday performance before cleaning changes it.",
+        "Place clean identical straight-sided cups or jars directly under individual emitters spread across the zone: start, middle, and far tail of the nearest, middle, and farthest laterals.",
+        "Run the single target zone steadily until the fullest cups hold enough water to compare clearly—never bump valves halfway through or switch on a second zone during the test.",
+        "Shut water off cleanly, line the cups side by side on a flat shaded plank in row order, and compare water heights visually (or pour into a measuring jug) while writing down each position.",
+        "Walk to any surprisingly low cup and inspect its emitter, lateral pinch, slope position, and manifold valve—then re-run the same test after flushing to verify whether uniformity truly recovered."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor photo along a straight black drip irrigation lateral on dry loam showing several identical clean clear plastic catch cups positioned squarely beneath evenly spaced emitters along the row, morning sunlight.",
+            "alt": "Identical clear catch cups placed directly beneath drip emitters along a row."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close natural-light photo on a flat shaded wooden board outdoors showing a neat row of five identical clear catch cups holding noticeably uneven heights of clear water side by side for visual uniformity comparison, plain notebook nearby.",
+            "alt": "Side-by-side catch cups showing uneven water heights from a drip uniformity check."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Reading catch-can patterns to diagnose the real cause",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "cup",
+            "label": "Side-by-side cup check",
+            "kind": "sensor"
+          },
+          {
+            "id": "rand",
+            "label": "Random low cups",
+            "kind": "part"
+          },
+          {
+            "id": "slope",
+            "label": "High vs low row drop",
+            "kind": "part"
+          },
+          {
+            "id": "tail",
+            "label": "Start vs tail drop",
+            "kind": "part"
+          },
+          {
+            "id": "fix",
+            "label": "Targeted fix or engineer",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "cup",
+            "to": "rand",
+            "kind": "signal"
+          },
+          {
+            "from": "cup",
+            "to": "slope",
+            "kind": "signal"
+          },
+          {
+            "from": "cup",
+            "to": "tail",
+            "kind": "signal"
+          },
+          {
+            "from": "rand",
+            "to": "fix",
+            "kind": "signal"
+          },
+          {
+            "from": "slope",
+            "to": "fix",
+            "kind": "signal"
+          },
+          {
+            "from": "tail",
+            "to": "fix",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "cup": "Keep one steady zone running throughout the check.",
+          "rand": "Signals silt, algae, scale, or pinched lines.",
+          "slope": "Elevation change needs pressure-compensating gear.",
+          "tail": "Long narrow tubing or zone opened too wide.",
+          "fix": "Flush clogs first; consult engineers for redesign."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Checking a suspected pinched or split lateral near row ends",
+      "picture": {
+        "brief": "Close outdoor view along dry farm soil showing a black drip lateral gently kinked across a shallow wheel rut beside dry stressed seedlings, while straight un-kinked tubing nearby rests moist and even.",
+        "alt": "Kinked black drip lateral restricting flow to downstream emitters."
+      },
+      "caption": "Simple kinks, twisted start connectors, and vehicle crushes explain abrupt mid-row drops long before expensive pump changes."
+    },
+    {
+      "type": "text",
+      "heading": "Separating quick field fixes from hydraulic redesign",
+      "body": "Always check the simple physical causes before calling for bigger pumps or thicker mains. Clear kinked tubes crossed by wheelbarrows, check partially shut manifold ball valves, confirm the main filter is not choked, flush settled silt out of lateral ends, and replace individual plugged button drippers rather than poking holes wider with wires (enlarged holes flood one tree while robbing the rest of the line).\n\nWhen clean flushed rows STILL show severe start-to-tail or bottom-to-top gaps, stop chasing longer run times. That signals a hydraulic design mismatch—laterals pushed past their manufacturer length limit, undersized manifolds, missing pressure regulators, or non-compensating tape draped up a steep hill. Share your catch-can chart, row lengths, and slope sketch with a qualified irrigation engineer who can split the zone, upgrade pressure-compensating emitters, or re-size pipes cleanly using verified design tables."
+    },
+    {
+      "type": "warning",
+      "body": "Never poke blocked emitter holes open with pins, nails, or knife blades—that destroys flow calibration permanently and creates bursts of flooding. Never step near pressurised cracked fittings or adjust booster pump panels live during a uniformity audit; isolate and depressurise lines before swapping any fitting or filter."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Placing identical cups across nearest, middle, and farthest rows during one steady normal watering run.",
+        "Matching random drops to clogs, slope gaps to elevation, and steady start-to-tail fade to friction loss.",
+        "Re-testing after flushing and involving an irrigation engineer when clean lines remain uneven."
+      ],
+      "bad": [
+        "Opening two irrigation zones at once mid-test or judging uniformity only from dark surface soil.",
+        "Running the whole block longer just to rescue dry far rows while front rows flood and leach nutrients.",
+        "Piercing clogged plastic emitters with steel wire or buying a bigger pump before checking for kinks."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Distribution uniformity",
+          "original": "Distribution uniformity (DU)",
+          "meaning": "How evenly an irrigation zone delivers water across the start, middle, far tail, and sloped corners of the crop."
+        },
+        {
+          "term": "Catch-can audit",
+          "original": "Catch-can uniformity test",
+          "meaning": "Collecting timed emitter output inside identical cups placed across a zone to reveal delivery differences."
+        },
+        {
+          "term": "PC emitter",
+          "original": "Pressure-compensating emitter",
+          "meaning": "An emitter engineered to maintain steady output despite mild elevation changes or pressure drops along rows."
+        },
+        {
+          "term": "Friction drop",
+          "original": "Lateral friction loss",
+          "meaning": "Gradual pressure weakening along long or narrow drip tubing that starves emitters near the tail end."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Run a catch-can check across start, middle, and tail of nearest, middle, and farthest rows during one normal steady run.",
+    "Random low cups point to clogs or kinks; uphill drops point to slope; steady start-to-tail fade signals friction loss or narrow pipes.",
+    "Never enlarge clogged emitters with pins or crank run times upward to mask poor uniformity—front rows drown and waste water.",
+    "Re-test after flushing and checking valves; call an irrigation engineer for redesign when clean lines stay uneven."
+  ],
+  "exercise": {
+    "title": "Plan and read a catch-can uniformity sheet on paper",
+    "steps": [
+      "Draw a simple nine-point grid on paper covering nearest, middle, and farthest drip laterals—each at start, middle, and tail emitter positions.",
+      "Sketch three hypothetical side-by-side cup height patterns: (a) random low cups, (b) weak uphill row, and (c) steady start-to-tail decline.",
+      "Next to each pattern, write the most likely physical cause (clog/kink, elevation change, or friction/pipe limit) and the first sensible fix.",
+      "Write two sentences explaining why steady whole-zone observation before clearing lines gives truer baseline data than checking only wet soil spots."
+    ],
+    "doneWhen": "You have a neat nine-point audit template, three diagnosed cup patterns, and a clean baseline explanation.",
+    "safety": [
+      "If practising on a quiet garden line later, keep pump switchboards strictly dry and stay clear of pressurised spraying leaks.",
+      "Never poke clogged emitters with sharp needles or knives while standing over wet lines.",
+      "Isolate water and release line pressure before replacing damaged fittings, and consult an irrigation engineer for major zone redesign."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "During a catch-can check along a clean drip zone, water heights stay full near the manifold and drop smoothly smaller toward the far tail of EVERY row. What fits best?",
+      "options": [
+        "Friction loss in laterals that are too long or too narrow",
+        "Silt that has blocked single emitters here and there",
+        "A pump that is far too strong for such a small zone",
+        "Dry soil at the row ends that drinks the water faster"
+      ],
+      "answer": 0,
+      "explanation": "A consistent decline from entrance toward far ends across every lateral strongly indicates pressure loss from pipe length, diameter, or flow demand."
+    },
+    {
+      "id": "q2",
+      "question": "One lateral holds two completely dry cups sitting right between two full cups along flat ground. What is the likeliest cause?",
+      "options": [
+        "A slope that lowers the pressure across the whole block",
+        "A lateral that is too long for the size of its tubing",
+        "Those two emitters are clogged with silt or scale",
+        "A pump that is too weak to fill all the cups at once"
+      ],
+      "answer": 2,
+      "explanation": "Random isolated low outputs beside healthy neighbours on flat ground point directly to physical clogging or a localised kink."
+    },
+    {
+      "id": "q3",
+      "question": "On a sloped hillside orchard, lower-valley cups fill fast while upper-ridge cups barely drip on non-compensating tubing. What upgrade helps?",
+      "options": [
+        "Widening the holes of the upper emitters with a pin",
+        "Pressure-compensating emitters and proper zoning",
+        "A longer run time, until the upper cups are full too",
+        "A stronger pump on the same tubing and emitters"
+      ],
+      "answer": 1,
+      "explanation": "Pressure-compensating emitters steady flow across elevation changes so uphill and downhill trees receive balanced water."
+    },
+    {
+      "id": "q4",
+      "question": "Why should a grower NOT just double zone run time to save dry far-end plants on an uneven block?",
+      "options": [
+        "A longer run wears the emitters out within one season",
+        "The far plants get no extra water however long it runs",
+        "A longer run lowers the pressure for the whole farm",
+        "The front rows flood, and fertiliser washes below roots"
+      ],
+      "answer": 3,
+      "explanation": "Masking poor uniformity with extra time drowns already-wet rows, wastes scarce reserves, and washes nutrients past root depth."
+    },
+    {
+      "id": "q5",
+      "question": "Why do you test catch cups on the SINGLE active zone before changing valves or flushing lines?",
+      "options": [
+        "Flushing first would block the emitters with new silt",
+        "It shows what the crop really gets on a normal day",
+        "Dirty lines give the highest and most even readings",
+        "After flushing, the cups would all fill the same way"
+      ],
+      "answer": 1,
+      "explanation": "Baseline testing under steady normal single-zone flow captures what crops actually receive before cleaning alters conditions."
+    }
+  ]
+}

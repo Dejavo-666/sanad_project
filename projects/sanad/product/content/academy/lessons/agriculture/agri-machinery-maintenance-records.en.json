@@ -1,0 +1,235 @@
+{
+  "minutes": 17,
+  "recap": "From tractor pre-use inspections, you know how walk-around checks of guards, tyres, lights, leaks, and hitches catch hazards before turning a key. From machinery and chemical boundaries, you also know why rollover protection, fastened seatbelts, intact PTO shields, and certified workshop referrals keep fatal mechanical risks away from untrained hands.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "When three drivers share one tractor or mower without a dedicated paper log, everyone assumes the last person noticed that cracked belt guard, soft tyre, or weeping hydraulic hose. Giving every machine its own service log—paired with a firm red tag-out habit and certified workshop referrals—turns quiet assumptions into safe, accountable maintenance.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why one dedicated log per machine stops silent faults from slipping past",
+      "body": "Busy farms often scribble machine faults onto loose scraps of cardboard or mention a steering shake casually at dusk. By morning, a different operator climbs aboard completely unaware. Keeping one dry weather-protected log folder assigned strictly to each tractor, trailer, sprayer, or stationary engine collects its entire history in one place: purchase details, manufacturer manual reference, routine hours, intact guard checks, tyre wear and pressure notes, fluid leaks, lighting and brake checks, and dated operator sign-offs.\n\nNotice what a written sign-off creates: calm accountability. A quick initial before start-up confirms the driver walked around outside the parked engine-off machine and saw guards latched, hitch pins clipped, and puddles absent. Over months, the log also reveals repeating patterns—a slow weep at the same coupling or tyres wearing unevenly—so managers book certified workshop service calmly during quiet weeks instead of scrambling mid-harvest."
+    },
+    {
+      "type": "order",
+      "heading": "Routine machine logging, defect tagging, and workshop handoff",
+      "items": [
+        "Walk calmly around the parked engine-off machine with keys removed, checking intact shields, PTO guards, ROPS frame, tyres, hitches, and ground beneath for leaks.",
+        "Record date, hour reading, visual findings, and your operator sign-off neatly inside that specific machine's dry service folder.",
+        "If any critical defect appears—missing shield, torn hydraulic hose, soft or cut tyre, faulty brake, or steering play—stop immediately and attach a clear bright tag to the steering wheel or ignition.",
+        "Remove the key to a locked supervisor hook so no second driver starts the faulty unit by mistake.",
+        "Hand the signed defect note straight to a certified machinery workshop and keep their signed repair receipt inside the machine folder before returning it to service."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Medium outdoor photo inside a tidy shaded farm equipment bay showing a parked clean green utility tractor beside a wall rack holding blank lined machine log folders neatly in dry plastic sleeves.",
+            "alt": "Parked tractor beside dry wall folders for individual machine service logs."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor photo inside a clean shed showing a parked tractor steering wheel with a plain bright red blank paper lockout tag hanging firmly from the wheel rim by cord, engine off and keys removed.",
+            "alt": "Bright red out-of-service tag hanging from a parked tractor steering wheel."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Safety flow from daily walk-around sign-off to certified repair",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "walk",
+            "label": "Pre-use guard audit",
+            "kind": "sensor"
+          },
+          {
+            "id": "ok",
+            "label": "Intact: sign machine log",
+            "kind": "part"
+          },
+          {
+            "id": "fault",
+            "label": "Fault: red tag and lock key",
+            "kind": "control"
+          },
+          {
+            "id": "shop",
+            "label": "Certified workshop repair",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "walk",
+            "to": "ok",
+            "kind": "signal"
+          },
+          {
+            "from": "walk",
+            "to": "fault",
+            "kind": "signal"
+          },
+          {
+            "from": "fault",
+            "to": "shop",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "walk": "Engine off: check shields, tyres, leaks, and hitches.",
+          "ok": "Only sound machines enter field duty.",
+          "fault": "Never drive around missing guards or hose leaks.",
+          "shop": "Log invoice and clearance before resuming use."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Spotting fresh hydraulic or oil drips beneath parked farm equipment",
+      "picture": {
+        "brief": "Low outdoor daylight view beneath a clean parked agricultural tractor axle resting on swept dry concrete, showing a small crisp dark damp oil puddle underneath a hose coupling while thick intact metal guard covers sit cleanly above.",
+        "alt": "Small damp oil puddle on dry concrete under a parked tractor hose."
+      },
+      "caption": "Parking machines cleanly on swept dry concrete turns slow overnight drips into obvious visual warnings before high-pressure hoses fail."
+    },
+    {
+      "type": "text",
+      "heading": "Boundaries reserved strictly for certified workshops",
+      "body": "Knowing your safe stop line prevents life-changing injuries. High-pressure hydraulic leaks inject oil silently beneath skin—never sweep a hand, bare or gloved, across a suspect hose or damp coupling; leave diagnosis entirely to mechanics. Tyre bead seating and multi-piece rim work can explode with lethal force; hydraulic jack failures crush underneath heavy implements; and brake, steering, axle, ROPS frame welding, or electrical starter faults demand certified workshop tooling and trained technicians.\n\nKeep the manufacturer operator manual and parts booklet paired beside each machine's log so workshops receive exact model context and drivers never improvise shortcuts. A clear red-tagged unit parked safely beside the shed costs one quiet delay—an injured operator or rolled machine costs far more than any harvest deadline."
+    },
+    {
+      "type": "warning",
+      "body": "Never crawl beneath raised loaders or implements supported only by hydraulic cylinders, check hydraulic pinholes with bare hands, inflate damaged or split-rim tyres yourself, or weld cracked ROPS safety frames. Tag faulty machines out of service, lock away the keys, and refer mechanical, brake, tyre-rim, hydraulic, and electrical repairs strictly to certified workshops."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keeping one dry service folder per machine covering guards, tyres, leaks, and driver sign-offs.",
+        "Red-tagging defective equipment immediately and securing keys until certified repair finishes.",
+        "Filing workshop invoices and manufacturer manuals together so repeat wear patterns stand out."
+      ],
+      "bad": [
+        "Leaving loose unwritten fault warnings to memory between morning and afternoon drivers.",
+        "Operating tractors with cracked PTO shields, soft tyres, or weeping high-pressure hoses.",
+        "Checking hydraulic pinholes with bare fingers or propping raised loaders without solid stands."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Machine service log",
+          "original": "Equipment maintenance log",
+          "meaning": "A dedicated dry folder tracking one machine's hours, guard audits, tyres, leaks, sign-offs, and certified repairs."
+        },
+        {
+          "term": "Tag-out",
+          "original": "Out-of-service tag-out",
+          "meaning": "Placing a clear warning tag on a faulty machine and removing keys so nobody operates it before certified repair."
+        },
+        {
+          "term": "Certified workshop",
+          "original": "Qualified repair facility",
+          "meaning": "An authorized mechanical facility equipped to service hydraulics, brakes, tyres, steering, and safety frames safely."
+        },
+        {
+          "term": "Operator sign-off",
+          "original": "Pre-use initialled check",
+          "meaning": "A dated driver signature confirming visual outside checks were completed before operating the machine."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Keep one dedicated dry service log for every farm machine covering guards, tyres, leaks, hours, and operator sign-offs.",
+    "Attach an unmistakable red out-of-service tag and lock away keys whenever a critical safety defect appears.",
+    "High-pressure hydraulics, split-rim tyres, brakes, steering, and ROPS frames belong strictly to certified workshops.",
+    "Filing signed repair invoices alongside logs turns repeat drips and wear into calm scheduled off-season servicing."
+  ],
+  "exercise": {
+    "title": "Design a one-page farm machine service log card",
+    "steps": [
+      "Draw a neat top header box with blanks for Machine name, Folder location, Manual location, and Certified workshop phone.",
+      "Build a six-column log table headed Date, Hours, Guards/PTO/ROPS, Tyres/Leaks, Driver sign-off, and Status/Tag.",
+      "Write a short red-bordered Tag-Out Rule stating the two immediate actions taken whenever a defect is spotted (tag steering wheel, lock key away).",
+      "List three repairs left strictly to certified workshops rather than farm sheds."
+    ],
+    "doneWhen": "You have a complete machine log card, clear tag-out rule, and workshop boundary list on one clean sheet.",
+    "safety": [
+      "This exercise is paper record design only—never inspect raised hydraulic loads unsupported or probe leaking hoses with bare hands.",
+      "Always remove keys and keep faulty machines stationary until a certified workshop clears them back for use.",
+      "Never modify, drill, or weld certified rollover protection frames."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should every tractor or implement keep its own separate service log instead of one shared yard note?",
+      "options": [
+        "Its own log shows faults that keep coming back on it",
+        "It is only needed for machines that are under warranty",
+        "With its own log, a machine needs no workshop service",
+        "It lets each driver skip the check done by the last one"
+      ],
+      "answer": 0,
+      "explanation": "One folder per machine keeps full history across drivers so repeating leaks, tyre wear, and pending services are never lost."
+    },
+    {
+      "id": "q2",
+      "question": "A morning driver finds a cracked spinning-shaft shield on a mower. What must happen right away?",
+      "options": [
+        "Finish the row slowly and report it in the evening",
+        "Hang a red out-of-service tag and lock the key away",
+        "Wrap the crack in strong tape and check it every hour",
+        "Write it in the log and let the next driver decide"
+      ],
+      "answer": 1,
+      "explanation": "Missing or broken PTO guards are fatal entanglement hazards; tagging out and securing keys prevents anyone starting it accidentally."
+    },
+    {
+      "id": "q3",
+      "question": "Why must nobody ever run a bare finger across a damp high-pressure hydraulic hose looking for a pinhole leak?",
+      "options": [
+        "The oil is always boiling hot and scalds at a touch",
+        "A finger can push dirt into the hole and block the hose",
+        "A fine jet can shoot oil through the skin into the hand",
+        "The skin oils wear the rubber down and widen the hole"
+      ],
+      "answer": 2,
+      "explanation": "Fine invisible hydraulic jets carry immense pressure capable of injecting fluid deep under skin, creating a medical emergency."
+    },
+    {
+      "id": "q4",
+      "question": "Which set of tasks belongs strictly to a certified repair workshop rather than improvised farm tools?",
+      "options": [
+        "Walk-around checks and notes in the machine's log",
+        "Wiping mud off the lights, mirrors and number plates",
+        "Hanging red tags and locking away the machine's keys",
+        "Work on brakes, hydraulics, split rims and the ROPS"
+      ],
+      "answer": 3,
+      "explanation": "Brake systems, high-pressure hydraulics, split-rim tyres, steering, and safety frames require certified tools and specialist training."
+    },
+    {
+      "id": "q5",
+      "question": "What belongs back inside the machine folder right after a certified workshop completes a repair?",
+      "options": [
+        "The signed, dated repair note that clears it for use",
+        "Nothing, since the workshop keeps its own records",
+        "A clean new log, and the old fault pages thrown out",
+        "The red tag, still hanging there as a reminder"
+      ],
+      "answer": 0,
+      "explanation": "Keeping dated repair records beside previous defects confirms safe clearance and builds an accurate lifetime maintenance history."
+    }
+  ]
+}

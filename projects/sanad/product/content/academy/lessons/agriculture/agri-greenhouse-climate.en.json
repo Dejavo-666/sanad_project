@@ -1,0 +1,235 @@
+{
+  "minutes": 16,
+  "recap": "From the weekly crop scouting lesson, you know how to check leaf undersides, new shoots, and stem bases along a calm zigzag path and separate insect injury from fungal spots, nutrient clues, and sunscald. In protected cultivation, climate mistakes quickly trigger those exact fungal and physiological problems.",
+  "objectiveBlocks": [
+    2,
+    4
+  ],
+  "intro": "A closed plastic greenhouse traps warmth overnight, which saves young crops in cool weather, yet that same shell traps heavy moisture and dangerous midday heat within hours of sunrise. Managing side vents, shade screens, and early-morning watering as one balanced daily routine lowers fungal disease pressure, prevents blossom drop, and shields foliage from scorching spikes without risking falls from roofs or unsafe electrical adjustments.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How airflow, humidity, and morning watering stop fungal outbreaks",
+      "body": "Every green leaf breathes out water vapour continuously, and warm wet soil adds even more moisture into the confined air of a plastic house. When humid evening air cools against plastic sheeting overnight, droplets condense on the film and drip onto fruit and foliage, leaving a thin wet film that grey mould, downy mildew, and leaf blight spores need to germinate.\n\nTiming irrigation right after sunrise changes that balance immediately. Plants take up morning water as daylight builds, soil surfaces dry steadily while vents are open, and rising warm air carries damp vapour straight out through high ridge or end openings. Watering late in the afternoon leaves cool wet roots and dripping leaves trapped behind shut curtains all night. Pair morning drip runs with dry walkways, prompt removal of fallen petals and lower yellow leaves, and clear space between rows so moving air brushes gently through the entire canopy."
+    },
+    {
+      "type": "diagram",
+      "heading": "Natural greenhouse airflow carrying heat and moisture upward",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "low_in",
+            "label": "Open side vents",
+            "kind": "source"
+          },
+          {
+            "id": "canopy",
+            "label": "Dry spaced crop rows",
+            "kind": "part"
+          },
+          {
+            "id": "shade",
+            "label": "Overhead shade net",
+            "kind": "control"
+          },
+          {
+            "id": "ridge",
+            "label": "High end or roof vents",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "low_in",
+            "to": "canopy",
+            "kind": "air"
+          },
+          {
+            "from": "shade",
+            "to": "canopy",
+            "kind": "signal"
+          },
+          {
+            "from": "canopy",
+            "to": "ridge",
+            "kind": "air"
+          }
+        ],
+        "notes": {
+          "low_in": "Admit cooler outside air along lower sides.",
+          "canopy": "Fresh breeze strips damp air off leaf surfaces.",
+          "shade": "Cut harsh direct sun before heat peaks.",
+          "ridge": "Release rising warm humid air smoothly outside."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Daily morning-to-evening venting and shading routine",
+      "items": [
+        "Open side curtains and doors gradually after dawn—starting on the leeward side away from cold gusty wind—to clear humid night air before dew heats into steam.",
+        "Run scheduled drip irrigation during the cooler morning window once air moves freely, checking soil at root depth and watching for puddles on walkways.",
+        "Deploy clean shade netting or whitewash plans ahead of bright midday heat waves rather than waiting until upper leaves droop and flowers drop.",
+        "Check ground-level thermometers positioned in shade at crop height (not baked against sunlit steel posts) and record both the day high and night low in your log.",
+        "Close vents slowly before late-afternoon chill traps heat for cold nights, leaving a gentle ventilation crack if humid weather threatens heavy overnight condensation."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium outdoor photo beside a plastic tunnel greenhouse showing an adult rolling up a long lower side ventilation curtain by hand using a ground-level crank handle, fine intact insect netting stretched behind the opening, morning sunlight.",
+            "alt": "Rolling up a greenhouse side curtain with intact insect screen behind it."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Wide interior view looking down tidy staked vegetable rows inside a bright greenhouse fitted with dark woven shade netting overhead filtering strong noon sunlight into soft even shade, dry concrete walkway down the middle.",
+            "alt": "Overhead woven shade netting softening harsh midday light inside a greenhouse."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Reading a shaded crop-height thermometer away from hot posts",
+      "picture": {
+        "brief": "Close view inside a plastic greenhouse of a plain white slatted shade shield protecting a small hanging dial thermometer suspended at leaf height between healthy green tomato rows, bright sunlit plastic cladding blurred behind.",
+        "alt": "Shaded small shield holding a greenhouse thermometer at crop canopy height."
+      },
+      "caption": "Direct sun on an unshaded thermometer overstates air heat wildly; shield sensors in shade right beside the crop canopy."
+    },
+    {
+      "type": "text",
+      "heading": "Preventing midday heat spikes and protecting worker safety",
+      "body": "Bright cloudless sun heats a sealed greenhouse far faster than outside weather reports suggest. Upper leaves curl upward, new blossoms abort without setting fruit, spider mites explode in hot dry corners, and workers risk heat exhaustion within minutes. Check the insect mesh behind every rolled-up curtain so venting invites cool breeze without welcoming whiteflies or thrips; dusty mesh blocks a surprising share of airflow, so brush or rinse screens gently from the ground when crops look stuffy.\n\nNever walk across weak greenhouse roofs, balance on makeshift buckets to adjust high shade cloth, or yank wind-whipped plastic during sudden storms. Roof shade installations, high ridge motors, and automated curtain drives need experienced crews working with safe access gear and licensed electricians for wiring. Keep clean drinking water nearby for morning staff, shift heavy pruning into early hours, and check local extension tables for the preferred temperature and humidity comfort range of your specific crop variety rather than guessing fixed numbers."
+    },
+    {
+      "type": "warning",
+      "body": "Midday heat inside a closed greenhouse can trigger sudden heat illness—dizziness, headache, or confusion—in farm workers, and climbing wet frames or roofs carries severe fall hazards. Schedule inspections for cooler hours, step straight into shade with water if feeling unwell, and leave roof netting, overhead rigging, and electric vent motors to trained crews and licensed electricians."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Opening leeward vents gradually after sunrise so damp night air clears before midday heat climbs.",
+        "Irrigating in early morning via drip and placing shade screens before harsh noon peaks hit.",
+        "Reading shaded thermometers at canopy height and cleaning dusty insect screens from ground level."
+      ],
+      "bad": [
+        "Watering late in the evening and sealing curtains tight, trapping wet leaves all night.",
+        "Waiting until blossoms drop and leaves scorch before finally opening side curtains or shading.",
+        "Climbing onto frame hoops or ladders alone on a windy day to drag tangled shade netting."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Condensation",
+          "original": "Condensation drip",
+          "meaning": "Water droplets forming on cold plastic cladding when warm humid greenhouse air cools at night and then drips onto plants."
+        },
+        {
+          "term": "Leeward vent",
+          "original": "Leeward ventilation",
+          "meaning": "Opening the sheltered side opposite incoming wind first so fresh air clears moisture without slamming tender crops."
+        },
+        {
+          "term": "Shade net",
+          "original": "Shade screen / netting",
+          "meaning": "Woven screening hung over or beneath cladding to filter intense solar heat and prevent leaf and fruit sunscald."
+        },
+        {
+          "term": "Heat spike",
+          "original": "Midday heat spike",
+          "meaning": "A rapid midday temperature surge inside an under-ventilated house that stalls pollination and weakens plants."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Morning drip watering paired with early ventilation clears damp air before night condensation feeds fungal disease.",
+    "Always open the leeward side first in breezy weather, keeping intact insect screens behind every vent.",
+    "Add shade netting ahead of heat spikes and clean dusty screens gently from ground level to restore airflow.",
+    "Read shaded canopy-height thermometers, protect staff from heat illness, and leave high roof or motor work to trained crews."
+  ],
+  "exercise": {
+    "title": "Build a one-day greenhouse climate log on paper",
+    "steps": [
+      "Draw a simple ground-plan sketch of a greenhouse or plastic tunnel marking wind direction, side curtains, doors, shaded sensor point, and sunny hot corners.",
+      "Build a four-column paper log covering early morning, mid-morning, noon peak, and late afternoon with spaces for outside feel, vent position, shade status, and leaf signs.",
+      "Observe a real protected house from ground level if available (or work from a hot-day scenario) and note where condensation drips, dusty mesh, or afternoon watering increase fungal risk.",
+      "Write two safe actions for preventing midday heat illness in workers and specify which high-frame or motor jobs require outside professionals."
+    ],
+    "doneWhen": "You have a completed ground plan, four-time-slot climate log, and written worker-safety and contractor notes.",
+    "safety": [
+      "Stay strictly on dry ground level—never climb ladders, frame hoops, or greenhouse roofs to adjust vents or netting.",
+      "Limit warm-weather walkthroughs to short morning visits and stop immediately if you feel dizzy, faint, or overheated.",
+      "Leave electric vent drives, fans, and overhead rigging strictly to licensed electricians and trained installers."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does switching drip irrigation from late evening to early morning lower grey mould pressure inside a plastic greenhouse?",
+      "options": [
+        "Morning water is colder, and the cold kills the spores",
+        "Drip water washes the spores off the leaves by day",
+        "Daytime airflow dries surfaces before the night cools",
+        "The plants need less water in all when fed at dawn"
+      ],
+      "answer": 2,
+      "explanation": "Watering after sunrise lets plants absorb moisture while moving daytime air clears vapour before cool night air causes dripping condensation."
+    },
+    {
+      "id": "q2",
+      "question": "On a bright, breezy, cool morning, which side vent curtain should you roll open first inside a greenhouse?",
+      "options": [
+        "The windward side, so that the breeze pushes the damp air out",
+        "The sheltered leeward side, away from the incoming breeze",
+        "Both sides at once, so that the air can cross the rows",
+        "Neither, until the house has warmed up by midday"
+      ],
+      "answer": 1,
+      "explanation": "Opening the leeward side lets stale humid air escape steadily without blasting tender shoots with cold direct drafts."
+    },
+    {
+      "id": "q3",
+      "question": "A hanging thermometer clipped directly onto a sunny metal arch shows an alarming spike, yet nearby leaves look calm. What is the likeliest error?",
+      "options": [
+        "The thermometer hangs too low, where hot air collects",
+        "Direct sun heats the unshaded dial above the real air",
+        "The leaves are slow to react, and the reading is right",
+        "Damp air inside the house pushes the reading upward"
+      ],
+      "answer": 1,
+      "explanation": "Radiant sunlight baking a bare thermometer inflates readings far above the surrounding air; always shield sensors in shade at canopy height."
+    },
+    {
+      "id": "q4",
+      "question": "A grower opens side curtains fully every morning, yet the house stays stuffy and leaves feel warm and still. What simple ground check helps first?",
+      "options": [
+        "Check whether the shade net needs a darker cloth",
+        "Wet the walkways at noon to see if the air cools",
+        "Check the insect mesh for a heavy layer of dust",
+        "Check whether the crop needs more water at the roots"
+      ],
+      "answer": 2,
+      "explanation": "Fine insect netting clogs easily with windblown dust, sharply choking cross-ventilation even when plastic curtains are rolled high."
+    },
+    {
+      "id": "q5",
+      "question": "When should shade netting be deployed during a forecasted bright midday heat wave?",
+      "options": [
+        "Before the midday peak, so the heat builds up gently",
+        "Once the upper leaves start to droop in the heat",
+        "At the hottest hour, when the shade does the most",
+        "After a day or two, once the heat wave is certain"
+      ],
+      "answer": 0,
+      "explanation": "Preventing sudden radiant heat spikes protects blossoms and leaves far better than reacting after heat damage and fruit drop begin."
+    }
+  ]
+}

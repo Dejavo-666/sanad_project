@@ -1,0 +1,228 @@
+{
+  "minutes": 19,
+  "recap": "From rainwater harvesting basics, you know how roof or catchment runoff travels through leaf screens and first-flush diverters into covered, opaque, mosquito-screened tanks separated from drinking pipes. From seasonal water budgeting, you also know why summer buffer reserves bridge dry months.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "Every winter storm sends valuable rainwater racing down roofs, greenhouses, and sloped hillsides—water that disappears straight into gullies unless a well-sited catchment and safe storage structure captures it. Relating catchment area, variable rainfall patterns, and lining choices honestly—while bringing in civil engineers for excavations, earth dams, and deep structural cisterns—builds durable dry-season reserves without deadly collapse or contamination risks.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Connecting catchment area, rainfall patterns, and lining choices",
+      "body": "The volume of water you can harvest depends on three linked factors: catchment area (how wide the clean roof, greenhouse gutter, or compacted slope gathers rain), rainfall pattern (total seasonal storms plus long dry gaps between them), and runoff efficiency. Smooth clean metal roofs and greenhouse plastic shed almost every drop right into gutters; bare rough stony hillsides absorb or lose a large share before water reaches a collector ditch.\n\nStorage choices balance cost, evaporation, seepage, and water cleanliness. Sealed above-ground tanks protect water cleanly from algae, animals, and dust with zero digging hazards. Excavated earth ponds hold far larger seasonal volumes cheaply only where soil holds water tightly—otherwise clay compaction or a UV-resistant geomembrane liner prevents harvested reserves draining straight into rocky subsoil overnight. Underground concrete cisterns save surface land and keep stored water cool and dark, yet carry heavy structural soil-load and confined-space risks that strictly require engineered construction."
+    },
+    {
+      "type": "diagram",
+      "heading": "Catchment-to-storage rainwater harvesting flow with clean protection",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "catch",
+            "label": "Clean roof or land catchment",
+            "kind": "source"
+          },
+          {
+            "id": "scr",
+            "label": "Leaf screen and silt trap",
+            "kind": "part"
+          },
+          {
+            "id": "ff",
+            "label": "First-flush diverter",
+            "kind": "control"
+          },
+          {
+            "id": "store",
+            "label": "Covered tank or lined pond",
+            "kind": "part"
+          },
+          {
+            "id": "over",
+            "label": "Safe armoured overflow",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "catch",
+            "to": "scr",
+            "kind": "water"
+          },
+          {
+            "from": "scr",
+            "to": "ff",
+            "kind": "water"
+          },
+          {
+            "from": "ff",
+            "to": "store",
+            "kind": "water"
+          },
+          {
+            "from": "store",
+            "to": "over",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "catch": "Keep manure, fuels, and sprays outside catchment.",
+          "scr": "Block twigs, leaves, and heavy grit early.",
+          "ff": "Discard dusty bird-dropping early roof runoff.",
+          "store": "Fence deep basins and screen against mosquitoes.",
+          "over": "Steer excess storms away from walls and slopes."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Fenced geomembrane-lined farm pond with protected overflow spillway",
+      "picture": {
+        "brief": "Wide outdoor agricultural photo showing a neat fenced dark geomembrane-lined hillside rainwater harvesting pond filled with calm clear blue water, stone-armoured gentle overflow spillway channel at one corner, latched stock gate, dry gravel embankment.",
+        "alt": "Fenced lined rainwater harvesting pond with stone-armoured overflow channel."
+      },
+      "caption": "Properly engineered embankments, stock fencing, and rock-lined overflow spillways protect harvested ponds against erosion and drowning."
+    },
+    {
+      "type": "image",
+      "heading": "Clean concrete cistern rim secured with a locked child-safe hatch",
+      "picture": {
+        "brief": "Medium outdoor photo beside a neat stone farmyard showing a raised concrete underground cistern rim fitted with a heavy locked grey steel access cover and screened ventilation pipe, clean sloped diversion apron keeping muddy yard water away.",
+        "alt": "Raised locked cistern access hatch keeping stored rainwater clean and safe."
+      },
+      "caption": "Raising and locking cistern hatches keeps surface mud, livestock, and children safely out of deep dark storage."
+    },
+    {
+      "type": "text",
+      "heading": "Why civil engineers govern excavations, earth dams, and deep cisterns",
+      "body": "Designing a water storage structure is far more than digging a hole and hoping winter fills it. Soil carrying water weighs heavily against underground walls, poorly compacted earth dams burst catastrophically downstream during sudden flash floods, and steep slippery pond liners become fatal drowning traps if anyone falls in. Every excavation, earth embankment, spillway, concrete cistern roof, and rock-slope catchment requires a qualified civil or water-resources engineer using proper soil tests, structural drawings, and local building permits.\n\nKeep the catchment spotless as well: never route runoff from livestock yards, manure stacks, septic fields, fuel sheds, or sprayed farm roads straight into an irrigation pond or cistern. Never climb down inside an underground cistern to inspect walls or scrub silt—low oxygen and toxic trapped gases kill silently in minutes. Use long-handled ground-level screens, external hatches locked strictly closed, and licensed confined-space specialists whenever deep cleaning is ever needed."
+    },
+    {
+      "type": "warning",
+      "body": "Deep cisterns pose fatal confined-space gas, oxygen-loss, and drowning hazards—never climb inside, not even with a helper watching; only licensed confined-space crews may enter. Poorly built earth dams and deep unshored excavations collapse violently during flash floods and bury workers or neighbours downstream. Engage licensed civil engineers for every structural cistern, pond berm, and excavation, and keep harvested non-potable water strictly separate from drinking taps."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Pairing clean roof or hillside catchments with leaf screens, silt traps, and first-flush diverters.",
+        "Choosing tank, lined pond, or engineered cistern based on soil seepage, climate, and evaporation loss.",
+        "Engaging licensed civil engineers for earth dams, excavations, concrete cisterns, and armoured overflows."
+      ],
+      "bad": [
+        "Directing muddy road, livestock-yard, or chemical-shed runoff straight into a farm irrigation pond.",
+        "Digging deep steep unlined holes on rocky fill expecting winter storms not to drain or wash banks out.",
+        "Climbing down inside a dark empty cistern with a bucket to sweep silt or leaving hatches unlatched."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Catchment area",
+          "original": "Runoff catchment",
+          "meaning": "The clean roof, greenhouse cover, or shaped land surface that collects falling rain toward a storage outlet."
+        },
+        {
+          "term": "Geomembrane liner",
+          "original": "Pond geomembrane liner",
+          "meaning": "A durable UV-resistant waterproof sheet lining excavated ponds so harvested water does not seep away."
+        },
+        {
+          "term": "Spillway",
+          "original": "Armoured overflow spillway",
+          "meaning": "A rock- or concrete-protected channel letting excess storm water exit a full pond safely without eroding the bank."
+        },
+        {
+          "term": "Confined space",
+          "original": "Confined-space hazard",
+          "meaning": "An enclosed tank or cistern where low oxygen, trapped gases, or hard exits pose immediate life-threatening risk."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Harvested supply depends on clean catchment surface, local seasonal rainfall, dry gaps, and realistic storage losses.",
+    "Above-ground tanks shield cleanliness simply; lined ponds fit larger reserves where soil seals; cisterns save land underground.",
+    "Always add leaf screens, first-flush diverters, mosquito mesh, locked hatches, stock fencing, and armoured overflow spillways.",
+    "Civil engineers govern all excavations, earth dams, and deep cisterns—only licensed confined-space crews may enter underground tanks."
+  ],
+  "exercise": {
+    "title": "Plan a safe rainwater-harvesting catchment sketch on paper",
+    "steps": [
+      "Draw a simple top-down sketch showing one clean catchment (such as a shed roof, greenhouse gutters, or fenced clean slope) plus one proposed storage option.",
+      "Trace arrows marking the debris screen, initial roof-runoff diverter, covered storage entry, fence perimeter, and stone-armoured overflow route away from buildings.",
+      "Shade a clear exclusion buffer around the catchment noting dirty sources kept strictly outside (manure pad, road grease, septic area, fuel shed).",
+      "Write down the three critical jobs that must go strictly to a licensed civil engineer and confined-space crew (earthworks/dams, structural cistern design, and any deep entry)."
+    ],
+    "doneWhen": "You have a neat catchment-to-overflow diagram, clean-zone exclusions, and written engineering safety boundaries.",
+    "safety": [
+      "This exercise is paper planning and dry ground-level visual study only—never enter underground cisterns, unshored excavations, or steep lined pond banks.",
+      "Keep all cistern hatches locked tightly and drinking-water pipes strictly separate from harvested irrigation reserves.",
+      "Hire licensed civil engineers for pond embankments, deep cisterns, spillways, and official structural permits."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a smooth clean metal or greenhouse roof yield more usable rainwater than a rough stony hillside of equal footprint?",
+      "options": [
+        "A smooth roof sheds most of the rain; rough ground soaks it up",
+        "A roof stands higher, so more rain falls on each square metre of it",
+        "A roof is warmer, so less of the rain evaporates from it",
+        "A stony hillside sheds rain too fast for a ditch to catch it"
+      ],
+      "answer": 0,
+      "explanation": "Smooth impermeable surfaces generate high runoff efficiency, whereas rough soil and cracks absorb and slow much of each storm."
+    },
+    {
+      "id": "q2",
+      "question": "What is the primary purpose of an armoured rock-lined overflow spillway built beside a hillside harvesting pond?",
+      "options": [
+        "To give livestock a firm, gentle path down to the water",
+        "To let the pond be filled higher than its bank allows",
+        "To let extra storm water out without eroding the bank",
+        "To filter silt out of the storm water as it flows in"
+      ],
+      "answer": 2,
+      "explanation": "When a full pond meets a heavy cloudburst, overflowing water quickly cuts through bare earth berms—an armoured spillway prevents sudden collapse."
+    },
+    {
+      "id": "q3",
+      "question": "Which runoff source must be kept strictly OUTSIDE any clean farm rainwater catchment boundary?",
+      "options": [
+        "A steel barn roof that the first autumn rain has rinsed",
+        "Livestock yards, manure pads, septic areas and fuel sheds",
+        "A clean, swept concrete terrace with a leaf screen at its drain",
+        "Greenhouse gutters that carry leaf-mesh baskets"
+      ],
+      "answer": 1,
+      "explanation": "Manure, fuel, grease, and septic runoff carry pathogens and toxins that contaminate harvested water and endanger crops and soils."
+    },
+    {
+      "id": "q4",
+      "question": "Why must an unlined pond excavated into fractured rocky subsoil fail to hold winter reserves through summer?",
+      "options": [
+        "Rock warms up in summer, so all the water evaporates",
+        "Rock makes the water salty, so it cannot be used by summer",
+        "Rock keeps silt out, and only silt can hold water in place",
+        "The water seeps away because no clay or liner seals the bed"
+      ],
+      "answer": 3,
+      "explanation": "Permeable or cracked subsoil drains ponds quickly; tight clay compaction verified by engineers or a geomembrane liner seals reserves."
+    },
+    {
+      "id": "q5",
+      "question": "Why should a farmer NEVER climb down inside an underground concrete cistern to inspect walls or scoop settled silt?",
+      "options": [
+        "Too little oxygen and trapped gases can kill within minutes",
+        "The silt is harmless, but boots carry germs into the water",
+        "It is safe only if the hatch has stood wide for an hour",
+        "It is safe only once the cistern has been pumped dry"
+      ],
+      "answer": 0,
+      "explanation": "Underground cisterns are hazardous confined spaces; only licensed trained crews using gas monitors and rescue gear may ever enter."
+    }
+  ]
+}

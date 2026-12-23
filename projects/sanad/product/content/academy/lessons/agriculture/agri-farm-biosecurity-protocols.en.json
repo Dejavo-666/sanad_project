@@ -1,0 +1,218 @@
+{
+  "minutes": 16,
+  "recap": "From spotting healthy animals versus signs to call a vet, you know how appetite, posture, eyes, coat or feathers, breathing, and droppings signal illness early—and why medicines and diagnosis belong to licensed veterinarians. Biosecurity stops contagious outbreaks from crossing onto your farm in the first place.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A single muddy boot, borrowed poultry crate, or newly bought goat slipped straight into the herd can carry infectious disease across an entire farm within days. Farm biosecurity uses simple physical barriers—footbaths, clean visitor control, pest screening, and separate quarantine pens—to break invisible transport routes before costly illness or flock losses begin.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How diseases travel silently between farms, pens, and flocks",
+      "body": "Contagious viruses, bacteria, and parasites rarely walk through the air alone over long distances; they hitchhike on everyday farm habits. Mud packed inside boot treads carries droppings, coccidia, and viruses straight from markets or neighbours' barns into clean home pens. Shared plastic poultry crates, unwashed stock trailers, borrowed shearing clippers, and wild birds pecking open grain troughs move pathogens effortlessly from flock to flock.\n\nJust as risky are silent carriers: a newly purchased sheep, calf, or laying hen can look bright, alert, and well-fed at the market yet still shed contagious disease days later once transport stress weakens its immunity. Keeping clean outer boundaries, separate yard footwear, covered feed stores, and rodent- and wild-bird-proof mesh cuts the vast majority of everyday introductions without expensive gadgets."
+    },
+    {
+      "type": "diagram",
+      "heading": "Layered farm biosecurity zones protecting healthy stock",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "outer",
+            "label": "Outer gate and visitor log",
+            "thickness": "thin"
+          },
+          {
+            "id": "quar",
+            "label": "Separate quarantine area",
+            "thickness": "medium"
+          },
+          {
+            "id": "clean",
+            "label": "Clean boot and crate zone",
+            "thickness": "medium"
+          },
+          {
+            "id": "core",
+            "label": "Main healthy herd or flock",
+            "thickness": "thick"
+          }
+        ],
+        "notes": {
+          "outer": "Keep outside trucks and casual visitors outside pens.",
+          "quar": "Hold new or returning stock apart under vet guidance.",
+          "clean": "Scrub mud first, then use refreshed disinfectant baths.",
+          "core": "Tend youngest and healthiest groups before sick pens."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Clean entry footbath station beside a gated poultry doorway",
+      "picture": {
+        "brief": "Medium outdoor photo beside a neat farm poultry house entrance showing a sturdy covered dark tray footbath on dry clean concrete beside a stiff boot-scrubbing brush and a clean bucket of fresh water, latched metal door behind.",
+        "alt": "Entry boot-scrubbing brush and covered footbath beside a poultry house gate."
+      },
+      "caption": "Scrubbing dried mud off boot treads FIRST is what lets a fresh disinfectant footbath actually touch clean rubber."
+    },
+    {
+      "type": "order",
+      "heading": "Practical entry hygiene and new-animal quarantine sequence",
+      "items": [
+        "Park visiting vehicles, feed deliveries, and shared livestock trailers outside main animal gates, and ask every visitor to sign a simple entry log and wear clean farm-dedicated boots or boot covers.",
+        "Keep a stiff brush and plain wash bucket right beside each disinfectant footbath—scrub heavy manure and mud off soles first, because organic dirt rapidly cancels disinfectants.",
+        "Refresh footbath solutions cleanly on the product label schedule and keep baths covered from rain and direct sun so dilution and heat do not weaken them silently.",
+        "Place every newly purchased or returning show/market animal inside an isolated quarantine pen downwind and physically separated from the main herd, using separate buckets and tools.",
+        "Keep quarantined animals separated for the full isolation period advised by your local veterinarian, observing daily appetite and droppings, and tend healthy youngest groups BEFORE visiting isolated or sick pens."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor view of sturdy farm rubber boots resting beside a clean stiff bristle scrub brush over a concrete wash drain next to a shallow plastic disinfectant tray on dry gravel, gloved adult hand holding the brush handle.",
+            "alt": "Scrubbing mud off rubber boots cleanly before stepping into a footbath."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Wide outdoor farm photo showing a small fenced clean quarantine sheep pen with shade roof, fresh hay rack, and clean separate water trough set visibly apart across a dry gravel buffer from the main distant barn.",
+            "alt": "Isolated shaded quarantine pen separated by open buffer from the main barn."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Disinfectant safety, pest control, and veterinary outbreak reporting",
+      "body": "Work order protects your herd every single morning without costing an extra cent. Always feed and inspect youngest or cleanest animals first, healthy adults second, quarantined arrivals next, and sick or isolated animals dead last—changing clothes or scrubbing boots completely before crossing back. Never share dirty poultry transport crates with neighbouring farms unless thoroughly washed, scrubbed free of organic crust, disinfected according to the approved product label, and dried in bright sun.\n\nKeep all disinfectants stored locked in original containers away from animal feed, milk rooms, and children; follow label dilution, gloves, and eye protection strictly—never mix bleach with ammonia or acids, which unleashes lethal toxic gas. If sudden unexplained deaths, rapid swelling, blisters around mouths or hooves, or unusual group illness appear, stop all animal movement off the farm immediately and notify your licensed veterinarian and national animal-health authority as required by law."
+    },
+    {
+      "type": "warning",
+      "body": "Never mix chlorine bleach with ammonia cleaners, vinegar, or acids—the reaction produces deadly toxic fumes immediately. Wear chemical gloves and eye protection when preparing approved veterinary disinfectants, store all bottles locked in original containers, and report suspected notifiable diseases or sudden flock deaths straight to a licensed veterinarian while halting animal movement."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Scrubbing heavy mud off boots before dipping into covered, freshly maintained disinfectant footbaths.",
+        "Isolating all new or returning animals apart with dedicated buckets until cleared by a veterinarian.",
+        "Tending youngest and healthiest groups first, keeping shared crates washed, and blocking wild birds."
+      ],
+      "bad": [
+        "Dropping muddy boots straight into a dirty rainwater-diluted footbath assuming it still disinfects.",
+        "Mixing newly bought market goats or hens straight into the main healthy herd the same afternoon.",
+        "Visiting sick pens first in the morning and walking straight into brooder houses wearing the same boots."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Biosecurity",
+          "original": "Farm biosecurity",
+          "meaning": "Practical daily barriers and hygiene routines designed to keep contagious diseases out of animal groups and prevent spread."
+        },
+        {
+          "term": "Quarantine",
+          "original": "Quarantine isolation",
+          "meaning": "Keeping new or returning animals physically separated with dedicated gear until a veterinarian clears them healthy."
+        },
+        {
+          "term": "Footbath",
+          "original": "Disinfectant footbath",
+          "meaning": "A shallow tray of approved disinfectant placed at clean entries to sanitise pre-scrubbed waterproof boots."
+        },
+        {
+          "term": "Notifiable disease",
+          "original": "Notifiable animal disease",
+          "meaning": "A serious contagious livestock or poultry disease that must by law be reported swiftly to veterinary authorities."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Pathogens hitchhike on muddy boots, shared crates, outside vehicles, wild birds, and healthy-looking new purchases.",
+    "Scrub dried mud off waterproof boots first—organic dirt cancels disinfectant power inside footbaths rapidly.",
+    "Hold every new or returning animal inside a separate quarantine pen with its own gear under local veterinary advice.",
+    "Tend healthy youngest groups first and sick/isolated pens last, never mix disinfectants, and report unusual outbreaks immediately."
+  ],
+  "exercise": {
+    "title": "Map biosecurity zones and a daily chore order on paper",
+    "steps": [
+      "Draw a simple top-down sketch of a small livestock or poultry farm marking the public road gate, delivery parking, main healthy pens, feed store, and a separate downwind quarantine pen.",
+      "Place boot-scrubbing and footbath points at key doorways and mark arrows showing a clean morning chore order from youngest/healthiest groups to isolated pens last.",
+      "Write a three-item visitor and crate rule card explaining vehicle limits, dedicated boots, and washing borrowed transport crates.",
+      "List the emergency actions required if sudden group illness strikes: pause movement, keep isolation, wear gloves, and call a licensed veterinarian."
+    ],
+    "doneWhen": "You have a complete biosecurity zone map, chore-order arrow diagram, visitor rule card, and outbreak call plan.",
+    "safety": [
+      "This exercise is paper planning and safe observation only—never mix bleach with ammonia, vinegar, or acids when cleaning later.",
+      "Wear gloves and eye protection when following approved disinfectant labels, and keep bottles locked away from feed and children.",
+      "Halt all animal movement and call a licensed veterinarian immediately if sudden deaths, blisters, or severe group illness appear."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does stepping into a disinfectant footbath with thick mud packed inside boot treads fail to protect a poultry house?",
+      "options": [
+        "The mud dries inside the treads and seals germs in for good",
+        "Mud and manure quickly use up the disinfectant's strength",
+        "The disinfectant works on leather and skin, not on rubber",
+        "A deep step is too short; boots must soak for one whole day"
+      ],
+      "answer": 1,
+      "explanation": "Manure and soil neutralise disinfectants quickly; scrubbing mud off with a brush and plain water first lets sanitiser contact clean rubber."
+    },
+    {
+      "id": "q2",
+      "question": "In what order should one worker tend animal groups each morning to minimise disease spread across the farm?",
+      "options": [
+        "New arrivals in quarantine first, then adults, then chicks",
+        "Sick pens first, because they need help most urgently",
+        "Youngest and healthiest first, sick and isolated pens last",
+        "Any order, as long as hands are washed at the very end"
+      ],
+      "answer": 2,
+      "explanation": "Moving from cleanest vulnerable stock toward isolated or sick animals keeps pathogens from hitchhiking back onto healthy pens."
+    },
+    {
+      "id": "q3",
+      "question": "A newly bought goat looks bright, alert, and healthy at the livestock market. What is the safest move upon arriving at the farm?",
+      "options": [
+        "Put it in a separate quarantine pen with its own gear",
+        "Put it with the herd so that it is not stressed alone",
+        "Let it share only the water trough for the first evening",
+        "Keep it apart overnight, then add it if it eats well"
+      ],
+      "answer": 0,
+      "explanation": "Silent carriers look completely normal until stress triggers shedding; separate quarantine under veterinary guidance protects the entire herd."
+    },
+    {
+      "id": "q4",
+      "question": "Which mistake makes a covered outdoor disinfectant footbath lose strength silently without anyone noticing?",
+      "options": [
+        "Scrubbing boots with plain water before each step in",
+        "Topping it up now and then, but never on the label's schedule",
+        "Placing it on concrete instead of directly on the soil",
+        "Letting visitors use it as well as the farm's own workers"
+      ],
+      "answer": 1,
+      "explanation": "Rainwater dilution, hot sunlight, and accumulated dirt deactivate disinfectants over time—always refresh strictly on the label schedule."
+    },
+    {
+      "id": "q5",
+      "question": "You suspect a serious contagious outbreak after several animals suddenly show blisters and stop eating. What must happen first?",
+      "options": [
+        "Move the healthy-looking animals to a neighbour's farm",
+        "Give all of them leftover antibiotics as a precaution",
+        "Watch for two more days to be sure that it is spreading",
+        "Stop all animal movement and call the licensed vet now"
+      ],
+      "answer": 3,
+      "explanation": "Stopping animal movement prevents devastating regional spread; licensed veterinarians and authorities handle diagnosis and legal control steps."
+    }
+  ]
+}

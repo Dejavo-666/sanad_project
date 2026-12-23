@@ -1,0 +1,218 @@
+{
+  "minutes": 15,
+  "recap": "From keeping plot logs, input costs, and yield records, you know why weighing marketable crates separately from damaged culls reveals whether weak farm income comes from low yield or post-harvest loss. Protecting quality after the knife cuts the stem saves the exact revenue you already spent water and labour to grow.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A fresh tomato, cucumber, or peach keeps breathing and losing water the second it leaves the plant. Left baking inside a dusty crate in midday sun—or bruised while tipped roughly into dirty bins—a top-grade harvest loses half its shelf life before ever reaching the market gate. Morning harvesting, instant field shade, gentle clean handling, and early cull sorting preserve quality without expensive machinery.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why field heat and bruising destroy shelf life silently",
+      "body": "Fresh produce is still alive after harvest: it carries stored water, sugars, and warmth called field heat. The hotter a crate sits after picking, the faster fruits respire—burning sweetness, shrivelling skins, softening flesh, and waking quiet fungal rot spores. Moving crates out of direct midday sun into breezy shade within minutes slows spoilage far more effectively than any rushed truck ride later.\n\nPhysical damage is equally sneaky. A small thumb bruise, stem puncture, or rough drop into a rigid plastic crate looks harmless at dawn yet turns dark, mushy, and leaking by afternoon—spreading mould rapidly across neighbouring clean fruit. Remember too that unwashed field dirt, muddy crate bottoms, and cracked wood splinters tear delicate skins and introduce foodborne illness risks."
+    },
+    {
+      "type": "diagram",
+      "heading": "Clean low-loss flow from morning harvest to shaded ventilated crates",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "pick",
+            "label": "Cool morning harvest"
+          },
+          {
+            "id": "gentle",
+            "label": "Place gently in shallow crate"
+          },
+          {
+            "id": "shade",
+            "label": "Move straight to breezy shade"
+          },
+          {
+            "id": "sort",
+            "label": "Remove damaged culls early"
+          },
+          {
+            "id": "pack",
+            "label": "Clean ventilated stacking"
+          }
+        ],
+        "notes": {
+          "pick": "Harvest before hot sun traps peak field heat.",
+          "gentle": "Avoid drops, rough tips, or over-tall stacks.",
+          "shade": "Cut moisture loss and slow softening fast.",
+          "sort": "Keep bruised fruit from spreading rot to sound.",
+          "pack": "Raise crates off dirt on clean dry pallets."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Harvested produce stacked neatly under a breezy shaded farm porch",
+      "picture": {
+        "brief": "Medium outdoor photo under a cool woven-shade canopy showing tidy rows of clean ventilated plastic harvest crates holding fresh red tomatoes and crisp green peppers raised cleanly on low wooden pallets above dry concrete, breezy open sides.",
+        "alt": "Clean ventilated harvest crates stacked on pallets beneath farm shade canopy."
+      },
+      "caption": "Raising clean vented crates off dirty soil under open shade drops field heat fast and preserves firm crisp skins."
+    },
+    {
+      "type": "order",
+      "heading": "Step-by-step gentle post-harvest routine in the field",
+      "items": [
+        "Stage clean washed ventilated plastic crates, trimmed fingernails or smooth gloves, clean sharp clippers, and a shaded pickup point BEFORE picking begins.",
+        "Start harvesting during the coolest early-morning window (once wet dew clears on sensitive crops like tomatoes or berries that bruise and spread spores when handled sopping wet).",
+        "Place—never drop or toss—produce into shallow crates in clean layers, trimming long sharp stems short so neighbouring skins are never punctured inside the box.",
+        "Carry filled crates straight into breezy shade (or under a pale reflective tarp raised above the boxes with open air flow—never sealed flat onto hot fruit) while awaiting collection.",
+        "Sort out cracked, sunscalded, insect-bored, or rotting culls immediately into a separate marked bin so spores and leaking juice never contaminate healthy crates during transit."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor natural-light photo of gentle adult hands wearing clean thin cotton gloves setting fresh red ripe tomatoes carefully into a shallow clean ventilated plastic crate lined neatly, zero dropping or bruising, bright morning orchard shade.",
+            "alt": "Gloved hands placing fresh tomatoes gently into a shallow vented crate."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close outdoor view on a shaded wooden sorting table showing two clean separate plastic harvest trays: sound firm glossy peppers sorted neatly into one box while a few cracked sunscalded culls rest separated in another.",
+            "alt": "Sorting cracked culls separately away from clean marketable produce."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Hygiene, crate cleanliness, and ergonomic lifting limits",
+      "body": "Wash reusable plastic harvest crates cleanly between cycles using safe approved wash water and let them dry upside down off bare manure soil or poultry yards. Never store harvested food crates inside chemical sheds, beside fuel drums, or stacked on dusty barn floors where rodents wander overnight. Workers picking edible produce need clean handwashing stations with potable water and soap nearby, and anyone with cuts, stomach illness, or dirty boots should keep away from fresh food sorting.\n\nProtect your back as well during busy harvests: fill shallower crates rather than over-heaping massive heavy boxes, lift close to your body bending at knees rather than twisting your lower spine, and share heavy pallet loads or use a sturdy trolley across gravel tracks."
+    },
+    {
+      "type": "warning",
+      "body": "Handling edible produce with dirty hands, unwashed crates, or beside chemical/manure storage contaminates food with dangerous bacteria and residues. Keep clean handwashing water handy, wash crates only with safe clean water (never irrigation ponds carrying manure runoff), stay home from sorting when ill, and lift shallower crates with bent knees to avoid back injury."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Picking during cool morning hours and placing trimmed produce gently into clean shallow vented crates.",
+        "Moving crates immediately into raised breezy shade on pallets and sorting damaged culls separately.",
+        "Washing hands and crates cleanly away from chemicals, manure, fuel, and poultry yards."
+      ],
+      "bad": [
+        "Picking at scorching midday and stacking full crates tightly inside direct sun with flat plastic sheets.",
+        "Tipping heavy baskets roughly from shoulder height until stems puncture and skins bruise underneath.",
+        "Mixing leaking bruised fruit into clean sale crates or resting crates directly on bare muddy soil."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Field heat",
+          "original": "Field heat",
+          "meaning": "Natural sun warmth trapped inside freshly harvested produce that speeds ripening, wilting, and fungal rot."
+        },
+        {
+          "term": "Ventilated crate",
+          "original": "Vented harvest crate",
+          "meaning": "A sturdy clean plastic box with open side slots allowing air to strip away heat and moisture without crushing fruit."
+        },
+        {
+          "term": "Early cull sorting",
+          "original": "Pre-packing culling",
+          "meaning": "Removing cracked, bruised, or infected items promptly so rot organisms never spread into healthy neighbours."
+        },
+        {
+          "term": "Stem puncture",
+          "original": "Stem puncture damage",
+          "meaning": "Tiny skin tears caused by untrimmed sharp fruit stems pressing against neighbouring produce inside packed crates."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Harvest during cool morning hours (once heavy dew clears on delicate crops) to limit trapped field heat.",
+    "Place fruit gently into clean shallow ventilated crates with short-trimmed stems to avoid bruises and punctures.",
+    "Move filled crates straight into breezy shade off bare soil and sort bruised or cracked culls into a separate bin immediately.",
+    "Wash hands and reusable crates cleanly away from chemicals and manure, and lift manageable weights with bent knees."
+  ],
+  "exercise": {
+    "title": "Design a low-loss morning harvest and shade checklist",
+    "steps": [
+      "Draw a simple five-stop flow from field row to collection truck: crate staging, cool morning pick, shaded holding bay, cull sorting table, and pallet stacking.",
+      "Pick one perishable crop you grow or buy often and list three specific bruising or puncture hazards to avoid during picking.",
+      "Write a three-point hygiene and safety check covering potable handwashing water, clean crate storage away from sheds, and safe lifting weight limits.",
+      "Note why sealing a dark plastic sheet tightly directly over sunlit crates worsens spoilage instead of protecting produce."
+    ],
+    "doneWhen": "You have a neat five-stop harvest flow sketch, three crop handling precautions, and a hygiene-and-lifting checklist.",
+    "safety": [
+      "This exercise is paper planning and safe observation only—lift real crates later using bent knees and ask for help or a trolley on heavy loads.",
+      "Use clean potable water for handwashing and harvest-crate rinsing; keep food zones strictly separate from chemicals and manure.",
+      "Never pick or sort edible produce when feeling unwell or with uncovered cuts."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does moving freshly picked tomatoes into breezy shade within minutes extend shelf life far more than waiting until evening?",
+      "options": [
+        "Shade cuts the field heat that speeds up rot and wilting",
+        "Shade lets the fruit take water back in from the air",
+        "Tomatoes keep best if they cool down slowly in the sun",
+        "Light, not heat, is what makes picked tomatoes go soft"
+      ],
+      "answer": 0,
+      "explanation": "Field heat accelerates respiration, water loss, softening, and mould growth—cutting warmth right after picking preserves freshness."
+    },
+    {
+      "id": "q2",
+      "question": "A worker wraps dark plastic film tightly over sunny harvest crates sitting beside the field edge to keep dust out. What happens inside?",
+      "options": [
+        "The cover keeps the sun off, so the fruit stays cool",
+        "Heat and damp are trapped, so the fruit softens and rots",
+        "The cover holds the moisture in and keeps fruit crisp",
+        "Nothing changes, as picked fruit is no longer alive"
+      ],
+      "answer": 1,
+      "explanation": "Blocking airflow under sunlit plastic creates a hot steam oven that speeds condensation, bacterial slime, and fungal spoilage."
+    },
+    {
+      "id": "q3",
+      "question": "Why should cracked or bruised tomatoes be sorted out immediately into a separate bin instead of travelling inside sound crates?",
+      "options": [
+        "They weigh less, so the crate is sold short",
+        "They ripen the fruit next to them more evenly",
+        "Their leaking juice spreads mould to sound fruit",
+        "They only look bad, and buyers judge by the look"
+      ],
+      "answer": 2,
+      "explanation": "Damaged fruit releases juice and volatile gases that quickly infect and soften every healthy neighbour touching it."
+    },
+    {
+      "id": "q4",
+      "question": "How do sharp untrimmed stems cause hidden losses inside neatly stacked harvest boxes?",
+      "options": [
+        "They go on ripening the fruit after it has been picked",
+        "They take up room, so each box holds less fruit",
+        "They draw the water out of the fruit they belong to",
+        "They pierce the fruit beside them, and rot sets in"
+      ],
+      "answer": 3,
+      "explanation": "Small stem punctures break natural protective skins, opening invisible doorways for soft rot and mould during transit."
+    },
+    {
+      "id": "q5",
+      "question": "Where should clean washed plastic harvest crates be dried and stored between picking days?",
+      "options": [
+        "Upside down, off the ground, away from chemicals",
+        "In the sun beside the field, on clean bare soil",
+        "In the locked chemical store, where no animal gets in",
+        "Stacked wet in the shed, so that they do not crack"
+      ],
+      "answer": 0,
+      "explanation": "Clean elevated dry storage protects food-contact crates from chemical residues, animal droppings, rodents, and dirty pooled water."
+    }
+  ]
+}

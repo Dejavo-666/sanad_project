@@ -1,0 +1,253 @@
+{
+  "minutes": 17,
+  "recap": "From recognising machinery and agrichemical danger zones, you know tractor blind spots, spinning power-take-off shafts, hydraulic crush zones, and slope rollover risks—and why operating heavy machines or fixing them requires licensed training and proper guards. A calm daily walk-around puts those exact checks into habit before any key turns.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "A five-minute walk around a parked farm tractor and trailer catches flat tyres, missing safety shields, dripping brake oil, and loose hitch pins long before a wheel separates on a slope or clothing catches a bare spinning shaft. Every check happens strictly with the engine off, implements flat on the ground, brakes set, and wheels chocked—leaving all driving and mechanical repairs to licensed operators and workshop mechanics.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Safe parked condition before any walk-around inspection begins",
+      "body": "Never walk between a running tractor and an attached trailer or mower, and never duck near axles while an operator sits inside the cab revving the engine. Before looking underneath guards or beside tyres, confirm five baseline rules with the licensed operator: park on flat solid ground, lower every front loader and rear implement flat onto the surface (never held in the air by hydraulic cylinders), switch the engine completely off with the key removed, set the parking brake firmly, and place sturdy wheel chocks against trailer or rear tyres on any hint of slope.\n\nCarry a clean cloth, a plain inspection clipboard, and a torch—not loose wrenches for roadside tinkering. Wear closed sturdy boots, snug clothing with zero dangling scarves or loose sleeves, and high-visibility outer wear when working near busy farmyards."
+    },
+    {
+      "type": "order",
+      "heading": "Calm clockwise daily walk-around inspection sequence",
+      "items": [
+        "Walk the ground around tyres and beneath axles first—check for deep sidewall cuts, bulging cords, uneven low stance, or fresh dark puddles of oil, coolant, or brake fluid dripping onto gravel.",
+        "Inspect every shield and rotating-shaft guard (especially the yellow plastic rear PTO shield and belt covers)—verify no crack, missing bolt, missing safety chain, or exposed bare shaft exists.",
+        "Check hitch pins, locking R-clips, safety chains, and trailer drawbar eyes visually to confirm pins sit seated fully and locked against bouncing free over bumpy tracks.",
+        "Verify cab steps are clean of slippery mud, the rollover protection bar (ROPS) stands intact and unmodified, and all headlights, amber beacons, turn signals, mirrors, and brake lights look clean and unbroken.",
+        "Record every defect on a dated pre-use tag—if a guard is missing, a leak drips steadily, a tyre bulges, or a hitch pin lacks its lock clip, tag the machine out of service and call the licensed mechanic."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Wide outdoor farmyard photo of a parked stationary red farm tractor on flat dry gravel with its yellow wheel chock placed solidly against the rear tyre and lower implement resting completely flat on the ground, clear sunlit yard.",
+            "alt": "Parked tractor with wheels chocked and implement lowered flat before inspection."
+          }
+        },
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor view of the rear end of a parked off farm tractor showing an intact unbroken yellow cylindrical plastic PTO shaft guard fitted securely with its small metal restraint chain attached cleanly, dry clean hitch nearby.",
+            "alt": "Intact yellow PTO shaft guard and restraint chain checked with engine off."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor natural-light photo of a heavy clean steel tractor drawbar hitch pin fully seated through a trailer clevis with a sturdy retaining locking clip firmly snapped in place and thick crossed safety chains attached cleanly.",
+            "alt": "Properly seated steel hitch pin, locking clip, and crossed trailer safety chains."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Daily clockwise check zones around a parked tractor and trailer",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "stop",
+            "label": "Engine off, flat, chocked",
+            "kind": "control"
+          },
+          {
+            "id": "tyre",
+            "label": "Tyres and fluid leaks",
+            "kind": "sensor"
+          },
+          {
+            "id": "guard",
+            "label": "PTO and belt shields",
+            "kind": "sensor"
+          },
+          {
+            "id": "hitch",
+            "label": "Hitch pin and lights",
+            "kind": "sensor"
+          },
+          {
+            "id": "tag",
+            "label": "Clear log or tag out",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "stop",
+            "to": "tyre",
+            "kind": "signal"
+          },
+          {
+            "from": "tyre",
+            "to": "guard",
+            "kind": "signal"
+          },
+          {
+            "from": "guard",
+            "to": "hitch",
+            "kind": "signal"
+          },
+          {
+            "from": "hitch",
+            "to": "tag",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "stop": "Key removed and heavy implements resting flat.",
+          "tyre": "Spot cuts, bulges, low tyres, and oil puddles.",
+          "guard": "Missing shields are immediate stop hazards.",
+          "hitch": "Verify lock clips, chains, beacons, and ROPS.",
+          "tag": "Refer all mechanical defects to certified mechanics."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Spotting clean intact trailer lighting and rollover structure",
+      "picture": {
+        "brief": "Medium exterior daylight view of a stationary agricultural tractor coupled neatly to a dry flatbed farm trailer on level gravel, intact rear rollover protection bar upright behind the seat, clean undamaged red and amber rear lamps clearly visible.",
+        "alt": "Parked tractor with upright rollover bar and clean intact trailer lights."
+      },
+      "caption": "Visible clean lights, mirrors, beacons, and unmodified rollover protection protect drivers on lanes and uneven tracks."
+    },
+    {
+      "type": "text",
+      "heading": "Why licensing, hydraulics, and certified workshops govern repairs",
+      "body": "Pre-use checks find problems—they do NOT turn a beginner into a mechanic or licensed driver. Hydraulic hoses carry oil under extreme pressure: even a pinhole mist leak can inject hydraulic fluid straight under skin, causing life-threatening tissue damage that demands emergency hospital care—never swipe a hand along a suspected hydraulic hose to find a leak; keep back, tag the machine out and leave finding the leak to a technician.\n\nHeavy tyres split explosively if improperly inflated or unseated, batteries release flammable hydrogen gas, and driving on public roads or slopes requires formal training, valid licensing, seatbelts worn strictly with an upright ROPS bar, and zero passengers perched on fenders or drawbars. Never start a tractor from beside the starter solenoid (bypass starting kills drivers instantly in gear), never remove shields to finish a job faster, and refer every brake, steering, hydraulic, tyre, or engine repair straight to a qualified agricultural workshop."
+    },
+    {
+      "type": "warning",
+      "body": "High-pressure hydraulic pinhole leaks pierce skin fatally, bypassed starter relays run over workers immediately, and missing PTO shields trap limbs in seconds. Never drive or repair tractors without formal training and licensing, never touch a suspected leaking hose with bare skin, and never fold down rollover protection bars. Tag defective machines out of service and call a certified workshop mechanic."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Walking around only with the engine off, key out, implements flat on the ground, and wheels chocked.",
+        "Checking tyres, leaks, unbroken PTO shields, hitch lock clips, lights, and ROPS before handing over.",
+        "Tagging missing guards or steady leaks out of service immediately for a licensed workshop mechanic."
+      ],
+      "bad": [
+        "Ducking beside the rear hitch while the tractor idles to tighten a pin or peek at a moving shaft.",
+        "Running a thumb along a suspect weeping hydraulic hose to locate a pinhole mist leak.",
+        "Using a plain bent nail instead of a locking hitch clip or skipping one broken guard to finish early."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Wheel chock",
+          "original": "Wheel chock",
+          "meaning": "A wedge placed firmly tight against a parked tyre on level or slightly sloped ground to stop accidental rolling."
+        },
+        {
+          "term": "ROPS",
+          "original": "Rollover protective structure",
+          "meaning": "The engineered steel frame or cab structure protecting a belted driver from crush injury during a sideways tip."
+        },
+        {
+          "term": "Hitch lock clip",
+          "original": "Retaining R-clip / linchpin",
+          "meaning": "A spring steel keeper snapped through a hitch pin so trailer jolts cannot bounce the pin loose mid-journey."
+        },
+        {
+          "term": "Tag-out",
+          "original": "Out-of-service tag",
+          "meaning": "A clear notice placed on a faulty machine alerting everyone not to start or move it until repaired properly."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Confirm safe shutdown first: flat ground, implements lowered flat, engine off with key removed, brake set, and wheels chocked.",
+    "Inspect clockwise: tyres and fluid puddles, unbroken PTO/belt shields, seated hitch pins and chains, clean lights, and intact ROPS.",
+    "Never run bare hands along suspect hydraulic hoses—pinhole leaks inject oil deep beneath skin and require emergency care.",
+    "Walk-around checks never replace licensing or mechanics—tag faulty machines out of service for certified agricultural workshops."
+  ],
+  "exercise": {
+    "title": "Build a laminated pre-use tractor walk-around card on paper",
+    "steps": [
+      "Draw a simple top-down outline of a parked tractor and trailer showing four tyres, wheel chocks, lowered rear implement, rear PTO shield, drawbar hitch, steps, lights, and ROPS bar.",
+      "Number five clockwise walk-around stops directly on the sketch starting with shutdown verification before stepping beside the tyres.",
+      "Create a plain pass-or-tag-out checklist sheet covering tyres/leaks, PTO/belt shields, hitch pin and lock clip, lights/mirrors/ROPS, and clean steps.",
+      "Write down the three critical stop rules that require a certified workshop mechanic instead of field tinkering (hydraulic leak, missing guard, brake or steering defect)."
+    ],
+    "doneWhen": "You have a complete clockwise walk-around diagram, printable pass-or-tag-out checklist, and workshop referral rules.",
+    "safety": [
+      "This exercise is paper planning and safe distance visual study only—never start, climb onto, steer, or reach beneath any farm tractor or trailer.",
+      "Never touch a leaking hydraulic hose with hands or run checks near an idling engine.",
+      "Tag out any faulty machine immediately and report missing guards, cracked tyres, or leaks to a licensed supervisor or mechanic."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Which parked condition MUST be confirmed before starting a daily walk-around inspection beside a tractor and attached trailer?",
+      "options": [
+        "Engine off, key out, implement down, brake set, wheels chocked",
+        "Engine idling, brake set, and the operator watching from the cab",
+        "Engine off and the implement raised, to see underneath it better",
+        "Engine off with the key left in, ready to start after the check"
+      ],
+      "answer": 0,
+      "explanation": "Lowering implements flat removes hydraulic drop risk, shutting off with key out stops unexpected movement, and chocks secure the parked rig."
+    },
+    {
+      "id": "q2",
+      "question": "During a walk-around check, you notice a dark misty spray near a tractor hydraulic hose joint. Why must you NOT touch it to confirm the leak?",
+      "options": [
+        "The oil is hot, but thick work gloves are enough to keep you safe",
+        "Oil under high pressure can go through the skin and maim or kill",
+        "Dirt from your hand could get into the hose and block the oil",
+        "The oil only makes hands slippery, so tools are harder to hold"
+      ],
+      "answer": 1,
+      "explanation": "Pressurised hydraulic oil shoots out fast enough to penetrate skin silently, causing severe tissue injury needing immediate emergency care."
+    },
+    {
+      "id": "q3",
+      "question": "You find a missing spring locking clip on the trailer drawbar hitch pin, though the heavy pin still sits inside the hole. What should happen?",
+      "options": [
+        "Drive slowly on flat tracks and fit a new clip next week",
+        "Push a nail through the hole and bend over both its ends",
+        "Tag out the rig and have the proper clip fitted first",
+        "Carry on, as the pin's own weight holds it in the hole"
+      ],
+      "answer": 2,
+      "explanation": "Bumpy farm tracks bounce unlocked pins straight out, detaching loaded trailers dangerously; never improvise a clip with a nail or wire."
+    },
+    {
+      "id": "q4",
+      "question": "Why does a parked tractor's yellow plastic PTO shaft shield carry a small metal restraint chain?",
+      "options": [
+        "To let you lift the shaft up when it is taken off",
+        "To carry the load if the inner shaft should break",
+        "To pull the trailer if the hitch pin falls out",
+        "To keep the outer shield still while the shaft turns"
+      ],
+      "answer": 3,
+      "explanation": "The restraint chain stops the protective outer tube spinning along with the shaft—without it, a grabbed jacket still wraps around instantly."
+    },
+    {
+      "id": "q5",
+      "question": "A farm worker notices a large crack and bulge bulging outward along a rear tractor tyre sidewall. What is the correct response?",
+      "options": [
+        "Tag the tractor out and call a certified tyre technician",
+        "Let some air out, so that the bulge gets smaller again",
+        "Pump the tyre up harder, so that the wall stands firm",
+        "Use the tractor only for light work until the service"
+      ],
+      "answer": 0,
+      "explanation": "Damaged heavy tyre cords can burst with lethal force; never inflate, patch, or keep driving a bulging sidewall—call a certified workshop."
+    }
+  ]
+}

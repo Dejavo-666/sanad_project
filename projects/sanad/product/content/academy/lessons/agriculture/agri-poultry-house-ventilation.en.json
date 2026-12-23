@@ -1,0 +1,235 @@
+{
+  "minutes": 17,
+  "recap": "From brooding essentials and laying-hen nest care, you know how chick spreading patterns reflect warmth or drafts, how clean dry litter protects feet and eggs, and why certified electrical heating stays clear of dust and bedding. Those same airflow and moisture habits scale straight up into larger poultry houses.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Sharp stinging air that burns your eyes the moment you step inside a chicken house signals high ammonia gas—a quiet threat that scars bird lungs, triggers respiratory illness, and drags egg or meat performance down. Connecting caked wet litter and sharp odour directly to poor ventilation or leaking drinkers lets you balance fresh air exchange against chilling younger birds safely across shifting weather.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Connecting wet caked litter and sharp ammonia to airflow and leaks",
+      "body": "Poultry droppings hold water and nitrogen compounds. Inside a dry, friable litter bed with gentle moving air overhead, moisture evaporates steadily and ammonia stays harmlessly low. The instant drinkers leak, rain splashes through open frames, or ventilation shuts down too tightly overnight, damp litter compacts into a slick dark pancake called caked litter. Anaerobic microbes inside that wet crust release sharp ammonia gas right down at bird-head height—far stronger than what a standing adult smells.\n\nWatch three fast morning clues at bird level: squeeze a gloved handful of bedding far from waterers (dry healthy litter crumbles cleanly apart instead of sticking in a soggy ball), check beneath nipple lines and bell drinkers for dripping seals or tilted trays, and notice wet footpads, dirty feathers, or birds panting with wings spread in warm pockets."
+    },
+    {
+      "type": "diagram",
+      "heading": "Fresh air path lifting moisture and ammonia out without chilling chicks",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "inlet",
+            "label": "High angled wall inlets",
+            "kind": "source"
+          },
+          {
+            "id": "mix",
+            "label": "Mix with warm ceiling air",
+            "kind": "part"
+          },
+          {
+            "id": "litter",
+            "label": "Sweep moisture off litter",
+            "kind": "part"
+          },
+          {
+            "id": "out",
+            "label": "Upper ridge or exhaust fan",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "inlet",
+            "to": "mix",
+            "kind": "air"
+          },
+          {
+            "from": "mix",
+            "to": "litter",
+            "kind": "air"
+          },
+          {
+            "from": "litter",
+            "to": "out",
+            "kind": "air"
+          }
+        ],
+        "notes": {
+          "inlet": "Direct cold air upward—never straight onto birds.",
+          "mix": "Warms gently before sinking slowly toward bedding.",
+          "litter": "Keeps floor shavings loose, dry, and odour-light.",
+          "out": "Carries damp vapour and ammonia steadily outside."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Loose dry wood-shaving litter beside leak-free nipple drinkers",
+      "picture": {
+        "brief": "Interior natural-light photo inside a clean bright poultry house showing dry fluffy golden wood shavings beneath straight clean raised nipple drinker lines with dry drip cups, healthy calm brown laying hens standing cleanly, zero muddy patches or caked litter.",
+        "alt": "Clean dry poultry litter underneath leak-free nipple drinker lines."
+      },
+      "caption": "Dry friable bedding beneath height-adjusted leak-free drinkers keeps ammonia low, footpads clean, and eggs bright."
+    },
+    {
+      "type": "order",
+      "heading": "Balancing fresh air and litter dryness across shifting weather",
+      "items": [
+        "Walk the house calmly from bird entry downward, smelling air quality near lower height and checking bird behaviour first (quiet spread means comfort; huddling means chill or draft; panting means heat).",
+        "Inspect every drinker line, float valve, and wall edge for slow drips or wind-blown rain soaking bedding, then mark leaks to repair before adding fresh dry litter.",
+        "Crouch briefly to check whether cold outside wind blasts straight onto birds—adjust side curtains or high baffles upward so incoming air mixes with warm ceiling air before sinking.",
+        "Clear wet caked crust spots carefully (wearing a well-fitted dust mask and gloves) and top up with clean dry shavings rather than simply hiding soggy ammonia crust underneath.",
+        "Never shut every vent completely overnight to trap heat—maintain calm gentle minimum air exchange (and confirm fan wiring, sensors, and heater safety with licensed technicians)."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close interior photo of an adult gloved hand checking a slightly wet dark caked bedding patch beneath a slightly dripping poultry bell drinker rim while clean dry golden litter surrounds it outside the splash ring.",
+            "alt": "Identifying wet caked litter directly under a leaking poultry drinker."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close interior view of an adult wearing clean nitrile gloves and a fitted dust mask scooping a small wet matted patch of poultry bedding away neatly into a lined bucket, dry clean floor shavings visible around the edges.",
+            "alt": "Gloved worker wearing a dust mask removing wet caked bedding spots."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Protecting younger birds and respecting respiratory and electrical hazards",
+      "body": "The toughest balance in poultry housing hits on cold mornings with young chicks or growers. Closing every curtain stops chicks feeling chilly for an hour, yet traps wet breath and ammonia instantly—causing eye irritation, gasping, wet walls, and outbreaks of air-sac disease. Gentle high minimum air exchange directed upward toward the roof peak mixes cool incoming air with warmer upper air so birds breathe oxygen-rich clean air while staying cosy at floor level.\n\nDry poultry dust carries dander, mould spores, droppings particles, and sharp ammonia that damage human lungs as well as birds: always wear a proper fitted particulate dust mask when stirring, removing, or replacing litter, and wash hands and change boots afterwards. Never adjust live electric exhaust fan boxes, remove bolted fan guards, or hang dusty uncertified heat lamps close to dry wood shavings—electrical fires spread through dry poultry houses in moments. Consult a licensed electrician for fan/heater controls and a poultry veterinarian if birds cough, sneeze, shake heads, or show sudden mortality."
+    },
+    {
+      "type": "warning",
+      "body": "Sharp ammonia and fine poultry dust injure human lungs and eyes quickly, while dry wood shavings ignite instantaneously from faulty heat lamps or dusty fan motors. Always wear a fitted dust mask and gloves when handling litter, never remove wire guards on automatic fans, and never seal a poultry house completely airtight overnight. Call a licensed electrician for fans or heaters and a veterinarian for coughing or rising mortality."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Directing incoming cool air upward through high baffles so it mixes gently before reaching young birds.",
+        "Fixing leaking drinkers first, scooping out wet caked crusts with a dust mask, and keeping litter loose and dry.",
+        "Reading bird spreading, panting, and huddling cues alongside clean minimum airflow every single night."
+      ],
+      "bad": [
+        "Sealing every curtain and upper vent airtight on cool nights to save fuel while ammonia spikes sharply.",
+        "Dumping fresh clean shavings straight on top of dripping drinker puddles and thick wet caked mats.",
+        "Working dry dusty litter bare-faced or reaching behind powered exhaust fan guards during morning checks."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Caked litter",
+          "original": "Caked / matted litter",
+          "meaning": "Soggy compacted droppings and bedding forming a sealed wet crust that traps moisture and releases ammonia."
+        },
+        {
+          "term": "Ammonia gas",
+          "original": "Ammonia (NH3)",
+          "meaning": "A sharp stinging gas formed inside damp poultry manure that damages bird and worker eyes and airways."
+        },
+        {
+          "term": "Minimum ventilation",
+          "original": "Minimum air exchange",
+          "meaning": "Gentle continuous airflow kept running even in cold weather to clear moisture and ammonia without chilling birds."
+        },
+        {
+          "term": "Air baffle",
+          "original": "Angled air inlet baffle",
+          "meaning": "A high wall flap that steers cold incoming air upward toward the warm ceiling before it settles onto the flock."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Wet caked litter and sharp ammonia odour come from leaking drinkers, rain splash, or under-ventilated houses.",
+    "Fix water leaks and remove wet crust before adding dry shavings—never bury soggy ammonia patches underneath.",
+    "Direct cool incoming air high toward the ceiling so it warms before reaching birds, keeping gentle minimum airflow even on cold nights.",
+    "Wear a fitted dust mask around poultry bedding, protect fire safety around dust and heaters, and call a vet for respiratory signs."
+  ],
+  "exercise": {
+    "title": "Plan a poultry-house airflow and litter-dryness check sheet",
+    "steps": [
+      "Draw a simple side cross-section of a poultry house showing high air inlets, angled baffles, ceiling mixing zone, floor litter, drinker lines, and high ridge or guarded exhaust outlets.",
+      "Trace gentle curved airflow arrows moving upward first, mixing under the roof, and sweeping moisture softly out—never blasting downward onto chicks.",
+      "List five daily observation clues (bird spread, bird-level smell, squeeze test of bedding, drinker drips, and curtain position) on a paper checklist.",
+      "Write down the respiratory PPE needed before handling dry litter and the exact triggers to call a licensed electrician or poultry veterinarian."
+    ],
+    "doneWhen": "You have a neat cross-section airflow drawing, five-point check sheet, and clear PPE and referral notes.",
+    "safety": [
+      "This exercise is paper planning and dry visual observation only—never reach inside exhaust fan guards or open powered heater panels.",
+      "Wear a fitted particulate dust mask, gloves, and washable boots whenever entering working poultry houses, and wash thoroughly afterwards.",
+      "Call a licensed electrician for fan/heater faults and a veterinarian for coughing, gasping, or sudden losses."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A poultry house smells sharply of eye-stinging ammonia each cool morning after curtains were zipped fully shut overnight. What is the direct fix?",
+      "options": [
+        "Add fresh shavings every evening before closing up",
+        "Keep a little air moving at night and fix wet litter",
+        "Turn up the heating at night to dry out the house",
+        "Open every curtain wide at dawn, then shut them all"
+      ],
+      "answer": 1,
+      "explanation": "Sealing a house traps moisture and ammonia rapidly; gentle high air exchange paired with fixing wet spots clears stinging gas safely."
+    },
+    {
+      "id": "q2",
+      "question": "Why should cool outside air entering a brooding house pass through high upward-angled wall inlets?",
+      "options": [
+        "Cold air has to reach the chicks fast, as it is fresher",
+        "Air that enters high up leaves the litter wet and heavy",
+        "It mixes with the warm air above before reaching birds",
+        "High inlets keep the wind and rats out of the house"
+      ],
+      "answer": 2,
+      "explanation": "Steering incoming air upward blends cool fresh air with warm upper air before it settles gently down, avoiding harsh floor drafts."
+    },
+    {
+      "id": "q3",
+      "question": "You find a thick soggy dark patch of caked litter right under a dripping bell drinker. What should come FIRST?",
+      "options": [
+        "Stop the leak and take out the wet litter",
+        "Spread a thick layer of dry shavings on top",
+        "Turn the wet patch over so that it can dry",
+        "Point a fan at the patch until it is dry"
+      ],
+      "answer": 0,
+      "explanation": "Burying wet cake under dry shavings hides ongoing dampness and ammonia; stopping the leak and lifting out the wet mat solves the root."
+    },
+    {
+      "id": "q4",
+      "question": "Why is smelling the air only at adult standing height misleading when checking ammonia inside a chicken house?",
+      "options": [
+        "A person's nose cannot smell ammonia at any height",
+        "Ammonia gathers only up under the roof, near the fans",
+        "Birds are not harmed by a smell that people can stand",
+        "Birds breathe close to the litter, where the gas forms"
+      ],
+      "answer": 3,
+      "explanation": "Ammonia originates inside wet floor bedding right where birds live; gas concentration feels far harsher at bird level than standing height."
+    },
+    {
+      "id": "q5",
+      "question": "Which protection matters most for a worker scooping dry dusty poultry bedding and wet caked patches?",
+      "options": [
+        "A cloth scarf over the mouth, washed once a week",
+        "A fitted dust mask, gloves, and washed hands after",
+        "Wide open doors, which make a mask unnecessary",
+        "Rubber boots, since the danger is only on the floor"
+      ],
+      "answer": 1,
+      "explanation": "Poultry dust carries dander, mould spores, droppings, and ammonia; proper respiratory masking, gloves, and hygiene protect lungs and skin."
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "minutes": 16,
+  "recap": "From mapping land slope, access, water, and windbreaks, you know how dividing a farm into named contour plots tied to irrigation valves streamlines day-to-day work. Connecting those exact plot names directly to cost and harvest records turns your map into a decision engine.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A busy vegetable block that sells crates every morning can still lose money silently once you count water pumping, paid labour, boxes, failed seedlings, and fuel. Keeping simple block-by-block plot logs covering planting dates, irrigation changes, input costs, and real harvest weights lets you compare seasonal margins honestly—and shift scarce summer water and hours toward the crops that truly earn their keep.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why block-level logs beat one messy whole-farm cash jar",
+      "body": "Mixing every farm receipt into a single shoebox hides the exact story you need most. One profitable herb block easily masks heavy losses inside an over-watered melon strip right next door. Giving every plot or greenhouse bay a permanent short name (matching the valve map you built earlier) turns messy piles of paper into sharp seasonal comparisons.\n\nKeep the record tight enough that you actually finish it every week: track **planting and variety dates**, **irrigation shifts** (changes in run rhythm, broken lines, or meter totals), **direct input costs** (seeds, seedlings, compost, fertilisers, hired labour hours, boxes, and market hauling), and **marketable harvest weight** (separating sold top-grade crates from damaged culls and home use). Never rely on memory after peak harvest—tired brains remember the single best price day and forget the slow discounted weeks."
+    },
+    {
+      "type": "diagram",
+      "heading": "Linking farm map blocks to honest seasonal margin decisions",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "map",
+            "label": "Named farm map block"
+          },
+          {
+            "id": "log",
+            "label": "Weekly inputs and water log"
+          },
+          {
+            "id": "yield",
+            "label": "Weighed harvest and culls"
+          },
+          {
+            "id": "calc",
+            "label": "Revenue minus direct costs"
+          },
+          {
+            "id": "plan",
+            "label": "Next-season crop choice"
+          }
+        ],
+        "notes": {
+          "map": "Matches exact irrigation valve and rotation block.",
+          "log": "Tracks labour, seeds, boxes, energy, and repairs.",
+          "yield": "Records sold grades separately from spoiled waste.",
+          "calc": "Shows true gross margin per block and per water drop.",
+          "plan": "Expand winners slowly and shrink losing crops."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Weighing harvested crates cleanly beside a dry block logbook",
+      "picture": {
+        "brief": "Medium outdoor photo inside a shaded farm packing porch showing a green plastic crate of fresh ripe tomatoes sitting on a clean sturdy platform scale, its dial turned away from view, beside a blank open ledger notebook and pen.",
+        "alt": "Weighing harvested produce crates cleanly beside a farm logbook."
+      },
+      "caption": "Weighing real crates—and separating damaged culls—turns guesses about bumper blocks into trustworthy yield records."
+    },
+    {
+      "type": "order",
+      "heading": "Building a repeatable weekly plot-log habit",
+      "items": [
+        "Assign every field plot, orchard block, or greenhouse bay one permanent name tied directly to its irrigation zone valve and crop rotation chart.",
+        "Staple or clip a plain receipt pouch inside the farm binder so every seed invoice, nursery tag, labour tally, water bill, and transport receipt gets filed the day you pay it.",
+        "Record irrigation changes, weather shocks, pest notes, and harvest weights by block on one consistent weekly afternoon—never leave months blank to reconstruct later.",
+        "At season close, tally total direct costs (inputs, labour, packaging, delivery) against actual cash collected plus honest home consumption value for each block separately.",
+        "Compare margins per block—AND per unit of scarce summer water and family labour—to see which crop truly rewarded your toughest months."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close indoor photo on a tidy wooden farm desk showing a simple plain tabbed folder binder opened beside neatly stacked blank receipt envelopes, clipped paper notes, and a plain wooden pencil in soft daylight.",
+            "alt": "Organised farm binder and receipt pouch ready for weekly cost logging."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close overhead view of an adult hand holding a pencil beside a plain ruled comparison notebook sheet drawn with clean neat columns and a simple small pocket calculator, shaded wooden table.",
+            "alt": "Comparing seasonal direct costs and harvest totals across farm blocks."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Comparing water, labour, and cull losses honestly",
+      "body": "Raw cash revenue tricks beginners fast. A crop that brings bright sales totals yet demands nonstop hand-harvesting, extra cold transport, and heavy irrigation across scorching July can leave far less real margin than a steadier hardy crop requiring half the water and hours. Comparing **margin per block**, **margin per peak-summer water used**, and **unpaid family hours** exposes hidden bottlenecks quickly.\n\nTrack unsold culls alongside sold crates too. When a plot grows plenty of fruit yet half gets rejected for sunscald, bruising, or worm damage, the problem is rarely low yield—it is shade, harvesting gentleness, or pest timing. Keep archived yearly books safely backed up (both paper photos and dry binders) so tax rules, supplier warranties, and credit applications rely on hard history rather than rough memory."
+    },
+    {
+      "type": "warning",
+      "body": "Never count unpaid family labour, home electricity, or water pumping as free when comparing crops—ignoring hidden inputs makes weak blocks look profitable until cash runs out. Keep financial ledgers separate from chemical-mixing logs for clarity, store private buyer and tax records securely, and consult a qualified accountant for formal tax filings or loan plans."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Filing receipts same-day under permanent plot names tied to irrigation valves and harvest crates.",
+        "Weighing sold grades separately from culls and counting hired labour, fuel, water, and boxes honestly.",
+        "Comparing gross margin per block alongside scarce summer water and family work hours."
+      ],
+      "bad": [
+        "Tossing every receipt into one kitchen drawer and guessing seasonal profit from total bank balance.",
+        "Judging a crop solely on peak-week crate price while forgetting spoiled culls and transport fees.",
+        "Waiting until next spring to rebuild irrigation changes, spray logs, and input costs from memory."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Plot log",
+          "original": "Block / plot record",
+          "meaning": "A dedicated dated sheet tracking planting, variety, irrigation, inputs, and harvest weights for one named farm area."
+        },
+        {
+          "term": "Direct input cost",
+          "original": "Variable / direct cost",
+          "meaning": "Expenses tied directly to growing a specific crop block—seeds, water energy, fertiliser, boxes, and harvest labour."
+        },
+        {
+          "term": "Gross margin",
+          "original": "Block gross margin",
+          "meaning": "A block's total sales value (plus valued home use) minus its direct variable growing and selling costs."
+        },
+        {
+          "term": "Cull rate",
+          "original": "Unsold cull share",
+          "meaning": "The portion of harvested produce rejected from sale due to bruising, pest marks, rot, or poor size."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Name every block once to match your irrigation valves so input receipts, water logs, and harvest weights stay cleanly linked.",
+    "File receipts same-day and weigh marketable crates separately from damaged culls and home use every week.",
+    "Measure seasonal gross margin against both scarce peak-summer water and real labour hours—not just top-line cash sales.",
+    "Back up annual ledgers cleanly and consult a qualified accountant for formal tax filings, loans, or depreciation."
+  ],
+  "exercise": {
+    "title": "Build a one-page block cost and margin sheet on paper",
+    "steps": [
+      "Pick two named plots from your whole-farm map (for example Block A leafy greens and Block B tomatoes) and draw side-by-side summary columns on blank paper.",
+      "Add clear rows for variety/planting date, irrigation change notes, direct input lines (seeds, inputs, boxes, fuel, labour), sold crate weight, cull weight, and total sales received.",
+      "Enter simple made-up low/high words (without pretending real currency forecasts) to practise spotting which crop used heavier water and labour relative to sold crates.",
+      "Write two habits you will follow each week to keep receipts and harvest weights from piling up until season end."
+    ],
+    "doneWhen": "You have a neat two-block comparison sheet template and a practical weekly filing routine.",
+    "safety": [
+      "This exercise is paper record planning only—wear supportive boots and bend with your knees when lifting real crates onto packing scales later.",
+      "Keep clean paper ledgers out of damp chemical sheds and wash hands before handling records after field work.",
+      "Consult a licensed accountant or agricultural economist before signing loans or major expansion contracts."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should receipts, water changes, and harvest crates be logged under permanent block names instead of one shared farm envelope?",
+      "options": [
+        "One envelope lets a profitable crop hide a losing one",
+        "One envelope is not accepted when the tax is worked out",
+        "Separate names lower the direct costs of every block",
+        "Separate names make weighing the harvest unnecessary"
+      ],
+      "answer": 0,
+      "explanation": "Block-level tracking shows exactly which crop covers its real water, labour, and input costs—and which silently drains cash."
+    },
+    {
+      "id": "q2",
+      "question": "Why does weighing unsold damaged culls separately from sold crates matter in a seasonal block log?",
+      "options": [
+        "The culls count as sold crates, so the yield looks right",
+        "It shows whether quality or yield is holding sales back",
+        "Buyers ask for the cull weight before they agree a price",
+        "The cull weight is subtracted from the direct costs"
+      ],
+      "answer": 1,
+      "explanation": "High cull losses point to bruising, pest timing, sunscald, or weak grading rather than poor crop genetics—guiding targeted fixes."
+    },
+    {
+      "id": "q3",
+      "question": "When comparing two profitable vegetable blocks during a dry summer, which extra lens keeps decisions honest?",
+      "options": [
+        "Which block brought in the most cash in total",
+        "Which block had the best price on a single day",
+        "Which earned more per unit of water and labour",
+        "Which block had the lowest cost for seedlings"
+      ],
+      "answer": 2,
+      "explanation": "A crop earning high total cash while consuming triple the scarce water and harvest labour can underperform a steadier low-input crop."
+    },
+    {
+      "id": "q4",
+      "question": "Which common habit makes a seasonal cost log quietly inaccurate right before winter review?",
+      "options": [
+        "Filing each receipt on the day that it is paid",
+        "Giving a fair value to the produce eaten at home",
+        "Weighing the culls apart from the crates sold",
+        "Filling in the empty months later from memory"
+      ],
+      "answer": 3,
+      "explanation": "Memory favours extreme best-price days and drops small recurring fuel, box, or repair purchases—weekly logging keeps data truthful."
+    },
+    {
+      "id": "q5",
+      "question": "What belongs in a block's direct input costs when calculating simple gross margin?",
+      "options": [
+        "Seed, fertiliser, boxes, water, fuel and harvest labour",
+        "The yearly land lease and wear on the shared fences",
+        "Seedlings and boxes only, as family labour costs nothing",
+        "Everything the family spent in that season, house included"
+      ],
+      "answer": 0,
+      "explanation": "Direct variable costs capture everything consumed to produce and move that specific block's harvest to market."
+    }
+  ]
+}

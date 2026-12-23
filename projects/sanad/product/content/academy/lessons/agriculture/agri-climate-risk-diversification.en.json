@@ -1,0 +1,250 @@
+{
+  "minutes": 18,
+  "recap": "From water budget planning, you know how seasonal evaporation, soil type, and dry-year supply limits cap safe planted area before peak summer hits. From enterprise budgets and break-even planning, you also know how one bad harvest week can erase an entire season's margin if all farm cash rides on a single fragile crop.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "A single unexpected late frost, blistering dry spell, summer heat wave, or ten-minute hailstorm can wipe out an exposed farm planted to one crop on one date. You cannot stop harsh weather—but spreading risk across staggered planting dates, hardy varieties, shade, and mixed crops, paired with calm emergency routines, keeps families, livestock, water reserves, and farm shelters intact until calmer days return.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why spreading seasonal exposure beats betting everything on one perfect year",
+      "body": "Betting every field on the single highest-paying spring crop works smoothly in mild textbook years—and hurts deeply when one storm or drought lands during flowering. Resilience spreads risk quietly across four practical layers: staggered planting dates so not every block flowers inside the same frost or heat-wave window; hardy local or drought- and heat-tolerant varieties matched with regional extension advice; crop diversity (pairing early cool-season crops with hardy perennials or tolerant dryland blocks so one weather shock leaves other income alive); and gentle physical buffering like shade cloth, windbreaks, mulch cover, and well-sited frost-safe slopes.\n\nNotice how water resilience anchors every layer. Match dry-year planted area honestly to reliable water reserves—never expanding thirsty beds on optimistic wet-winter dreams. Healthy deep organic soil and surface mulch stretch available moisture longer between irrigations and soften root heat stress without expensive emergency pumping."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four climate hazards matched to calm layered farm defenses",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "haz",
+            "label": "Weather shock forecast",
+            "kind": "sensor"
+          },
+          {
+            "id": "plan",
+            "label": "Spread dates and varieties",
+            "kind": "control"
+          },
+          {
+            "id": "buf",
+            "label": "Shade, mulch, windbreaks",
+            "kind": "part"
+          },
+          {
+            "id": "act",
+            "label": "Calm pre-storm checklist",
+            "kind": "part"
+          },
+          {
+            "id": "save",
+            "label": "Protect water, stock, people",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "haz",
+            "to": "plan",
+            "kind": "signal"
+          },
+          {
+            "from": "haz",
+            "to": "act",
+            "kind": "signal"
+          },
+          {
+            "from": "plan",
+            "to": "buf",
+            "kind": "signal"
+          },
+          {
+            "from": "buf",
+            "to": "save",
+            "kind": "signal"
+          },
+          {
+            "from": "act",
+            "to": "save",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "haz": "Watch official national weather warnings early.",
+          "plan": "Avoid putting every field in one flower window.",
+          "buf": "Slow wind, shade fruit, and keep roots cool.",
+          "act": "Prepare BEFORE gusts, hail, or frost arrive.",
+          "save": "Human life always outranks plastic or crops."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Protective overhead shade and hail netting over vulnerable rows",
+      "picture": {
+        "brief": "Wide outdoor photo in bright mild daylight showing tidy rows of leafy young vegetable crops sheltered safely beneath neatly tensioned dark shade cloth stretched across sturdy timber and wire poles with open airy side paths.",
+        "alt": "Crop rows protected beneath neatly tensioned shade and weather netting."
+      },
+      "caption": "Properly anchored shade cloth and hail netting soften heat waves, wind scorch, and storm stones when installed securely well before peak weather."
+    },
+    {
+      "type": "text",
+      "heading": "Matching specific responses to drought, frost, heat waves, and hail",
+      "body": "Each weather shock calls for calm preparation—not frantic last-minute scrambling in the dark. For drought, trim low-value thirsty blocks early based on your water budget, keep soil mulched, verify drip lines stay leak-free, and store livestock drinking reserves safely. For frost, remember cold air pools downhill in low basins: keep sensitive early crops off frost hollows, listen to official forecasts, use light row covers where practical, and avoid stepping onto frozen fragile leaves.\n\nFor extreme heat waves, prioritise livestock shade and cool clean water troughs checked repeatedly, shift heavy physical work and harvesting to cool dawn hours to prevent human heatstroke, keep greenhouse vents and backup alarms tested ahead of hot spells, and delay transplanting until temperatures ease. For hail and severe windstorms, secure loose doors, crates, and irrigation tanks safely BEFORE the sky turns dark—and move every person indoors straight away once thunder, lightning, or high gusts begin."
+    },
+    {
+      "type": "steps",
+      "heading": "Calm emergency preparedness routine ahead of severe forecasts",
+      "items": [
+        "Monitor official national weather forecasts and keep emergency contact details, backup lights, and drinking water stored inside a dry office box.",
+        "Confirm animal shade, filled water reserves, latched shelter doors, and backup livestock feed ahead of heat, frost, or storm warnings.",
+        "Secure loose harvest crates, empty barrels, ladders, and greenhouse side curtains from ground level BEFORE high wind or hail arrives.",
+        "Stop all outdoor work, move clear of trees, metal towers, and sagging power lines during lightning or storms, and wait until skies calm before inspecting roofs or covers."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Outdoor wide photo of a neat sturdy shaded livestock water trough filled full beside a well-anchored barn shelter and stacked hay pallets kept safely tucked away from rain edges under calm overcast sky.",
+            "alt": "Prepared shaded livestock shelter with full water trough before severe weather."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor daylight view of tidy farm greenhouse doorway neatly latched shut with heavy stacked empty crates tied safely down beside a sheltered wall before breezy weather.",
+            "alt": "Latched greenhouse doorway and secured crates ahead of high winds."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never climb onto wet or windy greenhouse roofs, fragile shade-net frames, or tin sheds to save plastic sheeting during storms or hail—falls and flying debris kill fast. Stay away from fallen power lines, flooded electrical rooms, and tall trees during lightning, and shift demanding field work away from peak midday heat to prevent fatal heatstroke."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Staggering planting dates, selecting hardy varieties, and growing more than one crop family.",
+        "Scaling planted area safely to dry-year water reserves and building shade/mulch buffers.",
+        "Securing loose gear before storms and keeping workers indoors during lightning, hail, or gales."
+      ],
+      "bad": [
+        "Planting the entire farm to one fragile crop variety on one single calendar date.",
+        "Relying on optimistic maximum-rain assumptions when expanding high-water thirsty beds.",
+        "Climbing onto slippery greenhouse roofs during high winds or lightning to tie torn plastic."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Diversification",
+          "original": "Crop and date diversification",
+          "meaning": "Spreading risk across multiple crop types, hardy varieties, and staggered planting dates so one shock spares other blocks."
+        },
+        {
+          "term": "Frost pocket",
+          "original": "Frost hollow",
+          "meaning": "A low sheltered depression where heavy cold air drains and pools overnight, freezing tender plants first."
+        },
+        {
+          "term": "Heat resilience",
+          "original": "Heat-wave buffer",
+          "meaning": "Shade, mulch, cool water access, dawn work shifts, and tested ventilation reducing heat harm to crops, stock, and people."
+        },
+        {
+          "term": "Emergency routine",
+          "original": "Pre-weather checklist",
+          "meaning": "Simple actions completed calmly before a forecast storm, drought, frost, or heat wave arrives."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Spread climate risk across staggered planting dates, hardy varieties, mulch/shade buffers, and mixed crop families.",
+    "Match farm water demand to realistic dry-year water reserves instead of wet-year peaks.",
+    "Protect livestock shade, clean water reserves, and workers' cool dawn schedules proactively before heat waves hit.",
+    "Secure loose gear early before storms—never climb onto wet fragile greenhouse roofs during wind, hail, or lightning."
+  ],
+  "exercise": {
+    "title": "Build a four-hazard seasonal weather preparedness card",
+    "steps": [
+      "Draw a four-row chart listing Drought, Late Frost, Heat Wave, and Hail/High Wind.",
+      "Add three columns headed Long-term buffer, Action BEFORE warning hits, and Human/animal safety rule.",
+      "Fill in one concrete farm item for every cell (such as staggered dates, shade cloth, filled water troughs, dawn shifts, latched doors).",
+      "Write your official weather-service reference and local emergency phone space clearly at the top."
+    ],
+    "doneWhen": "You have a completed four-hazard preparedness card linking long-term planning buffers to calm emergency safety rules.",
+    "safety": [
+      "This exercise is paper contingency planning only—never climb onto wet roofs, shade frames, or ladders during wind, hail, or storms.",
+      "Always assume fallen overhead wires are live and keep everyone indoors during lightning.",
+      "Move heavy farm labour to cool morning hours and provide ample shade and drinking water during heat waves."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does staggering planting dates across several weeks protect income during sudden frost or heat waves?",
+      "options": [
+        "One bad week hits only the beds at the sensitive stage",
+        "Later beds grow tougher because they meet the frost young",
+        "Smaller beds hold more warmth in the soil than one large one",
+        "Later beds need no cover, since bad weather comes only once"
+      ],
+      "answer": 0,
+      "explanation": "If every block flowers together, one harsh night ruins the whole harvest; staggered blocks keep other stages safe and bearing."
+    },
+    {
+      "id": "q2",
+      "question": "High gusts and hail begin whipping a loose greenhouse roof plastic sheet during a thunderstorm. What must workers do?",
+      "options": [
+        "Fix the loose edge from a ladder before the tear spreads",
+        "Get into a solid building, away from frames and wires",
+        "Hold the sheet down from inside by its metal posts",
+        "Shelter under the nearest tall tree until the hail stops"
+      ],
+      "answer": 1,
+      "explanation": "No plastic sheet outweighs human life—falls from slick roofs, flying debris, and lightning kill rapidly during active storms."
+    },
+    {
+      "id": "q3",
+      "question": "Which site feature traps heavy cold air overnight and freezes tender spring crops first during radiation frost?",
+      "options": [
+        "The top of a ridge, because height makes the air colder",
+        "The middle of a slope, because cold air slows down there",
+        "A low hollow, because cold air flows down and pools there",
+        "The strip beside a stone wall, as stone gives off cold"
+      ],
+      "answer": 2,
+      "explanation": "Cold air flows downhill like water and collects inside low basins, damaging tender blossoms there long before upper slopes."
+    },
+    {
+      "id": "q4",
+      "question": "Which practical routine protects BOTH livestock and farm workers when an extreme summer heat wave approaches?",
+      "options": [
+        "Starting field work at noon, once the dew has dried off",
+        "Shutting the barn vents so that hot air stays outside",
+        "Filling the troughs once in the evening for the next day",
+        "Shade, troughs checked often, and heavy work at dawn"
+      ],
+      "answer": 3,
+      "explanation": "Full shaded clean troughs protect stock, while shifting manual labour to cool early mornings prevents fatal human heatstroke."
+    },
+    {
+      "id": "q5",
+      "question": "When preparing for potential drought years, which water-budget habit is wisest before planting?",
+      "options": [
+        "Size thirsty crops to the water of a realistic dry year",
+        "Plant for an average year and buy water in if it runs short",
+        "Plant the full area early, before the water runs down",
+        "Water less often from the start so that crops get used to it"
+      ],
+      "answer": 0,
+      "explanation": "Right-sizing planted area to reliable water limits keeps drought stress manageable and saves crops already in the ground."
+    }
+  ]
+}

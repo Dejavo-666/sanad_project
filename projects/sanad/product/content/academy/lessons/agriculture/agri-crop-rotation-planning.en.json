@@ -1,0 +1,213 @@
+{
+  "minutes": 16,
+  "recap": "From the composting fundamentals lesson, you know how balanced organic matter returns humus, nutrients, and active soil life back to farm beds. From integrated pest management, you also know that switching plant families is one of the strongest first lines of defence before any chemical intervention is considered.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Planting tomatoes, potatoes, or cucumbers in the exact same bed year after year invites root nematodes, wilts, and overwintering insects to build effortless colonies right beneath your feet. Designing a multi-season crop rotation breaks those hidden soil cycles, spreads nutrient demand across shallow and deep roots, and uses legumes and cover crops to protect bare soil from erosion, baking sun, and winter weeds.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why rotating plant families breaks pest cycles and balances fertility",
+      "body": "Many destructive soil pathogens and pests specialise tightly in one plant family. Changing crop names alone is not enough—tomatoes, peppers, eggplants, and potatoes all belong to the nightshade family (Solanaceae), so shifting from tomato to eggplant gives soil-borne wilt fungi and flea beetles their exact favourite meal two seasons running. True rotation tracks botanical families: nightshades, cucurbits (cucumber, squash, melon), brassicas (cabbage, broccoli, radish), legumes (beans, peas, chickpeas, vetch), alliums (onion, garlic), and cereals or grasses.\n\nRotation also balances soil hunger and root architecture. Heavy-feeding fruiting crops draw large amounts of nitrogen and potassium from upper and mid layers, whereas deep-rooted legumes or brassicas tap deeper reserves and loosen mild compaction. Alternating root depths keeps soil pores open, limits uneven salt or nutrient depletion, and reduces the temptation to dump extra fertiliser onto tired ground."
+    },
+    {
+      "type": "diagram",
+      "heading": "Example four-block seasonal family rotation cycle",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "y1",
+            "label": "Legumes (beans, peas, vetch)"
+          },
+          {
+            "id": "y2",
+            "label": "Brassicas or leafy greens"
+          },
+          {
+            "id": "y3",
+            "label": "Nightshades or cucurbits"
+          },
+          {
+            "id": "y4",
+            "label": "Alliums, roots, or cereals"
+          }
+        ],
+        "notes": {
+          "y1": "Fix atmospheric nitrogen in root nodules gently.",
+          "y2": "Use nitrogen-rich residue with clean foliage growth.",
+          "y3": "Heavy feeders draw deep fruiting nutrients cleanly.",
+          "y4": "Light feeders and fibrous roots rest the host soil."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Healthy legume roots with nitrogen-fixing nodules beside field beds",
+      "picture": {
+        "brief": "Close outdoor natural-light view of an adult gloved hand gently holding a pulled field bean root system shaken free of dry sandy soil, revealing small rounded pale pink nodules clustered cleanly along healthy roots, green vegetable plot blurred behind.",
+        "alt": "Legume root system showing small round nitrogen-fixing nodules."
+      },
+      "caption": "Healthy nodules formed by friendly soil bacteria turn air nitrogen into gentle reserves usable by the crop family following next."
+    },
+    {
+      "type": "order",
+      "heading": "Building a multi-season farm rotation chart step by step",
+      "items": [
+        "Divide your vegetable or field area on paper into balanced numbered plots—or clear groups inside a greenhouse—that match existing irrigation zone valves.",
+        "List every crop you grow alongside its botanical family, main season (cool or warm), rooting depth, and nutrient demand (heavy, moderate, or light).",
+        "Assign each plot a starting family and advance families forward in sequence so the same family stays off any given plot for several seasons (confirm intervals for stubborn wilts with your local extension office).",
+        "Slot a cool-season legume or cereal cover crop into any resting gap between cash crops so bare soil is never left exposed to wind, crusting rain, or erosion.",
+        "Update the map every harvest—recording disease hotspots, volunteer weeds, and yield—because skipping volunteers inside a resting block silently keeps the pest cycle alive."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Overhead close view on a tidy wooden table of a hand-drawn farm rotation map sketched with coloured pencils showing four distinct rectangular bed blocks with simple arrows between them, beside seed packets turned face down and a pen.",
+            "alt": "Coloured farm block sketch mapping multi-season crop family rotation."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Wide outdoor farm photo of a thriving low green winter cover crop of leafy vetch and young oats blanketing a neat rectangular agricultural plot between harvested vegetable beds, gentle morning sunlight, zero bare cracked soil.",
+            "alt": "Green legume and cereal cover crop shielding farm soil between cash seasons."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Using legumes, cover crops, and realistic farm constraints",
+      "body": "Legumes partner naturally with soil bacteria (Rhizobium) to capture nitrogen from air trapped inside soil pores, leaving useful organic nitrogen behind when shoots and roots break down cleanly—especially when sown before leafy greens or demanding fruiting crops. Cereal cover crops such as barley, oats, or rye grow dense fibrous root mats that catch leftover soluble nutrients before winter rains wash them out of reach, shade out weeds, and add lasting humus.\n\nTerminate cover crops before their seeds ripen, usually around early flowering, using clean ground-level mowing or shallow incorporation suited to your soil moisture; never bury wet heavy soil or leave living diseased crop residues standing over winter. On very small farms or high-value greenhouses where market demand pulls toward one crop, strict family rotation can feel tight: combine longer fallow breaks, clean compost, resistant grafted rootstocks, and advice from an agronomist before relying on risky repeat planting. Remember too that rotation reduces—but does not instantly erase—long-lived soil diseases once established; confirm persistent wilt outbreaks with a plant-health lab."
+    },
+    {
+      "type": "warning",
+      "body": "Do not compost or turn severely diseased roots—such as clubroot, bacterial wilt, or heavy nematode knots—straight back into rotating beds, or you spread the pathogen across every plot. Clear infected plants cleanly into sealed disposal bags away from compost heaps, and verify seed treatments or herbicide carry-over rules with an agronomist before sowing sensitive follow-on crops."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Grouping crops by botanical family so tomatoes never follow potatoes, peppers, or eggplants immediately.",
+        "Slotting legume or cereal cover crops into off-season gaps so soil stays shaded and protected.",
+        "Clearing volunteer seedlings and logging actual block history so multi-season maps reflect reality."
+      ],
+      "bad": [
+        "Switching from tomato to pepper in the same bed believing different crop names count as rotation.",
+        "Leaving tilled soil bare through scorching summers or beating winter rains between harvests.",
+        "Allowing cover crops to drop mature seeds everywhere or tilling severely diseased roots back in."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Botanical family",
+          "original": "Plant family",
+          "meaning": "A related group of crops (such as nightshades or cucurbits) that often share the same soil pests and diseases."
+        },
+        {
+          "term": "Legume",
+          "original": "Legume crop",
+          "meaning": "Plants like beans, peas, lentils, and vetch whose root nodules work with bacteria to fix nitrogen from soil air."
+        },
+        {
+          "term": "Cover crop",
+          "original": "Cover crop / green manure",
+          "meaning": "A temporary crop grown between cash harvests to shield bare soil, catch leftover nutrients, and build organic matter."
+        },
+        {
+          "term": "Volunteer plant",
+          "original": "Volunteer crop",
+          "meaning": "Unintended seedlings sprouting from dropped seed or tubers that can bridge pest cycles into the next season."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Rotate by botanical plant family—not just crop name—so hidden soil diseases and pests lose their preferred host.",
+    "Pair heavy fruiting crops, nitrogen-fixing legumes, leafy greens, and root or cereal crops to balance soil demand.",
+    "Use cool- or warm-season cover crops in resting gaps to protect bare soil from erosion, crusting, and weed takeovers.",
+    "Remove diseased roots and stray volunteer plants promptly, and consult an extension lab if wilt returns despite rotation."
+  ],
+  "exercise": {
+    "title": "Create a four-block, multi-season family rotation chart",
+    "steps": [
+      "Draw four equal blocks on a sheet of paper representing a garden, orchard inter-row strip, or small farm divided along irrigation valves.",
+      "Pick six crops you actually eat or sell, label each with its botanical family, season, and nutrient demand, and spot any pairs that share the same family.",
+      "Fill a four-season grid advancing each family forward without placing identical families back-to-back, inserting at least one legume or cereal cover crop in an off-season gap.",
+      "Add one note naming the volunteer weeds or diseased roots you will clear at harvest so the resting blocks truly starve leftover pests."
+    ],
+    "doneWhen": "You have a neat four-block, multi-season rotation chart with plant families, cover crops, and sanitation notes verified.",
+    "safety": [
+      "This exercise is paper planning only—wear gloves and wash hands when clearing dead crop debris or pulling roots later in the field.",
+      "Dispose of visibly diseased roots away from compost piles and irrigation water channels.",
+      "Check past field records or ask an agronomist before planting sensitive legumes or vegetables where long-lasting soil products were applied."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A grower harvests tomatoes from Bed A and plans to plant eggplants there immediately next season. Why does this fail as crop rotation?",
+      "options": [
+        "Eggplant needs more water than the tomato bed can hold",
+        "Both are nightshades and share the same soil pests",
+        "Rotation only counts once the bed has rested for a year",
+        "Tomatoes leave no nitrogen, and eggplant cannot be fed"
+      ],
+      "answer": 1,
+      "explanation": "Tomatoes, peppers, eggplants, and potatoes belong to the nightshade family, so planting them back-to-back feeds the same soil-borne wilts and pests."
+    },
+    {
+      "id": "q2",
+      "question": "What key soil benefit do legume cover crops such as vetch, peas, or beans provide ahead of leafy greens?",
+      "options": [
+        "They draw salt out of the soil, so greens taste milder",
+        "Their roots give off a substance that kills soil fungi",
+        "They need no nitrogen, so the old store is left untouched",
+        "With soil bacteria, they add nitrogen the greens can use"
+      ],
+      "answer": 3,
+      "explanation": "Legume root nodules house friendly bacteria that fix atmospheric nitrogen into organic reserves useful to following nutrient-demanding crops."
+    },
+    {
+      "id": "q3",
+      "question": "Why should stray volunteer potato or tomato seedlings be pulled out of a resting cover-crop block promptly?",
+      "options": [
+        "They take up the nitrogen that the cover crop has fixed",
+        "They cross with the cover crop and spoil its seed",
+        "They keep pests and diseases of their family alive",
+        "They ripen late and delay the next sowing by weeks"
+      ],
+      "answer": 2,
+      "explanation": "Volunteers act as a living bridge, feeding the exact pathogens and insects that rotation is meant to starve between host seasons."
+    },
+    {
+      "id": "q4",
+      "question": "When is it generally best to terminate a cereal or legume cover crop sown between cash harvests?",
+      "options": [
+        "Around early flowering, before its seeds ripen",
+        "After the seeds ripen, so that it sows itself again",
+        "As soon as it sprouts, before it uses up any water",
+        "After it has dried out and fallen over by itself"
+      ],
+      "answer": 0,
+      "explanation": "Terminating around early flowering captures peak biomass and nitrogen before seeds drop and turn the cover crop into next season's weed."
+    },
+    {
+      "id": "q5",
+      "question": "A vegetable plot shows plants with severe knotted galls along the roots after heavy season-end harvest. Where should those plants go?",
+      "options": [
+        "Layered deep inside the farm compost pile for fast reuse",
+        "Shredded straight onto the next planting bed as dry mulch",
+        "Bagged and removed cleanly away from beds and compost heaps",
+        "Left standing upright over winter to shade bare ridges"
+      ],
+      "answer": 2,
+      "explanation": "Severely diseased or nematode-galled roots spread stubborn pathogens when left standing or placed into cool home compost; bag and dispose separately."
+    }
+  ]
+}

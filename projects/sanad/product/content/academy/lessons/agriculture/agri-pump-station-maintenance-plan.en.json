@@ -1,0 +1,251 @@
+{
+  "minutes": 18,
+  "recap": "From matching farm pump types to lift and flow needs, you know how centrifugal, submersible, and booster units depend on clean suction, shade, dry shelters, and manufacturer curves. Keeping one structured station log spots trouble weeks before a peak-summer breakdown leaves crops wilting.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "Farm pumps rarely fail out of thin air during calm winter months—they whisper warnings for weeks through faint seal drips, creeping noise changes, hotter housings, and slowly widening filter pressure gaps right before seizing in peak July heat. Tracking runtime clues inside one neat station log—while keeping electrical panels, pressure vessels, and motor overhauls strictly with licensed technicians—turns panic breakdowns into calm scheduled service.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why one station log beats relying on memory or emergency calls",
+      "body": "When several workers start pumps across the week, subtle shifts slip straight past everyone: Monday's helper notices a tiny green drip beneath the seal, Wednesday's helper hears a sharper hum, and Friday's shift faces a seized bearing right in the middle of fruiting. Putting one dry station clipboard right beside the pump-room door lets every person compare today's ordinary sight and sound against last month's baseline.\n\nKeep the log practical and purely non-invasive—every reading happens from dry concrete outside intact guards and closed cabinet glass: date and shift initials, rough runtime hours, suction and filter inlet/outlet gauge trends (same zone running!), visible floor wetness around shaft seals or pipe flanges, unusual rattle/grind/hum sounds, and any breaker trip notice. Never open energised boxes or pull covers just to fill in a checklist line."
+    },
+    {
+      "type": "order",
+      "heading": "Calm weekly outside-the-guard pump station walkthrough",
+      "items": [
+        "Walk into the dry shaded pump house wearing closed dry boots and check the floor first for fresh water puddles, rusty streaks, oil spots, or wet runoff creeping toward electrical walls.",
+        "Read sealed external pressure gauges (suction/filter inlet and outlet) on the SAME steady irrigation zone and compare against the clean-filter baseline noted in the station log.",
+        "Listen quietly from outside intact shaft and belt guards for new metallic grinding, rattling cavitation pebbles, or strained motor humming—never place hands near spinning couplings.",
+        "Inspect ventilation screens, roof shade, rodent gaps, pressure-tank exteriors (for heavy rust, bulging, or weeping), and closed weatherproof cabinet door latches without opening live panels.",
+        "Log every observation cleanly and immediately tag out the pump—calling a licensed electrician, pressure-vessel inspector, or certified pump mechanic—whenever trips, hot smells, leaks, or noises escalate."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium interior photo of a clean neat shaded farm pump room showing a painted centrifugal pump bolted onto a raised dry concrete pad with dry swept floor, closed grey control cabinet mounted high on the dry back wall, intact yellow coupling shield.",
+            "alt": "Clean raised dry farm pump station ready for weekly visual inspection."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close interior view inside a tidy shaded pump shelter showing a small blank lined maintenance log clipboard hanging neatly on a dry wall beside a sealed pressure-vessel tank exterior and dry floor gravel apron.",
+            "alt": "Dry station log clipboard mounted beside a sealed pressure tank."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Escalation path from weekly station log clues to specialist service",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "log",
+            "label": "Weekly dry station log",
+            "kind": "sensor"
+          },
+          {
+            "id": "drip",
+            "label": "Seal drip or filter rise",
+            "kind": "part"
+          },
+          {
+            "id": "noise",
+            "label": "New grind, rattle, or trip",
+            "kind": "part"
+          },
+          {
+            "id": "lock",
+            "label": "Tag out and licensed lockout",
+            "kind": "control"
+          },
+          {
+            "id": "pro",
+            "label": "Licensed electrical/pump pro",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "log",
+            "to": "drip",
+            "kind": "signal"
+          },
+          {
+            "from": "log",
+            "to": "noise",
+            "kind": "signal"
+          },
+          {
+            "from": "drip",
+            "to": "pro",
+            "kind": "signal"
+          },
+          {
+            "from": "noise",
+            "to": "lock",
+            "kind": "signal"
+          },
+          {
+            "from": "lock",
+            "to": "pro",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "log": "Compare trends calmly on the same active zone.",
+          "drip": "Schedule seal/filter service before peak summer.",
+          "noise": "Stop promptly before bearings or windings fail.",
+          "lock": "Never work inside panels or open live housings.",
+          "pro": "Overhauls, vessels, and wiring stay licensed-only."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Spotting early seepage stains beneath a pump flange on dry concrete",
+      "picture": {
+        "brief": "Close outdoor natural-light view at the base of a stationary farm pump showing a faint dark damp seepage stain and mineral ring on dry concrete directly underneath a pipe flange and bolted baseplate, intact shaft guard above.",
+        "alt": "Early seepage stain beneath a pump flange noted during visual checks."
+      },
+      "caption": "Tiny mineral rings and damp baseplate spots warn of failing mechanical seals weeks before catastrophic leaks flood the shelter."
+    },
+    {
+      "type": "text",
+      "heading": "Specialist boundaries: electrical panels, pressure vessels, and motor overhauls",
+      "body": "Knowing when to STOP is the real mark of a skilled farm manager. Three parts inside every pump station carry severe fatal risk and belong STRICTLY to licensed specialists: **electrical control panels** (three-phase contactors, soft starters, variable-speed drives, earthing, earth-leakage tests, and cable insulation checks), **pressurised vessels and bladder tanks** (rust thinning, pressure-relief valve testing, pre-charge checks, and welded repairs—corroded tanks can burst like bombs), and **motor or bearing overhauls** (lifting heavy submersible strings, splitting impellers, replacing mechanical seals, and shaft alignment).\n\nKeep the manufacturer manuals, commissioning certificates, electrician contact card, and spare gasket part list neatly inside the station binder (stored dry outside the cabinet itself). Scheduling quiet off-season preventive servicing based on honest log trends cuts emergency peak-summer crop loss dramatically and extends equipment life safely."
+    },
+    {
+      "type": "warning",
+      "body": "Pump stations combine fatal mains electricity, fast-spinning couplings, and stored energy inside pressurised tanks. Never open energised electrical panels, weld or patch rusty pressure vessels, remove shaft guards, or attempt motor overhauls yourself. Tag faulty stations out of service immediately and call licensed electricians, pressure-vessel inspectors, or certified pump mechanics."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keeping one dry station log tracking runtime, same-zone gauges, floor seepage, noise, and trips.",
+        "Clearing dusty vents, maintaining shade, and planning off-season preventive servicing ahead of summer.",
+        "Handing panels, pressure vessels, submersible pulls, and motor overhauls strictly to licensed pros."
+      ],
+      "bad": [
+        "Ignoring faint seal drips, rusty tank bottoms, or new whining bearings until peak summer seizure.",
+        "Opening live control cabinets to blow out straw dust or forcing repeatedly tripping breakers up.",
+        "Welding patches onto corroded pressure vessels or running pumps without bolted shaft guards."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Station log",
+          "original": "Pump station service log",
+          "meaning": "A dated dry binder recording runtime, same-zone gauge trends, seepage, sounds, trips, and licensed service visits."
+        },
+        {
+          "term": "Mechanical seal",
+          "original": "Pump shaft seal",
+          "meaning": "The precision internal seal preventing pressurised water leaking along the spinning motor shaft; seepage warns of wear."
+        },
+        {
+          "term": "Pressure vessel",
+          "original": "Hydropneumatic / bladder tank",
+          "meaning": "A pressurised metal storage tank storing hydraulic energy; corrosion or leaks demand certified inspection."
+        },
+        {
+          "term": "Preventive service",
+          "original": "Off-season preventive check",
+          "meaning": "Scheduled licensed servicing before peak summer demand so minor wear never causes emergency crop loss."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Keep one dry station log outside the pump room door tracking runtime, same-zone gauges, seepage, noises, and trips.",
+    "Faint mineral stains beneath flanges or seals warn of worn parts long before sudden peak-summer breakdowns.",
+    "Schedule preventive servicing calmly before hot season hits using manufacturer manuals and honest log history.",
+    "Electrical panels, corroded pressure vessels, submersible pulls, and motor overhauls belong strictly to licensed technicians."
+  ],
+  "exercise": {
+    "title": "Design a weekly pump-station log page on paper",
+    "steps": [
+      "Draw a neat one-page station log table with columns for Date, Zone running, Inlet/outlet gauges, Floor seepage/rust, Noise/vibration note, Trips, and Action/Specialist call.",
+      "Add a top reference box listing where the station binder keeps manufacturer manuals, rating details, and licensed electrician / pump mechanic phone contacts.",
+      "Write a short red-bordered Stop List naming the four items left strictly to licensed professionals (panels, pressure vessels, motor overhauls, deep-well pulls).",
+      "Note two off-season preventive checks you would book ahead of scorching summer peaks."
+    ],
+    "doneWhen": "You have a ready-to-use station log page, manual reference box, and clear licensed-specialist Stop List.",
+    "safety": [
+      "This exercise is paper record design and dry outside-guard observation only—never open energised panels, remove guards, or patch pressure vessels.",
+      "Tag out any pump station immediately for burning smells, repeated breaker trips, violent vibration, or corroded bulging tanks.",
+      "Always use licensed electricians and certified pump mechanics for isolation, testing, and mechanical repairs."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should every farm worker record gauge checks, faint seepage, and unusual hums inside ONE shared station log?",
+      "options": [
+        "Small changes show up as a trend before the pump fails",
+        "With a full log, the yearly service can be left out",
+        "The log shows which worker is to blame for a fault",
+        "One reading a year is enough if it is written down"
+      ],
+      "answer": 0,
+      "explanation": "One consistent baseline lets every shift spot growing seepage, noise, or filter gaps weeks before a peak-summer seizure occurs."
+    },
+    {
+      "id": "q2",
+      "question": "You spot a rusty bulging seam and damp weeping along the bottom of a pressurised steel bladder tank. What is mandatory?",
+      "options": [
+        "Clean off the rust, paint it, and check again next month",
+        "Stop the station and call a licensed vessel inspector",
+        "Weld a steel plate over the seam while it is still small",
+        "Lower the pressure a little and go on using the tank"
+      ],
+      "answer": 1,
+      "explanation": "Corroded pressure vessels store explosive energy and can rupture fatally; only qualified inspectors and specialists may evaluate them."
+    },
+    {
+      "id": "q3",
+      "question": "Which station task may a beginner farm helper safely perform during weekly rounds?",
+      "options": [
+        "Taking off the shaft guard to look at the seal",
+        "Dusting the inside of the panel with a dry brush",
+        "Writing down gauge readings, wet spots and new sounds",
+        "Switching a tripped breaker back on until it holds"
+      ],
+      "answer": 2,
+      "explanation": "External dry visual and listening checks outside guards catch early wear safely without exposing staff to shock or rotating shafts."
+    },
+    {
+      "id": "q4",
+      "question": "A faint mineral ring and small damp patch appear cleanly underneath the pump shaft flange on dry concrete. What does it warn of?",
+      "options": [
+        "Dew from the cool night, which will go in the summer",
+        "A seal that is working well, as every pump must drip",
+        "Water that was spilled when the floor was last washed",
+        "A seal or flange that is wearing and needs a mechanic"
+      ],
+      "answer": 3,
+      "explanation": "Mineral stains mark repeated slow weeping from seals or gaskets—fixing it early avoids sudden flooding and bearing damage."
+    },
+    {
+      "id": "q5",
+      "question": "When is the wisest time to book licensed preventive pump-station servicing using your log history?",
+      "options": [
+        "In the quiet weeks before the summer peak",
+        "In midsummer, when the pump shows its faults",
+        "As soon as the pump stops working by itself",
+        "Only in the years when the log shows a trip"
+      ],
+      "answer": 0,
+      "explanation": "Planned off-season service prevents catastrophic summer downtime while giving workshops time to source genuine parts."
+    }
+  ]
+}

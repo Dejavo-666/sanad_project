@@ -1,0 +1,218 @@
+{
+  "minutes": 19,
+  "recap": "From planning fruit tree spacing, you know how sunlight, drainage, wind exposure, underground utilities, mature canopy width, and nursery checks of roots and graft unions protect every young tree. From site mapping and farm layout, you also know how to place windbreaks, access lanes, slope contours, and water lines cleanly on paper before moving soil.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "Planting an orchard is not a single spring weekend of digging holes—it is a multi-year commitment where decisions made before the first sapling arrives shape water bills, tractor access, shade, and yields for decades. Coordinating rootstock choice, soil preparation, windbreaks, expanding irrigation demand, and phased spending protects your farm from running out of water or cash long before the first full harvest crate leaves the gate.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why trees outlive quick shortcuts in soil, windbreaks, and rootstocks",
+      "body": "Annual vegetables forgive a hurried planting mistake within a single season; fruit and nut trees lock mistakes into the ground for twenty years or more. Before ordering nursery stock, match both the fruiting variety and its rootstock to your real soil depth, drainage speed, salinity risk, winter chill, and local disease pressures with help from regional extension specialists or certified nurseries. A strong variety grafted onto a poorly suited rootstock may struggle with soggy roots, alkaline chlorosis, or weak anchorage no matter how faithfully you water later.\n\nPrepare the block calmly before trees arrive. Clear stubborn perennial weeds, check for compacted hardpans with an agronomist or soil test pit, address surface drainage away from low frost pockets, and plant living windbreaks along the prevailing harsh-wind edge a season ahead when possible. Windbreaks reduce leaf scorch, blown blossoms, twisted trunks, and irrigation drift—just leave wide root-competition lanes so hungry windbreak roots do not starve the outer fruit row."
+    },
+    {
+      "type": "order",
+      "heading": "Sequencing multi-year orchard block establishment",
+      "items": [
+        "Walk the site map to verify slopes, frost hollows, drainage exits, utility clearances, and windbreak strips before breaking ground.",
+        "Collect soil and water lab samples through an extension office to guide pre-plant organic amendments, drainage needs, and rootstock selection.",
+        "Install windbreak rows, perimeter fencing against browsing animals, and clean tractor turning lanes at block ends ahead of planting.",
+        "Lay out the main irrigation header and phased sub-mains sized by an irrigation engineer for the orchard's future mature canopy demand.",
+        "Plant certified bare-root or container saplings at proper graft-union height above soil, mulch lightly away from bark, and keep young-tree emitter runs adaptable."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Wide outdoor photo in soft morning light showing newly prepared orchard rows beside a row of young windbreak trees and sturdy wooden perimeter fencing, wide grassy turning lane at the block end, dry soil mounds aligned neatly across gentle slope.",
+            "alt": "Prepared orchard planting block framed by windbreak trees, fence, and turning lane."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close outdoor natural-light photo of a newly planted young fruit sapling in tidy farm soil with its curved graft union clearly above soil level, thin dark drip line curving near the root zone, light dry straw mulch ring pulled cleanly back from the bare trunk.",
+            "alt": "Newly planted fruit sapling with graft union raised above soil and mulch held back."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "How orchard water demand and cash flow shift over early years",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "prep",
+            "label": "Pre-plant prep year"
+          },
+          {
+            "id": "plant",
+            "label": "Planting and young shoots"
+          },
+          {
+            "id": "grow",
+            "label": "Frame building years"
+          },
+          {
+            "id": "early",
+            "label": "First light harvests"
+          },
+          {
+            "id": "full",
+            "label": "Full mature canopy"
+          }
+        ],
+        "notes": {
+          "prep": "Spend on tests, windbreaks, fence, and main headers.",
+          "plant": "Low water volume; zero harvest income yet.",
+          "grow": "Rising canopy water need; ongoing pruning and care.",
+          "early": "Small income begins; expenses still exceed sales.",
+          "full": "Peak water demand; steady bearing repays investment."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Matching irrigation lines to growing root zones across orchard years",
+      "picture": {
+        "brief": "Outdoor wide view of a clean terraced young orchard with mature neighbouring rows in the distance, neat black poly drip laterals laid along freshly planted rows with generous clear grassed alleyways for tractor passage, sunny mild daylight.",
+        "alt": "Young orchard block showing wide grassy alleys and expandable drip lines."
+      },
+      "caption": "Mainlines and pump capacity must serve future full canopies, while young-tree laterals focus water right beside developing root balls."
+    },
+    {
+      "type": "text",
+      "heading": "Phasing irrigation capacity and cash flow through zero-income years",
+      "body": "Two quiet traps catch new orchard owners every decade. The first trap is designing pipes and wells for tiny saplings instead of full-grown trees. In year one, saplings sip gentle droplets near the trunk; years later, deep wide canopies transpire heavily during hot fruiting months. Work with an irrigation engineer to size buried mainlines, pump capacity, and water-budget reserves for mature orchard demand from day one—while installing only young-tree emitters now and adding extra lines or wider sprinklers cleanly as root zones expand.\n\nThe second trap is forgetting that orchards eat money steadily for several establishment seasons with little or no crop revenue. Fencing, certified nursery trees, stakes, irrigation hardware, weeding, water bills, pruning labour, and soil care all arrive before the first commercial crate. Phase planting across manageable annual blocks instead of planting every hectare at once if cash is tight, keep modest cash reserves or quick annual intercrops strictly outside tree root-and-shade competition where appropriate, and write a realistic multi-year cash calendar before ordering stock."
+    },
+    {
+      "type": "warning",
+      "body": "Never dig deep planting pits, fence post holes, or irrigation trenches before checking underground electricity cables, gas lines, and water mains with local utilities. On sloped land, keep heavy machinery away from wet soft edges and trench walls, and never enter an unshored deep excavation."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Confirming rootstock, drainage, frost pockets, and utility paths before ordering nursery saplings.",
+        "Sizing mainlines and water budgets for mature canopy demand while adapting emitters as trees grow.",
+        "Phasing orchard blocks across seasons so operating cash covers every zero-income establishment year."
+      ],
+      "bad": [
+        "Planting every available field at once on borrowed cash with no plan for lean early years.",
+        "Sizing pumps and pipes purely for tiny saplings and running dry once trees mature.",
+        "Squeezing windbreaks directly against outer fruit rows where roots and shade steal vigour."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Rootstock",
+          "original": "Rootstock",
+          "meaning": "The lower rooted portion of a grafted tree chosen for soil tolerance, anchorage, vigour control, and disease resistance."
+        },
+        {
+          "term": "Windbreak",
+          "original": "Windbreak / shelterbelt",
+          "meaning": "A spaced line of hardy trees or shrubs slowing harsh prevailing winds to protect blossoms, leaves, and irrigation coverage."
+        },
+        {
+          "term": "Establishment phase",
+          "original": "Non-bearing years",
+          "meaning": "Early orchard seasons spent building strong roots and branch frames with ongoing expenses before full commercial yields arrive."
+        },
+        {
+          "term": "Phased planting",
+          "original": "Staged block establishment",
+          "meaning": "Establishing orchard blocks gradually across separate seasons to spread cash outlay, nursery risk, and labour smoothly."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Match both variety and rootstock to soil depth, drainage, salinity, climate, and disease risk before buying trees.",
+    "Site windbreaks, frost-safe drainage, utility clearances, and tractor turning lanes before laying irrigation or digging holes.",
+    "Size mainlines and water reserves for future mature canopies while starting with focused young-tree emitter coverage.",
+    "Phase planting across manageable blocks so farm cash covers multi-year establishment costs before harvest income starts."
+  ],
+  "exercise": {
+    "title": "Sketch a phased multi-year orchard block plan on paper",
+    "steps": [
+      "Draw one rough orchard block rectangle showing prevailing wind side, windbreak strip, slope direction, perimeter fence, and end turning lanes.",
+      "Divide the block into two or three annual planting phases and write next to each phase which season it enters the ground.",
+      "List three pre-plant checks (utility clearance, soil/water lab sample, rootstock advice) you will confirm before ordering saplings.",
+      "Draw a simple five-year timeline bar comparing rising irrigation demand against early cash outflow and delayed first harvest income."
+    ],
+    "doneWhen": "You have a mapped phased orchard plan, pre-plant checklist, and five-year water-and-cash timeline drawn clearly on one sheet.",
+    "safety": [
+      "This exercise is paper layout planning only—never excavate or drive posts before confirming underground utility locations with official services.",
+      "Consult agronomists and irrigation engineers before ordering large tree lots or laying buried high-pressure mains.",
+      "Keep mulch rings clear of young bark and obey slope stability precautions whenever machinery prepares steep ground."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should an irrigation engineer size buried orchard mainlines for mature canopies rather than tiny year-one saplings?",
+      "options": [
+        "Grown trees will need far more water than saplings do",
+        "Saplings need more water than grown trees ever will",
+        "A wide pipe always gives a higher pressure at the end",
+        "A pipe filled to the top by saplings would soon clog"
+      ],
+      "answer": 0,
+      "explanation": "Water demand climbs steadily as tree canopies expand; sizing mainlines for mature peak demand avoids costly re-trenching years later."
+    },
+    {
+      "id": "q2",
+      "question": "What happens when a farmer plants an entire orchard site at once without budgeting for non-bearing establishment seasons?",
+      "options": [
+        "The trees fruit sooner, since they shelter each other",
+        "The cash runs out before the first real harvest is sold",
+        "Costs end after planting, so only patience is needed",
+        "The first year's fruit pays for the trees and the fence"
+      ],
+      "answer": 1,
+      "explanation": "Fencing, saplings, water, pruning, and weeding continue for several seasons with zero or tiny sales, squeezing farm cash if unphased."
+    },
+    {
+      "id": "q3",
+      "question": "Which detail must be spaced carefully between a living windbreak row and the outermost row of fruit trees?",
+      "options": [
+        "None, as the trees shelter best when they stand close",
+        "A narrow strip, just wide enough to walk through",
+        "A wide lane, so roots and shade do not rob the fruit trees",
+        "A deep ditch, kept full of water all through summer"
+      ],
+      "answer": 2,
+      "explanation": "A generous buffer stops vigorous windbreak roots and tall shade from robbing outer fruit trees of water, nutrients, and sunlight."
+    },
+    {
+      "id": "q4",
+      "question": "Why do orchard planners match the rootstock carefully to local soil and water conditions instead of picking by fruit taste alone?",
+      "options": [
+        "The rootstock decides how sweet the fruit will be",
+        "A good rootstock grows well in any kind of soil",
+        "The rootstock matters only until the graft has healed",
+        "The rootstock faces the wet, the salt and soil disease"
+      ],
+      "answer": 3,
+      "explanation": "The fruiting cultivar shapes the harvest crop, while the rootstock directly handles soil depth, wetness, salinity, anchorage, and soil diseases."
+    },
+    {
+      "id": "q5",
+      "question": "Which step belongs FIRST before digging deep orchard holes or installing perimeter fence posts?",
+      "options": [
+        "Digging one deep test hole by hand to see what is there",
+        "Checking for buried cables and pipes, and the drainage",
+        "Ordering the trees, so that they arrive on the same day",
+        "Watering the ground well, so that it is easier to dig"
+      ],
+      "answer": 1,
+      "explanation": "Checking buried cables, pipes, gas lines, and surface drainage prevents fatal strikes and protects trees from waterlogged hollows later."
+    }
+  ]
+}

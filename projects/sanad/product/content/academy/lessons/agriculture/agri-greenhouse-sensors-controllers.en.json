@@ -1,0 +1,246 @@
+{
+  "minutes": 17,
+  "recap": "From the greenhouse ventilation, shading, and humidity lesson, you know why early morning drip watering, leeward side venting, and shaded thermometers prevent fungal moisture and midday heat spikes. You also know why unshaded readings clipped onto sunny steel posts mislead daily climate decisions.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "Automated timers, thermostats, and humidity controllers help large greenhouses react faster than any person walking between houses—opening vents, running irrigation valves, or switching on cooling fans the moment conditions drift. Yet automation is only as truthful as the sensor reading it: a single sun-baked probe or bumped timer pin quietly cooks a crop while the control box insists everything looks normal.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why sensor shade, height, and airflow placement govern automation",
+      "body": "Sensors measure only the tiny pocket of air touching their tip, not the whole greenhouse. Hang a temperature-humidity probe near a sunny roof peak, directly beside a dripping cooling pad, or right against a hot metal post, and the controller acts on false data. Place it inside an open-sided white radiation shield (an aspirated box on larger houses) hanging at active crop canopy height where gentle moving air passes cleanly across the sensing element.\n\nKeep the shield clear of leaf contact, hanging irrigation mist, and direct cold drafts pouring straight through open doors. Because tall houses stratify—hot air gathers near the ridge while cooler damp air lingers along lower paths—check how well one sensor truly represents the full bay by comparing it periodically against simple shaded handheld thermometers placed at opposite ends."
+    },
+    {
+      "type": "diagram",
+      "heading": "Control loop connecting greenhouse sensors, timers, and safe backups",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "sens",
+            "label": "Shaded canopy sensor",
+            "kind": "sensor"
+          },
+          {
+            "id": "ctrl",
+            "label": "Weatherproof controller",
+            "kind": "control"
+          },
+          {
+            "id": "act",
+            "label": "Vents, valves, or fans",
+            "kind": "part"
+          },
+          {
+            "id": "crop",
+            "label": "Protected crop climate",
+            "kind": "outlet"
+          },
+          {
+            "id": "man",
+            "label": "Daily manual backup check",
+            "kind": "sensor"
+          }
+        ],
+        "edges": [
+          {
+            "from": "sens",
+            "to": "ctrl",
+            "kind": "signal"
+          },
+          {
+            "from": "ctrl",
+            "to": "act",
+            "kind": "power"
+          },
+          {
+            "from": "act",
+            "to": "crop",
+            "kind": "air"
+          },
+          {
+            "from": "crop",
+            "to": "man",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "sens": "Shield from sun, spray mist, and door drafts.",
+          "ctrl": "Mounted dry and wired by a licensed electrician.",
+          "act": "Keep guards closed and inspect from outside.",
+          "crop": "Adjust stage targets using extension references.",
+          "man": "Spot stuck valves or dead sensors before crop loss."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Shaded sensor box hanging accurately at crop canopy height",
+      "picture": {
+        "brief": "Close interior photo inside a neat plastic greenhouse showing a compact white slatted louvered sensor housing hanging cleanly by thin cord at upper tomato leaf height down the middle of the row, dry gravel floor and bright diffused roof light behind.",
+        "alt": "White slatted radiation shield protecting a greenhouse climate sensor at canopy height."
+      },
+      "caption": "White ventilated radiation shields let representative canopy air reach the sensor while bouncing harsh direct sun away."
+    },
+    {
+      "type": "order",
+      "heading": "Running a daily manual backup check alongside automation",
+      "items": [
+        "Walk inside the house calmly during morning hours and read the displayed values on the closed controller screen from outside the cabinet glass—never open live panels.",
+        "Compare those readings against a separate shaded handheld thermometer or plain dial resting at crop height in the middle and far end of the greenhouse.",
+        "Check actual valve and vent behaviour visually: confirm irrigation timers stopped cleanly with no dripping stuck solenoids and side curtains actually reached open or shut stops.",
+        "Confirm timer clocks still show accurate local time after any overnight power blink, because a shifted clock quietly pushes morning watering into scorching noon or dark night.",
+        "Log any mismatch, fault light, or dusty sensor shield and call a qualified technician or licensed electrician if recalibration, replacement, or wiring repair is needed."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium interior photo of a sealed grey weatherproof greenhouse controller box mounted neatly high on a dry concrete entry pillar away from drip hoses and spray mist, protective latch closed firmly, clean conduit pipe dropping smoothly.",
+            "alt": "Sealed dry weatherproof climate controller mounted away from irrigation water."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor view beside a greenhouse walkway showing a dry closed irrigation manifold box with tidy electric solenoid valve coils untouched by mud or pooling water, neat dry gravel footing underneath.",
+            "alt": "Clean dry irrigation solenoid valve zone checked visually during morning rounds."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Backup checks, power blinks, and mains wiring limits",
+      "body": "Automation reduces routine effort—it never replaces human eyes. A simple battery-powered timer dies silently, a stuck solenoid floods one greenhouse bay all weekend, and a snapped low-voltage sensor wire tricks a controller into leaving heaters on or vents slammed shut. Pairing automated schedules with one calm morning walk plus independent high/low alarms (battery-backed for outages) catches quiet failures long before plants collapse.\n\nKeep the boundary around electrical panels absolute. Irrigation timers, fan contactors, vent motors, and humidity controllers tie straight into mains voltage inside damp dusty sheds—conditions that turn loose covers or homemade splices lethal. Never open an energised panel, strip wires, swap relays, bypass safeties, or spray hoses toward control boxes during floor wash-downs. Consult the controller manual for safe user-menu settings and leave all fixed wiring, earthing, breaker protection, and sensor-cable replacement strictly to a licensed electrician."
+    },
+    {
+      "type": "warning",
+      "body": "Greenhouse control boxes contain hazardous mains electricity inside humid environments, and automated vents or fans can start suddenly without warning while hands sit near moving linkages. Never open energised cabinets, splice wet cords, or hose down electrical walls. Lock out power through a licensed electrician before any mechanical adjustment or wiring service."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Hanging shaded canopy-height sensors away from roof peaks, doors, direct sun, and spray mist.",
+        "Checking controller readings, clocks, and actual valve or vent motion visually every morning.",
+        "Leaving panel wiring, alarms, breaker faults, and motor relays strictly to a licensed electrician."
+      ],
+      "bad": [
+        "Mounting bare sensors against sunlit steel posts or right next to cold dripping cooling pads.",
+        "Leaving an automated timer completely unchecked for weeks after storms or brief power blinks.",
+        "Opening live control cabinets with wet hands or washing greenhouse concrete with water near boxes."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Radiation shield",
+          "original": "Solar radiation shield",
+          "meaning": "A white slatted ventilated cover that keeps direct sunlight off a climate sensor while allowing true air movement."
+        },
+        {
+          "term": "Solenoid valve",
+          "original": "Electric solenoid valve",
+          "meaning": "An electrically operated irrigation valve opened and closed automatically by a schedule timer or controller."
+        },
+        {
+          "term": "Clock drift",
+          "original": "Timer clock drift / reset",
+          "meaning": "An off-schedule timer caused by power blinks or dead backup batteries, shifting watering into wrong hours."
+        },
+        {
+          "term": "Manual backup check",
+          "original": "Manual verification round",
+          "meaning": "A short physical walk confirming plants, vents, valves, and independent thermometers match automated displays."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Hang sensors inside white ventilated shields at crop canopy height, clear of sun, drafts, mist, and hot metal.",
+    "Always verify automated displays and clocks daily against shaded backup thermometers and real vent/valve movement.",
+    "Brief power blinks and stuck solenoid valves silently shift or flood watering cycles unless spotted early.",
+    "Keep control boxes closed, dry, and clear of wash hoses; hand every mains wiring or panel task to a licensed electrician."
+  ],
+  "exercise": {
+    "title": "Design a sensor placement map and morning verification checklist",
+    "steps": [
+      "Sketch a rectangular greenhouse on paper marking doors, side vents, sunlit roof edges, cooling pads, sunny steel posts, and the middle crop canopy.",
+      "Place an X on three poor sensor locations (for example beside the door, on a hot steel column, or near misting heads) and a star on the cleanest representative canopy location.",
+      "Write a five-item morning manual backup checklist covering clock check, independent thermometer match, vent travel, dry manifold check, and alarm test button visibility.",
+      "List the stop-and-call triggers where you leave cabinets closed and call a licensed electrician immediately."
+    ],
+    "doneWhen": "You have a labelled sensor-placement map, five-item backup checklist, and clear electrical safety boundary notes.",
+    "safety": [
+      "This exercise is paper planning and dry visual observation only—never open electrical controller cabinets or touch solenoid wiring.",
+      "Keep wash hoses and water buckets well away from powered walls and timer enclosures.",
+      "Call a licensed electrician for any burnt odour, tripped breaker, wet box, or frayed sensor cable."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A greenhouse climate sensor is accidentally left hanging directly in front of the main entry door. How does that distort automated decisions?",
+      "options": [
+        "Door drafts set off heating or venting the crop does not need",
+        "None: air is the same everywhere inside a closed house",
+        "It improves them, since the door air is the freshest",
+        "It only slows the readings down, and they stay correct"
+      ],
+      "answer": 0,
+      "explanation": "Brief gusts of cold or hot outside air around a doorway do not match the main canopy, pushing automated vents or fans into wrong actions."
+    },
+    {
+      "id": "q2",
+      "question": "Why should a temperature and humidity sensor sit inside a white slatted ventilated shield?",
+      "options": [
+        "To keep the air around the probe still and steady",
+        "To block direct sun while real air still passes",
+        "To warm the probe a little, so that it does not get damp",
+        "To make it easy to see from the greenhouse door"
+      ],
+      "answer": 1,
+      "explanation": "A white louvered shield reflects radiant sunlight off the probe yet keeps ambient air moving freely across the sensing element."
+    },
+    {
+      "id": "q3",
+      "question": "After a brief overnight power cut, a greenhouse timer resumes watering at bright midday instead of early morning. What happened?",
+      "options": [
+        "The power cut made the valve stick and delay itself",
+        "The soil was still damp at dawn, so the timer waited",
+        "The clock lost the time, with no working backup battery",
+        "The controller chose noon because the crop was hotter"
+      ],
+      "answer": 2,
+      "explanation": "Power interruptions shift or reset timer clocks unless a healthy backup battery holds time—making morning clock checks essential."
+    },
+    {
+      "id": "q4",
+      "question": "During a morning backup walk, the controller display shows everything closed and calm, yet one vegetable bed sits flooded. What should you inspect?",
+      "options": [
+        "Nothing: the display would show it if a valve had failed",
+        "Whether the solenoid valve has stuck open",
+        "Whether the timer screen needs a new battery",
+        "Whether the sensor is hanging too close to the crop"
+      ],
+      "answer": 1,
+      "explanation": "Automation displays show commands sent, not always physical reality; debris or worn seals can jam a solenoid valve open continuously."
+    },
+    {
+      "id": "q5",
+      "question": "A controller box lid looks cracked and damp after a windy storm. What is the safest immediate action?",
+      "options": [
+        "Tape plastic over the crack and call someone next week",
+        "Open the box and dry the inside with a clean towel",
+        "Leave it running, since the box is made for wet places",
+        "Keep away from it and call a licensed electrician now"
+      ],
+      "answer": 3,
+      "explanation": "Moisture inside a live mains enclosure creates severe shock and fire risk; keep clear and call a licensed electrician to isolate and repair."
+    }
+  ]
+}

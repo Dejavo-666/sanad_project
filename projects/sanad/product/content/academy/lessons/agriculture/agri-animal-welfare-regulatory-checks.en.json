@@ -1,0 +1,246 @@
+{
+  "minutes": 17,
+  "recap": "From animal records and vet handoffs, you know how individual identification, daily appetite and manure notes, and timely separation of sick animals help a licensed veterinarian respond accurately. Pairing clean daily logs with firm welfare standards and national veterinary boundaries protects both animals and the people caring for them.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "Good animal care is never just kindness—it shows directly in calmer herds, fewer injuries, lower disease loss, and compliance with public health law. Auditing everyday shelter, shade, water, space, and calm handling keeps animals thriving, while knowing the strict legal line around transport, slaughter, medication, and reportable diseases keeps your farm out of serious harm and legal trouble.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why everyday welfare audits prevent hidden stress and injury",
+      "body": "Animals feel crowding, thirst, harsh sun, slippery concrete, and sharp metal edges long before a vet bill arrives. A practical welfare audit checks five simple conditions every month using ordinary observation from outside gates and clean alleys: enough space so every animal can lie down comfortably without piling; reliable shade and dry bedding away from standing mud or harsh drafts; continuous clean fresh water with troughs positioned low enough for smaller animals; safe intact fencing, gates, and non-slip floors free of protruding wire or nails; and calm, patient handling without shouting, hitting, or electric prods.\n\nNotice how calm handling doubles as worker safety. Panicked cattle, rams, or mares bolt unexpectedly, crushing arms or feet against steel panels. Move animals slowly using wide sight lines, solid curved fences where available, non-slip footing, and escape exits for handlers—never stepping between an agitated animal and a solid wall or cornering an adult animal with newborns."
+    },
+    {
+      "type": "steps",
+      "heading": "Monthly calm animal welfare walkthrough",
+      "items": [
+        "Verify clean water troughs work smoothly, hold fresh unspoiled water, and allow shy or younger animals calm drinking access without bullying.",
+        "Check shade coverage at midday, roof leaks, bedding dryness, and gentle wind protection suited to the season.",
+        "Scan fences, latches, concrete alleys, and feeders from head-height down to hoof-height for loose wire, rusty sharp edges, splinters, or slick moss.",
+        "Watch how handlers move the group—confirm slow quiet voices, clear exit gates, zero rough striking, and steady gentle footing.",
+        "Record dated findings beside follow-up dates and promptly flag injuries, limping, severe coughing, or sudden drops in appetite to a licensed veterinarian."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Wide outdoor photo of a clean shaded livestock pen in soft daylight showing a sturdy level clean water trough filled with clear water beside dry straw bedding and smooth wooden fence rails with generous space for resting.",
+            "alt": "Shaded livestock pen with clean water trough, dry bedding, and smooth rails."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor natural-light photo of a neat sturdy metal farm gate latch and smooth timber fence corner along a clean swept non-slip alley, no rusty protruding wires or sharp edges visible.",
+            "alt": "Smooth intact fence corner and sturdy latch protecting animals from injury."
+          }
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "heading": "Five welfare pillars linking daily care to legal boundaries",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "space",
+            "label": "Space, shade, dry rest",
+            "kind": "source"
+          },
+          {
+            "id": "water",
+            "label": "Clean water and safe feed",
+            "kind": "part"
+          },
+          {
+            "id": "calm",
+            "label": "Calm safe handling",
+            "kind": "part"
+          },
+          {
+            "id": "vet",
+            "label": "Licensed vet medication",
+            "kind": "control"
+          },
+          {
+            "id": "law",
+            "label": "Transport and reporting law",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "space",
+            "to": "calm",
+            "kind": "signal"
+          },
+          {
+            "from": "water",
+            "to": "calm",
+            "kind": "signal"
+          },
+          {
+            "from": "calm",
+            "to": "vet",
+            "kind": "signal"
+          },
+          {
+            "from": "vet",
+            "to": "law",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "space": "Dry bedding and shade prevent heat and hoof sores.",
+          "water": "Unblocked clean troughs stop bullying and thirst.",
+          "calm": "Quiet handling protects both stock and workers.",
+          "vet": "Only licensed vets diagnose, prescribe, or inject.",
+          "law": "Follow national transport, slaughter, and disease rules."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Respecting legal veterinary boundaries and clean medicine logs",
+      "picture": {
+        "brief": "Interior photo of a tidy farm office shelf holding a locked white metal veterinary medicine cabinet shut tight beside a clean blank paper logbook and pen, bright neat daylight away from animal pens.",
+        "alt": "Locked farm medicine cabinet beside a blank treatment logbook."
+      },
+      "caption": "Veterinary medicines belong inside locked, shaded storage under licensed vet direction, with every withdrawal date recorded clearly."
+    },
+    {
+      "type": "text",
+      "heading": "Strict legal rules: transport, slaughter, medication, and reporting",
+      "body": "National veterinary laws draw clear lines that farm workers must never cross. First, veterinary diagnosis, prescribing antibiotics or vaccines, surgical procedures, and off-label treatments belong strictly to licensed veterinarians—never borrow leftover bottles from neighbours or guess dosages online. Second, respect medicine withdrawal periods completely: milk, eggs, or meat from treated animals cannot enter food sales until the official vet-verified waiting time finishes.\n\nThird, animal transport and slaughter must strictly follow national welfare, hygiene, and licensing rules—using approved non-slip vehicles, gentle loading ramps, rest and shade rules during hot trips, never hauling unfit injured animals, and relying exclusively on licensed slaughterhouses or officially regulated procedures. Fourth, certain contagious diseases are legally notifiable: whenever sudden mass deaths, unusual mouth/hoof blisters, strange nervous signs, or unexplained bleeding appear, isolate the area calmly, stop moving animals off-farm immediately, and report straight to official veterinary authorities."
+    },
+    {
+      "type": "warning",
+      "body": "Never handle sick animals exhibiting sudden nervous signs, drooling, unexplained bleeding, or severe blisters with bare hands—some livestock illnesses are deadly zoonoses that spread straight to humans. Keep away, stop animal movement immediately, lock off visitors, and call a licensed veterinarian or official veterinary authority at once. Always respect escape exits around large livestock."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Auditing space, midday shade, clean water, smooth fences, and calm handling each month.",
+        "Keeping prescribed medicines locked, dated, and tracked strictly through withdrawal periods.",
+        "Following national transport, slaughter, and mandatory veterinary disease-reporting laws."
+      ],
+      "bad": [
+        "Shouting, striking, or crowding animals through slick pens full of protruding wire.",
+        "Guessing antibiotic doses from leftover bottles or selling milk before withdrawal ends.",
+        "Transporting injured sick animals silently or hiding unusual sudden flock deaths."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Withdrawal period",
+          "original": "Medication withdrawal period",
+          "meaning": "The official waiting time after licensed treatment before milk, eggs, or meat may safely enter human food."
+        },
+        {
+          "term": "Notifiable disease",
+          "original": "Reportable animal disease",
+          "meaning": "A serious contagious illness that farms must legally report straight to national veterinary authorities."
+        },
+        {
+          "term": "Zoonosis",
+          "original": "Zoonotic disease",
+          "meaning": "An infection capable of jumping directly from animals to people through contact, droplets, or raw products."
+        },
+        {
+          "term": "Calm handling",
+          "original": "Low-stress stockmanship",
+          "meaning": "Moving livestock quietly without hitting or rushing, keeping both herds and handlers calm and uninjured."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Audit space, midday shade, dry bedding, clean water access, fence safety, and calm handling routinely every month.",
+    "Low-stress handling protects workers as well as animals—always keep escape paths clear around large livestock.",
+    "Diagnosis, prescriptions, injections, and withdrawal periods belong strictly under licensed veterinary authority and locked storage.",
+    "Obey national transport, licensed slaughter, and mandatory reporting rules immediately for suspected notifiable diseases."
+  ],
+  "exercise": {
+    "title": "Prepare a monthly welfare audit and legal escalation sheet",
+    "steps": [
+      "Draw a five-row welfare checklist covering Space/dry rest, Shade/shelter, Clean water, Fence/floor safety, and Calm handling.",
+      "Add three columns for Finding observed, Safe fix needed, and Date confirmed.",
+      "Write a short boxed boundary note listing four tasks reserved strictly for licensed vets or official facilities (prescriptions, surgical care, transport fitness decisions, slaughter).",
+      "Add emergency contact blanks for your licensed local veterinarian and national veterinary reporting line."
+    ],
+    "doneWhen": "You have a practical welfare audit sheet, licensed-vet boundary box, and emergency reporting contact space on one page.",
+    "safety": [
+      "This exercise is paper audit planning only—never prescribe, inject, or handle animals showing sudden blisters, bleeding, or nervous signs.",
+      "Stop animal movement and contact official veterinary authorities immediately whenever suspected notifiable disease appears.",
+      "Always keep clear escape routes and sturdy barriers when inspecting large cattle, bulls, rams, or protective mothers."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What happens when a farmer treats a limping cow using leftover neighbour antibiotics without veterinary guidance?",
+      "options": [
+        "The cow recovers, as antibiotics suit any kind of limp",
+        "The wrong drug may fail and leave residues in the milk",
+        "Nothing, if the neighbour's cow had the same limp",
+        "The milk is safe to sell once the limp has gone"
+      ],
+      "answer": 1,
+      "explanation": "Unprescribed treatment risks ineffective care, antibiotic resistance, animal suffering, and illegal drug residues entering milk or meat."
+    },
+    {
+      "id": "q2",
+      "question": "Why does calm, low-stress handling without shouting or hitting directly protect farm workers too?",
+      "options": [
+        "Calm animals never kick, so gates can stay unlatched",
+        "Calm animals can be moved by one person in a tight corner",
+        "Calm animals are less likely to bolt and crush someone",
+        "Calm animals let handlers work without an escape exit"
+      ],
+      "answer": 2,
+      "explanation": "Panicked livestock kick, charge, or bolt unpredictably into handlers; calm predictable movement keeps everyone much safer."
+    },
+    {
+      "id": "q3",
+      "question": "Several animals suddenly show unusual mouth blisters, drooling, and unexplained lameness. What is legally mandatory?",
+      "options": [
+        "Sell the healthy-looking ones before they fall ill",
+        "Treat the blisters and wait a week for any change",
+        "Move the sick ones to a neighbour's empty pen",
+        "Isolate them, stop all movement and tell the authorities"
+      ],
+      "answer": 3,
+      "explanation": "Suspected notifiable diseases must stop moving immediately and be reported to official veterinary authorities to prevent devastating outbreaks."
+    },
+    {
+      "id": "q4",
+      "question": "Which welfare item should be checked at midday as well as early morning inside outdoor livestock pens?",
+      "options": [
+        "Whether shade and clean cool water still reach every animal",
+        "Whether the withdrawal dates in the medicine log are right",
+        "Whether the ear tags still match the names in the ledger",
+        "Whether the medicine cabinet in the office is still locked"
+      ],
+      "answer": 0,
+      "explanation": "Shade shifts with the sun and troughs empty fastest during peak midday heat, creating heat stress silently if checked only at dawn."
+    },
+    {
+      "id": "q5",
+      "question": "What does a medication withdrawal period require before meat, milk, or eggs may be sold for human consumption?",
+      "options": [
+        "Waiting until the animal looks fully healthy again",
+        "Waiting out the full period that the vet has set",
+        "Boiling the milk or cooking the meat for longer",
+        "Mixing the milk with milk from untreated animals"
+      ],
+      "answer": 1,
+      "explanation": "Milk, eggs, and meat may legally enter food supply only after the full official withdrawal duration clears drug residues safely."
+    }
+  ]
+}

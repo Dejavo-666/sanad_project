@@ -1,0 +1,218 @@
+{
+  "minutes": 18,
+  "recap": "From grouping crops into irrigation zones, you know why separating deep-rooted trees from shallow vegetables onto independent valves balances water use across seasons. From farm water storage and pump protection, you also know how covered tanks and dry shelters keep stored reserves clean and ready.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "The single costliest planning mistake on small farms is planting every block during cool lush spring—when water tanks sit brimming—and running completely dry in peak scorching summer right as fruit sizes up. Balancing planted area against reliable peak-summer supply, building buffer storage, and naming drought-priority zones for perennial orchards protects multi-year investments from devastating crop collapse.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why peak-summer supply sets your safe planted area",
+      "body": "Crop water need swings dramatically across the calendar. Cool cloudy spring days ask little of young seedlings, and winter rain often hides weak wells or tiny cisterns completely. By peak midsummer, hot dry air, strong sun, and full canopies multiply daily demand sharply at the exact moment borehole levels dip, shared canal turns shrink, and municipal schedules tighten.\n\nA realistic water budget always sizes planted area around the dry bottleneck—never spring abundance. Remember to deduct every fixed non-crop draw first: household use, livestock drinking troughs, greenhouse cooling pads, packing wash water, and expected tank evaporation or maintenance flushing. What remains after those essential needs sets the honest ceiling for vegetables, annual field crops, and orchards combined."
+    },
+    {
+      "type": "diagram",
+      "heading": "Priority tiers for allocating water during a tight dry summer",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "t1",
+            "label": "Tier 1: People and livestock",
+            "thickness": "thin"
+          },
+          {
+            "id": "t2",
+            "label": "Tier 2: Perennial fruit trees",
+            "thickness": "medium"
+          },
+          {
+            "id": "t3",
+            "label": "Tier 3: High-value market crops",
+            "thickness": "medium"
+          },
+          {
+            "id": "t4",
+            "label": "Tier 4: Flexible annual greens",
+            "thickness": "thick"
+          }
+        ],
+        "notes": {
+          "t1": "Non-negotiable daily drinking and hygiene supply.",
+          "t2": "Multi-year assets that take years to regrow if lost.",
+          "t3": "Contracted or primary income protected next.",
+          "t4": "Scale back area first whenever drought limits tighten."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Covered buffer storage tank keeping peak irrigation reliable",
+      "picture": {
+        "brief": "Wide outdoor farm photo of a large dark green covered agricultural buffer water tank sitting flat on a neat compacted gravel pad beside a shaded valve manifold serving separated drip rows of young olive trees and small vegetable beds.",
+        "alt": "Covered buffer water tank feeding separate orchard and vegetable drip blocks."
+      },
+      "caption": "Buffer storage bridges short well pauses or scheduled delivery gaps so crops never suffer shock during peak heat waves."
+    },
+    {
+      "type": "order",
+      "heading": "Building a seasonal farm water budget step by step",
+      "items": [
+        "List every reliable water source you legally hold (well, municipal allocation, cistern, pond) alongside its weakest dry-season delivery observed in past tough summers—not its wet-spring peak.",
+        "Reserve non-negotiable essential uses first: household supply, livestock watering, emergency fire reserve, and evaporative cooling pads where fitted.",
+        "Rank every crop block into clear drought priority tiers: irreplaceable perennial orchards first, primary cash blocks second, and short-cycle flexible beds last.",
+        "Plan practical buffer storage sized by a qualified irrigation planner or our farm planner tool to cover scheduled delivery gaps, pump maintenance pauses, and sudden heat spikes safely.",
+        "Review water-meter readings monthly against planted area and reduce optional late plantings early whenever dry weather hints that supply will tighten."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close outdoor view of a clean dry farm water meter box recessed neatly on a concrete border showing an intact protective lid propped open beside a plain notebook and pen, blank unreadable small dial face.",
+            "alt": "Clean farm water meter inspected routinely beside a notebook."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view on a shaded farm table showing a neat blank monthly calendar grid beside coloured index tabs and a small hand-drawn orchard priority chart with mulch notes, soft daylight.",
+            "alt": "Monthly farm planning calendar prepared for dry-season water budgeting."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Water-saving levers and drought-priority choices for orchards",
+      "body": "When supply looks tight before summer arrives, you still hold powerful practical levers long before losing a harvest. Shrink the planted area of thirsty annual vegetables calmly during planting season rather than planting everything and watching half scorch mid-July. Combine strict hydrozoning, thick organic or plastic mulch to slash surface evaporation, early-morning drip schedules, immediate leak repairs, and shade netting on tender greens.\n\nPerennial orchards deserve special protection because a dead mature olive, citrus, or almond tree wipes out years of investment and waiting. During severe shortages, follow local extension deficit-irrigation advice: pause non-essential mowing or thirsty cover crops competing beside trunks, thin heavy fruit loads earlier to drop tree demand, mulch tree basins wide (keeping trunks dry), and direct limited reserves strictly to Tier 2 survival zones rather than spreading useless sprinkles evenly over dying annual beds."
+    },
+    {
+      "type": "warning",
+      "body": "Never divert drinking-water pipes into unapproved farm hoses without backflow protection, never tap illegal shared wells, and keep livestock and household drinking reserves strictly protected during droughts. Rely on official water-allocation records and qualified irrigation planners when sizing buffer tanks or seasonal crop areas—never trust spring flow to predict dry-summer reliability."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Sizing summer planted area strictly around weakest dry-season supply after deducting livestock and home needs.",
+        "Assigning clear drought-priority tiers protecting multi-year orchards before flexible short-cycle vegetables.",
+        "Tracking meter totals monthly and combining mulch, morning drip, and prompt leak repairs to stretch reserves."
+      ],
+      "bad": [
+        "Filling every open plot during abundant spring rains and running dry halfway through peak summer fruiting.",
+        "Spreading scarce drought water thinly across every bed so both young trees and annual vegetables fail.",
+        "Ignoring slow main-line leaks or leaving bare unmulched soil baking beside newly planted saplings."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Water budget",
+          "original": "Seasonal water budget",
+          "meaning": "Comparing total reliable water supply against combined home, livestock, cooling, and crop demands across every season."
+        },
+        {
+          "term": "Peak-summer bottleneck",
+          "original": "Peak-demand supply limit",
+          "meaning": "The toughest dry-season week where crop demand peaks while well, cistern, or canal availability sits lowest."
+        },
+        {
+          "term": "Buffer storage",
+          "original": "Buffer water storage",
+          "meaning": "Covered reserve tank capacity bridging scheduled delivery gaps, pump servicing, or sudden heat waves smoothly."
+        },
+        {
+          "term": "Drought-priority tier",
+          "original": "Priority irrigation zone",
+          "meaning": "A pre-agreed ranking deciding which essential uses and perennial trees receive water first during shortages."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always base planted area on reliable peak-summer supply—never on abundant spring rainfall or brimming winter cisterns.",
+    "Deduct household, livestock, cooling, and wash-water needs first before allocating remaining water to crop blocks.",
+    "Protect irreplaceable perennial orchards ahead of flexible short-cycle annual beds using written drought-priority tiers.",
+    "Use buffer storage, monthly meter logs, mulch, fruit thinning, and early leak fixes to stretch every drop across dry months."
+  ],
+  "exercise": {
+    "title": "Build a seasonal water-budget priority sheet on paper",
+    "steps": [
+      "Create a plain table listing four seasons (winter, spring, summer, autumn) with two qualitative rows: likely water supply (high, steady, tight, scarce) and likely crop demand.",
+      "Circle the peak bottleneck season and write down every non-crop demand that must be protected first (people, animals, cooling, packing wash).",
+      "Assign four sample farm blocks (olive grove, main tomatoes, herbs, experimental melons) into Priority Tiers 2 to 4 (Tier 1 is always people and livestock; two blocks may share a tier), with a one-line reason for each.",
+      "List three practical water-saving choices you would trigger before peak summer heat hits instead of reacting mid-drought."
+    ],
+    "doneWhen": "You have a neat seasonal supply-demand table, ranked priority list, and proactive summer water-saving checklist.",
+    "safety": [
+      "This exercise is paper planning only—never bypass legal water allocations, shared-well limits, or drinking-line backflow devices.",
+      "Keep household and livestock drinking reserves clean, covered, and separate from irrigation fertiliser tanks.",
+      "Involve a qualified irrigation planner or local water authority when designing major storage tanks or drought plans."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should a grower size total planted summer area around peak midsummer supply rather than spring tank levels?",
+      "options": [
+        "Tanks lose most of their water in spring, not in summer",
+        "Crops need most water just when the supply is lowest",
+        "Full spring tanks last all summer if they are covered",
+        "Crops use the same amount of water in every season"
+      ],
+      "answer": 1,
+      "explanation": "Sizing to abundant spring flow invites sudden crop failure mid-summer when heat peaks and water deliveries or wells tighten."
+    },
+    {
+      "id": "q2",
+      "question": "During a severe sudden drought, which water demand holds top priority on a mixed family farm?",
+      "options": [
+        "The summer vegetables, which wilt before anything else",
+        "The old fruit trees, which cost the most to replace",
+        "Clean water for the household and the farm animals",
+        "The crop already sold, because the buyer has paid"
+      ],
+      "answer": 2,
+      "explanation": "Human drinking, hygiene, and animal welfare come first—followed by multi-year perennial orchards before flexible annual crops."
+    },
+    {
+      "id": "q3",
+      "question": "Why do mature fruit orchards sit above short-cycle annual vegetables in a written drought-priority plan?",
+      "options": [
+        "Lost trees take many years and high costs to replace",
+        "Vegetables can go for weeks with no water in the soil",
+        "Fruit trees need less water than any vegetable bed",
+        "Fruit always sells for a higher price than vegetables"
+      ],
+      "answer": 0,
+      "explanation": "Skipping an annual bed costs one season; losing established perennial trees erases years of establishment, water, and future income."
+    },
+    {
+      "id": "q4",
+      "question": "What happens when a farmer facing severe water shortage spreads limited water thinly across EVERY single planted bed?",
+      "options": [
+        "It is fair to all, so every crop gives a small harvest",
+        "Roots grow deeper everywhere and find their own water",
+        "The trees suffer, but the vegetables come through well",
+        "No crop gets enough, so trees and annuals may both die"
+      ],
+      "answer": 3,
+      "explanation": "Prioritising survival zones keeps valuable trees alive, whereas under-watering everything equally can kill both orchards and annual crops."
+    },
+    {
+      "id": "q5",
+      "question": "Which combination of proactive steps stretches a tight summer buffer reserve cleanly before drought hits?",
+      "options": [
+        "Watering at midday, when the plants look most thirsty",
+        "Mulching beds, watering mornings and fixing leaks fast",
+        "Planting more early on, while the spring tanks are full",
+        "Watering a little every hour so the soil never dries"
+      ],
+      "answer": 1,
+      "explanation": "Mulch curbs evaporation, morning drip lowers heat loss, and fixing leaks stops silent waste while sizing area honestly."
+    }
+  ]
+}
