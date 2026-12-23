@@ -6,6 +6,7 @@ import type { LocaleCode } from '@/db/schema';
 import { routing } from '@/i18n/routing';
 import { isAppError } from '@/lib/errors';
 import { ExpertWorkspace } from '@/modules/expert/components/ExpertWorkspace';
+import { latestMessageIsEmergency } from '@/modules/expert/emergency';
 import { getConversation, listConversations } from '@/modules/expert/service';
 import type { ConversationDetailView } from '@/modules/expert/types';
 import { aiStatus } from '@/server/ai';
@@ -64,6 +65,8 @@ export default async function ExpertConversationPage({
         aiStatus={status}
         initialConversations={conversations}
         initialConversation={conversation}
+        country={user.profile?.country ?? null}
+        initialEmergency={latestMessageIsEmergency(conversation)}
       />
     </div>
   );

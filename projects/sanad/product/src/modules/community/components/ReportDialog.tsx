@@ -9,7 +9,7 @@ import { REPORT_REASONS, type ReportReason } from '../types';
 export type ReportDialogProps = {
   open: boolean;
   onClose: () => void;
-  targetType: 'post' | 'comment' | 'profile';
+  targetType: 'post' | 'comment' | 'profile' | 'piece';
   targetId: string;
 };
 

@@ -9,12 +9,14 @@ import '../modules/farm/jobs';
 import '../modules/guides/jobs';
 import '../modules/identification/jobs';
 import '../modules/records/jobs';
+import '../modules/plans/register';
 import '../modules/regions/jobs';
 import '../modules/search/jobs';
 import '../modules/skills/jobs';
 import '../modules/studio/jobs';
 import '../modules/visuals/jobs';
 import { getSpentTodayMicros } from './ai/budget';
+import { sweepFailedJobCharges } from '../modules/plans/service';
 import { createJobRunner, type JobRunner } from './jobs';
 import { logEvent } from './log';
 
@@ -36,10 +38,20 @@ export function startJobsRunner(): JobRunner {
     const runner = createJobRunner();
     store[GLOBAL_JOB_RUNNER_KEY] = runner;
     runner.start();
+    void sweepFailedJobCharges().catch((error) => {
+      logEvent('error', 'plans.refund_sweep_failed', {
+        reason: error instanceof Error ? error.name : 'unknown',
+      });
+    });
     warmAiBudgetCache();
     logEvent('info', 'job_runner.started');
   } else if (!store[GLOBAL_JOB_RUNNER_KEY].isRunning()) {
     store[GLOBAL_JOB_RUNNER_KEY].start();
+    void sweepFailedJobCharges().catch((error) => {
+      logEvent('error', 'plans.refund_sweep_failed', {
+        reason: error instanceof Error ? error.name : 'unknown',
+      });
+    });
     warmAiBudgetCache();
     logEvent('info', 'job_runner.started');
   }

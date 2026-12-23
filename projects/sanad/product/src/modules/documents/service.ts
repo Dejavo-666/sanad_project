@@ -27,6 +27,8 @@ import {
   documentModelList,
 } from '@/modules/manual-search/types';
 import { deleteUpload } from '@/modules/uploads/service';
+import { assertWithinTotal, checkDocumentRoom } from '@/modules/plans/service';
+import { getPlanLimits } from '@/modules/plans/limits';
 import { aiStatus, getAi, type Ai } from '@/server/ai';
 import { enqueueJob, registerJob, type JobHandle } from '@/server/jobs';
 import { logEvent } from '@/server/log';
@@ -61,7 +63,6 @@ import {
   MAX_DOCUMENT_PAGES,
   MAX_DOCUMENT_PUBLISHER_CHARS,
   MAX_DOCUMENT_TITLE_CHARS,
-  MAX_DOCUMENTS_FREE_PLAN,
   normalizeModelList,
   type DocumentDetailView,
   type DocumentErrorCode,
@@ -194,7 +195,11 @@ function extractDocumentErrorCode(error: unknown): DocumentErrorCode {
     }
     if (error.code === 'too_large') return 'document_too_large';
     if (error.code === 'unsupported_type') return 'unsupported_type';
-    if (error.code === 'limit_reached') return 'document_limit_reached';
+    if (error.code === 'limit_reached') {
+      return (error.details as { metric?: unknown } | undefined)?.metric === 'storage'
+        ? 'storage_limit_reached'
+        : 'document_limit_reached';
+    }
   }
   return 'internal';
 }
@@ -284,25 +289,70 @@ function resolveInitialSourceType(meta?: DocumentIngestMeta): {
   return { sourceType: 'user', adminVerified: false };
 }
 
-async function assertUserUnderDocumentLimit(
+export async function assertUserUnderDocumentLimit(
   db: Db,
   userId: string,
 ): Promise<void> {
-  const [countRow] = await db
-    .select({ count: sql<number>`count(*)::int` })
-    .from(documents)
-    .where(eq(documents.ownerId, userId));
-
-  const count = countRow?.count ?? 0;
-  if (count >= MAX_DOCUMENTS_FREE_PLAN) {
-    throw new AppError('limit_reached', 429, {
-      detail: 'document_limit_reached',
-      maxDocuments: MAX_DOCUMENTS_FREE_PLAN,
-    });
-  }
+  await checkDocumentRoom(db, userId);
 }
 
-async function findActiveIngestJobId(
+export async function refreshDocumentSourceTypes(
+  dbOverride?: Db,
+): Promise<number> {
+  const db = dbOverride ?? (await getDb());
+  const domains = await db
+    .select({
+      domain: manufacturerDomains.domain,
+      manufacturer: manufacturerDomains.manufacturer,
+    })
+    .from(manufacturerDomains);
+  const rows = await db
+    .select({
+      id: documents.id,
+      sourceUrl: documents.sourceUrl,
+      sourceType: documents.sourceType,
+      publisher: documents.publisher,
+      verifiedBy: documents.verifiedBy,
+    })
+    .from(documents)
+    .where(sql`${documents.sourceUrl} is not null`);
+  let changed = 0;
+  for (const row of rows) {
+    if (
+      row.verifiedBy !== null &&
+      (row.sourceType === 'standard' || row.sourceType === 'professional')
+    ) {
+      continue;
+    }
+    if (!row.sourceUrl) continue;
+    let host = '';
+    try {
+      host = new URL(row.sourceUrl).hostname;
+    } catch {
+      continue;
+    }
+    const matched = matchManufacturerDomain(host, domains);
+    const nextType: DocumentSourceType = matched ? 'manufacturer' : 'user';
+    const nextPublisher = matched ? matched.manufacturer : row.publisher;
+    if (
+      nextType !== row.sourceType ||
+      (matched !== null && nextPublisher !== row.publisher)
+    ) {
+      await db
+        .update(documents)
+        .set({
+          sourceType: nextType,
+          publisher: nextPublisher,
+          updatedAt: new Date(),
+        })
+        .where(eq(documents.id, row.id));
+      changed += 1;
+    }
+  }
+  return changed;
+}
+
+export async function findActiveIngestJobId(
   db: Db,
   userId: string,
   documentId: string,
@@ -541,49 +591,54 @@ export async function ingestUpload(
     };
   }
 
-  await assertUserUnderDocumentLimit(db, userId);
-
   const { sourceType, adminVerified } = resolveInitialSourceType(meta);
   const documentId = crypto.randomUUID();
   const now = new Date();
 
-  const [inserted] = await db
-    .insert(documents)
-    .values({
-      id: documentId,
-      ownerId: userId,
-      title: sanitizeDocumentTitle(
-        meta.title,
-        deriveTitleFromFileName(uploadRow.originalName),
-      ),
-      publisher: meta.publisher?.trim()
-        ? meta.publisher.trim().slice(0, MAX_DOCUMENT_PUBLISHER_CHARS)
-        : null,
-      sourceType,
-      sourceUrl: null,
-      uploadId: uploadRow.id,
-      storageKey: null,
-      mime: uploadRow.mime,
-      contentSha256: uploadRow.sha256,
-      suggestedMeta: null,
-      unreadablePages: [],
-      models: normalizeModelList(meta.models),
-      language: meta.language?.trim() || null,
-      pages: uploadRow.pages ?? 0,
-      status: 'pending',
-      errorCode: null,
-      verifiedBy: adminVerified ? userId : null,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .returning();
+  const inserted = await db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    await assertWithinTotal(txDb, userId, 'documents', 1);
+    const [row] = await txDb
+      .insert(documents)
+      .values({
+        id: documentId,
+        ownerId: userId,
+        title: sanitizeDocumentTitle(
+          meta.title,
+          deriveTitleFromFileName(uploadRow.originalName),
+        ),
+        publisher: meta.publisher?.trim()
+          ? meta.publisher.trim().slice(0, MAX_DOCUMENT_PUBLISHER_CHARS)
+          : null,
+        sourceType,
+        sourceUrl: null,
+        uploadId: uploadRow.id,
+        storageKey: null,
+        mime: uploadRow.mime,
+        contentSha256: uploadRow.sha256,
+        suggestedMeta: null,
+        unreadablePages: [],
+        models: normalizeModelList(meta.models),
+        language: meta.language?.trim() || null,
+        pages: uploadRow.pages ?? 0,
+        status: 'pending',
+        errorCode: null,
+        verifiedBy: adminVerified ? userId : null,
+        createdAt: now,
+        updatedAt: now,
+      })
+      .returning();
+    if (!row) {
+      throw new AppError('internal', 500);
+    }
+    if (projectId) {
+      await linkDocumentRow(txDb, projectId, row.id);
+    }
+    return row;
+  });
 
   if (!inserted) {
     throw new AppError('internal', 500);
-  }
-
-  if (projectId) {
-    await linkDocumentRow(db, projectId, inserted.id);
   }
 
   const jobId = await enqueueIngestJob(userId, inserted.id, projectId, db);
@@ -676,46 +731,51 @@ export async function ingestFromUrl(
     };
   }
 
-  await assertUserUnderDocumentLimit(db, userId);
-
   const { sourceType, adminVerified } = resolveInitialSourceType(meta);
   const documentId = crypto.randomUUID();
   const now = new Date();
 
-  const [inserted] = await db
-    .insert(documents)
-    .values({
-      id: documentId,
-      ownerId: userId,
-      title: sanitizeDocumentTitle(meta.title, deriveTitleFromUrl(parsedUrl)),
-      publisher: meta.publisher?.trim()
-        ? meta.publisher.trim().slice(0, MAX_DOCUMENT_PUBLISHER_CHARS)
-        : null,
-      sourceType,
-      sourceUrl: normalizedUrl,
-      uploadId: null,
-      storageKey: null,
-      mime: null,
-      contentSha256: null,
-      suggestedMeta: null,
-      unreadablePages: [],
-      models: normalizeModelList(meta.models),
-      language: meta.language?.trim() || null,
-      pages: 0,
-      status: 'pending',
-      errorCode: null,
-      verifiedBy: adminVerified ? userId : null,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .returning();
+  const inserted = await db.transaction(async (tx) => {
+    const txDb = tx as unknown as Db;
+    await assertWithinTotal(txDb, userId, 'documents', 1);
+    const [row] = await txDb
+      .insert(documents)
+      .values({
+        id: documentId,
+        ownerId: userId,
+        title: sanitizeDocumentTitle(meta.title, deriveTitleFromUrl(parsedUrl)),
+        publisher: meta.publisher?.trim()
+          ? meta.publisher.trim().slice(0, MAX_DOCUMENT_PUBLISHER_CHARS)
+          : null,
+        sourceType,
+        sourceUrl: normalizedUrl,
+        uploadId: null,
+        storageKey: null,
+        mime: null,
+        contentSha256: null,
+        suggestedMeta: null,
+        unreadablePages: [],
+        models: normalizeModelList(meta.models),
+        language: meta.language?.trim() || null,
+        pages: 0,
+        status: 'pending',
+        errorCode: null,
+        verifiedBy: adminVerified ? userId : null,
+        createdAt: now,
+        updatedAt: now,
+      })
+      .returning();
+    if (!row) {
+      throw new AppError('internal', 500);
+    }
+    if (projectId) {
+      await linkDocumentRow(txDb, projectId, row.id);
+    }
+    return row;
+  });
 
   if (!inserted) {
     throw new AppError('internal', 500);
-  }
-
-  if (projectId) {
-    await linkDocumentRow(db, projectId, inserted.id);
   }
 
   const jobId = await enqueueIngestJob(userId, inserted.id, projectId, db);
@@ -901,18 +961,35 @@ export async function processDocumentIngest(
       await storage.put(key, rawBuffer, resolvedMime);
       writtenStorageKey = key;
       resolvedStorageKey = key;
-
-      await db
-        .update(documents)
-        .set({
-          storageKey: resolvedStorageKey,
-          mime: resolvedMime,
-          contentSha256: resolvedSha256,
-          sourceType: resolvedSourceType,
-          publisher: resolvedPublisher,
-          updatedAt: new Date(),
-        })
-        .where(eq(documents.id, doc.id));
+      try {
+        await db.transaction(async (tx) => {
+          const txDb = tx as unknown as Db;
+          await assertWithinTotal(txDb, userId, 'storage', rawBuffer.byteLength, {
+            storage,
+            exceptDocumentId: doc.id,
+          });
+          await txDb
+            .update(documents)
+            .set({
+              storageKey: resolvedStorageKey,
+              mime: resolvedMime,
+              contentSha256: resolvedSha256,
+              sourceType: resolvedSourceType,
+              publisher: resolvedPublisher,
+              updatedAt: new Date(),
+            })
+            .where(eq(documents.id, doc.id));
+        });
+      } catch (error) {
+        await storage.delete(key).catch((deleteError) => {
+          logEvent('warn', 'document.storage_cleanup_failed', {
+            documentId: doc.id,
+            reason: deleteError instanceof Error ? deleteError.name : 'unknown',
+          });
+        });
+        writtenStorageKey = null;
+        throw error;
+      }
     } else {
       throw new AppError('bad_request', 400, { detail: 'empty_document' });
     }
@@ -1631,7 +1708,7 @@ export function getLocalizedDocumentErrorMessage(
         String(
           typeof record.maxDocuments === 'number'
             ? record.maxDocuments
-            : MAX_DOCUMENTS_FREE_PLAN,
+            : getPlanLimits('free').documents_total,
         ),
       );
     default:

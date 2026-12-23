@@ -1,16 +1,17 @@
 // Shared by server runtime and CLI scripts under scripts/, so this file intentionally omits 'server-only'.
 import fs from 'node:fs';
-import { sql } from 'drizzle-orm';
+import { eq, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Db } from './client';
 import { loadAcademyContent } from '../modules/academy/loader';
 import { resolveProductPath } from './migrate';
 import {
+  auditLog,
   categories,
   manufacturerDomains,
   plans,
-  type LocalizedText,
 } from './schema';
+import { loadPlanTexts, loadPlansConfig } from '../modules/plans/limits';
 
 const localizedTextSchema = z.object({
   en: z.string().min(1),
@@ -35,32 +36,6 @@ const manufacturerDomainSeedSchema = z.array(
   }),
 );
 
-const DEFAULT_PLANS: readonly {
-  id: string;
-  name: LocalizedText;
-  limits: Record<string, unknown>;
-  sort: number;
-}[] = [
-  {
-    id: 'free',
-    name: { en: 'Free', ar: 'مجاني' },
-    limits: {},
-    sort: 1,
-  },
-  {
-    id: 'premium',
-    name: { en: 'Premium', ar: 'مميز' },
-    limits: {},
-    sort: 2,
-  },
-  {
-    id: 'business',
-    name: { en: 'Business', ar: 'أعمال' },
-    limits: {},
-    sort: 3,
-  },
-];
-
 function readJsonFile(filePath: string): unknown {
   const raw = fs.readFileSync(filePath, 'utf8');
   return JSON.parse(raw) as unknown;
@@ -80,6 +55,18 @@ export async function seedDatabase(db: Db): Promise<void> {
     readJsonFile(domainsPath),
   );
 
+  const plansConfig = loadPlansConfig();
+  const planTextsEn = loadPlanTexts('en');
+  const planTextsAr = loadPlanTexts('ar');
+  const seedPlans = plansConfig.plans.map((plan) => ({
+    id: plan.id,
+    name: {
+      en: planTextsEn.plans[plan.id].name,
+      ar: planTextsAr.plans[plan.id].name,
+    },
+    limits: plan.limits,
+    sort: plan.sort,
+  }));
   const topCategories = parsedCategories.filter((c) => c.parentSlug === null);
   const childCategories = parsedCategories.filter((c) => c.parentSlug !== null);
   const now = new Date();
@@ -88,7 +75,7 @@ export async function seedDatabase(db: Db): Promise<void> {
     await tx
       .insert(plans)
       .values(
-        DEFAULT_PLANS.map((plan) => ({
+        seedPlans.map((plan) => ({
           id: plan.id,
           name: plan.name,
           limits: plan.limits,
@@ -100,6 +87,7 @@ export async function seedDatabase(db: Db): Promise<void> {
         target: plans.id,
         set: {
           name: sql`excluded.name`,
+          limits: sql`excluded.limits`,
           sort: sql`excluded.sort`,
           updatedAt: now,
         },
@@ -161,11 +149,24 @@ export async function seedDatabase(db: Db): Promise<void> {
         });
     }
 
-    if (parsedDomains.length > 0) {
+    // An administrator's decision is stronger than the seed list: a website they
+    // removed stays removed, and one they added keeps their manufacturer name.
+    const removed = new Set(
+      (
+        await tx
+          .select({ target: auditLog.target })
+          .from(auditLog)
+          .where(eq(auditLog.action, 'admin.domain_removed'))
+      ).map((row) => row.target),
+    );
+    const seedDomains = parsedDomains.filter(
+      (entry) => !removed.has(`domain:${entry.domain.trim().toLowerCase()}`),
+    );
+    if (seedDomains.length > 0) {
       await tx
         .insert(manufacturerDomains)
         .values(
-          parsedDomains.map((entry) => ({
+          seedDomains.map((entry) => ({
             domain: entry.domain.trim().toLowerCase(),
             manufacturer: entry.manufacturer.trim(),
           })),
@@ -175,6 +176,7 @@ export async function seedDatabase(db: Db): Promise<void> {
           set: {
             manufacturer: sql`excluded.manufacturer`,
           },
+          setWhere: isNull(manufacturerDomains.addedBy),
         });
     }
   });

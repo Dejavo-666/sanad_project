@@ -13,6 +13,11 @@ import {
 import type { LocaleCode } from '@/db/schema';
 import { useJob } from '@/lib/use-job';
 import type { DocumentView } from '@/modules/documents/types';
+import {
+  LimitNotice,
+  readLimitError,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
 import ManualSearchResult from './ManualSearchResult';
 import type {
   ManualSearchOwnDocument,
@@ -56,6 +61,7 @@ export function ManualSearchPanel({
   const [starting, setStarting] = useState(false);
   const [jobId, setJobId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
   const handledJobRef = useRef<string | null>(null);
   const job = useJob<{ searchId?: string }>(jobId);
 
@@ -133,6 +139,7 @@ export function ManualSearchPanel({
     }
     setStarting(true);
     setError(null);
+    setLimitError(null);
     setCachedNotice(false);
     try {
       const response = await fetch(
@@ -147,6 +154,12 @@ export function ManualSearchPanel({
         },
       );
       if (!response.ok) {
+        const limit = await readLimitError(response);
+        if (limit) {
+          setLimitError(limit);
+          setStarting(false);
+          return;
+        }
         let message = t('errors.generic');
         try {
           const payload = (await response.json()) as {
@@ -311,6 +324,10 @@ export function ManualSearchPanel({
           </p>
         ) : null}
       </div>
+
+      {limitError ? (
+        <LimitNotice {...limitError} />
+      ) : null}
 
       {error ? (
         <Notice tone="danger" live>

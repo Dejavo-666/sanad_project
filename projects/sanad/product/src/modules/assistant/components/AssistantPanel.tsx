@@ -15,6 +15,11 @@ import {
 } from '@/modules/expert/components/Composer';
 import { flattenTokens } from '@/modules/guides/tokens';
 import {
+  LimitNotice,
+  readLimitError,
+  type LimitErrorInfo,
+} from '@/modules/plans/components/LimitNotice';
+import {
   ASSISTANT_QUICK_QUESTIONS,
   MAX_ASSISTANT_MESSAGE_CHARS,
   MAX_ASSISTANT_MESSAGE_FILES,
@@ -113,6 +118,7 @@ export function AssistantPanel({
   const [sheetOpen, setSheetOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [limitError, setLimitError] = useState<LimitErrorInfo | null>(null);
   const [guideNotice, setGuideNotice] = useState<string | null>(null);
   const [activeJobId, setActiveJobId] = useState<string | null>(
     initialConversation.activeJob?.id ?? null,
@@ -220,6 +226,7 @@ export function AssistantPanel({
 
       setSending(true);
       setError(null);
+      setLimitError(null);
       setGuideNotice(null);
       try {
         const response = await fetch(
@@ -239,6 +246,12 @@ export function AssistantPanel({
             }),
           },
         );
+        const limit = response.ok ? null : await readLimitError(response);
+        if (limit) {
+          setLimitError(limit);
+          setSending(false);
+          return false;
+        }
         const data = await readJson(response);
         if (!response.ok) {
           setError(readErrorMessage(data, t('sendError')));
@@ -560,6 +573,10 @@ export function AssistantPanel({
             detail={t('waiting.title')}
           />
         </div>
+      ) : null}
+
+      {limitError ? (
+        <LimitNotice {...limitError} showTextKept />
       ) : null}
 
       {error ? (

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "plans": {
+    "free": {
+      "name": "Free",
+      "description": "Everything you need for learning, with enough room for everyday repairs and saved manuals.",
+      "forWhom": "Anyone learning a trade or handling occasional repairs at home"
+    },
+    "premium": {
+      "name": "Premium",
+      "description": "Higher monthly and daily amounts for guides, expert messages, manual searches, AI pictures and saved documents.",
+      "forWhom": "People who repair, maintain and build regularly"
+    },
+    "business": {
+      "name": "Business",
+      "description": "Our highest per-person amounts, plus a group where team members each receive the plan's full amounts and can share learning progress with their consent.",
+      "forWhom": "A workshop, service shop or maintenance team"
+    },
+    "farm": {
+      "name": "Farm",
+      "description": "Generous per-person amounts for field repairs and planning, plus a small group for the people working on the farm.",
+      "forWhom": "A farm and the people who work on it"
+    },
+    "school": {
+      "name": "Training centre",
+      "description": "Built for larger groups of adult learners. Each member gets their own amounts, and the group's owner sees finished courses and approved practical tasks with each learner's consent.",
+      "forWhom": "A training centre or vocational college with adult learners"
+    }
+  }
+}

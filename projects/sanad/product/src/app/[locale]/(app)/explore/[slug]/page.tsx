@@ -10,8 +10,10 @@ import {
 } from '@/components/ui';
 import type { LocaleCode } from '@/db/schema';
 import { routing } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { CourseCard } from '@/modules/academy/components/CourseCard';
 import { listCourses } from '@/modules/academy/service';
+import { listPublishedPiecesForCategory, publishedPieceHref } from '@/modules/studio/reader';
 import { getCategoryDetail } from '@/modules/categories/service';
 import { ExamplesPanel } from '@/modules/examples/components/ExamplesPanel';
 import {
@@ -43,11 +45,13 @@ export default async function ExploreCategoryPage({
   const user = await requirePageUser({ locale: pageLocale });
   const t = await getTranslations('explore');
   const tProjects = await getTranslations('projects');
+  const tStudio = await getTranslations('studio');
 
-  const [detail, projectsResult, courses] = await Promise.all([
+  const [detail, projectsResult, courses, guidePieces] = await Promise.all([
     getCategoryDetail(slug),
     listProjects(user.id, { category: slug }),
     listCourses(slug, user.id),
+    listPublishedPiecesForCategory(slug, 6),
   ]);
 
   if (!detail) {
@@ -130,6 +134,36 @@ export default async function ExploreCategoryPage({
           />
         )}
       </Section>
+
+      {guidePieces.length > 0 ? (
+        <Section
+          id="explore-guides"
+          title={tStudio('library.sectionTitle')}
+          action={
+            <LinkButton href={`/library?field=${slug}`} variant="secondary">
+              <span>{tStudio('library.showAll')}</span>
+            </LinkButton>
+          }
+        >
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2" data-testid="explore-guide-pieces">
+            {guidePieces.map((piece) => (
+              <li key={piece.id} className="min-w-0">
+                <Link
+                  href={publishedPieceHref(piece)}
+                  className="block rounded-card border border-line bg-card p-4 transition-colors hover:border-primary/60"
+                >
+                  <span className="block text-base font-semibold text-ink">
+                    {piece.title[pageLocale]}
+                  </span>
+                  <span className="mt-1 block text-sm text-muted">
+                    {tStudio(`kinds.${piece.kind}`)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
 
       {courses.length > 0 ? (
         <Section
