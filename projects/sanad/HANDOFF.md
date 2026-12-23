@@ -43,6 +43,8 @@ Last updated: 2026-12-22 12:55 UTC by "Automate Sanad merges and task starts".
 - **Watching is a script's job:** `stall-watch.yml` runs hourly, restarts a quiet pull request opener and posts on the
   queue when a build hangs or is lost. A finished agent branch with no pull request after 15 quiet minutes: Actions >
   Agent PR opener > Run workflow.
+  While a task is under way it looks every 30 minutes and sends a "Review due" or "Fix due" again when nobody reacted: run
+  `wf.sh orchestrator sanad beat` first when one arrives.
 - **Merging:** approved work merges by itself after the full checks passed on it combined with main (about 40 minutes).
   STATUS.md shows it with its time; the queue hears of it only when it stops. Lesson reviews end with `wf.sh
   approve-lessons`. Details: docs/WORKFLOW-RULES.md, "Merging and starting by script". 27 still gets its approval post.

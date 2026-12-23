@@ -220,7 +220,7 @@ cmd_merge-finish() {
       [ "$STATUS" = review ] && [ "$(gate_get WORK)" = "$work" ] || die "The task moved on meanwhile."
       lock; gate_set failed "$work"; [ ! -f "$pre" ] || cp "$pre" "$TDIR/round-$ROUND/MERGE-CHECK.md"
       commit_records "[$P/$T] round $ROUND: approved, not merged: the full checks did not pass"; unlock
-      ring "Fix due: $P/$T round $ROUND is approved but NOT merged: $what ($url; $TDIR/round-$ROUND/MERGE-CHECK.md). If the code is wrong: one commit with the fix on top of $work, pushed to cloud/$P/$T/r$ROUND/fix; it then gets a lean re-review. If only GitHub hiccuped: Actions > Merge approved work > Run workflow, with $T under \"again\"."
+      ring "Fix due: $P/$T round $ROUND is approved but NOT merged: $what ($url; $TDIR/round-$ROUND/MERGE-CHECK.md). If the code is wrong: one commit with the fix on top of $work, pushed to cloud/$P/$T/r$ROUND/fix; it then gets a lean re-review. If only GitHub hiccuped: Actions > Merge approved work > Run workflow, with $T under \"again\". $(beat_first)"
     fi
     return 0
   fi

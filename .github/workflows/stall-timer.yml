@@ -1,0 +1,31 @@
+# Waits 30 minutes and starts the stall watch again (the owner's request of 23 December 2026). GitHub skips most runs of a
+# schedule (3 hourly ones came in the 12 hours up to 00:39 UTC on 23 December), so the stall watch starts this timer itself while a task is under
+# way, and stops doing so when nothing is. No model, no Claude; GitHub's machines are free for a public repository.
+name: Stall timer
+
+on:
+  workflow_dispatch:
+
+# One waits at a time; a newer waiting one stands for older ones.
+concurrency:
+  group: stall-timer
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 1800
+          for i in 1 2 3; do
+            gh workflow run stall-watch.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0
+            sleep $((i * 20))
+          done
+          echo "Stall watch not started."; exit 1
