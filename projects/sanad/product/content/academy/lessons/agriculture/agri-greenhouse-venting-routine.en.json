@@ -1,0 +1,218 @@
+{
+  "minutes": 14,
+  "recap": "From the daily greenhouse hygiene and entry lesson, you know how closing double doors, checking insect screens, removing fallen debris, and reading the thermometer each morning keep pests and heat problems visible early. Venting and shading routines turn those morning observations into calm daily climate care.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A closed plastic greenhouse traps warmth fast when morning sun hits the roof—and holds heavy dampness overnight as leaves breathe out water. Opening and closing roll-up curtains, roof vents, and shade screens on a sensible daily rhythm flushes stagnant humid air, limits midday heat spikes, and keeps sudden wind gusts from ripping half-open plastic sheets.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading morning humidity, midday heat, and night chill",
+      "body": "Greenhouse air changes dramatically over a single sunny day. Overnight, sealed air cools and hits saturation, leaving wet dew coating plastic walls and crop leaves. Opening side or ridge vents early in calm morning sun lets trapped moist air escape before leaf surfaces sit warm and wet for hours—one of the strongest natural protections against grey mould and powdery or downy mildew.\n\nAs the sun climbs toward midday, rising indoor warmth calls for wider vent openings and, in hot bright seasons, pulling shade nets across the crop to prevent blossom drop and scorched leaves. Later in the afternoon—while mild warmth still lingers inside before sunset—close curtains smoothly so clean dry warmth carries tender crops gently through cool nights without trapping late evening fog. Watch a shaded indoor thermometer placed at crop canopy height rather than guessing from outside air."
+    },
+    {
+      "type": "diagram",
+      "heading": "Daily ventilation and shading rhythm inside a plastic house",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "morn",
+            "label": "Morning: purge humid air"
+          },
+          {
+            "id": "noon",
+            "label": "Midday: open vents and shade"
+          },
+          {
+            "id": "gust",
+            "label": "Wind alert: lower curtains"
+          },
+          {
+            "id": "dusk",
+            "label": "Late afternoon: hold warmth"
+          },
+          {
+            "id": "night",
+            "label": "Night: close tight safely"
+          }
+        ],
+        "notes": {
+          "morn": "Open gradually once dawn chill lifts slightly.",
+          "noon": "Check canopy thermometer; deploy shade in harsh sun.",
+          "gust": "Close windward side first before gusts lift film.",
+          "dusk": "Seal gently before sunset while dry air remains.",
+          "night": "Verify latches and double doors are secured."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Manual hand-crank roll-up curtain along a greenhouse sidewall",
+      "picture": {
+        "brief": "Medium outdoor photo of an adult hand turning a sturdy metal hand-crank gearbox attached to a rolled-up clear sidewall curtain along a plastic greenhouse, fine white insect screen visible cleanly across the open lower vent space.",
+        "alt": "Adult hand cranking up a greenhouse sidewall curtain revealing insect screen."
+      },
+      "caption": "Cranking curtains smoothly on a manual gearbox keeps both film edges level and protects intact insect netting behind them."
+    },
+    {
+      "type": "text",
+      "heading": "Securing roll-up curtains cleanly before sudden gusts",
+      "body": "Wind is the biggest enemy of an unattended open greenhouse. A strong gust hitting an open windward curtain balloons up beneath the roof film like a sail, snapping locking bars, twisting crank handles, or lifting hoops out of weak soil. Always check local breeze direction before leaving the farm: whenever gusts rise, close the windward curtain (the side facing incoming wind) completely and crack only the sheltered leeward side slightly if heat stays high.\n\nEnsure hold-down straps, anti-billow ropes, or guide poles sit straight along the outside of every roll-up curtain so the rolling bar cannot swing outward against the netting. Check crank handle locks firmly before walking away, and never stand beside a whipping unsecured bar during a sudden storm—step clear of loose metal bars and wait until calm returns to inspect damage."
+    },
+    {
+      "type": "order",
+      "heading": "Completing a safe morning-to-evening venting routine",
+      "items": [
+        "Start your morning walk by reading the shaded canopy thermometer, glancing at leaf dew, and checking weather forecasts for midday heat or wind gusts.",
+        "Open vents smoothly—crack leeward side first in breezy mornings—to clear stagnant overnight humidity before bright sun warms wet leaves.",
+        "Adjust vents wider and spread shade netting as midday glare builds, checking that plants do not sit in harsh unshaded scorch or stale hot pockets.",
+        "Watch sky and breeze shifts closely; close the windward curtain early whenever gusts strengthen so wind cannot inflate the greenhouse.",
+        "Close curtains and latch double doors smoothly before evening chill arrives, noting highs, lows, and any sticking crank or ripped rope in the farm log."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close interior photo of a simple blank-faced dial pointer hanging on a wooden post beside green tomato foliage under small white shade slats, adult finger pointing beside the shaded mount, dry neat aisle.",
+            "alt": "Checking a shaded indoor monitoring mount placed at crop canopy height."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium exterior view along a plastic greenhouse sidewall showing snug vertical white hold-down straps pressing evenly across a fully lowered clear plastic curtain secured at ground level on a breezy afternoon.",
+            "alt": "Hold-down straps securing a lowered greenhouse sidewall curtain against wind."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never leave loose flapping curtains or unlocked manual crank handles unbraced in windy weather—a swinging steel bar can strike workers violently, and billowing film tears structures apart. Keep powered exhaust fans, automatic vent motors, and damp greenhouse wiring checked and serviced strictly by a licensed electrician."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Opening vents early to release damp overnight air and checking canopy height rather than outside air.",
+        "Closing the windward curtain first during gusts and keeping vertical anti-billow straps snug.",
+        "Sealing vents gently before dusk to hold clean dry warmth through cool nights."
+      ],
+      "bad": [
+        "Keeping a humid house sealed tight all morning until bright sun heats wet leaves into fungal haze.",
+        "Leaving both sidewalls cranked wide open unattended when afternoon windstorms are forecast.",
+        "Reading a thermometer hung in direct glare against the plastic wall instead of shaded canopy height."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Windward side",
+          "original": "Windward / Exposed side",
+          "meaning": "The wall of the greenhouse facing directly into incoming wind, closed first when gusts build."
+        },
+        {
+          "term": "Leeward side",
+          "original": "Leeward / Sheltered side",
+          "meaning": "The sheltered opposite wall away from incoming wind, useful for safer gentle venting during breezes."
+        },
+        {
+          "term": "Roll-up curtain",
+          "original": "Sidewall roll-up curtain",
+          "meaning": "A clear film flap wound around a metal pipe by a crank to open or close side ventilation above insect mesh."
+        },
+        {
+          "term": "Anti-billow strap",
+          "original": "Anti-billow / Hold-down strap",
+          "meaning": "A snug outer rope or webbing strap running vertically across a curtain to keep wind from lifting it outward."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Morning venting clears damp overnight air so leaves dry quickly and fungal pressure stays lower.",
+    "Midday shade and wider vents protect blossoms and leaves from trapped peak sun heat.",
+    "Close the windward curtain first during strong breezes and keep hold-down straps snug over every roll-up panel.",
+    "Seal curtains before cool dusk and log sticking cranks, frayed ropes, or sharp thermometer swings daily."
+  ],
+  "exercise": {
+    "title": "Build a one-day greenhouse venting and wind checklist",
+    "steps": [
+      "Observe a real tunnel or greenhouse—or plan an imagined tomato bay—checking the weather forecast for calm sun, clouds, or afternoon gusts.",
+      "Write a four-row daily table (morning, midday, windy gust, late afternoon) noting which wall faces prevailing wind, when you open the leeward side, when you add shade, and when you seal up.",
+      "Check where a shaded canopy-height thermometer hangs (never in direct glare on the outer wall) and verify the crank lock and hold-down straps from ground level.",
+      "Note what action stops immediately if a sudden gust catches a curtain open or an electric fan sounds faulty."
+    ],
+    "doneWhen": "You have a complete daily venting schedule naming windward versus leeward rules, shade timing, and thermometer placement.",
+    "safety": [
+      "Keep hands and loose clothing clear of rotating hand-crank handles and pinch points along locking rails.",
+      "Never fight a violently whipping steel roll bar in high gusts—secure doors from shelter and wait for calm air.",
+      "Leave powered vent motors, timers, and greenhouse fans strictly to a qualified electrician—keep switches dry."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should greenhouse vents usually crack open early on a calm sunny morning even before indoor air feels hot?",
+      "options": [
+        "To chill the soil rapidly before midday watering runs",
+        "To clear damp night air before leaves breed fungi",
+        "To pull outside heat in faster on overcast mornings",
+        "To test automatic electric fans while power is low"
+      ],
+      "answer": 1,
+      "explanation": "Releasing damp night air early prevents condensation from sitting warm on crop foliage, cutting fungal disease pressure dramatically."
+    },
+    {
+      "id": "q2",
+      "question": "Sudden strong afternoon gusts begin striking the western wall of a greenhouse with roll-up curtains open. Which side closes first?",
+      "options": [
+        "Open both walls wide so wind blows straight through",
+        "Close the sheltered east wall and leave west open",
+        "Roll both walls halfway down and loosen all straps",
+        "Close windward west first and crack sheltered east"
+      ],
+      "answer": 3,
+      "explanation": "Closing the windward curtain stops wind from ballooning inside the house like a sail, while a sheltered leeward crack still vents heat."
+    },
+    {
+      "id": "q3",
+      "question": "Where should a simple indoor greenhouse thermometer hang so readings reflect real crop conditions?",
+      "options": [
+        "In light shade at canopy height away from doors",
+        "In direct sun on the clear outer plastic sidewall",
+        "Outside the windward gate behind the dry fence",
+        "Low on damp floor gravel beside a manifold valve"
+      ],
+      "answer": 0,
+      "explanation": "Direct glare and doorway drafts skew readings sharply; shaded canopy height tracks the actual air plants experience."
+    },
+    {
+      "id": "q4",
+      "question": "What job do snug vertical anti-billow straps perform along the outside of a roll-up greenhouse sidewall curtain?",
+      "options": [
+        "They hold insect netting tight over doorway corners",
+        "They guide rain runoff cleanly off curved side gutters",
+        "They keep wind from billowing the curtain outward",
+        "They lock roof vents shut during calm night warmth"
+      ],
+      "answer": 2,
+      "explanation": "Vertical straps brace the curtain and pipe bar smoothly against gusts so film does not whip outward and tear."
+    },
+    {
+      "id": "q5",
+      "question": "When is usually the best afternoon moment to close curtains smoothly ahead of a cool night?",
+      "options": [
+        "Late after midnight once cold dew covers leaves",
+        "Before sunset while mild dry warmth stays inside",
+        "Right at peak midday sun during warmest indoor glare",
+        "Just after dawn before morning fog clears away"
+      ],
+      "answer": 1,
+      "explanation": "Closing ahead of sunset traps gentle dry warmth without sealing in cold night dampness or risking afternoon overheating."
+    }
+  ]
+}

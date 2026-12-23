@@ -1,0 +1,218 @@
+{
+  "minutes": 15,
+  "recap": "From the clean water and shelter lesson, you know how dry bedding, shade, wind breaks, clean troughs, and safe wire-free fences protect small herds daily. From the health signs lesson, you know how quiet observation spots trouble early—and that diagnosis, medicines, and vaccines belong strictly to a licensed veterinarian.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Sheep and goats are prey animals that hide subtle weakness until illness grows serious, so a calm, predictable daily round is one of the best health tools on a small farm. Walking the pen slowly at feeding and water checks lets you catch limping, bloated left flanks, loose manure, or broken latches early—before a small issue turns into an emergency or an escaped flock.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Building a calm daily feeding, water, and pen routine",
+      "body": "Small ruminants thrive on steady habits and low stress. Enter the yard quietly, speak softly, and keep escape paths clear rather than cornering animals, mothers with lambs or kids, or breeding rams and bucks. Begin by looking across the whole flock from outside the rail before handing out hay or pellets: healthy animals rise promptly, hold alert eyes and ears, move smoothly together, and show steady interest in feed.\n\nRefill troughs with fresh clean water after brushing out algae, mud, and droppings—never top up dirty green water with clean water on top. Keep hay off damp urine-soaked ground inside sturdy raised racks with safe bar spacing so heads cannot jam inside, and verify feed remains dry, crisp, and free of mould. Close every gate chain and latch behind you immediately, testing latches firmly because goats in particular quickly learn to lift loose hooks."
+    },
+    {
+      "type": "diagram",
+      "heading": "Daily calm walk-through sequence for sheep and goat pens",
+      "spec": {
+        "type": "sequence",
+        "boxes": [
+          {
+            "id": "watch",
+            "label": "Observe herd calmly first"
+          },
+          {
+            "id": "water",
+            "label": "Scrub and refill water troughs"
+          },
+          {
+            "id": "feed",
+            "label": "Check dry feed and racks"
+          },
+          {
+            "id": "check",
+            "label": "Watch gait, bellies, manure"
+          },
+          {
+            "id": "fence",
+            "label": "Walk fences and lock latches"
+          }
+        ],
+        "notes": {
+          "watch": "Spotting one lagging animal is easiest before feeding bustle.",
+          "water": "Clean troughs cut refusals and digestive setbacks.",
+          "feed": "Discard damp mouldy hay; keep racks safe and raised.",
+          "check": "Log ear tag, limp, swelling, or bloating for the vet.",
+          "fence": "Spot protruding wire, loose posts, or sagging rails."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Checking a clean shaded water trough and sturdy goat latch",
+      "picture": {
+        "brief": "Medium outdoor farm photo showing a small shaded livestock pen with a clean filled metal water trough resting on dry gravel, raised wooden hay rack free of clutter, and sturdy latched steel wire fence gate along a tidy yard.",
+        "alt": "Clean shaded water trough, hay rack, and secure gate in a small ruminant pen."
+      },
+      "caption": "Fresh water in shaded troughs, dry hay off the ground, and secure latches keep daily care predictable and safe."
+    },
+    {
+      "type": "text",
+      "heading": "Spotting limping, bloating, and fence gaps—and calling a vet",
+      "body": "Three issues need immediate written attention during your daily walk. First, watch how each animal steps onto firm ground: head bobbing, holding a hoof lifted, kneeling to graze, or lagging behind the group points to limping from stones, thorns, wet-mud foot trouble, or injury. Second, glance at the left side behind the ribs: sudden tight drum-like swelling on the left flank paired with restless kicking, drooling, or rapid breathing signals bloat—a life-threatening emergency requiring urgent veterinary help immediately.\n\nThird, check perimeter fences inside and out for pushed-under gaps, snapped wire strands, sharp nails, baling twine, or toxic garden trimmings dropped nearby. Record the animal's ear tag or colour mark, the exact sign, and the time seen. Never trim deep hooves, restrain struggling breeding males alone, or give medicines, drenches, or home remedies without a licensed veterinarian's exam and written instructions."
+    },
+    {
+      "type": "order",
+      "heading": "Responding calmly when you spot an unwell or injured animal",
+      "items": [
+        "Keep calm distance and stop the flock from crowding so you do not spook an injured, panting, or weak animal.",
+        "Look closely from outside the fence at breathing speed, posture, left-flank swelling, eye clarity, and manure consistency around the tail.",
+        "Record the animal's identification tag or coat mark, time of day, weather, and any recent feed or pasture shift inside your farm notebook.",
+        "If safe and calm, ensure easy access to clean shade and fresh water while isolating visibly unwell stock away from healthy pen mates if space allows.",
+        "Call a licensed veterinarian promptly for bloat, collapse, severe limping, laboured breathing, or repeated scouring—never dose unprescribed drugs."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium outdoor farm photo showing a small calm flock of sheep resting quietly beneath an open roofed wooden shade shelter on dry straw bedding, farmer observing quietly from outside the sturdy wooden rail fence.",
+            "alt": "Observing a calm flock of sheep quietly from outside the fence."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor view of an adult farm worker wearing sturdy boots and gloves writing short notes in a small spiral pocket notebook while leaning beside a dry wooden livestock fence post.",
+            "alt": "Logging daily animal observations neatly in a farm pocket notebook."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Rams, bucks, and mothers guarding newborns can butt or crush handlers without warning—never turn your back or enter confined pens alone without a clear exit. Acute bloat, collapse, laboured breathing, and sudden herd-wide illness are urgent veterinary emergencies. Never give leftover medicines, random drenches, or painkillers without a licensed vet's prescription."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Observing the flock quietly before feeding bustle so lagging or limping animals stand out right away.",
+        "Scrubbing water troughs daily, storing dry feed securely, and checking fences and latches on every round.",
+        "Logging animal marks, signs, and feed changes cleanly and calling a licensed vet promptly for urgent signs."
+      ],
+      "bad": [
+        "Topping fresh water straight onto slimy green algae troughs instead of emptying and rinsing clean.",
+        "Letting baling twine, loose wire scraps, or wet mouldy hay stay inside animal yards.",
+        "Dosing leftover antibiotics or attempting aggressive home bloat treatments without veterinary direction."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Small ruminants",
+          "original": "Small ruminants",
+          "meaning": "Sheep and goats—grazing livestock with a multi-chambered stomach sensitive to abrupt feed shifts and wet hay."
+        },
+        {
+          "term": "Bloat",
+          "original": "Ruminal bloat",
+          "meaning": "Urgent dangerous gas buildup swelling the left flank tight like a drum and pressing painfully against the lungs."
+        },
+        {
+          "term": "Flight zone",
+          "original": "Animal flight zone",
+          "meaning": "The personal space around livestock that, when entered carelessly, triggers rushing, panic, or defensive flight."
+        },
+        {
+          "term": "Scouring",
+          "original": "Diarrhoea / Scouring",
+          "meaning": "Loose watery manure risking rapid dehydration, requiring hygiene care and timely veterinary diagnosis."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Watch sheep and goats calmly before feeding so early limping, droop, or isolation stand out clearly.",
+    "Scrub water troughs clean, keep hay dry and raised off manure, and lock latches securely against curious goats.",
+    "Tight drum-like swelling on the left flank (bloat), collapse, or rapid breathing are urgent vet emergencies.",
+    "Record animal tags and signs clearly; leave hoof work, breeding-male restraint, diagnosis, and drugs to trained pros and vets."
+  ],
+  "exercise": {
+    "title": "Draft a daily sheep and goat round sheet",
+    "steps": [
+      "Draw a simple one-page morning and evening checklist covering quiet flock observation, water trough scrubbing, dry hay inspection, left-flank and gait scanning, and fence/latch checks.",
+      "List three urgent warning signs that mean stopping routine chores immediately to phone a licensed veterinarian.",
+      "Note two fence or pen hazards you would check along the perimeter (sharp wire ends, loose nails, baling twine, or toxic prunings tossed over rails).",
+      "Record where emergency veterinary phone numbers sit posted near the barn doorway and keep your notebook beside clean spare gloves."
+    ],
+    "doneWhen": "You have a complete daily observation checklist and clear veterinary escalation list without handling, restraining, or medicating animals.",
+    "safety": [
+      "This exercise is observation and checklist planning only—never enter pens with rams, bucks, or protective mothers alone.",
+      "Wash hands and clean boots carefully after tending or walking near any livestock pen.",
+      "Never dose, inject, or restrain animals for hoof or medical work without trained handlers and a licensed veterinarian."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why is it best to watch sheep and goats quietly from outside the fence before pouring morning feed?",
+      "options": [
+        "So older animals step back before younger lambs eat",
+        "So lagging or limping animals stand out before rush",
+        "So goats settle quietly into shaded bedding corners",
+        "So herd water intake stays even across morning heat"
+      ],
+      "answer": 1,
+      "explanation": "Feeding bustle excites healthy and mild-stress animals alike; watching quietly first reveals subtle posture, gait, or appetite changes."
+    },
+    {
+      "id": "q2",
+      "question": "You spot a goat with a sudden tight, drum-like swelling behind the left ribs, drooling, and breathing fast. What must happen?",
+      "options": [
+        "Walk the goat briskly round the yard to move gas",
+        "Offer extra dry grain pellets to calm the stomach",
+        "Wait quietly until next morning and check swelling",
+        "Treat as urgent bloat and call a licensed vet now"
+      ],
+      "answer": 3,
+      "explanation": "Acute bloat presses dangerously against the lungs and can kill rapidly; urgent veterinary care is the only safe action."
+    },
+    {
+      "id": "q3",
+      "question": "Which daily trough habit protects drinking water hygiene best inside a sheep or goat pen?",
+      "options": [
+        "Scrub algae out, rinse clean, and refill fresh",
+        "Top fresh water straight over the old level daily",
+        "Add dry salt crystals into murky water each week",
+        "Fill troughs deeper so dust floats away at edges"
+      ],
+      "answer": 0,
+      "explanation": "Dirty slimy water reduces intake sharply and spreads gut germs; regular scrubbing and fresh refills keep stock hydrated."
+    },
+    {
+      "id": "q4",
+      "question": "Which perimeter habit matters especially for curious goats inside a fenced small-ruminant yard?",
+      "options": [
+        "Leaving high gate hooks loose for easy one-hand use",
+        "Tying stray baling twine onto fence rails for spares",
+        "Locking firm latches and clearing sharp wire scraps",
+        "Allowing fresh hedge clippings along outer pen rails"
+      ],
+      "answer": 2,
+      "explanation": "Goats test weak latches and explore hazards eagerly; tight latches and clean hazard-free perimeters prevent escapes and poisoning."
+    },
+    {
+      "id": "q5",
+      "question": "When a sheep starts limping repeatedly on one front leg during your morning check, what is your safe role?",
+      "options": [
+        "Offer leftover human pain tablets mixed in soft feed",
+        "Log tag and sign, then call a trained handler or vet",
+        "Restrain alone and trim deep inside the hoof sole",
+        "Leave it unchecked unless several animals limp too"
+      ],
+      "answer": 1,
+      "explanation": "Deep hoof cuts and unprescribed drugs risk severe injury or infection; documenting the animal and contacting trained help is safe and effective."
+    }
+  ]
+}

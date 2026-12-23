@@ -1,0 +1,240 @@
+{
+  "minutes": 15,
+  "recap": "From the composting fundamentals lesson, you know how dry carbon browns, moist nitrogen greens, moisture, and turning oxygen produce earthy mature humus instead of sour waste. From the livestock water and shelter lesson, you know why dry bedding, clean pens, and protected drinking water keep herds healthy.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Used straw, poultry shavings, and livestock manure hold tremendous organic value—yet handled carelessly they contaminate drinking wells, wash bacteria onto fresh salad beds, scorch tender roots, and breed swarms of flies. Siting piles safely downhill from water and food areas, then composting bedding fully before field use, turns daily stall waste into safe, stable soil amendment.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Choosing a safe site downhill from wells, streams, and wash areas",
+      "body": "Rainwater falling across an uncovered manure pile carries dissolved nutrients and gut microbes straight downhill inside runoff. Before dumping a single wheelbarrow, walk the farm slope carefully: site manure and used-bedding piles on firm, level or gently sloped well-drained ground strictly downhill and well away from drinking wells, cisterns, irrigation intakes, streams, animal drinkers, homes, and vegetable washing or packing tables.\n\nKeep the heap contained inside simple wooden, block, or wire bays resting on a compacted pad or dry soil where seasonal floods never pool—and cover the top with a breathable tarp or dry straw cap ahead of heavy winter rains so leachate does not run off sideways. Check local environmental and water-protection rules if keeping larger herds, because minimum setback distances vary by slope, soil depth, and rainfall."
+    },
+    {
+      "type": "diagram",
+      "heading": "Safe slope layout separating clean water and food crops from manure",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "high",
+            "label": "High ground: well and wash pad",
+            "kind": "source"
+          },
+          {
+            "id": "veg",
+            "label": "Mid slope: edible crop beds",
+            "kind": "part"
+          },
+          {
+            "id": "barn",
+            "label": "Sheltered livestock bedding",
+            "kind": "part"
+          },
+          {
+            "id": "pile",
+            "label": "Low downhill compost bay",
+            "kind": "outlet"
+          },
+          {
+            "id": "cured",
+            "label": "Fully cured earthy compost",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "high",
+            "to": "veg",
+            "kind": "water"
+          },
+          {
+            "from": "barn",
+            "to": "pile",
+            "kind": "mechanical"
+          },
+          {
+            "from": "pile",
+            "to": "cured",
+            "kind": "mechanical"
+          }
+        ],
+        "notes": {
+          "high": "Keep water intakes and packing tables strictly upslope.",
+          "veg": "Never spread raw manure or runoff near ready food crops.",
+          "pile": "Contain and cover before heavy rain to limit leachate.",
+          "cured": "Wait for full curing before returning safely to beds."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Covered downhill bay composting dry livestock bedding neatly",
+      "picture": {
+        "brief": "Medium outdoor farm photo of a tidy concrete-block three-bay manure composting pad sited low at the far edge of a gravel farmyard well away from white water tanks visible up the slope, dry golden straw bedding visible inside one bay.",
+        "alt": "Contained masonry compost bays positioned safely downhill from farm water tanks."
+      },
+      "caption": "Keeping bedding contained in shaded bays downhill from wells and packing zones stops dirty runoff during heavy rain."
+    },
+    {
+      "type": "text",
+      "heading": "Why raw manure must compost fully before reaching food crops",
+      "body": "Spreading fresh raw manure straight from a barn or poultry coop onto edible vegetables creates two serious hazards. First, fresh livestock and poultry droppings can carry harmful food-borne pathogens (such as E. coli or Salmonella) that cling to leafy greens, herbs, and low fruit eaten raw. Second, fresh manure—especially strong poultry litter—carries concentrated reactive nitrogen salts that burn young roots sharply and push sour odours and flies across the garden.\n\nComplete aerobic composting transforms raw bedding safely: balance wet manure with plenty of dry carbon browns (straw or dry wood shavings), keep moisture like a wrung-out sponge, cap fresh additions under dry straw, and turn outer edges cleanly into the active core so the entire pile heats, cools, and cures thoroughly. Never rush raw material onto food crops—follow your local food-safety waiting windows and agricultural extension guidelines, and dedicate separate boots, shovels, and wheelbarrows away from fresh harvest crates."
+    },
+    {
+      "type": "order",
+      "heading": "Managing used animal bedding safely from barn to mature humus",
+      "items": [
+        "Wear sturdy gloves, closed boots, and a simple dust mask when clearing dry dusty poultry litter or aged stall bedding.",
+        "Haul bedding in a dedicated wheelbarrow straight to the contained downhill compost bay—never parking dirty tools beside vegetable wash tables.",
+        "Blend nitrogen-rich manure with generous dry carbon straw or leaves, misting lightly only if bone dry, and cap the heap cleanly with dry straw.",
+        "Turn the pile steadily so outer cooler material rotates into the warming core until all raw manure scent vanishes and texture turns dark and crumbly.",
+        "Let finished compost cool and cure thoroughly before use on crops—keeping clean harvest baskets and drinking-water hoses strictly separate throughout."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Medium interior farm photo of an adult wearing sturdy work boots, clean rubber-palmed gloves, and a simple white dust mask shovelling dry used straw bedding carefully into a tidy metal wheelbarrow inside a lit barn.",
+            "alt": "Worker wearing gloves and a dust mask loading used straw bedding safely."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close outdoor view of gloved hands resting beside a scoop of dark dry crumbly cured bedding compost in a dedicated shaded bay, clean garden fork planted upright behind.",
+            "alt": "Dark crumbly fully cured bedding compost ready after thorough resting."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Raw poultry and livestock manure can carry dangerous bacteria and release irritating ammonia and dusty spores—always wear gloves and a dust mask in dry dusty coops, wash hands thoroughly afterwards, and never handle fresh harvest produce right after mucking out pens. Never site heaps uphill of wells or beside open food-crop irrigation ditches, and keep veterinary-treated manure separate per vet guidance."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Siting manure bays downhill from wells, streams, and food packing tables, covered ahead of heavy rain.",
+        "Blending bedding with generous dry browns, turning cleanly, and waiting for full curing before food-crop use.",
+        "Using dedicated manure shovels and wheelbarrows kept separate from fresh vegetable harvest crates."
+      ],
+      "bad": [
+        "Stacking raw poultry manure on a high slope right beside an uncovered farm well or wash tap.",
+        "Spreading hot fresh uncomposted manure straight over lettuce, herb, or radish beds before eating.",
+        "Using the same unwashed bucket and gloves for barn mucking and picking ready ripe tomatoes."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Leachate",
+          "original": "Manure leachate / Runoff",
+          "meaning": "Dark polluted liquid draining out of wet manure piles during rain that can contaminate wells and streams."
+        },
+        {
+          "term": "Setback distance",
+          "original": "Buffer / Setback distance",
+          "meaning": "The safe downhill separation required between livestock waste piles and wells, waterways, or wash areas."
+        },
+        {
+          "term": "Curing phase",
+          "original": "Compost curing",
+          "meaning": "The quiet cooling finish after active heating that stabilises nitrogen and turns manure into gentle soil humus."
+        },
+        {
+          "term": "Cross-contamination",
+          "original": "Cross-contamination",
+          "meaning": "Carrying harmful manure bacteria onto fresh vegetables via shared tools, dirty boots, hoses, or runoff."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Always place manure and used-bedding piles downhill and well clear of wells, streams, homes, and vegetable wash pads.",
+    "Cover heaps ahead of heavy rain to prevent dark polluted leachate running across the farm.",
+    "Compost raw manure fully with dry browns, turning, and curing—never spread raw droppings onto ready food crops.",
+    "Wear gloves and a dust mask in dusty pens, wash hands thoroughly, and keep harvest crates completely separate from manure tools."
+  ],
+  "exercise": {
+    "title": "Map a safe manure-composting zone for a small farm",
+    "steps": [
+      "Draw a simple slope map of a real or imagined small farm showing arrows pointing downhill, marking the drinking well, vegetable wash station, garden beds, animal pen, and manure bay.",
+      "Confirm the manure bay sits strictly downhill of every water source and food zone, noting how you would cover it ahead of heavy winter rain.",
+      "List the protective gear and clean tool rule needed when hauling poultry or livestock bedding (gloves, dust mask, boots, dedicated shovel and wheelbarrow).",
+      "Write one short rule explaining why raw manure cannot go directly onto leafy greens—and how you verify full curing before use."
+    ],
+    "doneWhen": "You have completed a clear slope layout protecting water and produce plus a dedicated PPE and curing checklist.",
+    "safety": [
+      "Wear sturdy gloves, closed boots, and a dust mask when disturbing dry dusty poultry or stall bedding.",
+      "Wash hands, forearms, and dirty boots thoroughly after every manure task before touching food, harvest crates, or water taps.",
+      "Keep manure piles completely away from drinking wells, open cisterns, and animals treated with restricted medicines unless advised by a vet."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Where should a small farm place its contained pile for used livestock bedding and manure?",
+      "options": [
+        "Uphill of beds so rain feeds nutrients straight down",
+        "Downhill away from wells, streams, and wash pads",
+        "Close to open cisterns so rinsing stays effortless",
+        "Inside the closed feed barn next to dry grain bags"
+      ],
+      "answer": 1,
+      "explanation": "Downhill placement away from water sources and produce zones prevents dirty rain leachate from contaminating drinking water or food."
+    },
+    {
+      "id": "q2",
+      "question": "Why should fresh raw poultry or livestock manure never be spread straight onto ready-to-eat leafy vegetable beds?",
+      "options": [
+        "Because raw bedding ties up nitrogen in sandy beds",
+        "Because dry litter blocks moisture from reaching roots",
+        "Because manure stays cool and slows leafy growth",
+        "Because raw droppings risk pathogens and burn roots"
+      ],
+      "answer": 3,
+      "explanation": "Raw manure carries dangerous bacteria like Salmonella or E. coli plus reactive salts that scorch young roots; full composting lowers both risks."
+    },
+    {
+      "id": "q3",
+      "question": "What protects a farm's soil and nearby streams best when a manure pile sits outdoors ahead of heavy winter rain?",
+      "options": [
+        "Turning the pile wider during heavy rain downpours",
+        "Compacting wet edges flat with heavy farm rollers",
+        "Covering the bay with a tarp or dry straw layer",
+        "Opening a shallow channel toward the nearest pond"
+      ],
+      "answer": 2,
+      "explanation": "Shielding the pile from heavy downpours stops dark polluted leachate from washing across paths and waterways."
+    },
+    {
+      "id": "q4",
+      "question": "Which hygiene practice stops manure bacteria from reaching fresh harvested tomatoes on a mixed family farm?",
+      "options": [
+        "Keep manure tools, gloves, and boots apart cleanly",
+        "Rinse mucking shovels inside the veg wash basin",
+        "Wear the same gloves after brushing them off dry",
+        "Stack harvest crates beside the dry compost bay"
+      ],
+      "answer": 0,
+      "explanation": "Dedicated tools, clean hands, and separate harvest gear break the cross-contamination link cleanly."
+    },
+    {
+      "id": "q5",
+      "question": "What protective step is essential before shovelling dry, dusty used poultry shavings out of an enclosed shed?",
+      "options": [
+        "Keep shed doors shut so feathers settle downward",
+        "Wear sturdy gloves and a dust mask against dust",
+        "Dampen litter heavily with oil before shovelling",
+        "Work quickly bare-handed before dust floats up"
+      ],
+      "answer": 1,
+      "explanation": "Dry poultry litter releases irritating ammonia, dust, and airborne spores; simple gloves and a dust mask protect airways and skin."
+    }
+  ]
+}

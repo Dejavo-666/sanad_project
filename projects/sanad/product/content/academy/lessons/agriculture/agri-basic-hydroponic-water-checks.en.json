@@ -1,0 +1,218 @@
+{
+  "minutes": 15,
+  "recap": "From the non-circulating hydroponics basics lesson, you know how roots absorb water, dissolved nutrients, and oxygen inside an opaque tub—and why light-blocking walls stop algae. You also know how simple wick or floating-raft tubs differ from powered pump-driven systems.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "In a simple non-circulating hydroponic tray or tub, roots live out in the open water where problems appear fast—and vanish fast if spotted early. Watching four daily signs with your eyes and nose—water level, water clarity, root colour, and light leaks—catches heat stress, low oxygen, and algae blooms long before leaves droop.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading root colour, smell, clarity, and level every day",
+      "body": "Healthy hydroponic roots look firm, plump, creamy white (or lightly tan-stained by certain natural nutrient mixes), and smell fresh like clean damp soil or plain rainwater. Warn yourself immediately if you lift a net pot gently and spot dark brown, black, or slimy roots peeling off when touched, paired with a sour swampy odour—that signals warm stagnant water running out of oxygen or early root-rot fungi.\n\nClarity and level matter equally. Fresh nutrient water looks clear or lightly amber, never pea-green soup or cloudy foam. Falling water level is expected as mature leafy crops drink rapidly, yet remember an important beginner rule in non-circulating tubs: leave an air gap above the water surface so upper air roots continue breathing oxygen while lower roots drink. Never submerge the whole crown up to the lid when topping off."
+    },
+    {
+      "type": "diagram",
+      "heading": "Daily visual health check inside a simple hydroponic tub",
+      "spec": {
+        "type": "section",
+        "direction": "top_to_bottom",
+        "layers": [
+          {
+            "id": "lid",
+            "label": "Opaque light-tight cover and pot",
+            "thickness": "thin"
+          },
+          {
+            "id": "air",
+            "label": "Moist oxygen air gap for roots",
+            "thickness": "medium"
+          },
+          {
+            "id": "water",
+            "label": "Clear cool nutrient water",
+            "thickness": "thick"
+          },
+          {
+            "id": "tub",
+            "label": "Shaded insulated container base",
+            "thickness": "thin"
+          }
+        ],
+        "notes": {
+          "lid": "Seal gaps around net pots so daylight never hits water.",
+          "air": "Upper roots pull oxygen directly from this humid zone.",
+          "water": "Watch for clarity, cool feel, and fresh clean smell.",
+          "tub": "Shade from direct sun so water stays cool and low-algae."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Inspecting healthy creamy white roots beneath an opaque lid",
+      "picture": {
+        "brief": "Close outdoor shaded photo of an adult hand lifting a small black plastic net pot containing a healthy green lettuce plant above a dark opaque hydroponic tub, clean creamy white firm roots dripping clear water straight back down.",
+        "alt": "Lifting a net pot to inspect clean creamy white hydroponic roots."
+      },
+      "caption": "Firm, bright creamy-white roots with a clean smell show healthy oxygen balance inside a cool shaded tray."
+    },
+    {
+      "type": "text",
+      "heading": "Blocking light leaks and storing nutrient concentrates safely",
+      "body": "Green algae need three things: water, dissolved nutrients, and sunlight. Even a sliver of sun sneaking past a pale translucent bucket wall, warped foam lid, or empty net-pot hole fuels slimy green growth that consumes dissolved oxygen, clogs fine roots, and attracts fungus gnats. Wrap light-coloured tubs snugly with opaque dark sleeves (or place tubs inside sturdy shaded boxes), fill unused lid holes cleanly with solid dark discs, and shelter the container base from scorching afternoon sun so water stays cooler.\n\nTreat bottled hydroponic nutrient concentrates with respect. Keep original screw-top bottles tightly sealed, upright, cool, and strictly away from heat, direct sunlight, children, pets, food cupboards, and livestock feed. Always read the manufacturer's printed mixing label before preparing fresh solution—never estimate nutrient strength from colour or combine two concentrated bottles directly together undiluted, which can precipitate minerals and damage leaves."
+    },
+    {
+      "type": "order",
+      "heading": "Completing a two-minute daily hydroponic tray check",
+      "items": [
+        "Confirm the tub sits shaded from harsh midday glare and verify no electrical power strip or timer rests anywhere below water level.",
+        "Check the outer lid, seams, and unused pot holes for daylight cracks where algae could sneak inside.",
+        "Lift one representative net pot straight up slightly without tearing dangling roots; observe root colour, firmness, water clarity, and smell.",
+        "Record water level relative to the breathing air gap—when topping off, follow supplier label guidance and avoid drowning upper oxygen roots.",
+        "Note any cloudy film, slime, foul odour, or yellowing shoots in your log, and seek fresh clean changeover guidance before root rot spreads."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close view of a dark opaque plastic hydroponic raft lid fitted neatly with clean black solid round cover discs blocking unused planting holes beside healthy green herb plugs in net pots, bright shaded porch.",
+            "alt": "Solid dark cover discs sealing unused lid holes to block algae light."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a neat locked cool indoor shelf holding original dark sealed bottles of plant nutrition standing upright inside a dry plastic spill tray away from food shelves and windows.",
+            "alt": "Sealed nutrient concentrate bottles stored upright in a dry spill tray."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Keep concentrated nutrient liquids away from skin, eyes, and drinking bottles—they can irritate skin and are unsafe if swallowed. If your setup later adds air pumps, water pumps, or heaters, plug them only through protected outdoor-rated sockets with residual-current safety devices fitted by a licensed electrician, and keep dry cords looped above any splash zone."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Keeping tubs opaque, lids tight, unused holes capped, and containers shaded from midday heat.",
+        "Checking root firmness, colour, clarity, and smell gently without drowning upper oxygen roots.",
+        "Storing original nutrient bottles upright, shaded, sealed, and apart from food and drinking vessels."
+      ],
+      "bad": [
+        "Growing hydroponic lettuce inside clear transparent jars resting on a sunny window ledge.",
+        "Topping water completely flush to the lid rim so upper air roots suffocate underwater.",
+        "Decanting leftover green or amber nutrient concentrates into ordinary unmarked drinking bottles."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Air gap",
+          "original": "Kratky / Oxygen air gap",
+          "meaning": "The humid air space left beneath a non-circulating lid so upper roots keep breathing oxygen while lower roots drink."
+        },
+        {
+          "term": "Algae bloom",
+          "original": "Algal growth / Green soup",
+          "meaning": "Green slimy film triggered whenever sunlight leaks into nutrient-rich water, stealing oxygen from roots."
+        },
+        {
+          "term": "Net pot",
+          "original": "Hydroponic net cup",
+          "meaning": "A slotted small basket holding a young plant above nutrient water while letting roots grow freely downward."
+        },
+        {
+          "term": "Nutrient concentrate",
+          "original": "Stock nutrient solution",
+          "meaning": "Strong bottled mineral solution stored in original containers and diluted strictly per printed supplier labels."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Healthy hydroponic roots look firm and creamy white and smell fresh; slimy brown sour roots signal low oxygen or rot.",
+    "Clear water stays healthy—cloudy pea-green blooms show sunlight is leaking through lids, walls, or open holes.",
+    "Preserve a breathing air gap in non-circulating tubs instead of filling water all the way up to the lid.",
+    "Store original nutrient bottles cool, sealed, and separate from food, and leave electrical pump work to licensed electricians."
+  ],
+  "exercise": {
+    "title": "Perform a daily visual check log for a soilless container",
+    "steps": [
+      "Observe a real hydroponic tub (or draw a simple cutaway sketch of one holding three net pots, an empty fourth hole, an air gap, and shaded water).",
+      "Check four points systematically: sunlight leaks (lid fit, wall opacity, unused hole cover), container shading from afternoon glare, water clarity, and breathing air gap.",
+      "Note in your farm notebook what healthy roots look and smell like compared with warning signs of slime, green soup, or sour stagnant odour.",
+      "Write down your safe storage spot for nutrient concentrates (cool, dark, original bottle, away from children and drink jugs)."
+    ],
+    "doneWhen": "You have logged a clear visual checklist covering light blocking, water clarity, root signs, air gap, and safe bottle storage.",
+    "safety": [
+      "Never mix or taste nutrient concentrates, and never transfer them out of their original sealed bottles.",
+      "Wash hands cleanly with soap and water after inspecting tubs or wet root baskets.",
+      "If any pump, cord, or heater is used, keep switches strictly dry and ask a licensed electrician to verify safe protection."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "You lift a net pot gently from a simple non-circulating tub and notice firm creamy white roots with a clean earthy smell. What does this show?",
+      "options": [
+        "Early root algae growth fueled by faint lid light",
+        "Low dissolved oxygen from overly warm tub water",
+        "Concentrated nutrient burn turning roots overly pale",
+        "Healthy oxygen balance inside clean, calm water"
+      ],
+      "answer": 3,
+      "explanation": "Firm pale creamy roots with no sour smell confirm good oxygen supply and low microbial rot inside the container."
+    },
+    {
+      "id": "q2",
+      "question": "Green slimy film suddenly coats the water surface inside a plastic hydroponic tote sitting near a bright doorway. What is the first thing to fix?",
+      "options": [
+        "Add stronger nutrient concentrate over the green film",
+        "Block light leaks through walls, lids, and empty holes",
+        "Fill water up to the lid so floating film overflows",
+        "Place the tub in brighter sun to evaporate green slime"
+      ],
+      "answer": 1,
+      "explanation": "Algae need light plus nutrient water; blocking sunlight completely stops new algae blooms cleanly."
+    },
+    {
+      "id": "q3",
+      "question": "Why should you avoid refilling a non-circulating hydroponic tub all the way up to the underside of the lid?",
+      "options": [
+        "Because extra water washes nutrients off net cups",
+        "Because cold water cracks foam lids as it expands",
+        "Because upper air roots need the gap for oxygen",
+        "Because dry crowns keep floating algae from forming"
+      ],
+      "answer": 2,
+      "explanation": "In still non-circulating tubs, upper roots adapt to pulling oxygen directly from the air gap; drowning them suffocates the plant."
+    },
+    {
+      "id": "q4",
+      "question": "Which habit is safest when storing leftover liquid hydroponic nutrient concentrates between tank refills?",
+      "options": [
+        "Upright in original sealed bottles, cool and locked",
+        "Combined together in one clean unmarked water jug",
+        "Kept open on the tub lid so mixing stays convenient",
+        "Stored on lower sunny shelves beside plant sprayers"
+      ],
+      "answer": 0,
+      "explanation": "Original sealed bottles stored upright away from heat, light, children, and food prevent accidental poisoning and chemical precipitation."
+    },
+    {
+      "id": "q5",
+      "question": "Dark mushy roots that slide off gently accompanied by a sour swampy smell signal which problem inside the tray?",
+      "options": [
+        "Harmless stain from balanced iron-rich nutrients",
+        "Over-cooled water halting root mineral uptake",
+        "Normal ageing right before leafy greens ripen",
+        "Low oxygen, warm stagnant water, or root rot"
+      ],
+      "answer": 3,
+      "explanation": "Soft brown rotting roots and foul odour indicate oxygen-starved warm water and fungal decay needing clean changeover."
+    }
+  ]
+}

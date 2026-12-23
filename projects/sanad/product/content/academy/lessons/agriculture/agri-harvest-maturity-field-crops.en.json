@@ -1,0 +1,268 @@
+{
+  "minutes": 14,
+  "recap": "From the direct sowing lesson, you know how seed packets guide sowing depth, spacing, and season instead of guesswork. From the seasonal crop families lesson, you know how cool-season greens, legumes, cucurbits, and warm fruiting crops mature under very different temperatures and growth rhythms.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A calendar date printed on a seed packet is only a rough starting estimate—cloudy weeks slow ripening, while heat waves push crops mature days early. Picking too soon leaves sour taste, shrivelled skins, or poor grain storage, while picking late invites split fruit, pests, and shattered pods. Combining real physical clues with gentle cool handling protects every harvest you worked months to grow.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Reading real maturity clues instead of trusting the calendar alone",
+      "body": "Use the seed packet's days-to-maturity figure only to decide when to start checking closely. True harvest readiness combines four physical signs tailored to each crop group. Colour signals ripening shifts (deepening red, orange, or yellow on tomatoes and peppers, glossy uniform skins on eggplants, golden stalks on cereals). Firmness and snap tell you texture (crisp juicy resistance on cucumbers, slight gentle give on ripe melons, crisp snapping pods on green beans).\n\nStem separation and seed feel complete the picture. Ripe melons slip cleanly off their stem with thumb pressure, dry onions fold their tops down and develop papery necks, and dry beans or wheat grains resist a fingernail dent when dry enough for safe storage rather than feeling soft and milky inside. Walk several rows rather than judging an entire plot from one early sunny edge plant."
+    },
+    {
+      "type": "diagram",
+      "heading": "Combining four physical clues before picking",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "cal",
+            "label": "Packet date opens checking",
+            "kind": "source"
+          },
+          {
+            "id": "col",
+            "label": "Colour and glossy skin",
+            "kind": "sensor"
+          },
+          {
+            "id": "firm",
+            "label": "Firmness and gentle snap",
+            "kind": "sensor"
+          },
+          {
+            "id": "stem",
+            "label": "Stem slip or papery neck",
+            "kind": "sensor"
+          },
+          {
+            "id": "seed",
+            "label": "Dry hard grain fingernail test",
+            "kind": "sensor"
+          },
+          {
+            "id": "pick",
+            "label": "Harvest into shaded crate",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "cal",
+            "to": "col",
+            "kind": "signal"
+          },
+          {
+            "from": "cal",
+            "to": "firm",
+            "kind": "signal"
+          },
+          {
+            "from": "cal",
+            "to": "stem",
+            "kind": "signal"
+          },
+          {
+            "from": "cal",
+            "to": "seed",
+            "kind": "signal"
+          },
+          {
+            "from": "col",
+            "to": "pick",
+            "kind": "signal"
+          },
+          {
+            "from": "firm",
+            "to": "pick",
+            "kind": "signal"
+          },
+          {
+            "from": "stem",
+            "to": "pick",
+            "kind": "signal"
+          },
+          {
+            "from": "seed",
+            "to": "pick",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "cal": "Cool weather delays and heat waves advance readiness.",
+          "pick": "Verify pre-harvest interval passed before picking any food."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Checking ripe vegetables gently beside a shaded harvest crate",
+      "picture": {
+        "brief": "Medium morning farm photo showing an adult hand holding clean blunt harvest snips cutting a glossy ripe dark-green courgette gently above a clean shallow ventilated plastic crate resting in light shade along a dry row.",
+        "alt": "Cutting ripe vegetables gently into a shaded ventilated harvest crate."
+      },
+      "caption": "Morning harvests cut cleanly into smooth shaded crates preserve freshness, crunch, and shelf life far better than hot afternoon sacks."
+    },
+    {
+      "type": "text",
+      "heading": "Clean harvesting, bruising limits, and removing field heat",
+      "body": "Crop quality drops fastest in the first hours after picking—even perfect ripe fruit ruins quickly if tossed roughly into deep sacks sitting out in blazing midday sun. Harvest during cool early morning hours whenever dry foliage permits, because plants carry crisp water tension and lower internal field heat. Cut sturdy stems cleanly with clean sanitised harvest snips instead of yanking and ripping branches off vines or trees.\n\nSet produce gently inside smooth, clean, ventilated shallow crates—never drop or overfill crates until bottom layers bruise under upper weight—and park filled crates straight into airy shade beneath trees, tarps, or packing roofs. Never harvest wet foliage in crops prone to bruising or spreading fungal rot, never use old dirty chemical buckets as harvest baskets, and always confirm every regulated treatment pre-harvest interval has completely ended before picking a single edible crop."
+    },
+    {
+      "type": "order",
+      "heading": "Completing a clean, low-bruise morning harvest",
+      "items": [
+        "Confirm no regulated pre-harvest waiting period remains open, wash hands cleanly, and prepare sanitised snips plus smooth clean ventilated crates in the shade.",
+        "Wait until morning dew lifts on fragile foliage and walk rows checking colour, firmness, stem slip, and seed maturity across multiple plants.",
+        "Cut or twist ripe produce gently with clean technique (leaving stems trimmed short so neighbouring skins are not punctured) and sort bruised pieces separately.",
+        "Fill shallow crates lightly without crushing lower layers, keeping filled crates strictly off bare dusty ground inside moving shade.",
+        "Record harvested crate counts, crop grade, block name, and date in your farm notebook before moving promptly to cool clean storage or market."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close sunlit photo of a farm worker gently testing the firm dry papery neck and golden outer skin of mature onions curing softly above dry soil before picking, clean woven mat nearby.",
+            "alt": "Checking mature dry onion necks and skins prior to harvest."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Medium outdoor photo of clean shallow vented plastic harvest crates holding fresh red tomatoes arranged neatly in low layers resting on wooden pallets beneath a shaded canvas awning off bare dirt.",
+            "alt": "Shallow ventilated harvest crates kept elevated in clean farm shade."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Never pick or taste any crop from a block that still sits inside a posted pre-harvest interval after regulated treatment. Keep harvest crates strictly separate from manure buckets, pesticides, fuel cans, and livestock pens, and lift heavy full crates with bent knees and calm posture—ask for a helper whenever loads feel awkward or strained."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Combining colour, firmness, stem separation, and seed feel rather than picking blindly off one calendar date.",
+        "Harvesting during cool morning hours with clean snips into shallow ventilated crates held in shade.",
+        "Washing hands and confirming pre-harvest waiting intervals ended before touching edible produce."
+      ],
+      "bad": [
+        "Picking unripe rock-hard produce or over-ripe split fruit strictly because a packet date arrived.",
+        "Tossing ripe tomatoes into deep plastic sacks parked in direct midday sun while field heat climbs.",
+        "Using repurposed fertiliser or manure pails to gather clean kitchen vegetables and fruit."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Field heat",
+          "original": "Field heat",
+          "meaning": "The natural daytime warmth held inside freshly picked crops that speeds wilting, softening, and spoilage."
+        },
+        {
+          "term": "Stem slip",
+          "original": "Full-slip / Stem separation",
+          "meaning": "The clean easy release of ripe fruit such as melons from the vine stem under gentle thumb pressure."
+        },
+        {
+          "term": "Fingernail test",
+          "original": "Grain thumbnail dent check",
+          "meaning": "Pressing a dry grain or bean lightly to check whether it feels hard and mature instead of soft and milky."
+        },
+        {
+          "term": "Shallow crate",
+          "original": "Ventilated shallow harvest crate",
+          "meaning": "A smooth, airy, clean container limiting stack depth so bottom produce stays cool and unbruised."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Treat packet harvest dates only as a cue to start checking—judge ripeness by colour, firmness, stem slip, and seed feel.",
+    "Pick early in cool morning hours with clean snips and never yank stems roughly off vines.",
+    "Use clean shallow ventilated crates parked in shade off bare soil to lower bruising and remove field heat.",
+    "Always verify pre-harvest safety windows closed and keep manure or chemical containers strictly separate."
+  ],
+  "exercise": {
+    "title": "Create a crop harvest-readiness card",
+    "steps": [
+      "Pick three different crops you grow or buy regularly (one fruiting vegetable, one bulb/root crop, and one dry bean or cereal grain).",
+      "Create a simple card listing for each crop: packet date reminder, colour clue, firmness or stem-slip clue, and seed or skin clue confirming true readiness.",
+      "List three clean harvest-day habits (early cool morning timing, sharp clean snips, shallow shaded crate off bare dirt) plus one safety check (pre-harvest window and clean hands).",
+      "Note what early loss you prevent by keeping filled crates shaded rather than parked in bright noon glare."
+    ],
+    "doneWhen": "You have finished a practical readiness card for three crop types paired with safe low-bruise handling steps.",
+    "safety": [
+      "Never enter or harvest from a block before any posted pre-harvest interval has completely finished.",
+      "Use clean dedicated food-grade crates—never old manure, paint, fuel, or chemical buckets.",
+      "Protect your lower back by keeping harvest crates shallow and light, lifting smoothly with legs instead of twisting."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should growers treat the 'days to maturity' note on a seed packet only as a starting guide rather than a strict picking date?",
+      "options": [
+        "Clouds slow ripening while heat moves it earlier",
+        "Soil texture alone decides every harvest calendar",
+        "Packet dates count wet irrigation runs, not days",
+        "Cool autumn nights always shorten ripening weeks"
+      ],
+      "answer": 0,
+      "explanation": "Actual temperature, light, water, and cultivar response shift maturity dates; physical clues confirm real readiness."
+    },
+    {
+      "id": "q2",
+      "question": "What does a ripe grain or dry bean kernel feel like during a simple maturity fingernail check?",
+      "options": [
+        "Soft and milky so fingertips press flat easily",
+        "Firm and hard enough to resist a fingernail dent",
+        "Swollen and damp with glossy skins inside pods",
+        "Light and hollow with papery grey outer spots"
+      ],
+      "answer": 1,
+      "explanation": "Dry grains and beans must harden before harvest so stored sacks do not heat up, mould, or spoil in storage."
+    },
+    {
+      "id": "q3",
+      "question": "Why are clean shallow ventilated plastic crates better than deep sacks sitting out in full midday sun?",
+      "options": [
+        "Deep sacks hold dampness better against dry wind",
+        "Deep sacks stack higher with lower bruise risk",
+        "Shallow crates curb bruising and clear field heat",
+        "Warm sun finishes ripening bruised fruit faster"
+      ],
+      "answer": 2,
+      "explanation": "Low layers stop bottom fruit from bruising under weight, while airflow and shade pull damaging field heat out quickly."
+    },
+    {
+      "id": "q4",
+      "question": "Which harvest detail helps protect neighbouring fruits inside the same crate from puncture wounds?",
+      "options": [
+        "Leaving long woody stems to keep fruit hydrated",
+        "Packing crates slightly domed for firm lid hold",
+        "Picking damp fruit right after heavy morning dew",
+        "Trimming stems short cleanly into shallow layers"
+      ],
+      "answer": 3,
+      "explanation": "Short smooth trimmed stems prevent sharp stalks poking holes in adjacent tender skins where decay enters fast."
+    },
+    {
+      "id": "q5",
+      "question": "Which check must always pass before any worker picks edible crops from a block treated with regulated plant-protection products?",
+      "options": [
+        "Confirming morning soil moisture dropped nicely",
+        "Confirming the printed pre-harvest wait ended",
+        "Confirming crates sat dry overnight in warm air",
+        "Confirming market buyers requested morning loads"
+      ],
+      "answer": 1,
+      "explanation": "Respecting the pre-harvest interval is mandatory so edible crops remain safe and free of unsafe residues."
+    }
+  ]
+}

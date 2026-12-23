@@ -1,0 +1,256 @@
+{
+  "minutes": 15,
+  "recap": "From the irrigation methods overview lesson, you know how sprinklers broadcast water over foliage and open ground differently from drip lines, making them sensitive to wind drift, evaporation, and slope runoff. You also know how head-to-head spacing aims to keep water even across a growing area.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A sprinkler zone looks cheerful while water arcs through the air, yet hidden faults waste huge volumes long before brown patches show up. One tilted riser sends water onto a road, a single blocked nozzle creates a dry wedge, and excessive pressure shatters droplets into wind-blown mist. Walking an active sprinkler block calmly lets you spot and fix uniformity losses early.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What healthy sprinkler operation looks like",
+      "body": "When a sprinkler zone runs properly, every upright riser stands plumb (straight up and down), each rotating head turns smoothly across its set arc, and streams break gently into medium rain-like droplets that land well into the neighbouring head's reach (head-to-head coverage). Under good operating pressure—specified on the manufacturer's nozzle chart rather than guessed—the water lands steadily with very little pooling or airborne fog.\n\nKeep an eye on three quick visual clues during a zone walk. First, a leaning riser throws high on one side and digs puddles close to its base on the opposite side. Second, a clogged or chipped nozzle leaves a streaky, split jet or stops the sprinkler head from spinning altogether, creating a dry pie-slice right inside the crop. Third, fine white mist hanging above the heads signals over-pressure (or worn nozzle tips) that blows away on the slightest breeze before touching soil."
+    },
+    {
+      "type": "diagram",
+      "heading": "Checking sprinkler risers and coverage patterns",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "r1",
+              "label": "Upright riser and clean nozzle",
+              "kind": "source"
+            },
+            {
+              "id": "d1",
+              "label": "Medium rain-like droplets",
+              "kind": "part"
+            },
+            {
+              "id": "c1",
+              "label": "Even head-to-head overlap",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "r1",
+              "to": "d1",
+              "kind": "water"
+            },
+            {
+              "from": "d1",
+              "to": "c1",
+              "kind": "water"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "r2",
+              "label": "Leaning riser or worn nozzle",
+              "kind": "source"
+            },
+            {
+              "id": "d2",
+              "label": "Fine drifting mist and streaks",
+              "kind": "part"
+            },
+            {
+              "id": "c2",
+              "label": "Dry gaps and muddy puddles",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "r2",
+              "to": "d2",
+              "kind": "water"
+            },
+            {
+              "from": "d2",
+              "to": "c2",
+              "kind": "water"
+            }
+          ]
+        },
+        "reason": "Vertical risers, clean nozzles, and matched pressure produce steady droplets that overlap evenly instead of drifting or leaving dry strips."
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Walking an active sprinkler zone safely",
+      "items": [
+        "Choose a calm early-morning window when wind is low and sunlight will not scorch wet foliage or waste sprays to evaporation.",
+        "Open the zone slowly and wait until air purges out of the pipes so every riser stabilises at normal operating pattern.",
+        "Walk the outer edge and aisles (staying clear of electrical pumps and slippery mud) to spot leaning risers, spinning stalls, split streams, misting, or leaks at pipe bases.",
+        "Check catch patterns quickly: watch whether water hits pathways, walls, or neighbouring dry crops, and mark any blocked or damaged head with a bright flag or stake.",
+        "Shut off the zone valve completely and wait until pressure drops before straightening a loose riser, swapping a cracked nozzle, or rinsing debris from an inlet screen."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium morning farm photo of an upright impact sprinkler mounted on a vertical metal riser watering low leafy green crops evenly, natural sunlit droplets arcing over rows without wind mist.",
+            "alt": "Upright farm sprinkler spraying steady medium droplets across a crop block."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close outdoor view of a small bright orange plastic marking flag pushed into damp soil beside a visibly leaning PVC sprinkler riser leaking at its base collar, dry gravel path nearby.",
+            "alt": "Marking flag placed beside a leaning sprinkler riser needing adjustment."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Timing sprinkler runs for calm air and low leaf disease",
+      "body": "Even mechanically perfect sprinklers lose huge amounts of water if switched on at the wrong hour. Midday heat evaporates fine sprays right out of the air and leaves salt spots on delicate leaves as droplets flash dry. Running overhead sprinklers late in the evening leaves foliage sitting cold and wet all night—creating ideal conditions for fungal blights, leaf spots, and downy mildew.\n\nThe calmest, safest window on most farms is shortly after dawn: winds are usually gentle, humidity shifts smoothly into warming morning air, and leaves dry quickly once the sun climbs without wasting midday droplets. On steep slopes or tight clay soils, cycle irrigation in shorter pulses with brief soak-in breaks so water absorbs downward instead of running off downhill into drainage ditches. Consult your sprinkler manual or local irrigation supplier whenever adjusting pressure regulators or swapping mismatched nozzle sizes across a block."
+    },
+    {
+      "type": "image",
+      "heading": "Simple straight-sided catch containers checking coverage uniformity",
+      "picture": {
+        "brief": "Wide low-angle photo along an open green fodder field showing several identical empty straight-sided plastic cups spaced evenly on flat soil near two resting sprinklers, calm early morning light.",
+        "alt": "Identical catch cups placed across a field to compare sprinkler water depth."
+      },
+      "caption": "Placing matching straight-sided containers across a block reveals dry gaps and heavy overlap spots objectively after a test run."
+    },
+    {
+      "type": "warning",
+      "body": "Never lean over, unscrew, or poke a spinning or pressurised sprinkler head or nozzle with fingers, knives, or wire—pressurised water and springing parts can injure eyes severely. Always shut off the supply valve first, and stay strictly clear of overhead power lines when moving tall portable aluminium sprinkler pipes."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Walking active zones during calm morning hours and flagging leaning risers, stalls, or misting heads.",
+        "Keeping matching nozzle models from the manufacturer's chart so neighbouring sprinklers share even overlap.",
+        "Shutting off water and releasing pressure before cleaning inlet screens or straightening risers."
+      ],
+      "bad": [
+        "Mixing random nozzle sizes from different old kits on the same manifold line.",
+        "Running overhead sprinklers during strong midday gusts or late at night so leaves stay wet until morning.",
+        "Unscrewing a clogged nozzle cap while the pump is still pushing live line pressure through the riser."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Riser",
+          "original": "Sprinkler riser",
+          "meaning": "The upright pipe lifting a sprinkler head above the buried or surface lateral so crops do not block the spray."
+        },
+        {
+          "term": "Head-to-head coverage",
+          "original": "Head-to-head overlap",
+          "meaning": "Spacing where each sprinkler's stream reaches the base of the next sprinkler to avoid dry strips between heads."
+        },
+        {
+          "term": "Misting",
+          "original": "Wind-drift misting",
+          "meaning": "Fine fog caused by excess pressure or worn tips, easily blown away before droplets can soak into soil."
+        },
+        {
+          "term": "Catch-can check",
+          "original": "Distribution uniformity catch test",
+          "meaning": "Setting identical straight-sided cups across a zone during a short run to see where water lands thinly or heavily."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Healthy sprinklers stand plumb, rotate steadily, and deliver medium droplets that reach neighbouring heads evenly.",
+    "Watch for leaning risers, stalled heads, split jets, leaking collars, and fine misting that blows off target.",
+    "Early calm morning is usually the best sprinkler window—cutting both midday wind loss and overnight leaf wetness.",
+    "Always isolate the valve before touching a nozzle or riser, and keep tall metal pipes far from overhead electrical lines."
+  ],
+  "exercise": {
+    "title": "Walk and map a sprinkler coverage check",
+    "steps": [
+      "Observe an existing lawn, garden, or farm sprinkler zone during calm morning air (or draw a small rectangular block with four corner sprinklers on paper if you have none).",
+      "Stand dry outside the spray arc and note whether every riser looks upright, whether jets turn smoothly, whether fine mist floats away, and whether water sprays walls or paths.",
+      "Place three or more matching straight-sided cups (clean empty tins or flat-bottomed jars) at different distances between two sprinklers and run briefly; compare water depths side by side.",
+      "Record any dry wedge, leaning riser, or misting head in your farm notebook along with the corrective step needed after shutting off the valve."
+    ],
+    "doneWhen": "You have a simple field map showing sprinkler positions, observed faults, and relative cup depths across the zone.",
+    "safety": [
+      "Never adjust, clean, or unscrew a sprinkler head while the zone valve is open or pressurised.",
+      "Keep long metal sprinkler pipes upright and strictly clear of any overhead electricity wires when lifting or moving them.",
+      "Watch footing carefully on wet clay, plastic sheeting, or algae-slick concrete beside running risers."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What does a cloud of very fine white mist hanging above running sprinklers usually indicate?",
+      "options": [
+        "Excess pressure or a worn nozzle making drifting fog",
+        "Low pressure from a partly clogged main headworks screen",
+        "Even head-to-head spacing built for uniform wetting",
+        "Residual air escaping smoothly after valve start-up"
+      ],
+      "answer": 0,
+      "explanation": "Too much pressure or worn tips atomise water into tiny droplets that drift off-target and evaporate before reaching root zones."
+    },
+    {
+      "id": "q2",
+      "question": "Why is early morning generally preferred over late evening for running overhead sprinklers on vegetables?",
+      "options": [
+        "Evening water leaves too much salt on warm soil crusts",
+        "Morning runs drive deeper runoff down sloped aisles",
+        "Calm dawn air cuts drift and leaves dry faster after",
+        "Night air turns medium drops into heavy drifting fog"
+      ],
+      "answer": 2,
+      "explanation": "Calm morning runs cut wind drift and evaporation while allowing wet leaves to dry quickly in morning light, reducing fungal disease."
+    },
+    {
+      "id": "q3",
+      "question": "While checking an active zone, you notice one sprinkler head sits tilted noticeably to one side. What is the main effect?",
+      "options": [
+        "It throws water farther so fewer sprinklers are needed",
+        "It slows rotation cleanly and deepens nearby soak-in",
+        "It lowers nozzle pressure enough to eliminate misting",
+        "It throws unevenly, pooling low and leaving dry gaps"
+      ],
+      "answer": 3,
+      "explanation": "A leaning riser distorts the trajectory—shooting too low near its base and overshooting the far side, ruining uniformity."
+    },
+    {
+      "id": "q4",
+      "question": "When checking a sprinkler zone using matching straight-sided catch containers, what are you comparing?",
+      "options": [
+        "Whether outlet flow slows down toward the valve end",
+        "Whether water depth lands evenly across the test zone",
+        "Whether pressure rises smoothly inside the mainline",
+        "Whether nozzles stay free of algae during morning runs"
+      ],
+      "answer": 1,
+      "explanation": "Comparing water levels across identical cups turns vague visual impressions into clear evidence of dry gaps and heavy overlap."
+    },
+    {
+      "id": "q5",
+      "question": "What critical hazard must workers watch for whenever carrying or lifting tall portable metal sprinkler pipes?",
+      "options": [
+        "Static build-up from dry dust blowing across fields",
+        "Pipe distortion caused by warm afternoon sunshine",
+        "Contact with overhead electrical lines above fields",
+        "Silt slipping backward into loose riser threads"
+      ],
+      "answer": 2,
+      "explanation": "Metal pipes raised upright can touch or arc near overhead lines with fatal shock risk; always carry pipes low and watch overhead clearances."
+    }
+  ]
+}

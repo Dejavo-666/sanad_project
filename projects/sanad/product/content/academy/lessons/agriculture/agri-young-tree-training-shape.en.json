@@ -1,0 +1,256 @@
+{
+  "minutes": 15,
+  "recap": "From the young tree watering and trunk care lesson, you know how soft staking, watering basins away from the trunk, and bark protection help saplings establish safely. From the hand tool safety lesson, you know how sharp clean sanitised pruning blades prevent both cuts and plant-to-plant disease spread.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "The shape you guide during a fruit tree's first few seasons decides how strongly it holds heavy fruit decades later. Narrow V-shaped forks trap bark inside the seam and split wide open under wind or harvest weight, while shoots sprouting below the graft union steal strength straight out of the chosen fruit variety. Early light training saves heavy saw cuts later.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Wide strong scaffold angles versus narrow weak forks",
+      "body": "Scaffold branches are the main structural arms radiating outward from the trunk to carry future fruiting limbs. A strong scaffold joins the trunk at a wide, open U-shaped angle with smooth fused wood wrapping around the collar—able to carry heavy fruit loads and gusty storms without tearing downward. Select a few well-spaced scaffolds facing different compass directions around the trunk so sunlight reaches the middle of the canopy and branches do not rub directly over one another.\n\nBy contrast, a narrow tight V-shaped crotch squeezes bark between the trunk and rising shoot (called included bark). Because the two pieces push apart rather than fuse solid wood together, narrow forks split violently once heavy fruit or winter wind arrives. Remove competing tight upright shoots early while they are pencil-thin and easy to snip cleanly with hand pruners, leaving smooth small healing scars rather than large trunk wounds."
+    },
+    {
+      "type": "diagram",
+      "heading": "Comparing a strong wide branch angle with a weak narrow fork",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "id": "t1",
+              "label": "Central trunk above graft union",
+              "kind": "source"
+            },
+            {
+              "id": "b1",
+              "label": "Wide U-shaped spaced scaffolds",
+              "kind": "part"
+            },
+            {
+              "id": "s1",
+              "label": "Open light and strong fruit hold",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "t1",
+              "to": "b1",
+              "kind": "mechanical"
+            },
+            {
+              "from": "b1",
+              "to": "s1",
+              "kind": "mechanical"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "vertical",
+          "nodes": [
+            {
+              "id": "t2",
+              "label": "Trunk crowded with root suckers",
+              "kind": "source"
+            },
+            {
+              "id": "b2",
+              "label": "Tight V-fork with included bark",
+              "kind": "part"
+            },
+            {
+              "id": "s2",
+              "label": "Split branch under wind or crop",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "t2",
+              "to": "b2",
+              "kind": "mechanical"
+            },
+            {
+              "from": "b2",
+              "to": "s2",
+              "kind": "mechanical"
+            }
+          ]
+        },
+        "reason": "Wide spaced branch unions fuse solid wood across the collar and let sunlight air out the tree, preventing storm splits."
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Young fruit tree showing spaced wide scaffold branches",
+      "picture": {
+        "brief": "Medium daylight orchard photo of a healthy young olive or apple sapling standing in dry soil inside a clear mulched basin, smooth lower trunk clear of shoots, three to four evenly spaced wide-angled upper scaffold branches clearly visible.",
+        "alt": "Young fruit tree with clear lower trunk and well-spaced wide scaffold branches."
+      },
+      "caption": "Selecting spaced, wide-angled scaffold arms early builds an airy, sturdy tree frame before heavy fruiting begins."
+    },
+    {
+      "type": "text",
+      "heading": "Keeping the lower trunk clear of competing rootstock suckers",
+      "body": "Most nursery fruit trees are grafted: a hardy rootstock (chosen for soil, drought, or disease tolerance) sits beneath a small visible bump or slant called the graft union, while the desired fruiting variety grows above it. Fast vertical shoots popping out from below the graft union—or straight up from roots around the base—are rootstock suckers. Left growing, they draw sap aggressively and produce poor, sour, or wild fruit instead of your chosen cultivar.\n\nInspect lower trunks regularly during active spring and summer growth. Soft young suckers can be snapped or rubbed off gently while tiny, or clipped cleanly flush near their origin using clean sanitised bypass pruners (never ripping downward strips of living bark!). Always identify the graft union bump first so you never mistake the real young scion trunk above it for a sucker. For heavy mature limbs, overhead branches near power wires, or orchard chainsaws, stop and hire a trained arborist or orchard pruner."
+    },
+    {
+      "type": "order",
+      "heading": "Guiding a young sapling cleanly from ground level",
+      "items": [
+        "Confirm the tree sits healthy, dry, and firmly anchored from ground level, and locate the visible graft union scar near the lower trunk.",
+        "Clean and sanitise sharp bypass hand pruners before starting and between trees so sap does not carry diseases across the orchard.",
+        "Remove tender suckers growing strictly below the graft union or out of the roots cleanly without tearing outer trunk bark.",
+        "Walk completely around the sapling to choose spaced, wide-angled scaffold arms heading outward, removing weak crossing twigs or tight narrow V-forks.",
+        "Leave every pruning cut neat just outside the slight swollen branch collar—never painting wounds blindly—and clear trimmings cleanly from the basin."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close outdoor view of the smooth lower trunk of a young grafted fruit sapling in dry daylight, a gloved adult finger pointing calmly toward the subtle diagonal graft union bump above bare soil free of suckers.",
+            "alt": "Locating the graft union bump along the lower trunk of a young fruit tree."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of adult hands wearing leather work gloves using clean bypass hand pruners to make a neat cut removing a thin narrow-angled twig just outside the branch collar on a young fruit tree.",
+            "alt": "Snipping a narrow unwanted twig cleanly with sanitised bypass pruners."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Keep blades angled strictly away from your supporting hand, wear sturdy gloves and eye protection when snipping springy orchard twigs, and keep all pruning strictly at comfortable ground reach. Never climb unstable ladders into fruit trees or raise tall metal poles near overhead power lines—call a licensed tree professional for high or heavy limb cuts."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Choosing wide U-shaped spaced scaffolds facing around the trunk for strength and open sunlight.",
+        "Locating the graft union first and removing competing suckers below it cleanly before they thicken.",
+        "Sanitising sharp bypass hand pruners between trees and cutting just outside the branch collar."
+      ],
+      "bad": [
+        "Keeping narrow tight V-shaped twin leaders that trap bark and split down the middle in wind.",
+        "Ripping soft suckers downward by force so long ribbons of live trunk bark peel loose.",
+        "Cutting thick overhead branches off tall ladders near power lines with dull rusty hand saws."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Scaffold branch",
+          "original": "Primary scaffold limb",
+          "meaning": "One of the main permanent structural arms selected along a young tree trunk to carry future fruiting limbs."
+        },
+        {
+          "term": "Included bark",
+          "original": "Included bark / Narrow crotch",
+          "meaning": "Weak trapped bark wedged between a trunk and a narrow upright branch, prone to splitting apart under weight."
+        },
+        {
+          "term": "Graft union",
+          "original": "Graft / Bud union",
+          "meaning": "The subtle swelling or diagonal scar low on a sapling trunk where the chosen fruit variety joins hardy roots."
+        },
+        {
+          "term": "Rootstock sucker",
+          "original": "Rootstock sucker",
+          "meaning": "A vigorous wild shoot sprouting below the graft union or from roots that steals vigour from the true fruit crop."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Wide U-shaped scaffold angles build strong storm-resistant trees; narrow V-forks trap bark and split easily.",
+    "Always locate the graft union first and remove fast rootstock suckers sprouting below it early.",
+    "Sanitise bypass pruners between trees and cut cleanly just outside the branch collar without tearing bark.",
+    "Keep beginner training strictly at comfortable ground level—hire trained arborists for tall or heavy limbs."
+  ],
+  "exercise": {
+    "title": "Sketch main branch selection on a young fruit tree",
+    "steps": [
+      "Stand at ground level beside one young orchard or garden fruit tree (or draw a simple side view of a young sapling with six branches plus two shoots near the soil).",
+      "Mark the subtle graft union scar near the lower trunk and circle any rootstock suckers emerging below it.",
+      "Pick three or four evenly spaced wide-angled branches facing different directions to keep as permanent main frame arms, and mark any narrow tight V-fork or crossing shoot for removal.",
+      "Write down the three tool-hygiene and safety checks you verify before planning any trim (blade sanitising, sturdy gloves/eye gear, strictly ground-level reach)."
+    ],
+    "doneWhen": "You have an annotated young-tree sketch naming the graft union, suckers, chosen wide main branches, and safe ground-level tool rules.",
+    "safety": [
+      "Wear work gloves and eye protection when examining or trimming springy twigs inside a canopy.",
+      "Sanitise pruners safely outdoors and keep sharp bypass blades locked closed inside sheaths when walking.",
+      "Never climb ladders with saws or work near overhead electrical lines—leave heavy high limbs to professionals."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why does a wide U-shaped scaffold branch hold heavy future fruit loads far better than a tight V-shaped fork?",
+      "options": [
+        "Because narrow forks catch higher morning sunlight",
+        "Because tight V-forks grow thicker bark faster",
+        "Because wide unions fuse wood instead of trapping bark",
+        "Because wide angles slow down unwanted fruit weight"
+      ],
+      "answer": 2,
+      "explanation": "Narrow forks trap included bark between stem and limb so the joint splits under wind or heavy fruit, while wide collars fuse solidly."
+    },
+    {
+      "id": "q2",
+      "question": "Where do unwanted rootstock suckers sprout on a young grafted fruit tree?",
+      "options": [
+        "Below the graft union on lower trunks or roots",
+        "Along outer fruiting branch tips in full sunlight",
+        "Directly at the top crown above scaffold arms",
+        "Inside flower clusters opening in early spring"
+      ],
+      "answer": 0,
+      "explanation": "Anything sprouting below the graft union grows from the hardy rootstock rather than your chosen fruiting cultivar."
+    },
+    {
+      "id": "q3",
+      "question": "Why should hand pruners be cleaned and sanitised between different orchard trees during young-tree training?",
+      "options": [
+        "So tree sap does not blunt sharp steel blade tips",
+        "So dry bark crumbs do not scratch smooth bark",
+        "So pruning cuts close faster under cool shade",
+        "So sap diseases do not spread tree to tree"
+      ],
+      "answer": 3,
+      "explanation": "Sanitising blades stops bacterial and fungal infections from transferring directly into fresh open cuts on healthy trees."
+    },
+    {
+      "id": "q4",
+      "question": "When removing a soft unwanted sucker low on a sapling trunk, what mistake risks injuring the young tree severely?",
+      "options": [
+        "Clipping cleanly just outside the branch collar",
+        "Ripping downward so a strip of live bark tears",
+        "Locating the graft union bump before clipping",
+        "Clearing cut shoots neatly out of the basin"
+      ],
+      "answer": 1,
+      "explanation": "Tearing downward strips protective bark and exposes wood to decay and pests; neat clean snips heal cleanly."
+    },
+    {
+      "id": "q5",
+      "question": "What is the right decision when a mature orchard branch sits high overhead near electricity wires?",
+      "options": [
+        "Reach carefully upward using an aluminium pole",
+        "Stand on a firm wooden crate with long shears",
+        "Stop and hire a qualified tree professional",
+        "Saw only the lower underside during dry weather"
+      ],
+      "answer": 2,
+      "explanation": "High limbs and nearby wires carry extreme fall and electrocution risks; licensed tree specialists handle them safely."
+    }
+  ]
+}

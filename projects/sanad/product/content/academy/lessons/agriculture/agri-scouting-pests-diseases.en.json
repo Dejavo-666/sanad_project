@@ -1,0 +1,271 @@
+{
+  "minutes": 16,
+  "recap": "From the crop water signs lesson, you already know how to check root-zone soil moisture and tell temporary midday droop apart from true drought stress or soggy root suffocation. Weekly scouting builds directly on that habit by adding careful plant-by-plant checks for insects, diseases, and sun injury before problems multiply.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "A pest colony or fungal spot rarely ruins a whole field overnight—it usually starts quietly on a handful of lower leaves, inside fresh curled tips, or along a shaded damp border row. Walking your crop calmly once a week, inspecting hidden spots, and recording clear patterns lets you separate real threats from harmless stress before reaching for any treatment.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Where early problems hide during a weekly crop walk",
+      "body": "Standing upright at the edge of a row only reveals severe late-stage damage. Early pests and diseases prefer shelter: aphids, whiteflies, and spider mites tuck underneath leaves out of direct sun and spray; young thrips hide inside folded new shoots and flowers; slugs and cutworms gather under damp mulch around stem bases; and early fungal spots often begin on older shaded lower leaves where air stays still after irrigation.\n\nWalk a calm zigzag route through each block rather than inspecting only the sunny front corner. Turn over several leaves at top, middle, and bottom heights on scattered plants, check stem collars gently near the soil line, and tap a soft flower cluster lightly over a sheet of white paper to see tiny moving mites or thrips. Always walk cleanest, healthiest blocks first and finish in any suspect block so you do not carry spores or pests on your clothes and hands."
+    },
+    {
+      "type": "order",
+      "heading": "Running a calm weekly scouting inspection",
+      "items": [
+        "Start in good morning light (avoid harsh glare) carrying a notebook, pen, simple hand lens if available, and a clean plain sheet of paper.",
+        "Begin in the healthiest block and inspect a zigzag sample of plants from end to end—checking lower leaves, leaf undersides, tender growing tips, flowers, and stem bases.",
+        "Compare the distribution pattern: is injury scattered uniformly across the bed, clustered along a doorway or downwind edge, or tied strictly to wet low spots?",
+        "Separate live pests, natural predators (such as ladybirds and lacewing eggs), fungal fuzz or rings, and non-living stress like wind burn or sunscald before labelling a problem.",
+        "Log the block name, date, plant part affected, rough share of plants showing signs, and clear photos, then wash hands and clean tools before moving elsewhere."
+      ],
+      "pictures": [
+        {
+          "step": 1,
+          "picture": {
+            "brief": "Close outdoor photo of an adult hand gently turning over a green tomato leaf inside a sunlit vegetable row to inspect the shaded leaf underside, clear natural background, farm notebook tucked in background.",
+            "alt": "Turning over a green tomato leaf gently to inspect its shaded underside."
+          }
+        },
+        {
+          "step": 3,
+          "picture": {
+            "brief": "Close view of a healthy open adult hand holding a small pocket magnifying lens slightly above green cucumber leaves resting over a blank white sheet of paper on a wooden crate, inspecting tiny specks.",
+            "alt": "Using a simple pocket magnifier above a leaf and plain white paper."
+          }
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "heading": "Spotting bleached sunscald versus living pest or fungal marks",
+      "picture": {
+        "brief": "Close sunlit outdoor photo of two ripe red peppers hanging on a garden plant beside thin foliage, one pepper showing a flat pale tan papery patch on its sun-facing side while surrounding leaves stay healthy and intact.",
+        "alt": "Pale papery sunscald patch on the sun-exposed side of a pepper fruit."
+      },
+      "caption": "Flat pale dry patches strictly on the sun-facing side of exposed fruit usually reflect sunscald rather than fungal rot or insect chewing."
+    },
+    {
+      "type": "text",
+      "heading": "Telling apart insect feeding, fungal spots, nutrient signs, and sunscald",
+      "body": "Four look-alike categories confuse beginners most often. Insect feeding leaves physical traces: ragged chewed holes or notched edges (caterpillars and beetles), fine stippled yellowing with silky webbing (mites), sticky clear honeydew and sooty black mould (aphids and whiteflies), or winding pale tunnels inside leaves (leaf miners). Look closely for live insects, shed skins, or dark droppings before blaming bugs.\n\nFungal diseases commonly show rounded or angular spots—sometimes with target rings, yellow halos, dusty white powder, or grey fuzzy growth—starting low in humid air and spreading during wet weather. Nutrient stress tends to follow symmetrical patterns across whole older leaves or new shoots evenly on every plant sharing the same soil or valve, without chewing marks or sticky slime. Sunscald and wind burn hit only the exposed side facing harsh afternoon sun or hot dry gusts, leaving dry bleached papery areas. Never guess a chemical spray for an unconfirmed symptom—show clear photos and notes to your local agricultural extension office."
+    },
+    {
+      "type": "diagram",
+      "heading": "First-clue sorting chart for crop scouting",
+      "spec": {
+        "type": "flow",
+        "direction": "vertical",
+        "nodes": [
+          {
+            "id": "start",
+            "label": "Symptom spotted in block",
+            "kind": "source"
+          },
+          {
+            "id": "insect",
+            "label": "Holes, webbing, or sticky film",
+            "kind": "sensor"
+          },
+          {
+            "id": "fungus",
+            "label": "Ring spots, powder, or fuzz",
+            "kind": "sensor"
+          },
+          {
+            "id": "nutrient",
+            "label": "Symmetrical colour change",
+            "kind": "sensor"
+          },
+          {
+            "id": "sun",
+            "label": "Bleached patch on sun side",
+            "kind": "sensor"
+          },
+          {
+            "id": "log",
+            "label": "Log pattern and verify cause",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "insect",
+            "kind": "signal"
+          },
+          {
+            "from": "start",
+            "to": "fungus",
+            "kind": "signal"
+          },
+          {
+            "from": "start",
+            "to": "nutrient",
+            "kind": "signal"
+          },
+          {
+            "from": "start",
+            "to": "sun",
+            "kind": "signal"
+          },
+          {
+            "from": "insect",
+            "to": "log",
+            "kind": "signal"
+          },
+          {
+            "from": "fungus",
+            "to": "log",
+            "kind": "signal"
+          },
+          {
+            "from": "nutrient",
+            "to": "log",
+            "kind": "signal"
+          },
+          {
+            "from": "sun",
+            "to": "log",
+            "kind": "signal"
+          }
+        ],
+        "notes": {
+          "insect": "Confirm pests and predators underneath leaves first.",
+          "fungus": "Check airflow, overhead wetting, and lower leaves.",
+          "nutrient": "Verify root moisture before adding fertiliser.",
+          "sun": "Note shade loss after pruning or strong heat spikes.",
+          "log": "Share photos and notes with an agronomist if unsure."
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "body": "Never enter a freshly treated field or greenhouse before its posted re-entry period ends just to complete a routine scouting walk. Also avoid tasting unknown leaves, wiping eyes after touching hairy leaves or irritating sap, or diagnosing toxic diseases or pesticide steps from guesswork—confirm serious outbreaks with a qualified agronomist."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Walking cleanest blocks first in a zigzag path and checking leaf undersides, new shoots, and stem bases.",
+        "Noting beneficial insects alongside pests and distinguishing pattern clues before choosing any action.",
+        "Recording dated photos and plant-part notes so trends across weeks stay clear."
+      ],
+      "bad": [
+        "Glancing only at the tops of plants from the doorway and missing underside mite or aphid colonies.",
+        "Walking straight from a heavily mildewed block into healthy seedling benches without washing hands.",
+        "Assuming every yellow leaf or bleached fruit patch is an insect attack that calls for spraying."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Crop scouting",
+          "original": "Crop scouting / Monitoring",
+          "meaning": "Regular, structured field walks to detect pests, diseases, beneficial insects, and stress early."
+        },
+        {
+          "term": "Honeydew",
+          "original": "Honeydew",
+          "meaning": "Sticky sweet liquid excreted by sap-sucking pests such as aphids and whiteflies that invites black sooty mould."
+        },
+        {
+          "term": "Sunscald",
+          "original": "Sunscald",
+          "meaning": "Pale, dry, papery heat damage on exposed fruit or leaves facing intense midday or afternoon sun."
+        },
+        {
+          "term": "Beneficial insects",
+          "original": "Beneficials / Natural enemies",
+          "meaning": "Predators and pollinators such as ladybirds, lacewings, and bees that help keep pests naturally low."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Early pests and fungal issues hide on leaf undersides, inside tender shoots, and near lower stem bases.",
+    "Scout cleanest blocks first along a zigzag path, checking pattern, location, and natural predators.",
+    "Use physical clues—holes/sticky film for insects, powder/rings for fungi, symmetry for nutrients, sun-side patches for sunscald.",
+    "Record dated photos and notes calmly and consult an agronomist when the cause stays uncertain."
+  ],
+  "exercise": {
+    "title": "Conduct a structured weekly scouting sheet",
+    "steps": [
+      "Pick five to ten healthy or garden plants across one small bed, balcony planter, or orchard row (never inside a recently sprayed area).",
+      "Inspect top, middle, and bottom leaves gently—including undersides, fresh tips, and stem bases—and tap one flower lightly over white paper to check for tiny specks.",
+      "Create a simple table in your farm notebook recording date, plant type, part checked, signs found (chewing, sticky film, spots, yellowing, bleached sun patch, or none), and any beneficial insects noticed.",
+      "Write one sentence deciding whether the sign points toward insect, fungal, nutrient, water/sun stress, or healthy growth—and what you would check again next week."
+    ],
+    "doneWhen": "You have completed one dated scouting log covering underside, shoot, and stem-base checks without guessing a treatment.",
+    "safety": [
+      "Never enter any greenhouse or field bearing a recent treatment sign or closed re-entry warning.",
+      "Wash hands carefully with soap and water after handling plants, soil, or irritating sap—avoid rubbing your eyes while scouting.",
+      "If several plants wilt rapidly or collapse suddenly, record photos safely and contact your local agricultural extension service."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "When inspecting several blocks during one weekly scouting walk, in which order should you walk them?",
+      "options": [
+        "Walk cleanest healthy blocks first, suspect blocks last",
+        "Walk the worst infested block first while alert early",
+        "Walk downwind rows first regardless of plant health",
+        "Inspect only doorway rows of each affected block"
+      ],
+      "answer": 0,
+      "explanation": "Moving from clean to affected blocks prevents your clothing, hands, and tools from carrying pests or fungal spores onto healthy crops."
+    },
+    {
+      "id": "q2",
+      "question": "You find sticky clear droplets coating lower leaves along with pale tiny flies hiding beneath the blades. What does that clue point toward?",
+      "options": [
+        "Sunscald burn drying out lower exposed leaf blades",
+        "Excess irrigation flushing soluble salts onto leaves",
+        "Early night chill halting sap flow inside lower veins",
+        "Sap-sucking pests such as whiteflies or aphids nearby"
+      ],
+      "answer": 3,
+      "explanation": "Honeydew is a classic sign of sap-sucking pests living underneath leaves; it also encourages black sooty mould if ignored."
+    },
+    {
+      "id": "q3",
+      "question": "Exposed peppers on the bare sunny side of plants show flat, dry, pale papery patches while shaded fruit on the same stem looks glossy. What is most likely?",
+      "options": [
+        "Early fungal fruit rot spreading from damp lower air",
+        "Sunscald injury hitting exposed sun-facing fruit skin",
+        "Thrips scarring hiding inside shaded fruit calyx tips",
+        "Calcium transport stress during erratic drip watering"
+      ],
+      "answer": 1,
+      "explanation": "Damage limited sharply to the sun-facing side of exposed fruit with healthy shaded fruit beside it is classic non-living sunscald."
+    },
+    {
+      "id": "q4",
+      "question": "Why should a scout turn over leaves and tap flowers gently over blank white paper instead of looking only from standing height?",
+      "options": [
+        "Because leaf tops rarely show nutrient or water cues",
+        "Because beneficial beetles hide only inside bright petals",
+        "Because early mites, thrips, and aphids hide underneath",
+        "Because fungal ring spots appear strictly on white paper"
+      ],
+      "answer": 2,
+      "explanation": "Tiny early colonies hide beneath leaves and inside blooms; checking undersides and tapping onto pale paper catches them before damage spikes."
+    },
+    {
+      "id": "q5",
+      "question": "During a routine scouting walk, you spot a handful of ladybirds feeding near a few aphids on healthy plants. What is the best record?",
+      "options": [
+        "Log both pests and predators to track natural balance",
+        "Log ladybirds as pests and pull the affected leaves",
+        "Log aphids only because predators need no recording",
+        "Skip future walks once natural predators appear nearby"
+      ],
+      "answer": 0,
+      "explanation": "Recording natural enemies alongside pests helps avoid unnecessary interventions that could wipe out helpful predators."
+    }
+  ]
+}

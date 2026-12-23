@@ -1,0 +1,256 @@
+{
+  "minutes": 15,
+  "recap": "From the soil texture hand test lesson, you know how sandy soils drain quickly while clay soils hold water tightly, and how organic matter helps both textures stay airy and productive. Building clean compost turns everyday farm trimmings into the dark humus that feeds that soil structure.",
+  "objectiveBlocks": [
+    1,
+    4
+  ],
+  "intro": "Good farm compost is not a random dump of rotting waste behind a wall—it is a managed home for microbes that turn crop residues, dry straw, and leaves into rich, crumbly soil food. By balancing dry carbon-rich browns, moist nitrogen-rich greens, water, and fresh air, your pile heats cleanly, smells earthy rather than sour, and breaks down without attracting flies or rodents.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why compost needs four ingredients working together",
+      "body": "Every successful aerobic compost pile balances four essentials: dry carbon materials (browns), fresh nitrogen materials (greens), moisture, and oxygen. Browns supply the slow-burning energy and open structure that keeps air pathways alive—examples include dry straw, fallen autumn leaves, shredded cardboard without glossy ink, dry corn stalks, and wood shavings from untreated timber.\n\nGreens supply the nitrogen and moisture microbes need to multiply rapidly—examples include fresh green weeds before they set seed, spent vegetable trimmings, fresh grass clippings, and coffee grounds. A common beginner starting picture is layering several generous volumes of dry browns to each volume of fresh greens, keeping the pile damp like a wrung-out sponge rather than dripping wet or bone dry. Turning the pile mixes air back inside so beneficial oxygen-loving microbes outpace sour, foul-smelling decay."
+    },
+    {
+      "type": "diagram",
+      "heading": "Balancing the four inputs inside a compost pile",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "browns",
+            "label": "Dry browns (carbon)",
+            "kind": "source"
+          },
+          {
+            "id": "greens",
+            "label": "Fresh greens (nitrogen)",
+            "kind": "source"
+          },
+          {
+            "id": "water",
+            "label": "Damp sponge moisture",
+            "kind": "control"
+          },
+          {
+            "id": "air",
+            "label": "Air via coarse layers",
+            "kind": "control"
+          },
+          {
+            "id": "pile",
+            "label": "Active warm pile",
+            "kind": "part"
+          },
+          {
+            "id": "humus",
+            "label": "Mature earthy compost",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "browns",
+            "to": "pile",
+            "kind": "mechanical"
+          },
+          {
+            "from": "greens",
+            "to": "pile",
+            "kind": "mechanical"
+          },
+          {
+            "from": "water",
+            "to": "pile",
+            "kind": "water"
+          },
+          {
+            "from": "air",
+            "to": "pile",
+            "kind": "air"
+          },
+          {
+            "from": "pile",
+            "to": "humus",
+            "kind": "mechanical"
+          }
+        ],
+        "notes": {
+          "browns": "Dry straw, fallen leaves, and dry stalks build airflow.",
+          "greens": "Fresh trimmings feed rapid microbial breakdown.",
+          "water": "Moisten layers lightly while building; never flood.",
+          "air": "Turn or loosen packed layers when odour turns sour.",
+          "humus": "Dark, cool, crumbly, and pleasant smelling."
+        }
+      }
+    },
+    {
+      "type": "order",
+      "heading": "Building and managing a balanced farm compost pile",
+      "items": [
+        "Pick a shaded, well-drained spot away from wells, vegetable wash tables, wooden walls, and animal feed sheds, directly over bare soil or stone drainage.",
+        "Start with a loose bottom layer of coarse twigs or dry stalks so fresh air enters smoothly underneath the heap.",
+        "Alternate generous layers of chopped dry browns and thinner layers of fresh greens, misting lightly with clean water as each layer builds.",
+        "Cap the top with dry straw or fallen leaves so flies stay away and fresh moisture stays inside rather than drying out in wind and sun.",
+        "Turn the outer dry edges into the warm core whenever breakdown slows or smells turn sharp, keeping moisture evenly damp until the pile cools into dark compost."
+      ],
+      "pictures": [
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium outdoor farm photo of a neat three-sided wooden compost bin showing clear alternating layers of dry golden straw, shredded brown leaves, and fresh green garden trimmings, adult hand holding a light watering can nearby.",
+            "alt": "Layered wooden compost bin with alternating dry browns and fresh green trimmings."
+          }
+        },
+        {
+          "step": 4,
+          "picture": {
+            "brief": "Close outdoor view of adult hands wearing sturdy fabric work gloves using a garden fork to turn dark moist half-finished compost inside a shaded farm yard bin, loose steamy crumble texture visible.",
+            "alt": "Gloved hands turning dark moist compost with a garden fork."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Troubleshooting smell, dryness, and what stays out of the pile",
+      "body": "Your nose tells you almost immediately how a compost pile is doing. A rotten-egg, ammonia, or sour sewage odour means the core is starved of oxygen—either too wet, compacted with matted grass clippings, or stuffed with too many fresh greens. Fix it promptly by mixing in dry coarse browns (straw or dry leaves) and turning the heap to reopen air pockets. Conversely, a pile that sits cool, dusty, and unchanged for weeks usually lacks fresh greens or moisture.\n\nKeep problem materials completely out of ordinary farm piles: diseased crop plants carrying severe wilt or blight, aggressive perennial weed roots or ripe weed seeds, pet waste, cooked meat, dairy, greasy scraps, glossy paper, and any wood or straw suspected of carrying chemical treatments or persistent herbicides. Bag severe diseased foliage safely for off-field disposal according to local agricultural guidance rather than recycling pathogens straight back onto your next crop."
+    },
+    {
+      "type": "image",
+      "heading": "Finished mature compost ready for garden beds",
+      "picture": {
+        "brief": "Close overhead photo of two bare weathered adult hands holding a generous scoop of rich dark-brown crumbly mature compost over a rustic wooden sieve screen, no recognisable straw stems remaining, soft daylight.",
+        "alt": "Hands holding dark crumbly mature compost above a coarse sifting screen."
+      },
+      "caption": "Mature compost looks dark brown and crumbly, feels cool, hides original scraps, and smells pleasantly of woodland soil."
+    },
+    {
+      "type": "warning",
+      "body": "Wear sturdy gloves and a simple dust mask when turning dry or dusty compost piles, because airborne mould spores can irritate lungs and skin—especially if you have asthma or allergies. Never lean face-first over a hot opening pile, and wash hands cleanly with soap and water after every compost session."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Building generous dry-brown layers with lighter green layers and keeping moisture like a wrung-out sponge.",
+        "Covering fresh kitchen or crop scraps under dry straw so flies and pests stay away.",
+        "Waiting until compost is dark, cool, crumbly, and earthy smelling before spreading near young plants."
+      ],
+      "bad": [
+        "Dumping thick mats of wet grass clippings alone until the heap turns slimy and sour.",
+        "Adding meat, cooked oils, diseased wilt stems, or ripe weed seed heads to a basic cool pile.",
+        "Digging hot, half-rotted fresh material straight around delicate seedlings where it robs nitrogen and burns roots."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Carbon browns",
+          "original": "Carbon-rich brown materials",
+          "meaning": "Dry fibrous inputs such as straw, dry leaves, and shredded stalks that add structure, airflow, and lasting humus."
+        },
+        {
+          "term": "Nitrogen greens",
+          "original": "Nitrogen-rich green materials",
+          "meaning": "Moist fresh inputs such as vegetable trimmings and young grass that fuel fast microbial growth."
+        },
+        {
+          "term": "Aerobic decay",
+          "original": "Aerobic composting",
+          "meaning": "Oxygen-using breakdown that stays warm and earthy-smelling instead of sour, slimy, and anaerobic."
+        },
+        {
+          "term": "Mature compost",
+          "original": "Finished / Cured compost",
+          "meaning": "Dark, cool, crumbly material smelling like fresh forest soil where original ingredients are no longer recognisable."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Balance dry carbon browns, fresh nitrogen greens, damp-sponge moisture, and open airflow for healthy compost.",
+    "Cap fresh scraps under dry straw or leaves, and keep meat, oils, diseased plants, and ripe weed seeds out.",
+    "Sour odours mean too wet or too compact (add dry browns and turn); dry cool stasis means add greens and water.",
+    "Wait until compost turns dark, cool, crumbly, and earthy-smelling before applying near crops."
+  ],
+  "exercise": {
+    "title": "Plan and inspect a balanced mini compost pile",
+    "steps": [
+      "Survey your yard or kitchen and list three local carbon-rich browns (dry leaves, straw, plain cardboard) and three nitrogen-rich greens (vegetable peelings, fresh trimmings, coffee grounds) available cleanly.",
+      "Identify a shaded, gently sloped dry corner far away from drinking-water sources, vegetable wash tables, and house walls, and note why that spot stays safe.",
+      "Sketch or build a small layered test pile starting with coarse twigs underneath, alternating generous browns with lighter greens, misting lightly, and capping the top with dry straw.",
+      "Check moisture and smell after a few days using a gloved squeeze test (no dripping stream, no bone-dry crumble) and record whether you need more air, water, or dry browns."
+    ],
+    "doneWhen": "You have listed clean local browns and greens, chosen a safe site, and logged a squeeze-and-smell check confirming earthy aerobic progress.",
+    "safety": [
+      "Wear sturdy work gloves and a simple dust mask while turning dry or mouldy piles, and wash hands thoroughly afterwards.",
+      "Keep compost heaps clear of timber walls, wooden fences, and dry hay barns because hot piles can attract damp rot or pests.",
+      "Never place compost piles uphill of drinking-water wells or beside leafy-green harvest washing areas."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "A compost pile starts smelling sharply sour like rotten eggs and turns soggy inside. What caused it and what fixes it?",
+      "options": [
+        "Too dry inside, so cover tightly under plastic film",
+        "Too many dry twigs, so soak the core with cold water",
+        "Too many greens stopped heat, so stop turning weeks",
+        "Too wet and airless, so add dry browns and turn it"
+      ],
+      "answer": 3,
+      "explanation": "Sour odours come from anaerobic conditions; adding dry carbon browns and turning reopens air pockets and absorbs excess water."
+    },
+    {
+      "id": "q2",
+      "question": "Why should dry straw or shredded leaves be capped across the top of fresh vegetable scraps inside a compost bin?",
+      "options": [
+        "To deter flies and pests while holding inner moisture",
+        "To block all oxygen so scraps ferment cold inside",
+        "To push heat rapidly downward into surrounding soil",
+        "To speed breakdown more than adding fresh green layers"
+      ],
+      "answer": 0,
+      "explanation": "A dry carbon cap blocks odours that attract pests, retains surface moisture, and still lets the pile breathe."
+    },
+    {
+      "id": "q3",
+      "question": "Which group of clues confirms that a batch of farm compost is mature and ready to spread around crops?",
+      "options": [
+        "Greenish damp clumps with a sharp ammonia smell",
+        "Steaming hot centre with soft whole stems visible",
+        "Dark brown, cool, crumbly, with earthy soil smell",
+        "Pale dry dusty material packed with intact straw"
+      ],
+      "answer": 2,
+      "explanation": "Finished cured compost cools down, turns dark and crumbly, smells like woodland earth, and hides original ingredients."
+    },
+    {
+      "id": "q4",
+      "question": "Which material belongs strictly outside a basic backyard or smallholder compost pile?",
+      "options": [
+        "Dry barley straw harvested before weed seeds mature",
+        "Cooked meat, oils, and severely diseased wilt stems",
+        "Shredded plain cardboard with glossy tape removed",
+        "Fresh vegetable peelings mixed with dry fall leaves"
+      ],
+      "answer": 1,
+      "explanation": "Meat and oils attract rodents and foul smells, while serious plant diseases can survive ordinary cool piles and reinfect crops."
+    },
+    {
+      "id": "q5",
+      "question": "What protective step matters most whenever you fork open and turn a dry, dusty compost heap?",
+      "options": [
+        "Soak the whole heap with soapy water before forking",
+        "Turn the pile slowly only on humid windless nights",
+        "Wear sturdy gloves and a dust mask against spores",
+        "Seal dry edges inside plastic bags before loosening"
+      ],
+      "answer": 2,
+      "explanation": "Dry compost releases fine dust and mould spores that irritate airways; simple gloves and a dust mask protect your health."
+    }
+  ]
+}

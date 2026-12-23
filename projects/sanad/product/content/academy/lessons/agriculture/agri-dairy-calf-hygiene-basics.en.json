@@ -1,0 +1,256 @@
+{
+  "minutes": 15,
+  "recap": "From the feed storage hygiene lesson, you know how dry sealed storage protects grain and keeps fuels, cleaners, and chemicals completely apart from animal feed. From the herd health signs lesson, you know how calm daily observation spots trouble early while leaving medical care strictly to a licensed veterinarian.",
+  "objectiveBlocks": [
+    0,
+    3
+  ],
+  "intro": "Young calves and milking animals share an unforgiving reality: bacteria multiply silently on wet bedding, dirty buckets, and unwashed hands long before illness appears. Simple, consistent hygiene—clean dry straw, washed milking areas, dedicated rinsed feeding utensils, and strict veterinary guidance on colostrum and illness—prevents most painful udder infections and dangerous calf scours.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why parlour and utensil cleanliness prevent udder and gut illness",
+      "body": "Both mastitis (painful udder infection) and calf diarrhoea spread along a simple path: manure to surface to mouth or teat. Dirty wet walkways splash bacteria onto clean flanks and udders; crusty leftover milk films inside pails, nipples, or measuring jugs turn into rapid bacterial incubators in warm barns; and unwashed hands carry germs straight from sick pens or older cattle to fragile newborns.\n\nKeep milking stalls and waiting alleys scraped, drained, and clear of standing slurry so animals enter calmly without slipping or splattering. Use dedicated clean buckets, cloths, and feeding tools reserved solely for milk—never mixed with manure shovels or barn chemical pails. After every use, rinse milk equipment promptly with lukewarm clean water first (before hot soapy washing per dairy cleaner labels, because scorching hot water cooks milk protein into stubborn sticky film), followed by a clean water rinse and upside-down air drying on a tidy raised rack."
+    },
+    {
+      "type": "diagram",
+      "heading": "Breaking the germ chain around milking and newborn calves",
+      "spec": {
+        "type": "compare",
+        "right": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "hands",
+              "label": "Clean hands and dry stalls",
+              "kind": "source"
+            },
+            {
+              "id": "gear",
+              "label": "Dedicated rinsed utensils",
+              "kind": "control"
+            },
+            {
+              "id": "calf",
+              "label": "Healthy calf and clean milk",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "hands",
+              "to": "gear",
+              "kind": "signal"
+            },
+            {
+              "from": "gear",
+              "to": "calf",
+              "kind": "signal"
+            }
+          ]
+        },
+        "wrong": {
+          "type": "flow",
+          "direction": "horizontal",
+          "nodes": [
+            {
+              "id": "slurry",
+              "label": "Wet manure and shared pails",
+              "kind": "source"
+            },
+            {
+              "id": "film",
+              "label": "Crusty warm milk residue",
+              "kind": "control"
+            },
+            {
+              "id": "ill",
+              "label": "Udder infection and scours",
+              "kind": "outlet"
+            }
+          ],
+          "edges": [
+            {
+              "from": "slurry",
+              "to": "film",
+              "kind": "signal"
+            },
+            {
+              "from": "film",
+              "to": "ill",
+              "kind": "signal"
+            }
+          ]
+        },
+        "reason": "Clean dry bedding, separate utensils, and prompt rinsing interrupt bacteria before they reach udders or newborn calves."
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Clean washed calf feeding buckets drying upside down on a rack",
+      "picture": {
+        "brief": "Medium daylight photo of a tidy shaded farm wash wall holding clean white plastic calf buckets and soft rubber teats inverted neatly on a clean stainless-steel wall drying rack above dry concrete flooring.",
+        "alt": "Clean calf feeding buckets drying upside down on a raised metal rack."
+      },
+      "caption": "Storing rinsed utensils upside down off the ground prevents dirty dust, insects, and puddle water from settling inside before the next feed."
+    },
+    {
+      "type": "text",
+      "heading": "Dry calf bedding and strict veterinary guidance on colostrum and illness",
+      "body": "A newborn calf arrives with very fragile natural defences. Its pen needs thick, clean, dry bedding (such as fresh wheat straw), draft-free wind shelter with gentle overhead fresh air, clean safe drinking water, and complete separation from older cattle manure. A quick visual check works well: kneel briefly on clean bedding (or press the back of a gloved hand down) — if dampness soaks straight through, it is time to refresh dry straw immediately.\n\nWork strictly under a licensed veterinarian's written plan for newborn colostrum timing, quality, and volume, as well as navel care and any vaccination schedule. Never feed milk from cows showing swollen quarters, flakes, clots, heat, or undergoing antibiotic treatment—follow your vet's discard rules strictly. If a calf looks dull, refuses milk, breathes fast, droops its ears, or develops watery scours, isolate cleanly, record signs, and call the veterinarian immediately."
+    },
+    {
+      "type": "order",
+      "heading": "Keeping daily hygiene order from youngest calf to older cows",
+      "items": [
+        "Wash hands thoroughly with soap and water and wear clean dedicated boots before starting morning care.",
+        "Tend healthy newborn and young calves first—before touching older cattle, manure alleys, or any sick pen—so germs never travel backward onto vulnerable stock.",
+        "Check calf bedding dryness, clean water refill, posture, ears, appetite, and manure consistency calmly from a safe quiet stance.",
+        "Rinse milk pails and nipples promptly with lukewarm clean water, wash strictly per labelled dairy-hygiene instructions, rinse again, and hang inverted to dry.",
+        "Clean and scrape milking stalls and walkways safely after milking—keeping all dairy cleaners strictly locked away from feed and children."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "Close photo of adult hands being washed thoroughly with clean soap foam under running tap water at a tidy shaded concrete farm handwashing sink beside clean paper towels.",
+            "alt": "Washing hands thoroughly with soap before tending dairy calves."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Medium daylight photo of a calm healthy young calf resting comfortably on deep clean dry golden straw bedding inside a ventilated timber pen free of standing mud or manure.",
+            "alt": "Young calf resting safely on thick clean dry golden straw bedding."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "body": "Large cows and protective mothers can kick, pin, or crush people suddenly inside narrow milking stalls—stay alert and never enter tight pens alone. Follow dairy cleaner safety labels carefully (never mix acid and chlorine cleaners, which release deadly toxic gas). Any suspected mastitis, milk-withdrawal question, calf scours, or colostrum emergency belongs immediately to a licensed veterinarian."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Tending healthy newborns first with clean hands and boots before visiting older herds or sick pens.",
+        "Rinsing milk equipment promptly in lukewarm water before proper labelled washing and inverted air drying.",
+        "Following written veterinary plans strictly for colostrum timing, sick-cow milk discard, and calf scours."
+      ],
+      "bad": [
+        "Walking straight out of a sick-animal manure alley into newborn calf bedding with dirty boots.",
+        "Blasting greasy cold milk pails straight with boiling water so stubborn protein film cooks onto plastic.",
+        "Mixing leftover acidic and chlorine dairy cleaners together inside an unventilated wash room."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Colostrum",
+          "original": "Colostrum (first milk)",
+          "meaning": "The rich first milk produced after birth that supplies essential protective antibodies under vet guidance."
+        },
+        {
+          "term": "Mastitis",
+          "original": "Mastitis",
+          "meaning": "Painful bacterial infection of the udder causing swelling, heat, clots, or abnormal milk requiring vet care."
+        },
+        {
+          "term": "Milk protein film",
+          "original": "Milkstone / Protein film",
+          "meaning": "Stubborn sticky residue baked onto utensils when cold milky pails hit boiling water before rinsing lukewarm."
+        },
+        {
+          "term": "Biosecurity order",
+          "original": "Chore sequence / Biosecurity",
+          "meaning": "Caring for youngest, healthiest animals first and older or sick pens last so germs never travel backwards."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Clean dry bedding, washed hands, and dedicated rinsed utensils break the main path behind mastitis and calf scours.",
+    "Always work from youngest healthy calves toward older cattle and sick pens last.",
+    "Rinse milk gear lukewarm first, wash per safety labels (never mix cleaners), rinse clean, and air dry inverted.",
+    "Follow licensed veterinary written instructions strictly for colostrum timing, abnormal milk, and any calf illness."
+  ],
+  "exercise": {
+    "title": "Plan a safe milking and calf-pen hygiene chart",
+    "steps": [
+      "Draw a simple flow map showing the daily chore order on a small dairy farm: handwashing station -> newborn calves -> older herd -> milking parlour clean-down -> sick pen last.",
+      "List the three steps of safe milk-bucket cleaning (lukewarm initial rinse, labelled wash without mixing chemicals, clean rinse and upside-down drying rack).",
+      "Write down the bedding dryness test and three calf health signs (dull ears, refused milk, watery manure) that mean calling the veterinarian promptly.",
+      "Note where locked storage keeps dairy cleaners and veterinary medicines strictly separate from milk pails and feed."
+    ],
+    "doneWhen": "You have created a clear hygiene sequence chart and veterinary escalation list without handling cattle or mixing cleaners.",
+    "safety": [
+      "This exercise is paper planning and observation only—never mix dairy cleaning chemicals or enter narrow stalls with large cows alone.",
+      "Never combine acid cleaners with chlorine/bleach products—mixing creates lethal fumes immediately.",
+      "Never drink raw unpasteurised milk or milk from cows showing udder illness or receiving vet-prescribed withdrawal medicines."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "In what chore order should farm workers tend animals each morning to protect fragile newborn calves?",
+      "options": [
+        "Healthy young calves first, older herd, sick pens last",
+        "Sick pens first while fresh, healthy newborn calves last",
+        "Older milking cows first, manure alleys, calves last",
+        "Milking parlour rinse first, sick pens, young calves next"
+      ],
+      "answer": 0,
+      "explanation": "Working from most vulnerable clean animals toward older and sick stock stops boots and hands from tracking germs backwards."
+    },
+    {
+      "id": "q2",
+      "question": "Why should milky feeding buckets be rinsed with lukewarm clean water before any hot soapy wash?",
+      "options": [
+        "Because lukewarm water alone kills all udder germs",
+        "Because cold soap damages soft rubber feeding teats",
+        "Because hot water bakes milk protein into sticky film",
+        "Because plastic pails warp quickly in warm wash rooms"
+      ],
+      "answer": 2,
+      "explanation": "Prompt lukewarm rinsing lifts fresh milk film cleanly; boiling water right away bakes proteins onto bucket walls where bacteria hide."
+    },
+    {
+      "id": "q3",
+      "question": "Which critical rule governs dairy cleaning chemicals inside a parlour wash room?",
+      "options": [
+        "Store opened cleaner tubs beside calf feed sacks",
+        "Mix acid and chlorine cleaners for stronger washes",
+        "Rinse soapy pails cleanly in cattle water troughs",
+        "Keep cleaners unmixed and locked in original jugs"
+      ],
+      "answer": 3,
+      "explanation": "Mixing acid and chlorine cleaners releases lethal toxic gas; keep original labelled products locked separately."
+    },
+    {
+      "id": "q4",
+      "question": "Who should determine newborn colostrum timing, sick-cow milk discard rules, and treatment for calf scours?",
+      "options": [
+        "An experienced neighbour sharing last year’s dose",
+        "A licensed veterinarian using a written herd plan",
+        "The regular grain supplier delivering weekly sacks",
+        "A general dairy guide found without seeing the calf"
+      ],
+      "answer": 1,
+      "explanation": "Colostrum timing, mastitis milk safety, and scours treatments require licensed veterinary diagnosis and strict withdrawal guidance."
+    },
+    {
+      "id": "q5",
+      "question": "Why should washed calf feeding pails be hung upside down on a clean raised rack rather than set upright on the barn floor?",
+      "options": [
+        "So rinse water drains cleanly and dust stays outside",
+        "So warm barn air dries rubber nipples from beneath",
+        "So upright rims stay cleaner above washed floors",
+        "So leftover soapy droplets evaporate faster inside"
+      ],
+      "answer": 0,
+      "explanation": "Inverted drying on a raised rack prevents pooled wash water, barn splash, dust, and insects from contaminating clean equipment."
+    }
+  ]
+}

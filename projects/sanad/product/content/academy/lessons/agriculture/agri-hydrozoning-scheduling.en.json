@@ -1,0 +1,268 @@
+{
+  "minutes": 16,
+  "recap": "You already know how to follow a drip network from the shut-off valve through the filter, regulator, manifold, and emitters. You also learned to probe root-zone moisture rather than trusting a dry crust and to separate harmless midday droop from genuine drought stress or waterlogging.",
+  "objectiveBlocks": [
+    0,
+    4
+  ],
+  "intro": "Putting every crop on one irrigation valve wastes water and harms yields because a newly transplanted lettuce row and a mature olive tree live in completely different root worlds. Hydrozoning means grouping plants with similar water needs, root depth, soil type, and sun exposure onto separate control valves—then adjusting timing calmly as seasons, weather, and growth stages shift.",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why one shared valve fails mixed plots",
+      "body": "When shallow-rooted leafy greens share a valve with deep-rooted fruit trees, you face an impossible compromise. Water briefly and frequently to keep the vegetables alive, and the orchard trees receive only a shallow damp cap that starves deeper anchor roots. Run the valve long enough to wet deep tree roots, and the vegetable bed turns soggy, pushes nutrients below the shallow roots, and invites fungal root rot.\n\nSoil texture and exposure divide a plot further. A sandy bed dries out much faster than a heavy clay patch sitting beside it, and a windy western slope loses moisture faster than a shaded low wall. Hydrozoning fixes those mismatches at the manifold by giving each matched group its own shut-off valve (or solenoid zone valve) so you can turn each sector on for its own duration and interval."
+    },
+    {
+      "type": "diagram",
+      "heading": "Splitting one mainline into separate irrigation zones",
+      "spec": {
+        "type": "flow",
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "id": "head",
+            "label": "Headworks and filter",
+            "kind": "source"
+          },
+          {
+            "id": "v1",
+            "label": "Zone valve: seedlings",
+            "kind": "control"
+          },
+          {
+            "id": "v2",
+            "label": "Zone valve: vegetables",
+            "kind": "control"
+          },
+          {
+            "id": "v3",
+            "label": "Zone valve: orchard trees",
+            "kind": "control"
+          },
+          {
+            "id": "z1",
+            "label": "Short frequent runs",
+            "kind": "outlet"
+          },
+          {
+            "id": "z2",
+            "label": "Moderate regular runs",
+            "kind": "outlet"
+          },
+          {
+            "id": "z3",
+            "label": "Deep spaced runs",
+            "kind": "outlet"
+          }
+        ],
+        "edges": [
+          {
+            "from": "head",
+            "to": "v1",
+            "kind": "water"
+          },
+          {
+            "from": "head",
+            "to": "v2",
+            "kind": "water"
+          },
+          {
+            "from": "head",
+            "to": "v3",
+            "kind": "water"
+          },
+          {
+            "from": "v1",
+            "to": "z1",
+            "kind": "water"
+          },
+          {
+            "from": "v2",
+            "to": "z2",
+            "kind": "water"
+          },
+          {
+            "from": "v3",
+            "to": "z3",
+            "kind": "water"
+          }
+        ],
+        "notes": {
+          "head": "Shared filtration protects every zone downstream.",
+          "v1": "Shallow delicate roots need light steady moisture.",
+          "v2": "Fruiting vegetables adjust upward during warm flowering.",
+          "v3": "Deep roots prefer thorough wetting and dry-back air.",
+          "z1": "Match check depth to young plug roots.",
+          "z2": "Check soil at mid-root depth before restarting.",
+          "z3": "Check well below the dry crust across the canopy edge."
+        }
+      }
+    },
+    {
+      "type": "image",
+      "heading": "Manifold split into labelled independent zone valves",
+      "picture": {
+        "brief": "Medium outdoor photo of a clean PVC irrigation manifold feeding three parallel black drip lines, each branch controlled by its own blue-handled ball valve, clear dry gravel pad beneath, natural daylight.",
+        "alt": "Irrigation manifold with three independent ball valves splitting water into separate zones."
+      },
+      "caption": "Colour-coded handles or simple waterproof tags keep operators from opening the wrong crop zone."
+    },
+    {
+      "type": "order",
+      "heading": "Grouping a mixed farm plot into practical zones",
+      "items": [
+        "Sketch your beds and orchards, noting plant type (seedling, vegetable, herb, vine, or mature tree) and whether each row is shallow- or deep-rooted.",
+        "Mark differences in soil texture (from your hand test), slope, shade, and wind shelter across the map.",
+        "Group beds that share similar root depth, water demand, and soil behaviour onto the same manifold valve, keeping mismatched crops separate.",
+        "Confirm water source capacity and flow limits with an irrigation supplier or designer before deciding how many zones can run simultaneously.",
+        "Record each valve name, row count, and starting rhythm in your notebook, then tune runs using root-zone moisture checks after irrigation."
+      ],
+      "pictures": [
+        {
+          "step": 0,
+          "picture": {
+            "brief": "High angle view of a tidy smallholder farm divided into shallow vegetable raised beds in the foreground and spaced young fruit trees along the background edge, black drip lines visible along both sections.",
+            "alt": "Small farm with shallow vegetable beds separated from young fruit trees."
+          }
+        },
+        {
+          "step": 2,
+          "picture": {
+            "brief": "Close outdoor view of an adult hand holding a small trowel inspecting moist dark soil along the root zone of a tomato row beside an active drip emitter, neighbouring dry walkway clearly separate.",
+            "alt": "Checking root-zone moisture with a trowel beside a drip emitter."
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Adapting irrigation timing to season, weather, and growth stage",
+      "body": "A fixed timer setting left unchanged from spring through autumn almost guarantees mistakes. Cool cloudy weeks slow evaporation and leaf transpiration sharply, while hot dry wind spikes water demand quickly. Likewise, a single crop's thirst changes across its life: newly planted seedlings need gentle frequent moisture near the surface; flowering and fruit-filling tomatoes or cucumbers suffer blossom drop or cracking if stressed; and onions, garlic, or grains intentionally taper off as they ripen for harvest.\n\nInstead of guessing a fixed number of minutes from a neighbour, check the soil depth where active roots sit a short time after an irrigation cycle and again just before the next planned run. If soil is still muddy and cool deep down, lengthen the gap between runs; if moisture barely reaches mid-root depth, extend the run slightly. For large fields, consult your local agricultural extension service or soil-moisture probe supplier for crop water budgets suited to your climate and variety."
+    },
+    {
+      "type": "warning",
+      "body": "Never guess flow capacity by running every zone valve wide open at once on a pumped network or elevated tank. Over-drawing a zone drops pressure unevenly, can starve emitters at high ground, and may overheat or run a pump dry. Keep automatic controller wiring and valve boxes protected, and leave mains power connections to a licensed electrician."
+    },
+    {
+      "type": "compare",
+      "good": [
+        "Separating seedlings, seasonal vegetables, and mature fruit trees onto their own control valves.",
+        "Updating run intervals and duration as seasons shift from cool spring to hot summer and back to autumn.",
+        "Checking root-zone soil wetness after runs so timing matches real crop uptake instead of fixed calendar habits."
+      ],
+      "bad": [
+        "Running drought-tolerant mature olives and tender leafy herbs together off one shared valve.",
+        "Leaving an automatic timer untouched across winter rains, heat waves, and post-harvest rest.",
+        "Irrigating longer every time plants droop at noon without first checking whether the root zone is already wet."
+      ]
+    },
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "Hydrozoning",
+          "original": "Hydrozoning",
+          "meaning": "Grouping plants with similar water demand, root depth, and soil exposure onto dedicated irrigation valves."
+        },
+        {
+          "term": "Zone valve",
+          "original": "Control / Zone valve",
+          "meaning": "An independent manual or electric valve that lets one block run on its own schedule without watering others."
+        },
+        {
+          "term": "Growth stage",
+          "original": "Crop growth stage",
+          "meaning": "The plant phase—such as germination, vegetative growth, flowering, fruiting, or ripening—that shifts water need."
+        },
+        {
+          "term": "Root-zone check",
+          "original": "Root-zone moisture check",
+          "meaning": "Feeling or probing soil where active feeder roots live instead of judging only the sun-baked top crust."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Hydrozoning puts shallow vegetables, thirsty flowering beds, and deep-rooted trees on separate control valves.",
+    "Soil texture, slope, shade, and wind also change how fast a bed dries and whether it deserves its own zone.",
+    "Adjust schedules dynamically for cool clouds, hot wind, and crop stage rather than leaving one timer setting all year.",
+    "Always verify real wetting depth at the root zone instead of increasing water automatically after midday leaf droop."
+  ],
+  "exercise": {
+    "title": "Design a hydrozoning map for a mixed plot",
+    "steps": [
+      "Draw a simple top-down map of a real garden, smallholder field, or imaginary mixed farm containing seedlings, leafy vegetables, fruiting crops, and at least one group of fruit trees.",
+      "Note beside each block its approximate root depth (shallow, medium, or deep), soil texture, and whether it sits in full sun, wind, or partial shade.",
+      "Group compatible blocks onto numbered manual valves branching from one shared filter headworks, aiming for at least three distinct zones.",
+      "Write a short seasonal note explaining how each zone's watering frequency would loosen during cool cloudy weeks and tighten during hot flowering periods—and what root-zone check would confirm the change."
+    ],
+    "doneWhen": "You have a labelled zone map and seasonal adjustment table separating shallow, medium, and deep-rooted crops onto independent valves.",
+    "safety": [
+      "Only open or test valve boxes that are clearly visible, dry, and free of insects or standing water.",
+      "Never alter electrical wiring inside automatic irrigation timers or pump control boxes—call a licensed electrician.",
+      "Close and inspect slowly if a zone shows sudden drops in flow or muddy pooling around valve trenches."
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Why should mature orchard trees and shallow leafy vegetables sit on separate control valves?",
+      "options": [
+        "Because vegetables need finer filtration than trees do",
+        "Because trees need deep spaced runs, greens frequent runs",
+        "Because mature trees always run at higher line pressure",
+        "Because vegetable valves cannot share a single mainline"
+      ],
+      "answer": 1,
+      "explanation": "Deep roots and shallow roots exploit completely different soil layers; sharing one valve either starves deep roots or waterlogs shallow greens."
+    },
+    {
+      "id": "q2",
+      "question": "Two tomato beds share the same variety and planting date, yet one sits on sandy soil and the other on heavy clay. How should you plan their irrigation?",
+      "options": [
+        "Keep one valve and double clay duration for uniformity",
+        "Keep one valve and run short pulses during hot noon",
+        "Keep one valve and plug half the sandier emitters",
+        "Use separate valves so sand and clay run independently"
+      ],
+      "answer": 3,
+      "explanation": "Sandy soil drains quickly and spreads water narrowly, while clay holds water much longer and spreads wider; separate zones prevent drying one bed or drowning the other."
+    },
+    {
+      "id": "q3",
+      "question": "A fruiting crop's leaves droop briefly during bright midday heat, yet soil checked at root depth feels cool and moist. What is the right scheduling response?",
+      "options": [
+        "Recheck in the cool evening before adding extra water",
+        "Run the valve longer now so stems stiffen by mid-afternoon",
+        "Turn the zone off for several days until tops dry out",
+        "Switch to overhead sprinklers briefly to chill the soil"
+      ],
+      "answer": 0,
+      "explanation": "Temporary midday droop with moist root-zone soil is normal heat protection; adding extra water risks waterlogging and root rot."
+    },
+    {
+      "id": "q4",
+      "question": "During which crop stage does a warm-season fruiting vegetable typically face the highest sensitivity to skipped irrigation?",
+      "options": [
+        "Right after harvest while spent stalks dry down",
+        "Just before transplanting inside shaded plug trays",
+        "During active flowering and fruit fill stages",
+        "During early seed storage before sowing opens"
+      ],
+      "answer": 2,
+      "explanation": "Water deficits during flowering and fruit expansion directly impair pollination, fruit set, and uniform sizing."
+    },
+    {
+      "id": "q5",
+      "question": "What happens if you open every zone valve simultaneously beyond the water source's delivery capacity?",
+      "options": [
+        "Each zone finishes faster with stronger end flow",
+        "Filters clean themselves backward from extra demand",
+        "Lower zones slow down while high slopes get extra flow",
+        "Pressure drops unevenly and starves uphill emitters"
+      ],
+      "answer": 3,
+      "explanation": "Running too many zones at once exceeds supply flow, ruining emitter uniformity and potentially running a pump out of safe operating range."
+    }
+  ]
+}
