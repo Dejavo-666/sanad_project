@@ -1,6 +1,4 @@
 import crypto from 'node:crypto';
-import fs from 'node:fs';
-import path from 'node:path';
 import { z } from 'zod';
 import { closeDb, getDb } from '../src/db/client';
 import { aiCalls } from '../src/db/schema';
@@ -12,13 +10,7 @@ import {
 } from '../src/server/ai/json-schema';
 import { calculateCostMicros, microsToUsd } from '../src/server/ai/pricing';
 import { EMBEDDING_DIMENSIONS, type AiUsage } from '../src/server/ai/types';
-
-function loadLocalEnv(): void {
-  const envPath = path.join(process.cwd(), '.env');
-  if (fs.existsSync(envPath)) {
-    process.loadEnvFile(envPath);
-  }
-}
+import { loadLocalEnv } from './lib/env';
 
 const checkTextSchema = z.object({
   ok: z.boolean(),

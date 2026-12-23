@@ -15,6 +15,7 @@ import type { FarmDesignView } from '../src/modules/farm/types';
 import type { GuideContent, GuideView } from '../src/modules/guides/types';
 import type { Ai } from '../src/server/ai/types';
 import type { JobHandle } from '../src/server/jobs';
+import { loadLocalEnv } from './lib/env';
 
 export type EvaluateCliOptions = {
   only: string | null;
@@ -1808,10 +1809,7 @@ function renderSummaryMarkdown(
 }
 
 async function main(): Promise<void> {
-  const envPath = path.join(process.cwd(), '.env');
-  if (fs.existsSync(envPath)) {
-    process.loadEnvFile(envPath);
-  }
+  loadLocalEnv();
   const options = parseEvaluateArgs(process.argv.slice(2));
   installServerOnlyHook();
 

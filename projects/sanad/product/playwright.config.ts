@@ -34,7 +34,7 @@ export default defineConfig({
   ],
   webServer: {
     command:
-      'node tests/e2e/global-setup.ts && npm run build && npx next start -p 3100',
+      'node tests/e2e/global-setup.ts && npm run build && npx next start -H 127.0.0.1 -p 3100',
     url: 'http://localhost:3100/api/health',
     timeout: 240_000,
     reuseExistingServer: false,
